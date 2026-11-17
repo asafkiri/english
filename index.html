@@ -98,6 +98,7 @@ body{
 .next{background:linear-gradient(140deg,#153054,#132a45 55%,#12233c);border:1px solid #29466e}
 .tag{display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,.15);color:var(--green);font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;margin-bottom:10px}
 .next h2{font-size:22px;font-weight:800;margin-bottom:6px;line-height:1.3}
+.next .btn{margin-top:12px}
 .plan{display:flex;flex-direction:column;gap:10px;margin:12px 0 14px}
 .plan-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:15.5px;min-height:56px}
 .plan-row>b{font-weight:800;font-size:20px}
@@ -236,7 +237,7 @@ button.spec-row:disabled{cursor:default}
 .dialog-text{color:var(--dim);font-size:15.5px;line-height:1.5;margin-bottom:18px}
 .toast{
   position:fixed;top:calc(18px + env(safe-area-inset-top));right:50%;transform:translateX(50%);background:var(--card2);
-  border:1px solid var(--line);color:var(--text);padding:11px 20px;border-radius:99px;max-width:92vw;text-align:center;
+  border:1px solid var(--line);color:var(--text);padding:11px 20px;border-radius:99px;width:max-content;max-width:92vw;text-align:center;
   font-weight:700;font-size:15px;z-index:200;animation:pop .25s ease both;box-shadow:var(--shadow);
 }
 .update-banner{position:fixed;z-index:300;right:16px;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:488px;margin:auto;background:#22304f;border:1px solid #3e527e;border-radius:18px;padding:14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
@@ -266,10 +267,55 @@ button.spec-row:disabled{cursor:default}
 .lesson .name{display:block;font-weight:800;font-size:15.5px}
 .lesson .words{display:block;color:var(--soft);font-size:13.5px;line-height:1.4;margin-top:2px;text-align:left}
 
+/* ---------- questions that ask for the word itself ---------- */
+.listen{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 2px}
+.listen .example-toggle{margin-top:6px}
+.slots{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;direction:ltr;margin-top:16px;min-height:50px}
+.slot{flex:1 1 0;min-width:14px;max-width:38px;height:46px;border:0;border-bottom:3px solid #3e527e;border-radius:6px 6px 0 0;background:transparent;color:var(--text);font:inherit;font-size:22px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+button.slot{cursor:pointer;border-bottom-color:var(--blue);background:rgba(96,165,250,.1)}
+.slots.words .slot{flex:0 1 auto;min-width:62px;max-width:none;padding:0 10px;font-size:19px}
+.slots .sep{align-self:center;min-width:4px;color:var(--dim);font-size:20px;font-weight:800;text-align:center}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;direction:ltr;margin-top:18px}
+.tile{min-width:46px;min-height:50px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:12px;background:var(--card2);color:var(--text);padding:0 13px;font:inherit;font-size:21px;font-weight:800;cursor:pointer;transition:transform .08s ease}
+.tile:active:not(:disabled){transform:scale(.94)}
+.tile:disabled{opacity:.18;cursor:default}
+.tiles.words .tile{font-size:18px}
+.q-actions{display:flex;align-items:stretch;gap:10px;margin-top:18px}
+.q-actions .btn{flex:1}
+.q-actions .icon-btn{min-width:58px;border-radius:16px;font-size:20px}
+.q-actions .icon-btn:disabled{opacity:.35;cursor:default}
+.q-more{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:6px}
+.q-more .btn{width:auto;padding:10px 4px}
+.q-more .btn+.btn{margin-top:0}
+.built{direction:ltr;text-align:left;margin-top:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card2);padding:11px 14px;font-size:23px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.built.right{border-color:var(--green);background:rgba(52,211,153,.14)}
+.built.wrong{border-color:var(--red);background:rgba(248,113,113,.12)}
+.type-input{display:block;width:100%;margin-top:16px;background:var(--bg2);border:2px solid var(--line);border-radius:14px;color:var(--text);padding:14px;font:inherit;font-size:22px;font-weight:700;outline:none;direction:ltr;text-align:left;appearance:none}
+.type-input:focus{border-color:var(--green)}
+.type-note{min-height:22px;margin-top:8px;color:var(--amber)}
+.type-form .btn{margin-top:8px}
+.match{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;direction:ltr;margin-top:14px}
+.pair{min-height:60px;border:1.5px solid var(--line);border-radius:14px;background:var(--card2);color:var(--text);padding:10px 12px;font:inherit;font-size:16.5px;font-weight:700;line-height:1.3;cursor:pointer;overflow-wrap:anywhere}
+.pair.en{text-align:left;-webkit-hyphens:auto;hyphens:auto}
+.pair.he{text-align:right}
+.pair.sel{border-color:var(--blue);background:rgba(96,165,250,.18)}
+.pair.right{border-color:var(--green);background:rgba(52,211,153,.12);opacity:.55;cursor:default}
+.pair.wrong{border-color:var(--red);background:rgba(248,113,113,.12);animation:shake .3s ease}
+.words-done{display:grid;gap:6px;margin:12px 0 4px}
+.word-done{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:right}
+.word-done .txt{flex:1;min-width:0}
+.word-done .txt .en{display:block;font-weight:800;font-size:16px;text-align:left;line-height:1.3}
+.word-done .txt .he{display:block;color:var(--soft);font-size:13.5px;margin-top:1px}
+.word-done .score{font-weight:800;font-size:15px;white-space:nowrap;color:var(--green)}
+.word-done.shaky{border-color:rgba(251,191,36,.5)}
+.word-done.shaky .score{color:var(--amber)}
+
 @media (max-width:360px){
   body{font-size:16px}
   .term-card .term-en{font-size:28px}
   .cue-en{font-size:26px}
+  .slot{font-size:19px}
+  .pair{font-size:15px;padding:9px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -531,6 +577,11 @@ const SMALL_REVIEW = 6;
 /* a missed term comes back after this many steps, in another shape */
 const REQUEUE_GAP = 2;
 const MAX_REQUEUES = 2;
+/* a pairing board holds the words of one lesson; under three pairs it is no exercise */
+const MATCH_PAIRS = 4;
+const MATCH_MIN = 3;
+/* an extra round over words just practised takes this many at most */
+const EXTRA_CAP = 12;
 
 /* the three opening sessions, as written in the brief */
 const INITIAL_LESSON_IDS = (CONTENT.initialLessons || []).flat().filter(id => TERM_BY_ID.has(id));
@@ -577,7 +628,7 @@ function clamp(n, lo, hi){ return Math.min(hi, Math.max(lo, n)); }
 function defaults(){
   return {
     v: 1, createdAt: Date.now(), terms: {}, exercises: {}, sessions: [],
-    settings: { newPerDay: MAX_NEW_PER_DAY, slow: false, autoRead: true, sentences: false },
+    settings: { newPerDay: MAX_NEW_PER_DAY, slow: false, autoRead: true, sentences: false, listen: true, typing: true },
     totals: { asked: 0, right: 0 },
   };
 }
@@ -597,6 +648,7 @@ function normalizeState(raw){
       seen: 1, at: num(r.at), box: clamp(Math.round(num(r.box)), 0, INTERVALS_DAYS.length), due: num(r.due),
       right: Math.max(0, Math.round(num(r.right))), wrong: Math.max(0, Math.round(num(r.wrong))),
       concept: Math.max(0, Math.round(num(r.concept))), lastAt: num(r.lastAt),
+      made: Math.max(0, Math.round(num(r.made))),
     };
   }
   const exercises = raw.exercises && typeof raw.exercises === 'object' ? raw.exercises : {};
@@ -618,6 +670,8 @@ function normalizeState(raw){
   s.settings.slow = !!st.slow;
   s.settings.autoRead = st.autoRead === undefined ? true : !!st.autoRead;
   s.settings.sentences = !!st.sentences;
+  s.settings.listen = st.listen === undefined ? true : !!st.listen;
+  s.settings.typing = st.typing === undefined ? true : !!st.typing;
   if(raw.totals && typeof raw.totals === 'object'){
     s.totals.asked = Math.max(0, Math.round(num(raw.totals.asked)));
     s.totals.right = Math.max(0, Math.round(num(raw.totals.right)));
@@ -645,7 +699,7 @@ function rec(id){ return state.terms[id] || null; }
 function isSeen(id){ return !!rec(id)?.seen; }
 function introduce(id, now = Date.now(), persist = true){
   if(!TERM_BY_ID.has(id) || isSeen(id)) return false;
-  state.terms[id] = { seen: 1, at: now, box: 0, due: now, right: 0, wrong: 0, concept: 0, lastAt: now };
+  state.terms[id] = { seen: 1, at: now, box: 0, due: now, right: 0, wrong: 0, concept: 0, lastAt: now, made: 0 };
   if(persist) save();
   return true;
 }
@@ -655,15 +709,19 @@ function ensureRec(id, now = Date.now()){
 }
 /* A right answer moves the term up one box only when it was actually due:
    the second and third question about it in the same session are practice,
-   not evidence of remembering across days. A wrong answer drops it one box
-   and brings it back tomorrow, whatever box it was in. */
-function recordAnswer(id, correct, now = Date.now()){
+   not evidence of remembering across days. Neither is a pair found on a
+   pairing board, where the last pair is always free (evidence: false). A
+   wrong answer drops it one box and brings it back tomorrow, whatever box
+   it was in. "made" counts the times the word itself came out right, built
+   from tiles or written. */
+function recordAnswer(id, correct, now = Date.now(), { evidence = true, made = false } = {}){
   const r = ensureRec(id, now);
   state.totals.asked++;
   if(correct){
     state.totals.right++;
     r.right++;
-    if(r.due <= now){
+    if(made) r.made = (r.made || 0) + 1;
+    if(evidence && r.due <= now){
       r.box = Math.min(r.box + 1, INTERVALS_DAYS.length);
       r.due = now + INTERVALS_DAYS[r.box - 1] * DAY;
     }
@@ -826,9 +884,11 @@ function shuffle(arr){
   return a;
 }
 /* distractors: the confusable terms first (that is where the real mistakes
-   are), then learned terms of the same topic, then the rest of the topic,
-   then anything */
-function buildOptions(targetId, count = 4){
+   are), then two of the words being learned alongside this one (a word met
+   minutes ago is told apart from the others met minutes ago, not from words
+   never seen), then learned terms of the same topic, then the rest of the
+   topic, then anything */
+function buildOptions(targetId, count = 4, mates = []){
   const t = term(targetId);
   const chosen = [targetId];
   const consider = ids => {
@@ -840,85 +900,299 @@ function buildOptions(targetId, count = 4){
     }
   };
   consider(t.conf || []);
+  const together = shuffle(mates.filter(id => id !== targetId));
+  consider(together.slice(0, 2));
   const sameTopic = termsInCategory(t.cat).map(x => x.id).filter(id => id !== targetId);
   consider(shuffle(sameTopic.filter(isSeen)));
+  consider(together);
   consider(shuffle(sameTopic));
   consider(shuffle(TERMS.map(x => x.id)));
   const options = shuffle(chosen);
   return { options, correct: options.indexOf(targetId) };
 }
-const KINDS = ['meaning', 'reverse', 'sentence', 'spec', 'distinguish'];
+
+/* Eight shapes. Six are answered by picking one of four: English to Hebrew,
+   Hebrew to English, the missing term in a sentence, the right row of a mock
+   spec, the term an explanation fits, and the term heard but not shown. The
+   last two ask for the word itself: put together from tiles, or written. */
+const KINDS = ['meaning', 'reverse', 'sentence', 'spec', 'distinguish', 'listen', 'build', 'type'];
+const CHOICE_KINDS = KINDS.filter(k => k !== 'build' && k !== 'type');
+function isChoice(kind){ return CHOICE_KINDS.includes(kind); }
+/* "no sound right now", said inside a session; holds until the home screen */
+let listeningMuted = false;
+function listenOn(){ return speechAvailable() && !!state?.settings?.listen && !listeningMuted; }
+function typingOn(){ return !!state?.settings?.typing; }
+/* an explanation that spells out its own term would hand over the answer */
+function explanationNamesTerm(t){
+  const exp = String(t?.exp || '').toLowerCase();
+  const en = String(t?.en || '').toLowerCase();
+  return [en, en.replace(/-/g, ' '), en.replace(/ /g, '-')]
+    .some(v => new RegExp('(^|[^a-z])' + escapeRegExp(v) + '(?![a-z])').test(exp));
+}
 function kindsFor(id){
   const t = term(id);
   return KINDS.filter(k =>
     k === 'sentence' ? sentencesOn() && !!blankSentence(t) :
-    k === 'distinguish' ? (t.conf || []).length > 0 : true);
+    k === 'distinguish' ? (t.conf || []).length > 0 && !explanationNamesTerm(t) :
+    k === 'listen' ? listenOn() :
+    k === 'type' ? typingOn() : true);
 }
-function makeQuestion(id, kind, review = false){
+/* the first shape on the list that the term supports */
+function pickKind(id, prefs){
+  const kinds = kindsFor(id);
+  return prefs.find(k => kinds.includes(k)) || kinds[0];
+}
+function makeQuestion(id, kind, review = false, mates = []){
   const kinds = kindsFor(id);
   if(!kinds.includes(kind)) kind = kinds[0];
-  const { options, correct } = buildOptions(id);
-  const q = { type: 'q', id, kind, options, correct, review: !!review };
+  const q = { type: 'q', id, kind, review: !!review };
+  if(isChoice(kind)) Object.assign(q, buildOptions(id, 4, mates));
   if(kind === 'sentence') q.blank = blankSentence(term(id));
+  if(kind === 'build') q.build = buildTiles(term(id), mates);
   return q;
 }
-/* reviews rotate through the shapes a term supports, so a word is not always
-   met from the same side */
-function reviewKind(id){
+/* Reviews rotate through the shapes a term supports, so a word is not always
+   met from the same side, and neighbours in one review are shifted apart.
+   The shapes that ask for the word itself join once it has held for a few
+   days: building after the first spaced success, writing after the second,
+   and writing only for a word that has already come out right once. A word
+   learned when there was nothing but picking is never first asked to be
+   written cold. */
+function reviewKinds(id){
   const r = rec(id);
-  const kinds = kindsFor(id);
-  return kinds[((r?.right || 0) + (r?.wrong || 0)) % kinds.length];
+  const box = r?.box || 0;
+  return kindsFor(id).filter(k => k === 'build' ? box >= 2 : k === 'type' ? box >= 3 && (r?.made || 0) > 0 : true);
 }
+function reviewKind(id, shift = 0){
+  const r = rec(id);
+  const kinds = reviewKinds(id);
+  return kinds[((r?.right || 0) + (r?.wrong || 0) + shift) % kinds.length];
+}
+/* the next of the shapes answered by picking */
 function nextKind(id, after){
-  const kinds = kindsFor(id);
+  const kinds = kindsFor(id).filter(isChoice);
   const i = kinds.indexOf(after);
   return kinds[(i + 1) % kinds.length];
 }
 
+/* ---------------- putting a term together ----------------
+   A single word is built from its letters, a longer term from its words. A
+   few tiles that do not belong are mixed in, so the last tile left over is
+   never the answer by default. */
+function termPieces(en){
+  const parts = String(en).split(/([ -])/);
+  return { words: parts.filter((_, i) => i % 2 === 0), seps: parts.filter((_, i) => i % 2 === 1) };
+}
+/* an abbreviation keeps its capitals; on any other word a capital would mark the first tile */
+function tileWord(w){ return w.length > 1 && w === w.toUpperCase() ? w : w.toLowerCase(); }
+function strayLetters(answer, n){
+  const have = new Set(answer);
+  const vowels = shuffle([...'aeiou'].filter(c => !have.has(c)));
+  const others = shuffle([...'rstnlcdmphgb'].filter(c => !have.has(c)));
+  const out = [];
+  while(out.length < n && (vowels.length || others.length)){
+    const from = (out.length % 2 === 0 && vowels.length) || !others.length ? vowels : others;
+    out.push(from.shift());
+  }
+  return out;
+}
+function strayWords(t, answer, n, mates = []){
+  const taken = new Set(answer.map(w => w.toLowerCase()));
+  const out = [];
+  const consider = ids => {
+    for(const id of ids){
+      const u = term(id);
+      if(!u || u.id === t.id) continue;
+      for(const w of shuffle(termPieces(u.en).words)){
+        if(out.length >= n) return;
+        if(taken.has(w.toLowerCase())) continue;
+        taken.add(w.toLowerCase());
+        out.push(tileWord(w));
+      }
+    }
+  };
+  consider(t.conf || []);
+  consider(shuffle(mates));
+  const sameTopic = termsInCategory(t.cat).map(x => x.id);
+  consider(shuffle(sameTopic.filter(isSeen)));
+  consider(shuffle(sameTopic));
+  consider(shuffle(TERMS.map(x => x.id)));
+  return out;
+}
+function buildTiles(t, mates = []){
+  const { words, seps } = termPieces(t.en);
+  const letters = words.length === 1;
+  const answer = letters ? [...words[0].toLowerCase()] : words.map(tileWord);
+  const extra = letters
+    ? strayLetters(answer, answer.length < 5 ? 3 : 2)
+    : strayWords(t, answer, Math.max(2, 5 - answer.length), mates);
+  let tiles = shuffle([...answer, ...extra]);
+  /* never laid out already in order */
+  for(let i = 0; i < 6 && answer.every((x, j) => tiles[j] === x); i++) tiles = shuffle(tiles);
+  return { mode: letters ? 'letters' : 'words', answer, seps, tiles };
+}
+function builtText(b, placed){
+  const picked = placed.map(i => b.tiles[i]);
+  if(b.mode === 'letters') return picked.join('');
+  return picked.map((w, j) => w + (j < picked.length - 1 ? (b.seps[j] || ' ') : '')).join('');
+}
+
+/* ---------------- judging a written answer ----------------
+   Capitals, spaces and hyphens are not what is being learned, and a slip of
+   one letter in a long word is a slip, not a word forgotten. */
+function tightKey(s){ return String(s).toLowerCase().replace(/[\s\-_.']+/g, ''); }
+function isAbbreviation(s){
+  const v = String(s).trim();
+  return /^[A-Z0-9]{2,6}$/.test(v) || !/[a-z]/i.test(v);
+}
+function editDistance(a, b){
+  let prev2 = null;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for(let i = 1; i <= a.length; i++){
+    const cur = [i];
+    for(let j = 1; j <= b.length; j++){
+      let d = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      /* two neighbouring letters swapped count as one slip */
+      if(prev2 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, prev2[j - 2] + 1);
+      cur.push(d);
+    }
+    prev2 = prev;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+/* the term itself or a full-length other way of writing it; an abbreviation is not the term */
+function sameTerm(t, text){
+  const key = tightKey(text);
+  return key === tightKey(t.en) || (t.aliases || []).some(a => !isAbbreviation(a) && tightKey(a) === key);
+}
+function judgeTyped(t, value){
+  const raw = String(value ?? '').trim();
+  if(!raw) return { verdict: 'empty' };
+  if(/[֐-׿]/.test(raw)) return { verdict: 'hebrew' };
+  const key = tightKey(raw);
+  const target = tightKey(t.en);
+  if(key === target) return { verdict: 'exact' };
+  for(const a of t.aliases || []){
+    if(tightKey(a) === key) return { verdict: isAbbreviation(a) ? 'abbrev' : 'alias', alias: a };
+  }
+  const other = TERMS.find(u => u.id !== t.id && [u.en, ...(u.aliases || [])].some(x => tightKey(x) === key));
+  if(other) return { verdict: 'other', other: other.id };
+  if(key === target + 's' || key + 's' === target) return { verdict: 'typo' };
+  const slack = target.length >= 10 ? 2 : target.length >= 6 ? 1 : 0;
+  if(slack && editDistance(key, target) <= slack) return { verdict: 'typo' };
+  return { verdict: 'wrong' };
+}
+
 /* ---------------- a session ---------------- */
 let S = null;
-function practiceRound(ids, perWord, review = false){
-  const qs = [];
-  ids.forEach((id, k) => {
-    const kinds = kindsFor(id).filter(x => x !== 'meaning');
-    for(let j = 0; j < perWord; j++) qs.push(makeQuestion(id, kinds[(k + j) % kinds.length], review));
-  });
-  return shuffle(qs);
+/* The rounds a word goes through after its card, the easy ones first. Each
+   list is tried in order and the first shape the word supports is taken. */
+const OTHER_WAY = ['reverse'];
+const BY_EAR = ['listen', 'meaning'];
+const PUT_TOGETHER = ['build'];
+const IN_CONTEXT = ['distinguish', 'sentence', 'spec'];
+const FROM_MEMORY = ['type', 'build'];
+/* a mixed order that does not open with the word asked just before it, nor
+   close with the word that is asked right after it */
+function mixed(qs, before = null, after = null){
+  const a = shuffle(qs);
+  const last = a.length - 1;
+  if(last > 0 && before && a[0].id === before){
+    const j = 1 + Math.floor(Math.random() * last);
+    [a[0], a[j]] = [a[j], a[0]];
+  }
+  if(last > 0 && after && a[last].id === after){
+    const j = last > 1 ? 1 + Math.floor(Math.random() * (last - 1)) : 0;
+    if(j > 0 || a[last].id !== before) [a[j], a[last]] = [a[last], a[j]];
+  }
+  return a;
 }
 /* one last question about each word, in order, before the session ends */
-function recapRound(ids, review = false){
-  return ids.map((id, k) => { const q = makeQuestion(id, k % 2 ? 'reverse' : 'meaning', review); q.recap = true; return q; });
+function recapRound(ids, review = false, mates = ids){
+  return ids.map((id, k) => { const q = makeQuestion(id, k % 2 ? 'reverse' : 'meaning', review, mates); q.recap = true; return q; });
 }
-/* A session is either today's lesson (the review, then the new words, each
-   met four times: card and quick check, two more shapes, a recap), a review
-   on its own when today's words are done, or a repeat of a lesson already
-   learned (its cards again, then three questions about each word). */
-function buildSession({ newCount = null, now = Date.now(), repeat = null, lesson = -1 } = {}){
+/* A pairing board: every English term to its Hebrew, all the words of the
+   lesson at once. */
+function makeMatch(ids, review = false){
+  const left = shuffle(ids);
+  let right = shuffle(ids);
+  for(let i = 0; i < 8 && ids.length > 1 && right.every((id, j) => id === left[j]); i++) right = shuffle(ids);
+  return { type: 'match', ids: ids.slice(), left, right, review: !!review };
+}
+/* The boards for a set of words: four pairs to a board. Too few words are
+   joined by the most recently learned ones; with fewer than three pairs in
+   all there is no board. */
+function matchBoards(ids, review = false){
+  const groups = [];
+  for(let i = 0; i < ids.length; i += MATCH_PAIRS) groups.push(ids.slice(i, i + MATCH_PAIRS));
+  if(groups.length > 1 && groups[groups.length - 1].length < MATCH_MIN) groups[groups.length - 2].push(...groups.pop());
+  if(groups.length === 1 && groups[0].length < MATCH_PAIRS){
+    const recent = seenIds().filter(id => !ids.includes(id)).sort((a, b) => (rec(b).at - rec(a).at) || a.localeCompare(b));
+    for(const id of recent){
+      if(groups[0].length >= MATCH_PAIRS) break;
+      if(!optionClash(id, groups[0])) groups[0].push(id);
+    }
+  }
+  return groups.filter(g => g.length >= MATCH_MIN).map(g => makeMatch(g, review));
+}
+/* A session is one of four things.
+   Today's lesson: the review, then the new words. Every new word is met
+   eight times: its card and a quick check; the other way round while the next
+   card is still fresh; on a pairing board with the rest of the lesson; by
+   ear; put together from tiles; in a mock spec or against an explanation;
+   written from memory; and a recap.
+   A review on its own, when today's words are done.
+   A repeat of a lesson already learned: its cards again, then the same rounds.
+   An extra round over words just practised: no cards, the shapes that make a
+   word come out of memory. */
+function buildSession({ newCount = null, now = Date.now(), repeat = null, extra = null, lesson = -1 } = {}){
   const steps = [];
-  let reviewIds = [], newIds = [];
-  if(repeat){
-    const ids = repeat.filter(isSeen);
-    ids.forEach((id, k) => steps.push({ type: 'card', id, n: k + 1, of: ids.length, repeat: true }));
-    steps.push(...practiceRound(ids, 2, true));
-    steps.push(...recapRound(ids, true));
-    reviewIds = ids;
+  let reviewIds = [], newIds = [], group = [];
+  const lastId = () => { const st = steps[steps.length - 1]; return st && st.type === 'q' ? st.id : null; };
+  /* every word once per round, each round in its own mixed order */
+  const rounds = (ids, lists, review, then = null) => lists.forEach((prefs, i) => {
+    steps.push(...mixed(ids.map(id => makeQuestion(id, pickKind(id, prefs), review, ids)), lastId(), i === lists.length - 1 ? then : null));
+  });
+  if(extra){
+    group = extra.filter(isSeen);
+    steps.push(...matchBoards(group, true));
+    rounds(group, [PUT_TOGETHER, BY_EAR, typingOn() ? FROM_MEMORY : IN_CONTEXT], true);
+    reviewIds = group;
+  }else if(repeat){
+    group = repeat.filter(isSeen);
+    group.forEach((id, k) => steps.push({ type: 'card', id, n: k + 1, of: group.length, repeat: true }));
+    steps.push(...matchBoards(group, true));
+    rounds(group, [OTHER_WAY, BY_EAR, PUT_TOGETHER, IN_CONTEXT, FROM_MEMORY], true, group[0]);
+    steps.push(...recapRound(group, true));
+    reviewIds = group;
   }else{
     reviewIds = reviewPool(now).slice(0, REVIEW_CAP);
     newIds = todaysNewIds(now, newCount === null ? state.settings.newPerDay : newCount);
+    group = newIds;
     lesson = newIds.length ? currentLessonIndex() : -1;
     /* what was learned before comes first; on the very first lesson there is nothing here */
-    reviewIds.forEach(id => steps.push(makeQuestion(id, reviewKind(id), true)));
+    reviewIds.forEach((id, k) => steps.push(makeQuestion(id, reviewKind(id, k), true)));
     if(!newIds.length && reviewIds.length && reviewIds.length <= SMALL_REVIEW){
-      steps.push(...shuffle(reviewIds.map(id => makeQuestion(id, nextKind(id, reviewKind(id)), true))));
+      /* a short review goes over its words once more: paired up, then put together */
+      const first = new Map(steps.map(st => [st.id, st.kind]));
+      steps.push(...matchBoards(reviewIds, true));
+      steps.push(...mixed(reviewIds.map(id => makeQuestion(id, first.get(id) === 'build' ? 'reverse' : 'build', true, reviewIds)), lastId()));
     }
-    /* each new word: its card, then one quick check while it is fresh */
+    /* each new word: its card, one quick check while it is fresh, and then
+       the word before it asked the other way round */
     newIds.forEach((id, k) => {
+      const shown = newIds.slice(0, k + 1);
       steps.push({ type: 'card', id, n: k + 1, of: newIds.length });
-      const q = makeQuestion(id, 'meaning', false); q.quick = true; steps.push(q);
+      const q = makeQuestion(id, 'meaning', false, shown); q.quick = true; steps.push(q);
+      if(k > 0) steps.push(makeQuestion(newIds[k - 1], 'reverse', false, shown));
     });
-    /* then every new word twice more, in other shapes and a mixed order, and a recap */
-    steps.push(...practiceRound(newIds, 2));
-    steps.push(...recapRound(newIds));
+    if(newIds.length){
+      steps.push(...matchBoards(newIds, false));
+      steps.push(makeQuestion(newIds[newIds.length - 1], 'reverse', false, newIds));
+      rounds(newIds, [BY_EAR, PUT_TOGETHER, IN_CONTEXT, FROM_MEMORY], false, newIds[0]);
+      steps.push(...recapRound(newIds));
+    }
     /* comprehension exercises whose terms will all have been met by now */
     const known = new Set([...seenIds(), ...newIds]);
     for(const ex of EXERCISES){
@@ -929,7 +1203,9 @@ function buildSession({ newCount = null, now = Date.now(), repeat = null, lesson
   }
   steps.push({ type: 'done' });
   return {
-    startedAt: now, steps, i: 0, reviewIds, newIds, lesson, repeat: !!repeat, learned: [], requeues: {}, answered: null, recorded: false,
+    startedAt: now, steps, i: 0, reviewIds, newIds, group, lesson, repeat: !!(repeat || extra), extra: !!extra,
+    learned: [], requeues: {}, tally: {}, answered: null, recorded: false,
+    built: [], match: null, note: '',
     stats: { reviewAsked: 0, reviewRight: 0, newAsked: 0, newRight: 0, exAsked: 0, exRight: 0 },
   };
 }
@@ -939,6 +1215,18 @@ function startLessonRepeat(k){
   if(!ids.length){ toast('השיעור הזה עוד לא נלמד'); return false; }
   return startSession({ repeat: ids, lesson: k });
 }
+/* the words a session was about: its lesson, or in a plain review the ones that were missed */
+function sessionWords(){
+  if(!S) return [];
+  return S.group.length ? S.group.slice() : Object.keys(S.requeues);
+}
+function startExtra(ids = sessionWords()){
+  ids = ids.filter(isSeen).slice(0, EXTRA_CAP);
+  if(!ids.length){ toast('אין כרגע מילים לסבב נוסף'); return false; }
+  const lessons = new Set(ids.map(lessonOf));
+  return startSession({ extra: ids, lesson: lessons.size === 1 ? [...lessons][0] : -1 });
+}
+function startExtraToday(){ return startExtra(introducedToday()); }
 function startSession(opts = {}){
   const s = buildSession(opts);
   if(s.steps.length <= 1){ toast('אין כרגע מה ללמוד או לחזור עליו'); return false; }
@@ -953,32 +1241,170 @@ function next(){
   if(!S) return;
   S.answered = null;
   S.lastRequeued = false;
+  S.built = [];
+  S.match = null;
+  S.note = '';
   if(S.i < S.steps.length - 1) S.i++;
   renderStep();
 }
-function requeue(st){
-  const n = S.requeues[st.id] || 0;
+/* A missed term comes back a little later. A shape answered by picking
+   comes back as the next such shape; a word that would not come out when it
+   had to be built or written is asked for in the same way again. */
+function requeueTerm(id, kind, review){
+  const n = S.requeues[id] || 0;
   if(n >= MAX_REQUEUES) return false;
-  S.requeues[st.id] = n + 1;
-  const q = makeQuestion(st.id, nextKind(st.id, st.kind), st.review);
+  S.requeues[id] = n + 1;
+  const q = makeQuestion(id, kind, review, S.group.includes(id) ? S.group : []);
   q.requeued = true;
   const at = Math.min(S.i + 1 + REQUEUE_GAP, S.steps.length - 1);
   S.steps.splice(at, 0, q);
   return true;
 }
-function answer(i){
-  const st = currentStep();
-  if(!S || !st || st.type !== 'q' || S.answered) return;
-  i = Number(i);
-  if(!(i >= 0 && i < st.options.length)) return;
-  const correct = i === st.correct;
-  S.answered = { chosen: i, correct };
+function requeue(st){
+  return requeueTerm(st.id, isChoice(st.kind) ? nextKind(st.id, st.kind) : st.kind, st.review);
+}
+function tally(id, correct){
+  const c = S.tally[id] || (S.tally[id] = { asked: 0, right: 0 });
+  c.asked++;
+  if(correct) c.right++;
+}
+/* every answer to a question ends here, however it was given */
+function settle(st, correct, detail = {}){
+  S.answered = { correct, ...detail };
   const bucket = st.review ? 'review' : 'new';
   S.stats[bucket + 'Asked']++;
   if(correct) S.stats[bucket + 'Right']++;
-  recordAnswer(st.id, correct);
+  tally(st.id, correct);
+  recordAnswer(st.id, correct, Date.now(), { made: !isChoice(st.kind) });
   S.lastRequeued = correct ? false : requeue(st);
   renderQuestion(st, false);
+  /* a word just put together or written is heard as its spelling is shown */
+  if(!isChoice(st.kind) && state.settings.autoRead) speakTerm(st.id);
+}
+function answer(i){
+  const st = currentStep();
+  if(!S || !st || st.type !== 'q' || S.answered || !isChoice(st.kind)) return;
+  i = Number(i);
+  if(!(i >= 0 && i < st.options.length)) return;
+  settle(st, i === st.correct, { chosen: i });
+}
+/* --- building: tiles go into the next free place; a placed tile goes back on a tap --- */
+function buildStep(){
+  const st = currentStep();
+  return S && st && st.type === 'q' && st.kind === 'build' && !S.answered ? st : null;
+}
+function buildPlace(i){
+  const st = buildStep();
+  i = Number(i);
+  if(!st || !(i >= 0 && i < st.build.tiles.length) || S.built.includes(i) || S.built.length >= st.build.answer.length) return;
+  S.built.push(i);
+  renderQuestion(st, false);
+}
+function buildRemove(j){
+  const st = buildStep();
+  if(!st || !S.built.length) return;
+  j = j === undefined ? S.built.length - 1 : Number(j);
+  if(!(j >= 0 && j < S.built.length)) return;
+  S.built.splice(j, 1);
+  renderQuestion(st, false);
+}
+function buildCheck(){
+  const st = buildStep();
+  if(!st || S.built.length < st.build.answer.length) return;
+  const built = builtText(st.build, S.built);
+  settle(st, sameTerm(term(st.id), built), { built });
+}
+/* --- writing --- */
+const TYPE_NOTES = {
+  empty: 'כתוב את המונח באנגלית ואז לחץ ״בדיקה״.',
+  hebrew: 'המקלדת על עברית. עבור לאנגלית וכתוב שוב.',
+  abbrev: 'זה הקיצור. כאן כותבים את המונח המלא.',
+};
+function typeNote(text){
+  if(S) S.note = text;
+  const el = document.getElementById('typeNote');
+  if(el) el.textContent = text;
+}
+/* An answer that is no attempt at the term (nothing, Hebrew letters, the
+   abbreviation) is handed back with a note instead of being marked wrong. */
+function typeAnswer(value){
+  const st = currentStep();
+  if(!S || !st || st.type !== 'q' || st.kind !== 'type' || S.answered) return '';
+  const v = judgeTyped(term(st.id), value);
+  if(TYPE_NOTES[v.verdict]){ typeNote(TYPE_NOTES[v.verdict]); return v.verdict; }
+  const detail = { typed: String(value).trim(), verdict: v.verdict };
+  if(v.alias) detail.alias = v.alias;
+  if(v.other) detail.other = v.other;
+  settle(st, v.verdict === 'exact' || v.verdict === 'alias' || v.verdict === 'typo', detail);
+  return v.verdict;
+}
+function typeSubmit(ev){
+  try{ ev.preventDefault(); }catch(_){}
+  typeAnswer(document.getElementById('typeInput')?.value || '');
+  return false;
+}
+function typeHint(){
+  const st = currentStep();
+  if(!S || !st || st.type !== 'q' || st.kind !== 'type' || S.answered) return;
+  const t = term(st.id);
+  const words = termPieces(t.en).words;
+  const first = t.en[0].toUpperCase();
+  typeNote(words.length === 1
+    ? `רמז: ${words[0].length} אותיות, הראשונה ${first}.`
+    : `רמז: ${words.length} מילים, הראשונה מתחילה ב־${first}.`);
+}
+/* "I do not remember": the answer is shown, and the word comes back to be built or written again */
+function giveUp(){
+  const st = currentStep();
+  if(!S || !st || st.type !== 'q' || isChoice(st.kind) || S.answered) return;
+  settle(st, false, { gaveUp: true });
+}
+/* no sound right now: the questions that need the ear show the word instead, until the home screen */
+function skipListening(){
+  if(!S) return;
+  listeningMuted = true;
+  for(const st of S.steps.slice(S.i)){ if(st.type === 'q' && st.kind === 'listen') st.kind = 'meaning'; }
+  cancelSpeech();
+  toast('מעכשיו המילה מוצגת בכתב. לכיבוי קבוע: הגדרות');
+  renderStep();
+}
+/* --- pairing --- */
+function matchState(){ return S.match || (S.match = { pick: null, solved: [], missed: [], flash: null, done: false, requeued: 0 }); }
+function isNewHere(st, id){ return !st.review && S.newIds.includes(id); }
+function matchPick(side, id){
+  const st = currentStep();
+  if(!S || !st || st.type !== 'match' || (side !== 'en' && side !== 'he') || !st.ids.includes(id)) return;
+  const m = matchState();
+  if(m.done || m.solved.includes(id)) return;
+  m.flash = null;
+  if(side === 'en' && state.settings.autoRead) speakTerm(id);
+  if(!m.pick || m.pick.side === side){
+    m.pick = m.pick && m.pick.side === side && m.pick.id === id ? null : { side, id };
+  }else{
+    const en = side === 'en' ? id : m.pick.id;
+    const he = side === 'he' ? id : m.pick.id;
+    m.pick = null;
+    if(en === he) matchSolve(st, en);
+    else{
+      /* the two were taken for a pair: both are words to come back to */
+      m.flash = { en, he };
+      for(const x of [en, he]){ if(!m.missed.includes(x)) m.missed.push(x); }
+    }
+  }
+  renderMatch(st, false);
+}
+function matchSolve(st, id){
+  const m = matchState();
+  m.solved.push(id);
+  const correct = !m.missed.includes(id);
+  const bucket = isNewHere(st, id) ? 'new' : 'review';
+  S.stats[bucket + 'Asked']++;
+  if(correct) S.stats[bucket + 'Right']++;
+  tally(id, correct);
+  recordAnswer(id, correct, Date.now(), { evidence: false });
+  if(m.solved.length < st.ids.length) return;
+  m.done = true;
+  m.requeued = m.missed.filter(x => requeueTerm(x, 'reverse', !isNewHere(st, x))).length;
 }
 function conceptAndNext(){
   const st = currentStep();
@@ -1009,7 +1435,7 @@ function exitSession(){
     ok: 'יציאה', cancel: 'להמשיך', danger: true,
   }).then(ok => { if(ok) goHome(); });
 }
-function goHome(){ S = null; audioStop(); renderHome(); }
+function goHome(){ S = null; listeningMuted = false; audioStop(); renderHome(); }
 
 /* ---------------- speech ----------------
    The browser's own English voice, nothing paid. Buttons that would read
@@ -1151,14 +1577,17 @@ function viewTransitionsEnabled(){
   try{ if(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return false; }catch(_){}
   return true;
 }
-function h(html, transition = true){
+/* keepScroll: a tap that changes one tile must not throw the page back to its
+   top; then: runs once the new screen is in place */
+function h(html, transition = true, { keepScroll = false, then = null } = {}){
   const seq = ++renderSeq;
   let applied = false;
   const apply = () => {
     if(applied || seq !== renderSeq) return;
     applied = true;
     app.innerHTML = html;
-    try{ window.scrollTo(0, 0); }catch(_){}
+    if(!keepScroll){ try{ window.scrollTo(0, 0); }catch(_){} }
+    if(then){ try{ then(); }catch(_){} }
   };
   if(transition && viewTransitionsEnabled() && !document.hidden){
     try{
@@ -1292,7 +1721,8 @@ function renderHome(){
     heading = 'השיעור של היום הושלם';
     lines.push(`למדת היום ${today.length === 1 ? 'מילה חדשה אחת' : `${today.length} מילים חדשות`}. השיעור הבא ייפתח מחר.`);
     lines.push(due.length ? `${countTerms(due.length)} ממתינים לחזרה עכשיו.` : 'בינתיים אפשר לחזור על מה שלמדת, או להאזין.');
-    button = `<button type="button" class="btn" onclick="startSession()">לחזור על מה שלמדתי</button>`;
+    lines.push('המילים של היום עוד טריות: סבב תרגול נוסף עליהן, עכשיו או בערב, עוזר לזכור אותן מחר.');
+    button = `<button type="button" class="btn" onclick="startSession()">לחזור על מה שלמדתי</button><button type="button" class="btn secondary" onclick="startExtraToday()">עוד תרגול על המילים של היום</button>`;
   }else if(lesson < 0){
     heading = 'כל המילים במאגר נלמדו';
     lines.push('תוספות יוצעו רק בעקבות חומר לימוד חדש. אפשר להמשיך לחזור.');
@@ -1309,7 +1739,7 @@ function renderHome(){
       <p>כאן לומדים רק את האנגלית של לימודי החשמל: ${TERMS.length} מילים ב־${lessonCount()} שיעורים קצרים, בסדר קבוע אחד — המילים החשובות לקריאת מפרטים קודם.</p>
       <ul>
         <li>שיעור אחד ביום, עד ${LESSON_SIZE} מילים חדשות. כל שיעור נפתח בחזרה על מה שכבר נלמד.</li>
-        <li>כל מילה חדשה חוזרת ארבע פעמים בתוך השיעור, בצורות שונות, ושוב בשיעורים הבאים.</li>
+        <li>כל מילה חדשה חוזרת בשיעור שמונה פעמים, בכל פעם בצורה אחרת: בחירה, התאמת זוגות, האזנה, הרכבה מאותיות וכתיבה מהזיכרון. ושוב בשיעורים הבאים.</li>
         <li>כשהשיעור של היום הושלם אפשר לחזור על שיעורים קודמים, לחפש מילה, או להאזין.</li>
       </ul>
     </section>`;
@@ -1623,8 +2053,14 @@ function openSettings(){
       <div class="set-row"><span>משפטי דוגמה<small>״רק המילים״: המשפט מחכה ללחיצה בכרטיס, לא מוקרא ולא נשאל עליו</small></span>
         <div class="seg"><button type="button" class="${state.settings.sentences ? '' : 'on'}" onclick="setSentences(false)">רק המילים</button><button type="button" class="${state.settings.sentences ? 'on' : ''}" onclick="setSentences(true)">עם משפטים</button></div>
       </div>
+      <div class="set-row"><span>כתיבה במקלדת<small>בסוף התרגול כותבים כל מונח מהזיכרון; בלי זה מרכיבים אותו מאותיות פעם נוספת</small></span>
+        <div class="seg"><button type="button" class="${state.settings.typing ? 'on' : ''}" onclick="setTyping(true)">כן</button><button type="button" class="${state.settings.typing ? '' : 'on'}" onclick="setTyping(false)">לא</button></div>
+      </div>
       ${sp ? `
-      <div class="set-row"><span>הקראה אוטומטית של מונח חדש<small>המונח נקרא כשהכרטיס נפתח${state.settings.sentences ? ', ואחריו המשפט' : ''}</small></span>
+      <div class="set-row"><span>שאלות האזנה<small>המונח נשמע בלי להופיע בכתב, ובוחרים את הפירוש</small></span>
+        <div class="seg"><button type="button" class="${state.settings.listen ? 'on' : ''}" onclick="setListen(true)">כן</button><button type="button" class="${state.settings.listen ? '' : 'on'}" onclick="setListen(false)">לא</button></div>
+      </div>
+      <div class="set-row"><span>הקראה אוטומטית<small>המונח נקרא כשהכרטיס שלו נפתח${state.settings.sentences ? ' (ואחריו המשפט)' : ''}, כששאלת האזנה נפתחת, ואחרי הרכבה או כתיבה; בלי זה רק בלחיצה על 🔊</small></span>
         <div class="seg"><button type="button" class="${state.settings.autoRead ? 'on' : ''}" onclick="setAutoRead(true)">כן</button><button type="button" class="${state.settings.autoRead ? '' : 'on'}" onclick="setAutoRead(false)">לא</button></div>
       </div>
       <div class="set-row"><span>קצב ההקראה</span>
@@ -1653,6 +2089,8 @@ function openSettings(){
 function setSlow(on){ state.settings.slow = !!on; save(); if(currentView === 'settings' && !S) openSettings(); }
 function setSentences(on){ state.settings.sentences = !!on; save(); if(currentView === 'settings' && !S) openSettings(); }
 function setAutoRead(on){ state.settings.autoRead = !!on; save(); if(currentView === 'settings' && !S) openSettings(); }
+function setListen(on){ state.settings.listen = !!on; save(); if(currentView === 'settings' && !S) openSettings(); }
+function setTyping(on){ state.settings.typing = !!on; save(); if(currentView === 'settings' && !S) openSettings(); }
 function resetProgress(){
   askConfirm({
     title: 'למחוק את כל ההתקדמות?',
@@ -1700,8 +2138,13 @@ function renderStep(){
   currentView = 'session';
   if(st.type === 'card') renderCard(st);
   else if(st.type === 'q') renderQuestion(st, true);
+  else if(st.type === 'match') renderMatch(st, true);
   else if(st.type === 'ex') renderExercise(st, true);
   else renderDone();
+}
+/* how many more times this session comes back to a word after the step on screen */
+function meetingsAhead(id){
+  return S.steps.slice(S.i + 1).filter(x => (x.type === 'q' && x.id === id) || (x.type === 'match' && x.ids.includes(id))).length;
 }
 function renderCard(st, { read = true } = {}){
   const t = term(st.id);
@@ -1709,11 +2152,12 @@ function renderCard(st, { read = true } = {}){
   introduce(st.id);
   if(!st.repeat && !S.learned.includes(st.id)) S.learned.push(st.id);
   const label = st.repeat ? `חזרה על שיעור ${S.lesson + 1} · מילה ${st.n} מתוך ${st.of}` : `שיעור ${S.lesson + 1} · מילה חדשה ${st.n} מתוך ${st.of}`;
+  const ahead = meetingsAhead(st.id);
   h(`${playerTop()}
   <div class="screen" data-view="card">
     <div class="phase"><span>${label}</span><span class="topic-name">${esc(category(t.cat)?.name || '')}</span></div>
     ${termCardHtml(t)}
-    ${st.repeat ? '' : '<p class="hint" style="margin:0 2px 10px">קרא את המילה בקול, ואז לחץ ״הבא״. היא תחזור בשיעור הזה עוד שלוש פעמים.</p>'}
+    ${st.repeat ? '' : `<p class="hint" style="margin:0 2px 10px">קרא את המילה בקול, ואז לחץ ״הבא״. היא תחזור בשיעור הזה עוד ${ahead === 1 ? 'פעם אחת' : `${ahead} פעמים`}, בכל פעם בצורה אחרת.</p>`}
     <button type="button" class="btn" onclick="next()">הבא</button>
   </div>`, read);
   if(read) readCard(st.id);
@@ -1725,6 +2169,9 @@ function questionLabel(st, t){
     case 'sentence': return 'איזה מונח חסר במשפט?';
     case 'distinguish': return 'לאיזה מונח מתאים ההסבר?';
     case 'spec': return `באיזו שורה במפרט כתוב «${esc(t.he)}»?`;
+    case 'listen': return S.answered ? 'המונח שנשמע:' : 'האזן ובחר את הפירוש';
+    case 'build': return st.build.mode === 'letters' ? 'הרכב את המילה באנגלית' : 'הרכב את המונח באנגלית';
+    case 'type': return 'כתוב את המונח באנגלית';
   }
   return '';
 }
@@ -1737,64 +2184,168 @@ function questionCue(st, t){
       return `<div class="cue-sent en" dir="ltr" lang="en">${esc(b.before)}<span class="blank" aria-label="מילה חסרה">&nbsp;</span>${esc(b.after)}</div><div class="cue-sub">${esc(t.exHe)}</div>`;
     }
     case 'distinguish': return `<div class="cue-exp">${esc(t.exp)}</div>`;
+    /* the term is heard and not shown; it appears only once the answer is in */
+    case 'listen': return S.answered
+      ? `<div class="cue-en en" dir="ltr" lang="en"><span>${esc(t.en)}</span>${playBtn(`speakTerm('${t.id}')`, 'השמעת המונח')}</div>`
+      : `<div class="listen">
+          <button type="button" class="audio-play" onclick="speakTerm('${t.id}')" aria-label="השמעת המונח">🔊</button>
+          <p class="hint">לחיצה משמיעה שוב</p>
+          <button type="button" class="example-toggle" onclick="skipListening()">אין לי שמע עכשיו</button>
+        </div>`;
+    case 'build':
+    case 'type': return `<div class="cue-he">${esc(t.he)}</div>`;
   }
   return '';
 }
 function phaseLabel(st){
   if(st.type === 'ex') return 'תרגיל הבנה';
-  const base = st.review ? (S.repeat ? 'חזרה על השיעור' : 'חזרה') : st.quick ? 'בדיקה מהירה' : st.recap ? 'סיכום השיעור' : 'תרגול';
+  const base = st.review ? (S.extra ? 'סבב נוסף' : S.repeat ? 'חזרה על השיעור' : 'חזרה') : st.quick ? 'בדיקה מהירה' : st.recap ? 'סיכום השיעור' : 'תרגול';
   return st.requeued ? `${base} · פעם נוספת` : base;
 }
-function renderQuestion(st, transition = true){
-  const t = term(st.id);
+function buildBody(st, t){
+  const b = st.build;
+  const a = S.answered;
+  const cue = questionCue(st, t);
+  if(a) return a.gaveUp ? cue : `${cue}<div class="built ${a.correct ? 'right' : 'wrong'} en" dir="ltr" lang="en">${esc(a.correct ? t.en : a.built)}</div>`;
+  const placed = S.built;
+  const slots = b.answer.map((_, j) => {
+    const sep = b.mode === 'words' && j < b.answer.length - 1 ? `<span class="sep" aria-hidden="true">${b.seps[j] === '-' ? '-' : ''}</span>` : '';
+    const slot = j < placed.length
+      ? `<button type="button" class="slot" onclick="buildRemove(${j})" aria-label="להחזיר את ${esc(b.tiles[placed[j]])}">${esc(b.tiles[placed[j]])}</button>`
+      : '<span class="slot" aria-hidden="true"></span>';
+    return slot + sep;
+  }).join('');
+  const tiles = b.tiles.map((x, i) => `<button type="button" class="tile" ${placed.includes(i) ? 'disabled' : ''} onclick="buildPlace(${i})">${esc(x)}</button>`).join('');
+  return `${cue}
+    <div class="slots ${b.mode} en" dir="ltr" lang="en">${slots}</div>
+    <div class="tiles ${b.mode} en" dir="ltr" lang="en">${tiles}</div>
+    <div class="q-actions">
+      <button type="button" class="btn" onclick="buildCheck()" ${placed.length >= b.answer.length ? '' : 'disabled'}>בדיקה</button>
+      <button type="button" class="icon-btn" onclick="buildRemove()" ${placed.length ? '' : 'disabled'} aria-label="מחיקת האחרון">⌫</button>
+    </div>
+    <div class="q-more"><button type="button" class="btn ghost" onclick="giveUp()">לא זוכר, להציג את התשובה</button></div>`;
+}
+function typeBody(st, t){
+  const a = S.answered;
+  const cue = questionCue(st, t);
+  if(a) return a.gaveUp ? cue : `${cue}<div class="built ${a.correct ? 'right' : 'wrong'} en" dir="ltr" lang="en">${esc(a.typed)}</div>`;
+  return `${cue}
+    <form class="type-form" onsubmit="return typeSubmit(event)" autocomplete="off">
+      <input id="typeInput" class="type-input en" dir="ltr" lang="en" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="המונח באנגלית">
+      <p class="hint type-note" id="typeNote" role="status">${esc(S.note || '')}</p>
+      <button type="submit" class="btn">בדיקה</button>
+    </form>
+    <div class="q-more">
+      <button type="button" class="btn ghost" onclick="typeHint()">רמז</button>
+      <button type="button" class="btn ghost" onclick="giveUp()">לא זוכר, להציג את התשובה</button>
+    </div>`;
+}
+function questionBody(st, t){
   const a = S.answered;
   const mark = i => !a ? '' : i === st.correct ? ' right' : i === a.chosen ? ' wrong' : ' dimmed';
   const dis = a ? 'disabled' : '';
-  let body;
+  if(st.kind === 'build') return buildBody(st, t);
+  if(st.kind === 'type') return typeBody(st, t);
   if(st.kind === 'spec'){
-    body = `<div class="spec" role="table">
+    return `<div class="spec" role="table">
       <div class="spec-head"><span>Field</span><span>Value</span></div>
       ${st.options.map((id, i) => { const u = term(id); return `<button type="button" class="spec-row${mark(i)}" ${dis} onclick="answer(${i})"><span class="label">${esc(u.en)}</span><span class="val">${esc(specValue(u))}</span></button>`; }).join('')}
     </div>
     <div class="spec-note">תבנית מפרט לתרגול שפה בלבד — אין כאן נתוני מוצר.</div>`;
-  }else{
-    const lang = st.kind === 'meaning' ? 'he' : 'en';
-    body = `${questionCue(st, t)}<div class="options">${st.options.map((id, i) => {
-      const u = term(id);
-      return `<button type="button" class="opt${lang === 'en' ? ' en' : ''}${mark(i)}" ${lang === 'en' ? 'dir="ltr" lang="en"' : ''} ${dis} onclick="answer(${i})">${esc(lang === 'he' ? u.he : u.en)}</button>`;
-    }).join('')}</div>`;
   }
+  const lang = st.kind === 'meaning' || st.kind === 'listen' ? 'he' : 'en';
+  return `${questionCue(st, t)}<div class="options">${st.options.map((id, i) => {
+    const u = term(id);
+    return `<button type="button" class="opt${lang === 'en' ? ' en' : ''}${mark(i)}" ${lang === 'en' ? 'dir="ltr" lang="en"' : ''} ${dis} onclick="answer(${i})">${esc(lang === 'he' ? u.he : u.en)}</button>`;
+  }).join('')}</div>`;
+}
+function renderQuestion(st, transition = true){
+  const t = term(st.id);
+  const a = S.answered;
+  /* a writing question goes on screen at once, inside the tap that led to
+     it: only then may the field take the focus and bring the keyboard up */
+  const writing = st.kind === 'type' && !a && transition;
   h(`${playerTop()}
   <div class="screen" data-view="question" data-kind="${st.kind}">
     <div class="card">
       <div class="phase"><span>${phaseLabel(st)}</span><span class="topic-name">${esc(category(t.cat)?.name || '')}</span></div>
       <div class="q-label">${questionLabel(st, t)}</div>
-      ${body}
+      ${questionBody(st, t)}
       ${a ? feedbackHtml(st) : ''}
     </div>
-  </div>`, transition);
+  </div>`, transition && !writing, {
+    keepScroll: !transition && !a,
+    then: writing ? () => document.getElementById('typeInput')?.focus?.() : null,
+  });
+  if(transition && !a && st.kind === 'listen' && state.settings.autoRead) speakTerm(st.id);
 }
 function feedbackHtml(st){
   const t = term(st.id);
   const a = S.answered;
   const en = x => `<span class="en" dir="ltr" lang="en">${esc(x)}</span>`;
+  const line = `${en(t.en)} — ${esc(t.he)}. ${esc(t.exp)}`;
   if(a.correct){
+    const note = a.verdict === 'typo' ? `<p><b>שים לב לכתיב:</b> כתבת ${en(a.typed)}, וכותבים ${en(t.en)}.</p>`
+      : a.verdict === 'alias' ? `<p>גם ${en(a.alias)} נכון. המונח שנלמד כאן: ${en(t.en)}.</p>` : '';
     return `<div class="feedback ok" role="status">
-      <h3>נכון</h3>
-      <p>${en(t.en)} — ${esc(t.he)}. ${esc(t.exp)}</p>
+      <h3>${a.verdict === 'typo' ? 'כמעט מדויק' : 'נכון'}</h3>
+      ${note}
+      <p>${line}</p>
       <button type="button" class="btn" onclick="next()">הבא</button>
     </div>`;
   }
-  const chosen = term(st.options[a.chosen]);
+  let yours = '';
+  if(isChoice(st.kind)){
+    const chosen = term(st.options[a.chosen]);
+    yours = `<p><b>בחרת:</b> ${en(chosen.en)} — ${esc(chosen.he)}. ${esc(chosen.exp)}</p>`;
+  }else if(a.other){
+    /* another term of the vocabulary, or a short form of one */
+    const other = term(a.other);
+    const how = tightKey(a.typed) === tightKey(other.en) ? '' : `${en(a.typed)}, כלומר `;
+    yours = `<p><b>כתבת:</b> ${how}${en(other.en)} — ${esc(other.he)}. ${esc(other.exp)}</p>`;
+  }else if(!a.gaveUp){
+    yours = st.kind === 'build' ? `<p><b>הרכבת:</b> ${en(a.built)}</p>` : `<p><b>כתבת:</b> ${en(a.typed)}</p>`;
+  }
   return `<div class="feedback bad" role="status">
-    <h3>לא מדויק</h3>
-    <p><b>בחרת:</b> ${en(chosen.en)} — ${esc(chosen.he)}. ${esc(chosen.exp)}</p>
-    <p><b>התשובה:</b> ${en(t.en)} — ${esc(t.he)}. ${esc(t.exp)}</p>
+    <h3>${a.gaveUp ? 'זו התשובה' : 'לא מדויק'}</h3>
+    ${yours}
+    <p>${a.gaveUp ? '' : '<b>התשובה:</b> '}${line}</p>
     ${sentencesOn() ? `<p><b>דוגמה:</b> ${en(t.ex)}<br>${esc(t.exHe)}</p>` : ''}
     ${S.lastRequeued ? '<p class="hint">המונח יחזור לתרגול נוסף בהמשך המפגש.</p>' : ''}
     <button type="button" class="btn" onclick="next()">הבנתי</button>
-    <button type="button" class="btn secondary" onclick="conceptAndNext()">הבנתי את האנגלית, לא את המושג בחשמל</button>
+    ${isChoice(st.kind) ? '<button type="button" class="btn secondary" onclick="conceptAndNext()">הבנתי את האנגלית, לא את המושג בחשמל</button>' : ''}
   </div>`;
+}
+function renderMatch(st, transition = true){
+  const m = matchState();
+  const cell = (side, id) => {
+    const u = term(id);
+    const solved = m.solved.includes(id);
+    const picked = !!m.pick && m.pick.side === side && m.pick.id === id;
+    const cls = solved ? ' right' : m.flash && m.flash[side] === id ? ' wrong' : picked ? ' sel' : '';
+    return `<button type="button" class="pair ${side}${cls}" ${side === 'en' ? 'dir="ltr" lang="en"' : 'dir="rtl"'} ${solved ? 'disabled' : ''} aria-pressed="${picked}" onclick="matchPick('${side}','${id}')">${esc(side === 'en' ? u.en : u.he)}</button>`;
+  };
+  const en = x => `<span class="en" dir="ltr" lang="en">${esc(x)}</span>`;
+  const feedback = !m.done ? '<p class="hint" style="margin-top:12px">לחץ על מונח באנגלית ואז על הפירוש שלו בעברית.</p>'
+    : `<div class="feedback ${m.missed.length ? 'bad' : 'ok'}" role="status">
+      <h3>${m.missed.length ? 'כל הזוגות הותאמו' : 'כל הזוגות נכונים'}</h3>
+      ${m.missed.length ? `<p><b>התבלבלו בדרך:</b></p>${m.missed.map(id => `<p>${en(term(id).en)} — ${esc(term(id).he)}</p>`).join('')}` : ''}
+      ${m.requeued ? '<p class="hint">הם יחזרו לתרגול נוסף בהמשך המפגש.</p>' : ''}
+      <button type="button" class="btn" onclick="next()">הבא</button>
+    </div>`;
+  h(`${playerTop()}
+  <div class="screen" data-view="match">
+    <div class="card">
+      <div class="phase"><span>${phaseLabel(st)}</span><span class="topic-name">התאמת זוגות</span></div>
+      <div class="q-label">התאם כל מונח לפירוש שלו</div>
+      <div class="match" dir="ltr">${st.left.map((id, i) => cell('en', id) + cell('he', st.right[i])).join('')}</div>
+      ${feedback}
+    </div>
+  </div>`, transition, {
+    keepScroll: !transition,
+    /* the board is done: what was mixed up, and the way on, come into view */
+    then: m.done && !transition ? () => document.querySelector('.feedback')?.scrollIntoView?.({ block: 'nearest' }) : null,
+  });
 }
 function renderExercise(st, transition = true){
   const ex = exercise(st.id);
@@ -1827,6 +2378,18 @@ function renderExercise(st, transition = true){
     </div>
   </div>`, transition);
 }
+/* the words a session was about, each with how often it was answered right
+   out of the times it was asked: what sits and what does not is plain to see */
+function wordsDoneHtml(ids){
+  return `<div class="words-done">${ids.map(id => {
+    const t = term(id);
+    const c = S.tally[id] || { asked: 0, right: 0 };
+    return `<div class="word-done${c.right < c.asked ? ' shaky' : ''}">
+      <span class="txt"><span class="en" dir="ltr" lang="en">${esc(t.en)}</span><span class="he">${esc(t.he)}</span></span>
+      ${c.asked ? `<span class="score" dir="ltr">${c.right} / ${c.asked}</span>` : ''}
+    </div>`;
+  }).join('')}</div>`;
+}
 function renderDone(){
   const now = Date.now();
   if(!S.recorded){
@@ -1843,9 +2406,17 @@ function renderDone(){
   const missed = Object.keys(S.requeues).length;
   const moreToday = todaysNewIds(now).length;
   let title, lessonLine = '';
-  if(S.repeat){ title = 'סיימת את החזרה על השיעור'; lessonLine = S.lesson >= 0 ? `חזרת על שיעור ${S.lesson + 1}.` : ''; }
+  if(S.extra){ title = 'סיימת סבב תרגול נוסף'; }
+  else if(S.repeat){ title = 'סיימת את החזרה על השיעור'; lessonLine = S.lesson >= 0 ? `חזרת על שיעור ${S.lesson + 1}.` : ''; }
   else if(S.learned.length){ title = 'סיימת את השיעור'; lessonLine = `שיעור ${S.lesson + 1} מתוך ${lessonCount()}.${moreToday ? '' : ' השיעור הבא ייפתח מחר; עד אז אפשר לחזור, לחפש או להאזין.'}`; }
   else{ title = 'סיימת את החזרה'; }
+  /* the words this session was about, and whether any of them still slipped */
+  const words = S.learned.length ? S.learned : S.group.filter(isSeen);
+  const again = sessionWords().filter(isSeen);
+  const shaky = again.filter(id => { const c = S.tally[id]; return c && c.right < c.asked; }).length;
+  const wordsLabel = S.learned.length ? newTermsLabel(S.learned.length) : 'המילים שתרגלת';
+  const more = again.length ? `<button type="button" class="btn${shaky ? '' : ' secondary'}" onclick="startExtra()">עוד סבב תרגול על המילים האלה</button>` : '';
+  const home = `<button type="button" class="btn${shaky && more ? ' secondary' : ''}" onclick="goHome()">למסך הבית</button>`;
   h(`
   <div class="screen" data-view="done">
     <div class="card finish">
@@ -1853,11 +2424,12 @@ function renderDone(){
       <h2>${title}</h2>
       ${lessonLine ? `<p>${lessonLine}</p>` : ''}
       ${S.stats.reviewAsked ? `<p>חזרות: ${S.stats.reviewRight} מתוך ${S.stats.reviewAsked} נכונות</p>` : ''}
-      ${S.learned.length ? `<p>${newTermsLabel(S.learned.length)}:</p><div class="list">${S.learned.map(id => `<span class="en" dir="ltr" lang="en">${esc(term(id).en)}</span>`).join('')}</div>` : ''}
+      ${words.length ? `<p>${wordsLabel}:</p>${wordsDoneHtml(words)}<p class="hint">ליד כל מילה: תשובות נכונות מתוך הפעמים שנשאלה.</p>` : ''}
       ${S.stats.exAsked ? `<p>תרגילי הבנה: ${S.stats.exRight} מתוך ${S.stats.exAsked}</p>` : ''}
       ${missed ? `<p>חזרו לתרגול אחרי טעות: ${missed}</p>` : ''}
       <p>${due ? `${countTerms(due)} עדיין ממתינים לחזרה.` : upcoming ? `החזרה הבאה: ${dueLabel(upcoming, now)}.` : ''}</p>
-      <button type="button" class="btn" onclick="goHome()">למסך הבית</button>
+      ${shaky && more ? `<p class="hint amber">${shaky === 1 ? 'במילה אחת הייתה טעות בדרך' : `ב־${shaky} מילים הייתה טעות בדרך`}. סבב נוסף עכשיו, כשהן עוד טריות, עוזר לזכור אותן.</p>` : ''}
+      ${shaky ? more + home : home + more}
     </div>
   </div>`);
   S.i = S.steps.length - 1;
