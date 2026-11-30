@@ -463,6 +463,52 @@ details.solution { background: var(--surface); border: 1.5px solid var(--border)
 .dia .th { stroke: var(--amber); stroke-width: 2.4; }
 .dia .mg { stroke: var(--teal); stroke-width: 2.4; }
 
+/* ---------- power factor correction: components */
+.card.reg { margin: 10px 0; }
+.card.reg h3 { font-size: 1.02rem; color: var(--blue); }
+.card.reg p { margin-bottom: .5em; }
+.card.reg > :last-child { margin-bottom: 0; }
+.quote { margin: 12px 0; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-inline-start: 4px solid var(--blue); border-radius: 12px; }
+.quote p { margin: 0 0 12px; }
+.quote p:last-child { margin-bottom: 0; }
+
+/* ---------- power factor correction: diagrams */
+.dia .lbl.purple { fill: var(--purple); }
+.dia .lbl.small-l { font-size: 11.5px; }
+.dia .pl-box { fill: var(--surface); stroke: var(--blue); stroke-width: 1.5; }
+.dia .pl-box.cap-box { stroke: var(--purple); }
+.dia .pl-box.teal-box { stroke: var(--teal); }
+.dia .pl-text { font-size: 13px; font-weight: 700; fill: var(--blue); }
+.dia .pl-text.cap-text { fill: var(--purple); }
+.dia .pl-text.teal-t { fill: var(--teal); }
+.dia .pl-text.small-t { font-size: 12px; }
+.dia .pl-text.tiny-t { font-size: 11px; }
+.dia .feed { stroke: var(--blue); stroke-width: 3; }
+.dia .feed-on { stroke: var(--teal); stroke-width: 5; stroke-linecap: round; }
+.dia .feed-off { stroke: var(--border); stroke-width: 5; }
+.dia .cap-feed { stroke: var(--purple); stroke-width: 3; }
+.dia .cap-wire { stroke: var(--text); stroke-width: 2; }
+.dia .cap-wire.blue-w { stroke: var(--blue); }
+.dia .cap-wire.purple-w { stroke: var(--purple); }
+.dia .cap-plate { stroke: var(--purple); stroke-width: 3.4; stroke-linecap: round; }
+.dia .cap-plate.blue-p { stroke: var(--blue); }
+.dia .cap-plate.teal-p { stroke: var(--teal); }
+.dia .loop { stroke: var(--text); stroke-width: 2.2; }
+.dia .resistor { fill: var(--amber-bg); stroke: var(--amber); stroke-width: 2.2; }
+.dia .avg-t { fill: var(--teal); font-weight: 700; }
+.dia .ct { fill: var(--surface); stroke: var(--amber); stroke-width: 2.4; }
+.dia .sig-i { stroke: var(--amber); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.dia .sig-u { stroke: var(--teal); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.dia .stator { fill: var(--blue-bg); stroke: var(--blue); stroke-width: 3; }
+.dia .bore { fill: var(--surface); stroke: var(--blue); stroke-width: 1.2; }
+.dia .rotor { fill: var(--teal-bg); stroke: var(--teal); stroke-width: 2.4; }
+.dia .coil-box { fill: var(--amber-bg); stroke: var(--amber); stroke-width: 1.8; }
+.dia .leader.amber-l { stroke: var(--amber); }
+.dia .s2-line { stroke: var(--teal); stroke-width: 3; stroke-linecap: round; }
+.dia .s2-text { font-size: 14px; font-weight: 800; fill: var(--teal); }
+.dia .qc-seg { stroke: var(--amber); stroke-width: 4; stroke-linecap: round; }
+.dia .qc-text { font-size: 14px; font-weight: 800; fill: var(--amber); }
+
 /* ---------- concepts of the lesson */
 .lesson-concepts { margin-top: 40px; }
 .lesson-concepts > h2 { padding-bottom: 8px; border-bottom: 2px solid var(--border); }
@@ -517,6 +563,10 @@ details.solution { background: var(--surface); border: 1.5px solid var(--border)
 .podcast { margin-bottom: 14px; }
 .podcast h2 { font-size: 1.1rem; margin-bottom: 8px; }
 .podcast audio { width: 100%; display: block; }
+.pod-count { font-size: .85rem; font-weight: 600; color: var(--muted); margin-inline-start: 6px; }
+.pod-parts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.pod-part { font: inherit; font-size: .92rem; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.pod-part.on { background: var(--teal); color: var(--surface); border-color: var(--teal); font-weight: 700; }
 .speeds { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 .speeds-label { font-size: .88rem; color: var(--muted); margin-inline-end: 4px; }
 .speed { font: inherit; font-size: .9rem; padding: 3px 9px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; direction: ltr; }
