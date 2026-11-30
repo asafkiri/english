@@ -3,7 +3,7 @@
 // renders in KaTeX. Run with: node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const root = new URL('../', import.meta.url);
@@ -120,6 +120,23 @@ test('concepts: unique terms that point to a real place', () => {
       const p = parsed.get(key);
       assert.ok(p, `${c.term}: lesson ${key} exists`);
       assert.ok(p.ids.includes(anchor), `${c.term}: "${anchor}" exists in ${key}`);
+    }
+  }
+});
+
+test('pictures: each one exists, is described, sized and light enough', () => {
+  for (const { l, key } of lessons) {
+    const html = read(l.file).replace(/<!--[\s\S]*?-->/g, '');
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+      const attr = name => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
+      const src = attr('src');
+      assert.ok(src, `${key}: <img> without src`);
+      const file = new URL(src, new URL(l.file, root));
+      assert.ok(existsSync(file), `${key}: ${src} exists`);
+      assert.ok((attr('alt') || '').trim(), `${key}: ${src} has an alt text that says what it shows`);
+      assert.ok(attr('width') && attr('height'), `${key}: ${src} has width and height`);
+      assert.equal(attr('loading'), 'lazy', `${key}: ${src} loads lazily`);
+      assert.ok(statSync(file).size <= 400 * 1024, `${key}: ${src} is at most 400 KB`);
     }
   }
 });
