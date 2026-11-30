@@ -448,6 +448,9 @@
         for (const a of e.aliases) best = Math.max(best, score(a, v, whole) * 0.95 * weight);
         if (v.length >= 3 && startsWord(e.def, v)) best = Math.max(best, 20 * weight);
       }
+      // between equally good matches (an exact alias against an exact name, say "Ik" and "IK"),
+      // the concept of the lesson on screen comes first; a clearly better match still wins
+      if (best > 0 && shownLesson && placesOf(e.c).some(p => p.startsWith(shownLesson + '/'))) best += 8;
       if (best > 0) found.push({ c: e.c, best });
     }
     found.sort((a, b) => b.best - a.best || a.c.term.length - b.c.term.length);
@@ -488,8 +491,9 @@
         let at = -1;
         if (v === q) {
           at = e.n.text.indexOf(v);
-        } else {
-          // a guess with a letter taken off must start a word (after its own ו/ה/ב/… if any)
+        } else if (v.length >= 4) {
+          // a guess with a letter taken off must start a word (after its own ו/ה/ב/… if any),
+          // and be long enough: "שרוך" less its ש is "רוך", which would match the רוכב in "המרוכב"
           const m = new RegExp('(^| )[' + PREFIXES + ']{0,2}' + escapeRe(v)).exec(e.n.text);
           if (m) at = m.index + m[0].length - v.length;
         }
