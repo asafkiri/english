@@ -12,7 +12,7 @@ const katex = createRequire(import.meta.url)('../assets/katex/katex.min.js');
 const catalog = JSON.parse(read('content/catalog.json'));
 
 // ids the app itself puts on the lesson page
-const RESERVED_IDS = ['app', 'quiz', 'lesson-root', 'search-input', 'search-panel'];
+const RESERVED_IDS = ['app', 'quiz', 'lesson-root', 'lesson-concepts', 'search-input', 'search-panel'];
 
 const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const inlineTex = s => [...s.matchAll(/\\\(([\s\S]+?)\\\)/g)].map(m => m[1]);

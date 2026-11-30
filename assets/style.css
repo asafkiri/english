@@ -166,7 +166,8 @@ a.card:hover { border-color: var(--blue); }
 /* formulas */
 .tex-block { overflow-x: auto; overflow-y: hidden; text-align: center; padding: 1px 0; }
 .tex-block .katex-display { margin: .3em 0; }
-.katex { direction: ltr; unicode-bidi: isolate; font-size: 1.1em; }
+/* a formula inside a Hebrew line stays whole: split over two lines it reads in the wrong order */
+.katex { direction: ltr; unicode-bidi: isolate; font-size: 1.1em; white-space: nowrap; }
 .formula { background: var(--navy); color: var(--on-navy); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0; }
 .formula-title { font-weight: 700; font-size: .95rem; opacity: .92; }
 .formula p { margin: 6px 0 0; font-size: .95rem; opacity: .95; }
@@ -284,6 +285,20 @@ a.card:hover { border-color: var(--blue); }
 .lesson-sources { margin-top: 40px; color: var(--muted); font-size: .92rem; }
 .lesson-sources h2 { font-size: 1.05rem; color: var(--text); }
 .lesson-sources ul { padding-inline-start: 1.2em; }
+
+/* ---------- concepts of the lesson */
+.lesson-concepts { margin-top: 40px; }
+.lesson-concepts > h2 { padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+.concept-group { font-size: .95rem; color: var(--muted); margin: 18px 0 6px; }
+.concept-rows { list-style: none; padding: 0; margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.concept-rows li + li { border-top: 1px solid var(--border); }
+.concept-rows a { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; color: inherit; text-decoration: none; }
+.concept-rows a:hover { background: var(--surface-2); }
+.concept-rows .concept-term { flex: none; }
+@media (min-width: 720px) {
+  .concept-rows a { flex-direction: row; gap: 16px; align-items: baseline; }
+  .concept-rows .concept-term { width: 190px; }
+}
 
 /* ---------- questions */
 .quiz-intro { color: var(--muted); }
