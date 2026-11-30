@@ -47,7 +47,8 @@ test('catalog: topics and lessons are complete', () => {
       assert.ok(Number.isInteger(l.n) && !numbers.has(l.n), `${t.id}: lesson number ${l.n}`);
       numbers.add(l.n);
       assert.ok(l.title, `${t.id}/${l.n}: title`);
-      assert.match(l.date, /^\d{4}-\d{2}-\d{2}$/, `${t.id}/${l.n}: date`);
+      // the date of the lesson, or null when the summary does not give it
+      if (l.date !== null) assert.match(l.date, /^\d{4}-\d{2}-\d{2}$/, `${t.id}/${l.n}: date`);
       assert.ok(existsSync(new URL(l.file, root)), `${l.file} exists`);
       // a podcast is one file, or a list of parts: each a file or {"title", "file"}
       const parts = [].concat(l.audio || []);
@@ -124,7 +125,7 @@ test('concepts: unique terms that point to a real place', () => {
   }
 });
 
-// only technical drawing takes its drawings straight from the summaries; other topics draw them anew (CLAUDE.md)
+// drawings are drawn anew as SVG; only technical drawing may fall back on a picture cut from its summary (CLAUDE.md)
 const TOPICS_WITH_PICTURES = ['technical-drawing'];
 
 test('pictures: only where allowed, and each one exists, is described, sized and light enough', () => {

@@ -12,7 +12,7 @@
 - `content/catalog.json` — רשימת הנושאים, השיעורים והמושגים לחיפוש.
 - `content/<נושא>/lesson-NN.html` — שיעור אחד: הסיכום והשאלות שלו.
 - `tests/content.test.mjs` — בודק שכל קישור משאלה או ממושג מגיע למקום קיים, שכל נוסחה תקינה, ושכל תמונה קיימת ומתוארת.
-- `tools/crop_figure.py` — חותך שרטוט מעמוד ב־PDF של סיכום, ושומר אותו כתמונת WebP קטנה לשיעור. רק לשרטוט טכני.
+- `tools/crop_figure.py` — חותך שרטוט מעמוד ב־PDF של סיכום, ושומר אותו כתמונת WebP קטנה לשיעור. רק לשרטוט טכני, וכגיבוי בלבד: כשאפשר, משרטטים מחדש.
 - `service-worker.js` — מנקה את האפליקציה הקודמת שהייתה בכתובת הזו מהמכשירים שהתקינו אותה. אפשר למחוק אותו כשכבר אין מכשיר כזה.
 
 ## הוספת שיעור
@@ -20,11 +20,11 @@
 1. קובץ חדש ב־`content/<נושא>/lesson-NN.html`, באותו מבנה כמו `content/power-systems/lesson-01.html`:
    - כל פרק הוא `<section id="..." data-title="...">` שמתחיל ב־`<h2>`. ה־`data-title` נכנס לתוכן השיעור, והאתר ממספר את הפרקים לפי הסדר. המזהים `lesson-top`, `podcast`, `toc-sheet` ו־`lesson-concepts` שמורים לאתר.
    - נוסחאות בכתיב LaTeX: `<span class="tex">` בתוך שורה, `<div class="tex-block">` בשורה משלה.
-   - בשרטוט טכני בלבד, שרטוט מהסיכום עולה כתמונה: ב־`content/technical-drawing/img/lesson-NN/`, בתוך `<figure class="figure scan">`, עם `alt`, `width`, `height` ו־`loading="lazy"`. את התמונה יוצרים עם `tools/crop_figure.py` (הפרטים ב־`CLAUDE.md`). בשאר הנושאים משרטטים מחדש ב־SVG.
+   - כל שרטוט משורטט מחדש ב־SVG. רק בשרטוט טכני, כגיבוי כשאי אפשר לשרטט אותו מחדש, שרטוט מהסיכום עולה כתמונה: ב־`content/technical-drawing/img/lesson-NN/`, בתוך `<figure class="figure scan">`, עם `alt`, `width`, `height` ו־`loading="lazy"`. את התמונה יוצרים עם `tools/crop_figure.py` (הפרטים ב־`CLAUDE.md`).
    - קישור למקום אחר בשיעור: `href="#id"`.
    - השאלות בסוף, ב־`<script type="application/json" id="quiz-data">`: לכל שאלה `q` (השאלה), `a` (‏`true` = כן), `explain` (ההסבר) ו־`ref` (ה־id שאליו מוביל ״לקריאה בסיכום״). בטקסט של שאלה או הסבר נוסחה נכתבת בין `\(` ל־`\)`.
    - מקורות בסוף, ב־`<footer class="lesson-sources" id="sources">`.
-2. ב־`content/catalog.json`, ברשימת `lessons` של הנושא: `n`, `title`, `date` (‏YYYY-MM-DD), `summary`, `file`, ו־`audio` (או `null`).
+2. ב־`content/catalog.json`, ברשימת `lessons` של הנושא: `n`, `title`, `date` (‏YYYY-MM-DD, או `null` כשהסיכום לא מציין את תאריך השיעור), `summary`, `file`, ו־`audio` (או `null`).
 3. מושגים חדשים ב־`concepts`: `term`, `aliases` (שמות נוספים, סימנים ויחידות), `def` (הסבר קצר) ו־`where` (‏`נושא/מספר/id`). מושג שמוסבר בכמה שיעורים מקבל ב־`where` רשימה, ההסבר הראשי ראשון, ולכל היותר מקום אחד בכל שיעור. הוא מופיע ב״מושגים בשיעור״ של כל שיעור ברשימה, והחיפוש מוביל להסבר שבשיעור הפתוח.
 4. נושא חדש: עוד רשומה ב־`topics`, עם `id` באותיות לטיניות קטנות, ואפשר גם `color` (צבע מהעיצוב, למשל `teal`) ו־`icon` (אמוג׳י שמוצג ליד שם הנושא).
 
