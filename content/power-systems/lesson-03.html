@@ -1,0 +1,1022 @@
+<!--
+  מערכות הספק ומתקני חשמל · שיעור 3 · עומסים והגנות (01.11.2026)
+  המבנה כמו בשיעורים הקודמים: כל <section> עם id ו־data-title, נוסחאות ב־class="tex" / "tex-block",
+  קישורים פנימיים ב־href="#id", והשאלות בסוף ב־quiz-data.
+  ״עמ׳״ הוא תמיד העמוד המודפס בספר ״חוק ותקנות בנושא חשמל״ (המוסד לבטיחות ולגיהות, ספטמבר 2026).
+-->
+
+<section id="plan" data-title="מפת התכנון">
+  <h2>מהצרכנים אל הזרם, המפסק והכבל המתאים</h2>
+  <div class="flow flow-4" id="plan-flow">
+    <div class="flow-card teal"><span>הצרכנים</span><span class="tex">P,\,Q,\,S</span></div>
+    <span class="flow-arrow" aria-hidden="true">←</span>
+    <div class="flow-card blue"><span>זרם עבודה</span><span class="tex">I_b</span></div>
+    <span class="flow-arrow" aria-hidden="true">←</span>
+    <div class="flow-card purple"><span>המפסק</span><span class="tex">I_n</span></div>
+    <span class="flow-arrow" aria-hidden="true">←</span>
+    <div class="flow-card amber"><span>המוליכים</span><span class="tex">I'_z</span></div>
+  </div>
+  <p class="small muted">מפת התכנון: כל תוצאה משמשת נתון בשלב הבא.</p>
+  <h3>לפני שמתחילים</h3>
+  <p>המטרה אינה לזכור נוסחאות בנפרד. נבין <strong>מה כל חלק במערכת צריך לעשות</strong>, ואז נחבר את החישובים לרצף אחד שאפשר לבצע לבד.</p>
+  <p class="callout"><strong>איך עובדים עם השיעור?</strong> קוראים לפי הסדר, ואז מנסים לפתור מהנתונים. בשלבי בחירת ההגנה והכבלים פותחים את <a href="#regulations-book">ספר תקנות החשמל</a> לפי ההפניה שליד החישוב.</p>
+  <p class="small muted">פתרונות הלוח הוקלדו מחדש, והאיורים הם איורי עזר. בשני התרגילים נלמדו רק סעיפים א׳–ג׳. זהו חומר לימודי, לא תכנון מאושר לביצוע.</p>
+</section>
+
+<section id="why-protection" data-title="למה צריך אמצעי הגנה?">
+  <h2>למה בכלל צריך אמצעי הגנה?</h2>
+  <p class="lead">כבל ומכשיר אינם יכולים לשאת כל זרם ללא הגבלה. אמצעי ההגנה צריך לאפשר עבודה רגילה, ולנתק כשהזרם ותנאי הזמן מחייבים זאת.</p>
+  <div class="grid-2">
+    <div class="card" id="fuse">
+      <h3>נתיך</h3>
+      <p class="small">אלמנט מתכתי ניתך ומפסיק את המעגל. אחרי פעולתו מחליפים אותו.</p>
+    </div>
+    <div class="card" id="breaker">
+      <h3>מפסק אוטומטי</h3>
+      <p class="small">מנגנון פותח מגעים. אחרי איתור התקלה וטיפול בה, בדרך כלל אפשר להחזיר אותו לפעולה.</p>
+    </div>
+  </div>
+  <p id="mcb"><strong>מא״ז</strong>: מפסק אוטומטי זעיר, ללא כוונון. <strong>מאמ״ת</strong>: מפסק אוטומטי תרמי־מגנטי; יש דגמים עם הגנות מתכווננות. גם במא״ז יש בדרך כלל מנגנון תרמי ומנגנון מגנטי.</p>
+  <div class="grid-2">
+    <figure class="figure tint-amber-fig" id="thermal-trip">
+      <figcaption>תרמי: התחממות לאורך זמן</figcaption>
+      <svg class="dia" viewBox="0 0 260 110" role="img" aria-label="הגנה תרמית: פס דו־מתכתי מתחמם, מתעקם ופותח את המגע">
+        <path class="bimetal-a" d="M20 74 Q92 72 136 44"/>
+        <path class="bimetal-b" d="M20 82 Q94 80 141 51"/>
+        <path class="heat" d="M52 106 q-6 -5 0 -10 q6 -5 0 -10"/>
+        <path class="heat" d="M78 106 q-6 -5 0 -10 q6 -5 0 -10"/>
+        <path class="heat" d="M104 106 q-6 -5 0 -10 q6 -5 0 -10"/>
+        <line class="switch" x1="168" y1="66" x2="200" y2="42"/>
+        <circle class="switch-dot" cx="168" cy="66" r="4"/>
+        <circle class="switch-dot" cx="222" cy="66" r="4"/>
+        <line class="switch" x1="222" y1="66" x2="250" y2="66"/>
+      </svg>
+      <p class="small">הפס מתחמם ומתעקם, והמגע נפתח.</p>
+    </figure>
+    <figure class="figure" id="magnetic-trip">
+      <figcaption>מגנטי: זרם גבוה מאוד</figcaption>
+      <svg class="dia" viewBox="0 0 260 110" role="img" aria-label="הגנה מגנטית: זרם גבוה מאוד בסליל מפעיל מנגנון ניתוק מהיר">
+        <line class="switch" x1="12" y1="78" x2="38" y2="78"/>
+        <path class="coil" d="M38 78 c0 -48 14 -48 14 0 c0 -48 14 -48 14 0 c0 -48 14 -48 14 0 c0 -48 14 -48 14 0 c0 -48 14 -48 14 0 c0 -48 14 -48 14 0"/>
+        <line class="switch" x1="122" y1="78" x2="150" y2="78"/>
+        <line class="coil-arrow" x1="126" y1="50" x2="152" y2="50"/>
+        <polygon class="coil-head" points="161,50 151,45.5 151,54.5"/>
+        <circle class="switch-dot" cx="172" cy="78" r="4"/>
+        <line class="switch" x1="172" y1="78" x2="204" y2="54"/>
+        <circle class="switch-dot" cx="226" cy="78" r="4"/>
+        <line class="switch" x1="226" y1="78" x2="252" y2="78"/>
+      </svg>
+      <p class="small">הסליל מפעיל מנגנון ניתוק מהיר.</p>
+    </figure>
+  </div>
+  <p class="small muted">המחשת עקרון הפעולה בלבד, לא מבנה מפורט של דגם מסוים.</p>
+  <div class="grid-2">
+    <div class="card" id="overload">
+      <h3>עומס יתר אינו קצר</h3>
+      <p class="small">עומס יתר יכול להיווצר כשמחברים יותר צרכנים ממה שהקו תוכנן לשאת. אין הכרח שתהיה תקלה בבידוד.</p>
+    </div>
+    <div class="card" id="short-circuit">
+      <h3>קצר</h3>
+      <p class="small">מסלול תקלה בעל עכבה נמוכה עלול לגרום לזרם גדול מאוד. נדרשת הפסקה מהירה ומותאמת.</p>
+    </div>
+  </div>
+  <p class="callout"><strong>מהלוח:</strong> המרצה השווה: נתיך זול יותר, פשוט ואמין, וחד־פעמי; מפסק יקר יותר, בעל יותר רכיבים, ורב־פעמי. זו השוואה כללית בכיתה, לא דירוג מוחלט לכל המוצרים.</p>
+  <p class="small muted">מקור: צילומי פתיחת השיעור. השלמה: עקרונות הגנת זרם־יתר <a class="ref" href="#sources">[ה1, ה2]</a>.</p>
+</section>
+
+<section id="trip-curves" data-title="קוראים אופיין זמן–זרם">
+  <h2>קוראים אופיין זמן–זרם</h2>
+  <p class="lead">האופיין עונה על שתי שאלות יחד: <strong>כמה זרם עובר</strong>, ו<strong>כמה זמן יעבור עד הניתוק</strong>.</p>
+  <figure class="figure wide">
+    <svg class="dia" viewBox="0 0 340 232" role="img" aria-label="אופיין זמן–זרם להמחשה: הזמן יורד ככל שהזרם גדל, ובכל אופיין יש תחום מגנטי: B בין פי 3 לפי 5, C בין פי 5 לפי 10, D בין פי 10 לפי 20 מהזרם הנקוב">
+      <rect class="zone-b" x="128.7" y="112" width="41.3" height="74"/>
+      <text class="zone-label zone-b-text" x="149.4" y="155" text-anchor="middle">B</text>
+      <rect class="zone-c" x="170.0" y="112" width="56.0" height="74"/>
+      <text class="zone-label zone-c-text" x="198.0" y="155" text-anchor="middle">C</text>
+      <rect class="zone-d" x="226.0" y="112" width="56.0" height="74"/>
+      <text class="zone-label zone-d-text" x="254.0" y="155" text-anchor="middle">D</text>
+      <path class="curve-b" d="M50 26 C 56 78, 89.4 100, 128.7 108 L 128.7 182 Q 132.7 188 170.0 189"/>
+      <path class="curve-c" d="M56 26 C 62 78, 113.0 100, 170.0 108 L 170.0 182 Q 174.0 188 226.0 189"/>
+      <path class="curve-d" d="M62 26 C 68 78, 144.0 100, 226.0 108 L 226.0 182 Q 230.0 188 282.0 189"/>
+      <line class="axis" x1="40" y1="200" x2="324" y2="200"/><polygon class="axis-head" points="332.0,200.0 323.0,203.5 323.0,196.5"/>
+      <line class="axis" x1="40" y1="200" x2="40" y2="22"/><polygon class="axis-head" points="40.0,14.0 43.5,23.0 36.5,23.0"/>
+      <line class="axis" x1="40.0" y1="200" x2="40.0" y2="205"/><text class="dim-text" x="40.0" y="218" text-anchor="middle">1</text>
+      <line class="axis" x1="128.7" y1="200" x2="128.7" y2="205"/><text class="dim-text" x="128.7" y="218" text-anchor="middle">3</text>
+      <line class="axis" x1="170.0" y1="200" x2="170.0" y2="205"/><text class="dim-text" x="170.0" y="218" text-anchor="middle">5</text>
+      <line class="axis" x1="226.0" y1="200" x2="226.0" y2="205"/><text class="dim-text" x="226.0" y="218" text-anchor="middle">10</text>
+      <line class="axis" x1="282.0" y1="200" x2="282.0" y2="205"/><text class="dim-text" x="282.0" y="218" text-anchor="middle">20</text>
+      <text class="dim-text" x="48" y="16">t [s]</text>
+      <text class="dim-text" x="300" y="230" text-anchor="middle">I / In</text>
+      <text class="note-text" x="132" y="44">תחום תרמי</text>
+    </svg>
+    <figcaption class="small muted">איור איכותי בעקבות הלוח. למעלה: יותר זמן עד הניתוק; למטה: ניתוק מהיר. ציר הזמן אינו מכויל, ואין להוציא ממנו זמן ניתוק מספרי. התחומים הם טווחי פעולה, לא נקודת ניתוק יחידה.</figcaption>
+  </figure>
+  <div class="grid-2">
+    <div class="card">
+      <h3>הציר האנכי: זמן</h3>
+      <p class="small"><span class="tex">t\,[\text{s}]</span> הוא הזמן עד הניתוק, בשניות. נמוך יותר בגרף פירושו ניתוק מהיר יותר.</p>
+    </div>
+    <div class="card">
+      <h3>הציר האופקי: מכפלת זרם</h3>
+      <p class="small"><span class="tex">x = I/I_n</span>. המספר 5 פירושו פי חמישה מהזרם הנקוב, ולא 5 אמפר.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>אופיין</th><th>תחום מגנטי</th><th>דוגמה למפסק 10A</th></tr></thead>
+      <tbody>
+        <tr><td><strong>B</strong></td><td><span class="tex">3\text{–}5 \times I_n</span></td><td>30–50 A</td></tr>
+        <tr><td><strong>C</strong></td><td><span class="tex">5\text{–}10 \times I_n</span></td><td>50–100 A</td></tr>
+        <tr><td><strong>D</strong></td><td><span class="tex">10\text{–}20 \times I_n</span></td><td>100–200 A</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout">בתחום התרמי, יותר זרם גורם בדרך כלל לזמן ניתוק קצר יותר. בתחום המגנטי, המנגנון פועל במהירות כשנחצה סף ההפעלה שלו. <strong>אין פירוש הדבר שאופיין D תמיד איטי יותר בכל מצב.</strong></p>
+  <p class="small muted">תחומי B/C/D כפי שנלמדו, בהתאם לאופייני IEC/EN 60898-1. דגם ותקן אחרים מחייבים עקומת יצרן <a class="ref" href="#sources">[ה3]</a>.</p>
+</section>
+
+<section id="inrush" data-title="מזרם התנעה לבחירת מפסק">
+  <h2>מזרם התנעה לבחירת מפסק</h2>
+  <p class="lead">מנוע עשוי למשוך לזמן קצר זרם גבוה בזמן ההתנעה. רוצים להבחין בין התחלה תקינה של עבודה לבין מצב שמחייב ניתוק.</p>
+  <div class="grid-2 tight">
+    <div class="card stat"><strong>10 A</strong><span>זרם עבודה בדוגמה</span></div>
+    <div class="card stat"><strong>50 A</strong><span>זרם התנעה רגעי בדוגמה</span></div>
+  </div>
+  <div class="formula"><div class="tex-block">x = \frac{50}{10} = 5</div></div>
+  <p>שני מפסקים שמסומנים B10 ו־C10 הם בעלי אותו זרם נקוב, 10A. ההבדל הוא באופיין הפעולה, לא בזרם שמותר לצרכן להעביר דרכם ברציפות.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>מפסק</th><th>מה קורה ביחס ל־50A?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>B10</strong></td><td>זרם ההתנעה נמצא בקצה תחום הניתוק המגנטי שלו; עלול להתרחש ניתוק.</td></tr>
+        <tr><td><strong>C10</strong></td><td>50A נמצא בגבול התחתון של תחומו המגנטי. ייתכן שיאפשר התנעה, אבל אין הבטחה בלי עקומת היצרן ומשך ההתנעה.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout"><strong>ההיגיון, ולא רק הכלל:</strong> לכן C עשוי להתאים למנוע יותר מ־B. לא בוחרים D אוטומטית כדי ״שלא יקפוץ״: עדיין צריך לוודא שההגנה תפעל בתקלה.</p>
+  <p class="note"><strong>מהלוח:</strong> B לעומסים אוהמיים, אלקטרוניקה ותאורה; C למנועים; D למנועים גדולים. זו חלוקה לימודית כללית: הבחירה תלויה גם בזרם ההתנעה, במשכו ובזרם הקצר הצפוי.</p>
+  <h3 id="working-current">איך מחשבים את זרם העבודה?</h3>
+  <p>בוחרים נוסחה לפי סוג ההזנה והנתון שבידינו:</p>
+  <div class="grid-2">
+    <div class="card tint-blue">
+      <h4>חד־מופעי</h4>
+      <div class="tex-block">I_b = \frac{P}{U \cdot \cos\varphi}</div>
+      <div class="tex-block">I_b = \frac{S}{U}</div>
+    </div>
+    <div class="card tint-blue">
+      <h4>תלת־מופעי מאוזן</h4>
+      <div class="tex-block">I_b = \frac{P}{\sqrt{3} \cdot U \cdot \cos\varphi}</div>
+      <div class="tex-block">I_b = \frac{S}{\sqrt{3} \cdot U}</div>
+    </div>
+  </div>
+  <p class="small muted">בתלת־מופעי, U הוא המתח בין הפאזות. P בוואט, S בוולט־אמפר (VA) והזרם באמפר. נוסחה עם נצילות מופיעה <a href="#efficiency">בפרק על נצילות</a>.</p>
+</section>
+
+<section id="pqs" data-title="שלושת ההספקים: P, Q, S">
+  <h2>שלושת ההספקים: P, Q, S</h2>
+  <p class="lead">לפני שמחברים את כל הצרכנים, צריך להבין מה מחברים. שלושת הסימונים מתארים שלושה היבטים של אותה העמסה חשמלית.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>סימון ויחידה</th><th>מה הוא אומר?</th></tr></thead>
+      <tbody>
+        <tr id="power-p"><td><span class="tex">P\,[\text{kW}]</span></td><td><strong>הספק פעיל:</strong> אנרגיה ליחידת זמן שמועברת לעבודה, לחימום, לתאורה וכדומה. לא כל P הוא עבודה שימושית: הוא כולל גם הפסדים.</td></tr>
+        <tr id="power-q"><td><span class="tex">Q\,[\text{kVAr}]</span></td><td><strong>הספק היגבי:</strong> חילופי אנרגיה עם שדות מגנטיים וחשמליים. גם הוא תורם לזרם.</td></tr>
+        <tr id="power-s"><td><span class="tex">S\,[\text{kVA}]</span></td><td><strong>הספק מדומה:</strong> גודל ההעמסה החשמלית שנובע מהשילוב של P ו־Q.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="figure narrow" id="cos-phi">
+    <svg class="dia" viewBox="0 0 340 190" role="img" aria-label="משולש ההספקים: P של 3 קילוואט, Q של 2.25 קילוואר, S של 3.75 קילוולט־אמפר, והזווית φ של 36.87 מעלות">
+      <polygon class="tri-fill" points="40,152 220,152 220,17"/>
+      <line class="vec-p" x1="40.0" y1="152.0" x2="214.6" y2="152.0"/><polygon class="vec-p-head" points="220.0,152.0 211.0,155.5 211.0,148.5"/>
+      <line class="vec-q" x1="220.0" y1="152.0" x2="220.0" y2="22.4"/><polygon class="vec-q-head" points="220.0,17.0 223.5,26.0 216.5,26.0"/>
+      <line class="vec-s" x1="40.0" y1="152.0" x2="215.7" y2="20.2"/><polygon class="vec-s-head" points="220.0,17.0 214.9,25.2 210.7,19.6"/>
+      <path class="right" d="M208 152 V140 H220"/>
+      <path class="angle" d="M88 152 A48 48 0 0 0 78.4 123.2"/>
+      <text class="vec-p-text" x="130" y="176" text-anchor="middle">P = 3 kW</text>
+      <text class="vec-q-text" x="230" y="82">Q = 2.25</text>
+      <text class="vec-q-text" x="230" y="100">kVAr</text>
+      <text class="vec-s-text" x="96" y="64" text-anchor="middle">S = 3.75 kVA</text>
+      <text class="dim-text" x="96" y="144">φ = 36.87°</text>
+    </svg>
+    <figcaption class="small muted">דוגמת עזר: עומס השראי בעל <span class="tex">P = 3\,\text{kW}</span> ומקדם הספק 0.8. האיור אינו מתאר אורך פיזי.</figcaption>
+  </figure>
+  <div class="grid-2">
+    <div class="formula"><div class="tex-block">\cos\varphi = \frac{P}{S}</div></div>
+    <div class="formula"><div class="tex-block">S = \sqrt{P^2 + Q^2}</div></div>
+  </div>
+  <div class="tex-block">S = \frac{3}{0.8} = 3.75\,\text{kVA}</div>
+  <div class="tex-block">Q = \sqrt{3.75^2 - 3^2} = 2.25\,\text{kVAr}</div>
+  <p class="callout"><strong>השלמת הבנה:</strong> האות S נקראת ״הספק מדומה״, אבל העומס על המקור ועל הכבלים אינו מדומה. הזרם תלוי גם ב־Q, ולכן לא מספיק לסכם רק קילוואטים כשבוחרים כבלים.</p>
+  <p class="small muted">בהקשר הזה מניחים מצב סינוסואידלי; לעומס השראי Q חיובי. נוסחאון מה״ט פברואר 2026, עמ׳ 6.</p>
+</section>
+
+<section id="group-load" data-title="ממכשיר אחד לקבוצת צרכנים">
+  <h2>ממכשיר אחד לקבוצת צרכנים</h2>
+  <p class="lead">לכל קבוצת צרכנים מחשבים <strong>הספק עם זווית</strong> לפי נוסחת המרצה. את ההספקים מחברים במחשבון.</p>
+  <div class="formula big" id="group-formula"><div class="tex-block">\underline{S} = \left(\frac{n \cdot P \cdot K}{\cos\varphi}\right) \angle\, \varphi</div></div>
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="tex">n \times P</span></h3>
+      <p class="small">מספר המכשירים כפול ההספק החשמלי של מכשיר אחד. זה ההספק אם כולם פועלים בעומס הנקוב.</p>
+    </div>
+    <div class="card" id="simultaneity">
+      <h3><span class="tex">K</span>: מקדם בו־זמניות</h3>
+      <p class="small">החלק מהעומס שנלקח בחשבון כעומס משותף, לפי נתוני התרגיל או בסיס תכנוני מתאים.</p>
+    </div>
+  </div>
+  <div class="machines" role="img" aria-label="עשר מכונות, שבע מסומנות כפעילות: המחשה למקדם בו־זמניות 0.7">
+    <span class="m on">M<small>1</small></span><span class="m on">M<small>2</small></span><span class="m on">M<small>3</small></span><span class="m on">M<small>4</small></span><span class="m on">M<small>5</small></span><span class="m on">M<small>6</small></span><span class="m on">M<small>7</small></span><span class="m">M<small>8</small></span><span class="m">M<small>9</small></span><span class="m">M<small>10</small></span>
+  </div>
+  <p class="small muted center">7 מתוך 10: המחשה ל־70% מהעומס. <span class="tex">K = 0.7</span> אינו מחייב שבכל רגע יפעלו בדיוק שבע מכונות.</p>
+  <p><strong>דוגמת עזר:</strong> 10 מכונות, כל אחת 2kW; מקדם בו־זמניות 0.7 ומקדם הספק 0.8.</p>
+  <div class="tex-block">P_{group} = 10 \cdot 2 \cdot 0.7 = 14\,\text{kW}</div>
+  <p>כעת עוברים להספק המדומה של הקבוצה. מקדם הבו־זמניות כבר הובא בחשבון, ולא מכפילים בו שוב.</p>
+  <div class="tex-block">S_{group} = \frac{14}{0.8} = 17.5\,\text{kVA}</div>
+  <div class="tex-block">\varphi = \cos^{-1}(0.8) = 36.87^\circ</div>
+  <div class="result"><div class="tex-block">\underline{S}_{group} = 17.5 \angle 36.87^\circ\,\text{kVA}</div></div>
+  <p class="note" id="k-vs-pf"><strong>K ומקדם ההספק אינם אותו דבר.</strong> K מתאר כמה מהעומס פועל יחד; <span class="tex">\cos\varphi</span> מתאר את היחס בין P ל־S. גם כשהערכים המספריים שווים, התפקיד שונה.</p>
+</section>
+
+<section id="efficiency-hours" data-title="נצילות ושעות עבודה">
+  <h2>נצילות ושעות עבודה: מתי להשתמש?</h2>
+  <p class="lead">שני גורמים נוספים הופיעו על הלוח. משתמשים בהם רק כשהנתונים והנדרש מצדיקים זאת, ולא מוסיפים אותם אוטומטית לכל תרגיל.</p>
+  <p id="efficiency"><strong>נצילות <span class="tex">\eta</span> (אטא):</strong> היחס בין ההספק השימושי ביציאה להספק החשמלי הנכנס. בנוסחה התחתונה בלוח נכתב <span class="tex">\eta</span>, ולא הספרה 2.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 340 124" role="img" aria-label="מנוע בנצילות 0.90: נכנסים 10 קילוואט חשמליים, יוצאים 9 קילוואט מכניים, וקילוואט אחד הוא הפסדים">
+      <line class="flow-in" x1="16.0" y1="50.0" x2="104.8" y2="50.0"/><polygon class="flow-in-head" points="112.0,50.0 100.0,55.5 100.0,44.5"/>
+      <rect class="motor-box" x="116" y="24" width="108" height="52" rx="10"/>
+      <text x="170" y="46" text-anchor="middle" class="motor-text">מנוע</text>
+      <text x="170" y="66" text-anchor="middle" class="motor-text">η = 0.90</text>
+      <line class="flow-out" x1="228.0" y1="50.0" x2="318.8" y2="50.0"/><polygon class="flow-out-head" points="326.0,50.0 314.0,55.5 314.0,44.5"/>
+      <line class="flow-loss" x1="170.0" y1="78.0" x2="170.0" y2="106.6"/><polygon class="flow-loss-head" points="170.0,112.0 165.5,103.0 174.5,103.0"/>
+      <text class="vec-p-text" x="62" y="36" text-anchor="middle">10 kW</text>
+      <text class="dim-text" x="62" y="72" text-anchor="middle">הספק חשמלי נכנס</text>
+      <text class="vec-q-text" x="276" y="36" text-anchor="middle">9 kW</text>
+      <text class="dim-text" x="276" y="72" text-anchor="middle">הספק מכני יוצא</text>
+      <text class="loss-text" x="180" y="104" text-anchor="end" direction="rtl">1 kW הפסדים</text>
+    </svg>
+    <figcaption class="small muted">כדי להוציא 9 קילוואט מכניים בנצילות 90%, המנוע צורך 10 קילוואט חשמליים.</figcaption>
+  </figure>
+  <div class="tex-block">P_{in} = \frac{P_{out}}{\eta} = \frac{9}{0.9} = 10\,\text{kW}</div>
+  <div class="grid-2">
+    <div class="formula"><div class="tex-block">S = \frac{n \cdot P_{out} \cdot K}{\eta \cdot \cos\varphi}</div></div>
+    <div class="formula"><div class="tex-block">I_b = \frac{P_{out}}{\sqrt{3} \cdot U \cdot \eta \cdot \cos\varphi}</div></div>
+  </div>
+  <p class="callout">בשתי שאלות המבחן, ההספק בטבלה מוגדר ״הספק חשמלי לצרכן״. לכן לא מחלקים אותו בנצילות נוספת.</p>
+  <h3 id="working-hours">יחס שעות עבודה <span class="tex">h/24</span></h3>
+  <p>משקלל פעולה במשך חלק מהיממה. בעומס קבוע, עם אותו מקדם הספק בזמן הפעולה, אפשר להשתמש בו לחישוב רכיבי ההספק הממוצעים על פני יממה.</p>
+  <div class="tex-block">\underline{S}_{avg} = \left(\frac{n \cdot P \cdot K}{\cos\varphi} \cdot \frac{h}{24}\right) \angle\, \varphi</div>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 340 112" role="img" aria-label="עומס של 10 קילוואט במשך 8 שעות, ואפס ב־16 השעות האחרות. הממוצע היומי 3.33 קילוואט">
+      <rect class="hours-on" x="40" y="22" width="95" height="64"/>
+      <text class="hours-text" x="87.5" y="58" text-anchor="middle" direction="rtl">8 שעות עבודה</text>
+      <text class="dim-text" x="228" y="46" text-anchor="middle" direction="rtl">16 שעות ללא עומס</text>
+      <line class="avg-line" x1="40" y1="65" x2="320" y2="65"/>
+      <line class="axis" x1="40" y1="86" x2="322" y2="86"/>
+      <polygon class="axis-head" points="330,86 321,82.5 321,89.5"/>
+      <text class="dim-text" x="34" y="27" text-anchor="end">10</text>
+      <text class="avg-text" x="34" y="69" text-anchor="end">3.33</text>
+      <text class="dim-text" x="40" y="102" text-anchor="middle">0</text>
+      <text class="dim-text" x="135" y="102" text-anchor="middle">8</text>
+      <text class="dim-text" x="318" y="102" text-anchor="middle">24 h</text>
+    </svg>
+    <figcaption class="small muted">דוגמת עזר: 10 קילוואט במשך 8 שעות הם 80 קילוואט־שעה ביממה, בממוצע 3.33 קילוואט. בזמן ההפעלה עדיין נדרשים 10 קילוואט.</figcaption>
+  </figure>
+  <p class="note">לא בוחרים מפסק או כבל לפי הממוצע היומי במקום זרם העבודה המרבי. חלוקה ב־2 תופיע רק בהנחה נפרדת, למשל שני גנרטורים שחולקים עומס שווה.</p>
+</section>
+
+<section id="phasor-sum" data-title="הרחבת רשות: להבין את החיבור">
+  <h2>הרחבת רשות: להבין את החיבור</h2>
+  <p class="lead">בפתרון הראשי מחברים במחשבון הספקים בגודל ובזווית. הפירוק לרכיבים כאן הוא הרחבת הבנה בלבד, ואינו שלב חובה.</p>
+  <div class="formula"><div class="tex-block">\underline{S} = S \angle \varphi = P + jQ</div></div>
+  <p>הרכיב ההיגבי מאונך לרכיב הפעיל. מחברים כל סוג רכיב בנפרד; בדרך הראשית המחשבון עושה זאת בשבילנו.</p>
+  <figure class="figure narrow">
+    <svg class="dia" viewBox="0 0 300 150" role="img" aria-label="חיבור של שני גדלים בכיוונים שונים: 5 בזווית 0 ועוד 5 בזווית 60 נותנים 8.66 בזווית 30, ולא 10">
+      <line class="dim-dot" x1="225.0" y1="11.4" x2="225.0" y2="124"/>
+      <line class="vec-p" x1="30.0" y1="124.0" x2="154.6" y2="124.0"/><polygon class="vec-p-head" points="160.0,124.0 151.0,127.5 151.0,120.5"/>
+      <line class="vec-q" x1="160.0" y1="124.0" x2="222.3" y2="16.1"/><polygon class="vec-q-head" points="225.0,11.4 223.5,21.0 217.5,17.5"/>
+      <line class="vec-s" x1="30.0" y1="124.0" x2="220.3" y2="14.1"/><polygon class="vec-s-head" points="225.0,11.4 219.0,18.9 215.5,12.9"/>
+      <text class="vec-p-text" x="95" y="143" text-anchor="middle">5∠0°</text>
+      <text class="vec-q-text" x="202.5" y="71.7">5∠60°</text>
+      <text class="vec-s-text" x="104" y="56" text-anchor="middle">8.66∠30°</text>
+    </svg>
+    <figcaption class="small muted">מחברים גם את הכיוון: <span class="tex">8.66 \neq 5 + 5</span>, כי אלה אינם גדלים באותו כיוון. דוגמה מתמטית להמחשה.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><strong>מפרקים כל קבוצה לרכיבים:</strong> <span class="tex">P_i = S_i \cos\varphi_i</span>; <span class="tex">Q_i = P_i \tan\varphi_i</span></li>
+    <li><strong>מחברים רכיבים מאותו סוג:</strong> <span class="tex">P_T = \Sigma P_i</span>; <span class="tex">Q_T = \Sigma Q_i</span></li>
+    <li><strong>חוזרים לגודל ולזווית הכוללים:</strong> <span class="tex">S_T = \sqrt{P_T^2 + Q_T^2}</span>, <span class="tex">\varphi_T = \tan^{-1}(Q_T/P_T)</span></li>
+  </ol>
+  <p class="note">לא מחברים את הזוויות זו לזו, ולא עושים ממוצע רגיל של מקדמי ההספק. הסימן <span class="tex">\Sigma</span> פירושו ״סכום של כל הקבוצות״.</p>
+</section>
+
+<section id="regulations-book" data-title="ספר תקנות החשמל: מתי ואיך פותחים?">
+  <h2>ספר תקנות החשמל: מתי ואיך פותחים?</h2>
+  <p class="lead">את נתוני העומס לוקחים מהשאלה, ומהם מחשבים הספק וזרם. <strong>כשמגיעים להתאמת ההגנה והכבלים, פותחים את הספר</strong> כדי לבחור דרישה, טבלה ומקדמים שמתאימים למתקן.</p>
+  <p><strong>הספר:</strong> ״חוק ותקנות בנושא חשמל״, המוסד לבטיחות ולגיהות, הדפסה מעודכנת ספטמבר 2026. כל ההפניות הן <strong>לעמוד המודפס</strong>.</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>מה מגיע מהשאלה?</h3>
+      <p class="small">ההספקים, הכמויות, <span class="tex">K</span>, <span class="tex">\cos\varphi</span>, המתח ותנאי ההתקנה. מהם מחשבים את S ואת <span class="tex">I_b</span>.</p>
+    </div>
+    <div class="card">
+      <h3>מה מחפשים בספר?</h3>
+      <p class="small">תנאי ההגנה, שיטת ההתקנה, הזרם המותר בכבל, תיקוני הסביבה ותנאי כבלים במקביל.</p>
+    </div>
+  </div>
+  <div class="table-wrap" id="book-map">
+    <table class="data">
+      <caption>מפת פתיחה קצרה לשיעור הזה</caption>
+      <thead><tr><th>מה צריך עכשיו?</th><th>פותחים בספר</th><th>מה בוחרים או בודקים?</th></tr></thead>
+      <tbody>
+        <tr><td>תנאי ההגנה</td><td>עמ׳ 372–373, תקנה 6</td><td>שני תנאי ההעמסה; <span class="tex">I_2</span> לפי סוג המבטח</td></tr>
+        <tr><td>שיטת ההתקנה</td><td>עמ׳ 397–400, תוספת 3</td><td>התיאור והאיור מפנים למספר טבלת הזרם</td></tr>
+        <tr><td>זרם מותר וחתך</td><td>עמ׳ 384–396, תוספת 2</td><td>טבלת השיטה והבידוד; עמודת החומר והמופעים</td></tr>
+        <tr><td>מקדמי תיקון</td><td>עמ׳ 380–383, טבלאות 1–7</td><td>טמפרטורה, פריסת הכבלים, מספרם ותנאי הקרקע</td></tr>
+        <tr><td>כבלים במקביל</td><td>עמ׳ 374–375, תקנה 8</td><td>התאמת הכבלים לפני חיבור יכולות הנשיאה</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="more">
+    <summary>איפה העמודים האלה בקבצי ה־PDF של הספר</summary>
+    <ul class="small">
+      <li>קובץ 304–381: עמוד 35 בקובץ הוא עמ׳ 372–373; עמוד 36 הוא עמ׳ 374–375; עמוד 39 הוא עמ׳ 380–381.</li>
+      <li>קובץ 382–457: עמוד 1 הוא עמ׳ 382–383; עמוד 6 הוא עמ׳ 392–393; עמודים 8–10 כוללים את שיטות ההתקנה בעמ׳ 397–400.</li>
+      <li>קובץ 1–149: עמ׳ 137–138 נמצאים בעמודים 71–72 בקובץ. פרק ההעמסה וההגנה מתחיל בעמ׳ 369 בספר.</li>
+    </ul>
+  </details>
+  <p class="callout"><strong>בכל שליפה מהספר:</strong> מזהים את השורה ואת העמודה, בודקים שהן מתאימות לנתוני השאלה, ורושמים איזה ערך נלקח ולאיזה חישוב הוא נכנס.</p>
+</section>
+
+<section id="cable-heating" data-title="לכבל יש מגבלת חימום">
+  <h2>לכבל יש מגבלת חימום</h2>
+  <p class="lead">אותו כבל יכול לשאת זרם שונה בתנאי התקנה שונים. מה שמשנה הוא לא רק שטח החתך שלו, אלא גם כמה טוב החום מתפזר.</p>
+  <div class="grid-2">
+    <figure class="figure">
+      <figcaption>כבל יחיד וסביבה מתאימה</figcaption>
+      <svg class="dia" viewBox="0 0 200 120" role="img" aria-label="כבל יחיד: החום מתפזר לכל הכיוונים">
+        <line class="heat-arrow" x1="100" y1="30" x2="100" y2="12"/><polygon class="heat-head" points="100,4 95.5,13 104.5,13"/>
+        <line class="heat-arrow" x1="100" y1="90" x2="100" y2="108"/><polygon class="heat-head" points="100,116 95.5,107 104.5,107"/>
+        <line class="heat-arrow" x1="70" y1="60" x2="48" y2="60"/><polygon class="heat-head" points="40,60 49,55.5 49,64.5"/>
+        <line class="heat-arrow" x1="130" y1="60" x2="152" y2="60"/><polygon class="heat-head" points="160,60 151,55.5 151,64.5"/>
+        <circle class="cable-outer" cx="100" cy="60" r="28"/>
+        <circle class="cable-ins" cx="100" cy="60" r="19"/>
+        <circle class="cable-core" cx="100" cy="60" r="11"/>
+      </svg>
+      <p class="small">פיזור החום נלקח בחשבון בטבלה.</p>
+    </figure>
+    <figure class="figure tint-amber-fig">
+      <figcaption>שלושה כבלים צמודים</figcaption>
+      <svg class="dia" viewBox="0 0 200 120" role="img" aria-label="שלושה כבלים צמודים: הכבלים מחממים זה את זה">
+        <path class="heat-arc" d="M62 34 Q75 18 88 34"/>
+        <path class="heat-arc" d="M112 34 Q125 18 138 34"/>
+        <circle class="cable-outer" cx="50" cy="68" r="24"/><circle class="cable-ins" cx="50" cy="68" r="16"/><circle class="cable-core" cx="50" cy="68" r="9"/>
+        <circle class="cable-outer" cx="100" cy="68" r="24"/><circle class="cable-ins" cx="100" cy="68" r="16"/><circle class="cable-core" cx="100" cy="68" r="9"/>
+        <circle class="cable-outer" cx="150" cy="68" r="24"/><circle class="cable-ins" cx="150" cy="68" r="16"/><circle class="cable-core" cx="150" cy="68" r="9"/>
+      </svg>
+      <p class="small">הכבלים מחממים זה את זה. מתקנים את הזרם המותר, לא את הצריכה.</p>
+    </figure>
+  </div>
+  <div class="table-wrap" id="cable-symbols">
+    <table class="data">
+      <thead><tr><th>סימון</th><th>מה הוא מתאר?</th></tr></thead>
+      <tbody>
+        <tr id="sym-ib"><td><span class="tex">I_b</span></td><td>זרם העבודה הממושך שהעומס דורש.</td></tr>
+        <tr id="sym-in"><td><span class="tex">I_n</span></td><td>הזרם הנקוב, או זרם הכוונון, של אמצעי ההגנה.</td></tr>
+        <tr id="sym-iz"><td><span class="tex">I_z</span></td><td>הזרם המתמיד המרבי לפי הטבלה, בתנאי הייחוס.</td></tr>
+        <tr id="sym-izp"><td><span class="tex">I'_z</span></td><td>הזרם המתמיד המרבי אחרי התאמה לתנאי ההתקנה.</td></tr>
+        <tr id="sym-ct"><td><span class="tex">C_T</span></td><td>מכפלת מקדמי התיקון הרלוונטיים; אין לו יחידות.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="formula" id="cable-limit"><div class="tex-block">I'_z = C_T \cdot I_z</div></div>
+  <p><strong>דוגמה:</strong> אם הטבלה נותנת 40A והמקדם הוא 0.8:</p>
+  <div class="result"><div class="tex-block">I'_z = 0.8 \cdot 40 = 32\,\text{A}</div></div>
+  <p class="callout"><strong>השלמת הבנה:</strong> המקדם לא גורם למכונה לצרוך פחות זרם. הוא אומר שבאותם תנאים <strong>מותר להעביר בכבל פחות זרם</strong>. אם העומס עדיין דורש 36A, צריך לשנות את הבחירה או את תנאי ההתקנה.</p>
+  <p class="small muted"><strong>פותחים בספר:</strong> עמ׳ 372–373, תקנה 6: הגדרות הזרמים ותנאי ההעמסה.</p>
+</section>
+
+<section id="correction-factors" data-title="שבעת מקדמי התיקון">
+  <h2>שבעת מקדמי התיקון: בוחרים, לא אוספים</h2>
+  <p class="lead"><strong>מתחילים בספר, עמ׳ 397–400:</strong> בוחרים שיטת התקנה לפי התיאור והאיור, וקוראים את טבלת הזרם שהיא מפנה אליה. אחר כך בוחרים רק את תיקוני הסביבה המתאימים.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>מקדם</th><th>מה הוא מתקן?</th><th>עמ׳ / טבלה</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tex">C_1</span></td><td>טמפרטורת האוויר</td><td>380 / 1</td></tr>
+        <tr><td><span class="tex">C_2</span></td><td>טמפרטורת הקרקע</td><td>381 / 2</td></tr>
+        <tr><td><span class="tex">C_3</span></td><td>התנגדות תרמית סגולית של הקרקע</td><td>381 / 3</td></tr>
+        <tr><td><span class="tex">C_4</span></td><td>קיבוץ כבלים באוויר</td><td>382 / 4</td></tr>
+        <tr><td><span class="tex">C_5</span></td><td>כבלים חד־גידיים ורב־גידיים ישירות באדמה (שיטה ל״א)</td><td>382 / 5</td></tr>
+        <tr><td><span class="tex">C_6</span></td><td>חד־גידיים בצינורות באדמה; כל כבל בצינור נפרד</td><td>383 / 6</td></tr>
+        <tr><td><span class="tex">C_7</span></td><td>רב־גידיים בצינורות באדמה; כל כבל בצינור נפרד</td><td>383 / 7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid-2">
+    <div class="card tint-blue">
+      <h3>התקנה באוויר</h3>
+      <p class="small">טמפרטורת האוויר וקיבוץ:</p>
+      <div class="tex-block">C_T = C_1 \cdot C_4</div>
+    </div>
+    <div class="card tint-blue">
+      <h3>התקנה באדמה</h3>
+      <p class="small">טמפרטורת הקרקע, התנגדות תרמית ומקדם קיבוץ מתאים:</p>
+      <div class="tex-block">C_T = C_2 \cdot C_3 \cdot C_g</div>
+      <p class="small"><span class="tex">C_g</span> הוא אחד מ־<span class="tex">C_5</span>, <span class="tex">C_6</span> או <span class="tex">C_7</span>, לפי התצורה.</p>
+    </div>
+  </div>
+  <p class="note">לפי חלוקת המרצה: באוויר שני מקדמים, באדמה שלושה. כשגורם תיקון אינו משנה את התנאים, ערכו יכול להיות 1. <strong>אין להכפיל יחד מקדמים של שיטות חלופיות.</strong></p>
+  <p class="callout"><strong>השלמת הבנה:</strong> ״התנגדות תרמית״ היא התנגדות להעברת חום, לא התנגדות חשמלית. קרקע שמקשה על מעבר חום מקשה על הכבל להתקרר.</p>
+  <h3>איך קוראים את הטבלאות?</h3>
+  <ul class="small">
+    <li><strong>טבלאות 1–2:</strong> שורה לפי טמפרטורת האוויר או הקרקע; עמודה לפי דרגת הבידוד.</li>
+    <li><strong>טבלה 3:</strong> לפי ההתנגדות התרמית הסגולית של הקרקע.</li>
+    <li><strong>טבלה 4:</strong> שורה לפי סידור הכבלים; עמודה לפי מספר המעגלים או הכבלים הרב־גידיים.</li>
+    <li><strong>טבלאות 5–7:</strong> לפי ההטמנה, סוג הכבלים, מספרם והמרחק ביניהם.</li>
+  </ul>
+  <p class="small muted">הכינויים <span class="tex">C_1</span>–<span class="tex">C_7</span> מתאימים לטבלאות 1–7 בתוספת הראשונה בספר.</p>
+</section>
+
+<section id="three-conditions" data-title="שלושת הקשרים שחייבים לבדוק">
+  <h2>שלושת הקשרים שחייבים לבדוק</h2>
+  <p class="lead">אחרי חישוב זרם העבודה פותחים בספר את <strong>עמ׳ 372, תקנה 6(א)</strong>. התקנה נותנת שני תנאי הגנה ואת הקשר לתיקון הזרם הטבלאי, ונבדוק את שלושתם.</p>
+  <h3><span class="step">1</span> העומס, ההגנה ויכולת המוליך</h3>
+  <div class="result" id="condition-1"><div class="tex-block">I_b \le I_n \le I'_z</div></div>
+  <p class="small">משמאל: ההגנה אינה קטנה מזרם העבודה. מימין: הזרם הנקוב של ההגנה אינו גדול מיכולת המוליך אחרי התיקון.</p>
+  <h3><span class="step">2</span> הופכים ערך טבלאי לערך בתנאי ההתקנה</h3>
+  <div class="formula"><div class="tex-block">I'_z = C_T \cdot I_z</div></div>
+  <p class="small">זהו קשר חישובי; משבצים בו רק את המקדמים הרלוונטיים.</p>
+  <h3 id="test-current"><span class="step">3</span> בודקים את זרם הבדיקה הגבוה</h3>
+  <div class="formula"><div class="tex-block">I_2 \le 1.45 \cdot I'_z</div></div>
+  <p class="small"><span class="tex">I_2</span> הוא זרם הבדיקה הגבוה, שבו מובטחת פעולת המבטח בזמן המתאים. הוא אינו <span class="tex">I_k</span>. את ערכו מוצאים בטבלת סוגי המבטחים בעמ׳ 373.</p>
+  <p class="note"><strong>הגורם 1.45 אינו היתר להעביר בכבל 145% מהזרם המותר ברציפות.</strong> הוא חלק מתיאום פעולת ההגנה בעומס יתר.</p>
+  <h3 id="fuses">נתיכים: קוראים את תחום הזרם בעמ׳ 373</h3>
+  <p>לנתיך מעל 25A משתמשים ב־<span class="tex">I_2 = 1.6\,I_n</span>; בתחום <span class="tex">10\,\text{A} &lt; I_n \le 25\,\text{A}</span>, ב־<span class="tex">1.75\,I_n</span>. מכאן דרישת הכבל:</p>
+  <div class="grid-2">
+    <div class="card tint-blue"><div class="tex-block">I'_z \ge \frac{1.6}{1.45} I_n \approx 1.103\,I_n</div></div>
+    <div class="card tint-blue"><div class="tex-block">I'_z \ge \frac{1.75}{1.45} I_n \approx 1.207\,I_n</div></div>
+  </div>
+  <p class="small"><strong>באותה טבלה:</strong> מא״ז: <span class="tex">I_2 = 1.45\,I_n</span>; מפסק אוטומטי הניתן לכוונון: <span class="tex">I_2 = 1.3\,I_n</span>. בוחרים שורה לפי <strong>סוג המבטח</strong>, ורק אז מציבים את הזרם הנקוב או את זרם הכוונון. הכפלה ב־1.1 היא קירוב ליחס שמתאים לנתיך שבדוגמה, ולא כלל לכל הגנה.</p>
+</section>
+
+<section id="cable-marking" data-title="קוראים סימון של כבל">
+  <h2>קוראים סימון של כבל</h2>
+  <p class="lead">מזהים את <strong>חומר המוליך ואת בידוד הגידים</strong>. בספר, עמ׳ 373, תקנה 6(ג): PVC שייך לדרגת <bdi>70°C</bdi>, ו־XLPE ל־<bdi>90°C</bdi>. כך בוחרים את משפחת טבלאות הזרם.</p>
+  <figure class="figure narrow" id="cable-section">
+    <svg class="dia" viewBox="0 0 330 170" role="img" aria-label="חתך של כבל רב־גידי: שלושה מוליכים, בידוד סביב כל גיד ומעטפת חיצונית">
+      <circle class="cable-outer" cx="86" cy="85" r="72"/>
+      <circle class="cable-fill" cx="86" cy="85" r="60"/>
+      <circle class="ins-1" cx="64" cy="66" r="21"/><circle class="cable-core" cx="64" cy="66" r="11"/>
+      <circle class="ins-2" cx="108" cy="66" r="21"/><circle class="cable-core" cx="108" cy="66" r="11"/>
+      <circle class="ins-3" cx="86" cy="106" r="21"/><circle class="cable-core" cx="86" cy="106" r="11"/>
+      <polyline class="leader" points="108,66 168,46 174,46"/>
+      <text class="leader-text" x="178" y="50" text-anchor="end" direction="rtl">מוליך מתכתי: השטח A</text>
+      <polyline class="leader" points="127,72 168,86 174,86"/>
+      <text class="leader-text" x="178" y="90">בידוד סביב כל גיד</text>
+      <polyline class="leader" points="150,118 168,126 174,126"/>
+      <text class="leader-text" x="178" y="130">מעטפת חיצונית</text>
+    </svg>
+    <figcaption class="small muted">חתך עקרוני של כבל רב־גידי. A הוא שטח המתכת של מוליך אחד בממ״ר, לא קוטר הכבל ולא שטח המעטפת.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>סימון</th><th>משמעות במסגרת הסימון שנלמד</th></tr></thead>
+      <tbody>
+        <tr><td><strong>N</strong></td><td>סימון לפי משפחת התקנים הגרמנית; N לבדו אינו אומר נחושת.</td></tr>
+        <tr><td><strong>A</strong></td><td>מוליך אלומיניום. כשה־A חסר בדוגמאות האלה, המוליך מנחושת.</td></tr>
+        <tr><td><strong>2X</strong></td><td>בידוד XLPE (פוליאתילן מוצלב); בדוגמאות נלמדה טבלת בידוד <bdi>90°C</bdi>.</td></tr>
+        <tr><td><strong>Y</strong></td><td>PVC. אם זה בידוד או מעטפת, נקבע לפי מקום האות בסימון.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid-2">
+    <div class="card tint-blue">
+      <h3>N2XY</h3>
+      <p class="small">מוליכי נחושת; בידוד גידים XLPE ומעטפת PVC. טמפרטורת מוליך מרבית טיפוסית: <bdi>90°C</bdi>.</p>
+    </div>
+    <div class="card">
+      <h3>NAYY</h3>
+      <p class="small">מוליכי אלומיניום; בידוד PVC ומעטפת PVC. טבלת בידוד <bdi>70°C</bdi> בהקשר שנלמד.</p>
+    </div>
+  </div>
+  <p class="note"><strong>מעטפת PVC בכבל N2XY אינה הופכת את בידוד הגידים ל־<bdi>70°C</bdi>.</strong> טמפרטורת המוליך, טמפרטורת הסביבה וסוג המעטפת הם נתונים שונים.</p>
+  <h3 id="conductor-colors">צבעי המוליכים, כפי שנרשמו בלוח</h3>
+  <ul class="swatches">
+    <li><span class="swatch" style="--c1:#7a4a2a"></span>פאזה: חום</li>
+    <li><span class="swatch two" style="--c1:#7a4a2a;--c2:#e08a2c"></span>חום־כתום</li>
+    <li><span class="swatch two" style="--c1:#7a4a2a;--c2:#1d1d1d"></span>חום־שחור</li>
+    <li><span class="swatch" style="--c1:#3d7fbf"></span>אפס: כחול</li>
+    <li><span class="swatch stripes" style="--c1:#d9b51f;--c2:#3a8f3a"></span>הגנה: צהוב־ירוק</li>
+  </ul>
+  <p class="small muted">בחד־מופעי: חום, לפי הלוח. אפור לא נכתב בלוח, ואין להחליף בין שיטות סימון. צבע בלבד אינו זיהוי בטוח במתקן קיים. תיקון N וחומרי N2XY: הלוח ונתוני יצרן <a class="ref" href="#sources">[ה4]</a>.</p>
+</section>
+
+<section id="solution-map" data-title="מפת פתרון: לא מדלגים על שלב">
+  <h2>מפת פתרון: לא מדלגים על שלב</h2>
+  <p class="lead">זו הדרך שבה מחברים את נושאי השיעור לתרגיל אחד. אין צורך לנחש כבל מראש.</p>
+  <ol class="path path-wide">
+    <li><strong>מרכזים נתונים.</strong> סוג ההזנה, המתח, ההספקים, הכמויות, K ומקדמי ההספק; אחר כך נתוני הכבל והסביבה.</li>
+    <li><strong>מחשבים את ההספק הכולל.</strong> לכל קבוצה <span class="tex">S\angle\varphi</span> לפי נוסחת המרצה, ומחברים במחשבון את ההספקים עם הזוויות שלהם.</li>
+    <li><strong>מחשבים את זרם העבודה.</strong> בוחרים חד־מופעי או תלת־מופעי. ממירים kVA ל־VA; מחלקים בין מקורות רק אם השאלה מחייבת.</li>
+    <li class="tint"><strong>בוחרים את המבטח.</strong> <span class="tex">I_n \ge I_b</span> מהרשימה. בספר, עמ׳ 372: זה חלק מתנאי התיאום עם הכבל.</li>
+    <li class="tint"><strong>בוחרים תצורת כבלים ותיקונים.</strong> שיטות בעמ׳ 397–400; תיקונים בעמ׳ 380–383. בוחרים N וסידור כבלים.</li>
+    <li class="tint"><strong>מוצאים זרם טבלאי וחתך.</strong> <span class="tex">I_z \ge I_n/(N \cdot C_T)</span>. בספר: טבלת השיטה, ובה המתכת, המופעים והחתך.</li>
+    <li class="tint"><strong>בודקים, וחוזרים לפי הצורך.</strong> עמ׳ 372–373: שני תנאי ההגנה, כולל <span class="tex">I_2</span> לפי סוג המבטח.</li>
+  </ol>
+  <p class="callout" id="cyclic">מספר הכבלים משפיע על מקדם הקיבוץ, ולכן התהליך יכול להיות מחזורי: בוחרים N, מוצאים <span class="tex">C_4</span>, מחשבים ובודקים. <strong>כשמשנים N, חוזרים למקדם הקיבוץ.</strong></p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>מה מחפשים בספר תקנות החשמל?</th><th>עמודים</th></tr></thead>
+      <tbody>
+        <tr><td>תקנה 6: תנאי ההגנה וטבלת <span class="tex">I_2</span></td><td>372–373</td></tr>
+        <tr><td>טבלאות 1–7: מקדמי תיקון</td><td>380–383</td></tr>
+        <tr><td>תוספת שנייה: טבלאות זרם וחתך</td><td>384–396</td></tr>
+        <tr><td>תוספת שלישית: שיטות התקנה</td><td>397–400</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted"><strong>לפני שימוש בכבלים במקביל:</strong> בספר, עמ׳ 374–375, תקנה 8. בודקים תנאי התאמה וחלוקת זרם. הסימון N הוא מספר כבלי ההזנה, ו־n מספר הצרכנים.</p>
+</section>
+
+<section id="ship" data-title="תרגיל 1: האונייה">
+  <h2>תרגיל 1 | האונייה</h2>
+  <p class="source">שאלון 90624, קיץ 2024 (תשפ״ד), מועד א׳, שאלה 1 · בשיעור נלמדו סעיפים א׳–ג׳</p>
+  <div class="exam" id="ship-question">
+    <div class="exam-label">השאלה</div>
+    <p>מערכת החשמל של אונייה מוזנת בעזרת 2 גנרטורים בהספק 250kVA כל אחד, במתח 480V ובתדירות 60Hz. בטבלה מפורטים הצרכנים באונייה:</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>קבוצת צרכנים</th><th class="num">n</th><th class="num">P לצרכן [kW]</th><th class="num">K</th><th class="num"><span class="tex">\cos\varphi</span></th></tr></thead>
+        <tbody>
+          <tr><td>מכשירים ממונעים</td><td class="num">6</td><td class="num">3</td><td class="num">0.7</td><td class="num">0.95</td></tr>
+          <tr><td>מכונות קירור</td><td class="num">10</td><td class="num">5</td><td class="num">1</td><td class="num">0.95</td></tr>
+          <tr><td>תאורה</td><td class="num">1</td><td class="num">5</td><td class="num">1</td><td class="num">1</td></tr>
+          <tr><td>מיזוג אוויר</td><td class="num">1</td><td class="num">80</td><td class="num">1</td><td class="num">0.87</td></tr>
+          <tr><td>גילוי וכיבוי אש</td><td class="num">2</td><td class="num">33</td><td class="num">1</td><td class="num">0.9</td></tr>
+          <tr><td>מעליות / מעלונים</td><td class="num">3</td><td class="num">8</td><td class="num">0.85</td><td class="num">0.85</td></tr>
+          <tr><td>בתי תקע</td><td class="num">100</td><td class="num">3.6</td><td class="num">0.2</td><td class="num">0.95</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="parts">
+      <li><span class="part-letter">א.</span> מהו ההספק המדומה המקסימלי של האונייה?</li>
+      <li><span class="part-letter">ב.</span> בהנחה שחלוקת העומסים בין הגנרטורים זהה, מהו גודלו של המפסק הראשי בלוח החשמל של גנרטור בודד?</li>
+      <li><span class="part-letter">ג.</span> מהו מקדם ההעמסה של כל גנרטור, והאם ההעמסה מותרת? <span class="small muted">(הסעיף חתוך בצילום; כאן לפי הסיכום.)</span></li>
+    </ol>
+    <p class="small muted">ערכים נקובים של מפסקים אוטומטיים: 2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, …, 400, 500, 630, 800 אמפר ועוד. חלק מהרשימה חתוך בצילום.</p>
+  </div>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 340 176" role="img" aria-label="שני גנרטורים של 250 קילוולט־אמפר מזינים יחד את כל צרכני האונייה, כ־334.1 קילוולט־אמפר, וכל אחד נושא חצי מהעומס">
+      <rect class="panel-box" x="8" y="12" width="96" height="52" rx="8"/>
+      <text class="panel-title" x="56" y="34" text-anchor="middle" direction="rtl">גנרטור 1</text>
+      <text class="panel-value" x="56" y="54" text-anchor="middle">250 kVA</text>
+      <rect class="panel-box" x="8" y="112" width="96" height="52" rx="8"/>
+      <text class="panel-title" x="56" y="134" text-anchor="middle" direction="rtl">גנרטור 2</text>
+      <text class="panel-value" x="56" y="154" text-anchor="middle">250 kVA</text>
+      <path class="bus" d="M104 38 H150 V138 H104 M150 88 H184"/>
+      <polygon class="bus-head" points="194,88 184,83.5 184,92.5"/>
+      <rect class="panel-box to" x="196" y="52" width="140" height="72" rx="10"/>
+      <text class="panel-title" x="266" y="76" text-anchor="middle">כל צרכני האונייה</text>
+      <text class="panel-value" x="266" y="98" text-anchor="middle">S ≈ 334.1 kVA</text>
+      <text class="dim-text" x="266" y="116" text-anchor="middle">חצי מהעומס לכל גנרטור</text>
+    </svg>
+    <figcaption class="small muted">מודל הספקים: ההנחה בתרגיל היא חלוקת עומס שווה, לא הוראות חיבור גנרטורים.</figcaption>
+  </figure>
+  <p class="callout">כל P בטבלה הוא הספק חשמלי של צרכן יחיד. אין נתון נצילות ואין שעות עבודה, ולכן לא מוסיפים <span class="tex">\eta</span> או <span class="tex">h/24</span>. התדירות אינה נכנסת ישירות לחישובים האלה.</p>
+
+  <div class="part" id="ship-row1">
+    <h3><span class="step">א</span> מפרקים את השורה הראשונה</h3>
+    <p>נפתור בפירוט את קבוצת המכשירים הממונעים: <span class="tex">6 \times 3\,\text{kW}</span>, <span class="tex">K = 0.7</span>, <span class="tex">\cos\varphi = 0.95</span>. אותה פעולה חוזרת בכל אחת משבע השורות.</p>
+    <ol class="steps">
+      <li><strong>כמה הספק פעיל נלקח בחשבון?</strong> <span class="tex">P_1 = 6 \cdot 3 \cdot 0.7 = 12.6\,\text{kW}</span>. ששת המכשירים הם 18kW לפני בו־זמניות.</li>
+      <li><strong>מה זווית ההספק?</strong> <span class="tex">\varphi_1 = \cos^{-1}(0.95) = 18.1949^\circ</span>. שומרים את הספרות בחישוב ומציגים <bdi>18.19°</bdi>.</li>
+      <li><strong>מציבים בנוסחת המרצה:</strong> <span class="tex">\underline{S}_1 = (6 \cdot 3 \cdot 0.7/0.95) \angle 18.1949^\circ</span></li>
+    </ol>
+    <div class="result"><div class="tex-block">\underline{S}_1 \approx 13.26 \angle 18.19^\circ\,\text{kVA}</div><p>התוצאה מוכנה לחיבור במחשבון.</p></div>
+    <p class="small"><strong>רשות, אותה תוצאה ברכיבים:</strong> <span class="tex">Q_1 = 12.6 \cdot \tan 18.1949^\circ \approx 4.1414\,\text{kVAr}</span>, כלומר <span class="tex">\underline{S}_1 = 12.6 + j4.1414\,\text{kVA}</span>.</p>
+    <p class="note">P כבר כולל את מקדם הבו־זמניות. חלוקת P ב־<span class="tex">\cos\varphi</span> נותנת את S, ואין צורך לכפול שוב ב־n או ב־K.</p>
+  </div>
+
+  <div class="part" id="ship-groups">
+    <h3>מחברים את כל הקבוצות</h3>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>צרכנים</th><th class="num"><span class="tex">nPK</span> [kW]</th><th class="num"><span class="tex">S\angle\varphi</span> [kVA]</th><th class="num">Q [kVAr], רשות</th></tr></thead>
+        <tbody>
+          <tr><td>מכשירים ממונעים</td><td class="num">12.60</td><td class="num"><span class="tex">13.26\angle 18.19^\circ</span></td><td class="num">4.14</td></tr>
+          <tr><td>מכונות קירור</td><td class="num">50.00</td><td class="num"><span class="tex">52.63\angle 18.19^\circ</span></td><td class="num">16.43</td></tr>
+          <tr><td>תאורה</td><td class="num">5.00</td><td class="num"><span class="tex">5.00\angle 0^\circ</span></td><td class="num">0.00</td></tr>
+          <tr><td>מיזוג אוויר</td><td class="num">80.00</td><td class="num"><span class="tex">91.95\angle 29.54^\circ</span></td><td class="num">45.34</td></tr>
+          <tr><td>גילוי וכיבוי אש</td><td class="num">66.00</td><td class="num"><span class="tex">73.33\angle 25.84^\circ</span></td><td class="num">31.97</td></tr>
+          <tr><td>מעליות / מעלונים</td><td class="num">20.40</td><td class="num"><span class="tex">24.00\angle 31.79^\circ</span></td><td class="num">12.64</td></tr>
+          <tr><td>בתי תקע</td><td class="num">72.00</td><td class="num"><span class="tex">75.79\angle 18.19^\circ</span></td><td class="num">23.67</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tex-block">\underline{S}_T = \underline{S}_1 + \underline{S}_2 + \dots + \underline{S}_7</div>
+    <p class="small muted">במחשבון שומרים את הערכים המלאים ומעגלים רק בסוף.</p>
+    <div class="result"><div class="tex-block">\underline{S}_T \approx 334.13 \angle 23.68^\circ\,\text{kVA}</div><p>בתיעוד הלוח: <bdi>334.1∠23.67° kVA</bdi>.</p></div>
+    <p class="callout">חיבור רגיל של שבעת גדלי S היה נותן כ־335.97kVA. זה אינו החיבור המרוכב שהמרצה ביצע. בדיקת היגיון נוספת: S הכולל גדול מ־P הכולל, 306kW.</p>
+  </div>
+
+  <div class="part" id="ship-b">
+    <h3><span class="step">ב</span> המפסק של גנרטור בודד</h3>
+    <p><strong>רוצים את זרם הגנרטור הבודד</strong>, ולכן מחלקים תחילה את ההספק הכולל ב־2, בהתאם להנחה בשאלה.</p>
+    <div class="tex-block">S_G = \frac{S_T}{2} = \frac{334.12895}{2} \approx 167.0645\,\text{kVA}</div>
+    <p>ממירים ל־VA ובוחרים נוסחה תלת־מופעית:</p>
+    <div class="tex-block">I_b = \frac{S_G \cdot 1000}{\sqrt{3} \cdot U} = \frac{167.0645 \cdot 1000}{\sqrt{3} \cdot 480} \approx 200.95\,\text{A}</div>
+    <p>ברשימה שבשאלה, 200A נמוך מזרם העבודה. הערך הבא שאינו קטן ממנו הוא 250A.</p>
+    <div class="result"><div class="tex-block">I_n = 250\,\text{A} \qquad 200.95 \le 250</div></div>
+    <p class="small muted"><strong>מתי נעזרים בספר?</strong> עמ׳ 372, תקנה 6, מסביר את התנאי <span class="tex">I_b \le I_n</span>. כאן בוחרים 250A מרשימת השאלה; בסעיפים האלה לא נדרשת בחירת כבל מטבלת העמסה.</p>
+  </div>
+
+  <div class="part" id="ship-beta">
+    <h3><span class="step">ג</span> איזה חלק מיכולת הגנרטור מנוצל?</h3>
+    <p>מקדם העמסה <span class="tex">\beta</span> הוא ההספק בפועל חלקי ההספק הנקוב.</p>
+    <div class="tex-block">\beta = \frac{S_G}{S_{Gn}} = \frac{167.0645}{250} = 0.6683</div>
+    <div class="result"><div class="tex-block">\beta \approx 66.83\% &lt; 100\%</div></div>
+    <p>כל גנרטור מספק כ־67% מההספק המדומה הנקוב שלו. <strong>ההעמסה מותרת מבחינת הנתונים שבשאלה.</strong> זה אינו מקדם ההספק <span class="tex">\cos\varphi</span>.</p>
+    <p class="small muted">דיוק בחישוב: בלוח תועדו 167.05kVA ו־<span class="tex">\beta \approx 0.66</span>. כאן נשמרו ספרות בחישוב; בעיגול לשתי ספרות <span class="tex">\beta \approx 0.67</span>, והמסקנה לא משתנה. סעיפים ד׳–ה׳ לא נלמדו בשיעור.</p>
+  </div>
+</section>
+
+<section id="ichilov" data-title="תרגיל 2: אגף באיכילוב">
+  <h2>תרגיל 2 | אגף באיכילוב</h2>
+  <p class="source">שאלון 90624, קיץ 2023 (תשפ״ג), מועד א׳, שאלה 6 · בשיעור נלמדו סעיפים א׳–ג׳</p>
+  <div class="exam" id="ichilov-question">
+    <div class="exam-label">השאלה</div>
+    <p>בבית החולים איכילוב שבתל אביב מתכננים אגף חדש, ובו חדרי ניתוח נוירוכירורגיים, חדרי התאוששות ועוד. בטבלה מפורטים הצרכנים בכלל האגף:</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>צרכנים</th><th class="num">n</th><th class="num">P לצרכן [kW]</th><th class="num">K</th><th class="num"><span class="tex">\cos\varphi</span></th></tr></thead>
+        <tbody>
+          <tr><td>מכשירים ממונעים</td><td class="num">8</td><td class="num">3</td><td class="num">0.5</td><td class="num">0.95</td></tr>
+          <tr><td>מכונות הנשמה</td><td class="num">10</td><td class="num">5</td><td class="num">1</td><td class="num">0.95</td></tr>
+          <tr><td>תאורה</td><td class="num">1</td><td class="num">5</td><td class="num">1</td><td class="num">1</td></tr>
+          <tr><td>מיזוג אוויר</td><td class="num">1</td><td class="num">80</td><td class="num">1</td><td class="num">0.87</td></tr>
+          <tr><td>גילוי וכיבוי אש</td><td class="num">2</td><td class="num">33</td><td class="num">1</td><td class="num">0.9</td></tr>
+          <tr><td>מעליות / מעלונים</td><td class="num">4</td><td class="num">8</td><td class="num">0.85</td><td class="num">0.85</td></tr>
+          <tr><td>בתי תקע</td><td class="num">100</td><td class="num">3.6</td><td class="num">0.1</td><td class="num">0.95</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>לוח החשמל של האגף מקבל הזנה תלת־מופעית במתח 400V. קו ההזנה מותקן בתוך תעלה על גבי קיר. טמפרטורת הסביבה האופפת של הכבל נעה בין <bdi>30°C</bdi> ל־<bdi>40°C</bdi>, ובתעלה לא מותקנים מעגלים נוספים. הכבל בעל מוליכי נחושת ובידוד XLPE.</p>
+    <ol class="parts">
+      <li><span class="part-letter">א.</span> מהו ההספק המדומה המקסימלי של האגף?</li>
+      <li><span class="part-letter">ב.</span> מהו גודלו של המפסק הראשי של האגף בלוח החשמל של האגף?</li>
+      <li><span class="part-letter">ג.</span> חתך הכבלים ומספרם. <span class="small muted">(הסעיף חתוך בצילום; כאן לפי הסיכום.)</span></li>
+    </ol>
+  </div>
+  <p class="note">לא מעתיקים את תוצאות האונייה: כאן <span class="tex">n = 8</span> ו־<span class="tex">K = 0.5</span> במכשירים הממונעים, ארבע מעליות, ו־<span class="tex">K = 0.1</span> בבתי התקע. גם מתח ההזנה שונה. ואין כאן חלוקה בין שני גנרטורים: המפסק הראשי נושא את כל זרם האגף.</p>
+
+  <div class="part" id="ichilov-a">
+    <h3><span class="step">א</span> ההספק המדומה המקסימלי</h3>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>צרכנים</th><th class="num"><span class="tex">nPK</span> [kW]</th><th class="num"><span class="tex">S\angle\varphi</span> [kVA]</th><th class="num">Q [kVAr], רשות</th></tr></thead>
+        <tbody>
+          <tr><td>מכשירים ממונעים</td><td class="num">12.00</td><td class="num"><span class="tex">12.63\angle 18.19^\circ</span></td><td class="num">3.94</td></tr>
+          <tr><td>מכונות הנשמה</td><td class="num">50.00</td><td class="num"><span class="tex">52.63\angle 18.19^\circ</span></td><td class="num">16.43</td></tr>
+          <tr><td>תאורה</td><td class="num">5.00</td><td class="num"><span class="tex">5.00\angle 0^\circ</span></td><td class="num">0.00</td></tr>
+          <tr><td>מיזוג אוויר</td><td class="num">80.00</td><td class="num"><span class="tex">91.95\angle 29.54^\circ</span></td><td class="num">45.34</td></tr>
+          <tr><td>גילוי וכיבוי אש</td><td class="num">66.00</td><td class="num"><span class="tex">73.33\angle 25.84^\circ</span></td><td class="num">31.97</td></tr>
+          <tr><td>מעליות / מעלונים</td><td class="num">27.20</td><td class="num"><span class="tex">32.00\angle 31.79^\circ</span></td><td class="num">16.86</td></tr>
+          <tr><td>בתי תקע</td><td class="num">36.00</td><td class="num"><span class="tex">37.89\angle 18.19^\circ</span></td><td class="num">11.83</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="result"><div class="tex-block">\underline{S}_T \approx 303.74 \angle 24.59^\circ\,\text{kVA}</div><p>בתיעוד הלוח: <bdi>303.73∠24.58° kVA</bdi>. שני הערכים נותנים אותו זרם מעוגל.</p></div>
+  </div>
+
+  <div class="part" id="ichilov-b">
+    <h3><span class="step">ב</span> מהעומסים למפסק</h3>
+    <div class="tex-block">I_b = \frac{303.73 \cdot 1000}{\sqrt{3} \cdot 400} \approx 438.4\,\text{A}</div>
+    <div class="result"><div class="tex-block">I_n = 500\,\text{A} \qquad 438.4 &lt; 500</div></div>
+    <p class="callout">מפסק 400A קטן מדי; 500A הוא הערך הבא ברשימה. התוצאה 438.4A היא הזרם הקווי בכל פאזה במודל המאוזן, <strong>לא זרם שמחלקים שוב בשלוש</strong>.</p>
+  </div>
+
+  <div class="part" id="ichilov-c">
+    <h3><span class="step">ג</span> קוראים נכון את הטבלאות</h3>
+    <p id="method-vav"><strong>ספר, עמ׳ 397, תוספת שלישית:</strong> כבלים רב־גידיים בתעלה על קיר הם <strong>שיטה ו׳</strong>. היא מפנה לטבלה 90.4, לבידוד XLPE (<bdi>90°C</bdi>). המספר 90 אינו טמפרטורת האוויר.</p>
+    <h4 id="ichilov-c1">מקדם טמפרטורה <span class="tex">C_1</span></h4>
+    <p class="small">עמ׳ 380, טבלה 1: בשורה של 40 מעלות ובעמודה של בידוד 90 מעלות קוראים <span class="tex">C_1 = 0.95</span>.</p>
+    <div class="table-wrap narrow-table-wide">
+      <table class="data">
+        <thead><tr><th>טמפרטורת האוויר</th><th class="num">בידוד <bdi>70°C</bdi></th><th class="num">בידוד <bdi>90°C</bdi></th></tr></thead>
+        <tbody>
+          <tr><td><bdi>35°C</bdi></td><td class="num">1.00</td><td class="num">1.00</td></tr>
+          <tr><td><bdi>40°C</bdi></td><td class="num">0.93</td><td class="num hit">0.95</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 id="ichilov-c4">מקדם קיבוץ <span class="tex">C_4</span></h4>
+    <p class="small">עמ׳ 382, טבלה 4: בסיכום תועד שימוש בשורה 2, שכבה אחת על קיר, רצפה או מגש לא מחורר. בעמודה של 3 כבלים קוראים <span class="tex">C_4 = 0.79</span>. ההתאמה של הפריסה לשורה צריכה להיות מבוססת.</p>
+    <div class="table-wrap narrow-table-wide">
+      <table class="data">
+        <thead><tr><th>מספר כבלים, שורה 2</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr></thead>
+        <tbody>
+          <tr><td>מקדם קיבוץ</td><td class="num">1.00</td><td class="num">0.85</td><td class="num hit">0.79</td><td class="num">0.75</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout"><strong>למה קוראים גם את תיאור השורה?</strong> מספר הכבלים לבדו אינו מספיק. הנתון ״אין מעגלים נוספים בתעלה״ אינו מבטל את החימום ההדדי של שלושת כבלי ההזנה, והמילים ״בתוך תעלה״ אינן מוכיחות התאמה לשורה 2.</p>
+    <div class="formula"><div class="tex-block">\begin{aligned} C_T &amp;= C_1 \cdot C_4 = 0.95 \cdot 0.79 \\ &amp;= 0.7505 \approx 0.75 \end{aligned}</div></div>
+    <h4 id="ichilov-iz">עמ׳ 392: קוראים את הזרם לפי חתך</h4>
+    <div class="table-wrap narrow-table-wide">
+      <table class="data">
+        <thead><tr><th>טבלה 90.4: נחושת, תלת־מופעי</th><th class="num">70 ממ״ר</th><th class="num">95 ממ״ר</th><th class="num">120 ממ״ר</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tex">I_z</span></td><td class="num">186A</td><td class="num">224A</td><td class="num">257A</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">בטבלה 90.4 בוחרים נחושת, ואז מעגל תלת־מופעי, ואז את שורת החתך. שיטה י׳, שמופיעה בעמ׳ 398 לתעלה שמשמשת גם שירותים אחרים, מפנה גם היא ל־90.4.</p>
+    <p class="note"><strong>חלופת קיבוץ:</strong> 3 כבלים מקובצים, טבלה 4, שורה 1: <span class="tex">C_4 = 0.70</span> ו־<span class="tex">C_T = 0.665</span>. נדרש <span class="tex">I_z \ge 500/(3 \cdot 0.665) = 250.63\,\text{A}</span>, ובטבלה 90.4 חתך של 120 ממ״ר נותן 257A. היכולת הכוללת: 512.715A. החישוב בהמשך ממשיך עם חלופת שורה 2.</p>
+
+    <h4 id="ichilov-cables">איך בוחרים חתך ומספר כבלים?</h4>
+    <p>נמשיך בהנחת שורה 2: <span class="tex">C_4 = 0.79</span>, <span class="tex">C_T \approx 0.75</span>. N הוא מספר הכבלים המקבילים. הסידור הזה הוא הנחה שצריך לנמק, ולא נתון מפורש בשאלה.</p>
+    <div class="formula"><div class="tex-block">I'_{z,total} = N \cdot C_T \cdot I_z</div></div>
+    <div class="tex-block">\begin{aligned} I'_{z,total} &amp;= 3 \cdot 0.75 \cdot 257 = 578.25\,\text{A} \\ &amp;\Rightarrow\; 438.4 \le 500 \le 578.25 \end{aligned}</div>
+    <p><strong>אפשר לרדת לחתך קטן יותר?</strong> מוצאים את הזרם הטבלאי המזערי שנדרש לכל אחד משלושת הכבלים:</p>
+    <div class="tex-block">I_{z,required} \ge \frac{I_n}{N \cdot C_T} = \frac{500}{3 \cdot 0.75} = 222.22\,\text{A}</div>
+    <p>חוזרים לאותה עמודה בספר: 70 ממ״ר נותנים 186A ולא מספיקים; 95 ממ״ר נותנים 224A, מעל 222.22A. לכן בודקים 95 ממ״ר:</p>
+    <div class="result"><div class="tex-block">\begin{aligned} I'_{z,total} &amp;= 3 \cdot 0.75 \cdot 224 = 504\,\text{A} \\ &amp;\Rightarrow\; 438.4 \le 500 \le 504 \end{aligned}</div></div>
+    <p class="callout">בתצורה המונחת כאן, שלושה כבלים עם מוליכי מופע של 95 ממ״ר מקיימים את התנאי הראשון. זה החתך הקטן המתאים בטבלה לשלושה כבלים ולמקדם הזה. צריך להשלים גם את בדיקת <span class="tex">I_2</span>, ותצורה אחרת מחייבת חישוב מחדש.</p>
+    <p id="ichilov-two-cables"><strong>עוברים לשני כבלים?</strong> חוזרים לעמ׳ 382, טבלה 4, שורה 2, עמודה 2: <span class="tex">C_4 = 0.85</span>.</p>
+    <div class="tex-block">2 \cdot (0.95 \cdot 0.85) \cdot 257 = 415.055\,\text{A} &lt; 500\,\text{A}</div>
+    <p class="small muted">המקדם מתעדכן עם מספר הכבלים. לשני כבלים מקובצים בשורה 1 המקדם הוא 0.80, ואין לערבב בין השורות.</p>
+
+    <h4 id="parallel-cables">שלושה כבלים: מה זורם בכל אחד?</h4>
+    <p><strong>כבלים במקביל:</strong> בספר, עמ׳ 374–375, תקנה 8. בודקים התאמה בחומר, בחתך, באורך, בחיבורים, בהתקנה ובבידוד. כאן מוצגת חלופת 95 ממ״ר בהנחת שורה 2 וחלוקת זרם שווה.</p>
+    <figure class="figure">
+    <svg class="dia" viewBox="0 0 340 214" role="img" aria-label="שלושה כבלי הזנה במקביל בין לוח מזין של 500 אמפר ללוח האגף של 438.4 אמפר. בכל כבל 146.1 אמפר, והמותר בכל אחד 168 אמפר">
+      <rect class="panel-box" x="8" y="80" width="80" height="54" rx="8"/>
+      <text class="panel-title" x="48" y="102" text-anchor="middle">לוח מזין</text>
+      <text class="panel-value" x="48" y="122" text-anchor="middle">500 A</text>
+      <rect class="panel-box to" x="252" y="80" width="80" height="54" rx="8"/>
+      <text class="panel-title" x="292" y="102" text-anchor="middle">לוח האגף</text>
+      <text class="panel-value" x="292" y="122" text-anchor="middle">438.4 A</text>
+      <path class="bus" d="M88 107 H112 M112 30 V184 M228 30 V184"/>
+      <line class="bus" x1="228.0" y1="107.0" x2="245.6" y2="107.0"/><polygon class="bus-head" points="251.0,107.0 242.0,111.5 242.0,102.5"/>
+      <line class="cable" x1="112" y1="30" x2="228" y2="30"/><rect class="cable-tag" x="122" y="18" width="96" height="24" rx="6"/><text class="cable-text" x="170" y="35" text-anchor="middle">146.1 ≤ 168 A</text>
+      <line class="cable" x1="112" y1="107" x2="228" y2="107"/><rect class="cable-tag" x="122" y="95" width="96" height="24" rx="6"/><text class="cable-text" x="170" y="112" text-anchor="middle">146.1 ≤ 168 A</text>
+      <line class="cable" x1="112" y1="184" x2="228" y2="184"/><rect class="cable-tag" x="122" y="172" width="96" height="24" rx="6"/><text class="cable-text" x="170" y="189" text-anchor="middle">146.1 ≤ 168 A</text>
+    </svg>
+      <figcaption class="small muted">שלושה כבלי הזנה במקביל, לא שלוש פאזות: כל ענף הוא כבל הזנה שלם. האיור מניח חלוקת זרם שווה ומציג את הזרם בכל מוליך מופע.</figcaption>
+    </figure>
+    <div class="grid-2">
+      <div class="card">
+        <h4>מה כל כבל מעביר?</h4>
+        <div class="tex-block">\frac{438.4}{3} \approx 146.1\,\text{A}</div>
+        <p class="small">חלוקת זרם העבודה, בהנחה שהכבלים המקבילים מתאימים.</p>
+      </div>
+      <div class="card">
+        <h4>כמה מותר בכל כבל?</h4>
+        <div class="tex-block">0.75 \cdot 224 = 168\,\text{A}</div>
+        <p class="small">ולכן היכולת של שלושת הכבלים היא 504A.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>בהנחת שורה 2</th><th class="num"><span class="tex">I'_z</span> כולל</th><th class="num">מרווח מעל <span class="tex">I_n = 500\,\text{A}</span></th></tr></thead>
+        <tbody>
+          <tr><td>3 כבלים, 120 ממ״ר</td><td class="num">578.25A</td><td class="num">78.25A</td></tr>
+          <tr><td>3 כבלים, 95 ממ״ר</td><td class="num">504A</td><td class="num">4A</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">ל־95 ממ״ר מתקבל מרווח קטן מעל 500A בהנחת שורה 2. בתצורה המקובצת של שורה 1, 3×95 נותנים 446.88A ואינם מספיקים למפסק; 3×120 נותנים 512.715A.</p>
+    <p id="ichilov-i2"><strong>בספר, עמ׳ 373, להשלמת הבדיקה:</strong> בוחרים במפורש מפסק אוטומטי הניתן לכוונון, מכוון ל־500A. בטבלת סוגי המבטחים קוראים <span class="tex">I_2 = 1.3\,I_n</span>.</p>
+    <div class="result"><div class="tex-block">\begin{aligned} I_2 &amp;= 1.3 \cdot 500 = 650\,\text{A} \\ &amp;\le 1.45 \cdot 504 = 730.8\,\text{A} \end{aligned}</div></div>
+    <p class="small muted">בלי עיגול של <span class="tex">C_T</span> מתקבלים 504.336A ל־95 ממ״ר ו־578.6355A ל־120 ממ״ר, בהנחת שורה 2. נבדקה העמסת יתר; קצר, מפל מתח וחתכי האפס וההגנה אינם מושלמים כאן.</p>
+  </div>
+</section>
+
+<section id="exam-method" data-title="איך כותבים פתרון עצמאי למבחן?">
+  <h2>איך כותבים פתרון עצמאי למבחן?</h2>
+  <p class="lead">בכל סעיף, באותו סדר: <strong>נתונים ← נדרש ← נוסחה והסבר ← הצבה ← חישוב ← תשובה עם יחידות ← בדיקה.</strong></p>
+  <ol class="steps">
+    <li><strong>נתונים ונדרש.</strong> רושמים מה ידוע ומה מבקשים עכשיו. מפרידים בין נתון של צרכן יחיד, של קבוצת צרכנים, של כל המתקן ושל מקור בודד.</li>
+    <li><strong>שורת עומס אחת.</strong> <span class="tex">\underline{S}_i = (n \cdot P \cdot K/\cos\varphi_i) \angle \varphi_i</span>. קודם מוצאים את הזווית בעזרת קוסינוס הפוך, במעלות, ושומרים את הערכים המלאים.</li>
+    <li><strong>סכום העומסים.</strong> מחברים במחשבון את כל <span class="tex">S\angle\varphi</span> ומקבלים גודל וזווית כוללים. הפירוק ל־P ו־Q הוא רשות.</li>
+    <li><strong>זרם ומפסק.</strong> מחשבים זרם ובוחרים <span class="tex">I_n \ge I_b</span> מהרשימה. בספר, עמ׳ 372: בחירת המפסק צריכה להתאים גם ליכולת הכבל המתוקנת.</li>
+    <li><strong>מוליכים.</strong> בספר: השיטה בעמ׳ 397–400; המקדמים בעמ׳ 380–383; טבלת הזרם לפי השיטה. רושמים מאיזו שורה ועמודה נלקח כל ערך, ואז בוחרים חתך.</li>
+    <li><strong>בדיקה ותשובה.</strong> עמ׳ 372–373: מציגים את שני תנאי ההעמסה עם המספרים, ואת <span class="tex">I_2</span> לפי סוג המבטח. מציינים מספר כבלים, חתך לכל מוליך מופע, חומר ובידוד.</li>
+  </ol>
+  <p class="callout"><strong>בדיקות היגיון קצרות:</strong> <span class="tex">S \ge P</span>; חלוקת עומס לשני מקורות מחלקת את ההספק של כל מקור; אם <span class="tex">C_T &lt; 1</span>, היכולת המתוקנת קטנה מהערך הטבלאי; המפסק לא יכול להיות גדול מהיכולת המתוקנת.</p>
+  <div class="table-wrap" id="confusing-symbols">
+    <table class="data">
+      <caption>סימונים שעלולים להתבלבל</caption>
+      <thead><tr><th>סימונים</th><th>ההבחנה</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tex">n</span> / <span class="tex">N</span></td><td>מספר צרכנים / מספר כבלים מקבילים</td></tr>
+        <tr><td><span class="tex">K</span> / <span class="tex">\cos\varphi</span> / <span class="tex">\eta</span></td><td>בו־זמניות / מקדם הספק / נצילות</td></tr>
+        <tr><td><span class="tex">S\,[\text{kVA}]</span> / <span class="tex">A\,[\text{mm}^2]</span></td><td>הספק מדומה / שטח חתך; בטבלאות מסוימות גם החתך מסומן S</td></tr>
+        <tr><td><span class="tex">I_z</span> / <span class="tex">I'_z</span></td><td>ערך טבלאי / ערך אחרי תיקון</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fault-loop" data-title="טבלת העזר מעמוד 138">
+  <h2>טבלת העזר מעמוד 138</h2>
+  <p class="lead"><strong>ספר, עמ׳ 137–138, תקנה 42(א)(2):</strong> טבלת עזר ללולאת תקלה ולניתוק. היא חלה על נתיכי gL או על מא״ז לפי ת״י 745, אופיין L. <strong>היא אינה טבלת העמסה לבחירת חתך.</strong></p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th class="num"><span class="tex">I_n\,[\text{A}]</span></th><th class="num"><span class="tex">Z_1\,[\Omega]</span></th><th class="num"><span class="tex">I_k\,[\text{A}]</span></th></tr></thead>
+      <tbody>
+        <tr><td class="num">6</td><td class="num">8.85</td><td class="num">26</td></tr>
+        <tr><td class="num">10</td><td class="num">4.89</td><td class="num">47</td></tr>
+        <tr><td class="num hit">16</td><td class="num hit">3.19</td><td class="num hit">72</td></tr>
+        <tr><td class="num">20</td><td class="num">2.55</td><td class="num">90</td></tr>
+        <tr><td class="num">25</td><td class="num">1.91</td><td class="num">120</td></tr>
+        <tr><td class="num">32</td><td class="num">1.40</td><td class="num">164</td></tr>
+        <tr><td class="num">35</td><td class="num">1.25</td><td class="num">183</td></tr>
+        <tr><td class="num">40</td><td class="num">1.12</td><td class="num">205</td></tr>
+        <tr><td class="num">50</td><td class="num">0.92</td><td class="num">250</td></tr>
+        <tr><td class="num">63</td><td class="num">0.63</td><td class="num">360</td></tr>
+        <tr><td class="num">80</td><td class="num">0.51</td><td class="num">450</td></tr>
+        <tr><td class="num">100</td><td class="num">0.39</td><td class="num">580</td></tr>
+        <tr><td class="num">125</td><td class="num">0.30</td><td class="num">750</td></tr>
+        <tr><td class="num">160</td><td class="num">0.232</td><td class="num">990</td></tr>
+        <tr><td class="num">200</td><td class="num">0.164</td><td class="num">1400</td></tr>
+        <tr><td class="num">250</td><td class="num">0.143</td><td class="num">1600</td></tr>
+        <tr><td class="num">315</td><td class="num">0.109</td><td class="num">2050</td></tr>
+        <tr><td class="num">400</td><td class="num">0.085</td><td class="num">2700</td></tr>
+        <tr><td class="num">500</td><td class="num">0.065</td><td class="num">3500</td></tr>
+        <tr><td class="num">630</td><td class="num">0.046</td><td class="num">5000</td></tr>
+        <tr><td class="num">800</td><td class="num">0.034</td><td class="num">6700</td></tr>
+        <tr><td class="num">1000</td><td class="num">0.027</td><td class="num">8500</td></tr>
+        <tr><td class="num">1250</td><td class="num">0.019</td><td class="num">12000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small"><strong>קריאת השורה המודגשת:</strong> עבור <span class="tex">I_n = 16\,\text{A}</span> מופיעים <span class="tex">Z_1 = 3.19\,\Omega</span> ו־<span class="tex">I_k = 72\,\text{A}</span>. אלה שלושה גדלים שונים, ולא ״זרם העבודה״ של הצרכן.</p>
+  <p class="note" id="fault-loop-230"><strong>הערה שנוספה באתר:</strong> בכל שורה <span class="tex">I_k \cdot Z_1 \approx 230\,\text{V}</span>, המתח לאדמה. כלומר <span class="tex">Z_1</span> היא העכבה הגדולה ביותר של הלולאה שבה זרם התקלה עדיין מגיע ל־<span class="tex">I_k</span>.</p>
+  <p class="callout"><strong>מתי פותחים כאן?</strong> כשבודקים לולאת תקלה ותנאי ניתוק בהקשר התקנה: מתח 230V לאדמה וניתוק בתוך 5 שניות. אין להחיל את טבלת L אוטומטית על B/C/D.</p>
+  <p class="small muted"><strong>איך קוראים?</strong> בוחרים את שורת <span class="tex">I_n</span>, וקוראים את <span class="tex">I_k</span> ואת <span class="tex">Z_1</span> באותה שורה. עמ׳ 138, תקנה 42(ב): הוראות סעיף קטן (א) אינן חלות על רשתות חלוקה.</p>
+</section>
+
+<section id="self-check" data-title="בדיקה עצמית ותרגיל חזרה">
+  <h2>בדיקה עצמית: לפני שמציבים בתשובות</h2>
+  <p class="lead">עונים במילים לפני שמציבים מספרים. התשובה נפתחת בלחיצה.</p>
+  <ol class="self-qs">
+    <li><p>מה משמעות המספר 5 בציר האופקי של אופיין, כש־<span class="tex">I_n = 16\,\text{A}</span>?</p><details><summary>תשובה</summary><p>פי 5 מ־16A, כלומר 80A.</p></details></li>
+    <li><p>מדוע C עשוי לאפשר התנעת מנוע ש־B מנתק, ולמה אין בכך הבטחה?</p><details><summary>תשובה</summary><p>סף הפעולה המגנטית של C גבוה יותר. צריך לבדוק גם את משך ההתנעה ואת עקומת היצרן.</p></details></li>
+    <li><p>כבל בעל <span class="tex">I_z = 40\,\text{A}</span> מקבל <span class="tex">C_T = 0.8</span>. מה משתנה: זרם הצרכן או הזרם שמותר בכבל?</p><details><summary>תשובה</summary><p>היכולת המותרת בכבל יורדת ל־32A. הצרכן לא משתנה.</p></details></li>
+    <li><p>מה אסור לשכוח כשמשנים משלושה כבלים מקבילים לשניים?</p><details><summary>תשובה</summary><p>לעדכן את מקדם הקיבוץ.</p></details></li>
+    <li><p>מדוע כבל N2XY עם מעטפת PVC אינו מחייב שימוש אוטומטי בטבלת <bdi>70°C</bdi>?</p><details><summary>תשובה</summary><p>בידוד הגידים הוא XLPE; המעטפת היא שכבה אחרת.</p></details></li>
+    <li><p>למה בתרגיל האונייה חילקנו ב־2, ובתרגיל איכילוב לא?</p><details><summary>תשובה</summary><p>רק באונייה נתונה חלוקה שווה בין שני מקורות.</p></details></li>
+  </ol>
+  <h3 id="review-exercise">תרגיל חזרה</h3>
+  <p class="small muted">הדוגמה נכתבה להשלמת ההבנה; היא אינה שאלה של המרצה.</p>
+  <div class="exam">
+    <div class="exam-label">נתונים</div>
+    <p>ארבעה צרכנים זהים, כל אחד 2kW חשמליים. <span class="tex">K = 0.75</span>, <span class="tex">\cos\varphi = 0.8</span>, והזנה תלת־מופעית של 400V. מקדם התיקון הכולל לכבל יחיד הוא 0.8. אפשר לבחור מפסק של 10A או של 16A; שני כבלים מועמדים נותנים בטבלה <span class="tex">I_z = 18\,\text{A}</span> או <span class="tex">I_z = 24\,\text{A}</span>.</p>
+    <p><strong>נדרש:</strong> לחשב הספק עם זווית, זרם, מפסק וכבל לפי <span class="tex">I_b \le I_n \le I'_z</span>. חישוב P ו־Q הוא רשות. בדיקת <span class="tex">I_2</span> אינה חלק מהדוגמה, כי לא נתונים מאפייני המבטח.</p>
+  </div>
+  <p class="callout"><strong>לפני כל שלב:</strong> ״מה אני כבר יודע? מה אני צריך למצוא עכשיו? איזה נתון יעבור לשלב הבא?״</p>
+  <details class="solution">
+    <summary>הפתרון</summary>
+    <ol class="steps">
+      <li><strong>זווית ההספק:</strong> <span class="tex">\varphi = \cos^{-1}(0.8) = 36.87^\circ</span></li>
+      <li><strong>נוסחת המרצה:</strong>
+        <div class="tex-block">\begin{aligned} \underline{S} &amp;= (4 \cdot 2 \cdot 0.75/0.8) \angle 36.87^\circ \\ &amp;= 7.5 \angle 36.87^\circ\,\text{kVA} \end{aligned}</div>
+        ברכיבים, רשות: <span class="tex">P = 6\,\text{kW}</span>, <span class="tex">Q = 4.5\,\text{kVAr}</span>.</li>
+      <li><strong>זרם ומפסק:</strong> <span class="tex">I_b = \frac{7.5 \cdot 1000}{\sqrt{3} \cdot 400} \approx 10.83\,\text{A}</span>. 10A קטן מדי, ולכן <span class="tex">I_n = 16\,\text{A}</span>.</li>
+      <li><strong>הכבל:</strong> ל־<span class="tex">I_z = 18\,\text{A}</span>: <span class="tex">0.8 \cdot 18 = 14.4\,\text{A}</span>, לא מספיק. ל־<span class="tex">I_z = 24\,\text{A}</span>: <span class="tex">0.8 \cdot 24 = 19.2\,\text{A}</span>, עובר את התנאי.</li>
+    </ol>
+    <div class="result"><div class="tex-block">10.83 \le 16 \le 19.2</div></div>
+    <p class="small">בחרנו את הכבל שנותן <span class="tex">I_z = 24\,\text{A}</span>. אין כאן נתוני טבלה שמקשרים אותו לשטח חתך מסוים, ולכן לא ממציאים חתך בממ״ר. זו תשובה מלאה למה שאפשר לקבוע מהנתונים.</p>
+  </details>
+</section>
+
+<section id="stopping-point" data-title="נקודת העצירה">
+  <h2>נקודת העצירה</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>תרגיל</th><th>מה הושלם בכיתה?</th><th>תוצאות עיקריות</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#ship">אונייה · 2024, שאלה 1</a></td><td>סעיפים א׳–ג׳</td><td><span class="tex">S \approx 334.1\,\text{kVA}</span>; <span class="tex">I_b \approx 200.95\,\text{A}</span>; <span class="tex">I_n = 250\,\text{A}</span>; <span class="tex">\beta \approx 0.668</span></td></tr>
+        <tr><td><a href="#ichilov">איכילוב · 2023, שאלה 6</a></td><td>סעיפים א׳–ג׳</td><td><span class="tex">S \approx 303.74\,\text{kVA}</span>; <span class="tex">I_b \approx 438.4\,\text{A}</span>; <span class="tex">I_n = 500\,\text{A}</span>; חלופות של 95 או 120 ממ״ר לפי התצורה</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout"><strong>נקודת העצירה בשיעור:</strong> באונייה ובאיכילוב נלמדו סעיפים א׳–ג׳, ויתר הסעיפים נשארים להמשך. בדיקת <span class="tex">I_2</span> בתרגיל איכילוב נוספה כהשלמה מהספר, בהנחה מפורשת של מפסק מתכוונן.</p>
+  <p class="small"><strong>מה נכלל בשיעור:</strong> מא״ז ומאמ״ת; ההשוואה לנתיך; אופייני B/C/D; זרמים חד־מופעיים ותלת־מופעיים; n, K, η ושעות עבודה; חיבור הספקים; שיטות התקנה; <span class="tex">C_1</span>–<span class="tex">C_7</span>; תנאי ההגנה ו־<span class="tex">I_2</span>; סוגי כבלים וצבעי מוליכים; תרשים תהליך; טבלת עמ׳ 138; ושני תרגילי המבחן.</p>
+</section>
+
+<footer class="lesson-sources" id="sources">
+  <h2>מקורות</h2>
+  <ul>
+    <li>צילומי הלוח והשאלות המקוריות של השיעור, 01.11.2026. נוסחאון מה״ט, פברואר 2026, עמ׳ 6.</li>
+    <li>[ה1] ״חוק ותקנות בנושא חשמל״, המוסד לבטיחות ולגיהות, הדפסה מעודכנת ספטמבר 2026. עמ׳ 372–400: תקנות העמסה והגנה ותוספות; עמ׳ 137–138: לולאת תקלה.</li>
+    <li><bdi>[ה2] Schneider Electric: Practical values for a protective scheme</bdi>, תיאום זרמים והגנות.</li>
+    <li><bdi>[ה3] ABB: Electrification Solutions, UK, MCB</bdi>, תחומי אופיינים B/C/D.</li>
+    <li><bdi>[ה4] 2M Kablo: N2XY</bdi>, נתוני יצרן: נחושת, בידוד XLPE ומעטפת PVC.</li>
+  </ul>
+  <p>ההסברים, מפת הספר ותרגיל החזרה הם השלמות לימודיות. נוסחת המרצה והחיבור הקוטבי נשמרו; הפירוק לרכיבים הוא רשות. המקורות המקצועיים נבדקו לצורך הסברים ודיוק, לא כאישור לביצוע ולא כסקירה משפטית מלאה של כל עדכוני התקנות. בשאלות מבחן נצמדים לנתונים ולמקורות שנקבעו בבחינה; עבודה על מתקן אמיתי מחייבת בעל רישיון מתאים.</p>
+</footer>
+
+<script type="application/json" id="quiz-data">
+[
+  {
+    "q": "האם נתיך מחליפים אחרי שפעל, ואילו מפסק אוטומטי אפשר בדרך כלל להחזיר לפעולה?",
+    "a": true,
+    "explain": "כן. בנתיך אלמנט מתכתי ניתך ומפסיק את המעגל, ולכן מחליפים אותו. מפסק אוטומטי פותח מגעים, ואחרי טיפול בתקלה בדרך כלל אפשר להחזיר אותו לפעולה.",
+    "ref": "fuse"
+  },
+  {
+    "q": "האם עומס יתר הוא תמיד תקלה בבידוד, כמו קצר?",
+    "a": false,
+    "explain": "לא. עומס יתר יכול להיווצר גם כשמחברים יותר צרכנים ממה שהקו תוכנן לשאת. קצר הוא מסלול תקלה בעל עכבה נמוכה, שגורם לזרם גדול מאוד ומחייב ניתוק מהיר.",
+    "ref": "overload"
+  },
+  {
+    "q": "באופיין זמן–זרם של מפסק של 16A, האם המספר 5 על הציר האופקי פירושו 80 אמפר?",
+    "a": true,
+    "explain": "כן. הציר האופקי הוא מכפלת זרם, \\(x = I/I_n\\). המספר 5 פירושו פי 5 מהזרם הנקוב: 5 · 16 = 80 אמפר.",
+    "ref": "trip-curves"
+  },
+  {
+    "q": "למנוע עם זרם התנעה גבוה, האם תמיד בוחרים אופיין D, כדי שהמפסק לא יקפוץ?",
+    "a": false,
+    "explain": "לא. C עשוי להתאים למנוע יותר מ־B, אבל לא בוחרים D אוטומטית: עדיין צריך לוודא שההגנה תפעל בתקלה, ולבדוק את משך ההתנעה ואת עקומת היצרן.",
+    "ref": "inrush"
+  },
+  {
+    "q": "האם הזרם תלוי גם בהספק ההיגבי Q, ולכן לא מספיק לסכם קילוואטים כשבוחרים כבלים?",
+    "a": true,
+    "explain": "כן. העומס על המקור ועל הכבלים נקבע לפי ההספק המדומה \\(S = \\sqrt{P^2 + Q^2}\\), ולא לפי P לבד.",
+    "ref": "power-s"
+  },
+  {
+    "q": "האם מקדם הבו־זמניות K ומקדם ההספק \\(\\cos\\varphi\\) הם אותו מקדם?",
+    "a": false,
+    "explain": "לא. K מתאר כמה מהעומס פועל יחד, ו־\\(\\cos\\varphi\\) מתאר את היחס בין P ל־S. גם כשהערכים המספריים שווים, התפקיד שונה.",
+    "ref": "k-vs-pf"
+  },
+  {
+    "q": "האם \\(5\\angle 0^\\circ + 5\\angle 60^\\circ\\) שווה 10?",
+    "a": false,
+    "explain": "לא. אלה גדלים בכיוונים שונים, והסכום הוא \\(8.66\\angle 30^\\circ\\). לכן מחברים הספקים בגודל ובזווית, ולא בחיבור רגיל.",
+    "ref": "phasor-sum"
+  },
+  {
+    "q": "כבל בעל \\(I_z = 40\\,\\text{A}\\) מקבל מקדם תיקון 0.8. האם המשמעות היא שמותר להעביר בו רק 32 אמפר, והצרכן לא משתנה?",
+    "a": true,
+    "explain": "כן. \\(I'_z = 0.8 \\cdot 40 = 32\\,\\text{A}\\). המקדם לא מקטין את הזרם שהצרכן צורך; הוא מקטין את הזרם שמותר בכבל באותם תנאים.",
+    "ref": "cable-limit"
+  },
+  {
+    "q": "בהתקנה באוויר, האם מכפילים את כל שבעת מקדמי התיקון?",
+    "a": false,
+    "explain": "לא. בוחרים רק את המתאימים: באוויר \\(C_T = C_1 \\cdot C_4\\), ובאדמה \\(C_T = C_2 \\cdot C_3 \\cdot C_g\\). אין להכפיל יחד מקדמים של שיטות חלופיות.",
+    "ref": "correction-factors"
+  },
+  {
+    "q": "האם התנאי \\(I_b \\le I_n \\le I'_z\\) אומר שהזרם הנקוב של ההגנה לא גדול מיכולת הכבל אחרי התיקון?",
+    "a": true,
+    "explain": "כן. משמאל: ההגנה לא קטנה מזרם העבודה. מימין: היא לא גדולה מיכולת המוליך אחרי התיקון.",
+    "ref": "condition-1"
+  },
+  {
+    "q": "האם הגורם 1.45 מתיר להעביר בכבל 145% מהזרם המותר ברציפות?",
+    "a": false,
+    "explain": "לא. הוא חלק מתיאום פעולת ההגנה בעומס יתר: \\(I_2 \\le 1.45 \\cdot I'_z\\), כש־\\(I_2\\) הוא זרם הבדיקה הגבוה של המבטח.",
+    "ref": "test-current"
+  },
+  {
+    "q": "האם מעטפת PVC בכבל N2XY הופכת אותו לכבל של טבלת 70°C?",
+    "a": false,
+    "explain": "לא. בידוד הגידים הוא XLPE, של 90°C. המעטפת היא שכבה אחרת.",
+    "ref": "cable-marking"
+  },
+  {
+    "q": "בתרגיל האונייה, האם חילקנו את ההספק ב־2 כי שני הגנרטורים חולקים את העומס שווה בשווה?",
+    "a": true,
+    "explain": "כן. רק באונייה נתונה חלוקה שווה בין שני מקורות. באיכילוב אין חלוקה כזו, והמפסק הראשי נושא את כל זרם האגף.",
+    "ref": "ship-b"
+  },
+  {
+    "q": "האם מקדם ההעמסה β של הגנרטור הוא מקדם ההספק \\(\\cos\\varphi\\)?",
+    "a": false,
+    "explain": "לא. β הוא ההספק בפועל חלקי ההספק הנקוב של הגנרטור: \\(\\beta = 167.06/250 \\approx 0.668\\).",
+    "ref": "ship-beta"
+  },
+  {
+    "q": "כשעוברים משלושה כבלים מקבילים לשניים, האם צריך לעדכן את מקדם הקיבוץ?",
+    "a": true,
+    "explain": "כן. מקדם הקיבוץ תלוי במספר הכבלים: בשורה 2 של טבלה 4, לשלושה כבלים 0.79 ולשניים 0.85.",
+    "ref": "ichilov-two-cables"
+  },
+  {
+    "q": "האם טבלת העזר מעמוד 138 היא טבלת העמסה לבחירת חתך כבל?",
+    "a": false,
+    "explain": "לא. היא טבלת עזר ללולאת תקלה ולניתוק: לכל \\(I_n\\) מופיעים \\(Z_1\\) ו־\\(I_k\\).",
+    "ref": "fault-loop"
+  }
+]
+</script>
