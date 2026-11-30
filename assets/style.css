@@ -544,6 +544,49 @@ details.solution { background: var(--surface); border: 1.5px solid var(--border)
 .dia .path-head { fill: var(--amber); }
 .dia .bar-cu { fill: var(--amber-bg); stroke: var(--amber); stroke-width: 2; }
 .dia .bolt { fill: var(--surface); stroke: var(--text); stroke-width: 1.4; }
+/* lesson 7: protection against electric shock */
+.dia .sub-t { font-size: .72em; }
+.dia .pe-stripe { stroke: #d4b106; stroke-width: 2.4; stroke-dasharray: 6 6; }
+.dia .res-e { fill: var(--surface); stroke: var(--ok); stroke-width: 1.8; }
+.dia .soil { fill: var(--amber-bg); }
+.dia .path-bad { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 6 4; }
+.dia .bad-head { fill: var(--bad); }
+.dia .teal-head { fill: var(--teal); }
+.dia .line-dash { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.dia .cross { stroke: var(--bad); stroke-width: 2.6; stroke-linecap: round; }
+.dia .person { stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; }
+.dia .person-head { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.dia .rcd-box { fill: none; stroke: var(--blue); stroke-width: 1.5; }
+.dia .rcd-trip { fill: var(--blue-bg); stroke: var(--blue); stroke-width: 1.5; }
+.dia .imd-box { fill: var(--teal-bg); stroke: var(--teal); stroke-width: 1.5; }
+.dia .imd-l { stroke: var(--teal); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dia .zone-pri { fill: var(--blue-bg); }
+.dia .zone-sec { fill: var(--amber-bg); }
+.dia .wire-b, .dia .wind-b { stroke: var(--blue); stroke-width: 2.2; }
+.dia .wire-a, .dia .wind-a { stroke: var(--amber); stroke-width: 2.2; }
+.dia .wire-t, .dia .wind-t { stroke: var(--text); stroke-width: 1.8; }
+.dia .core { stroke: var(--muted); stroke-width: 3; }
+.dia .flux { stroke: var(--teal); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.dia .big-v { font-size: 17px; font-weight: 800; }
+.dia .panel-value.teal-v { fill: var(--teal); }
+.dia .big-n { font-size: 16px; font-weight: 800; }
+.dia .ins-sup { fill: var(--teal-bg); stroke: var(--teal); stroke-width: 2; }
+.dia .ins-basic { fill: var(--blue-bg); stroke: var(--blue); stroke-width: 2; }
+.dia .live { stroke: var(--amber); stroke-width: 5; stroke-linecap: round; }
+.dia .sym-box { fill: none; stroke: var(--text); stroke-width: 2.4; }
+.dia .ring { fill: none; stroke: var(--muted); stroke-width: 9; opacity: .75; }
+.dia .ring-thin { fill: none; stroke: var(--text); stroke-width: 1.4; }
+.dia .thick-w { stroke-width: 3.4; }
+.dia .bus-t { stroke: var(--teal); stroke-width: 2; }
+.dia .bus-bad { stroke: var(--bad); stroke-width: 2; }
+.dia .frame { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-dasharray: 7 5; }
+.dia .wbar { fill: var(--text); }
+.dia .contact { stroke: var(--text); stroke-width: 1.6; }
+.dia .pt { fill: var(--text); }
+.dia .bar-flat { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.4; }
+.dia .brk-mark { stroke: var(--text); stroke-width: 2; }
+.dia .brk { stroke: var(--bad); stroke-width: 2.4; stroke-linecap: round; }
+.dia .brk-dot { fill: var(--bad); }
 
 /* ---------- concepts of the lesson */
 .lesson-concepts { margin-top: 40px; }
@@ -603,6 +646,10 @@ details.solution { background: var(--surface); border: 1.5px solid var(--border)
 .pod-parts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .pod-part { font: inherit; font-size: .92rem; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
 .pod-part.on { background: var(--teal); color: var(--surface); border-color: var(--teal); font-weight: 700; }
+.pod-now { margin: -2px 0 10px; font-weight: 600; line-height: 1.5; }
+.pod-now:empty { display: none; }
+.pod-now-n { color: var(--teal); margin-inline-end: 4px; }
+.pod-now-n::after { content: ':'; }
 .speeds { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 .speeds-label { font-size: .88rem; color: var(--muted); margin-inline-end: 4px; }
 .speed { font: inherit; font-size: .9rem; padding: 3px 9px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; direction: ltr; }

@@ -1,0 +1,1443 @@
+<!--
+  מערכות הספק ומתקני חשמל · שיעור 7 · להבין את ההגנות (29.11.2026)
+  המבנה כמו בשיעורים הקודמים: כל <section> עם id ו־data-title, נוסחאות ב־class="tex" / "tex-block",
+  קישורים פנימיים ב־href="#id", קישור לשיעור אחר ב־href="#/power-systems/<n>/<id>", והשאלות בסוף ב־quiz-data.
+  ״עמ׳״ ליד ״ספר״ או ״תקנה״ הוא העמוד המודפס בספר חוק ותקנות החשמל שסופק בקורס; ״עמ׳״ ליד ״נוסחאון״ הוא עמוד בנוסחאון מה״ט, פברואר 2026.
+  כל הפניה לספר או לנוסחאון שבסיכום נשמרת כאן.
+-->
+
+<section id="return-path" data-title="הזרם צריך דרך חזרה">
+  <h2>הזרם צריך דרך חזרה</h2>
+  <p class="callout" id="return-question"><strong>השאלה בכל מעגל:</strong> מאיפה הזרם יוצא, ובאיזו דרך הוא חוזר למקור?</p>
+  <figure class="figure" id="loop-fig">
+    <svg class="dia" viewBox="0 0 380 262" role="img" aria-label="מקור מוארק ומסלול תקלה דרך אדם: הפאזה נוגעת בגוף המכשיר, אדם נוגע בגוף, והזרם עובר דרכו לאדמה, דרך האדמה להארקת המקור וחזרה למקור. הלולאה סגורה">
+      <rect class="field" x="14" y="26" width="92" height="120" rx="6"/>
+      <text class="lbl blue" x="60" y="46" text-anchor="middle">מקור הזינה</text>
+      <circle class="src" cx="60" cy="92" r="17"/>
+      <path class="src-wave" d="M49 92 q5.5 -10.2 11.1 0 t11.1 0"/>
+      <path class="wl" d="M60 75 V58 H280 V108"/>
+      <text class="lbl brown" x="170" y="52" text-anchor="middle">L</text>
+      <rect class="body-box" x="232" y="96" width="100" height="82" rx="6"/>
+      <rect class="load-box" x="272" y="108" width="16" height="34" rx="2"/>
+      <text class="lbl" x="300" y="130" text-anchor="start">Z</text>
+      <path class="wn" d="M280 142 V160 H60 V109"/>
+      <text class="lbl blue" x="170" y="154" text-anchor="middle">N</text>
+      <path class="fault" d="M286 102 l7 9 l-6 2 l8 11"/>
+      <text class="dim-text" x="282" y="194" text-anchor="middle">גוף המכשיר</text>
+      <circle class="person-head" cx="352" cy="162" r="8"/>
+      <path class="person" d="M352 170 V200 M352 178 L333 168 M352 178 L365 190 M352 200 L342 226 M352 200 L362 226"/>
+      <rect class="soil" x="8" y="228" width="364" height="30" rx="2"/>
+      <text class="dim-text small-d" x="190" y="253" text-anchor="middle">מסת האדמה הכללית</text>
+      <circle class="node" cx="60" cy="160" r="3"/>
+      <path class="wpe" d="M60 160 V206"/>
+      <path class="earth" d="M48 206 H72 M52 211 H68 M56 216 H64"/>
+      <path class="path-bad" d="M352 226 V235 H72 V218"/>
+      <polygon class="bad-head" points="150,235 159,231 159,239"/>
+      <text class="lbl bad" x="190" y="212" text-anchor="middle">לולאה סגורה</text>
+    </svg>
+    <figcaption class="small muted">מקור מוארק ומסלול תקלה דרך האדם. האדמה היא חלק מהדרך; הזרם אינו נעלם בה.</figcaption>
+  </figure>
+  <div class="table-wrap" id="terms">
+    <table class="data">
+      <thead><tr><th>מושג</th><th>במילים פשוטות</th></tr></thead>
+      <tbody>
+        <tr><td><strong>L</strong></td><td>פאזה: מוליך שמזין את העומס.</td></tr>
+        <tr><td><strong>N</strong></td><td>אפס: מחובר לנקודת האפס במקור; נושא זרם עבודה ואינו תמיד במתח אפס.</td></tr>
+        <tr><td><strong>PE</strong></td><td>מוליך הגנה: מחבר גוף מתכתי למערכת ההגנה.</td></tr>
+        <tr><td><strong>PEN</strong></td><td>מוליך המשלב את תפקידי האפס וההגנה.</td></tr>
+        <tr><td><strong>הארקת שיטה</strong></td><td><strong>נקודה במקור</strong> מחוברת לאדמה.</td></tr>
+        <tr><td><strong>הארקת גוף</strong></td><td><strong>מעטפת המכשיר</strong> מחוברת למערכת ההגנה.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" id="neutral-vs-body"><strong>אפס הצרכן וגוף המתכת שלו הם שתי נקודות שונות.</strong> אין לחבר ביניהם בדמיון כשקוראים שרטוט.</p>
+  <p class="small muted" id="book-note">ספר חוק ותקנות החשמל: ״תקנות ההארקות״ בשיעור הזה הן תקנות החשמל (הארקות ואמצעי הגנה בפני חישמול במתח עד 1000 וולט), התשנ״א-1991. הגדרות: תקנה 1, עמ׳ 112–117; לולאת תקלה: עמ׳ 114. כל מספרי העמודים הם המספרים המודפסים בספר. המושגים האלה הוצגו גם <a href="#/power-systems/6/conductors">בשיעור 6</a>.</p>
+</section>
+
+<section id="tt" data-title="הארקת הגנה: TT">
+  <h2>הארקת הגנה — TT</h2>
+  <p class="lead" id="tt-lead">גוף המכשיר מחובר לאלקטרודה המקומית. זרם התקלה חוזר דרך האדמה למקור.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 262" role="img" aria-label="שיטת TT: המקור מוארק בהארקת שיטה RB. הפאזה והאפס עוברים דרך הפחת אל העומס. מעטפת המתכת מחוברת במוליך PE לאלקטרודה מקומית RA, ואין חיבור בין N ל־PE בתוך המתקן">
+      <rect class="field" x="14" y="24" width="92" height="126" rx="6"/>
+      <text class="lbl blue" x="60" y="44" text-anchor="middle">מקור הזינה</text>
+      <circle class="src" cx="60" cy="86" r="17"/>
+      <path class="src-wave" d="M49 86 q5.5 -10.2 11.1 0 t11.1 0"/>
+      <rect class="rcd-box" x="166" y="40" width="54" height="94" rx="6"/>
+      <text class="lbl blue" x="193" y="34" text-anchor="middle">RCD</text>
+      <path class="wl" d="M60 69 V56 H330 V84"/>
+      <text class="lbl brown" x="140" y="50" text-anchor="middle">L</text>
+      <rect class="body-box" x="272" y="70" width="96" height="94" rx="6"/>
+      <rect class="load-box" x="322" y="84" width="16" height="28" rx="2"/>
+      <text class="lbl" x="346" y="104" text-anchor="start">Z</text>
+      <text class="dim-text" x="320" y="156" text-anchor="middle">מעטפת מתכת</text>
+      <circle class="node" cx="60" cy="120" r="3"/>
+      <rect class="soil" x="8" y="236" width="364" height="22" rx="2"/>
+      <text class="dim-text" x="190" y="251.5" text-anchor="middle">מסת האדמה הכללית</text>
+      <path class="wn" d="M330 112 V120 H60 V103"/>
+      <text class="lbl blue" x="140" y="114" text-anchor="middle">N</text>
+      <path class="wpe" d="M60 120 V184 M60 208 V214"/>
+      <rect class="res-e" x="53" y="184" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M48 214 H72 M52 219 H68 M56 224 H64"/>
+      <text class="lbl green" x="74" y="202" text-anchor="start">R<tspan class="sub-t" dy="3.5">B</tspan></text>
+      <path class="wpe" d="M272 148 H250 V184 M250 208 V214"/>
+      <path class="pe-stripe" d="M272 148 H250 V184 M250 208 V214"/>
+      <rect class="res-e" x="243" y="184" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M238 214 H262 M242 219 H258 M246 224 H254"/>
+      <text class="lbl green" x="262" y="176" text-anchor="start">PE</text>
+      <text class="lbl green" x="264" y="202" text-anchor="start">R<tspan class="sub-t" dy="3.5">A</tspan></text>
+      <text class="dim-text" x="236" y="202" text-anchor="end">אלקטרודה מקומית</text>
+      <text class="lbl bad small-l" x="150" y="160" text-anchor="middle" direction="rtl">אין חיבור N–PE במתקן</text>
+    </svg>
+    <figcaption class="small muted">חום: פאזה. כחול: אפס. ירוק־צהוב: מוליך הגנה. <bdi>R<sub>B</sub></bdi>: הארקת השיטה; <bdi>R<sub>A</sub></bdi>: האלקטרודה של המתקן.</figcaption>
+  </figure>
+  <h3 id="tt-how">איך השיטה מגנה?</h3>
+  <p>כשפאזה נוגעת בגוף, נוצר מסלול תקלה מתוכנן: פאזה, גוף, מוליך הגנה, אלקטרודת המתקן, אדמה, הארקת השיטה וחזרה למקור. אמצעי ההגנה צריך לנתק את הזינה כנדרש.</p>
+  <h3 id="tt-conditions">שני תנאים שצריך לזכור</h3>
+  <ul>
+    <li><strong>התנגדות אלקטרודת המתקן עד 5 Ω.</strong></li>
+    <li><strong>בנוסף:</strong> לולאת התקלה כולה צריכה להתאים לאמצעי הניתוק.</li>
+  </ul>
+  <div class="formula big"><div class="tex-block">I_f \approx \frac{U_0}{Z_{loop}}</div></div>
+  <p><span class="tex">U_0</span> הוא מתח המקור; <span class="tex">Z_{loop}</span> היא עכבת כל מסלול התקלה; <span class="tex">I_f</span> הוא זרם התקלה. <strong>אלקטרודה ולולאה אינן אותו גודל.</strong></p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: TT — תקנה 49, עמ׳ 141; התאמת הלולאה למבטח: תקנה 42, עמ׳ 137–138. ראו גם <a href="#/power-systems/6/tt">TT בשיעור 6</a>.</p>
+</section>
+
+<section id="tn" data-title="איפוס: TN-C-S ו־TN-S">
+  <h2>איפוס — חזרה דרך מוליך מתכתי</h2>
+  <p class="lead" id="tn-lead">באיפוס, הגוף מחובר לנקודת המקור המוארקת דרך מוליכי הגנה.</p>
+  <h3 id="tn-c-s">TN-C-S</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 262" role="img" aria-label="שיטת TN-C-S: מהמקור יוצא מוליך PEN משותף. בכניסה למתקן, לפני הפחת, הוא מתפצל ל־N ול־PE בנקודת ההפרדה, שמחוברת גם להארקה RA. PE מחובר למעטפת המתכת ואינו עובר דרך הפחת">
+      <rect class="field" x="14" y="24" width="92" height="126" rx="6"/>
+      <text class="lbl blue" x="60" y="44" text-anchor="middle">מקור הזינה</text>
+      <circle class="src" cx="60" cy="86" r="17"/>
+      <path class="src-wave" d="M49 86 q5.5 -10.2 11.1 0 t11.1 0"/>
+      <rect class="rcd-box" x="166" y="40" width="54" height="94" rx="6"/>
+      <text class="lbl blue" x="193" y="34" text-anchor="middle">RCD</text>
+      <path class="wl" d="M60 69 V56 H330 V84"/>
+      <text class="lbl brown" x="140" y="50" text-anchor="middle">L</text>
+      <rect class="body-box" x="272" y="70" width="96" height="94" rx="6"/>
+      <rect class="load-box" x="322" y="84" width="16" height="28" rx="2"/>
+      <text class="lbl" x="346" y="104" text-anchor="start">Z</text>
+      <text class="dim-text" x="320" y="156" text-anchor="middle">מעטפת מתכת</text>
+      <circle class="node" cx="60" cy="120" r="3"/>
+      <rect class="soil" x="8" y="236" width="364" height="22" rx="2"/>
+      <text class="dim-text" x="190" y="251.5" text-anchor="middle">מסת האדמה הכללית</text>
+      <path class="wpen" d="M60 103 V120 H140"/>
+      <text class="lbl green small-l" x="123" y="114" text-anchor="middle">PEN</text>
+      <circle class="node" cx="140" cy="120" r="4"/>
+      <text class="dim-text small-d" x="140" y="96" text-anchor="middle">נקודת ההפרדה</text>
+      <path class="leader" d="M140 100 V114"/>
+      <path class="wn" d="M140 120 H330 V112"/>
+      <text class="lbl blue" x="246" y="114" text-anchor="middle">N</text>
+      <path class="wpe" d="M60 120 V184 M60 208 V214"/>
+      <rect class="res-e" x="53" y="184" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M48 214 H72 M52 219 H68 M56 224 H64"/>
+      <text class="lbl green" x="74" y="202" text-anchor="start">R<tspan class="sub-t" dy="3.5">B</tspan></text>
+      <path class="wpe" d="M140 120 V172 H300 V164 M140 172 V184 M140 208 V214"/>
+      <path class="pe-stripe" d="M140 120 V172 H300 V164 M140 172 V184 M140 208 V214"/>
+      <rect class="res-e" x="133" y="184" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M128 214 H152 M132 219 H148 M136 224 H144"/>
+      <text class="lbl green" x="154" y="202" text-anchor="start">R<tspan class="sub-t" dy="3.5">A</tspan></text>
+      <text class="lbl green" x="232" y="166" text-anchor="middle">PE</text>
+      <text class="lbl teal small-l" x="232" y="202" text-anchor="middle">האיפוס לפני הפחת</text>
+    </svg>
+  </figure>
+  <p>תחילה יש <strong>PEN</strong> משותף; בכניסה מפרידים ל־N ול־PE. <strong>חיבור האיפוס נמצא לפני הפחת.</strong></p>
+  <h3 id="tn-s">TN-S</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 262" role="img" aria-label="שיטת TN-S: מוליכי N ו־PE נפרדים לאורך כל המזין, והחיבור לנקודת המקור המוארקת הוא במקור. PE מחובר למעטפת המתכת ואינו עובר דרך הפחת">
+      <rect class="field" x="14" y="24" width="92" height="126" rx="6"/>
+      <text class="lbl blue" x="60" y="44" text-anchor="middle">מקור הזינה</text>
+      <circle class="src" cx="60" cy="86" r="17"/>
+      <path class="src-wave" d="M49 86 q5.5 -10.2 11.1 0 t11.1 0"/>
+      <rect class="rcd-box" x="166" y="40" width="54" height="94" rx="6"/>
+      <text class="lbl blue" x="193" y="34" text-anchor="middle">RCD</text>
+      <path class="wl" d="M60 69 V56 H330 V84"/>
+      <text class="lbl brown" x="140" y="50" text-anchor="middle">L</text>
+      <rect class="body-box" x="272" y="70" width="96" height="94" rx="6"/>
+      <rect class="load-box" x="322" y="84" width="16" height="28" rx="2"/>
+      <text class="lbl" x="346" y="104" text-anchor="start">Z</text>
+      <text class="dim-text" x="320" y="156" text-anchor="middle">מעטפת מתכת</text>
+      <circle class="node" cx="60" cy="120" r="3"/>
+      <rect class="soil" x="8" y="236" width="364" height="22" rx="2"/>
+      <text class="dim-text" x="190" y="251.5" text-anchor="middle">מסת האדמה הכללית</text>
+      <path class="wn" d="M60 103 V120 H330 V112"/>
+      <text class="lbl blue" x="140" y="114" text-anchor="middle">N</text>
+      <path class="wpe" d="M60 120 V176 H300 V164 M60 176 V184 M60 208 V214 M200 176 V184 M200 208 V214"/>
+      <path class="pe-stripe" d="M60 120 V176 H300 V164 M60 176 V184 M60 208 V214 M200 176 V184 M200 208 V214"/>
+      <rect class="res-e" x="53" y="184" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M48 214 H72 M52 219 H68 M56 224 H64"/>
+      <rect class="res-e" x="193" y="184" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M188 214 H212 M192 219 H208 M196 224 H204"/>
+      <text class="lbl green" x="74" y="202" text-anchor="start">R<tspan class="sub-t" dy="3.5">B</tspan></text>
+      <text class="lbl green" x="214" y="202" text-anchor="start">R<tspan class="sub-t" dy="3.5">A</tspan></text>
+      <text class="lbl green" x="250" y="170" text-anchor="middle">PE</text>
+      <text class="dim-text small-d" x="130" y="170" text-anchor="middle" direction="rtl">PE נפרד מהמקור</text>
+      <text class="dim-text small-d" x="306" y="202" text-anchor="middle" direction="rtl">N ו־PE נפרדים לכל האורך</text>
+    </svg>
+  </figure>
+  <p>מוליכי N ו־PE נפרדים לאורך המזין. החיבור לנקודת המקור הוא במקור.</p>
+  <p class="note" id="tn-limit">גבול אלקטרודת המתקן: <strong>20 Ω</strong>; בנוסף נדרשת לולאה מתאימה. <strong>אחרי ההפרדה לא מוסיפים חיבור בין אפס להארקה במבנה.</strong> מיקום השנאי לבדו אינו מגדיר את סוג האיפוס.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: תקנות 39–42, עמ׳ 136–138. מוליך האיפוס כחול עם סימון צהוב/ירוק בקצוות: תקנה 40(א), עמ׳ 136–137; היתר בעל הרשת: תקנה 40(ב), עמ׳ 137; איסור חיבור נוסף: תקנה 40(ג), עמ׳ 137.</p>
+</section>
+
+<section id="it" data-title="זינה צפה: IT">
+  <h2>זינה צפה — IT</h2>
+  <p class="lead" id="it-lead">הזינה אינה מוארקת; גופי ציוד מסוג I כן מגושרים ומוארקים. משגוח בודק את הבידוד.</p>
+  <h3 id="it-first">תקלה ראשונה: המשגוח מתריע</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 224" role="img" aria-label="שיטת IT, תקלה ראשונה: הזינה אינה מוארקת וגופי המתכת מגושרים ב־PE ומוארקים. פאזה L1 נוגעת בגוף אחד; אין חזרה ישירה דרך הארקת שיטה, והמשגוח מתריע">
+      <rect class="field" x="12" y="22" width="84" height="92" rx="6"/>
+      <text class="lbl blue" x="54" y="40" text-anchor="middle">מקור מבודד</text>
+      <circle class="src" cx="54" cy="72" r="15"/>
+      <path class="src-wave" d="M44.2 72 q4.9 -9 9.8 0 t9.8 0"/>
+      <path class="wl" d="M54 57 V48 H360"/>
+      <text class="lbl brown" x="120" y="42" text-anchor="middle">L1</text>
+      <path class="wn" d="M54 87 V96 H360"/>
+      <text class="lbl blue" x="120" y="90" text-anchor="middle">L2</text>
+      <text class="lbl bad small-l" x="54" y="132" text-anchor="middle">אין הארקת שיטה</text>
+      <path class="imd-l" d="M148 96 V128"/>
+      <text class="dim-text small-d" x="156" y="114" text-anchor="start">מדידה</text>
+      <rect class="imd-box" x="118" y="128" width="60" height="38" rx="6"/>
+      <text class="lbl teal" x="148" y="145" text-anchor="middle">IMD</text>
+      <text class="dim-text small-d" x="148" y="160" text-anchor="middle">משגוח</text>
+      <path class="imd-l" d="M148 166 V196"/>
+      <path class="wpe" d="M148 196 H346 M246 182 V196 M346 182 V196 M200 196 V204"/>
+      <path class="pe-stripe" d="M148 196 H346 M246 182 V196 M346 182 V196 M200 196 V204"/>
+      <path class="earth" d="M188 204 H212 M192 209 H208 M196 214 H204"/>
+      <text class="dim-text small-d" x="268" y="216" text-anchor="middle" direction="rtl">PE — גישור גופי המתכת</text>
+      <rect class="body-box" x="196" y="118" width="64" height="64" rx="6"/>
+      <path class="wl" d="M226 48 V128"/>
+      <rect class="load-box" x="219" y="128" width="14" height="26" rx="2"/>
+      <path class="wn" d="M226 154 V162 H248 V96"/>
+      <text class="lbl small-l" x="216" y="146" text-anchor="end">Z</text>
+      <text class="dim-text small-d" x="228" y="176" text-anchor="middle">גוף מתכתי</text>
+      <circle class="node" cx="226" cy="48" r="2.5"/>
+      <circle class="node" cx="248" cy="96" r="2.5"/>
+      <rect class="body-box" x="296" y="118" width="64" height="64" rx="6"/>
+      <path class="wl" d="M326 48 V128"/>
+      <rect class="load-box" x="319" y="128" width="14" height="26" rx="2"/>
+      <path class="wn" d="M326 154 V162 H348 V96"/>
+      <text class="lbl small-l" x="316" y="146" text-anchor="end">Z</text>
+      <text class="dim-text small-d" x="328" y="176" text-anchor="middle">גוף מתכתי</text>
+      <circle class="node" cx="326" cy="48" r="2.5"/>
+      <circle class="node" cx="348" cy="96" r="2.5"/>
+      <path class="fault" d="M226 104 l7 9 l-6 2 l8 11"/>
+      <text class="lbl amber small-l" x="240" y="30" text-anchor="middle">המשגוח מתריע</text>
+    </svg>
+  </figure>
+  <p><strong>תקלה ראשונה:</strong> אין חזרה ישירה דרך הארקת שיטה. הזרם מוגבל בדרך כלל על ידי הבידוד והקיבולים. המשגוח מתריע, ויש לתקן בהקדם.</p>
+  <h3 id="it-second">תקלה שנייה בפאזה אחרת</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 224" role="img" aria-label="שיטת IT, תקלה שנייה בפאזה אחרת: L1 נוגעת בגוף אחד ו־L2 בגוף אחר. דרך גופי המתכת ומוליך ההגנה נסגרת לולאה בין שתי הפאזות, והמבטחים צריכים לנתק">
+      <rect class="field" x="12" y="22" width="84" height="92" rx="6"/>
+      <text class="lbl blue" x="54" y="40" text-anchor="middle">מקור מבודד</text>
+      <circle class="src" cx="54" cy="72" r="15"/>
+      <path class="src-wave" d="M44.2 72 q4.9 -9 9.8 0 t9.8 0"/>
+      <path class="wl" d="M54 57 V48 H360"/>
+      <text class="lbl brown" x="120" y="42" text-anchor="middle">L1</text>
+      <path class="wn" d="M54 87 V96 H360"/>
+      <text class="lbl blue" x="120" y="90" text-anchor="middle">L2</text>
+      <text class="lbl bad small-l" x="54" y="132" text-anchor="middle">אין הארקת שיטה</text>
+      <path class="imd-l" d="M148 96 V128"/>
+      <text class="dim-text small-d" x="156" y="114" text-anchor="start">מדידה</text>
+      <rect class="imd-box" x="118" y="128" width="60" height="38" rx="6"/>
+      <text class="lbl teal" x="148" y="145" text-anchor="middle">IMD</text>
+      <text class="dim-text small-d" x="148" y="160" text-anchor="middle">משגוח</text>
+      <path class="imd-l" d="M148 166 V196"/>
+      <path class="wpe" d="M148 196 H346 M246 182 V196 M346 182 V196 M200 196 V204"/>
+      <path class="pe-stripe" d="M148 196 H346 M246 182 V196 M346 182 V196 M200 196 V204"/>
+      <path class="earth" d="M188 204 H212 M192 209 H208 M196 214 H204"/>
+      <text class="dim-text small-d" x="268" y="216" text-anchor="middle" direction="rtl">PE — גישור גופי המתכת</text>
+      <rect class="body-box" x="196" y="118" width="64" height="64" rx="6"/>
+      <path class="wl" d="M226 48 V128"/>
+      <rect class="load-box" x="219" y="128" width="14" height="26" rx="2"/>
+      <path class="wn" d="M226 154 V162 H248 V96"/>
+      <text class="lbl small-l" x="216" y="146" text-anchor="end">Z</text>
+      <text class="dim-text small-d" x="228" y="176" text-anchor="middle">גוף מתכתי</text>
+      <circle class="node" cx="226" cy="48" r="2.5"/>
+      <circle class="node" cx="248" cy="96" r="2.5"/>
+      <rect class="body-box" x="296" y="118" width="64" height="64" rx="6"/>
+      <path class="wl" d="M326 48 V128"/>
+      <rect class="load-box" x="319" y="128" width="14" height="26" rx="2"/>
+      <path class="wn" d="M326 154 V162 H348 V96"/>
+      <text class="lbl small-l" x="316" y="146" text-anchor="end">Z</text>
+      <text class="dim-text small-d" x="328" y="176" text-anchor="middle">גוף מתכתי</text>
+      <circle class="node" cx="326" cy="48" r="2.5"/>
+      <circle class="node" cx="348" cy="96" r="2.5"/>
+      <path class="fault" d="M226 104 l7 9 l-6 2 l8 11"/>
+      <path class="fault" d="M348 104 l7 9 l-6 2 l8 11"/>
+      <path class="path-bad" d="M204 126 V190 H354 V132"/>
+      <polygon class="bad-head" points="300,190 291,194 291,186"/>
+      <text class="lbl bad small-l" x="240" y="30" text-anchor="middle" direction="rtl">לולאת תקלה דרך PE</text>
+    </svg>
+  </figure>
+  <p><strong>תקלה שנייה בפאזה אחרת:</strong> עלולה להיסגר לולאה דרך גופי המתכת ומוליך ההגנה. המבטחים צריכים לנתק כנדרש.</p>
+  <div class="table-wrap" id="imd-table">
+    <table class="data">
+      <thead><tr><th>סף המשגוח</th><th>הכלל שנלמד</th></tr></thead>
+      <tbody>
+        <tr><td>הארקה פחות מ־5 Ω</td><td>התקנה מאפשרת סף כלשהו; עדיין חובה משגוח.</td></tr>
+        <tr><td>מעל 5 Ω או לא נמדדה</td><td><bdi dir="ltr">100 ± 15 Ω/V</bdi> לפי מתח פאזה–אפס. ב־230 V: סף נומינלי של 23 kΩ.</td></tr>
+        <tr><td>אתר רפואי</td><td>סף מזערי 50 kΩ — הוראה נפרדת.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">החישוב של הסף הנומינלי: <span class="tex">100\,\Omega/\text{V} \cdot 230\,\text{V} = 23\,\text{k}\Omega</span>.</p>
+  <p class="callout" id="imd-vs-rcd">המשגוח מודד <strong>בידוד</strong> ומתריע; הפחת מודד <strong>הפרש זרמים</strong> ומנתק.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: הגדרה, עמ׳ 113; תקנה 6, עמ׳ 120; תקנות 50–51, ובפרט 51(ב), עמ׳ 141; בדיקה בפרקי זמן סבירים ורישום: תקנה 52, עמ׳ 142. אתר רפואי: תקנות האתרים הרפואיים, תקנה 15(4), עמ׳ 423.</p>
+</section>
+
+<section id="separation" data-title="הפרד מגן: למה השנאי מגן?">
+  <h2>הפרד מגן — למה השנאי מגן?</h2>
+  <p class="lead" id="separation-lead">השנאי מעביר אנרגיה בשדה מגנטי. אין חוט מוליך בין הראשוני למשני.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 172" role="img" aria-label="שני מעגלים סגורים: בצד הראשוני מקור וסליל, בצד המשני סליל ועומס. האנרגיה עוברת בשדה מגנטי דרך הליבה, ואין חיבור מוליך בין הסלילים">
+      <rect class="zone-pri" x="10" y="26" width="168" height="120" rx="8"/>
+      <rect class="zone-sec" x="202" y="26" width="168" height="120" rx="8"/>
+      <text class="lbl blue" x="94" y="44" text-anchor="middle">צד ראשוני</text>
+      <text class="lbl brown" x="286" y="44" text-anchor="middle">צד משני</text>
+      <circle class="src" cx="42" cy="96" r="15"/>
+      <path class="src-wave" d="M32.2 96 q4.9 -9 9.8 0 t9.8 0"/>
+      <path class="wire-b" d="M42 81 V62 H150 V72 M150 120 V132 H42 V111"/>
+      <path class="wind-b" d="M150 72 a6 6 0 0 0 0 12 a6 6 0 0 0 0 12 a6 6 0 0 0 0 12 a6 6 0 0 0 0 12"/>
+      <polygon class="link-head" points="104,62 95,66 95,58"/>
+      <line class="core" x1="184" y1="58" x2="184" y2="136"/>
+      <line class="core" x1="196" y1="58" x2="196" y2="136"/>
+      <line class="flux" x1="162" y1="96" x2="218" y2="96"/>
+      <text class="lbl teal" x="190" y="18" text-anchor="middle">Φ</text>
+      <path class="wire-a" d="M230 72 V62 H330 V80 M330 112 V132 H230 V120"/>
+      <path class="wind-a" d="M230 72 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12"/>
+      <rect class="load-box" x="322" y="80" width="16" height="32" rx="2"/>
+      <text class="lbl" x="346" y="101" text-anchor="start">Z</text>
+      <polygon class="teal-head" points="276,132 285,128 285,136"/>
+      <text class="lbl teal" x="190" y="164" text-anchor="middle">אין חיבור מוליך בין הסלילים</text>
+    </svg>
+    <figcaption class="small muted">שני מעגלים סגורים: האנרגיה עוברת בשדה המגנטי.</figcaption>
+  </figure>
+  <p>יש מעגל סגור שמפעיל את המכשיר במשני. אבל <strong>זה אינו אותו מעגל</strong> כמו המסלול דרך אדם ואדמה.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 262" role="img" aria-label="הפרד מגן, מגע במוליך משני אחד: האדם נוגע בגוף התקול ועומד על האדמה, אבל אין דרך מוליכה מהאדמה חזרה אל המשני, שאינו מוארק. במודל שמזניח קיבוליות אין זרם">
+      <rect class="field" x="14" y="26" width="92" height="120" rx="6"/>
+      <text class="lbl blue" x="60" y="46" text-anchor="middle">צד משני</text>
+      <circle class="src" cx="60" cy="92" r="17"/>
+      <path class="src-wave" d="M49 92 q5.5 -10.2 11.1 0 t11.1 0"/>
+      <path class="wl" d="M60 75 V58 H280 V108"/>
+      <text class="lbl brown" x="170" y="52" text-anchor="middle">L</text>
+      <rect class="body-box" x="232" y="96" width="100" height="82" rx="6"/>
+      <rect class="load-box" x="272" y="108" width="16" height="34" rx="2"/>
+      <text class="lbl" x="300" y="130" text-anchor="start">Z</text>
+      <path class="wn" d="M280 142 V160 H60 V109"/>
+      <text class="lbl blue" x="170" y="154" text-anchor="middle">N</text>
+      <path class="fault" d="M286 102 l7 9 l-6 2 l8 11"/>
+      <text class="dim-text" x="282" y="194" text-anchor="middle">גוף המכשיר</text>
+      <circle class="person-head" cx="352" cy="162" r="8"/>
+      <path class="person" d="M352 170 V200 M352 178 L333 168 M352 178 L365 190 M352 200 L342 226 M352 200 L362 226"/>
+      <rect class="soil" x="8" y="228" width="364" height="30" rx="2"/>
+      <text class="dim-text small-d" x="190" y="253" text-anchor="middle">מסת האדמה הכללית</text>
+      <path class="line-dash" d="M60 146 V226"/>
+      <path class="cross" d="M54 190 L66 202 M66 190 L54 202"/>
+      <text class="lbl bad" x="80" y="198" text-anchor="start">אין מסלול חזרה מוליך</text>
+      <text class="dim-text small-d" x="80" y="214" text-anchor="start">במודל המזניח קיבוליות</text>
+      <path class="path-bad" d="M352 226 V235 H96"/>
+    </svg>
+    <figcaption class="small muted">הפרד מגן: מגע יחיד ביחס לאדמה.</figcaption>
+  </figure>
+  <p id="sep-single">במגע במוליך משני אחד: הזרם מנסה לעבור דרך האדם לאדמה, אך חסרה דרך מוליכה חזרה <strong>להדק השני של אותו משני</strong>. במציאות קיימים קיבולים וזליגות, ולכן אין הבטחה לזרם אפס בכל מצב.</p>
+  <p class="note" id="sep-both"><strong>נגיעה בשני מוליכי המשני מסוכנת:</strong> אז המעגל נסגר דרך האדם.</p>
+  <p id="sep-primary"><strong>ומה עם הארקה בראשוני?</strong> מותר להזין את השנאי מרשת שיש בה הארקת שיטה. זה לא מאריק את המשני. אין בכך היתר להוסיף חיבור N–PE חדש ליד הדקי הראשוני; הארקת הדק במשני מבטלת את תנאי הפרד המגן.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: איסור הארקת שיטה — תקנה 6, עמ׳ 120; מקום הארקת שיטה — תקנות 9–10, עמ׳ 121; חיבור נוסף במבנה — תקנה 40(ג), עמ׳ 137; הפרד מגן — תקנות 53–55, עמ׳ 142–143.</p>
+</section>
+
+<section id="separation-rules" data-title="הפרד מגן: התנאים החשובים">
+  <h2>הפרד מגן — התנאים החשובים</h2>
+  <h3 id="sep-cable">למה כבל ארוך משנה?</h3>
+  <p>ככל שהכבל ארוך יותר, בדרך כלל גדל הקיבול שלו לאדמה. בזרם חילופין זה מאפשר יותר זרם במסלול קיבולי, גם בלי מגע מתכתי.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 262" role="img" aria-label="מסלול חזרה קיבולי: גם בלי הארקה, לכבל יש קיבול לאדמה. בזרם חילופין זרם יכול לעבור מהגוף התקול דרך האדם, דרך האדמה ודרך הקיבול חזרה למעגל">
+      <rect class="field" x="14" y="26" width="92" height="120" rx="6"/>
+      <text class="lbl blue" x="60" y="46" text-anchor="middle">צד משני</text>
+      <circle class="src" cx="60" cy="92" r="17"/>
+      <path class="src-wave" d="M49 92 q5.5 -10.2 11.1 0 t11.1 0"/>
+      <path class="wl" d="M60 75 V58 H280 V108"/>
+      <text class="lbl brown" x="170" y="52" text-anchor="middle">L</text>
+      <rect class="body-box" x="232" y="96" width="100" height="82" rx="6"/>
+      <rect class="load-box" x="272" y="108" width="16" height="34" rx="2"/>
+      <text class="lbl" x="300" y="130" text-anchor="start">Z</text>
+      <path class="wn" d="M280 142 V160 H60 V109"/>
+      <text class="lbl blue" x="170" y="154" text-anchor="middle">N</text>
+      <path class="fault" d="M286 102 l7 9 l-6 2 l8 11"/>
+      <text class="dim-text" x="282" y="194" text-anchor="middle">גוף המכשיר</text>
+      <circle class="person-head" cx="352" cy="162" r="8"/>
+      <path class="person" d="M352 170 V200 M352 178 L333 168 M352 178 L365 190 M352 200 L342 226 M352 200 L362 226"/>
+      <rect class="soil" x="8" y="228" width="364" height="30" rx="2"/>
+      <text class="dim-text small-d" x="190" y="253" text-anchor="middle">מסת האדמה הכללית</text>
+      <line class="cap-wire" x1="176" y1="160" x2="176" y2="184"/>
+      <line class="cap-wire" x1="176" y1="190" x2="176" y2="214"/>
+      <line class="cap-plate teal-p" x1="165" y1="184" x2="187" y2="184"/>
+      <line class="cap-plate teal-p" x1="165" y1="190" x2="187" y2="190"/>
+      <circle class="node" cx="176" cy="160" r="3"/>
+      <path class="earth" d="M164 214 H188 M168 219 H184 M172 224 H180"/>
+      <text class="lbl teal" x="192" y="192" text-anchor="start">C</text>
+      <text class="dim-text" x="160" y="192" text-anchor="end">קיבול הכבל לאדמה</text>
+      <path class="path-bad" d="M352 226 V235 H188 V226"/>
+      <polygon class="bad-head" points="240,235 249,231 249,239"/>
+    </svg>
+    <figcaption class="small muted">מסלול חזרה קיבולי: הקיבול של הכבל לאדמה סוגר את הדרך.</figcaption>
+  </figure>
+  <div class="formula" id="sep-length"><div class="tex-block">\begin{gathered} L \cdot U_{max} \le 100{,}000\,\text{V}\cdot\text{m} \\ L \le 500\,\text{m} \end{gathered}</div></div>
+  <p>למשל, ב־230 V: <span class="tex">L \le 100000/230 = 434.78\,\text{m}</span>. זה גבול מהתקנה, לא המלצה לאורך כבל.</p>
+  <div class="table-wrap" id="sep-table">
+    <table class="data">
+      <thead><tr><th>מה נדרש?</th><th>הכלל</th></tr></thead>
+      <tbody>
+        <tr><td><strong>מקור</strong></td><td>אם שנאי — מבדל; שנאי מיטלטל מסוג II. מתח בין מוליכים עד 500 V.</td></tr>
+        <tr><td><strong>המעגל המוגן</strong></td><td>ללא הארקת שיטה או הארקת הגנה. מגעת הארקה בשקע, אם קיימת, אינה מחוברת למוליך.</td></tr>
+        <tr><td><strong>כמות וחיווט</strong></td><td>מכשיר אחד, לכל היותר שקע אחד; מובל ייעודי, כבל יחיד או פתיל יחיד. בידוד פגום מחייב הפסקת שימוש.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" id="sep-container"><strong>במכל מתכתי:</strong> במקרה שבתקנה 60 מגשרים גוף מכשיר מיטלטל מסוג I למשטח העמידה: נחושת גמישה של לפחות 4 mm², נפרדת מפתיל הזינה, שלמה וגלויה לביקורת. מקור הזינה מחוץ למקום הסכנה. זה גישור בין גופים, לא הארקת הדק חי.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: תקנות 53–54, עמ׳ 142 (שנאי מיטלטל: תקנה 54(ג)); תקנות 55–58, עמ׳ 143; תקנות 59–61, עמ׳ 144.</p>
+</section>
+
+<section id="elv" data-title="מתח נמוך מאוד ובידוד מגן">
+  <h2>מתח נמוך מאוד ובידוד מגן</h2>
+  <h3 id="elv-lead">מתח נמוך מאוד — מקטינים את המתח</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 128" role="img" aria-label="מתח נמוך מאוד: רשת מזינה של 230 וולט, שנאי מבדל שגם מוריד את המתח, ומעגל מוגן של 24 וולט. ערכי המתח הם דוגמה">
+      <rect class="panel-box" x="12" y="28" width="96" height="56" rx="6"/>
+      <text class="panel-value big-v" x="60" y="52" text-anchor="middle">230 V</text>
+      <text class="dim-text" x="60" y="72" text-anchor="middle">רשת מזינה</text>
+      <path class="wire-t" d="M108 42 H150 M108 70 H150"/>
+      <path class="wind-b" d="M150 42 a4.7 4.7 0 0 1 0 9.3 a4.7 4.7 0 0 1 0 9.3 a4.7 4.7 0 0 1 0 9.3"/>
+      <line class="core" x1="180" y1="34" x2="180" y2="78"/>
+      <line class="core" x1="190" y1="34" x2="190" y2="78"/>
+      <path class="wind-t" d="M220 42 a4.7 4.7 0 0 0 0 9.3 a4.7 4.7 0 0 0 0 9.3 a4.7 4.7 0 0 0 0 9.3"/>
+      <path class="wire-t" d="M220 42 H268 M220 70 H268"/>
+      <rect class="panel-box to" x="268" y="28" width="100" height="56" rx="6"/>
+      <text class="panel-value big-v teal-v" x="318" y="52" text-anchor="middle">24 V</text>
+      <text class="dim-text" x="318" y="72" text-anchor="middle">מעגל מוגן</text>
+      <text class="lbl teal" x="185" y="104" text-anchor="middle">שנאי מבדל ומוריד מתח</text>
+      <text class="dim-text small-d" x="185" y="120" text-anchor="middle">ערכי המתח בדוגמה להמחשה</text>
+    </svg>
+    <figcaption class="small muted">מתח נמוך מאוד: גם הפרדה וגם הקטנת המתח.</figcaption>
+  </figure>
+  <p>בספר: <strong>עד 50 V</strong> בין מוליכים. מקור משני מחייב הפרדה מתאימה; אם הוא שנאי — מבדל, ואם הוא מיטלטל — מסוג II. 24 V באיור הוא דוגמה.</p>
+  <p>אין הארקת שיטה או הגנה במעגל המוגן, בכפוף לפרטי התקנות. מתח ראשוני עד 250 V לאדמה. מעל 24 V נדרש בידוד ל־250 V לפחות; התקעים אינם חליפים למתחים אחרים.</p>
+  <h3 id="class-ii">בידוד מגן — ציוד מסוג II</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 140" role="img" aria-label="בידוד מגן: מוליך חי בתוך בידוד בסיסי, ומסביבו בידוד נוסף. תקלה בבידוד הבסיסי נעצרת בבידוד הנוסף. הסמל של ציוד מסוג II הוא ריבוע בתוך ריבוע, ואין לו חיבור PE">
+      <rect class="ins-sup" x="16" y="20" width="236" height="112" rx="16"/>
+      <rect class="ins-basic" x="38" y="36" width="192" height="74" rx="9"/>
+      <line class="live" x1="58" y1="66" x2="186" y2="66"/>
+      <text class="lbl brown" x="122" y="58" text-anchor="middle">מוליך חי</text>
+      <text class="lbl blue small-l" x="134" y="100" text-anchor="middle">בידוד בסיסי</text>
+      <text class="lbl teal small-l" x="134" y="126" text-anchor="middle">בידוד נוסף</text>
+      <path class="fault" d="M188 66 l9 -6 l3 9 l10 -7 l10 5"/>
+      <path class="cross" d="M238 61 L248 71 M248 61 L238 71"/>
+      <rect class="sym-box" x="286" y="30" width="46" height="46"/>
+      <rect class="sym-box" x="298" y="42" width="22" height="22"/>
+      <text class="lbl" x="309" y="98" text-anchor="middle">Class II</text>
+      <text class="lbl bad small-l" x="309" y="116" text-anchor="middle" direction="rtl">אין חיבור PE</text>
+    </svg>
+    <figcaption class="small muted">בידוד מגן: מחסום נוסף גם אם הבידוד הבסיסי נפגע. בידוד מוגבר מספק הגנה שקולה לבידוד כפול.</figcaption>
+  </figure>
+  <p><strong>בידוד כפול = בסיסי + נוסף. בידוד מוגבר נותן הגנה שקולה.</strong> הסמל הוא ריבוע בתוך ריבוע. ציוד מסוג II אינו מוארק; מארז פלסטיק לבדו אינו מוכיח את הסיווג.</p>
+  <p class="callout" id="cables"><strong>שמות הכבלים שעלו:</strong> N2XY — נחושת; NA2XY — אלומיניום. בשניהם 2X = XLPE בבידוד הגידים, ו־Y = PVC במעטה. שכבות הכבל אינן קובעות שהמכשיר מסוג II.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: הגדרות, עמ׳ 113 ו־116–117; מתח נמוך מאוד: תקנה 62, עמ׳ 144; תקנות 63–67, עמ׳ 145 (הוראת גופי סוג III: תקנה 64(ב)); בידוד מגן: תקנות 73–75, עמ׳ 147–148. הגדרת הספר אינה הצירוף 50VAC/120VDC שנכתב במצגת.</p>
+  <p class="small muted">כבלים: קובץ ״כבלים״ שסופק, דף PDF 16, שקפים 61–62. ראו גם <a href="#/power-systems/3/cable-marking">סימון כבלים בשיעור 3</a>.</p>
+</section>
+
+<section id="rcd" data-title="פחת: האם כל הזרם חזר?">
+  <h2>פחת — האם כל הזרם חזר?</h2>
+  <p class="lead" id="rcd-lead">הפחת משווה את הזרמים בפאזות ובאפס העוברים דרכו. שארית זרם יכולה לגרום לניתוק.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 212" role="img" aria-label="מפסק מגן, פחת: הפאזה והאפס עוברים דרך שנאי זרם מסכם. יוצאים 5 אמפר בפאזה וחוזרים 4.97 אמפר באפס; ההפרש, 30 מיליאמפר, חוזר דרך מוליך ההגנה PE, שנמצא מחוץ לליבה, ומנגנון הניתוק פועל">
+      <circle class="ring" cx="130" cy="63" r="40"/>
+      <path class="wl thick-w" d="M14 40 H300"/>
+      <polygon class="pw-head" points="176,40 165,45 165,35"/>
+      <text class="lbl brown" x="22" y="32" text-anchor="start">L</text>
+      <text class="lbl brown" x="256" y="32" text-anchor="middle">5.00 A</text>
+      <path class="wn thick-w" d="M300 86 H14"/>
+      <polygon class="link-head" points="94,86 105,81 105,91"/>
+      <text class="lbl blue" x="22" y="106" text-anchor="start">N</text>
+      <text class="lbl blue" x="256" y="106" text-anchor="middle">4.97 A</text>
+      <path class="wind-t" d="M162 88 a4.5 4.5 0 0 1 0 9 a4.5 4.5 0 0 1 0 9"/>
+      <path class="wire-t" d="M162 106 V138"/>
+      <rect class="rcd-trip" x="100" y="138" width="124" height="42" rx="6"/>
+      <text class="lbl blue" x="162" y="157" text-anchor="middle">IΔ = 30 mA</text>
+      <text class="dim-text small-d" x="162" y="173" text-anchor="middle">מנגנון ניתוק</text>
+      <text class="dim-text" x="52" y="150" text-anchor="middle">שנאי זרם מסכם</text>
+      <rect class="body-box" x="300" y="22" width="70" height="112" rx="6"/>
+      <path class="wl" d="M300 40 H330 V50"/>
+      <rect class="load-box" x="322" y="50" width="16" height="28" rx="2"/>
+      <text class="lbl" x="312" y="68" text-anchor="end">Z</text>
+      <path class="wn" d="M330 78 V86 H300"/>
+      <text class="dim-text" x="335" y="124" text-anchor="middle">צרכן</text>
+      <path class="path-bad" d="M330 44 H354 V134"/>
+      <path class="fault" d="M354 52 l5.6 7.2 l-4.8 1.6 l6.4 8.8"/>
+      <path class="wpe" d="M14 200 H354 V134"/>
+      <path class="pe-stripe" d="M14 200 H354 V134"/>
+      <polygon class="bad-head" points="354,176 349,166 359,166"/>
+      <text class="lbl bad" x="340" y="168" text-anchor="end">30 mA</text>
+      <text class="lbl green" x="22" y="194" text-anchor="start">PE</text>
+    </svg>
+    <figcaption class="small muted">מפסק מגן: הזרמים נמדדים יחד, ו־PE נשאר מחוץ לליבה.</figcaption>
+  </figure>
+  <p id="rcd-example">בדוגמה: יוצאים 5 A, חוזרים 4.97 A דרך החיישן; ההפרש, <span class="tex">0.03\,\text{A} = 30\,\text{mA}</span>, חוזר בדרך אחרת. <strong>מוליך PE נמצא מחוץ לחיישן ואינו מתנתק בפחת.</strong></p>
+  <div class="table-wrap" id="rcd-cases">
+    <table class="data">
+      <thead><tr><th>מצב</th><th>מה קורה?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>עומסים שונים, אין זליגה</strong></td><td>אפשר זרם באפס, אך כל הזרם חוזר דרך החיישן — אין שארית.</td></tr>
+        <tr><td><strong>נתק באפס, אין זליגה</strong></td><td>הפחת אינו חייב לנתק. הוא אינו הגנה ייעודית לנתק אפס.</td></tr>
+        <tr><td><strong>זרם חוזר דרך אדם או PE</strong></td><td>נוצרת שארית. הפעולה תלויה בערכה ובתנאי המפסק.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" id="rcd-limit"><strong>פחת לא מגביל את זרם האדם ל־30 mA.</strong> הוא מקצר את זמן הזרימה באמצעות ניתוק. מגע בין פאזה לאפס עלול להשאיר מאזן תקין בחיישן.</p>
+  <p id="rcd-vs-mcb"><strong>מאמ״ת</strong> מיועד לזרם יתר ולקצר; <strong>פחת</strong> מיועד לזרם שיורי. אלה תפקידים שונים. ראו גם <a href="#/power-systems/3/mcb">מא״ז ומאמ״ת בשיעור 3</a>.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: תקנות 68–72, עמ׳ 146–147; ניתוק מוליכים חיים במעגלים סופיים, וללא ניתוק ההארקה — תקנה 71, עמ׳ 147.</p>
+</section>
+
+<section id="rcd-marks" data-title="פחת: סימונים וסלקטיביות">
+  <h2>פחת — סימונים וסלקטיביות</h2>
+  <div class="table-wrap" id="rcd-marks-table">
+    <table class="data">
+      <thead><tr><th>סימון</th><th>מה הוא אומר?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>25 A</strong></td><td>זרם נקוב לנשיאה; אינו רגישות הזליגה.</td></tr>
+        <tr><td><strong>0.03 A</strong></td><td>רגישות נומינלית של 30 mA.</td></tr>
+        <tr><td><strong>RCD / RCCB / RCBO</strong></td><td>שם כללי / פחת ללא הגנת זרם יתר / שילוב פחת וזרם יתר.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="rcd-types">צורת זרם התקלה</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>סוג</th><th>למה הוא מיועד עקרונית?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>AC</strong></td><td>זרם שיורי חילופי סינוסואידלי.</td></tr>
+        <tr><td><strong>A</strong></td><td>גם זרם ישר פועם; לא כל זרם ישר חלק.</td></tr>
+        <tr><td><strong>F</strong></td><td>גם צורות ותדרים משולבים, ביישומים מסוימים עם ממירים.</td></tr>
+        <tr><td><strong>B</strong></td><td>כולל זרם ישר חלק, לפי מפרט.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="rcd-selectivity">סלקטיביות — שהמפסק הקרוב לתקלה ינתק ראשון</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 206" role="img" aria-label="סלקטיביות בפחת: פחת עליון של 300 מיליאמפר מסוג S עם השהיה, ותחתיו שלושה פחתים של 30 מיליאמפר. בתקלה במעגל 3 רק הפחת שלו מנתק, ושני המעגלים האחרים נשארים מחוברים">
+      <rect class="pl-box" x="122" y="12" width="136" height="44" rx="6"/>
+      <text class="pl-text" x="190" y="30" text-anchor="middle">300 mA · Type S</text>
+      <text class="dim-text small-d" x="190" y="48" text-anchor="middle">השהיה מכוונת</text>
+      <path class="bus-t" d="M190 56 V72 M64 72 H316 M64 72 V88 M190 72 V88 M316 72 V88"/>
+      <rect class="pl-box teal-box" x="14" y="88" width="100" height="42" rx="6"/>
+      <text class="lbl teal" x="64" y="106" text-anchor="middle">30 mA</text>
+      <text class="dim-text small-d" x="64" y="122" text-anchor="middle">נשאר מחובר</text>
+      <path class="bus-t" d="M64 130 V150"/>
+      <rect class="dev" x="24" y="150" width="80" height="26" rx="4"/>
+      <text class="dim-text" x="64" y="168" text-anchor="middle" direction="rtl">מעגל 1</text>
+      <rect class="pl-box teal-box" x="140" y="88" width="100" height="42" rx="6"/>
+      <text class="lbl teal" x="190" y="106" text-anchor="middle">30 mA</text>
+      <text class="dim-text small-d" x="190" y="122" text-anchor="middle">נשאר מחובר</text>
+      <path class="bus-t" d="M190 130 V150"/>
+      <rect class="dev" x="150" y="150" width="80" height="26" rx="4"/>
+      <text class="dim-text" x="190" y="168" text-anchor="middle" direction="rtl">מעגל 2</text>
+      <rect class="box-bad" x="266" y="88" width="100" height="42" rx="6"/>
+      <text class="lbl bad" x="316" y="106" text-anchor="middle">30 mA</text>
+      <text class="lbl bad small-l" x="316" y="122" text-anchor="middle">מנותק</text>
+      <path class="bus-bad" d="M316 130 V150"/>
+      <rect class="dev" x="276" y="150" width="80" height="26" rx="4"/>
+      <text class="dim-text" x="316" y="168" text-anchor="middle" direction="rtl">מעגל 3</text>
+      <path class="fault" d="M360 152 l6.3 8.1 l-5.4 1.8 l7.2 9.9"/>
+      <text class="dim-text small-d" x="190" y="198" text-anchor="middle">נדרש תיאום של הרגישויות ושל זמני הפעולה</text>
+    </svg>
+  </figure>
+  <p>צריך לתאם <strong>גם רגישויות וגם זמנים</strong>. האות S מסמנת השהיה. פחת עליון של 300 mA אינו מחליף את הגנת 30 mA הנדרשת למעגלים הסופיים בדירה. הבחירה והתיאום לפי סוג העומס ונתוני היצרן. ראו גם <a href="#/power-systems/4/selectivity">סלקטיביות בשיעור 4</a>.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות החשמל (התקנת לוחות במתח עד 1000 וולט): תקנה 29(ד), עמ׳ 211. סוגי הפחת והתיאום: המצגת, שקפים 81 ו־88–93; נתוני ABB, <a href="https://library.e.abb.com/public/d7be3947eede4bfe9ee7b0d6bf0b9d4d/9AKK108468A3912_en_9AKK108468A3912_B02_E_B02%20Electrical%20installation%20solutions%20for%20buildings%20part%20B02%20RCDs%20_EN_%20%28PDF%29.pdf" target="_blank" rel="noopener">מסמך 9AKK108468A3912</a>.</p>
+</section>
+
+<section id="rcd-test" data-title="בדיקת פחת: מה בודקים ומתי?">
+  <h2>בדיקת פחת — מה בודקים ומתי?</h2>
+  <p class="lead" id="rcd-test-lead">לחצן TEST בודק פעולה. מכשיר בדיקה מודד גם זרם וזמן ניתוק. <strong>לחצן הבדיקה אינו מודד את התנגדות ההארקה.</strong></p>
+  <h3 id="rcd-test-table">זמני בדיקה — פחת כללי, זרם בדיקה סינוסואידלי</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>זרם הבדיקה</th><th class="num">דוגמה ל־30 mA</th><th>תגובה נדרשת</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tex">0.5 \times I_{\Delta n}</span></td><td class="num">15 mA</td><td>ללא ניתוק</td></tr>
+        <tr><td><span class="tex">1 \times I_{\Delta n}</span></td><td class="num">30 mA</td><td>עד 300 ms</td></tr>
+        <tr><td><span class="tex">2 \times I_{\Delta n}</span></td><td class="num">60 mA</td><td>עד 150 ms</td></tr>
+        <tr><td><span class="tex">5 \times I_{\Delta n}</span></td><td class="num">150 mA</td><td>עד 40 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">אלה גבולות בתנאי הבדיקה המתאימים. לפחת מושהה S ולצורות גל אחרות יש תנאים אחרים; אין כלל שכל פחת מנתק תמיד בתוך 10–30 מילישניות.</p>
+  <h3 id="rcd-test-when">התדירות תלויה במתקן ובסוג הבדיקה</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>הקשר</th><th>מה ומתי?</th><th>המקור בספר</th></tr></thead>
+      <tbody>
+        <tr><td>כללי</td><td>בדיקת פעולה בפרקי זמן סבירים.</td><td>תקנות ההארקות, תקנה 72, עמ׳ 147</td></tr>
+        <tr><td>אתר בנייה</td><td>TEST לפחות מדי שבוע; גם מי שאינו חשמלאי רשאי.</td><td>תוספת שנייה, עמ׳ 327</td></tr>
+        <tr><td>אתר בנייה</td><td>מכשיר בדיקה לפחות מדי 3 חודשים; חשמלאי מעשי לפחות.</td><td>שם</td></tr>
+        <tr><td>לוחות באתר בנייה</td><td>בידוד, רציפות הארקה והתנגדות אלקטרודה, לפחות מדי שנה; חשמלאי בודק.</td><td>שם</td></tr>
+        <tr><td>לוח לכלים המוחזקים ביד</td><td>לחיץ ביקורת מדי חודש.</td><td>בטיחות בעבודה (חשמל), תקנה 5(א), עמ׳ 518</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>מכשירים משולבים חדשים יכולים לבצע בדיקות אוטומטיות ולתעד תוצאות. מה שצריך להבין הוא איזו בדיקה נבחרה ומה גבול התוצאה שלה; אין צורך לשנן דגם.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, בנוסף: תקנות מיתקן חשמלי ארעי באתר בניה — תקנה 11, עמ׳ 326; תוספת שנייה, עמ׳ 327. שמות התקנות המלאים מרוכזים <a href="#more-refs">בסוף השיעור</a>. זמני הניתוק: המצגת, שקפים 100–101, וטבלת היצרן ABB, <a href="https://library.e.abb.com/public/d7be3947eede4bfe9ee7b0d6bf0b9d4d/9AKK108468A3912_en_9AKK108468A3912_B02_E_B02%20Electrical%20installation%20solutions%20for%20buildings%20part%20B02%20RCDs%20_EN_%20%28PDF%29.pdf" target="_blank" rel="noopener">מסמך 9AKK108468A3912</a>.</p>
+</section>
+
+<section id="rcd-only" data-title="פחת כהגנה בלעדית: שתי חלופות">
+  <h2>פחת כהגנה בלעדית — שתי חלופות</h2>
+  <p class="lead" id="reg-68">הגנה בלעדית מותרת רק במקרים המנויים בתקנה 68, למשל מתקנים ארעיים או מצבים מוגדרים שבהם לא ניתן להשיג את ההגנה הנדרשת בדרך האחרת. <strong>עדיין נדרשים מוליכי הגנה והגנה מזרם יתר.</strong></p>
+  <div class="card reg" id="reg-69">
+    <h3>תקנה 69</h3>
+    <p>מפסק כראשי או בטור עם הראשי, עם זרם הפעלה נומינלי של <strong>0.03A</strong>. זה ההקשר של הגנה בלעדית; בדירה חלה גם דרישת 30mA בתקנות הלוחות.</p>
+    <p class="small">בסיכום כתוב ״0.03A לפחות״. מה שנדרש הוא רגישות: זרם ההפעלה לא יעלה על 0.03 A, כי מפסק עם זרם הפעלה גבוה יותר מגיב רק לזרם דלף גדול יותר. את הנוסח המדויק בודקים בספר, תקנה 69, עמ׳ 146.</p>
+  </div>
+  <h3 id="reg-70-a">תקנה 70: חלופה א — זרם תקלה גדול מספיק</h3>
+  <div class="formula"><div class="tex-block">\begin{gathered} I_f \ge 10\,I_{\Delta n} \\ \iff Z_{loop} \le \frac{U_0}{10\,I_{\Delta n}} \end{gathered}</div></div>
+  <p>בודקים את <strong>כל לולאת התקלה</strong>. לדוגמה, <span class="tex">U_0 = 230\,\text{V}</span> ו־<span class="tex">I_{\Delta n} = 0.03\,\text{A}</span>:</p>
+  <div class="result"><div class="tex-block">Z_{loop} \le \frac{230}{10 \cdot 0.03} = 766.67\,\Omega</div></div>
+  <h3 id="reg-70-b">או חלופה ב — הגבלת מתח המגע דרך האלקטרודה</h3>
+  <div class="formula big"><div class="tex-block">R_E \le \frac{U_L}{I_{\Delta n}}</div></div>
+  <p><span class="tex">U_L = 50\,\text{V}</span> במתקנים אחרים, או <span class="tex">24\,\text{V}</span> במתקנים בעלי סכנה מוגברת. לדוגמת פחת של 30 mA:</p>
+  <div class="result"><div class="tex-block">\frac{50}{0.03} = 1666.67\,\Omega \qquad \frac{24}{0.03} = 800\,\Omega</div></div>
+  <p class="callout" id="reg-70-alt"><strong>אלה חלופות — לא שני תנאים מצטברים.</strong> הערך 1666.67 Ω אינו מחליף את כלל 5 Ω <a href="#tt-conditions">בשאלת TT</a>. קודם מזהים איזו תקנה חלה.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: תקנות 68–69, עמ׳ 146; תקנה 70, עמ׳ 146–147; תקנות 71–72, עמ׳ 147. דרישה דירתית: תקנות התקנת לוחות, תקנה 29(ד), עמ׳ 211.</p>
+</section>
+
+<section id="calculator" data-title="במחשבון: מתח, זרם וזרם האפס">
+  <h2>במחשבון — מתח, זרם וזרם האפס</h2>
+  <p class="callout" id="cmplx-mode">מצב <strong>CMPLX / Complex</strong>, ובזוויות <strong>DEG</strong>. במחשבון <span class="tex">i</span> הוא בדרך כלל ה־<span class="tex">j</span> של החשמל.</p>
+  <h3 id="calc-phase"><span class="step">1</span> בוחרים את מתח הפאזה</h3>
+  <div class="formula"><div class="tex-block">U_{ph} = \frac{U_L}{\sqrt{3}} = \frac{400}{\sqrt{3}} = 230.94\,\text{V}</div></div>
+  <div class="tex-block">\begin{aligned} U_1 &amp;= 230.94\angle 0^\circ \\ U_2 &amp;= 230.94\angle{-120^\circ} \\ U_3 &amp;= 230.94\angle 120^\circ \end{aligned}</div>
+  <p><strong>400 וולט הוא המתח בין פאזות.</strong> כשהאפס שלם, כל עומס בכוכב מקבל מתח פאזה–אפס. הזווית אומרת באיזה מופע נמצא המתח; היא אינה משנה את גודלו.</p>
+  <h3 id="calc-divide"><span class="step">2</span> מחלקים ישירות בעכבה</h3>
+  <div class="formula"><div class="tex-block">\begin{gathered} I = \frac{U}{Z} \\ \frac{230.94\angle 0^\circ}{4 + j5} = 36.07\angle{-51.34^\circ}\,\text{A} \end{gathered}</div></div>
+  <p><span class="tex">Z = R + jX</span> היא העכבה באוהם: R התנגדות ו־X היגב. <span class="tex">+jX</span> השראי; <span class="tex">-jX</span> קיבולי. אין צורך להמיר את העכבה ידנית לזווית.</p>
+  <h3 id="calc-sum"><span class="step">3</span> מחברים את שלושת הזרמים עם הזוויות</h3>
+  <div class="formula big" id="neutral-sum"><div class="tex-block">I_N = I_1 + I_2 + I_3</div></div>
+  <p>כאן זרם האפס מוגדר <strong>מהעומסים בחזרה למקור</strong>. עומסים שונים יכולים ליצור זרם באפס. לא מחברים רק גדלים; מחברים מספרים מרוכבים.</p>
+  <p class="note" id="calc-memory"><strong>בכל התרגילים:</strong> שומרים תוצאות ביניים בזיכרון או ב־ANS. עובדים עם <span class="tex">400/\sqrt{3}</span>; שימוש ב־230 הוא קירוב ויכול לתת תוצאה מעט שונה. מניחים עכבות קבועות ומזניחים מפלי מתח שלא ניתנו.</p>
+  <p class="small muted">נוסחאון מה״ט, פברואר 2026: מתח קו ומתח פאזה — עמ׳ 3; חישובי זרם והספק — עמ׳ 4. ראו גם <a href="#/power-systems/5/star-delta-table">כוכב ומשולש בשיעור 5</a>.</p>
+</section>
+
+<section id="power-calc" data-title="במחשבון: הספק והצמוד המרוכב">
+  <h2>במחשבון — הספק והצמוד המרוכב</h2>
+  <div class="table-wrap" id="power-symbols">
+    <table class="data">
+      <thead><tr><th>סימון</th><th>משמעות</th></tr></thead>
+      <tbody>
+        <tr><td><strong>P [W]</strong></td><td>הספק פעיל — אנרגיה שהעומס צורך לעבודה ולחום.</td></tr>
+        <tr><td><strong>Q [var]</strong></td><td>הספק תגובתי — קשור לחילופי אנרגיה עם סלילים וקבלים.</td></tr>
+        <tr><td><strong>S = P + jQ [VA]</strong></td><td>הספק מרוכב; הגודל שלו הוא ההספק המדומה.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="conjugate">נתונים מתח וזרם: מכפילים בזרם הצמוד</h3>
+  <div class="formula big"><div class="tex-block">S = U I^*</div></div>
+  <p><strong>צמוד = אותו גודל, וסימן הפוך לזווית.</strong> למשל <span class="tex">10\angle{-30^\circ}</span> נעשה <span class="tex">10\angle{+30^\circ}</span>. זווית המתח נשארת כפי שהיא.</p>
+  <h3 id="from-power">נתונים הספק ומתח: מחלקים ואז עושים צמוד</h3>
+  <div class="formula big"><div class="tex-block">I = \left(\frac{S}{U}\right)^*</div></div>
+  <p>אם נתונים רק <span class="tex">|S|</span> ו־<span class="tex">\cos\varphi</span>, מוצאים <span class="tex">\varphi = \cos^{-1}(\cos\varphi)</span> ובונים <span class="tex">S = |S|\angle\varphi</span> לעומס השראי. בחלוקה משתמשים <strong>גם בזווית המתח</strong>.</p>
+  <h3 id="total-pf">מקדם הספק כולל: מחברים הספקים, ואז קוסינוס לזווית</h3>
+  <div class="formula"><div class="tex-block">\begin{gathered} S_\Sigma = S_1 + S_2 + S_3 \\ \cos\varphi_\Sigma = \cos(\arg S_\Sigma) = \frac{P_\Sigma}{|S_\Sigma|} \end{gathered}</div></div>
+  <p><span class="tex">Q_\Sigma &gt; 0</span> — השראי; <span class="tex">Q_\Sigma &lt; 0</span> — קיבולי. לא עושים ממוצע של שלושת מקדמי ההספק.</p>
+  <p class="callout" id="pf-not-balance"><strong>מקדם קרוב ל־1 לא מוכיח שהעומסים מאוזנים.</strong> הספקים תגובתיים יכולים להתקזז, ובכל זאת יזרום זרם באפס.</p>
+  <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 4 — נוסחת ההספק עם צמוד על הזרם. כאן משתמשים במקדם השקול לפי סכום ההספקים, כפי שנלמד בקורס.</p>
+</section>
+
+<section id="neutral-break" data-title="נתק באפס: מה משתנה?">
+  <h2>נתק באפס — מה משתנה?</h2>
+  <p class="lead" id="neutral-break-lead">הפאזות עדיין מחוברות. נקודת הכוכב של העומסים יכולה לזוז, ולכן המתחים עליהם משתנים.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 360 244" role="img" aria-label="נקודת הכוכב הצפה: שלושה מקורות, U1 בזווית 0, U2 במינוס 120 ו־U3 ב־120 מעלות, מחוברים בין נקודת האפס של המקור N1 לבין שלושה עומסים Z1, Z2 ו־Z3, שנפגשים בנקודת הכוכב של העומסים N2. המתח על Z1 שווה ל־U1 פחות המתח של N2">
+      <path class="wn" d="M60 30 H300 M60 196 H300"/>
+      <circle class="node" cx="180" cy="30" r="3.5"/>
+      <text class="lbl blue" x="180" y="20" text-anchor="middle">N₂</text>
+      <circle class="node" cx="180" cy="196" r="3.5"/>
+      <text class="lbl blue" x="310" y="200" text-anchor="start">N₁</text>
+      <path class="wn" d="M60 30 V42"/>
+      <rect class="load-box" x="52" y="42" width="16" height="32" rx="2"/>
+      <text class="lbl small-l" x="74" y="63" text-anchor="start">Z1</text>
+      <path class="wl" d="M60 74 V138"/>
+      <text class="lbl brown small-l" x="48" y="116" text-anchor="end">0°</text>
+      <circle class="src" cx="60" cy="154" r="16"/>
+      <path class="src-wave" d="M49.6 154 q5.2 -9.6 10.4 0 t10.4 0"/>
+      <path class="wn" d="M60 170 V196"/>
+      <text class="lbl brown" x="82" y="158" text-anchor="start">U₁</text>
+      <text class="dim-text" x="38" y="142" text-anchor="end">+</text>
+      <text class="dim-text" x="38" y="172" text-anchor="end">−</text>
+      <path class="wn" d="M180 30 V42"/>
+      <rect class="load-box" x="172" y="42" width="16" height="32" rx="2"/>
+      <text class="lbl small-l" x="194" y="63" text-anchor="start">Z2</text>
+      <path class="wl" d="M180 74 V138"/>
+      <text class="lbl brown small-l" x="168" y="116" text-anchor="end">−120°</text>
+      <circle class="src" cx="180" cy="154" r="16"/>
+      <path class="src-wave" d="M169.6 154 q5.2 -9.6 10.4 0 t10.4 0"/>
+      <path class="wn" d="M180 170 V196"/>
+      <text class="lbl brown" x="202" y="158" text-anchor="start">U₂</text>
+      <text class="dim-text" x="158" y="142" text-anchor="end">+</text>
+      <text class="dim-text" x="158" y="172" text-anchor="end">−</text>
+      <path class="wn" d="M300 30 V42"/>
+      <rect class="load-box" x="292" y="42" width="16" height="32" rx="2"/>
+      <text class="lbl small-l" x="314" y="63" text-anchor="start">Z3</text>
+      <path class="wl" d="M300 74 V138"/>
+      <text class="lbl brown small-l" x="288" y="116" text-anchor="end">120°</text>
+      <circle class="src" cx="300" cy="154" r="16"/>
+      <path class="src-wave" d="M289.6 154 q5.2 -9.6 10.4 0 t10.4 0"/>
+      <path class="wn" d="M300 170 V196"/>
+      <text class="lbl brown" x="322" y="158" text-anchor="start">U₃</text>
+      <text class="dim-text" x="278" y="142" text-anchor="end">+</text>
+      <text class="dim-text" x="278" y="172" text-anchor="end">−</text>
+      <text class="dim-text" x="180" y="218" text-anchor="middle" direction="rtl">U₁, U₂, U₃ נמדדים ביחס ל־N₁</text>
+      <text class="lbl teal" x="180" y="236" text-anchor="middle">U(Z₁) = U₁ − U(N₂)</text>
+    </svg>
+    <figcaption class="small muted">נקודת הכוכב הצפה: שלושה עומסים בין הפאזות לבין N₂.</figcaption>
+  </figure>
+  <p>N₁ היא נקודת האפס במקור; N₂ היא כוכב העומסים. כשהאפס שלם הן מחוברות. לאחר נתק עדיין יכולים לזרום זרמים <strong>בין פאזות, דרך העומסים</strong>.</p>
+  <h3 id="millman"><span class="step">1</span> מוצאים את תזוזת נקודת הכוכב — מילמן</h3>
+  <div class="formula"><div class="tex-block">V_n = \frac{U_1/Z_1 + U_2/Z_2 + U_3/Z_3}{1/Z_1 + 1/Z_2 + 1/Z_3}</div></div>
+  <p>המונה הוא סכום זרמי הפאזות <strong>שלפני הנתק</strong>. המכנה מתאר את חיבורי העכבות לנקודה. אין להכניס למונה את הזרמים החדשים, שסכומם אפס כאשר אין ענף חזרה נוסף.</p>
+  <h3 id="new-voltage"><span class="step">2</span> מוצאים את המתח החדש על העומס</h3>
+  <div class="formula"><div class="tex-block">U_{Z1} = U_1 - V_n \qquad I_{1,new} = \frac{U_{Z1}}{Z_1}</div></div>
+  <p class="callout" id="earth-symbol"><strong>יש סמל הארקה בציור? זה עדיין לא מספיק.</strong> מוסיפים ענף אדמה למילמן רק אם אחרי החיתוך הוא מחבר בפועל את כוכב העומסים למקור. את ההבדל רואים <a href="#ex3-x">בתרגיל 3</a>.</p>
+  <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 4 — חיבור כוכב ללא מוליך אפס. החיסור הוא של מספרים מרוכבים, לא של הגדלים בלבד.</p>
+</section>
+
+<section id="ex1" data-title="תרגיל 1: השאלה">
+  <h2>תרגיל 1 | שיטת ההגנה, זרם האפס ונתק</h2>
+  <p class="source">שאלון 90624, אביב תשפ״ה (2025), מועד א׳, שאלה 5</p>
+  <div class="exam" id="ex1-question">
+    <div class="exam-label">השאלה</div>
+    <p>באיור לשאלה מוצגים עומסים חד־מופעיים המחוברים לרשת החשמל. המתח הנקוב של הרשת הוא 400V. העכבות נתונות בטבלה (לפי נתונים נקובים):</p>
+    <div class="table-wrap narrow-table">
+      <table class="data">
+        <thead><tr><th></th><th>עכבת הצרכן [Ω]</th></tr></thead>
+        <tbody>
+          <tr><td>Z1</td><td><span class="tex">2.5 + j3.5</span></td></tr>
+          <tr><td>Z2</td><td><span class="tex">0.75 + j1.6</span></td></tr>
+          <tr><td>Z3</td><td><span class="tex">5.5 - j6.3</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="figure" id="ex1-figure">
+      <svg class="dia" viewBox="0 0 380 262" role="img" aria-label="האיור לשאלה 5: שנאי 22/0.4 קילו־וולט עם הארקת שיטה של 0.5 אוהם, ומתקן חשמלי שבו שלושה עומסים חד־מופעיים Z1, Z2 ו־Z3 בין הפאזות L1, L2, L3 לבין האפס. לפני העומסים יש רכיב שמקיף את ארבעת המוליכים ומסומן IΔn. נקודה A על הפאזה L1 ונקודה B על האפס, בכניסה למתקן. המתקן מחובר להארקת יסוד של 0.5 אוהם">
+      <rect class="frame" x="10" y="40" width="112" height="150" rx="3"/>
+      <text class="lbl" x="66" y="14" text-anchor="middle">שנאי</text>
+      <text class="lbl" x="66" y="31" text-anchor="middle">22/0.4 kV</text>
+      <rect class="wbar" x="80" y="66" width="26" height="8" rx="1"/>
+      <path class="wire-t" d="M72 70 H80"/>
+      <rect class="wbar" x="80" y="88" width="26" height="8" rx="1"/>
+      <path class="wire-t" d="M72 92 H80"/>
+      <rect class="wbar" x="80" y="110" width="26" height="8" rx="1"/>
+      <path class="wire-t" d="M72 114 H80"/>
+      <path class="wire-t" d="M72 70 V160"/>
+      <path class="wl" d="M106 70 H340 V122 M106 92 H306 V122 M106 114 H272 V122"/>
+      <text class="lbl brown small-l" x="126" y="66" text-anchor="start">L1</text>
+      <text class="lbl brown small-l" x="126" y="88" text-anchor="start">L2</text>
+      <text class="lbl brown small-l" x="126" y="110" text-anchor="start">L3</text>
+      <path class="wn" d="M72 160 H340 V148 M306 160 V148 M272 160 V148"/>
+      <text class="lbl blue small-l" x="126" y="156" text-anchor="start">N</text>
+      <circle class="node" cx="72" cy="160" r="3"/>
+      <path class="wpe" d="M72 160 V200 M72 224 V230"/>
+      <rect class="res-e" x="65" y="200" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M60 230 H84 M64 235 H80 M68 240 H76"/>
+      <text class="lbl" x="88" y="212" text-anchor="start">הארקת שיטה</text>
+      <text class="dim-text" x="88" y="228" text-anchor="start">0.5 Ω</text>
+      <rect class="frame" x="170" y="40" width="200" height="164" rx="3"/>
+      <text class="lbl" x="270" y="30" text-anchor="middle">מתקן חשמלי</text>
+      <rect class="load-box" x="265" y="122" width="14" height="26" rx="2"/>
+      <text class="dim-text small-d" x="281" y="140" text-anchor="start">Z3</text>
+      <rect class="load-box" x="299" y="122" width="14" height="26" rx="2"/>
+      <text class="dim-text small-d" x="315" y="140" text-anchor="start">Z2</text>
+      <rect class="load-box" x="333" y="122" width="14" height="26" rx="2"/>
+      <text class="dim-text small-d" x="349" y="140" text-anchor="start">Z1</text>
+      <ellipse class="ring-thin" cx="236" cy="115" rx="9" ry="56"/>
+      <rect class="dev" x="196" y="48" width="34" height="14" rx="2"/>
+      <text class="dev-t" x="213" y="59" text-anchor="middle">IΔn</text>
+      <path class="line-dash" d="M213 62 V166 M230 55 H246 V60"/>
+      <path class="contact" d="M207 65 L219 75"/>
+      <path class="contact" d="M207 87 L219 97"/>
+      <path class="contact" d="M207 109 L219 119"/>
+      <path class="contact" d="M207 155 L219 165"/>
+      <circle class="pt" cx="150" cy="70" r="4"/>
+      <text class="lbl" x="150" y="62" text-anchor="middle">A</text>
+      <circle class="pt" cx="150" cy="160" r="4"/>
+      <text class="lbl" x="150" y="178" text-anchor="middle">B</text>
+      <path class="wpe" d="M356 204 V216 M356 240 V246"/>
+      <rect class="res-e" x="349" y="216" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M344 246 H368 M348 251 H364 M352 256 H360"/>
+      <text class="lbl" x="342" y="228" text-anchor="end">הארקת יסוד</text>
+      <text class="dim-text" x="342" y="244" text-anchor="end">0.5 Ω</text>
+    </svg>
+      <figcaption class="small muted">האיור לשאלה 5: הארקת שיטה 0.5Ω והארקת יסוד 0.5Ω. A על הפאזה L1 ו־B על האפס, בכניסה למתקן.</figcaption>
+    </figure>
+    <ol class="parts">
+      <li><span class="part-letter">א.</span> קבעו מהי שיטת ההגנה בפני חשמול של המתקן. מהו הערך המרבי הנדרש עבור התנגדות אלקטרודת הארקה ביחס למסת האדמה, בהתאם לדרישות תקנות החשמל? <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ב.</span> חשבו את הזרם במוליך האפס. <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ג.</span> חשבו את מקדם ההספק של המתקן החשמלי. <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ד.</span> חשבו מהו גודל המתח עבור עומס Z2 בניתוק של פאזה L1 (בנקודה A). <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ה.</span> ציינו מהו הרכיב החשמלי הקיים במתקן החשמלי (בהתאם לאיור). הסבירו ונמקו האם תתבצע הפסקה כאשר יהיה ניתוק במוליך ה־N (בנקודה B). <span class="pts">4 נק׳</span></li>
+    </ol>
+  </div>
+  <p class="small muted">מקור: מה״ט, אביב תשפ״ה (2025), מועד א׳, שאלון 90624, שאלה 5, עמ׳ 6 מתוך 10.</p>
+  <p class="callout" id="ex1-goal"><strong>מה מחפשים?</strong> שיטת הגנה, זרם באפס, מקדם הספק, והשפעת נתק בפאזה או באפס.</p>
+  <ol class="path" id="ex1-order">
+    <li>זיהוי החיבורים</li>
+    <li><span class="tex">I = U/Z</span></li>
+    <li>סכום הזרמים</li>
+    <li><span class="tex">S = UI^*</span></li>
+    <li>בדיקה מה נשאר מחובר לאחר הנתק</li>
+  </ol>
+</section>
+
+<section id="ex1-solution" data-title="תרגיל 1: הפתרון">
+  <h2>תרגיל 1 | הפתרון</h2>
+  <h3 id="ex1-a">א. שיטת ההגנה</h3>
+  <p><strong>TT — הארקת הגנה.</strong> אין חיבור אפס–הארקה במתקן. האלקטרודה המקומית עד 5 Ω, ובנוסף נדרשת לולאה מתאימה; הנתון 0.5 Ω עומד בתנאי האלקטרודה. ההסבר: <a href="#tt-conditions">שני התנאים של TT</a>.</p>
+  <h3 id="ex1-b">ב. זרמי הפאזות וזרם האפס</h3>
+  <div class="tex-block">I_1 = \frac{230.94\angle 0^\circ}{2.5 + j3.5} = 53.69\angle{-54.46^\circ}\,\text{A}</div>
+  <div class="tex-block">I_2 = \frac{230.94\angle{-120^\circ}}{0.75 + j1.6} = 130.69\angle 175.11^\circ\,\text{A}</div>
+  <div class="tex-block">I_3 = \frac{230.94\angle 120^\circ}{5.5 - j6.3} = 27.61\angle 168.88^\circ\,\text{A}</div>
+  <div class="result" id="ex1-in"><div class="tex-block">\begin{aligned} I_N &amp;= I_1 + I_2 + I_3 \\ &amp;= 129.01\angle{-167.81^\circ}\,\text{A} \end{aligned}</div></div>
+  <h3 id="ex1-c">ג. מקדם ההספק</h3>
+  <div class="tex-block">\begin{aligned} S_\Sigma &amp;= U_1 I_1^* + U_2 I_2^* + U_3 I_3^* \\ &amp;= 24.21 + j32.61\,\text{kVA} \end{aligned}</div>
+  <div class="result" id="ex1-pf"><div class="tex-block">\cos\varphi_\Sigma = \cos(\arg S_\Sigma) = 0.596</div></div>
+  <p>המקדם <strong>השראי</strong>, כי <span class="tex">Q_\Sigma &gt; 0</span>. בצמוד הופכים רק את סימן זווית הזרם.</p>
+  <h3 id="ex1-de">ד–ה. מה נחתך?</h3>
+  <p><strong>ד — פאזה L1 ב־A:</strong> האפס שלם; המתח על Z₂ נשאר <strong>230.94 V</strong>.</p>
+  <p id="ex1-e"><strong>ה — האפס ב־B:</strong> הרכיב הוא <strong>פחת</strong>. ללא זליגה, נתק האפס לבדו אינו גורם לו לנתק. מתחי העומסים יכולים להשתנות; <strong>סכום הזרמים החדשים אפס, לא כל זרם בנפרד.</strong></p>
+  <p class="note" id="ex1-extra"><strong>חישוב נוסף, שאינו בסיכום:</strong> בנתק ב־B כוכב העומסים צף. במילמן, בלי ענף אדמה, יוצא <span class="tex">V_n = 169.39\angle{-114.40^\circ}\,\text{V}</span>, והמתחים על העומסים הם כ־338.2 V על Z₁, כ־64.5 V על Z₂ וכ־357.2 V על Z₃. הפחת לא ינתק, אבל עומסים יכולים לקבל מתח יתר.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: TT — תקנה 49, עמ׳ 141; לולאת התקלה — תקנה 42, עמ׳ 137–138.</p>
+</section>
+
+<section id="ex2" data-title="תרגיל 2: השאלה">
+  <h2>תרגיל 2 | עומסים בכוכב, נתק באפס וקבלים</h2>
+  <p class="source">שאלונים 90624 ו־97162, קיץ תשפ״ו (2026), מועד א׳, שאלה 1</p>
+  <div class="exam" id="ex2-question">
+    <div class="exam-label">השאלה</div>
+    <p>באיור לשאלה נתונים שלושה עומסים המחוברים בכוכב ללוח הראשי של מתקן חשמלי. המתח הנקוב של הרשת <bdi>400V/50Hz</bdi>. עכבת הרשת ניתנת להזנחה. כל העומסים בעלי אופי השראי.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th></th><th class="num">הספק מדומה S (kVA)</th><th class="num">מקדם הספק cosφ</th></tr></thead>
+        <tbody>
+          <tr><td>L1</td><td class="num">55</td><td class="num">0.8</td></tr>
+          <tr><td>L2</td><td class="num">80</td><td class="num">0.84</td></tr>
+          <tr><td>L3</td><td class="num">35</td><td class="num">0.75</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="figure" id="ex2-figure">
+      <svg class="dia" viewBox="0 0 360 190" role="img" aria-label="האיור לשאלה 1: שלושה עומסים S1, S2 ו־S3 מחוברים בכוכב. נקודת הכוכב של המקור N1 מוארקת, ונקודת הכוכב של העומסים היא N2. מוליך האפס מחבר ביניהן, ועליו נקודה A">
+      <path class="wn" d="M40 24 V150"/>
+      <text class="lbl blue" x="30" y="92" text-anchor="end">N1</text>
+      <path class="wpe" d="M40 150 V166"/>
+      <path class="earth" d="M28 166 H52 M32 171 H48 M36 176 H44"/>
+      <path class="wn" d="M40 150 H322 V24"/>
+      <text class="lbl blue" x="332" y="92" text-anchor="start">N2</text>
+      <path class="brk-mark" d="M174 158 L182 142 M182 158 L190 142"/>
+      <text class="lbl" x="182" y="176" text-anchor="middle">A</text>
+      <path class="wire-t" d="M40 30 H74 M106 30 H250 M296 30 H322"/>
+      <circle class="node" cx="40" cy="30" r="2.5"/>
+      <circle class="node" cx="322" cy="30" r="2.5"/>
+      <circle class="src" cx="90" cy="30" r="15"/>
+      <path class="src-wave" d="M80.2 30 q4.9 -9 9.8 0 t9.8 0"/>
+      <text class="lbl brown small-l" x="130" y="24" text-anchor="start">L1</text>
+      <rect class="load-box" x="250" y="19" width="46" height="22" rx="3"/>
+      <text class="lbl small-l" x="273" y="35" text-anchor="middle">S1</text>
+      <path class="wire-t" d="M40 74 H74 M106 74 H250 M296 74 H322"/>
+      <circle class="node" cx="40" cy="74" r="2.5"/>
+      <circle class="node" cx="322" cy="74" r="2.5"/>
+      <circle class="src" cx="90" cy="74" r="15"/>
+      <path class="src-wave" d="M80.2 74 q4.9 -9 9.8 0 t9.8 0"/>
+      <text class="lbl brown small-l" x="130" y="68" text-anchor="start">L2</text>
+      <rect class="load-box" x="250" y="63" width="46" height="22" rx="3"/>
+      <text class="lbl small-l" x="273" y="79" text-anchor="middle">S2</text>
+      <path class="wire-t" d="M40 118 H74 M106 118 H250 M296 118 H322"/>
+      <circle class="node" cx="40" cy="118" r="2.5"/>
+      <circle class="node" cx="322" cy="118" r="2.5"/>
+      <circle class="src" cx="90" cy="118" r="15"/>
+      <path class="src-wave" d="M80.2 118 q4.9 -9 9.8 0 t9.8 0"/>
+      <text class="lbl brown small-l" x="130" y="112" text-anchor="start">L3</text>
+      <rect class="load-box" x="250" y="107" width="46" height="22" rx="3"/>
+      <text class="lbl small-l" x="273" y="123" text-anchor="middle">S3</text>
+    </svg>
+      <figcaption class="small muted">האיור לשאלה 1: N1 נקודת הכוכב של המקור, מוארקת; N2 נקודת הכוכב של העומסים; A נקודה על מוליך האפס.</figcaption>
+    </figure>
+    <ol class="parts">
+      <li><span class="part-letter">א.</span> חשבו את הזרם במוליך האפס (גודל וזווית). <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ב.</span> חשבו את המתח בין נקודת N2 לאדמה, בהנחה שיש נתק במוליך האפס בנקודה A. <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ג.</span> חשבו את גודל סוללת הקבלים הנדרשת על מנת לשפר את מקדם ההספק ל־0.93. הניחו שהקבלים מחוברים בכוכב, וחשבו את הספק הקבלים ואת הקיבוליות. <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ד.</span> לאחר התקנת הקבלים, הוחלט לשנות את חיבור הקבלים לחיבור משולש. איך משפיע השינוי על ערך מקדם ההספק ברשת? <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ה.</span> חשבו את מקדם ההספק החדש, לאחר שינוי חיבור הקבלים למשולש. <span class="pts">4 נק׳</span></li>
+    </ol>
+  </div>
+  <p class="small muted">מקור: מה״ט, קיץ תשפ״ו (2026), מועד א׳, שאלונים 90624 ו־97162, שאלה 1.</p>
+  <p class="callout" id="ex2-order"><strong>הסדר:</strong> מההספקים לזרם האפס; נתק באפס; שיפור מקדם ההספק בקבלים.</p>
+</section>
+
+<section id="ex2-a" data-title="תרגיל 2: זרם אפס ומתח כוכב">
+  <h2>תרגיל 2 | זרם אפס ומתח כוכב</h2>
+  <h3 id="ex2-a-power">א. מהספק לזרם</h3>
+  <p>מוצאים <span class="tex">\varphi = \cos^{-1}(\cos\varphi)</span>. העומסים השראיים, לכן זווית ההספק חיובית. ממירים kVA ל־VA בכפל ב־1000.</p>
+  <div class="table-wrap" id="ex2-s-table">
+    <table class="data">
+      <thead><tr><th>פאזה</th><th>S ב־VA</th><th>I ב־A</th></tr></thead>
+      <tbody>
+        <tr><td>L1</td><td><span class="tex">55{,}000\angle 36.87^\circ</span></td><td><span class="tex">238.16\angle{-36.87^\circ}</span></td></tr>
+        <tr><td>L2</td><td><span class="tex">80{,}000\angle 32.86^\circ</span></td><td><span class="tex">346.41\angle{-152.86^\circ}</span></td></tr>
+        <tr><td>L3</td><td><span class="tex">35{,}000\angle 41.41^\circ</span></td><td><span class="tex">151.55\angle 78.59^\circ</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="formula big"><div class="tex-block">I_k = \left(\frac{S_k}{U_k}\right)^*</div></div>
+  <p>מחלקים במתח הפאזה <strong>כולל הזווית שלו</strong>, ואז הופכים את סימן זווית התוצאה.</p>
+  <div class="result" id="ex2-in"><div class="tex-block">I_N = 175.83\angle{-119.94^\circ}\,\text{A}</div></div>
+  <h3 id="ex2-b">ב. נתק ב־A — מתח N₂ לאדמה</h3>
+  <p>N₁ נשאר מוארק, ו־N₂ צף. מוצאים תחילה עכבות מן המצב התקין: <span class="tex">Z_k = U_k/I_k</span>.</p>
+  <div class="table-wrap narrow-table">
+    <table class="data">
+      <thead><tr><th>עומס</th><th>עכבה באוהם</th></tr></thead>
+      <tbody>
+        <tr><td>Z1</td><td><span class="tex">0.77576 + j0.58182</span></td></tr>
+        <tr><td>Z2</td><td><span class="tex">0.56000 + j0.36172</span></td></tr>
+        <tr><td>Z3</td><td><span class="tex">1.14286 + j1.00791</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="result" id="ex2-vn"><div class="tex-block">\begin{aligned} V_n &amp;= \frac{I_1 + I_2 + I_3}{1/Z_1 + 1/Z_2 + 1/Z_3} \\ &amp;= 55.25\angle{-84.03^\circ}\,\text{V} \end{aligned}</div></div>
+  <p><strong>מתח N₂ לאדמה: 55.25 וולט.</strong> במונה נשאר סכום הזרמים שלפני הנתק. מחשבים עם ערכי הזיכרון, בלי לעגל באמצע.</p>
+  <p class="note" id="ex2-extra"><strong>חישוב נוסף, שאינו בסיכום:</strong> אחרי הנתק המתחים על העומסים יוצאים כ־231.8 V על העומס של L1, כ־189.0 V על העומס של L2 וכ־282.3 V על העומס של L3.</p>
+  <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 4. מודל הנתק מניח עכבות קבועות.</p>
+</section>
+
+<section id="ex2-c" data-title="תרגיל 2: הקבלים">
+  <h2>תרגיל 2 | הקבלים</h2>
+  <p class="callout" id="ex2-c-lead"><strong>בסעיפים ג–ה חוזרים למצב התקין.</strong> הקבלים מקטינים את Q שהרשת מספקת; P נשאר ללא שינוי.</p>
+  <h3 id="ex2-c-calc">ג. שיפור מקדם ההספק ל־0.93</h3>
+  <p>מחברים את שלושת ההספקים המרוכבים <a href="#ex2-s-table">מהטבלה בסעיף א</a>:</p>
+  <div class="tex-block">P_\Sigma = 137.45\,\text{kW} \qquad Q_\Sigma = 99.56\,\text{kvar}</div>
+  <p class="small">מקדם ההספק לפני השיפור: <span class="tex">137.45/169.72 = 0.810</span>.</p>
+  <div class="tex-block">\begin{aligned} Q_{new} &amp;= 137.45 \tan(\cos^{-1} 0.93) \\ &amp;= 54.32\,\text{kvar} \end{aligned}</div>
+  <div class="result" id="ex2-qc"><div class="tex-block">Q_C = Q_\Sigma - Q_{new} \approx 45.23\,\text{kvar}</div></div>
+  <p>בכוכב כל קבל מקבל <span class="tex">400/\sqrt{3}\,\text{V}</span>. הקיבול של <strong>קבל אחד</strong> בתדר 50 Hz:</p>
+  <div class="tex-block">C = \frac{Q_C}{3 \cdot 2\pi f U_{ph}^2} = \frac{45{,}233.52}{2\pi \cdot 50 \cdot 400^2}</div>
+  <div class="result" id="ex2-cap"><div class="tex-block">C = 0.0008999\,\text{F} \approx 900\,\mu\text{F}</div></div>
+  <p class="small">במכנה <span class="tex">3U_{ph}^2 = 400^2</span>, ולכן אפשר להציב בו את המתח השלוב.</p>
+  <h3 id="ex2-delta">ד. אותם קבלים מחוברים למשולש</h3>
+  <p>המתח על כל קבל עולה מ־230.94 ל־400 V. ההספק תלוי בריבוע המתח, ולכן גדל פי 3:</p>
+  <div class="result"><div class="tex-block">Q_{C,\Delta} = 3\,Q_{C,Y} = 135.70\,\text{kvar}</div></div>
+  <h3 id="ex2-e">ה. מקדם ההספק החדש</h3>
+  <div class="tex-block">Q_{grid} = 99.56 - 135.70 = -36.14\,\text{kvar}</div>
+  <div class="result" id="ex2-pf"><div class="tex-block">\begin{aligned} \cos\varphi_{new} &amp;= \frac{137.45}{\sqrt{137.45^2 + 36.14^2}} \\ &amp;= 0.9671 \end{aligned}</div></div>
+  <p>המקדם <strong>קיבולי</strong>: הקבלים מספקים יותר מדי Q. זה פיצוי יתר, גם אם גודל המקדם במקרה הזה עלה. ראו גם <a href="#/power-systems/5/overcompensation">פיצוי יתר בשיעור 5</a>.</p>
+  <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 16 — שיפור מקדם הספק וקיבול קבלים.</p>
+</section>
+
+<section id="ex3" data-title="תרגיל 3: השאלה">
+  <h2>תרגיל 3 | איפוס ונתק באפס</h2>
+  <p class="source">שאלונים 90624 ו־97162, קיץ תשפ״ה (2025), מועד א׳, שאלה 2</p>
+  <div class="exam" id="ex3-question">
+    <div class="exam-label">השאלה</div>
+    <p>באיור לשאלה מוצגים עומסים חד־מופעיים המחוברים לרשת החשמל. המתח הנקוב של הרשת הוא 400V. העכבות נתונות בטבלה (לפי נתונים נקובים):</p>
+    <div class="table-wrap narrow-table">
+      <table class="data">
+        <thead><tr><th></th><th>עכבת הצרכן [Ω]</th></tr></thead>
+        <tbody>
+          <tr><td>Z1</td><td><span class="tex">4 + j5</span></td></tr>
+          <tr><td>Z2</td><td><span class="tex">6 + j2</span></td></tr>
+          <tr><td>Z3</td><td><span class="tex">3 - j4</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="figure" id="ex3-figure">
+      <svg class="dia" viewBox="0 0 380 286" role="img" aria-label="האיור לשאלה 2: שנאי 22/0.4 קילו־וולט עם הארקת שיטה של 0.2 אוהם, ומתקן חשמלי עם שלושה עומסים חד־מופעיים Z1, Z2 ו־Z3. על האפס נקודה A לפני הרכיב המסומן IΔn ונקודה B אחריו. מתחת למתקן פס, ועליו נקודה C, מחובר להארקת יסוד של 1.5 אוהם">
+      <rect class="frame" x="10" y="40" width="112" height="150" rx="3"/>
+      <text class="lbl" x="66" y="14" text-anchor="middle">שנאי</text>
+      <text class="lbl" x="66" y="31" text-anchor="middle">22/0.4 kV</text>
+      <rect class="wbar" x="80" y="66" width="26" height="8" rx="1"/>
+      <path class="wire-t" d="M72 70 H80"/>
+      <rect class="wbar" x="80" y="88" width="26" height="8" rx="1"/>
+      <path class="wire-t" d="M72 92 H80"/>
+      <rect class="wbar" x="80" y="110" width="26" height="8" rx="1"/>
+      <path class="wire-t" d="M72 114 H80"/>
+      <path class="wire-t" d="M72 70 V160"/>
+      <path class="wl" d="M106 70 H340 V122 M106 92 H306 V122 M106 114 H272 V122"/>
+      <text class="lbl brown small-l" x="126" y="66" text-anchor="start">L1</text>
+      <text class="lbl brown small-l" x="126" y="88" text-anchor="start">L2</text>
+      <text class="lbl brown small-l" x="126" y="110" text-anchor="start">L3</text>
+      <path class="wn" d="M72 160 H340 V148 M306 160 V148 M272 160 V148"/>
+      <text class="lbl blue small-l" x="126" y="156" text-anchor="start">N</text>
+      <circle class="node" cx="72" cy="160" r="3"/>
+      <path class="wpe" d="M72 160 V200 M72 224 V230"/>
+      <rect class="res-e" x="65" y="200" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M60 230 H84 M64 235 H80 M68 240 H76"/>
+      <text class="lbl" x="88" y="212" text-anchor="start">הארקת שיטה</text>
+      <text class="dim-text" x="88" y="228" text-anchor="start">0.2 Ω</text>
+      <rect class="frame" x="170" y="40" width="200" height="164" rx="3"/>
+      <text class="lbl" x="270" y="30" text-anchor="middle">מתקן חשמלי</text>
+      <rect class="load-box" x="265" y="122" width="14" height="26" rx="2"/>
+      <text class="dim-text small-d" x="281" y="140" text-anchor="start">Z3</text>
+      <rect class="load-box" x="299" y="122" width="14" height="26" rx="2"/>
+      <text class="dim-text small-d" x="315" y="140" text-anchor="start">Z2</text>
+      <rect class="load-box" x="333" y="122" width="14" height="26" rx="2"/>
+      <text class="dim-text small-d" x="349" y="140" text-anchor="start">Z1</text>
+      <ellipse class="ring-thin" cx="236" cy="115" rx="9" ry="56"/>
+      <rect class="dev" x="196" y="48" width="34" height="14" rx="2"/>
+      <text class="dev-t" x="213" y="59" text-anchor="middle">IΔn</text>
+      <path class="line-dash" d="M213 62 V166 M230 55 H246 V60"/>
+      <path class="contact" d="M207 65 L219 75"/>
+      <path class="contact" d="M207 87 L219 97"/>
+      <path class="contact" d="M207 109 L219 119"/>
+      <path class="contact" d="M207 155 L219 165"/>
+      <circle class="pt" cx="190" cy="160" r="4"/>
+      <text class="lbl" x="190" y="178" text-anchor="middle">A</text>
+      <circle class="pt" cx="258" cy="160" r="4"/>
+      <text class="lbl" x="258" y="178" text-anchor="middle">B</text>
+      <rect class="bar-flat" x="196" y="214" width="166" height="16" rx="2"/>
+      <circle class="pt" cx="346" cy="222" r="4"/>
+      <text class="lbl" x="346" y="246" text-anchor="middle">C</text>
+      <path class="wpe" d="M280 230 V240 M280 264 V270"/>
+      <rect class="res-e" x="273" y="240" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M268 270 H292 M272 275 H288 M276 280 H284"/>
+      <text class="lbl" x="266" y="252" text-anchor="end">הארקת יסוד</text>
+      <text class="dim-text" x="266" y="268" text-anchor="end">1.5 Ω</text>
+    </svg>
+      <figcaption class="small muted">האיור לשאלה 2: הארקת שיטה 0.2Ω. A על האפס לפני הרכיב ו־B אחריו; C על הפס שמחובר להארקת היסוד, 1.5Ω.</figcaption>
+    </figure>
+    <ol class="parts">
+      <li><span class="part-letter">א.</span> חשבו את הזרם במוליך האפס. <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ב.</span> חשבו את מקדם ההספק של המתקן החשמלי. <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ג.</span> ציינו באילו שיטות הגנה בפני חשמול אסור לבצע הארקת שיטה. <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ד.</span> נדרש ששיטת ההגנה בפני חשמול שתיושם במתקן היא TN-C-S. בין אילו שתי אותיות נדרש לבצע חיבור על מנת ליישם את השיטה (<bdi>A-B / A-C / B-C</bdi>)? מה יהיה צבעו של המוליך? <span class="pts">4 נק׳</span></li>
+      <li><span class="part-letter">ה.</span> ציינו מה יהיה מתח עומס Z1 במקרה של נתק בנקודה B. <span class="pts">4 נק׳</span></li>
+    </ol>
+  </div>
+  <p class="small muted">מקור: מה״ט, קיץ תשפ״ה (2025), מועד א׳, שאלונים 90624 ו־97162, שאלה 2.</p>
+  <p class="callout" id="ex3-points"><strong>שימו לב:</strong> A לפני הפחת, B אחריו, C בפס השוואת הפוטנציאלים. זה המפתח לסעיפים ד–ה.</p>
+</section>
+
+<section id="ex3-ad" data-title="תרגיל 3: סעיפים א–ד">
+  <h2>תרגיל 3 | סעיפים א–ד</h2>
+  <h3 id="ex3-a">א. זרם האפס: <span class="tex">I = U/Z</span> לכל פאזה</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>עומס</th><th>Z באוהם</th><th>I באמפר</th></tr></thead>
+      <tbody>
+        <tr><td>Z1</td><td><span class="tex">4 + j5</span></td><td><span class="tex">36.07\angle{-51.34^\circ}</span></td></tr>
+        <tr><td>Z2</td><td><span class="tex">6 + j2</span></td><td><span class="tex">36.51\angle{-138.43^\circ}</span></td></tr>
+        <tr><td>Z3</td><td><span class="tex">3 - j4</span></td><td><span class="tex">46.19\angle 173.13^\circ</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="result" id="ex3-in"><div class="tex-block">\begin{aligned} I_N &amp;= I_1 + I_2 + I_3 \\ &amp;= 69.00\angle{-137.22^\circ}\,\text{A} \end{aligned}</div></div>
+  <h3 id="ex3-b-pf">ב. מקדם ההספק</h3>
+  <div class="tex-block">\begin{aligned} S_\Sigma &amp;= \sum U_k I_k^* = 19.603 + j0.637\,\text{kVA} \\ \cos\varphi_\Sigma &amp;= 0.9995 \end{aligned}</div>
+  <p>המקדם השראי במידה קטנה. Q כמעט מתקזז, אבל <strong>העומסים אינם מאוזנים</strong>, ולכן יש זרם באפס.</p>
+  <h3 id="ex3-c">ג. איסור הארקת שיטה</h3>
+  <p><strong>זינה צפה, הפרד מגן ומתח נמוך מאוד.</strong> האיסור הוא במעגל המוגן של השיטה. ההסברים: <a href="#it">זינה צפה</a>, <a href="#separation">הפרד מגן</a>, <a href="#elv">מתח נמוך מאוד</a>.</p>
+  <h3 id="ex3-d">ד. איפוס — מחברים A–C לפני הפחת</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 254" role="img" aria-label="מצב תקין בתרגיל 3: האפס מחבר את נקודת הכוכב של הצרכנים N2 דרך B, הפחת ו־A אל N1. בנקודה A, לפני הפחת, החיבור לפס C ולהארקה RA, ומשם מוליך PE למעטפת. זרם האפס חוזר במוליך">
+      <rect class="field" x="10" y="22" width="86" height="96" rx="6"/>
+      <text class="lbl blue" x="53" y="42" text-anchor="middle">שנאי מזין</text>
+      <text class="lbl blue big-n" x="53" y="66" text-anchor="middle">N₁</text>
+      <rect class="body-box" x="288" y="22" width="84" height="126" rx="6"/>
+      <text class="lbl" x="330" y="42" text-anchor="middle">צרכנים</text>
+      <text class="lbl blue big-n" x="330" y="66" text-anchor="middle">N₂</text>
+      <text class="dim-text small-d" x="330" y="106" text-anchor="middle" direction="rtl">N נפרד מהגוף</text>
+      <text class="dim-text small-d" x="330" y="126" text-anchor="middle">מעטפת מתכת</text>
+      <path class="wl" d="M96 36 H288"/>
+      <text class="lbl brown small-l" x="192" y="28" text-anchor="middle">L1 · L2 · L3</text>
+      <rect class="rcd-box" x="196" y="62" width="40" height="40" rx="6"/>
+      <text class="lbl blue small-l" x="216" y="56" text-anchor="middle">RCD</text>
+      <path class="wn" d="M53 84 H330"/>
+      <circle class="node" cx="53" cy="84" r="3.5"/>
+      <circle class="node" cx="330" cy="84" r="3.5"/>
+      <circle class="node" cx="140" cy="84" r="3.5"/>
+      <text class="lbl" x="140" y="76" text-anchor="middle">A</text>
+      <text class="lbl" x="264" y="76" text-anchor="middle">B</text>
+      <text class="lbl blue small-l" x="88" y="100" text-anchor="middle">PEN</text>
+      <text class="lbl blue small-l" x="174" y="100" text-anchor="middle">N</text>
+      <path class="wpe" d="M140 84 V156"/>
+      <path class="pe-stripe" d="M140 84 V156"/>
+      <rect class="bar-cu" x="120" y="156" width="40" height="8" rx="2"/>
+      <text class="lbl" x="112" y="166" text-anchor="end">C</text>
+      <path class="wpe" d="M160 160 H330 V148"/>
+      <path class="pe-stripe" d="M160 160 H330 V148"/>
+      <text class="lbl green" x="240" y="154" text-anchor="middle">PE</text>
+      <circle class="node" cx="330" cy="148" r="3"/>
+      <path class="wpe" d="M53 84 V180 M53 204 V212 M140 164 V180 M140 204 V212"/>
+      <rect class="res-e" x="46" y="180" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M41 212 H65 M45 217 H61 M49 222 H57"/>
+      <rect class="res-e" x="133" y="180" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M128 212 H152 M132 217 H148 M136 222 H144"/>
+      <text class="lbl green" x="67" y="198" text-anchor="start">R<tspan class="sub-t" dy="3.5">B</tspan></text>
+      <text class="lbl green" x="154" y="198" text-anchor="start">R<tspan class="sub-t" dy="3.5">A</tspan></text>
+      <rect class="soil" x="8" y="226" width="364" height="22" rx="2"/>
+      <text class="dim-text" x="190" y="241.5" text-anchor="middle">מסת האדמה הכללית</text>
+      <polygon class="bad-head" points="276,84 285,80 285,88"/>
+      <polygon class="bad-head" points="166,84 175,80 175,88"/>
+      <polygon class="bad-head" points="86,84 95,80 95,88"/>
+      <text class="lbl teal" x="262" y="190" text-anchor="middle" direction="rtl">N₂ קשורה ל־N₁</text>
+      <text class="dim-text small-d" x="262" y="208" text-anchor="middle">זרם האפס חוזר במוליך</text>
+    </svg>
+    <figcaption class="small muted">מצב תקין: האפס מחבר בין שתי נקודות הכוכב.</figcaption>
+  </figure>
+  <p>החיבור מאפשר לגופי המתכת מסלול חזרה למקור. <strong>לא מחברים B–C אחרי הפחת:</strong> זה חיבור נוסף בין אפס להארקה אחרי נקודת ההפרדה, וחלק מזרם האפס היה עוקף את החיישן של הפחת. מוליך האיפוס: כחול עם סימון צהוב/ירוק בקצוות.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: סעיף ג — תקנה 6, עמ׳ 120; סעיף ד — תקנה 40(א), עמ׳ 136–137; איסור חיבור נוסף — תקנה 40(ג), עמ׳ 137.</p>
+</section>
+
+<section id="ex3-e" data-title="תרגיל 3, סעיף ה: נתק ב־B">
+  <h2>תרגיל 3, סעיף ה | נתק ב־B</h2>
+  <p class="lead" id="ex3-e-lead">B נמצא <strong>אחרי</strong> הסתעפות האיפוס. לכן כוכב העומסים מתנתק גם מענף האדמה.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 254" role="img" aria-label="נתק ב־B, אחרי הסתעפות האיפוס: נקודת הכוכב של הצרכנים N2 מנותקת מ־A, ולכן גם מהפס C ומההארקה. מעטפת המתכת נשארת מוארקת, אבל היא אינה כוכב העומסים">
+      <rect class="field" x="10" y="22" width="86" height="96" rx="6"/>
+      <text class="lbl blue" x="53" y="42" text-anchor="middle">שנאי מזין</text>
+      <text class="lbl blue big-n" x="53" y="66" text-anchor="middle">N₁</text>
+      <rect class="body-box" x="288" y="22" width="84" height="126" rx="6"/>
+      <text class="lbl" x="330" y="42" text-anchor="middle">צרכנים</text>
+      <text class="lbl blue big-n" x="330" y="66" text-anchor="middle">N₂</text>
+      <text class="dim-text small-d" x="330" y="106" text-anchor="middle" direction="rtl">N נפרד מהגוף</text>
+      <text class="dim-text small-d" x="330" y="126" text-anchor="middle">מעטפת מתכת</text>
+      <path class="wl" d="M96 36 H288"/>
+      <text class="lbl brown small-l" x="192" y="28" text-anchor="middle">L1 · L2 · L3</text>
+      <rect class="rcd-box" x="196" y="62" width="40" height="40" rx="6"/>
+      <text class="lbl blue small-l" x="216" y="56" text-anchor="middle">RCD</text>
+      <path class="wn" d="M53 84 H254 M272 84 H330"/>
+      <path class="brk" d="M254 84 L270 72"/>
+      <circle class="brk-dot" cx="254" cy="84" r="2.5"/>
+      <circle class="brk-dot" cx="272" cy="84" r="2.5"/>
+      <circle class="node" cx="53" cy="84" r="3.5"/>
+      <circle class="node" cx="330" cy="84" r="3.5"/>
+      <circle class="node" cx="140" cy="84" r="3.5"/>
+      <text class="lbl" x="140" y="76" text-anchor="middle">A</text>
+      <text class="lbl" x="284" y="76" text-anchor="middle">B</text>
+      <text class="lbl blue small-l" x="88" y="100" text-anchor="middle">PEN</text>
+      <text class="lbl blue small-l" x="174" y="100" text-anchor="middle">N</text>
+      <path class="wpe" d="M140 84 V156"/>
+      <path class="pe-stripe" d="M140 84 V156"/>
+      <rect class="bar-cu" x="120" y="156" width="40" height="8" rx="2"/>
+      <text class="lbl" x="112" y="166" text-anchor="end">C</text>
+      <path class="wpe" d="M160 160 H330 V148"/>
+      <path class="pe-stripe" d="M160 160 H330 V148"/>
+      <text class="lbl green" x="240" y="154" text-anchor="middle">PE</text>
+      <circle class="node" cx="330" cy="148" r="3"/>
+      <path class="wpe" d="M53 84 V180 M53 204 V212 M140 164 V180 M140 204 V212"/>
+      <rect class="res-e" x="46" y="180" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M41 212 H65 M45 217 H61 M49 222 H57"/>
+      <rect class="res-e" x="133" y="180" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M128 212 H152 M132 217 H148 M136 222 H144"/>
+      <text class="lbl green" x="67" y="198" text-anchor="start">R<tspan class="sub-t" dy="3.5">B</tspan></text>
+      <text class="lbl green" x="154" y="198" text-anchor="start">R<tspan class="sub-t" dy="3.5">A</tspan></text>
+      <rect class="soil" x="8" y="226" width="364" height="22" rx="2"/>
+      <text class="dim-text" x="190" y="241.5" text-anchor="middle">מסת האדמה הכללית</text>
+      <text class="lbl bad" x="262" y="190" text-anchor="middle" direction="rtl">הנתק מפריד בין N₂ לבין A</text>
+      <text class="dim-text small-d" x="262" y="208" text-anchor="middle" direction="rtl">ל־N₂ אין חיבור להארקה</text>
+    </svg>
+    <figcaption class="small muted">נתק אחרי האיפוס: נקודת הכוכב צפה.</figcaption>
+  </figure>
+  <p>מתחילים ב־N₂ והולכים על האפס שמאלה: מגיעים לחתך B ונעצרים. אי אפשר להגיע ל־A ול־C. גוף המתכת נשאר מוארק, אבל הוא <strong>אינו כוכב העומסים</strong>.</p>
+  <h3 id="ex3-millman"><span class="step">1</span> מילמן — בלי ענף אדמה במכנה</h3>
+  <div class="tex-block">\begin{aligned} V_n &amp;= \frac{69.00\angle{-137.22^\circ}}{\frac{1}{4+j5} + \frac{1}{6+j2} + \frac{1}{3-j4}} \\ &amp;= 187.63\angle{-135.36^\circ}\,\text{V} \end{aligned}</div>
+  <h3 id="ex3-subtract"><span class="step">2</span> מחסרים ממתח הפאזה</h3>
+  <div class="result" id="ex3-uz1"><div class="tex-block">\begin{aligned} U_{Z1} &amp;= 230.94\angle 0^\circ - V_n \\ &amp;= 387.56\angle 19.89^\circ\,\text{V} \end{aligned}</div></div>
+  <p><strong>המתח על Z₁: 387.56 וולט.</strong> מחסרים מספרים מרוכבים, לא גדלים. התוצאה קרובה למתח בין פאזות — נתק באפס יכול לגרום למתח יתר על עומס.</p>
+  <p class="small">חישוב נוסף, שאינו בסיכום: באותו נתק המתח על Z₂ הוא כ־70.5 V, ועל Z₃ כ־332.3 V.</p>
+  <p class="small muted">לפי נקודה B <a href="#ex3-figure">באיור השאלה</a>. נוסחאון מה״ט, פברואר 2026, עמ׳ 4. ערכי ההצבה מעוגלים לתצוגה; החישוב שומר דיוק ביניים.</p>
+</section>
+
+<section id="ex3-x" data-title="למה חיתוך במקום אחר משנה?">
+  <h2>למה חיתוך במקום אחר משנה?</h2>
+  <p class="lead" id="ex3-x-lead">כאן חותכים בנקודה <strong>X לפני האיפוס</strong>. זה תרחיש הסבר נוסף; X אינה נקודה בשאלה המקורית.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 380 254" role="img" aria-label="נתק בנקודה X, לפני האיפוס: מ־N2 עדיין אפשר להגיע ל־A, לרדת לפס C, ולחזור דרך RA, האדמה ו־RB אל N1. נשאר ענף של 1.5 ועוד 0.2 אוהם">
+      <rect class="field" x="10" y="22" width="86" height="96" rx="6"/>
+      <text class="lbl blue" x="53" y="42" text-anchor="middle">שנאי מזין</text>
+      <text class="lbl blue big-n" x="53" y="66" text-anchor="middle">N₁</text>
+      <rect class="body-box" x="288" y="22" width="84" height="126" rx="6"/>
+      <text class="lbl" x="330" y="42" text-anchor="middle">צרכנים</text>
+      <text class="lbl blue big-n" x="330" y="66" text-anchor="middle">N₂</text>
+      <text class="dim-text small-d" x="330" y="106" text-anchor="middle" direction="rtl">N נפרד מהגוף</text>
+      <text class="dim-text small-d" x="330" y="126" text-anchor="middle">מעטפת מתכת</text>
+      <path class="wl" d="M96 36 H288"/>
+      <text class="lbl brown small-l" x="192" y="28" text-anchor="middle">L1 · L2 · L3</text>
+      <rect class="rcd-box" x="196" y="62" width="40" height="40" rx="6"/>
+      <text class="lbl blue small-l" x="216" y="56" text-anchor="middle">RCD</text>
+      <path class="wn" d="M53 84 H92 M110 84 H330"/>
+      <path class="brk" d="M92 84 L108 72"/>
+      <circle class="brk-dot" cx="92" cy="84" r="2.5"/>
+      <circle class="brk-dot" cx="110" cy="84" r="2.5"/>
+      <text class="lbl bad" x="100" y="66" text-anchor="middle">X</text>
+      <circle class="node" cx="53" cy="84" r="3.5"/>
+      <circle class="node" cx="330" cy="84" r="3.5"/>
+      <circle class="node" cx="140" cy="84" r="3.5"/>
+      <text class="lbl" x="140" y="76" text-anchor="middle">A</text>
+      <text class="lbl" x="264" y="76" text-anchor="middle">B</text>
+      <text class="lbl blue small-l" x="88" y="100" text-anchor="middle">PEN</text>
+      <text class="lbl blue small-l" x="174" y="100" text-anchor="middle">N</text>
+      <path class="wpe" d="M140 84 V156"/>
+      <path class="pe-stripe" d="M140 84 V156"/>
+      <rect class="bar-cu" x="120" y="156" width="40" height="8" rx="2"/>
+      <text class="lbl" x="112" y="166" text-anchor="end">C</text>
+      <path class="wpe" d="M160 160 H330 V148"/>
+      <path class="pe-stripe" d="M160 160 H330 V148"/>
+      <text class="lbl green" x="240" y="154" text-anchor="middle">PE</text>
+      <circle class="node" cx="330" cy="148" r="3"/>
+      <path class="wpe" d="M53 84 V180 M53 204 V212 M140 164 V180 M140 204 V212"/>
+      <rect class="res-e" x="46" y="180" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M41 212 H65 M45 217 H61 M49 222 H57"/>
+      <rect class="res-e" x="133" y="180" width="14" height="24" rx="1.5"/>
+      <path class="earth" d="M128 212 H152 M132 217 H148 M136 222 H144"/>
+      <text class="lbl green" x="67" y="198" text-anchor="start">R<tspan class="sub-t" dy="3.5">B</tspan></text>
+      <text class="lbl green" x="154" y="198" text-anchor="start">R<tspan class="sub-t" dy="3.5">A</tspan></text>
+      <rect class="soil" x="8" y="226" width="364" height="22" rx="2"/>
+      <text class="dim-text" x="190" y="241.5" text-anchor="middle">מסת האדמה הכללית</text>
+      <path class="path-bad" d="M318 92 H148 V156 M140 174 V220 H53 V206"/>
+      <polygon class="bad-head" points="210,92 219,88 219,96"/>
+      <polygon class="bad-head" points="148,140 144,131 152,131"/>
+      <polygon class="bad-head" points="80,220 89,216 89,224"/>
+      <text class="lbl teal" x="262" y="190" text-anchor="middle" direction="rtl">N₂ עדיין קשורה ל־C</text>
+      <text class="dim-text small-d" x="262" y="208" text-anchor="middle">מסלול חלופי דרך שתי ההארקות</text>
+    </svg>
+    <figcaption class="small muted">נתק לפני האיפוס: נשאר מסלול דרך האדמה.</figcaption>
+  </figure>
+  <p>כעת מ־N₂ עדיין אפשר להגיע ל־A, לרדת ל־C ולחזור דרך האדמה למקור. לכן נשאר ענף בהתנגדות <span class="tex">1.5 + 0.2 = 1.7\,\Omega</span>.</p>
+  <div class="tex-block">\begin{aligned} V_n &amp;= \frac{I_1 + I_2 + I_3}{1/Z_1 + 1/Z_2 + 1/Z_3 + 1/1.7} \\ &amp;= 72.19\angle{-136.50^\circ}\,\text{V} \end{aligned}</div>
+  <div class="result" id="ex3-x-uz1"><div class="tex-block">\begin{aligned} |U_{Z1}| &amp;= |230.94\angle 0^\circ - V_n| \\ &amp;= 287.63\,\text{V} \end{aligned}</div></div>
+  <div class="table-wrap" id="ex3-compare">
+    <table class="data">
+      <thead><tr><th>מיקום הנתק</th><th>ענף אדמה מחובר ל־N₂?</th><th class="num">המתח על Z₁</th></tr></thead>
+      <tbody>
+        <tr><td><strong>B</strong> — אחרי האיפוס</td><td>לא</td><td class="num">387.56 V</td></tr>
+        <tr><td><strong>X</strong> — לפני האיפוס</td><td>כן</td><td class="num">287.63 V</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout" id="ex3-lesson"><strong>ההבדל הוא מה נשאר מחובר אחרי החיתוך.</strong> עצם קיומן של שתי הארקות בציור אינו מספיק כדי להוסיף אותן לחישוב.</p>
+  <p class="note" id="ex3-7937">79.37 וולט שנכתב בשיעור אינו מתקבל מהצבת נתוני שני המצבים. בנתק X, <span class="tex">V_n</span> הוא המתח בין נקודות הכוכב; אין לזהותו אוטומטית עם מתח לאדמה הרחוקה.</p>
+  <p class="small muted">השוואה משלימה להבנת סעיף ה; התשובה לשאלה המקורית נקבעת לפי נתק B.</p>
+</section>
+
+<section id="book-refs" data-title="הפניות לספר: תקנות ההארקות">
+  <h2>הפניות לספר — תקנות ההארקות</h2>
+  <p><strong>תקנות החשמל (הארקות ואמצעי הגנה בפני חישמול במתח עד 1000 וולט), התשנ״א-1991.</strong></p>
+  <p>העמודים הם <strong>העמודים המודפסים בספר חוק ותקנות החשמל</strong>. בקובצי הספר שסופקו, התקנות האלה נמצאות בחלק 1, עמ׳ 1–149.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>נושא</th><th>תקנה / סעיף</th><th>עמוד מודפס</th></tr></thead>
+      <tbody>
+        <tr><td>הגדרות</td><td>1; בידוד וזינה צפה / לולאה / מתח נמוך מאוד / סוג II</td><td>112–117; פירוט: 113 / 114 / 116 / 117</td></tr>
+        <tr><td>איסור הארקת שיטה</td><td>6</td><td>120</td></tr>
+        <tr><td>מקום הארקת שיטה והארקות נוספות</td><td>9–10</td><td>121</td></tr>
+        <tr><td>פרק אמצעי ההגנה</td><td>36–75</td><td>135–148</td></tr>
+        <tr><td>איפוס — תנאים וגבול 20Ω</td><td>39</td><td>136</td></tr>
+        <tr><td>מוליך איפוס וצבע; היתר בעל הרשת; איסור חיבור נוסף</td><td>40(א); 40(ב); 40(ג)</td><td>136–137; 137; 137</td></tr>
+        <tr><td>ניתוק במוליך המחבר; התאמת הלולאה למבטח</td><td>41; 42</td><td>137; 137–138</td></tr>
+        <tr><td>TT — אלקטרודה ולולאה</td><td>49, וגם הפניה ל־42</td><td>141; 137–138</td></tr>
+        <tr><td>IT — משגוח, גופים, סף ובדיקות</td><td>50–51; סף 51(ב); בדיקה 52</td><td>141; 142 לבדיקה</td></tr>
+        <tr><td>הפרד — קיבוליות, אורך ומקור</td><td>53–54; שנאי מיטלטל 54(ג)</td><td>142</td></tr>
+        <tr><td>הפרד — הארקה, מכשיר ושקע</td><td>55–58</td><td>143</td></tr>
+        <tr><td>הפרד — זינה, מכל ובידוד</td><td>59–61; גישור במכל 60</td><td>144</td></tr>
+        <tr><td>מתח נמוך מאוד — מקור והפרדה</td><td>62–63</td><td>144–145</td></tr>
+        <tr><td>מתח נמוך מאוד — הארקה, בידוד ותקעים</td><td>64(א)–(ב); 65–67</td><td>145</td></tr>
+        <tr><td>פחת — הגנה בלעדית והתקנה</td><td>68–69</td><td>146</td></tr>
+        <tr><td>פחת — שתי חלופות החישוב</td><td>70</td><td>146–147</td></tr>
+        <tr><td>פחת — מוליכים חיים ובדיקה</td><td>71–72</td><td>147</td></tr>
+        <tr><td>בידוד מגן — סוג II</td><td>73–75</td><td>147–148</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">ההפניות הן לסריקות שסופקו ללימוד. אין כאן קביעה שכל הנוסח בספר אומת כנוסח משפטי מאוחד ועדכני.</p>
+</section>
+
+<section id="more-refs" data-title="הפניות נוספות ומקורות הלימוד">
+  <h2>הפניות נוספות ומקורות הלימוד</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>שם התקנות המלא</th><th>הנושא</th><th>מיקום בספר</th></tr></thead>
+      <tbody>
+        <tr><td>תקנות החשמל (התקנת לוחות במתח עד 1000 וולט), התשנ״א-1991</td><td>פחת למעגלים הסופיים בדירה</td><td>תקנה 29(ד), עמ׳ 211; חלק 2א</td></tr>
+        <tr><td>תקנות החשמל (מיתקן חשמלי ארעי באתר בניה במתח שאינו עולה על מתח נמוך), התשס״ג-2002</td><td>בדיקות באתר בנייה, ומי רשאי לבצען</td><td>תקנה 11, עמ׳ 326; תוספת שנייה, עמ׳ 327; חלק 3א</td></tr>
+        <tr><td>תקנות החשמל (מיתקני חשמל באתרים רפואיים במתח שאינו עולה על מתח נמוך), התשע״ב-2012</td><td>סף משגוח מזערי של 50kΩ</td><td>תקנה 15(4), עמ׳ 423; חלק 3ב</td></tr>
+        <tr><td>תקנות הבטיחות בעבודה (חשמל), התש״ן-1990</td><td>לחיץ חודשי בלוח לכלים מיטלטלים המוחזקים ביד</td><td>תקנה 5(א), עמ׳ 518; חלק 4א</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="formula-sheet">נוסחאון מה״ט — פברואר 2026</h3>
+  <div class="table-wrap narrow-table-wide">
+    <table class="data">
+      <thead><tr><th class="num">עמוד</th><th>למה חוזרים אליו?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">3</td><td>מתח קו ומתח פאזה. <a href="#calc-phase">בשיעור</a></td></tr>
+        <tr><td class="num">4</td><td>הספק מרוכב עם צמוד; כוכב ללא אפס ומילמן. <a href="#power-calc">בשיעור</a></td></tr>
+        <tr><td class="num">16</td><td>שיפור מקדם הספק וקבלים. <a href="#ex2-c">בשיעור</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="study-sources">מקורות הלימוד</h3>
+  <p>מצגת ״אמצעי הגנה בפני חישמול״ שסופקה לשיעור; שלוש שאלות המקור מהצילומים; ספר חוק ותקנות החשמל; נוסחאון מה״ט; קובץ ״כבלים״. ההסברים והשרטוטים הם עזר לימודי, והרחבות אינן מיוחסות אוטומטית למרצה.</p>
+  <p>לסוגי פחת ולזמני בדיקה: <a href="https://library.e.abb.com/public/d7be3947eede4bfe9ee7b0d6bf0b9d4d/9AKK108468A3912_en_9AKK108468A3912_B02_E_B02%20Electrical%20installation%20solutions%20for%20buildings%20part%20B02%20RCDs%20_EN_%20%28PDF%29.pdf" target="_blank" rel="noopener">ABB, RCDs — מסמך 9AKK108468A3912</a>. ההבחנה בתדירויות נשענת על התקנות המצולמות; <a href="https://www.osh.org.il/heb/questionlobby/weekanswer,466/" target="_blank" rel="noopener">תשובת המוסד לבטיחות ולגיהות</a> שימשה מקור משלים.</p>
+  <div class="card tint-blue" id="covered">
+    <p><strong>הושלם:</strong> שיטות ההגנה, דרכי המחשבון וכל הסעיפים של שלושת התרגילים.</p>
+    <p><strong>לחזרה נוספת:</strong> מעקב אחר מסלול החזרה לאחר נתק ב־B לעומת X, והצמוד בחישוב הספק.</p>
+  </div>
+</section>
+
+<footer class="lesson-sources" id="sources">
+  <h2>מקורות</h2>
+  <ul>
+    <li>סיכום השיעור ״להבין את ההגנות״, 29.11.2026.</li>
+    <li>מה״ט: אביב תשפ״ה (2025), מועד א׳, שאלון 90624, שאלה 5; קיץ תשפ״ו (2026), מועד א׳, שאלונים 90624 ו־97162, שאלה 1; קיץ תשפ״ה (2025), מועד א׳, שאלונים 90624 ו־97162, שאלה 2.</li>
+    <li>ספר חוק ותקנות החשמל שסופק בקורס, לפי העמודים המודפסים: תקנות ההארקות (עמ׳ 112–148); התקנת לוחות (עמ׳ 211); מיתקן ארעי באתר בניה (עמ׳ 326–327); אתרים רפואיים (עמ׳ 423); בטיחות בעבודה (עמ׳ 518).</li>
+    <li>נוסחאון מה״ט, פברואר 2026: עמ׳ 3, 4 ו־16.</li>
+  </ul>
+  <p>ההסברים והשרטוטים הם עיבוד לימודי של הסיכום. זהו חומר לימודי, לא אישור לביצוע מתקן.</p>
+</footer>
+
+<script type="application/json" id="quiz-data">
+[
+  {
+    "q": "האם זרם תקלה שעובר לאדמה נעלם בה?",
+    "a": false,
+    "explain": "לא. האדמה היא חלק מהדרך: הזרם עובר דרכה להארקת המקור, ומשם חוזר למקור. זו לולאה סגורה.",
+    "ref": "loop-fig"
+  },
+  {
+    "q": "ב־TT, האם אלקטרודה של עד \\(5\\,\\Omega\\) מספיקה לבדה?",
+    "a": false,
+    "explain": "לא. בנוסף, לולאת התקלה כולה צריכה להתאים לאמצעי הניתוק: תקנה 49, עם הפניה לתקנה 42. אלקטרודה ולולאה אינן אותו גודל.",
+    "ref": "tt-conditions"
+  },
+  {
+    "q": "ב־TN-C-S, האם חיבור האיפוס נמצא לפני הפחת?",
+    "a": true,
+    "explain": "כן. ה־PEN נפרד ל־N ול־PE בכניסה, לפני הפחת. PE אינו עובר דרך הפחת.",
+    "ref": "tn-c-s"
+  },
+  {
+    "q": "ברשת IT, האם התקלה הראשונה מנתקת מיד את הזינה?",
+    "a": false,
+    "explain": "לא. אין חזרה ישירה דרך הארקת שיטה, והזרם קטן. המשגוח מתריע, ויש לתקן בהקדם, לפני שתקלה שנייה תסגור לולאה דרך PE.",
+    "ref": "it-first"
+  },
+  {
+    "q": "ב־IT, כשהארקת הגופים מעל \\(5\\,\\Omega\\), האם הסף הנומינלי של המשגוח ב־230V הוא \\(23\\,\\text{k}\\Omega\\)?",
+    "a": true,
+    "explain": "כן. \\(100\\,\\Omega/\\text{V} \\cdot 230\\,\\text{V} = 23\\,\\text{k}\\Omega\\), עם סטייה של \\(\\pm 15\\,\\Omega/\\text{V}\\).",
+    "ref": "imd-table"
+  },
+  {
+    "q": "בהפרד מגן, האם נגיעה בשני מוליכי המשני מסוכנת?",
+    "a": true,
+    "explain": "כן. אז המעגל נסגר דרך האדם, בלי קשר להארקה.",
+    "ref": "sep-both"
+  },
+  {
+    "q": "האם מותר להאריק הדק של המשני בשנאי של הפרד מגן?",
+    "a": false,
+    "explain": "לא. הארקת הדק במשני מבטלת את תנאי הפרד המגן: נוצרת דרך חזרה דרך האדמה.",
+    "ref": "sep-primary"
+  },
+  {
+    "q": "בהפרד מגן ב־230V, האם אורך המעגל מוגבל לכ־434.78 מטר?",
+    "a": true,
+    "explain": "כן. \\(L \\cdot U_{max} \\le 100{,}000\\,\\text{V}\\cdot\\text{m}\\), ולכן \\(L \\le 100000/230 = 434.78\\,\\text{m}\\); ובכל מקרה לא יותר מ־500 m.",
+    "ref": "sep-length"
+  },
+  {
+    "q": "האם מארז פלסטיק מוכיח שמכשיר הוא מסוג II?",
+    "a": false,
+    "explain": "לא. סוג II הוא בידוד כפול או מוגבר, ומסומן בריבוע בתוך ריבוע. מארז פלסטיק לבדו אינו מוכיח את הסיווג.",
+    "ref": "class-ii"
+  },
+  {
+    "q": "האם פחת של 30mA מגביל את הזרם שעובר דרך אדם ל־30mA?",
+    "a": false,
+    "explain": "לא. הפחת אינו מגביל זרם; הוא מקצר את זמן הזרימה באמצעות ניתוק.",
+    "ref": "rcd-limit"
+  },
+  {
+    "q": "בנתק באפס, בלי זליגה, האם הפחת חייב לנתק?",
+    "a": false,
+    "explain": "לא. כל הזרם עדיין חוזר דרך החיישן, ואין שארית. הפחת אינו הגנה ייעודית לנתק אפס.",
+    "ref": "rcd-cases"
+  },
+  {
+    "q": "על פחת כתוב 25A ו־0.03A. האם 25A היא רגישות הזליגה?",
+    "a": false,
+    "explain": "לא. 25A הוא הזרם הנקוב לנשיאה. הרגישות היא 0.03A, כלומר 30mA.",
+    "ref": "rcd-marks-table"
+  },
+  {
+    "q": "בבדיקה בזרם \\(5 \\times I_{\\Delta n}\\), האם פחת כללי של 30mA צריך לנתק תוך 40ms?",
+    "a": true,
+    "explain": "כן: בזרם של 150mA, עד 40ms. ב־\\(1 \\times I_{\\Delta n}\\) עד 300ms, וב־\\(0.5 \\times I_{\\Delta n}\\) הוא לא אמור לנתק.",
+    "ref": "rcd-test-table"
+  },
+  {
+    "q": "האם שתי החלופות של תקנה 70 הן תנאים שצריך לקיים יחד?",
+    "a": false,
+    "explain": "לא. אלה חלופות: \\(Z_{loop} \\le U_0/(10\\,I_{\\Delta n})\\), או \\(R_E \\le U_L/I_{\\Delta n}\\). והן אינן מחליפות את כלל \\(5\\,\\Omega\\) בשאלת TT.",
+    "ref": "reg-70-alt"
+  },
+  {
+    "q": "כדי לחשב את מקדם ההספק הכולל, האם עושים ממוצע של שלושת מקדמי ההספק?",
+    "a": false,
+    "explain": "לא. מחברים את ההספקים המרוכבים, \\(S_\\Sigma = S_1 + S_2 + S_3\\), ואז \\(\\cos\\varphi_\\Sigma = P_\\Sigma/|S_\\Sigma|\\).",
+    "ref": "total-pf"
+  },
+  {
+    "q": "בחישוב \\(S = UI^*\\), האם הופכים את סימן זווית הזרם?",
+    "a": true,
+    "explain": "כן. הצמוד שומר על הגודל והופך את סימן הזווית. זווית המתח נשארת כפי שהיא.",
+    "ref": "conjugate"
+  },
+  {
+    "q": "בתרגיל 1, בנתק בפאזה L1 בנקודה A, האם המתח על Z₂ משתנה?",
+    "a": false,
+    "explain": "לא. האפס שלם, ולכן Z₂ נשאר על מתח הפאזה, 230.94V.",
+    "ref": "ex1-de"
+  },
+  {
+    "q": "בתרגיל 2, האם אותם קבלים במשולש נותנים פי 3 הספק מאשר בכוכב?",
+    "a": true,
+    "explain": "כן. המתח על כל קבל עולה מ־230.94 ל־400V, וההספק תלוי בריבוע המתח: \\(Q_{C,\\Delta} = 3\\,Q_{C,Y} = 135.70\\,\\text{kvar}\\).",
+    "ref": "ex2-delta"
+  },
+  {
+    "q": "בתרגיל 2, אחרי המעבר למשולש, האם מקדם ההספק 0.9671 הוא השראי?",
+    "a": false,
+    "explain": "לא. \\(Q_{grid} = -36.14\\,\\text{kvar}\\): הקבלים מספקים יותר מדי Q, והמקדם קיבולי. זה פיצוי יתר.",
+    "ref": "ex2-e"
+  },
+  {
+    "q": "בתרגיל 3, כדי ליישם TN-C-S, האם מחברים את B ל־C?",
+    "a": false,
+    "explain": "לא. מחברים A–C, לפני הפחת. מוליך האיפוס כחול, עם סימון צהוב/ירוק בקצוות.",
+    "ref": "ex3-d"
+  },
+  {
+    "q": "בתרגיל 3, בנתק ב־B, האם מוסיפים ענף אדמה למכנה של מילמן?",
+    "a": false,
+    "explain": "לא. B נמצא אחרי האיפוס, ולכן כוכב העומסים מנותק גם מההארקה. בלי ענף אדמה, המתח על Z₁ יוצא 387.56V.",
+    "ref": "ex3-millman"
+  },
+  {
+    "q": "אילו הנתק היה בנקודה X, לפני האיפוס, האם המתח על Z₁ היה קטן יותר?",
+    "a": true,
+    "explain": "כן. נשאר ענף של \\(1.5 + 0.2 = 1.7\\,\\Omega\\) דרך האדמה, והמתח על Z₁ יוצא 287.63V במקום 387.56V.",
+    "ref": "ex3-compare"
+  }
+]
+</script>
