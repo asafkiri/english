@@ -1,0 +1,1099 @@
+<!--
+  שרטוט טכני וסכמתי · AutoCAD 2021 · שיעור 1 · מתחילים נכון (20.10.2026)
+  המבנה כמו בשאר השיעורים: כל <section> עם id ו־data-title, קישורים פנימיים ב־href="#id", והשאלות בסוף ב־quiz-data.
+  התרגילים מהחוברת שורטטו מחדש לפי המידות שלהם; הצילומים מהחוברת אינם מועלים. ״דף״ הוא עמוד בחוברת של הקורס.
+  פקודות ומספרים שמקלידים כתובים ב־<code> (משמאל לימין), ומקשים ב־<kbd>.
+-->
+
+<section id="new-drawing" data-title="פתיחת ציור חדש">
+  <h2>פתיחת ציור חדש</h2>
+  <p class="lead" id="open-template">בתפריט A בוחרים <strong>New</strong>. בחלון התבניות פותחים את החץ ליד Open, ובוחרים <strong>Open with no Template - Metric</strong>. אפשר גם להמשיך ציור קיים דרך Open.</p>
+  <p class="note" id="units-note">משרטטים במידות הנתונות. הבחירה Metric לבדה אינה קובעת אם יחידה מייצגת מ״מ, ס״מ או מטר.</p>
+</section>
+
+<section id="osnap-settings" data-title="הגדרות ההצמדה של המרצה">
+  <h2>הגדרות ההצמדה של המרצה</h2>
+  <p class="lead">מסמנים כמו בצילום מהשיעור. אם הסימונים כבר נשמרו, מספיק לבדוק.</p>
+  <ol class="path" id="osnap-path">
+    <li>החץ ליד Object Snap, בסרגל התחתון</li>
+    <li>Object Snap Settings</li>
+    <li>לשונית Object Snap</li>
+    <li class="tint">מסמנים כמו בתמונה ולוחצים OK</li>
+  </ol>
+  <figure class="figure narrow" id="osnap-dialog">
+    <svg class="dia" viewBox="0 0 360 326" role="img" aria-label="חלון Drafting Settings בלשונית Object Snap. מסומנים: Object Snap On F3 ו־Object Snap Tracking On F11, ומההצמדות: Endpoint, Midpoint, Center, Geometric Center, Node, Quadrant, Intersection, Extension ו־Perpendicular. לא מסומנים: Insertion, Tangent, Nearest, Apparent intersection ו־Parallel">
+      <rect class="dlg" x="4" y="4" width="352" height="318" rx="8"/>
+      <rect class="dlg-bar" x="5" y="5" width="350" height="28" rx="7"/>
+      <text class="dlg-tb" x="16" y="24" text-anchor="start">Drafting Settings</text>
+      <text class="dlg-tb" x="340" y="24" text-anchor="middle">×</text>
+      <rect class="tab" x="10" y="40" width="82" height="20" rx="3"/>
+      <text class="dlg-t sm" x="51" y="54" text-anchor="middle">Snap and Grid</text>
+      <rect class="tab" x="94" y="40" width="86" height="20" rx="3"/>
+      <text class="dlg-t sm" x="137" y="54" text-anchor="middle">Polar Tracking</text>
+      <rect class="tab-on" x="182" y="40" width="76" height="20" rx="3"/>
+      <text class="dlg-t sm tb" x="220" y="54" text-anchor="middle">Object Snap</text>
+      <rect class="tab" x="260" y="40" width="92" height="20" rx="3"/>
+      <text class="dlg-t sm" x="306" y="54" text-anchor="middle">3D Object Snap</text>
+      <rect class="cb" x="16" y="72" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M18.5 78 l3 3.5 l5 -7"/>
+      <text class="dlg-t tb" x="34" y="82" text-anchor="start">Object Snap On (F3)</text>
+      <rect class="cb" x="16" y="92" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M18.5 98 l3 3.5 l5 -7"/>
+      <text class="dlg-t tb" x="34" y="102" text-anchor="start">Object Snap Tracking On (F11)</text>
+      <text class="dlg-t tb" x="16" y="126" text-anchor="start">Object Snap modes</text>
+      <rect class="dlg-box" x="12" y="132" width="336" height="150" rx="4"/>
+      <rect class="cb" x="26" y="142.0" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M28.5 148.0 l3 3.5 l5 -7"/>
+      <text class="dlg-t" x="44" y="152" text-anchor="start">Endpoint</text>
+      <rect class="cb" x="26" y="161.5" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M28.5 167.5 l3 3.5 l5 -7"/>
+      <text class="dlg-t" x="44" y="171.5" text-anchor="start">Midpoint</text>
+      <rect class="cb" x="26" y="181.0" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M28.5 187.0 l3 3.5 l5 -7"/>
+      <text class="dlg-t" x="44" y="191" text-anchor="start">Center</text>
+      <rect class="cb" x="26" y="200.5" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M28.5 206.5 l3 3.5 l5 -7"/>
+      <text class="dlg-t" x="44" y="210.5" text-anchor="start">Geometric Center</text>
+      <rect class="cb" x="26" y="220.0" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M28.5 226.0 l3 3.5 l5 -7"/>
+      <text class="dlg-t" x="44" y="230" text-anchor="start">Node</text>
+      <rect class="cb" x="26" y="239.5" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M28.5 245.5 l3 3.5 l5 -7"/>
+      <text class="dlg-t" x="44" y="249.5" text-anchor="start">Quadrant</text>
+      <rect class="cb" x="26" y="259.0" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M28.5 265.0 l3 3.5 l5 -7"/>
+      <text class="dlg-t" x="44" y="269" text-anchor="start">Intersection</text>
+      <rect class="cb" x="188" y="142.0" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M190.5 148.0 l3 3.5 l5 -7"/>
+      <text class="dlg-t" x="206" y="152" text-anchor="start">Extension</text>
+      <rect class="cb" x="188" y="161.5" width="12" height="12" rx="2"/>
+      <text class="dlg-t off" x="206" y="171.5" text-anchor="start">Insertion</text>
+      <rect class="cb" x="188" y="181.0" width="12" height="12" rx="2"/>
+      <path class="cb-on" d="M190.5 187.0 l3 3.5 l5 -7"/>
+      <text class="dlg-t" x="206" y="191" text-anchor="start">Perpendicular</text>
+      <rect class="cb" x="188" y="200.5" width="12" height="12" rx="2"/>
+      <text class="dlg-t off" x="206" y="210.5" text-anchor="start">Tangent</text>
+      <rect class="cb" x="188" y="220.0" width="12" height="12" rx="2"/>
+      <text class="dlg-t off" x="206" y="230" text-anchor="start">Nearest</text>
+      <rect class="cb" x="188" y="239.5" width="12" height="12" rx="2"/>
+      <text class="dlg-t off" x="206" y="249.5" text-anchor="start">Apparent intersection</text>
+      <rect class="cb" x="188" y="259.0" width="12" height="12" rx="2"/>
+      <text class="dlg-t off" x="206" y="269" text-anchor="start">Parallel</text>
+      <rect class="btn-ok" x="178" y="292" width="52" height="22" rx="3"/>
+      <text class="dlg-t tb" x="204" y="307" text-anchor="middle">OK</text>
+      <rect class="tab" x="236" y="292" width="56" height="22" rx="3"/>
+      <text class="dlg-t" x="264" y="307" text-anchor="middle">Cancel</text>
+      <rect class="tab" x="298" y="292" width="50" height="22" rx="3"/>
+      <text class="dlg-t" x="323" y="307" text-anchor="middle">Help</text>
+    </svg>
+    <figcaption class="small muted">החלון Drafting Settings, כפי שהוא בצילום מהשיעור.</figcaption>
+  </figure>
+  <h3 id="osnap-checked">האפשרויות המסומנות</h3>
+  <ul class="pills">
+    <li>Endpoint</li><li>Midpoint</li><li>Center</li><li>Geometric Center</li><li>Node</li>
+    <li>Quadrant</li><li>Intersection</li><li>Extension</li><li>Perpendicular</li>
+  </ul>
+  <p>בנוסף מסומנים למעלה: <strong>Object Snap On</strong> (<kbd>F3</kbd>) ו־<strong>Object Snap Tracking On</strong> (<kbd>F11</kbd>).</p>
+</section>
+
+<section id="keys" data-title="מה עושים המקשים?">
+  <h2>מה עושים המקשים?</h2>
+  <div class="table-wrap" id="keys-table">
+    <table class="data">
+      <thead><tr><th class="num">מקש</th><th>הפעולה</th></tr></thead>
+      <tbody>
+        <tr id="key-f3"><td class="num"><kbd>F3</kbd></td><td>הפעלה וכיבוי של ההצמדות לנקודות מדויקות</td></tr>
+        <tr id="key-f7"><td class="num"><kbd>F7</kbd></td><td>הצגה והסתרה של רשת הרקע</td></tr>
+        <tr id="key-f8"><td class="num"><kbd>F8</kbd></td><td>Ortho: הכוונת הסמן לאופקי ולאנכי</td></tr>
+        <tr id="key-f11"><td class="num"><kbd>F11</kbd></td><td>קווי מעקב זמניים מנקודות שהסמן זיהה</td></tr>
+        <tr id="key-f12"><td class="num"><kbd>F12</kbd></td><td>הצגת הקלט ליד הסמן</td></tr>
+        <tr id="key-ctrl9"><td class="num"><kbd>Ctrl+9</kbd></td><td>הצגה והסתרה של שורת הפקודות</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p id="mouse"><strong>גלגלת:</strong> זום. <strong>לחיצה ממושכת על הגלגלת וגרירה:</strong> PAN, הזזת התצוגה.</p>
+  <p id="esc-undo"><kbd>Esc</kbd>: יציאה מהפקודה. <kbd>Ctrl+Z</kbd>: ביטול פעולה. <kbd>Delete</kbd>: מחיקת מה שסומן.</p>
+</section>
+
+<section id="ex-plus" data-title="שיטה 1: כיוון ואורך עם F8">
+  <h2>שיטה 1 | כיוון ואורך עם F8</h2>
+  <p class="source">תרגיל שלם מהחוברת, דף 1: צורת פלוס, כל קטע באורך 20</p>
+  <p class="lead" id="ortho-idea"><strong>הרעיון:</strong> מכוונים את העכבר לכיוון הרצוי, מקלידים את האורך ומאשרים. <kbd>F8</kbd> מיישר את הכיוון; את האורך קובעים בהקלדה.</p>
+  <figure class="figure narrow">
+    <svg class="dia" viewBox="0 0 290 300" role="img" aria-label="צורת פלוס בגודל 60 על 60, שכל אחד מ־12 הקטעים שלה באורך 20. הקודקודים מסומנים A עד L. מתחילים ב־A, בפינה השמאלית התחתונה של הזרוע התחתונה, וממשיכים ימינה ל־B ולמעלה ל־C">
+      <polygon class="cad" points="100,250 160,250 160,190 220,190 220,130 160,130 160,70 100,70 100,130 40,130 40,190 100,190"/>
+      <line class="dimln" x1="40" y1="40" x2="100" y2="40"/>
+      <line class="dimtk" x1="36" y1="44" x2="44" y2="36"/>
+      <line class="dimtk" x1="96" y1="44" x2="104" y2="36"/>
+      <line class="dimln" x1="40" y1="127" x2="40" y2="35"/>
+      <line class="dimln" x1="100" y1="67" x2="100" y2="35"/>
+      <text class="dimtx" x="70" y="35" text-anchor="middle">20</text>
+      <line class="dimln" x1="100" y1="40" x2="160" y2="40"/>
+      <line class="dimtk" x1="96" y1="44" x2="104" y2="36"/>
+      <line class="dimtk" x1="156" y1="44" x2="164" y2="36"/>
+      <line class="dimln" x1="160" y1="67" x2="160" y2="35"/>
+      <text class="dimtx" x="130" y="35" text-anchor="middle">20</text>
+      <line class="dimln" x1="160" y1="40" x2="220" y2="40"/>
+      <line class="dimtk" x1="156" y1="44" x2="164" y2="36"/>
+      <line class="dimtk" x1="216" y1="44" x2="224" y2="36"/>
+      <line class="dimln" x1="220" y1="127" x2="220" y2="35"/>
+      <text class="dimtx" x="190" y="35" text-anchor="middle">20</text>
+      <line class="dimln" x1="254" y1="70" x2="254" y2="130"/>
+      <line class="dimtk" x1="250" y1="74" x2="258" y2="66"/>
+      <line class="dimtk" x1="250" y1="134" x2="258" y2="126"/>
+      <line class="dimln" x1="163" y1="70" x2="259" y2="70"/>
+      <line class="dimln" x1="223" y1="130" x2="259" y2="130"/>
+      <text class="dimtx" x="249" y="100" text-anchor="middle" transform="rotate(-90 249 100)">20</text>
+      <line class="dimln" x1="254" y1="130" x2="254" y2="190"/>
+      <line class="dimtk" x1="250" y1="134" x2="258" y2="126"/>
+      <line class="dimtk" x1="250" y1="194" x2="258" y2="186"/>
+      <line class="dimln" x1="223" y1="190" x2="259" y2="190"/>
+      <text class="dimtx" x="249" y="160" text-anchor="middle" transform="rotate(-90 249 160)">20</text>
+      <line class="dimln" x1="254" y1="190" x2="254" y2="250"/>
+      <line class="dimtk" x1="250" y1="194" x2="258" y2="186"/>
+      <line class="dimtk" x1="250" y1="254" x2="258" y2="246"/>
+      <line class="dimln" x1="163" y1="250" x2="259" y2="250"/>
+      <text class="dimtx" x="249" y="220" text-anchor="middle" transform="rotate(-90 249 220)">20</text>
+      <line class="path-run" x1="100" y1="250" x2="138" y2="250"/>
+      <polygon class="run-head" points="140,250 131,254 131,246"/>
+      <line class="path-run" x1="160" y1="250" x2="160" y2="212"/>
+      <polygon class="run-head" points="160,210 164,219 156,219"/>
+      <circle class="vx" cx="100" cy="250" r="3.6"/>
+      <text class="vx-t" x="92" y="268" text-anchor="middle">A</text>
+      <circle class="vx" cx="160" cy="250" r="3.6"/>
+      <text class="vx-t" x="168" y="268" text-anchor="middle">B</text>
+      <circle class="vx" cx="160" cy="190" r="3.6"/>
+      <text class="vx-t" x="172" y="206" text-anchor="middle">C</text>
+      <circle class="vx" cx="220" cy="190" r="3.6"/>
+      <text class="vx-t" x="232" y="206" text-anchor="middle">D</text>
+      <circle class="vx" cx="220" cy="130" r="3.6"/>
+      <text class="vx-t" x="232" y="124" text-anchor="middle">E</text>
+      <circle class="vx" cx="160" cy="130" r="3.6"/>
+      <text class="vx-t" x="172" y="122" text-anchor="middle">F</text>
+      <circle class="vx" cx="160" cy="70" r="3.6"/>
+      <text class="vx-t" x="172" y="64" text-anchor="middle">G</text>
+      <circle class="vx" cx="100" cy="70" r="3.6"/>
+      <text class="vx-t" x="88" y="64" text-anchor="middle">H</text>
+      <circle class="vx" cx="100" cy="130" r="3.6"/>
+      <text class="vx-t" x="88" y="122" text-anchor="middle">I</text>
+      <circle class="vx" cx="40" cy="130" r="3.6"/>
+      <text class="vx-t" x="28" y="124" text-anchor="middle">J</text>
+      <circle class="vx" cx="40" cy="190" r="3.6"/>
+      <text class="vx-t" x="28" y="206" text-anchor="middle">K</text>
+      <circle class="vx" cx="100" cy="190" r="3.6"/>
+      <text class="vx-t" x="88" y="206" text-anchor="middle">L</text>
+      <text class="lbl teal" x="130" y="292" text-anchor="middle" direction="rtl">מסלול העבודה: מתחילים ב־A</text>
+    </svg>
+    <figcaption class="small muted">הצורה מהחוברת, דף 1, עם שמות לקודקודים. כל קטע 20, והצורה כולה 60 על 60.</figcaption>
+  </figure>
+  <p class="callout" id="plus-prep"><strong>הכנה:</strong> <kbd>F8</kbd> פעיל. בוחרים <strong>LINE</strong> ולוחצים פעם אחת בנקודת התחלה פנויה (A). בכל שורה: מכוונים את העכבר, מקלידים 20 ולוחצים Enter.</p>
+  <div class="table-wrap" id="plus-steps">
+    <table class="data">
+      <thead><tr><th class="num">שלב</th><th class="num">מקטע</th><th>כיוון העכבר</th><th class="num">מקלידים</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="num">A → B</td><td>ימינה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">2</td><td class="num">B → C</td><td>למעלה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">3</td><td class="num">C → D</td><td>ימינה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">4</td><td class="num">D → E</td><td>למעלה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">5</td><td class="num">E → F</td><td>שמאלה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">6</td><td class="num">F → G</td><td>למעלה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">7</td><td class="num">G → H</td><td>שמאלה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">8</td><td class="num">H → I</td><td>למטה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">9</td><td class="num">I → J</td><td>שמאלה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">10</td><td class="num">J → K</td><td>למטה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">11</td><td class="num">K → L</td><td>ימינה</td><td class="num"><code>20</code> + Enter</td></tr>
+        <tr><td class="num">12</td><td class="num">L → A</td><td>למטה</td><td class="num"><code>20</code> + Enter</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p id="plus-end">לאחר הקטע האחרון חוזרים ל־A, ולוחצים Enter לסיום.</p>
+  <p class="note" id="close"><strong>Close:</strong> במהלך LINE אפשר להקליד <code>C</code> ואז Enter, כדי לחבר את הנקודה הנוכחית לנקודת ההתחלה. זו סגירת הצורה.</p>
+</section>
+
+<section id="ex-zigzag" data-title="שיטה 2: קואורדינטות יחסיות">
+  <h2>שיטה 2 | קואורדינטות יחסיות</h2>
+  <p class="source">תרגיל שלם מהחוברת: הצורה המשוננת בתחתית דף 3</p>
+  <div class="formula code-formula" id="relative-xy">
+    <p class="cf-main">@X,Y</p>
+    <p><code>@</code> = מהנקודה האחרונה · <code>X</code> = ימינה או שמאלה · <code>Y</code> = למעלה או למטה</p>
+  </div>
+  <p id="sign-rule"><strong>ימינה ולמעלה: חיובי. שמאלה ולמטה: שלילי.</strong> תמיד מקלידים X קודם, פסיק, ואז Y. כאן כל הקטעים נבנים באותה שיטה, עם <kbd>F8</kbd> כבוי.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 396 206" role="img" aria-label="הצורה המשוננת: רוחב 120, למעלה קטעים של 40, 20, 20 ו־40 עם שקע באמצע, ולמטה שש פסיעות של 20 בזיגזג. הקודקודים A עד L; ההתחלה ב־A, הפינה השמאלית העליונה">
+      <polygon class="cad" points="46,60 46,97.5 96,147.5 146,97.5 196,135 246,97.5 296,147.5 346,97.5 346,60 246,60 196,97.5 146,60"/>
+      <line class="dimln" x1="46" y1="34" x2="146" y2="34"/>
+      <line class="dimtk" x1="42" y1="38" x2="50" y2="30"/>
+      <line class="dimtk" x1="142" y1="38" x2="150" y2="30"/>
+      <line class="dimln" x1="46" y1="57" x2="46" y2="29"/>
+      <line class="dimln" x1="146" y1="57" x2="146" y2="29"/>
+      <text class="dimtx" x="96" y="29" text-anchor="middle">40</text>
+      <line class="dimln" x1="146" y1="34" x2="196" y2="34"/>
+      <line class="dimtk" x1="142" y1="38" x2="150" y2="30"/>
+      <line class="dimtk" x1="192" y1="38" x2="200" y2="30"/>
+      <line class="dimln" x1="146" y1="57" x2="146" y2="29"/>
+      <line class="dimln" x1="196" y1="94.5" x2="196" y2="29"/>
+      <text class="dimtx" x="171" y="29" text-anchor="middle">20</text>
+      <line class="dimln" x1="196" y1="34" x2="246" y2="34"/>
+      <line class="dimtk" x1="192" y1="38" x2="200" y2="30"/>
+      <line class="dimtk" x1="242" y1="38" x2="250" y2="30"/>
+      <line class="dimln" x1="196" y1="94.5" x2="196" y2="29"/>
+      <line class="dimln" x1="246" y1="57" x2="246" y2="29"/>
+      <text class="dimtx" x="221" y="29" text-anchor="middle">20</text>
+      <line class="dimln" x1="246" y1="34" x2="346" y2="34"/>
+      <line class="dimtk" x1="242" y1="38" x2="250" y2="30"/>
+      <line class="dimtk" x1="342" y1="38" x2="350" y2="30"/>
+      <line class="dimln" x1="246" y1="57" x2="246" y2="29"/>
+      <line class="dimln" x1="346" y1="57" x2="346" y2="29"/>
+      <text class="dimtx" x="296" y="29" text-anchor="middle">40</text>
+      <line class="dimln" x1="46" y1="192" x2="96" y2="192"/>
+      <line class="dimtk" x1="42" y1="196" x2="50" y2="188"/>
+      <line class="dimtk" x1="92" y1="196" x2="100" y2="188"/>
+      <line class="dimln" x1="46" y1="100.5" x2="46" y2="197"/>
+      <line class="dimln" x1="96" y1="150.5" x2="96" y2="197"/>
+      <text class="dimtx" x="71" y="187" text-anchor="middle">20</text>
+      <line class="dimln" x1="96" y1="192" x2="146" y2="192"/>
+      <line class="dimtk" x1="92" y1="196" x2="100" y2="188"/>
+      <line class="dimtk" x1="142" y1="196" x2="150" y2="188"/>
+      <line class="dimln" x1="96" y1="150.5" x2="96" y2="197"/>
+      <line class="dimln" x1="146" y1="100.5" x2="146" y2="197"/>
+      <text class="dimtx" x="121" y="187" text-anchor="middle">20</text>
+      <line class="dimln" x1="146" y1="192" x2="196" y2="192"/>
+      <line class="dimtk" x1="142" y1="196" x2="150" y2="188"/>
+      <line class="dimtk" x1="192" y1="196" x2="200" y2="188"/>
+      <line class="dimln" x1="146" y1="100.5" x2="146" y2="197"/>
+      <line class="dimln" x1="196" y1="138" x2="196" y2="197"/>
+      <text class="dimtx" x="171" y="187" text-anchor="middle">20</text>
+      <line class="dimln" x1="196" y1="192" x2="246" y2="192"/>
+      <line class="dimtk" x1="192" y1="196" x2="200" y2="188"/>
+      <line class="dimtk" x1="242" y1="196" x2="250" y2="188"/>
+      <line class="dimln" x1="196" y1="138" x2="196" y2="197"/>
+      <line class="dimln" x1="246" y1="100.5" x2="246" y2="197"/>
+      <text class="dimtx" x="221" y="187" text-anchor="middle">20</text>
+      <line class="dimln" x1="246" y1="192" x2="296" y2="192"/>
+      <line class="dimtk" x1="242" y1="196" x2="250" y2="188"/>
+      <line class="dimtk" x1="292" y1="196" x2="300" y2="188"/>
+      <line class="dimln" x1="246" y1="100.5" x2="246" y2="197"/>
+      <line class="dimln" x1="296" y1="150.5" x2="296" y2="197"/>
+      <text class="dimtx" x="271" y="187" text-anchor="middle">20</text>
+      <line class="dimln" x1="296" y1="192" x2="346" y2="192"/>
+      <line class="dimtk" x1="292" y1="196" x2="300" y2="188"/>
+      <line class="dimtk" x1="342" y1="196" x2="350" y2="188"/>
+      <line class="dimln" x1="296" y1="150.5" x2="296" y2="197"/>
+      <line class="dimln" x1="346" y1="100.5" x2="346" y2="197"/>
+      <text class="dimtx" x="321" y="187" text-anchor="middle">20</text>
+      <line class="dimln" x1="378" y1="60" x2="378" y2="97.5"/>
+      <line class="dimtk" x1="374" y1="64" x2="382" y2="56"/>
+      <line class="dimtk" x1="374" y1="101.5" x2="382" y2="93.5"/>
+      <line class="dimln" x1="349" y1="60" x2="383" y2="60"/>
+      <line class="dimln" x1="349" y1="97.5" x2="383" y2="97.5"/>
+      <text class="dimtx" x="383" y="78.8" text-anchor="middle" transform="rotate(-90 383 78.8)">15</text>
+      <line class="dimln" x1="378" y1="97.5" x2="378" y2="147.5"/>
+      <line class="dimtk" x1="374" y1="101.5" x2="382" y2="93.5"/>
+      <line class="dimtk" x1="374" y1="151.5" x2="382" y2="143.5"/>
+      <line class="dimln" x1="299" y1="147.5" x2="383" y2="147.5"/>
+      <text class="dimtx" x="383" y="122.5" text-anchor="middle" transform="rotate(-90 383 122.5)">20</text>
+      <line class="dimln" x1="18" y1="60" x2="18" y2="97.5"/>
+      <line class="dimtk" x1="14" y1="64" x2="22" y2="56"/>
+      <line class="dimtk" x1="14" y1="101.5" x2="22" y2="93.5"/>
+      <line class="dimln" x1="43" y1="60" x2="13" y2="60"/>
+      <line class="dimln" x1="43" y1="97.5" x2="13" y2="97.5"/>
+      <text class="dimtx" x="13" y="78.8" text-anchor="middle" transform="rotate(-90 13 78.8)">15</text>
+      <line class="dimln" x1="18" y1="97.5" x2="18" y2="147.5"/>
+      <line class="dimtk" x1="14" y1="101.5" x2="22" y2="93.5"/>
+      <line class="dimtk" x1="14" y1="151.5" x2="22" y2="143.5"/>
+      <line class="dimln" x1="93" y1="147.5" x2="13" y2="147.5"/>
+      <text class="dimtx" x="13" y="122.5" text-anchor="middle" transform="rotate(-90 13 122.5)">20</text>
+      <line class="path-run" x1="46" y1="60" x2="46" y2="85.5"/>
+      <polygon class="run-head" points="46,87.5 42,78.5 50,78.5"/>
+      <circle class="vx" cx="46" cy="60" r="3.6"/>
+      <text class="vx-t" x="36" y="54" text-anchor="middle">A</text>
+      <circle class="vx" cx="46" cy="97.5" r="3.6"/>
+      <text class="vx-t" x="34" y="103.5" text-anchor="middle">B</text>
+      <circle class="vx" cx="96" cy="147.5" r="3.6"/>
+      <text class="vx-t" x="96" y="167.5" text-anchor="middle">C</text>
+      <circle class="vx" cx="146" cy="97.5" r="3.6"/>
+      <text class="vx-t" x="146" y="117.5" text-anchor="middle">D</text>
+      <circle class="vx" cx="196" cy="135" r="3.6"/>
+      <text class="vx-t" x="196" y="155" text-anchor="middle">E</text>
+      <circle class="vx" cx="246" cy="97.5" r="3.6"/>
+      <text class="vx-t" x="246" y="117.5" text-anchor="middle">F</text>
+      <circle class="vx" cx="296" cy="147.5" r="3.6"/>
+      <text class="vx-t" x="296" y="167.5" text-anchor="middle">G</text>
+      <circle class="vx" cx="346" cy="97.5" r="3.6"/>
+      <text class="vx-t" x="358" y="103.5" text-anchor="middle">H</text>
+      <circle class="vx" cx="346" cy="60" r="3.6"/>
+      <text class="vx-t" x="356" y="54" text-anchor="middle">I</text>
+      <circle class="vx" cx="246" cy="60" r="3.6"/>
+      <text class="vx-t" x="246" y="50" text-anchor="middle">J</text>
+      <circle class="vx" cx="196" cy="97.5" r="3.6"/>
+      <text class="vx-t" x="196" y="87.5" text-anchor="middle">K</text>
+      <circle class="vx" cx="146" cy="60" r="3.6"/>
+      <text class="vx-t" x="146" y="50" text-anchor="middle">L</text>
+    </svg>
+    <figcaption class="small muted">הצורה מהחוברת, דף 3, עם שמות לקודקודים. ההתחלה ב־A, הפינה השמאלית העליונה.</figcaption>
+  </figure>
+  <p>מפעילים LINE ובוחרים נקודת התחלה פנויה A. מקלידים כל ערך בטבלה, ולוחצים Enter אחריו:</p>
+  <div class="table-wrap" id="zigzag-steps">
+    <table class="data">
+      <thead><tr><th class="num">שלב</th><th class="num">מקטע</th><th class="num">התזוזה</th><th class="num">מה מקלידים</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="num">A → B</td><td class="num"><span class="tex">X=0\quad Y=-15</span></td><td class="num"><code>@0,-15</code></td></tr>
+        <tr><td class="num">2</td><td class="num">B → C</td><td class="num"><span class="tex">X=20\quad Y=-20</span></td><td class="num"><code>@20,-20</code></td></tr>
+        <tr><td class="num">3</td><td class="num">C → D</td><td class="num"><span class="tex">X=20\quad Y=20</span></td><td class="num"><code>@20,20</code></td></tr>
+        <tr><td class="num">4</td><td class="num">D → E</td><td class="num"><span class="tex">X=20\quad Y=-15</span></td><td class="num"><code>@20,-15</code></td></tr>
+        <tr><td class="num">5</td><td class="num">E → F</td><td class="num"><span class="tex">X=20\quad Y=15</span></td><td class="num"><code>@20,15</code></td></tr>
+        <tr><td class="num">6</td><td class="num">F → G</td><td class="num"><span class="tex">X=20\quad Y=-20</span></td><td class="num"><code>@20,-20</code></td></tr>
+        <tr><td class="num">7</td><td class="num">G → H</td><td class="num"><span class="tex">X=20\quad Y=20</span></td><td class="num"><code>@20,20</code></td></tr>
+        <tr><td class="num">8</td><td class="num">H → I</td><td class="num"><span class="tex">X=0\quad Y=15</span></td><td class="num"><code>@0,15</code></td></tr>
+        <tr><td class="num">9</td><td class="num">I → J</td><td class="num"><span class="tex">X=-40\quad Y=0</span></td><td class="num"><code>@-40,0</code></td></tr>
+        <tr><td class="num">10</td><td class="num">J → K</td><td class="num"><span class="tex">X=-20\quad Y=-15</span></td><td class="num"><code>@-20,-15</code></td></tr>
+        <tr><td class="num">11</td><td class="num">K → L</td><td class="num"><span class="tex">X=-20\quad Y=15</span></td><td class="num"><code>@-20,15</code></td></tr>
+        <tr><td class="num">12</td><td class="num">L → A</td><td class="num"><span class="tex">X=-40\quad Y=0</span></td><td class="num"><code>@-40,0</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout" id="zigzag-example"><strong>לדוגמה:</strong> <code>@20,-15</code> אומר 20 ימינה ו־15 למטה. אלה שני רכיבי התזוזה; אורך האלכסון עצמו אינו 20. אחרי הקטע האחרון: Enter לסיום.</p>
+  <p class="small" id="diagonal">חישוב נוסף, שאינו בסיכום: אורך הקו הזה לפי פיתגורס הוא <span class="tex">\sqrt{20^2 + 15^2} = 25</span>. בדיקה שהצורה נסגרת: סכום כל ה־X בטבלה הוא 0, וגם סכום כל ה־Y.</p>
+</section>
+
+<section id="angles" data-title="איך יודעים איזו זווית להקליד?">
+  <h2>איך יודעים איזו זווית להקליד?</h2>
+  <p class="source">הכיוון נקבע מנקודת ההתחלה של כל קו</p>
+  <p class="callout" id="polar-input">בשיטה הפולרית מקלידים אורך וזווית, לדוגמה <code>@40&lt;60</code>. <strong>הזווית היא כיוון הקו ביחס לימין האופקי.</strong> הסימן <code>@</code> מתייחס לנקודת ההתחלה; הוא לא הופך את הזווית לפנייה מהקו הקודם.</p>
+  <figure class="figure narrow" id="angle-compass">
+    <svg class="dia" viewBox="0 0 300 256" role="img" aria-label="כיווני הזוויות: 0 מעלות ימינה, 90 למעלה, 180 שמאלה, 270 או מינוס 90 למטה, ובאמצע 45, 135, 225 או מינוס 135, ו־315 או מינוס 45. נגד כיוון השעון הזווית חיובית">
+      <line class="cad thin-cad" x1="150" y1="132" x2="233" y2="132"/>
+      <polygon class="link-head" points="242,132 233,136 233,128"/>
+      <line class="cad thin-cad" x1="150" y1="132" x2="208.7" y2="73.3"/>
+      <polygon class="link-head" points="215.1,66.9 211.5,76.1 205.9,70.5"/>
+      <line class="cad thin-cad" x1="150" y1="132" x2="150" y2="49"/>
+      <polygon class="link-head" points="150,40 154,49 146,49"/>
+      <line class="cad thin-cad" x1="150" y1="132" x2="91.3" y2="73.3"/>
+      <polygon class="link-head" points="84.9,66.9 94.1,70.5 88.5,76.1"/>
+      <line class="cad thin-cad" x1="150" y1="132" x2="67" y2="132"/>
+      <polygon class="link-head" points="58,132 67,128 67,136"/>
+      <line class="cad thin-cad" x1="150" y1="132" x2="91.3" y2="190.7"/>
+      <polygon class="link-head" points="84.9,197.1 88.5,187.9 94.1,193.5"/>
+      <line class="cad thin-cad" x1="150" y1="132" x2="150" y2="215"/>
+      <polygon class="link-head" points="150,224 146,215 154,215"/>
+      <line class="cad thin-cad" x1="150" y1="132" x2="208.7" y2="190.7"/>
+      <polygon class="link-head" points="215.1,197.1 205.9,193.5 211.5,187.9"/>
+      <text class="lbl blue" x="262" y="137" text-anchor="middle">0°</text>
+      <text class="lbl blue" x="226" y="60" text-anchor="middle">45°</text>
+      <text class="lbl blue" x="150" y="28" text-anchor="middle">90°</text>
+      <text class="lbl blue" x="74" y="60" text-anchor="middle">135°</text>
+      <text class="lbl blue" x="36" y="137" text-anchor="middle">180°</text>
+      <text class="lbl blue" x="62" y="218" text-anchor="middle">225° / −135°</text>
+      <text class="lbl blue" x="150" y="246" text-anchor="middle">270° / −90°</text>
+      <text class="lbl blue" x="240" y="218" text-anchor="middle">315° / −45°</text>
+      <circle class="vx" cx="150" cy="132" r="4"/>
+      <path class="ang-ok" d="M189.8 127.8 A40 40 0 0 0 181.1 106.8"/>
+      <polygon class="ok-head" points="180.6,106.3 188.1,110.8 182.4,114.8"/>
+      <text class="lbl green" x="206" y="114" text-anchor="middle">+</text>
+    </svg>
+    <figcaption class="small muted">נגד כיוון השעון: זווית חיובית. בכיוון השעון: אפשר זווית שלילית.</figcaption>
+  </figure>
+  <h3 id="before-line">לפני כל קו שואלים</h3>
+  <ol class="steps">
+    <li>מאיזו נקודה יוצאים, ולאן מתקדמים?</li>
+    <li>מאיפה מודדים? ימינה הוא 0°.</li>
+    <li>בין אילו קווים מסומנת הקשת של הזווית?</li>
+    <li>האם המספר מתאר כיוון מהאופקי, או זווית פנימית בין שתי צלעות?</li>
+  </ol>
+  <h3 id="why-240">ה־120° בדף: למה מקלידים 240°?</h3>
+  <figure class="figure narrow">
+    <svg class="dia" viewBox="0 0 300 210" role="img" aria-label="הקו השלישי בריבוע המסובב יוצא מהנקודה שמאלה ולמטה. הקשת של 120 מעלות נמדדת מהכיוון האופקי ימינה, בכיוון השעון, דרך הצד התחתון. לכן הכיוון הוא מינוס 120 מעלות, כלומר 240 מעלות">
+      <line class="line-dash" x1="120" y1="52" x2="252" y2="52"/>
+      <text class="lbl" x="264" y="57" text-anchor="middle">0°</text>
+      <line class="cad" x1="120" y1="52" x2="58.5" y2="158.5"/>
+      <polygon class="link-head" points="54,166.3 55.1,155.4 62.9,159.9"/>
+      <circle class="vx" cx="120" cy="52" r="4"/>
+      <path class="ang" d="M166 52 A46 46 0 0 1 97 91.8"/>
+      <polygon class="amber-head" points="97,91.8 105.7,92.2 102.7,98.5"/>
+      <text class="lbl amber" x="155.6" y="106.8" text-anchor="middle">120°</text>
+      <text class="lbl blue big-t" x="150" y="196" text-anchor="middle">−120° = 240°</text>
+    </svg>
+  </figure>
+  <p>הקו השלישי בריבוע המסובב הולך שמאלה ולמטה. הקשת של 120° נמדדת מהאופקי ימינה, דרך הצד התחתון. לכן אפשר להקליד <span class="tex">-120^\circ</span>. לחישוב הזווית החיובית:</p>
+  <div class="result"><div class="tex-block">360^\circ - 120^\circ = 240^\circ</div></div>
+  <p class="note" id="turn-rule"><strong>כשנתונה זווית פנימית בפינה קמורה:</strong> הפנייה היא 180° פחות הזווית הפנימית. במסלול נגד השעון מוסיפים את הפנייה לכיוון הקודם. למשל: <span class="tex">150^\circ = (180^\circ - 90^\circ) + 60^\circ</span>.</p>
+</section>
+
+<section id="ex-polar" data-title="שיטה 3: תרגיל פולרי מלא">
+  <h2>שיטה 3 | תרגיל פולרי מלא</h2>
+  <p class="source">הריבוע המסובב בחוברת, דף 4: מתחילים בנקודה הבולטת ומתקדמים נגד השעון</p>
+  <p class="lead">כל צלע באורך 40. לאורך כל הדוגמה משתמשים בקלט פולרי: מפעילים LINE, בוחרים נקודת התחלה A, ומשאירים <kbd>F8</kbd> כבוי.</p>
+  <figure class="figure narrow">
+    <svg class="dia" viewBox="0 0 300 284" role="img" aria-label="ריבוע מסובב עם צלעות של 40. מתחילים ב־A למטה: A ל־B בזווית 60, B ל־C ב־150, C ל־D ב־240 ו־D ל־A ב־330 מעלות. בדף מסומנות 60 מעלות ב־A, 150 ב־B, ו־120 מעלות ב־C, מהאופקי עד הצלע היורדת">
+      <polygon class="cad" points="170,236 234,125.1 123.1,61.1 59.1,172"/>
+      <text class="lbl teal" x="216" y="186.6" text-anchor="start">60°</text>
+      <text class="lbl teal" x="190.6" y="85.1" text-anchor="start">150°</text>
+      <text class="lbl teal" x="75.1" y="112.6" text-anchor="end">240°</text>
+      <text class="lbl teal" x="104.6" y="218" text-anchor="end">330°</text>
+      <line class="line-dash" x1="170" y1="236" x2="218" y2="236"/>
+      <path class="ang" d="M196 236 A26 26 0 0 0 183 213.5"/>
+      <line class="line-dash" x1="234" y1="125.1" x2="278" y2="125.1"/>
+      <path class="ang" d="M256 125.1 A22 22 0 0 0 214.9 114.1"/>
+      <line class="line-dash" x1="123.1" y1="61.1" x2="169.1" y2="61.1"/>
+      <path class="ang" d="M147.1 61.1 A24 24 0 0 1 111.1 81.9"/>
+      <line class="path-run" x1="170" y1="236" x2="221" y2="147.7"/>
+      <polygon class="run-head" points="210,166.6 209,176.4 202,172.4"/>
+      <circle class="vx" cx="170" cy="236" r="3.6"/>
+      <text class="vx-t" x="170" y="256" text-anchor="middle">A</text>
+      <circle class="vx" cx="234" cy="125.1" r="3.6"/>
+      <text class="vx-t" x="246" y="145.1" text-anchor="middle">B</text>
+      <circle class="vx" cx="123.1" cy="61.1" r="3.6"/>
+      <text class="vx-t" x="119.1" y="51.1" text-anchor="middle">C</text>
+      <circle class="vx" cx="59.1" cy="172" r="3.6"/>
+      <text class="vx-t" x="45.1" y="176" text-anchor="middle">D</text>
+      <text class="lbl amber" x="170" y="272" text-anchor="middle" direction="rtl">A = התחלה</text>
+    </svg>
+    <figcaption class="small muted">ליד כל צלע: הזווית שמקלידים. הקשתות הן הסימונים שבדף: 60° ב־A, 150° ב־B ו־120° ב־C.</figcaption>
+  </figure>
+  <div class="table-wrap" id="polar-steps">
+    <table class="data">
+      <thead><tr><th class="num">מקטע</th><th>למה זו הזווית?</th><th class="num">מקלידים ואז Enter</th></tr></thead>
+      <tbody>
+        <tr><td class="num">A → B</td><td>מהאופקי ימינה אל הקו העולה ימינה: 60°.</td><td class="num"><code>@40&lt;60</code></td></tr>
+        <tr><td class="num">B → C</td><td>הקו עולה שמאלה; בדף מסומנת זווית כיוון של 150°.</td><td class="num"><code>@40&lt;150</code></td></tr>
+        <tr><td class="num">C → D</td><td>שמאלה ולמטה: 360° פחות 120° הם 240°.</td><td class="num"><code>@40&lt;240</code></td></tr>
+        <tr><td class="num">D → A</td><td>ימינה ולמטה, בכיוון ההפוך ל־150°: מוסיפים 180°.</td><td class="num"><code>@40&lt;330</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout" id="polar-check">אחרי ארבעת הקווים חוזרים ל־A, ולוחצים Enter לסיום. <strong>בדיקה מהירה:</strong> 60° ימינה־למעלה, 150° שמאלה־למעלה, 240° שמאלה־למטה, 330° ימינה־למטה.</p>
+</section>
+
+<section id="ex-circles" data-title="מעגלים: כל התרגיל לפי השיטות">
+  <h2>מעגלים | כל התרגיל לפי השיטות</h2>
+  <p class="source">החוברת, דף 5: כל מספר הוא מעגל שנבנה בדרך שנקבעה לו</p>
+  <p id="radius-diameter"><strong>R הוא רדיוס:</strong> מהמרכז להיקף. <strong>Ø הוא קוטר:</strong> מצד לצד, דרך המרכז. הקוטר כפול מהרדיוס. ב־R35 מקלידים 35 כרדיוס; ב־Ø50 מקלידים 50 כקוטר.</p>
+  <figure class="figure narrow">
+    <svg class="dia" viewBox="0 0 330 334" role="img" aria-label="ריבוע 70 על 70 ובו שבעה מעגלים: 1 ברדיוס 35 שנוגע בארבע הצלעות; 2 בקוטר 50 שנוגע בצלע התחתונה, על קו עזר של 25 מאמצעה; 3 בין החלק העליון של מעגל 2 לחלק העליון של מעגל 1; 4 ו־5 ברדיוס 5 בפינות התחתונות; 6 ו־7 בפינות העליונות, משיקים לשתי צלעות ולמעגל 1">
+      <polygon class="cad-thin" points="30,300 282,300 282,48 30,48"/>
+      <circle class="cad" cx="156" cy="174" r="126"/>
+      <circle class="cad-2" cx="156" cy="210" r="90"/>
+      <circle class="cad-3" cx="156" cy="84" r="36"/>
+      <circle class="cad-4" cx="264" cy="282" r="18"/>
+      <circle class="cad-4" cx="48" cy="282" r="18"/>
+      <circle class="cad-3" cx="260.4" cy="69.6" r="21.6"/>
+      <circle class="cad-3" cx="51.6" cy="69.6" r="21.6"/>
+      <line class="line-dash" x1="156" y1="300" x2="156" y2="210"/>
+      <text class="cnum" x="84" y="139.4" text-anchor="middle">1</text>
+      <text class="cnum" x="109.2" y="225.8" text-anchor="middle">2</text>
+      <text class="cnum" x="156" y="89" text-anchor="middle">3</text>
+      <text class="cnum" x="264" y="287" text-anchor="middle">4</text>
+      <text class="cnum" x="48" y="287" text-anchor="middle">5</text>
+      <text class="cnum" x="260.4" y="74.6" text-anchor="middle">6</text>
+      <text class="cnum" x="51.6" y="74.6" text-anchor="middle">7</text>
+      <line class="dimln" x1="156" y1="174" x2="265.1" y2="111"/>
+      <polygon class="dimhd" points="265.1,111 259.7,117.6 256.7,112.4"/>
+      <text class="dimtx rtx" x="223.7" y="128.9" text-anchor="middle">R35</text>
+      <line class="dimln" x1="71.4" y1="179.2" x2="240.6" y2="240.8"/>
+      <polygon class="dimhd" points="240.6,240.8 232,240.9 234.1,235.2"/>
+      <polygon class="dimhd" points="71.4,179.2 80,179.1 77.9,184.8"/>
+      <text class="dimtx rtx" x="174" y="240" text-anchor="start">Ø50</text>
+      <line class="dimln" x1="264" y1="282" x2="270.2" y2="298.9"/>
+      <polygon class="dimhd" points="270.2,298.9 264.6,292.4 270.2,290.4"/>
+      <text class="dimtx rtx" x="273.6" y="320.3" text-anchor="middle">R5</text>
+      <line class="dimln" x1="48" y1="282" x2="41.8" y2="298.9"/>
+      <polygon class="dimhd" points="41.8,298.9 41.8,290.4 47.4,292.4"/>
+      <text class="dimtx rtx" x="38.4" y="320.3" text-anchor="middle">R5</text>
+      <line class="dimln" x1="30" y1="26" x2="282" y2="26"/>
+      <line class="dimtk" x1="26" y1="30" x2="34" y2="22"/>
+      <line class="dimtk" x1="278" y1="30" x2="286" y2="22"/>
+      <line class="dimln" x1="30" y1="45" x2="30" y2="21"/>
+      <line class="dimln" x1="282" y1="45" x2="282" y2="21"/>
+      <text class="dimtx" x="156" y="21" text-anchor="middle">70</text>
+      <line class="dimln" x1="304" y1="48" x2="304" y2="300"/>
+      <line class="dimtk" x1="300" y1="52" x2="308" y2="44"/>
+      <line class="dimtk" x1="300" y1="304" x2="308" y2="296"/>
+      <line class="dimln" x1="285" y1="48" x2="309" y2="48"/>
+      <line class="dimln" x1="285" y1="300" x2="309" y2="300"/>
+      <text class="dimtx" x="309" y="174" text-anchor="middle" transform="rotate(-90 309 174)">70</text>
+    </svg>
+    <figcaption class="small muted">הדף מהחוברת, משורטט מחדש. הקו המקווקו הוא קו העזר של מעגל 2.</figcaption>
+  </figure>
+  <p id="frame">מסגרת: <strong>Rectangle</strong>, נקודה ראשונה, <code>@70,70</code> ואז Enter. מכאן בוחרים לכל מעגל את האפשרות שלו בתפריט <strong>Circle</strong>:</p>
+  <div class="table-wrap" id="circles-table">
+    <table class="data">
+      <thead><tr><th class="num">מס׳</th><th>שיטה בתפריט</th><th>איך מבצעים בפועל</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Center, Radius</td><td>מרכז הריבוע עם Geometric Center; רדיוס 35.</td></tr>
+        <tr><td class="num">2</td><td>Center, Diameter</td><td>מאמצע הצלע התחתונה מציירים קו עזר של 25 למעלה, עם <kbd>F8</kbd>. מרכז המעגל בקצהו; קוטר 50. מוחקים רק את קו העזר.</td></tr>
+        <tr><td class="num">3</td><td>2-Point</td><td>בוחרים עם Quadrant את הנקודה העליונה של מעגל 2 ואת העליונה של מעגל 1. אלה שני קצות הקוטר.</td></tr>
+        <tr><td class="num">4</td><td>Tan, Tan, Radius</td><td>בוחרים את הצלע התחתונה ואת הימנית, ליד הפינה הימנית התחתונה; רדיוס 5.</td></tr>
+        <tr><td class="num">5</td><td>Tan, Tan, Radius</td><td>בוחרים את הצלע התחתונה ואת השמאלית, ליד הפינה השמאלית התחתונה; רדיוס 5.</td></tr>
+        <tr><td class="num">6</td><td>Tan, Tan, Tan</td><td>בוחרים את הצלע העליונה, את הימנית ואת מעגל 1, סמוך לפינה העליונה הימנית.</td></tr>
+        <tr><td class="num">7</td><td>Tan, Tan, Tan</td><td>בוחרים את הצלע העליונה, את השמאלית ואת מעגל 1, סמוך לפינה העליונה השמאלית.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" id="tan-note"><strong>Tan = משיק:</strong> נוגע בלי לחצות. בסיום הזנת רדיוס או קוטר לוחצים Enter. בשיטת שלושה משיקים אין הזנת רדיוס.</p>
+  <p class="small" id="circles-check">בדיקה, שאינה בסיכום: מעגל 3 יוצא ברדיוס 10, כי הקוטר שלו הוא המרחק בין הנקודה העליונה של מעגל 2 (50 מעל הצלע התחתונה) לנקודה העליונה של מעגל 1 (70). במעגלים 6 ו־7 התוכנה מוצאת את הרדיוס לבד: <span class="tex">35(3 - 2\sqrt{2}) \approx 6.0</span>.</p>
+</section>
+
+<section id="osnap" data-title="הצמדות: למצוא נקודה בדיוק">
+  <h2>הצמדות | למצוא נקודה בדיוק</h2>
+  <p class="source">OSNAP עוזר לבחור קצה, אמצע, מרכז ונקודת מפגש</p>
+  <div class="table-wrap" id="osnap-table">
+    <table class="data">
+      <thead><tr><th>הצמדה</th><th>איפה משתמשים?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Endpoint</strong></td><td>קצה קו, או פינת מסגרת</td></tr>
+        <tr><td><strong>Midpoint</strong></td><td>אמצע של צלע</td></tr>
+        <tr><td><strong>Center</strong></td><td>מרכז של מעגל קיים</td></tr>
+        <tr><td><strong>Geometric Center</strong></td><td>מרכז של מסגרת סגורה אחת, כגון Rectangle</td></tr>
+        <tr><td><strong>Quadrant</strong></td><td>הנקודות העליונה, התחתונה, הימנית והשמאלית של מעגל</td></tr>
+        <tr><td><strong>Intersection</strong></td><td>מקום המפגש של קווים או עקומות</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="diamond-ex">דוגמה מלאה מהחוברת, דף 6: ריבוע, מעוין ועיגול R18</h3>
+  <figure class="figure narrow">
+    <svg class="dia" viewBox="0 0 290 276" role="img" aria-label="ריבוע 60 על 60. מעוין מחבר את אמצעי הצלעות, קו אנכי מחבר את אמצע הצלע העליונה לאמצע התחתונה, ובמרכז הריבוע עיגול ברדיוס 18">
+      <polygon class="cad-thin" points="40,262 250,262 250,52 40,52"/>
+      <polygon class="cad" points="145,262 250,157 145,52 40,157"/>
+      <line class="cad-2" x1="145" y1="52" x2="145" y2="262"/>
+      <circle class="cad-3" cx="145" cy="157" r="63"/>
+      <circle class="vx" cx="145" cy="157" r="4"/>
+      <text class="vx-t" x="137" y="179" text-anchor="end">מרכז</text>
+      <line class="dimln" x1="145" y1="157" x2="202.1" y2="130.4"/>
+      <polygon class="dimhd" points="202.1,130.4 196.1,136.5 193.6,131"/>
+      <text class="dimtx rtx" x="213" y="129.3" text-anchor="start">R18</text>
+      <line class="dimln" x1="40" y1="26" x2="250" y2="26"/>
+      <line class="dimtk" x1="36" y1="30" x2="44" y2="22"/>
+      <line class="dimtk" x1="246" y1="30" x2="254" y2="22"/>
+      <line class="dimln" x1="40" y1="49" x2="40" y2="21"/>
+      <line class="dimln" x1="250" y1="49" x2="250" y2="21"/>
+      <text class="dimtx" x="145" y="21" text-anchor="middle">60</text>
+      <line class="dimln" x1="18" y1="52" x2="18" y2="262"/>
+      <line class="dimtk" x1="14" y1="56" x2="22" y2="48"/>
+      <line class="dimtk" x1="14" y1="266" x2="22" y2="258"/>
+      <line class="dimln" x1="37" y1="52" x2="13" y2="52"/>
+      <line class="dimln" x1="37" y1="262" x2="13" y2="262"/>
+      <text class="dimtx" x="13" y="157" text-anchor="middle" transform="rotate(-90 13 157)">60</text>
+    </svg>
+  </figure>
+  <ol class="steps" id="diamond-steps">
+    <li><strong>Rectangle:</strong> בוחרים פינה, מקלידים <code>@60,60</code> ואז Enter.</li>
+    <li>מכבים <kbd>F8</kbd>. ב־LINE מחברים את אמצעי הצלעות, עם Midpoint.</li>
+    <li><code>C</code> ואז Enter סוגרים את המעוין.</li>
+    <li>LINE חדש: מאמצע הצלע העליונה לאמצע התחתונה, ואז Enter.</li>
+    <li><strong>Circle, Center Radius:</strong> מרכז הריבוע עם Geometric Center, רדיוס 18 ואז Enter.</li>
+  </ol>
+  <p class="callout" id="geo-center"><strong>תפיסת מרכז:</strong> כשהפקודה מחכה לנקודה, מרחפים על מסגרת ה־Rectangle, עוברים לסימון שבמרכז, ולוחצים כשמופיע Geometric Center. <kbd>F3</kbd> צריך להיות פעיל.</p>
+  <p id="mid-between"><strong>דרך נוספת למרכז:</strong> בזמן בחירת המרכז לוחצים <kbd>Shift</kbd> + קליק ימני, בוחרים <strong>Mid Between 2 Points</strong>, ובוחרים שתי פינות נגדיות של ריבוע או מלבן.</p>
+  <p id="three-point"><strong>3-Point:</strong> דרך נוספת מתפריט Circle. לדוגמה, בוחרים שלוש פינות שונות של ריבוע עם Endpoint; מתקבל מעגל שעובר בשלושתן.</p>
+</section>
+
+<section id="move-copy" data-title="Move ו־Copy: לבחור נקודת אחיזה">
+  <h2>Move ו־Copy | לבחור נקודת אחיזה</h2>
+  <p class="source">נקודת בסיס היא המקום שממנו מודדים את ההזזה או ההעתקה</p>
+  <p class="callout" id="base-point">הנקודה שבוחרים בתור <strong>Base Point</strong> תגיע בדיוק לנקודת היעד. נוח לבחור נקודה שקל לזהות בכל מקום: פינה תואמת, אמצע או מרכז.</p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 350 248" role="img" aria-label="שתי מסגרות זהות. בראשונה עיגול כחול, המקור; בשנייה העותק, באותו מקום יחסי. נקודת הבסיס A היא הפינה השמאלית התחתונה של המסגרת הראשונה, והיעד B הוא אותה פינה במסגרת השנייה">
+      <rect class="cad-thin" x="30" y="40" width="120" height="150"/>
+      <circle class="cad" cx="82" cy="92" r="30"/>
+      <text class="lbl blue" x="90" y="26" text-anchor="middle">מקור: בוחרים את העיגול</text>
+      <rect class="cad-thin" x="200" y="40" width="120" height="150"/>
+      <circle class="cad-3" cx="252" cy="92" r="30"/>
+      <text class="lbl purple" x="260" y="26" text-anchor="middle">עותק באותו מיקום יחסי</text>
+      <circle class="vx" cx="30" cy="190" r="3.6"/>
+      <text class="vx-t" x="20" y="196" text-anchor="middle">A</text>
+      <circle class="vx" cx="200" cy="190" r="3.6"/>
+      <text class="vx-t" x="190" y="196" text-anchor="middle">B</text>
+      <line class="amber-run" x1="36" y1="212" x2="190" y2="212"/>
+      <polygon class="amber-head" points="198,212 188,216.5 188,207.5"/>
+      <text class="lbl amber" x="115" y="236" text-anchor="middle">אותה פינה בשתי המסגרות</text>
+    </svg>
+  </figure>
+  <h3 id="copy-steps">Copy: דוגמה שלמה עם שתי מסגרות זהות</h3>
+  <ol class="steps">
+    <li>לוחצים <strong>Copy</strong> ומסמנים את העיגול בלבד. Enter מסיים את הבחירה.</li>
+    <li>ב־Specify base point לוחצים על A: הפינה השמאלית התחתונה של המסגרת הראשונה, בעזרת Endpoint.</li>
+    <li>ב־Specify second point לוחצים על B: אותה פינה במסגרת השנייה.</li>
+    <li>נוצר עותק של העיגול, והמקור נשאר. אפשר להמשיך ליעדים נוספים במצב Multiple; <kbd>Esc</kbd> מסיים.</li>
+  </ol>
+  <p class="note" id="base-anywhere"><strong>נקודת הבסיס אינה חייבת להיות על האובייקט שנבחר!</strong> בדוגמה מעתיקים עיגול, אבל משתמשים בפינת המסגרת כדי למקם אותו. המסגרת עצמה לא מועתקת.</p>
+  <h3 id="move">Move: אותו סדר לחיצות, להזזת הצורה</h3>
+  <p>לוחצים <strong>Move</strong>, מסמנים את כל חלקי הצורה, Enter, בוחרים פינה כנקודת בסיס, ולוחצים על היעד. הצורה כולה עוברת למקום החדש, בגודל ובכיוון המקוריים.</p>
+  <h3 id="selection">בחירה בחלון: משמאל לימין, או מימין לשמאל</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 370 178" role="img" aria-label="שני חלונות בחירה. משמאל לימין, בחלון כחול רציף, נבחר רק העיגול, שנמצא כולו בפנים; הקו שיוצא החוצה לא נבחר. מימין לשמאל, בחלון ירוק מקווקו, נבחרים גם העיגול וגם הקו שהחלון נוגע בו">
+      <rect class="win" x="44" y="36" width="104" height="76"/>
+      <circle class="sel" cx="96" cy="74" r="18"/>
+      <line class="unsel" x1="120" y1="98" x2="178" y2="130"/>
+      <line class="win-run" x1="44" y1="128" x2="138" y2="128"/>
+      <polygon class="link-head" points="148,128 139,132 139,124"/>
+      <text class="lbl blue small-l" x="96" y="154" text-anchor="middle">משמאל לימין: רק מה שבפנים</text>
+      <text class="dim-text small-d" x="96" y="170" text-anchor="middle">הקו בחוץ חלקית: לא נבחר</text>
+      <rect class="cross-win" x="224" y="36" width="104" height="76"/>
+      <circle class="sel-g" cx="276" cy="74" r="18"/>
+      <line class="sel-g" x1="300" y1="98" x2="358" y2="130"/>
+      <line class="cross-run" x1="328" y1="128" x2="234" y2="128"/>
+      <polygon class="ok-head" points="224,128 233,124 233,132"/>
+      <text class="lbl green small-l" x="276" y="154" text-anchor="middle">מימין לשמאל: גם מה שנוגע</text>
+      <text class="dim-text small-d" x="276" y="170" text-anchor="middle">גם הקו נבחר</text>
+    </svg>
+  </figure>
+  <ul>
+    <li><strong>בחירה משמאל לימין (כחול):</strong> רק אובייקטים שנמצאים בשלמותם בתוך החלון.</li>
+    <li><strong>בחירה מימין לשמאל (ירוק):</strong> גם אובייקטים שהחלון נוגע בהם.</li>
+    <li><kbd>Delete</kbd> מוחק אובייקט שנבחר בשלמותו. פקודה פעילה מסיימים קודם עם <kbd>Esc</kbd>.</li>
+  </ul>
+</section>
+
+<section id="array" data-title="Array: מסדרים עותקים בשורות">
+  <h2>Array | מסדרים עותקים בשורות</h2>
+  <p class="source">דוגמה מהחוברת, דף 6: ריבועים של 60 עם רווח פנוי של 30</p>
+  <p class="lead">מציירים ריבוע אחד ומבקשים מהתוכנה לחזור עליו. אפשר לערוך את הכמויות והמרווחים בשדות למעלה, וגם בעזרת הידיות על השרטוט.</p>
+  <figure class="figure narrow">
+    <svg class="dia" viewBox="0 0 330 230" role="img" aria-label="שישה ריבועים של 60 בשתי שורות ושלוש עמודות, עם רווח פנוי של 30 ביניהם. Between, המרחק בין נקודות תואמות בשני עותקים סמוכים, הוא 90">
+      <rect class="cad" x="20" y="50" width="72" height="72"/>
+      <rect class="cad" x="128" y="50" width="72" height="72"/>
+      <rect class="cad" x="236" y="50" width="72" height="72"/>
+      <rect class="cad" x="20" y="158" width="72" height="72"/>
+      <rect class="cad" x="128" y="158" width="72" height="72"/>
+      <rect class="cad" x="236" y="158" width="72" height="72"/>
+      <line class="dimln" x1="20" y1="30" x2="92" y2="30"/>
+      <line class="dimtk" x1="16" y1="34" x2="24" y2="26"/>
+      <line class="dimtk" x1="88" y1="34" x2="96" y2="26"/>
+      <line class="dimln" x1="20" y1="47" x2="20" y2="25"/>
+      <text class="dimtx" x="56" y="25" text-anchor="middle">60</text>
+      <line class="dimln" x1="92" y1="30" x2="128" y2="30"/>
+      <line class="dimtk" x1="88" y1="34" x2="96" y2="26"/>
+      <line class="dimtk" x1="124" y1="34" x2="132" y2="26"/>
+      <line class="dimln" x1="128" y1="47" x2="128" y2="25"/>
+      <text class="dimtx" x="110" y="25" text-anchor="middle">30</text>
+      <line class="teal-run" x1="20" y1="140" x2="120" y2="140"/>
+      <polygon class="teal-head" points="128,140 119,144 119,136"/>
+      <text class="lbl teal small-l" x="78" y="134" text-anchor="middle">Between = 90</text>
+    </svg>
+    <figcaption class="small muted">3 עמודות ו־2 שורות: 6 ריבועים.</figcaption>
+  </figure>
+  <h3 id="array-fields">ממלאים את השדות</h3>
+  <div class="table-wrap narrow-table-wide" id="array-table">
+    <table class="data">
+      <thead><tr><th>השדה</th><th class="num">מה קובעים בדוגמה</th></tr></thead>
+      <tbody>
+        <tr><td>Columns: מספר העמודות</td><td class="num">3</td></tr>
+        <tr><td>Rows: מספר השורות</td><td class="num">2</td></tr>
+        <tr><td>Between בעמודות</td><td class="num">90</td></tr>
+        <tr><td>Between בשורות</td><td class="num">90</td></tr>
+        <tr><td>Levels: מפלסים</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p id="array-steps"><strong>ביצוע:</strong> Rectangle, פינה ראשונה, <code>@60,60</code>, Enter. בוחרים <strong>Array › Rectangular Array</strong>, מסמנים את הריבוע ו־Enter. מזינים את הערכים שבטבלה, ומאשרים כל שינוי ב־Enter. לסיום: <strong>Close Array</strong>.</p>
+  <p class="callout" id="between"><strong>Between נמדד בין נקודות תואמות בשני עותקים.</strong> לכן ריבוע של 60 ורווח פנוי של 30 נותנים 90. בשדה Total יופיעו כאן 180 בעמודות ו־90 בשורות: המרחק מהעותק הראשון לאחרון.</p>
+  <p id="grips"><strong>עריכה ידנית:</strong> בוחרים ידית כחולה ומשנים בעכבר, או בהקלדת ערך. קוראים את הכיתוב: Row Count משנה את מספר השורות; ידיות אחרות משנות את מספר העמודות או את המרווחים. בתרגיל שטוח משאירים Levels = 1.</p>
+</section>
+
+<section id="class-row" data-title="תרגול מסכם: השורה שתורגלה בכיתה">
+  <h2>תרגול מסכם | השורה שתורגלה בכיתה</h2>
+  <p class="source">החוברת, דף 8: בחירת מרכזי המעגלים בעזרת ההצמדות</p>
+  <div class="cad-grid">
+    <figure class="figure" id="row-right-fig">
+      <figcaption>ימין: ריבוע 50 וחמישה מעגלים</figcaption>
+      <svg class="dia" viewBox="0 0 250 252" role="img" aria-label="ריבוע 50 על 50 עם מעגל ברדיוס 20 במרכזו, ומעגל ברדיוס 10 שמרכזו בכל אחת מארבע הפינות">
+      <polygon class="cad-thin" points="62,196 192,196 192,66 62,66"/>
+      <circle class="cad" cx="127" cy="131" r="52"/>
+      <circle class="cad-3" cx="62" cy="196" r="26"/>
+      <circle class="cad-3" cx="192" cy="196" r="26"/>
+      <circle class="cad-3" cx="192" cy="66" r="26"/>
+      <circle class="cad-3" cx="62" cy="66" r="26"/>
+      <line class="dimln" x1="127" y1="131" x2="175.9" y2="113.2"/>
+      <polygon class="dimhd" points="175.9,113.2 169.4,118.8 167.3,113.1"/>
+      <text class="dimtx rtx" x="183.4" y="114.5" text-anchor="start">R20</text>
+      <line class="dimln" x1="62" y1="66" x2="43.6" y2="47.6"/>
+      <polygon class="dimhd" points="43.6,47.6 51.4,51.2 47.2,55.4"/>
+      <text class="dimtx rtx" x="38" y="46" text-anchor="end">R10</text>
+      <line class="dimln" x1="62" y1="240" x2="192" y2="240"/>
+      <line class="dimtk" x1="58" y1="244" x2="66" y2="236"/>
+      <line class="dimtk" x1="188" y1="244" x2="196" y2="236"/>
+      <line class="dimln" x1="62" y1="199" x2="62" y2="245"/>
+      <line class="dimln" x1="192" y1="199" x2="192" y2="245"/>
+      <text class="dimtx" x="127" y="235" text-anchor="middle">50</text>
+      <line class="dimln" x1="22" y1="66" x2="22" y2="196"/>
+      <line class="dimtk" x1="18" y1="70" x2="26" y2="62"/>
+      <line class="dimtk" x1="18" y1="200" x2="26" y2="192"/>
+      <line class="dimln" x1="59" y1="66" x2="17" y2="66"/>
+      <line class="dimln" x1="59" y1="196" x2="17" y2="196"/>
+      <text class="dimtx" x="17" y="131" text-anchor="middle" transform="rotate(-90 17 131)">50</text>
+    </svg>
+    </figure>
+    <figure class="figure" id="row-middle-fig">
+      <figcaption>אמצע: משולש ו־R8 בכל קודקוד</figcaption>
+      <svg class="dia" viewBox="0 0 250 256" role="img" aria-label="משולש שווה־צלעות באורך 60, ובכל קודקוד מעגל ברדיוס 8">
+      <polygon class="cad" points="41,206 209,206 125,60.5"/>
+      <circle class="cad-3" cx="41" cy="206" r="22.4"/>
+      <circle class="cad-3" cx="209" cy="206" r="22.4"/>
+      <circle class="cad-3" cx="125" cy="60.5" r="22.4"/>
+      <line class="dimln" x1="125" y1="60.5" x2="140.8" y2="44.7"/>
+      <polygon class="dimhd" points="140.8,44.7 137.3,52.4 133.1,48.2"/>
+      <text class="dimtx rtx" x="146.5" y="43" text-anchor="start">R8</text>
+      <line class="dimln" x1="209" y1="206" x2="224.8" y2="221.8"/>
+      <polygon class="dimhd" points="224.8,221.8 217.1,218.3 221.3,214.1"/>
+      <text class="dimtx rtx" x="230.5" y="231.5" text-anchor="start">R8</text>
+      <line class="dimln" x1="41" y1="206" x2="25.2" y2="221.8"/>
+      <polygon class="dimhd" points="25.2,221.8 28.7,214.1 32.9,218.3"/>
+      <text class="dimtx rtx" x="19.5" y="231.5" text-anchor="end">R8</text>
+      <line class="dimln" x1="41" y1="244" x2="209" y2="244"/>
+      <line class="dimtk" x1="37" y1="248" x2="45" y2="240"/>
+      <line class="dimtk" x1="205" y1="248" x2="213" y2="240"/>
+      <line class="dimln" x1="41" y1="209" x2="41" y2="249"/>
+      <line class="dimln" x1="209" y1="209" x2="209" y2="249"/>
+      <text class="dimtx" x="125" y="239" text-anchor="middle">60</text>
+      <line class="dimln" x1="21.9" y1="195" x2="105.9" y2="49.5"/>
+      <line class="dimtk" x1="23.4" y1="200.5" x2="20.5" y2="189.5"/>
+      <line class="dimtk" x1="107.4" y1="55" x2="104.5" y2="44"/>
+      <line class="dimln" x1="38.4" y1="204.5" x2="17.6" y2="192.5"/>
+      <line class="dimln" x1="122.4" y1="59" x2="101.6" y2="47"/>
+      <text class="dimtx" x="58.8" y="123.3" text-anchor="middle" transform="rotate(-60 58.8 123.3)">60</text>
+    </svg>
+    </figure>
+    <figure class="figure" id="row-left-fig">
+      <figcaption>שמאל: מעגלים עם Center ו־Quadrant</figcaption>
+      <svg class="dia" viewBox="0 0 256 236" role="img" aria-label="שני מעגלים סביב אותו מרכז, ברדיוס 50 וברדיוס 30. מעגל ברדיוס 10 שמרכזו בנקודה הימנית של מעגל 30, ומעגל ברדיוס 15 שמרכזו בנקודה התחתונה של מעגל 50">
+      <circle class="cad" cx="128" cy="104" r="77.5"/>
+      <circle class="cad-2" cx="128" cy="104" r="46.5"/>
+      <circle class="cad-3" cx="174.5" cy="104" r="15.5"/>
+      <circle class="cad-4" cx="128" cy="181.5" r="23.2"/>
+      <line class="dimln" x1="128" y1="104" x2="68.6" y2="54.2"/>
+      <polygon class="dimhd" points="68.6,54.2 76.7,57 72.8,61.6"/>
+      <text class="dimtx rtx" x="62.5" y="53" text-anchor="end">R50</text>
+      <line class="dimln" x1="128" y1="104" x2="84.3" y2="119.9"/>
+      <polygon class="dimhd" points="84.3,119.9 90.8,114.3 92.8,120"/>
+      <text class="dimtx rtx" x="52.4" y="135.5" text-anchor="end">R30</text>
+      <line class="dimln" x1="174.5" y1="104" x2="186.4" y2="94"/>
+      <polygon class="dimhd" points="186.4,94 182.2,101.5 178.3,96.9"/>
+      <text class="dimtx rtx" x="192.5" y="92.9" text-anchor="start">R10</text>
+      <line class="dimln" x1="128" y1="181.5" x2="148.1" y2="193.1"/>
+      <polygon class="dimhd" points="148.1,193.1 139.7,191.7 142.7,186.5"/>
+      <text class="dimtx rtx" x="155.1" y="201.1" text-anchor="start">R15</text>
+    </svg>
+    </figure>
+  </div>
+  <h3 id="row-right">ימין: ריבוע 50 עם חמישה מעגלים</h3>
+  <ol class="steps">
+    <li>Rectangle, פינה ראשונה, <code>@50,50</code> ואז Enter.</li>
+    <li>יוצרים מעגל במרכז הריבוע עם Geometric Center, ברדיוס 20.</li>
+    <li>יוצרים מעגל נוסף ברדיוס 10, שמרכזו בפינת הריבוע, עם Endpoint.</li>
+    <li><strong>Copy:</strong> בוחרים את המעגל הקטן, Enter, מרכזו כנקודת בסיס, שלוש הפינות האחרות של הריבוע כיעדים, ו־<kbd>Esc</kbd>.</li>
+  </ol>
+  <p>מתקבלים ארבעה מעגלי R10 ועיגול מרכזי R20.</p>
+  <h3 id="row-middle">אמצע: משולש, ומעגל R8 בכל קודקוד</h3>
+  <p>לצורך הדוגמה בונים משולש שווה־צלעות באורך 60: LINE, נקודת התחלה, <code>@60&lt;0</code>, Enter, <code>@60&lt;120</code>, Enter, <code>C</code>, Enter.</p>
+  <p><strong>Circle, Center Radius:</strong> בוחרים קודקוד עם Endpoint, מקלידים 8 ו־Enter. מעתיקים את העיגול לשני הקודקודים האחרים; נקודת הבסיס היא מרכז העיגול.</p>
+  <p class="small muted" id="equilateral-note">הערת קריאה: בדף מסומנות שתי צלעות של 60. ההנחה שהמשולש שווה־צלעות מתאימה לאיור, אך אינה מסומנת במלואה במידות.</p>
+  <h3 id="row-left">שמאל: ארבעה מעגלים עם Center ו־Quadrant</h3>
+  <ol class="steps">
+    <li>יוצרים מעגל ברדיוס 50 במרכז שנבחר.</li>
+    <li>יוצרים מעגל ברדיוס 30; בוחרים את אותו מרכז בעזרת Center.</li>
+    <li>יוצרים מעגל R10 שמרכזו בנקודת ה־Quadrant הימנית של מעגל R30.</li>
+    <li>יוצרים מעגל R15 שמרכזו בנקודת ה־Quadrant התחתונה של מעגל R50.</li>
+  </ol>
+  <p>בכל הזנת רדיוס מאשרים ב־Enter.</p>
+  <p class="callout" id="enter-tip"><strong>לעבודה מהירה עם קווים נפרדים:</strong> אחרי סיום קו, Enter ריק מסיים את LINE; Enter נוסף, בשורת פקודה פנויה, מפעיל אותה שוב. Enter אחרי מספר רק מאשר את המספר.</p>
+</section>
+
+<section id="homework" data-title="שיעורי הבית: דף 8">
+  <h2>שיעורי הבית | דף 8</h2>
+  <p class="source">דף 8 בחוברת: תרגילי מעגלים והצמדויות. השורה העליונה כבר תורגלה בכיתה.</p>
+  <p class="lead" id="homework-rule">לפני כל ציור: מזהים את צורת הבסיס, את מידותיה ואת נקודות המרכז. בוחרים את דרך בניית המעגל לפי הנתונים. הסימן R מציין רדיוס.</p>
+  <p class="small muted">חמשת הציורים הנותרים בדף, משורטטים מחדש מהצילום, לפי הסדר: השורה האמצעית מימין לשמאל, ואחריה השורה התחתונה. בכל ציור יש רמז לבנייה, מקופל; הרמזים אינם מהסיכום.</p>
+  <div class="cad-grid">
+    <figure class="figure" id="hw-tri80">
+      <figcaption>משולש 80 ושלושה מעגלי R10</figcaption>
+      <svg class="dia" viewBox="0 0 250 254" role="img" aria-label="משולש שווה־צלעות באורך 80. בכל פינה מעגל ברדיוס 10 שנוגע בשתי הצלעות של הפינה">
+      <polygon class="cad" points="33,212 217,212 125,52.7"/>
+      <circle class="cad-3" cx="72.8" cy="189" r="23"/>
+      <circle class="cad-3" cx="177.2" cy="189" r="23"/>
+      <circle class="cad-3" cx="125" cy="98.7" r="23"/>
+      <line class="dimln" x1="72.8" y1="189" x2="52.9" y2="177.5"/>
+      <polygon class="dimhd" points="52.9,177.5 61.3,178.9 58.3,184.1"/>
+      <text class="dimtx rtx" x="44.3" y="176.5" text-anchor="end">R10</text>
+      <line class="dimln" x1="177.2" y1="189" x2="197.1" y2="177.5"/>
+      <polygon class="dimhd" points="197.1,177.5 191.7,184.1 188.7,178.9"/>
+      <text class="dimtx rtx" x="205.7" y="176.5" text-anchor="start">R10</text>
+      <line class="dimln" x1="125" y1="98.7" x2="105.1" y2="87.2"/>
+      <polygon class="dimhd" points="105.1,87.2 113.5,88.6 110.5,93.7"/>
+      <text class="dimtx rtx" x="94.7" y="85.2" text-anchor="end">R10</text>
+      <line class="dimln" x1="33" y1="240" x2="217" y2="240"/>
+      <line class="dimtk" x1="29" y1="244" x2="37" y2="236"/>
+      <line class="dimtk" x1="213" y1="244" x2="221" y2="236"/>
+      <line class="dimln" x1="33" y1="215" x2="33" y2="245"/>
+      <line class="dimln" x1="217" y1="215" x2="217" y2="245"/>
+      <text class="dimtx" x="125" y="235" text-anchor="middle">80</text>
+      <line class="dimln" x1="234.3" y1="202" x2="142.3" y2="42.7"/>
+      <line class="dimtk" x1="239.8" y1="203.5" x2="228.9" y2="200.5"/>
+      <line class="dimtk" x1="147.8" y1="44.1" x2="136.9" y2="41.2"/>
+      <line class="dimln" x1="219.6" y1="210.5" x2="238.7" y2="199.5"/>
+      <line class="dimln" x1="127.6" y1="51.2" x2="146.7" y2="40.2"/>
+      <text class="dimtx" x="193.5" y="123.3" text-anchor="middle" transform="rotate(60 193.5 123.3)">80</text>
+    </svg>
+      <details class="hint"><summary>רמז לבנייה</summary>
+        <p>משולש שווה־צלעות 80, למשל <code>@80&lt;0</code>, <code>@80&lt;120</code> ו־<code>C</code>. כל מעגל: Tan, Tan, Radius עם שתי הצלעות של הפינה, ברדיוס 10.</p>
+      </details>
+    </figure>
+    <figure class="figure" id="hw-circum">
+      <figcaption>משולש 60 בתוך מעגל</figcaption>
+      <svg class="dia" viewBox="0 0 250 264" role="img" aria-label="משולש שווה־צלעות באורך 60 בתוך מעגל שעובר בשלושת הקודקודים שלו. הזווית בכל קודקוד 60 מעלות">
+      <polygon class="cad" points="50,196 200,196 125,66.1"/>
+      <circle class="cad-3" cx="125" cy="152.7" r="86.6"/>
+      <path class="ang" d="M187 173.5 A26 26 0 0 0 174 196"/>
+      <text class="lbl amber small-l" x="166" y="184" text-anchor="end">60°</text>
+      <line class="dimln" x1="50" y1="252" x2="200" y2="252"/>
+      <line class="dimtk" x1="46" y1="256" x2="54" y2="248"/>
+      <line class="dimtk" x1="196" y1="256" x2="204" y2="248"/>
+      <line class="dimln" x1="50" y1="199" x2="50" y2="257"/>
+      <line class="dimln" x1="200" y1="199" x2="200" y2="257"/>
+      <text class="dimtx" x="125" y="247" text-anchor="middle">60</text>
+      <line class="dimln" x1="226" y1="181" x2="151" y2="51.1"/>
+      <line class="dimtk" x1="231.4" y1="182.5" x2="220.5" y2="179.5"/>
+      <line class="dimtk" x1="156.4" y1="52.6" x2="145.5" y2="49.6"/>
+      <line class="dimln" x1="202.6" y1="194.5" x2="230.3" y2="178.5"/>
+      <line class="dimln" x1="127.6" y1="64.6" x2="155.3" y2="48.6"/>
+      <text class="dimtx" x="193.7" y="117" text-anchor="middle" transform="rotate(60 193.7 117)">60</text>
+    </svg>
+      <details class="hint"><summary>רמז לבנייה</summary>
+        <p>משולש שווה־צלעות 60. המעגל עובר בשלושת הקודקודים: Circle, 3-Point, עם Endpoint על כל קודקוד. הרדיוס יוצא <span class="tex">60/\sqrt{3} \approx 34.64</span>.</p>
+      </details>
+    </figure>
+    <figure class="figure" id="hw-sides">
+      <figcaption>משולש 60 ומעגל על כל צלע</figcaption>
+      <svg class="dia" viewBox="0 0 262 262" role="img" aria-label="משולש שווה־צלעות באורך 60, ועל כל צלע מעגל שהצלע היא הקוטר שלו. שלושת המעגלים חופפים זה לזה">
+      <polygon class="cad" points="62,170 188,170 125,60.9"/>
+      <circle class="cad-3" cx="125" cy="170" r="63"/>
+      <circle class="cad-3" cx="93.5" cy="115.4" r="63"/>
+      <circle class="cad-3" cx="156.5" cy="115.4" r="63"/>
+      <path class="ang" d="M177 150.9 A22 22 0 0 0 166 170"/>
+      <text class="lbl amber small-l" x="158" y="160" text-anchor="end">60°</text>
+      <line class="dimln" x1="62" y1="250" x2="188" y2="250"/>
+      <line class="dimtk" x1="58" y1="254" x2="66" y2="246"/>
+      <line class="dimtk" x1="184" y1="254" x2="192" y2="246"/>
+      <line class="dimln" x1="62" y1="237" x2="62" y2="255"/>
+      <line class="dimln" x1="188" y1="237" x2="188" y2="255"/>
+      <text class="dimtx" x="125" y="245" text-anchor="middle">60</text>
+      <line class="dimln" x1="208.8" y1="158" x2="145.8" y2="48.9"/>
+      <line class="dimtk" x1="214.2" y1="159.5" x2="203.3" y2="156.5"/>
+      <line class="dimtk" x1="151.2" y1="50.3" x2="140.3" y2="47.4"/>
+      <line class="dimln" x1="190.6" y1="168.5" x2="213.1" y2="155.5"/>
+      <line class="dimln" x1="127.6" y1="59.4" x2="150.1" y2="46.4"/>
+      <text class="dimtx" x="182.5" y="104.4" text-anchor="middle" transform="rotate(60 182.5 104.4)">60</text>
+    </svg>
+      <details class="hint"><summary>רמז לבנייה</summary>
+        <p>משולש שווה־צלעות 60. כל צלע היא קוטר של מעגל: Circle, 2-Point, עם Endpoint על שני הקצוות של הצלע. הרדיוס 30.</p>
+      </details>
+    </figure>
+    <figure class="figure" id="hw-square-r25">
+      <figcaption>ריבוע 80, R40, R25 ושני R10</figcaption>
+      <svg class="dia" viewBox="0 0 256 322" role="img" aria-label="ריבוע 80 על 80 עם מעגל ברדיוס 40 בתוכו וקווי אמצע. 75 מתחת למרכז הריבוע מרכז של מעגל ברדיוס 25, ובין שניהם שני מעגלים ברדיוס 10, שנוגעים בצלע התחתונה של הריבוע ובמעגל 25">
+      <polygon class="cad-thin" points="40,212 180,212 180,72 40,72"/>
+      <circle class="cad" cx="110" cy="142" r="70"/>
+      <line class="cad-thin" x1="40" y1="142" x2="180" y2="142"/>
+      <line class="cad-thin" x1="110" y1="72" x2="110" y2="317"/>
+      <circle class="cad-2" cx="110" cy="273.2" r="43.8"/>
+      <line class="cad-thin" x1="66.2" y1="273.2" x2="153.8" y2="273.2"/>
+      <circle class="cad-3" cx="67.1" cy="229.5" r="17.5"/>
+      <circle class="cad-3" cx="152.9" cy="229.5" r="17.5"/>
+      <line class="dimln" x1="110" y1="142" x2="163.6" y2="97"/>
+      <polygon class="dimhd" points="163.6,97 159.4,104.4 155.6,99.8"/>
+      <text class="dimtx rtx" x="168.2" y="97.1" text-anchor="start">R40</text>
+      <line class="dimln" x1="110" y1="273.2" x2="149.7" y2="291.7"/>
+      <polygon class="dimhd" points="149.7,291.7 141.1,291.1 143.7,285.6"/>
+      <text class="dimtx rtx" x="156.9" y="299.1" text-anchor="start">R25</text>
+      <line class="dimln" x1="67.1" y1="229.5" x2="52" y2="238.2"/>
+      <polygon class="dimhd" points="52,238.2 57.4,231.7 60.4,236.8"/>
+      <text class="dimtx rtx" x="45.1" y="246.2" text-anchor="end">R10</text>
+      <line class="dimln" x1="152.9" y1="229.5" x2="168" y2="238.2"/>
+      <polygon class="dimhd" points="168,238.2 159.6,236.8 162.6,231.7"/>
+      <text class="dimtx rtx" x="174.9" y="246.2" text-anchor="start">R10</text>
+      <line class="dimln" x1="40" y1="52" x2="180" y2="52"/>
+      <line class="dimtk" x1="36" y1="56" x2="44" y2="48"/>
+      <line class="dimtk" x1="176" y1="56" x2="184" y2="48"/>
+      <line class="dimln" x1="40" y1="69" x2="40" y2="47"/>
+      <line class="dimln" x1="180" y1="69" x2="180" y2="47"/>
+      <text class="dimtx" x="110" y="47" text-anchor="middle">80</text>
+      <line class="dimln" x1="20" y1="72" x2="20" y2="212"/>
+      <line class="dimtk" x1="16" y1="76" x2="24" y2="68"/>
+      <line class="dimtk" x1="16" y1="216" x2="24" y2="208"/>
+      <line class="dimln" x1="37" y1="72" x2="15" y2="72"/>
+      <line class="dimln" x1="37" y1="212" x2="15" y2="212"/>
+      <text class="dimtx" x="15" y="142" text-anchor="middle" transform="rotate(-90 15 142)">80</text>
+      <line class="dimln" x1="236" y1="142" x2="236" y2="273.2"/>
+      <line class="dimtk" x1="232" y1="146" x2="240" y2="138"/>
+      <line class="dimtk" x1="232" y1="277.2" x2="240" y2="269.2"/>
+      <line class="dimln" x1="183" y1="142" x2="241" y2="142"/>
+      <line class="dimln" x1="156.8" y1="273.2" x2="241" y2="273.2"/>
+      <text class="dimtx" x="241" y="207.6" text-anchor="middle" transform="rotate(-90 241 207.6)">75</text>
+    </svg>
+      <details class="hint"><summary>רמז לבנייה</summary>
+        <p>ריבוע 80 ובמרכזו מעגל R40 (Geometric Center), עם קווים בין אמצעי הצלעות. מרכז R25 נמצא 75 מתחת למרכז הריבוע: קו עזר עם <kbd>F8</kbd>, כמו במעגל 2 בדף 5. שני מעגלי R10: Tan, Tan, Radius, עם הצלע התחתונה של הריבוע ועם מעגל R25.</p>
+      </details>
+    </figure>
+    <figure class="figure" id="hw-flower">
+      <figcaption>ריבוע 80 ושמונה מעגלים</figcaption>
+      <svg class="dia" viewBox="0 0 248 252" role="img" aria-label="ריבוע 80 על 80. מעגל ברדיוס 50 שמרכזו בכל אחת מארבע הפינות, ומעגל ברדיוס 40 שמרכזו באמצע כל צלע. יחד הם יוצרים צורה של פרח">
+      <polygon class="cad-thin" points="74,175.8 174.8,175.8 174.8,75 74,75"/>
+      <circle class="cad" cx="74" cy="175.8" r="63"/>
+      <circle class="cad" cx="174.8" cy="175.8" r="63"/>
+      <circle class="cad" cx="174.8" cy="75" r="63"/>
+      <circle class="cad" cx="74" cy="75" r="63"/>
+      <circle class="cad-3" cx="124.4" cy="175.8" r="50.4"/>
+      <circle class="cad-3" cx="174.8" cy="125.4" r="50.4"/>
+      <circle class="cad-3" cx="124.4" cy="75" r="50.4"/>
+      <circle class="cad-3" cx="74" cy="125.4" r="50.4"/>
+      <line class="dimln" x1="174.8" y1="75" x2="219.3" y2="30.5"/>
+      <polygon class="dimhd" points="219.3,30.5 215.8,38.2 211.6,34"/>
+      <text class="dimtx rtx" x="223.6" y="30.2" text-anchor="start">R50</text>
+      <line class="dimln" x1="74" y1="125.4" x2="38.4" y2="89.8"/>
+      <polygon class="dimhd" points="38.4,89.8 46.1,93.3 41.9,97.5"/>
+      <text class="dimtx rtx" x="34.1" y="89.5" text-anchor="end">R40</text>
+      <line class="dimln" x1="74" y1="63" x2="174.8" y2="63"/>
+      <line class="dimtk" x1="70" y1="67" x2="78" y2="59"/>
+      <line class="dimtk" x1="170.8" y1="67" x2="178.8" y2="59"/>
+      <line class="dimln" x1="74" y1="72" x2="74" y2="58"/>
+      <line class="dimln" x1="174.8" y1="72" x2="174.8" y2="58"/>
+      <text class="dimtx" x="124.4" y="58" text-anchor="middle">80</text>
+      <line class="dimln" x1="188.8" y1="75" x2="188.8" y2="175.8"/>
+      <line class="dimtk" x1="184.8" y1="79" x2="192.8" y2="71"/>
+      <line class="dimtk" x1="184.8" y1="179.8" x2="192.8" y2="171.8"/>
+      <line class="dimln" x1="177.8" y1="75" x2="193.8" y2="75"/>
+      <line class="dimln" x1="177.8" y1="175.8" x2="193.8" y2="175.8"/>
+      <text class="dimtx" x="193.8" y="125.4" text-anchor="middle" transform="rotate(-90 193.8 125.4)">80</text>
+    </svg>
+      <details class="hint"><summary>רמז לבנייה</summary>
+        <p>ריבוע 80. מעגלי R40 שמרכזם באמצע כל צלע (Midpoint), ומעגלי R50 שמרכזם בכל פינה (Endpoint). אפשר לבנות אחד מכל סוג ולהעתיק אותו עם Copy.</p>
+      </details>
+    </figure>
+  </div>
+  <div class="card tint-blue" id="covered">
+    <p><strong>בשיעור:</strong> הגדרות, מקשים, שלוש שיטות לשרטוט קווים, זוויות, מעגלים, הצמדות, Move ו־Copy, ו־Array.</p>
+    <p><strong>להגשה:</strong> שיעורי הבית מדף 8.</p>
+  </div>
+</section>
+
+<footer class="lesson-sources" id="sources">
+  <h2>מקורות</h2>
+  <ul>
+    <li>סיכום השיעור ״מתחילים נכון״, AutoCAD 2021, 20.10.2026.</li>
+    <li>החוברת של הקורס: דף 1 (צורת הפלוס), דף 3 (הצורה המשוננת), דף 4 (הריבוע המסובב), דף 5 (מעגלים), דף 6 (ריבוע, מעוין ועיגול; Array), דף 8 (מעגלים והצמדויות).</li>
+    <li>מקור השרטוטים: החוברת והתמונות שנשלחו בשיעור. אימות הפעולות: תיעוד Autodesk.</li>
+  </ul>
+  <p>השרטוטים באתר שורטטו מחדש לפי המידות שבדפים; הצילומים עצמם אינם מועלים.</p>
+</footer>
+
+<script type="application/json" id="quiz-data">
+[
+  {
+    "q": "האם F8 קובע את אורך הקו?",
+    "a": false,
+    "explain": "לא. F8 (Ortho) מיישר את הכיוון לאופקי או לאנכי. את האורך קובעים בהקלדה, ואז Enter.",
+    "ref": "ortho-idea"
+  },
+  {
+    "q": "בצורת הפלוס, האם כל אחד מ־12 הקטעים נבנה בהקלדת 20 ו־Enter?",
+    "a": true,
+    "explain": "כן. בכל שורה מכוונים את העכבר לכיוון, מקלידים 20 ולוחצים Enter.",
+    "ref": "plus-steps"
+  },
+  {
+    "q": "במהלך LINE, האם הקלדת C ואז Enter סוגרת את הצורה?",
+    "a": true,
+    "explain": "כן. Close מחבר את הנקודה הנוכחית לנקודת ההתחלה.",
+    "ref": "close"
+  },
+  {
+    "q": "בקואורדינטות יחסיות, האם מקלידים קודם את Y ואחר כך את X?",
+    "a": false,
+    "explain": "לא. תמיד X קודם, פסיק, ואז Y: \\(\\texttt{@X,Y}\\). ימינה ולמעלה חיובי, שמאלה ולמטה שלילי.",
+    "ref": "sign-rule"
+  },
+  {
+    "q": "האם \\(\\texttt{@20,-15}\\) מצייר קו באורך 20?",
+    "a": false,
+    "explain": "לא. זו תזוזה של 20 ימינה ו־15 למטה. אורך הקו עצמו הוא \\(\\sqrt{20^2 + 15^2} = 25\\).",
+    "ref": "zigzag-example"
+  },
+  {
+    "q": "בשיטה הפולרית, האם הזווית נמדדת מהקו הקודם?",
+    "a": false,
+    "explain": "לא. הזווית היא כיוון הקו ביחס לימין האופקי (0°), ונגד כיוון השעון היא חיובית. הסימן @ מתייחס לנקודת ההתחלה בלבד.",
+    "ref": "polar-input"
+  },
+  {
+    "q": "קו שהולך שמאלה ולמטה, עם קשת של 120° מהאופקי דרך הצד התחתון: האם אפשר להקליד בו 240°?",
+    "a": true,
+    "explain": "כן. הכיוון הוא \\(-120^\\circ\\), ובזווית חיובית \\(360^\\circ - 120^\\circ = 240^\\circ\\).",
+    "ref": "why-240"
+  },
+  {
+    "q": "בריבוע המסובב, האם את הצלע D → A מקלידים בזווית 330°?",
+    "a": true,
+    "explain": "כן. היא הולכת ימינה ולמטה, בכיוון ההפוך ל־150°: \\(150^\\circ + 180^\\circ = 330^\\circ\\).",
+    "ref": "polar-steps"
+  },
+  {
+    "q": "במעגל R35, האם מקלידים 35 כקוטר?",
+    "a": false,
+    "explain": "לא. R הוא רדיוס, ולכן 35 הוא הרדיוס. ב־Ø50, 50 הוא הקוטר.",
+    "ref": "radius-diameter"
+  },
+  {
+    "q": "בשיטת Tan, Tan, Tan, האם מקלידים רדיוס?",
+    "a": false,
+    "explain": "לא. בוחרים שלושה אובייקטים שהמעגל משיק להם, והתוכנה מוצאת את הרדיוס לבד.",
+    "ref": "tan-note"
+  },
+  {
+    "q": "האם Geometric Center מוצא את המרכז של מסגרת סגורה, כמו Rectangle?",
+    "a": true,
+    "explain": "כן. מרחפים על המסגרת, עוברים לסימון שבמרכז ולוחצים כשמופיע Geometric Center; F3 פעיל.",
+    "ref": "geo-center"
+  },
+  {
+    "q": "האם Quadrant היא אחת מארבע הנקודות של מעגל: למעלה, למטה, ימינה או שמאלה?",
+    "a": true,
+    "explain": "כן. כך נבנו, למשל, מעגל 3 בדף 5 ומעגלי R10 ו־R15 בדף 8.",
+    "ref": "osnap-table"
+  },
+  {
+    "q": "ב־Copy, האם נקודת הבסיס חייבת להיות על האובייקט שמעתיקים?",
+    "a": false,
+    "explain": "לא. בדוגמה מעתיקים עיגול, אבל נקודת הבסיס היא פינת המסגרת; היא מגיעה בדיוק לנקודת היעד.",
+    "ref": "base-anywhere"
+  },
+  {
+    "q": "בבחירה מימין לשמאל (ירוק), האם נבחרים רק אובייקטים שנמצאים כולם בתוך החלון?",
+    "a": false,
+    "explain": "לא. כך בוחרים משמאל לימין (כחול). מימין לשמאל נבחרים גם אובייקטים שהחלון נוגע בהם.",
+    "ref": "selection"
+  },
+  {
+    "q": "ב־Array של ריבועי 60 עם רווח פנוי של 30, האם Between הוא 30?",
+    "a": false,
+    "explain": "לא. Between נמדד בין נקודות תואמות בשני עותקים: \\(60 + 30 = 90\\).",
+    "ref": "between"
+  },
+  {
+    "q": "ב־3 עמודות עם Between של 90, האם Total בעמודות הוא 180?",
+    "a": true,
+    "explain": "כן. Total הוא המרחק מהעותק הראשון לאחרון: \\(2 \\cdot 90 = 180\\).",
+    "ref": "between"
+  },
+  {
+    "q": "האם Esc מבטל את הפעולה האחרונה?",
+    "a": false,
+    "explain": "לא. Esc יוצא מהפקודה. ביטול פעולה הוא Ctrl+Z.",
+    "ref": "esc-undo"
+  },
+  {
+    "q": "במשולש עם R8 בקודקודים, האם את המשולש השווה־צלעות בונים בצלע בזווית 0° ואחריה צלע בזווית 120°?",
+    "a": true,
+    "explain": "כן. הצלע הראשונה הולכת ימינה (0°), השנייה בכיוון 120°, ו־C סוגר את המשולש.",
+    "ref": "row-middle"
+  }
+]
+</script>

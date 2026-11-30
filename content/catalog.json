@@ -68,6 +68,23 @@
           "audio": [{"title": "האדמה לא בולעת", "file": "audio/power-systems/lesson-07-1.m4a"}, {"title": "איך מונעים התחשמלות ללא ניתוק החשמל", "file": "audio/power-systems/lesson-07-2.m4a"}, {"title": "איך עובדים מפסק פחת ובידוד כפול", "file": "audio/power-systems/lesson-07-3.m4a"}, {"title": "איך הארקה ומפסק פחת מונעים התחשמלות", "file": "audio/power-systems/lesson-07-4.m4a"}]
         }
       ]
+    },
+    {
+      "id": "technical-drawing",
+      "title": "שרטוט טכני וסכמתי",
+      "subtitle": "AutoCAD 2021 · הנדסאי חשמל, שנה ג׳",
+      "color": "purple",
+      "icon": "📐",
+      "lessons": [
+        {
+          "n": 1,
+          "title": "מתחילים נכון",
+          "date": "2026-10-20",
+          "summary": "ההגדרות והמקשים של AutoCAD, ושלוש דרכים לשרטט קו: כיוון ואורך עם F8, קואורדינטות יחסיות, וקלט פולרי עם זוויות. אחר כך מעגלים לפי שיטות, הצמדות, Move ו־Copy עם נקודת בסיס, Array, התרגול מהכיתה ושיעורי הבית מדף 8.",
+          "file": "content/technical-drawing/lesson-01.html",
+          "audio": null
+        }
+      ]
     }
   ],
   "concepts": [
@@ -129,7 +146,7 @@
       "term": "משפט פיתגורס",
       "aliases": ["פיתגורס", "שורש"],
       "def": "במשולש ישר־זווית, היתר בריבוע שווה לסכום ריבועי הניצבים. כך מוצאים את המרחק על הקרקע: \\(l = \\sqrt{10^2 + 5^2}\\).",
-      "where": ["power-systems/1/top-view", "power-systems/5/pqs-formulas"]
+      "where": ["power-systems/1/top-view", "power-systems/5/pqs-formulas", "technical-drawing/1/diagonal"]
     },
     {
       "term": "הזווית אלפא",
@@ -850,6 +867,192 @@
       "aliases": ["מילמן", "Millman", "Vn", "מתח נקודת הכוכב"],
       "def": "\\(V_n = \\dfrac{\\sum U_k/Z_k}{\\sum 1/Z_k}\\): המתח של נקודת הכוכב אחרי נתק באפס. ענף אדמה נכנס למכנה רק אם הוא מחבר בפועל את כוכב העומסים למקור.",
       "where": "power-systems/7/millman"
+    },
+    {
+      "term": "ציור חדש",
+      "aliases": ["New", "Open with no Template", "Metric", "תבנית", "פתיחת ציור"],
+      "def": "בתפריט A בוחרים New, ובחלון התבניות: החץ ליד Open, ואז Open with no Template - Metric. Metric לבדו אינו קובע אם יחידה היא מ״מ, ס״מ או מטר.",
+      "where": "technical-drawing/1/open-template"
+    },
+    {
+      "term": "Object Snap",
+      "aliases": ["OSNAP", "הצמדה", "הצמדות", "F3", "Object Snap Settings", "Drafting Settings"],
+      "def": "הצמדה לנקודות מדויקות: קצה, אמצע, מרכז ועוד. F3 מפעיל ומכבה. בוחרים את ההצמדות ב־Object Snap Settings, בלשונית Object Snap.",
+      "where": "technical-drawing/1/osnap-settings"
+    },
+    {
+      "term": "Object Snap Tracking",
+      "aliases": ["F11", "קווי מעקב", "מעקב"],
+      "def": "קווי מעקב זמניים מנקודות שהסמן זיהה. F11 מפעיל ומכבה.",
+      "where": "technical-drawing/1/key-f11"
+    },
+    {
+      "term": "Ortho",
+      "aliases": ["F8", "אורתו", "אופקי ואנכי"],
+      "def": "F8: הסמן הולך רק לאופקי או לאנכי. Ortho מיישר את הכיוון; את האורך מקלידים.",
+      "where": "technical-drawing/1/ortho-idea"
+    },
+    {
+      "term": "רשת רקע",
+      "aliases": ["F7", "Grid", "רשת"],
+      "def": "F7 מציג ומסתיר את רשת הרקע.",
+      "where": "technical-drawing/1/key-f7"
+    },
+    {
+      "term": "Dynamic Input",
+      "aliases": ["F12", "קלט דינמי", "קלט ליד הסמן"],
+      "def": "F12 מציג או מסתיר את הקלט ליד הסמן.",
+      "where": "technical-drawing/1/key-f12"
+    },
+    {
+      "term": "שורת הפקודות",
+      "aliases": ["Ctrl+9", "Command Line", "שורת פקודה"],
+      "def": "Ctrl+9 מציג ומסתיר את שורת הפקודות.",
+      "where": "technical-drawing/1/key-ctrl9"
+    },
+    {
+      "term": "זום ו־PAN",
+      "aliases": ["PAN", "זום", "Zoom", "גלגלת", "הזזת התצוגה"],
+      "def": "גלגלת העכבר מגדילה ומקטינה. לחיצה ממושכת על הגלגלת וגרירה: PAN, הזזת התצוגה.",
+      "where": "technical-drawing/1/mouse"
+    },
+    {
+      "term": "Esc ו־Ctrl+Z",
+      "aliases": ["Esc", "Ctrl+Z", "Undo", "ביטול פעולה", "Delete"],
+      "def": "Esc יוצא מהפקודה; Ctrl+Z מבטל את הפעולה האחרונה; Delete מוחק את מה שסומן.",
+      "where": "technical-drawing/1/esc-undo"
+    },
+    {
+      "term": "LINE",
+      "aliases": ["קו", "Line", "פקודת קו"],
+      "def": "פקודת הקו: לוחצים נקודת התחלה, ומכל נקודה ממשיכים לבאה, בכיוון ואורך, ב־@X,Y או ב־@L<θ. Enter ריק מסיים.",
+      "where": "technical-drawing/1/plus-prep"
+    },
+    {
+      "term": "Close",
+      "aliases": ["סגירת צורה", "סגירה"],
+      "def": "במהלך LINE מקלידים C ואז Enter: הקו האחרון חוזר לנקודת ההתחלה, והצורה נסגרת.",
+      "where": "technical-drawing/1/close"
+    },
+    {
+      "term": "קואורדינטות יחסיות",
+      "aliases": ["@X,Y", "@", "X,Y", "יחסיות"],
+      "def": "@X,Y: תזוזה מהנקודה האחרונה. X ימינה או שמאלה, Y למעלה או למטה; ימינה ולמעלה חיובי. X קודם, פסיק, ואז Y.",
+      "where": "technical-drawing/1/relative-xy"
+    },
+    {
+      "term": "קלט פולרי",
+      "aliases": ["@L<θ", "פולרי", "קואורדינטות פולריות", "אורך וזווית"],
+      "def": "אורך וזווית, למשל @40<60. הזווית היא כיוון הקו מהימין האופקי, נגד כיוון השעון חיובי; הסימן @ מתייחס לנקודת ההתחלה, לא לקו הקודם.",
+      "where": "technical-drawing/1/polar-input"
+    },
+    {
+      "term": "כיוון זווית",
+      "aliases": ["0°", "240°", "נגד כיוון השעון", "זווית שלילית", "זווית כיוון"],
+      "def": "ימינה \\(0^\\circ\\), למעלה \\(90^\\circ\\), שמאלה \\(180^\\circ\\), למטה \\(270^\\circ\\) או \\(-90^\\circ\\). זווית שלילית נמדדת בכיוון השעון: \\(-120^\\circ = 240^\\circ\\).",
+      "where": "technical-drawing/1/angle-compass"
+    },
+    {
+      "term": "פנייה בפינה",
+      "aliases": ["זווית פנימית", "פנייה"],
+      "def": "בפינה קמורה הפנייה היא \\(180^\\circ\\) פחות הזווית הפנימית. במסלול נגד השעון מוסיפים אותה לכיוון הקודם.",
+      "where": "technical-drawing/1/turn-rule"
+    },
+    {
+      "term": "Rectangle",
+      "aliases": ["מלבן", "מסגרת", "ריבוע"],
+      "def": "מלבן מפינה לפינה: נקודה ראשונה, ואז @רוחב,גובה, למשל @70,70, ו־Enter.",
+      "where": "technical-drawing/1/frame"
+    },
+    {
+      "term": "רדיוס וקוטר",
+      "aliases": ["R", "Ø", "רדיוס", "קוטר", "Radius", "Diameter"],
+      "def": "R הוא רדיוס, מהמרכז להיקף; Ø הוא קוטר, מצד לצד דרך המרכז, כפול מהרדיוס. ב־R35 מקלידים 35 כרדיוס; ב־Ø50, 50 כקוטר.",
+      "where": "technical-drawing/1/radius-diameter"
+    },
+    {
+      "term": "Circle",
+      "aliases": ["מעגל", "עיגול", "Center Radius", "Center Diameter", "2-Point", "3-Point"],
+      "def": "פקודת המעגל, ובה שיטות: מרכז ורדיוס, מרכז וקוטר, שתי נקודות על הקוטר, שלוש נקודות, ומשיקים.",
+      "where": "technical-drawing/1/circles-table"
+    },
+    {
+      "term": "משיק",
+      "aliases": ["Tan", "Tan, Tan, Radius", "Tan, Tan, Tan", "משיקים"],
+      "def": "Tan: נוגע בלי לחצות. Tan, Tan, Radius: שני אובייקטים ורדיוס. Tan, Tan, Tan: שלושה אובייקטים, בלי רדיוס.",
+      "where": "technical-drawing/1/tan-note"
+    },
+    {
+      "term": "Endpoint",
+      "aliases": ["קצה", "נקודת קצה"],
+      "def": "הצמדה לקצה של קו או לפינה של מסגרת.",
+      "where": "technical-drawing/1/osnap-table"
+    },
+    {
+      "term": "Midpoint",
+      "aliases": ["אמצע", "נקודת אמצע"],
+      "def": "הצמדה לאמצע של צלע או קו.",
+      "where": "technical-drawing/1/osnap-table"
+    },
+    {
+      "term": "Center",
+      "aliases": ["מרכז מעגל"],
+      "def": "הצמדה למרכז של מעגל קיים.",
+      "where": "technical-drawing/1/osnap-table"
+    },
+    {
+      "term": "Geometric Center",
+      "aliases": ["מרכז גאומטרי", "מרכז מסגרת"],
+      "def": "הצמדה למרכז של מסגרת סגורה אחת, כמו Rectangle. מרחפים על המסגרת ועוברים לסימון שבמרכז.",
+      "where": "technical-drawing/1/osnap-table"
+    },
+    {
+      "term": "Quadrant",
+      "aliases": ["נקודות רבע", "רבע מעגל"],
+      "def": "הצמדה לנקודות העליונה, התחתונה, הימנית והשמאלית של מעגל.",
+      "where": "technical-drawing/1/osnap-table"
+    },
+    {
+      "term": "Intersection",
+      "aliases": ["חיתוך", "נקודת חיתוך", "מפגש"],
+      "def": "הצמדה למקום המפגש של קווים או עקומות.",
+      "where": "technical-drawing/1/osnap-table"
+    },
+    {
+      "term": "Mid Between 2 Points",
+      "aliases": ["Shift + קליק ימני", "אמצע בין שתי נקודות"],
+      "def": "Shift וקליק ימני בזמן בחירת נקודה, ואז Mid Between 2 Points: האמצע בין שתי נקודות, למשל בין פינות נגדיות של מלבן.",
+      "where": "technical-drawing/1/mid-between"
+    },
+    {
+      "term": "נקודת בסיס",
+      "aliases": ["Base Point", "Specify base point", "נקודת אחיזה"],
+      "def": "הנקודה שממנה מודדים הזזה או העתקה; היא מגיעה בדיוק ליעד. אינה חייבת להיות על האובייקט שנבחר.",
+      "where": "technical-drawing/1/base-point"
+    },
+    {
+      "term": "Copy",
+      "aliases": ["העתקה", "Multiple"],
+      "def": "מסמנים, Enter, נקודת בסיס, ואז נקודת יעד אחת או יותר. המקור נשאר; Esc מסיים.",
+      "where": "technical-drawing/1/copy-steps"
+    },
+    {
+      "term": "Move",
+      "aliases": ["הזזה"],
+      "def": "כמו Copy, אבל הצורה עצמה עוברת למקום החדש, בגודל ובכיוון המקוריים.",
+      "where": "technical-drawing/1/move"
+    },
+    {
+      "term": "בחירה בחלון",
+      "aliases": ["Window", "Crossing", "חלון בחירה", "משמאל לימין", "מימין לשמאל"],
+      "def": "משמאל לימין (כחול): רק מה שנמצא כולו בתוך החלון. מימין לשמאל (ירוק): גם מה שהחלון נוגע בו.",
+      "where": "technical-drawing/1/selection"
+    },
+    {
+      "term": "Array",
+      "aliases": ["Rectangular Array", "מערך", "Columns", "Rows", "Between", "Total", "Levels"],
+      "def": "חוזר על אובייקט בשורות ובעמודות. Between: המרחק בין נקודות תואמות בשני עותקים (ריבוע 60 ורווח 30: 90). Total: מהעותק הראשון לאחרון.",
+      "where": "technical-drawing/1/between"
     }
   ]
 }
