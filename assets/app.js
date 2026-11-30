@@ -82,7 +82,13 @@
           const footerHtml = footer ? footer.outerHTML : '';
           if (footer) footer.remove();
           const sections = [...doc.querySelectorAll('section[id][data-title]')].map(s => ({ id: s.id, title: s.dataset.title }));
-          return { body: doc.body.innerHTML, footer: footerHtml, quiz, sections };
+          // where each id sits: its order in the lesson and the section around it
+          const places = {};
+          [...doc.body.querySelectorAll('[id]')].forEach((el, order) => {
+            const section = el.closest('section[id][data-title]');
+            places[el.id] = { order, section: section ? section.id : null };
+          });
+          return { body: doc.body.innerHTML, footer: footerHtml, quiz, sections, places };
         });
       job.catch(() => lessonCache.delete(key));
       lessonCache.set(key, job);
@@ -102,7 +108,7 @@
       </section>
       <h2 class="list-title">נושאים</h2>
       <div class="cards">${catalog.topics.map(topicCard).join('')}</div>
-      <a class="card concepts-link" href="#/concepts"><strong>כל המושגים</strong><span>${concepts.length} מושגים, לפי סדר הא״ב</span></a>`;
+      <a class="card concepts-link" href="#/concepts"><strong>כל המושגים</strong><span>${concepts.length} מושגים מכל השיעורים, לפי סדר הא״ב</span></a>`;
     window.scrollTo(0, 0);
   }
   function topicCard(t) {
@@ -160,7 +166,9 @@
 
     const i = topic.lessons.indexOf(lesson);
     const prev = topic.lessons[i - 1], next = topic.lessons[i + 1];
+    const here = lessonConcepts(topic, lesson, data);
     const toc = data.sections.map(s => `<li><a href="${lessonHref(topic, lesson, s.id)}">${esc(s.title)}</a></li>`).join('')
+      + (here.length ? `<li><a href="${lessonHref(topic, lesson, 'lesson-concepts')}">מושגים בשיעור</a></li>` : '')
       + (data.quiz.length ? `<li><a href="${lessonHref(topic, lesson, 'quiz')}">שאלות הבנה</a></li>` : '');
     app.innerHTML = `${trail}
       <article class="lesson" id="lesson-root">
@@ -172,6 +180,7 @@
         ${lesson.audio ? podcastHtml(lesson) : ''}
         <nav class="toc" aria-label="בשיעור הזה"><details${window.innerWidth > 640 ? ' open' : ''}><summary>בשיעור הזה</summary><ol>${toc}</ol></details></nav>
         <div class="lesson-body">${data.body}</div>
+        ${here.length ? conceptsHtml(here, data) : ''}
         ${data.quiz.length ? quizHtml(data.quiz) : ''}
         ${data.footer}
         <nav class="lesson-nav" aria-label="שיעורים סמוכים">
@@ -192,6 +201,37 @@
     goToPlace(place);
   }
 
+  // the catalog's concepts that are explained in this lesson, in the order they come up
+  function lessonConcepts(topic, lesson, data) {
+    const prefix = `${topic.id}/${lesson.n}/`;
+    return catalog.concepts
+      .filter(c => c.where.startsWith(prefix))
+      .map(c => ({ c, place: data.places[c.where.slice(prefix.length)] }))
+      .filter(x => x.place)
+      .sort((a, b) => a.place.order - b.place.order);
+  }
+  function conceptsHtml(list, data) {
+    const groups = [];
+    for (const { c, place } of list) {
+      let group = groups[groups.length - 1];
+      if (!group || group.section !== place.section) {
+        const section = data.sections.find(s => s.id === place.section);
+        group = { section: place.section, title: section ? section.title : '', items: [] };
+        groups.push(group);
+      }
+      group.items.push(c);
+    }
+    return `<section class="lesson-concepts" id="lesson-concepts">
+      <h2>מושגים בשיעור</h2>
+      <p class="muted">${list.length} מושגים, לפי הסדר בשיעור. לחיצה על מושג מובילה להסבר שלו בסיכום.</p>
+      ${groups.map(g => `
+        ${g.title ? `<h3 class="concept-group">${esc(g.title)}</h3>` : ''}
+        <ul class="concept-rows">${g.items.map(c => `
+          <li><a href="#/${esc(c.where)}"><span class="concept-term">${esc(c.term)}</span><span class="concept-def">${rich(c.def)}</span></a></li>`).join('')}
+        </ul>`).join('')}
+    </section>`;
+  }
+
   function goToPlace(place) {
     const el = place && document.getElementById(place);
     if (!el) { window.scrollTo(0, 0); return; }
@@ -208,7 +248,7 @@
     setTitle('כל המושגים');
     const sorted = [...catalog.concepts].sort((a, b) => a.term.localeCompare(b.term, 'he'));
     app.innerHTML = `${crumbs([{ label: 'כל המושגים' }])}
-      <header class="page-head"><h1 tabindex="-1">כל המושגים</h1><p class="muted">לחיצה על מושג מובילה להסבר שלו בסיכום.</p></header>
+      <header class="page-head"><h1 tabindex="-1">כל המושגים</h1><p class="muted">המושגים מכל השיעורים, לפי סדר הא״ב. בכל שיעור יש גם רשימה של המושגים שלו. לחיצה על מושג מובילה להסבר שלו בסיכום.</p></header>
       <ul class="concept-list">${sorted.map(c => {
         const { topic, lesson } = findLesson(c.where);
         return `<li><a class="card concept-card" href="#/${esc(c.where)}">
