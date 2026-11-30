@@ -85,10 +85,18 @@ test('concepts: unique terms that point to a real place', () => {
     terms.add(c.term);
     assert.ok(c.def && c.def.trim(), `${c.term}: definition`);
     assert.ok(Array.isArray(c.aliases), `${c.term}: aliases is a list`);
-    const [topicId, n, anchor] = c.where.split('/');
-    const p = parsed.get(`${topicId}/${n}`);
-    assert.ok(p, `${c.term}: lesson ${topicId}/${n} exists`);
-    assert.ok(p.ids.includes(anchor), `${c.term}: "${anchor}" exists in ${topicId}/${n}`);
+    const places = Array.isArray(c.where) ? c.where : [c.where];
+    assert.ok(places.length > 0, `${c.term}: has a place`);
+    const lessonsSeen = new Set();
+    for (const where of places) {
+      const [topicId, n, anchor] = where.split('/');
+      const key = `${topicId}/${n}`;
+      assert.ok(!lessonsSeen.has(key), `${c.term}: two places in ${key}`);
+      lessonsSeen.add(key);
+      const p = parsed.get(key);
+      assert.ok(p, `${c.term}: lesson ${key} exists`);
+      assert.ok(p.ids.includes(anchor), `${c.term}: "${anchor}" exists in ${key}`);
+    }
   }
 });
 
