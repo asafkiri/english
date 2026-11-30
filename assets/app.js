@@ -288,7 +288,8 @@
     const result = load('quiz.' + key);
     const parts = audioParts(l);
     const share = readShare(topic, l);
-    const chips = [`<span class="chip">${icon('calendar')}${fmtDate(l.date)}</span>`];
+    // a lesson whose date the summary does not give has none ("date": null)
+    const chips = l.date ? [`<span class="chip">${icon('calendar')}${fmtDate(l.date)}</span>`] : [];
     if (parts.length) chips.push(`<span class="chip">${icon('headphones')}${parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
     if (result) chips.push(`<span class="chip ok">${icon('check')}שאלות: ${result.correct} מתוך ${result.total}</span>`);
     // the lesson the reader left last opens where they stopped
@@ -331,7 +332,7 @@
     const prev = topic.lessons[i - 1], next = topic.lessons[i + 1];
     const here = lessonConcepts(topic, lesson, data);
     const parts = audioParts(lesson);
-    const chips = [`<span class="chip">${icon('calendar')}${fmtDate(lesson.date)}</span>`,
+    const chips = [...(lesson.date ? [`<span class="chip">${icon('calendar')}${fmtDate(lesson.date)}</span>`] : []),
       `<span class="chip">${icon('list')}${data.sections.length} פרקים</span>`];
     if (data.quiz.length) chips.push(`<span class="chip">${icon('question')}${data.quiz.length} שאלות</span>`);
     if (parts.length) chips.push(`<span class="chip">${icon('headphones')}${parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);

@@ -83,6 +83,14 @@
           "summary": "ההגדרות והמקשים של AutoCAD, ושלוש דרכים לשרטט קו: כיוון ואורך עם F8, קואורדינטות יחסיות, וקלט פולרי עם זוויות. אחר כך מעגלים לפי שיטות, הצמדות, Move ו־Copy עם נקודת בסיס, Array, התרגול מהכיתה ושיעורי הבית מדף 8.",
           "file": "content/technical-drawing/lesson-01.html",
           "audio": null
+        },
+        {
+          "n": 2,
+          "title": "לומדים דרך הכפתורים",
+          "date": null,
+          "summary": "הכפתורים של Draw ו־Modify, הכפתורים בתחתית המסך וההצמדות, ותרגילים שלמים מדפים 9–13: מעגלים וקווים ב־Offset, דלתות וקשתות, Polar Tracking, Arc Continue, Rectangular ו־Polar Array, Copy עם Fit, Fillet, וכורסה וספות.",
+          "file": "content/technical-drawing/lesson-02.html",
+          "audio": null
         }
       ]
     }
@@ -878,19 +886,19 @@
       "term": "Object Snap",
       "aliases": ["OSNAP", "הצמדה", "הצמדות", "F3", "Object Snap Settings", "Drafting Settings"],
       "def": "הצמדה לנקודות מדויקות: קצה, אמצע, מרכז ועוד. F3 מפעיל ומכבה. בוחרים את ההצמדות ב־Object Snap Settings, בלשונית Object Snap.",
-      "where": "technical-drawing/1/osnap-settings"
+      "where": ["technical-drawing/1/osnap-settings", "technical-drawing/2/snaps"]
     },
     {
       "term": "Object Snap Tracking",
       "aliases": ["F11", "קווי מעקב", "מעקב"],
       "def": "קווי מעקב זמניים מנקודות שהסמן זיהה. F11 מפעיל ומכבה.",
-      "where": "technical-drawing/1/key-f11"
+      "where": ["technical-drawing/1/key-f11", "technical-drawing/2/head-2"]
     },
     {
       "term": "Ortho",
       "aliases": ["F8", "אורתו", "אופקי ואנכי"],
       "def": "F8: הסמן הולך רק לאופקי או לאנכי. Ortho מיישר את הכיוון; את האורך מקלידים.",
-      "where": "technical-drawing/1/ortho-idea"
+      "where": ["technical-drawing/1/ortho-idea", "technical-drawing/2/ortho-polar"]
     },
     {
       "term": "רשת רקע",
@@ -908,25 +916,25 @@
       "term": "שורת הפקודות",
       "aliases": ["Ctrl+9", "Command Line", "שורת פקודה"],
       "def": "Ctrl+9 מציג ומסתיר את שורת הפקודות.",
-      "where": "technical-drawing/1/key-ctrl9"
+      "where": ["technical-drawing/1/key-ctrl9", "technical-drawing/2/cmdline"]
     },
     {
       "term": "זום ו־PAN",
       "aliases": ["PAN", "זום", "Zoom", "גלגלת", "הזזת התצוגה"],
       "def": "גלגלת העכבר מגדילה ומקטינה. לחיצה ממושכת על הגלגלת וגרירה: PAN, הזזת התצוגה.",
-      "where": "technical-drawing/1/mouse"
+      "where": ["technical-drawing/1/mouse", "technical-drawing/2/wheel"]
     },
     {
       "term": "Esc ו־Ctrl+Z",
       "aliases": ["Esc", "Ctrl+Z", "Undo", "ביטול פעולה", "Delete"],
       "def": "Esc יוצא מהפקודה; Ctrl+Z מבטל את הפעולה האחרונה; Delete מוחק את מה שסומן.",
-      "where": "technical-drawing/1/esc-undo"
+      "where": ["technical-drawing/1/esc-undo", "technical-drawing/2/keys2"]
     },
     {
       "term": "LINE",
       "aliases": ["קו", "Line", "פקודת קו"],
       "def": "פקודת הקו: לוחצים נקודת התחלה, ומכל נקודה ממשיכים לבאה, בכיוון ואורך, ב־@X,Y או ב־@L<θ. Enter ריק מסיים.",
-      "where": "technical-drawing/1/plus-prep"
+      "where": ["technical-drawing/1/plus-prep", "technical-drawing/2/practice"]
     },
     {
       "term": "Close",
@@ -962,43 +970,43 @@
       "term": "Rectangle",
       "aliases": ["מלבן", "מסגרת", "ריבוע"],
       "def": "מלבן מפינה לפינה: נקודה ראשונה, ואז @רוחב,גובה, למשל @70,70, ו־Enter.",
-      "where": "technical-drawing/1/frame"
+      "where": ["technical-drawing/1/frame", "technical-drawing/2/rect-dims"]
     },
     {
       "term": "רדיוס וקוטר",
       "aliases": ["R", "Ø", "רדיוס", "קוטר", "Radius", "Diameter"],
       "def": "R הוא רדיוס, מהמרכז להיקף; Ø הוא קוטר, מצד לצד דרך המרכז, כפול מהרדיוס. ב־R35 מקלידים 35 כרדיוס; ב־Ø50, 50 כקוטר.",
-      "where": "technical-drawing/1/radius-diameter"
+      "where": ["technical-drawing/1/radius-diameter", "technical-drawing/2/p9c-final"]
     },
     {
       "term": "Circle",
       "aliases": ["מעגל", "עיגול", "Center Radius", "Center Diameter", "2-Point", "3-Point"],
       "def": "פקודת המעגל, ובה שיטות: מרכז ורדיוס, מרכז וקוטר, שתי נקודות על הקוטר, שלוש נקודות, ומשיקים.",
-      "where": "technical-drawing/1/circles-table"
+      "where": ["technical-drawing/1/circles-table", "technical-drawing/2/p9c-2"]
     },
     {
       "term": "משיק",
       "aliases": ["Tan", "Tan, Tan, Radius", "Tan, Tan, Tan", "משיקים"],
       "def": "Tan: נוגע בלי לחצות. Tan, Tan, Radius: שני אובייקטים ורדיוס. Tan, Tan, Tan: שלושה אובייקטים, בלי רדיוס.",
-      "where": "technical-drawing/1/tan-note"
+      "where": ["technical-drawing/1/tan-note", "technical-drawing/2/direction"]
     },
     {
       "term": "Endpoint",
       "aliases": ["קצה", "נקודת קצה"],
       "def": "הצמדה לקצה של קו או לפינה של מסגרת.",
-      "where": "technical-drawing/1/osnap-table"
+      "where": ["technical-drawing/1/osnap-table", "technical-drawing/2/snap-table"]
     },
     {
       "term": "Midpoint",
       "aliases": ["אמצע", "נקודת אמצע"],
       "def": "הצמדה לאמצע של צלע או קו.",
-      "where": "technical-drawing/1/osnap-table"
+      "where": ["technical-drawing/1/osnap-table", "technical-drawing/2/snap-table"]
     },
     {
       "term": "Center",
       "aliases": ["מרכז מעגל"],
       "def": "הצמדה למרכז של מעגל קיים.",
-      "where": "technical-drawing/1/osnap-table"
+      "where": ["technical-drawing/1/osnap-table", "technical-drawing/2/snap-table"]
     },
     {
       "term": "Geometric Center",
@@ -1010,13 +1018,13 @@
       "term": "Quadrant",
       "aliases": ["נקודות רבע", "רבע מעגל"],
       "def": "הצמדה לנקודות העליונה, התחתונה, הימנית והשמאלית של מעגל.",
-      "where": "technical-drawing/1/osnap-table"
+      "where": ["technical-drawing/1/osnap-table", "technical-drawing/2/snap-table"]
     },
     {
       "term": "Intersection",
       "aliases": ["חיתוך", "נקודת חיתוך", "מפגש"],
       "def": "הצמדה למקום המפגש של קווים או עקומות.",
-      "where": "technical-drawing/1/osnap-table"
+      "where": ["technical-drawing/1/osnap-table", "technical-drawing/2/snap-table"]
     },
     {
       "term": "Mid Between 2 Points",
@@ -1034,13 +1042,13 @@
       "term": "Copy",
       "aliases": ["העתקה", "Multiple"],
       "def": "מסמנים, Enter, נקודת בסיס, ואז נקודת יעד אחת או יותר. המקור נשאר; Esc מסיים.",
-      "where": "technical-drawing/1/copy-steps"
+      "where": ["technical-drawing/1/copy-steps", "technical-drawing/2/cushions-6"]
     },
     {
       "term": "Move",
       "aliases": ["הזזה"],
       "def": "כמו Copy, אבל הצורה עצמה עוברת למקום החדש, בגודל ובכיוון המקוריים.",
-      "where": "technical-drawing/1/move"
+      "where": ["technical-drawing/1/move", "technical-drawing/2/move"]
     },
     {
       "term": "בחירה בחלון",
@@ -1052,7 +1060,91 @@
       "term": "Array",
       "aliases": ["Rectangular Array", "מערך", "Columns", "Rows", "Between", "Total", "Levels"],
       "def": "חוזר על אובייקט בשורות ובעמודות. Between: המרחק בין נקודות תואמות בשני עותקים (ריבוע 60 ורווח 30: 90). Total: מהעותק הראשון לאחרון.",
-      "where": "technical-drawing/1/between"
+      "where": ["technical-drawing/1/between", "technical-drawing/2/between2"]
+    },
+    {
+      "term": "לשונית Home",
+      "aliases": ["Home", "Draw", "Modify", "Ribbon", "סרגל הכלים"],
+      "def": "הלשונית שבה נמצאים כלי השיעור: באזור Draw Line, Circle, Arc ו־Rectangle, ובאזור Modify Move, Copy, Fillet, Offset, Array ו־Erase.",
+      "where": "technical-drawing/2/ribbon-map"
+    },
+    {
+      "term": "Polar Tracking",
+      "aliases": ["F10", "Polar", "קפיצות זווית", "Absolute", "Tracking Settings"],
+      "def": "עוזר לכוון קו לפי זוויות, בקפיצות שנבחרו, למשל 10°. נדלק ב־F10, ולא פועל יחד עם Ortho. ב־Absolute הזווית נמדדת מהאופקי ימינה.",
+      "where": "technical-drawing/2/polar-setup"
+    },
+    {
+      "term": "Snap Mode",
+      "aliases": ["F9", "Snap", "קפיצות של העכבר"],
+      "def": "גורם לעכבר לנוע בקפיצות קבועות. בתרגילים כבוי, כדי שלא יפריע לבחור נקודות; אינו Object Snap.",
+      "where": "technical-drawing/2/snap-mode"
+    },
+    {
+      "term": "הצמדה לנקודה אחת",
+      "aliases": ["Shift וקליק ימני", "הצמדה זמנית", "Object Snap Override"],
+      "def": "כשהפקודה מבקשת נקודה: Shift וקליק ימני, ובוחרים הצמדה, כמו Endpoint או Midpoint. תקף לנקודה הנוכחית בלבד.",
+      "where": "technical-drawing/2/snap-once"
+    },
+    {
+      "term": "Enter ריק",
+      "aliases": ["חזרה על פקודה", "Enter", "סיום רצף"],
+      "def": "Enter בלי מספר: בתוך Line מסיים את הרצף, וכשאין פקודה פעילה מפעיל שוב את הפקודה האחרונה. אחרי מספר, Enter רק מאשר אותו.",
+      "where": "technical-drawing/2/repeat-enter"
+    },
+    {
+      "term": "Offset",
+      "aliases": ["מרחק קבוע", "קו מקביל", "העתקה במרחק"],
+      "def": "יוצר קו מקביל, או קשת ברדיוס אחר סביב אותו מרכז, במרחק קבוע. קובעים מרחק, בוחרים קו או קשת, ולוחצים בצד הרצוי; הפקודה נשארת פעילה.",
+      "where": "technical-drawing/2/ref-offset"
+    },
+    {
+      "term": "Arc",
+      "aliases": ["קשת", "Start, Center, End", "Start, End, Direction"],
+      "def": "פקודת הקשת, ובחץ שמתחת לכפתור בוחרים שיטה. ב־Start, Center, End הקשת נבנית נגד כיוון השעון, מ־Start אל End; לכן הסדר חשוב.",
+      "where": "technical-drawing/2/ref-arc"
+    },
+    {
+      "term": "Direction",
+      "aliases": ["כיוון יציאה", "כיוון המשיק"],
+      "def": "ב־Arc, Start, End, Direction: הכיוון שבו הקשת יוצאת מנקודת ההתחלה, כמו משיק. מקלידים רק זווית, למשל 180 לשמאלה; זה לא מרכז המעגל.",
+      "where": "technical-drawing/2/direction"
+    },
+    {
+      "term": "Arc Continue",
+      "aliases": ["Continue", "המשך קשת"],
+      "def": "קשת שממשיכה מסוף הקו או הקשת האחרונים, בכיוון שלהם. בוחרים רק את סוף הקשת.",
+      "where": "technical-drawing/2/ref-continue"
+    },
+    {
+      "term": "Fillet",
+      "aliases": ["עיגול פינה", "Radius", "Multiple", "Trim", "Polyline"],
+      "def": "מעגל פינה בין שני קווים ברדיוס שנקבע ב־Radius. Multiple: כמה פינות ברצף. בין קווים מקבילים: חצי מעגל. Polyline: כל הפינות של מלבן יחד.",
+      "where": "technical-drawing/2/ref-fillet"
+    },
+    {
+      "term": "Polar Array",
+      "aliases": ["מערך סביב מרכז", "Items", "Fill Angle", "Rotate Items"],
+      "def": "עותקים סביב מרכז. Items כולל את המקור; Fill Angle 360 מחלק אותם במעגל שלם; Rotate Items מסובב גם את העותקים עצמם.",
+      "where": "technical-drawing/2/ref-polar-array"
+    },
+    {
+      "term": "Fit",
+      "aliases": ["Copy Array", "חלוקה שווה"],
+      "def": "ב־Copy, אחרי Array ומספר העותקים: Fit מחלק אותם בשווה בין הראשון לאחרון, וקובעים רק איפה האחרון.",
+      "where": "technical-drawing/2/fit"
+    },
+    {
+      "term": "Erase",
+      "aliases": ["מחיקה", "מחיקת קו עזר"],
+      "def": "מוחק את מה שנבחר, כמו מקש Delete.",
+      "where": "technical-drawing/2/modify-map"
+    },
+    {
+      "term": "קו עזר",
+      "aliases": ["קווי עזר", "קו זמני"],
+      "def": "קו זמני שמסמן מרחק או נקודה, למשל מרכז של קשת או פינה של מלבן. אחרי שמשתמשים בו, מוחקים אותו.",
+      "where": "technical-drawing/2/how-to-read"
     }
   ]
 }
