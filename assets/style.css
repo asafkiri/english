@@ -436,6 +436,33 @@ details.solution { background: var(--surface); border: 1.5px solid var(--border)
 .dia .cable-tag { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
 .dia .cable-text { font-size: 12px; font-weight: 700; fill: var(--teal); }
 
+/* ---------- selectivity and panels: diagrams */
+.dia .lbl { font-size: 13px; font-weight: 700; }
+.dia .lbl.blue { fill: var(--blue); }
+.dia .lbl.teal { fill: var(--teal); }
+.dia .lbl.amber { fill: var(--amber); }
+.dia .lbl.bad { fill: var(--bad); }
+.dia .box-amber { fill: var(--amber-bg); stroke: var(--amber); stroke-width: 1.5; }
+.dia .box-bad { fill: var(--bad-bg); stroke: var(--bad); stroke-width: 1.5; }
+.dia .link { stroke: var(--blue); stroke-width: 2.2; }
+.dia .link-head { fill: var(--blue); }
+.dia .info { stroke: var(--amber); stroke-width: 2.2; stroke-dasharray: 5 4; }
+.dia .info-head, .dia .fault-head, .dia .dt-head { fill: var(--amber); }
+.dia .fault { stroke: var(--amber); stroke-width: 3; }
+.dia .dt { stroke: var(--amber); stroke-width: 2.2; }
+.dia .dt-text { fill: var(--amber); font-size: 15px; font-weight: 800; }
+.dia .leader-head { fill: var(--muted); }
+.dia .ph-1 { fill: var(--blue); }
+.dia .ph-2 { fill: var(--teal); }
+.dia .ph-3 { fill: var(--amber); }
+.dia .ph-text { fill: var(--surface); font-size: 11px; font-weight: 800; }
+.dia .tray { stroke: var(--muted); stroke-width: 4; stroke-dasharray: 12 4; }
+.dia .wire { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; }
+.dia .bar { stroke: var(--text); stroke-width: 3.2; stroke-linecap: round; }
+.dia .node { fill: var(--text); }
+.dia .th { stroke: var(--amber); stroke-width: 2.4; }
+.dia .mg { stroke: var(--teal); stroke-width: 2.4; }
+
 /* ---------- concepts of the lesson */
 .lesson-concepts { margin-top: 40px; }
 .lesson-concepts > h2 { padding-bottom: 8px; border-bottom: 2px solid var(--border); }

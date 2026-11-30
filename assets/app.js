@@ -43,6 +43,36 @@
     });
   }
 
+  // Ranges and amounts with Latin units ("60–100 A", "3 × 630 A", "L1–N", "20 ms", "עמ׳ 372–373") read left to right,
+  // as in the printed summaries. Inside Hebrew text the bidi algorithm would show "60–100 A" as "A 100–60",
+  // so each such run is isolated in <bdi dir="ltr">.
+  const LTR_RUN = /[A-Za-z\d][\w.,²³°Ωµ]*(?:\s?[–\-×]\s?[A-Za-z\d][\w.,²³°Ωµ]*)+(?:\s[A-Za-zΩµ][A-Za-z²³\/Ω]*)?|\d[\d.,]*\s[A-Za-zΩµ][A-Za-z²³\/Ω]*/g;
+  const NOT_PROSE = '.katex, .tex-raw, svg, script, style, bdi, code, pre, textarea';
+  function isolateNumbers(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      LTR_RUN.lastIndex = 0;
+      if (/\d/.test(n.data) && LTR_RUN.test(n.data) && !n.parentElement.closest(NOT_PROSE)) nodes.push(n);
+    }
+    for (const node of nodes) {
+      const text = node.data, frag = document.createDocumentFragment();
+      let last = 0;
+      for (const m of text.matchAll(LTR_RUN)) {
+        if (!/\d/.test(m[0])) continue;
+        frag.append(text.slice(last, m.index));
+        const bdi = document.createElement('bdi');
+        bdi.dir = 'ltr';
+        bdi.textContent = m[0];
+        frag.append(bdi);
+        last = m.index + m[0].length;
+      }
+      if (!last) continue;
+      frag.append(text.slice(last));
+      node.replaceWith(frag);
+    }
+  }
+
   const fmtDate = iso => { const [y, m, d] = iso.split('-'); return `${+d}.${+m}.${y}`; };
   const lessonKey = (topic, lesson) => `${topic.id}/${lesson.n}`;
   const lessonHref = (topic, lesson, place) => `#/${topic.id}/${lesson.n}` + (place ? `/${place}` : '');
@@ -209,6 +239,7 @@
       if (!href.startsWith('#/')) a.setAttribute('href', lessonHref(topic, lesson, href.slice(1)));
     });
     renderMath(root);
+    isolateNumbers(root);
     if (data.quiz.length) setupQuiz(root.querySelector('.quiz'), data.quiz, key, topic, lesson);
     if (lesson.audio) setupPodcast(root.querySelector('.podcast'), key);
     goToPlace(place);
@@ -272,6 +303,7 @@
           <span class="muted small">${esc(placesLabel(c, place))}</span>
         </a></li>`;
       }).join('')}</ul>`;
+    isolateNumbers(app);
     window.scrollTo(0, 0);
   }
 
@@ -329,6 +361,7 @@
       item.querySelector('.q-feedback').innerHTML = right
         ? `<p class="q-verdict">נכון!</p><details><summary>למה?</summary><p>${rich(q.explain)}</p>${more}</details>`
         : `<p class="q-verdict">לא נכון. התשובה היא ״${q.a ? 'כן' : 'לא'}״.</p><p>${rich(q.explain)}</p>${more}`;
+      isolateNumbers(item.querySelector('.q-feedback'));
       update();
     }
 
@@ -544,6 +577,7 @@
         : `<div class="sp-empty">לא נמצא ״${esc(raw.trim())}״. אפשר לנסות מילה קצרה יותר, או לעבור על <a href="#/concepts">כל המושגים</a>.</div>`;
     }
     searchPanel.innerHTML = html;
+    isolateNumbers(searchPanel);
     searchPanel.hidden = false;
     searchInput.setAttribute('aria-expanded', 'true');
     active = -1;

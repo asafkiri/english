@@ -25,7 +25,9 @@ function parseLesson(source) {
     sections: [...html.matchAll(/<section id="([^"]+)" data-title="([^"]+)"/g)].map(m => ({ id: m[1], title: m[2] })),
     quiz: quizMatch ? JSON.parse(quizMatch[1]) : [],
     tex: [...html.matchAll(/<(span|div)\b[^>]*\bclass="(?:[^"]*\s)?tex(?:-block)?(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/\1>/g)].map(m => decode(m[2])),
-    localLinks: [...html.matchAll(/href="#([^"/][^"]*)"/g)].map(m => m[1])
+    localLinks: [...html.matchAll(/href="#([^"/][^"]*)"/g)].map(m => m[1]),
+    lessonLinks: [...html.matchAll(/href="#\/([^"]*)"/g)].map(m => m[1]),
+    invisible: [...source.matchAll(/\p{Cf}/gu)].map(m => `U+${m[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0')} at ${m.index}`)
   };
 }
 
@@ -64,6 +66,20 @@ test('lessons: unique ids, titled sections, links that land', () => {
   }
 });
 
+test('lessons: links to other lessons land, and no invisible direction marks', () => {
+  for (const [key, p] of parsed) {
+    for (const link of p.lessonLinks) {
+      if (link === '' || link === 'concepts') continue;
+      const [topicId, n, anchor] = link.split('/');
+      const target = parsed.get(`${topicId}/${n}`);
+      assert.ok(target, `${key}: link #/${link} goes to a lesson that does not exist`);
+      if (anchor) assert.ok(target.ids.includes(anchor), `${key}: link #/${link} has no target`);
+    }
+    // right-to-left marks and the like are invisible in an editor and change how text is shown; <bdi> does that job
+    assert.deepEqual(p.invisible, [], `${key}: invisible format characters`);
+  }
+});
+
 test('questions: yes or no, with an explanation and a place in the lesson', () => {
   for (const [key, p] of parsed) {
     assert.ok(p.quiz.length > 0, `${key}: has questions`);
@@ -84,6 +100,7 @@ test('concepts: unique terms that point to a real place', () => {
     assert.ok(!terms.has(c.term), `concept "${c.term}" appears twice`);
     terms.add(c.term);
     assert.ok(c.def && c.def.trim(), `${c.term}: definition`);
+    assert.ok(!/\p{Cf}/u.test(JSON.stringify(c)), `${c.term}: invisible format characters`);
     assert.ok(Array.isArray(c.aliases), `${c.term}: aliases is a list`);
     const places = Array.isArray(c.where) ? c.where : [c.where];
     assert.ok(places.length > 0, `${c.term}: has a place`);

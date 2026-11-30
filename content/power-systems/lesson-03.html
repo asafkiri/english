@@ -19,7 +19,7 @@
   <p class="small muted">מפת התכנון: כל תוצאה משמשת נתון בשלב הבא.</p>
   <h3>לפני שמתחילים</h3>
   <p>המטרה אינה לזכור נוסחאות בנפרד. נבין <strong>מה כל חלק במערכת צריך לעשות</strong>, ואז נחבר את החישובים לרצף אחד שאפשר לבצע לבד.</p>
-  <p class="callout"><strong>איך עובדים עם השיעור?</strong> קוראים לפי הסדר, ואז מנסים לפתור מהנתונים. בשלבי בחירת ההגנה והכבלים פותחים את <a href="#regulations-book">ספר תקנות החשמל</a> לפי ההפניה שליד החישוב.</p>
+  <p class="callout"><strong>איך עובדים עם השיעור?</strong> קוראים לפי הסדר, ואז מנסים לפתור מהנתונים. בשלבי בחירת ההגנה והכבלים פותחים את <a href="#regulations-book">ספר תקנות החשמל</a> לפי ההפניה שליד החישוב. שם מוסבר מתי פותחים, מה מחפשים ואיך מוצאים את העמוד בקובץ.</p>
   <p class="small muted">פתרונות הלוח הוקלדו מחדש, והאיורים הם איורי עזר. בשני התרגילים נלמדו רק סעיפים א׳–ג׳. זהו חומר לימודי, לא תכנון מאושר לביצוע.</p>
 </section>
 
@@ -169,7 +169,7 @@
       <div class="tex-block">I_b = \frac{S}{\sqrt{3} \cdot U}</div>
     </div>
   </div>
-  <p class="small muted">בתלת־מופעי, U הוא המתח בין הפאזות. P בוואט, S בוולט־אמפר (VA) והזרם באמפר. נוסחה עם נצילות מופיעה <a href="#efficiency">בפרק על נצילות</a>.</p>
+  <p class="small muted">בתלת־מופעי, U הוא המתח בין הפאזות. P בוואט, S בוולט־אמפר (VA) והזרם באמפר. נוסחה עם נצילות מופיעה <a href="#efficiency">בפרק על נצילות</a>. מקור: הלוח; השלמה <a class="ref" href="#sources">[ה2, ה3]</a>.</p>
 </section>
 
 <section id="pqs" data-title="שלושת ההספקים: P, Q, S">
@@ -309,6 +309,7 @@
     <li><strong>חוזרים לגודל ולזווית הכוללים:</strong> <span class="tex">S_T = \sqrt{P_T^2 + Q_T^2}</span>, <span class="tex">\varphi_T = \tan^{-1}(Q_T/P_T)</span></li>
   </ol>
   <p class="note">לא מחברים את הזוויות זו לזו, ולא עושים ממוצע רגיל של מקדמי ההספק. הסימן <span class="tex">\Sigma</span> פירושו ״סכום של כל הקבוצות״.</p>
+  <p class="small muted">הרחבת רשות לחיבור הקוטבי שבדרך הראשית. נוסחאון מה״ט, פברואר 2026, עמ׳ 6.</p>
 </section>
 
 <section id="regulations-book" data-title="ספר תקנות החשמל: מתי ואיך פותחים?">
@@ -340,7 +341,7 @@
   </div>
   <details class="more">
     <summary>איפה העמודים האלה בקבצי ה־PDF של הספר</summary>
-    <ul class="small">
+    <ul class="small" id="book-pdf-map">
       <li>קובץ 304–381: עמוד 35 בקובץ הוא עמ׳ 372–373; עמוד 36 הוא עמ׳ 374–375; עמוד 39 הוא עמ׳ 380–381.</li>
       <li>קובץ 382–457: עמוד 1 הוא עמ׳ 382–383; עמוד 6 הוא עמ׳ 392–393; עמודים 8–10 כוללים את שיטות ההתקנה בעמ׳ 397–400.</li>
       <li>קובץ 1–149: עמ׳ 137–138 נמצאים בעמודים 71–72 בקובץ. פרק ההעמסה וההגנה מתחיל בעמ׳ 369 בספר.</li>
@@ -394,7 +395,7 @@
   <p><strong>דוגמה:</strong> אם הטבלה נותנת 40A והמקדם הוא 0.8:</p>
   <div class="result"><div class="tex-block">I'_z = 0.8 \cdot 40 = 32\,\text{A}</div></div>
   <p class="callout"><strong>השלמת הבנה:</strong> המקדם לא גורם למכונה לצרוך פחות זרם. הוא אומר שבאותם תנאים <strong>מותר להעביר בכבל פחות זרם</strong>. אם העומס עדיין דורש 36A, צריך לשנות את הבחירה או את תנאי ההתקנה.</p>
-  <p class="small muted"><strong>פותחים בספר:</strong> עמ׳ 372–373, תקנה 6: הגדרות הזרמים ותנאי ההעמסה.</p>
+  <p class="small muted"><strong>פותחים בספר:</strong> עמ׳ 372–373, תקנה 6: הגדרות הזרמים ותנאי ההעמסה. הספר הוא ״חוק ותקנות בנושא חשמל״, בעותק שהועלה.</p>
 </section>
 
 <section id="correction-factors" data-title="שבעת מקדמי התיקון">
@@ -669,6 +670,14 @@
       <li><span class="part-letter">ג.</span> חתך הכבלים ומספרם. <span class="small muted">(הסעיף חתוך בצילום; כאן לפי הסיכום.)</span></li>
     </ol>
   </div>
+  <div class="card" id="ichilov-required">
+    <h4>הנדרש בסעיפים שנלמדו</h4>
+    <ol class="parts">
+      <li><span class="part-letter">א.</span> <strong>הספק מדומה מקסימלי:</strong> מחשבים שבע קבוצות ומחברים הספקים מרוכבים.</li>
+      <li><span class="part-letter">ב.</span> <strong>המפסק הראשי:</strong> מחשבים זרם ובוחרים מפסק מהרשימה לפי <span class="tex">I_b \le I_n</span>; ספר, עמ׳ 372.</li>
+      <li><span class="part-letter">ג.</span> <strong>חתך ומספר כבלים:</strong> כאן פותחים את הספר: שיטת התקנה בעמ׳ 397–400, תיקונים בעמ׳ 380–383, טבלת הזרם המתאימה, ותנאי המקביל בתקנה 8. נדרש תכנון לפי העמסת יתר.</li>
+    </ol>
+  </div>
   <p class="note">לא מעתיקים את תוצאות האונייה: כאן <span class="tex">n = 8</span> ו־<span class="tex">K = 0.5</span> במכשירים הממונעים, ארבע מעליות, ו־<span class="tex">K = 0.1</span> בבתי התקע. גם מתח ההזנה שונה. ואין כאן חלוקה בין שני גנרטורים: המפסק הראשי נושא את כל זרם האגף.</p>
 
   <div class="part" id="ichilov-a">
@@ -732,12 +741,13 @@
         </tbody>
       </table>
     </div>
-    <p class="small muted">בטבלה 90.4 בוחרים נחושת, ואז מעגל תלת־מופעי, ואז את שורת החתך. שיטה י׳, שמופיעה בעמ׳ 398 לתעלה שמשמשת גם שירותים אחרים, מפנה גם היא ל־90.4.</p>
+    <p class="small muted">בטבלה 90.4 בוחרים נחושת, ואז מעגל תלת־מופעי, ואז את שורת החתך. הערכים שבטבלאות כאן אומתו בספר שהועלה. שיטה י׳, שמופיעה בעמ׳ 398 לתעלה שמשמשת גם שירותים אחרים, מפנה גם היא ל־90.4.</p>
     <p class="note"><strong>חלופת קיבוץ:</strong> 3 כבלים מקובצים, טבלה 4, שורה 1: <span class="tex">C_4 = 0.70</span> ו־<span class="tex">C_T = 0.665</span>. נדרש <span class="tex">I_z \ge 500/(3 \cdot 0.665) = 250.63\,\text{A}</span>, ובטבלה 90.4 חתך של 120 ממ״ר נותן 257A. היכולת הכוללת: 512.715A. החישוב בהמשך ממשיך עם חלופת שורה 2.</p>
 
     <h4 id="ichilov-cables">איך בוחרים חתך ומספר כבלים?</h4>
     <p>נמשיך בהנחת שורה 2: <span class="tex">C_4 = 0.79</span>, <span class="tex">C_T \approx 0.75</span>. N הוא מספר הכבלים המקבילים. הסידור הזה הוא הנחה שצריך לנמק, ולא נתון מפורש בשאלה.</p>
     <div class="formula"><div class="tex-block">I'_{z,total} = N \cdot C_T \cdot I_z</div></div>
+    <p class="small">ספר, עמ׳ 392, טבלה 90.4: נחושת, תלת־מופעי, 120 ממ״ר נותנים <span class="tex">I_z = 257\,\text{A}</span>.</p>
     <div class="tex-block">\begin{aligned} I'_{z,total} &amp;= 3 \cdot 0.75 \cdot 257 = 578.25\,\text{A} \\ &amp;\Rightarrow\; 438.4 \le 500 \le 578.25 \end{aligned}</div>
     <p><strong>אפשר לרדת לחתך קטן יותר?</strong> מוצאים את הזרם הטבלאי המזערי שנדרש לכל אחד משלושת הכבלים:</p>
     <div class="tex-block">I_{z,required} \ge \frac{I_n}{N \cdot C_T} = \frac{500}{3 \cdot 0.75} = 222.22\,\text{A}</div>
@@ -856,7 +866,7 @@
   <p class="small"><strong>קריאת השורה המודגשת:</strong> עבור <span class="tex">I_n = 16\,\text{A}</span> מופיעים <span class="tex">Z_1 = 3.19\,\Omega</span> ו־<span class="tex">I_k = 72\,\text{A}</span>. אלה שלושה גדלים שונים, ולא ״זרם העבודה״ של הצרכן.</p>
   <p class="note" id="fault-loop-230"><strong>הערה שנוספה באתר:</strong> בכל שורה <span class="tex">I_k \cdot Z_1 \approx 230\,\text{V}</span>, המתח לאדמה. כלומר <span class="tex">Z_1</span> היא העכבה הגדולה ביותר של הלולאה שבה זרם התקלה עדיין מגיע ל־<span class="tex">I_k</span>.</p>
   <p class="callout"><strong>מתי פותחים כאן?</strong> כשבודקים לולאת תקלה ותנאי ניתוק בהקשר התקנה: מתח 230V לאדמה וניתוק בתוך 5 שניות. אין להחיל את טבלת L אוטומטית על B/C/D.</p>
-  <p class="small muted"><strong>איך קוראים?</strong> בוחרים את שורת <span class="tex">I_n</span>, וקוראים את <span class="tex">I_k</span> ואת <span class="tex">Z_1</span> באותה שורה. עמ׳ 138, תקנה 42(ב): הוראות סעיף קטן (א) אינן חלות על רשתות חלוקה.</p>
+  <p class="small muted"><strong>איך קוראים?</strong> בוחרים את שורת <span class="tex">I_n</span>, וקוראים את <span class="tex">I_k</span> ואת <span class="tex">Z_1</span> באותה שורה. עמ׳ 138, תקנה 42(ב): הוראות סעיף קטן (א) אינן חלות על רשתות חלוקה. בקובץ 1–149: עמודי ה־PDF 71–72 מציגים את עמ׳ 136–139.</p>
 </section>
 
 <section id="self-check" data-title="בדיקה עצמית ותרגיל חזרה">
@@ -912,7 +922,7 @@
   <h2>מקורות</h2>
   <ul>
     <li>צילומי הלוח והשאלות המקוריות של השיעור, 01.11.2026. נוסחאון מה״ט, פברואר 2026, עמ׳ 6.</li>
-    <li>[ה1] ״חוק ותקנות בנושא חשמל״, המוסד לבטיחות ולגיהות, הדפסה מעודכנת ספטמבר 2026. עמ׳ 372–400: תקנות העמסה והגנה ותוספות; עמ׳ 137–138: לולאת תקלה.</li>
+    <li>[ה1] ״חוק ותקנות בנושא חשמל״, המוסד לבטיחות ולגיהות, הדפסה מעודכנת ספטמבר 2026. עמ׳ 372–400: תקנות העמסה והגנה ותוספות; עמ׳ 137–138: לולאת תקלה. כל ״עמ׳״ בספר הוא מספר מודפס במהדורה שהועלתה; <a href="#book-pdf-map">מפת ההתאמה לעמודי ה־PDF</a> נמצאת בסעיף על הספר.</li>
     <li><bdi>[ה2] Schneider Electric: Practical values for a protective scheme</bdi>, תיאום זרמים והגנות.</li>
     <li><bdi>[ה3] ABB: Electrification Solutions, UK, MCB</bdi>, תחומי אופיינים B/C/D.</li>
     <li><bdi>[ה4] 2M Kablo: N2XY</bdi>, נתוני יצרן: נחושת, בידוד XLPE ומעטפת PVC.</li>

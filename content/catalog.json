@@ -33,6 +33,14 @@
           "summary": "מהצרכנים אל הזרם, המפסק והכבל המתאים: נתיכים ומפסקים, אופייני B/C/D, ההספקים P, Q ו־S, חיבור קבוצות צרכנים, ספר תקנות החשמל, מקדמי תיקון ותנאי ההגנה, ושני תרגילי מבחן: אונייה ואגף באיכילוב.",
           "file": "content/power-systems/lesson-03.html",
           "audio": "audio/power-systems/lesson-03.m4a"
+        },
+        {
+          "n": 4,
+          "title": "עומסים, הגנות וסלקטיביות",
+          "date": "2026-11-08",
+          "summary": "סימוני הזרם ותנאי ההגנה, אופייני B/C/D וכיול מפסק, ארבע דרכים לסלקטיביות: בזרם, בזמן, באנרגיה ובלוגיקה, ושני תרגילי מבחן פתורים: מחסן קירור (שנאי, כבלים במקביל, NYY ושיטת TT) ולוח תאורה לבית מלאכה.",
+          "file": "content/power-systems/lesson-04.html",
+          "audio": null
         }
       ]
     }
@@ -42,7 +50,7 @@
       "term": "הספק חשמלי",
       "aliases": ["P", "הספק", "ואט", "W", "watt", "הספק פעיל"],
       "def": "ההספק הפעיל: אנרגיה ליחידת זמן שעוברת לעבודה, לחימום או לתאורה, כולל הפסדים. נמדד בוואט (W). מהשטף: \\(P = \\Phi/\\eta_e\\).",
-      "where": ["power-systems/1/q-power", "power-systems/2/lamp-power", "power-systems/3/power-p"]
+      "where": ["power-systems/1/q-power", "power-systems/2/lamp-power", "power-systems/3/power-p", "power-systems/4/q6-total"]
     },
     {
       "term": "שטף אור",
@@ -54,13 +62,13 @@
       "term": "יעילות אורית",
       "aliases": ["η", "eta", "יעילות", "lm/W", "לומן לוואט", "נצילות אורית"],
       "def": "כמה לומן מקבלים מכל ואט (lm/W), ונקראת גם נצילות אורית. למשל 140 לומן לוואט: כל ואט נותן 140 לומן. לא לבלבל עם נצילות התאורה באחוזים.",
-      "where": ["power-systems/1/q-efficacy", "power-systems/2/efficacy-vs-utilization"]
+      "where": ["power-systems/1/q-efficacy", "power-systems/2/efficacy-vs-utilization", "power-systems/4/q6-p0"]
     },
     {
       "term": "עוצמת אור",
       "aliases": ["I", "Iα", "עוצמה", "קנדלה", "cd", "candela"],
       "def": "עוצמת האור בכיוון מסוים, בקנדלה (cd). היא תלויה בכיוון שבו הנורה מאירה, וקוראים אותה מגרף פיזור האור.",
-      "where": ["power-systems/1/q-intensity", "power-systems/2/ex3-d-intensity"]
+      "where": ["power-systems/1/q-intensity", "power-systems/2/ex3-d-intensity", "power-systems/4/q6-intensity"]
     },
     {
       "term": "רמת הארה",
@@ -144,13 +152,13 @@
       "term": "פעולה הפוכה",
       "aliases": ["tan⁻¹", "cos⁻¹", "arctan", "SHIFT", "טנגנס הפוך", "קוסינוס הפוך"],
       "def": "מחפשים זווית? משתמשים בפעולה ההפוכה. במחשבון: SHIFT ואז tan.",
-      "where": "power-systems/1/inverse"
+      "where": ["power-systems/1/inverse", "power-systems/4/q5-calculator"]
     },
     {
       "term": "מצב DEG במחשבון",
       "aliases": ["DEG", "מחשבון", "מעלות"],
       "def": "כשהזוויות במעלות, המחשבון צריך להיות במצב DEG.",
-      "where": ["power-systems/1/calculator", "power-systems/2/deg-note"]
+      "where": ["power-systems/1/calculator", "power-systems/2/deg-note", "power-systems/4/q5-calculator"]
     },
     {
       "term": "גרף פיזור האור",
@@ -168,7 +176,7 @@
       "term": "זווית מרחבית",
       "aliases": ["סטרדיאן", "ω", "אומגה", "sr", "2π", "4π", "כדור שלם", "חצי מרחב"],
       "def": "חצי מרחב הוא \\(2\\pi\\) סטרדיאן, וכדור שלם \\(4\\pi\\). בפיזור אחיד: \\(\\Phi = I\\omega\\).",
-      "where": ["power-systems/1/solid-angle", "power-systems/2/full-sphere"]
+      "where": ["power-systems/1/solid-angle", "power-systems/2/full-sphere", "power-systems/4/q6-half-circle"]
     },
     {
       "term": "LED",
@@ -210,7 +218,7 @@
       "term": "מקדם הספק",
       "aliases": ["cos φ", "PF", "מקדם", "cosφ", "cos phi"],
       "def": "היחס בין ההספק הפעיל להספק המדומה: \\(\\cos\\varphi = P/S\\). בחישובי עומסים הוא קובע את הזווית ואת S. בחישובי ההארה של שיעור 1 הוא לא נכנס, ואינו זווית קרן האור α.",
-      "where": ["power-systems/1/power-factor", "power-systems/3/cos-phi"]
+      "where": ["power-systems/1/power-factor", "power-systems/3/cos-phi", "power-systems/4/q5-compressors"]
     },
     {
       "term": "תאורה ישירה",
@@ -228,13 +236,13 @@
       "term": "גובה אפקטיבי",
       "aliases": ["h′", "h'", "גובה תלייה", "הנמכה", "משטח העבודה", "גובה עבודה"],
       "def": "המרחק מגוף התאורה אל משטח העבודה, ולא אל הרצפה: \\(h' = H - d - h_{work}\\).",
-      "where": "power-systems/2/effective-height"
+      "where": ["power-systems/2/effective-height", "power-systems/4/q6-height"]
     },
     {
       "term": "מקדם אולם",
       "aliases": ["Rk", "R_k", "מקדם האולם"],
       "def": "מתאר את הגאומטריה של החלל ובוחר שורה בטבלת הנצילות. בתאורה ישירה: \\(R_k = \\frac{2a+b}{6h'}\\). אין לו יחידה, והוא לא אחוז.",
-      "where": "power-systems/2/room-coefficient"
+      "where": ["power-systems/2/room-coefficient", "power-systems/4/q6-rk"]
     },
     {
       "term": "מקדמי החזר",
@@ -246,7 +254,7 @@
       "term": "נצילות התאורה",
       "aliases": ["η%", "נצילות", "נצילות תאורה", "טבלת נצילות"],
       "def": "האחוז שקוראים מטבלת הנצילות, לפי מקדם האולם והחזרי התקרה והקירות. נכנס לנוסחת מספר הגופים. לא לבלבל עם הנצילות האורית בלומן לוואט.",
-      "where": "power-systems/2/eta-table"
+      "where": ["power-systems/2/eta-table", "power-systems/4/q6-eta"]
     },
     {
       "term": "אינטרפולציה",
@@ -258,7 +266,7 @@
       "term": "מקדם הפחתה",
       "aliases": ["K", "מקדם ההפחתה", "מצב האבק", "אבק"],
       "def": "מקדם מטבלה לפי סוג התאורה (ישירה, שווה או בלתי ישירה), סוג הנורה ומצב האבק. נכנס לנוסחת מספר הגופים, והוא לא נצילות התאורה.",
-      "where": "power-systems/2/reduction-factor"
+      "where": ["power-systems/2/reduction-factor", "power-systems/4/q6-flux"]
     },
     {
       "term": "מספר גופי התאורה",
@@ -270,19 +278,19 @@
       "term": "שטף של גוף אחד",
       "aliases": ["Φ0", "Φ₀", "שטף לגוף"],
       "def": "כשמספר הגופים נתון: \\(\\Phi_0 = \\frac{E \\cdot a \\cdot b \\cdot 100}{n \\cdot \\eta\\% \\cdot K}\\).",
-      "where": "power-systems/2/flux-per-luminaire"
+      "where": ["power-systems/2/flux-per-luminaire", "power-systems/4/q6-phi0"]
     },
     {
       "term": "שטף אור כולל",
       "aliases": ["ΦT", "שטף כולל"],
       "def": "סכום השטפים של כל הגופים: \\(\\Phi_T = n \\cdot \\Phi_0\\).",
-      "where": "power-systems/2/total-flux"
+      "where": ["power-systems/2/total-flux", "power-systems/4/q6-flux"]
     },
     {
       "term": "מרווח בין גופי תאורה",
       "aliases": ["מרווח", "מרווחים", "חצי מרווח", "פיזור גופים", "מיקום גופים", "L", "W"],
       "def": "מחלקים את האורך במספר הגופים לאורך, \\(L = b/n_b\\), ואת הרוחב במספר הגופים לרוחב, \\(W = a/n_a\\). הגוף הראשון נמצא חצי מרווח מהקיר.",
-      "where": "power-systems/2/spacing"
+      "where": ["power-systems/2/spacing", "power-systems/4/q6-grid"]
     },
     {
       "term": "נתיך",
@@ -306,31 +314,31 @@
       "term": "הגנה תרמית",
       "aliases": ["תרמי", "פס דו־מתכתי", "bimetal"],
       "def": "פס דו־מתכתי מתחמם לאורך זמן ומתעקם, והמגע נפתח. מגיבה לעומס יתר: יותר זרם, ניתוק מהיר יותר.",
-      "where": "power-systems/3/thermal-trip"
+      "where": ["power-systems/3/thermal-trip", "power-systems/4/thermal-magnetic"]
     },
     {
       "term": "הגנה מגנטית",
       "aliases": ["מגנטי", "סליל"],
       "def": "זרם גבוה מאוד בסליל מפעיל מנגנון ניתוק מהיר, כשנחצה סף ההפעלה.",
-      "where": "power-systems/3/magnetic-trip"
+      "where": ["power-systems/3/magnetic-trip", "power-systems/4/thermal-magnetic"]
     },
     {
       "term": "עומס יתר",
       "aliases": ["העמסת יתר", "overload"],
       "def": "יותר צרכנים ממה שהקו תוכנן לשאת. אין הכרח שתהיה תקלה בבידוד, והוא אינו קצר.",
-      "where": "power-systems/3/overload"
+      "where": ["power-systems/3/overload", "power-systems/4/overload-vs-short"]
     },
     {
       "term": "קצר",
       "aliases": ["זרם קצר", "short"],
       "def": "מסלול תקלה בעל עכבה נמוכה, שעלול לגרום לזרם גדול מאוד. נדרשת הפסקה מהירה ומותאמת.",
-      "where": "power-systems/3/short-circuit"
+      "where": ["power-systems/3/short-circuit", "power-systems/4/overload-vs-short"]
     },
     {
       "term": "אופיין זמן–זרם",
       "aliases": ["אופיין", "B", "C", "D", "I/In", "עקומת ניתוק"],
       "def": "מראה כמה זמן יעבור עד הניתוק בכל זרם. הציר האופקי הוא \\(x = I/I_n\\). תחום מגנטי: B פי 3–5, C פי 5–10, D פי 10–20 מהזרם הנקוב.",
-      "where": "power-systems/3/trip-curves"
+      "where": ["power-systems/3/trip-curves", "power-systems/4/ranges-20a"]
     },
     {
       "term": "זרם התנעה",
@@ -342,31 +350,31 @@
       "term": "זרם עבודה",
       "aliases": ["Ib", "I_b", "Iβ"],
       "def": "הזרם הממושך שהעומס דורש. בתלת־מופעי מאוזן: \\(I_b = \\frac{S}{\\sqrt{3} \\cdot U}\\), כש־U הוא המתח בין פאזות.",
-      "where": "power-systems/3/working-current"
+      "where": ["power-systems/3/working-current", "power-systems/4/symbols"]
     },
     {
       "term": "זרם נקוב",
       "aliases": ["In", "I_n", "זרם כוונון"],
       "def": "הזרם הנקוב, או זרם הכוונון, של אמצעי ההגנה. בוחרים אותו מהרשימה כך ש־\\(I_b \\le I_n\\).",
-      "where": "power-systems/3/sym-in"
+      "where": ["power-systems/3/sym-in", "power-systems/4/symbols"]
     },
     {
       "term": "הספק היגבי",
       "aliases": ["Q", "kVAr", "ריאקטיבי"],
       "def": "חילופי אנרגיה עם שדות מגנטיים וחשמליים, בקילוואר (kVAr). גם הוא תורם לזרם.",
-      "where": "power-systems/3/power-q"
+      "where": ["power-systems/3/power-q", "power-systems/4/q5-compressors"]
     },
     {
       "term": "הספק מדומה",
       "aliases": ["S", "kVA", "משולש ההספקים"],
       "def": "גודל ההעמסה החשמלית מהשילוב של P ו־Q: \\(S = \\sqrt{P^2 + Q^2}\\), בקילוולט־אמפר (kVA). העומס על המקור ועל הכבלים אינו מדומה.",
-      "where": "power-systems/3/power-s"
+      "where": ["power-systems/3/power-s", "power-systems/4/group-power"]
     },
     {
       "term": "מקדם בו־זמניות",
       "aliases": ["K", "בו זמניות", "simultaneity"],
       "def": "החלק מהעומס שנלקח בחשבון כעומס משותף. נכנס לנוסחת הקבוצה \\(\\underline{S} = (nPK/\\cos\\varphi)\\angle\\varphi\\), והוא לא מקדם ההספק.",
-      "where": "power-systems/3/simultaneity"
+      "where": ["power-systems/3/simultaneity", "power-systems/4/group-power"]
     },
     {
       "term": "נצילות מנוע",
@@ -384,55 +392,55 @@
       "term": "חיבור הספקים",
       "aliases": ["חיבור קוטבי", "פאזורים", "P+jQ", "Σ"],
       "def": "מחברים הספקים בגודל ובזווית, במחשבון, ולא בחיבור רגיל: \\(5\\angle 0^\\circ + 5\\angle 60^\\circ = 8.66\\angle 30^\\circ\\). ברכיבים: \\(P_T = \\Sigma P_i\\), \\(Q_T = \\Sigma Q_i\\).",
-      "where": "power-systems/3/phasor-sum"
+      "where": ["power-systems/3/phasor-sum", "power-systems/4/group-power"]
     },
     {
       "term": "ספר תקנות החשמל",
       "aliases": ["תקנות החשמל", "חוק ותקנות", "תקנה 6", "תוספת שנייה", "תוספת שלישית"],
       "def": "״חוק ותקנות בנושא חשמל״. פותחים אותו כשמגיעים להתאמת ההגנה והכבלים: תקנה 6 בעמ׳ 372–373, מקדמי תיקון בעמ׳ 380–383, טבלאות זרם בעמ׳ 384–396, שיטות התקנה בעמ׳ 397–400.",
-      "where": "power-systems/3/regulations-book"
+      "where": ["power-systems/3/regulations-book", "power-systems/4/book-pages"]
     },
     {
       "term": "זרם מותר בכבל",
       "aliases": ["Iz", "I'z", "I′z"],
       "def": "\\(I_z\\) הוא הזרם המתמיד המרבי לפי הטבלה; \\(I'_z = C_T \\cdot I_z\\) הוא הערך אחרי התאמה לתנאי ההתקנה.",
-      "where": "power-systems/3/cable-limit"
+      "where": ["power-systems/3/cable-limit", "power-systems/4/q5-table"]
     },
     {
       "term": "מקדמי תיקון",
       "aliases": ["CT", "C_T", "C1", "C2", "C3", "C5", "C6", "C7", "טמפרטורת סביבה"],
       "def": "מתקנים את הזרם המותר לפי תנאי ההתקנה. בוחרים, לא אוספים: באוויר \\(C_T = C_1 \\cdot C_4\\), באדמה \\(C_T = C_2 \\cdot C_3 \\cdot C_g\\).",
-      "where": "power-systems/3/correction-factors"
+      "where": ["power-systems/3/correction-factors", "power-systems/4/q5-c1"]
     },
     {
       "term": "מקדם קיבוץ",
       "aliases": ["C4", "קיבוץ כבלים"],
       "def": "מקדם תיקון לכבלים שמחממים זה את זה (טבלה 4, עמ׳ 382). השורה לפי סידור הכבלים, והעמודה לפי מספרם. כשמשנים את מספר הכבלים, חוזרים אליו.",
-      "where": "power-systems/3/ichilov-c4"
+      "where": ["power-systems/3/ichilov-c4", "power-systems/4/q5-c4"]
     },
     {
       "term": "שיטת התקנה",
-      "aliases": ["שיטה ו", "טבלה 90.4", "תוספת 3"],
+      "aliases": ["שיטה ו", "טבלה 90.4", "תוספת 3", "שיטה ט״ו", "ט״ו", "מגש מחורר", "טבלה 90.8", "טבלה 90.3", "טבלה 70.8"],
       "def": "בוחרים אותה לפי התיאור והאיור בעמ׳ 397–400, והיא מפנה לטבלת הזרם. כבלים רב־גידיים בתעלה על קיר: שיטה ו׳, טבלה 90.4 ל־XLPE.",
-      "where": "power-systems/3/method-vav"
+      "where": ["power-systems/3/method-vav", "power-systems/4/q5-table"]
     },
     {
       "term": "זרם הבדיקה הגבוה",
       "aliases": ["I2", "I_2", "1.45"],
       "def": "הזרם שבו מובטחת פעולת המבטח בזמן המתאים. התנאי: \\(I_2 \\le 1.45 \\cdot I'_z\\). מא״ז: \\(I_2 = 1.45\\,I_n\\); מפסק מתכוונן: \\(1.3\\,I_n\\).",
-      "where": "power-systems/3/test-current"
+      "where": ["power-systems/3/test-current", "power-systems/4/protection-conditions"]
     },
     {
       "term": "תנאי ההגנה",
       "aliases": ["תנאי ההעמסה", "Ib ≤ In ≤ I'z"],
       "def": "\\(I_b \\le I_n \\le I'_z\\): ההגנה לא קטנה מזרם העבודה, ולא גדולה מיכולת הכבל אחרי התיקון. ובנוסף \\(I_2 \\le 1.45 \\cdot I'_z\\).",
-      "where": "power-systems/3/condition-1"
+      "where": ["power-systems/3/condition-1", "power-systems/4/protection-conditions"]
     },
     {
       "term": "סימון כבל",
-      "aliases": ["N2XY", "NAYY", "XLPE", "PVC", "2X"],
+      "aliases": ["N2XY", "NAYY", "XLPE", "PVC", "2X", "NYY"],
       "def": "A: אלומיניום (בלעדיו נחושת); 2X: בידוד XLPE של 90°C; Y: PVC. ב־N2XY מעטפת PVC אינה הופכת את הבידוד ל־70°C.",
-      "where": "power-systems/3/cable-marking"
+      "where": ["power-systems/3/cable-marking", "power-systems/4/nyy-vs-n2xy"]
     },
     {
       "term": "צבעי מוליכים",
@@ -443,8 +451,8 @@
     {
       "term": "כבלים במקביל",
       "aliases": ["מקביל", "N", "תקנה 8"],
-      "def": "כמה כבלי הזנה שלמים שנושאים יחד את הזרם (עמ׳ 374–375, תקנה 8). \\(I'_{z,total} = N \\cdot C_T \\cdot I_z\\). ‏N הוא מספר הכבלים, ו־n מספר הצרכנים.",
-      "where": "power-systems/3/parallel-cables"
+      "def": "כמה כבלי הזנה שלמים שנושאים יחד את הזרם (עמ׳ 374–375, תקנה 8). \\(I'_{z,total} = N \\cdot C_T \\cdot I_z\\): N הוא מספר הכבלים (בשיעור 4 הוא מסומן m), ו־n מספר הצרכנים.",
+      "where": ["power-systems/3/parallel-cables", "power-systems/4/q5-parallel"]
     },
     {
       "term": "מקדם העמסה",
@@ -456,13 +464,79 @@
       "term": "לולאת תקלה",
       "aliases": ["Z1", "Ik", "עמוד 138", "תקנה 42"],
       "def": "טבלת העזר בעמ׳ 137–138: לכל \\(I_n\\) מופיעים \\(Z_1\\) ו־\\(I_k\\), ו־\\(I_k \\cdot Z_1 \\approx 230\\,\\text{V}\\). היא אינה טבלת העמסה לבחירת חתך.",
-      "where": "power-systems/3/fault-loop"
+      "where": ["power-systems/3/fault-loop", "power-systems/4/q5-loop"]
     },
     {
       "term": "חתך מוליך",
       "aliases": ["שטח חתך", "ממ״ר", "mm²"],
       "def": "שטח המתכת של מוליך אחד, בממ״ר. לא קוטר הכבל ולא שטח המעטפת. בטבלאות מסוימות מסומן גם הוא S.",
-      "where": "power-systems/3/cable-section"
+      "where": ["power-systems/3/cable-section", "power-systems/4/q6-cable"]
+    },
+    {
+      "term": "סלקטיביות",
+      "aliases": ["תיאום הגנות", "selectivity", "בררנות"],
+      "def": "תיאום ההגנות לאורך מסלול ההזנה, כך שרק המבטח שמגן על הענף הפגוע ינתק, ויתר המתקן ימשיך לפעול.",
+      "where": "power-systems/4/selectivity"
+    },
+    {
+      "term": "סלקטיביות בזרם",
+      "aliases": ["דירוג זרמים", "ספי זרם"],
+      "def": "תיאום לפי ספי זרם: ככל שמתקרבים למקור ההזנה, הזרם הנקוב של המפסקים גבוה יותר. הדירוג לבדו אינו מוכיח סלקטיביות מלאה.",
+      "where": "power-systems/4/current-chain"
+    },
+    {
+      "term": "סלקטיביות בזמן",
+      "aliases": ["השהיה", "Δt", "delay"],
+      "def": "תיאום לפי זמני תגובה: ההגנה במעלה ההזנה מושהית, כדי שההגנה הקרובה לתקלה תפעל קודם.",
+      "where": "power-systems/4/time-selectivity"
+    },
+    {
+      "term": "סלקטיביות באנרגיה",
+      "aliases": ["אנרגיית קשת", "קשת חשמלית", "הגבלת זרם"],
+      "def": "תיאום זוג מפסקים בזרם קצר גבוה: המפסק הסמוך לתקלה מגביל את הזרם ואת האנרגיה ומנתק, והמפסק שמעליו נשאר בשירות.",
+      "where": "power-systems/4/energy-selectivity"
+    },
+    {
+      "term": "סלקטיביות בלוגיקה",
+      "aliases": ["בקר", "פקודת תיאום", "לוגיקה"],
+      "def": "בקר או יחידות הגנה מקבלים מידע על מיקום התקלה ומתאמים את הניתוק, כך שהענף הפגוע מנותק במהירות ובאופן מקומי.",
+      "where": "power-systems/4/logic-selectivity"
+    },
+    {
+      "term": "כוונון מפסק",
+      "aliases": ["Im", "IR", "xm", "xR", "סף מגנטי", "כוונון תרמי", "מפסק מתכוונן", "כיול"],
+      "def": "במפסק מתכוונן, \\(I_m = x_m \\cdot I_n\\) הוא הסף המגנטי ו־\\(I_R = x_R \\cdot I_n\\) הוא כוונון ההגנה התרמית. טווחי הכוונון תלויים בדגם.",
+      "where": "power-systems/4/settings-formulas"
+    },
+    {
+      "term": "הספק נקוב של שנאי",
+      "aliases": ["שנאי", "Sn", "התפתחות עתידית", "בחירת שנאי"],
+      "def": "ההספק המדומה שהשנאי מיועד לספק. בוחרים את הקטן מבין הערכים המוצעים שמכסה את הדרישה, כולל תוספת להתפתחות עתידית.",
+      "where": "power-systems/4/q5-transformer"
+    },
+    {
+      "term": "שיטת הארקה TT",
+      "aliases": ["TT", "הארקת הגנה", "אלקטרודת הארקה", "PE", "מוליך הגנה"],
+      "def": "מוליך ההגנה מחובר למסת האדמה באמצעות אלקטרודת המתקן, הנפרדת מהארקת מקור ההזנה. לכן למסלול התקלה דרך האדמה עכבה גבוהה יחסית.",
+      "where": "power-systems/4/q5-tt"
+    },
+    {
+      "term": "שרטוט חד־קווי",
+      "aliases": ["חד קווי", "חד־קווי", "שרטוט לוח", "תרשים לוח"],
+      "def": "שרטוט של לוח שבו קו אחד מייצג מעגל, עם המבטחים, הכבלים והחתכים שלו.",
+      "where": "power-systems/4/q6-sld"
+    },
+    {
+      "term": "מעגל סופי",
+      "aliases": ["מעגלים סופיים", "מעגל", "חלוקה למעגלים"],
+      "def": "מעגל שיוצא מהלוח אל הצרכנים. בלוח התאורה של שאלה 6 יש שלושה מעגלים חד־מופעיים, 15 גופים בכל אחד.",
+      "where": "power-systems/4/q6-circuits"
+    },
+    {
+      "term": "מזין",
+      "aliases": ["כבל מזין", "זרם המזין", "קו הזנה"],
+      "def": "הכבל שמזין לוח מהלוח שמעליו או מהשנאי. בשאלה 6 המזין התלת־מופעי נושא את כל הגופים, אבל בכל מופע עובר זרם של מעגל אחד.",
+      "where": "power-systems/4/q6-feeder-current"
     }
   ]
 }
