@@ -152,6 +152,7 @@
       <h2 class="list-title">נושאים</h2>
       <div class="cards">${catalog.topics.map(topicCard).join('')}</div>
       <a class="card concepts-link" href="#/concepts"><strong>כל המושגים</strong><span>${concepts.length} מושגים מכל השיעורים, לפי סדר הא״ב</span></a>`;
+    isolateNumbers(app);
     window.scrollTo(0, 0);
   }
   function topicCard(t) {
@@ -171,12 +172,14 @@
     app.innerHTML = `${crumbs([{ label: topic.title }])}
       <header class="page-head"><h1 tabindex="-1">${esc(topic.title)}</h1>${topic.subtitle ? `<p class="muted">${esc(topic.subtitle)}</p>` : ''}</header>
       <ol class="lesson-list">${topic.lessons.map(l => lessonItem(topic, l)).join('')}</ol>`;
+    isolateNumbers(app);
     window.scrollTo(0, 0);
   }
   function lessonItem(topic, l) {
     const result = load('quiz.' + lessonKey(topic, l));
     const meta = [fmtDate(l.date)];
-    if (l.audio) meta.push('🎧 פודקאסט');
+    const parts = audioParts(l);
+    if (parts.length) meta.push(parts.length > 1 ? `🎧 פודקאסט, ${parts.length} חלקים` : '🎧 פודקאסט');
     return `<li><a class="card lesson-card" href="${lessonHref(topic, l)}">
       <span class="lesson-num">${l.n}</span>
       <span class="lesson-info">
@@ -220,7 +223,7 @@
           <h1 tabindex="-1">${esc(lesson.title)}</h1>
           <div class="lesson-meta">${fmtDate(lesson.date)}</div>
         </header>
-        ${lesson.audio ? podcastHtml(lesson) : ''}
+        ${audioParts(lesson).length ? podcastHtml(audioParts(lesson)) : ''}
         <nav class="toc" aria-label="בשיעור הזה"><details${window.innerWidth > 640 ? ' open' : ''}><summary>בשיעור הזה</summary><ol>${toc}</ol></details></nav>
         <div class="lesson-body">${data.body}</div>
         ${here.length ? conceptsHtml(here, data) : ''}
@@ -241,7 +244,7 @@
     renderMath(root);
     isolateNumbers(root);
     if (data.quiz.length) setupQuiz(root.querySelector('.quiz'), data.quiz, key, topic, lesson);
-    if (lesson.audio) setupPodcast(root.querySelector('.podcast'), key);
+    if (audioParts(lesson).length) setupPodcast(root.querySelector('.podcast'), key, audioParts(lesson));
     goToPlace(place);
   }
 
@@ -395,16 +398,25 @@
   /* ---------- podcast */
 
   const SPEEDS = [1, 1.25, 1.5, 1.75, 2];
-  function podcastHtml(lesson) {
+  // a lesson's podcast in the catalog: one file, or a list of parts, each a file or {"title", "file"}
+  function audioParts(lesson) {
+    if (!lesson.audio) return [];
+    return [].concat(lesson.audio).map((p, i) => typeof p === 'string'
+      ? { title: `חלק ${i + 1}`, file: p }
+      : { title: p.title || `חלק ${i + 1}`, file: p.file });
+  }
+  function podcastHtml(parts) {
     return `<section class="card podcast" aria-label="פודקאסט השיעור">
-      <h2>🎧 פודקאסט השיעור</h2>
-      <audio controls preload="metadata" src="${esc(lesson.audio)}"></audio>
+      <h2>🎧 פודקאסט השיעור${parts.length > 1 ? ` <span class="pod-count">${parts.length} חלקים</span>` : ''}</h2>
+      ${parts.length > 1 ? `<div class="pod-parts" role="group" aria-label="חלקי הפודקאסט">${parts.map((p, i) =>
+        `<button type="button" class="pod-part" data-part="${i}" aria-pressed="false">${esc(p.title)}</button>`).join('')}</div>` : ''}
+      <audio controls preload="metadata" src="${esc(parts[0].file)}"></audio>
       <div class="speeds" role="group" aria-label="מהירות השמעה"><span class="speeds-label">מהירות:</span>
         ${SPEEDS.map(s => `<button type="button" class="speed" data-speed="${s}">${s}×</button>`).join('')}
       </div>
     </section>`;
   }
-  function setupPodcast(el, key) {
+  function setupPodcast(el, key, parts) {
     const audio = el.querySelector('audio');
     const setSpeed = s => {
       audio.defaultPlaybackRate = s;
@@ -412,21 +424,46 @@
       el.querySelectorAll('.speed').forEach(b => b.classList.toggle('on', Number(b.dataset.speed) === s));
     };
     setSpeed(load('speed') || 1);
+
+    // each part remembers where the last listen stopped; a lesson with parts also remembers which part
+    const posKey = i => parts.length > 1 ? `pos.${key}.${i}` : `pos.${key}`;
+    let part = 0, saved = 0;
+    function choose(i, play) {
+      part = i;
+      saved = 0;
+      if (parts.length > 1) save('part.' + key, i);
+      el.querySelectorAll('.pod-part').forEach(b => {
+        const on = Number(b.dataset.part) === i;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      if (audio.getAttribute('src') !== parts[i].file) audio.setAttribute('src', parts[i].file);
+      if (play) audio.play().catch(() => { /* the browser may ask for a tap first */ });
+    }
     el.addEventListener('click', e => {
       const b = e.target.closest('.speed');
       if (b) { const s = Number(b.dataset.speed); setSpeed(s); save('speed', s); }
+      const p = e.target.closest('.pod-part');
+      if (p && Number(p.dataset.part) !== part) {
+        const playing = !audio.paused;
+        save(posKey(part), audio.currentTime);
+        choose(Number(p.dataset.part), playing);
+      }
     });
-    // pick up where the last listen stopped
     audio.addEventListener('loadedmetadata', () => {
-      const t = load('pos.' + key);
+      const t = load(posKey(part));
       if (t > 5 && t < audio.duration - 5) audio.currentTime = t;
     });
-    let saved = 0;
     audio.addEventListener('timeupdate', () => {
-      if (Math.abs(audio.currentTime - saved) >= 5) { saved = audio.currentTime; save('pos.' + key, saved); }
+      if (Math.abs(audio.currentTime - saved) >= 5) { saved = audio.currentTime; save(posKey(part), saved); }
     });
-    audio.addEventListener('pause', () => save('pos.' + key, audio.currentTime));
-    audio.addEventListener('ended', () => save('pos.' + key, 0));
+    audio.addEventListener('pause', () => { if (!audio.ended) save(posKey(part), audio.currentTime); });
+    audio.addEventListener('ended', () => {
+      save(posKey(part), 0);
+      if (part < parts.length - 1) choose(part + 1, true); // on to the next part
+    });
+    const last = Number(load('part.' + key)) || 0;
+    choose(parts.length > 1 && last < parts.length ? last : 0, false);
   }
 
   /* ---------- search */

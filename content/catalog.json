@@ -41,6 +41,14 @@
           "summary": "סימוני הזרם ותנאי ההגנה, אופייני B/C/D וכיול מפסק, ארבע דרכים לסלקטיביות: בזרם, בזמן, באנרגיה ובלוגיקה, ושני תרגילי מבחן פתורים: מחסן קירור (שנאי, כבלים במקביל, NYY ושיטת TT) ולוח תאורה לבית מלאכה.",
           "file": "content/power-systems/lesson-04.html",
           "audio": null
+        },
+        {
+          "n": 5,
+          "title": "שיפור מקדם הספק",
+          "date": "2026-11-15",
+          "summary": "אותה עבודה, פחות זרם מהרשת: מה הקבל מקזז ואיפה מחברים אותו, כוכב ומשולש, חישוב פיצוי וקיבול, מתח נקוב לעומת מתח עבודה, נגדי פריקה, תקנות 44–47 לקבלים, בקר מקדם הספק ומתח יתר במנוע, ושתי שאלות מבחינות פתורות.",
+          "file": "content/power-systems/lesson-05.html",
+          "audio": ["audio/power-systems/lesson-05-1.m4a", "audio/power-systems/lesson-05-2.m4a", "audio/power-systems/lesson-05-3.m4a", "audio/power-systems/lesson-05-4.m4a"]
         }
       ]
     }
@@ -50,7 +58,7 @@
       "term": "הספק חשמלי",
       "aliases": ["P", "הספק", "ואט", "W", "watt", "הספק פעיל"],
       "def": "ההספק הפעיל: אנרגיה ליחידת זמן שעוברת לעבודה, לחימום או לתאורה, כולל הפסדים. נמדד בוואט (W). מהשטף: \\(P = \\Phi/\\eta_e\\).",
-      "where": ["power-systems/1/q-power", "power-systems/2/lamp-power", "power-systems/3/power-p", "power-systems/4/q6-total"]
+      "where": ["power-systems/1/q-power", "power-systems/2/lamp-power", "power-systems/3/power-p", "power-systems/4/q6-total", "power-systems/5/pqs-table"]
     },
     {
       "term": "שטף אור",
@@ -104,7 +112,7 @@
       "term": "משפט פיתגורס",
       "aliases": ["פיתגורס", "שורש"],
       "def": "במשולש ישר־זווית, היתר בריבוע שווה לסכום ריבועי הניצבים. כך מוצאים את המרחק על הקרקע: \\(l = \\sqrt{10^2 + 5^2}\\).",
-      "where": "power-systems/1/top-view"
+      "where": ["power-systems/1/top-view", "power-systems/5/pqs-formulas"]
     },
     {
       "term": "הזווית אלפא",
@@ -134,31 +142,31 @@
       "term": "סינוס",
       "aliases": ["sin"],
       "def": "מול חלקי יתר: \\(\\sin\\alpha = l/r\\).",
-      "where": "power-systems/1/trig-sin"
+      "where": ["power-systems/1/trig-sin", "power-systems/5/pqs-formulas"]
     },
     {
       "term": "קוסינוס",
       "aliases": ["cos"],
       "def": "ליד חלקי יתר: \\(\\cos\\alpha = h/r\\).",
-      "where": "power-systems/1/trig-cos"
+      "where": ["power-systems/1/trig-cos", "power-systems/5/pqs-formulas"]
     },
     {
       "term": "טנגנס",
       "aliases": ["tan", "tg"],
       "def": "מול חלקי ליד: \\(\\tan\\alpha = l/h\\). הסימון tg שעל הלוח הוא tan במחשבון.",
-      "where": "power-systems/1/trig-tan"
+      "where": ["power-systems/1/trig-tan", "power-systems/5/pqs-formulas"]
     },
     {
       "term": "פעולה הפוכה",
       "aliases": ["tan⁻¹", "cos⁻¹", "arctan", "SHIFT", "טנגנס הפוך", "קוסינוס הפוך"],
       "def": "מחפשים זווית? משתמשים בפעולה ההפוכה. במחשבון: SHIFT ואז tan.",
-      "where": ["power-systems/1/inverse", "power-systems/4/q5-calculator"]
+      "where": ["power-systems/1/inverse", "power-systems/4/q5-calculator", "power-systems/5/pf-calc-note"]
     },
     {
       "term": "מצב DEG במחשבון",
       "aliases": ["DEG", "מחשבון", "מעלות"],
       "def": "כשהזוויות במעלות, המחשבון צריך להיות במצב DEG.",
-      "where": ["power-systems/1/calculator", "power-systems/2/deg-note", "power-systems/4/q5-calculator"]
+      "where": ["power-systems/1/calculator", "power-systems/2/deg-note", "power-systems/4/q5-calculator", "power-systems/5/pf-calc-note"]
     },
     {
       "term": "גרף פיזור האור",
@@ -218,7 +226,7 @@
       "term": "מקדם הספק",
       "aliases": ["cos φ", "PF", "מקדם", "cosφ", "cos phi"],
       "def": "היחס בין ההספק הפעיל להספק המדומה: \\(\\cos\\varphi = P/S\\). בחישובי עומסים הוא קובע את הזווית ואת S. בחישובי ההארה של שיעור 1 הוא לא נכנס, ואינו זווית קרן האור α.",
-      "where": ["power-systems/1/power-factor", "power-systems/3/cos-phi", "power-systems/4/q5-compressors"]
+      "where": ["power-systems/1/power-factor", "power-systems/3/cos-phi", "power-systems/4/q5-compressors", "power-systems/5/pf-not-efficiency"]
     },
     {
       "term": "תאורה ישירה",
@@ -356,19 +364,19 @@
       "term": "זרם נקוב",
       "aliases": ["In", "I_n", "זרם כוונון"],
       "def": "הזרם הנקוב, או זרם הכוונון, של אמצעי ההגנה. בוחרים אותו מהרשימה כך ש־\\(I_b \\le I_n\\).",
-      "where": ["power-systems/3/sym-in", "power-systems/4/symbols"]
+      "where": ["power-systems/3/sym-in", "power-systems/4/symbols", "power-systems/5/ex2-breaker"]
     },
     {
       "term": "הספק היגבי",
       "aliases": ["Q", "kVAr", "ריאקטיבי"],
       "def": "חילופי אנרגיה עם שדות מגנטיים וחשמליים, בקילוואר (kVAr). גם הוא תורם לזרם.",
-      "where": ["power-systems/3/power-q", "power-systems/4/q5-compressors"]
+      "where": ["power-systems/3/power-q", "power-systems/4/q5-compressors", "power-systems/5/pqs-table"]
     },
     {
       "term": "הספק מדומה",
       "aliases": ["S", "kVA", "משולש ההספקים"],
       "def": "גודל ההעמסה החשמלית מהשילוב של P ו־Q: \\(S = \\sqrt{P^2 + Q^2}\\), בקילוולט־אמפר (kVA). העומס על המקור ועל הכבלים אינו מדומה.",
-      "where": ["power-systems/3/power-s", "power-systems/4/group-power"]
+      "where": ["power-systems/3/power-s", "power-systems/4/group-power", "power-systems/5/pqs-table"]
     },
     {
       "term": "מקדם בו־זמניות",
@@ -380,7 +388,7 @@
       "term": "נצילות מנוע",
       "aliases": ["η", "הספק יוצא", "הספק נכנס", "Pout"],
       "def": "היחס בין ההספק השימושי ביציאה להספק החשמלי הנכנס: \\(P_{in} = P_{out}/\\eta\\). משתמשים בה רק כשנתון הספק מכני ביציאה.",
-      "where": "power-systems/3/efficiency"
+      "where": ["power-systems/3/efficiency", "power-systems/5/pf-not-efficiency"]
     },
     {
       "term": "שעות עבודה",
@@ -392,13 +400,13 @@
       "term": "חיבור הספקים",
       "aliases": ["חיבור קוטבי", "פאזורים", "P+jQ", "Σ"],
       "def": "מחברים הספקים בגודל ובזווית, במחשבון, ולא בחיבור רגיל: \\(5\\angle 0^\\circ + 5\\angle 60^\\circ = 8.66\\angle 30^\\circ\\). ברכיבים: \\(P_T = \\Sigma P_i\\), \\(Q_T = \\Sigma Q_i\\).",
-      "where": ["power-systems/3/phasor-sum", "power-systems/4/group-power"]
+      "where": ["power-systems/3/phasor-sum", "power-systems/4/group-power", "power-systems/5/ex2-complex"]
     },
     {
       "term": "ספר תקנות החשמל",
       "aliases": ["תקנות החשמל", "חוק ותקנות", "תקנה 6", "תוספת שנייה", "תוספת שלישית"],
       "def": "״חוק ותקנות בנושא חשמל״. פותחים אותו כשמגיעים להתאמת ההגנה והכבלים: תקנה 6 בעמ׳ 372–373, מקדמי תיקון בעמ׳ 380–383, טבלאות זרם בעמ׳ 384–396, שיטות התקנה בעמ׳ 397–400.",
-      "where": ["power-systems/3/regulations-book", "power-systems/4/book-pages"]
+      "where": ["power-systems/3/regulations-book", "power-systems/4/book-pages", "power-systems/5/regs-193"]
     },
     {
       "term": "זרם מותר בכבל",
@@ -537,6 +545,108 @@
       "aliases": ["כבל מזין", "זרם המזין", "קו הזנה"],
       "def": "הכבל שמזין לוח מהלוח שמעליו או מהשנאי. בשאלה 6 המזין התלת־מופעי נושא את כל הגופים, אבל בכל מופע עובר זרם של מעגל אחד.",
       "where": "power-systems/4/q6-feeder-current"
+    },
+    {
+      "term": "שיפור מקדם הספק",
+      "aliases": ["שיפור מקדם ההספק", "תיקון מקדם הספק", "קיזוז", "פיצוי", "פיצוי היגבי"],
+      "def": "פיצוי היגבי, בדרך כלל בקבלים, כדי שהרשת תספק פחות הספק היגבי ופחות זרם לאותה עבודה: \\(Q_2 = Q_1 - Q_C\\). ההספק הפעיל נשאר בקירוב קבוע.",
+      "where": "power-systems/5/compensation-idea"
+    },
+    {
+      "term": "סוללת קבלים",
+      "aliases": ["קבל", "קבלים", "QC", "Qc", "הספק הקבל", "סוללה"],
+      "def": "קבלים שמחוברים יחד לפיצוי. הפיצוי הנדרש: \\(Q_C = P(\\tan\\varphi_1 - \\tan\\varphi_2)\\).",
+      "where": "power-systems/5/qc-formula"
+    },
+    {
+      "term": "מיקום הקבלים",
+      "aliases": ["פיצוי יחידני", "פיצוי קבוצתי", "פיצוי מרכזי", "יחידנית", "קבוצתית", "מרכזית"],
+      "def": "יחידני ליד צרכן, קבוצתי בלוח משנה, מרכזי בלוח הראשי. הזרם קטן רק בהזנה שמעל נקודת החיבור.",
+      "where": "power-systems/5/placement-text"
+    },
+    {
+      "term": "כוכב ומשולש",
+      "aliases": ["כוכב", "משולש", "Y", "Δ", "Uph", "מתח מופעי", "מתח שלוב"],
+      "def": "בכוכב המתח על כל קבל הוא \\(U/\\sqrt{3}\\), ובמשולש \\(U\\). לאותו פיצוי, בכוכב צריך קיבול גדול פי 3: \\(C_Y = 3C_\\Delta\\).",
+      "where": "power-systems/5/star-delta-table"
+    },
+    {
+      "term": "קיבול",
+      "aliases": ["C", "פאראד", "μF", "מיקרופאראד", "mF"],
+      "def": "בפאראד. לכל קבל בסוללה: \\(C = Q_C/(3 \\cdot 2\\pi f \\cdot U_{ph}^2)\\), כש־\\(Q_C\\) ב־VAr. 1 mF = 1000 μF.",
+      "where": "power-systems/5/capacitance"
+    },
+    {
+      "term": "מתח נקוב של קבל",
+      "aliases": ["Un", "מתח נקוב", "מתח עבודה", "שינוי מתח", "דירוג סוללה"],
+      "def": "המתח שלגביו היצרן מציין את ההספק. במתח אחר: \\(Q_{actual} = Q_n (U/U_n)^2\\).",
+      "where": "power-systems/5/rated-actual"
+    },
+    {
+      "term": "נגד פריקה",
+      "aliases": ["פריקה", "פריקת קבל", "נגדי פריקה", "U0", "Uc"],
+      "def": "נגד במקביל לקבל, שהופך את האנרגיה האגורה לחום אחרי הניתוק: \\(R = -t/(C \\ln(U_c/U_0))\\).",
+      "where": "power-systems/5/discharge-formula"
+    },
+    {
+      "term": "דעיכה מעריכית",
+      "aliases": ["ln", "לוגריתם", "RC"],
+      "def": "\\(U_c(t) = U_0 e^{-t/(RC)}\\): המתח יורד מהר בהתחלה ולאט בהמשך. ln מופיע כשמבודדים את R או את C.",
+      "where": "power-systems/5/decay"
+    },
+    {
+      "term": "זרם הקבל",
+      "aliases": ["IC", "Ic", "זרם בקבל", "זרם הסוללה"],
+      "def": "זרם הקו של סוללה מאוזנת: \\(I_C = Q_C/(\\sqrt{3}\\,U_L)\\). זה הזרם של מעגל הקבלים, לא של המפעל כולו.",
+      "where": "power-systems/5/ic-formula"
+    },
+    {
+      "term": "מבטח למעגל קבל",
+      "aliases": ["1.43", "תקנה 44", "תקנה 46", "מגעון", "מגען", "מפסק לקבל"],
+      "def": "לפי תקנות 44 ו־46(א): מפסק או מגעון, ומבטח, של לפחות 1.43 כפול הזרם הנקוב של הקבל. אינו כלל למפסק הראשי של המפעל.",
+      "where": "power-systems/5/reg-46"
+    },
+    {
+      "term": "אמצעי פריקה",
+      "aliases": ["תקנה 47", "תקנה 45", "50 וולט", "דקה אחת"],
+      "def": "לפי תקנה 47: בתוך דקה אחת לכל היותר אחרי הניתוק, המתח על הקבל לא יעלה על 50 וולט. אמצעי הפריקה מחוברים קבוע או מתחברים אוטומטית.",
+      "where": "power-systems/5/reg-47"
+    },
+    {
+      "term": "בקר מקדם הספק",
+      "aliases": ["בקר", "דרגות קבלים", "דרגות", "סוללה מדורגת"],
+      "def": "מחליט אילו דרגות קבלים לחבר, לפי מדידת מתח וזרם והיעד, כדי שהפיצוי יתאים לעומס המשתנה.",
+      "where": "power-systems/5/pf-controller-lead"
+    },
+    {
+      "term": "מנוע השראה",
+      "aliases": ["סטטור", "רוטור", "מרווח אוויר", "מומנט"],
+      "def": "מנוע שבו סלילי הסטטור יוצרים שדה מגנטי מסתובב, שקשור להיווצרות זרמים ברוטור ולמומנט.",
+      "where": "power-systems/5/motor-parts"
+    },
+    {
+      "term": "שטף מגנטי",
+      "aliases": ["שטף", "Φ", "U/f", "שדה מגנטי"],
+      "def": "מתאר את השדה המגנטי שעובר דרך שטח. במנוע, בתדר קבוע, \\(\\Phi \\propto U/f\\): מתח גבוה יותר מחייב שטף גדול יותר.",
+      "where": "power-systems/5/magnetic-flux"
+    },
+    {
+      "term": "רוויה מגנטית",
+      "aliases": ["רוויה", "זרם מגנוט", "Iμ"],
+      "def": "סמוך לרוויה, עוד מעט שטף דורש הרבה יותר זרם מגנוט, ולכן יותר הפסדים וחימום.",
+      "where": "power-systems/5/saturation-curve"
+    },
+    {
+      "term": "פיצוי יתר",
+      "aliases": ["עודף פיצוי", "פיצוי קיבולי", "מתח יתר"],
+      "def": "יותר מדי פיצוי קיבולי עלול להעלות את המתח בנקודת החיבור, ומתח יתר מזיק למנועי השראה.",
+      "where": "power-systems/5/overcompensation"
+    },
+    {
+      "term": "מנוע סינכרוני",
+      "aliases": ["מנוע סינכרוני בריקם", "גנרטור סינכרוני", "עירור"],
+      "def": "בעירור מתאים, מנוע סינכרוני בריקם מספק Q קיבולי; אחת מארבע דרכי השיפור שהוזכרו בכיתה.",
+      "where": "power-systems/5/four-ways"
     }
   ]
 }

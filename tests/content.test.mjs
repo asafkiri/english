@@ -48,7 +48,13 @@ test('catalog: topics and lessons are complete', () => {
       assert.ok(l.title, `${t.id}/${l.n}: title`);
       assert.match(l.date, /^\d{4}-\d{2}-\d{2}$/, `${t.id}/${l.n}: date`);
       assert.ok(existsSync(new URL(l.file, root)), `${l.file} exists`);
-      if (l.audio) assert.ok(existsSync(new URL(l.audio, root)), `${l.audio} exists`);
+      // a podcast is one file, or a list of parts: each a file or {"title", "file"}
+      const parts = [].concat(l.audio || []);
+      if (Array.isArray(l.audio)) assert.ok(parts.length > 0, `${t.id}/${l.n}: audio list is empty`);
+      for (const p of parts) {
+        const file = typeof p === 'string' ? p : p && p.file;
+        assert.ok(file && existsSync(new URL(file, root)), `${t.id}/${l.n}: podcast ${file} exists`);
+      }
     }
   }
 });
