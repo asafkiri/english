@@ -401,15 +401,18 @@
   // a lesson's podcast in the catalog: one file, or a list of parts, each a file or {"title", "file"}
   function audioParts(lesson) {
     if (!lesson.audio) return [];
+    // a part is a file, or {title, file}; the buttons say "חלק 1", "חלק 2", … and a title, when given,
+    // is shown in full under them for the part that is on
     return [].concat(lesson.audio).map((p, i) => typeof p === 'string'
-      ? { title: `חלק ${i + 1}`, file: p }
-      : { title: p.title || `חלק ${i + 1}`, file: p.file });
+      ? { label: `חלק ${i + 1}`, title: '', file: p }
+      : { label: `חלק ${i + 1}`, title: p.title || '', file: p.file });
   }
   function podcastHtml(parts) {
     return `<section class="card podcast" aria-label="פודקאסט השיעור">
       <h2>🎧 פודקאסט השיעור${parts.length > 1 ? ` <span class="pod-count">${parts.length} חלקים</span>` : ''}</h2>
       ${parts.length > 1 ? `<div class="pod-parts" role="group" aria-label="חלקי הפודקאסט">${parts.map((p, i) =>
-        `<button type="button" class="pod-part" data-part="${i}" aria-pressed="false">${esc(p.title)}</button>`).join('')}</div>` : ''}
+        `<button type="button" class="pod-part" data-part="${i}" aria-pressed="false"${p.title ? ` title="${esc(p.title)}"` : ''}>${esc(p.label)}</button>`).join('')}</div>` : ''}
+      ${parts.some(p => p.title) ? '<p class="pod-now" aria-live="polite"></p>' : ''}
       <audio controls preload="metadata" src="${esc(parts[0].file)}"></audio>
       <div class="speeds" role="group" aria-label="מהירות השמעה"><span class="speeds-label">מהירות:</span>
         ${SPEEDS.map(s => `<button type="button" class="speed" data-speed="${s}">${s}×</button>`).join('')}
@@ -437,6 +440,11 @@
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', String(on));
       });
+      const now = el.querySelector('.pod-now');
+      if (now) {
+        now.innerHTML = parts[i].title
+          ? `<span class="pod-now-n">${esc(parts[i].label)}</span> ${esc(parts[i].title)}` : '';
+      }
       if (audio.getAttribute('src') !== parts[i].file) audio.setAttribute('src', parts[i].file);
       if (play) audio.play().catch(() => { /* the browser may ask for a tap first */ });
     }

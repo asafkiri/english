@@ -57,6 +57,14 @@
           "summary": "שאלת מה״ט מלאה על לוח של מרכז אנרגיה: עומס ומפסק, ארבעה כבלי אלומיניום במקביל, מפל מתח בנוסחת קנאפ, קיזוז מרכזי בסוללות של 20kVAr ושרטוט לוח הקבלים. ואחריה הארקות: חישמול, N, PE ו־PEN, שיטות TT ו־TN, הארקת יסוד ופה״פ, ושאר אמצעי ההגנה.",
           "file": "content/power-systems/lesson-06.html",
           "audio": null
+        },
+        {
+          "n": 7,
+          "title": "להבין את ההגנות",
+          "date": "2026-11-29",
+          "summary": "הזרם צריך דרך חזרה: שיטות ההגנה בפני חישמול, TT, איפוס, זינה צפה, הפרד מגן, מתח נמוך מאוד, בידוד מגן ופחת, עם ההפניות לתקנות. במחשבון: זרם האפס, הספק עם צמוד, ומילמן לנתק באפס. שלוש שאלות מה״ט פתורות.",
+          "file": "content/power-systems/lesson-07.html",
+          "audio": [{"title": "האדמה לא בולעת", "file": "audio/power-systems/lesson-07-1.m4a"}, {"title": "איך מונעים התחשמלות ללא ניתוק החשמל", "file": "audio/power-systems/lesson-07-2.m4a"}, {"title": "איך עובדים מפסק פחת ובידוד כפול", "file": "audio/power-systems/lesson-07-3.m4a"}, {"title": "איך הארקה ומפסק פחת מונעים התחשמלות", "file": "audio/power-systems/lesson-07-4.m4a"}]
         }
       ]
     }
@@ -66,7 +74,7 @@
       "term": "הספק חשמלי",
       "aliases": ["P", "הספק", "ואט", "W", "watt", "הספק פעיל"],
       "def": "ההספק הפעיל: אנרגיה ליחידת זמן שעוברת לעבודה, לחימום או לתאורה, כולל הפסדים. נמדד בוואט (W). מהשטף: \\(P = \\Phi/\\eta_e\\).",
-      "where": ["power-systems/1/q-power", "power-systems/2/lamp-power", "power-systems/3/power-p", "power-systems/4/q6-total", "power-systems/5/pqs-table", "power-systems/6/loads-formula"]
+      "where": ["power-systems/1/q-power", "power-systems/2/lamp-power", "power-systems/3/power-p", "power-systems/4/q6-total", "power-systems/5/pqs-table", "power-systems/6/loads-formula", "power-systems/7/power-symbols"]
     },
     {
       "term": "שטף אור",
@@ -168,13 +176,13 @@
       "term": "פעולה הפוכה",
       "aliases": ["tan⁻¹", "cos⁻¹", "arctan", "SHIFT", "טנגנס הפוך", "קוסינוס הפוך"],
       "def": "מחפשים זווית? משתמשים בפעולה ההפוכה. במחשבון: SHIFT ואז tan.",
-      "where": ["power-systems/1/inverse", "power-systems/4/q5-calculator", "power-systems/5/pf-calc-note"]
+      "where": ["power-systems/1/inverse", "power-systems/4/q5-calculator", "power-systems/5/pf-calc-note", "power-systems/7/ex2-a-power"]
     },
     {
       "term": "מצב DEG במחשבון",
       "aliases": ["DEG", "מחשבון", "מעלות"],
       "def": "כשהזוויות במעלות, המחשבון צריך להיות במצב DEG.",
-      "where": ["power-systems/1/calculator", "power-systems/2/deg-note", "power-systems/4/q5-calculator", "power-systems/5/pf-calc-note", "power-systems/6/drop-calc-note"]
+      "where": ["power-systems/1/calculator", "power-systems/2/deg-note", "power-systems/4/q5-calculator", "power-systems/5/pf-calc-note", "power-systems/6/drop-calc-note", "power-systems/7/cmplx-mode"]
     },
     {
       "term": "גרף פיזור האור",
@@ -234,7 +242,7 @@
       "term": "מקדם הספק",
       "aliases": ["cos φ", "PF", "מקדם", "cosφ", "cos phi"],
       "def": "היחס בין ההספק הפעיל להספק המדומה: \\(\\cos\\varphi = P/S\\). בחישובי עומסים הוא קובע את הזווית ואת S. בחישובי ההארה של שיעור 1 הוא לא נכנס, ואינו זווית קרן האור α.",
-      "where": ["power-systems/1/power-factor", "power-systems/3/cos-phi", "power-systems/4/q5-compressors", "power-systems/5/pf-not-efficiency", "power-systems/6/pf-check"]
+      "where": ["power-systems/1/power-factor", "power-systems/3/cos-phi", "power-systems/4/q5-compressors", "power-systems/5/pf-not-efficiency", "power-systems/6/pf-check", "power-systems/7/total-pf"]
     },
     {
       "term": "תאורה ישירה",
@@ -324,7 +332,7 @@
       "term": "מא״ז ומאמ״ת",
       "aliases": ["מאז", "מאמת", "MCB", "MCCB"],
       "def": "מא״ז: מפסק אוטומטי זעיר, ללא כוונון. מאמ״ת: מפסק אוטומטי תרמי־מגנטי, ויש דגמים עם הגנות מתכווננות.",
-      "where": "power-systems/3/mcb"
+      "where": ["power-systems/3/mcb", "power-systems/7/rcd-vs-mcb"]
     },
     {
       "term": "הגנה תרמית",
@@ -372,19 +380,19 @@
       "term": "זרם נקוב",
       "aliases": ["In", "I_n", "זרם כוונון"],
       "def": "הזרם הנקוב, או זרם הכוונון, של אמצעי ההגנה. בוחרים אותו מהרשימה כך ש־\\(I_b \\le I_n\\).",
-      "where": ["power-systems/3/sym-in", "power-systems/4/symbols", "power-systems/5/ex2-breaker", "power-systems/6/breaker-500"]
+      "where": ["power-systems/3/sym-in", "power-systems/4/symbols", "power-systems/5/ex2-breaker", "power-systems/6/breaker-500", "power-systems/7/rcd-marks-table"]
     },
     {
       "term": "הספק היגבי",
       "aliases": ["Q", "kVAr", "ריאקטיבי"],
       "def": "חילופי אנרגיה עם שדות מגנטיים וחשמליים, בקילוואר (kVAr). גם הוא תורם לזרם.",
-      "where": ["power-systems/3/power-q", "power-systems/4/q5-compressors", "power-systems/5/pqs-table", "power-systems/6/loads-formula"]
+      "where": ["power-systems/3/power-q", "power-systems/4/q5-compressors", "power-systems/5/pqs-table", "power-systems/6/loads-formula", "power-systems/7/power-symbols"]
     },
     {
       "term": "הספק מדומה",
       "aliases": ["S", "kVA", "משולש ההספקים"],
       "def": "גודל ההעמסה החשמלית מהשילוב של P ו־Q: \\(S = \\sqrt{P^2 + Q^2}\\), בקילוולט־אמפר (kVA). העומס על המקור ועל הכבלים אינו מדומה.",
-      "where": ["power-systems/3/power-s", "power-systems/4/group-power", "power-systems/5/pqs-table", "power-systems/6/q2-a-total"]
+      "where": ["power-systems/3/power-s", "power-systems/4/group-power", "power-systems/5/pqs-table", "power-systems/6/q2-a-total", "power-systems/7/power-symbols"]
     },
     {
       "term": "מקדם בו־זמניות",
@@ -408,13 +416,13 @@
       "term": "חיבור הספקים",
       "aliases": ["חיבור קוטבי", "פאזורים", "P+jQ", "Σ"],
       "def": "מחברים הספקים בגודל ובזווית, במחשבון, ולא בחיבור רגיל: \\(5\\angle 0^\\circ + 5\\angle 60^\\circ = 8.66\\angle 30^\\circ\\). ברכיבים: \\(P_T = \\Sigma P_i\\), \\(Q_T = \\Sigma Q_i\\).",
-      "where": ["power-systems/3/phasor-sum", "power-systems/4/group-power", "power-systems/5/ex2-complex"]
+      "where": ["power-systems/3/phasor-sum", "power-systems/4/group-power", "power-systems/5/ex2-complex", "power-systems/7/total-pf"]
     },
     {
       "term": "ספר תקנות החשמל",
       "aliases": ["תקנות החשמל", "חוק ותקנות", "תקנה 6", "תוספת שנייה", "תוספת שלישית"],
       "def": "״חוק ותקנות בנושא חשמל״. פותחים אותו כשמגיעים להתאמת ההגנה והכבלים: תקנה 6 בעמ׳ 372–373, מקדמי תיקון בעמ׳ 380–383, טבלאות זרם בעמ׳ 384–396, שיטות התקנה בעמ׳ 397–400.",
-      "where": ["power-systems/3/regulations-book", "power-systems/4/book-pages", "power-systems/5/regs-193", "power-systems/6/book-note"]
+      "where": ["power-systems/3/regulations-book", "power-systems/4/book-pages", "power-systems/5/regs-193", "power-systems/6/book-note", "power-systems/7/book-refs"]
     },
     {
       "term": "זרם מותר בכבל",
@@ -456,13 +464,13 @@
       "term": "סימון כבל",
       "aliases": ["N2XY", "NAYY", "XLPE", "PVC", "2X", "NYY", "NA2XY", "חמרן"],
       "def": "A: אלומיניום (בלעדיו נחושת); 2X: בידוד XLPE של 90°C; Y: PVC. ב־N2XY מעטפת PVC אינה הופכת את הבידוד ל־70°C.",
-      "where": ["power-systems/3/cable-marking", "power-systems/4/nyy-vs-n2xy", "power-systems/6/aluminium-note"]
+      "where": ["power-systems/3/cable-marking", "power-systems/4/nyy-vs-n2xy", "power-systems/6/aluminium-note", "power-systems/7/cables"]
     },
     {
       "term": "צבעי מוליכים",
       "aliases": ["צבעים", "פאזה", "אפס", "צהוב ירוק"],
       "def": "כפי שנרשמו בלוח: פאזה חום (ובתלת־מופעי גם חום־כתום וחום־שחור), אפס כחול, הגנה צהוב־ירוק. צבע בלבד אינו זיהוי בטוח במתקן קיים.",
-      "where": "power-systems/3/conductor-colors"
+      "where": ["power-systems/3/conductor-colors", "power-systems/7/ex3-d"]
     },
     {
       "term": "כבלים במקביל",
@@ -480,7 +488,7 @@
       "term": "לולאת תקלה",
       "aliases": ["Z1", "Ik", "עמוד 138", "תקנה 42"],
       "def": "טבלת העזר בעמ׳ 137–138: לכל \\(I_n\\) מופיעים \\(Z_1\\) ו־\\(I_k\\), ו־\\(I_k \\cdot Z_1 \\approx 230\\,\\text{V}\\). היא אינה טבלת העמסה לבחירת חתך.",
-      "where": ["power-systems/3/fault-loop", "power-systems/4/q5-loop", "power-systems/6/fault-loop-tt"]
+      "where": ["power-systems/3/fault-loop", "power-systems/4/q5-loop", "power-systems/6/fault-loop-tt", "power-systems/7/tt-conditions"]
     },
     {
       "term": "חתך מוליך",
@@ -492,7 +500,7 @@
       "term": "סלקטיביות",
       "aliases": ["תיאום הגנות", "selectivity", "בררנות"],
       "def": "תיאום ההגנות לאורך מסלול ההזנה, כך שרק המבטח שמגן על הענף הפגוע ינתק, ויתר המתקן ימשיך לפעול.",
-      "where": "power-systems/4/selectivity"
+      "where": ["power-systems/4/selectivity", "power-systems/7/rcd-selectivity"]
     },
     {
       "term": "סלקטיביות בזרם",
@@ -504,7 +512,7 @@
       "term": "סלקטיביות בזמן",
       "aliases": ["השהיה", "Δt", "delay"],
       "def": "תיאום לפי זמני תגובה: ההגנה במעלה ההזנה מושהית, כדי שההגנה הקרובה לתקלה תפעל קודם.",
-      "where": "power-systems/4/time-selectivity"
+      "where": ["power-systems/4/time-selectivity", "power-systems/7/rcd-selectivity"]
     },
     {
       "term": "סלקטיביות באנרגיה",
@@ -534,7 +542,7 @@
       "term": "שיטת הארקה TT",
       "aliases": ["TT", "הארקת הגנה", "אלקטרודת הארקה"],
       "def": "מוליך ההגנה מחובר למסת האדמה באמצעות אלקטרודת המתקן, הנפרדת מהארקת מקור ההזנה. לכן למסלול התקלה דרך האדמה עכבה גבוהה יחסית.",
-      "where": ["power-systems/4/q5-tt", "power-systems/6/tt-lead"]
+      "where": ["power-systems/4/q5-tt", "power-systems/6/tt-lead", "power-systems/7/tt-lead"]
     },
     {
       "term": "שרטוט חד־קווי",
@@ -558,13 +566,13 @@
       "term": "שיפור מקדם הספק",
       "aliases": ["שיפור מקדם ההספק", "תיקון מקדם הספק", "קיזוז", "פיצוי", "פיצוי היגבי"],
       "def": "פיצוי היגבי, בדרך כלל בקבלים, כדי שהרשת תספק פחות הספק היגבי ופחות זרם לאותה עבודה: \\(Q_2 = Q_1 - Q_C\\). ההספק הפעיל נשאר בקירוב קבוע.",
-      "where": ["power-systems/5/compensation-idea", "power-systems/6/qc-needed"]
+      "where": ["power-systems/5/compensation-idea", "power-systems/6/qc-needed", "power-systems/7/ex2-c-calc"]
     },
     {
       "term": "סוללת קבלים",
       "aliases": ["קבל", "קבלים", "QC", "Qc", "הספק הקבל", "סוללה"],
       "def": "קבלים שמחוברים יחד לפיצוי. הפיצוי הנדרש: \\(Q_C = P(\\tan\\varphi_1 - \\tan\\varphi_2)\\).",
-      "where": ["power-systems/5/qc-formula", "power-systems/6/four-banks"]
+      "where": ["power-systems/5/qc-formula", "power-systems/6/four-banks", "power-systems/7/ex2-qc"]
     },
     {
       "term": "מיקום הקבלים",
@@ -576,13 +584,13 @@
       "term": "כוכב ומשולש",
       "aliases": ["כוכב", "משולש", "Y", "Δ", "Uph", "מתח מופעי", "מתח שלוב"],
       "def": "בכוכב המתח על כל קבל הוא \\(U/\\sqrt{3}\\), ובמשולש \\(U\\). לאותו פיצוי, בכוכב צריך קיבול גדול פי 3: \\(C_Y = 3C_\\Delta\\).",
-      "where": ["power-systems/5/star-delta-table", "power-systems/6/bank-capacitance"]
+      "where": ["power-systems/5/star-delta-table", "power-systems/6/bank-capacitance", "power-systems/7/ex2-delta"]
     },
     {
       "term": "קיבול",
       "aliases": ["C", "פאראד", "μF", "מיקרופאראד", "mF"],
       "def": "בפאראד. לכל קבל בסוללה: \\(C = Q_C/(3 \\cdot 2\\pi f \\cdot U_{ph}^2)\\), כש־\\(Q_C\\) ב־VAr. 1 mF = 1000 μF.",
-      "where": ["power-systems/5/capacitance", "power-systems/6/bank-capacitance"]
+      "where": ["power-systems/5/capacitance", "power-systems/6/bank-capacitance", "power-systems/7/ex2-cap"]
     },
     {
       "term": "מתח נקוב של קבל",
@@ -648,7 +656,7 @@
       "term": "פיצוי יתר",
       "aliases": ["עודף פיצוי", "פיצוי קיבולי", "מתח יתר"],
       "def": "יותר מדי פיצוי קיבולי עלול להעלות את המתח בנקודת החיבור, ומתח יתר מזיק למנועי השראה.",
-      "where": "power-systems/5/overcompensation"
+      "where": ["power-systems/5/overcompensation", "power-systems/7/ex2-e"]
     },
     {
       "term": "מנוע סינכרוני",
@@ -678,61 +686,61 @@
       "term": "חישמול",
       "aliases": ["מגע עקיף"],
       "def": "תקלה גורמת לגוף מתכתי נגיש להיות תחת מתח.",
-      "where": "power-systems/6/electrification"
+      "where": ["power-systems/6/electrification", "power-systems/7/tt-how"]
     },
     {
       "term": "התחשמלות",
       "aliases": ["זרם דרך הגוף", "הלם חשמלי"],
       "def": "זרם עובר דרך גוף האדם, כשהוא חלק ממסלול חשמלי. הסיכון תלוי בעוצמת הזרם, במשך החשיפה ובמסלול בגוף.",
-      "where": "power-systems/6/electrocution"
+      "where": ["power-systems/6/electrocution", "power-systems/7/loop-fig"]
     },
     {
       "term": "N, PE ו־PEN",
       "aliases": ["PEN", "PE", "N", "מוליך אפס", "מוליך הגנה", "מוליך משולב", "PEN קרוע"],
       "def": "N: מוליך האפס, חלק ממעגל העבודה. PE: מוליך ההגנה, מחובר למעטפות ואינו נושא זרם עבודה. PEN: ממלא את שני התפקידים.",
-      "where": "power-systems/6/conductors"
+      "where": ["power-systems/6/conductors", "power-systems/7/terms"]
     },
     {
       "term": "הארקת שיטה",
       "aliases": ["הארקת השיטה", "הארקת המקור"],
       "def": "חיבור נקודה במקור החשמל לאדמה, למשל נקודת האפס של השנאי. היא שונה מהארקת ההגנה של גופי המתכת.",
-      "where": "power-systems/6/earth-kinds"
+      "where": ["power-systems/6/earth-kinds", "power-systems/7/terms"]
     },
     {
       "term": "איפוס",
       "aliases": ["TN", "TN-S", "TN-C-S", "TN-C", "איפוס TN"],
       "def": "זרם התקלה חוזר למקור במסלול מתכתי, דרך PE או PEN. ב־TN-C-S ה־PEN נפרד ל־N ול־PE בכניסה למתקן, ומשם אין לחבר אותם שוב.",
-      "where": "power-systems/6/tn-lead"
+      "where": ["power-systems/6/tn-lead", "power-systems/7/tn-lead"]
     },
     {
       "term": "זינה צפה",
-      "aliases": ["IT", "משגוח בידוד"],
+      "aliases": ["IT"],
       "def": "המקור מבודד מהאדמה או מחובר דרך עכבה גבוהה, וגופי המתכת מוארקים. משגוח בידוד מתריע על תקלה ראשונה.",
-      "where": "power-systems/6/it"
+      "where": ["power-systems/6/it", "power-systems/7/it-lead"]
     },
     {
       "term": "מפסק מגן",
       "aliases": ["פחת", "ממסר פחת", "זרם דלף", "RCD"],
       "def": "משווה את הזרמים היוצאים והחוזרים, ומנתק בזרם דלף מתאים. מבטח מגיב לזרם יתר; פחת מגיב להפרש זרמים.",
-      "where": "power-systems/6/rcd-measure"
+      "where": ["power-systems/6/rcd-measure", "power-systems/7/rcd-lead"]
     },
     {
       "term": "הפרד מגן",
       "aliases": ["שנאי מבדל"],
       "def": "מקור מופרד, בדרך כלל שנאי מבדל, מזין מכשיר אחד. במעגל המופרד אין הארקת שיטה ואין הארקת הגנה.",
-      "where": "power-systems/6/separation"
+      "where": ["power-systems/6/separation", "power-systems/7/separation-lead"]
     },
     {
       "term": "מתח נמוך מאוד",
       "aliases": ["מתח מוגבל"],
       "def": "הגנה באמצעות מתח מוגבל ומקור מופרד, בתנאים שנקבעו. מתח נמוך לבדו אינו מגדיר את שיטת ההגנה.",
-      "where": "power-systems/6/elv"
+      "where": ["power-systems/6/elv", "power-systems/7/elv-lead"]
     },
     {
       "term": "בידוד מגן",
       "aliases": ["סוג II", "בידוד כפול", "בידוד מוגבר"],
       "def": "ציוד מסוג II בעל בידוד כפול או מוגבר, מסומן בריבוע בתוך ריבוע. אין מאריקים אותו.",
-      "where": "power-systems/6/double-insulation"
+      "where": ["power-systems/6/double-insulation", "power-systems/7/class-ii"]
     },
     {
       "term": "הארקת יסוד",
@@ -744,13 +752,103 @@
       "term": "פס השוואת פוטנציאלים",
       "aliases": ["פה״פ", "פהפ", "השוואת פוטנציאלים"],
       "def": "מרכז את החיבורים הנדרשים כדי לצמצם הפרשי מתח בין חלקים מוליכים. לפחות 7 ברגים, ו־2 יותר ממספר המוליכים.",
-      "where": "power-systems/6/equipotential"
+      "where": ["power-systems/6/equipotential", "power-systems/7/ex3-points"]
     },
     {
       "term": "התנגדות הארקה",
       "aliases": ["5 אוהם", "20 אוהם", "התנגדות אלקטרודה"],
       "def": "עד \\(5\\,\\Omega\\) לאלקטרודות הארקת השיטה ולאלקטרודה של TT, עם לולאה תקינה; עד \\(20\\,\\Omega\\) ברשת לאיפוס בלבד ולהארקת יסוד של מבנה מאופס.",
-      "where": "power-systems/6/earth-resistance"
+      "where": ["power-systems/6/earth-resistance", "power-systems/7/tn-limit"]
+    },
+    {
+      "term": "מסלול חזרה",
+      "aliases": ["דרך חזרה", "לולאה סגורה", "האדמה לא בולעת"],
+      "def": "זרם זורם רק במעגל סגור, מהמקור ובחזרה אליו. בתקלה דרך אדם, האדמה היא חלק מהדרך חזרה להארקת המקור; הזרם אינו נעלם בה.",
+      "where": "power-systems/7/return-question"
+    },
+    {
+      "term": "הארקת גוף",
+      "aliases": ["הארקת מעטפת", "מעטפת המכשיר", "הארקת הגוף"],
+      "def": "חיבור מעטפת המתכת של מכשיר למערכת ההגנה, דרך מוליך PE. שונה מהארקת שיטה, שמחברת נקודה במקור לאדמה.",
+      "where": "power-systems/7/terms"
+    },
+    {
+      "term": "משגוח בידוד",
+      "aliases": ["IMD", "משגוח", "סף המשגוח"],
+      "def": "מודד את הבידוד ברשת IT ומתריע כשהוא יורד מתחת לסף; אינו מנתק. כשההארקה מעל \\(5\\,\\Omega\\) או לא נמדדה, הסף \\(100\\,\\Omega/\\text{V}\\): ב־230V, \\(23\\,\\text{k}\\Omega\\).",
+      "where": "power-systems/7/imd-table"
+    },
+    {
+      "term": "קיבול לאדמה",
+      "aliases": ["מסלול קיבולי", "קיבול הכבל", "אורך מעגל מופרד"],
+      "def": "לכבל יש קיבול לאדמה שגדל עם האורך, ובזרם חילופין הוא מעביר זרם גם בלי מגע מתכתי. לכן בהפרד מגן \\(L \\cdot U_{max} \\le 100{,}000\\,\\text{V}\\cdot\\text{m}\\) ו־\\(L \\le 500\\,\\text{m}\\).",
+      "where": "power-systems/7/sep-cable"
+    },
+    {
+      "term": "גישור במכל מתכתי",
+      "aliases": ["גישור", "גישור גופים", "תקנה 60"],
+      "def": "בהפרד מגן בתוך מכל מתכתי מגשרים גוף מכשיר מיטלטל מסוג I למשטח העמידה, בנחושת גמישה של לפחות \\(4\\,\\text{mm}^2\\). זה גישור בין גופים, לא הארקת הדק חי.",
+      "where": "power-systems/7/sep-container"
+    },
+    {
+      "term": "זרם הפעלה נומינלי",
+      "aliases": ["IΔn", "רגישות", "רגישות הפחת", "30 mA", "זרם שיורי"],
+      "def": "הזרם השיורי \\(I_{\\Delta n}\\) שבו הפחת מיועד לנתק, למשל 0.03A, כלומר 30mA. אינו הזרם הנקוב של המפסק, למשל 25A, שהוא זרם הנשיאה.",
+      "where": "power-systems/7/rcd-marks-table"
+    },
+    {
+      "term": "סוגי פחת",
+      "aliases": ["Type A", "Type AC", "Type B", "Type F", "Type S", "RCCB", "RCBO", "פחת מושהה"],
+      "def": "לפי צורת זרם התקלה: AC לזרם חילופין סינוסואידלי; A גם לזרם ישר פועם; F גם לצורות ולתדרים משולבים; B גם לזרם ישר חלק. S מסמן פחת מושהה, לסלקטיביות.",
+      "where": "power-systems/7/rcd-types"
+    },
+    {
+      "term": "בדיקת פחת",
+      "aliases": ["TEST", "לחצן TEST", "לחיץ ביקורת", "זמן ניתוק", "זמני ניתוק"],
+      "def": "לחצן TEST בודק שהמנגנון פועל; מכשיר בדיקה מודד גם זרם וזמן ניתוק. בפחת כללי: ב־\\(1 \\times I_{\\Delta n}\\) עד 300ms, וב־\\(5 \\times I_{\\Delta n}\\) עד 40ms.",
+      "where": "power-systems/7/rcd-test-table"
+    },
+    {
+      "term": "פחת כהגנה בלעדית",
+      "aliases": ["הגנה בלעדית", "תקנה 68", "תקנה 69", "תקנה 70", "מתח מגע", "UL"],
+      "def": "מותרת רק במקרים שבתקנה 68. תקנה 70 נותנת שתי חלופות: \\(Z_{loop} \\le U_0/(10\\,I_{\\Delta n})\\), או \\(R_E \\le U_L/I_{\\Delta n}\\), עם \\(U_L\\) של 50V או 24V.",
+      "where": "power-systems/7/reg-68"
+    },
+    {
+      "term": "מספרים מרוכבים במחשבון",
+      "aliases": ["CMPLX", "Complex", "מצב מרוכב", "מספר מרוכב"],
+      "def": "מצב CMPLX, ובזוויות DEG. מחלקים מתח בעכבה ישירות, \\(I = U/Z\\), ומחברים זרמים עם הזוויות. במחשבון i הוא ה־j של החשמל.",
+      "where": "power-systems/7/cmplx-mode"
+    },
+    {
+      "term": "עכבה",
+      "aliases": ["Z", "R + jX", "אימפדנס"],
+      "def": "\\(Z = R + jX\\), באוהם: R התנגדות ו־X היגב. \\(+jX\\) השראי, \\(-jX\\) קיבולי.",
+      "where": "power-systems/7/calc-divide"
+    },
+    {
+      "term": "זרם באפס",
+      "aliases": ["IN", "I_N", "זרם האפס", "זרם במוליך האפס", "עומס לא מאוזן"],
+      "def": "הסכום המרוכב של זרמי הפאזות: \\(I_N = I_1 + I_2 + I_3\\). בעומסים לא מאוזנים הוא אינו אפס, גם כשמקדם ההספק קרוב ל־1.",
+      "where": "power-systems/7/neutral-sum"
+    },
+    {
+      "term": "צמוד מרוכב",
+      "aliases": ["צמוד", "I*", "S = UI*", "conjugate"],
+      "def": "אותו גודל, וזווית בסימן הפוך: \\(10\\angle{-30^\\circ}\\) נעשה \\(10\\angle{30^\\circ}\\). ההספק המרוכב הוא \\(S = UI^*\\), והזרם מהספק: \\(I = (S/U)^*\\).",
+      "where": "power-systems/7/conjugate"
+    },
+    {
+      "term": "נתק באפס",
+      "aliases": ["אפס קרוע", "קריעת אפס", "נקודת כוכב צפה", "תזוזת נקודת הכוכב"],
+      "def": "כשמוליך האפס נקטע, נקודת הכוכב של העומסים צפה ומתחי העומסים משתנים; עומס אחד יכול לקבל מתח קרוב למתח השלוב. מחשבים במילמן.",
+      "where": "power-systems/7/neutral-break-lead"
+    },
+    {
+      "term": "שיטת מילמן",
+      "aliases": ["מילמן", "Millman", "Vn", "מתח נקודת הכוכב"],
+      "def": "\\(V_n = \\dfrac{\\sum U_k/Z_k}{\\sum 1/Z_k}\\): המתח של נקודת הכוכב אחרי נתק באפס. ענף אדמה נכנס למכנה רק אם הוא מחבר בפועל את כוכב העומסים למקור.",
+      "where": "power-systems/7/millman"
     }
   ]
 }
