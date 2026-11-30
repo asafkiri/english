@@ -170,6 +170,12 @@
         .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
         .then(html => {
           const doc = new DOMParser().parseFromString(html, 'text/html');
+          // pictures are written relative to the lesson file (img/lesson-NN/…), but the page sits at the site root
+          const fileUrl = new URL(lesson.file, document.baseURI);
+          doc.querySelectorAll('img[src]').forEach(img => {
+            const src = img.getAttribute('src');
+            if (!/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(src)) img.setAttribute('src', new URL(src, fileUrl).href);
+          });
           const quizEl = doc.getElementById('quiz-data');
           const quiz = quizEl ? JSON.parse(quizEl.textContent) : [];
           if (quizEl) quizEl.remove();

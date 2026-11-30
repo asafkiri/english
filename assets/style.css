@@ -349,6 +349,12 @@ html.sheet-open { overflow: hidden; }
 .figure > figcaption.small { margin-top: 6px; }
 .figure.narrow { max-width: 440px; margin: 12px auto; }
 .figure.wide { margin: 14px 0; }
+/* pictures cut from a summary: on white paper, in light and dark alike */
+.lesson-body img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.figure.scan > img { background: #fff; padding: 6px; border-radius: 10px; }
+@media (prefers-color-scheme: dark) {
+  .figure.scan > img { filter: brightness(.92); }
+}
 /* on a wide screen a drawing stays a comfortable size instead of filling the whole column */
 .figure:not(.wide) > .dia { max-width: 600px; margin-inline: auto; }
 .steps { padding-inline-start: 1.4em; }
