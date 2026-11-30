@@ -1,0 +1,106 @@
+// Checks the content the site is built from: every lesson file exists, every
+// question and concept points at a real place in its lesson, and every formula
+// renders in KaTeX. Run with: node --test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const root = new URL('../', import.meta.url);
+const read = path => readFileSync(new URL(path, root), 'utf8');
+const katex = createRequire(import.meta.url)('../assets/katex/katex.min.js');
+const catalog = JSON.parse(read('content/catalog.json'));
+
+// ids the app itself puts on the lesson page
+const RESERVED_IDS = ['app', 'quiz', 'lesson-root', 'search-input', 'search-panel'];
+
+const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const inlineTex = s => [...s.matchAll(/\\\(([\s\S]+?)\\\)/g)].map(m => m[1]);
+
+function parseLesson(source) {
+  const html = source.replace(/<!--[\s\S]*?-->/g, '');
+  const quizMatch = html.match(/<script type="application\/json" id="quiz-data">([\s\S]*?)<\/script>/);
+  return {
+    ids: [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]),
+    sections: [...html.matchAll(/<section id="([^"]+)" data-title="([^"]+)"/g)].map(m => ({ id: m[1], title: m[2] })),
+    quiz: quizMatch ? JSON.parse(quizMatch[1]) : [],
+    tex: [...html.matchAll(/<(span|div)\b[^>]*\bclass="(?:[^"]*\s)?tex(?:-block)?(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/\1>/g)].map(m => decode(m[2])),
+    localLinks: [...html.matchAll(/href="#([^"/][^"]*)"/g)].map(m => m[1])
+  };
+}
+
+const lessons = catalog.topics.flatMap(t => t.lessons.map(l => ({ t, l, key: `${t.id}/${l.n}` })));
+const parsed = new Map(lessons.map(({ l, key }) => [key, parseLesson(read(l.file))]));
+
+test('catalog: topics and lessons are complete', () => {
+  const topicIds = new Set();
+  for (const t of catalog.topics) {
+    assert.match(t.id, /^[a-z0-9-]+$/, `topic id "${t.id}"`);
+    assert.ok(!topicIds.has(t.id), `topic id "${t.id}" appears twice`);
+    topicIds.add(t.id);
+    assert.ok(t.title, `${t.id}: title`);
+    const numbers = new Set();
+    for (const l of t.lessons) {
+      assert.ok(Number.isInteger(l.n) && !numbers.has(l.n), `${t.id}: lesson number ${l.n}`);
+      numbers.add(l.n);
+      assert.ok(l.title, `${t.id}/${l.n}: title`);
+      assert.match(l.date, /^\d{4}-\d{2}-\d{2}$/, `${t.id}/${l.n}: date`);
+      assert.ok(existsSync(new URL(l.file, root)), `${l.file} exists`);
+      if (l.audio) assert.ok(existsSync(new URL(l.audio, root)), `${l.audio} exists`);
+    }
+  }
+});
+
+test('lessons: unique ids, titled sections, links that land', () => {
+  for (const [key, p] of parsed) {
+    const seen = new Set();
+    for (const id of p.ids) {
+      assert.ok(!seen.has(id), `${key}: id "${id}" appears twice`);
+      assert.ok(!RESERVED_IDS.includes(id), `${key}: id "${id}" is used by the app`);
+      seen.add(id);
+    }
+    assert.ok(p.sections.length > 0, `${key}: has sections`);
+    for (const link of p.localLinks) assert.ok(seen.has(link), `${key}: link #${link} has no target`);
+  }
+});
+
+test('questions: yes or no, with an explanation and a place in the lesson', () => {
+  for (const [key, p] of parsed) {
+    assert.ok(p.quiz.length > 0, `${key}: has questions`);
+    const ids = new Set(p.ids);
+    p.quiz.forEach((q, i) => {
+      const at = `${key} question ${i + 1}`;
+      assert.ok(typeof q.q === 'string' && q.q.trim(), `${at}: text`);
+      assert.equal(typeof q.a, 'boolean', `${at}: answer is true (yes) or false (no)`);
+      assert.ok(typeof q.explain === 'string' && q.explain.trim(), `${at}: explanation`);
+      assert.ok(ids.has(q.ref), `${at}: ref "${q.ref}" exists in the lesson`);
+    });
+  }
+});
+
+test('concepts: unique terms that point to a real place', () => {
+  const terms = new Set();
+  for (const c of catalog.concepts) {
+    assert.ok(!terms.has(c.term), `concept "${c.term}" appears twice`);
+    terms.add(c.term);
+    assert.ok(c.def && c.def.trim(), `${c.term}: definition`);
+    assert.ok(Array.isArray(c.aliases), `${c.term}: aliases is a list`);
+    const [topicId, n, anchor] = c.where.split('/');
+    const p = parsed.get(`${topicId}/${n}`);
+    assert.ok(p, `${c.term}: lesson ${topicId}/${n} exists`);
+    assert.ok(p.ids.includes(anchor), `${c.term}: "${anchor}" exists in ${topicId}/${n}`);
+  }
+});
+
+test('formulas: every piece of TeX renders', () => {
+  const all = [];
+  for (const [key, p] of parsed) {
+    p.tex.forEach(t => all.push([key, t]));
+    p.quiz.forEach((q, i) => [...inlineTex(q.q), ...inlineTex(q.explain)].forEach(t => all.push([`${key} question ${i + 1}`, t])));
+  }
+  catalog.concepts.forEach(c => inlineTex(c.def).forEach(t => all.push([`concept ${c.term}`, t])));
+  assert.ok(all.length > 0);
+  for (const [where, t] of all) {
+    assert.doesNotThrow(() => katex.renderToString(t, { throwOnError: true }), `${where}: ${t}`);
+  }
+});
