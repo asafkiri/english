@@ -4,13 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>בבנייה</title>
-<style>
-  html, body { height: 100%; margin: 0; }
-  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
-</style>
+<meta name="theme-color" content="#12294a">
+<meta name="description" content="סיכומי שיעורים לפי נושאים, עם שאלות הבנה וחיפוש מושגים.">
+<title>הלימודים שלי</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/app.js"></script>
 </head>
 <body>
-  <p>בבנייה</p>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/">הלימודים שלי</a>
+    <div class="search" role="search">
+      <input id="search-input" type="search" placeholder="חיפוש מושג או מילה" autocomplete="off" spellcheck="false"
+             aria-label="חיפוש מושג או מילה" aria-controls="search-panel" aria-expanded="false">
+      <div id="search-panel" class="search-panel" role="listbox" aria-label="תוצאות חיפוש" hidden></div>
+    </div>
+  </div>
+</header>
+<main id="app" class="container" tabindex="-1">
+  <p class="loading">טוען…</p>
+</main>
+<noscript><p class="container">האתר צריך JavaScript כדי להציג את הסיכומים.</p></noscript>
 </body>
 </html>

@@ -1,0 +1,600 @@
+<!--
+  מערכות הספק ומתקני חשמל · שיעור 1 · תאורה, צעד אחר צעד (18.10.2026)
+  כל <section> עם id ו־data-title נכנס לרשימה ״בשיעור הזה״. נוסחאות בכתיב LaTeX:
+  class="tex" בתוך שורה, class="tex-block" בשורה משלהן. קישור למקום בשיעור: href="#id".
+  השאלות בסוף הקובץ, ב־quiz-data: q שאלה, a תשובה (true = כן), explain הסבר, ref המקום בשיעור.
+-->
+
+<section id="big-question" data-title="השאלה שמלווה אותנו">
+  <h2>השאלה שמלווה אותנו: כמה אור מגיע לנקודה על הקרקע?</h2>
+  <div class="flow">
+    <div class="flow-card amber"><span>צורכים חשמל</span><span class="tex">P</span></div>
+    <span class="flow-arrow" aria-hidden="true">←</span>
+    <div class="flow-card teal"><span>מפיקים אור</span><span class="tex">\Phi</span></div>
+    <span class="flow-arrow" aria-hidden="true">←</span>
+    <div class="flow-card blue"><span>מאירים נקודה</span><span class="tex">E</span></div>
+  </div>
+</section>
+
+<section id="symbols" data-title="חמישה סימונים">
+  <h2>חמישה סימונים שמסדרים את התמונה</h2>
+  <div class="qty-list">
+    <div class="qty" id="q-power">
+      <span class="qty-sym tex">P</span>
+      <span class="qty-name"><strong>הספק חשמלי</strong><span>כמה הספק חשמלי הנורה צורכת</span></span>
+      <span class="qty-unit"><b>W</b><span>ואט</span></span>
+    </div>
+    <div class="qty" id="q-flux">
+      <span class="qty-sym tex">\Phi</span>
+      <span class="qty-name"><strong>שטף אור</strong><span>כמה אור המקור מפיק בסך הכול</span></span>
+      <span class="qty-unit"><b>lm</b><span>לומן</span></span>
+    </div>
+    <div class="qty" id="q-efficacy">
+      <span class="qty-sym tex">\eta_e</span>
+      <span class="qty-name"><strong>יעילות אורית</strong><span>כמה לומן מקבלים מכל ואט</span></span>
+      <span class="qty-unit"><b>lm/W</b><span>לומן לוואט</span></span>
+    </div>
+    <div class="qty" id="q-intensity">
+      <span class="qty-sym tex">I_\alpha</span>
+      <span class="qty-name"><strong>עוצמת אור</strong><span>עוצמת האור בכיוון מסוים</span></span>
+      <span class="qty-unit"><b>cd</b><span>קנדלה</span></span>
+    </div>
+    <div class="qty" id="q-illuminance">
+      <span class="qty-sym tex">E</span>
+      <span class="qty-name"><strong>רמת הארה</strong><span>כמה אור מגיע לכל יחידת שטח</span></span>
+      <span class="qty-unit"><b>lux</b><span>לוקס</span></span>
+    </div>
+  </div>
+  <p class="note" id="names-note"><strong>שימו לב לשמות:</strong> בשאלונים רמת ההארה מופיעה גם בשם ״עוצמת ההארה״, ונמדדת בלוקס. זו לא עוצמת האור, שנמדדת בקנדלה.</p>
+  <div class="formula" id="flux-from-power">
+    <div class="formula-title">מההספק החשמלי אל שטף האור</div>
+    <div class="tex-block">\Phi = \eta_e \cdot P</div>
+  </div>
+  <div class="card" id="efficacy-example">
+    <p>יעילות של 140 לומן לוואט: כל ואט נותן 140 לומן. לנורה של 135 ואט:</p>
+    <div class="tex-block">\Phi = 140 \cdot 135 = 18{,}900\,\text{lm} = 18.9\,\text{klm}</div>
+    <p class="small muted">כל קילולומן הוא 1,000 לומן.</p>
+  </div>
+</section>
+
+<section id="ground-to-3d" data-title="מדו־ממד לתלת־ממד">
+  <h2>מדו־ממד לתלת־ממד</h2>
+  <p class="lead">קודם מוצאים מרחק על הקרקע. אחר כך מוסיפים גובה.</p>
+  <p>במבט מלמעלה רואים אורך ורוחב. בתמונה המרחבית מוסיפים גם את גובה העמוד.</p>
+  <div class="grid-2">
+    <figure class="figure" id="top-view">
+      <figcaption><span class="step">1</span> מבט מלמעלה</figcaption>
+      <svg class="dia" viewBox="0 0 300 180" role="img" aria-label="מבט מלמעלה: מבסיס העמוד 10 מטר לרוחב ו־5 מטר לאורך עד נקודה A. הקו l מחבר ביניהם">
+        <line class="line" x1="60" y1="50" x2="240" y2="50"/>
+        <line class="line" x1="240" y1="50" x2="240" y2="140"/>
+        <path class="right" d="M228 50 V62 H240"/>
+        <line class="ground" x1="60" y1="50" x2="240" y2="140"/>
+        <circle class="base" cx="60" cy="50" r="6"/>
+        <circle class="pt-a" cx="240" cy="140" r="7"/>
+        <text x="60" y="32" text-anchor="middle">בסיס העמוד</text>
+        <text x="150" y="40" text-anchor="middle">10 m</text>
+        <text x="250" y="100">5 m</text>
+        <text class="sym l" x="140" y="118" text-anchor="middle">l</text>
+        <text class="pt-label" x="252" y="160">A</text>
+      </svg>
+      <div class="tex-block">l = \sqrt{10^2 + 5^2} = 11.18\,\text{m}</div>
+    </figure>
+    <figure class="figure" id="add-height">
+      <figcaption><span class="step">2</span> מוסיפים גובה</figcaption>
+      <svg class="dia" viewBox="0 0 300 245" role="img" aria-label="תמונה מרחבית: עמוד בגובה h, המרחק l על הקרקע מבסיס העמוד אל A, וקרן האור r מגוף התאורה אל A">
+        <polygon class="plane" points="40,165 150,110 285,175 175,235"/>
+        <line class="ground" x1="110" y1="150" x2="220" y2="200"/>
+        <line class="ray" x1="110" y1="42" x2="220" y2="200"/>
+        <line class="pole" x1="110" y1="150" x2="110" y2="42"/>
+        <circle class="lamp" cx="110" cy="42" r="7"/>
+        <circle class="pt-a" cx="220" cy="200" r="7"/>
+        <text x="110" y="24" text-anchor="middle">גוף התאורה</text>
+        <text class="sym h" x="94" y="104" text-anchor="end">h</text>
+        <text class="sym r" x="178" y="112">r</text>
+        <text class="sym l" x="157" y="194" text-anchor="middle">l</text>
+        <text class="pt-label" x="231" y="217">A</text>
+      </svg>
+    </figure>
+  </div>
+  <p class="callout" id="same-line">הקו הכחול נשאר אותו מרחק: 11.18 מטר. הוא היתר במשולש הקרקע, והופך לניצב במשולש עם גובה העמוד.</p>
+  <div class="grid-2 middle" id="vertical-triangle">
+    <div>
+      <h3><span class="step">3</span> מסובבים את המבט אל המשולש האנכי</h3>
+      <p>מבודדים משולש אחד מתוך התמונה המרחבית: גובה העמוד, המרחק על הקרקע וקרן האור.</p>
+      <p id="alpha"><strong>אלפא היא הזווית בין העמוד לקרן.</strong></p>
+    </div>
+    <figure class="figure">
+      <svg class="dia" viewBox="0 0 300 215" role="img" aria-label="המשולש האנכי: גובה העמוד h, המרחק על הקרקע l וקרן האור r. הזווית α בראש העמוד, בין העמוד לקרן">
+        <line class="ray" x1="70" y1="30" x2="260" y2="180"/>
+        <line class="ground" x1="70" y1="180" x2="260" y2="180"/>
+        <line class="pole" x1="70" y1="180" x2="70" y2="30"/>
+        <path class="right" d="M70 166 H84 V180"/>
+        <path class="angle" d="M70 60 A30 30 0 0 0 93.5 48.6"/>
+        <text class="sym alpha" x="88" y="80" text-anchor="middle">α</text>
+        <text class="sym h" x="52" y="112" text-anchor="end">h</text>
+        <text class="sym l" x="165" y="204" text-anchor="middle">l</text>
+        <text class="sym r" x="178" y="95">r</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section id="triangles" data-title="משולשים בלי להסתבך">
+  <h2>משולשים בלי להסתבך</h2>
+  <p class="lead">מול, ליד ויתר, לפי הזווית שממנה מסתכלים.</p>
+  <div class="grid-2 middle">
+    <div>
+      <p id="legs">זווית ישרה היא <bdi>90°</bdi>. שתי הצלעות שיוצרות אותה הן <strong>הניצבים</strong>.</p>
+      <p id="hypotenuse"><strong>היתר</strong> נמצא מול ה־<bdi>90°</bdi> והוא הצלע הארוכה ביותר.</p>
+      <p id="opposite-adjacent"><strong>את ״מול״ ו״ליד״ מזהים ביחס לאלפא.</strong></p>
+    </div>
+    <figure class="figure">
+      <svg class="dia" viewBox="0 0 300 215" role="img" aria-label="המשולש עם שמות הצלעות: h הוא הליד, l הוא המול ו־r הוא היתר, ביחס לזווית α">
+        <line class="ray" x1="70" y1="30" x2="260" y2="180"/>
+        <line class="ground" x1="70" y1="180" x2="260" y2="180"/>
+        <line class="pole" x1="70" y1="180" x2="70" y2="30"/>
+        <path class="right" d="M70 166 H84 V180"/>
+        <path class="angle" d="M70 60 A30 30 0 0 0 93.5 48.6"/>
+        <text class="sym alpha" x="88" y="80" text-anchor="middle">α</text>
+        <text class="sym h" x="52" y="105" text-anchor="end">h</text>
+        <text class="role" x="52" y="126" text-anchor="end">ליד</text>
+        <text class="sym l" x="150" y="204" text-anchor="middle">l</text>
+        <text class="role" x="180" y="204" text-anchor="middle">מול</text>
+        <text class="sym r" x="172" y="95">r</text>
+        <text class="role" x="186" y="95">יתר</text>
+      </svg>
+    </figure>
+  </div>
+  <div class="grid-3">
+    <div class="trig" id="trig-sin"><strong>סינוס</strong><span>מול חלקי יתר</span><span class="tex">\sin\alpha = l/r</span></div>
+    <div class="trig" id="trig-cos"><strong>קוסינוס</strong><span>ליד חלקי יתר</span><span class="tex">\cos\alpha = h/r</span></div>
+    <div class="trig" id="trig-tan"><strong>טנגנס</strong><span>מול חלקי ליד</span><span class="tex">\tan\alpha = l/h</span></div>
+  </div>
+  <div id="inverse">
+    <h3>מחפשים זווית? משתמשים בפעולה ההפוכה.</h3>
+    <div class="tex-block">\alpha = \tan^{-1}(11.18/6.94) \approx 58.18^\circ</div>
+    <p id="calculator">במחשבון: מצב <bdi>DEG</bdi>, ואז <bdi>SHIFT + tan</bdi>. הסימון <bdi>tg</bdi> שעל הלוח הוא <bdi>tan</bdi> במחשבון.</p>
+  </div>
+</section>
+
+<section id="illuminance" data-title="כמה אור מגיע לקרקע">
+  <h2>עכשיו מחשבים כמה אור מגיע לקרקע</h2>
+  <div class="formula big" id="point-formula">
+    <div class="tex-block">E = \frac{I_\alpha \cdot \cos^3\alpha}{h^2}</div>
+    <p>לנורה אחת, על משטח אופקי. בחזקה שלישית מעלים את תוצאת הקוסינוס, ולא את הזווית.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card tint-amber" id="under-pole">
+      <h3>ישר מתחת לעמוד</h3>
+      <div class="tex-block">\alpha = 0^\circ,\quad \cos 0^\circ = 1</div>
+      <div class="tex-block">E = I_0/h^2</div>
+    </div>
+    <div class="card" id="sum-poles">
+      <h3>מחברים אור מכמה עמודים</h3>
+      <div class="tex-block">E_{total} = E_1 + E_2 + \cdots</div>
+      <p>כופלים רק אם התרומות שוות.</p>
+    </div>
+  </div>
+</section>
+
+<section id="graph" data-title="קוראים גרף ומציבים נכון">
+  <h2>קוראים גרף ומציבים נכון</h2>
+  <p class="lead">עוצמת האור תלויה בכיוון שבו הנורה מאירה.</p>
+  <div class="grid-2 middle">
+    <ol class="steps" id="graph-steps">
+      <li><strong>מוצאים זווית.</strong> יוצאים ממרכז הגרף לאורך קו הזווית.</li>
+      <li><strong>קוראים עוצמה.</strong> במפגש עם העקומה קוראים את הסקאלה.</li>
+      <li id="graph-units"><strong>בודקים יחידות.</strong> כאן היחידה היא קנדלה לכל קילולומן (<bdi>cd/klm</bdi>).</li>
+    </ol>
+    <figure class="figure" id="graph-figure">
+      <svg class="dia polar" viewBox="0 0 320 200" role="img" aria-label="גרף פיזור אור להמחשה: עקומה סביב נקודת המוצא, עם קריאה של 275 בזווית 0° ושל 260 בזווית של כ־58°">
+        <path class="grid" d="M110 24 A50 50 0 0 0 210 24"/>
+        <path class="grid" d="M60 24 A100 100 0 0 0 260 24"/>
+        <path class="grid" d="M10 24 A150 150 0 0 0 310 24"/>
+        <line class="grid" x1="160" y1="24" x2="5.0" y2="24.0"/>
+        <line class="grid" x1="160" y1="24" x2="10.3" y2="64.1"/>
+        <line class="grid" x1="160" y1="24" x2="25.8" y2="101.5"/>
+        <line class="grid" x1="160" y1="24" x2="50.4" y2="133.6"/>
+        <line class="grid" x1="160" y1="24" x2="82.5" y2="158.2"/>
+        <line class="grid" x1="160" y1="24" x2="119.9" y2="173.7"/>
+        <line class="grid" x1="160" y1="24" x2="160.0" y2="179.0"/>
+        <line class="grid" x1="160" y1="24" x2="200.1" y2="173.7"/>
+        <line class="grid" x1="160" y1="24" x2="237.5" y2="158.2"/>
+        <line class="grid" x1="160" y1="24" x2="269.6" y2="133.6"/>
+        <line class="grid" x1="160" y1="24" x2="294.2" y2="101.5"/>
+        <line class="grid" x1="160" y1="24" x2="309.7" y2="64.1"/>
+        <line class="grid" x1="160" y1="24" x2="315.0" y2="24.0"/>
+        <polygon class="curve" points="160.0,24.0 137.6,26.0 113.2,32.2 87.6,43.4 63.7,59.1 51.2,74.7 49.1,88.0 53.1,98.9 59.3,108.5 66.3,117.7 74.2,126.3 83.1,133.8 92.5,140.9 102.7,146.8 113.5,151.8 124.7,155.8 136.2,158.9 148.0,161.0 160.0,161.5 172.0,161.0 183.8,158.9 195.3,155.8 206.5,151.8 217.3,146.8 227.5,140.9 236.9,133.8 245.8,126.3 253.7,117.7 260.7,108.5 266.9,98.9 270.9,88.0 268.8,74.7 256.3,59.1 232.4,43.4 206.8,32.2 182.4,26.0 160.0,24.0"/>
+        <text class="tick" x="155" y="70" text-anchor="end">100</text>
+        <text class="tick" x="155" y="120" text-anchor="end">200</text>
+        <text class="tick" x="155" y="170" text-anchor="end">300</text>
+        <text class="tick" x="242.5" y="170.9" text-anchor="middle">30°</text>
+        <text class="tick" x="302.9" y="110.5" text-anchor="middle">60°</text>
+        <text class="tick" x="160" y="194" text-anchor="middle">0°</text>
+        <path class="angle" d="M160 64 A40 40 0 0 0 193.9 45.2"/>
+        <text class="reading-angle" x="186.2" y="75.2" text-anchor="middle">58°</text>
+        <line class="reading" x1="160" y1="24" x2="270.2" y2="92.9"/>
+        <circle class="reading-dot" cx="270.2" cy="92.9" r="5"/>
+        <text class="reading-text" x="278.2" y="86.9">260</text>
+        <circle class="reading-dot" cx="160" cy="161.5" r="5"/>
+        <text class="reading-text" x="169" y="153.5">275</text>
+        <circle class="origin" cx="160" cy="24" r="4"/>
+        <text class="unit-tag" x="8" y="192">cd/klm</text>
+      </svg>
+      <figcaption class="small muted">איור להמחשה, לא הגרף מהשאלון. מסומנות הקריאות שנעשו בכיתה: 275 בזווית <bdi>0°</bdi>, ו־260 בזווית של כ־<bdi>58°</bdi>.</figcaption>
+    </figure>
+  </div>
+  <div class="formula tint-teal" id="intensity-from-graph">
+    <div class="formula-title">מכפילים את קריאת הגרף בשטף בקילולומן</div>
+    <div class="tex-block">I_\alpha = I_{rel,\alpha} \cdot \Phi_{klm}</div>
+  </div>
+</section>
+
+<section id="example-1" data-title="דוגמה 1: מגרש ספורט">
+  <h2>דוגמה 1 | מגרש ספורט</h2>
+  <p class="source">שאלון 90624, אביב 2023 (תשפ״ג), מועד א׳, שאלה 8</p>
+  <div class="exam" id="ex1-question">
+    <div class="exam-label">השאלה</div>
+    <p>חשמלאי תכנן תאורה למגרש ספורט בגודל 20 על 10 מטר, עם עמוד תאורה בכל אחת מארבע הפינות. על כל עמוד מותקן גוף תאורה עם נורת LED בהספק 135 ואט (מתח 230 וולט ומקדם הספק 0.92), ויעילות אורית של 140 לומן לוואט. עוצמת ההארה שנמדדה ברגלי עמוד תאורה בודד היא 108 לוקס. לשאלה מצורף גרף פיזור האור של גוף התאורה, ביחידות של קנדלה לקילולומן.</p>
+    <ol class="parts">
+      <li><span class="part-letter">א.</span> קבעו את גובה העמוד. <span class="pts">8 נק׳</span></li>
+      <li><span class="part-letter">ב.</span> חשבו את רמת ההארה בנקודה A, במרכז המגרש. <span class="pts">6 נק׳</span></li>
+      <li><span class="part-letter">ג.</span> חשבו את רמת ההארה בנקודה B, באמצע הצלע הארוכה בין עמודים 1 ו־2. <span class="pts">6 נק׳</span></li>
+    </ol>
+  </div>
+  <div class="grid-2 middle">
+    <figure class="figure">
+      <svg class="dia" viewBox="0 0 320 190" role="img" aria-label="מגרש 20 על 10 מטר. עמודים 1 עד 4 בפינות, A במרכז, B באמצע הצלע העליונה בין עמודים 1 ו־2">
+        <rect class="field" x="50" y="40" width="220" height="110"/>
+        <circle class="pt-a" cx="160" cy="95" r="6"/>
+        <text class="pt-label" x="171" y="100">A</text>
+        <circle class="pt-b" cx="160" cy="40" r="7"/>
+        <text class="pt-label b" x="170" y="62">B</text>
+        <g class="chip"><circle cx="50" cy="40" r="12"/><text x="50" y="45">2</text></g>
+        <g class="chip"><circle cx="270" cy="40" r="12"/><text x="270" y="45">1</text></g>
+        <g class="chip"><circle cx="50" cy="150" r="12"/><text x="50" y="155">3</text></g>
+        <g class="chip"><circle cx="270" cy="150" r="12"/><text x="270" y="155">4</text></g>
+        <text x="160" y="178" text-anchor="middle">20 m</text>
+        <text x="22" y="100" text-anchor="middle">10 m</text>
+      </svg>
+    </figure>
+    <div class="card data">
+      <h3>הנתונים לכל נורה</h3>
+      <div class="tex-block">P = 135\,\text{W}</div>
+      <div class="tex-block">\eta_e = 140\,\text{lm/W}</div>
+      <div class="tex-block">E_0 = 108\,\text{lux}</div>
+    </div>
+  </div>
+
+  <div class="part" id="ex1-a">
+    <h3><span class="step">א</span> מחפשים את גובה העמוד</h3>
+    <p>בזווית אפס קוראים מהגרף 275 קנדלה לקילולומן.</p>
+    <div class="tex-block">\Phi = 140 \cdot 135 = 18.9\,\text{klm}</div>
+    <div class="tex-block">I_0 = 275 \cdot 18.9 = 5197.5\,\text{cd}</div>
+    <div class="result"><div class="tex-block">h = \sqrt{5197.5/108} \approx 6.94\,\text{m}</div></div>
+  </div>
+
+  <div class="part" id="ex1-b">
+    <h3><span class="step">ב</span> מחפשים הארה במרכז A</h3>
+    <div class="tex-block">l = \sqrt{10^2 + 5^2} = 11.18\,\text{m} \qquad \alpha \approx 58.18^\circ</div>
+    <p>מהגרף: 260 קנדלה לקילולומן. ארבעת העמודים תורמים במידה שווה, ולכן כופלים ב־4.</p>
+    <div class="tex-block">I_\alpha = 260 \cdot 18.9 = 4914\,\text{cd}</div>
+    <div class="result"><div class="tex-block">E_A = 4 \cdot \frac{4914 \cdot \cos^3(58.18^\circ)}{6.94^2} \approx 59.81\,\text{lux}</div></div>
+  </div>
+
+  <div class="part" id="ex1-c">
+    <h3><span class="step">ג</span> אותו מגרש, נקודה אחרת: B</h3>
+    <figure class="figure narrow">
+      <svg class="dia" viewBox="0 0 320 190" role="img" aria-label="נקודה B באמצע הצלע העליונה: 10 מטר לכל אחד מעמודים 1 ו־2, וקווים מקווקווים אל עמודים 3 ו־4">
+        <rect class="field" x="50" y="40" width="220" height="110"/>
+        <line class="ground" x1="50" y1="40" x2="270" y2="40"/>
+        <line class="dash" x1="160" y1="40" x2="50" y2="150"/>
+        <line class="dash" x1="160" y1="40" x2="270" y2="150"/>
+        <circle class="pt-b" cx="160" cy="40" r="7"/>
+        <text class="pt-label b" x="170" y="62">B</text>
+        <g class="chip"><circle cx="50" cy="40" r="12"/><text x="50" y="45">2</text></g>
+        <g class="chip"><circle cx="270" cy="40" r="12"/><text x="270" y="45">1</text></g>
+        <g class="chip"><circle cx="50" cy="150" r="12"/><text x="50" y="155">3</text></g>
+        <g class="chip"><circle cx="270" cy="150" r="12"/><text x="270" y="155">4</text></g>
+        <text x="105" y="28" text-anchor="middle">10 m</text>
+        <text x="215" y="28" text-anchor="middle">10 m</text>
+        <text x="22" y="100" text-anchor="middle">10 m</text>
+      </svg>
+    </figure>
+    <p>ב־B יש שני זוגות: הקרובים 1 ו־2, והרחוקים 3 ו־4. בכל זוג התרומות שוות, ולכן כופלים ב־2.</p>
+    <div class="grid-2">
+      <div class="card tint-blue">
+        <h4>עמודים 1 ו־2</h4>
+        <div class="tex-block">l = 10\,\text{m}</div>
+        <div class="tex-block">\alpha = 55.25^\circ</div>
+        <div class="tex-block">E_{1,2} = 37.78\,\text{lux}</div>
+      </div>
+      <div class="card tint-purple">
+        <h4>עמודים 3 ו־4</h4>
+        <div class="tex-block">l = \sqrt{10^2 + 10^2} = 14.14\,\text{m}</div>
+        <div class="tex-block">\alpha = 63.86^\circ</div>
+        <div class="tex-block">E_{3,4} = 17.45\,\text{lux}</div>
+      </div>
+    </div>
+    <p><strong>לכל זוג מציבים את הזווית שלו באותה נוסחה:</strong></p>
+    <div class="tex-block">E_{pair} = 2 \cdot \frac{4914 \cdot \cos^3\alpha}{6.94^2}</div>
+    <div class="result"><div class="tex-block">E_B = 37.78 + 17.45 = 55.23\,\text{lux}</div></div>
+    <p class="note" id="ex1-note">בכיתה הוצבה לשני הזוגות אותה עוצמה, 4914 קנדלה, שנקראה בזווית של כ־<bdi>58°</bdi>. אם בגרף העוצמה בזוויות <bdi>55.25°</bdi> ו־<bdi>63.86°</bdi> שונה, מציבים לכל זוג את הקריאה של הזווית שלו.</p>
+  </div>
+</section>
+
+<section id="example-2" data-title="דוגמה 2: תאורת רחוב">
+  <h2>דוגמה 2 | תאורת רחוב</h2>
+  <p class="source">שאלון 90624, קיץ 2023 (תשפ״ג), מועד א׳, שאלה 8</p>
+  <div class="exam" id="ex2-question">
+    <div class="exam-label">השאלה</div>
+    <p>לתאורת רחוב הותקנו עמודי תאורה מתכתיים בגובה 8 מטר, לאורך צד אחד של רחוב ברוחב 8 מטר. בראש כל עמוד מותקן גוף תאורה עם נורת LED בעלת יעילות אורית של 150 לומן לוואט. פיזור שטף האור מגוף התאורה מתואר כחצי עיגול, בעוצמת אור של 5500 קנדלה.</p>
+    <ol class="parts">
+      <li><span class="part-letter">א.</span> קבעו את המרחק L בין שני עמודים סמוכים, כך שעוצמת ההארה בנקודה A (באמצע המרחק בין שני עמודים סמוכים) תהיה 25 לוקס. <span class="pts">6 נק׳</span></li>
+      <li><span class="part-letter">ב.</span> חשבו את רמת ההארה בנקודה B, באמצע הרחוב. <span class="pts">5 נק׳</span></li>
+      <li><span class="part-letter">ג.</span> חשבו את הספק הנורה. <span class="pts">5 נק׳</span></li>
+      <li><span class="part-letter">ד.</span> מנו את יתרונות נורות ה־LED על פני נל״ג (נורת נתרן בלחץ גבוה). <span class="pts">4 נק׳</span></li>
+    </ol>
+  </div>
+  <figure class="figure wide">
+    <svg class="dia" viewBox="0 0 340 140" role="img" aria-label="רחוב ברוחב 8 מטר. עמודים 1, 2 ו־3 לאורך צד אחד, במרווחים L. A באמצע בין עמודים 2 ו־3, ו־B באמצע הרחוב, 4 מטר מ־A">
+      <rect class="field" x="10" y="45" width="320" height="80"/>
+      <line class="edge" x1="10" y1="45" x2="330" y2="45"/>
+      <line class="center-line" x1="10" y1="85" x2="330" y2="85"/>
+      <line class="dim-dot" x1="235" y1="45" x2="235" y2="85"/>
+      <path class="dim" d="M40 12 V22 M40 17 H170 M170 12 V22 M170 17 H300 M300 12 V22"/>
+      <text x="105" y="11" text-anchor="middle" class="sym-plain">L</text>
+      <text x="235" y="11" text-anchor="middle" class="sym-plain">L</text>
+      <circle class="pt-a" cx="235" cy="45" r="6"/>
+      <text class="pt-label" x="245" y="64">A</text>
+      <circle class="pt-b" cx="235" cy="85" r="6"/>
+      <text class="pt-label b" x="245" y="104">B</text>
+      <text x="227" y="70" text-anchor="end">4 m</text>
+      <g class="chip"><circle cx="40" cy="45" r="12"/><text x="40" y="50">1</text></g>
+      <g class="chip"><circle cx="170" cy="45" r="12"/><text x="170" y="50">2</text></g>
+      <g class="chip"><circle cx="300" cy="45" r="12"/><text x="300" y="50">3</text></g>
+    </svg>
+    <figcaption class="small muted">גובה: 8 מ׳ · רוחב הרחוב: 8 מ׳ · עוצמת אור: 5500 קנדלה</figcaption>
+  </figure>
+
+  <div class="part" id="ex2-a">
+    <h3><span class="step">א</span> מחפשים מרווח שנותן 25 לוקס ב־A</h3>
+    <p>A באמצע בין עמודים 2 ו־3. המרחק מנקודה A לכל אחד מהם הוא חצי המרווח בין העמודים.</p>
+    <p>כמו בפתרון הלוח, כאן מחשבים רק את שני העמודים הקרובים.</p>
+    <div class="tex-block">25 = 2 \cdot \frac{5500 \cdot \cos^3\alpha}{8^2}</div>
+    <div class="tex-block">\alpha = \cos^{-1}\left(\sqrt[3]{\frac{25 \cdot 8^2}{2 \cdot 5500}}\right) \approx 58.27^\circ</div>
+    <p>מבודדים את הקוסינוס בחזקה שלישית, מוציאים שורש שלישי ומפעילים קוסינוס הפוך כדי לקבל זווית.</p>
+    <div class="tex-block">l = h\tan\alpha = 8\tan(58.27^\circ) = 12.94\,\text{m}</div>
+    <div class="result"><p>זה חצי המרווח. לכן המרווח המלא הוא:</p><div class="tex-block">L = 2l = 25.88\,\text{m}</div></div>
+  </div>
+
+  <div class="part" id="ex2-b">
+    <h3><span class="step">ב</span> ההארה במרכז הרחוב, B</h3>
+    <p>מוסיפים 4 מטר לרוחב. מוצאים מרחק על הקרקע, זווית, ואז את תרומת האור.</p>
+    <div class="grid-2">
+      <div class="card tint-blue">
+        <h4>עמודים 2 ו־3</h4>
+        <p class="small muted">לאורך הרחוב: 12.94 מטר</p>
+        <div class="tex-block">l = \sqrt{12.94^2 + 4^2} = 13.54\,\text{m}</div>
+        <div class="tex-block">\alpha = 59.423^\circ</div>
+        <div class="tex-block">E_{2,3} = 22.63\,\text{lux}</div>
+      </div>
+      <div class="card">
+        <h4>עמוד 1 הרחוק</h4>
+        <p class="small muted">לאורך הרחוב: 38.82 מטר</p>
+        <div class="tex-block">l = \sqrt{38.82^2 + 4^2} \approx 39\,\text{m}</div>
+        <div class="tex-block">\alpha = 78.4^\circ</div>
+        <div class="tex-block">E_1 \approx 0.7\,\text{lux}</div>
+      </div>
+    </div>
+    <div class="tex-block">\alpha = \tan^{-1}(l/8)</div>
+    <p>את הזוג הקרוב כופלים ב־2. העמוד הרחוק תורם פעם אחת.</p>
+    <div class="result"><div class="tex-block">E_B = 22.63 + 0.7 = 23.33\,\text{lux}</div></div>
+    <p class="note">בסעיף א׳ הוזנח עמוד 1; בסעיף ב׳ תרומתו נכללה.</p>
+  </div>
+
+  <div class="part" id="ex2-c">
+    <h3><span class="step">ג</span> מחשבים את הספק הנורה</h3>
+    <p id="solid-angle">פיזור אחיד לחצי המרחב: זווית מרחבית של <span class="tex">2\pi</span> סטרדיאן. לכדור שלם: <span class="tex">4\pi</span>. היעילות כאן היא 150 לומן לוואט.</p>
+    <div class="tex-block">\Phi = I\omega = 5500 \cdot 2\pi \approx 34{,}557\,\text{lm}</div>
+    <div class="result"><div class="tex-block">P = \Phi/\eta_e = 34{,}557/150 \approx 230\,\text{W}</div></div>
+  </div>
+
+  <div class="part" id="ex2-d">
+    <h3><span class="step">ד</span> יתרונות LED על פני נל״ג</h3>
+    <p>היתרונות שנמנו בכיתה מופיעים בפרק <a href="#led">מכירים את גוף התאורה</a>.</p>
+  </div>
+</section>
+
+<section id="luminaire" data-title="מכירים את גוף התאורה">
+  <h2>מכירים את גוף התאורה</h2>
+  <p class="lead">הנושאים העיוניים שעלו בשיעור.</p>
+  <div class="topic" id="led">
+    <h3><bdi>LED</bdi>: היתרונות שנמנו בכיתה</h3>
+    <ul class="pills">
+      <li>יותר אור מכל ואט</li>
+      <li>פחות חשמל לאותה הארה</li>
+      <li>אורך חיים ארוך יותר בדרך כלל</li>
+    </ul>
+    <p class="small muted">השוואת זרם תלויה גם במתח ובמקדם ההספק.</p>
+  </div>
+  <div class="topic" id="color-temperature">
+    <h3>גוון האור: חם או קר</h3>
+    <div class="grid-2 tight">
+      <div class="card tint-amber kelvin"><strong>חם וצהבהב</strong><span class="tex">3000\,\text{K}</span></div>
+      <div class="card tint-blue kelvin"><strong>קר</strong><span class="tex">6000\,\text{K}</span></div>
+    </div>
+    <p>קלווין מתאר את גוון האור, ולא את חום הנורה. בחלק מהגופים בורר <bdi>CCT</bdi> מאפשר לבחור גוון.</p>
+  </div>
+  <div class="topic" id="outdoor">
+    <h3>תאורת חוץ: אבק, מים ופגיעות</h3>
+    <p id="ip">ב־<bdi>IP</bdi>: הספרה הראשונה מתארת הגנה ממוצקים ואבק; השנייה מתארת הגנה ממים.</p>
+    <p id="ik">בכיתה הוזכר סימון שלישי לפגיעות. בסימון המקובל כיום, הגנה מפגיעה מכנית מסומנת בנפרד ב־<bdi>IK</bdi>. <a class="ref" href="#sources">[1]</a></p>
+  </div>
+  <div class="topic" id="stroboscopic">
+    <h3>אפקט סטרובוסקופי: תנועה מטעה</h3>
+    <p>אור מהבהב עלול לגרום לחלק מסתובב להיראות עומד. בכיתה הוזכרו LED, קבל ושינוי מופע.</p>
+    <p><strong>גם LED עלול להבהב; דרייבר מתאים חשוב לצמצום התופעה.</strong> <a class="ref" href="#sources">[2]</a></p>
+  </div>
+</section>
+
+<section id="example-3" data-title="דוגמה 3: נקודת העצירה">
+  <h2>דוגמה 3 | נקודת העצירה של השיעור</h2>
+  <p class="source">שאלון 90624, אביב 2023 (תשפ״ג), מועד ב׳, שאלה 8 · בשיעור נפתר רק סעיף א׳</p>
+  <div class="exam" id="ex3-question">
+    <div class="exam-label">השאלה</div>
+    <p>חשמלאי תכנן תאורה למגרש ספורט בגודל 35 על 15 מטר, עם עמוד תאורה בכל אחת מארבע הפינות. על כל עמוד מותקן גוף תאורה עם נורת LED בהספק 150 ואט (מתח 230 וולט ומקדם הספק 0.92), ויעילות אורית של 163 לומן לוואט. עוצמת ההארה שנמדדה למרגלות עמוד תאורה בודד היא 112 לוקס. לשאלה מצורף גרף פיזור האור של גוף התאורה, ביחידות של קנדלה לקילולומן.</p>
+    <ol class="parts">
+      <li><span class="part-letter">א.</span> קבעו את גובה העמוד. <span class="pts">6 נק׳</span></li>
+      <li><span class="part-letter">ב.</span> חשבו את רמת ההארה בנקודה A, במרכז המגרש. <span class="pts">5 נק׳</span></li>
+      <li><span class="part-letter">ג.</span> חשבו את רמת ההארה בנקודה B, באמצע הצלע הקצרה בין עמודים 2 ו־3. <span class="pts">5 נק׳</span></li>
+      <li><span class="part-letter">ד.</span> מהו ההספק החשמלי של הנורה הנדרש כך שרמת ההארה בנקודה A תהיה 50 לוקס? <span class="pts">4 נק׳</span></li>
+    </ol>
+  </div>
+  <div class="grid-2 middle">
+    <figure class="figure">
+      <svg class="dia" viewBox="0 0 320 185" role="img" aria-label="מגרש 35 על 15 מטר. עמודים 1 עד 4 בפינות, A במרכז, B באמצע הצלע הקצרה בין עמודים 2 ו־3">
+        <rect class="field" x="50" y="40" width="233" height="100"/>
+        <circle class="pt-a" cx="166.5" cy="90" r="6"/>
+        <text class="pt-label" x="177" y="95">A</text>
+        <circle class="pt-b" cx="50" cy="90" r="7"/>
+        <text class="pt-label b" x="30" y="95" text-anchor="middle">B</text>
+        <g class="chip"><circle cx="50" cy="40" r="12"/><text x="50" y="45">2</text></g>
+        <g class="chip"><circle cx="283" cy="40" r="12"/><text x="283" y="45">1</text></g>
+        <g class="chip"><circle cx="50" cy="140" r="12"/><text x="50" y="145">3</text></g>
+        <g class="chip"><circle cx="283" cy="140" r="12"/><text x="283" y="145">4</text></g>
+        <text x="166.5" y="168" text-anchor="middle">35 m</text>
+        <text x="300" y="95">15 m</text>
+      </svg>
+    </figure>
+    <div class="card data">
+      <h3>הנתונים לכל נורה</h3>
+      <div class="tex-block">P = 150\,\text{W}</div>
+      <div class="tex-block">\eta_e = 163\,\text{lm/W}</div>
+      <div class="tex-block">E_0 = 112\,\text{lux}</div>
+    </div>
+  </div>
+
+  <div class="part" id="ex3-a">
+    <h3><span class="step">א</span> גובה העמוד</h3>
+    <div class="tex-block">\Phi = 163 \cdot 150 = 24.45\,\text{klm}</div>
+    <div class="tex-block">I_0 = 275 \cdot 24.45 = 6723.75\,\text{cd}</div>
+    <div class="result"><div class="tex-block">h = \sqrt{6723.75/112} \approx 7.75\,\text{m}</div></div>
+  </div>
+  <p class="callout">סעיפים ב׳–ד׳ עדיין לא נפתרו בשיעור.</p>
+</section>
+
+<section id="checks" data-title="ארבע בדיקות לפני שמציבים">
+  <h2>לפני שמציבים: ארבע בדיקות קצרות</h2>
+  <ul class="checklist">
+    <li id="check-deg">המחשבון במצב <bdi>DEG</bdi>, ויחידות השטף תואמות לגרף.</li>
+    <li id="check-h"><span class="tex">h</span> הוא הגובה; <span class="tex">l</span> הוא המרחק על הקרקע.</li>
+    <li id="check-multiply">כופלים במספר עמודים רק כשהתרומות שוות.</li>
+    <li id="power-factor">מקדם ההספק <span class="tex">\cos\varphi</span> אינו זווית קרן האור <span class="tex">\alpha</span>.</li>
+  </ul>
+</section>
+
+<footer class="lesson-sources" id="sources">
+  <h2>מקורות</h2>
+  <ul>
+    <li>צילומי השיעור והנוסחאון, עמ׳ 19.</li>
+    <li><bdi>[1] Schneider Electric: IP / IK</bdi></li>
+    <li><bdi>[2] U.S. DOE: Flicker Basics</bdi></li>
+  </ul>
+  <p>המספרים עוקבים אחר עיגולי הלוח וקריאת המרצה מהגרף.</p>
+</footer>
+
+<script type="application/json" id="quiz-data">
+[
+  {
+    "q": "האם רמת ההארה E נמדדת בלוקס?",
+    "a": true,
+    "explain": "כן. רמת הארה היא כמה אור מגיע לכל יחידת שטח, והיחידה שלה היא לוקס (lux).",
+    "ref": "q-illuminance"
+  },
+  {
+    "q": "האם עוצמת האור \\(I_\\alpha\\) נמדדת בלומן?",
+    "a": false,
+    "explain": "לא. עוצמת אור היא עוצמת האור בכיוון מסוים, והיא נמדדת בקנדלה (cd). בלומן (lm) מודדים את שטף האור \\(\\Phi\\): כמה אור המקור מפיק בסך הכול.",
+    "ref": "q-intensity"
+  },
+  {
+    "q": "לנורה של 100 ואט יש יעילות אורית של 150 לומן לוואט. האם שטף האור שלה הוא 15 קילולומן?",
+    "a": true,
+    "explain": "כן. \\(\\Phi = \\eta_e \\cdot P = 150 \\cdot 100 = 15{,}000\\,\\text{lm}\\), וכל קילולומן הוא 1,000 לומן. כלומר 15 קילולומן.",
+    "ref": "flux-from-power"
+  },
+  {
+    "q": "האם α היא הזווית בין העמוד לבין קרן האור?",
+    "a": true,
+    "explain": "כן. במשולש האנכי α היא הזווית שבראש העמוד, בין העמוד לבין קרן האור שיורדת אל הנקודה.",
+    "ref": "alpha"
+  },
+  {
+    "q": "במשולש האנכי, האם גובה העמוד h הוא הצלע שמול הזווית α?",
+    "a": false,
+    "explain": "לא. h צמוד לזווית α, ולכן הוא ה״ליד״. ה״מול״ הוא המרחק על הקרקע l, והיתר הוא קרן האור r. את ״מול״ ו״ליד״ מזהים תמיד ביחס לאלפא.",
+    "ref": "opposite-adjacent"
+  },
+  {
+    "q": "במבט מלמעלה, המרחק על הקרקע l הוא יתר. האם במשולש עם גובה העמוד הוא הופך לניצב?",
+    "a": true,
+    "explain": "כן. זה אותו קו ואותו מרחק (11.18 מטר בדוגמה), אבל במשולש האנכי הוא אחד הניצבים, והיתר הוא קרן האור r.",
+    "ref": "same-line"
+  },
+  {
+    "q": "בנוסחה \\(E = \\frac{I_\\alpha \\cdot \\cos^3\\alpha}{h^2}\\), האם מעלים בחזקה שלישית את הזווית עצמה?",
+    "a": false,
+    "explain": "לא. קודם מחשבים את \\(\\cos\\alpha\\), ואת התוצאה מעלים בחזקה שלישית. למשל \\(\\cos 58.18^\\circ \\approx 0.527\\), ובחזקה שלישית בערך 0.147.",
+    "ref": "point-formula"
+  },
+  {
+    "q": "ישר מתחת לעמוד, האם הנוסחה הופכת ל־\\(E = I_0/h^2\\)?",
+    "a": true,
+    "explain": "כן. ישר מתחת לעמוד \\(\\alpha = 0^\\circ\\) ו־\\(\\cos 0^\\circ = 1\\), ולכן נשאר \\(E = I_0/h^2\\). כך מוצאים את גובה העמוד מעוצמת ההארה שנמדדה ברגליו.",
+    "ref": "under-pole"
+  },
+  {
+    "q": "בגרף נקראו 260 קנדלה לקילולומן. האם אפשר להציב את 260 ישר בנוסחה בתור עוצמת האור?",
+    "a": false,
+    "explain": "לא. היחידה בגרף היא קנדלה לכל קילולומן, ולכן מכפילים בשטף בקילולומן. בדוגמה 1: \\(I_\\alpha = 260 \\cdot 18.9 = 4914\\,\\text{cd}\\).",
+    "ref": "intensity-from-graph"
+  },
+  {
+    "q": "בנקודה B, באמצע הצלע הארוכה של המגרש בדוגמה 1, האם אפשר לחשב עמוד אחד ולכפול ב־4?",
+    "a": false,
+    "explain": "לא. ב־B יש שני זוגות במרחקים שונים: עמודים 1 ו־2 במרחק 10 מטר, ועמודים 3 ו־4 במרחק 14.14 מטר. כופלים רק כשהתרומות שוות, ולכן מחשבים כל זוג לחוד, כופלים כל אחד ב־2 ומחברים.",
+    "ref": "ex1-c"
+  },
+  {
+    "q": "האם מקדם ההספק (0.92 בשאלון) נכנס לחישוב רמת ההארה?",
+    "a": false,
+    "explain": "לא. מקדם ההספק \\(\\cos\\varphi\\) הוא נתון חשמלי, והוא לא זווית קרן האור α. בחישובי ההארה בשיעור לא הציבו אותו.",
+    "ref": "power-factor"
+  },
+  {
+    "q": "לפיזור אור אחיד בחצי המרחב, האם הזווית המרחבית היא \\(4\\pi\\) סטרדיאן?",
+    "a": false,
+    "explain": "לא. חצי מרחב הוא \\(2\\pi\\) סטרדיאן, ו־\\(4\\pi\\) הוא כדור שלם. לכן בדוגמה 2: \\(\\Phi = 5500 \\cdot 2\\pi \\approx 34{,}557\\,\\text{lm}\\).",
+    "ref": "solid-angle"
+  },
+  {
+    "q": "האם אור של 6000K הוא אור חם וצהבהב?",
+    "a": false,
+    "explain": "לא. 3000K הוא אור חם וצהבהב, ו־6000K הוא אור קר. הקלווין מתאר את גוון האור, ולא את חום הנורה.",
+    "ref": "color-temperature"
+  },
+  {
+    "q": "בסימון IP, האם הספרה השנייה מתארת הגנה ממים?",
+    "a": true,
+    "explain": "כן. הספרה הראשונה מתארת הגנה ממוצקים ואבק, והשנייה הגנה ממים. הגנה מפגיעה מכנית מסומנת בנפרד ב־IK.",
+    "ref": "ip"
+  },
+  {
+    "q": "האם גם נורת LED עלולה להבהב ולגרום לאפקט סטרובוסקופי?",
+    "a": true,
+    "explain": "כן. גם LED עלול להבהב, ודרייבר מתאים חשוב לצמצום התופעה. אור מהבהב עלול לגרום לחלק מסתובב להיראות עומד.",
+    "ref": "stroboscopic"
+  }
+]
+</script>
