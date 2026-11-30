@@ -65,6 +65,19 @@
   function whereLabel(topic, lesson) {
     return topic && lesson ? `${topic.title} · שיעור ${lesson.n}: ${lesson.title}` : '';
   }
+  // a concept is explained in one place or in several ("topic/n/id", the main one first)
+  const placesOf = c => (Array.isArray(c.where) ? c.where : [c.where]);
+  // in a lesson that explains it, a concept leads to that lesson's explanation
+  function bestPlace(c) {
+    const places = placesOf(c);
+    return (shownLesson && places.find(p => p.startsWith(shownLesson + '/'))) || places[0];
+  }
+  function placesLabel(c, chosen) {
+    const { topic, lesson } = findLesson(chosen);
+    const others = placesOf(c).filter(p => p !== chosen).map(p => findLesson(p)).filter(o => o.lesson);
+    const more = others.map(o => (o.topic === topic ? `שיעור ${o.lesson.n}` : `${o.topic.title}, שיעור ${o.lesson.n}`));
+    return whereLabel(topic, lesson) + (more.length ? ` · גם ב${more.join(' וב')}` : '');
+  }
 
   /* ---------- lessons */
 
@@ -205,29 +218,31 @@
   function lessonConcepts(topic, lesson, data) {
     const prefix = `${topic.id}/${lesson.n}/`;
     return catalog.concepts
-      .filter(c => c.where.startsWith(prefix))
-      .map(c => ({ c, place: data.places[c.where.slice(prefix.length)] }))
-      .filter(x => x.place)
+      .map(c => {
+        const where = placesOf(c).find(p => p.startsWith(prefix));
+        return where && { c, where, place: data.places[where.slice(prefix.length)] };
+      })
+      .filter(x => x && x.place)
       .sort((a, b) => a.place.order - b.place.order);
   }
   function conceptsHtml(list, data) {
     const groups = [];
-    for (const { c, place } of list) {
+    for (const { c, where, place } of list) {
       let group = groups[groups.length - 1];
       if (!group || group.section !== place.section) {
         const section = data.sections.find(s => s.id === place.section);
         group = { section: place.section, title: section ? section.title : '', items: [] };
         groups.push(group);
       }
-      group.items.push(c);
+      group.items.push({ c, where });
     }
     return `<section class="lesson-concepts" id="lesson-concepts">
       <h2>מושגים בשיעור</h2>
       <p class="muted">${list.length} מושגים, לפי הסדר בשיעור. לחיצה על מושג מובילה להסבר שלו בסיכום.</p>
       ${groups.map(g => `
         ${g.title ? `<h3 class="concept-group">${esc(g.title)}</h3>` : ''}
-        <ul class="concept-rows">${g.items.map(c => `
-          <li><a href="#/${esc(c.where)}"><span class="concept-term">${esc(c.term)}</span><span class="concept-def">${rich(c.def)}</span></a></li>`).join('')}
+        <ul class="concept-rows">${g.items.map(({ c, where }) => `
+          <li><a href="#/${esc(where)}"><span class="concept-term">${esc(c.term)}</span><span class="concept-def">${rich(c.def)}</span></a></li>`).join('')}
         </ul>`).join('')}
     </section>`;
   }
@@ -250,11 +265,11 @@
     app.innerHTML = `${crumbs([{ label: 'כל המושגים' }])}
       <header class="page-head"><h1 tabindex="-1">כל המושגים</h1><p class="muted">המושגים מכל השיעורים, לפי סדר הא״ב. בכל שיעור יש גם רשימה של המושגים שלו. לחיצה על מושג מובילה להסבר שלו בסיכום.</p></header>
       <ul class="concept-list">${sorted.map(c => {
-        const { topic, lesson } = findLesson(c.where);
-        return `<li><a class="card concept-card" href="#/${esc(c.where)}">
+        const place = placesOf(c)[0];
+        return `<li><a class="card concept-card" href="#/${esc(place)}">
           <span class="concept-term">${esc(c.term)}</span>
           <span class="concept-def">${rich(c.def)}</span>
-          <span class="muted small">${esc(whereLabel(topic, lesson))}</span>
+          <span class="muted small">${esc(placesLabel(c, place))}</span>
         </a></li>`;
       }).join('')}</ul>`;
     window.scrollTo(0, 0);
@@ -507,10 +522,10 @@
     let html = '';
     if (found.length) {
       html += '<div class="sp-group">מושגים</div>' + found.map(c => {
-        const { topic, lesson } = findLesson(c.where);
-        return `<a class="sp-item" role="option" href="#/${esc(c.where)}">
+        const place = bestPlace(c);
+        return `<a class="sp-item" role="option" href="#/${esc(place)}">
           <span class="sp-term">${esc(c.term)}</span><span class="sp-def">${rich(c.def)}</span>
-          <span class="sp-where">${esc(whereLabel(topic, lesson))}</span></a>`;
+          <span class="sp-where">${esc(placesLabel(c, place))}</span></a>`;
       }).join('');
     }
     if (texts && texts.length) {

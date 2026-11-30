@@ -17,6 +17,14 @@
           "summary": "כמה אור מגיע לנקודה על הקרקע: מההספק של הנורה, דרך שטף האור ועוצמת האור, ועד רמת ההארה. שלוש שאלות מבחינות, והנושאים העיוניים על גוף התאורה.",
           "file": "content/power-systems/lesson-01.html",
           "audio": null
+        },
+        {
+          "n": 2,
+          "title": "תאורת פנים: מהבסיס לתרגיל",
+          "date": "2026-10-25",
+          "summary": "כמה גופי תאורה צריך, איפה ממקמים אותם וכמה אור מגיע למשטח העבודה: גובה אפקטיבי, מקדם אולם, נצילות מטבלה ואינטרפולציה, מספר הגופים ומיקומם, ושלוש שאלות מבחינות.",
+          "file": "content/power-systems/lesson-02.html",
+          "audio": "audio/power-systems/lesson-02.m4a"
         }
       ]
     }
@@ -25,38 +33,38 @@
     {
       "term": "הספק חשמלי",
       "aliases": ["P", "הספק", "ואט", "W", "watt"],
-      "def": "כמה הספק חשמלי הנורה צורכת. נמדד בוואט (W).",
-      "where": "power-systems/1/q-power"
+      "def": "כמה הספק חשמלי הנורה צורכת. נמדד בוואט (W). מהשטף: \\(P = \\Phi/\\eta_e\\).",
+      "where": ["power-systems/1/q-power", "power-systems/2/lamp-power"]
     },
     {
       "term": "שטף אור",
       "aliases": ["Φ", "phi", "שטף", "לומן", "lm", "lumen", "קילולומן", "klm"],
       "def": "כמה אור המקור מפיק בסך הכול. נמדד בלומן (lm), וכל קילולומן הוא 1,000 לומן. מההספק: \\(\\Phi = \\eta_e \\cdot P\\).",
-      "where": "power-systems/1/q-flux"
+      "where": ["power-systems/1/q-flux", "power-systems/2/q-flux"]
     },
     {
       "term": "יעילות אורית",
-      "aliases": ["η", "eta", "יעילות", "lm/W", "לומן לוואט"],
-      "def": "כמה לומן מקבלים מכל ואט (lm/W). למשל 140 לומן לוואט: כל ואט נותן 140 לומן.",
-      "where": "power-systems/1/q-efficacy"
+      "aliases": ["η", "eta", "יעילות", "lm/W", "לומן לוואט", "נצילות אורית"],
+      "def": "כמה לומן מקבלים מכל ואט (lm/W), ונקראת גם נצילות אורית. למשל 140 לומן לוואט: כל ואט נותן 140 לומן. לא לבלבל עם נצילות התאורה באחוזים.",
+      "where": ["power-systems/1/q-efficacy", "power-systems/2/efficacy-vs-utilization"]
     },
     {
       "term": "עוצמת אור",
       "aliases": ["I", "Iα", "עוצמה", "קנדלה", "cd", "candela"],
       "def": "עוצמת האור בכיוון מסוים, בקנדלה (cd). היא תלויה בכיוון שבו הנורה מאירה, וקוראים אותה מגרף פיזור האור.",
-      "where": "power-systems/1/q-intensity"
+      "where": ["power-systems/1/q-intensity", "power-systems/2/ex3-d-intensity"]
     },
     {
       "term": "רמת הארה",
       "aliases": ["E", "הארה", "עוצמת הארה", "עוצמת ההארה", "לוקס", "lux"],
       "def": "כמה אור מגיע לכל יחידת שטח, בלוקס (lux). בשאלונים נקראת גם ״עוצמת ההארה״. לא לבלבל עם עוצמת האור.",
-      "where": "power-systems/1/q-illuminance"
+      "where": ["power-systems/1/q-illuminance", "power-systems/2/ex3-d-illuminance"]
     },
     {
       "term": "נוסחת ההארה בנקודה",
       "aliases": ["נוסחת הארה", "cos³", "קוסינוס בשלישית", "חזקה שלישית"],
       "def": "\\(E = \\frac{I_\\alpha \\cos^3\\alpha}{h^2}\\), לנורה אחת על משטח אופקי. בחזקה שלישית מעלים את תוצאת הקוסינוס, ולא את הזווית.",
-      "where": "power-systems/1/point-formula"
+      "where": ["power-systems/1/point-formula", "power-systems/2/point-steps"]
     },
     {
       "term": "הארה ישר מתחת לעמוד",
@@ -74,7 +82,7 @@
       "term": "מרחק על הקרקע",
       "aliases": ["l", "מרחק"],
       "def": "המרחק מבסיס העמוד לנקודה, במבט מלמעלה. למשל \\(l = \\sqrt{10^2 + 5^2} = 11.18\\,\\text{m}\\).",
-      "where": "power-systems/1/top-view"
+      "where": ["power-systems/1/top-view", "power-systems/2/ex3-ground"]
     },
     {
       "term": "משפט פיתגורס",
@@ -86,7 +94,7 @@
       "term": "הזווית אלפא",
       "aliases": ["α", "alpha", "אלפא", "זווית"],
       "def": "הזווית בין העמוד לקרן האור. מחשבים אותה בפעולה הפוכה, למשל \\(\\alpha = \\tan^{-1}(l/h)\\).",
-      "where": "power-systems/1/alpha"
+      "where": ["power-systems/1/alpha", "power-systems/2/ex3-angle"]
     },
     {
       "term": "ניצב",
@@ -134,7 +142,7 @@
       "term": "מצב DEG במחשבון",
       "aliases": ["DEG", "מחשבון", "מעלות"],
       "def": "כשהזוויות במעלות, המחשבון צריך להיות במצב DEG.",
-      "where": "power-systems/1/calculator"
+      "where": ["power-systems/1/calculator", "power-systems/2/deg-note"]
     },
     {
       "term": "גרף פיזור האור",
@@ -146,13 +154,13 @@
       "term": "חיבור הארה מכמה עמודים",
       "aliases": ["כמה עמודים", "Etotal", "סכום", "תרומה", "תרומות"],
       "def": "\\(E_{total} = E_1 + E_2 + \\cdots\\). כופלים במספר העמודים רק כשהתרומות שוות.",
-      "where": "power-systems/1/sum-poles"
+      "where": ["power-systems/1/sum-poles", "power-systems/2/ex3-sum"]
     },
     {
       "term": "זווית מרחבית",
-      "aliases": ["סטרדיאן", "ω", "אומגה", "sr", "2π", "4π"],
+      "aliases": ["סטרדיאן", "ω", "אומגה", "sr", "2π", "4π", "כדור שלם", "חצי מרחב"],
       "def": "חצי מרחב הוא \\(2\\pi\\) סטרדיאן, וכדור שלם \\(4\\pi\\). בפיזור אחיד: \\(\\Phi = I\\omega\\).",
-      "where": "power-systems/1/solid-angle"
+      "where": ["power-systems/1/solid-angle", "power-systems/2/full-sphere"]
     },
     {
       "term": "LED",
@@ -195,6 +203,78 @@
       "aliases": ["cos φ", "PF", "מקדם"],
       "def": "נתון חשמלי. הוא לא זווית קרן האור α, ולא נכנס לחישובי ההארה בשיעור.",
       "where": "power-systems/1/power-factor"
+    },
+    {
+      "term": "תאורה ישירה",
+      "aliases": ["ישירה", "גוף תאורה ישירה"],
+      "def": "רוב האור מכוון אל משטח העבודה. לחישוב מקדם האולם משתמשים בנוסחת התאורה הישירה, \\(R_k = \\frac{2a+b}{6h'}\\).",
+      "where": "power-systems/2/direct-light"
+    },
+    {
+      "term": "תאורה בלתי ישירה",
+      "aliases": ["בלתי ישירה", "עקיפה"],
+      "def": "האור מופנה אל התקרה ומגיע אל החדר אחרי החזרה. המרצה הציג עבורה נוסחה אחרת למקדם האולם, \\(R_k = \\frac{2a+b}{4h}\\).",
+      "where": "power-systems/2/indirect-light"
+    },
+    {
+      "term": "גובה אפקטיבי",
+      "aliases": ["h′", "h'", "גובה תלייה", "הנמכה", "משטח העבודה", "גובה עבודה"],
+      "def": "המרחק מגוף התאורה אל משטח העבודה, ולא אל הרצפה: \\(h' = H - d - h_{work}\\).",
+      "where": "power-systems/2/effective-height"
+    },
+    {
+      "term": "מקדם אולם",
+      "aliases": ["Rk", "R_k", "מקדם האולם"],
+      "def": "מתאר את הגאומטריה של החלל ובוחר שורה בטבלת הנצילות. בתאורה ישירה: \\(R_k = \\frac{2a+b}{6h'}\\). אין לו יחידה, והוא לא אחוז.",
+      "where": "power-systems/2/room-coefficient"
+    },
+    {
+      "term": "מקדמי החזר",
+      "aliases": ["החזר", "החזר תקרה", "החזר קירות", "אחוז החזר", "מקדם החזרה"],
+      "def": "אחוז האור שהתקרה והקירות מחזירים. לפיהם בוחרים את העמודה בטבלת הנצילות.",
+      "where": "power-systems/2/after-rk"
+    },
+    {
+      "term": "נצילות התאורה",
+      "aliases": ["η%", "נצילות", "נצילות תאורה", "טבלת נצילות"],
+      "def": "האחוז שקוראים מטבלת הנצילות, לפי מקדם האולם והחזרי התקרה והקירות. נכנס לנוסחת מספר הגופים. לא לבלבל עם הנצילות האורית בלומן לוואט.",
+      "where": "power-systems/2/eta-table"
+    },
+    {
+      "term": "אינטרפולציה",
+      "aliases": ["ערך ביניים", "בין שתי שורות"],
+      "def": "כשמקדם האולם נופל בין שתי שורות בטבלה, מחשבים ערך ביניים, למשל \\(\\eta = 60 + \\frac{2.5-2}{3-2}(66-60) = 63\\%\\). ממוצע מתאים רק כשהערך בדיוק באמצע.",
+      "where": "power-systems/2/interpolation"
+    },
+    {
+      "term": "מקדם הפחתה",
+      "aliases": ["K", "מקדם ההפחתה", "מצב האבק", "אבק"],
+      "def": "מקדם מטבלה לפי סוג התאורה (ישירה, שווה או בלתי ישירה), סוג הנורה ומצב האבק. נכנס לנוסחת מספר הגופים, והוא לא נצילות התאורה.",
+      "where": "power-systems/2/reduction-factor"
+    },
+    {
+      "term": "מספר גופי התאורה",
+      "aliases": ["n", "כמה גופים", "מספר גופים", "גופי תאורה"],
+      "def": "\\(n = \\frac{E \\cdot a \\cdot b \\cdot 100}{\\eta\\% \\cdot K \\cdot \\Phi_0}\\). ה־100 נמצא בנוסחה כי הנצילות מהטבלה כתובה באחוזים.",
+      "where": "power-systems/2/count-formula"
+    },
+    {
+      "term": "שטף של גוף אחד",
+      "aliases": ["Φ0", "Φ₀", "שטף לגוף"],
+      "def": "כשמספר הגופים נתון: \\(\\Phi_0 = \\frac{E \\cdot a \\cdot b \\cdot 100}{n \\cdot \\eta\\% \\cdot K}\\).",
+      "where": "power-systems/2/flux-per-luminaire"
+    },
+    {
+      "term": "שטף אור כולל",
+      "aliases": ["ΦT", "שטף כולל"],
+      "def": "סכום השטפים של כל הגופים: \\(\\Phi_T = n \\cdot \\Phi_0\\).",
+      "where": "power-systems/2/total-flux"
+    },
+    {
+      "term": "מרווח בין גופי תאורה",
+      "aliases": ["מרווח", "מרווחים", "חצי מרווח", "פיזור גופים", "מיקום גופים", "L", "W"],
+      "def": "מחלקים את האורך במספר הגופים לאורך, \\(L = b/n_b\\), ואת הרוחב במספר הגופים לרוחב, \\(W = a/n_a\\). הגוף הראשון נמצא חצי מרווח מהקיר.",
+      "where": "power-systems/2/spacing"
     }
   ]
 }
