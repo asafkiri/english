@@ -1,8 +1,8 @@
 /* הלימודים שלי: the whole site in one script.
    content/catalog.json lists the topics, their lessons and the concepts for search;
    each lesson is an HTML file with its sections and its questions (see README.md).
-   Addresses: #/ home, #/<topic> lessons of a topic, #/<topic>/<n>[/<place>] a lesson,
-   #/concepts every concept. */
+   Addresses: #/ home, #/<topic> lessons of a topic, #/<topic>/<n>[/<place>] a lesson.
+   Concepts have no page of their own: search finds them, and each lesson lists its own. */
 (function () {
   'use strict';
 
@@ -11,12 +11,16 @@
   const header = document.querySelector('.site-header');
   const searchInput = document.getElementById('search-input');
   const searchPanel = document.getElementById('search-panel');
+  const backBtn = document.getElementById('back-btn');
+  const homeBtn = document.getElementById('home-btn');
+  const readBar = document.querySelector('.read-progress > span');
 
   let catalog = null;
   let concepts = [];               // catalog concepts with their normalized forms
   const lessonCache = new Map();   // "topic/n" -> Promise of the parsed lesson
   let textIndex = null;            // Promise of every lesson section's text, for search
   let shownLesson = null;          // "topic/n" of the lesson on screen
+  let stopFollowing = null;        // stops following the reader through the lesson on screen
 
   /* ---------- small helpers */
 
@@ -80,12 +84,6 @@
   function setTitle(title) {
     document.title = title ? `${title} · ${catalog.site.title}` : catalog.site.title;
   }
-  function crumbs(items) {
-    const sep = ' <span aria-hidden="true">›</span> ';
-    return `<nav class="crumbs" aria-label="מיקום"><a href="#/">ראשי</a>${items.map(it =>
-      sep + (it.href ? `<a href="${it.href}">${esc(it.label)}</a>` : `<span aria-current="page">${esc(it.label)}</span>`)
-    ).join('')}</nav>`;
-  }
   function findLesson(where) {
     const [topicId, n, place] = where.split('/');
     const topic = catalog.topics.find(t => t.id === topicId);
@@ -107,6 +105,60 @@
     const others = placesOf(c).filter(p => p !== chosen).map(p => findLesson(p)).filter(o => o.lesson);
     const more = others.map(o => (o.topic === topic ? `שיעור ${o.lesson.n}` : `${o.topic.title}, שיעור ${o.lesson.n}`));
     return whereLabel(topic, lesson) + (more.length ? ` · גם ב${more.join(' וב')}` : '');
+  }
+
+  /* ---------- icons: small line drawings in the color of the text around them */
+
+  const ICONS = {
+    back: '<path d="M9 5l7 7-7 7"/>',          // right to left: back points right
+    forward: '<path d="M15 5l-7 7 7 7"/>',
+    home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+    list: '<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    headphones: '<path d="M4 15.5V12a8 8 0 0 1 16 0v3.5"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>',
+    up: '<path d="M6 14.5l6-6 6 6"/>',
+    down: '<path d="M6 9.5l6 6 6-6"/>',
+    book: '<path d="M12 7v13M12 7c-1.5-1.6-4-2.5-8-2.5V18c4 0 6.5.9 8 2.5 1.5-1.6 4-2.5 8-2.5V4.5c-4 0-6.5.9-8 2.5z"/>',
+    question: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6M12 16.9h.01"/>',
+    play: '<path d="M8.5 5.8v12.4L18.5 12z"/>'
+  };
+  const icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+
+  /* ---------- the bar at the top: back, search, home */
+
+  // page: "home", "topic", "lesson" or "other"; back: {href, label}, or nothing on the home page
+  // (a page still cached from before these buttons has none of them, for a few minutes after an update)
+  function setChrome(page, back) {
+    document.body.dataset.page = page;
+    if (backBtn) {
+      backBtn.hidden = !back;
+      if (back) {
+        backBtn.setAttribute('href', back.href);
+        backBtn.setAttribute('aria-label', back.label);
+        backBtn.title = back.label;
+      }
+    }
+    if (homeBtn) homeBtn.hidden = page === 'home';
+    if (readBar) {
+      readBar.style.width = '0';
+      readBar.parentElement.hidden = page !== 'lesson';
+    }
+  }
+
+  /* ---------- how far the reader got: per lesson, and the place they stopped last */
+
+  // read.<topic/n> = {max: sections reached, total}; last = {key, place, label, idx, total}
+  function readShare(topic, lesson) {
+    const r = load('read.' + lessonKey(topic, lesson));
+    return r && r.total ? Math.min(1, r.max / r.total) : 0;
+  }
+  function progressHtml(share, label) {
+    const pct = Math.round(share * 100);
+    return `<span class="progress"><span class="bar" aria-hidden="true"><span style="width: ${pct}%"></span></span>`
+      + `<span class="progress-text">${label ? `${label} ${pct}%` : ''}</span></span>`;
   }
 
   /* ---------- lessons */
@@ -141,69 +193,128 @@
 
   /* ---------- pages */
 
+  function greeting() {
+    const h = new Date().getHours();
+    return h >= 5 && h < 12 ? 'בוקר טוב' : h >= 12 && h < 17 ? 'צהריים טובים' : h >= 17 && h < 22 ? 'ערב טוב' : 'לילה טוב';
+  }
+
   function showHome() {
-    shownLesson = null;
+    leaveLesson();
     setTitle(null);
+    setChrome('home');
+    const lessons = catalog.topics.flatMap(t => t.lessons.map(l => ({ t, l })));
+    const podcasts = lessons.filter(({ l }) => audioParts(l).length).length;
+    const quizzes = lessons.filter(({ t, l }) => load('quiz.' + lessonKey(t, l))).length;
     app.innerHTML = `
-      <section class="hero">
+      <section class="home-hero">
+        <p class="hero-hello">${greeting()} <span aria-hidden="true">👋</span></p>
         <h1 tabindex="-1">${esc(catalog.site.title)}</h1>
-        <p>${esc(catalog.site.tagline)}</p>
+        <p class="hero-tag">${esc(catalog.site.tagline)}</p>
+        <ul class="hero-stats">
+          <li><b>${lessons.length}</b><span>שיעורים</span></li>
+          ${podcasts ? `<li><b>${podcasts}</b><span>פודקאסטים</span></li>` : ''}
+          <li><b>${quizzes}/${lessons.length}</b><span>שאלות הבנה הושלמו</span></li>
+        </ul>
       </section>
-      <h2 class="list-title">נושאים</h2>
+      ${continueCard()}
+      <h2 class="list-title">הנושאים שלי</h2>
       <div class="cards">${catalog.topics.map(topicCard).join('')}</div>
-      <a class="card concepts-link" href="#/concepts"><strong>כל המושגים</strong><span>${concepts.length} מושגים מכל השיעורים, לפי סדר הא״ב</span></a>`;
+      <button type="button" class="search-tip" data-focus-search>${icon('search')}<span><b>מחפשים מושג?</b> כותבים אותו בחיפוש למעלה, ומגיעים ישר להסבר שלו בסיכום.</span></button>`;
     isolateNumbers(app);
     window.scrollTo(0, 0);
   }
+  // the lesson and the place the reader left last
+  function continueCard() {
+    const last = load('last');
+    if (!last || !last.key) return '';
+    const { topic, lesson } = findLesson(last.key);
+    if (!lesson) return '';
+    const where = last.idx ? `פרק ${last.idx} מתוך ${last.total}: ${last.label}` : (last.label || 'תחילת השיעור');
+    const place = last.place && last.place !== 'lesson-top' ? last.place : null;
+    return `<a class="card continue-card" href="${lessonHref(topic, lesson, place)}">
+      <span class="cc-icon">${icon('play', 'solid')}</span>
+      <span class="cc-body">
+        <span class="cc-label">להמשיך מאיפה שהפסקתי</span>
+        <span class="cc-title">שיעור ${lesson.n}: ${esc(lesson.title)}</span>
+        <span class="cc-where">${esc(where)}</span>
+        ${progressHtml(readShare(topic, lesson), 'נקרא')}
+      </span>
+    </a>`;
+  }
   function topicCard(t) {
     const n = t.lessons.length;
-    const last = t.lessons[n - 1];
+    const pods = t.lessons.filter(l => audioParts(l).length).length;
     const count = n === 0 ? 'עוד אין שיעורים' : n === 1 ? 'שיעור אחד' : `${n} שיעורים`;
+    const share = n ? t.lessons.reduce((s, l) => s + readShare(t, l), 0) / n : 0;
+    const last = t.lessons[n - 1];
     return `<a class="card topic-card" href="#/${t.id}" style="--accent: var(--${esc(t.color || 'teal')})">
-      <span class="topic-title">${esc(t.title)}</span>
-      ${t.subtitle ? `<span class="muted small">${esc(t.subtitle)}</span>` : ''}
-      <span class="topic-meta">${count}${last ? ` · אחרון: ${esc(last.title)}` : ''}</span>
+      <span class="topic-icon" aria-hidden="true">${esc(t.icon || '📘')}</span>
+      <span class="topic-body">
+        <span class="topic-title">${esc(t.title)}</span>
+        ${t.subtitle ? `<span class="topic-sub">${esc(t.subtitle)}</span>` : ''}
+        <span class="topic-meta">${count}${pods ? ` · ${pods} עם פודקאסט` : ''}</span>
+        ${last ? `<span class="topic-latest">השיעור האחרון: ${esc(last.title)}</span>` : ''}
+        ${share > 0 ? progressHtml(share, 'נקרא') : ''}
+      </span>
     </a>`;
   }
 
   function showTopic(topic) {
-    shownLesson = null;
+    leaveLesson();
     setTitle(topic.title);
-    app.innerHTML = `${crumbs([{ label: topic.title }])}
-      <header class="page-head"><h1 tabindex="-1">${esc(topic.title)}</h1>${topic.subtitle ? `<p class="muted">${esc(topic.subtitle)}</p>` : ''}</header>
-      <ol class="lesson-list">${topic.lessons.map(l => lessonItem(topic, l)).join('')}</ol>`;
+    setChrome('topic', { href: '#/', label: 'חזרה לדף הבית' });
+    const n = topic.lessons.length;
+    const last = load('last');
+    app.innerHTML = `
+      <header class="page-head topic-head" style="--accent: var(--${esc(topic.color || 'teal')})">
+        <span class="topic-icon" aria-hidden="true">${esc(topic.icon || '📘')}</span>
+        <div>
+          <h1 tabindex="-1">${esc(topic.title)}</h1>
+          <p class="muted">${[topic.subtitle, n === 1 ? 'שיעור אחד' : `${n} שיעורים`].filter(Boolean).map(esc).join(' · ')}</p>
+        </div>
+      </header>
+      <ol class="lesson-list">${topic.lessons.map(l => lessonItem(topic, l, last)).join('')}</ol>`;
     isolateNumbers(app);
     window.scrollTo(0, 0);
   }
-  function lessonItem(topic, l) {
-    const result = load('quiz.' + lessonKey(topic, l));
-    const meta = [fmtDate(l.date)];
+  function lessonItem(topic, l, last) {
+    const key = lessonKey(topic, l);
+    const result = load('quiz.' + key);
     const parts = audioParts(l);
-    if (parts.length) meta.push(parts.length > 1 ? `🎧 פודקאסט, ${parts.length} חלקים` : '🎧 פודקאסט');
-    return `<li><a class="card lesson-card" href="${lessonHref(topic, l)}">
+    const share = readShare(topic, l);
+    const chips = [`<span class="chip">${icon('calendar')}${fmtDate(l.date)}</span>`];
+    if (parts.length) chips.push(`<span class="chip">${icon('headphones')}${parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
+    if (result) chips.push(`<span class="chip ok">${icon('check')}שאלות: ${result.correct} מתוך ${result.total}</span>`);
+    // the lesson the reader left last opens where they stopped
+    const here = last && last.key === key;
+    const place = here && last.place !== 'lesson-top' ? last.place : null;
+    return `<li><a class="card lesson-card${here ? ' is-last' : ''}" href="${lessonHref(topic, l, place)}">
       <span class="lesson-num">${l.n}</span>
       <span class="lesson-info">
+        ${here ? `<span class="here-tag">כאן עצרתי${last.idx ? ` · פרק ${last.idx}` : ''}</span>` : ''}
         <span class="lesson-title">${esc(l.title)}</span>
-        <span class="muted small">${meta.join(' · ')}${result ? ` · <span class="badge">שאלות: ${result.correct} מתוך ${result.total}</span>` : ''}</span>
+        <span class="chips">${chips.join('')}</span>
         ${l.summary ? `<span class="lesson-summary">${esc(l.summary)}</span>` : ''}
+        ${share > 0 ? progressHtml(share, 'נקרא') : ''}
       </span>
     </a></li>`;
   }
 
   async function showLesson(topic, lesson, place) {
     const key = lessonKey(topic, lesson);
-    if (shownLesson === key && document.getElementById('lesson-root')) { goToPlace(place); return; }
+    if (shownLesson === key && document.getElementById('lesson-root')) { closeNav(false); goToPlace(place); return; }
+    leaveLesson();
     shownLesson = key;
     setTitle(lesson.title);
-    const trail = crumbs([{ href: `#/${topic.id}`, label: topic.title }, { label: `שיעור ${lesson.n}` }]);
-    app.innerHTML = `${trail}<p class="loading">טוען את השיעור…</p>`;
+    setChrome('lesson', { href: `#/${topic.id}`, label: `חזרה לשיעורים: ${topic.title}` });
+    app.innerHTML = '<p class="loading">טוען את השיעור…</p>';
     let data;
     try {
       data = await fetchLesson(topic, lesson);
     } catch (_) {
       if (shownLesson !== key) return;
       shownLesson = null;
-      app.innerHTML = `${trail}<p class="error">לא הצלחתי לטעון את השיעור. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.</p>
+      app.innerHTML = `<p class="error">לא הצלחתי לטעון את השיעור. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.</p>
         <button type="button" class="btn" id="retry">לנסות שוב</button>`;
       document.getElementById('retry').addEventListener('click', route);
       return;
@@ -213,29 +324,38 @@
     const i = topic.lessons.indexOf(lesson);
     const prev = topic.lessons[i - 1], next = topic.lessons[i + 1];
     const here = lessonConcepts(topic, lesson, data);
-    const toc = data.sections.map(s => `<li><a href="${lessonHref(topic, lesson, s.id)}">${esc(s.title)}</a></li>`).join('')
-      + (here.length ? `<li><a href="${lessonHref(topic, lesson, 'lesson-concepts')}">מושגים בשיעור</a></li>` : '')
-      + (data.quiz.length ? `<li><a href="${lessonHref(topic, lesson, 'quiz')}">שאלות הבנה</a></li>` : '');
-    app.innerHTML = `${trail}
-      <article class="lesson" id="lesson-root">
-        <header class="lesson-head">
-          <div class="lesson-kicker">${esc(topic.title)} · שיעור ${lesson.n}</div>
+    const parts = audioParts(lesson);
+    const chips = [`<span class="chip">${icon('calendar')}${fmtDate(lesson.date)}</span>`,
+      `<span class="chip">${icon('list')}${data.sections.length} פרקים</span>`];
+    if (data.quiz.length) chips.push(`<span class="chip">${icon('question')}${data.quiz.length} שאלות</span>`);
+    if (parts.length) chips.push(`<span class="chip">${icon('headphones')}${parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
+    app.innerHTML = `
+      <article class="lesson" id="lesson-root" style="--accent: var(--${esc(topic.color || 'teal')})">
+        <header class="lesson-head" id="lesson-top">
+          <div class="lesson-kicker"><a href="#/${topic.id}">${esc(topic.title)}</a> · שיעור ${lesson.n}</div>
           <h1 tabindex="-1">${esc(lesson.title)}</h1>
-          <div class="lesson-meta">${fmtDate(lesson.date)}</div>
+          <div class="chips head-chips">${chips.join('')}</div>
+          <button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button>
         </header>
-        ${audioParts(lesson).length ? podcastHtml(audioParts(lesson)) : ''}
-        <nav class="toc" aria-label="בשיעור הזה"><details${window.innerWidth > 640 ? ' open' : ''}><summary>בשיעור הזה</summary><ol>${toc}</ol></details></nav>
+        ${parts.length ? podcastHtml(parts) : ''}
         <div class="lesson-body">${data.body}</div>
         ${here.length ? conceptsHtml(here, data) : ''}
         ${data.quiz.length ? quizHtml(data.quiz) : ''}
         ${data.footer}
         <nav class="lesson-nav" aria-label="שיעורים סמוכים">
-          ${prev ? `<a class="card prev" href="${lessonHref(topic, prev)}"><span>השיעור הקודם</span>${esc(prev.title)}</a>` : ''}
-          ${next ? `<a class="card next" href="${lessonHref(topic, next)}"><span>השיעור הבא</span>${esc(next.title)}</a>` : ''}
+          ${prev ? `<a class="card nav-card prev" href="${lessonHref(topic, prev)}"><span class="nc-dir">${icon('back')}השיעור הקודם</span><span class="nc-title">${esc(prev.title)}</span></a>` : ''}
+          ${next ? `<a class="card nav-card next" href="${lessonHref(topic, next)}"><span class="nc-dir">השיעור הבא${icon('forward')}</span><span class="nc-title">${esc(next.title)}</span></a>` : ''}
         </nav>
-      </article>`;
+        <p class="to-list"><a class="btn ghost" href="#/${topic.id}">${icon('list')}לכל השיעורים</a></p>
+      </article>
+      ${navHtml(topic, lesson, data, here.length > 0)}`;
 
     const root = document.getElementById('lesson-root');
+    // each section's heading carries its number, as in the table of contents
+    data.sections.forEach((s, n) => {
+      const h = root.querySelector(`#${CSS.escape(s.id)} > h2`);
+      if (h) h.innerHTML = `<span class="sec-num" aria-hidden="true">${n + 1}</span><span class="sec-title">${h.innerHTML}</span>`;
+    });
     // links inside the lesson are written as href="#place"
     root.querySelectorAll('a[href^="#"]').forEach(a => {
       const href = a.getAttribute('href');
@@ -244,7 +364,8 @@
     renderMath(root);
     isolateNumbers(root);
     if (data.quiz.length) setupQuiz(root.querySelector('.quiz'), data.quiz, key, topic, lesson);
-    if (audioParts(lesson).length) setupPodcast(root.querySelector('.podcast'), key, audioParts(lesson));
+    if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
+    followReader(topic, lesson);
     goToPlace(place);
   }
 
@@ -259,6 +380,7 @@
       .filter(x => x && x.place)
       .sort((a, b) => a.place.order - b.place.order);
   }
+  // folded away under the lesson: it opens with a tap, or when a link leads to it
   function conceptsHtml(list, data) {
     const groups = [];
     for (const { c, where, place } of list) {
@@ -270,21 +392,24 @@
       }
       group.items.push({ c, where });
     }
-    return `<section class="lesson-concepts" id="lesson-concepts">
-      <h2>מושגים בשיעור</h2>
-      <p class="muted">${list.length} מושגים, לפי הסדר בשיעור. לחיצה על מושג מובילה להסבר שלו בסיכום.</p>
+    return `<details class="lesson-concepts" id="lesson-concepts">
+      <summary>
+        <span class="lc-head">${icon('book')}<span class="lc-title">מושגים בשיעור</span><span class="lc-count">${list.length}</span>${icon('down', 'lc-chevron')}</span>
+        <span class="lc-hint">לפי הסדר בשיעור. לחיצה על מושג מובילה להסבר שלו בסיכום.</span>
+      </summary>
       ${groups.map(g => `
         ${g.title ? `<h3 class="concept-group">${esc(g.title)}</h3>` : ''}
         <ul class="concept-rows">${g.items.map(({ c, where }) => `
           <li><a href="#/${esc(where)}"><span class="concept-term">${esc(c.term)}</span><span class="concept-def">${rich(c.def)}</span></a></li>`).join('')}
         </ul>`).join('')}
-    </section>`;
+    </details>`;
   }
 
   function goToPlace(place) {
     const el = place && document.getElementById(place);
-    if (!el) { window.scrollTo(0, 0); return; }
+    if (!el || place === 'lesson-top') { window.scrollTo(0, 0); return; }
     for (let p = el.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    if (el.tagName === 'DETAILS') el.open = true;
     el.scrollIntoView({ block: 'start' });
     el.classList.remove('flash');
     void el.offsetWidth; // restart the animation
@@ -292,36 +417,154 @@
     setTimeout(() => el.classList.remove('flash'), 2700);
   }
 
-  function showConcepts() {
-    shownLesson = null;
-    setTitle('כל המושגים');
-    const sorted = [...catalog.concepts].sort((a, b) => a.term.localeCompare(b.term, 'he'));
-    app.innerHTML = `${crumbs([{ label: 'כל המושגים' }])}
-      <header class="page-head"><h1 tabindex="-1">כל המושגים</h1><p class="muted">המושגים מכל השיעורים, לפי סדר הא״ב. בכל שיעור יש גם רשימה של המושגים שלו. לחיצה על מושג מובילה להסבר שלו בסיכום.</p></header>
-      <ul class="concept-list">${sorted.map(c => {
-        const place = placesOf(c)[0];
-        return `<li><a class="card concept-card" href="#/${esc(place)}">
-          <span class="concept-term">${esc(c.term)}</span>
-          <span class="concept-def">${rich(c.def)}</span>
-          <span class="muted small">${esc(placesLabel(c, place))}</span>
-        </a></li>`;
-      }).join('')}</ul>`;
-    isolateNumbers(app);
-    window.scrollTo(0, 0);
+  /* ---------- the lesson's table of contents, floating over the lesson */
+
+  function navHtml(topic, lesson, data, hasConcepts) {
+    const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
+    if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: 'פודקאסט השיעור' });
+    data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
+    if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
+    if (data.quiz.length) items.push({ id: 'quiz', mark: icon('question'), title: 'שאלות הבנה' });
+    return `
+      <button type="button" class="nav-fab" data-open-nav aria-haspopup="dialog" aria-controls="toc-sheet">
+        ${icon('list')}<span class="fab-text">תוכן השיעור</span>
+      </button>
+      <div class="sheet-wrap" id="toc-sheet" hidden>
+        <div class="sheet-backdrop" data-close-nav></div>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title">
+          <div class="sheet-grip" aria-hidden="true"></div>
+          <div class="sheet-head">
+            <div>
+              <div class="sheet-kicker">שיעור ${lesson.n} · ${esc(lesson.title)}</div>
+              <h2 id="toc-sheet-title">תוכן השיעור</h2>
+            </div>
+            <button type="button" class="icon-btn" data-close-nav aria-label="סגירה">${icon('close')}</button>
+          </div>
+          <div class="sheet-progress">${progressHtml(0, '')}</div>
+          <ol class="sheet-list">${items.map(it => `
+            <li><a class="sl-item${it.section ? ' section' : ''}" href="${lessonHref(topic, lesson, it.id)}" data-id="${esc(it.id)}">
+              <span class="sl-num">${it.mark}</span><span class="sl-title">${esc(it.title)}</span>${it.section ? `<span class="sl-state">${icon('check')}</span>` : ''}</a></li>`).join('')}
+          </ol>
+        </div>
+      </div>`;
   }
+
+  // Follows the reader down the lesson: the floating button and the table of contents show the
+  // section on screen, a thin bar under the header fills up, and how far the reader got and where
+  // they stopped are kept for the home page and the list of lessons.
+  function followReader(topic, lesson) {
+    const key = lessonKey(topic, lesson);
+    const fabText = app.querySelector('.nav-fab .fab-text');
+    const sheet = document.getElementById('toc-sheet');
+    const marks = [...sheet.querySelectorAll('.sl-item')]
+      .map(a => ({ a, id: a.dataset.id, el: document.getElementById(a.dataset.id), title: a.querySelector('.sl-title').textContent, section: a.classList.contains('section') }))
+      .filter(m => m.el);
+    const sections = marks.filter(m => m.section);
+    const total = sections.length;
+    const lastSection = marks.indexOf(sections[total - 1]);
+    const stored = load('read.' + key);
+    let reached = stored ? Math.min(stored.max || 0, total) : 0;
+    let current = null, ticking = false;
+
+    function paintRead() {
+      sections.forEach((m, n) => m.a.classList.toggle('read', n < reached));
+      sheet.querySelector('.bar > span').style.width = (total ? Math.round(reached / total * 100) : 0) + '%';
+      sheet.querySelector('.progress-text').textContent = `נקראו ${reached} מתוך ${total} פרקים`;
+    }
+    function update() {
+      ticking = false;
+      const line = header.offsetHeight + Math.min(160, window.innerHeight * 0.3);
+      let cur = marks[0];
+      for (const m of marks) { if (m.el.getBoundingClientRect().top <= line) cur = m; else break; }
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      if (readBar) readBar.style.width = (room > 0 ? Math.min(100, window.scrollY / room * 100) : 0) + '%';
+      if (cur === current) return;
+      current = cur;
+      marks.forEach(m => m.a.classList.toggle('current', m === cur));
+      const n = sections.indexOf(cur) + 1;
+      const now = cur.section ? n : marks.indexOf(cur) > lastSection ? total : 0;
+      if (now > reached) { reached = now; save('read.' + key, { max: reached, total }); paintRead(); }
+      fabText.innerHTML = cur.section ? `<b>${n}/${total}</b>${esc(cur.title)}` : cur.id === 'lesson-top' ? 'תוכן השיעור' : esc(cur.title);
+      save('last', { key, place: cur.id, label: cur.title, idx: cur.section ? n : 0, total });
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    paintRead();
+    update();
+    stopFollowing = () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }
+  function leaveLesson() {
+    closeNav(false);
+    if (stopFollowing) { stopFollowing(); stopFollowing = null; }
+    shownLesson = null;
+  }
+
+  let navReturn = null; // where the focus goes back to when the table of contents closes
+  function openNav() {
+    const wrap = document.getElementById('toc-sheet');
+    if (!wrap || !wrap.hidden) return;
+    navReturn = document.activeElement;
+    wrap.hidden = false;
+    document.documentElement.classList.add('sheet-open');
+    void wrap.offsetWidth; // start from below, so the sheet slides up
+    wrap.classList.add('open');
+    const list = wrap.querySelector('.sheet-list');
+    const cur = wrap.querySelector('.sl-item.current') || wrap.querySelector('.sl-item');
+    list.scrollTop = Math.max(0, cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2);
+    cur.focus({ preventScroll: true });
+  }
+  function closeNav(returnFocus) {
+    const wrap = document.getElementById('toc-sheet');
+    if (!wrap || wrap.hidden) return;
+    wrap.classList.remove('open');
+    wrap.hidden = true;
+    document.documentElement.classList.remove('sheet-open');
+    if (returnFocus && navReturn && document.contains(navReturn)) navReturn.focus({ preventScroll: true });
+    navReturn = null;
+  }
+  app.addEventListener('click', e => {
+    if (e.target.closest('[data-open-nav]')) { openNav(); return; }
+    if (e.target.closest('[data-close-nav]')) { closeNav(true); return; }
+    if (e.target.closest('.sl-item')) closeNav(false); // and the link moves to its place
+    if (e.target.closest('[data-focus-search]')) { window.scrollTo(0, 0); searchInput.focus(); }
+  });
+  document.addEventListener('keydown', e => {
+    const wrap = document.getElementById('toc-sheet');
+    if (!wrap || wrap.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeNav(true); return; }
+    if (e.key !== 'Tab') return;
+    // the focus stays inside the open sheet
+    const items = [...wrap.querySelectorAll('a, button')];
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   function showNotFound() {
-    shownLesson = null;
+    leaveLesson();
     setTitle('לא נמצא');
-    app.innerHTML = `${crumbs([{ label: 'לא נמצא' }])}<p>הדף הזה לא קיים. אפשר לחזור <a href="#/">לדף הראשי</a>.</p>`;
+    setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
+    app.innerHTML = `<section class="empty-state">
+      <div class="empty-emoji" aria-hidden="true">🧭</div>
+      <h1 tabindex="-1">הדף הזה לא קיים</h1>
+      <p class="muted">ייתכן שהקישור השתנה. כל הסיכומים מחכים בדף הבית.</p>
+      <a class="btn" href="#/">${icon('home')}לדף הבית</a>
+    </section>`;
     window.scrollTo(0, 0);
   }
-
   /* ---------- questions */
 
   function quizHtml(quiz) {
     return `<section class="quiz" id="quiz">
-      <h2>שאלות הבנה</h2>
+      <div class="quiz-head">
+        <h2>שאלות הבנה</h2>
+        <span class="quiz-count"><b class="quiz-done">0</b>/${quiz.length}</span>
+      </div>
+      <span class="bar quiz-bar" aria-hidden="true"><span></span></span>
       <p class="quiz-intro">${quiz.length} שאלות של כן ולא. אחרי טעות מופיע הסבר, עם קישור למקום בסיכום.</p>
       <ol class="quiz-list">${quiz.map((q, i) => `
         <li class="q" data-i="${i}">
@@ -340,6 +583,7 @@
   function setupQuiz(el, quiz, key, topic, lesson) {
     const answers = quiz.map(() => null); // true = right, false = wrong
     const summary = el.querySelector('.quiz-summary');
+    let celebrated = false;
     el.addEventListener('click', e => {
       const btn = e.target.closest('.q-btn');
       if (btn) { answer(btn); return; }
@@ -369,14 +613,24 @@
     }
 
     function update() {
-      if (answers.some(a => a === null)) { summary.innerHTML = ''; return; }
+      const done = answers.filter(a => a !== null).length;
+      el.querySelector('.quiz-done').textContent = done;
+      el.querySelector('.quiz-bar > span').style.width = (done / quiz.length * 100) + '%';
+      if (done < quiz.length) { summary.innerHTML = ''; return; }
       const correct = answers.filter(Boolean).length;
       save('quiz.' + key, { correct, total: quiz.length, date: new Date().toISOString().slice(0, 10) });
-      summary.innerHTML = `<p><strong>${correct} נכונות מתוך ${quiz.length}.</strong>${correct === quiz.length ? ' כל הכבוד!' : ''}</p>
+      const share = correct / quiz.length;
+      const [emoji, words] = share === 1 ? ['🎉', 'מושלם! כל התשובות נכונות.']
+        : share >= 0.8 ? ['👏', 'יפה מאוד!']
+        : share >= 0.6 ? ['👍', 'כמעט שם. כדאי לעבור שוב על הטעויות.']
+        : ['💪', 'כדאי לקרוא שוב את ההסברים, ולנסות שוב.'];
+      summary.innerHTML = `<span class="qs-emoji" aria-hidden="true">${emoji}</span>
+        <p><strong>${correct} נכונות מתוך ${quiz.length}.</strong> <span class="qs-words">${words}</span></p>
         <div class="quiz-actions">
           ${correct < quiz.length ? '<button type="button" class="btn" data-again="wrong">לענות שוב על הטעויות</button>' : ''}
           <button type="button" class="btn ghost" data-again="all">להתחיל מחדש</button>
         </div>`;
+      if (share >= 0.8 && !celebrated) { celebrated = true; celebrate(); }
     }
 
     function reset(which) {
@@ -390,11 +644,31 @@
         item.querySelector('.q-feedback').innerHTML = '';
         first = first || item;
       });
-      summary.innerHTML = '';
+      celebrated = false;
+      update();
       if (first) first.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
   }
 
+  // a short shower of confetti for a good score
+  function celebrate() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = document.createElement('div');
+    box.className = 'confetti';
+    box.setAttribute('aria-hidden', 'true');
+    const colors = ['var(--teal)', 'var(--amber)', 'var(--blue)', 'var(--purple)', 'var(--ok)', 'var(--mark)'];
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement('span');
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.background = colors[i % colors.length];
+      s.style.animationDelay = (Math.random() * 0.5) + 's';
+      s.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+      s.style.setProperty('--turn', (Math.random() * 900 - 450) + 'deg');
+      box.append(s);
+    }
+    document.body.append(box);
+    setTimeout(() => box.remove(), 3000);
+  }
   /* ---------- podcast */
 
   const SPEEDS = [1, 1.25, 1.5, 1.75, 2];
@@ -408,8 +682,8 @@
       : { label: `חלק ${i + 1}`, title: p.title || '', file: p.file });
   }
   function podcastHtml(parts) {
-    return `<section class="card podcast" aria-label="פודקאסט השיעור">
-      <h2>🎧 פודקאסט השיעור${parts.length > 1 ? ` <span class="pod-count">${parts.length} חלקים</span>` : ''}</h2>
+    return `<section class="card podcast" id="podcast" aria-label="פודקאסט השיעור">
+      <h2><span class="pod-ico">${icon('headphones')}</span>פודקאסט השיעור${parts.length > 1 ? ` <span class="pod-count">${parts.length} חלקים</span>` : ''}</h2>
       ${parts.length > 1 ? `<div class="pod-parts" role="group" aria-label="חלקי הפודקאסט">${parts.map((p, i) =>
         `<button type="button" class="pod-part" data-part="${i}" aria-pressed="false"${p.title ? ` title="${esc(p.title)}"` : ''}>${esc(p.label)}</button>`).join('')}</div>` : ''}
       ${parts.some(p => p.title) ? '<p class="pod-now" aria-live="polite"></p>' : ''}
@@ -419,6 +693,7 @@
       </div>
     </section>`;
   }
+
   function setupPodcast(el, key, parts) {
     const audio = el.querySelector('audio');
     const setSpeed = s => {
@@ -619,7 +894,7 @@
     if (!html) {
       html = texts === null
         ? '<div class="sp-empty">מחפשים…</div>'
-        : `<div class="sp-empty">לא נמצא ״${esc(raw.trim())}״. אפשר לנסות מילה קצרה יותר, או לעבור על <a href="#/concepts">כל המושגים</a>.</div>`;
+        : `<div class="sp-empty">לא נמצא ״${esc(raw.trim())}״. אפשר לנסות מילה קצרה יותר, או מילה אחרת.</div>`;
     }
     searchPanel.innerHTML = html;
     isolateNumbers(searchPanel);
@@ -640,6 +915,11 @@
 
   searchInput.addEventListener('input', updateSearch);
   searchInput.addEventListener('focus', () => { if (catalog) ensureTextIndex(); if (searchInput.value.trim()) updateSearch(); });
+  // on a phone the search takes the whole bar while it is in use
+  searchInput.addEventListener('focus', () => header.classList.add('searching'));
+  searchInput.addEventListener('blur', () => setTimeout(() => {
+    if (document.activeElement !== searchInput) header.classList.remove('searching');
+  }, 250));
   searchInput.addEventListener('keydown', e => {
     const items = [...searchPanel.querySelectorAll('.sp-item')];
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -674,7 +954,8 @@
     closeSearch();
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
     if (!parts.length) return showHome();
-    if (parts[0] === 'concepts') return showConcepts();
+    // there is no page of all concepts any more: search finds them, and each lesson lists its own
+    if (parts[0] === 'concepts') { location.replace('#/'); return; }
     const topic = catalog.topics.find(t => t.id === parts[0]);
     if (!topic) return showNotFound();
     if (parts.length === 1) return showTopic(topic);
@@ -698,7 +979,7 @@
         aliases: (c.aliases || []).map(norm),
         def: norm(c.def.replace(/\\\(|\\\)/g, ' '))
       }));
-      document.querySelector('.brand').textContent = catalog.site.title;
+      (document.querySelector('.brand-text') || document.querySelector('.brand')).textContent = catalog.site.title;
       route();
     })
     .catch(() => {
