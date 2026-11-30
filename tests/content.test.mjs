@@ -124,10 +124,14 @@ test('concepts: unique terms that point to a real place', () => {
   }
 });
 
-test('pictures: each one exists, is described, sized and light enough', () => {
-  for (const { l, key } of lessons) {
+// only technical drawing takes its drawings straight from the summaries; other topics draw them anew (CLAUDE.md)
+const TOPICS_WITH_PICTURES = ['technical-drawing'];
+
+test('pictures: only where allowed, and each one exists, is described, sized and light enough', () => {
+  for (const { t, l, key } of lessons) {
     const html = read(l.file).replace(/<!--[\s\S]*?-->/g, '');
     for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+      assert.ok(TOPICS_WITH_PICTURES.includes(t.id), `${key}: pictures are allowed only in ${TOPICS_WITH_PICTURES.join(', ')}; draw it as SVG`);
       const attr = name => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
       const src = attr('src');
       assert.ok(src, `${key}: <img> without src`);

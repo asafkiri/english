@@ -10,8 +10,10 @@ usage:
           e.g. 0.05,0.30,0.95,0.62; the whole page by default
   --alt   what the picture shows, in Hebrew (the tests require it)
 
-<out.webp> normally goes under content/<topic>/img/lesson-NN/, and the printed src is relative to the
-lesson file, as the site expects. Needs pdftoppm (poppler-utils) and Pillow with WebP.
+For technical drawing only: there the drawings come straight from the summaries; other topics draw
+them anew as SVG (CLAUDE.md). <out.webp> goes under content/technical-drawing/img/lesson-NN/, and the
+printed src is relative to the lesson file, as the site expects. Needs pdftoppm (poppler-utils) and
+Pillow with WebP.
 """
 import argparse
 import html
