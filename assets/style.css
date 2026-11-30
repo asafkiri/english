@@ -509,6 +509,42 @@ details.solution { background: var(--surface); border: 1.5px solid var(--border)
 .dia .qc-seg { stroke: var(--amber); stroke-width: 4; stroke-linecap: round; }
 .dia .qc-text { font-size: 14px; font-weight: 800; fill: var(--amber); }
 
+/* ---------- capacitor panel and earthing: diagrams */
+.dia .strong-t { font-weight: 700; }
+.dia .small-d { font-size: 10.5px; }
+.dia .lbl.green { fill: var(--ok); }
+.dia .lbl.brown { fill: var(--amber); }
+.dia .pw { stroke: var(--amber); stroke-width: 3; }
+.dia .pw.bus { stroke-width: 5; stroke-linecap: round; }
+.dia .pw-head { fill: var(--amber); }
+.dia .dev { fill: var(--surface); stroke: var(--text); stroke-width: 1.4; }
+.dia .dev-t { font-size: 11.5px; font-weight: 700; fill: var(--text); }
+.dia .dev-t.small-d { font-size: 10.5px; }
+.dia .ct-p { fill: var(--surface); stroke: var(--purple); stroke-width: 2; }
+.dia .meas, .dia .ctrl { stroke: var(--purple); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dia .meter { fill: var(--purple-bg); stroke: var(--purple); stroke-width: 1.4; }
+.dia .sense { stroke: var(--purple); stroke-width: 1.6; }
+.dia .coil { fill: var(--surface); stroke: var(--purple); stroke-width: 1.4; }
+.dia .earth-l { stroke: var(--ok); stroke-width: 2.2; }
+.dia .cap-wire.tiny-w { stroke-width: 1.2; }
+.dia .cap-plate.tiny-p { stroke-width: 1.8; }
+.dia .body-box { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.6; }
+.dia .wl { stroke: var(--amber); stroke-width: 2.4; }
+.dia .wn { stroke: var(--blue); stroke-width: 2.4; }
+.dia .wpe { stroke: var(--ok); stroke-width: 2.4; }
+.dia .wpen { stroke: var(--ok); stroke-width: 3.6; }
+.dia .pe-head { fill: var(--ok); }
+.dia .earth { stroke: var(--ok); stroke-width: 2; }
+.dia .fuse-in { stroke: var(--text); stroke-width: 1.4; }
+.dia .src { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.dia .src-wave { stroke: var(--text); stroke-width: 2; }
+.dia .load-box { fill: var(--blue-bg); stroke: var(--text); stroke-width: 1.4; }
+.dia .fault { stroke: var(--bad); stroke-width: 2.4; stroke-linejoin: round; }
+.dia .path-dash { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 7 5; }
+.dia .path-head { fill: var(--amber); }
+.dia .bar-cu { fill: var(--amber-bg); stroke: var(--amber); stroke-width: 2; }
+.dia .bolt { fill: var(--surface); stroke: var(--text); stroke-width: 1.4; }
+
 /* ---------- concepts of the lesson */
 .lesson-concepts { margin-top: 40px; }
 .lesson-concepts > h2 { padding-bottom: 8px; border-bottom: 2px solid var(--border); }

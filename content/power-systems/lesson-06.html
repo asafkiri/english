@@ -1,0 +1,751 @@
+<!--
+  מערכות הספק ומתקני חשמל · שיעור 6 · מפל מתח, קיזוז מרכזי והארקות (22.11.2026)
+  המבנה כמו בשיעורים הקודמים: כל <section> עם id ו־data-title, נוסחאות ב־class="tex" / "tex-block",
+  קישורים פנימיים ב־href="#id", קישור לשיעור אחר ב־href="#/power-systems/<n>/<id>", והשאלות בסוף ב־quiz-data.
+  ״עמ׳״ ליד ״ספר״ או ״תקנה״ הוא העמוד המודפס בספר חוק ותקנות החשמל שסופק בקורס; ״עמ׳״ ליד ״נוסחאון״ הוא עמוד בנוסחאון מה״ט, פברואר 2026.
+  כל הפניה לספר או לנוסחאון שבסיכום נשמרת כאן.
+-->
+
+<section id="q2" data-title="השאלה: לוח של מרכז אנרגיה">
+  <h2>שאלת מה״ט | לוח חשמל של מרכז אנרגיה</h2>
+  <p class="source">שאלונים 97162 / 90624, אביב 2026 (תשפ״ו), מועד א׳, שאלה 2</p>
+  <div class="exam" id="q2-question">
+    <div class="exam-label">השאלה</div>
+    <p>לוח חשמל של מרכז אנרגיה במבנה ציבורי מוזן מרשת חברת החשמל, במתח נקוב <bdi>Un = 400 V/50 Hz</bdi>. המתקן ממוקם במרחק של 115 מטר מנקודת החיבור לרשת החשמל.</p>
+    <p>שיטת ההתקנה של כבלי ההזנה: כבלים רב־גידיים טמונים באדמה במישרין, צמודים. טמפרטורת האדמה היא <bdi>40°C</bdi>, וההתנגדות התרמית הסגולית של הקרקע היא <bdi>2 K·m/W</bdi>. הכבלים בעלי מוליכי חמרן ובידוד XLPE (NA2XY).</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>טבלת העומסים שמוזנים מהלוח</caption>
+        <thead><tr><th>סוג העומס</th><th class="num">מספר צרכנים</th><th class="num">הספק חשמלי לצרכן בודד [kW]</th><th class="num">נצילות %</th><th class="num">מקדם הספק</th><th class="num">מקדם ביקוש</th></tr></thead>
+        <tbody>
+          <tr><td>מדחסים</td><td class="num">3</td><td class="num">55</td><td class="num">92</td><td class="num">0.85</td><td class="num">0.7</td></tr>
+          <tr><td>משאבות</td><td class="num">6</td><td class="num">20</td><td class="num">90</td><td class="num">0.82</td><td class="num">0.75</td></tr>
+          <tr><td>מפוחים</td><td class="num">10</td><td class="num">5</td><td class="num">88</td><td class="num">0.8</td><td class="num">0.9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="parts">
+      <li><span class="part-letter">א.</span> חשבו את הזרם המקסימלי בקו ההזנה של הלוח הראשי, ובחרו את גודל המפסק האוטומטי הראשי. <span class="pts">5 נק׳</span></li>
+      <li><span class="part-letter">ב.</span> מה יהיה שטח החתך המינימלי של כבל ההזנה של המפעל, בהנחה שבחירת כבל ההזנה מבוססת על שיקולי העמסת יתר ועל מפל מתח לאורך קו ההזנה שלא יעלה על 3%? ההיגב ההשראתי של הכבל הוא <bdi>0.1 Ω/km</bdi>. <span class="pts">5 נק׳</span></li>
+      <li><span class="part-letter">ג.</span> חשבו את גודל סוללות הקבלים הנדרשות כדי לשפר את מקדם ההספק של המתקן לפי שיטת ״קיזוז מרכזי״ ל־0.92 לפחות (הספק, קיבול ונגדי פריקה), ותכננו קווי הזנה ללוח הקבלים ולסוללות שנבחרו. לוח הקבלים מחובר ללוח הראשי של מרכז האנרגיה. לרשות המרכז סוללות קבלים של 20kVAr, <bdi>Un = 400 V</bdi>. <span class="pts">5 נק׳</span></li>
+      <li><span class="part-letter">ד.</span> שרטטו את לוח הזנת הקבלים: הזנה מהלוח הראשי, הזנה לבקר מקדם הספק, וקו הזנה לסוללה טיפוסית. <span class="pts">5 נק׳</span></li>
+    </ol>
+    <p class="small muted">ערכים נקובים של מפסקים אוטומטיים בשאלה: 2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 400, 500, 630, 800, 1000 ו־1250 אמפר.</p>
+  </div>
+  <p class="small muted">מקור: מה״ט, אביב תשפ״ו (2026), שאלונים 97162 / 90624, שאלה 2, עמ׳ 3 מתוך 11.</p>
+  <p class="note" id="book-note">ההפניות לספר חוק ותקנות החשמל הן למספרי העמודים המודפסים בספר שסופק בקורס.</p>
+</section>
+
+<section id="q2-a" data-title="סעיף א׳: מה עומס המתקן?">
+  <h2>סעיף א׳ | מה עומס המתקן?</h2>
+  <p class="lead">מרכז האנרגיה מזין מדחסים, משאבות ומפוחים ברשת תלת־מופעית של <bdi>400 V, 50 Hz</bdi>. תחילה מחשבים את הזרם הכולל, וממנו בוחרים מפסק וכבלים.</p>
+  <p class="callout" id="aluminium-note"><strong>חמרן הוא אלומיניום.</strong> XLPE הוא סוג הבידוד; הכבל בשאלה מסומן NA2XY.</p>
+  <h3 id="loads-formula">סיכום ההספקים לפי פתרון הכיתה</h3>
+  <div class="formula"><div class="tex-block">P_i = \frac{n_i \cdot P_{\text{unit}} \cdot k_i}{\eta_i} \qquad Q_i = P_i \tan\varphi_i</div></div>
+  <p class="small">n: מספר הצרכנים; k: מקדם הביקוש; η: הנצילות; φ: הזווית שמתאימה למקדם ההספק.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>קבוצה</th><th class="num">P [kW]</th><th class="num">Q [kVAr]</th></tr></thead>
+      <tbody>
+        <tr><td>3 מדחסים</td><td class="num">125.54</td><td class="num">77.80</td></tr>
+        <tr><td>6 משאבות</td><td class="num">100.00</td><td class="num">69.80</td></tr>
+        <tr><td>10 מפוחים</td><td class="num">51.14</td><td class="num">38.35</td></tr>
+        <tr><td><strong>סך הכול</strong></td><td class="num"><strong>276.68</strong></td><td class="num"><strong>185.96</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>מחברים את P ואת Q בנפרד, כי מקדמי ההספק של הקבוצות שונים.</p>
+  <div class="tex-block">S = \sqrt{P^2 + Q^2} = 333.36\,\text{kVA}</div>
+  <div class="tex-block" id="q2-a-total">I_b = \frac{333.36 \cdot 1000}{\sqrt{3} \cdot 400} = 481.17\,\text{A}</div>
+  <div class="result" id="breaker-500"><p>נבחר מפסק ראשי של 500A. זווית ההספק:</p><div class="tex-block">\varphi = \tan^{-1}(Q/P) \approx 33.905^\circ</div></div>
+  <p class="note" id="efficiency-note"><strong>דיוק בנתון:</strong> בכיתה חילקו בנצילות, ולכן כך זה נפתר כאן. בכותרת של טבלת המקור כתוב ״הספק חשמלי״; אם זה אכן הספק הכניסה, אין לחלק שוב בנצילות.</p>
+</section>
+
+<section id="q2-b-heating" data-title="סעיף ב׳: קודם בודקים התחממות">
+  <h2>סעיף ב׳ | קודם בודקים התחממות</h2>
+  <p class="lead" id="four-cables">בפתרון הכיתה נבחרו <strong>4 כבלים זהים במקביל</strong>. בודקים מהו החתך המזערי לכל כבל בבחירה הזאת.</p>
+  <h3 id="ct-table"><span class="step">1</span> מתקנים את כושר ההעמסה לפי תנאי ההתקנה</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>התנאי בשאלה</th><th class="num">מקדם</th><th>המקור בספר</th></tr></thead>
+      <tbody>
+        <tr><td>קרקע <bdi>40°C</bdi>, בידוד <bdi>90°C</bdi></td><td class="num"><span class="tex">C_2 = 0.91</span></td><td>טבלה 2, עמ׳ 381</td></tr>
+        <tr><td>התנגדות תרמית של הקרקע <bdi>2 K·m/W</bdi></td><td class="num"><span class="tex">C_3 = 1.05</span></td><td>טבלה 3, עמ׳ 381</td></tr>
+        <tr><td>4 כבלים רב־גידיים צמודים, ישירות באדמה</td><td class="num"><span class="tex">C_5 = 0.60</span></td><td>טבלה 5, עמ׳ 382</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tex-block">C_t = 0.91 \cdot 1.05 \cdot 0.60 = 0.5733</div>
+  <h3 id="iz-required"><span class="step">2</span> מוצאים איזה זרם דרוש בטבלה לכל כבל</h3>
+  <div class="tex-block">I_z \ge \frac{I_n}{n \cdot C_t} = \frac{500}{4 \cdot 0.5733} = 218.04\,\text{A}</div>
+  <p>בטבלה 90.6, אלומיניום ותלת־מופעי: 150 ממ״ר נותנים 195A, וזה אינו מספיק; <strong>185 ממ״ר נותנים 219A</strong>, וזה מתאים.</p>
+  <h3><span class="step">3</span> מאמתים את ארבעת הכבלים יחד</h3>
+  <div class="tex-block">I'_z = 4 \cdot 219 \cdot 0.5733 = 502.21\,\text{A}</div>
+  <div class="result"><div class="tex-block">481.17\,\text{A} \le 500\,\text{A} \le 502.21\,\text{A}</div><p>הכבלים עומדים בזרם העבודה ובזרם המפסק שנבחר.</p></div>
+  <p class="small muted">ספר חוק ותקנות החשמל, העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך: טבלה 90.6, עמ׳ 394; טבלאות 2–3, עמ׳ 381; טבלה 5, עמ׳ 382. תנאי ההעמסה: תקנה 6, עמ׳ 372–374; מוליכים במקביל: תקנה 8, עמ׳ 374–375.</p>
+</section>
+
+<section id="q2-b-rx" data-title="סעיף ב׳: R ו־X של הקו">
+  <h2>סעיף ב׳ | מוצאים את R ואת X של הקו</h2>
+  <p class="lead">R היא התנגדות, וגורמת להפסדי חום. X הוא היגב השראתי, ומבטא את השפעת השדה המגנטי בזרם חילופין. שניהם משתתפים בחישוב מפל המתח.</p>
+  <h3 id="rl"><span class="step">1</span> <span class="tex">R_L</span>: התנגדות המוליכים</h3>
+  <p>כבל ארוך יותר מגדיל את ההתנגדות; חתך גדול יותר ומוליכים במקביל מקטינים אותה.</p>
+  <div class="formula"><div class="tex-block">R_L = \frac{\rho \cdot L}{n \cdot A}</div></div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>סימון</th><th>מה מציבים?</th></tr></thead>
+      <tbody>
+        <tr><td>ρ (״רו״)</td><td><span class="tex">1/34\,\Omega \cdot \text{mm}^2/\text{m}</span>: ההתנגדות הסגולית של אלומיניום</td></tr>
+        <tr><td>L</td><td>האורך: 115m</td></tr>
+        <tr><td>n ו־A</td><td>4 כבלים במקביל; חתך המוליך בכל כבל 185 ממ״ר</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="result"><div class="tex-block">R_L = \frac{(1/34) \cdot 115}{4 \cdot 185} = 0.004571\,\Omega</div></div>
+  <p class="callout"><strong>מאיפה 1/34?</strong> זה הערך של אלומיניום שמופיע בנוסחאון. משתמשים בו כאן כפי שנעשה בכיתה; הוא אינו ההתנגדות התרמית של הקרקע.</p>
+  <h3 id="xl"><span class="step">2</span> <span class="tex">X_L</span>: ההיגב</h3>
+  <p>נתון היגב לכל קילומטר: <span class="tex">x_0 = 0.1\,\Omega/\text{km}</span>. לכן ממירים: 115m = 0.115km.</p>
+  <div class="result"><div class="tex-block">\begin{aligned} X_L &amp;= \frac{x_0 \cdot L_{\text{km}}}{n} = \frac{0.1 \cdot 0.115}{4} \\ &amp;= 0.002875\,\Omega \end{aligned}</div></div>
+  <p>החלוקה ב־4 היא עבור כבלים זהים במקביל, בקירוב שבו משתמשים בתרגיל. את שני הערכים מציבים בנוסחת קנאפ באוהם: <span class="tex">1\,\text{m}\Omega = 0.001\,\Omega</span>.</p>
+  <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 6, סעיף 2.1: התנגדות, היגב וערכי ההתנגדות הסגולית.</p>
+</section>
+
+<section id="q2-b-drop" data-title="סעיף ב׳: מפל המתח בנוסחת קנאפ">
+  <h2>סעיף ב׳ | נוסחת קנאפ: מציבים ובודקים</h2>
+  <p class="lead">מפל מתח הוא הירידה במתח לאורך הכבל. כאן מותר לאבד עד <strong>3% מתוך 400V</strong>.</p>
+  <h3 id="knapp">הנוסחה לתלת־מופעי</h3>
+  <div class="formula big"><div class="tex-block">\Delta U \approx \sqrt{3}\, I_b (R_L\cos\varphi + X_L\sin\varphi)</div></div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>הנתון</th><th>מהו?</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tex">I_b = 481.17\,\text{A}</span></td><td>זרם העבודה מסעיף א׳</td></tr>
+        <tr><td><span class="tex">\varphi = 33.905^\circ</span></td><td>זווית ההספק הכולל</td></tr>
+        <tr><td><span class="tex">R_L = 0.004571\,\Omega</span></td><td>התנגדות כל הקו, אחרי ההתחשבות במקביליות</td></tr>
+        <tr><td><span class="tex">X_L = 0.002875\,\Omega</span></td><td>היגב כל הקו, אחרי ההתחשבות במקביליות</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>הצבה</h3>
+  <div class="tex-block">\begin{aligned} &amp;R_L\cos\varphi + X_L\sin\varphi \\ &amp;= 0.004571\cos(33.905^\circ) + 0.002875\sin(33.905^\circ) \end{aligned}</div>
+  <div class="tex-block">\Delta U \approx \sqrt{3} \cdot 481.17 \cdot 0.005397 = 4.50\,\text{V}</div>
+  <h3>בדיקת הדרישה</h3>
+  <div class="tex-block">\Delta U_{\max} = 0.03 \cdot 400 = 12\,\text{V}</div>
+  <div class="result"><div class="tex-block">\Delta U \approx 4.50\,\text{V} &lt; 12\,\text{V}</div><div class="tex-block">\Delta U\% = \frac{4.498}{400} \times 100 \approx 1.12\% &lt; 3\%</div></div>
+  <p class="note" id="drop-calc-note"><strong>במחשבון:</strong> מצב DEG. אין להכפיל שוב את האורך ב־2; הנוסחה כאן כבר מתאימה לתלת־מופעי.</p>
+  <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 6, סעיף 2.1. דרישת ה־3% נתונה בשאלה. האחוז חושב לפני עיגול מפל המתח.</p>
+  <p class="callout" id="q2-b-answer"><strong>לסיכום סעיף ב׳:</strong> ארבעה כבלי NA2XY במקביל, 185 ממ״ר לכל מוליך, עומדים גם בהעמסה וגם במפל המתח.</p>
+</section>
+
+<section id="q2-c-qc" data-title="סעיף ג׳: כמה הספק של קבלים צריך?">
+  <h2>סעיף ג׳ | קיזוז מרכזי: כמה הספק של קבלים צריך?</h2>
+  <p class="lead" id="q2-c-lead">מנועים צורכים הספק פעיל P וגם הספק ראקטיבי Q. הקבלים מספקים חלק מה־Q ליד הצרכנים, ולכן זרם הזינה קטן. <strong>P נשאר בקירוב ללא שינוי.</strong></p>
+  <h3 id="qc-needed"><span class="step">1</span> מחשבים את הפיצוי הדרוש</h3>
+  <div class="tex-block">\begin{gathered} \varphi_1 = 33.905^\circ \\ \varphi_2 = \cos^{-1}(0.92) = 23.074^\circ \end{gathered}</div>
+  <div class="tex-block">Q_c = P(\tan\varphi_1 - \tan\varphi_2)</div>
+  <div class="tex-block">Q_c = 276.68(\tan 33.905^\circ - \tan 23.074^\circ)</div>
+  <div class="result"><p>הפיצוי הדרוש:</p><div class="tex-block">Q_c \approx 68.09\,\text{kVAr}</div></div>
+  <p class="small muted">מחסרים כי <span class="tex">Q = P\tan\varphi</span>: ההפרש הוא ההספק הראקטיבי שהקבלים צריכים לספק.</p>
+  <h3 id="four-banks"><span class="step">2</span> בוחרים סוללות מתוך הנתון בשאלה</h3>
+  <div class="formula"><div class="tex-block">N = \frac{68.09}{20} = 3.40 \;\Rightarrow\; 4 \times 20 = 80\,\text{kVAr}</div></div>
+  <p>מעגלים כלפי מעלה: שלוש סוללות נותנות רק 60kVAr.</p>
+  <figure class="figure narrow">
+    <svg class="dia" viewBox="0 0 360 212" role="img" aria-label="משולשי ההספקים לפני ואחרי הקיזוז: אותו P של 276.68 קילוואט; ההספק ההיגבי יורד ב־80 קילוואר ל־105.96, וההספק המדומה יורד מ־333.36 ל־296.27 קילוולט־אמפר">
+      <line class="vec-s" x1="24" y1="182" x2="210" y2="57"/>
+      <line class="s2-line" x1="24" y1="182" x2="210" y2="110.8"/>
+      <line class="vec-p" x1="24" y1="182" x2="210" y2="182"/>
+      <line class="vec-q" x1="210" y1="182" x2="210" y2="110.8"/>
+      <line class="qc-seg" x1="210" y1="110.8" x2="210" y2="57"/>
+      <path class="right" d="M198 182 V170 H210"/>
+      <text class="vec-p-text" x="117" y="204" text-anchor="middle">P = 276.68 kW</text>
+      <text class="vec-q-text" x="220" y="151.4">Q₂ = 105.96 kVAr</text>
+      <text class="qc-text" x="220" y="88.9">Q<tspan baseline-shift="sub" font-size="10">c</tspan> = 80 kVAr</text>
+      <text class="vec-s-text" x="84" y="92" text-anchor="middle">S₁ = 333.36 kVA</text>
+      <text class="s2-text" x="140" y="170" text-anchor="middle">S₂ = 296.27 kVA</text>
+    </svg>
+    <figcaption class="small muted">אותו P. ההספק ההיגבי יורד ב־80kVAr, וההספק המדומה יורד מ־333.36 ל־296.27kVA.</figcaption>
+  </figure>
+  <h3 id="pf-check"><span class="step">3</span> בודקים את מקדם ההספק בפועל</h3>
+  <div class="tex-block">Q_{\text{new}} = 185.96 - 80 = 105.96\,\text{kVAr}</div>
+  <div class="result"><div class="tex-block">\begin{aligned} \cos\varphi_{\text{new}} &amp;= \frac{276.68}{\sqrt{276.68^2 + 105.96^2}} \\ &amp;= 0.934 \ge 0.92 \end{aligned}</div></div>
+  <p>כשכל ארבע הסוללות פועלות בעומס המחושב: <span class="tex">I \approx 427.64\,\text{A}</span>. הבקר מחבר ומנתק שלבים לפי העומס.</p>
+  <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 16, פרק 5: שיפור מקדם הספק. ההסבר המלא <a href="#/power-systems/5/compensation-calc">בשיעור 5</a>.</p>
+</section>
+
+<section id="q2-c-feeds" data-title="סעיף ג׳: מבטחים וקווי הזינה">
+  <h2>סעיף ג׳ | סוללה אחת ולוח הקבלים כולו</h2>
+  <p class="lead">אותו חישוב נעשה פעמיים: עבור <strong>שלב אחד של 20kVAr</strong>, ועבור <strong>כל ארבעת השלבים, 80kVAr</strong>.</p>
+  <div class="formula" id="ic-table"><div class="tex-block">I_c = \frac{Q_c}{\sqrt{3}\,U}</div></div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>מה בודקים?</th><th class="num">סוללה אחת</th><th class="num">הלוח כולו</th></tr></thead>
+      <tbody>
+        <tr><td>הספק הקבלים</td><td class="num">20,000 VAr</td><td class="num">80,000 VAr</td></tr>
+        <tr><td>זרם הקבלים</td><td class="num">28.87 A</td><td class="num">115.47 A</td></tr>
+        <tr><td><span class="tex">1.43 \times I_c</span></td><td class="num">41.28 A</td><td class="num">165.12 A</td></tr>
+        <tr><td><strong>מבטח תקני שנבחר</strong></td><td class="num hit">50 A</td><td class="num hit">200 A</td></tr>
+        <tr><td>חתך אלומיניום לפי הכיתה</td><td class="num">10 ממ״ר</td><td class="num">70 ממ״ר</td></tr>
+        <tr><td>זרם מותר בטבלה</td><td class="num">37 A</td><td class="num">125 A</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="why-143">למה מכפילים ב־1.43?</h3>
+  <p><strong>תקנה 46(א)</strong> קובעת את בחירת המבטח בפני קצר לפי <span class="tex">1.43\,I_c</span>, או את הערך התקני הקרוב הגבוה יותר. <strong>תקנה 44</strong> דורשת גם מפסק או מגעון לזרם של לפחות <span class="tex">1.43\,I_c</span>, אלא אם היצרן ייעד את הציוד במיוחד לחיבור קבלים.</p>
+  <p class="callout"><strong>איך כבל של 37A מתאים למבטח של 50A?</strong> תקנה 46(ב) מתירה להתאים את מוליכי הזינה <strong>לזרם הקבל</strong>: <span class="tex">37 &gt; 28.87</span>. עדיין נדרשת הגנה בפני קצר. זה כלל ייעודי למעגל קבלים.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, מעגלים סופיים הניזונים במתח עד 1000 וולט: תקנות 44 ו־46(א)–(ב), עמ׳ 193. הנוסח המלא <a href="#/power-systems/5/regs-193">בשיעור 5</a>.</p>
+  <h3 id="class-cables">בחירת הכבלים לפי תנאי פתרון הכיתה</h3>
+  <p>שיטת התקנה ה׳, טבלת בידוד <bdi>70°C</bdi>, אוויר <bdi>35°C</bdi>, עמודת אלומיניום תלת־מופעי. התנאים האלה נוספו בפתרון הכיתה; הם אינם נתונים מודפסים בשאלה.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך: טבלה 70.3, עמ׳ 385: 10 ממ״ר נותנים 37A; 70 ממ״ר נותנים 125A.</p>
+</section>
+
+<section id="q2-c-bank" data-title="סעיף ג׳: קיבול ונגד פריקה">
+  <h2>סעיף ג׳ | סוללה טיפוסית של 20kVAr: קיבול ונגד פריקה</h2>
+  <h3 id="bank-capacitance"><span class="step">1</span> כמה קיבול צריך בכל ענף?</h3>
+  <p>בסוללה מחוברים <strong>שלושה קבלים במשולש</strong>. כל קבל מקבל את מתח הקו, 400V. לכן ההספק הכולל הוא פי 3 מההספק של ענף אחד.</p>
+  <div class="tex-block">Q_c = 3 \cdot 2\pi f \cdot C_\Delta \cdot U^2</div>
+  <div class="tex-block">C_\Delta = \frac{20{,}000}{3 \cdot 2\pi \cdot 50 \cdot 400^2} = 132.63\,\mu\text{F}</div>
+  <div class="result"><p>בכל סוללה: 3 קבלים, כל אחד 132.63μF, בחיבור משולש.</p></div>
+  <h3 id="bank-discharge"><span class="step">2</span> למה צריך נגד פריקה?</h3>
+  <p>קבל עלול לשמור מטען גם אחרי ניתוק. הנגד מחובר במקביל לקבל ומאפשר למתח לרדת. לפי התקנה: עד <strong>50V</strong> בתוך <strong>60 שניות</strong>.</p>
+  <p>לחישוב לוקחים את מתח השיא האפשרי ברגע הניתוק:</p>
+  <div class="tex-block">U_0 = \sqrt{2} \cdot 400 = 565.69\,\text{V}</div>
+  <div class="tex-block">R_{\max} = \frac{-t}{C \ln(U_t/U_0)}</div>
+  <div class="tex-block">R_{\max} = \frac{-60}{132.63 \cdot 10^{-6} \cdot \ln(50/565.69)}</div>
+  <div class="result"><div class="tex-block">R \le 186.47\,\text{k}\Omega</div><p>לכל ענף. זה הגבול המרבי כדי לעמוד בזמן הפריקה.</p></div>
+  <p class="note"><strong>במחשבון:</strong> משתמשים במקש ln, ובקיבול בפאראד: <span class="tex">132.63 \times 10^{-6}</span>. נגד קטן יותר מקצר את זמן הפריקה.</p>
+  <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 16, פרק 5: קיבול ונגדי פריקה. ספר חוק ותקנות החשמל, מעגלים סופיים הניזונים במתח עד 1000 וולט: תקנה 47, עמ׳ 193; סעיף (ב): מתח וזמן הפריקה. אמצעי הפריקה מחובר קבוע או מתחבר אוטומטית עם ניתוק הזינה.</p>
+</section>
+
+<section id="q2-d" data-title="סעיף ד׳: שרטוט לוח הקבלים">
+  <h2>סעיף ד׳ | מחברים את כל תוצאות התרגיל</h2>
+  <p class="lead">קו הכוח מזין את הצרכנים ואת לוח הקבלים. הבקר מקבל מדידות זרם ומתח, ומפעיל את המגענים של השלבים.</p>
+  <figure class="figure" id="q2-d-sld">
+    <svg class="dia" viewBox="0 0 380 486" role="img" aria-label="שרטוט לוח הקבלים: הזנה ראשית בארבעה כבלים, מבטח ראשי של 500 אמפר, משני זרם למדידה ולבקר מקדם ההספק, פס צבירה ראשי, מבטח של 200 אמפר ללוח הקבלים, וארבעה שלבים, בכל אחד מבטח של 50 אמפר, מגען וסוללה של 20 קילוואר במשולש, עם פיקוד מהבקר ומוליך הגנה">
+      <text class="lbl blue" x="190" y="14" text-anchor="middle">הזנה ראשית</text>
+      <text class="dim-text strong-t" x="190" y="30" text-anchor="middle">4 × (4 × 185 + 95) mm² · NA2XY</text>
+      <line class="pw" x1="190" y1="38" x2="190" y2="212"/>
+      <rect class="dev" x="174" y="48" width="32" height="20" rx="3"/>
+      <text class="dev-t" x="190" y="62" text-anchor="middle">QF1</text>
+      <text class="panel-value" x="214" y="63">3 × 500 A</text>
+      <line class="meas" x1="182" y1="96" x2="110" y2="96"/>
+      <circle class="ct-p" cx="190" cy="96" r="8"/>
+      <text class="dim-text" x="204" y="92">500/5 A</text>
+      <rect class="meter" x="24" y="84" width="86" height="24" rx="5"/>
+      <text class="lbl purple" x="67" y="100" text-anchor="middle">רב־מודד</text>
+      <line class="meas" x1="198" y1="126" x2="262" y2="126"/>
+      <circle class="ct-p" cx="190" cy="126" r="8"/>
+      <text class="lbl purple small-l" x="230" y="117" text-anchor="middle">מדידת זרם</text>
+      <rect class="meter" x="264" y="104" width="110" height="42" rx="6"/>
+      <text class="lbl" x="319" y="121" text-anchor="middle">בקר מקדם הספק</text>
+      <text class="lbl purple" x="319" y="139" text-anchor="middle">cos φ</text>
+      <path class="sense" d="M67 108 V170 H190 M190 170 H310 V146"/>
+      <rect class="dev" x="59" y="130" width="16" height="16" rx="2"/>
+      <text class="dim-text small-d" x="80" y="143">הגנת מדידה</text>
+      <rect class="dev" x="240" y="162" width="16" height="16" rx="2"/>
+      <circle class="node" cx="190" cy="170" r="3"/>
+      <text class="lbl purple small-l" x="250" y="186" text-anchor="middle">מתח לבקר דרך הגנה</text>
+      <line class="pw bus" x1="40" y1="212" x2="360" y2="212"/>
+      <text class="lbl" x="44" y="204" text-anchor="end" direction="rtl">פס צבירה ראשי</text>
+      <line class="pw" x1="340" y1="212" x2="340" y2="236"/><polygon class="pw-head" points="340,244 336,235 344,235"/>
+      <text class="dim-text" x="334" y="240" text-anchor="end">לצרכנים</text>
+      <line class="pw" x1="190" y1="212" x2="190" y2="286"/>
+      <rect class="dev" x="174" y="226" width="32" height="20" rx="3"/>
+      <text class="dev-t" x="190" y="240" text-anchor="middle">QF2</text>
+      <text class="panel-value" x="214" y="241">3 × 200 A</text>
+      <text class="dim-text" x="214" y="257">4 × 70 mm²</text>
+      <line class="pw bus" x1="40" y1="286" x2="340" y2="286"/>
+      <text class="lbl blue" x="40" y="278" text-anchor="end" direction="rtl">לוח קבלים</text>
+      <path class="ctrl" d="M368 146 V364 H40"/>
+      <text class="lbl purple small-l" x="362" y="201" text-anchor="end">פיקוד לכל שלב</text>
+      <text class="dim-text small-d" x="76" y="308">4 × 10 mm²</text>
+      <line class="earth-l" x1="30" y1="474" x2="350" y2="474"/>
+      <text class="lbl green" x="26" y="478" text-anchor="end">PE</text>
+      <circle class="node" cx="70" cy="286" r="3"/>
+      <line class="pw" x1="70" y1="286" x2="70" y2="352"/>
+      <rect class="dev" x="44" y="318" width="52" height="18" rx="3"/>
+      <text class="dev-t small-d" x="70" y="331" text-anchor="middle">3 × 50 A</text>
+      <line class="pw" x1="70" y1="376" x2="60" y2="355"/>
+      <line class="pw" x1="70" y1="376" x2="70" y2="392"/>
+      <rect class="coil" x="78" y="358" width="14" height="12" rx="2"/>
+      <text class="lbl purple small-l" x="56" y="372" text-anchor="end">K1</text>
+      <rect class="dev" x="46" y="392" width="48" height="48" rx="5"/>
+      <path class="earth-l" d="M94 432 H102 V474"/>
+      <text class="lbl small-l" x="70" y="458" text-anchor="middle">20 kVAr</text>
+      <line class="cap-wire tiny-w" x1="70" y1="399" x2="63.1" y2="414.1"/>
+      <line class="cap-wire tiny-w" x1="61.9" y1="416.9" x2="55" y2="432"/>
+      <line class="cap-plate tiny-p" x1="59" y1="412.3" x2="67.2" y2="416"/>
+      <line class="cap-plate tiny-p" x1="57.8" y1="415" x2="66" y2="418.7"/>
+      <line class="cap-wire tiny-w" x1="70" y1="399" x2="76.9" y2="414.1"/>
+      <line class="cap-wire tiny-w" x1="78.1" y1="416.9" x2="85" y2="432"/>
+      <line class="cap-plate tiny-p" x1="72.8" y1="416" x2="81" y2="412.3"/>
+      <line class="cap-plate tiny-p" x1="74" y1="418.7" x2="82.2" y2="415"/>
+      <line class="cap-wire tiny-w" x1="55" y1="432" x2="68.5" y2="432"/>
+      <line class="cap-wire tiny-w" x1="71.5" y1="432" x2="85" y2="432"/>
+      <line class="cap-plate tiny-p" x1="68.5" y1="436.5" x2="68.5" y2="427.5"/>
+      <line class="cap-plate tiny-p" x1="71.5" y1="436.5" x2="71.5" y2="427.5"/>
+      <circle class="node" cx="150" cy="286" r="3"/>
+      <line class="pw" x1="150" y1="286" x2="150" y2="352"/>
+      <rect class="dev" x="124" y="318" width="52" height="18" rx="3"/>
+      <text class="dev-t small-d" x="150" y="331" text-anchor="middle">3 × 50 A</text>
+      <line class="pw" x1="150" y1="376" x2="140" y2="355"/>
+      <line class="pw" x1="150" y1="376" x2="150" y2="392"/>
+      <rect class="coil" x="158" y="358" width="14" height="12" rx="2"/>
+      <text class="lbl purple small-l" x="136" y="372" text-anchor="end">K2</text>
+      <rect class="dev" x="126" y="392" width="48" height="48" rx="5"/>
+      <path class="earth-l" d="M174 432 H182 V474"/>
+      <text class="lbl small-l" x="150" y="458" text-anchor="middle">20 kVAr</text>
+      <line class="cap-wire tiny-w" x1="150" y1="399" x2="143.1" y2="414.1"/>
+      <line class="cap-wire tiny-w" x1="141.9" y1="416.9" x2="135" y2="432"/>
+      <line class="cap-plate tiny-p" x1="139" y1="412.3" x2="147.2" y2="416"/>
+      <line class="cap-plate tiny-p" x1="137.8" y1="415" x2="146" y2="418.7"/>
+      <line class="cap-wire tiny-w" x1="150" y1="399" x2="156.9" y2="414.1"/>
+      <line class="cap-wire tiny-w" x1="158.1" y1="416.9" x2="165" y2="432"/>
+      <line class="cap-plate tiny-p" x1="152.8" y1="416" x2="161" y2="412.3"/>
+      <line class="cap-plate tiny-p" x1="154" y1="418.7" x2="162.2" y2="415"/>
+      <line class="cap-wire tiny-w" x1="135" y1="432" x2="148.5" y2="432"/>
+      <line class="cap-wire tiny-w" x1="151.5" y1="432" x2="165" y2="432"/>
+      <line class="cap-plate tiny-p" x1="148.5" y1="436.5" x2="148.5" y2="427.5"/>
+      <line class="cap-plate tiny-p" x1="151.5" y1="436.5" x2="151.5" y2="427.5"/>
+      <circle class="node" cx="230" cy="286" r="3"/>
+      <line class="pw" x1="230" y1="286" x2="230" y2="352"/>
+      <rect class="dev" x="204" y="318" width="52" height="18" rx="3"/>
+      <text class="dev-t small-d" x="230" y="331" text-anchor="middle">3 × 50 A</text>
+      <line class="pw" x1="230" y1="376" x2="220" y2="355"/>
+      <line class="pw" x1="230" y1="376" x2="230" y2="392"/>
+      <rect class="coil" x="238" y="358" width="14" height="12" rx="2"/>
+      <text class="lbl purple small-l" x="216" y="372" text-anchor="end">K3</text>
+      <rect class="dev" x="206" y="392" width="48" height="48" rx="5"/>
+      <path class="earth-l" d="M254 432 H262 V474"/>
+      <text class="lbl small-l" x="230" y="458" text-anchor="middle">20 kVAr</text>
+      <line class="cap-wire tiny-w" x1="230" y1="399" x2="223.1" y2="414.1"/>
+      <line class="cap-wire tiny-w" x1="221.9" y1="416.9" x2="215" y2="432"/>
+      <line class="cap-plate tiny-p" x1="219" y1="412.3" x2="227.2" y2="416"/>
+      <line class="cap-plate tiny-p" x1="217.8" y1="415" x2="226" y2="418.7"/>
+      <line class="cap-wire tiny-w" x1="230" y1="399" x2="236.9" y2="414.1"/>
+      <line class="cap-wire tiny-w" x1="238.1" y1="416.9" x2="245" y2="432"/>
+      <line class="cap-plate tiny-p" x1="232.8" y1="416" x2="241" y2="412.3"/>
+      <line class="cap-plate tiny-p" x1="234" y1="418.7" x2="242.2" y2="415"/>
+      <line class="cap-wire tiny-w" x1="215" y1="432" x2="228.5" y2="432"/>
+      <line class="cap-wire tiny-w" x1="231.5" y1="432" x2="245" y2="432"/>
+      <line class="cap-plate tiny-p" x1="228.5" y1="436.5" x2="228.5" y2="427.5"/>
+      <line class="cap-plate tiny-p" x1="231.5" y1="436.5" x2="231.5" y2="427.5"/>
+      <circle class="node" cx="310" cy="286" r="3"/>
+      <line class="pw" x1="310" y1="286" x2="310" y2="352"/>
+      <rect class="dev" x="284" y="318" width="52" height="18" rx="3"/>
+      <text class="dev-t small-d" x="310" y="331" text-anchor="middle">3 × 50 A</text>
+      <line class="pw" x1="310" y1="376" x2="300" y2="355"/>
+      <line class="pw" x1="310" y1="376" x2="310" y2="392"/>
+      <rect class="coil" x="318" y="358" width="14" height="12" rx="2"/>
+      <text class="lbl purple small-l" x="296" y="372" text-anchor="end">K4</text>
+      <rect class="dev" x="286" y="392" width="48" height="48" rx="5"/>
+      <path class="earth-l" d="M334 432 H342 V474"/>
+      <text class="lbl small-l" x="310" y="458" text-anchor="middle">20 kVAr</text>
+      <line class="cap-wire tiny-w" x1="310" y1="399" x2="303.1" y2="414.1"/>
+      <line class="cap-wire tiny-w" x1="301.9" y1="416.9" x2="295" y2="432"/>
+      <line class="cap-plate tiny-p" x1="299" y1="412.3" x2="307.2" y2="416"/>
+      <line class="cap-plate tiny-p" x1="297.8" y1="415" x2="306" y2="418.7"/>
+      <line class="cap-wire tiny-w" x1="310" y1="399" x2="316.9" y2="414.1"/>
+      <line class="cap-wire tiny-w" x1="318.1" y1="416.9" x2="325" y2="432"/>
+      <line class="cap-plate tiny-p" x1="312.8" y1="416" x2="321" y2="412.3"/>
+      <line class="cap-plate tiny-p" x1="314" y1="418.7" x2="322.2" y2="415"/>
+      <line class="cap-wire tiny-w" x1="295" y1="432" x2="308.5" y2="432"/>
+      <line class="cap-wire tiny-w" x1="311.5" y1="432" x2="325" y2="432"/>
+      <line class="cap-plate tiny-p" x1="308.5" y1="436.5" x2="308.5" y2="427.5"/>
+      <line class="cap-plate tiny-p" x1="311.5" y1="436.5" x2="311.5" y2="427.5"/>
+    </svg>
+    <figcaption class="small muted">חום: כוח. סגול: מדידה ופיקוד (בקו מקווקו). ירוק: הגנה. CT: משנה זרם; QF: מבטח; K: מגען. בכל סוללה נגד פריקה מחובר במקביל לכל ענף במשולש.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>חלק בשרטוט</th><th>מה בו?</th></tr></thead>
+      <tbody>
+        <tr><td>הזנה ראשית</td><td>ארבעה כבלי NA2XY בחתך 4 × 185 + 95 mm², ומבטח ראשי QF1 של 3 × 500 A</td></tr>
+        <tr><td>מדידה</td><td>משני זרם 500/5 A לרב־מודד ולבקר; מתח לבקר דרך הגנה</td></tr>
+        <tr><td>הזנת לוח הקבלים</td><td>מבטח QF2 של 3 × 200 A וכבל 4 × 70 mm²</td></tr>
+        <tr><td>כל שלב</td><td>כבל 4 × 10 mm², מבטח 3 × 50 A, מגען, וסוללה של 20kVAr במשולש עם נגדי פריקה</td></tr>
+        <tr><td>פיקוד</td><td>הבקר מפעיל את המגען של כל שלב</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">הרכיבים והערכים לפי הכיתה; כאן המבטח מוצג לפני המגען. נתוני ההגנות: תקנות מעגלים סופיים 44, 46–47, עמ׳ 193. זו סכמת לימוד חד־קווית.</p>
+</section>
+
+<section id="earthing-basics" data-title="הארקות: מה קורה כשפאזה נוגעת במתכת?">
+  <h2>הארקות: מה קורה כשפאזה נוגעת במתכת?</h2>
+  <div class="grid-2">
+    <div class="card" id="electrification"><h3>חישמול</h3><p class="small">תקלה גורמת לגוף מתכתי נגיש להיות תחת מתח.</p></div>
+    <div class="card" id="electrocution"><h3>התחשמלות</h3><p class="small">זרם עובר דרך גוף האדם, כשהוא חלק ממסלול חשמלי.</p></div>
+  </div>
+  <p>הסיכון תלוי ב<strong>עוצמת הזרם, במשך החשיפה ובמסלול בגוף</strong>. התנגדות הגוף משתנה. למשל, בדוגמה מהמצגת <span class="tex">50/2{,}500 = 0.020\,\text{A}</span>, כלומר 20mA: זו המחשה של חוק אוהם, לא גבול בטיחות.</p>
+  <h3 id="conductors">שלושה מוליכים, שלושה תפקידים</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>סימון</th><th>תפקיד</th></tr></thead>
+      <tbody>
+        <tr><td><strong>N</strong></td><td>מוליך האפס: חלק ממעגל העבודה, ועשוי לשאת זרם עבודה.</td></tr>
+        <tr><td><strong>PE</strong></td><td>מוליך ההגנה: מחובר למעטפות המתכת; אינו מיועד לשאת זרם עבודה רגיל.</td></tr>
+        <tr><td><strong>PEN</strong></td><td>מוליך משולב: ממלא גם את תפקיד האפס וגם את תפקיד ההגנה.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="earth-kinds">שני חיבורים שונים לאדמה</h3>
+  <p><strong>הארקת שיטה:</strong> מחברים נקודה במקור החשמל לאדמה, למשל את נקודת האפס של השנאי. <strong>הארקת הגנה:</strong> מחברים גופים מתכתיים למערכת ההארקה וההגנה.</p>
+  <h3 id="system-letters">איך קוראים את שמות השיטות?</h3>
+  <p>האות הראשונה מתארת את <strong>המקור</strong>; השנייה את <strong>גופי המתכת</strong>.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>אות</th><th>משמעות</th></tr></thead>
+      <tbody>
+        <tr><td><strong>T</strong></td><td>חיבור לאדמה.</td></tr>
+        <tr><td><strong>N</strong></td><td>חיבור גופי המתכת לנקודת המקור המוארקת.</td></tr>
+        <tr><td><strong>I</strong></td><td>מקור מבודד מהאדמה, או מחובר דרך עכבה גבוהה.</td></tr>
+        <tr><td><strong>C / S</strong></td><td>תפקידי האפס וההגנה משולבים / מופרדים.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">ספר חוק ותקנות החשמל, הארקות ואמצעי הגנה בפני חישמול במתח עד 1000 וולט: הגדרות, תקנה 1, עמ׳ 112–117; שיטות ומטרות ההגנה, תקנות 2–4, עמ׳ 118–119.</p>
+</section>
+
+<section id="tt" data-title="TT: זרם התקלה חוזר דרך האדמה">
+  <h2>הארקת הגנה, TT: זרם התקלה צריך לחזור למקור</h2>
+  <p class="lead" id="tt-lead">ב־TT המקור מוארק, ולגופי המתקן יש אלקטרודה מקומית. <strong>חלק מלולאת התקלה עובר באדמה.</strong></p>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 360 258" role="img" aria-label="שיטת TT: המקור מוארק בהארקת שיטה, וגוף המתכת של הצרכן מחובר במוליך PE לאלקטרודה מקומית. בתקלת בידוד זרם התקלה עובר מהפאזה לגוף, דרך PE והאלקטרודה, דרך האדמה, וחוזר להארקת המקור">
+      <text class="lbl blue" x="66" y="16" text-anchor="middle">מקור הזינה</text>
+      <text class="lbl blue" x="297" y="16" text-anchor="middle">צרכן</text>
+      <rect class="body-box" x="250" y="30" width="94" height="130" rx="4"/>
+      <path class="wl" d="M60 78 V48 H330 V88"/>
+      <rect class="dev" x="150" y="40" width="36" height="16" rx="2"/>
+      <path class="fuse-in" d="M157 48 H179"/><circle class="node" cx="158" cy="48" r="2"/><circle class="node" cx="178" cy="48" r="2"/>
+      <text class="dim-text" x="168" y="34" text-anchor="middle">מבטח</text>
+      <text class="lbl brown" x="110" y="42" text-anchor="middle">L</text>
+      <circle class="src" cx="60" cy="98" r="20"/>
+      <path class="src-wave" d="M47 98 q6.5 -12 13 0 t13 0"/>
+      <rect class="load-box" x="322" y="88" width="16" height="40" rx="2"/>
+      <text class="dim-text" x="314" y="112" text-anchor="end">עומס</text>
+      <path class="fault" d="M330 56 L320 64 L328 68 L316 78"/>
+      <text class="lbl bad small-l" x="244" y="74" text-anchor="end">תקלת בידוד</text>
+      <text class="dim-text" x="297" y="152" text-anchor="middle">גוף מתכתי</text>
+      <path class="wn" d="M330 128 V140 H60 V118"/>
+      <text class="lbl blue" x="200" y="134" text-anchor="middle">N</text>
+      <circle class="node" cx="60" cy="140" r="3"/>
+      <path class="wpe" d="M60 140 V190 M262 160 V190"/>
+      <path class="earth" d="M48 190 H72 M52 195 H68 M56 200 H64"/>
+      <path class="earth" d="M250 190 H274 M254 195 H270 M258 200 H266"/>
+      <text class="lbl green" x="270" y="180">PE</text>
+      <text class="dim-text small-d" x="160" y="170" text-anchor="middle">אין חיבור בין האפס להארקה במתקן</text>
+      <line class="path-dash" x1="244" y1="214" x2="90" y2="214"/><polygon class="path-head" points="82,214 91,210 91,218"/>
+      <text class="lbl brown small-l" x="163" y="232" text-anchor="middle">מסלול התקלה דרך האדמה</text>
+      <text class="dim-text" x="60" y="250" text-anchor="middle">הארקת שיטה</text>
+      <text class="dim-text" x="262" y="250" text-anchor="middle">אלקטרודה מקומית</text>
+    </svg>
+  </figure>
+  <p class="callout">המסלול: מהפאזה למעטפת, דרך PE והאלקטרודה המקומית, דרך האדמה והארקת המקור, וחזרה לשנאי.</p>
+  <h3 id="fault-loop-tt">לולאת התקלה קובעת את זרם התקלה</h3>
+  <div class="formula"><div class="tex-block">I_f \approx \frac{U_0}{Z_s}</div></div>
+  <p><span class="tex">U_0</span>: מתח הפאזה לאדמה, בדרך כלל 230V; <span class="tex">Z_s</span>: העכבה של כל הלולאה. עכבה קטנה מאפשרת זרם תקלה גדול יותר.</p>
+  <p>כדי לדעת אם המבטח ינתק בזמן, בודקים את <strong>אופיין המבטח</strong>. זרם תקלה גדול מהזרם הנקוב לבדו אינו מספיק כהוכחה.</p>
+  <p class="note" id="reg-49"><strong>ב־TT לפי תקנה 49:</strong> התנגדות האלקטרודה המקומית עד <span class="tex">5\,\Omega</span>, <strong>וגם</strong> לולאה שעומדת בתקנה 42. התנגדות ההארקה לבדה אינה מוכיחה שהניתוק תקין.</p>
+  <p id="rcd-tt"><strong>מפסק מגן (פחת)</strong> מזהה הפרש בין הזרם היוצא לזרם החוזר. הוא יכול לזהות תקלה גם כשהזרם שלה קטן מכדי להפעיל מבטח זרם יתר. השימוש בו כהגנה בלעדית כפוף לתנאים שבתקנות.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, הארקות ואמצעי הגנה בפני חישמול: TT, תקנה 49, עמ׳ 141; לולאת התקלה, תקנה 42, עמ׳ 137–138; פחת כהגנה בלעדית, תקנות 68–72, עמ׳ 146–147. 5 השניות בתקנה 42 הן תנאי ניתוק, לא זמן מגע בטוח לאדם. הטבלה בעמ׳ 138 מיועדת לסוגי המבטחים שמפורטים בה (<a href="#/power-systems/3/fault-loop">הטבלה בשיעור 3</a>).</p>
+</section>
+
+<section id="tn" data-title="איפוס TN: מסלול מתכתי בחזרה למקור">
+  <h2>איפוס, TN: מסלול מתכתי בחזרה למקור</h2>
+  <p class="lead" id="tn-lead">באיפוס, זרם התקלה חוזר למקור במסלול מתכתי, דרך PE או PEN, ולא דרך האדמה.</p>
+  <h3 id="tn-s">TN-S: האפס וההגנה נפרדים מהמקור</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 360 224" role="img" aria-label="שיטת TN-S: מוליך האפס N ומוליך ההגנה PE נפרדים מהמקור ועד הצרכן. בתקלת בידוד זרם התקלה חוזר למקור דרך PE">
+      <text class="lbl blue" x="66" y="16" text-anchor="middle">מקור הזינה</text>
+      <text class="lbl blue" x="297" y="16" text-anchor="middle">צרכן</text>
+      <rect class="body-box" x="250" y="30" width="94" height="130" rx="4"/>
+      <path class="wl" d="M60 78 V48 H330 V88"/>
+      <rect class="dev" x="150" y="40" width="36" height="16" rx="2"/>
+      <path class="fuse-in" d="M157 48 H179"/><circle class="node" cx="158" cy="48" r="2"/><circle class="node" cx="178" cy="48" r="2"/>
+      <text class="dim-text" x="168" y="34" text-anchor="middle">מבטח</text>
+      <text class="lbl brown" x="110" y="42" text-anchor="middle">L</text>
+      <circle class="src" cx="60" cy="98" r="20"/>
+      <path class="src-wave" d="M47 98 q6.5 -12 13 0 t13 0"/>
+      <rect class="load-box" x="322" y="88" width="16" height="40" rx="2"/>
+      <text class="dim-text" x="314" y="112" text-anchor="end">עומס</text>
+      <path class="fault" d="M330 56 L320 64 L328 68 L316 78"/>
+      <text class="lbl bad small-l" x="244" y="74" text-anchor="end">תקלת בידוד</text>
+      <text class="dim-text" x="297" y="152" text-anchor="middle">גוף מתכתי</text>
+      <path class="wn" d="M330 128 V140 H60 V118"/>
+      <text class="lbl blue" x="200" y="134" text-anchor="middle">N</text>
+      <circle class="node" cx="60" cy="140" r="3"/>
+      <path class="wpe" d="M60 140 V176 H262 V160 M60 176 V190"/>
+      <polygon class="pe-head" points="150,176 159,172 159,180"/>
+      <path class="earth" d="M48 190 H72 M52 195 H68 M56 200 H64"/>
+      <text class="lbl green" x="210" y="172">PE</text>
+      <text class="dim-text" x="60" y="216" text-anchor="middle">הארקת שיטה</text>
+      <text class="dim-text" x="200" y="200" text-anchor="middle">אפס והגנה נפרדים לכל אורך ההזנה</text>
+    </svg>
+  </figure>
+  <p>זרם התקלה חוזר דרך <strong>PE</strong>. N משמש את מעגל העבודה, ונשאר נפרד ממנו לאורך הזינה.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, הארקות ואמצעי הגנה בפני חישמול: תקנה 36, עמ׳ 135; עכבת לולאה, תקנה 42, עמ׳ 137–138.</p>
+  <h3 id="tn-c-s">TN-C-S: תחילה משולב, אחר כך נפרד</h3>
+  <figure class="figure">
+    <svg class="dia" viewBox="0 0 360 224" role="img" aria-label="שיטת TN-C-S: מהמקור ועד נקודת ההפרדה מוליך אחד, PEN, ממלא את תפקידי האפס וההגנה. בנקודת ההפרדה, שמוארקת מקומית ומחוברת לפה״פ, הוא נפרד ל־N ול־PE, ומשם הם נשארים נפרדים">
+      <text class="lbl blue" x="66" y="16" text-anchor="middle">מקור הזינה</text>
+      <text class="lbl blue" x="297" y="16" text-anchor="middle">צרכן</text>
+      <rect class="body-box" x="250" y="30" width="94" height="130" rx="4"/>
+      <path class="wl" d="M60 78 V48 H330 V88"/>
+      <rect class="dev" x="150" y="40" width="36" height="16" rx="2"/>
+      <path class="fuse-in" d="M157 48 H179"/><circle class="node" cx="158" cy="48" r="2"/><circle class="node" cx="178" cy="48" r="2"/>
+      <text class="dim-text" x="168" y="34" text-anchor="middle">מבטח</text>
+      <text class="lbl brown" x="110" y="42" text-anchor="middle">L</text>
+      <circle class="src" cx="60" cy="98" r="20"/>
+      <path class="src-wave" d="M47 98 q6.5 -12 13 0 t13 0"/>
+      <rect class="load-box" x="322" y="88" width="16" height="40" rx="2"/>
+      <text class="dim-text" x="314" y="112" text-anchor="end">עומס</text>
+      <path class="fault" d="M330 56 L320 64 L328 68 L316 78"/>
+      <text class="lbl bad small-l" x="244" y="74" text-anchor="end">תקלת בידוד</text>
+      <text class="dim-text" x="297" y="152" text-anchor="middle">גוף מתכתי</text>
+      <path class="wn" d="M330 128 V140 H200"/>
+      <path class="wpen" d="M200 140 H60 V118"/>
+      <polygon class="pe-head" points="120,140 129,136 129,144"/>
+      <circle class="node" cx="60" cy="140" r="3"/>
+      <circle class="node" cx="200" cy="140" r="3.5"/>
+      <path class="wpe" d="M200 140 V176 H262 V160 M200 176 V190 M60 140 V190"/>
+      <path class="earth" d="M48 190 H72 M52 195 H68 M56 200 H64"/>
+      <path class="earth" d="M188 190 H212 M192 195 H208 M196 200 H204"/>
+      <text class="lbl green" x="124" y="134" text-anchor="middle">PEN</text>
+      <text class="lbl blue" x="244" y="134" text-anchor="middle">N</text>
+      <text class="lbl green" x="232" y="172" text-anchor="middle">PE</text>
+      <text class="dim-text small-d" x="196" y="126" text-anchor="middle">נקודת הפרדה</text>
+      <text class="dim-text small-d" x="128" y="166" text-anchor="middle">הגנה ואפס יחד עד ההפרדה</text>
+      <text class="dim-text" x="60" y="216" text-anchor="middle">הארקת שיטה</text>
+      <text class="dim-text" x="200" y="216" text-anchor="middle">הארקה מקומית ופה״פ</text>
+    </svg>
+  </figure>
+  <p>בתחילה <strong>PEN</strong> ממלא שני תפקידים. בכניסה למתקן הוא קשור לפה״פ ולהארקה המקומית, ונפרד ל־<strong>N</strong> ול־<strong>PE</strong>. בהמשך אין לחבר אותם שוב.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, הארקות ואמצעי הגנה בפני חישמול: תקנות 39–41, עמ׳ 136–137; חיבור מוליך הארקה, תקנה 48, עמ׳ 140.</p>
+</section>
+
+<section id="pen-rules" data-title="PEN והתנגדויות הארקה">
+  <h2>PEN והתנגדויות הארקה: הכללים במקום אחד</h2>
+  <p class="callout" id="broken-pen"><strong>PEN קרוע מסוכן:</strong> נפגעים יחד מסלול האפס ומסלול ההגנה, ומתח המעטפות עלול לעלות דרך העומסים.</p>
+  <div class="table-wrap" id="pen-table">
+    <table class="data">
+      <thead><tr><th>מה צריך לזכור?</th><th>תקנה ועמוד</th></tr></thead>
+      <tbody>
+        <tr><td>אחרי נקודת ההפרדה אין חיבור נוסף בין N ל־PE במבנה.</td><td>40(ג), עמ׳ 137</td></tr>
+        <tr><td>אין מפסק בגשר האיפוס PEN–פה״פ; האיסור מתייחס לאמצעי ניתוק שמופעל בלי כלים.</td><td>41, עמ׳ 137</td></tr>
+        <tr><td>בכבל תת־קרקעי: PEN של לפחות <strong>10 ממ״ר נחושת</strong> או <strong>16 ממ״ר אלומיניום</strong>.</td><td>44, עמ׳ 139</td></tr>
+        <tr><td>אין משתמשים ב־TT ובאיפוס באותו מבנה. במבנים נפרדים על אותה רשת זה מותר, בתנאים שבתקנות.</td><td>37–38, עמ׳ 136</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p id="pen-table-example"><strong>דוגמה מטבלת PEN תלת־מופעי:</strong> עבור מוליך מופע של 95 ממ״ר, הטבלה נותנת PEN של 50 ממ״ר. זו טבלת PEN בכבלים, ולא טבלת PE. רשת עילית: תקנה 43, עמ׳ 139.</p>
+  <h3 id="earth-resistance">מה ההבדל בין 5Ω לבין 20Ω?</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>מה מודדים?</th><th>הדרישה בספר</th><th>מקור</th></tr></thead>
+      <tbody>
+        <tr><td>התנגדות שקולה של אלקטרודות הארקת השיטה</td><td><span class="tex">\le 5\,\Omega</span>; ברשת שמיועדת לאיפוס בלבד <span class="tex">\le 20\,\Omega</span></td><td>21(א)–(ב), עמ׳ 127</td></tr>
+        <tr><td>הארקת יסוד / אלקטרודה מקומית של מבנה מאופס</td><td><span class="tex">\le 20\,\Omega</span></td><td>39(ג), עמ׳ 136</td></tr>
+        <tr><td>אלקטרודה מקומית בשיטת TT</td><td><span class="tex">\le 5\,\Omega</span>, וגם לולאת תקלה מתאימה</td><td>49, עמ׳ 141</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout">התנגדות אלקטרודה ועכבת לולאה הן בדיקות שונות. הלולאה כוללת גם את המקור ואת המוליכים, ולכן בודקים אותה בנוסף.</p>
+  <p class="small muted">כל ההפניות בפרק הזה: ספר חוק ותקנות החשמל, תקנות הארקות ואמצעי הגנה בפני חישמול במתח עד 1000 וולט.</p>
+</section>
+
+<section id="foundation" data-title="הארקת יסוד ופה״פ">
+  <h2>הארקת יסוד ופה״פ: מצמצמים הפרשי מתח בין חלקי מתכת</h2>
+  <p id="foundation-electrode"><strong>אלקטרודה</strong> היא רכיב מוליך במגע חשמלי עם האדמה, ישירות או דרך הבטון. <strong>הארקת יסוד</strong> משתמשת במערכת המוליכה שביסודות המבנה.</p>
+  <p id="equipotential"><strong>פה״פ, פס השוואת פוטנציאלים,</strong> מרכז את החיבורים הנדרשים, כדי לצמצם הפרשי מתח בין חלקים מוליכים שאפשר לגעת בהם.</p>
+  <figure class="figure narrow">
+    <svg class="dia" viewBox="0 0 340 96" role="img" aria-label="פס השוואת פוטנציאלים עם שבעה ברגים. אליו מחוברים הארקת היסוד, מוליכי ההגנה והשירותים המתכתיים, כל מוליך בבורג נפרד">
+      <rect class="bar-cu" x="20" y="62" width="300" height="20" rx="4"/>
+      <circle class="bolt" cx="41.4" cy="72" r="5"/>
+      <circle class="bolt" cx="84.3" cy="72" r="5"/>
+      <circle class="bolt" cx="127.1" cy="72" r="5"/>
+      <circle class="bolt" cx="170" cy="72" r="5"/>
+      <circle class="bolt" cx="212.9" cy="72" r="5"/>
+      <circle class="bolt" cx="255.7" cy="72" r="5"/>
+      <circle class="bolt" cx="298.6" cy="72" r="5"/>
+      <line class="earth-l" x1="298.6" y1="32" x2="298.6" y2="66"/>
+      <text class="lbl green" x="320" y="24" text-anchor="end">הארקת יסוד</text>
+      <line class="earth-l" x1="170" y1="32" x2="170" y2="66"/>
+      <text class="lbl green" x="170" y="24" text-anchor="middle">מוליכי הגנה</text>
+      <line class="earth-l" x1="41.4" y1="32" x2="41.4" y2="66"/>
+      <text class="lbl green" x="20" y="24" text-anchor="start">שירותים מתכתיים</text>
+    </svg>
+    <figcaption class="small muted">פס השוואת פוטנציאלים: כל מוליך בבורג נפרד.</figcaption>
+  </figure>
+  <h3 id="foundation-table">הפרטים שצריך לדעת מהספר</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>נושא</th><th>הדרישה</th><th>מקור</th></tr></thead>
+      <tbody>
+        <tr><td>פס נחושת</td><td>עובי של לפחות 4mm; רוחב של לפחות 40mm</td><td>תקנה 6, עמ׳ 160</td></tr>
+        <tr><td>חלופה: סגסוגת נחושת</td><td>לפחות 50% נחושת; חתך של לפחות 160 ממ״ר, וחוזק כנדרש</td><td>תקנה 6, עמ׳ 160</td></tr>
+        <tr><td>ברגים</td><td>לפחות 2 יותר ממספר המוליכים, ובכל מקרה לפחות 7; בורג נפרד לכל מוליך</td><td>תקנה 6, עמ׳ 160</td></tr>
+        <tr><td>מיקום וחיבורים</td><td>התקנה יציבה ונגישה; חיבור הארקת היסוד והשירותים המתכתיים הנדרשים</td><td>תקנות 7–8, עמ׳ 161–162</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout"><strong>דוגמה:</strong> ל־5 מוליכים דרושים לפחות 7 ברגים. פה״פ אינו פס האפס של מעגלי העבודה.</p>
+  <p class="small muted">ספר חוק ותקנות החשמל, תקנות החשמל (הארקות יסוד): תקנות 6–8, עמ׳ 160–162. פרק הארקות היסוד כולו: עמ׳ 154–163.</p>
+</section>
+
+<section id="other-measures" data-title="שאר אמצעי ההגנה">
+  <h2>שאר אמצעי ההגנה: להכיר את הרעיון של כל שיטה</h2>
+  <p class="lead">תקנה 2 מונה שבעה אמצעי הגנה. אחרי TT ואיפוס TN, אלה חמשת האמצעים הנוספים.</p>
+  <div class="card reg" id="it">
+    <h3>IT: זינה צפה</h3>
+    <p>המקור מבודד מהאדמה, או מחובר דרך עכבה גבוהה; <strong>גופי המתכת עדיין מוארקים</strong>. משגוח בידוד מזהה תקלה ראשונה ומתריע. צריך לתקן אותה, כי תקלה נוספת עלולה ליצור מסלול מסוכן.</p>
+    <p class="small muted">תקנות 50–52, עמ׳ 141–142.</p>
+  </div>
+  <div class="card reg" id="separation">
+    <h3>הפרד מגן</h3>
+    <p>מקור מופרד, בדרך כלל שנאי מבדל, מזין מכשיר אחד בתנאי השיטה. במעגל המופרד אין הארקת שיטה ואין הארקת הגנה.</p>
+    <p class="small muted">תקנות 53–61, עמ׳ 142–144; בפרט 55–56, עמ׳ 143.</p>
+  </div>
+  <div class="card reg" id="elv">
+    <h3>מתח נמוך מאוד</h3>
+    <p>הגנה באמצעות מתח מוגבל ומקור מופרד, בתנאים שנקבעו. מתח נמוך לבדו אינו מספיק כדי להגדיר את שיטת ההגנה.</p>
+    <p class="small muted">תקנות 62–67, עמ׳ 144–145.</p>
+  </div>
+  <div class="card reg" id="rcd-measure">
+    <h3>מפסק מגן: פחת</h3>
+    <p>משווה את הזרמים היוצאים והחוזרים, ומנתק בזרם דלף מתאים. <strong>מבטח</strong> מגיב לזרם יתר; <strong>פחת</strong> מגיב להפרש זרמים. התפקידים שלהם שונים.</p>
+    <p class="small muted">הגנה בלעדית בפחת: תקנות 68–72, עמ׳ 146–147.</p>
+  </div>
+  <div class="card reg" id="double-insulation">
+    <h3>בידוד מגן</h3>
+    <p>ציוד מסוג II, בעל בידוד כפול או מוגבר, מסומן בריבוע בתוך ריבוע. אין מאריקים ציוד מהסוג הזה.</p>
+    <p class="small muted">תקנות 73–75, עמ׳ 147–148.</p>
+  </div>
+  <p class="small muted">ספר חוק ותקנות החשמל, הארקות ואמצעי הגנה בפני חישמול במתח עד 1000 וולט: מיון שבעת האמצעים בתקנה 2, עמ׳ 118–119; הפירוט ליד כל שיטה.</p>
+  <div class="card tint-blue" id="covered">
+    <p><strong>הושלם:</strong> שאלה 2, סעיפים א׳–ד׳; מושגי הארקה ואמצעי הגנה.</p>
+    <p><strong>לחזרה עצמית:</strong> חישוב R, X וקנאפ, וזיהוי מסלול התקלה בשלוש שיטות ההארקה.</p>
+  </div>
+</section>
+
+<footer class="lesson-sources" id="sources">
+  <h2>מקורות</h2>
+  <ul>
+    <li>מה״ט, אביב תשפ״ו (2026), שאלונים 97162 / 90624, שאלה 2, ופתרון הכיתה מ־22.11.2026.</li>
+    <li>ספר חוק ותקנות החשמל שסופק בקורס, לפי העמודים המודפסים: העמסה והגנה על מוליכים וכבלים (עמ׳ 372–394); מעגלים סופיים, תקנות 44–47 (עמ׳ 193); הארקות ואמצעי הגנה בפני חישמול (עמ׳ 112–148); הארקות יסוד (עמ׳ 154–163).</li>
+    <li>נוסחאון מה״ט, פברואר 2026: עמ׳ 6, סעיף 2.1 (התנגדות, היגב ומפל מתח); עמ׳ 16, פרק 5 (שיפור מקדם הספק).</li>
+  </ul>
+  <p>ההסברים והשרטוטים הם עיבוד לימודי של הסיכום. בשאלות מבחן נצמדים לנתונים ולמקורות שנקבעו בבחינה; זהו חומר לימודי, לא אישור לביצוע מתקן.</p>
+</footer>
+
+<script type="application/json" id="quiz-data">
+[
+  {
+    "q": "בפתרון הכיתה, האם חילקו את ההספק של כל קבוצה בנצילות?",
+    "a": true,
+    "explain": "כן: \\(P_i = n_i P_{unit} k_i/\\eta_i\\). אם הנתון בשאלה כבר הספק הכניסה החשמלי, אין לחלק שוב בנצילות.",
+    "ref": "efficiency-note"
+  },
+  {
+    "q": "האם מחברים את ההספקים המדומים של שלוש הקבוצות כדי לקבל את S?",
+    "a": false,
+    "explain": "לא. מקדמי ההספק שונים, ולכן מחברים בנפרד את P ואת Q, ורק אז \\(S = \\sqrt{P^2 + Q^2} \\approx 333.36\\,\\text{kVA}\\).",
+    "ref": "loads-formula"
+  },
+  {
+    "q": "כשזרם העבודה הוא 481.17A, האם המפסק הראשי שנבחר הוא 500A?",
+    "a": true,
+    "explain": "כן. 400A קטן מדי, ו־500A הוא הערך הבא ברשימה שבשאלה.",
+    "ref": "breaker-500"
+  },
+  {
+    "q": "האם מקדם התיקון הכולל הוא המכפלה \\(0.91 \\cdot 1.05 \\cdot 0.60\\)?",
+    "a": true,
+    "explain": "כן: \\(C_t = C_2 \\cdot C_3 \\cdot C_5 = 0.5733\\), לטמפרטורת הקרקע, להתנגדות התרמית שלה ולקיבוץ הכבלים באדמה.",
+    "ref": "ct-table"
+  },
+  {
+    "q": "בארבעה כבלים במקביל, האם חתך של 150 ממ״ר מספיק לכל כבל?",
+    "a": false,
+    "explain": "לא. נדרש \\(I_z \\ge 218.04\\,\\text{A}\\); בטבלה 90.6, 150 ממ״ר נותנים 195A. 185 ממ״ר נותנים 219A ומתאימים.",
+    "ref": "iz-required"
+  },
+  {
+    "q": "בחישוב \\(R_L\\), האם 1/34 הוא ההתנגדות התרמית של הקרקע?",
+    "a": false,
+    "explain": "לא. זו ההתנגדות הסגולית של אלומיניום, \\(1/34\\,\\Omega \\cdot \\text{mm}^2/\\text{m}\\), כפי שמופיעה בנוסחאון.",
+    "ref": "rl"
+  },
+  {
+    "q": "בנוסחת קנאפ לתלת־מופעי, האם צריך להכפיל את אורך הקו ב־2?",
+    "a": false,
+    "explain": "לא. \\(\\Delta U \\approx \\sqrt{3}\\,I_b(R_L\\cos\\varphi + X_L\\sin\\varphi)\\) כבר מתאימה לתלת־מופעי, ו־\\(R_L\\) ו־\\(X_L\\) הם של קו באורך 115m.",
+    "ref": "drop-calc-note"
+  },
+  {
+    "q": "האם מפל המתח בתרגיל, כ־4.5V, עומד בדרישה של 3%?",
+    "a": true,
+    "explain": "כן. המותר הוא \\(0.03 \\cdot 400 = 12\\,\\text{V}\\), ו־4.50V הם כ־1.12%.",
+    "ref": "knapp"
+  },
+  {
+    "q": "הפיצוי הדרוש הוא 68.09kVAr. האם שלוש סוללות של 20kVAr מספיקות?",
+    "a": false,
+    "explain": "לא. שלוש סוללות נותנות רק 60kVAr. מעגלים כלפי מעלה: \\(4 \\times 20 = 80\\,\\text{kVAr}\\), ומקדם ההספק יוצא 0.934.",
+    "ref": "four-banks"
+  },
+  {
+    "q": "לסוללה אחת של 20kVAr, האם המבטח הוא 50A, לפי \\(1.43 \\cdot 28.87 \\approx 41.28\\,\\text{A}\\)?",
+    "a": true,
+    "explain": "כן. לפי תקנה 46(א) בוחרים את הערך התקני הקרוב הגבוה יותר: 50A.",
+    "ref": "why-143"
+  },
+  {
+    "q": "במעגל של סוללת קבלים, האם אסור לחבר כבל של 37A מאחורי מבטח של 50A?",
+    "a": false,
+    "explain": "לא. תקנה 46(ב) מתירה להתאים את מוליכי הזינה לזרם הקבל, 28.87A. עדיין נדרשת הגנה בפני קצר.",
+    "ref": "why-143"
+  },
+  {
+    "q": "האם נגד פריקה של יותר מ־186.47kΩ לכל ענף עומד בדרישה של 50V תוך 60 שניות?",
+    "a": false,
+    "explain": "לא. 186.47kΩ הוא הגבול המרבי; נגד גדול יותר פורק לאט יותר. נגד קטן יותר מקצר את זמן הפריקה.",
+    "ref": "bank-discharge"
+  },
+  {
+    "q": "האם מוליך PE מיועד לשאת זרם עבודה רגיל?",
+    "a": false,
+    "explain": "לא. PE מחובר למעטפות המתכת. N הוא חלק ממעגל העבודה, ו־PEN ממלא את שני התפקידים.",
+    "ref": "conductors"
+  },
+  {
+    "q": "בשיטת TT, האם חלק מלולאת התקלה עובר באדמה?",
+    "a": true,
+    "explain": "כן. הזרם עובר מהפאזה למעטפת, דרך PE והאלקטרודה המקומית, דרך האדמה והארקת המקור, וחוזר לשנאי.",
+    "ref": "tt-lead"
+  },
+  {
+    "q": "ב־TN-C-S, האם מותר לחבר שוב את N ואת PE אחרי נקודת ההפרדה?",
+    "a": false,
+    "explain": "לא. אחרי נקודת ההפרדה אין חיבור נוסף בין N ל־PE במבנה: תקנה 40(ג), עמ׳ 137.",
+    "ref": "tn-c-s"
+  },
+  {
+    "q": "האם התנגדות אלקטרודה של עד \\(5\\,\\Omega\\) מוכיחה לבדה שהניתוק ב־TT תקין?",
+    "a": false,
+    "explain": "לא. לפי תקנה 49 נדרשת גם לולאה שעומדת בתקנה 42. התנגדות אלקטרודה ועכבת לולאה הן בדיקות שונות.",
+    "ref": "reg-49"
+  },
+  {
+    "q": "לפה״פ שמחוברים אליו 5 מוליכים, האם 5 ברגים מספיקים?",
+    "a": false,
+    "explain": "לא. נדרשים לפחות 2 יותר ממספר המוליכים, ובכל מקרה לפחות 7. כאן: 7 ברגים.",
+    "ref": "foundation-table"
+  },
+  {
+    "q": "האם מאריקים ציוד מסוג II, בעל בידוד מגן?",
+    "a": false,
+    "explain": "לא. לציוד בעל בידוד כפול או מוגבר אין הארקה; הוא מסומן בריבוע בתוך ריבוע.",
+    "ref": "double-insulation"
+  }
+]
+</script>
