@@ -244,6 +244,46 @@
       "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624812023&examFileExt=pdf",
       "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה",
       "solutionSource": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624812023n&examFileExt=pdf"
+    },
+    {
+      "year": 2022,
+      "id": "summer-b",
+      "name": "קיץ מועד ב׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624412022&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה"
+    },
+    {
+      "year": 2022,
+      "id": "summer-a",
+      "name": "קיץ מועד א׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624312022&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה"
+    },
+    {
+      "year": 2022,
+      "id": "spring-b",
+      "name": "אביב מועד ב׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624912022&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה"
+    },
+    {
+      "year": 2022,
+      "id": "spring-a",
+      "name": "אביב מועד א׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624812022&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה"
     }
   ]
 }

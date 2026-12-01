@@ -1,0 +1,244 @@
+[
+  {
+    "number": 1,
+    "title": "מה זורם בקו הולכה גם כשהקצה פתוח?",
+    "topic": "networks",
+    "also": [
+      {
+        "topic": "voltage",
+        "parts": "ב–ג"
+      },
+      {
+        "topic": "power-factor",
+        "parts": "א, ג"
+      }
+    ],
+    "page": 2,
+    "solution": "<p><strong>א. מקור ההספק העיוור ואורך הקו</strong></p><p>גם כשהקצה B פתוח, בין המוליכים ובינם לבין האדמה יש קיבול. המתח המשתנה טוען ופורק אותו. הזרם הקיבולי מקדים את המתח, ולכן בקצה A נמדד הספק עיוור קיבולי בגודל 40 MVAr.</p><p>בתדר הרשת 50 Hz ובהנחת מתח אחיד בקירוב, הקיבול למופע הוא הקיבול לקילומטר כפול האורך. מאחר ש־400 kV הוא המתח השלוב, שלושת המופעים יחד נותנים:</p><div class=\"tex-block\">|Q_C|=3\\omega C U_{ph}^2=2\\pi f C_0 L U_{LL}^2</div><div class=\"tex-block\">L=\\frac{40\\times10^6}{2\\pi\\cdot50\\cdot8\\times10^{-9}\\cdot(400\\times10^3)^2}=99.47\\ \\mathrm{km}</div><p>נשתמש ב־99.47 ק״מ בהמשך. אם מביאים בחשבון כבר במדידת הריקם גם את חצי עכבת הקו שבין A לקבל לפי מודל T, מתקבל 98.96 ק״מ. ההפרש כחצי אחוז.</p><p><strong>ב. מעגל תמורה T למופע אחד</strong></p><p>כל מחצית של המוליך תורמת מחצית מההתנגדות ומההיגב. את קיבול הקו מרכזים באמצע. הזנחת קורונה מאפשרת להשמיט את המוליכות במקביל לקבל.</p><div class=\"tex-block\">Z/2=(0.12+j0.42)\\cdot99.47/2=5.97+j20.89\\ \\Omega</div><div class=\"tex-block\">C=0.008\\cdot99.47=0.796\\ \\mu\\mathrm F,\\quad Y_C=j\\omega C=j0.000250\\ \\mathrm S,\\quad Z_C=-j4000\\ \\Omega</div><figure class=\"figure\"><svg class=\"dia\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 475 206\" direction=\"ltr\" role=\"img\" aria-label=\"מעגל תמורה בצורת T למופע אחד. שני חצאי עכבה בטור וביניהם קבל המחובר למוליך הייחוס.\"><rect width=\"475\" height=\"206\" rx=\"8\" fill=\"#ffffff\"/><path d=\"M31 86 H54\" fill=\"none\" stroke=\"#173957\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"54\" y=\"79\" width=\"33\" height=\"14\" fill=\"white\" stroke=\"#173957\" stroke-width=\"1.7\" rx=\"1\"/><path d=\"M87 86 h12\" fill=\"none\" stroke=\"#173957\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M99 86 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0\" fill=\"none\" stroke=\"#173957\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M155 86 h30\" fill=\"none\" stroke=\"#173957\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"71\" y=\"47\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"15\" fill=\"#173957\">5.968 Ω</text><text x=\"129\" y=\"66\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"15\" fill=\"#173957\">j20.889 Ω</text><path d=\"M263 86 H286\" fill=\"none\" stroke=\"#173957\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"286\" y=\"79\" width=\"33\" height=\"14\" fill=\"white\" stroke=\"#173957\" stroke-width=\"1.7\" rx=\"1\"/><path d=\"M319 86 h12\" fill=\"none\" stroke=\"#173957\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M331 86 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0\" fill=\"none\" stroke=\"#173957\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M387 86 h30\" fill=\"none\" stroke=\"#173957\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"303\" y=\"47\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"15\" fill=\"#173957\">5.968 Ω</text><text x=\"361\" y=\"66\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"15\" fill=\"#173957\">j20.889 Ω</text><path d=\"M185 86 H263 M417 86 H452 M31 86 H22 M224 86 V126 M208 126 H240 M208 135 H240 M224 135 V184\" fill=\"none\" stroke=\"#166b66\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 184 H452\" fill=\"none\" stroke=\"#166b66\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"224\" cy=\"86\" r=\"3\" fill=\"#173957\"/><circle cx=\"224\" cy=\"184\" r=\"3\" fill=\"#166b66\"/><circle cx=\"22\" cy=\"86\" r=\"3\" fill=\"#173957\"/><circle cx=\"452\" cy=\"86\" r=\"3\" fill=\"#173957\"/><circle cx=\"22\" cy=\"184\" r=\"3\" fill=\"#166b66\"/><circle cx=\"452\" cy=\"184\" r=\"3\" fill=\"#166b66\"/><text x=\"23\" y=\"73\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"17\" fill=\"#173957\">A</text><text x=\"453\" y=\"73\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"17\" fill=\"#173957\">B</text><text x=\"247\" y=\"126\" font-family=\"Arial,sans-serif\" text-anchor=\"start\" font-size=\"15\" fill=\"#166b66\">C = 0.7958 μF</text><text x=\"247\" y=\"151\" font-family=\"Arial,sans-serif\" text-anchor=\"start\" font-size=\"15\" fill=\"#166b66\">Zc = −j4000 Ω</text></svg><figcaption class=\"small\">מלמעלה עוברים מנקודת ההזנה A לקצה B דרך שני חצאי העכבה. הקבל מחובר מנקודת האמצע לקו הייחוס התחתון של המעגל למופע אחד.</figcaption></figure><p><strong>ג. מגיעים לקצה B תחת עומס</strong></p><p>כעת הקו מעביר עומס. נבחר את מתח המופע ב־A כייחוס. הזרם הנתון מפגר ב־arccos(0.9) = 25.84°. מעבירים את המחשבון למעלות.</p><div class=\"tex-block\">V_A=400/\\sqrt3\\angle0^\\circ=230.94\\angle0^\\circ\\ \\mathrm{kV},\\quad I_A=300\\angle-25.84^\\circ\\ \\mathrm A</div><p>מתח אמצע הקו הוא מתח הכניסה פחות המפל במחצית הראשונה. זרם הקבל יורד מהזרם שהגיע מ־A. בחישוב המפל מכפילים אמפר באוהם ומקבלים וולט.</p><div class=\"tex-block\">V_M=V_A-I_A Z/2=226.65\\angle-1.23^\\circ\\ \\mathrm{kV}</div><div class=\"tex-block\">I_C=Y_C V_M=56.66\\angle88.77^\\circ\\ \\mathrm A,\\quad I_B=I_A-I_C=327.67\\angle-34.89^\\circ\\ \\mathrm A</div><div class=\"tex-block\">V_{B,ph}=V_M-I_B Z/2=221.28\\angle-2.42^\\circ\\ \\mathrm{kV}</div><p>המתח השלוב בקצה <strong>383.26 kV</strong>. מקדם ההספק הוא cos[−2.42° − (−34.89°)] = <strong>0.844 השראתי</strong>. הזרם היוצא אל העומס גדול מזרם הכניסה כי הקיבול מספק חלק מהזרם העיוור לעומס.</p>",
+    "original": [
+      {
+        "page": 2,
+        "width": 1658,
+        "height": 1281
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "title": "חיבור משולש, כוכב ועומס יחיד עם מפסק פתוח או סגור",
+    "topic": "networks",
+    "also": [
+      {
+        "topic": "neutral",
+        "parts": "א"
+      },
+      {
+        "topic": "switching",
+        "parts": "ב–ג"
+      }
+    ],
+    "page": 3,
+    "solution": "<p><strong>א. מפסק סגור — זרם L1 וזרם האפס</strong></p><p>נבחר סדר מופעים L1,L2,L3. מתחי המופע ביחס לאפס הם 230.94 V בזוויות <bdi dir=\"ltr\">0°, −120°, +120°</bdi> בהתאמה. כל זרם מחושב כמתח על הענף חלקי עכבתו.</p><p>Z₁ מחובר במשולש מאוזן כש־S סגור. נוח להחליף אותו בכוכב שקול Z₁/3, ולכן תרומתו ל־L1 היא 3V₁/Z₁. הכוכב Z₂ מקבל את מתח המופע. Z₃ מחובר רק בין L2 לאפס.</p><div class=\"tex-block\">I_{L1}=\\frac{3\\cdot230.94\\angle0^\\circ}{8\\angle25^\\circ}+\\frac{230.94\\angle0^\\circ}{12\\angle50^\\circ}=104.36\\angle-29.47^\\circ\\ \\mathrm A</div><p>בשני העומסים המאוזנים הזרמים מסתכמים לאפס. בענף היחיד זורם 230.94∠−120° / 4∠10° = 57.74∠−130° A מהפאזה לעומס. חץ האפס בשאלון מסומן מהמקור ימינה, הפוך לכיוון החזרה. לפי החץ <strong>Iɴ = 57.74∠50° A</strong>.</p><p><strong>ב. מפסק פתוח — זרם L3</strong></p><p>הפתיחה מנתקת רק את ענף המשולש שבין L2 ל־L3. נשארים ב־L3 ענף אל L1 והענף שלו בכוכב. במתח שלוב V₃−V₁ מתקבלים 400∠150° V.</p><div class=\"tex-block\">I_{L3}=50\\angle125^\\circ+19.245\\angle70^\\circ=63.04\\angle110.52^\\circ\\ \\mathrm A</div><p><strong>ג. מפסק פתוח — זרם L2</strong></p><p>ב־L2 נשארים שלושה ענפים. אל L1 המתח הוא 400∠−150° V. בכוכב Z₂ ובעומס Z₃ המתח הוא 230.94∠−120° V. מחברים את הזרמים כמספרים מרוכבים.</p><div class=\"tex-block\">I_{L2}=50\\angle-175^\\circ+19.245\\angle-170^\\circ+57.735\\angle-130^\\circ=117.92\\angle-153.87^\\circ\\ \\mathrm A</div>",
+    "original": [
+      {
+        "page": 3,
+        "width": 1638,
+        "height": 1679
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "title": "קצר בפס 400 וולט, זרם בשנאי ובדיקת הגנת המנוע",
+    "topic": "fault",
+    "also": [
+      {
+        "topic": "transformers",
+        "parts": "א–ב"
+      },
+      {
+        "topic": "motors",
+        "parts": "א, ג"
+      },
+      {
+        "topic": "protection",
+        "parts": "ג"
+      },
+      {
+        "topic": "regulations",
+        "parts": "ג"
+      }
+    ],
+    "page": 4,
+    "solution": "<p><strong>א. הקצר ב־K1 כשהמפסקים סגורים</strong></p><p>מסתכלים מהקצר לכיוון המקור. שני המסלולים T₁+L₁ ו־T₂+L₂ נפגשים כש־S₁ סגור. אחריהם רק T₄ מחובר לפס התקול. פס 400 V של T₃ מצויר בנפרד. נחשב במתח נקוב 400 V, לפי יחסי השנאים 160/36 ו־36/0.4 שבנתונים. בכותרת האיור מופיע גם 161 kV.</p><p>מרכזים את כל העכבות בצד 400 V. משתמשים ב־kV וב־MVA ומקבלים אוהם. בהיעדר הפסדי שנאים ורכיב התנגדות במקור, עכבותיהם נלקחות כהיגביות.</p><div class=\"tex-block\">X_s=0.4^2/800=0.00020\\ \\Omega,\\quad X_{T1}=X_{T2}=0.11\\cdot0.4^2/55=0.00032\\ \\Omega</div><div class=\"tex-block\">Z_{L1}=Z_{L2}=20(0.12+j0.4)(0.4/36)^2=0.0002963+j0.0009877\\ \\Omega</div><div class=\"tex-block\">X_{T4}=0.06\\cdot0.4^2/2.5=0.00384\\ \\Omega</div><div class=\"tex-block\">Z_{eq}=jX_s+(jX_{T2}+Z_{L2})/2+jX_{T4}=0.0001481+j0.004694\\ \\Omega</div><p>תרומת הרשת היא <strong>49.18 kA</strong> לפי 400/(√3·|Zeq|). אם המנוע פעל רגע לפני התקלה, הוא יכול להזין אותה לזמן קצר דרך S₂ הסגור. להערכת התרומה הראשונית נשתמש בזרם ההתנעה ובהיגב מנוע שקול.</p><div class=\"tex-block\">I_M=\\frac{150\\cdot746}{\\sqrt3\\cdot400\\cdot0.93\\cdot0.88}=197.35\\ \\mathrm A,\\quad X_M\\approx\\frac{400/\\sqrt3}{6.5I_M}=0.1800\\ \\Omega</div><p>התנגדות מוליך המופע של L₃ בקירוב היא 80/(58×70) = 0.01970 Ω. תרומת המנוע המשוערת 1.275∠−83.75° kA. בחיבור וקטורי לתרומת הרשת 49.18∠−88.19° מתקבלים <strong>כ־50.45 kA בתחילת התקלה</strong>. מודל זה מניח מנוע פועל וכא״מ פנימי בקירוב מתח המופע, ללא נתוני מעבר מפורטים.</p><p><strong>ב. S₁ פתוח — הזרם בסליל הראשוני של T₄</strong></p><p>כעת בדרך מהרשת ל־K1 נמצא מסלול אחד. עכבתו 0.0002963+j0.005348 Ω. זרם הקו בצד 400 V של T₄ הוא 43.12 kA. תרומת המנוע לקצר המקומי אינה עוברת דרך T₄. יחס המתחים השלובים הוא 36/0.4 = 90.</p><div class=\"tex-block\">I_{HV,line}=43119/90=479.1\\ \\mathrm A,\\qquad I_{HV,coil}=479.1/\\sqrt3=\\boxed{276.6\\ \\mathrm A}</div><p>מחלקים שוב ב־√3 כי האות D מציינת שסלילי הצד הראשוני מחוברים במשולש.</p><p><strong>ג. האם המפסק מתאים למעגל L₃?</strong></p><p>קוראים במקרא האופיין בעמ׳ 5 את זרם המסגרת 250 A ואת הכוונון התרמי 0.65. הכוונון בפועל הוא <strong>162.5 A</strong>. מנוע בעומס הנקוב דורש 197.35 A. לכן <strong>הכוונון המוצג אינו מתאים להפעלה ממושכת בעומס הנקוב</strong>. התנאי הראשון כבר נכשל.</p><div class=\"tex-block\">I_b\\le I_r\\le I_z^\\prime,\\quad 197.35>162.5\\ \\mathrm A</div><p>בספר חוק ותקנות החשמל, תקנות העמסה והגנה על מוליכים מבודדים וכבלים, תקנה 6(א)–(ב), עמ׳ 372–373. שטח החתך 70 ממ״ר לבדו אינו קובע את I′z. לבחירת כוונון חלופי יש לדעת את שיטת ההנחה ומקדמי התיקון. סף ההשהיה הקצרה 10Ir = 1,625 A וסף הניתוק המיידי 12In = 3,000 A. זרם ההתנעה כ־1,283 A נמוך משני הספים, ובדיקת ההתנעה התרמית תלויה גם במשך ההתנעה. בדיקת עמידה בקצר דורשת את תנאי הלולאה ואת נתוני המבטח, לפי תקנה 10 בעמ׳ 375–376.</p>",
+    "original": [
+      {
+        "page": 4,
+        "width": 1549,
+        "height": 1825
+      },
+      {
+        "page": 5,
+        "width": 1675,
+        "height": 1237,
+        "caption": "אופיין המפסק"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "title": "זרמים בטבעת וחישוב החתך לפי המתח בנקודה החלשה",
+    "topic": "networks",
+    "also": [
+      {
+        "topic": "voltage",
+        "parts": "ב"
+      },
+      {
+        "topic": "cables",
+        "parts": "ב"
+      },
+      {
+        "topic": "energy",
+        "parts": "ג"
+      },
+      {
+        "topic": "power-factor",
+        "parts": "ד"
+      }
+    ],
+    "page": 6,
+    "solution": "<p><strong>א. מסמנים כיוון ומחלקים את הזרמים בטבעת</strong></p><p>נבחר כיוון חיובי A→B→C→D→E→A ומתח מופע זווית אפס. משתמשים בקירוב הרשת הרגיל של 400 V בעומסים. ב־B נתון הספק מדומה, וב־C וב־E נתון הספק פעיל. ב־D העומס קיבולי, לכן הזרם שלו מקדים והמַרכיב המדומה שלו חיובי.</p><div class=\"tex-block\">I_B=40{,}000/(\\sqrt3\\cdot400)\\angle(-\\cos^{-1}0.8)=46.19-j34.64\\ \\mathrm A</div><p>באותה דרך זרמי העומסים C,D,E הם בהתאמה 72.17−j34.95, 49.49+j49.50 ו־54.85−j36.86 A. העומס המקומי ב־A (50 A) מחובר ישירות למקור ואינו עובר בקטעי הטבעת.</p><p>במוליכים בעלי חתך אחיד, הזרם לכל עומס מתחלק בין שני צדדי הטבעת ביחס הפוך לאורך. ההיקף 285 מ׳. המרחק מכל עומס חזרה ל־A בכיוון שקבענו הוא 245, 185, 130 ו־50 מ׳. אחר כך מחסרים בכל צומת את זרם העומס המקומי.</p><div class=\"tex-block\">I_{AB}=(245I_B+185I_C+130I_D+50I_E)/285</div><table><thead><tr><th>כיוון הקטע</th><th>זרם מרוכב [A]</th><th>גודל וזווית [A]</th></tr></thead><tbody><tr><td>AB</td><td>118.75 − j36.35</td><td>124.19∠−17.02°</td></tr><tr><td>BC</td><td>72.56 − j1.71</td><td>72.58∠−1.35°</td></tr><tr><td>CD</td><td>0.39 + j33.24</td><td>33.24∠89.32°</td></tr><tr><td>DE</td><td>−49.10 − j16.26</td><td>51.72∠−161.67°</td></tr><tr><td>EA</td><td>−103.95 + j20.59</td><td>105.97∠168.79°</td></tr></tbody></table><p><strong>ב. חתך לפי מפל מתח</strong></p><p>מפל המתח המרבי המותר הוא 0.04×400 = 16 V. בקטע באורך L ובחתך S, התנגדות הנחושת למופע היא L/(58S) וההיגב 0.0001L אוהם. מפל המתח השלוב בקירוב הוא √3·[Re(I)R − Im(I)X]. מחברים את מפלי הקטעים עד כל צומת.</p><p>למשל עד C מסכמים את AB ו־BC, שאורכיהם 40 ו־60 מ׳.</p><div class=\"tex-block\">\\sqrt3\\left[\\frac{118.75\\cdot40+72.56\\cdot60}{58S}+0.0001(36.35\\cdot40+1.71\\cdot60)\\right]\\le16</div><p>מתקבל <strong>S ≥ 17.28 ממ״ר</strong>. ב־16 ממ״ר המפל ב־C הוא 17.26 V. החתך התקני הבא הוא <strong>25 ממ״ר</strong>. בו מפלי המתח ב־B,C,D,E הם 5.93, 11.14, 10.85 ו־6.39 V, בהתאמה. C אכן קובעת. זו הבחירה לפי קריטריון מפל המתח המבוקש.</p><p><strong>ג. הפסדי ההספק הפעיל</strong></p><p>מחשבים 3|I|²R בכל קטע באורך המתאים. לדוגמה ב־AB ההפסד הוא 3×124.19²×40/(58×25) = 1,276 W. ב־BC,CD,DE,EA מתקבלים 654, 126, 443 ו־1,162 W בקירוב.</p><div class=\"tex-block\">\\Delta P_{tot}=\\frac{3}{58\\cdot25}\\sum |I_i|^2L_i=\\boxed{3.66\\ \\mathrm{kW}}</div><p><strong>ד. מהו מקדם ההספק במקור G?</strong></p><p>כוללים גם את 50 A בנקודת A. בכיוונים שבחרנו זרם המקור הוא 50 + IAB − IEA = 272.70−j56.95 = 278.58∠−11.80° A. מכאן <strong>cos φ ≈ 0.979 השראתי</strong>. אם מחשבים דרך הספקי העומסים ומוסיפים את אובדי הקו, מתקבלים בקירוב P = 192.59 kW ו־Q = 39.98 kvar, ואותו מקדם הספק בשלוש ספרות.</p>",
+    "original": [
+      {
+        "page": 6,
+        "width": 1532,
+        "height": 1529
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "title": "תאורה באולם תעשייתי ולוח ההזנה של 45 נורות",
+    "topic": "lighting",
+    "also": [
+      {
+        "topic": "cables",
+        "parts": "ד"
+      },
+      {
+        "topic": "protection",
+        "parts": "ד"
+      },
+      {
+        "topic": "regulations",
+        "parts": "ד"
+      }
+    ],
+    "page": 7,
+    "solution": "<p><strong>א. מהו ההספק של נורה אחת?</strong></p><p>תחילה מוצאים את גובה גוף התאורה מעל השולחן: 7 − 0.8 − 0.2 = 6 מ׳. לפי שיטת המרצה לתאורה ישירה, עם רוחב 25 מ׳ ואורך 40 מ׳, מקדם האולם הוא (2×25 + 40)/(6×6) = 2.5.</p><p>בטבלת נצילות האור בוחרים החזרים של 50% מהתקרה ו־50% מהקירות. מקדם אולם 2 נותן נצילות של 60%, ומקדם 3 נותן 66%. באמצע מתקבלים 63%. בטבלת מקדם ההפחתה לנורת כספית, תאורה ישירה ואבק מועט מתקבל k = 0.8.</p><div class=\"tex-block\">\\Phi_{lamp}=\\frac{600\\cdot40\\cdot25}{45\\cdot0.63\\cdot0.80}=26{,}455\\ \\mathrm{lm},\\qquad P=26{,}455/106=249.6\\ \\mathrm W</div><p>כל נורה היא אפוא <strong>כ־250 W</strong>. בחירה זו משחזרת את 600 הלוקס המבוקשים.</p><p><strong>ב. עוצמת האור לכל הכיוונים</strong></p><p>סעיף זה מבקש להניח פיזור אחיד בכדור שלם, שזוויתו המרחבית 4π סטרדיאן. משתמשים בשטף של נורה אחת.</p><div class=\"tex-block\">I_v=\\Phi/(4\\pi)=26{,}455/(4\\pi)\\approx\\boxed{2105\\ \\mathrm{cd}}</div><p>סעיפים א׳–ב׳ תואמים לפתרון המתועד בשיעור המכללה. להלן פתרון לימודי משלים לסעיפים ג׳–ד׳.</p><p><strong>ג. ההספק והזרם של האולם</strong></p><p>נבחר 250 W לנורה, הזנה מאוזנת 400/230 V ומקדם הספק 0.92. אין בשאלה נתוני הפסדים של משנקים, ולכן מחשבים לפי הספקי הנורות.</p><div class=\"tex-block\">P=45\\cdot250=11.25\\ \\mathrm{kW},\\qquad I=\\frac{11{,}250}{\\sqrt3\\cdot400\\cdot0.92}=\\boxed{17.65\\ \\mathrm A}</div><p><strong>ד. דוגמה ללוח הזנה מאוזן</strong></p><p>מחלקים ל־9 מעגלים חד־מופעיים, עם 5 גופי תאורה בכל מעגל. מחברים שלושה מעגלים לכל מופע. כל מעגל נושא 5×250/(230×0.92) = 5.91 A.</p><figure class=\"figure\"><svg class=\"dia\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 484 467\" direction=\"ltr\" role=\"img\" aria-label=\"לוח תאורה עם מפסק ראשי תלת־קוטבי ותשעה מעגלים. בכל מופע שלושה מעגלים ובכל מעגל חמישה גופים במקביל.\"><rect width=\"484\" height=\"467\" rx=\"8\" fill=\"#ffffff\"/><rect x=\"17\" y=\"43\" width=\"139\" height=\"53\" fill=\"#eff5f7\" stroke=\"#173957\" stroke-width=\"1.7\" rx=\"6\"/><text x=\"176\" y=\"62\" font-family=\"Arial,sans-serif\" text-anchor=\"start\" font-size=\"17\" fill=\"#173957\">Q₀ · 3P · 20 A</text><text x=\"176\" y=\"84\" font-family=\"Arial,sans-serif\" text-anchor=\"start\" font-size=\"15\" fill=\"#173957\">Cu XLPE · 5 × 4 mm²</text><text x=\"360\" y=\"31\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#173957\">400 / 230 V</text><text x=\"42\" y=\"31\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#12655f\">L1</text><path d=\"M42 36 V57 M42 76 V190\" fill=\"none\" stroke=\"#12655f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 76 l8 -16\" fill=\"none\" stroke=\"#12655f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"57\" r=\"2\" fill=\"#12655f\"/><text x=\"83\" y=\"31\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#744589\">L2</text><path d=\"M83 36 V57 M83 76 V294\" fill=\"none\" stroke=\"#744589\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M83 76 l8 -16\" fill=\"none\" stroke=\"#744589\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"83\" cy=\"57\" r=\"2\" fill=\"#744589\"/><text x=\"124\" y=\"31\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#995018\">L3</text><path d=\"M124 36 V57 M124 76 V398\" fill=\"none\" stroke=\"#995018\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M124 76 l8 -16\" fill=\"none\" stroke=\"#995018\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"124\" cy=\"57\" r=\"2\" fill=\"#995018\"/><path d=\"M42 126 H189\" fill=\"none\" stroke=\"#12655f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"126\" r=\"3.2\" fill=\"#12655f\"/><rect x=\"189\" y=\"115\" width=\"76\" height=\"22\" fill=\"#f9fbfc\" stroke=\"#12655f\" stroke-width=\"1.7\" rx=\"4\"/><text x=\"227\" y=\"131\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#12655f\">1P · 10 A</text><path d=\"M265 126 H338\" fill=\"none\" stroke=\"#12655f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"350\" cy=\"126\" r=\"12\" fill=\"#fff6d9\" stroke=\"#173957\" stroke-width=\"1.8\"/><path d=\"M342 118 l16 16 M342 134 l16 -16\" fill=\"none\" stroke=\"#173957\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"383\" y=\"130\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#173957\">× 5</text><text x=\"449\" y=\"130\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#12655f\">Q1</text><path d=\"M42 158 H189\" fill=\"none\" stroke=\"#12655f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"158\" r=\"3.2\" fill=\"#12655f\"/><rect x=\"189\" y=\"147\" width=\"76\" height=\"22\" fill=\"#f9fbfc\" stroke=\"#12655f\" stroke-width=\"1.7\" rx=\"4\"/><text x=\"227\" y=\"163\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#12655f\">1P · 10 A</text><path d=\"M265 158 H338\" fill=\"none\" stroke=\"#12655f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"350\" cy=\"158\" r=\"12\" fill=\"#fff6d9\" stroke=\"#173957\" stroke-width=\"1.8\"/><path d=\"M342 150 l16 16 M342 166 l16 -16\" fill=\"none\" stroke=\"#173957\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"383\" y=\"162\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#173957\">× 5</text><text x=\"449\" y=\"162\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#12655f\">Q2</text><path d=\"M42 190 H189\" fill=\"none\" stroke=\"#12655f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"190\" r=\"3.2\" fill=\"#12655f\"/><rect x=\"189\" y=\"179\" width=\"76\" height=\"22\" fill=\"#f9fbfc\" stroke=\"#12655f\" stroke-width=\"1.7\" rx=\"4\"/><text x=\"227\" y=\"195\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#12655f\">1P · 10 A</text><path d=\"M265 190 H338\" fill=\"none\" stroke=\"#12655f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"350\" cy=\"190\" r=\"12\" fill=\"#fff6d9\" stroke=\"#173957\" stroke-width=\"1.8\"/><path d=\"M342 182 l16 16 M342 198 l16 -16\" fill=\"none\" stroke=\"#173957\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"383\" y=\"194\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#173957\">× 5</text><text x=\"449\" y=\"194\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#12655f\">Q3</text><path d=\"M83 230 H189\" fill=\"none\" stroke=\"#744589\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"83\" cy=\"230\" r=\"3.2\" fill=\"#744589\"/><rect x=\"189\" y=\"219\" width=\"76\" height=\"22\" fill=\"#f9fbfc\" stroke=\"#744589\" stroke-width=\"1.7\" rx=\"4\"/><text x=\"227\" y=\"235\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#744589\">1P · 10 A</text><path d=\"M265 230 H338\" fill=\"none\" stroke=\"#744589\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"350\" cy=\"230\" r=\"12\" fill=\"#fff6d9\" stroke=\"#173957\" stroke-width=\"1.8\"/><path d=\"M342 222 l16 16 M342 238 l16 -16\" fill=\"none\" stroke=\"#173957\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"383\" y=\"234\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#173957\">× 5</text><text x=\"449\" y=\"234\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#744589\">Q4</text><path d=\"M83 262 H189\" fill=\"none\" stroke=\"#744589\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"83\" cy=\"262\" r=\"3.2\" fill=\"#744589\"/><rect x=\"189\" y=\"251\" width=\"76\" height=\"22\" fill=\"#f9fbfc\" stroke=\"#744589\" stroke-width=\"1.7\" rx=\"4\"/><text x=\"227\" y=\"267\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#744589\">1P · 10 A</text><path d=\"M265 262 H338\" fill=\"none\" stroke=\"#744589\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"350\" cy=\"262\" r=\"12\" fill=\"#fff6d9\" stroke=\"#173957\" stroke-width=\"1.8\"/><path d=\"M342 254 l16 16 M342 270 l16 -16\" fill=\"none\" stroke=\"#173957\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"383\" y=\"266\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#173957\">× 5</text><text x=\"449\" y=\"266\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#744589\">Q5</text><path d=\"M83 294 H189\" fill=\"none\" stroke=\"#744589\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"83\" cy=\"294\" r=\"3.2\" fill=\"#744589\"/><rect x=\"189\" y=\"283\" width=\"76\" height=\"22\" fill=\"#f9fbfc\" stroke=\"#744589\" stroke-width=\"1.7\" rx=\"4\"/><text x=\"227\" y=\"299\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#744589\">1P · 10 A</text><path d=\"M265 294 H338\" fill=\"none\" stroke=\"#744589\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"350\" cy=\"294\" r=\"12\" fill=\"#fff6d9\" stroke=\"#173957\" stroke-width=\"1.8\"/><path d=\"M342 286 l16 16 M342 302 l16 -16\" fill=\"none\" stroke=\"#173957\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"383\" y=\"298\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#173957\">× 5</text><text x=\"449\" y=\"298\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#744589\">Q6</text><path d=\"M124 334 H189\" fill=\"none\" stroke=\"#995018\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"124\" cy=\"334\" r=\"3.2\" fill=\"#995018\"/><rect x=\"189\" y=\"323\" width=\"76\" height=\"22\" fill=\"#f9fbfc\" stroke=\"#995018\" stroke-width=\"1.7\" rx=\"4\"/><text x=\"227\" y=\"339\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#995018\">1P · 10 A</text><path d=\"M265 334 H338\" fill=\"none\" stroke=\"#995018\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"350\" cy=\"334\" r=\"12\" fill=\"#fff6d9\" stroke=\"#173957\" stroke-width=\"1.8\"/><path d=\"M342 326 l16 16 M342 342 l16 -16\" fill=\"none\" stroke=\"#173957\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"383\" y=\"338\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#173957\">× 5</text><text x=\"449\" y=\"338\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#995018\">Q7</text><path d=\"M124 366 H189\" fill=\"none\" stroke=\"#995018\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"124\" cy=\"366\" r=\"3.2\" fill=\"#995018\"/><rect x=\"189\" y=\"355\" width=\"76\" height=\"22\" fill=\"#f9fbfc\" stroke=\"#995018\" stroke-width=\"1.7\" rx=\"4\"/><text x=\"227\" y=\"371\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#995018\">1P · 10 A</text><path d=\"M265 366 H338\" fill=\"none\" stroke=\"#995018\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"350\" cy=\"366\" r=\"12\" fill=\"#fff6d9\" stroke=\"#173957\" stroke-width=\"1.8\"/><path d=\"M342 358 l16 16 M342 374 l16 -16\" fill=\"none\" stroke=\"#173957\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"383\" y=\"370\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#173957\">× 5</text><text x=\"449\" y=\"370\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#995018\">Q8</text><path d=\"M124 398 H189\" fill=\"none\" stroke=\"#995018\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"124\" cy=\"398\" r=\"3.2\" fill=\"#995018\"/><rect x=\"189\" y=\"387\" width=\"76\" height=\"22\" fill=\"#f9fbfc\" stroke=\"#995018\" stroke-width=\"1.7\" rx=\"4\"/><text x=\"227\" y=\"403\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#995018\">1P · 10 A</text><path d=\"M265 398 H338\" fill=\"none\" stroke=\"#995018\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"350\" cy=\"398\" r=\"12\" fill=\"#fff6d9\" stroke=\"#173957\" stroke-width=\"1.8\"/><path d=\"M342 390 l16 16 M342 406 l16 -16\" fill=\"none\" stroke=\"#173957\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"383\" y=\"402\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#173957\">× 5</text><text x=\"449\" y=\"402\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#995018\">Q9</text><path d=\"M17 422 H468\" fill=\"none\" stroke=\"#d7e5eb\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"242\" y=\"449\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"16\" fill=\"#166b66\">N + PE     •     Cu 3 × 1.5 mm²     •     5 × 250 W</text></svg><figcaption class=\"small\">בכל שורה מעגל אחד עם מאמ״ת 10 אמפר, המזין חמישה גופי תאורה במקביל. נקודה מסמנת חיבור למופע. לכל מעגל יוצאים גם אפס מפס N והארקה מפס PE, ישירות לגופים. כך מתקבלים 15 גופים בכל מופע ו־45 בסך הכול.</figcaption></figure><p>בחירה לדוגמה בשיטת י״ג, כבלי נחושת רב־גידיים עם בידוד XLPE 90°C על מגש לא מחורר, סביבת 35°C. לכל מעגל מא״ז 10 A וכבל 3×1.5 ממ״ר עם פאזה, אפס והארקה. למזין הראשי, המונח בנפרד מהמעגלים, מפסק תלת־קוטבי 20 A וכבל 5×4 ממ״ר עם שלוש פאזות, אפס והארקה.</p><p>בדיקת העמסה: בטבלה 90.5 הערך ל־1.5 ממ״ר חד־מופעי הוא 23 A ול־4 ממ״ר תלת־מופעי 38 A. אפילו כשהמעגלים הסופיים בתשע דרכים צמודות בשכבה על המגש, מקדם הקיבוץ 0.70, ולכן 5.91 ≤ 10 ≤ 16.1 A. במזין 17.65 ≤ 20 ≤ 38 A. זרם ההתנעה וסוג המשנק, אורך הקווים וזרם הקצר אינם מפורטים בשאלון.</p><p>ספר חוק ותקנות החשמל, תקנות העמסה והגנה על מוליכים מבודדים וכבלים, תקנה 6 עמ׳ 372–373, שיטה י״ג עמ׳ 398, טבלה 90.5 עמ׳ 393 וטבלה 4 שורה 2 עמ׳ 382.</p>",
+    "original": [
+      {
+        "page": 7,
+        "width": 1699,
+        "height": 1846
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "title": "בחירת דרגות לשני שנאי חלוקה ופיצוי המפל בקו",
+    "topic": "transformers",
+    "also": [
+      {
+        "topic": "voltage",
+        "parts": "א–ד"
+      },
+      {
+        "topic": "networks",
+        "parts": "ב, ד"
+      }
+    ],
+    "page": 8,
+    "solution": "<p><strong>א. דרגת השנאי בנקודה A</strong></p><p>בכניסה יש 24 kV, ואילו הנתון הנקוב של הראשוני בדף היצרן הוא 22 kV. בצד הנמוך כתוב 400 V. בעומס, חלק מהמתח נופל בתוך השנאי. מחשבים את המפל לפני שבוחרים דרגה.</p><div class=\"tex-block\">\\beta=500/630=0.794,\\quad u_r=100\\cdot5.46/630=0.867\\%,\\quad u_x=\\sqrt{4^2-0.867^2}=3.905\\%</div><p>כאן 5.46 kW הם הפסדי העומס שבקטלוג, ו־4% הם מתח הקצר. בהנחת עומס השראתי, cos φ = 0.85 ולכן sin φ = 0.527.</p><div class=\"tex-block\">\\Delta U_T\\approx400\\cdot\\beta\\,(0.867\\cdot0.85+3.905\\cdot0.527)/100=8.87\\ \\mathrm V</div><p>כדי לקבל 400 V לפחות בעומס נצטרך כ־408.87 V בריקם. תוספת ליפופים בצד המתח הגבוה מקטינה את המתח במשני. מבין הדרגות שנותנות לפחות 400 V בוחרים בזו הקרובה ביותר ליעד. ב־A זו <strong>דרגת <bdi dir=\"ltr\">+5%</bdi> בראשוני</strong> (23.10 kV): 400×24/23.10 − 8.87 = <strong>406.7 V</strong>.</p><p><strong>ב. מפל המתח בקטע AB</strong></p><p>בקטע באורך 15 ק״מ ההתנגדות היא 0.234×15 = 3.51 Ω וההיגב 0.3×15 = 4.5 Ω למופע. מציבים את זרם הקו המרבי הנתון, 100 A.</p><div class=\"tex-block\">\\Delta U_{AB}=\\sqrt3\\cdot100(3.51\\cdot0.85+4.5\\cdot0.527)\\approx927.3\\ \\mathrm V</div><p>בקצה B מתקבל <strong>23.073 kV</strong>.</p><p><strong>ג. דרגת השנאי בנקודה B</strong></p><p>המפל הפנימי זהה כי שני השנאים והעומסים זהים. בדרגת <bdi dir=\"ltr\">+5%</bdi> נקבל 400×23.073/23.10 − 8.87 = 390.7 V, מתחת לדרישה. בדרגת <strong><bdi dir=\"ltr\">+2.5%</bdi> בראשוני</strong> (22.55 kV) נקבל <strong>400.4 V</strong>. זו הדרגה המתאימה בקירוב המפל הליניארי.</p><p><strong>ד. קבלים בטור לקו</strong></p><p>הקבל מקטין את ההיגב הטורי ומוריד את המפל ב־√3·I·Xc·sin φ. רוצים להוריד חצי מ־927.3 V, כלומר 463.7 V.</p><div class=\"tex-block\">X_C=\\frac{463.7}{\\sqrt3\\cdot100\\cdot0.527}=5.082\\ \\Omega\\quad\\text{למופע}</div><div class=\"tex-block\">U_{C,ph}=I X_C=508.2\\ \\mathrm V,\\qquad Q_C=3I^2 X_C=152.45\\ \\mathrm{kvar}</div><p>מתקינים לצורך החישוב שלושה רכיבים בטור, אחד בכל מופע. ההספק הקיבולי של כל אחד הוא 50.82 kvar. מתח שלוב שקול של שלוש נפילות המתח הוא √3×508.2 ≈ 880 V. המתח בין הדקי כל רכיב הוא <strong>508 V</strong>.</p>",
+    "original": [
+      {
+        "page": 8,
+        "width": 1675,
+        "height": 1764
+      },
+      {
+        "page": 9,
+        "width": 1328,
+        "height": 1696,
+        "caption": "דף נתוני השנאי"
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "title": "ארבעה מפוחים — מהמנוע הבודד ועד המפסק הראשי",
+    "topic": "cables",
+    "also": [
+      {
+        "topic": "motors",
+        "parts": "א–ג"
+      },
+      {
+        "topic": "protection",
+        "parts": "ב–ג"
+      },
+      {
+        "topic": "fault",
+        "parts": "ג"
+      },
+      {
+        "topic": "regulations",
+        "parts": "ב–ג"
+      }
+    ],
+    "page": 10,
+    "solution": "<p><strong>א. זרם של מנוע אחד בעומס מלא</strong></p><p>30 kW הם ההספק שהמנוע נותן בציר. כדי לקבל את ההספק שהמנוע לוקח מהרשת מחלקים בנצילות 0.88. נשתמש במתח רשת תלת־מופעי 400 V. בשלב זה המנוע בעומס מלא.</p><div class=\"tex-block\">I_b=\\frac{30{,}000}{0.88\\cdot\\sqrt3\\cdot400\\cdot0.85}=\\boxed{57.89\\ \\mathrm A}</div><p><strong>ב. הכבלים והמפסקים L₁–L₄</strong></p><p>לכל מנוע נבחר מפסק מתכוונן של 63 A מתוך טבלת הבחינה (טווח 50–63 A), ובדוגמה נכוון אותו ל־63 A. הכבלים N2XY מנחושת עם בידוד 90°C על מגש מחורר, שיטה י״ד. מתקנים גם לטמפרטורה וגם למגע בין הכבלים.</p><p>ספר חוק ותקנות החשמל, תקנות העמסה והגנה על מוליכים מבודדים וכבלים: בטבלה 1 עמ׳ 380, 40°C באוויר נותנים 0.95. בטבלה 4 עמ׳ 382, שורה 4, ארבעה כבלים צמודים בשכבה אחת על מגש מחורר נותנים 0.77. משיטה י״ד בעמ׳ 398 עוברים לטבלה 90.7 עמ׳ 395, עמודת נחושת תלת־מופעית.</p><div class=\"tex-block\">I_z\\ge\\frac{63}{0.95\\cdot0.77}=86.12\\ \\mathrm A</div><p>10 ממ״ר נותנים 72 A לפני תיקון, כלומר 52.67 A בלבד לאחריו. בוחרים <strong>16 ממ״ר למוליך מופע בכל אחד מארבעת הכבלים</strong>. אז I′z = 96×0.95×0.77 = 70.22 A, והתנאי מתקיים: 57.89 ≤ 63 ≤ 70.22. גם אם מעגל העומסים הנוספים צמוד לאותם ארבעה, מקדם החמישה הוא 0.75 והבחירה עדיין מתאימה. לפי נתוני המפסק, ההגנה המגנטית ניתנת לכוונון ל־6–10 פעמים זרם המסגרת. בחירת הסף המדויק תלויה בזרם ההתנעה ובזרם הקצר בקצה.</p><p><strong>ג. המזין L₀ והקצר בלוח</strong></p><p>לעומס הנוסף זרם של 20,000/(√3×400×0.85) = 33.96 A. ארבעת המפוחים מועמסים ב־85%, והבו־זמניות של המתקן כולו 75%. מאחר שמקדמי ההספק שווים, אפשר לחבר כאן את גדלי הזרמים.</p><div class=\"tex-block\">I_{b0}=0.75(4\\cdot0.85\\cdot57.89+33.96)=173.09\\ \\mathrm A</div><p>באופיין של CB₀ מצוינים <strong>200 A</strong> גם למסגרת וגם לכוונון התרמי. שיטת ההנחה של המעגלים הסופיים מפורשת, אך סידור המזין בפני עצמו חסר. אם גם הוא על מגש מחורר ב־40°C והוא בנפרד, 50 ממ״ר נותנים 184×0.95 = 174.8 A, שאינם מספיקים לכוונון 200 A. <strong>70 ממ״ר נחושת למופע</strong> נותנים 236×0.95 = 224.2 A ונבחרים. אם גם המזין צמוד לארבעת הכבלים בשכבה אחת, קיבוץ של חמישה נותן 0.75 ואז נדרשים <strong>95 ממ״ר</strong>: 286×0.95×0.75 = 203.8 A.</p><p>בדיקת תקנה 6(א) בעמ׳ 372–373 מתייחסת לעומס יתר. למזין הנפרד 173.09 ≤ 200 ≤ 224.2 A. במפסק אוטומטי מתכוונן I₂ = 1.3×200 = 260 A, קטן מ־1.45×224.2 = 325.1 A. התנאים מתקיימים גם בחתך 95 ממ״ר בתרחיש הקיבוץ.</p><p>בדיקת הקצר נפרדת. סף הניתוק המגנטי באופיין הוא 2,000 A. הזרם הנתון 3,500 A גדול ממנו, ומתקבל זמן של כ־3 מילישניות מהגרף. בהערכת I²t לפי 3.5 kA למשך 0.003 שניות מתקבלים כ־36,750 A²s, לעומת (143×70)² ≈ 100.2 מיליון A²s למוליך 70 ממ״ר. לכן החישוב הלימודי מצביע על עמידה תרמית בנתון הקצר שבשאלה. לאימות מלא בזמן הקצר מ־0.1 שנייה בודקים את אנרגיית המעבר בפועל לפי היצרן מול k²S², וכן את כושר ההפסקה מול הקצר המרבי. ספר חוק ותקנות החשמל, תקנות העמסה והגנה, תקנות 9–10 עמ׳ 375–376.</p>",
+    "original": [
+      {
+        "page": 10,
+        "width": 1699,
+        "height": 2264
+      },
+      {
+        "page": 11,
+        "width": 1631,
+        "height": 2322,
+        "caption": "טבלת המבטחים ואופיין המפסק הראשי"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "title": "איפוס בבניין, פחת בדירה ונתק בחיבור בין הפסים",
+    "topic": "earthing",
+    "also": [
+      {
+        "topic": "protection",
+        "parts": "א–ד"
+      },
+      {
+        "topic": "regulations",
+        "parts": "א, ג–ד"
+      },
+      {
+        "topic": "fault",
+        "parts": "ב–ד"
+      }
+    ],
+    "page": 12,
+    "solution": "<p><strong>א. קוראים את תרשים הבניין ואת הלוח הדירתי</strong></p><p>בכניסה רואים גשר בין פס האפסים לפס השוואת הפוטנציאלים. זהו <strong>איפוס TN-C-S</strong>: מוליך PEN ברשת מתפצל למוליך עבודה N ולמוליך הגנה PE, הנמשכים בנפרד כלפי הצרכנים. הפס מחובר להארקת היסוד ולשירותי המתכת. בדירה מופיע גם <strong>מפסק מגן של 30 mA</strong> אחרי המפסק הראשי. הסימון 25 A שעליו מציין את הזרם הנקוב שלו, ו־30 mA הם רגישותו לזרם דלף.</p><p>ספר חוק ותקנות החשמל, תקנות הארקות ואמצעי הגנה בפני חישמול במתח עד 1,000 וולט, תקנות 36, 39–40 בעמ׳ 135–136. חובת מפסק מגן לכל מעגל סופי במתקן הדירתי מופיעה בתקנות התקנת לוחות במתח עד 1,000 וולט, תקנה 29(ד), עמ׳ 211.</p><p>בבניין בעל יסודות באדמה מתקינים הארקת יסוד, טבעת גישור בעלת רציפות חשמלית וחיבור לפס השוואת הפוטנציאלים. מוליך הארקה ראשי המחבר כמה לוחות יהיה שלם לכל אורכו ובחתך לפחות 10 ממ״ר. מארבע קומות ומעלה מוסיפים לו מוליך מקביל: פלדת זיון אנכית רציפה העומדת בדרישות, או נחושת בחתך שאינו קטן מהראשי. מחברים ביניהם בכל קומה רביעית ובעליונה, כלומר כאן בקומות <strong>4, 8 ו־10</strong>. כשהמוליך המקביל מפלדה החיבור הראשי נעשה דרך יציאת חוץ מטבעת הגישור לפס השוואה. תקנות הארקות יסוד, תקנות 2–5, עמ׳ 156–160, ותרשים בנספח ט׳, עמ׳ 172.</p><p><strong>ב. אדם נוגע במוליך המופע</strong></p><p>האדם עומד על הקרקע, לכן המתח במודל השאלה הוא מתח פאזה–אדמה, כ־230 V. לזרם המרבי מזניחים את ההתנגדות הנוספת של הרצפה והמגעים ומשתמשים בהתנגדות הגוף המזערית.</p><div class=\"tex-block\">I_{body,max}=230/900=0.256\\ \\mathrm A\\approx\\boxed{256\\ \\mathrm{mA}}</div><p>זרם זה עוזב את המופע דרך האדם והאדמה. הוא יוצר אי־איזון גדול מ־30 mA. <strong>מפסק המגן</strong> התקין אמור לנתק את המעגל. הוא מגביל את משך החשיפה, אך הזרם עובר בגוף עד לניתוק.</p><p><strong>ג. קצר בין מופע לאפס במזגן</strong></p><p>הזרם יוצא במופע וחוזר באפס דרך אותו מפסק מגן, כך שזרם הדלף השקול אפס. המבטח המיועד לנתק את הקצר הוא <strong>המפסק האוטומטי C16 של המזגן</strong>. בתחום המגנטי של אופיין C מדובר ב־5–10 פעמים 16 A, כלומר 80–160 A. הזרם בפועל קובע את זמן הניתוק. בהיעדר בדיקת בררנות ייתכן שגם מבטח במעלה הרשת יפעל. ספר חוק ותקנות החשמל, תקנות העמסה והגנה, תקנות 3–5 עמ׳ 372.</p><p><strong>ד. הגשר בין פס האפס לפס ההשוואה ניתק</strong></p><p>במצב תקין, זרם תקלה ממעטפת מתכת חוזר למקור דרך PE והגשר אל PEN. לאחר הנתק <strong>ההגנה באמצעות האיפוס נפגעת</strong>. הארקת היסוד ומוליכי ההגנה עשויים להישאר רציפים, אבל במסלול דרך האדמה העכבה עלולה להיות גבוהה והמבטח עשוי שלא לפעול בזמן.</p><p>מפסקי המגן בדירות עדיין יכולים לנתק זרם דלף במעגלים שאחריהם. הם אינם מבטיחים הגנה בחלקים שלפניהם. גם קיום האלקטרודה אינו מוכיח שהמתקן עומד בדרישות הגנה בשיטת TT. לשיטה זו דרושים התנגדות אלקטרודה מקומית של עד 5 Ω ועכבת לולאה שתבטיח ניתוק מתאים. לכן אין לראות בנתק מצב מוגן ותקין. תקנות הארקות ואמצעי הגנה בפני חישמול, תקנות 40 ו־42 בעמ׳ 136–137 ותקנה 49 בעמ׳ 141.</p>",
+    "original": [
+      {
+        "page": 12,
+        "width": 1774,
+        "height": 2277
+      }
+    ]
+  }
+]
