@@ -138,7 +138,8 @@ function exercisePage(paper, questions, q, labels, topic) {
       <details class="card bank-answer"><summary><span class="when-closed">הצג פתרון</span><span class="when-open">הסתר פתרון</span></summary>
       <div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר</p>
       ${q.original && q.prompt ? `<details class="bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary>${q.prompt}</details>` : ''}
-      ${q.solution}${key}</div></details>
+      ${q.solution}${key}
+      <p class="small muted">ייתכנו טעויות בפתרון. מצאתם טעות? נשמח אם <a data-report-question href="#contact-link" data-paper="${paperLabel(paper)}" data-question="${q.number}" data-path="${root}/${paperPath(paper)}/${q.number}">תדווחו לנו</a>.</p></div></details>
       ${topicLinks(q, labels)}
       <nav class="bank-nearby" aria-label="שאלות סמוכות באותו מבחן">${nav}</nav>
       ${q.original ? pageViewer : ''}</article>`
@@ -195,6 +196,14 @@ function prepareOriginalViewer(container) {
 
 // Give dense diagrams room for their original labels on a narrow screen.
 export function prepareExamContent(container) {
+  const report = container.querySelector('[data-report-question]');
+  if (report) {
+    const address = document.getElementById('contact-link').href.split('?')[0];
+    const question = `${report.dataset.paper}, שאלה ${report.dataset.question}`;
+    const url = new URL(report.dataset.path, location.href).href;
+    const body = `${question}\r\n${url}\r\n\r\nבאיזה סעיף מצאתם טעות?\r\nמה לדעתכם צריך לתקן?\r\n`;
+    report.href = `${address}?subject=${encodeURIComponent('דיווח על טעות בפתרון מה״ט · ' + question)}&body=${encodeURIComponent(body)}`;
+  }
   prepareOriginalViewer(container);
   for (const table of container.querySelectorAll('.bank-content table')) {
     table.classList.add('data');
