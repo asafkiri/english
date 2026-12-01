@@ -444,6 +444,8 @@
     const loopDemo = root.querySelector('.loop-demo');
     if (loopDemo) setupFaultLoop(loopDemo);
     root.querySelectorAll('figure[data-study-view]').forEach(setupDiagramViews);
+    const simulator = root.querySelector('[data-apartment-player]');
+    if (simulator) simulator.addEventListener('click', openApartmentPlayer);
     if (root.querySelector('.sk-zoom')) setupSketchZoom(root);
     const interpolation = root.querySelector('[data-room-slider]');
     if (interpolation) setupRoomInterpolation(interpolation);
@@ -453,6 +455,35 @@
     if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
     followReader(topic, lesson);
     goToPlace(place);
+  }
+
+  function openApartmentPlayer(event) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const dialog = document.createElement('dialog');
+    if (!dialog.showModal) return;
+    event.preventDefault();
+    const link = event.currentTarget;
+    dialog.className = 'apartment-dialog';
+    dialog.setAttribute('aria-label', 'עמדת השרטוט של הדירה');
+    const player = document.createElement('iframe');
+    player.title = 'הדמיה מודרכת של בניית תוכנית הדירה';
+    player.src = link.href;
+    dialog.append(player);
+    document.body.append(dialog);
+    function requestClose(message) {
+      if (message.origin === location.origin && message.source === player.contentWindow &&
+          message.data === 'apartment-sim-close') dialog.close();
+    }
+    function routeChanged() { if (dialog.open) dialog.close(); }
+    window.addEventListener('message', requestClose);
+    window.addEventListener('hashchange', routeChanged);
+    dialog.addEventListener('close', () => {
+      window.removeEventListener('message', requestClose);
+      window.removeEventListener('hashchange', routeChanged);
+      dialog.remove();
+      if (link.isConnected) link.focus({ preventScroll: true });
+    }, { once: true });
+    dialog.showModal();
   }
 
   function setupSketchZoom(root) {

@@ -1,0 +1,99 @@
+.cad-rig-hardware {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(38px, 12%, 100px);
+  grid-template-areas: "keyboard mouse" "status status";
+  align-items: center;
+  gap: 5px clamp(6px, 2%, 20px);
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  color-scheme: dark;
+  line-height: 1;
+  container-type: inline-size;
+}
+.cad-rig-hardware .cad-rig-keyboard {
+  grid-area: keyboard;
+  display: grid;
+  gap: clamp(2px, .45cqw, 4px);
+  padding: clamp(5px, 1.45cqw, 13px) clamp(5px, 1.4cqw, 12px) clamp(7px, 1.7cqw, 15px);
+  border: 1px solid #78828a;
+  border-radius: clamp(5px, 1.65cqw, 14px);
+  background: linear-gradient(152deg, #636f7b 0, #46515e 19%, #36414e 73%, #46535f);
+  box-shadow: inset 0 1px 1px #ffffff53, inset 0 -3px 1px #26303a, 0 3px 6px #0b182723;
+}
+.cad-rig-hardware .cad-rig-key-row {
+  display: flex;
+  gap: clamp(1px, .42cqw, 4px);
+  min-width: 0;
+}
+.cad-rig-hardware .cad-rig-key {
+  flex: var(--cad-rig-width) 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .15em;
+  min-width: 0;
+  height: clamp(14px, 3.9cqw, 34px);
+  padding: 0;
+  border: 1px solid #18202a;
+  border-radius: clamp(2px, .55cqw, 5px);
+  box-sizing: border-box;
+  background: linear-gradient(170deg, #404b57, #29333e 80%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 #64717c, inset 0 -2px 0 #17202b;
+  font: 500 clamp(6px, 1.59cqw, 13px)/1 Arial, sans-serif;
+  white-space: nowrap;
+  user-select: none;
+}
+.cad-rig-hardware .cad-rig-key b { color: inherit; font: inherit; font-weight: 600; }
+.cad-rig-hardware .cad-rig-key small {
+  align-self: flex-end;
+  margin-bottom: .35em;
+  color: #c4d2dd;
+  font: 400 .68em/1 Arial, sans-serif;
+}
+.cad-rig-hardware .cad-rig-key-row:first-child { margin-bottom: clamp(1px, .45cqw, 4px); }
+.cad-rig-hardware .cad-rig-key-row:first-child .cad-rig-key {
+  height: clamp(11px, 2.9cqw, 24px);
+  font-size: clamp(5.8px, 1.35cqw, 11px);
+}
+.cad-rig-hardware .cad-rig-key-row:first-child :is([data-key="f4"], [data-key="f8"]) {
+  margin-right: clamp(1px, .55cqw, 6px);
+}
+.cad-rig-hardware .cad-rig-key.is-pressed {
+  color: #14222d;
+  background: #ffd77c;
+  border-color: #f7c86a;
+  box-shadow: inset 0 -2px 0 #d69b32, 0 0 0 1px #ffdf98;
+  transform: translateY(1px);
+}
+.cad-rig-hardware .cad-rig-key.is-pressed small { color: #28384a; }
+.cad-rig-hardware .cad-rig-mouse-holder { grid-area: mouse; min-width: 0; }
+.cad-rig-hardware .cad-rig-mouse {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px #101c2b3b);
+}
+.cad-rig-hardware .cad-rig-mouse .is-pressed { fill: #ffd77c; stroke: #b57d1a; }
+.cad-rig-hardware .cad-rig-scroll { visibility: hidden; stroke: #ffd77c; }
+.cad-rig-hardware .cad-rig-scroll.is-visible { visibility: visible; }
+.cad-rig-hardware .cad-rig-readout {
+  grid-area: status;
+  justify-self: center;
+  max-width: 100%;
+  min-height: 1.4em;
+  box-sizing: border-box;
+  padding: 0 .5em;
+  color: inherit;
+  font: 600 .83rem/1.4 system-ui, sans-serif;
+  text-align: center;
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 440px) {
+  .cad-rig-hardware .cad-rig-key small { display: none; }
+  .cad-rig-hardware .cad-rig-key { border-width: .5px; }
+}
