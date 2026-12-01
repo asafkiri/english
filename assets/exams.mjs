@@ -207,6 +207,13 @@ export function prepareExamContent(container) {
   prepareOriginalViewer(container);
   for (const table of container.querySelectorAll('.bank-content table')) {
     table.classList.add('data');
+    // Keep the calculation in reading order even when it starts with digits.
+    for (const cell of table.querySelectorAll('td:not([dir])')) {
+      const value = cell.textContent;
+      if (/\d/.test(value) && /[=≈≤≥×÷∠+−]/.test(value) && !/\p{Script=Hebrew}/u.test(value)) {
+        cell.dir = 'ltr';
+      }
+    }
     if (table.closest('.table-wrap')) continue;
     const wrap = document.createElement('div');
     wrap.className = 'table-wrap';
