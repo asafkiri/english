@@ -350,10 +350,67 @@
     });
     renderMath(root);
     isolateNumbers(root);
+    const loopDemo = root.querySelector('.loop-demo');
+    if (loopDemo) setupFaultLoop(loopDemo);
     if (data.quiz.length) setupQuiz(root.querySelector('.quiz'), data.quiz, key, topic, lesson);
     if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
     followReader(topic, lesson);
     goToPlace(place);
+  }
+
+  function setupFaultLoop(figure) {
+    const choices = figure.querySelectorAll('[data-choose]');
+    const faultButton = figure.querySelector('[data-change-fault]');
+    const highlight = figure.querySelector('[data-show-path]');
+    const strokes = figure.querySelector('.loop-strokes');
+    const caption = figure.querySelector('.loop-caption');
+    const description = figure.querySelector('desc');
+    const wires = new Map([...figure.querySelectorAll('[data-wire]')]
+      .map(path => [path.dataset.wire, path.getAttribute('d')]));
+
+    const routes = {
+      normal: ['phase', 'load', 'neutral', 'winding'],
+      tt: ['phase', 'contact', 'case', 'local-earth', 'soil', 'source-earth', 'winding'],
+      'tn-s': ['phase', 'contact', 'case', 'pe', 'winding']
+    };
+    const explanations = {
+      normal: 'מצב תקין. הזרם עובר מהפאזה דרך העומס וחוזר לשנאי במוליך האפס (N).',
+      tt: 'רגע התקלה, לפני הניתוק. הפאזה נוגעת במעטפת. הזרם עובר דרך מוליך ההגנה (PE) לאלקטרודת המתקן, דרך האדמה לאלקטרודת המקור ומשם לשנאי.',
+      'tn-s': 'רגע התקלה, לפני הניתוק. הפאזה נוגעת באותה מעטפת. עכשיו מוליך ההגנה (PE) מחבר אותה במסלול מתכתי עד לנקודת האפס של השנאי.'
+    };
+
+    function render(animate) {
+      const fault = figure.dataset.state === 'fault';
+      const route = fault ? figure.dataset.method : 'normal';
+      const practice = fault ? 'הפאזה נוגעת במעטפת. נסה לעקוב באצבע מהמעטפת עד לשנאי.' :
+        'הבידוד תקין. נסה לעקוב באצבע מהפאזה דרך העומס ובחזרה לשנאי.';
+      caption.textContent = highlight.checked ? explanations[route] : practice;
+      description.textContent = figure.dataset.method.toUpperCase() + '. ' + caption.textContent;
+      faultButton.textContent = fault ? 'חזור למצב תקין' : 'הדמה תקלה במעטפת';
+      choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.choose === figure.dataset.method)));
+      strokes.replaceChildren();
+      if (!highlight.checked) return;
+
+      // Consecutive wires share a terminal. Join them into one continuous trace.
+      const trace = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const d = routes[route].map((key, i) => i ? wires.get(key).replace(/^M/, 'L') : wires.get(key)).join(' ');
+      trace.setAttribute('d', d);
+      trace.setAttribute('pathLength', '1');
+      if (animate) trace.classList.add('draw-loop');
+      strokes.append(trace);
+    }
+
+    choices.forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.choose === figure.dataset.method) return;
+      figure.dataset.method = b.dataset.choose;
+      render(true);
+    }));
+    faultButton.addEventListener('click', () => {
+      figure.dataset.state = figure.dataset.state === 'normal' ? 'fault' : 'normal';
+      render(true);
+    });
+    highlight.addEventListener('change', () => render(true));
+    render(false);
   }
 
   // the catalog's concepts that are explained in this lesson, in the order they come up

@@ -409,38 +409,56 @@
 <section id="tt" data-title="TT: זרם התקלה חוזר דרך האדמה">
   <h2>הארקת הגנה, TT: זרם התקלה צריך לחזור למקור</h2>
   <p class="lead" id="tt-lead">ב־TT המקור מוארק, ולגופי המתקן יש אלקטרודה מקומית. <strong>חלק מלולאת התקלה עובר באדמה.</strong></p>
-  <figure class="figure">
-    <svg class="dia" viewBox="0 0 360 258" role="img" aria-label="שיטת TT: המקור מוארק בהארקת שיטה, וגוף המתכת של הצרכן מחובר במוליך PE לאלקטרודה מקומית. בתקלת בידוד זרם התקלה עובר מהפאזה לגוף, דרך PE והאלקטרודה, דרך האדמה, וחוזר להארקת המקור">
-      <text class="lbl blue" x="66" y="16" text-anchor="middle">מקור הזינה</text>
-      <text class="lbl blue" x="297" y="16" text-anchor="middle">צרכן</text>
-      <rect class="body-box" x="250" y="30" width="94" height="130" rx="4"/>
-      <path class="wl" d="M60 78 V48 H330 V88"/>
-      <rect class="dev" x="150" y="40" width="36" height="16" rx="2"/>
-      <path class="fuse-in" d="M157 48 H179"/><circle class="node" cx="158" cy="48" r="2"/><circle class="node" cx="178" cy="48" r="2"/>
-      <text class="dim-text" x="168" y="34" text-anchor="middle">מבטח</text>
-      <text class="lbl brown" x="110" y="42" text-anchor="middle">L</text>
-      <circle class="src" cx="60" cy="98" r="20"/>
-      <path class="src-wave" d="M47 98 q6.5 -12 13 0 t13 0"/>
-      <rect class="load-box" x="322" y="88" width="16" height="40" rx="2"/>
-      <text class="dim-text" x="314" y="112" text-anchor="end">עומס</text>
-      <path class="fault" d="M330 56 L320 64 L328 68 L316 78"/>
-      <text class="lbl bad small-l" x="244" y="74" text-anchor="end">תקלת בידוד</text>
-      <text class="dim-text" x="297" y="152" text-anchor="middle">גוף מתכתי</text>
-      <path class="wn" d="M330 128 V140 H60 V118"/>
-      <text class="lbl blue" x="200" y="134" text-anchor="middle">N</text>
-      <circle class="node" cx="60" cy="140" r="3"/>
-      <path class="wpe" d="M60 140 V190 M262 160 V190"/>
-      <path class="earth" d="M48 190 H72 M52 195 H68 M56 200 H64"/>
-      <path class="earth" d="M250 190 H274 M254 195 H270 M258 200 H266"/>
-      <text class="lbl green" x="270" y="180">PE</text>
-      <text class="dim-text small-d" x="160" y="170" text-anchor="middle">אין חיבור בין האפס להארקה במתקן</text>
-      <line class="path-dash" x1="244" y1="214" x2="90" y2="214"/><polygon class="path-head" points="82,214 91,210 91,218"/>
-      <text class="lbl brown small-l" x="163" y="232" text-anchor="middle">מסלול התקלה דרך האדמה</text>
-      <text class="dim-text" x="60" y="250" text-anchor="middle">הארקת שיטה</text>
-      <text class="dim-text" x="262" y="250" text-anchor="middle">אלקטרודה מקומית</text>
+  <figure class="figure loop-demo" id="earth-loop" data-method="tt" data-state="normal">
+    <figcaption>איך הזרם חוזר לשנאי?</figcaption>
+    <div class="loop-methods" role="group" aria-label="שיטת ההארקה">
+      <button type="button" class="btn ghost" data-choose="tt" aria-pressed="true"><bdi>TT</bdi> · הארקת הגנה</button>
+      <button type="button" class="btn ghost" data-choose="tn-s" aria-pressed="false"><bdi>TN-S</bdi> · איפוס</button>
+    </div>
+    <svg class="dia loop-map" viewBox="0 0 340 260" role="img" aria-labelledby="loop-title loop-description">
+      <title id="loop-title">מעגל העבודה ולולאת התקלה</title>
+      <desc id="loop-description">במצב תקין הזרם עובר דרך העומס וחוזר לשנאי במוליך האפס.</desc>
+      <rect class="loop-soil" x="2" y="204" width="336" height="53" rx="6"/>
+      <path class="loop-frame" d="M222 39 H325 V133 H222 Z"/>
+      <g class="loop-wires">
+        <path data-wire="phase" class="loop-line" d="M40 54 H262"/>
+        <rect class="loop-breaker" x="132" y="48" width="28" height="12" rx="2"/>
+        <path data-wire="load" d="M262 54 V77 l-5 4 10 6 -10 6 10 6 -10 6 5 4 V146"/>
+        <path data-wire="neutral" class="loop-neutral" d="M262 146 H40"/>
+        <path data-wire="winding" d="M40 146 V125 q-17 -8 0 -16 q-17 -8 0 -16 q-17 -8 0 -16 q-17 -8 0 -16 V54"/>
+        <path data-wire="contact" class="loop-contact" d="M262 54 V65 L281 73 l-4 5 35 11"/>
+        <path data-wire="case" class="loop-metal" d="M312 89 V121"/>
+        <path data-wire="source-earth" class="loop-pe" d="M40 223 V146"/>
+        <path data-wire="local-earth" class="loop-pe loop-tt" d="M312 121 V223"/>
+        <path data-wire="soil" class="loop-earth-path loop-tt" d="M312 223 Q176 250 40 223"/>
+        <path data-wire="pe" class="loop-pe loop-tn" d="M312 121 V182 H40 V146"/>
+        <path class="loop-pe" d="M33 211 l7 4 7 -4 M33 218 l7 4 7 -4"/>
+        <path class="loop-pe loop-tt" d="M305 211 l7 4 7 -4 M305 218 l7 4 7 -4"/>
+      </g>
+      <g class="loop-strokes" aria-hidden="true"></g>
+      <circle class="loop-junction" cx="40" cy="146" r="3"/>
+      <circle class="loop-contact" cx="312" cy="89" r="4"/>
+      <g text-anchor="middle">
+        <text class="lbl blue" x="46" y="23">שנאי</text>
+        <text class="lbl blue" x="275" y="23">מכשיר</text>
+        <text x="84" y="45" direction="rtl">פאזה L</text>
+        <text x="146" y="39">מבטח</text>
+        <text x="234" y="101">עומס</text>
+        <text x="286" y="127">מעטפת</text>
+        <text x="144" y="138" direction="rtl">אפס N</text>
+        <text class="loop-tt" x="282" y="179" direction="rtl">הגנה PE</text>
+        <text class="loop-tn" x="177" y="174" direction="rtl">מוליך הגנה PE</text>
+        <text x="173" y="223">אדמה</text>
+        <text x="59" y="251">אלקטרודת המקור</text>
+        <text class="loop-tt" x="279" y="251">אלקטרודת המתקן</text>
+      </g>
     </svg>
+    <div class="loop-actions">
+      <button type="button" class="btn" data-change-fault>הדמה תקלה במעטפת</button>
+      <label><input type="checkbox" checked data-show-path> הדגש מסלול</label>
+    </div>
+    <p class="loop-caption" role="status" aria-live="polite">מצב תקין. הזרם עובר מהפאזה דרך העומס וחוזר לשנאי במוליך האפס.</p>
   </figure>
-  <p class="callout">המסלול: מהפאזה למעטפת, דרך PE והאלקטרודה המקומית, דרך האדמה והארקת המקור, וחזרה לשנאי.</p>
   <h3 id="fault-loop-tt">לולאת התקלה קובעת את זרם התקלה</h3>
   <div class="formula"><div class="tex-block">I_f \approx \frac{U_0}{Z_s}</div></div>
   <p><span class="tex">U_0</span>: מתח הפאזה לאדמה, בדרך כלל 230V; <span class="tex">Z_s</span>: העכבה של כל הלולאה. עכבה קטנה מאפשרת זרם תקלה גדול יותר.</p>
@@ -482,7 +500,7 @@
       <text class="dim-text" x="200" y="200" text-anchor="middle">אפס והגנה נפרדים לכל אורך ההזנה</text>
     </svg>
   </figure>
-  <p>זרם התקלה חוזר דרך <strong>PE</strong>. N משמש את מעגל העבודה, ונשאר נפרד ממנו לאורך הזינה.</p>
+  <p>זרם התקלה חוזר דרך <strong>PE</strong>. N משמש את מעגל העבודה, ונשאר נפרד ממנו לאורך הזינה. <a href="#earth-loop">להשוואת המסלול עם TT בהמחשה</a>.</p>
   <p class="small muted">ספר חוק ותקנות החשמל, הארקות ואמצעי הגנה בפני חישמול: תקנה 36, עמ׳ 135; עכבת לולאה, תקנה 42, עמ׳ 137–138.</p>
   <h3 id="tn-c-s">TN-C-S: תחילה משולב, אחר כך נפרד</h3>
   <figure class="figure">
