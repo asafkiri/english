@@ -1081,6 +1081,15 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
 .bank-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 .bank-choice, .bank-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .bank-list { list-style: none; display: grid; gap: 9px; padding: 0; }
+.bank-related { margin-block-start: 24px; }
+.bank-related > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+.bank-related > summary::-webkit-details-marker { display: none; }
+.bank-related small { display: block; }
+.bank-related-action { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 8px; color: var(--teal); background: var(--teal-bg); font-weight: 650; }
+.bank-related-action::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.bank-related[open] .bank-related-action::after { transform: translateY(2px) rotate(225deg); }
+.bank-related .when-open, .bank-related[open] .when-closed { display: none; }
+.bank-related[open] .when-open { display: inline; }
 .bank-row-main { display: grid; gap: 1px; }
 .bank-meta { color: var(--teal); font-size: .9rem; }
 .bank-row .bank-meta { text-align: end; }
