@@ -90,7 +90,7 @@
       .sort((a, b) => b.length - a.length)
       .map(escapeRe);
     const names = new RegExp(`(^|[^A-Za-z0-9_])(${alternatives.join('|')})(?![A-Za-z0-9_])`, 'g');
-    const skip = 'svg, kbd, code, samp, .cad-label, .katex, .tex, .tex-block, .source, #snap-table';
+    const skip = 'svg, kbd, code, samp, .cad-label, .cad-control, .cad-literal, .katex, .tex, .tex-block, .source, #snap-table';
 
     return function decorate(container) {
       const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
@@ -444,6 +444,7 @@
     const loopDemo = root.querySelector('.loop-demo');
     if (loopDemo) setupFaultLoop(loopDemo);
     root.querySelectorAll('figure[data-study-view]').forEach(setupDiagramViews);
+    if (root.querySelector('.sk-zoom')) setupSketchZoom(root);
     const interpolation = root.querySelector('[data-room-slider]');
     if (interpolation) setupRoomInterpolation(interpolation);
     const decorateTools = cadToolLabels(root.querySelector('.cad-symbols'));
@@ -452,6 +453,31 @@
     if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
     followReader(topic, lesson);
     goToPlace(place);
+  }
+
+  function setupSketchZoom(root) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'sk-dialog';
+    dialog.setAttribute('aria-label', 'הגדלת איור');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'btn ghost';
+    close.textContent = 'סגירה';
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    root.append(dialog);
+    root.addEventListener('click', event => {
+      const button = event.target.closest('button.sk-zoom');
+      if (!button) return;
+      const figure = button.closest('figure');
+      const note = figure.querySelector('figcaption, .study-status');
+      const caption = document.createElement('p');
+      caption.textContent = note.textContent;
+      dialog.replaceChildren(close, button.querySelector('svg').cloneNode(true), caption);
+      dialog.showModal();
+    });
   }
 
   // Keep each diagram and its controls together when a lesson is opened again.

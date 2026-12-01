@@ -908,15 +908,33 @@ details.solution { background: var(--surface); border: 1.5px solid var(--border)
 .cad-steps > li { margin-block: .85rem 1.4rem; }
 .cad-steps > li::marker { font-weight: 800; color: var(--blue); }
 .cad-action { display: block; margin-bottom: .25rem; font-size: 1.04em; }
-.cad-shot { margin: .7rem 0 1.2rem; width: fit-content; max-width: 100%; }
-.cad-enlarge { display: block; width: fit-content; max-width: 100%; color: var(--blue); text-decoration: none; cursor: zoom-in; }
-.cad-enlarge img { display: block; max-width: 100%; max-height: 21rem; width: auto; height: auto;
-  border: 1px solid var(--border); border-radius: .4rem; }
-.cad-enlarge > span { display: block; font-size: .82rem; font-weight: 650; margin-top: .2rem; text-align: end; }
-.cad-enlarge:hover > span, .cad-enlarge:focus-visible > span { text-decoration: underline; }
-.cad-shot figcaption { max-width: 58ch; padding-inline-start: .65rem; border-inline-start: 2px solid var(--teal);
-  color: var(--muted); font-size: .93rem; line-height: 1.55; }
-@media print { .cad-enlarge > span { display: none; } .cad-shot { break-inside: avoid; } }
+.cad-walkthrough samp { white-space: nowrap; }
+.cad-sketch { max-width: 30rem; margin: .8rem auto 1.1rem; }
+.cad-sketch figcaption { margin-top: .25rem; font-size: .94rem; color: var(--muted); line-height: 1.55; }
+.sk-zoom { display: block; width: 100%; padding: 0; border: 0; background: transparent;
+  color: var(--text); font: inherit; text-align: end; cursor: zoom-in; }
+.sk-zoom > span { color: var(--blue); font-size: .8rem; font-weight: 650; }
+.sk-zoom:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.sk-view { max-height: 24rem; }
+.dia .sk-frame, .dia .sk-field { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.dia .sk-bar { fill: var(--surface-2); }
+.dia .sk-active { fill: var(--blue-bg); stroke: var(--blue); stroke-width: 1.7; }
+.dia .sk-cross { fill: #31b36c; fill-opacity: .2; stroke: var(--teal); stroke-width: 2; stroke-dasharray: 5 3; }
+.dia .sk-snap { fill: var(--surface); stroke: var(--ok); stroke-width: 2.4; }
+.dia .sk-pointer { fill: var(--text); stroke: var(--surface); stroke-width: 1.1; }
+.sk-view text { font-size: 15px; }
+.sk-view .sk-title { font-weight: 700; }
+.sk-view .sk-selected { font-weight: 700; fill: var(--blue); }
+.sk-view .sk-muted { fill: var(--muted); }
+.sk-view .sk-small { font-size: 14px; }
+.sk-view .sk-dim { fill: var(--purple); font-size: 15px; font-weight: 650; }
+.sk-view .sk-red { fill: var(--bad); font-size: 25px; font-weight: 800; }
+.sk-dialog { width: min(52rem, 96vw); max-height: 94dvh; overflow: auto; box-sizing: border-box;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+.sk-dialog::backdrop { background: rgb(10 22 38 / .72); }
+.sk-dialog .sk-view { max-height: 70dvh; margin: .7rem auto; }
+.sk-dialog p { margin: .4rem 0 0; }
+@media print { .sk-zoom > span { display: none; } .cad-sketch { break-inside: avoid; } }
 /* a construction step by step: the drawing of each stage beside what it does */
 .stage-list { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 10px; counter-reset: stage; }
 .stage-list > li { counter-increment: stage; display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 12px; align-items: center;
