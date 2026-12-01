@@ -122,6 +122,9 @@
     up: '<path d="M6 14.5l6-6 6 6"/>',
     down: '<path d="M6 9.5l6 6 6-6"/>',
     book: '<path d="M12 7v13M12 7c-1.5-1.6-4-2.5-8-2.5V18c4 0 6.5.9 8 2.5 1.5-1.6 4-2.5 8-2.5V4.5c-4 0-6.5.9-8 2.5z"/>',
+    bolt: '<path d="m14 2-9 12h6l-1 8 9-13h-6z"/>',
+    ruler: '<path d="M3.5 3.5v17h17z"/><path d="M7.5 11.5v5h5"/>',
+    exam: '<path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5z"/><path d="M14 2.5v5h5M8.5 12h7M8.5 16h5"/>',
     question: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6M12 16.9h.01"/>'
   };
   const icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
@@ -231,40 +234,48 @@
     const podcasts = lessons.filter(({ l }) => audioParts(l).length).length;
     const quizzes = lessons.filter(({ t, l }) => load('quiz.' + lessonKey(t, l))).length;
     app.innerHTML = `
-      <section class="home-hero">
-        <p class="hero-hello">${greeting()} <span aria-hidden="true">👋</span></p>
+      <header class="home-hero">
+        <p class="hero-hello">${greeting()}</p>
         <h1 tabindex="-1">${esc(catalog.site.title)}</h1>
-        <p class="hero-tag">${esc(catalog.site.tagline)}</p>
+        <span class="hero-emblem" aria-hidden="true">${icon('book')}</span>
         <ul class="hero-stats">
-          <li><b>${lessons.length}</b><span>שיעורים</span></li>
-          ${podcasts ? `<li><b>${podcasts}</b><span>פודקאסטים</span></li>` : ''}
-          <li><b>${quizzes}/${lessons.length}</b><span>שאלות הבנה הושלמו</span></li>
+          <li><b>${lessons.length}</b> שיעורים</li>
+          ${podcasts ? `<li><b>${podcasts}</b> פודקאסטים</li>` : ''}
+          <li><bdi dir="ltr"><b>${quizzes}/${lessons.length}</b></bdi> שאלוני הבנה הושלמו</li>
         </ul>
-      </section>
-      <h2 class="list-title">הנושאים שלי</h2>
-      <div class="cards">${catalog.topics.map(topicCard).join('')}</div>
-      <a class="card exam-entry" href="#/guides"><span class="topic-icon">${icon('list')}</span>
-        <span class="topic-body"><b class="topic-title">מערכות הספק לפי נושאים</b>
-        <span class="topic-sub">הסברים, דוגמאות פתורות ותרגול למבחני מה״ט</span></span></a>
-      ${examEntry()}
-      <button type="button" class="search-tip" data-focus-search>${icon('search')}<span><b>מחפשים מושג?</b> כותבים אותו בחיפוש למעלה, ומגיעים ישר להסבר שלו בסיכום.</span></button>`;
+      </header>
+      <div class="home-groups">
+        <section aria-labelledby="courses-heading">
+          <h2 id="courses-heading">סיכומי שיעורים</h2>
+          <div class="folder-grid">${catalog.topics.map(courseFolder).join('')}</div>
+        </section>
+        <section aria-labelledby="practice-heading">
+          <h2 id="practice-heading">הכנה למה״ט</h2>
+          <div class="folder-grid">
+            ${folderTile('#/guides', 'blue', icon('book'), 'לימוד עצמאי', 'מערכות הספק לפי נושאים', 'הסברים ודוגמאות פתורות')}
+            ${folderTile('#/exams', 'amber', icon('exam'), 'בחינות קודמות', 'מאגר שאלות מה״ט', 'תרגול לפי נושא או מועד')}
+          </div>
+        </section>
+      </div>`;
     isolateNumbers(app);
     window.scrollTo(0, 0);
   }
-  function topicCard(t) {
-    const n = t.lessons.length;
-    const pods = t.lessons.filter(l => audioParts(l).length).length;
-    const count = n === 0 ? 'עוד אין שיעורים' : n === 1 ? 'שיעור אחד' : `${n} שיעורים`;
-    const last = t.lessons[n - 1];
-    return `<a class="card topic-card" href="#/${t.id}" style="--accent: var(--${esc(t.color || 'teal')})">
-      <span class="topic-icon" aria-hidden="true">${esc(t.icon || '📘')}</span>
-      <span class="topic-body">
-        <span class="college-topic"><span class="topic-title">${esc(t.title)}</span><small>שיעורי המכללה</small></span>
-        ${t.subtitle ? `<span class="topic-sub">${esc(t.subtitle)}</span>` : ''}
-        <span class="topic-meta">${count}${pods ? ` · ${pods} עם פודקאסט` : ''}</span>
-        ${last ? `<span class="topic-latest">השיעור האחרון: ${esc(last.title)}</span>` : ''}
-      </span>
+
+  function folderTile(href, color, symbol, label, title, detail) {
+    return `<a class="card folder-tile" href="${esc(href)}" style="--folder-ink: var(--${esc(color)}); --folder-tint: var(--${esc(color)}-bg)">
+      <span class="folder-top" aria-hidden="true"><span class="folder-symbol">${symbol}</span>${icon('forward', 'folder-arrow')}</span>
+      <small class="folder-label">${esc(label)}</small>
+      <strong class="folder-title">${esc(title)}</strong>
+      <span class="folder-detail">${esc(detail)}</span>
     </a>`;
+  }
+
+  function courseFolder(topic) {
+    const n = topic.lessons.length;
+    const count = n === 0 ? 'עוד אין שיעורים' : n === 1 ? 'שיעור אחד' : `${n} שיעורים`;
+    const courseIcon = { 'power-systems': 'bolt', 'technical-drawing': 'ruler' }[topic.id];
+    const symbol = courseIcon ? icon(courseIcon) : esc(topic.icon || '📘');
+    return folderTile(`#/${topic.id}`, topic.color || 'teal', symbol, 'שיעורי המכללה', topic.title, count);
   }
 
   function showTopic(topic) {
@@ -649,7 +660,6 @@
     if (e.target.closest('[data-open-nav]')) { openNav(); return; }
     if (e.target.closest('[data-close-nav]')) { closeNav(true); return; }
     if (e.target.closest('.sl-item')) closeNav(false); // and the link moves to its place
-    if (e.target.closest('[data-focus-search]')) { window.scrollTo(0, 0); searchInput.focus(); }
   });
   document.addEventListener('keydown', e => {
     const wrap = document.getElementById('toc-sheet');
