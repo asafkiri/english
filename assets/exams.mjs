@@ -76,9 +76,14 @@ function topicSections(items, id, labels) {
   const primary = items.filter(({ q }) => q.topic === id);
   const related = items.filter(({ q }) => q.also.some(item => item.topic === id));
   const hrefFor = (paper, q) => topicPath(id) + '/' + paperPath(paper) + '/' + q.number;
-  const groups = [[primary, 'שאלות שזה הנושא העיקרי שלהן'], [related, 'סעיפים בנושא מתוך שאלות נוספות']];
-  return groups.filter(([rows]) => rows.length).map(([rows, title]) =>
-    `<section><h2 class="list-title">${title}</h2>${questionList(rows, hrefFor, labels, id)}</section>`).join('');
+  const main = primary.length
+    ? `<section><h2 class="list-title">שאלות שזה הנושא העיקרי שלהן</h2>${questionList(primary, hrefFor, labels, id)}</section>`
+    : '';
+  if (!related.length) return main;
+  return main + `<details class="bank-related"><summary class="card">
+    <span><strong>סעיפים בנושא מתוך שאלות נוספות</strong><small class="muted">${quantity(related.length)}</small></span>
+    <span class="bank-related-action"><span class="when-closed">הצגה</span><span class="when-open">הסתרה</span></span>
+    </summary>${questionList(related, hrefFor, labels, id)}</details>`;
 }
 
 function topicLinks(q, labels) {
