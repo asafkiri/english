@@ -178,3 +178,19 @@ test('formulas: every piece of TeX renders', () => {
     assert.doesNotThrow(() => katex.renderToString(t, { throwOnError: true }), `${where}: ${t}`);
   }
 });
+
+test('each numbered action in AutoCAD lesson 3 has its own illustrated instruction', () => {
+  const html = read('content/technical-drawing/lesson-03.html');
+  const lists = [...html.matchAll(/<ol class="cad-steps">([\s\S]*?)<\/ol>/g)];
+  assert.ok(lists.length > 0);
+  for (const list of lists) {
+    const steps = [...list[1].matchAll(/<li>([\s\S]*?)<\/li>/g)];
+    assert.ok(steps.length > 0);
+    for (const [, step] of steps) {
+      const title = step.match(/<strong class="cad-action">([^<]+)<\/strong>/)?.[1];
+      assert.ok(title, 'the step names the action');
+      assert.match(step, /<figure\b[^>]*>[\s\S]*?<svg\b[^>]*aria-label="[^"]+"/, title);
+      assert.match(step, /<figcaption>|class="study-status"/, title);
+    }
+  }
+});

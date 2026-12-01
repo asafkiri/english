@@ -1026,7 +1026,7 @@
       "term": "Quadrant",
       "aliases": ["נקודות רבע", "רבע מעגל"],
       "def": "הצמדה לנקודות העליונה, התחתונה, הימנית והשמאלית של מעגל.",
-      "where": ["technical-drawing/1/osnap-table", "technical-drawing/2/snap-table"]
+      "where": ["technical-drawing/1/osnap-table", "technical-drawing/2/snap-table", "technical-drawing/3/new-block"]
     },
     {
       "term": "Intersection",
@@ -1156,13 +1156,19 @@
     },
     {
       "term": "שכבה בשרטוט",
-      "aliases": ["Layer", "Layers", "Layer Properties", "נעילת שכבה", "הקפאת שכבה", "Freeze", "Unlock"],
+      "aliases": ["Layer", "Layers", "Layer Properties", "נעילת שכבה", "הקפאת שכבה", "Freeze", "Unlock", "Layer Properties Manager"],
       "def": "קבוצת פריטים שאפשר להציג, להסתיר או לנעול יחד, למשל קירות, חלונות ומידות.",
       "where": "technical-drawing/3/plan"
     },
     {
+      "term": "פני הקיר",
+      "aliases": ["פן פנימי", "פן חיצוני", "עובי קיר", "עובי מחיצה"],
+      "def": "שני הקווים בתוכנית התוחמים את הקיר. המרחק ביניהם הוא עובי הקיר, ומידה פנימית בחדר נמדדת מהקו הפונה לתוך החדר.",
+      "where": "technical-drawing/3/plan"
+    },
+    {
       "term": "חיתוך קווים",
-      "aliases": ["Trim", "קיטום", "פתיחת פתח בקיר"],
+      "aliases": ["Trim", "קיטום", "פתיחת פתח בקיר", "חיתוך שני פני הקיר"],
       "def": "הסרת הקטע שמעבר לגבול שנבחר. בתוכנית דירה חותכים את שני פני הקיר במקום של דלת.",
       "where": "technical-drawing/3/plan"
     },
