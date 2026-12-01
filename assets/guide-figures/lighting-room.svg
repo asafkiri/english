@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 208" role="img" aria-labelledby="t d">
+  <title id="t">פריסה של חמישה עשר גופים</title>
+  <desc id="d">במבט על האולם מחולק לחמישה תאים לאורך ושלושה תאים לרוחב. עיגול בכל תא מסמן גוף תאורה.</desc>
+  <rect width="360" height="208" rx="12" fill="#f7fafc"/>
+  <rect x="44" y="28" width="240" height="150" fill="#e7f4f2" stroke="#284963" stroke-width="2"/>
+  <path d="M92 28v150m48-150v150m48-150v150m48-150v150M44 78h240M44 128h240" stroke="#86aca8" stroke-dasharray="3 4" fill="none"/>
+  <g fill="#0b766d">
+    <circle cx="68" cy="53" r="5"/> <circle cx="116" cy="53" r="5"/> <circle cx="164" cy="53" r="5"/> <circle cx="212" cy="53" r="5"/> <circle cx="260" cy="53" r="5"/>
+    <circle cx="68" cy="103" r="5"/> <circle cx="116" cy="103" r="5"/> <circle cx="164" cy="103" r="5"/> <circle cx="212" cy="103" r="5"/> <circle cx="260" cy="103" r="5"/>
+    <circle cx="68" cy="153" r="5"/> <circle cx="116" cy="153" r="5"/> <circle cx="164" cy="153" r="5"/> <circle cx="212" cy="153" r="5"/> <circle cx="260" cy="153" r="5"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="15" text-anchor="middle" fill="#193a53">
+    <text x="164" y="20">16 m</text><text x="310" y="107">10 m</text>
+  </g>
+</svg>

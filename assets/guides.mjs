@@ -3,41 +3,89 @@ const heading = 'מערכות הספק לפי נושאים';
 const syllabus = 'https://www.gov.il/BlobFolder/generalpage/megamaid-2510/he/mahat_megamot_ogdanim_2023_electrical-engineering.pdf';
 
 // Each practice reference points to the original paper, with the relevant subparts visible on the link.
-export const groups = [
-  ['יסודות מערכת ההספק', [
-    ['grid', 'מבנה הרשת והולכת חשמל', 'ייצור, הולכה וחלוקה, קווים עיליים וכבלים', '2024/spring-a/3', 'א׳, ד׳–ה׳ · קו הולכה'],
-    ['production', 'ייצור חשמל ואנרגיה מתחדשת', 'תחנות כוח, ייצור סולארי ואגירה', '2024/summer-a-reform/3', 'ב׳ · ייצור סולארי'],
-    ['energy', 'הספק, אנרגיה ועקומות עומס', 'חד־מופעי ותלת־מופעי, הספק פעיל, היגבי ומדומה', '2026/spring-a/2', 'א׳ · צירוף עומסים'],
-    ['neutral', 'חיבור כוכב ונתק באפס', 'מתחי מופע, עומס לא מאוזן והסטת נקודת הכוכב', '2026/summer-a/1'],
-    ['power-factor', 'שיפור מקדם הספק', 'משולש הספקים, קבלים וקיזוז', '2023/spring-a/1'],
-    ['quality', 'איכות החשמל ואמינות האספקה', 'הרמוניות, תהודה, הפסקות ומדדי אמינות', '2023/summer-b/1', 'א׳, ה׳ · גיבוי וזמינות האספקה']
-  ]],
-  ['חישוב ותכנון רשתות', [
-    ['networks', 'רשתות חלוקה וקווי הולכה', 'רשת רדיאלית, טבעת ושתי הזנות', '2026/summer-b/3'],
-    ['voltage', 'מפל מתח וויסות מתח', 'אורך הקו, התנגדות, היגב והמתח אצל הצרכן', '2026/spring-b/3'],
-    ['economics', 'תכנון כלכלי והפסדים', 'חתך כלכלי, עלות אנרגיה והחזר השקעה', '2026/spring-a/7'],
-    ['transformers', 'שנאי הספק', 'יחס השנאה, משנה דרגות, הפסדים ועבודה במקביל', '2026/spring-a/5'],
-    ['substations', 'תחנות השנאה ומתקנים במתח גבוה', 'קריאת תרשים חד־קווי, בחירת שנאי ותכנון ההזנה', '2026/spring-a/6', 'ב׳–ג׳ · שנאי וזרם קצר']
-  ]],
-  ['ציוד, מיתוג והגנה', [
-    ['cables', 'מוליכים, כבלים ומובילים', 'שיטת התקנה, שטח חתך, העמסה ומקדמי תיקון', '2026/summer-a/6'],
-    ['fault', 'זרמי קצר ולולאת תקלה', 'עכבה שקולה, זרם קצר מרבי ומזערי וזרם הלם', '2026/spring-b/5'],
-    ['protection', 'מבטחים ותיאום הגנות', 'נתיך, מפסק, אופיין זמן־זרם וסלקטיביות', '2023/spring-a/7'],
-    ['earthing', 'הארקות והגנה בפני חישמול', 'איפוס, זינה צפה, מפסק מגן ומתח מגע', '2026/summer-b/7'],
-    ['switching', 'ציוד מיתוג ומסדרים', 'מפסק, מנתק ומגען, סוגי מסדרים', '2026/spring-b/8', 'א׳ · מיתוג'],
-    ['hv-protection', 'בידוד והגנות במתח גבוה', 'מתח יתר, מתח הלם, ממסרים ותחומי הגנה', '2025/spring-b/7', 'ב׳–ג׳ · שנאי זרם במסדר'],
-    ['busbars', 'פסי צבירה', 'חימום, כוחות אלקטרודינמיים ומרחק בין תומכים', '2025/summer-b/6', 'ה׳ · בדיקת פסי הצבירה'],
-    ['motors', 'מנועים ושיטות התנעה', 'מנוע השראה, כוכב־משולש וזרם התנעה', '2026/summer-b/8', '8.4–8.5 · מנועים']
-  ]],
-  ['תכנון מתקנים ויישומים', [
-    ['lighting', 'תאורת פנים וחוץ', 'לומן, לוקס, עקומה פוטומטרית ושיטת מקדם הניצול', '2026/spring-a/1', 'א׳ · הארה על כביש'],
-    ['boards', 'לוחות חשמל', 'תרשים חד־קווי, עומס בלוח וכושר ניתוק', '2023/summer-b/1', 'ב׳ · כושר הניתוק בלוח'],
-    ['residential', 'תכנון חשמל בבניין רב־קומות', 'דירות, שטחים משותפים, הזנה רגילה ומתקן חירום', '2025/summer-b/4'],
-    ['generators', 'גנרטורים ומערכות גיבוי', 'אספקה חלופית, עומס חיוני ואל־פסק', '2023/summer-b/1', 'ה׳ · גנרטור ואל־פסק'],
-    ['shelters', 'מקלטים ומרחבים מוגנים', 'תכנון מעגלים, תאורה וגיבוי בשעת חירום', '2023/summer-b/1', 'ה׳ · תרגול משלים בגיבוי'],
-    ['maintenance', 'בטיחות, תפעול ותחזוקה', 'קריאת מסמכים, אחריות, בדיקות ותחזוקה', '2025/summer-a/6', 'ב׳ · זיהוי מנתק ההארקה'],
-    ['regulations', 'איך קוראים את תקנות החשמל', 'איתור התקנה, תנאי התחולה וקריאת טבלאות', '2026/spring-a/8']
-  ]]
+export const chapters = [
+  {
+    id: 'supply', title: 'ייצור, הולכה ושנאים',
+    description: 'הדרך מתחנת הכוח ועד הלוח, וייצור מקומי על הגג.',
+    lead: 'עקבו אחרי החשמל עד לחנות. בכל פעם שעוברים דרך שנאי, סמנו את המתח החדש. ליד המונה בדקו כמה מהביקוש מכסה הגג וכמה מגיע מהרשת.',
+    topics: [
+      ['grid', 'מבנה הרשת והולכת חשמל', 'ייצור, הולכה וחלוקה, קווים עיליים וכבלים', '2024/spring-a/3', 'א׳, ד׳–ה׳ · קו הולכה'],
+      ['transformers', 'שנאי הספק', 'יחס השנאה, משנה דרגות, הפסדים ועבודה במקביל', '2026/spring-a/5'],
+      ['substations', 'תחנות השנאה ומתקנים במתח גבוה', 'קריאת תרשים חד־קווי, בחירת שנאי ותכנון ההזנה', '2026/spring-a/6', 'ב׳–ג׳ · שנאי וזרם קצר'],
+      ['production', 'ייצור חשמל ואנרגיה מתחדשת', 'תחנות כוח, ייצור סולארי ואגירה', '2024/summer-a-reform/3', 'ב׳ · ייצור סולארי']
+    ]
+  },
+  {
+    id: 'loads', title: 'עומסים, מנועים ומקדם הספק',
+    description: 'הספק ואנרגיה, חיבור כוכב, פיצוי והרמוניות.',
+    lead: 'תנור ומנוע יכולים לצרוך אותו הספק פעיל ולדרוש זרמים שונים. כדי להבין את החשבון ואת העומס על ההזנה, נעקוב אחרי הזמן, חיבור הצרכנים וצורת הזרם.',
+    topics: [
+      ['energy', 'הספק, אנרגיה ועקומות עומס', 'חד־מופעי ותלת־מופעי, הספק פעיל, היגבי ומדומה', '2026/spring-a/2', 'א׳ · צירוף עומסים'],
+      ['motors', 'מנועים ושיטות התנעה', 'מנוע השראה, כוכב־משולש וזרם התנעה', '2026/summer-b/8', '8.4–8.5 · מנועים'],
+      ['neutral', 'חיבור כוכב ונתק באפס', 'מתחי מופע, עומס לא מאוזן והסטת נקודת הכוכב', '2026/summer-a/1'],
+      ['power-factor', 'שיפור מקדם הספק', 'משולש הספקים, קבלים וקיזוז', '2023/spring-a/1'],
+      ['quality', 'איכות החשמל ואמינות האספקה', 'הרמוניות, תהודה, הפסקות ומדדי אמינות', '2023/summer-b/1', 'א׳, ה׳ · גיבוי וזמינות האספקה']
+    ]
+  },
+  {
+    id: 'feeders', title: 'רשתות חלוקה ובחירת כבלים',
+    description: 'זרם בכל קטע, חתך הכבל, מפל מתח ועלות ההפסדים.',
+    lead: 'קו יוצא מהלוח ומזין כמה צרכנים בדרך. מתחילים בקצה הרחוק, קובעים מה עובר בכל קטע ובודקים אם הכבל מתאים לאורך הקו ולתנאי ההתקנה.',
+    topics: [
+      ['networks', 'רשתות חלוקה וקווי הולכה', 'רשת רדיאלית, טבעת ושתי הזנות', '2026/summer-b/3'],
+      ['cables', 'מוליכים, כבלים ומובילים', 'שיטת התקנה, שטח חתך, העמסה ומקדמי תיקון', '2026/summer-a/6'],
+      ['voltage', 'מפל מתח וויסות מתח', 'אורך הקו, התנגדות, היגב והמתח אצל הצרכן', '2026/spring-b/3'],
+      ['economics', 'תכנון כלכלי והפסדים', 'חתך כלכלי, עלות אנרגיה והחזר השקעה', '2026/spring-a/7']
+    ]
+  },
+  {
+    id: 'faults', title: 'קצר, הארקה והגנות',
+    description: 'מסלול זרם התקלה, זמני ניתוק ותיאום בין מבטחים.',
+    lead: 'מוליך מופע נוגע במעטפת של מכונה. כדי לדעת אם המבטח ינתק, צריך לגלות איך הזרם חוזר לשנאי, לחשב כמה אמפר יזרמו ולקרוא את אופיין המבטח.',
+    topics: [
+      ['fault', 'זרמי קצר ולולאת תקלה', 'עכבה שקולה, זרם קצר מרבי ומזערי וזרם הלם', '2026/spring-b/5'],
+      ['earthing', 'הארקות והגנה בפני חישמול', 'איפוס, זינה צפה, מפסק מגן ומתח מגע', '2026/summer-b/7'],
+      ['protection', 'מבטחים ותיאום הגנות', 'נתיך, מפסק, אופיין זמן־זרם וסלקטיביות', '2023/spring-a/7']
+    ]
+  },
+  {
+    id: 'switchgear', title: 'לוחות, מיתוג ומתח גבוה',
+    description: 'פסי צבירה, מפסקים וממסרי הגנה בתרשים חד־קווי.',
+    lead: 'קראו את הלוח בשני מסלולים. בראשון עובר ההספק מהכניסה אל הצרכן. בשני עוברת מדידה אל הממסר וממנו פקודת ניתוק למפסק.',
+    topics: [
+      ['boards', 'לוחות חשמל', 'תרשים חד־קווי, עומס בלוח וכושר ניתוק', '2023/summer-b/1', 'ב׳ · כושר הניתוק בלוח'],
+      ['busbars', 'פסי צבירה', 'חימום, כוחות אלקטרודינמיים ומרחק בין תומכים', '2025/summer-b/6', 'ה׳ · בדיקת פסי הצבירה'],
+      ['switching', 'ציוד מיתוג ומסדרים', 'מפסק, מנתק ומגען, סוגי מסדרים', '2026/spring-b/8', 'א׳ · מיתוג'],
+      ['hv-protection', 'בידוד והגנות במתח גבוה', 'מתח יתר, מתח הלם, ממסרים ותחומי הגנה', '2025/spring-b/7', 'ב׳–ג׳ · שנאי זרם במסדר']
+    ]
+  },
+  {
+    id: 'building', title: 'תכנון בניין ואספקת חירום',
+    description: 'ביקוש הדירות, גנרטור, אל־פסק והזנת המקלט.',
+    lead: 'לאותו בניין מכינים שתי תמונות: אילו עומסים פועלים בשיא ביום רגיל, ואילו חייבים להמשיך לפעול בהפסקת רשת. בכל תמונה עשויים להופיע צרכנים אחרים.',
+    topics: [
+      ['residential', 'תכנון חשמל בבניין רב־קומות', 'דירות, שטחים משותפים, הזנה רגילה ומתקן חירום', '2025/summer-b/4'],
+      ['generators', 'גנרטורים ומערכות גיבוי', 'אספקה חלופית, עומס חיוני ואל־פסק', '2023/summer-b/1', 'ה׳ · גנרטור ואל־פסק'],
+      ['shelters', 'מקלטים ומרחבים מוגנים', 'תכנון מעגלים, תאורה וגיבוי בשעת חירום', '2023/summer-b/1', 'ה׳ · תרגול משלים בגיבוי']
+    ]
+  },
+  {
+    id: 'lighting', title: 'תאורת פנים וחוץ',
+    description: 'מספר הגופים באולם וההארה בנקודה בחניה.',
+    lead: 'בשתי השאלות מבקשים לוקס. באולם שבדוגמה מחפשים ממוצע על שטח שלם, ובחניה מחפשים מה מגיע לנקודה מסוימת. המילים בשאלה קובעות באיזו דרך מתחילים.',
+    topics: [
+      ['lighting', 'תאורת פנים וחוץ', 'לומן, לוקס, עקומה פוטומטרית ושיטת מקדם הניצול', '2026/spring-a/1', 'א׳ · הארה על כביש']
+    ]
+  },
+  {
+    id: 'safe-work', title: 'בטיחות, תחזוקה וקריאת תקנות',
+    description: 'איך קוראים תיאור מקרה ומבססים תשובה בספר.',
+    lead: 'בשאלת בטיחות מתחילים מהעובדות שמתוארות, מזהים איזה פרט חסר ואז פותחים את ההוראה המתאימה. כך אפשר לנמק תשובה גם כשהניסוח במבחן משתנה.',
+    topics: [
+      ['maintenance', 'בטיחות, תפעול ותחזוקה', 'קריאת מסמכים, אחריות, בדיקות ותחזוקה', '2025/summer-a/6', 'ב׳ · זיהוי מנתק ההארקה'],
+      ['regulations', 'איך קוראים את תקנות החשמל', 'איתור התקנה, תנאי התחולה וקריאת טבלאות', '2026/spring-a/8']
+    ]
+  },
 ];
 const starterQuestions = {
   "grid": "למה מעלים את המתח בדרך מהתחנה לעיר?",
@@ -97,17 +145,20 @@ const examHints = {
   "shelters": "תרגול משלים בנושא גיבוי. בסעיף ה׳ בדקו מה ממשיך להזין את השרתים בזמן שהגנרטור מתניע. אותו רעיון עוזר לזהות אילו עומסים מקבלים גיבוי בתרשים המקלט."
 };
 
-const topics = groups.flatMap(([, topics]) => topics);
+const topics = chapters.flatMap(chapter => chapter.topics);
 const bankIds = new Set('lighting cables protection fault earthing voltage power-factor networks transformers economics energy switching regulations neutral motors generators busbars'.split(' '));
 const sessions = {'spring-a':'אביב א׳','spring-b':'אביב ב׳','summer-a':'קיץ א׳','summer-b':'קיץ ב׳'};
 
 export function searchGuides(normalize, query) {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
-  return topics.filter(([id, title, description]) => {
-    const haystack = normalize([title, description, starterQuestions[id]].join(' '));
+  const chapterEntries = chapters.filter(chapter => chapter.topics.length > 1)
+    .map(({id, title, description}) => [id, title, description]);
+  const matches = [...topics, ...chapterEntries].filter(([id, title, description]) => {
+    const haystack = normalize([title, description, starterQuestions[id] || ''].join(' '));
     return words.every(word => haystack.includes(word));
-  }).slice(0, 5);
+  });
+  return matches.slice(0, 5);
 }
 
 function practice(id, path, scope) {
@@ -124,26 +175,41 @@ function practice(id, path, scope) {
     links.push(`<a class="btn ${links.length ? 'ghost' : ''}" href="#/exams/${path}">${session} ${year} · שאלה ${n}${scope ? ' · ' + scope : ''}</a>`);
   }
   if (bankIds.has(id)) links.push(`<a class="btn ghost" href="#/exams/topic/${id}">כל שאלות מה״ט בנושא</a>`);
-  return links.length ? `<nav class="guide-exam" aria-label="תרגול במבחנים"><h2>מכאן לשאלת מה״ט</h2>
+  return links.length ? `<nav class="guide-exam" aria-label="תרגול במבחנים"><h3>מכאן לשאלת מה״ט</h3>
     <p>${examHints[id]}</p><div class="guide-exam-links">${links.join(' ')}</div></nav>` : '';
 }
 
-export async function guidePage(parts) {
-  if (!parts.length) return {title: heading, back: {href:'#/',label:'חזרה לדף הבית'}, html:
-    `<header class="page-head"><h1 tabindex="-1">${heading}</h1><p class="muted">בחרו שאלה שמעניינת אתכם. בכל נושא יש ציור, דוגמה ותרגיל קצר.</p></header>` +
-    groups.map(([group, entries]) => `<section><h2 class="list-title">${group}</h2><div class="bank-grid">${entries.map(([id, title]) =>
-      `<a class="card guide-choice" href="${root}/${id}"><strong>${title}</strong><span class="small muted">${starterQuestions[id]}</span></a>`).join('')}</div></section>`).join('') +
-    `<p class="guide-sources small muted">לפי תוכנית הלימודים של מה״ט להנדסאי חשמל · <a href="${syllabus}#page=38">מערכות הספק</a> · <a href="${syllabus}#page=49">מתקני חשמל</a></p>`};
-  const entry = topics.find(([id]) => id === parts[0]);
-  if (parts.length !== 1 || !entry) return null;
-  const [id, title, , path, scope] = entry;
+async function readTopic([id, , , path, scope]) {
   const response = await fetch(`content/guides/${id}.html`);
   if (!response.ok) throw Error('Guide unavailable');
   const body = await response.text();
-  const exam = practice(id, path, scope);
-  // A cached guide from the previous version still gets its exam links at the end.
-  const lesson = body.includes('<!-- exam-practice -->') ? body.replace('<!-- exam-practice -->', exam) : body + exam;
-  return {title, back: {href:root,label:'חזרה לכל נושאי הלימוד'}, html:
-    `<article class="guide-page"><header class="page-head"><a class="bank-parent" href="${root}">${heading}</a><h1 tabindex="-1">${title}</h1></header>
-    <div class="card guide-body bank-content">${lesson}</div></article>`};
+  return body.replace('<!-- exam-practice -->', practice(id, path, scope));
+}
+
+export async function guidePage(parts) {
+  if (!parts.length) return {
+    title: heading, back: {href: '#/', label: 'חזרה לדף הבית'},
+    html: `<header class="page-head"><h1 tabindex="-1">${heading}</h1></header>
+      <nav class="study-index" aria-label="פרקי הלימוד">${chapters.map(chapter =>
+        `<a class="card guide-choice" href="${root}/${chapter.id}"><strong>${chapter.title}</strong><span class="small muted">${chapter.description}</span></a>`).join('')}</nav>
+      <p class="guide-sources small muted">לפי תוכנית הלימודים של מה״ט להנדסאי חשמל · <a href="${syllabus}#page=38">מערכות הספק</a> · <a href="${syllabus}#page=49">מתקני חשמל</a></p>`
+  };
+  const [id, section] = parts;
+  const chapter = chapters.find(item => item.id === id || item.topics.some(([topicId]) => topicId === id));
+  if (!chapter || parts.length > 2) return null;
+  if (section && !(id === 'lighting' && ['room', 'yard'].includes(section))) return null;
+
+  const bodies = await Promise.all(chapter.topics.map(readTopic));
+  const contents = chapter.topics.length > 1
+    ? `<details class="study-contents"><summary>מעבר בתוך הפרק</summary><nav aria-label="חלקי הפרק">
+        ${chapter.topics.map(([topicId, title]) => `<a href="${root}/${topicId}">${title}</a>`).join('')}
+      </nav></details>` : '';
+  // A bookmarked topic or search result lands on its passage within the complete chapter.
+  const target = section ? `lighting-${section}` : id !== chapter.id ? `study-${id}` : null;
+  return {
+    title: chapter.title, back: {href: root, label: 'חזרה לפרקי הלימוד'}, target,
+    html: `<article class="guide-page"><header class="page-head"><a class="bank-parent" href="${root}">${heading}</a>
+      <h1 tabindex="-1">${chapter.title}</h1></header>
+      <div class="card guide-body bank-content study-body"><p class="study-lead">${chapter.lead}</p>${contents}${bodies.join('\n')}</div></article>`
+  };
 }

@@ -1142,7 +1142,7 @@ body:has(.bank-viewer[open]) { overflow: hidden; }
 .bank-viewer-scroll img { display: block; width: 100%; max-width: none; height: auto; background: white; }
 
 .guide-choice { display: grid; align-content: start; gap: 4px; }
-.guide-page { max-width: 780px; margin-inline: auto; }
+.guide-page { max-width: 740px; margin-inline: auto; }
 .guide-body { padding: clamp(15px, 3vw, 32px); }
 .guide-body > :first-child { margin-top: 0; }
 .guide-body h2 { color: var(--blue); line-height: 1.35; margin: 1.65em 0 .45em; font-size: 1.28rem; }
@@ -1154,12 +1154,24 @@ body:has(.bank-viewer[open]) { overflow: hidden; }
 .guide-body figcaption { margin-top: .45rem; }
 .guide-body p, .guide-body li { overflow-wrap: anywhere; }
 
-/* Topic guides: show the first worked example, then let readers choose a section. */
-.guide-page { max-width: 740px; }
-.guide-intro > h2, .guide-try > h2, .guide-exam > h2, .guide-chapters > h2 { margin-top: 0; }
+/* Each chapter reads continuously, with optional worked problems alongside the relevant passage. */
+.study-index { display: grid; gap: .65rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.study-index .guide-choice { padding: .85rem 1rem; }
+@media (max-width: 620px) { .study-index { grid-template-columns: 1fr; } }
+.study-lead { font-size: 1.07rem; }
+.study-contents nav, .study-jumps { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.study-contents a, .study-jumps a { display: inline-flex; align-items: center; min-height: 44px; }
+.study-passage h2[id] { scroll-margin-block-start: calc(var(--header-h, 64px) + 1rem); }
+.study-passage + .study-passage { border-block-start: 1px solid var(--border); }
+.study-depth, .study-contents { background: var(--surface-2); border-radius: .6rem; padding-inline: .85rem; }
+.study-depth[open] { padding-block-end: .85rem; }
+.study-depth > summary, .study-contents > summary { min-height: 44px; padding-block: .65rem; }
+.study-depth > .guide-exam { margin-block: 1rem; }
+.study-depth .guide-try > h3, .study-depth .guide-exam > h3 { margin-top: 0; }
+.study-depth .chapter-lead { border: none; padding: 0; background: transparent; }
+.study-body .study-passage p { margin-block: .7rem; }
 .guide-body { line-height: 1.68; }
 .guide-body > section + section, .guide-body > nav, .guide-body > nav + section { margin-block-start: 1.65rem; }
-.guide-intro > p { max-width: 61ch; }
 .guide-illustration {
   display: grid; justify-items: center; gap: .55rem; padding: clamp(10px, 2.5vw, 18px);
   background: var(--surface-2); border-radius: 14px;
@@ -1168,35 +1180,20 @@ body:has(.bank-viewer[open]) { overflow: hidden; }
   display: block; width: min(100%, 420px); height: auto; border-radius: 10px; background: #f7fafc;
 }
 .guide-illustration figcaption { justify-self: start; margin: 0; font-size: .93rem; color: var(--text); }
-.guide-intro ol.guide-steps { padding: 0; list-style: none; counter-reset: guide-step; }
-.guide-steps li {
-  counter-increment: guide-step; position: relative; padding-inline-start: 2.55rem;
-}
-.guide-steps li::before {
-  content: counter(guide-step); position: absolute; inset-inline-start: 0; inset-block-start: .05em;
-  display: grid; place-items: center; width: 1.8rem; height: 1.8rem;
-  border-radius: 50%; font-weight: 700; color: var(--teal); background: var(--teal-bg);
-}
-.guide-steps li + li { margin-block-start: 1.05rem; }
-.guide-steps strong { color: var(--text); font-size: 1.04rem; }
-.guide-steps p { margin: .12rem 0 0; }
 .guide-value { font-variant-numeric: tabular-nums; font-weight: 600; }
 .guide-citation { font-size: .85rem; color: var(--muted); }
 .guide-try, .guide-exam {
   padding: clamp(14px, 3vw, 22px); border-radius: 14px; background: var(--teal-bg);
 }
 .guide-exam { background: var(--blue-bg); }
-.guide-body .guide-try > h2 { color: var(--teal); }
-.guide-try details, .guide-chapters > details { margin: 0; border-top: 1px solid var(--border); }
-.guide-try summary, .guide-chapter > summary {
+.guide-try details { margin: 0; border-top: 1px solid var(--border); }
+.guide-try summary {
   min-height: 44px; padding-block: .65em; line-height: 1.45;
 }
 .guide-try details p { margin: 0 0 .85rem; }
 .guide-exam-links { display: flex; gap: 8px; flex-wrap: wrap; }
 .guide-exam-links a { line-height: 1.4; text-align: start; }
 .guide-exam-links a.ghost { background: var(--surface); }
-.guide-body .guide-chapter > summary { color: var(--text); }
-.guide-body .guide-chapter[open] > summary { color: var(--blue); }
 .chapter-lead {
   border-inline-start: 3px solid var(--teal); padding: .55em .85em; background: var(--teal-bg); border-radius: 6px;
 }
