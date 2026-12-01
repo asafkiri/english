@@ -1151,8 +1151,15 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
 .bank-content img, .bank-content svg { max-width: 100%; }
 .bank-content figure { margin: 12px 0; }
 .bank-content figure > svg { display: block; height: auto; margin-inline: auto; }
-.bank-content .tex-block, .bank-content .katex-display { direction: ltr; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .bank-content .tex-block { margin: 8px 0; }
+/* KaTeX groups each side of a relation into unbreakable inline boxes. */
+.bank-content .katex-display > .katex { white-space: normal; }
+.bank-content .katex-display > .katex > .katex-html {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
 .bank-content table { border-collapse: collapse; font-size: .96rem; }
 .bank-content th, .bank-content td { padding: .4em .6em; border: 1px solid var(--border); }
 .bank-content th { background: var(--surface-2); }
