@@ -1,7 +1,7 @@
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
 import {mountRibbon} from './ribbon.mjs';
 import {updateStatus} from './status.mjs';
-import {frames} from './timeline.mjs';
+import {frames,doorNames,windowNames} from './timeline.mjs';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
 const pos=p=>p[0]+' '+(-p[1]);
@@ -29,18 +29,42 @@ function dimension(s,color) {
 }
 const find=id=>document.getElementById(id);
 const ribbon=mountRibbon(find('cadRibbon'));
-const menus={new:['Select template','acadiso.dwt','Open'],osnap:['Object Snap','Endpoint','Midpoint','Center','Intersection'],arc:['Arc','3-Point','Start, Center, End'],layers:['Layers','0','Walls','Windows','Doors','dim'],
-    block:['Block Definition','Name','Pick point','Select objects','Delete','OK'],insert:['Current Drawing','Insertion Point ✓','Scale 1 · Rotation 0°','DOOR90','DOOR80']};
+const menus={
+  new:['Select template','תבנית הקורס (DWT)','acadiso.dwt','Open'],
+  osnap:['Object Snap','Endpoint','Midpoint','Center','Intersection'],
+  layers:['Layers','0','Walls','Windows','Doors','dim'],
+  insertMenu:['Insert','Recent Blocks…','Favorite Blocks…','Blocks from Libraries…'],
+  measure:['Measure','Distance','Radius','Angle','Area'],
+  styles:['Dimension Style','my dim 1-100','my dim 1-20','my dim 1-5','my dim 1-50']
+};
+function blockTile(name,choice){
+  const door=name.startsWith('door');
+  const picture=door
+    ? '<g transform="'+(name.endsWith(' r')?'translate(60 0) scale(-1 1)':'')+'"><path d="M10 35V5h2v30 M10 5a30 30 0 0 1 30 30 M7 35h3v3H7z M40 35h3v3h-3z"/></g>'
+    : '<path d="M4 17h52v9H4z M4 20h52 M4 23h52 M7 17v9m46-9v9"/>';
+  return '<div class="block-tile '+(choice===name?'chosen':'')+'"><svg viewBox="0 0 60 40" aria-hidden="true">'+picture+'</svg>'+name+'</div>';
+}
+function blockPanel(menu,choice){
+  const names=menu==='doors'?doorNames:windowNames;
+  const item=(name,visible)=>'<div class="'+(choice===name?'chosen':'')+'">'+visible+'</div>';
+  return '<header>Blocks</header><div class="block-tabs">'+item('Current Drawing','Current Drawing')+'<div>Recent</div><div>Libraries</div></div>'+
+    '<div class="block-content"><strong>Current Drawing Blocks</strong><div class="block-grid">'+names.map(name=>blockTile(name,choice)).join('')+'</div>'+
+    '<footer><strong>Insertion Options</strong>'+item('Insertion Point','☑ Insertion Point')+item('Scale','☐ Scale　 X 1　 Y 1　 Z 1')+item('Rotation','☑ Rotation')+'<div>☐ Repeat Placement</div></footer></div>';
+}
 function panel(frame) {
   const pop=find('pop'),choice=frame.choice;
   let menu=frame.popup;
-  if(!menu&&choice)menu=choice==='Open'?'new':choice.startsWith('DOOR')?'insert':choice==='Start, Center, End'?'arc':['Walls','Windows','Doors','dim'].includes(choice)?'layers':'block';
-  if(frame.tool==='Create'&&frame.prompt==='Block Definition')menu='block';
+  if(!menu&&choice==='Open')menu='new';
+  if(!menu&&['Walls','Windows','Doors','dim'].includes(choice))menu='layers';
   if(!menu || (frame.mouse && frame.point)){pop.hidden=true;return;}
-  pop.className=menu==='osnap'?'snap-menu':'';
-  let [title,...items]=menus[menu];
-  if(menu==='insert' && !frame.available80)items=items.filter(x=>x!=='DOOR80');
-  pop.innerHTML='<b>'+title+'</b>'+items.map(item=>'<span class="'+(choice===item?'chosen':'')+'">'+item+(item==='Name'&&frame.typed?'　'+frame.typed:'')+'</span>').join('');
+  const blocks=menu==='doors'||menu==='windows';
+  pop.className='cad-popup '+(blocks?'block-palette':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
+  if(blocks)pop.innerHTML=blockPanel(menu,choice);
+  else if(menu==='styles')pop.innerHTML='<b>Dimension Style</b><div>'+menus.styles.slice(1).map(name=>'<span class="'+(name===choice?'chosen':'')+'"><i>╱　1.78　╱</i>'+name+'</span>').join('')+'</div>';
+  else{
+    const [title,...items]=menus[menu];
+    pop.innerHTML='<b>'+title+'</b>'+items.map(item=>'<span class="'+(choice===item?'chosen':'')+'">'+item+'</span>').join('');
+  }
   pop.hidden=false;
 }
 const map=find('map'), canvas=find('canvas');
@@ -71,6 +95,11 @@ export function display(index,animate,forward=false) {
     }
   }
   let image=ordinary.join('')+moving;
+  if(f.preview)image+='<g stroke-dasharray="4 2">'+f.preview.map(s=>shape(s,'#8de3cf')).join('')+'</g>';
+  if(f.crossing){
+    const [a,b]=f.crossing;
+    image+=svg('rect','x="'+b[0]+'" y="'+(-a[1])+'" width="'+(a[0]-b[0])+'" height="'+(a[1]-b[1])+'" fill="#72efaa" fill-opacity=".16" stroke="#7ce6ab" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"');
+  }
   if(f.guide)image+='<g stroke-dasharray="5 4" opacity=".85">'+shape(f.guide,'#99edce')+'</g>';
   const unit=h/280;
   // Retain the last drawing cursor from this view even when stepping back or jumping chapters.
@@ -100,5 +129,5 @@ export function display(index,animate,forward=false) {
   }
   const detail=w<560;
   map.innerHTML=goal+(detail?'<rect x="'+(cx-w/2)+'" y="'+(-cy-h/2)+'" width="'+w+'" height="'+h+'" rx="5" fill="#11857b" fill-opacity=".14" stroke="#12766c" stroke-width="1.5" stroke-dasharray="5 3"/>':'');
-  find('mapNote').textContent=detail?(cx>720?'המסגרת הירוקה מראה את שטח העבודה לדלתות, מימין לדירה.':'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.'):'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
+  find('mapNote').textContent=detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
 }

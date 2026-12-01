@@ -224,7 +224,7 @@ main {
   display:block;
 }
 
-#pop {
+.cad-popup {
   position:absolute;
   top:12%;
   left:50%;
@@ -240,12 +240,12 @@ main {
   font-size:13px;
 }
 
-#pop b {
+.cad-popup b {
   display:block;
   margin-bottom:6px;
 }
 
-#pop span {
+.cad-popup span {
   display:block;
   border:1px solid #a6b3be;
   background:white;
@@ -253,7 +253,7 @@ main {
   margin:2px 0;
 }
 
-#pop .chosen {
+.cad-popup .chosen {
   background:#d4e9fc;
   border:2px solid #3982bd;
 }
@@ -737,7 +737,7 @@ main {
   }
 }
 
-#pop.snap-menu {
+.cad-popup.snap-menu {
   left:auto;
   right:4px;
   top:auto;
@@ -871,3 +871,36 @@ main {
 .click-pointer b:empty { display:none; }
 .click-pointer.to-left b { left:auto; right:22px; }
 .click-pointer.up b { top:auto; bottom:19px; }
+
+/* The Blocks palette occupies the right side of model space, as in the course drawing. */
+.cad-popup.block-palette {
+  left:auto; right:4px; top:4px; transform:none;
+  width:min(270px,79%); min-width:0; padding:5px;
+  font:12px/1.25 Arial,sans-serif; background:#253747; color:#eff5fb;
+  border:1px solid #637b8f; box-sizing:border-box;
+}
+.block-palette header {font-weight:700; padding:2px 3px;}
+.block-tabs {display:flex; gap:4px; align-items:center; margin:3px 0 5px;}
+.block-tabs div {padding:2px 3px; color:#d8e1ec;}
+.block-tabs div:first-child {background:#435f75; color:white;}
+.block-palette strong {display:block; margin:3px;}
+.block-grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px;}
+.block-tile {min-width:0; text-align:center; padding:2px 0; border:1px solid #52697b; font-size:12px; white-space:nowrap;}
+.block-tile svg {display:block; width:100%; height:clamp(16px,2.4vh,23px); fill:none; stroke:#b9ebdc; stroke-width:1.8;}
+.block-palette footer {background:#1b2937; margin-top:4px; padding:2px 3px;}
+.block-palette footer div {padding:1px 3px;}
+.cad-popup.block-palette .chosen {background:#245780; color:white; outline:2px solid #ffcf76; outline-offset:-2px; border-color:transparent;}
+
+.cad-popup.block-palette:not([hidden]) {display:grid; grid-template-columns:23px minmax(0,1fr); gap:0 3px;}
+.block-palette header {grid-column:1 / -1;}
+.block-tabs {flex-direction:column; justify-content:flex-start; gap:1px; margin:0;}
+.block-tabs div {writing-mode:vertical-rl; transform:rotate(180deg); padding:3px;}
+.block-palette .block-content {min-width:0;}
+.block-content footer {line-height:1.1;}
+.cad-popup.style-gallery {background:#293c50; color:white;}
+.style-gallery > div {display:grid; grid-template-columns:1fr 1fr; gap:3px;}
+.cad-popup.style-gallery span {background:#374b5f; color:#fff; text-align:center;}
+.cad-popup.style-gallery .chosen {background:#355e70; border-color:#ffcf76;}
+.style-gallery i {display:block; color:#f0a9ea; border-bottom:1px solid; margin-bottom:3px;}
+.drawing-zoom-view {position:relative;}
+.drawing-zoom-view > svg {width:100%; height:100%;}

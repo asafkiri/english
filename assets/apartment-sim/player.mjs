@@ -15,8 +15,16 @@ function redrawLarge(){
   picture.removeAttribute('id');
   picture.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
   picture.querySelectorAll('animateTransform').forEach(a=>a.remove());
-  picture.style.width=(zoomScale*100)+'%';picture.style.height=(zoomScale*100)+'%';
-  drawingScroll.replaceChildren(picture);
+  const viewport=document.createElement('div');
+  viewport.className='drawing-zoom-view';
+  viewport.style.width=(zoomScale*100)+'%';viewport.style.height=(zoomScale*100)+'%';
+  viewport.append(picture);
+  if(!el('pop').hidden){
+    const popup=el('pop').cloneNode(true);
+    popup.removeAttribute('id');
+    viewport.append(popup);
+  }
+  drawingScroll.replaceChildren(viewport);
   el('drawingStep').textContent=frames[step].title+' · '+(frames[step].typed||frames[step].detail);
   el('drawingNext').disabled=step===max;el('drawingBack').disabled=step===0;
   el('zoomIn').disabled=zoomScale>=4;el('zoomOut').disabled=zoomScale<=1;
@@ -47,8 +55,8 @@ function schedule(){
 }
 function show(index) {
   const before=step;step=Math.max(0,Math.min(max,index));const frame=frames[step];
-  try{localStorage.setItem('cad-apartment-position-v1',String(step));}catch{}
   const part=chapters.findLastIndex(ch=>ch.at<=step),ch=chapters[part],end=chapters[part+1]?.at||frames.length;
+  try{localStorage.setItem('cad-apartment-position-v2',JSON.stringify({section:ch.name,offset:step-ch.at}));}catch{}
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
   el('stepTitle').textContent=frame.title;el('detail').textContent=frame.detail;
   const badge=el('inputBadge'),value=frame.keys||frame.choice||(frame.target==='tool'?frame.tool:'');
@@ -82,6 +90,26 @@ hardware.addEventListener('pointerdown',e=>{
 });
 function restoreHardware(){input(frames[step]);}
 hardware.addEventListener('pointerup',restoreHardware);hardware.addEventListener('pointercancel',restoreHardware);
-let saved=0;
-try{const parsed=Number(localStorage.getItem('cad-apartment-position-v1'));if(Number.isSafeInteger(parsed)&&parsed>=0&&parsed<=max)saved=parsed;}catch{}
-show(saved);
+function initialStep(){
+  const shortcut={doors:'דלת הכניסה מבלוק מוכן',windows:'בחירת חלונות מוכנים והצבתם'}[location.hash.slice(1)];
+  if(shortcut)return chapters.find(ch=>ch.name===shortcut).at;
+  try{
+    const progress=JSON.parse(localStorage.getItem('cad-apartment-position-v2'));
+    if(progress){
+      const i=chapters.findIndex(ch=>ch.name===progress.section);
+      if(i>=0 && Number.isInteger(progress.offset) && progress.offset>=0)
+        return Math.min(chapters[i].at+progress.offset,(chapters[i+1]?.at??frames.length)-1);
+    }
+    const old=Number(localStorage.getItem('cad-apartment-position-v1'));
+    if(!Number.isInteger(old)||old<0||old>805)return 0;
+    if(old<26)return old;
+    // Revised actions reopen at the matching chapter. The two dimension chapters retain their sequence.
+    const legacy=[[26,'פתח הכניסה'],[54,'פתחים בקיר העליון'],[104,'פתחים בקיר השמאלי'],[179,'פתחים בקיר הימני'],
+      [229,'מחיצות הפנים'],[318,'בחירת חלונות מוכנים והצבתם'],[467,'דלת הכניסה מבלוק מוכן'],[514,'בחירת ארבע דלתות הפנים וסיבובן'],
+      [638,'מידות החוץ'],[724,'מידות הפנים ובדיקת התוכנית']];
+    const [start,section]=legacy.findLast(([at])=>at<=old);
+    const offset=old>=724?old-start:old>=642?old-start+2:0;
+    return chapters.find(ch=>ch.name===section).at+offset;
+  }catch{return 0;}
+}
+show(initialStep());
