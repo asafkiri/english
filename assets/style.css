@@ -349,6 +349,31 @@ html.sheet-open { overflow: hidden; }
 }
 /* on a wide screen a drawing stays a comfortable size instead of filling the whole column */
 .figure:not(.wide) > .dia { max-width: 600px; margin-inline: auto; }
+.figure.loop-demo > .loop-map { max-width: 460px; margin-block: 8px; }
+.loop-methods, .loop-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.loop-demo .btn, .loop-actions label { min-height: 44px; }
+.loop-methods .btn[aria-pressed="true"] { color: var(--blue); background: var(--blue-bg); border-color: var(--blue); }
+.loop-actions label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.loop-actions input { inline-size: 1.1rem; block-size: 1.1rem; accent-color: var(--teal); }
+.loop-demo .loop-caption { margin: 8px 0 0; }
+.loop-soil { fill: var(--surface-2); }
+.loop-frame { fill: var(--surface-2); stroke: var(--border); }
+.loop-wires, .loop-strokes { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.loop-line { stroke: var(--amber); }
+.loop-neutral, .loop-breaker { stroke: var(--blue); }
+.loop-pe { stroke: var(--ok); }
+.loop-metal { stroke: var(--text); stroke-width: 3; }
+.loop-earth-path { stroke-dasharray: 2 5; }
+.loop-contact { stroke: var(--bad); }
+circle.loop-contact { fill: var(--bad); }
+.loop-junction { fill: var(--text); }
+.loop-strokes { stroke: var(--teal); stroke-width: 4; }
+.loop-demo[data-state="fault"] .loop-strokes { stroke: var(--bad); }
+.loop-demo[data-method="tt"] .loop-tn, .loop-demo[data-method="tn-s"] .loop-tt,
+.loop-demo[data-state="normal"] .loop-contact { display: none; }
+.loop-demo .draw-loop { stroke-dasharray: 1; animation: trace-earth-loop 2.8s linear both; }
+@keyframes trace-earth-loop { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .loop-demo .draw-loop { animation: none; } }
 .steps { padding-inline-start: 1.4em; }
 .steps li { margin-bottom: 6px; }
 
