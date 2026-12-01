@@ -591,22 +591,32 @@
   <h2>Move ו־Copy | לבחור נקודת אחיזה</h2>
   <p class="source">נקודת בסיס היא המקום שממנו מודדים את ההזזה או ההעתקה</p>
   <p class="callout" id="base-point">הנקודה שבוחרים בתור <strong>Base Point</strong> תגיע בדיוק לנקודת היעד. נוח לבחור נקודה שקל לזהות בכל מקום: פינה תואמת, אמצע או מרכז.</p>
-  <figure class="figure">
-    <svg class="dia" viewBox="0 0 350 248" role="img" aria-label="שתי מסגרות זהות. בראשונה עיגול כחול, המקור; בשנייה העותק, באותו מקום יחסי. נקודת הבסיס A היא הפינה השמאלית התחתונה של המסגרת הראשונה, והיעד B הוא אותה פינה במסגרת השנייה">
+  <figure data-study-view="start" class="figure">
+    <svg class="dia" viewBox="0 0 350 248" role="img" aria-label="שתי מסגרות קבועות. מחליפים בין בחירה, העתקה והזזה ורואים מה קורה לעיגול כאשר נקודת הבסיס A מגיעה לנקודת היעד B.">
       <rect class="cad-thin" x="30" y="40" width="120" height="150"/>
-      <circle class="cad" cx="82" cy="92" r="30"/>
-      <text class="lbl blue" x="90" y="26" text-anchor="middle">מקור: בוחרים את העיגול</text>
+      <g data-layer="start copy">
+        <circle class="cad" cx="82" cy="92" r="30"/>
+      </g>
+      <text class="lbl blue" x="90" y="26" text-anchor="middle">מסגרת המקור</text>
       <rect class="cad-thin" x="200" y="40" width="120" height="150"/>
-      <circle class="cad-3" cx="252" cy="92" r="30"/>
-      <text class="lbl purple" x="260" y="26" text-anchor="middle">עותק באותו מיקום יחסי</text>
+      <circle class="cad-3 cad-transfer" cx="82" cy="92" r="30"/>
+      <text class="lbl purple" x="260" y="26" text-anchor="middle">מסגרת היעד</text>
       <circle class="vx" cx="30" cy="190" r="3.6"/>
       <text class="vx-t" x="20" y="196" text-anchor="middle">A</text>
       <circle class="vx" cx="200" cy="190" r="3.6"/>
       <text class="vx-t" x="190" y="196" text-anchor="middle">B</text>
-      <line class="amber-run" x1="36" y1="212" x2="190" y2="212"/>
-      <polygon class="amber-head" points="198,212 188,216.5 188,207.5"/>
-      <text class="lbl amber" x="115" y="236" text-anchor="middle">אותה פינה בשתי המסגרות</text>
+      <g data-layer="copy move">
+        <line class="amber-run" x1="36" y1="212" x2="190" y2="212"/>
+        <polygon class="amber-head" points="198,212 188,216.5 188,207.5"/>
+        <text class="lbl amber" x="115" y="236" text-anchor="middle">אותה פינה בשתי המסגרות</text>
+      </g>
     </svg>
+    <div class="study-controls" role="group" aria-label="העברת עיגול בין שתי מסגרות">
+      <button type="button" class="btn ghost" data-view="start" data-note="רק העיגול נבחר. נקודת הבסיס A היא פינת המסגרת, אפילו שהמסגרת עצמה לא נבחרה.">בחר את העיגול</button>
+      <button type="button" class="btn ghost" data-view="copy" data-note="מעבירים את נקודת האחיזה מ־A ל־B. עותק של העיגול עובר באותו מרחק ובאותו כיוון. העיגול המקורי נשאר.">Copy · העתק</button>
+      <button type="button" class="btn ghost" data-view="move" data-note="אותן נקודות A ו־B, הפעם בפקודת Move. העיגול נמצא רק במסגרת היעד. שתי המסגרות נשארות במקומן.">Move · הזז</button>
+    </div>
+    <p class="study-status" role="status" aria-live="polite"></p>
   </figure>
   <h3 id="copy-steps">Copy: דוגמה שלמה עם שתי מסגרות זהות</h3>
   <ol class="steps">

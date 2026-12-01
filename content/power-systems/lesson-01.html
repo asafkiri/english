@@ -186,8 +186,8 @@
       <li><strong>קוראים עוצמה.</strong> במפגש עם העקומה קוראים את הסקאלה.</li>
       <li id="graph-units"><strong>בודקים יחידות.</strong> כאן היחידה היא קנדלה לכל קילולומן (<bdi>cd/klm</bdi>).</li>
     </ol>
-    <figure class="figure" id="graph-figure">
-      <svg class="dia polar" viewBox="0 0 320 200" role="img" aria-label="גרף פיזור אור להמחשה: עקומה סביב נקודת המוצא, עם קריאה של 275 בזווית 0° ושל 260 בזווית של כ־58°">
+    <figure data-study-view="vertical" class="figure" id="graph-figure">
+      <svg class="dia polar" viewBox="0 0 320 200" role="img" aria-label="קריאת שתי זוויות על גרף פיזור האור. הכיוון שנבחר מסומן בקו ובנקודה על העקומה.">
         <path class="grid" d="M110 24 A50 50 0 0 0 210 24"/>
         <path class="grid" d="M60 24 A100 100 0 0 0 260 24"/>
         <path class="grid" d="M10 24 A150 150 0 0 0 310 24"/>
@@ -211,18 +211,33 @@
         <text class="tick" x="242.5" y="170.9" text-anchor="middle">30°</text>
         <text class="tick" x="302.9" y="110.5" text-anchor="middle">60°</text>
         <text class="tick" x="160" y="194" text-anchor="middle">0°</text>
-        <path class="angle" d="M160 64 A40 40 0 0 0 193.9 45.2"/>
-        <text class="reading-angle" x="186.2" y="75.2" text-anchor="middle">58°</text>
-        <line class="reading" x1="160" y1="24" x2="270.2" y2="92.9"/>
-        <circle class="reading-dot" cx="270.2" cy="92.9" r="5"/>
-        <text class="reading-text" x="278.2" y="86.9">260</text>
+        <g data-layer="vertical">
+        <path class="study-ray study-draw" pathLength="1" d="M160 24 V161.5"/>
         <circle class="reading-dot" cx="160" cy="161.5" r="5"/>
         <text class="reading-text" x="169" y="153.5">275</text>
+      </g>
+        <g data-layer="sloped">
+        <path class="angle" d="M160 64 A40 40 0 0 0 193.9 45.2"/>
+        <text class="reading-angle" x="186.2" y="75.2" text-anchor="middle">58°</text>
+        <path class="study-ray study-draw" pathLength="1" d="M160 24 L270.2 92.9"/>
+        <circle class="reading-dot" cx="270.2" cy="92.9" r="5"/>
+        <text class="reading-text" x="278.2" y="86.9">260</text>
+      </g>
         <circle class="origin" cx="160" cy="24" r="4"/>
         <text class="unit-tag" x="8" y="192">cd/klm</text>
       </svg>
       <figcaption class="small muted">איור להמחשה, לא הגרף מהשאלון. מסומנות הקריאות שנעשו בכיתה: 275 בזווית <bdi>0°</bdi>, ו־260 בזווית של כ־<bdi>58°</bdi>.</figcaption>
-    </figure>
+      <div class="study-controls" role="group" aria-label="כיוון הקריאה בגרף">
+      <button type="button" class="btn ghost" data-view="vertical" data-note="יורדים ממרכז הגרף ישר למטה עד לעקומה. בכיוון הזה קוראים 275 קנדלה לקילולומן.">מתחת למנורה · 0°</button>
+      <button type="button" class="btn ghost" data-view="sloped" data-note="יוצאים מאותו מרכז, הפעם באלכסון. המפגש עם העקומה נותן כ־260 קנדלה לקילולומן.">למרכז המגרש · כ־58°</button>
+    </div>
+    <p class="study-status" role="status" aria-live="polite"></p>
+    <details class="study-equation"><summary>איך מציבים את הקריאה?</summary>
+      <p>בדוגמת המגרש שטף הגוף הוא <bdi>18,900 lm = 18.9 klm</bdi>. מכפילים את הקריאה לכל קילולומן במספר הקילולומנים של הגוף.</p>
+      <div data-layer="vertical" class="tex-block">I_0 = 275 \cdot 18.9 = 5197.5\,\mathrm{cd}</div>
+      <div data-layer="sloped" class="tex-block">I_{58^\circ} \approx 260 \cdot 18.9 = 4914\,\mathrm{cd}</div>
+    </details>
+  </figure>
   </div>
   <div class="formula tint-teal" id="intensity-from-graph">
     <div class="formula-title">מכפילים את קריאת הגרף בשטף בקילולומן</div>

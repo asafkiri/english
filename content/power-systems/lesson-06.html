@@ -102,7 +102,10 @@
     </table>
   </div>
   <div class="result"><div class="tex-block">R_L = \frac{(1/34) \cdot 115}{4 \cdot 185} = 0.004571\,\Omega</div></div>
-  <p class="callout"><strong>מאיפה 1/34?</strong> זה הערך של אלומיניום שמופיע בנוסחאון. משתמשים בו כאן כפי שנעשה בכיתה; הוא אינו ההתנגדות התרמית של הקרקע.</p>
+  <details class="more" id="aluminium-resistivity"><summary>מאיפה מגיע 1/34 בהצבה?</summary>
+    <p>בנוסחאון מה״ט, עמ׳ 6, מופיע לאלומיניום <span class="tex">\rho_{Al}=34^{-1}</span>. חזקה מינוס אחת פירושה הופכי, ולכן מקלידים במחשבון <bdi>1 ÷ 34</bdi>. מתקבל בערך <bdi>0.0294 Ω·mm²/m</bdi>.</p>
+    <p>זה נתון של חומר המוליך. בתרגיל מכפילים אותו באורך <bdi>115 m</bdi> ומחלקים בשטח החתך הכולל למופע, <bdi>4 × 185 mm²</bdi>. ההתנגדות התרמית של הקרקע היא גודל נפרד.</p>
+  </details>
   <h3 id="xl"><span class="step">2</span> <span class="tex">X_L</span>: ההיגב</h3>
   <p>נתון היגב לכל קילומטר: <span class="tex">x_0 = 0.1\,\Omega/\text{km}</span>. לכן ממירים: 115m = 0.115km.</p>
   <div class="result"><div class="tex-block">\begin{aligned} X_L &amp;= \frac{x_0 \cdot L_{\text{km}}}{n} = \frac{0.1 \cdot 0.115}{4} \\ &amp;= 0.002875\,\Omega \end{aligned}</div></div>
@@ -219,8 +222,8 @@
 <section id="q2-d" data-title="סעיף ד׳: שרטוט לוח הקבלים">
   <h2>סעיף ד׳ | מחברים את כל תוצאות התרגיל</h2>
   <p class="lead">קו הכוח מזין את הצרכנים ואת לוח הקבלים. הבקר מקבל מדידות זרם ומתח, ומפעיל את המגענים של השלבים.</p>
-  <figure class="figure" id="q2-d-sld">
-    <svg class="dia" viewBox="0 0 380 486" role="img" aria-label="שרטוט לוח הקבלים: הזנה ראשית בארבעה כבלים, מבטח ראשי של 500 אמפר, משני זרם למדידה ולבקר מקדם ההספק, פס צבירה ראשי, מבטח של 200 אמפר ללוח הקבלים, וארבעה שלבים, בכל אחד מבטח של 50 אמפר, מגען וסוללה של 20 קילוואר במשולש, עם פיקוד מהבקר ומוליך הגנה">
+  <figure data-study-view="idle" class="figure" id="q2-d-sld">
+    <svg class="dia" viewBox="0 0 380 486" role="img" aria-label="לוח קבלים חד־קווי. אפשר לעקוב אחרי פקודה למגען הראשון ואחרי מסלול הכוח דרך המגע שלו. שלוש הדרגות האחרות נשארות מנותקות.">
       <text class="lbl blue" x="190" y="14" text-anchor="middle">הזנה ראשית</text>
       <text class="dim-text strong-t" x="190" y="30" text-anchor="middle">4 × (4 × 185 + 95) mm² · NA2XY</text>
       <line class="pw" x1="190" y1="38" x2="190" y2="212"/>
@@ -264,7 +267,12 @@
       <line class="pw" x1="70" y1="286" x2="70" y2="352"/>
       <rect class="dev" x="44" y="318" width="52" height="18" rx="3"/>
       <text class="dev-t small-d" x="70" y="331" text-anchor="middle">3 × 50 A</text>
-      <line class="pw" x1="70" y1="376" x2="60" y2="355"/>
+      <g data-layer="idle order">
+        <line class="pw" x1="70" y1="376" x2="60" y2="355"/>
+      </g>
+      <g data-layer="on">
+        <line class="pw" x1="70" y1="376" x2="70" y2="352"/>
+      </g>
       <line class="pw" x1="70" y1="376" x2="70" y2="392"/>
       <rect class="coil" x="78" y="358" width="14" height="12" rx="2"/>
       <text class="lbl purple small-l" x="56" y="372" text-anchor="end">K1</text>
@@ -352,8 +360,22 @@
       <line class="cap-wire tiny-w" x1="311.5" y1="432" x2="325" y2="432"/>
       <line class="cap-plate tiny-p" x1="308.5" y1="436.5" x2="308.5" y2="427.5"/>
       <line class="cap-plate tiny-p" x1="311.5" y1="436.5" x2="311.5" y2="427.5"/>
+      <g data-layer="order">
+        <path class="study-ray study-draw command-route" pathLength="1" d="M368 146 V364 H85"/>
+        <rect x="78" y="358" width="14" height="12" fill="none" stroke="var(--purple)" stroke-width="3"/>
+      </g>
+      <g data-layer="on">
+        <path class="study-ray study-draw" pathLength="1" d="M190 212 V225 M190 247 V286 H70 V317 M70 337 V392"/>
+        <rect x="46" y="392" width="48" height="48" rx="5" fill="none" stroke="var(--teal)" stroke-width="3"/>
+      </g>
     </svg>
     <figcaption class="small muted">חום: כוח. סגול: מדידה ופיקוד (בקו מקווקו). ירוק: הגנה. CT: משנה זרם; QF: מבטח; K: מגען. בכל סוללה נגד פריקה מחובר במקביל לכל ענף במשולש.</figcaption>
+    <div class="study-controls" role="group" aria-label="שלבי חיבור דרגת הקבלים הראשונה">
+      <button type="button" class="btn ghost" data-view="idle" data-note="המגעים פתוחים. לוח הקבלים מוזן, אבל ארבע הסוללות מנותקות.">דרגות מנותקות</button>
+      <button type="button" class="btn ghost" data-view="order" data-note="בעקבות מדידות הזרם והמתח, הבקר שולח פקודה לסליל המגען K1. המסלול הסגול מוביל מהבקר לסליל.">שלח פקודה</button>
+      <button type="button" class="btn ghost" data-view="on" data-note="המגען K1 נסגר. עקוב מפס הצבירה דרך QF2, מבטח הדרגה והמגע הסגור עד לסוללה. בדוגמה התחברה דרגה אחת של 20 קילוואר.">ראה את החיבור</button>
+    </div>
+    <p class="study-status" role="status" aria-live="polite"></p>
   </figure>
   <div class="table-wrap">
     <table class="data">

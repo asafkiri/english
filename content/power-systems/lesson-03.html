@@ -87,8 +87,8 @@
 <section id="trip-curves" data-title="קוראים אופיין זמן–זרם">
   <h2>קוראים אופיין זמן–זרם</h2>
   <p class="lead">האופיין עונה על שתי שאלות יחד: <strong>כמה זרם עובר</strong>, ו<strong>כמה זמן יעבור עד הניתוק</strong>.</p>
-  <figure class="figure wide">
-    <svg class="dia" viewBox="0 0 340 232" role="img" aria-label="אופיין זמן–זרם להמחשה: הזמן יורד ככל שהזרם גדל, ובכל אופיין יש תחום מגנטי: B בין פי 3 לפי 5, C בין פי 5 לפי 10, D בין פי 10 לפי 20 מהזרם הנקוב">
+  <figure data-study-view="50" class="figure wide">
+    <svg class="dia" viewBox="0 0 340 232" role="img" aria-label="אופיין זמן–זרם סכמטי. הקו הנבחר עולה מציר כפולות הזרם אל תחומי הסף של B, C ו־D.">
       <rect class="zone-b" x="128.7" y="112" width="41.3" height="74"/>
       <text class="zone-label zone-b-text" x="149.4" y="155" text-anchor="middle">B</text>
       <rect class="zone-c" x="170.0" y="112" width="56.0" height="74"/>
@@ -108,8 +108,31 @@
       <text class="dim-text" x="48" y="16">t [s]</text>
       <text class="dim-text" x="300" y="230" text-anchor="middle">I / In</text>
       <text class="note-text" x="132" y="44">תחום תרמי</text>
+      <g data-layer="40">
+        <path class="study-ray study-draw" pathLength="1" d="M152.0 199 V112"/>
+        <circle class="study-dot" cx="152.0" cy="198" r="4"/>
+      </g>
+      <g data-layer="50">
+        <path class="study-ray study-draw" pathLength="1" d="M170.0 199 V112"/>
+        <circle class="study-dot" cx="170.0" cy="198" r="4"/>
+      </g>
+      <g data-layer="80">
+        <path class="study-ray study-draw" pathLength="1" d="M208.0 199 V112"/>
+        <circle class="study-dot" cx="208.0" cy="198" r="4"/>
+      </g>
+      <g data-layer="150">
+        <path class="study-ray study-draw" pathLength="1" d="M258.7 199 V112"/>
+        <circle class="study-dot" cx="258.7" cy="198" r="4"/>
+      </g>
     </svg>
-    <figcaption class="small muted">איור איכותי בעקבות הלוח. למעלה: יותר זמן עד הניתוק; למטה: ניתוק מהיר. ציר הזמן אינו מכויל, ואין להוציא ממנו זמן ניתוק מספרי. התחומים הם טווחי פעולה, לא נקודת ניתוק יחידה.</figcaption>
+    <figcaption class="small muted"><strong>מפסק של 10 אמפר. בחר זרם שעובר בו.</strong> איור איכותי בעקבות הלוח. למעלה: יותר זמן עד הניתוק; למטה: ניתוק מהיר. ציר הזמן אינו מכויל, ואין להוציא ממנו זמן ניתוק מספרי. התחומים הם טווחי פעולה, לא נקודת ניתוק יחידה.</figcaption>
+    <div class="study-controls" role="group" aria-label="זרם במפסק של 10 אמפר">
+      <button type="button" class="btn ghost" data-view="40" data-note="מחלקים 40 אמפר ב־10 אמפר ומקבלים פי 4 מהזרם הנקוב. הקו עובר ברצועה המסומנת B, תחום הסף המגנטי של אופיין זה."><bdi>40 A</bdi></button>
+      <button type="button" class="btn ghost" data-view="50" data-note="מחלקים 50 אמפר ב־10 אמפר ומקבלים פי 5 מהזרם הנקוב. זה הגבול המשותף המסומן בין תחומי B ו־C. באיור הזה קוראים תחום, ולא זמן ניתוק מדויק."><bdi>50 A</bdi></button>
+      <button type="button" class="btn ghost" data-view="80" data-note="מחלקים 80 אמפר ב־10 אמפר ומקבלים פי 8 מהזרם הנקוב. הקו עובר ברצועה המסומנת C, תחום הסף המגנטי של אופיין זה."><bdi>80 A</bdi></button>
+      <button type="button" class="btn ghost" data-view="150" data-note="מחלקים 150 אמפר ב־10 אמפר ומקבלים פי 15 מהזרם הנקוב. הקו עובר ברצועה המסומנת D, תחום הסף המגנטי של אופיין זה."><bdi>150 A</bdi></button>
+    </div>
+    <p class="study-status" role="status" aria-live="polite"></p>
   </figure>
   <div class="grid-2">
     <div class="card">
