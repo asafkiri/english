@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {frames,chapters,openings} from '../assets/apartment-sim/timeline.mjs';
+import {frames,chapters,openings,doorNames,windowNames} from '../assets/apartment-sim/timeline.mjs';
 
 test('typed coordinates remain previews until Enter, and all earlier snapshots remain retrievable',()=>{
   const typed=frames.findIndex(f=>f.typed==='@700,600');
@@ -22,7 +22,7 @@ test('typed coordinates remain previews until Enter, and all earlier snapshots r
 test('the final apartment has the seven window spans and five correctly handed and sized doors of page 19',()=>{
   const {scene}=frames.at(-1);
   const windows=scene.filter(s=>s.color==='window');
-  assert.equal(windows.length,28);
+  assert.equal(windows.length,56);
   for(const [,side,start,end] of openings.slice(1)){
     const horizontal=side==='top';
     const rails=windows.filter(s=>horizontal?s.a[1]===s.b[1]&&s.a[0]===start&&s.b[0]===end:
@@ -44,5 +44,40 @@ test('the final apartment has the seven window spans and five correctly handed a
     const dims=scene.filter(s=>s.type==='dim'&&s.at===at&&s.orientation===(isRight?'v':'h'));
     const axis=isRight?1:0;
     assert.equal(dims.reduce((sum,s)=>sum+Math.abs(s.b[axis]-s.a[axis]),0),total);
+  }
+});
+
+test('ready block tiles attach at real opening endpoints, then rotate and commit on Enter',()=>{
+  const picks=frames.filter(f=>f.mouse && [...doorNames,...windowNames].includes(f.choice));
+  assert.deepEqual(picks.filter(f=>doorNames.includes(f.choice)).map(f=>f.choice),
+    ['door 80 l','door 70 l','door 70 r','door 70 r','door 70 l']);
+  assert.deepEqual(picks.filter(f=>windowNames.includes(f.choice)).map(f=>f.choice),
+    ['win 100','win 100','win 150','win 100','win 50','win 150','win 100']);
+  for(const picked of picks){
+    const i=frames.indexOf(picked),[attach,angle,placed]=frames.slice(i+1,i+4);
+    assert.equal(attach.snap,true);
+    assert.ok(attach.scene.some(s=>[s.a,s.b].some(p=>p.every((v,n)=>v===attach.point[n]))));
+    assert.equal(attach.scene.length,picked.scene.length);
+    assert.ok(attach.preview.length);
+    assert.ok(['-90','0','90'].includes(angle.typed));
+    assert.equal(placed.keys,'Enter');
+    assert.equal(placed.scene.length-picked.scene.length,attach.preview.length);
+  }
+  assert.equal(frames.filter(f=>f.crossing).length,2);
+  assert.ok(frames.every(f=>f.tool!=='Create'));
+});
+
+test('every cut leaves a clear opening between the two finished wall faces',()=>{
+  const walls=frames.at(-1).scene.filter(s=>s.color==='wall');
+  for(const [,side,start,end] of openings){
+    const horizontal=['top','bottom'].includes(side);
+    const axis=horizontal?0:1;
+    const faces=side==='top'?[580,600]:side==='right'?[680,700]:[0,20];
+    for(const f of faces)assert.ok(!walls.some(s=>s.a[1-axis]===f && s.b[1-axis]===f &&
+      Math.min(s.a[axis],s.b[axis])<end && Math.max(s.a[axis],s.b[axis])>start));
+  }
+  for(const [x,lo,hi] of [[190,30,110],[190,190,270],[400,80,160],[400,190,270]]){
+    for(const face of [x,x+10])assert.ok(!walls.some(s=>s.a[0]===face && s.b[0]===face &&
+      Math.min(s.a[1],s.b[1])<hi && Math.max(s.a[1],s.b[1])>lo));
   }
 });

@@ -8,7 +8,7 @@ const caption=pointer.querySelector('b');
 let current, pending=0;
 
 function action(frame){
-  if(frame.mouse && frame.choice)return {selector:'#pop .chosen',label:frame.choice,menu:true};
+  if(frame.mouse && frame.choice)return {selector:'.cad-popup .chosen',label:frame.choice,menu:true};
   if(frame.target==='status'){
     if(frame.keys==='F12')return {selector:'[data-status="dyn"]',label:'F12'};
     return {selector:frame.popup==='osnap'?'[data-status-arrow="osnap"]':'[data-status="osnap"]',label:'Object Snap'};

@@ -92,7 +92,7 @@ const groupHome=[
 ];
 const groupAnnotate=[
   group('Text',200,[large('Multiline Text',0,65,'Text',['Multiline','Text']),small('Text Style',69,4,111,'Style','Text Style'),small('Single Line',69,26,118,'Text','Single Line'),small('Text Field',69,47,118,'Field','Field')]),
-  group('Dimensions',373,[large('Dimension',2,67),small('Linear',75,3,88,'Linear','Linear'),small('Continue',75,25,88,'Continue','Continue'),small('Baseline',75,47,88,'Baseline','Baseline'),small('Dimension Style',172,27,161,'Style','Dimension Style'),small('Update',172,48,116,'Dimension','Update')],()=>sel(172,4,184,'my dim 1–50','Dimension')),
+  group('Dimensions',373,[large('Dimension',2,67),small('Linear',75,3,88,'Linear','Linear'),small('Continue',75,25,88,'Continue','Continue'),small('Baseline',75,47,88,'Baseline','Baseline'),small('Dimension Style',172,27,161,'Style','Dimension Style'),small('Update',172,48,116,'Dimension','Update'),{name:'Dimension Style List',x:172,y:4,w:184,h:18,field:'style'}]),
   group('Centerlines',135,[large('Center Mark',0,64,'Center',['Center','Mark']),large('Centerline',64,69,'Centerline')]),
   group('Leaders',221,[large('Multileader',1,72,'Multileader'),small('Add Leader',75,25,136,'Leader','Add Leader'),small('Align',75,47,136,'Multileader','Align')],()=>sel(75,4,136,'Standard','Leader')),
   group('Tables',146,[large('Table',0,53),small('Table Style',52,25,90,'Table','Table Style'),small('Link',52,46,90,'Field','Data Link')],()=>sel(52,4,88,'Standard')),
@@ -130,7 +130,9 @@ function drawTool(t,frame) {
   const {x,y,w,h}=t, active=t.name===frame.tool;
   let body='<g data-command="'+safe(t.name)+'"><title>'+safe(t.name)+'</title>';
   if(active)body+=box(x,y,w,h,frame.target==='tool'?'#594a36':'#3b5068',frame.target==='tool'?'#ffd078':'#7b9ab5',2);
-  if(t.field==='layer'){
+  if(t.field==='style'){
+    body+=sel(x,y,w,'my dim 1-50','Dimension');
+  }else if(t.field==='layer'){
     const name=frame.layer||'0';
     body+=box(x+2,y+2,w-4,17,'#344457',active?'#ffd078':'#677585',1)+mark('Bulb',x+5,y+2,14)+mark('Thaw',x+22,y+2,14)+mark('Lock',x+39,y+2,14)+box(x+58,y+5,10,10,({Doors:'#80caff',Windows:'#f0c371',dim:'#c898dc'})[name]||'#f2f5f8')+label(x+74,y+14,name,12)+down(x+w-14,y+9);
   }else if(t.lines){
@@ -143,7 +145,7 @@ function drawTool(t,frame) {
   }
   if(active){
     if(t.field)body+=aim(x+w-11,y+10);
-    else if(t.name==='Arc' && frame.popup==='arc')body+=aim(x+w/2,y+53);
+    else if(['Insert','Measure'].includes(t.name) || (t.name==='Arc' && frame.popup==='arc'))body+=aim(x+w/2,y+53);
     else body+=aim(x+(t.lines?w/2:11),y+(t.lines?23:12));
   }
   return body+'</g>';
