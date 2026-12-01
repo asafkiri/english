@@ -36,7 +36,7 @@ function panel(frame) {
   let menu=frame.popup;
   if(!menu&&choice)menu=choice==='Open'?'new':choice.startsWith('DOOR')?'insert':choice==='Start, Center, End'?'arc':['Walls','Windows','Doors','dim'].includes(choice)?'layers':'block';
   if(frame.tool==='Create'&&frame.prompt==='Block Definition')menu='block';
-  if(!menu||['Open','OK'].includes(choice)){pop.hidden=true;return;}
+  if(!menu || (frame.mouse && frame.point)){pop.hidden=true;return;}
   pop.className=menu==='osnap'?'snap-menu':'';
   let [title,...items]=menus[menu];
   if(menu==='insert' && !frame.available80)items=items.filter(x=>x!=='DOOR80');
@@ -78,7 +78,9 @@ export function display(index,animate,forward=false) {
   if(!p){for(let j=index-1;j>=0&&frames[j].camera===f.camera;j--){if(frames[j].point){p=frames[j].point;break;}}}
   if(!p)p=[cx,cy];
   const cursor='<g id="cross" transform="translate('+pos(p)+')"><g transform="scale('+unit+')"><path d="M-13 0h10m6 0h10M0 -13v10m0 6v10" fill="none" stroke="#edf6ff" stroke-width="1"/><rect x="-3" y="-3" width="6" height="6" fill="none" stroke="'+(f.snap?'#80ff9c':'#e5f4ff')+'" stroke-width="'+(f.snap?2:1)+'"/>'+(f.mouse==='left'&&f.point?'<circle r="9" fill="none" stroke="#ffd17c" stroke-width="1.5"/>':'')+'</g></g>';
-  canvas.innerHTML=image+cursor;
+  // Keep the teaching pointer on the final click point while the CAD crosshair travels.
+  const pointAnchor=f.mouse?'<circle data-aim="drawing" cx="'+p[0]+'" cy="'+(-p[1])+'" r=".1" fill="none"/>':'';
+  canvas.innerHTML=image+cursor+pointAnchor;
   canvas.querySelectorAll('animateTransform').forEach(a=>a.beginElement());
   if(animate&&lastPoint&&lastCamera===f.camera&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const el=canvas.querySelector('#cross'), animation=document.createElementNS('http://www.w3.org/2000/svg','animateTransform');
