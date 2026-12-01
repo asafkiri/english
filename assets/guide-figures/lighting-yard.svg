@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 178" role="img" aria-labelledby="t d">
+  <title id="t">הארה בנקודה בין שני פנסים</title>
+  <desc id="d">האנכים הם גובה העמודים. הקרניים הנטויות מגיעות משני כיוונים אל אותה נקודה על הקרקע. הזווית עם האנך היא שישים מעלות.</desc>
+  <rect width="360" height="178" rx="12" fill="#f7fafc"/>
+  <path d="M20 114H340" stroke="#78909e" stroke-width="3"/>
+  <g fill="none" stroke="#244663" stroke-width="3"><path d="M42 114V34h11m265 80V34h-11"/></g>
+  <g fill="none" stroke="#08776e" stroke-width="2.5"><path d="M42 34L180 114 318 34"/></g>
+  <path d="M42 61a27 27 0 0 0 23.4-13.5" fill="none" stroke="#a05a0f" stroke-width="2"/>
+  <g fill="#244663" font-size="14" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="20" y="83">5 m</text><text x="77" y="73">60°</text><text x="112" y="61">10 m</text>
+    <text x="111" y="151">8.66 m</text><text x="249" y="151">8.66 m</text><text x="180" y="105" font-weight="bold">M</text>
+  </g>
+  <path d="M42 128h276M42 123v10m138-10v10m138-10v10" stroke="#71869b" fill="none"/>
+  <g fill="#ac650f"><circle cx="42" cy="34" r="5"/><circle cx="318" cy="34" r="5"/></g><circle cx="180" cy="114" r="4" fill="#08776e"/>
+</svg>

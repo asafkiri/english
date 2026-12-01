@@ -1106,7 +1106,11 @@
         prepareExamContent(app);
         renderMath(app);
         isolateNumbers(app);
-        window.scrollTo(0, 0);
+        const target = page.target && document.getElementById(page.target);
+        if (target) {
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ block: 'start' });
+        } else window.scrollTo(0, 0);
       }).catch(() => {
         if (hash !== location.hash) return;
         app.innerHTML = '<p class="error">טעינת הדף נכשלה. אפשר לנסות שוב.</p><button type="button" class="btn">לנסות שוב</button>';
