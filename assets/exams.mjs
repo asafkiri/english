@@ -1,0 +1,178 @@
+const root = '#/exams';
+const files = new Map();
+
+// Only files in the published catalog are loaded. A failed request can be retried.
+function readJSON(path) {
+  if (!files.has(path)) {
+    const request = fetch('content/exams/' + path, { cache: 'no-cache' }).then(response => {
+      if (!response.ok) throw new Error('Exam file unavailable');
+      return response.json();
+    }).catch(error => {
+      files.delete(path);
+      throw error;
+    });
+    files.set(path, request);
+  }
+  return files.get(path);
+}
+
+const paperPath = paper => paper.year + '/' + paper.id;
+const paperLabel = paper => paper.name + ' · ' + paper.year;
+const questionsOf = paper => readJSON(paperPath(paper) + '.json');
+const quantity = n => n === 1 ? 'שאלה אחת' : n === 2 ? 'שתי שאלות' : n + ' שאלות';
+const topicPath = topic => root + '/topic/' + topic;
+const linkBack = (href, label) => ({ href, label });
+const tabs = current => `<nav class="bank-tabs" aria-label="דרך התרגול">
+  <a href="${root}" ${current === 'topics' ? 'aria-current="page"' : ''}>לפי נושא</a>
+  <a href="${root}/papers" ${current === 'papers' ? 'aria-current="page"' : ''}>לפי שנה ומועד</a></nav>`;
+
+function heading(title, caption) {
+  return `<header class="page-head bank-head"><h1 tabindex="-1">${title}</h1><p class="muted">${caption}</p></header>`;
+}
+
+function sourceLink(paper, page, continuation = false) {
+  const href = paper.source + (page ? '#page=' + page : '');
+  return `<a class="bank-source" href="${href}" target="_blank" rel="noopener noreferrer">${page ? (continuation ? 'המשך · עמ׳ ' : 'השאלה במקור · עמ׳ ') + page : 'פתיחת השאלון המקורי'} ↗</a>`;
+}
+
+function sectionLabel(parts) {
+  if (/^(?:סעיפ|סעיף|כל |השאלה)/.test(parts)) return parts;
+  const single = /^(?:[א-ת][׳']?\d*|\d+(?:\.\d+)?)$/.test(parts);
+  return (single ? 'סעיף ' : 'סעיפים ') + parts;
+}
+
+function questionList(items, hrefFor, labels, topic) {
+  return `<ol class="bank-list">${items.map(({ paper, q }) => {
+    const extra = q.also.find(item => item.topic === topic);
+    const subject = topic ? (extra ? sectionLabel(extra.parts) : '') : labels[q.topic];
+    return `<li><a class="card bank-row" href="${hrefFor(paper, q)}">
+      <span class="bank-row-main"><span class="small muted">${topic ? paperLabel(paper) + ' · ' : ''}שאלה ${q.number}</span>
+      <strong>${q.title}</strong></span>${subject ? `<span class="bank-meta">${subject}</span>` : ''}</a></li>`;
+  }).join('')}</ol>`;
+}
+
+function paperList(catalog) {
+  const years = [...new Set(catalog.papers.map(p => p.year))].sort((a, b) => b - a);
+  return years.map(year => `<section><h2 class="list-title">${year}</h2>
+    <div class="bank-grid">${catalog.papers.filter(p => p.year === year).map(p =>
+      `<a class="card bank-choice" href="${root}/${paperPath(p)}"><strong>${p.name}</strong>
+      <span class="muted small">שאלון 90624</span></a>`).join('')}</div></section>`).join('');
+}
+
+function topicList(items, labels) {
+  const counts = new Map();
+  for (const { q } of items) {
+    for (const id of [q.topic, ...q.also.map(item => item.topic)]) counts.set(id, (counts.get(id) || 0) + 1);
+  }
+  return `<div class="bank-grid">${Object.entries(labels).filter(([id]) => counts.has(id)).map(([id, label]) =>
+    `<a class="card bank-choice" href="${topicPath(id)}"><strong>${label}</strong>
+    <span class="bank-meta">${quantity(counts.get(id))}</span></a>`).join('')}</div>`;
+}
+
+function topicSections(items, id, labels) {
+  const primary = items.filter(({ q }) => q.topic === id);
+  const related = items.filter(({ q }) => q.also.some(item => item.topic === id));
+  const hrefFor = (paper, q) => topicPath(id) + '/' + paperPath(paper) + '/' + q.number;
+  const groups = [[primary, 'שאלות שזה הנושא העיקרי שלהן'], [related, 'סעיפים בנושא מתוך שאלות נוספות']];
+  return groups.filter(([rows]) => rows.length).map(([rows, title]) =>
+    `<section><h2 class="list-title">${title}</h2>${questionList(rows, hrefFor, labels, id)}</section>`).join('');
+}
+
+function topicLinks(q, labels) {
+  return `<div class="bank-topics"><a href="${topicPath(q.topic)}"><small>נושא עיקרי ·</small> ${labels[q.topic]}</a>
+    ${q.also.map(({topic, parts}) => `<a href="${topicPath(topic)}">${labels[topic]} <small>· ${sectionLabel(parts)}</small></a>`).join('')}</div>`;
+}
+
+function exercisePage(paper, questions, q, labels, topic) {
+  const base = (topic ? topicPath(topic) : root) + '/' + paperPath(paper);
+  const backHref = topic ? topicPath(topic) : base;
+  const backLabel = topic ? labels[topic] : paperLabel(paper);
+  const index = questions.indexOf(q);
+  const nearby = [[questions[index - 1], 'השאלה הקודמת'], [questions[index + 1], 'השאלה הבאה']];
+  // Adjacent question links follow the original paper and retain its order.
+  const nav = nearby.filter(([item]) => item).map(([item, label]) =>
+    `<a class="btn ghost" href="${root}/${paperPath(paper)}/${item.number}">${label} במבחן · ${item.number}</a>`).join('');
+  return {
+    title: q.title, back: linkBack(backHref, 'חזרה אל ' + backLabel),
+    html: `<article class="bank-exercise">
+      <a class="bank-parent" href="${root}/${paperPath(paper)}">${paperLabel(paper)}</a>
+      <header class="page-head bank-head"><p class="muted">שאלון 90624 · שאלה ${q.number}</p><h1 tabindex="-1">${q.title}</h1>
+      ${topicLinks(q, labels)}</header>
+      <section class="card bank-content" aria-label="השאלה"><h2>השאלה</h2>${q.prompt}
+      <p class="bank-source-line">${sourceLink(paper, q.page)}${(paper.continuations?.[q.number] || []).map(page => sourceLink(paper, page, true)).join('')}</p></section>
+      <details class="card bank-answer"><summary><span class="when-closed">הצג פתרון</span><span class="when-open">הסתר פתרון</span></summary>
+      <div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר</p>${q.solution}</div></details>
+      <nav class="bank-nearby" aria-label="שאלות סמוכות באותו מבחן">${nav}</nav></article>`
+  };
+}
+
+// Give dense diagrams room for their original labels on a narrow screen.
+export function prepareExamContent(container) {
+  for (const table of container.querySelectorAll('.bank-content table')) {
+    table.classList.add('data');
+    if (table.closest('.table-wrap')) continue;
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    table.replaceWith(wrap);
+    wrap.append(table);
+  }
+  for (const svg of container.querySelectorAll('figure > svg')) {
+    const width = svg.viewBox.baseVal.width;
+    if (width < 400) continue;
+    const viewport = document.createElement('div');
+    viewport.className = 'bank-figure-viewport';
+    svg.replaceWith(viewport);
+    viewport.append(svg);
+    viewport.style.setProperty('--drawing-width', width + 'px');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bank-figure-zoom';
+    button.textContent = 'הגדלת השרטוט';
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      const expanded = viewport.classList.toggle('expanded');
+      button.setAttribute('aria-pressed', String(expanded));
+      button.textContent = expanded ? 'הקטנת השרטוט' : 'הגדלת השרטוט';
+      viewport.tabIndex = expanded ? 0 : -1;
+    });
+    viewport.after(button);
+  }
+}
+
+export async function examPage(parts) {
+  const catalog = await readJSON('catalog.json');
+  const labels = catalog.topics;
+  const title = 'מאגר שאלות מה״ט';
+  const back = linkBack('#/', 'חזרה לדף הבית');
+  const intro = heading(title, 'מערכות הספק ומתקני חשמל · הנדסאים');
+  if (parts.length === 1 && parts[0] === 'papers') {
+    return { title, back, html: intro + tabs('papers') + paperList(catalog) };
+  }
+  const isTopic = parts[0] === 'topic';
+  const topic = isTopic ? parts[1] : null;
+  if (isTopic && (!Object.hasOwn(labels, topic) || parts.length < 2)) return null;
+  if (!parts.length || (isTopic && parts.length === 2)) {
+    const groups = await Promise.all(catalog.papers.map(async paper =>
+      (await questionsOf(paper)).map(q => ({ paper, q }))));
+    const items = groups.flat();
+    if (!topic) return { title, back, html: intro + tabs('topics') + topicList(items, labels) };
+    return { title: labels[topic], back: linkBack(root, 'חזרה לנושאי התרגול'),
+      html: heading(labels[topic], 'תרגול מבחינות מה״ט') + topicSections(items, topic, labels) };
+  }
+  const path = isTopic ? parts.slice(2) : parts;
+  if (path.length !== 3 && (isTopic || path.length !== 2)) return null;
+  const paper = catalog.papers.find(p => String(p.year) === path[0] && p.id === path[1]);
+  if (!paper) return null;
+  const questions = await questionsOf(paper);
+  if (path.length === 3) {
+    const q = questions.find(item => String(item.number) === path[2]);
+    if (!q || (topic && q.topic !== topic && !q.also.some(t => t.topic === topic))) return null;
+    return exercisePage(paper, questions, q, labels, topic);
+  }
+  return {
+    title: paperLabel(paper), back: linkBack(root + '/papers', 'חזרה לשנים ולמועדים'),
+    html: heading(paperLabel(paper), 'מערכות הספק ומתקני חשמל · שאלון 90624')
+      + `<p class="bank-instructions">${paper.instructions} · ${sourceLink(paper)}</p>`
+      + questionList(questions.map(q => ({paper, q})), (p, q) => root + '/' + paperPath(p) + '/' + q.number, labels)
+  };
+}
