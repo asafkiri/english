@@ -79,6 +79,54 @@
     }
   }
 
+  // Lessons with a tool map reuse its actual SVG symbols beside the corresponding names.
+  function cadToolLabels(symbols) {
+    if (!symbols) return null;
+    const labels = new Map();
+    for (const symbol of symbols.querySelectorAll('symbol[data-labels]')) {
+      for (const label of symbol.dataset.labels.split('|')) labels.set(label, symbol.id);
+    }
+    const alternatives = [...labels.keys()]
+      .sort((a, b) => b.length - a.length)
+      .map(escapeRe);
+    const names = new RegExp(`(^|[^A-Za-z0-9_])(${alternatives.join('|')})(?![A-Za-z0-9_])`, 'g');
+    const skip = 'svg, kbd, code, samp, .cad-label, .katex, .tex, .tex-block, .source, #snap-table';
+
+    return function decorate(container) {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      const changes = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.data.trim() || node.parentElement.closest(skip)) continue;
+        const matches = [...node.data.matchAll(names)];
+        if (matches.length) changes.push({ node, matches });
+      }
+      for (const { node, matches } of changes) {
+        const result = document.createDocumentFragment();
+        let end = 0;
+        for (const match of matches) {
+          const label = match[2];
+          const start = match.index + match[1].length;
+          result.append(node.data.slice(end, start));
+          const tag = document.createElement('bdi');
+          tag.dir = 'ltr';
+          tag.className = 'cad-label';
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('class', 'dia cad-inline');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.setAttribute('focusable', 'false');
+          const use = document.createElementNS(svg.namespaceURI, 'use');
+          use.setAttribute('href', '#' + labels.get(label));
+          svg.append(use);
+          tag.append(svg, label);
+          result.append(tag);
+          end = start + label.length;
+        }
+        result.append(node.data.slice(end));
+        node.replaceWith(result);
+      }
+    };
+  }
+
   const fmtDate = iso => { const [y, m, d] = iso.split('-'); return `${+d}.${+m}.${y}`; };
   const lessonKey = (topic, lesson) => `${topic.id}/${lesson.n}`;
   const lessonHref = (topic, lesson, place) => `#/${topic.id}/${lesson.n}` + (place ? `/${place}` : '');
@@ -398,7 +446,9 @@
     root.querySelectorAll('figure[data-study-view]').forEach(setupDiagramViews);
     const interpolation = root.querySelector('[data-room-slider]');
     if (interpolation) setupRoomInterpolation(interpolation);
-    if (data.quiz.length) setupQuiz(root.querySelector('.quiz'), data.quiz, key, topic, lesson);
+    const decorateTools = cadToolLabels(root.querySelector('.cad-symbols'));
+    if (decorateTools) root.querySelectorAll('.lesson-body, .q-text, .concept-term').forEach(decorateTools);
+    if (data.quiz.length) setupQuiz(root.querySelector('.quiz'), data.quiz, key, topic, lesson, decorateTools);
     if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
     followReader(topic, lesson);
     goToPlace(place);
@@ -717,7 +767,7 @@
     </section>`;
   }
 
-  function setupQuiz(el, quiz, key, topic, lesson) {
+  function setupQuiz(el, quiz, key, topic, lesson, decorateTools) {
     const answers = quiz.map(() => null); // true = right, false = wrong
     const summary = el.querySelector('.quiz-summary');
     let celebrated = false;
@@ -742,10 +792,12 @@
         b.classList.toggle('correct', (b.dataset.answer === 'yes') === q.a);
       });
       const more = q.ref ? `<p><a class="q-ref" href="${lessonHref(topic, lesson, q.ref)}">לקריאה בסיכום</a></p>` : '';
-      item.querySelector('.q-feedback').innerHTML = right
+      const feedback = item.querySelector('.q-feedback');
+      feedback.innerHTML = right
         ? `<p class="q-verdict">נכון!</p><details><summary>למה?</summary><p>${rich(q.explain)}</p>${more}</details>`
         : `<p class="q-verdict">לא נכון. התשובה היא ״${q.a ? 'כן' : 'לא'}״.</p><p>${rich(q.explain)}</p>${more}`;
-      isolateNumbers(item.querySelector('.q-feedback'));
+      decorateTools?.(feedback);
+      isolateNumbers(feedback);
       update();
     }
 

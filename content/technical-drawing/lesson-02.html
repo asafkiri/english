@@ -6,13 +6,148 @@
   פקודות ומספרים שמקלידים כתובים ב־<code> (משמאל לימין), ומקשים ב־<kbd>.
 -->
 
+<svg class="dia cad-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="cad-line" data-labels="Line" viewBox="28 8 30 30">
+      <line class="cad-glyph-stroke" x1="33" y1="33" x2="53" y2="13"/>
+      <polygon class="cad-glyph-point" points="30,30 36,30 36,36 30,36"/>
+      <polygon class="cad-glyph-point" points="50,10 56,10 56,16 50,16"/>
+    </symbol>
+    <symbol id="cad-circle" data-labels="Circle" viewBox="111 9 28 28">
+      <circle class="cad-glyph-stroke" cx="125" cy="23" r="11"/>
+      <line class="cad-glyph-thin" x1="125" y1="23" x2="135" y2="18"/>
+      <circle class="cad-glyph-dot" cx="125" cy="23" r="2"/>
+    </symbol>
+    <symbol id="cad-arc" data-labels="Arc" viewBox="192 8 30 30">
+      <path class="cad-glyph-stroke" d="M218.6 26.9 A12 12 0 0 0 195.4 26.9"/>
+      <circle class="cad-glyph-dot" cx="218.6" cy="26.9" r="2"/>
+      <circle class="cad-glyph-dot" cx="207" cy="18" r="2"/>
+      <circle class="cad-glyph-dot" cx="195.4" cy="26.9" r="2"/>
+    </symbol>
+    <symbol id="cad-rectangle" data-labels="Rectangle" viewBox="275 9 28 28">
+      <polygon class="cad-glyph-stroke" points="278,15 300,15 300,31 278,31"/>
+    </symbol>
+    <symbol id="cad-move" data-labels="Move" viewBox="14.4 112 30 30">
+      <line class="cad-glyph-stroke" x1="29.4" y1="115" x2="29.4" y2="139"/>
+      <line class="cad-glyph-stroke" x1="17.4" y1="127" x2="41.4" y2="127"/>
+      <polygon class="cad-glyph-dot" points="29.4,114 32.4,120 26.4,120"/>
+      <polygon class="cad-glyph-dot" points="29.4,140 26.4,134 32.4,134"/>
+      <polygon class="cad-glyph-dot" points="16.4,127 22.4,124 22.4,130"/>
+      <polygon class="cad-glyph-dot" points="42.4,127 36.4,130 36.4,124"/>
+    </symbol>
+    <symbol id="cad-copy" data-labels="Copy" viewBox="69.1 112 30 30">
+      <polygon class="cad-glyph-thin" points="72.1,122 86.1,122 86.1,136 72.1,136"/>
+      <polygon class="cad-glyph-stroke" points="81.1,116 95.1,116 95.1,130 81.1,130"/>
+    </symbol>
+    <symbol id="cad-fillet" data-labels="Fillet" viewBox="124.8 112 30 30">
+      <line class="cad-glyph-stroke" x1="128.8" y1="139" x2="128.8" y2="126"/>
+      <path class="cad-glyph-stroke" d="M139.8 115 A11 11 0 0 0 128.8 126"/>
+      <line class="cad-glyph-stroke" x1="139.8" y1="115" x2="150.8" y2="115"/>
+    </symbol>
+    <symbol id="cad-offset" data-labels="Offset" viewBox="175.5 111 36 36">
+      <path class="cad-glyph-thin" d="M202.3 136.4 A9 9 0 0 0 184.6 136.4"/>
+      <path class="cad-glyph-stroke" d="M209.2 135.2 A16 16 0 0 0 177.7 135.2"/>
+    </symbol>
+    <symbol id="cad-array" data-labels="Array|Rectangular Array" viewBox="233.2 112 30 30">
+      <polygon class="cad-glyph-stroke" points="236.2,119 242.2,119 242.2,125 236.2,125"/>
+      <polygon class="cad-glyph-stroke" points="236.2,128 242.2,128 242.2,134 236.2,134"/>
+      <polygon class="cad-glyph-stroke" points="245.2,119 251.2,119 251.2,125 245.2,125"/>
+      <polygon class="cad-glyph-stroke" points="245.2,128 251.2,128 251.2,134 245.2,134"/>
+      <polygon class="cad-glyph-stroke" points="254.2,119 260.1,119 260.1,125 254.2,125"/>
+      <polygon class="cad-glyph-stroke" points="254.2,128 260.1,128 260.1,134 254.2,134"/>
+    </symbol>
+    <symbol id="cad-erase" data-labels="Erase" viewBox="288.9 114 28 28">
+      <polygon class="cad-glyph-stroke" points="291.9,132 303.9,118 313.9,126 301.9,140"/>
+      <line class="cad-glyph-thin" x1="297.9" y1="125" x2="307.9" y2="133"/>
+    </symbol>
+    <symbol id="cad-snap-mode" data-labels="Snap Mode" viewBox="21 9 28 28">
+      <circle class="cad-glyph-dot" cx="26" cy="14" r="1.6"/>
+      <circle class="cad-glyph-dot" cx="26" cy="23" r="1.6"/>
+      <circle class="cad-glyph-dot" cx="26" cy="32" r="1.6"/>
+      <circle class="cad-glyph-dot" cx="35" cy="14" r="1.6"/>
+      <circle class="cad-glyph-dot" cx="35" cy="23" r="1.6"/>
+      <circle class="cad-glyph-dot" cx="35" cy="32" r="1.6"/>
+      <circle class="cad-glyph-dot" cx="44" cy="14" r="1.6"/>
+      <circle class="cad-glyph-dot" cx="44" cy="23" r="1.6"/>
+      <circle class="cad-glyph-dot" cx="44" cy="32" r="1.6"/>
+    </symbol>
+    <symbol id="cad-ortho" data-labels="Ortho" viewBox="86 8 28 28">
+      <path class="cad-glyph-stroke" d="M90 12 L90 32 L110 32"/>
+      <polyline class="cad-glyph-thin" points="90,26 96,26 96,32"/>
+    </symbol>
+    <symbol id="cad-polar" data-labels="Polar Tracking|Polar" viewBox="149 8 30 30">
+      <line class="cad-glyph-stroke" x1="152" y1="32" x2="176" y2="32"/>
+      <line class="cad-glyph-stroke" x1="152" y1="32" x2="170" y2="14"/>
+      <path class="cad-glyph-thin" d="M165 32 A13 13 0 0 0 161.2 22.8"/>
+    </symbol>
+    <symbol id="cad-tracking" data-labels="Object Snap Tracking" viewBox="211 7 32 32">
+      <line class="cad-glyph-dash" x1="214" y1="24" x2="240" y2="24"/>
+      <line class="cad-glyph-dash" x1="227" y1="10" x2="227" y2="36"/>
+      <polygon class="cad-glyph-stroke" points="223,20 231,20 231,28 223,28"/>
+    </symbol>
+    <symbol id="cad-object-snap" data-labels="Object Snap" viewBox="275 7 32 32">
+      <polygon class="cad-glyph-stroke" points="284,16 298,16 298,30 284,30"/>
+      <line class="cad-glyph-thin" x1="291" y1="10" x2="291" y2="36"/>
+      <line class="cad-glyph-thin" x1="278" y1="23" x2="304" y2="23"/>
+    </symbol>
+    <symbol id="cad-endpoint" data-labels="Endpoint" viewBox="0 0 24 24">
+      <rect class="cad-glyph-snap" x="6" y="6" width="12" height="12"/>
+    </symbol>
+    <symbol id="cad-midpoint" data-labels="Midpoint" viewBox="0 0 24 24">
+      <path class="cad-glyph-snap" d="m12 4 8 15H4z"/>
+    </symbol>
+    <symbol id="cad-center" viewBox="0 0 24 24">
+      <circle class="cad-glyph-snap" cx="12" cy="12" r="7"/>
+    </symbol>
+    <symbol id="cad-intersection" data-labels="Intersection" viewBox="0 0 24 24">
+      <path class="cad-glyph-snap" d="m5 5 14 14m0-14L5 19"/>
+    </symbol>
+    <symbol id="cad-quadrant" data-labels="Quadrant" viewBox="0 0 24 24">
+      <path class="cad-glyph-snap" d="m12 3 9 9-9 9-9-9z"/>
+    </symbol>
+    <symbol id="cad-chamfer" data-labels="Chamfer" viewBox="0 0 24 24">
+      <path class="cad-glyph-stroke" d="M3 21v-9l9-9h9"/>
+    </symbol>
+    <symbol id="cad-polar-array" data-labels="Polar Array" viewBox="0 0 24 24">
+      <circle class="cad-glyph-thin" cx="12" cy="12" r="8" stroke-dasharray="2 2"/>
+      <path class="cad-glyph-stroke" d="M9.5 1.5h5v5h-5zM18 13l4 3-3 4-4-3zM5 13l4 3-3 4-4-3z"/>
+      <circle class="cad-glyph-dot" cx="12" cy="12" r="1.5"/>
+    </symbol>
+    <symbol id="cad-close-array" data-labels="Close Array" viewBox="0 0 24 24">
+      <path class="cad-glyph-snap" d="m3 12 6 6L21 5"/>
+    </symbol>
+    <symbol id="cad-arc-center" data-labels="Start, Center, End" viewBox="0 0 24 24">
+      <path class="cad-glyph-stroke" d="M3 18A15 15 0 0 1 18 3"/>
+      <path class="cad-glyph-dash" d="M3 18h15V3"/>
+      <circle class="cad-glyph-dot" cx="3" cy="18" r="2"/>
+      <circle class="cad-glyph-dot" cx="18" cy="3" r="2"/>
+      <rect class="cad-glyph-point" x="16" y="16" width="4" height="4"/>
+    </symbol>
+    <symbol id="cad-arc-direction" data-labels="Start, End, Direction" viewBox="0 0 24 24">
+      <path class="cad-glyph-stroke" d="M3 18A15 15 0 0 1 18 3"/>
+      <path class="cad-glyph-dash" d="M3 18V4"/>
+      <path class="cad-glyph-thin" d="m1 7 2-4 3 4"/>
+      <circle class="cad-glyph-dot" cx="3" cy="18" r="2"/>
+      <circle class="cad-glyph-dot" cx="18" cy="3" r="2"/>
+    </symbol>
+    <symbol id="cad-arc-continue" data-labels="Arc Continue|Continue" viewBox="0 0 24 24">
+      <path class="cad-glyph-thin" d="M2 20l7-7"/>
+      <path class="cad-glyph-stroke" d="M9 13Q16 6 22 8"/>
+      <circle class="cad-glyph-dot" cx="9" cy="13" r="2"/>
+    </symbol>
+    <symbol id="cad-menu" data-labels="תפריט שלושת הקווים" viewBox="0 0 24 24">
+      <path class="cad-glyph-stroke" d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+  </defs>
+</svg>
+
 <section id="setup" data-title="לפני שמתחילים">
   <h2>לפני שמתחילים</h2>
   <p class="lead">בשיעור לומדים את הכפתורים של AutoCAD דרך התרגילים בדפים 9–13 של החוברת. כל התרגילים נבנים באותו קובץ, זה ליד זה.</p>
   <ul>
     <li>עובדים בלשונית <strong>Model</strong> שבתחתית, ובלשונית <strong>Home</strong> שבסרגל העליון.</li>
-    <li id="ortho-or-polar"><strong>Ortho</strong> לקווים ישרים, <strong>Polar</strong> לזוויות; בכל תרגיל כתוב איזה מהם. <strong>Snap Mode</strong> כבוי, ו־<strong>Object Snap</strong> פעיל.</li>
-    <li id="cmdline">שורת הפקודה, השורה הלבנה בתחתית, נשארת גלויה: קוראים בה מה התוכנה מבקשת, ולוחצים בה על אפשרויות כמו Radius או Dimensions. אם היא נעלמה: <kbd>Ctrl+9</kbd>.</li>
+    <li id="ortho-or-polar"><strong>Ortho</strong> לקווים אופקיים ואנכיים, <strong>Polar</strong> לזוויות; בכל תרגיל כתוב איזה מהם. <strong>Snap Mode</strong> כבוי, ו־<strong>Object Snap</strong> פעיל.</li>
+    <li id="cmdline">שורת הפקודה, השורה הלבנה בתחתית, נשארת גלויה: קוראים בה מה התוכנה מבקשת, ולוחצים בה על אפשרויות כמו <samp>Radius</samp> או <samp>Dimensions</samp>. אם היא נעלמה: <kbd>Ctrl+9</kbd>.</li>
     <li id="wheel">גלגלת קדימה או אחורה: זום. לחיצה ממושכת על הגלגלת וגרירה: הזזת התצוגה. <kbd>Ctrl+S</kbd> שומר באותו קובץ; בפעם הראשונה בוחרים שם ותיקייה.</li>
   </ul>
   <p class="note" id="how-to-read"><strong>איך קוראים את השלבים:</strong> בכל תרגיל יש ציור קטן לכל שלב. מה שנוסף באותו שלב <strong>ירוק</strong>, ומה שכבר היה אפור. קו עזר מקווקו, וכשמוחקים אותו הוא כתום. נקודה כתומה: נקודת ההתחלה, או הנקודה שלוחצים עליה.</p>
@@ -26,77 +161,55 @@
       <rect class="dlg" x="0" y="0" width="332" height="96" rx="6"/>
       <rect class="dlg-bar" x="1" y="74" width="330" height="21" rx="5"/>
       <text class="dlg-tb" x="166" y="89" text-anchor="middle">Draw</text>
-      <line class="ico" x1="33" y1="33" x2="53" y2="13"/>
-      <polygon class="ico-pt" points="30,30 36,30 36,36 30,36"/>
-      <polygon class="ico-pt" points="50,10 56,10 56,16 50,16"/>
+      <use href="#cad-line" x="28" y="8" width="30" height="30"/>
       <text class="dlg-t sm" x="43" y="53" text-anchor="middle">Line</text>
       <circle class="num-dot" cx="64" cy="10" r="8"/>
       <text class="num-t" x="64" y="14" text-anchor="middle">1</text>
-      <circle class="ico" cx="125" cy="23" r="11"/>
-      <line class="ico-thin" x1="125" y1="23" x2="135" y2="18"/>
-      <circle class="ico-dot" cx="125" cy="23" r="2"/>
+      <use href="#cad-circle" x="111" y="9" width="28" height="28"/>
       <text class="dlg-t sm" x="125" y="53" text-anchor="middle">Circle</text>
       <text class="dlg-t" x="125" y="67" text-anchor="middle">▾</text>
       <circle class="num-dot" cx="146" cy="10" r="8"/>
       <text class="num-t" x="146" y="14" text-anchor="middle">2</text>
-      <path class="ico" d="M218.6 26.9 A12 12 0 0 0 195.4 26.9"/>
-      <circle class="ico-dot" cx="218.6" cy="26.9" r="2"/>
-      <circle class="ico-dot" cx="207" cy="18" r="2"/>
-      <circle class="ico-dot" cx="195.4" cy="26.9" r="2"/>
+      <use href="#cad-arc" x="192" y="8" width="30" height="30"/>
       <text class="dlg-t sm" x="207" y="53" text-anchor="middle">Arc</text>
       <text class="dlg-t" x="207" y="67" text-anchor="middle">▾</text>
       <circle class="num-dot" cx="228" cy="10" r="8"/>
       <text class="num-t" x="228" y="14" text-anchor="middle">3</text>
-      <polygon class="ico" points="278,15 300,15 300,31 278,31"/>
+      <use href="#cad-rectangle" x="275" y="9" width="28" height="28"/>
       <text class="dlg-t sm" x="289" y="53" text-anchor="middle">Rectangle</text>
       <circle class="num-dot" cx="310" cy="10" r="8"/>
       <text class="num-t" x="310" y="14" text-anchor="middle">4</text>
       <rect class="dlg" x="0" y="104" width="332.2" height="96" rx="6"/>
       <rect class="dlg-bar" x="1" y="178" width="330.2" height="21" rx="5"/>
       <text class="dlg-tb" x="166.1" y="193" text-anchor="middle">Modify</text>
-      <line class="ico" x1="29.4" y1="115" x2="29.4" y2="139"/>
-      <line class="ico" x1="17.4" y1="127" x2="41.4" y2="127"/>
-      <polygon class="ico-dot" points="29.4,114 32.4,120 26.4,120"/>
-      <polygon class="ico-dot" points="29.4,140 26.4,134 32.4,134"/>
-      <polygon class="ico-dot" points="16.4,127 22.4,124 22.4,130"/>
-      <polygon class="ico-dot" points="42.4,127 36.4,130 36.4,124"/>
+      <use href="#cad-move" x="14.4" y="112" width="30" height="30"/>
       <text class="dlg-t sm" x="29.4" y="157" text-anchor="middle">Move</text>
       <circle class="num-dot" cx="50.4" cy="114" r="8"/>
       <text class="num-t" x="50.4" y="118" text-anchor="middle">1</text>
-      <polygon class="ico-thin" points="72.1,122 86.1,122 86.1,136 72.1,136"/>
-      <polygon class="ico" points="81.1,116 95.1,116 95.1,130 81.1,130"/>
+      <use href="#cad-copy" x="69.1" y="112" width="30" height="30"/>
       <text class="dlg-t sm" x="84.1" y="157" text-anchor="middle">Copy</text>
       <circle class="num-dot" cx="105.1" cy="114" r="8"/>
       <text class="num-t" x="105.1" y="118" text-anchor="middle">2</text>
-      <line class="ico" x1="128.8" y1="139" x2="128.8" y2="126"/>
-      <path class="ico" d="M139.8 115 A11 11 0 0 0 128.8 126"/>
-      <line class="ico" x1="139.8" y1="115" x2="150.8" y2="115"/>
+      <use href="#cad-fillet" x="124.8" y="112" width="30" height="30"/>
       <text class="dlg-t sm" x="138.8" y="157" text-anchor="middle">Fillet</text>
       <text class="dlg-t" x="138.8" y="171" text-anchor="middle">▾</text>
       <circle class="num-dot" cx="159.8" cy="114" r="8"/>
       <text class="num-t" x="159.8" y="118" text-anchor="middle">3</text>
-      <path class="ico-thin" d="M202.3 136.4 A9 9 0 0 0 184.6 136.4"/>
-      <path class="ico" d="M209.2 135.2 A16 16 0 0 0 177.7 135.2"/>
+      <use href="#cad-offset" x="175.5" y="111" width="36" height="36"/>
       <text class="dlg-t sm" x="193.5" y="157" text-anchor="middle">Offset</text>
       <circle class="num-dot" cx="214.5" cy="114" r="8"/>
       <text class="num-t" x="214.5" y="118" text-anchor="middle">4</text>
-      <polygon class="ico" points="236.2,119 242.2,119 242.2,125 236.2,125"/>
-      <polygon class="ico" points="236.2,128 242.2,128 242.2,134 236.2,134"/>
-      <polygon class="ico" points="245.2,119 251.2,119 251.2,125 245.2,125"/>
-      <polygon class="ico" points="245.2,128 251.2,128 251.2,134 245.2,134"/>
-      <polygon class="ico" points="254.2,119 260.1,119 260.1,125 254.2,125"/>
-      <polygon class="ico" points="254.2,128 260.1,128 260.1,134 254.2,134"/>
+      <use href="#cad-array" x="233.2" y="112" width="30" height="30"/>
       <text class="dlg-t sm" x="248.2" y="157" text-anchor="middle">Array</text>
       <text class="dlg-t" x="248.2" y="171" text-anchor="middle">▾</text>
       <circle class="num-dot" cx="269.1" cy="114" r="8"/>
       <text class="num-t" x="269.1" y="118" text-anchor="middle">5</text>
-      <polygon class="ico" points="291.9,132 303.9,118 313.9,126 301.9,140"/>
-      <line class="ico-thin" x1="297.9" y1="125" x2="307.9" y2="133"/>
+      <use href="#cad-erase" x="288.9" y="114" width="28" height="28"/>
       <text class="dlg-t sm" x="302.9" y="157" text-anchor="middle">Erase</text>
       <circle class="num-dot" cx="323.9" cy="114" r="8"/>
       <text class="num-t" x="323.9" y="118" text-anchor="middle">6</text>
     </svg>
-    <figcaption class="small muted">המספרים מתאימים לטבלאות. חץ קטן מתחת לכפתור פותח שיטות נוספות.</figcaption>
+    <figcaption class="small muted">אותם סמלים מופיעים בטבלאות ובשלבי התרגיל. חץ קטן מתחת לכפתור פותח שיטות נוספות.</figcaption>
   </figure>
   <h3 id="draw-map">Draw: מציירים</h3>
   <div class="table-wrap">
@@ -134,38 +247,23 @@
     <svg class="dia" viewBox="-4 -4 338 92" role="img" aria-label="כפתורי המצב בתחתית המסך: Snap Mode עם F9 כבוי; Ortho עם F8 דולק; Polar Tracking עם F10 כבוי; Object Snap Tracking עם F11 דולק; Object Snap עם F3 דולק. כפתור דולק מסומן ברקע כחול">
       <rect class="dlg" x="0" y="0" width="330" height="46" rx="6"/>
       <rect class="tgl" x="6" y="5" width="58" height="36" rx="5"/>
-      <circle class="ico-dot" cx="26" cy="14" r="1.6"/>
-      <circle class="ico-dot" cx="26" cy="23" r="1.6"/>
-      <circle class="ico-dot" cx="26" cy="32" r="1.6"/>
-      <circle class="ico-dot" cx="35" cy="14" r="1.6"/>
-      <circle class="ico-dot" cx="35" cy="23" r="1.6"/>
-      <circle class="ico-dot" cx="35" cy="32" r="1.6"/>
-      <circle class="ico-dot" cx="44" cy="14" r="1.6"/>
-      <circle class="ico-dot" cx="44" cy="23" r="1.6"/>
-      <circle class="ico-dot" cx="44" cy="32" r="1.6"/>
+      <use href="#cad-snap-mode" x="21" y="9" width="28" height="28"/>
       <text class="dlg-t sm" x="35" y="62" text-anchor="middle">Snap Mode</text>
       <text class="dlg-t off" x="35" y="78" text-anchor="middle">F9</text>
       <rect class="tgl-on" x="70" y="5" width="58" height="36" rx="5"/>
-      <path class="ico" d="M90 12 L90 32 L110 32"/>
-      <polyline class="ico-thin" points="90,26 96,26 96,32"/>
+      <use href="#cad-ortho" x="86" y="8" width="28" height="28"/>
       <text class="dlg-t sm" x="99" y="62" text-anchor="middle">Ortho</text>
       <text class="dlg-t tb" x="99" y="78" text-anchor="middle">F8</text>
       <rect class="tgl" x="134" y="5" width="58" height="36" rx="5"/>
-      <line class="ico" x1="152" y1="32" x2="176" y2="32"/>
-      <line class="ico" x1="152" y1="32" x2="170" y2="14"/>
-      <path class="ico-thin" d="M165 32 A13 13 0 0 0 161.2 22.8"/>
+      <use href="#cad-polar" x="149" y="8" width="30" height="30"/>
       <text class="dlg-t sm" x="163" y="62" text-anchor="middle">Polar</text>
       <text class="dlg-t off" x="163" y="78" text-anchor="middle">F10</text>
       <rect class="tgl-on" x="198" y="5" width="58" height="36" rx="5"/>
-      <line class="ico-dash" x1="214" y1="24" x2="240" y2="24"/>
-      <line class="ico-dash" x1="227" y1="10" x2="227" y2="36"/>
-      <polygon class="ico" points="223,20 231,20 231,28 223,28"/>
+      <use href="#cad-tracking" x="211" y="7" width="32" height="32"/>
       <text class="dlg-t sm" x="227" y="62" text-anchor="middle">Tracking</text>
       <text class="dlg-t tb" x="227" y="78" text-anchor="middle">F11</text>
       <rect class="tgl-on" x="262" y="5" width="58" height="36" rx="5"/>
-      <polygon class="ico" points="284,16 298,16 298,30 284,30"/>
-      <line class="ico-thin" x1="291" y1="10" x2="291" y2="36"/>
-      <line class="ico-thin" x1="278" y1="23" x2="304" y2="23"/>
+      <use href="#cad-object-snap" x="275" y="7" width="32" height="32"/>
       <text class="dlg-t sm" x="291" y="62" text-anchor="middle">Object Snap</text>
       <text class="dlg-t tb" x="291" y="78" text-anchor="middle">F3</text>
     </svg>
@@ -393,7 +491,7 @@
       <line class="cad-new" x1="20.7" y1="0" x2="-20.7" y2="-82.7"/>
       <line class="cad-new" x1="62" y1="0" x2="103.3" y2="-82.7"/>
       <line class="cad-new" x1="103.3" y1="0" x2="62" y2="-82.7"/>
-    </svg><div><strong>ארבעה איקסים.</strong> מכבים Ortho, כדי שהעכבר ינוע באלכסון. כל קו ב־Line, בין נקודות רבע של שני מעגלים סמוכים: למעלה, מהנקודה העליונה של המעגל השמאלי העליון לתחתונה של הימני העליון, ומהתחתונה לעליונה. כך גם למטה, משמאל ומימין.</div></li>
+    </svg><div><strong>ארבעה איקסים.</strong> אם Ortho דולק, מכבים אותו בכפתור שבסרגל התחתון או בלחיצה על <kbd>F8</kbd>, כדי שאפשר יהיה לצייר באלכסון. בוחרים Line ומחברים שתי נקודות רבע (Quadrant) במעגלים סמוכים: למעלה, מהנקודה העליונה של המעגל השמאלי העליון לתחתונה של הימני העליון, ומהתחתונה לעליונה. כך גם למטה, משמאל ומימין.</div></li>
     <li id="p9c-5"><svg class="dia st" viewBox="-25.7 -108.3 134 134" role="img" aria-label="שלב 5: אלכסונים וצלב בריבוע האמצעי">
       <polygon class="cad-old" points="0,0 82.7,0 82.7,-82.7 0,-82.7"/>
       <circle class="cad-old" cx="0" cy="0" r="20.7"/>
@@ -420,7 +518,7 @@
       <line class="cad-new" x1="20.7" y1="-62" x2="62" y2="-20.7"/>
       <line class="cad-new" x1="41.3" y1="-20.7" x2="41.3" y2="-62"/>
       <line class="cad-new" x1="20.7" y1="-41.3" x2="62" y2="-41.3"/>
-    </svg><div><strong>הריבוע האמצעי.</strong> שני אלכסונים בין נקודות החיתוך שבפינותיו (Intersection), וצלב: קו עומד מאמצע הקו השוכב שמעל המעגלים התחתונים לאמצע הקו שמתחת לעליונים, וקו שוכב מאמצע הקו העומד הפנימי השמאלי לאמצע הימני.</div></li>
+    </svg><div><strong>הריבוע האמצעי.</strong> ב־Line מחברים את נקודות החיתוך (Intersection) שבפינות ליצירת שני אלכסונים. לצלב נעזרים בסימון האמצע (Midpoint): קו עומד מאמצע הקו השוכב שמעל המעגלים התחתונים לאמצע הקו שמתחת לעליונים, וקו שוכב מאמצע הקו העומד הפנימי השמאלי לאמצע הימני.</div></li>
   </ol>
   <p class="callout" id="p9c-check"><strong>בדיקה:</strong> ארבעה מעגלים ברדיוס 50, ו־200 בין מרכזים סמוכים; המעטפת כולה 300 על 300. שישה קווים מלאים בכל כיוון, באורך 200, ברווחים של 50, 50, 100, 50 ו־50. לריבוע המרכזי צלע 100.</p>
   <p class="note" id="offset-source">ב־Offset בוחרים בכל פעם את הצלע המקורית, וההעתקים במרחק 50 ממנה. לא ממשיכים להעתיק מהקו החדש: הרווח באמצע הוא 100, ואין בו קו מלא.</p>
@@ -581,7 +679,7 @@
       <line class="cad-new" x1="12.4" y1="-70.3" x2="27.9" y2="-55.8"/>
       <line class="cad-new" x1="43.4" y1="-26.9" x2="43.4" y2="-55.8"/>
       <line class="cad-new" x1="27.9" y1="-41.3" x2="58.9" y2="-41.3"/>
-    </svg><div><strong>קווים פנימיים.</strong> מכל פינה של המלבן הפנימי לפינה הקרובה של המלבן הקטן, ובתוך המלבן הקטן קו עומד וקו שוכב, מאמצע צלע לאמצע הצלע שמולה.</div></li>
+    </svg><div><strong>קווים פנימיים.</strong> ב־Line מחברים מכל פינה של המלבן הפנימי לפינה הקרובה של המלבן הקטן, ובתוך המלבן הקטן קו עומד וקו שוכב, מאמצע צלע לאמצע הצלע שמולה.</div></li>
     <li id="p9f-9"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 9: ארבעה קוטרים">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <polygon class="cad-old" points="12.4,-12.4 74.4,-12.4 74.4,-70.3 12.4,-70.3"/>
@@ -601,7 +699,7 @@
       <line class="cad-new" x1="43.4" y1="-70.3" x2="43.4" y2="-82.7"/>
       <line class="cad-new" x1="43.4" y1="-12.4" x2="43.4" y2="0"/>
       <line class="cad-new" x1="74.4" y1="-41.3" x2="124" y2="-41.3"/>
-    </svg><div><strong>ארבעה קוטרים.</strong> מדליקים שוב Ortho. מאמצע כל צלע של המלבן הפנימי, קו ישר עד המסגרת: משמאל, למעלה ולמטה <code>30</code>, ומימין <code>120</code>. כל קו כזה הוא קוטר של מעגל.</div></li>
+    </svg><div><strong>ארבעה קוטרים.</strong> מדליקים שוב Ortho ובוחרים Line. מאמצע כל צלע של המלבן הפנימי, קו ישר עד המסגרת: משמאל, למעלה ולמטה <code>30</code>, ומימין <code>120</code>. כל קו כזה הוא קוטר של מעגל.</div></li>
     <li id="p9f-10"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 10: המעגלים: R15, R60 ו־R10">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <polygon class="cad-old" points="12.4,-12.4 74.4,-12.4 74.4,-70.3 12.4,-70.3"/>
@@ -843,7 +941,7 @@
       <line class="cad-aux" x1="0" y1="0" x2="-108.5" y2="0"/>
       <line class="cad-new" x1="0" y1="0" x2="7.8" y2="0"/>
       <polyline class="cad-new" points="0,0 0,15.5 7.8,15.5"/>
-    </svg><div><strong>המשקוף ליד הציר.</strong> מהציר ימינה <code>5</code>. ושוב מהציר: למטה <code>10</code>, ימינה <code>5</code>.</div></li>
+    </svg><div><strong>המשקוף ליד הציר.</strong> ב־Line מציירים מהציר ימינה <code>5</code>. ושוב מהציר: למטה <code>10</code>, ימינה <code>5</code>.</div></li>
     <li id="door-s4"><svg class="dia st" viewBox="-121.2 -113.5 134 134" role="img" aria-label="שלב 4: המשקוף הרחוק">
       <polygon class="cad-old" points="0,0 0,-108.5 -7.8,-108.5 -7.8,0"/>
       <line class="cad-aux" x1="0" y1="0" x2="-108.5" y2="0"/>
@@ -851,7 +949,7 @@
       <polyline class="cad-old" points="0,0 0,15.5 7.8,15.5"/>
       <line class="cad-new" x1="-108.5" y1="0" x2="-116.2" y2="0"/>
       <polyline class="cad-new" points="-108.5,0 -108.5,15.5 -116.2,15.5"/>
-    </svg><div><strong>המשקוף הרחוק.</strong> מקצה קו העזר שמאלה <code>5</code>. ושוב מאותו קצה: למטה <code>10</code>, שמאלה <code>5</code>.</div></li>
+    </svg><div><strong>המשקוף הרחוק.</strong> ב־Line מציירים מקצה קו העזר שמאלה <code>5</code>. ושוב מאותו קצה: למטה <code>10</code>, שמאלה <code>5</code>.</div></li>
     <li id="door-s5"><svg class="dia st" viewBox="-121.2 -113.5 134 134" role="img" aria-label="שלב 5: קשת Start, End, Direction">
       <polygon class="cad-old" points="0,0 0,-108.5 -7.8,-108.5 -7.8,0"/>
       <line class="cad-aux" x1="0" y1="0" x2="-108.5" y2="0"/>
@@ -925,7 +1023,7 @@
   <ol class="steps">
     <li>מכבים Ortho, ומדליקים Polar Tracking בכפתור או ב־<kbd>F10</kbd>, רק אם הוא כבוי.</li>
     <li>בחץ שליד Polar Tracking בוחרים את השורה <code>10, 20, 30, 40…</code>: קפיצות של 10°.</li>
-    <li>ב־Tracking Settings, בלשונית Polar Tracking, בוחרים Absolute באזור Polar Angle Measurement: הזווית נמדדת מהאופקי ימינה.</li>
+    <li>ב־Tracking Settings, בלשונית <samp>Polar Tracking</samp>, בוחרים Absolute באזור <samp>Polar Angle Measurement</samp>: הזווית נמדדת מהאופקי ימינה.</li>
   </ol>
   <div class="table-wrap" id="fan-lines">
     <table class="data">
@@ -951,7 +1049,7 @@
       <circle class="vx" cx="0" cy="0" r="3.4"/>
       <line class="cad-new" x1="0" y1="0" x2="-18.4" y2="50.5"/>
       <line class="cad-new" x1="0" y1="0" x2="34.5" y2="41.1"/>
-    </svg><div><strong>שני הקווים התחתונים.</strong> מאותו מרכז: 250° ו־<code>30</code>; ושוב 310° ו־<code>30</code>.</div></li>
+    </svg><div><strong>שני הקווים התחתונים.</strong> ב־Line, מאותו מרכז: 250° ו־<code>30</code>; ושוב 310° ו־<code>30</code>.</div></li>
     <li id="fans-3"><svg class="dia st" viewBox="-67 -76.6 134 135.3" role="img" aria-label="שלב 3: קשת עליונה: Start, Center, End">
       <line class="cad-old" x1="0" y1="0" x2="62" y2="-35.8"/>
       <line class="cad-old" x1="0" y1="0" x2="-62" y2="-35.8"/>
@@ -966,7 +1064,7 @@
       <line class="cad-old" x1="0" y1="0" x2="34.5" y2="41.1"/>
       <path class="cad-old" d="M62 -35.8 A71.6 71.6 0 0 0 -62 -35.8"/>
       <path class="cad-new" d="M-18.4 50.5 A53.7 53.7 0 0 0 34.5 41.1"/>
-    </svg><div><strong>הקשת התחתונה.</strong> Start: הקצה של הקו התחתון השמאלי. Center: הנקודה המשותפת. End: הקצה של הקו התחתון הימני.</div></li>
+    </svg><div><strong>הקשת התחתונה.</strong> בתפריט Arc בוחרים שוב Start, Center, End. Start: הקצה של הקו התחתון השמאלי. Center: הנקודה המשותפת. End: הקצה של הקו התחתון הימני.</div></li>
   </ol>
   <p class="callout" id="arc-ccw"><strong>ב־Start, Center, End הקשת נבנית נגד כיוון השעון,</strong> מ־Start אל End. לכן הסדר חשוב: מתחילים בקצה הלא נכון, ויוצאת הקשת המשלימה, מהצד השני.</p>
   <p class="note" id="fans-check"><strong>בדיקה:</strong> מניפה עליונה ברדיוס 40 ובזווית 120°, ומניפה תחתונה ברדיוס 30 ובזווית 60°. קצות הקשת הם קצות הקווים החיצוניים, וה־Center הוא נקודת המפגש שלהם.</p>
@@ -1020,12 +1118,12 @@
       <polyline class="cad-old" points="0,-92 0,0 92,0 92,-92"/>
       <circle class="vx" cx="46" cy="-92" r="3.4"/>
       <path class="cad-new" d="M92 -92 A46 46 0 0 0 0 -92"/>
-    </svg><div><strong>חצי מעגל.</strong> End: ראש הדופן השמאלית. נוצר חצי מעגל ברדיוס 20.</div></li>
+    </svg><div><strong>חצי מעגל.</strong> ממשיכים באותה פקודת Arc. כשהתוכנה מבקשת End, לוחצים על ראש הדופן השמאלית. נוצר חצי מעגל ברדיוס 20.</div></li>
     <li id="head-4"><svg class="dia st" viewBox="-5 -143 102 148" role="img" aria-label="שלב 4: עיגול R15 באותו מרכז">
       <polyline class="cad-old" points="0,-92 0,0 92,0 92,-92"/>
       <path class="cad-old" d="M92 -92 A46 46 0 0 0 0 -92"/>
       <circle class="cad-new" cx="46" cy="-92" r="34.5"/>
-    </svg><div><strong>החור.</strong> Circle, Center, Radius: מרחפים על הקשת כדי לזהות את המרכז, לוחצים על סימון Center, ומקלידים <code>15</code>.</div></li>
+    </svg><div><strong>החור.</strong> Circle, Center, Radius: מרחפים על הקשת כדי לזהות את המרכז, לוחצים על סימון <bdi class="cad-label" dir="ltr"><svg class="dia cad-inline" aria-hidden="true" focusable="false"><use href="#cad-center"/></svg>Center</bdi>, ומקלידים <code>15</code>.</div></li>
   </ol>
   <p class="callout" id="head-check"><strong>בדיקה:</strong> רוחב 40; גובה כולל <span class="tex">40 + 20 = 60</span>; בין העיגול לקשת נשאר <span class="tex">20 - 15 = 5</span>.</p>
 </section>
@@ -1132,7 +1230,7 @@
       <path class="cad-old" d="M32.9 -65.7 A32.9 32.9 0 1 0 0 -98.6"/>
       <circle class="cad-new" cx="32.9" cy="-98.6" r="16.4"/>
       <circle class="vx" cx="32.9" cy="-98.6" r="3.4"/>
-    </svg><div><strong>העיגול הפנימי.</strong> Circle, Center, Radius. מרחפים על הקשת, לוחצים על סימון Center שבמרכז, ומקלידים <code>50</code>. לא בוחרים מרכז לפי העין.</div></li>
+    </svg><div><strong>העיגול הפנימי.</strong> Circle, Center, Radius. מרחפים על הקשת, לוחצים על סימון <bdi class="cad-label" dir="ltr"><svg class="dia cad-inline" aria-hidden="true" focusable="false"><use href="#cad-center"/></svg>Center</bdi> שבמרכז, ומקלידים <code>50</code>. לא בוחרים מרכז לפי העין.</div></li>
     <li id="p11-4"><svg class="dia st" viewBox="-6.1 -50.4 134 56.5" role="img" aria-label="שלב 4: Rectangular Array: עמודות 5, Between 220">
       <polyline class="cad-old" points="11.1,-22.1 11.1,0 0,0 0,-33.2"/>
       <path class="cad-old" d="M11.1 -22.1 A11.1 11.1 0 1 0 0 -33.2"/>
@@ -1149,7 +1247,7 @@
       <polyline class="cad-new" points="108.5,-22.1 108.5,0 97.4,0 97.4,-33.2"/>
       <path class="cad-new" d="M108.5 -22.1 A11.1 11.1 0 1 0 97.4 -33.2"/>
       <circle class="cad-new" cx="108.5" cy="-33.2" r="5.5"/>
-    </svg><div><strong>חמש צורות.</strong> החץ של Array, Rectangular Array. בוחרים את כל הצורה בחלון משמאל לימין, ו־<kbd>Enter</kbd>. בלשונית Array Creation, בכל שדה מקלידים ו־<kbd>Enter</kbd>; בסוף Close Array.</div></li>
+    </svg><div><strong>חמש צורות.</strong> החץ של Array, Rectangular Array. בוחרים את כל הצורה בחלון משמאל לימין, ו־<kbd>Enter</kbd>. בלשונית <samp>Array Creation</samp>, בכל שדה מקלידים ו־<kbd>Enter</kbd>; בסוף Close Array.</div></li>
   </ol>
   <ul class="pills" id="p11-array">
     <li>Rows <code>1</code></li><li>Columns <code>5</code></li><li>Between <code>220</code></li>
@@ -1301,7 +1399,7 @@
       <path class="cad-new" d="M30.2 22.7 A22.7 22.7 0 0 0 30.2 -22.7"/>
       <path class="cad-new" d="M30.2 30.2 A30.2 30.2 0 0 0 30.2 -30.2"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>Polar Array.</strong> החץ של Array, Polar Array. בוחרים בחלון את כל היחידה, תשעה חלקים, ו־<kbd>Enter</kbd>. המרכז: הקצה התחתון של קו 1. ב־Array Creation ממלאים את השדות, ובסוף Close Array.</div></li>
+    </svg><div><strong>Polar Array.</strong> החץ של Array, Polar Array. בוחרים בחלון את כל היחידה, תשעה חלקים, ו־<kbd>Enter</kbd>. המרכז: הקצה התחתון של קו 1. ב־<samp>Array Creation</samp> ממלאים את השדות, ובסוף Close Array.</div></li>
   </ol>
   <ul class="pills" id="loops-array">
     <li>Items <code>4</code></li><li>Fill Angle <code>360</code></li><li>Rotate Items פעיל</li>
@@ -1385,7 +1483,7 @@
 <section id="i-shapes" data-title="דף 12: שמונה צורות I">
   <h2>דף 12 | שמונה צורות I</h2>
   <p class="source">החוברת, דף 12, התרגיל האמצעי</p>
-  <p class="lead">צורת I אחת, ואז <strong>Copy</strong> עם Array ו־Fit: שמונה צורות, והאחרונה במרחק 130 מהראשונה.</p>
+  <p class="lead">צורת I אחת, ואז <strong>Copy</strong> עם <samp>Array</samp> ו־<samp>Fit</samp>: שמונה צורות, והאחרונה במרחק 130 מהראשונה.</p>
   <figure class="figure narrow" id="ishapes-final">
     <svg class="dia" viewBox="-35 -157.1 340.9 185.2" role="img" aria-label="שמונה צורות I זהות לאורך 130, מהמרכז של הראשונה למרכז של האחרונה. כל צורה ברוחב 10 ובגובה 50: ראש ובסיס בעובי 5, ובאמצע עמוד ברוחב 4 ובגובה 40">
       <polygon class="cad" points="0,0 21.4,0 21.4,-10.7 15,-10.7 15,-96.4 21.4,-96.4 21.4,-107.1 0,-107.1 0,-96.4 6.4,-96.4 6.4,-10.7 0,-10.7"/>
@@ -1445,7 +1543,7 @@
     <li id="ishapes-1"><svg class="dia st" viewBox="-5 -49.3 134 54.3" role="img" aria-label="שלב 1: צורת I אחת: 12 קטעים">
       <polygon class="cad-new" points="0,0 8.9,0 8.9,-4.4 6.2,-4.4 6.2,-39.9 8.9,-39.9 8.9,-44.3 0,-44.3 0,-39.9 2.7,-39.9 2.7,-4.4 0,-4.4"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>צורת I.</strong> Ortho; מהפינה השמאלית התחתונה: ימינה <code>10</code>, למעלה <code>5</code>, שמאלה <code>3</code>, למעלה <code>40</code>, ימינה <code>3</code>, למעלה <code>5</code>, שמאלה <code>10</code>, למטה <code>5</code>, ימינה <code>3</code>, למטה <code>40</code>, שמאלה <code>3</code>, וסוגרים על נקודת ההתחלה.</div></li>
+    </svg><div><strong>צורת I.</strong> מפעילים Ortho ובוחרים Line. מהפינה השמאלית התחתונה: ימינה <code>10</code>, למעלה <code>5</code>, שמאלה <code>3</code>, למעלה <code>40</code>, ימינה <code>3</code>, למעלה <code>5</code>, שמאלה <code>10</code>, למטה <code>5</code>, ימינה <code>3</code>, למטה <code>40</code>, שמאלה <code>3</code>, וסוגרים על נקודת ההתחלה.</div></li>
     <li id="ishapes-2"><svg class="dia st" viewBox="-5 -49.3 134 54.3" role="img" aria-label="שלב 2: Copy, Array, 8, Fit: האחרונה במרחק 130">
       <polygon class="cad-old" points="0,0 8.9,0 8.9,-4.4 6.2,-4.4 6.2,-39.9 8.9,-39.9 8.9,-44.3 0,-44.3 0,-39.9 2.7,-39.9 2.7,-4.4 0,-4.4"/>
       <polygon class="cad-new" points="16.4,0 25.3,0 25.3,-4.4 22.6,-4.4 22.6,-39.9 25.3,-39.9 25.3,-44.3 16.4,-44.3 16.4,-39.9 19.1,-39.9 19.1,-4.4 16.4,-4.4"/>
@@ -1455,7 +1553,7 @@
       <polygon class="cad-new" points="82.2,0 91.1,0 91.1,-4.4 88.4,-4.4 88.4,-39.9 91.1,-39.9 91.1,-44.3 82.2,-44.3 82.2,-39.9 84.9,-39.9 84.9,-4.4 82.2,-4.4"/>
       <polygon class="cad-new" points="98.7,0 107.6,0 107.6,-4.4 104.9,-4.4 104.9,-39.9 107.6,-39.9 107.6,-44.3 98.7,-44.3 98.7,-39.9 101.4,-39.9 101.4,-4.4 98.7,-4.4"/>
       <polygon class="cad-new" points="115.1,0 124,0 124,-4.4 121.3,-4.4 121.3,-39.9 124,-39.9 124,-44.3 115.1,-44.3 115.1,-39.9 117.8,-39.9 117.8,-4.4 115.1,-4.4"/>
-    </svg><div><strong>Copy עם Fit.</strong> Copy; בוחרים את כל הצורה בחלון, <kbd>Enter</kbd>, ונקודת בסיס בפינה השמאלית התחתונה. בשורת הפקודה לוחצים על המילה <strong>Array</strong>, כפתור טקסט בתוך Copy; מקלידים <code>8</code> ו־<kbd>Enter</kbd>; לוחצים על <strong>Fit</strong>; מזיזים ימינה, מקלידים <code>130</code> ו־<kbd>Enter</kbd>. אם Copy עדיין מחכה, עוד <kbd>Enter</kbd>.</div></li>
+    </svg><div><strong>Copy עם Fit.</strong> Copy; בוחרים את כל הצורה בחלון, <kbd>Enter</kbd>, ונקודת בסיס בפינה השמאלית התחתונה. בשורת הפקודה לוחצים על המילה <samp>Array</samp>, כפתור טקסט בתוך Copy; מקלידים <code>8</code> ו־<kbd>Enter</kbd>; לוחצים על <samp>Fit</samp>; מזיזים ימינה, מקלידים <code>130</code> ו־<kbd>Enter</kbd>. אם Copy עדיין מחכה, עוד <kbd>Enter</kbd>.</div></li>
   </ol>
   <p class="callout" id="fit"><strong>Fit מחלק את העותקים בשווה בין הראשון לאחרון,</strong> ולכן הנתון הוא המרחק עד הצורה האחרונה, 130. בין שתי שכנות: <span class="tex">130/7 \approx 18.57</span>, מספר שלא נוח להקליד; Fit מחשב אותו לבד.</p>
   <p class="note" id="ishapes-check"><strong>בדיקה:</strong> שמונה צורות ושבעה רווחים. רוחב 10 וגובה 50; הראש והבסיס בעובי 5, והעמוד באמצע ברוחב <span class="tex">10 - 2 \cdot 3 = 4</span> ובגובה 40.</p>
@@ -1578,7 +1676,7 @@
       <line class="cad-del" x1="93" y1="24.8" x2="93" y2="0"/>
       <circle class="vx" cx="93" cy="0" r="3.4"/>
       <path class="cad-new" d="M124 0 A31 31 0 0 0 62 0"/>
-    </svg><div><strong>חצי מעגל למעלה.</strong> Start בראש הרגל הימנית, Center בראש קו העזר, End בראש הקו המשותף. מוחקים את קו העזר.</div></li>
+    </svg><div><strong>חצי מעגל למעלה.</strong> בוחרים Arc בשיטת Start, Center, End. Start בראש הרגל הימנית, Center בראש קו העזר, End בראש הקו המשותף. בוחרים את קו העזר ומוחקים ב־<kbd>Delete</kbd>.</div></li>
     <li id="twou-7"><svg class="dia st" viewBox="-5 -36 134 96.8" role="img" aria-label="שלב 7: Offset 10 גם כאן">
       <polyline class="cad-old" points="0,0 62,0 62,24.8"/>
       <line class="cad-old" x1="0" y1="0" x2="0" y2="24.8"/>
@@ -1715,7 +1813,7 @@
       <line class="cad-new" x1="23.3" y1="-84.7" x2="100.7" y2="-84.7"/>
       <path class="cad-new" d="M124 -61.4 A23.3 23.3 0 0 0 100.7 -84.7"/>
       <polyline class="cad-new" points="124,-61.4 124,0"/>
-    </svg><div><strong>Fillet R19.</strong> הכפתור עם הפינה המעוגלת; אם מופיע Chamfer, פותחים את החץ שלידו. בשורת הפקודה: Trim ואז Trim, Radius <code>19</code>, ו־Multiple, כדי לעגל כמה פינות ברצף. בכל פינה לוחצים על שני הקווים, קרוב לפינה: הקו החיצוני השמאלי ליד ראשו, ואז הקו העליון לידו; וכך בימין.</div></li>
+    </svg><div><strong>Fillet R19.</strong> הכפתור עם הפינה המעוגלת; אם מופיע Chamfer, פותחים את החץ שלידו. בשורת הפקודה: <samp>Trim</samp> ואז <samp>Trim</samp>, Radius <code>19</code>, ו־Multiple, כדי לעגל כמה פינות ברצף. בכל פינה לוחצים על שני הקווים, קרוב לפינה: הקו החיצוני השמאלי ליד ראשו, ואז הקו העליון לידו; וכך בימין.</div></li>
     <li id="armchair-5"><svg class="dia st" viewBox="-5 -89.7 134 104.5" role="img" aria-label="שלב 5: Fillet R3 בשתי הפינות הפנימיות">
       <polyline class="cad-old" points="0,0 0,-61.4"/>
       <path class="cad-old" d="M23.3 -84.7 A23.3 23.3 0 0 0 0 -61.4"/>
@@ -1759,7 +1857,7 @@
       <line class="cad-aux-new" x1="23.3" y1="0" x2="23.3" y2="-3.7"/>
       <circle class="vx" cx="23.3" cy="-3.7" r="3.4"/>
       <polygon class="cad-new" points="23.3,-3.7 100.7,-3.7 100.7,-61.4 23.3,-61.4"/>
-    </svg><div><strong>המושב.</strong> Line מהקצה התחתון של הקו הפנימי השמאלי, במקום שבו הוא פוגש את הקשת: ימינה <code>3</code>, למעלה <code>3</code>, קווי עזר. Rectangle: בשורת הפקודה Fillet <code>0</code>, לפינות חדות; פינה ראשונה בקצה קווי העזר; Dimensions: Length <code>63</code>, Width <code>47</code>; ולחיצה אחת בצד שבו המלבן צריך להיפתח.</div></li>
+    </svg><div><strong>המושב.</strong> Line מהקצה התחתון של הקו הפנימי השמאלי, במקום שבו הוא פוגש את הקשת: ימינה <code>3</code>, למעלה <code>3</code>, קווי עזר. Rectangle: בשורת הפקודה <samp>Fillet</samp> <code>0</code>, לפינות חדות; פינה ראשונה בקצה קווי העזר; Dimensions: Length <code>63</code>, Width <code>47</code>; ולחיצה אחת בצד שבו המלבן צריך להיפתח.</div></li>
     <li id="armchair-8"><svg class="dia st" viewBox="-5 -89.7 134 104.5" role="img" aria-label="שלב 8: מוחקים את קווי העזר">
       <polyline class="cad-old" points="0,0 0,-61.4"/>
       <path class="cad-old" d="M23.3 -84.7 A23.3 23.3 0 0 0 0 -61.4"/>
@@ -1776,7 +1874,7 @@
       <polygon class="cad-old" points="23.3,-3.7 100.7,-3.7 100.7,-61.4 23.3,-61.4"/>
       <line class="cad-del" x1="19.6" y1="0" x2="23.3" y2="0"/>
       <line class="cad-del" x1="23.3" y1="0" x2="23.3" y2="-3.7"/>
-    </svg><div><strong>מוחקים את שני קווי העזר</strong> הקטנים, ושומרים: <kbd>Ctrl+S</kbd>.</div></li>
+    </svg><div><strong>מוחקים את שני קווי העזר</strong> הקטנים ב־<kbd>Delete</kbd> ושומרים: <kbd>Ctrl+S</kbd>.</div></li>
   </ol>
   <p class="callout" id="rect-dims"><strong>ב־Rectangle, Length הוא האורך בכיוון ימין־שמאל, ו־Width הוא הגובה.</strong> הלחיצה האחרונה רק בוחרת לאיזה צד המלבן נפתח; המידות כבר נקבעו, ואין צורך לכוון אותן בעין.</p>
   <p class="note" id="armchair-check"><strong>בדיקה:</strong> 101 על 77, ועובי 16. שתי פינות חיצוניות R19, שתי פנימיות R3, ושתי תחתיות R8. המושב 63 על 47, 3 מהמסגרת מכל צד, ו־11 מעל הנקודה הנמוכה של הידיות: <span class="tex">8 + 3 = 11</span>. בין הידיות אין קו שסוגר את המסגרת. אם Fillet יצר קשת בצד הלא נכון: <kbd>Ctrl+Z</kbd>, ובוחרים את הקווים קרוב לפינה הרצויה.</p>
@@ -2011,9 +2109,9 @@
     <p class="small muted">הציורים מהחוברת, דף 13. המושב הראשון בכחול, העותקים בטורקיז.</p>
   </figure>
   <ol class="steps" id="sofas-steps">
-    <li>כמו בכורסה, עם המספרים מהטבלה: למעלה <code>69</code>, ימינה <code>167</code> או <code>233</code>, למטה <code>69</code>; קו עזר <code>16</code>, ואז למעלה <code>53</code>, ימינה <code>135</code> או <code>201</code>, למטה <code>53</code>.</li>
-    <li>מוחקים את קו העזר. Fillet: R19 בחוץ, R3 בפנים, וחצי מעגל R8 בתחתית כל ידית.</li>
-    <li>מושב ראשון, 63 על 47, מקווי העזר <code>3</code> ו־<code>3</code>, כמו בכורסה.</li>
+    <li>מציירים ב־Line כמו בכורסה, עם המספרים מהטבלה: למעלה <code>69</code>, ימינה <code>167</code> או <code>233</code>, למטה <code>69</code>; קו עזר <code>16</code>, ואז למעלה <code>53</code>, ימינה <code>135</code> או <code>201</code>, למטה <code>53</code>.</li>
+    <li>בוחרים את קו העזר ומוחקים ב־<kbd>Delete</kbd>. Fillet: R19 בחוץ, R3 בפנים, וחצי מעגל R8 בתחתית כל ידית.</li>
+    <li>מושב ראשון ב־Rectangle, 63 על 47, מקווי העזר <code>3</code> ו־<code>3</code>, כמו בכורסה.</li>
     <li><strong>שני מושבים:</strong> Copy. לחיצה על צלע אחת של המושב בוחרת את כל המלבן; <kbd>Enter</kbd>, נקודת בסיס בפינה, Ortho, ימינה <code>66</code> ו־<kbd>Enter</kbd>. <kbd>Esc</kbd> מסיים.</li>
     <li><strong>שלושה מושבים:</strong> Rectangular Array עם Rows <code>1</code>, Columns <code>3</code> ו־Between <code>66</code>, ו־Close Array. הכמות כוללת את המושב המקורי, ולכן 3 ולא 4.</li>
   </ol>
@@ -2168,7 +2266,7 @@
     <li id="cushions-1"><svg class="dia st" viewBox="-15.6 -76.8 134 81.8" role="img" aria-label="שלב 1: Rectangle 63 על 64">
       <polygon class="cad-new" points="0,0 51.4,0 51.4,-52.2 0,-52.2"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>הכרית הגדולה.</strong> Rectangle; בשורת הפקודה Fillet <code>0</code>. פינה ראשונה במקום פנוי, הפינה השמאלית התחתונה; Dimensions: <code>63</code> ו־<code>64</code>; לחיצה ימינה ולמעלה.</div></li>
+    </svg><div><strong>הכרית הגדולה.</strong> Rectangle; בשורת הפקודה <samp>Fillet</samp> <code>0</code>. פינה ראשונה במקום פנוי, הפינה השמאלית התחתונה; Dimensions: <code>63</code> ו־<code>64</code>; לחיצה ימינה ולמעלה.</div></li>
     <li id="cushions-2"><svg class="dia st" viewBox="-15.6 -76.8 134 81.8" role="img" aria-label="שלב 2: קווי עזר: 14 ו־1.5 למעלה, 13 ו־3 משמאל">
       <polygon class="cad-old" points="0,0 51.4,0 51.4,-52.2 0,-52.2"/>
       <line class="cad-aux-new" x1="0" y1="-52.2" x2="0" y2="-63.6"/>
@@ -2254,11 +2352,11 @@
         <tr id="ref-continue"><td>Arc: Continue</td><td>ממשיכה מסוף הקו או הקשת האחרונים, בכיוון שלהם.</td></tr>
         <tr id="ref-fillet"><td>Fillet</td><td>Radius קובע את הרדיוס, ובוחרים שני צדדים ליד הפינה. Multiple: כמה פינות ברצף. בין שני קווים מקבילים: חצי מעגל.</td></tr>
         <tr><td>Fillet על מלבן</td><td>במלבן של Rectangle שכל פינותיו באותו רדיוס, Polyline מעגל את ארבע הפינות יחד.</td></tr>
-        <tr><td>Copy</td><td>בוחרים, <kbd>Enter</kbd> לסיום הבחירה, נקודת בסיס, ואז מקום העותק. בתוך Copy יש גם Array ו־Fit.</td></tr>
+        <tr><td>Copy</td><td>בוחרים, <kbd>Enter</kbd> לסיום הבחירה, נקודת בסיס, ואז מקום העותק. בתוך Copy יש גם <samp>Array</samp> ו־Fit.</td></tr>
         <tr><td>Rectangular Array</td><td>Columns: מספר העמודות; Rows: מספר השורות; Between: המרחק בין נקודות תואמות בשני פריטים סמוכים.</td></tr>
         <tr id="ref-polar-array"><td>Polar Array</td><td>בוחרים יחידה ומרכז. Items כולל את המקור; Fill Angle 360 הוא סיבוב מלא; Rotate Items מסובב גם את היחידות עצמן.</td></tr>
         <tr id="ref-offset"><td>Offset</td><td>קובעים מרחק, בוחרים קו או קשת, ולוחצים בצד הרצוי. הפקודה נשארת פעילה, ואפשר להמשיך להעתיק באותו מרחק.</td></tr>
-        <tr><td>Rectangle</td><td>Dimensions: Length לרוחב ו־Width לגובה. Fillet <code>0</code>: פינות חדות.</td></tr>
+        <tr><td>Rectangle</td><td>Dimensions: Length לרוחב ו־Width לגובה. <samp>Fillet</samp> <code>0</code>: פינות חדות.</td></tr>
         <tr><td>Move</td><td>מעביר את מה שנבחר מנקודת בסיס לנקודה חדשה.</td></tr>
       </tbody>
     </table>
