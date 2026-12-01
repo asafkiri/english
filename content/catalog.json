@@ -91,6 +91,14 @@
           "summary": "הכפתורים של Draw ו־Modify, הכפתורים בתחתית המסך וההצמדות, ותרגילים שלמים מדפים 9–13: מעגלים וקווים ב־Offset, דלתות וקשתות, Polar Tracking, Arc Continue, Rectangular ו־Polar Array, Copy עם Fit, Fillet, וכורסה וספות.",
           "file": "content/technical-drawing/lesson-02.html",
           "audio": null
+        },
+        {
+          "n": 3,
+          "title": "מתוכנית דירה לספריית בלוקים",
+          "date": "2026-12-01",
+          "summary": "בונים את תוכנית הדירה מדף 19, מתאימים חלונות ודלתות ומוסיפים מידות וכיתוב עברי. מציבים ריהוט מספרייה, מותחים מכונית ומגדירים אותה כבלוק לשימוש חוזר. בסיום מעיינים במקרא סמלים ובדוגמאות ללוחות חשמל.",
+          "file": "content/technical-drawing/lesson-03.html",
+          "audio": null
         }
       ]
     }
@@ -886,7 +894,7 @@
       "term": "Object Snap",
       "aliases": ["OSNAP", "הצמדה", "הצמדות", "F3", "Object Snap Settings", "Drafting Settings"],
       "def": "הצמדה לנקודות מדויקות: קצה, אמצע, מרכז ועוד. F3 מפעיל ומכבה. בוחרים את ההצמדות ב־Object Snap Settings, בלשונית Object Snap.",
-      "where": ["technical-drawing/1/osnap-settings", "technical-drawing/2/snaps"]
+      "where": ["technical-drawing/1/osnap-settings", "technical-drawing/2/snaps", "technical-drawing/3/window"]
     },
     {
       "term": "Object Snap Tracking",
@@ -898,7 +906,7 @@
       "term": "Ortho",
       "aliases": ["F8", "אורתו", "אופקי ואנכי"],
       "def": "F8: הסמן הולך רק לאופקי או לאנכי. Ortho מיישר את הכיוון; את האורך מקלידים.",
-      "where": ["technical-drawing/1/ortho-idea", "technical-drawing/2/ortho-polar"]
+      "where": ["technical-drawing/1/ortho-idea", "technical-drawing/2/ortho-polar", "technical-drawing/3/car"]
     },
     {
       "term": "רשת רקע",
@@ -922,7 +930,7 @@
       "term": "זום ו־PAN",
       "aliases": ["PAN", "זום", "Zoom", "גלגלת", "הזזת התצוגה"],
       "def": "גלגלת העכבר מגדילה ומקטינה. לחיצה ממושכת על הגלגלת וגרירה: PAN, הזזת התצוגה.",
-      "where": ["technical-drawing/1/mouse", "technical-drawing/2/wheel"]
+      "where": ["technical-drawing/1/mouse", "technical-drawing/2/wheel", "technical-drawing/3/examples"]
     },
     {
       "term": "Esc ו־Ctrl+Z",
@@ -934,7 +942,7 @@
       "term": "LINE",
       "aliases": ["קו", "Line", "פקודת קו"],
       "def": "פקודת הקו: לוחצים נקודת התחלה, ומכל נקודה ממשיכים לבאה, בכיוון ואורך, ב־@X,Y או ב־@L<θ. Enter ריק מסיים.",
-      "where": ["technical-drawing/1/plus-prep", "technical-drawing/2/practice"]
+      "where": ["technical-drawing/1/plus-prep", "technical-drawing/2/practice", "technical-drawing/3/plan"]
     },
     {
       "term": "Close",
@@ -946,7 +954,7 @@
       "term": "קואורדינטות יחסיות",
       "aliases": ["@X,Y", "@", "X,Y", "יחסיות"],
       "def": "@X,Y: תזוזה מהנקודה האחרונה. X ימינה או שמאלה, Y למעלה או למטה; ימינה ולמעלה חיובי. X קודם, פסיק, ואז Y.",
-      "where": "technical-drawing/1/relative-xy"
+      "where": ["technical-drawing/1/relative-xy", "technical-drawing/3/plan"]
     },
     {
       "term": "קלט פולרי",
@@ -970,7 +978,7 @@
       "term": "Rectangle",
       "aliases": ["מלבן", "מסגרת", "ריבוע"],
       "def": "מלבן מפינה לפינה: נקודה ראשונה, ואז @רוחב,גובה, למשל @70,70, ו־Enter.",
-      "where": ["technical-drawing/1/frame", "technical-drawing/2/rect-dims"]
+      "where": ["technical-drawing/1/frame", "technical-drawing/2/rect-dims", "technical-drawing/3/plan"]
     },
     {
       "term": "רדיוס וקוטר",
@@ -994,7 +1002,7 @@
       "term": "Endpoint",
       "aliases": ["קצה", "נקודת קצה"],
       "def": "הצמדה לקצה של קו או לפינה של מסגרת.",
-      "where": ["technical-drawing/1/osnap-table", "technical-drawing/2/snap-table"]
+      "where": ["technical-drawing/1/osnap-table", "technical-drawing/2/snap-table", "technical-drawing/3/dimensions"]
     },
     {
       "term": "Midpoint",
@@ -1036,7 +1044,7 @@
       "term": "נקודת בסיס",
       "aliases": ["Base Point", "Specify base point", "נקודת אחיזה"],
       "def": "הנקודה שממנה מודדים הזזה או העתקה; היא מגיעה בדיוק ליעד. אינה חייבת להיות על האובייקט שנבחר.",
-      "where": "technical-drawing/1/base-point"
+      "where": ["technical-drawing/1/base-point", "technical-drawing/3/new-block"]
     },
     {
       "term": "Copy",
@@ -1054,7 +1062,7 @@
       "term": "בחירה בחלון",
       "aliases": ["Window", "Crossing", "חלון בחירה", "משמאל לימין", "מימין לשמאל"],
       "def": "משמאל לימין (כחול): רק מה שנמצא כולו בתוך החלון. מימין לשמאל (ירוק): גם מה שהחלון נוגע בו.",
-      "where": "technical-drawing/1/selection"
+      "where": ["technical-drawing/1/selection", "technical-drawing/3/car"]
     },
     {
       "term": "Array",
@@ -1096,7 +1104,7 @@
       "term": "Offset",
       "aliases": ["מרחק קבוע", "קו מקביל", "העתקה במרחק"],
       "def": "יוצר קו מקביל, או קשת ברדיוס אחר סביב אותו מרכז, במרחק קבוע. קובעים מרחק, בוחרים קו או קשת, ולוחצים בצד הרצוי; הפקודה נשארת פעילה.",
-      "where": "technical-drawing/2/ref-offset"
+      "where": ["technical-drawing/2/ref-offset", "technical-drawing/3/plan"]
     },
     {
       "term": "Arc",
@@ -1144,7 +1152,91 @@
       "term": "קו עזר",
       "aliases": ["קווי עזר", "קו זמני"],
       "def": "קו זמני שמסמן מרחק או נקודה, למשל מרכז של קשת או פינה של מלבן. אחרי שמשתמשים בו, מוחקים אותו.",
-      "where": "technical-drawing/2/how-to-read"
+      "where": ["technical-drawing/2/how-to-read", "technical-drawing/3/plan"]
+    },
+    {
+      "term": "שכבה בשרטוט",
+      "aliases": ["Layer", "Layers", "Layer Properties", "נעילת שכבה", "הקפאת שכבה", "Freeze", "Unlock"],
+      "def": "קבוצת פריטים שאפשר להציג, להסתיר או לנעול יחד, למשל קירות, חלונות ומידות.",
+      "where": "technical-drawing/3/plan"
+    },
+    {
+      "term": "חיתוך קווים",
+      "aliases": ["Trim", "קיטום", "פתיחת פתח בקיר"],
+      "def": "הסרת הקטע שמעבר לגבול שנבחר. בתוכנית דירה חותכים את שני פני הקיר במקום של דלת.",
+      "where": "technical-drawing/3/plan"
+    },
+    {
+      "term": "בלוק",
+      "aliases": ["Block", "Block Definition", "Create Block", "מופע בלוק", "Convert to block", "הגדרת בלוק"],
+      "def": "אוסף פריטי שרטוט בעלי שם ונקודת בסיס משותפת. אפשר להציב כמה מופעים של אותה הגדרה.",
+      "where": "technical-drawing/3/new-block"
+    },
+    {
+      "term": "מתיחה",
+      "aliases": ["Stretch", "הארכת מרכב", "מתיחת חלון"],
+      "def": "הזזת קצות קווים שנכללו בבחירה חוצה. פריט שנבחר בשלמותו זז כיחידה אחת.",
+      "where": "technical-drawing/3/car"
+    },
+    {
+      "term": "פירוק בלוק",
+      "aliases": ["Explode", "פיצוץ בלוק", "Allow exploding"],
+      "def": "פירוק מופע שניתן לפירוק לרכיבים המרכיבים אותו, כדי לבחור ולערוך אותם בנפרד.",
+      "where": "technical-drawing/3/car"
+    },
+    {
+      "term": "מידה קווית",
+      "aliases": ["Linear", "DIMLINEAR", "קו מידה", "סגנון מידות", "Dimension Style"],
+      "def": "מדידה שמציגה מרחק אופקי או אנכי בין שתי נקודות נבחרות בשרטוט.",
+      "where": "technical-drawing/3/dimensions"
+    },
+    {
+      "term": "שרשרת מידות",
+      "aliases": ["Continue Dimension", "Dimcontinue", "מידה המשכית", "מידות רציפות"],
+      "def": "סדרה של מידות צמודות. נקודת הסיום של כל קטע משמשת נקודת התחלה לקטע הבא.",
+      "where": "technical-drawing/3/dimensions"
+    },
+    {
+      "term": "גופן שרטוט",
+      "aliases": ["SHX", "Fonts", "גופן עברי", "פונטים לאוטוקאד"],
+      "def": "קובץ שמגדיר את צורת האותיות שבה משתמש סגנון הטקסט בשרטוט.",
+      "where": "technical-drawing/3/fonts"
+    },
+    {
+      "term": "טקסט בשורה אחת",
+      "aliases": ["Single Line", "TEXT", "גובה טקסט", "זווית טקסט", "סגנון טקסט"],
+      "def": "כיתוב בעל נקודת התחלה, גובה וזווית שורה. מתאים לתווית קצרה בתוכנית.",
+      "where": "technical-drawing/3/text"
+    },
+    {
+      "term": "נקודת אחיזה",
+      "aliases": ["Grip", "Grips", "ידיות אחיזה", "ריבוע כחול"],
+      "def": "סימון על עצם נבחר שמאפשר לערוך אותו ישירות. לחיצה על הסימון מפעילה אותו.",
+      "where": "technical-drawing/3/text"
+    },
+    {
+      "term": "מאפיינים מהירים",
+      "aliases": ["Quick Properties", "Height", "Rotation", "Ctrl+1", "מאפייני טקסט"],
+      "def": "חלון המציג שדות של הפריט שנבחר ומאפשר לשנות, למשל, את השכבה או את גובה הכיתוב.",
+      "where": "technical-drawing/3/properties"
+    },
+    {
+      "term": "ספריית בלוקים",
+      "aliases": ["Blocks Palette", "Blocks from Libraries", "Browse Block Libraries", "Insert", "הכנסת בלוק", "ספריות אוטוקאד"],
+      "def": "תיקייה או קובץ שרטוט שמהם בוחרים פריטים מוכנים להצבה בשרטוט הנוכחי.",
+      "where": "technical-drawing/3/library"
+    },
+    {
+      "term": "יחידות הכנסה",
+      "aliases": ["Insertion Scale", "Drawing Units", "Unitless", "INSUNITS", "קנה מידה של בלוק"],
+      "def": "הגדרת היחידות המשמשת להמרת גודל של פריט בהצבה בין שרטוטי מקור ויעד.",
+      "where": "technical-drawing/3/units"
+    },
+    {
+      "term": "מקרא סמלים בשרטוט",
+      "aliases": ["מקרא חשמל", "סימנים מוסכמים", "סמלים בשרטוט חשמל"],
+      "def": "טבלה המקשרת בין סימן גרפי לתיאורו כדי לזהות מה הוא מייצג באותו שרטוט.",
+      "where": "technical-drawing/3/examples"
     }
   ]
 }
