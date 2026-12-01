@@ -18,6 +18,9 @@ function readJSON(path) {
 
 const paperPath = paper => paper.year + '/' + paper.id;
 const paperLabel = paper => paper.name + ' · ' + paper.year;
+const paperCodes = paper => paper.codes?.length > 1
+  ? 'שאלונים ' + paper.codes.join(' / ')
+  : 'שאלון ' + (paper.codes?.[0] || 90624);
 const questionsOf = paper => readJSON(paperPath(paper) + '.json');
 const quantity = n => n === 1 ? 'שאלה אחת' : n === 2 ? 'שתי שאלות' : n + ' שאלות';
 const topicPath = topic => root + '/topic/' + topic;
@@ -56,7 +59,7 @@ function paperList(catalog) {
   return years.map(year => `<section><h2 class="list-title">${year}</h2>
     <div class="bank-grid">${catalog.papers.filter(p => p.year === year).map(p =>
       `<a class="card bank-choice" href="${root}/${paperPath(p)}"><strong>${p.name}</strong>
-      <span class="muted small">שאלון 90624</span></a>`).join('')}</div></section>`).join('');
+      <span class="muted small">${paperCodes(p)}</span></a>`).join('')}</div></section>`).join('');
 }
 
 function topicList(items, labels) {
@@ -111,6 +114,10 @@ function exercisePage(paper, questions, q, labels, topic) {
   const backHref = topic ? topicPath(topic) : base;
   const backLabel = topic ? labels[topic] : paperLabel(paper);
   const index = questions.indexOf(q);
+  const continuations = q.original ? q.original.slice(1).map(scan => scan.page) : paper.continuations?.[q.number] || [];
+  const key = paper.solutionSource && q.keyPage
+    ? `<p class="bank-source-line"><a class="bank-source" href="${paper.solutionSource}#page=${q.keyPage}" target="_blank" rel="noopener noreferrer">הפתרון שפורסם · עמ׳ ${q.keyPage} ↗</a>${paper.keyNote ? `<small class="muted">${paper.keyNote}</small>` : ''}</p>`
+    : '';
   const nearby = [[questions[index - 1], 'השאלה הקודמת'], [questions[index + 1], 'השאלה הבאה']];
   // Adjacent question links follow the original paper and retain its order.
   const nav = nearby.filter(([item]) => item).map(([item, label]) =>
@@ -119,14 +126,14 @@ function exercisePage(paper, questions, q, labels, topic) {
     title: q.title, back: linkBack(backHref, 'חזרה אל ' + backLabel),
     html: `<article class="bank-exercise">
       <a class="bank-parent" href="${root}/${paperPath(paper)}">${paperLabel(paper)}</a>
-      <header class="page-head bank-head"><p class="muted">שאלון 90624</p><h1 tabindex="-1">שאלה ${q.number}</h1></header>
+      <header class="page-head bank-head"><p class="muted">${paperCodes(paper)}</p><h1 tabindex="-1">שאלה ${q.number}</h1></header>
       <section class="card bank-original" aria-label="השאלה המקורית של מה״ט">
       ${q.original ? originalPages(paper, q) : q.prompt}
-      <p class="bank-source-line"><span class="small muted">© מה״ט, משרד העבודה</span>${sourceLink(paper, q.page)}${(paper.continuations?.[q.number] || []).map(page => sourceLink(paper, page, true)).join('')}</p></section>
+      <p class="bank-source-line"><span class="small muted">© מה״ט, משרד העבודה</span>${sourceLink(paper, q.page)}${continuations.map(page => sourceLink(paper, page, true)).join('')}</p></section>
       <details class="card bank-answer"><summary><span class="when-closed">הצג פתרון</span><span class="when-open">הסתר פתרון</span></summary>
       <div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר</p>
-      ${q.original ? `<details class="bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary>${q.prompt}</details>` : ''}
-      ${q.solution}</div></details>
+      ${q.original && q.prompt ? `<details class="bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary>${q.prompt}</details>` : ''}
+      ${q.solution}${key}</div></details>
       ${topicLinks(q, labels)}
       <nav class="bank-nearby" aria-label="שאלות סמוכות באותו מבחן">${nav}</nav>
       ${q.original ? pageViewer : ''}</article>`
@@ -247,7 +254,7 @@ export async function examPage(parts) {
   }
   return {
     title: paperLabel(paper), back: linkBack(root + '/papers', 'חזרה לשנים ולמועדים'),
-    html: heading(paperLabel(paper), 'מערכות הספק ומתקני חשמל · שאלון 90624')
+    html: heading(paperLabel(paper), 'מערכות הספק ומתקני חשמל · ' + paperCodes(paper))
       + `<p class="bank-instructions">${paper.instructions} · ${sourceLink(paper)}</p>`
       + questionList(questions.map(q => ({paper, q})), (p, q) => root + '/' + paperPath(p) + '/' + q.number, labels)
   };

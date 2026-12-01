@@ -14,7 +14,9 @@
     "switching": "מיתוג",
     "regulations": "תקנות חשמל",
     "neutral": "זרם האפס ונתק באפס",
-    "motors": "מנועים חשמליים"
+    "motors": "מנועים חשמליים",
+    "generators": "גנרטורים ואספקה חלופית",
+    "busbars": "פסי צבירה"
   },
   "papers": [
     {
@@ -72,6 +74,134 @@
           11
         ]
       }
+    },
+    {
+      "year": 2025,
+      "id": "summer-b",
+      "name": "קיץ מועד ב׳",
+      "codes": [
+        90624,
+        97162
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624412025&examFileExt=PDF",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה",
+      "solutionSource": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624412025Z&examFileExt=PDF"
+    },
+    {
+      "year": 2025,
+      "id": "summer-a",
+      "name": "קיץ מועד א׳",
+      "codes": [
+        90624,
+        97162
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624312025&examFileExt=PDF",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה",
+      "solutionSource": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624312025Z&examFileExt=PDF"
+    },
+    {
+      "year": 2025,
+      "id": "spring-b-reform",
+      "name": "אביב מועד ב׳ · רפורמה",
+      "codes": [
+        97162
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=97162912025&examFileExt=PDF",
+      "instructions": "4 שעות · בוחרים 5 מתוך 9 שאלות · 20 נקודות לשאלה"
+    },
+    {
+      "year": 2025,
+      "id": "spring-b",
+      "name": "אביב מועד ב׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624912025&examFileExt=PDF",
+      "instructions": "4 שעות · בוחרים 5 מתוך 9 שאלות · 20 נקודות לשאלה"
+    },
+    {
+      "year": 2025,
+      "id": "spring-a-reform",
+      "name": "אביב מועד א׳ · רפורמה",
+      "codes": [
+        97162
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=97162812025&examFileExt=PDF",
+      "instructions": "4 שעות · בוחרים 5 מתוך 9 שאלות · 20 נקודות לשאלה"
+    },
+    {
+      "year": 2025,
+      "id": "spring-a",
+      "name": "אביב מועד א׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624812025&examFileExt=PDF",
+      "instructions": "4 שעות · בוחרים 5 מתוך 9 שאלות · 20 נקודות לשאלה"
+    },
+    {
+      "year": 2024,
+      "id": "summer-b-reform",
+      "name": "קיץ מועד ב׳ · רפורמה",
+      "codes": [
+        97162
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=97162412024&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 9 שאלות · 20 נקודות לשאלה"
+    },
+    {
+      "year": 2024,
+      "id": "summer-b",
+      "name": "קיץ מועד ב׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624412024&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 9 שאלות · 20 נקודות לשאלה"
+    },
+    {
+      "year": 2024,
+      "id": "summer-a-reform",
+      "name": "קיץ מועד א׳ · רפורמה",
+      "codes": [
+        97162
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=97162312024&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 9 שאלות · 20 נקודות לשאלה",
+      "solutionSource": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=97162312024z&examFileExt=pdf"
+    },
+    {
+      "year": 2024,
+      "id": "summer-a",
+      "name": "קיץ מועד א׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624312024&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 9 שאלות · 20 נקודות לשאלה",
+      "solutionSource": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624312024z&examFileExt=pdf",
+      "keyNote": "בכותרת קובץ הפתרון מופיע סמל שאלון אחר. השאלות והנתונים בקובץ תואמים לשאלון הזה."
+    },
+    {
+      "year": 2024,
+      "id": "spring-b",
+      "name": "אביב מועד ב׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624912024&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 9 שאלות · 20 נקודות לשאלה"
+    },
+    {
+      "year": 2024,
+      "id": "spring-a",
+      "name": "אביב מועד א׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624812024&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 9 שאלות · 20 נקודות לשאלה",
+      "solutionSource": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624812024Z&examFileExt=pdf"
     }
   ]
 }

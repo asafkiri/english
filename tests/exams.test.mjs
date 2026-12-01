@@ -22,6 +22,33 @@ test('2026 inventory matches the four published papers, including both periods',
   }
 });
 
+test('2024 and 2025 keep the distinct forms, shared sittings and original pages', () => {
+  const years = [
+    {year: 2025, variants: ['spring-a-reform', 'spring-b-reform'], questions: 52},
+    {year: 2024, variants: ['summer-a-reform', 'summer-b-reform'], questions: 54}
+  ];
+  for (const {year, variants, questions} of years) {
+    const papers = catalog.papers.filter(p => p.year === year);
+    const ids = ['spring-a','spring-b','summer-a','summer-b', ...variants];
+    assert.deepEqual(papers.map(p => p.id).sort(), ids.sort());
+    let count = 0;
+    for (const paper of papers) {
+      const entries = read(`content/exams/${year}/${paper.id}.json`);
+      const shared = year === 2025 && paper.id.startsWith('summer');
+      assert.deepEqual(paper.codes, shared ? [90624, 97162] : [paper.id.endsWith('-reform') ? 97162 : 90624]);
+      assert.deepEqual(entries.map(q => q.number), Array.from({length: shared ? 8 : 9}, (_, i) => i + 1));
+      for (const q of entries) {
+        assert.ok(q.original?.length && q.solution?.trim());
+        if (paper.solutionSource) assert.ok(Number.isInteger(q.keyPage) && q.keyPage > 0);
+      }
+      count += entries.length;
+    }
+    assert.equal(count, questions);
+  }
+  const q = read('content/exams/2024/spring-a.json')[1];
+  assert.deepEqual(q.original.map(scan => scan.page), [3, 4]);
+});
+
 test('all questions are reachable by exam, primary topic and secondary subpart', async () => {
   const home = await examPage([]);
   const years = await examPage(['papers']);
@@ -32,7 +59,7 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
     assert.ok(years.html.includes('#/exams/' + path.join('/')));
     for (const q of questions) {
       const label = path.join('/') + '/' + q.number;
-      assert.ok(q.title && q.prompt && q.solution, label);
+      assert.ok(q.title && (q.prompt || q.original?.length) && q.solution, label);
       assert.ok(Number.isInteger(q.page) && q.page >= 2, label);
       assert.ok(q.also.every(extra => typeof extra.parts === 'string' && extra.parts.trim()), label);
       const topics = [q.topic, ...q.also.map(extra => extra.topic)];
@@ -41,11 +68,15 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
       const direct = await examPage([...path, String(q.number)]);
       assert.ok(direct.html.includes(`#page=${q.page}`), label);
       assert.match(direct.html, /<details class="card bank-answer">/);
-      if (p.year === 2026) {
+      if (q.original) {
         const beforeAnswer = direct.html.split('<details class="card bank-answer">')[0];
-        assert.ok(!beforeAnswer.includes(q.prompt) && !beforeAnswer.includes(q.solution), label);
-        assert.ok(direct.html.includes(q.prompt), label);
-        assert.deepEqual(q.original.map(scan => scan.page), [q.page, ...(p.continuations?.[q.number] || [])], label);
+        assert.ok(!beforeAnswer.includes(q.solution), label);
+        if (q.prompt) {
+          assert.ok(!beforeAnswer.includes(q.prompt) && direct.html.includes(q.prompt), label);
+        }
+        assert.equal(q.original[0].page, q.page, label);
+        assert.ok(q.original.every((scan, i) => Number.isInteger(scan.page) && (i === 0 || scan.page > q.original[i - 1].page)), label);
+        if (p.continuations) assert.deepEqual(q.original.slice(1).map(scan => scan.page), p.continuations[q.number] || [], label);
         const renderedSources = Array.from(beforeAnswer.matchAll(/<img src="([^"]+)"/g), match => match[1]);
         const expected = q.original.map(scan => `content/exams/${p.year}/originals/${p.id}/q${q.number}-p${scan.page}.webp`);
         assert.deepEqual(renderedSources, expected, label);
@@ -57,7 +88,7 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
           assert.equal((dimensions & 0x3fff) + 1, q.original[i].width, path);
           assert.equal(((dimensions >>> 14) & 0x3fff) + 1, q.original[i].height, path);
         }
-      } else if (!q.original) {
+      } else {
         assert.ok(direct.html.indexOf(q.prompt) < direct.html.indexOf('<details'), label);
       }
       assert.ok(direct.html.indexOf(q.solution) > direct.html.indexOf('<details'), label);
@@ -70,7 +101,7 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
         const page = await examPage(url.slice('#/exams/'.length).split('/'));
         assert.equal(page.back.href, '#/exams/topic/' + topic);
       }
-      for (const html of [q.prompt, q.solution]) {
+      for (const html of [q.prompt, q.solution].filter(Boolean)) {
         assert.doesNotMatch(html, /<script\b|\son\w+=|javascript:|\p{Cf}/iu, label);
         for (const m of html.matchAll(/<(span|div)\b[^>]*class="tex(?:-block)?"[^>]*>([\s\S]*?)<\/\1>/g)) {
           const formula = m[2].replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
