@@ -122,8 +122,7 @@
     up: '<path d="M6 14.5l6-6 6 6"/>',
     down: '<path d="M6 9.5l6 6 6-6"/>',
     book: '<path d="M12 7v13M12 7c-1.5-1.6-4-2.5-8-2.5V18c4 0 6.5.9 8 2.5 1.5-1.6 4-2.5 8-2.5V4.5c-4 0-6.5.9-8 2.5z"/>',
-    question: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6M12 16.9h.01"/>',
-    play: '<path d="M8.5 5.8v12.4L18.5 12z"/>'
+    question: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6M12 16.9h.01"/>'
   };
   const icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 
@@ -222,30 +221,11 @@
           <li><b>${quizzes}/${lessons.length}</b><span>שאלות הבנה הושלמו</span></li>
         </ul>
       </section>
-      ${continueCard()}
       <h2 class="list-title">הנושאים שלי</h2>
       <div class="cards">${catalog.topics.map(topicCard).join('')}</div>
       <button type="button" class="search-tip" data-focus-search>${icon('search')}<span><b>מחפשים מושג?</b> כותבים אותו בחיפוש למעלה, ומגיעים ישר להסבר שלו בסיכום.</span></button>`;
     isolateNumbers(app);
     window.scrollTo(0, 0);
-  }
-  // the lesson and the place the reader left last
-  function continueCard() {
-    const last = load('last');
-    if (!last || !last.key) return '';
-    const { topic, lesson } = findLesson(last.key);
-    if (!lesson) return '';
-    const where = last.idx ? `פרק ${last.idx} מתוך ${last.total}: ${last.label}` : (last.label || 'תחילת השיעור');
-    const place = last.place && last.place !== 'lesson-top' ? last.place : null;
-    return `<a class="card continue-card" href="${lessonHref(topic, lesson, place)}">
-      <span class="cc-icon">${icon('play', 'solid')}</span>
-      <span class="cc-body">
-        <span class="cc-label">להמשיך מאיפה שהפסקתי</span>
-        <span class="cc-title">שיעור ${lesson.n}: ${esc(lesson.title)}</span>
-        <span class="cc-where">${esc(where)}</span>
-        ${progressHtml(readShare(topic, lesson), 'נקרא')}
-      </span>
-    </a>`;
   }
   function topicCard(t) {
     const n = t.lessons.length;
