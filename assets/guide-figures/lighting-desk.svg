@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 192" role="img" aria-labelledby="title desc" lang="he">
+  <title id="title">אותו שטף אור על שני שטחים שונים</title>
+  <desc id="desc">מימין שטף של אלף לומן מגיע למשטח בשטח מטר רבוע אחד ויוצר אלף לוקס בממוצע. משמאל אותו שטף מגיע לשני מטרים רבועים ויוצר חמש מאות לוקס בממוצע.</desc>
+  <rect width="360" height="192" rx="12" fill="#f7fafc"/>
+  <path d="M180 14v165" stroke="#cfdae3"/>
+  <g fill="#244661" stroke="#244661" stroke-linejoin="round">
+    <path d="M87 8v8m-12 12 6-11h12l6 11zM269 8v8m-12 12 6-11h12l6 11z"/>
+  </g>
+  <path d="M75 29h24l66 82H9z" fill="#ffebbc"/>
+  <path d="M257 29h24l27 82h-78z" fill="#ffda87"/>
+  <g fill="#d5eae8" stroke="#17675f" stroke-width="2" stroke-linejoin="round">
+    <path d="m9 111 8-10h156l-8 10zm221 0 8-10h78l-8 10z"/>
+    <path d="m87 111 8-10" stroke-dasharray="3 2"/>
+    <path d="M13 113v10m148-10v10m73-10v10m70-10v10" fill="none"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#173554" direction="ltr">
+    <text x="87" y="76">1,000 lm</text><text x="269" y="76">1,000 lm</text>
+    <text x="87" y="147">2 m²</text><text x="269" y="147">1 m²</text>
+    <g font-weight="bold" fill="#08675e" font-size="19"><text x="87" y="175">500 lx</text><text x="269" y="175">1,000 lx</text></g>
+  </g>
+</svg>

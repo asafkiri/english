@@ -52,7 +52,10 @@ test('each passage keeps its drawing, worked material, independent practice and 
       assert.ok(visible.includes('assets/guide-figures/' + id + '.svg'), id);
       assert.match(depth, /<details><summary>רמז קטן<\/summary>/, id);
       assert.match(depth, /<details><summary>בדיקת התשובה<\/summary>/, id);
-      assert.ok(depth.includes('<!-- exam-practice -->'), id);
+      // Exam links follow the teaching material and remain accessible with every answer folded.
+      const [beforeExam, afterExam] = depth.split('<!-- exam-practice -->');
+      assert.equal((beforeExam.match(/<details\b/g) || []).length, (beforeExam.match(/<\/details>/g) || []).length, id);
+      assert.match(afterExam, /^\s*<\/details>/, id);
     }
     for (const [, file, alt] of page.html.matchAll(/<img src="([^"]+)"[^>]+alt="([^"]+)"/g)) {
       assert.ok(alt.length > 5, file);
