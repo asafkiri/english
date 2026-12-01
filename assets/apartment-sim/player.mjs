@@ -1,6 +1,7 @@
 import {frames,chapters} from './timeline.mjs';
 import {display} from './display.mjs';
 import {mountHardware} from './hardware.js';
+import {showClickPointer} from './pointer.mjs';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
 const hardware=el('hardware'), input=mountHardware(hardware);
@@ -56,7 +57,7 @@ function show(index) {
   controls.scrub.setAttribute('aria-valuetext','צעד '+(step+1)+' מתוך '+frames.length+' — '+frame.title);
   el('total').textContent='צעד '+(step+1)+' מתוך '+frames.length;
   controls.back.disabled=controls.reset.disabled=step===0;controls.next.disabled=controls.play.disabled=step===max;
-  display(step,!reduced&&Math.abs(before-step)===1,step===before+1);input(frame);redrawLarge();schedule();
+  display(step,!reduced&&Math.abs(before-step)===1,step===before+1);input(frame);redrawLarge();showClickPointer(frame);schedule();
 }
 function seek(index){stop();show(index);}
 controls.next.onclick=()=>seek(step+1);controls.back.onclick=()=>seek(step-1);controls.reset.onclick=()=>seek(0);

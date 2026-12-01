@@ -118,10 +118,14 @@ function topChrome(tab,tool) {
     if(t===tab){
       art+=box(x,33,w,24,'#3d4d60')+box(x+1,33,w-2,2,tool===t?'#ffd078':'#79b8dc');
     }
-    art+=label(x+w/2,50,t,12.5,'middle');x+=w;
+    art+=label(x+w/2,50,t,12.5,'middle');
+    if(t===tool && t===tab)art+=aim(x+w/2,49);
+    x+=w;
   }
   return art;
 }
+// A point in the icon's own coordinate system follows ribbon reflow and magnification.
+const aim=(x,y)=>'<circle data-aim="tool" cx="'+x+'" cy="'+y+'" r=".1" fill="none"/>';
 function drawTool(t,frame) {
   const {x,y,w,h}=t, active=t.name===frame.tool;
   let body='<g data-command="'+safe(t.name)+'"><title>'+safe(t.name)+'</title>';
@@ -136,6 +140,11 @@ function drawTool(t,frame) {
   }else{
     body+=mark(t.icon,x+2,y+2,16);
     if(t.caption)body+=label(x+23,y+14,t.caption,11.6);
+  }
+  if(active){
+    if(t.field)body+=aim(x+w-11,y+10);
+    else if(t.name==='Arc' && frame.popup==='arc')body+=aim(x+w/2,y+53);
+    else body+=aim(x+(t.lines?w/2:11),y+(t.lines?23:12));
   }
   return body+'</g>';
 }

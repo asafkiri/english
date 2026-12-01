@@ -815,3 +815,59 @@ main {
 .drawing-buttons button:disabled {
   opacity:.4;
 }
+
+/* Keep the hotspot on the control, and the arrow legible even on a scaled-down monitor. */
+.software { position:relative; }
+.click-pointer {
+  position:absolute;
+  z-index:5;
+  width:0;
+  height:0;
+  direction:ltr;
+  pointer-events:none;
+  user-select:none;
+  --flip-x:1;
+  --flip-y:1;
+}
+.click-pointer[hidden] { display:none; }
+.click-pointer.to-left { --flip-x:-1; }
+.click-pointer.up { --flip-y:-1; }
+.click-pointer svg {
+  position:absolute;
+  width:29px;
+  height:37px;
+  max-width:none;
+  overflow:visible;
+  left:-3px;
+  top:-3px;
+  transform-origin:3px 3px;
+  transform:scale(var(--flip-x),var(--flip-y));
+  filter:drop-shadow(0 0 1px white) drop-shadow(0 2px 1px #101923);
+}
+.click-pointer path { fill:#ffdc55; stroke:#18212a; stroke-width:1.9; stroke-linejoin:round; }
+.click-pointer i {
+  position:absolute;
+  left:-8px;
+  top:-8px;
+  width:16px;
+  height:16px;
+  box-sizing:border-box;
+  border:2px solid #ffe373;
+  border-radius:50%;
+  box-shadow:0 0 0 1px #19232d, inset 0 0 0 1px #19232d;
+}
+.click-pointer b {
+  position:absolute;
+  top:19px;
+  left:22px;
+  padding:3px 6px;
+  border:1px solid #513d12;
+  border-radius:4px;
+  background:#ffdf76;
+  color:#201a10;
+  font:700 12px/1.1 "Segoe UI",Arial,sans-serif;
+  white-space:nowrap;
+}
+.click-pointer b:empty { display:none; }
+.click-pointer.to-left b { left:auto; right:22px; }
+.click-pointer.up b { top:auto; bottom:19px; }
