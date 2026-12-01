@@ -22,6 +22,23 @@ test('2026 inventory matches the four published papers, including both periods',
   }
 });
 
+test('2022 keeps the four exam papers, split questions and official supplements', () => {
+  const papers = catalog.papers.filter(p => p.year === 2022);
+  assert.deepEqual(papers.map(p => p.id).sort(), ['spring-a', 'spring-b', 'summer-a', 'summer-b']);
+  const sourcePages = {
+    'spring-b': [[2], [3], [4], [5], [6], [7], [7], [8]],
+    'spring-a': [[2], [3], [4], [5], [6], [6], [7], [8]],
+    'summer-a': [[2], [3], [4], [5], [6], [7], [8, 12], [9, 10, 12]],
+    'summer-b': [[2], [3], [4, 5], [6], [7], [8, 9], [10, 11], [12]],
+  };
+  for (const paper of papers) {
+    assert.deepEqual(paper.codes, [90624]);
+    const questions = read(`content/exams/2022/${paper.id}.json`);
+    assert.deepEqual(questions.map(q => q.number), [1, 2, 3, 4, 5, 6, 7, 8]);
+    assert.deepEqual(questions.map(q => q.original.map(scan => scan.page)), sourcePages[paper.id]);
+  }
+});
+
 test('2023 keeps all four exams, both published keys and the summer correction', () => {
   const papers = catalog.papers.filter(p => p.year === 2023);
   assert.deepEqual(papers.map(p => p.id).sort(), ['spring-a','spring-b','summer-a','summer-b']);
