@@ -1,0 +1,227 @@
+// Reconstructed AutoCAD for Windows ribbon. The same artwork drives the overview,
+// the mobile group close-up and the scrollable, full-size inspection window.
+const blue = '#83d7fa', gold = '#f5bd6e', white = '#e9f0f6', pale = '#b6c9db';
+const stroke = (d, c = white, width = 1.5) =>
+  '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const solid = (d, c) => '<path d="'+d+'" fill="'+c+'"/>';
+const dot = (x,y,r=1.6,c=blue) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const stack = solid('M2 9l12-7 13 6-12 7z','#c7e7ee')+solid('M2 13l3-2 10 5 10-5 2 2-12 7z',blue)+solid('M2 18l3-2 10 5 10-5 2 2-12 7z','#65b7d8');
+const page = solid('M5 3h13l5 5v17H5z','#cadde7')+stroke('M18 3v6h5','#708da1');
+const pencil = solid('m7 21 2-6L21 3l4 4-12 12z',gold)+stroke('M7 21l3-2','#e7eef4');
+const cube = stroke('M4 8l9-5 10 5v12l-10 5-9-5z M4 8l9 6 10-6 M13 14v11',blue);
+const dim = stroke('M3 4v19m22-19v19M3 11h22m-17-3-5 3 5 3m12-6 5 3-5 3')+dot(3,22,1.4)+dot(25,22,1.4);
+const glyph = (txt, size=17,c=white) => '<text x="14" y="21" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="'+size+'" fill="'+c+'">'+txt+'</text>';
+const icons = {
+  Line:stroke('M3 25L25 3')+dot(3,25)+dot(25,3),
+  Polyline:stroke('M3 22h13c11 0 12-14 0-15')+dot(3,22)+dot(16,7)+dot(16,22),
+  Circle:stroke('M26 14a12 12 0 1 1-24 0 12 12 0 0 1 24 0')+dot(14,14)+stroke('M14 14l8-8',blue,1),
+  Arc:stroke('M3 25Q4 6 25 3')+dot(3,25)+dot(25,3)+dot(10,11),
+  Rectangle:stroke('M3 6h22v16H3z')+dot(3,6)+dot(25,22),
+  Ellipse:stroke('M26 14c0 5-5 8-12 8S2 19 2 14s5-8 12-8 12 3 12 8z')+dot(14,14),
+  Hatch:stroke('M4 5h20v17H4z M1 17 15 3m-9 20L25 4m-8 19 9-9',blue),
+  Move:stroke('M14 2v24M2 14h24 M10 6l4-4 4 4m-8 16 4 4 4-4M6 10l-4 4 4 4m16-8 4 4-4 4'),
+  Copy:stroke('M11 14a5 5 0 1 1-10 0 5 5 0 0 1 10 0zm14-6a5 5 0 1 1-10 0 5 5 0 0 1 10 0zm0 13a5 5 0 1 1-10 0 5 5 0 0 1 10 0z',blue)+stroke('m9 12 7-3m-7 8 7 3',pale),
+  Stretch:stroke('M4 3h12l7 20H7z M4 24h19 M9 3v18m1-6h10m-3-3 3 3-3 3',blue),
+  Rotate:stroke('M17 5a10 10 0 1 0 6 11M16 1l2 5-5 2'),
+  Mirror:stroke('M14 2v24',pale,1)+stroke('M2 22 10 7v15z',blue)+stroke('M26 22 18 7v15z'),
+  Scale:stroke('M3 9h16v16H3z',blue)+stroke('M13 3h12v12H13z'),
+  Trim:stroke('M5 3h19M10 2v24M14 24 23 5',blue)+stroke('M17 6a3 3 0 1 0 0-5 3 3 0 0 0 0 5zm8 1a3 3 0 1 0 0-5 3 3 0 0 0 0 5zm-7-2 7 11m0-11-6 10',white,1),
+  Fillet:stroke('M3 25v-7Q3 4 16 4h9',blue,2),
+  Array:[0,9,18].flatMap(x=>[0,9].map(y=>stroke('M'+(2+x)+' '+(6+y)+'h6v6h-6z',blue,1.4))).join(''),
+  Erase:solid('m5 17 12-13 7 6-12 13H8z',gold)+stroke('M3 25h19M6 16l7 6'),
+  Explode:stroke('m2 7 10-6 9 2-10 6z M2 11l9 2v13l-9-4z M15 12l9-6v13l-9 7z',blue),
+  Offset:stroke('M4 7h20M5 12h9a5 5 0 0 1 0 10H5a5 5 0 0 1 0-10z',blue),
+  Break:stroke('m2 23 8-8m8-7 8-7',blue,2)+stroke('m9 11 4 3-1 5 6-7-4-1 2-5',gold),
+  Text:glyph('A',28), Dimension:dim, Linear:dim,
+  Continue:dim+stroke('M14 4v20m-4-16 4 3-4 3',blue),
+  Leader:stroke('M2 22 14 9h10m-17 9-5 4 2-6')+glyph('a',11,blue),
+  Table:stroke('M3 4h22v20H3z M3 10h22M3 15h22M3 20h22M11 10v14',blue),
+  Layers:stack, 'Layer Properties':stack+solid('M15 14h10v12H15z','#d9e9ef')+stroke('M17 17h6m-6 3h6m-6 3h4','#49839d',1),
+  Insert:solid('M9 3h13v12H9z','#5cb7e0')+stroke('M2 12h14v13H2z M12 16a7 7 0 1 1 13 5 7 7 0 0 1-13-5',white),
+  'Detect and Convert':stroke('M3 12h13v13H3z M11 5h12v12H11z',blue)+stroke('M20 3v6m-3-3h6 M17 16a5 5 0 1 0 4 8l5 3',white),
+  Create:cube+stroke('M21 2v8m-4-4h8',gold,2), Edit:cube+pencil, 'Edit Attributes':cube+glyph('A',14,gold),
+  'Match Properties':page+pencil, Color:solid('M4 5h20v19H4z','#7bbbc8')+solid('M4 5h10v9H4z','#f1b869')+solid('M14 14h10v10H14z','#b8b5e4'),
+  Group:stroke('M13 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 25v-5l6-4 5 4v5z',blue)+stroke('M20 1v7m-3-3h7',gold),
+  Measure:solid('M2 11h24v7H2z',gold)+stroke('M5 11v4m4-4v3m4-3v4m4-4v3m4-3v4','#6c5438',1),
+  Paste:solid('M5 6h19v20H5z','#cfaa82')+solid('M8 9h13v14H8z','#f5e7cf')+solid('M10 4h8v5h-8z',pale),
+  View:solid('M2 5h24v18H2z','#d0e1ef')+solid('M3 6h22v3H3z','#7198b8'),
+  New:page, Open:solid('M2 7h9l3 3h11v12H2z',gold)+solid('M3 23l3-10h21l-4 10z','#e8cf91'),
+  Save:solid('M3 3h19l3 3v19H3z','#87b3cd')+solid('M7 4h12v7H7z','#e4ecf2')+solid('M7 15h14v8H7z','#e4ecf2')+stroke('M16 5v5','#47637b'),
+  Print:solid('M3 9h22v12H3z','#a1b6c2')+solid('M7 2h14v10H7z M7 18h14v8H7z','#e9eff4'),
+  Undo:stroke('M4 11h12q8 0 8 8 M10 4l-7 7 7 6'),
+  Redo:stroke('M24 11H12q-8 0-8 8 M18 4l7 7-7 6'),
+  Share:solid('m2 13 23-10-6 23-6-10z','#63abdc')+stroke('m13 16 8-9','#cce9f8'),
+  NewLayer:stack+stroke('M22 14v12m-6-6h12',gold,2),
+  Freeze:stroke('M14 2v24M3 7l22 14M3 21 25 7 M10 4l4 4 4-4m-8 20 4-4 4 4',blue),
+  Lock:solid('M6 13h16v13H6z','#e3bb72')+stroke('M9 13V9a5 5 0 0 1 10 0v4',pale,2),
+  Bulb:solid('M14 2C3 2 6 14 10 16l1 5h6l1-5C23 12 24 2 14 2z','#f6cc7a')+stroke('M10 22h8m-7 3h6',pale),
+  Thaw:dot(14,14,6,'#f5c77b')+stroke('M14 2v3m0 18v3M2 14h3m18 0h3M5 5l3 3m12 12 3 3M5 23l3-3M20 8l3-3',gold),
+  Style:glyph('A',22,blue)+pencil, Center:stroke('M14 1v26M1 14h26 M23 14a9 9 0 1 1-18 0 9 9 0 0 1 18 0',blue),
+  Cloud:stroke('M7 20c-8 2-8-10-2-10-1-8 9-8 11-4 5-5 12 2 8 7 6 6-3 12-7 8-4 4-8 3-10-1z'),
+  Wipeout:stroke('M2 22 7 6l16-1 2 18z',blue)+solid('m4 20 5-12 12-1 2 14z','#bac5d0'),
+  Field:page+glyph('ƒ',16,'#365a76'), Multileader:stroke('m2 23 12-14h12M8 24l8-10h8',blue)+stroke('M2 23l5-2m-5 2 1-5'),
+  Baseline:dim+stroke('M3 18h15m0-3v8',blue), Centerline:stroke('m3 5 21 6m-23 6 22 6m-20-12 5 1m3 1 5 1m3 1 5 1',blue),
+};
+
+const safe = value => String(value??'').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const label=(x,y,str,size=12,anchor='start',color=white) => '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'">'+safe(str)+'</text>';
+const box=(x,y,w,h,fill,outline='none',r=0) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+outline+'"/>';
+const mark=(name,x,y,size) => '<g transform="translate('+x+' '+y+') scale('+size/28+')">'+icons[name]+'</g>';
+const down=(x,y) => solid('m'+x+' '+y+'h6l-3 3.5z','#c3ceda');
+const small=(name,x,y,w=23,icon=name,caption='') => ({name,x,y,w,h:20,icon,caption});
+const large=(name,x,w,icon=name,lines=[name]) => ({name,x,y:4,w,h:62,icon,lines});
+const group=(name,w,tools,extras) => ({name,w,tools,extras});
+const sel=(x,y,w,text,icon) => box(x,y,w,18,'#324357','#607184',1)+(icon?mark(icon,x+3,y+2,14):'')+label(x+(icon?21:5),y+13,text,11.5)+down(x+w-10,y+8);
+const groupHome=[
+  group('Draw',217,[large('Line',1,35),large('Polyline',36,46),large('Circle',82,41),large('Arc',123,38),small('Rectangle',164,4),small('Ellipse',164,25),small('Hatch',164,46)],()=>[12,33,54].map(y=>down(196,y)).join('')),
+  group('Modify',232,[
+    ...['Move','Copy','Stretch'].map((n,i)=>small(n,3,3+i*21,65,n,n)),
+    ...['Rotate','Mirror','Scale'].map((n,i)=>small(n,71,3+i*21,62,n,n)),
+    ...['Trim','Fillet','Array'].map((n,i)=>small(n,135,3+i*21,61,n,n)),
+    ...['Erase','Explode','Offset'].map((n,i)=>small(n,203,3+i*21)),
+  ]),
+  group('Annotation',151,[large('Text',1,38),large('Dimension',39,60),small('Linear',101,3),small('Leader',101,24),small('Table',101,45)],()=>[11,32,53].map(y=>down(135,y)).join('')),
+  group('Layers',227,[large('Layer Properties',0,62,'Layer Properties',['Layer','Properties']), {name:'Layers',x:65,y:3,w:156,h:21,field:'layer'}],
+    () => [['Bulb','Freeze','Lock','Layers','NewLayer','Layer Properties','Match Properties'],['Layers','NewLayer','Thaw','Lock','Freeze','Layers','NewLayer']].map((row,j)=>row.map((i,k)=>mark(i,66+k*21,27+j*20,16)).join('')).join('')),
+  group('Block',169,[large('Insert',0,48),large('Detect and Convert',50,81,'Detect and Convert',['Detect and','Convert']),small('Create',135,3),small('Edit',135,25),small('Edit Attributes',135,46)]),
+  group('Properties',107,[large('Match Properties',0,46,'Match Properties',['Match','Prop.'])],()=>[4,26,48].map((y,i)=>sel(49,y,55,i===0?'ByLayer':i===1?'━━━━':'━━',i===0?'Color':null)).join('')),
+  group('Groups',65,[large('Group',0,62)]),
+  group('Utilities',69,[large('Measure',0,68)]),
+  group('Clipboard',66,[large('Paste',1,61)]),
+  group('View',62,[large('View',0,60)]),
+];
+const groupAnnotate=[
+  group('Text',200,[large('Multiline Text',0,65,'Text',['Multiline','Text']),small('Text Style',69,4,111,'Style','Text Style'),small('Single Line',69,26,118,'Text','Single Line'),small('Text Field',69,47,118,'Field','Field')]),
+  group('Dimensions',373,[large('Dimension',2,67),small('Linear',75,3,88,'Linear','Linear'),small('Continue',75,25,88,'Continue','Continue'),small('Baseline',75,47,88,'Baseline','Baseline'),small('Dimension Style',172,27,161,'Style','Dimension Style'),small('Update',172,48,116,'Dimension','Update')],()=>sel(172,4,184,'my dim 1–50','Dimension')),
+  group('Centerlines',135,[large('Center Mark',0,64,'Center',['Center','Mark']),large('Centerline',64,69,'Centerline')]),
+  group('Leaders',221,[large('Multileader',1,72,'Multileader'),small('Add Leader',75,25,136,'Leader','Add Leader'),small('Align',75,47,136,'Multileader','Align')],()=>sel(75,4,136,'Standard','Leader')),
+  group('Tables',146,[large('Table',0,53),small('Table Style',52,25,90,'Table','Table Style'),small('Link',52,46,90,'Field','Data Link')],()=>sel(52,4,88,'Standard')),
+  group('Markup',147,[large('Revision Cloud',0,79,'Cloud',['Revision','Cloud']),large('Wipeout',80,66)]),
+  group('Annotation Scaling',143,[small('Add Scales',4,4,132,'Scale','Add Scales'),small('Delete Scales',4,25,132,'Erase','Delete Scales'),small('Synchronize',4,46,132,'Rotate','Synchronize')]),
+];
+const tabs=['Home','Insert','Annotate','Parametric','View','Manage','Output','Add-ins','Collaborate','Express Tools','Featured Apps'];
+const ribbonW=groupHome.reduce((sum,g)=>sum+g.w,0);
+const tabWidth=t=>t.length*6.75+23;
+
+function topChrome(tab,tool) {
+  let art=box(0,0,ribbonW,33,'#202631')+box(0,33,ribbonW,24,'#252c37');
+  art+=box(4,3,24,24,'#b92738',undefined,3)+label(16,22,'A',20,'middle')+down(31,14);
+  for(const [i,k] of ['New','Open','Save','Print','Undo','Redo','Share'].entries())art+=mark(k,47+i*25,7,15.5);
+  art+=label(220,20,'Share',12,'start','#8ac7ef')+label(538,20,'AutoCAD 2026   ·   Apartment.dwg',13,'middle');
+  art+=box(ribbonW-404,5,164,22,'#151c25','#3b4858',2)+label(ribbonW-395,19,'Type a keyword or phrase',10.5,'start','#adbacb');
+  art+=stroke('M'+(ribbonW-254)+' 18a5 5 0 1 1 .1 0m2-1 4 4',pale,1.6);
+  art+=dot(ribbonW-215,11,3.7,pale)+solid('m'+(ribbonW-222)+' 22q1-13 14 0z',pale)+label(ribbonW-205,20,'Sign In',12);
+  art+=label(ribbonW-110,20,'?    ⌄',14)+label(ribbonW-14,21,'−        □        ×',15,'end');
+  let x=3;
+  for(const t of tabs){
+    const w=tabWidth(t);
+    if(t===tab){
+      art+=box(x,33,w,24,'#3d4d60')+box(x+1,33,w-2,2,tool===t?'#ffd078':'#79b8dc');
+    }
+    art+=label(x+w/2,50,t,12.5,'middle');x+=w;
+  }
+  return art;
+}
+function drawTool(t,frame) {
+  const {x,y,w,h}=t, active=t.name===frame.tool;
+  let body='<g data-command="'+safe(t.name)+'"><title>'+safe(t.name)+'</title>';
+  if(active)body+=box(x,y,w,h,frame.target==='tool'?'#594a36':'#3b5068',frame.target==='tool'?'#ffd078':'#7b9ab5',2);
+  if(t.field==='layer'){
+    const name=frame.layer||'0';
+    body+=box(x+2,y+2,w-4,17,'#344457',active?'#ffd078':'#677585',1)+mark('Bulb',x+5,y+2,14)+mark('Thaw',x+22,y+2,14)+mark('Lock',x+39,y+2,14)+box(x+58,y+5,10,10,({Doors:'#80caff',Windows:'#f0c371',dim:'#c898dc'})[name]||'#f2f5f8')+label(x+74,y+14,name,12)+down(x+w-14,y+9);
+  }else if(t.lines){
+    body+=mark(t.icon,x+(w-30)/2,y+2,30);
+    t.lines.forEach((line,i)=>{body+=label(x+w/2,y+45+i*12,line,11.7,'middle');});
+    if(t.lines.length===1)body+=down(x+w/2-3,y+51);
+  }else{
+    body+=mark(t.icon,x+2,y+2,16);
+    if(t.caption)body+=label(x+23,y+14,t.caption,11.6);
+  }
+  return body+'</g>';
+}
+function drawings(frame) {
+  const tab=frame.tab==='Annotate'?'Annotate':'Home';
+  const groups=tab==='Home'?groupHome:groupAnnotate;
+  let x=0, active=null, content=topChrome(tab,frame.tool);
+  const extension=tab==='Home'&&frame.tool==='Break';
+  let extensionX=0;
+  for(const g of groups){
+    const expanded=extension&&g.name==='Modify';
+    const selected=expanded||g.tools.some(t=>t.name===frame.tool);
+    const commands=g.tools.map(t=>drawTool(t,frame)).join('');
+    const caption=label(g.w/2,83,g.name,11.2,'middle')+down(g.w/2+g.name.length*2.8+6,78);
+    const groupArt=box(0,0,g.w,88,'#354559')+box(0,68,g.w,20,selected?'#3c5369':'#303e50')+
+      (g.extras?.(frame)||'')+commands+caption+box(g.w-1,2,1,85,'#536478');
+    content+='<g transform="translate('+x+' 57)">'+groupArt+'</g>';
+    if(selected)active={name:g.name,art:groupArt,w:g.w,x};
+    if(expanded)extensionX=x;
+    x+=g.w;
+  }
+  if(x<ribbonW)content+=box(x,57,ribbonW-x,88,'#354559');
+  if(extension){
+    const drawer=box(0,0,232,24,'#354559','#65829e')+drawTool(small('Break',4,2,90,'Break','Break'),frame);
+    content+=box(0,145,ribbonW,25,'#273340')+'<g transform="translate('+extensionX+' 145)">'+drawer+'</g>';
+    if(active){active.art+='<g transform="translate(0 88)">'+drawer+'</g>';active.height=113;}
+  }
+  return {art:content,h:extension?170:145,active,tab};
+}
+function svg(art,w,h,desc) {
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+safe(desc)+'" font-family="Segoe UI, Arial, sans-serif" direction="ltr">'+art+'</svg>';
+}
+
+let ribbonCount=0;
+export function mountRibbon(root) {
+  const id='cad-ribbon-inspect-'+(++ribbonCount);
+  root.classList.add('cad-real-ribbon');
+  root.dir='ltr';
+  root.innerHTML='<div class="cad-ribbon-overview"></div><div class="cad-ribbon-rail"><div class="cad-ribbon-detail" hidden></div><button type="button" class="cad-ribbon-zoom" aria-haspopup="dialog" aria-controls="'+id+'" dir="rtl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>הגדלת סרגל הכלים</button></div><dialog id="'+id+'" class="cad-ribbon-dialog" aria-label="הגדלת סרגל הכלים" dir="rtl"><div class="cad-ribbon-dialog-bar"><strong>סרגל הכלים של AutoCAD</strong><button class="cad-ribbon-close" type="button" aria-label="סגירת ההגדלה">סגירה ✕</button></div><div class="cad-ribbon-scroll" dir="ltr" tabindex="0" aria-label="סרגל מוגדל, ניתן לגלול לצדדים"></div><p aria-live="polite">אפשר לגלול לצדדים וללחוץ על סמל כדי לזהות אותו.</p></dialog>';
+  const overview=root.querySelector('.cad-ribbon-overview');
+  const detail=root.querySelector('.cad-ribbon-detail');
+  const zoom=root.querySelector('.cad-ribbon-zoom');
+  const dialog=root.querySelector('dialog'),scroller=dialog.querySelector('.cad-ribbon-scroll');
+  const description=dialog.querySelector('p');
+  scroller.addEventListener('click',e=>{
+    const command=e.target.closest('[data-command]');
+    if(!command)return;
+    scroller.querySelector('.inspected')?.classList.remove('inspected');
+    command.classList.add('inspected');
+    description.textContent='הכלי שנבחר בסרגל: '+command.dataset.command;
+  });
+  let latest=null, key='', latestArt='';
+  function locate(){
+    if(!latest)return;
+    const a=latest.active;
+    scroller.scrollLeft=a?Math.max(0,(a.x+a.w/2)*1.3-scroller.clientWidth/2):0;
+  }
+  function close(){if(dialog.open)dialog.close();}
+  zoom.addEventListener('click',()=>{
+    if(!latest)return;
+    scroller.innerHTML=latestArt;
+    description.textContent='אפשר לגלול לצדדים וללחוץ על סמל כדי לזהות אותו.';
+    dialog.showModal();
+    requestAnimationFrame(locate);
+  });
+  dialog.querySelector('.cad-ribbon-close').addEventListener('click',close);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  dialog.addEventListener('close',()=>zoom.focus({preventScroll:true}));
+  dialog.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return;}
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();e.stopPropagation();
+      scroller.scrollBy({left:e.key==='ArrowRight'?100:-100});
+    }
+  });
+  return frame=>{
+    const next=[frame.tab,frame.tool,frame.target==='tool',frame.layer].join('|');
+    if(next===key)return;
+    key=next;
+    latest=drawings(frame);
+    const description=latest.tab+' — '+(latest.active?latest.active.name+' — '+frame.tool:'AutoCAD 2026');
+    latestArt=svg(latest.art,ribbonW,latest.h,description);
+    overview.innerHTML=latestArt;
+    const a=latest.active;
+    detail.hidden=!a;
+    detail.innerHTML=a?svg(a.art,a.w,a.height||88,'תקריב '+description):'';
+    if(dialog.open){scroller.innerHTML=latestArt;locate();}
+  };
+}

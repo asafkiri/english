@@ -1,0 +1,74 @@
+.cad-real-ribbon {
+  min-width: 0;
+  color: #eef4fa;
+  background: #273340;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.cad-real-ribbon .cad-ribbon-overview > svg,
+.cad-real-ribbon .cad-ribbon-detail > svg { display: block; width: 100%; height: auto; }
+.cad-real-ribbon .cad-ribbon-rail {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 21px;
+  padding: 2px 5px;
+  background: #263241;
+  border-top: 1px solid #526176;
+  border-bottom: 1px solid #182735;
+}
+.cad-real-ribbon .cad-ribbon-zoom,
+.cad-real-ribbon .cad-ribbon-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font: 600 12px/1.3 Rubik,"Segoe UI",Arial,sans-serif;
+  color: #e8f4ff;
+  background: #34495d;
+  border: 1px solid #70869b;
+  border-radius: 4px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+.cad-real-ribbon .cad-ribbon-zoom > svg {
+  width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7;
+}
+.cad-real-ribbon .cad-ribbon-detail { display: none; }
+.cad-real-ribbon .cad-ribbon-dialog {
+  width: min(1140px,94vw);
+  max-width: 94vw;
+  border: 1px solid #7691a7;
+  border-radius: 10px;
+  padding: 0;
+  color: #eef4fa;
+  background: #1e2c3b;
+  box-shadow: 0 10px 52px #06111c9c;
+}
+.cad-real-ribbon .cad-ribbon-dialog::backdrop { background: #0b1727ba; }
+.cad-real-ribbon .cad-ribbon-dialog-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; font: 600 16px/1.35 Rubik,Arial,sans-serif;
+}
+.cad-real-ribbon .cad-ribbon-close { min-height: 36px; }
+.cad-real-ribbon .cad-ribbon-scroll {
+  overflow-x: auto; overflow-y: hidden; touch-action: pan-x;
+  overscroll-behavior-x: contain; scrollbar-color: #86a5bc #263442;
+  border-block: 1px solid #63788d;
+}
+.cad-real-ribbon .cad-ribbon-scroll > svg { width: 1774.5px; max-width: none; height: auto; display: block; }
+.cad-real-ribbon .cad-ribbon-dialog p {
+  margin: 0; padding: 11px 14px; color: #d4e4f3; font: 400 14px/1.4 Rubik,Arial,sans-serif;
+}
+.cad-real-ribbon button:focus-visible, .cad-real-ribbon .cad-ribbon-scroll:focus-visible {
+  outline: 2px solid #ffd078; outline-offset: -2px;
+}
+@media (max-width: 760px) {
+  .cad-real-ribbon .cad-ribbon-rail { gap: 4px; min-height: 32px; }
+  .cad-real-ribbon .cad-ribbon-detail:not([hidden]) {
+    display: block; margin-right: auto; width: min(66%,230px);
+  }
+  .cad-real-ribbon .cad-ribbon-detail > svg { max-height: 83px; }
+  .cad-real-ribbon .cad-ribbon-zoom { max-width: 115px; min-height: 34px; }
+}
+.cad-ribbon-scroll [data-command]{cursor:pointer;pointer-events:bounding-box}.cad-ribbon-scroll .inspected{outline:2px solid #ffd17a;outline-offset:2px}

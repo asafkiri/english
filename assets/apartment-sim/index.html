@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10233c"><title>בניית תוכנית הדירה · הדמיית AutoCAD</title>
+<link rel="stylesheet" href="player.css"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css">
+<script type="module" src="player.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div><span class="brand-icon" aria-hidden="true">⌑</span> שרטוט טכני וסכמתי <span class="lesson-num">/ שיעור 3</span></div><a id="return" href="../../#/technical-drawing/3/plan">חזרה לשיעור</a></div></header>
+<main>
+<div class="heading"><div><h1>בונים את תוכנית הדירה</h1><p>כל צעד מציג פעולה אחת בעמדת השרטוט.</p></div><label for="chapter">מעבר לפרק <select id="chapter"></select></label></div>
+<div class="studio">
+<div class="work">
+  <div class="monitor">
+    <div class="bezel"><i></i></div>
+    <div class="software" dir="ltr" aria-label="הדמיית מסך AutoCAD">
+      <div id="cadRibbon"></div>
+      <div class="filetabs"><span>☰</span><span>Start</span><span>Drawing1*</span><b>Apartment*　×</b><span>＋</span></div>
+      <div class="viewport"><div class="viewlabel">[Top] [2D Wireframe]</div><svg id="canvas" role="img" aria-label="מצב שרטוט הדירה בצעד הנוכחי"></svg><svg class="ucs" viewBox="0 0 55 55" aria-hidden="true"><g stroke="#bfdcdb" fill="none"><path d="M9 43V13m0 30h34M7 43h4v4H7z"/></g><g fill="#c6dddd" font-size="9" font-family="Arial"><text x="5" y="10">Y</text><text x="45" y="46">X</text></g></svg><div class="navtools" aria-hidden="true"><svg viewBox="0 0 22 106"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="m7 12 4-6 4 6z M6 39v-7c0-3 3-3 3 0v-7c0-2 3-2 3 0v6-5c0-2 3-2 3 0v7l2-2c3-1 3 1 2 3l-4 8H9z"/><circle cx="9" cy="58" r="5"/><path d="m13 62 5 6 M8 81l4-4 5 4-5 4z M7 81v7l5 4 5-4v-7M4 99h14"/></g></svg></div><div id="pop" hidden></div></div>
+      <div class="cmd-row"><div class="cmd-icons" aria-hidden="true">⠿　×　⚒</div><div id="command" class="command"><b>›_</b><span></span></div></div>
+      <button type="button" id="cadStatus" aria-label="הגדלת שורת המצב ולשוניות Model ו־Layout" title="הגדלת שורת המצב"></button>
+    </div>
+    <div class="chin"><i></i></div>
+  </div>
+  <div class="stand" aria-hidden="true"></div>
+  <div id="hardware"></div>
+  <div class="view-actions"><button id="inspectDrawing" type="button">הגדלת השרטוט</button><button id="inspectStatus" type="button">הגדלת שורת המצב</button></div>
+</div>
+<aside class="guide">
+  <div class="current"><div class="stepmeta"><span id="sectionName"></span><bdi id="chapterCount"></bdi></div><div id="instruction" aria-live="polite" aria-atomic="true"><h2 id="stepTitle"></h2><p id="detail"></p><span id="inputBadge" hidden dir="auto"></span></div></div>
+  <details class="reference" open><summary>מפת הדירה</summary><svg id="map" role="img" aria-label="תוכנית היעד ומסגרת אזור העבודה"></svg><p id="mapNote"></p></details>
+</aside>
+</div>
+</main>
+<dialog id="drawingDialog" class="status-dialog drawing-dialog"><div class="status-heading"><h2>השרטוט בהגדלה</h2><button id="drawingClose" type="button">סגירה</button></div><p id="drawingStep"></p><div id="drawingScroll" dir="ltr" tabindex="0" aria-label="שרטוט מוגדל, אפשר לגלול לצדדים ולמעלה"></div><div class="drawing-buttons"><button id="drawingNext" type="button">הבא</button><button id="drawingBack" type="button">אחורה</button><button id="zoomIn" aria-label="הגדלה נוספת" type="button">＋</button><button id="zoomOut" aria-label="הקטנת התצוגה" type="button">−</button></div></dialog>
+<dialog id="statusDialog" class="status-dialog"><div class="status-heading"><h2>שורת המצב</h2><button id="statusClose" type="button">סגירה</button></div><p>גוללים לצדדים ולוחצים על סמל כדי לקרוא מה הוא עושה.</p><div id="statusLarge" dir="ltr"></div><p id="statusInfo" aria-live="polite"></p></dialog>
+<footer class="transport"><div class="transport-inner">
+<div class="timeline-head"><label for="scrub">מיקום בהדמיה</label><output id="total" for="scrub"></output></div>
+<input id="scrub" type="range" min="1" value="1">
+<div class="buttons"><button id="next" class="primary" type="button">הבא</button><button id="back" type="button">אחורה</button><button id="play" type="button" aria-pressed="false">הפעלה רציפה</button><button id="reset" type="button">להתחלה</button></div>
+</div></footer>
+<noscript>כדי להפעיל את ההדמיה יש לאפשר JavaScript בדפדפן.</noscript>
+</body></html>
