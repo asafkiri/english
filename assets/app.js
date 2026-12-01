@@ -243,6 +243,9 @@
       </section>
       <h2 class="list-title">הנושאים שלי</h2>
       <div class="cards">${catalog.topics.map(topicCard).join('')}</div>
+      <a class="card exam-entry" href="#/guides"><span class="topic-icon">${icon('list')}</span>
+        <span class="topic-body"><b class="topic-title">מערכות הספק לפי נושאים</b>
+        <span class="topic-sub">הסברים, דוגמאות פתורות ותרגול למבחני מה״ט</span></span></a>
       ${examEntry()}
       <button type="button" class="search-tip" data-focus-search>${icon('search')}<span><b>מחפשים מושג?</b> כותבים אותו בחיפוש למעלה, ומגיעים ישר להסבר שלו בסיכום.</span></button>`;
     isolateNumbers(app);
@@ -252,16 +255,14 @@
     const n = t.lessons.length;
     const pods = t.lessons.filter(l => audioParts(l).length).length;
     const count = n === 0 ? 'עוד אין שיעורים' : n === 1 ? 'שיעור אחד' : `${n} שיעורים`;
-    const share = n ? t.lessons.reduce((s, l) => s + readShare(t, l), 0) / n : 0;
     const last = t.lessons[n - 1];
     return `<a class="card topic-card" href="#/${t.id}" style="--accent: var(--${esc(t.color || 'teal')})">
       <span class="topic-icon" aria-hidden="true">${esc(t.icon || '📘')}</span>
       <span class="topic-body">
-        <span class="topic-title">${esc(t.title)}</span>
+        <span class="college-topic"><span class="topic-title">${esc(t.title)}</span><small>שיעורי המכללה</small></span>
         ${t.subtitle ? `<span class="topic-sub">${esc(t.subtitle)}</span>` : ''}
         <span class="topic-meta">${count}${pods ? ` · ${pods} עם פודקאסט` : ''}</span>
         ${last ? `<span class="topic-latest">השיעור האחרון: ${esc(last.title)}</span>` : ''}
-        ${share > 0 ? progressHtml(share, 'נקרא') : ''}
       </span>
     </a>`;
   }
@@ -989,12 +990,17 @@
     if (!raw.trim()) { closeSearch(); return; }
     const found = searchConcepts(raw);
     renderResults(raw, found, null);
-    const entries = await ensureTextIndex();
+    const [entries, guides] = await Promise.all([ensureTextIndex(),
+      import('./guides.mjs').then(module => module.searchGuides(norm, raw)).catch(() => [])]);
     if (run !== searchRun) return;
-    renderResults(raw, found, searchText(entries, raw));
+    renderResults(raw, found, searchText(entries, raw), guides);
   }
-  function renderResults(raw, found, texts) {
+  function renderResults(raw, found, texts, guides = []) {
     let html = '';
+    if (guides.length) {
+      html += '<div class="sp-group">מערכות הספק לפי נושאים</div>' + guides.map(([id, title]) =>
+        `<a class="sp-item" role="option" href="#/guides/${id}"><span class="sp-term">${esc(title)}</span></a>`).join('');
+    }
     if (found.length) {
       html += '<div class="sp-group">מושגים</div>' + found.map(c => {
         const place = bestPlace(c);
@@ -1072,14 +1078,16 @@
     closeSearch();
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
     if (!parts.length) return showHome();
-    if (parts[0] === 'exams') {
+    if (parts[0] === 'exams' || parts[0] === 'guides') {
+      const guides = parts[0] === 'guides';
       leaveLesson();
       const hash = location.hash;
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
-      setTitle('מאגר שאלות מה״ט');
-      app.innerHTML = '<p class="loading" role="status">טוען את שאלות הבחינה…</p>';
+      setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
+      app.innerHTML = '<p class="loading" role="status">טוען…</p>';
       import('./exams.mjs').then(async ({ examPage, prepareExamContent }) => {
-        const page = await examPage(parts.slice(1));
+        const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
+        const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;
         if (!page) return showNotFound();
         setTitle(page.title);
@@ -1091,7 +1099,7 @@
         window.scrollTo(0, 0);
       }).catch(() => {
         if (hash !== location.hash) return;
-        app.innerHTML = '<p class="error">טעינת המאגר נכשלה. אפשר לנסות שוב.</p><button type="button" class="btn">לנסות שוב</button>';
+        app.innerHTML = '<p class="error">טעינת הדף נכשלה. אפשר לנסות שוב.</p><button type="button" class="btn">לנסות שוב</button>';
         app.querySelector('button').onclick = route;
       });
       return;
