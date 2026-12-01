@@ -1234,7 +1234,7 @@
     },
     {
       "term": "יחידות הכנסה",
-      "aliases": ["Insertion Scale", "Drawing Units", "Unitless", "INSUNITS", "קנה מידה של בלוק"],
+      "aliases": ["Insertion Scale", "Drawing Units", "Units to scale inserted content", "Unitless", "INSUNITS", "קנה מידה של בלוק"],
       "def": "הגדרת היחידות המשמשת להמרת גודל של פריט בהצבה בין שרטוטי מקור ויעד.",
       "where": "technical-drawing/3/units"
     },
