@@ -22,6 +22,20 @@ test('2026 inventory matches the four published papers, including both periods',
   }
 });
 
+test('2023 keeps all four exams, both published keys and the summer correction', () => {
+  const papers = catalog.papers.filter(p => p.year === 2023);
+  assert.deepEqual(papers.map(p => p.id).sort(), ['spring-a','spring-b','summer-a','summer-b']);
+  for (const paper of papers) {
+    assert.deepEqual(paper.codes, [90624]);
+    assert.equal(Boolean(paper.solutionSource), paper.id.endsWith('-a'));
+    const questions = read(`content/exams/2023/${paper.id}.json`);
+    assert.deepEqual(questions.map(q => q.number), [1,2,3,4,5,6,7,8]);
+    if (paper.solutionSource) assert.ok(questions.every(q => Number.isInteger(q.keyPage) && q.keyPage > 0));
+    if (paper.id === 'spring-b') assert.deepEqual(questions[6].original.map(scan => scan.page), [8,9]);
+    if (paper.id === 'summer-b') assert.deepEqual(questions[6].original.map(scan => scan.page), [8,10]);
+  }
+});
+
 test('2024 and 2025 keep the distinct forms, shared sittings and original pages', () => {
   const years = [
     {year: 2025, variants: ['spring-a-reform', 'spring-b-reform'], questions: 52},

@@ -87,11 +87,11 @@ function topicLinks(q, labels) {
 }
 
 function originalPages(paper, q) {
-  return q.original.map(({page, width, height}, i) => {
+  return q.original.map(({page, width, height, caption}, i) => {
     const src = `content/exams/${paper.year}/originals/${paper.id}/q${q.number}-p${page}.webp`;
-    const label = `שאלה ${q.number} · עמ׳ ${page} בשאלון`;
+    const label = `${caption || 'שאלה ' + q.number} · עמ׳ ${page} בשאלון`;
     return `<a class="bank-page" href="${src}" aria-label="הגדלת ${label}">
-      <span class="bank-page-tools"><span>עמ׳ ${page} בשאלון מה״ט</span><span>הגדלה</span></span>
+      <span class="bank-page-tools"><span>${caption ? caption + ' · ' : ''}עמ׳ ${page} בשאלון מה״ט</span><span>הגדלה</span></span>
       <img src="${src}" width="${width}" height="${height}" alt="${label} · ${paperLabel(paper)}" loading="${i ? 'lazy' : 'eager'}"></a>`;
   }).join('');
 }
