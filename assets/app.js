@@ -203,6 +203,26 @@
     return h >= 5 && h < 12 ? 'בוקר טוב' : h >= 12 && h < 17 ? 'צהריים טובים' : h >= 17 && h < 22 ? 'ערב טוב' : 'לילה טוב';
   }
 
+  const lessonExamTopics = [
+    [], [['lighting', 'תאורה']], [['lighting', 'תאורה']], [['cables', 'כבלים'], ['protection', 'הגנות']],
+    [['protection', 'הגנות'], ['fault', 'קצר ולולאת תקלה']], [['power-factor', 'שיפור מקדם הספק']],
+    [['voltage', 'מפל מתח'], ['power-factor', 'שיפור מקדם הספק'], ['earthing', 'הארקות']],
+    [['earthing', 'הגנה בפני חישמול'], ['neutral', 'נתק באפס']]
+  ];
+
+  function lessonExamLinks(topic, lesson) {
+    const subjects = topic.id === 'power-systems' && lessonExamTopics[lesson.n];
+    if (!subjects) return '';
+    return `<nav class="lesson-exam-links" aria-label="תרגול בנושאי השיעור"><h2>תרגול בשאלות מה״ט</h2>
+      ${subjects.map(([id, name]) => `<a class="btn ghost" href="#/exams/topic/${id}">${name}</a>`).join(' ')}</nav>`;
+  }
+
+  function examEntry() {
+    return `<a class="card exam-entry" href="#/exams"><span class="topic-icon">${icon('book')}</span>
+      <span class="topic-body"><b class="topic-title">מאגר שאלות מה״ט</b>
+      <span class="topic-sub">מערכות הספק ומתקני חשמל · תרגול לפי נושא או מועד</span></span></a>`;
+  }
+
   function showHome() {
     leaveLesson();
     setTitle(null);
@@ -223,6 +243,7 @@
       </section>
       <h2 class="list-title">הנושאים שלי</h2>
       <div class="cards">${catalog.topics.map(topicCard).join('')}</div>
+      ${examEntry()}
       <button type="button" class="search-tip" data-focus-search>${icon('search')}<span><b>מחפשים מושג?</b> כותבים אותו בחיפוש למעלה, ומגיעים ישר להסבר שלו בסיכום.</span></button>`;
     isolateNumbers(app);
     window.scrollTo(0, 0);
@@ -259,6 +280,7 @@
           <p class="muted">${[topic.subtitle, n === 1 ? 'שיעור אחד' : `${n} שיעורים`].filter(Boolean).map(esc).join(' · ')}</p>
         </div>
       </header>
+      ${topic.id === 'power-systems' ? examEntry() : ''}
       <ol class="lesson-list">${topic.lessons.map(l => lessonItem(topic, l, last)).join('')}</ol>`;
     isolateNumbers(app);
     window.scrollTo(0, 0);
@@ -329,6 +351,7 @@
         ${here.length ? conceptsHtml(here, data) : ''}
         ${data.quiz.length ? quizHtml(data.quiz) : ''}
         ${data.footer}
+        ${lessonExamLinks(topic, lesson)}
         <nav class="lesson-nav" aria-label="שיעורים סמוכים">
           ${prev ? `<a class="card nav-card prev" href="${lessonHref(topic, prev)}"><span class="nc-dir">${icon('back')}השיעור הקודם</span><span class="nc-title">${esc(prev.title)}</span></a>` : ''}
           ${next ? `<a class="card nav-card next" href="${lessonHref(topic, next)}"><span class="nc-dir">השיעור הבא${icon('forward')}</span><span class="nc-title">${esc(next.title)}</span></a>` : ''}
@@ -1049,6 +1072,30 @@
     closeSearch();
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
     if (!parts.length) return showHome();
+    if (parts[0] === 'exams') {
+      leaveLesson();
+      const hash = location.hash;
+      setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
+      setTitle('מאגר שאלות מה״ט');
+      app.innerHTML = '<p class="loading" role="status">טוען את שאלות הבחינה…</p>';
+      import('./exams.mjs').then(async ({ examPage, prepareExamContent }) => {
+        const page = await examPage(parts.slice(1));
+        if (hash !== location.hash) return;
+        if (!page) return showNotFound();
+        setTitle(page.title);
+        setChrome('other', page.back);
+        app.innerHTML = page.html;
+        prepareExamContent(app);
+        renderMath(app);
+        isolateNumbers(app);
+        window.scrollTo(0, 0);
+      }).catch(() => {
+        if (hash !== location.hash) return;
+        app.innerHTML = '<p class="error">טעינת המאגר נכשלה. אפשר לנסות שוב.</p><button type="button" class="btn">לנסות שוב</button>';
+        app.querySelector('button').onclick = route;
+      });
+      return;
+    }
     // there is no page of all concepts any more: search finds them, and each lesson lists its own
     if (parts[0] === 'concepts') { location.replace('#/'); return; }
     const topic = catalog.topics.find(t => t.id === parts[0]);

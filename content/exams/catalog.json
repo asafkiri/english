@@ -1,0 +1,77 @@
+{
+  "topics": {
+    "lighting": "תאורה",
+    "cables": "בחירת כבלים והעמסה",
+    "protection": "מבטחים והגנות",
+    "fault": "זרמי קצר ולולאת תקלה",
+    "earthing": "הארקות והגנה בפני חישמול",
+    "voltage": "מפל מתח",
+    "power-factor": "שיפור מקדם הספק",
+    "networks": "רשתות חלוקה",
+    "transformers": "שנאים",
+    "economics": "חישובים כלכליים",
+    "energy": "אנרגיה והספק",
+    "switching": "מיתוג",
+    "regulations": "תקנות חשמל",
+    "neutral": "זרם האפס ונתק באפס",
+    "motors": "מנועים חשמליים"
+  },
+  "papers": [
+    {
+      "year": 2026,
+      "id": "summer-b",
+      "name": "קיץ מועד ב׳",
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624412026&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה",
+      "continuations": {
+        "8": [
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "id": "summer-a",
+      "name": "קיץ מועד א׳",
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624312026&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה",
+      "continuations": {
+        "7": [
+          8
+        ],
+        "8": [
+          10
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "id": "spring-b",
+      "name": "אביב מועד ב׳",
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624912026&examFileExt=PDF",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה",
+      "continuations": {
+        "4": [
+          5
+        ],
+        "8": [
+          9
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "id": "spring-a",
+      "name": "אביב מועד א׳",
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624812026&examFileExt=PDF",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה",
+      "continuations": {
+        "8": [
+          10,
+          11
+        ]
+      }
+    }
+  ]
+}
