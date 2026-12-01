@@ -41,7 +41,25 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
       const direct = await examPage([...path, String(q.number)]);
       assert.ok(direct.html.includes(`#page=${q.page}`), label);
       assert.match(direct.html, /<details class="card bank-answer">/);
-      assert.ok(direct.html.indexOf(q.prompt) < direct.html.indexOf('<details'), label);
+      if (p.year === 2026) {
+        const beforeAnswer = direct.html.split('<details class="card bank-answer">')[0];
+        assert.ok(!beforeAnswer.includes(q.prompt) && !beforeAnswer.includes(q.solution), label);
+        assert.ok(direct.html.includes(q.prompt), label);
+        assert.deepEqual(q.original.map(scan => scan.page), [q.page, ...(p.continuations?.[q.number] || [])], label);
+        const renderedSources = Array.from(beforeAnswer.matchAll(/<img src="([^"]+)"/g), match => match[1]);
+        const expected = q.original.map(scan => `content/exams/${p.year}/originals/${p.id}/q${q.number}-p${scan.page}.webp`);
+        assert.deepEqual(renderedSources, expected, label);
+        for (const [i, path] of expected.entries()) {
+          const bytes = readFileSync(new URL(path, root));
+          assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', path);
+          assert.equal(bytes.toString('ascii', 12, 16), 'VP8L', path);
+          const dimensions = bytes.readUInt32LE(21);
+          assert.equal((dimensions & 0x3fff) + 1, q.original[i].width, path);
+          assert.equal(((dimensions >>> 14) & 0x3fff) + 1, q.original[i].height, path);
+        }
+      } else if (!q.original) {
+        assert.ok(direct.html.indexOf(q.prompt) < direct.html.indexOf('<details'), label);
+      }
       assert.ok(direct.html.indexOf(q.solution) > direct.html.indexOf('<details'), label);
       for (const topic of topics) {
         assert.ok(catalog.topics[topic], label + ': ' + topic);
