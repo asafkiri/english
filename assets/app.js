@@ -352,10 +352,61 @@
     isolateNumbers(root);
     const loopDemo = root.querySelector('.loop-demo');
     if (loopDemo) setupFaultLoop(loopDemo);
+    root.querySelectorAll('figure[data-study-view]').forEach(setupDiagramViews);
+    const interpolation = root.querySelector('[data-room-slider]');
+    if (interpolation) setupRoomInterpolation(interpolation);
     if (data.quiz.length) setupQuiz(root.querySelector('.quiz'), data.quiz, key, topic, lesson);
     if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
     followReader(topic, lesson);
     goToPlace(place);
+  }
+
+  // Keep each diagram and its controls together when a lesson is opened again.
+  function setupDiagramViews(figure) {
+    const choices = [...figure.querySelectorAll('button[data-view]')];
+    const layers = figure.querySelectorAll('[data-layer]');
+    const status = figure.querySelector('.study-status');
+    function select(choice) {
+      const view = choice.dataset.view;
+      figure.dataset.studyView = view;
+      choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+      layers.forEach(layer => {
+        layer.toggleAttribute('hidden', !layer.dataset.layer.split(' ').includes(view));
+      });
+      status.textContent = choice.dataset.note;
+    }
+    function activate(button) {
+      figure.classList.add('study-started');
+      select(button);
+      figure.querySelectorAll('.study-draw').forEach(path => {
+        path.getAnimations().forEach(animation => { animation.currentTime = 0; });
+      });
+    }
+    choices.forEach(button => button.addEventListener('click', () => activate(button)));
+    figure.querySelectorAll('[data-pick]').forEach(point => {
+      point.addEventListener('click', () => activate(choices.find(b => b.dataset.view === point.dataset.pick)));
+    });
+    select(choices.find(button => button.dataset.view === figure.dataset.studyView));
+  }
+
+  function setupRoomInterpolation(slider) {
+    const figure = slider.closest('figure');
+    const marker = figure.querySelector('.tick-dot.on');
+    const track = figure.querySelector('.track');
+    const fill = figure.querySelector('.track-on');
+    const output = figure.querySelector('output');
+    function update() {
+      const k = slider.valueAsNumber;
+      const fraction = (k - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
+      const x = track.x1.baseVal.value + fraction * (track.x2.baseVal.value - track.x1.baseVal.value);
+      const percent = Number((60 + fraction * (66 - 60)).toFixed(2));
+      marker.setAttribute('cx', x);
+      fill.setAttribute('x2', x);
+      output.textContent = 'מקדם אולם ' + k + ' · נצילות ' + percent + '%';
+      slider.setAttribute('aria-valuetext', output.textContent);
+    }
+    slider.addEventListener('input', update);
+    update();
   }
 
   function setupFaultLoop(figure) {

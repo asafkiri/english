@@ -56,7 +56,7 @@
 
 <section id="tt" data-title="הארקת הגנה: TT">
   <h2>הארקת הגנה — TT</h2>
-  <p class="lead" id="tt-lead">גוף המכשיר מחובר לאלקטרודה המקומית. זרם התקלה חוזר דרך האדמה למקור.</p>
+  <p class="lead" id="tt-lead">גוף המכשיר מחובר לאלקטרודה המקומית. זרם התקלה חוזר דרך האדמה למקור. <a href="#/power-systems/6/earth-loop">להפעלת התקלה ולהשוואה עם TN-S בשיעור 6</a>.</p>
   <figure class="figure">
     <svg class="dia" viewBox="0 0 380 262" role="img" aria-label="שיטת TT: המקור מוארק בהארקת שיטה RB. הפאזה והאפס עוברים דרך הפחת אל העומס. מעטפת המתכת מחוברת במוליך PE לאלקטרודה מקומית RA, ואין חיבור בין N ל־PE בתוך המתקן">
       <rect class="field" x="14" y="24" width="92" height="126" rx="6"/>
@@ -187,8 +187,8 @@
   <h2>זינה צפה — IT</h2>
   <p class="lead" id="it-lead">הזינה אינה מוארקת; גופי ציוד מסוג I כן מגושרים ומוארקים. משגוח בודק את הבידוד.</p>
   <h3 id="it-first">תקלה ראשונה: המשגוח מתריע</h3>
-  <figure class="figure">
-    <svg class="dia" viewBox="0 0 380 224" role="img" aria-label="שיטת IT, תקלה ראשונה: הזינה אינה מוארקת וגופי המתכת מגושרים ב־PE ומוארקים. פאזה L1 נוגעת בגוף אחד; אין חזרה ישירה דרך הארקת שיטה, והמשגוח מתריע">
+  <figure id="it-demo" data-study-view="first" class="figure">
+    <svg class="dia" viewBox="0 0 380 224" role="img" aria-label="מערכת IT עם שני צרכנים ומשגוח בידוד. מחליפים מצב כדי לראות איך שתי תקלות בפאזות שונות משלימות מסלול מתכתי.">
       <rect class="field" x="12" y="22" width="84" height="92" rx="6"/>
       <text class="lbl blue" x="54" y="40" text-anchor="middle">מקור מבודד</text>
       <circle class="src" cx="54" cy="72" r="15"/>
@@ -224,56 +224,27 @@
       <text class="dim-text small-d" x="328" y="176" text-anchor="middle">גוף מתכתי</text>
       <circle class="node" cx="326" cy="48" r="2.5"/>
       <circle class="node" cx="348" cy="96" r="2.5"/>
-      <path class="fault" d="M226 104 l7 9 l-6 2 l8 11"/>
-      <text class="lbl amber small-l" x="240" y="30" text-anchor="middle">המשגוח מתריע</text>
+      <g data-layer="first">
+        <text class="lbl bad" x="240" y="28" text-anchor="middle" direction="rtl">המשגוח מתריע</text>
+      </g>
+      <g data-layer="first second">
+        <path class="fault" d="M226 104 L217 112 L222 114 L216 118"/>
+      </g>
+      <g data-layer="second">
+        <text class="lbl bad" x="240" y="28" text-anchor="middle" direction="rtl">לולאה בין שתי פאזות</text>
+        <path class="fault" d="M348 104 L356 110 L351 114 L355 118"/>
+        <path class="study-ray study-draw fault-route" pathLength="1" d="M54 57 V48 H226 V104 L217 112 L222 114 L216 118 H196 V182 H246 V196 H346 V182 H360 V118 H355 L351 114 L356 110 L348 104 V96 H54 V87"/>
+      </g>
     </svg>
+    <div class="study-controls" role="group" aria-label="תקלה בזינה צפה">
+      <button type="button" class="btn ghost" data-view="normal" data-note="המקור מבודד מהאדמה. מעטפות המכשירים מחוברות למוליך ההגנה, והמשגוח בודק את הבידוד.">בידוד תקין</button>
+      <button type="button" class="btn ghost" data-view="first" data-note="L1 נוגעת במעטפת הראשונה. אין מסלול מתכתי ישיר דרך האדמה אל המקור. בדרך כלל זורם זרם קטן דרך קיבולים ובידוד, והמשגוח מתריע.">תקלה ראשונה</button>
+      <button type="button" class="btn ghost" data-view="second" data-note="אם התקלה הראשונה נשארה ו־L2 נוגעת במעטפת השנייה, נוצר מסלול בין הפאזות דרך שתי המעטפות ומוליך ההגנה. מודגש המסלול החיצוני שבין הדקי המקור לפני הניתוק.">תקלה בפאזה נוספת</button>
+    </div>
+    <p class="study-status" role="status" aria-live="polite"></p>
   </figure>
   <p><strong>תקלה ראשונה:</strong> אין חזרה ישירה דרך הארקת שיטה. הזרם מוגבל בדרך כלל על ידי הבידוד והקיבולים. המשגוח מתריע, ויש לתקן בהקדם.</p>
   <h3 id="it-second">תקלה שנייה בפאזה אחרת</h3>
-  <figure class="figure">
-    <svg class="dia" viewBox="0 0 380 224" role="img" aria-label="שיטת IT, תקלה שנייה בפאזה אחרת: L1 נוגעת בגוף אחד ו־L2 בגוף אחר. דרך גופי המתכת ומוליך ההגנה נסגרת לולאה בין שתי הפאזות, והמבטחים צריכים לנתק">
-      <rect class="field" x="12" y="22" width="84" height="92" rx="6"/>
-      <text class="lbl blue" x="54" y="40" text-anchor="middle">מקור מבודד</text>
-      <circle class="src" cx="54" cy="72" r="15"/>
-      <path class="src-wave" d="M44.2 72 q4.9 -9 9.8 0 t9.8 0"/>
-      <path class="wl" d="M54 57 V48 H360"/>
-      <text class="lbl brown" x="120" y="42" text-anchor="middle">L1</text>
-      <path class="wn" d="M54 87 V96 H360"/>
-      <text class="lbl blue" x="120" y="90" text-anchor="middle">L2</text>
-      <text class="lbl bad small-l" x="54" y="132" text-anchor="middle">אין הארקת שיטה</text>
-      <path class="imd-l" d="M148 96 V128"/>
-      <text class="dim-text small-d" x="156" y="114" text-anchor="start">מדידה</text>
-      <rect class="imd-box" x="118" y="128" width="60" height="38" rx="6"/>
-      <text class="lbl teal" x="148" y="145" text-anchor="middle">IMD</text>
-      <text class="dim-text small-d" x="148" y="160" text-anchor="middle">משגוח</text>
-      <path class="imd-l" d="M148 166 V196"/>
-      <path class="wpe" d="M148 196 H346 M246 182 V196 M346 182 V196 M200 196 V204"/>
-      <path class="pe-stripe" d="M148 196 H346 M246 182 V196 M346 182 V196 M200 196 V204"/>
-      <path class="earth" d="M188 204 H212 M192 209 H208 M196 214 H204"/>
-      <text class="dim-text small-d" x="268" y="216" text-anchor="middle" direction="rtl">PE — גישור גופי המתכת</text>
-      <rect class="body-box" x="196" y="118" width="64" height="64" rx="6"/>
-      <path class="wl" d="M226 48 V128"/>
-      <rect class="load-box" x="219" y="128" width="14" height="26" rx="2"/>
-      <path class="wn" d="M226 154 V162 H248 V96"/>
-      <text class="lbl small-l" x="216" y="146" text-anchor="end">Z</text>
-      <text class="dim-text small-d" x="228" y="176" text-anchor="middle">גוף מתכתי</text>
-      <circle class="node" cx="226" cy="48" r="2.5"/>
-      <circle class="node" cx="248" cy="96" r="2.5"/>
-      <rect class="body-box" x="296" y="118" width="64" height="64" rx="6"/>
-      <path class="wl" d="M326 48 V128"/>
-      <rect class="load-box" x="319" y="128" width="14" height="26" rx="2"/>
-      <path class="wn" d="M326 154 V162 H348 V96"/>
-      <text class="lbl small-l" x="316" y="146" text-anchor="end">Z</text>
-      <text class="dim-text small-d" x="328" y="176" text-anchor="middle">גוף מתכתי</text>
-      <circle class="node" cx="326" cy="48" r="2.5"/>
-      <circle class="node" cx="348" cy="96" r="2.5"/>
-      <path class="fault" d="M226 104 l7 9 l-6 2 l8 11"/>
-      <path class="fault" d="M348 104 l7 9 l-6 2 l8 11"/>
-      <path class="path-bad" d="M204 126 V190 H354 V132"/>
-      <polygon class="bad-head" points="300,190 291,194 291,186"/>
-      <text class="lbl bad small-l" x="240" y="30" text-anchor="middle" direction="rtl">לולאת תקלה דרך PE</text>
-    </svg>
-  </figure>
   <p><strong>תקלה שנייה בפאזה אחרת:</strong> עלולה להיסגר לולאה דרך גופי המתכת ומוליך ההגנה. המבטחים צריכים לנתק כנדרש.</p>
   <div class="table-wrap" id="imd-table">
     <table class="data">
@@ -454,8 +425,8 @@
 <section id="rcd" data-title="פחת: האם כל הזרם חזר?">
   <h2>פחת — האם כל הזרם חזר?</h2>
   <p class="lead" id="rcd-lead">הפחת משווה את הזרמים בפאזות ובאפס העוברים דרכו. שארית זרם יכולה לגרום לניתוק.</p>
-  <figure class="figure">
-    <svg class="dia" viewBox="0 0 380 212" role="img" aria-label="מפסק מגן, פחת: הפאזה והאפס עוברים דרך שנאי זרם מסכם. יוצאים 5 אמפר בפאזה וחוזרים 4.97 אמפר באפס; ההפרש, 30 מיליאמפר, חוזר דרך מוליך ההגנה PE, שנמצא מחוץ לליבה, ומנגנון הניתוק פועל">
+  <figure data-study-view="normal" class="figure">
+    <svg class="dia" viewBox="0 0 380 212" role="img" aria-label="מוליכי הפאזה והאפס עוברים בליבת הפחת. מוליך ההגנה עובר מחוצה לה. אפשר להשוות בין מצב תקין לזליגה.">
       <circle class="ring" cx="130" cy="63" r="40"/>
       <path class="wl thick-w" d="M14 40 H300"/>
       <polygon class="pw-head" points="176,40 165,45 165,35"/>
@@ -464,11 +435,21 @@
       <path class="wn thick-w" d="M300 86 H14"/>
       <polygon class="link-head" points="94,86 105,81 105,91"/>
       <text class="lbl blue" x="22" y="106" text-anchor="start">N</text>
-      <text class="lbl blue" x="256" y="106" text-anchor="middle">4.97 A</text>
+      <g data-layer="normal">
+        <text class="lbl blue" x="256" y="106" text-anchor="middle">5.00 A</text>
+      </g>
+      <g data-layer="leak">
+        <text class="lbl blue" x="256" y="106" text-anchor="middle">4.97 A</text>
+      </g>
       <path class="wind-t" d="M162 88 a4.5 4.5 0 0 1 0 9 a4.5 4.5 0 0 1 0 9"/>
       <path class="wire-t" d="M162 106 V138"/>
       <rect class="rcd-trip" x="100" y="138" width="124" height="42" rx="6"/>
-      <text class="lbl blue" x="162" y="157" text-anchor="middle">IΔ = 30 mA</text>
+      <g data-layer="normal">
+        <text class="lbl blue" x="162" y="157" text-anchor="middle">IΔ = 0 mA</text>
+      </g>
+      <g data-layer="leak">
+        <text class="lbl blue" x="162" y="157" text-anchor="middle">IΔ = 30 mA</text>
+      </g>
       <text class="dim-text small-d" x="162" y="173" text-anchor="middle">מנגנון ניתוק</text>
       <text class="dim-text" x="52" y="150" text-anchor="middle">שנאי זרם מסכם</text>
       <rect class="body-box" x="300" y="22" width="70" height="112" rx="6"/>
@@ -477,15 +458,31 @@
       <text class="lbl" x="312" y="68" text-anchor="end">Z</text>
       <path class="wn" d="M330 78 V86 H300"/>
       <text class="dim-text" x="335" y="124" text-anchor="middle">צרכן</text>
-      <path class="path-bad" d="M330 44 H354 V134"/>
-      <path class="fault" d="M354 52 l5.6 7.2 l-4.8 1.6 l6.4 8.8"/>
+      <g data-layer="leak">
+        <path class="path-bad" d="M330 44 H354 V134"/>
+      </g>
+      <g data-layer="leak">
+        <path class="fault" d="M354 52 l5.6 7.2 l-4.8 1.6 l6.4 8.8"/>
+      </g>
       <path class="wpe" d="M14 200 H354 V134"/>
       <path class="pe-stripe" d="M14 200 H354 V134"/>
-      <polygon class="bad-head" points="354,176 349,166 359,166"/>
-      <text class="lbl bad" x="340" y="168" text-anchor="end">30 mA</text>
+      <g data-layer="leak">
+        <polygon class="bad-head" points="354,176 349,166 359,166"/>
+      </g>
+      <g data-layer="leak">
+        <text class="lbl bad" x="340" y="168" text-anchor="end">30 mA</text>
+      </g>
       <text class="lbl green" x="22" y="194" text-anchor="start">PE</text>
+      <g data-layer="leak">
+        <path class="study-ray study-draw fault-route" pathLength="1" d="M330 44 H354 V200 H14"/>
+      </g>
     </svg>
     <figcaption class="small muted">מפסק מגן: הזרמים נמדדים יחד, ו־PE נשאר מחוץ לליבה.</figcaption>
+    <div class="study-controls" role="group" aria-label="מאזן הזרמים דרך הפחת">
+      <button type="button" class="btn ghost" data-view="normal" data-note="דרך הליבה יוצאים 5 אמפר וחוזרים 5 אמפר. ההפרש הוא אפס.">מצב תקין</button>
+      <button type="button" class="btn ghost" data-view="leak" data-note="בדוגמה, ברגע שלפני הניתוק, יוצאים 5 אמפר. דרך האפס חוזרים 4.97 אמפר. היתרה, 30 מיליאמפר, חוזרת דרך PE מחוץ לליבה. זה ההפרש שהפחת מזהה.">הדמה זליגה</button>
+    </div>
+    <p class="study-status" role="status" aria-live="polite"></p>
   </figure>
   <p id="rcd-example">בדוגמה: יוצאים 5 A, חוזרים 4.97 A דרך החיישן; ההפרש, <span class="tex">0.03\,\text{A} = 30\,\text{mA}</span>, חוזר בדרך אחרת. <strong>מוליך PE נמצא מחוץ לחיישן ואינו מתנתק בפחת.</strong></p>
   <div class="table-wrap" id="rcd-cases">
@@ -1100,8 +1097,8 @@
 <section id="ex3-e" data-title="תרגיל 3, סעיף ה: נתק ב־B">
   <h2>תרגיל 3, סעיף ה | נתק ב־B</h2>
   <p class="lead" id="ex3-e-lead">B נמצא <strong>אחרי</strong> הסתעפות האיפוס. לכן כוכב העומסים מתנתק גם מענף האדמה.</p>
-  <figure class="figure">
-    <svg class="dia" viewBox="0 0 380 254" role="img" aria-label="נתק ב־B, אחרי הסתעפות האיפוס: נקודת הכוכב של הצרכנים N2 מנותקת מ־A, ולכן גם מהפס C ומההארקה. מעטפת המתכת נשארת מוארקת, אבל היא אינה כוכב העומסים">
+  <figure id="neutral-cut-demo" data-study-view="b" class="figure">
+    <svg class="dia" viewBox="0 0 380 254" role="img" aria-label="תרשים נקודות האפס, ההארקות והנתק. בחירת B או X משנה את מקום החיתוך ואת מסלול החזרה המחובר לכוכב העומסים.">
       <rect class="field" x="10" y="22" width="86" height="96" rx="6"/>
       <text class="lbl blue" x="53" y="42" text-anchor="middle">שנאי מזין</text>
       <text class="lbl blue big-n" x="53" y="66" text-anchor="middle">N₁</text>
@@ -1114,11 +1111,21 @@
       <text class="lbl brown small-l" x="192" y="28" text-anchor="middle">L1 · L2 · L3</text>
       <rect class="rcd-box" x="196" y="62" width="40" height="40" rx="6"/>
       <text class="lbl blue small-l" x="216" y="56" text-anchor="middle">RCD</text>
-      <path class="wn" d="M53 84 H254 M272 84 H330"/>
-      <path class="brk" d="M254 84 L270 72"/>
-      <circle class="brk-dot" cx="254" cy="84" r="2.5"/>
-      <circle class="brk-dot" cx="272" cy="84" r="2.5"/>
-      <circle class="node" cx="53" cy="84" r="3.5"/>
+      <g data-layer="intact">
+        <path class="wn" d="M53 84 H330"/>
+      </g>
+      <g data-layer="b">
+        <path class="wn" d="M53 84 H254 M272 84 H330"/>
+        <path class="brk" d="M254 84 L270 72"/>
+        <circle class="brk-dot" cx="254" cy="84" r="2.5"/>
+        <circle class="brk-dot" cx="272" cy="84" r="2.5"/>
+      </g>
+      <g data-layer="x">
+        <path class="wn" d="M53 84 H92 M110 84 H330"/>
+        <path class="brk" d="M92 84 L108 72"/>
+        <circle class="brk-dot" cx="92" cy="84" r="2.5"/>
+        <circle class="brk-dot" cx="110" cy="84" r="2.5"/>
+      </g><circle class="node" cx="53" cy="84" r="3.5"/>
       <circle class="node" cx="330" cy="84" r="3.5"/>
       <circle class="node" cx="140" cy="84" r="3.5"/>
       <text class="lbl" x="140" y="76" text-anchor="middle">A</text>
@@ -1142,10 +1149,36 @@
       <text class="lbl green" x="154" y="198" text-anchor="start">R<tspan class="sub-t" dy="3.5">A</tspan></text>
       <rect class="soil" x="8" y="226" width="364" height="22" rx="2"/>
       <text class="dim-text" x="190" y="241.5" text-anchor="middle">מסת האדמה הכללית</text>
-      <text class="lbl bad" x="262" y="190" text-anchor="middle" direction="rtl">הנתק מפריד בין N₂ לבין A</text>
-      <text class="dim-text small-d" x="262" y="208" text-anchor="middle" direction="rtl">ל־N₂ אין חיבור להארקה</text>
+      <text class="lbl" x="100" y="66" text-anchor="middle">X</text>
+      <g data-layer="intact">
+        <path class="study-ray study-draw" pathLength="1" d="M330 84 H53"/>
+      </g>
+      <g data-layer="b">
+        <path class="study-ray study-draw" pathLength="1" d="M330 84 H272"/>
+        <circle class="study-dot" cx="272" cy="84" r="4"/>
+      </g>
+      <g data-layer="x">
+        <path class="study-ray study-draw" pathLength="1" d="M330 84 H140 V224 Q100 244 53 224 V84"/>
+      </g>
+      <rect class="study-pick" data-pick="x" x="81" y="52" width="42" height="48" aria-hidden="true"/>
+      <rect class="study-pick" data-pick="b" x="247" y="52" width="42" height="48" aria-hidden="true"/>
     </svg>
-    <figcaption class="small muted">נתק אחרי האיפוס: נקודת הכוכב צפה.</figcaption>
+    <figcaption class="small muted">עקוב מכוכב העומסים N₂ לכיוון השנאי. אפשר לגעת ב־B או ב־X בשרטוט.</figcaption>
+    <div class="study-controls" role="group" aria-label="מיקום הנתק באפס">
+      <button type="button" class="btn ghost" data-view="intact" data-note="יש דרך מתכתית רציפה מ־N₂ ל־N₁ לאורך מוליך האפס.">אפס שלם</button>
+      <button type="button" class="btn ghost" data-view="b" data-note="זה המצב בשאלה. מתחילים ב־N₂ ונעצרים בחתך לפני שמגיעים להסתעפות A. המעטפת עדיין מוארקת, אבל כוכב העומסים צף.">נתק ב־B</button>
+      <button type="button" class="btn ghost" data-view="x" data-note="תרחיש השוואה. מ־N₂ עדיין מגיעים ל־A. משם אפשר לרדת דרך C ואלקטרודת המתקן ולחזור דרך האדמה ואלקטרודת השנאי אל N₁.">נתק ב־X</button>
+    </div>
+    <p class="study-status" role="status" aria-live="polite"></p>
+    <details class="study-equation"><summary>מה נכנס לחישוב?</summary>
+      <p data-layer="intact">בחיבור האידיאלי שבתרגיל מתח N₂ ביחס ל־N₁ הוא אפס. על כל עומס מתקבל מתח הפאזה, כ־231 וולט.</p>
+      <div data-layer="b"><p>B הוא הנתק בשאלה המקורית. במכנה של מילמן נסכמות שלוש מוליכויות העומסים בלבד.</p>
+        <div class="tex-block">Y_\Sigma=1/Z_1+1/Z_2+1/Z_3</div>
+        <p>מההצבה שבסעיף מתקבל על העומס הראשון <bdi>387.56 V</bdi>.</p></div>
+      <div data-layer="x"><p>X הוא תרחיש ההשוואה. שתי התנגדויות ההארקה בטור יוצרות ענף נוסף של <bdi>1.7 Ω</bdi>. במכנה של מילמן מוסיפים את מוליכות הענף.</p>
+        <div class="tex-block">Y_\Sigma=1/Z_1+1/Z_2+1/Z_3+1/1.7</div>
+        <p>על אותו עומס מתקבל כעת <bdi>287.63 V</bdi>.</p></div>
+    </details>
   </figure>
   <p>מתחילים ב־N₂ והולכים על האפס שמאלה: מגיעים לחתך B ונעצרים. אי אפשר להגיע ל־A ול־C. גוף המתכת נשאר מוארק, אבל הוא <strong>אינו כוכב העומסים</strong>.</p>
   <h3 id="ex3-millman"><span class="step">1</span> מילמן — בלי ענף אדמה במכנה</h3>

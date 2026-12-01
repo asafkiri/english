@@ -88,6 +88,26 @@ test('lessons: links to other lessons land, and no invisible direction marks', (
   }
 });
 
+test('interactive diagrams: initial states, layers and tap targets match their controls', () => {
+  for (const { l, key } of lessons) {
+    const html = read(l.file);
+    const figures = html.matchAll(/<figure\b[^>]*\bdata-study-view="([^"]+)"[^>]*>([\s\S]*?)<\/figure>/g);
+    for (const [, initial, figure] of figures) {
+      const views = new Set();
+      for (const [button, view] of figure.matchAll(/<button\b[^>]*\bdata-view="([^"]+)"[^>]*>/g)) {
+        assert.ok(!views.has(view), `${key}: duplicate diagram button "${view}"`);
+        assert.match(button, /\bdata-note="[^"]+"/, `${key}: missing explanation for "${view}"`);
+        views.add(view);
+      }
+      assert.ok(views.size > 1 && views.has(initial), `${key}: invalid initial diagram view "${initial}"`);
+      assert.match(figure, /class="study-status"[^>]*role="status"/, `${key}: missing diagram status`);
+      for (const [, targets] of figure.matchAll(/\bdata-(?:layer|pick)="([^"]*)"/g)) {
+        for (const target of targets.split(' ')) assert.ok(views.has(target), `${key}: unknown diagram view "${target}"`);
+      }
+    }
+  }
+});
+
 test('questions: yes or no, with an explanation and a place in the lesson', () => {
   for (const [key, p] of parsed) {
     assert.ok(p.quiz.length > 0, `${key}: has questions`);

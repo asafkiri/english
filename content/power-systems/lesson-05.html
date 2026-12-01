@@ -69,6 +69,31 @@
   <div class="formula"><div class="tex-block">Q_2 = Q_1 - Q_C \qquad P_2 \approx P_1</div></div>
   <h3 id="p2-example">דוגמה משלימה: מה משתנה במספרים?</h3>
   <p>נתון עומס של <span class="tex">P = 8\,\text{kW}</span> ו־<span class="tex">Q_1 = 6\,\text{kVAr}</span>. מוסיפים פיצוי <span class="tex">Q_C = 4\,\text{kVAr}</span>. מחפשים את דרישת ההזנה לפני ואחרי, באותו מתח.</p>
+  <figure data-study-view="initial" class="figure study-compact">
+    <figcaption>משולש ההספקים שהרשת מספקת</figcaption>
+    <svg class="dia" viewBox="0 0 345 198" role="img" aria-label="משולש ההספקים לפני פיצוי ואחריו. הבסיס הוא ההספק הפעיל, הגובה הוא ההספק ההיגבי והיתר הוא ההספק המדומה.">
+      <path class="center-line" d="M46 164 L222 32 V164"/>
+      <g class="power-triangle">
+        <path class="study-ray" d="M46 164 L222 32" vector-effect="non-scaling-stroke"/>
+        <path class="ray" d="M222 32 V164" vector-effect="non-scaling-stroke"/>
+      </g>
+      <path class="edge" d="M46 164 H222"/>
+      <text class="lbl" x="134" y="187" text-anchor="middle">P = 8 kW</text>
+      <g data-layer="initial">
+        <text class="study-label" x="116" y="93" text-anchor="middle">S = 10 kVA</text>
+        <text class="lbl" x="231" y="104">Q = 6 kVAr</text>
+      </g>
+      <g data-layer="compensated">
+        <text class="study-label" x="121" y="131" text-anchor="middle">S ≈ 8.25 kVA</text>
+        <text class="lbl" x="231" y="147">Q = 2 kVAr</text>
+      </g>
+    </svg>
+    <div class="study-controls" role="group" aria-label="פיצוי מקדם הספק">
+      <button type="button" class="btn ghost" data-view="initial" data-note="הרשת מספקת למנוע 8 קילוואט פעילים ו־6 קילוואר היגביים. מקדם ההספק הוא 0.80.">נתק את הקבל</button>
+      <button type="button" class="btn ghost" data-view="compensated" data-note="הקבל מקזז 4 מתוך 6 קילוואר. הצלע האנכית מתקצרת, הבסיס נשאר 8 קילוואט והיתר מתקצר. מקדם ההספק עולה לכ־0.97.">חבר קבל של 4 kVAr</button>
+    </div>
+    <p class="study-status" role="status" aria-live="polite"></p>
+  </figure>
   <div class="table-wrap">
     <table class="data">
       <thead><tr><th>גודל</th><th class="num">לפני</th><th class="num">אחרי</th></tr></thead>
