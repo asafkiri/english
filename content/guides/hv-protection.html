@@ -1,6 +1,6 @@
 <section class="study-passage">
   <h2 id="study-hv-protection" tabindex="-1">איך מזהים אם התקלה נמצאת בתוך האזור המוגן?</h2>
-  <p>אחרי שהבנו איך מתקבלת מדידת זרם אחת, אפשר להשוות שתיים. בהגנה דיפרנציאלית שנאי הזרם שבקצות האזור מגדירים את גבולותיו. בקטע פשוט ללא הסתעפות, אחרי שמתאמים יחסי השנאה, מופעים וכיווני מדידה, הזרם שנכנס אמור לצאת בקצה השני.</p>
+  <p>דמיינו קטע קו שאין בו הסתעפויות. בשגרה הזרם שנכנס מצד אחד צריך לצאת מהצד השני. אם חלק מהזרם חוזר למקור דרך תקלה באמצע, שתי המדידות עשויות להיות שונות. זו נקודת המוצא של <strong>הגנה דיפרנציאלית</strong> — הגנה לפי הפרש זרמים. מתקינים שנאי זרם בשני קצות האזור ומשווים את המדידות לאחר התאמת היחסים, המופעים וכיווני המדידה.</p>
   <figure class="guide-illustration">
     <img src="assets/guide-figures/hv-protection.svg" width="340" height="174" alt="בדוגמת מופע אחד הזרם הנכנס הוא מאה אמפר והיוצא מאה אמפר. שנאי הזרם נמצאים בשני הקצוות. ההשוואה מתייחסת למדידות המנורמלות ובכיוון המסומן.">
     <figcaption>שני שנאי הזרם מסמנים את גבולות האזור. בתרשים התקין נכנסים ויוצאים 100 אמפר.</figcaption>
@@ -14,7 +14,7 @@
   <details><summary>רמז קטן</summary><p>התייחסו אליו כמו לשתי מדידות של אותו הזרם העובר דרך האזור.</p></details>
   <details><summary>בדיקת התשובה</summary><p><bdi class="guide-value" dir="ltr">400 − 400 = 0 A</bdi>. הזרם גדול, אבל מדידת ההפרש אינה מצביעה על תקלה בתוך האזור.</p></details>
 </section>
-<!-- exam-practice -->
+
 <h3>ממסרים ואזורי הגנה</h3>
 <p class="chapter-lead">סמנו תחילה את גבולות האזור המוגן. ממסר דיפרנציאלי משווה בין קצות האזור, והגנות אחרות מזהות תקלה לפי גודל זרם, כיוון או עכבה.</p>
 <p>ממסר מקבל אותות משנאי זרם ומתח ומפעיל את המפסק שמסוגל לנתק את התקלה. אזור ההגנה נקבע לפי מיקום שנאי הזרם, המפסקים וחיבורי הבקרה. בשדות סמוכים יוצרים חפיפה מתוכננת כדי למנוע אזור לא מוגן. זמני פעולה שונים מאפשרים גיבוי אם ההגנה הראשית או המפסק אינם פועלים.</p>
@@ -52,5 +52,6 @@
 <h3>איך סידור הפסים משפיע על הפסקת החשמל?</h3>
 <p class="chapter-lead">עקבו רק אחרי החיבורים הסגורים. אם פס מסוים מבודד בעקבות תקלה, חפשו אילו יציאות נותרו עם נתיב למקור אחר.</p>
 <figure class="figure"><svg class="dia" viewBox="0 0 440 190" role="img" aria-label="שני מקטעי פס צבירה עם מקשר פתוח ומפסקי הזנה נפרדים" xmlns="http://www.w3.org/2000/svg"><path d="M20 76H190 M251 76H418" fill="none" stroke="currentColor" stroke-width="5"/><path d="M80 20V76 M350 20V76 M64 76V143 M143 76V143 M288 76V143 M375 76V143" fill="none" stroke="currentColor" stroke-width="2"/><path d="M190 76H200 M201 76L238 57 M245 76H251" fill="none" stroke="#a66920" stroke-width="3"/><text x="79" y="15" text-anchor="middle" fill="currentColor" direction="rtl" font-size="14">מקור א׳</text><text x="346" y="15" text-anchor="middle" fill="currentColor" direction="rtl" font-size="14">מקור ב׳</text><text x="107" y="101" text-anchor="middle" fill="currentColor" direction="ltr" font-size="16">A</text><text x="329" y="101" text-anchor="middle" fill="currentColor" direction="ltr" font-size="16">B</text><text x="220" y="114" text-anchor="middle" fill="currentColor" direction="rtl" font-size="16">מקשר פתוח</text><text x="109" y="163" text-anchor="middle" fill="currentColor" direction="rtl" font-size="16">יציאות ממקטע א׳</text><text x="340" y="163" text-anchor="middle" fill="currentColor" direction="rtl" font-size="16">יציאות ממקטע ב׳</text></svg><figcaption>במצב המצויר כל מקור מזין מקטע אחד. תקלת פס במקטע א׳ יכולה להיות מסולקת בלי להפסיק את מקטע ב׳ כאשר אזורי ההגנה ומפסקיהם מתאימים.</figcaption></figure><table><thead><tr><th>מבנה</th><th>מה קורה במקרה תקלה או תחזוקה?</th></tr></thead><tbody><tr><td>פס יחיד</td><td>מבנה פשוט. תקלת פס מחייבת ניתוק של המקורות המזינים אותו, ולכן קבוצת יציאות גדולה עלולה לאבד זינה.</td></tr><tr><td>פס מחולק למקטעים עם מקשר</td><td>ניתן להפריד בין הקבוצות ולהעביר הזנה בתנאי התכנון. סגירת המקשר עשויה להגדיל את זרם הקצר ולהשפיע על סלקטיביות.</td></tr><tr><td>שני פסים, מפסק אחד לכל שדה</td><td>ניתן לשייך שדה לאחד משני הפסים לפי המצב המתוכנן. תקלה במפסק השדה משפיעה על אותו שדה גם אם הפס השני תקין. התצורה דורשת שילובים ושיוך נכון של מדידות הזרם לאזור ההגנה.</td></tr></tbody></table>
+<!-- exam-practice -->
 </details>
 </section>
