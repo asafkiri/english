@@ -1186,8 +1186,14 @@
     },
     {
       "term": "מידה קווית",
-      "aliases": ["Linear", "DIMLINEAR", "קו מידה", "סגנון מידות", "Dimension Style"],
+      "aliases": ["Linear", "DIMLINEAR", "קו מידה"],
       "def": "מדידה שמציגה מרחק אופקי או אנכי בין שתי נקודות נבחרות בשרטוט.",
+      "where": "technical-drawing/3/dimensions"
+    },
+    {
+      "term": "סגנון מידות",
+      "aliases": ["Dimension Style", "סגנון מידה", "my dim 1-50"],
+      "def": "הגדרה בתבנית שקובעת איך נראית המידה, כולל המספרים וסימני הקצה של קו המידה.",
       "where": "technical-drawing/3/dimensions"
     },
     {
