@@ -83,6 +83,29 @@ function topicLinks(q, labels) {
     ${q.also.map(({topic, parts}) => `<a href="${topicPath(topic)}">${labels[topic]} <small>· ${sectionLabel(parts)}</small></a>`).join('')}</div>`;
 }
 
+function originalPages(paper, q) {
+  return q.original.map(({page, width, height}, i) => {
+    const src = `content/exams/${paper.year}/originals/${paper.id}/q${q.number}-p${page}.webp`;
+    const label = `שאלה ${q.number} · עמ׳ ${page} בשאלון`;
+    return `<a class="bank-page" href="${src}" aria-label="הגדלת ${label}">
+      <span class="bank-page-tools"><span>עמ׳ ${page} בשאלון מה״ט</span><span>הגדלה</span></span>
+      <img src="${src}" width="${width}" height="${height}" alt="${label} · ${paperLabel(paper)}" loading="${i ? 'lazy' : 'eager'}"></a>`;
+  }).join('');
+}
+
+const pageViewer = `<dialog class="bank-viewer" aria-labelledby="bank-viewer-label">
+  <div class="bank-viewer-tools">
+    <strong id="bank-viewer-label"></strong>
+    <div class="bank-zoom-controls" dir="ltr">
+      <button type="button" data-smaller aria-label="הקטנה">−</button>
+      <output aria-live="polite"></output>
+      <button type="button" data-larger aria-label="הגדלה">+</button>
+    </div>
+    <button type="button" data-close autofocus>סגירה</button>
+  </div>
+  <div class="bank-viewer-scroll" dir="ltr" tabindex="0" aria-label="העמוד המוגדל"><img alt=""></div>
+</dialog>`;
+
 function exercisePage(paper, questions, q, labels, topic) {
   const base = (topic ? topicPath(topic) : root) + '/' + paperPath(paper);
   const backHref = topic ? topicPath(topic) : base;
@@ -96,18 +119,71 @@ function exercisePage(paper, questions, q, labels, topic) {
     title: q.title, back: linkBack(backHref, 'חזרה אל ' + backLabel),
     html: `<article class="bank-exercise">
       <a class="bank-parent" href="${root}/${paperPath(paper)}">${paperLabel(paper)}</a>
-      <header class="page-head bank-head"><p class="muted">שאלון 90624 · שאלה ${q.number}</p><h1 tabindex="-1">${q.title}</h1>
-      ${topicLinks(q, labels)}</header>
-      <section class="card bank-content" aria-label="השאלה"><h2>השאלה</h2>${q.prompt}
-      <p class="bank-source-line">${sourceLink(paper, q.page)}${(paper.continuations?.[q.number] || []).map(page => sourceLink(paper, page, true)).join('')}</p></section>
+      <header class="page-head bank-head"><p class="muted">שאלון 90624</p><h1 tabindex="-1">שאלה ${q.number}</h1></header>
+      <section class="card bank-original" aria-label="השאלה המקורית של מה״ט">
+      ${q.original ? originalPages(paper, q) : q.prompt}
+      <p class="bank-source-line"><span class="small muted">© מה״ט, משרד העבודה</span>${sourceLink(paper, q.page)}${(paper.continuations?.[q.number] || []).map(page => sourceLink(paper, page, true)).join('')}</p></section>
       <details class="card bank-answer"><summary><span class="when-closed">הצג פתרון</span><span class="when-open">הסתר פתרון</span></summary>
-      <div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר</p>${q.solution}</div></details>
-      <nav class="bank-nearby" aria-label="שאלות סמוכות באותו מבחן">${nav}</nav></article>`
+      <div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר</p>
+      ${q.original ? `<details class="bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary>${q.prompt}</details>` : ''}
+      ${q.solution}</div></details>
+      ${topicLinks(q, labels)}
+      <nav class="bank-nearby" aria-label="שאלות סמוכות באותו מבחן">${nav}</nav>
+      ${q.original ? pageViewer : ''}</article>`
   };
+}
+
+function prepareOriginalViewer(container) {
+  const dialog = container.querySelector('.bank-viewer');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const view = dialog.querySelector('.bank-viewer-scroll');
+  const image = view.querySelector('img');
+  const smaller = dialog.querySelector('[data-smaller]');
+  const larger = dialog.querySelector('[data-larger]');
+  const levels = [1, 1.5, 2, 3, 4];
+  let level = 0;
+
+  function setZoom(next, x, y) {
+    const before = image.getBoundingClientRect();
+    x ??= (view.scrollLeft + view.clientWidth / 2) / before.width;
+    y ??= (view.scrollTop + view.clientHeight / 2) / before.height;
+    level = next;
+    image.style.width = (levels[level] * 100) + '%';
+    const after = image.getBoundingClientRect();
+    view.scrollLeft = x * after.width - view.clientWidth / 2;
+    view.scrollTop = y * after.height - view.clientHeight / 2;
+    smaller.disabled = level === 0;
+    larger.disabled = level === levels.length - 1;
+    dialog.querySelector('output').textContent = (levels[level] * 100) + '%';
+  }
+
+  for (const link of container.querySelectorAll('.bank-page')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const original = link.querySelector('img');
+      image.width = original.width;
+      image.height = original.height;
+      image.alt = original.alt;
+      image.src = original.src;
+      dialog.querySelector('strong').textContent = link.querySelector('.bank-page-tools span').textContent;
+      dialog.showModal();
+      const box = original.getBoundingClientRect();
+      const atPoint = event.detail > 0 && event.target === original;
+      const x = atPoint ? (event.clientX - box.left) / box.width : 1;
+      const y = atPoint ? (event.clientY - box.top) / box.height : 0;
+      setZoom(view.clientWidth < 650 ? 2 : 1, x, y);
+    });
+  }
+  smaller.addEventListener('click', () => setZoom(level - 1));
+  larger.addEventListener('click', () => setZoom(level + 1));
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
 }
 
 // Give dense diagrams room for their original labels on a narrow screen.
 export function prepareExamContent(container) {
+  prepareOriginalViewer(container);
   for (const table of container.querySelectorAll('.bank-content table')) {
     table.classList.add('data');
     if (table.closest('.table-wrap')) continue;
