@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 174" role="img" aria-label="שתי מהירויות במנוע השראה" aria-describedby="description">
+  <title>שתי מהירויות במנוע השראה</title>
+  <desc id="description">החץ החיצוני מציין את השדה המסתובב, 1,500 סיבובים בדקה. הרוטור מסתובב באותו כיוון ב־1,440 סיבובים בדקה. הפרש המהירויות הוא שישים סיבובים בדקה.</desc>
+  <rect width="340" height="174" rx="12" fill="#f7fafc"/>
+  <g font-family="Arial, 'Noto Sans Hebrew', sans-serif">
+    <circle cx="81" cy="85" r="48" fill="#edf3f9" stroke="#bbccd9" stroke-width="2"/>
+    <circle cx="81" cy="85" r="25" fill="#d9f4eb" stroke="#08675e" stroke-width="2"/>
+    <circle cx="81" cy="85" r="6" fill="#ffffff" stroke="#08675e" stroke-width="1.5"/>
+    <path d="M47 81a35 35 0 1 1 52 34" fill="none" stroke="#173554" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 107l-3 9 10-1" fill="none" stroke="#173554" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M65 87a16 16 0 1 1 26 11" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92 92l-4 7 8-1" fill="none" stroke="#08675e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="230" y="34" text-anchor="middle" direction="rtl" font-size="14" fill="#173554" font-weight="700">השדה המסתובב</text>
+    <text x="230" y="61" text-anchor="middle" direction="ltr" font-size="21" fill="#173554" font-weight="700">1,500 rpm</text>
+    <path d="M164 80 L304 80" fill="none" stroke="#d9e3ec" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="230" y="103" text-anchor="middle" direction="rtl" font-size="14" fill="#08675e" font-weight="700">הרוטור</text>
+    <text x="230" y="132" text-anchor="middle" direction="ltr" font-size="21" fill="#08675e" font-weight="700">1,440 rpm</text>
+    <text x="81" y="153" text-anchor="middle" direction="rtl" font-size="12" fill="#48617a">חתך המנוע</text></g>
+</svg>

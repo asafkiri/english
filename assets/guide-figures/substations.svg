@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-labelledby="title desc" lang="he">
+  <title id="title">קוראים תחנת השנאה מימין לשמאל</title>
+  <desc id="desc">הרשת מזינה את השנאי במתח קווי של עשרים ושניים קילו־וולט. הלוח בצד המתח הנמוך מקבל ארבע מאות וולט בין מופעים.</desc>
+  <rect width="320" height="150" rx="12" fill="#f7fafc"/>
+  <text x="266" y="28" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#08675e">22 kV</text>
+  <text x="56" y="28" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#99550b">400 V</text>
+  <path d="M290 66h-89m-66 0H57" fill="none" stroke="#173554" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M245 66 L216 66" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222.0 69.6 L216 66 L222.0 62.4" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="183" cy="66" r="19" fill="none" stroke="#08675e" stroke-width="2.8"/>
+  <circle cx="156" cy="66" r="19" fill="none" stroke="#99550b" stroke-width="2.8"/>
+  <path d="M54 47v38m0-31H33m21 12H33m21 12H33" fill="none" stroke="#173554" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="264" y="111" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500" fill="#173554">רשת מתח גבוה</text>
+  <text x="169" y="111" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">שנאי</text>
+  <text x="54" y="111" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500" fill="#173554">לוח מתח נמוך</text>
+</svg>

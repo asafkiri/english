@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 174" role="img" aria-label="מבטח ראשי ושתי יציאות בלוח" aria-describedby="description">
+  <title>מבטח ראשי ושתי יציאות בלוח</title>
+  <desc id="description">ההזנה מגיעה מלמעלה דרך המבטח הראשי לפס אופקי. מהפס יוצאים שני מעגלים נפרדים, ולכל יציאה מבטח משלה.</desc>
+  <rect width="340" height="174" rx="12" fill="#f7fafc"/>
+  <g font-family="Arial, 'Noto Sans Hebrew', sans-serif">
+    <text x="173" y="20" text-anchor="middle" direction="rtl" font-size="14" fill="#173554" font-weight="700">הזנה ללוח</text>
+    <path d="M170 25v11m0 22v18" fill="none" stroke="#173554" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="158" y="36" width="24" height="22" rx="3" fill="#ffffff" stroke="#173554" stroke-width="1.5"/>
+    <path d="M163 52 L176 41" fill="none" stroke="#173554" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="239" y="53" text-anchor="middle" direction="rtl" font-size="14" fill="#173554">מבטח ראשי</text>
+    <path d="M80 78h180" fill="none" stroke="#08675e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="170" cy="78" r="3" fill="#08675e" stroke="none" stroke-width="2"/>
+    <path d="M82 78v18m0 20v21" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="72" y="96" width="20" height="20" rx="3" fill="#d9f4eb" stroke="#08675e" stroke-width="1.5"/>
+    <path d="M76 111 L88 100" fill="none" stroke="#08675e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="82" y="155" text-anchor="middle" direction="rtl" font-size="14" fill="#08675e" font-weight="700">מעגל תאורה</text>
+    <path d="M258 78v18m0 20v21" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="248" y="96" width="20" height="20" rx="3" fill="#ffedcf" stroke="#99550b" stroke-width="1.5"/>
+    <path d="M252 111 L264 100" fill="none" stroke="#99550b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="258" y="155" text-anchor="middle" direction="rtl" font-size="14" fill="#99550b" font-weight="700">מעגל שקעים</text>
+    <text x="170" y="108" text-anchor="middle" direction="rtl" font-size="13" fill="#48617a">מבטחי יציאה</text></g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-labelledby="title desc" lang="he">
+  <title id="title">מהייצור לצרכן</title>
+  <desc id="desc">קוראים מימין לשמאל. שנאי מעלה מתח לקראת ההולכה. בדרך לצרכנים שנאים מורידים את המתח.</desc>
+  <rect width="320" height="150" rx="12" fill="#f7fafc"/>
+  <path d="M265 82V62l11 5V55l12 7V47h8v35z" fill="#e5edf5" stroke="#173554" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135 88l17-46h11l17 46m-36-24h27m-21-12h15m-25 24h34m-24-12 17 12m-3-12-17 12" fill="none" stroke="#08675e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M123 56l35-11 36 11m-77 13 41-13 40 13" fill="none" stroke="#08675e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 81V65l15-12 15 12v16z" fill="#e5edf5" stroke="#173554" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 81v-9h7v9" fill="none" stroke="#173554" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M249 68 L201 68" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M207.0 71.6 L201 68 L207.0 64.4" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 68 L77 68" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M83.0 71.6 L77 68 L83.0 64.4" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="281" y="111" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">תחנת כוח</text>
+  <text x="157" y="111" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">קו הולכה</text>
+  <text x="50" y="111" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">צרכנים</text>
+  <text x="225" y="38" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#08675e">מעלים מתח</text>
+  <text x="87" y="38" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#08675e">מורידים מתח</text>
+</svg>

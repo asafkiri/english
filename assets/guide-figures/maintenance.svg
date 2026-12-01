@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 174" role="img" aria-label="מנוע שעצר ומצב המתח שטרם ידוע" aria-describedby="description">
+  <title>מנוע שעצר ומצב המתח שטרם ידוע</title>
+  <desc id="description">העובדה שאפשר לראות היא שהמהירות אפס. החלק הימני מציג את המצב המכני. החלק השמאלי מציג סימן שאלה מפני שעצירה לבדה אינה מלמדת מה מצב המתח.</desc>
+  <rect width="340" height="174" rx="12" fill="#f7fafc"/>
+  <g font-family="Arial, 'Noto Sans Hebrew', sans-serif">
+    <rect x="177" y="25" width="148" height="122" rx="9" fill="#d9f4eb" stroke="#a8d7cb" stroke-width="1.5"/>
+    <rect x="15" y="25" width="149" height="122" rx="9" fill="#ffedcf" stroke="#e4c597" stroke-width="1.5"/>
+    <text x="251" y="51" text-anchor="middle" direction="rtl" font-size="14" fill="#08675e" font-weight="700">תצפית מכנית</text>
+    <text x="89" y="51" text-anchor="middle" direction="rtl" font-size="14" fill="#99550b" font-weight="700">מצב ההזנה</text>
+    <circle cx="251" cy="85" r="19" fill="#ffffff" stroke="#08675e" stroke-width="2"/>
+    <text x="251" y="91" text-anchor="middle" direction="ltr" font-size="18" fill="#08675e" font-weight="700">M</text>
+    <path d="M269 86h9m-14 14v5h-27v-5" fill="none" stroke="#08675e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="251" y="130" text-anchor="middle" direction="ltr" font-size="17" fill="#08675e" font-weight="700">0 rpm</text>
+    <path d="M49 86h12l4-12 7 23 6-19 3 8h9" fill="none" stroke="#99550b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="116" y="97" text-anchor="middle" direction="ltr" font-size="28" fill="#99550b" font-weight="700">?</text>
+    <text x="90" y="130" text-anchor="middle" direction="rtl" font-size="14" fill="#99550b" font-weight="700">המתח לא ידוע</text></g>
+</svg>

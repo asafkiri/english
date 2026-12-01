@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 174" role="img" aria-label="מסלול הספק ומסלול אות להגנת הקו" aria-describedby="description">
+  <title>מסלול הספק ומסלול אות להגנת הקו</title>
+  <desc id="description">שנאי הזרם מודד את זרם הקו. המדידה מגיעה לממסר, והממסר יכול לשלוח אות ניתוק למפסק. המוליך הראשי עובר דרך המפסק.</desc>
+  <rect width="340" height="174" rx="12" fill="#f7fafc"/>
+  <g font-family="Arial, 'Noto Sans Hebrew', sans-serif">
+    <text x="172" y="23" text-anchor="middle" direction="rtl" font-size="14" fill="#173554" font-weight="700">קו ההספק</text>
+    <path d="M21 55 L319 55" fill="none" stroke="#173554" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="76" cy="55" r="13" fill="#ffffff" stroke="#08675e" stroke-width="2.5"/>
+    <path d="M61 55 L91 55" fill="none" stroke="#173554" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="73" y="90" text-anchor="middle" direction="rtl" font-size="13" fill="#08675e" font-weight="700">שנאי זרם</text>
+    <rect x="239" y="41" width="40" height="28" rx="4" fill="#ffffff" stroke="#173554" stroke-width="1.5"/>
+    <path d="M247 61 L270 48" fill="none" stroke="#173554" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="264" y="91" text-anchor="middle" direction="rtl" font-size="14" fill="#173554" font-weight="700">מפסק</text>
+    <path d="M76 68v6m0 22v33h50" fill="none" stroke="#08675e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+    <path d="M116 129 L133 129" fill="none" stroke="#08675e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M127.0 132.0 L133 129 L127.0 126.0" fill="none" stroke="#08675e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="133" y="112" width="72" height="33" rx="6" fill="#d9f4eb" stroke="#08675e" stroke-width="1.5"/>
+    <text x="169" y="133" text-anchor="middle" direction="rtl" font-size="14" fill="#08675e" font-weight="700">ממסר</text>
+    <path d="M206 129h54v-34m0 -20v-6" fill="none" stroke="#99550b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+    <path d="M260 75 L260 69" fill="none" stroke="#99550b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M263.0 75.0 L260 69 L257.0 75.0" fill="none" stroke="#99550b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="74" y="156" text-anchor="middle" direction="rtl" font-size="12" fill="#08675e">מדידת זרם</text>
+    <text x="264" y="156" text-anchor="middle" direction="rtl" font-size="12" fill="#99550b">אות ניתוק</text></g>
+</svg>

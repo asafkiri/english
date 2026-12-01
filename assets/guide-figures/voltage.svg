@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-labelledby="title desc" lang="he">
+  <title id="title">כמה וולט ירדו לאורך הקו?</title>
+  <desc id="desc">בתחילת הקו נמדדו 230 וולט ואצל הצרכן 224 וולט. ההפרש בין שתי המדידות הוא מפל המתח, שישה וולט.</desc>
+  <rect width="320" height="150" rx="12" fill="#f7fafc"/>
+  <text x="246" y="27" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">בתחילת הקו</text>
+  <text x="66" y="27" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">אצל הצרכן</text>
+  <circle cx="247" cy="65" r="6" fill="#08675e" stroke="none" stroke-width="1"/>
+  <circle cx="69" cy="95" r="6" fill="#99550b" stroke="none" stroke-width="1"/>
+  <path d="M240 66L76 94" fill="none" stroke="#173554" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="248" y="54" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#08675e">230 V</text>
+  <text x="65" y="121" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#99550b">224 V</text>
+  <path d="M82 65h78m-78 30h78" fill="none" stroke="#bdcbd5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <path d="M111 65h6m-3 0v30m-3 0h6" fill="none" stroke="#173554" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="78" y="84" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">6 V</text>
+  <text x="161" y="140" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500" fill="#173554">מפל המתח לאורך הקו</text>
+</svg>

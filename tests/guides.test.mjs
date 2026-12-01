@@ -24,6 +24,19 @@ test('published topics teach independently and point to real exercises', async (
     for (const [, formula] of page.html.matchAll(/class="tex(?:-block)?"[^>]*>([^<]*)</g)) {
       katex.renderToString(formula.replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>'), {throwOnError:true});
     }
+    const intro = page.html.match(/<section class="guide-intro">([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(intro, id);
+    const question = intro.match(/<h2>(.*?)<\/h2>/)[1];
+    assert.ok(index.html.includes(question), id);
+    const image = intro.match(/<img src="([^"]+)"[^>]+alt="([^"]+)"/);
+    assert.equal(image?.[1], `assets/guide-figures/${id}.svg`, id);
+    assert.match(read(image[1]), /<desc[^>]*>[^<]+<\/desc>/, id);
+    assert.equal((intro.match(/<li>/g) || []).length, 3, id);
+    const exercise = page.html.match(/<section class="guide-try">([\s\S]*?)<\/section>/)?.[1];
+    assert.match(exercise, /<details><summary>רמז קטן<\/summary>/, id);
+    assert.match(exercise, /<details><summary>בדיקת התשובה<\/summary>/, id);
+    assert.ok(page.html.includes('class="guide-exam"'), id);
+    assert.ok(!page.html.includes('<!-- exam-practice -->'), id);
     const links = [...page.html.matchAll(/href="#\/exams\/([^"]+)"/g)];
     assert.ok(links.length || page.html.includes('<details'), id);
     for (const [, route] of links) {
