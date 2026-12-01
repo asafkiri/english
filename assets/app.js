@@ -13,6 +13,8 @@
   const searchPanel = document.getElementById('search-panel');
   const backBtn = document.getElementById('back-btn');
   const homeBtn = document.getElementById('home-btn');
+  const contactLink = document.getElementById('contact-link');
+  const contactAddress = contactLink?.getAttribute('href');
   const readBar = document.querySelector('.read-progress > span');
 
   let catalog = null;
@@ -83,6 +85,11 @@
 
   function setTitle(title) {
     document.title = title ? `${title} · ${catalog.site.title}` : catalog.site.title;
+    if (!contactLink) return;
+    const pageUrl = location.origin + location.pathname + location.hash;
+    const subject = encodeURIComponent(`פנייה בנושא ${document.title}`);
+    const body = encodeURIComponent(`\r\n\r\nקישור לעמוד\r\n${pageUrl}`);
+    contactLink.href = `${contactAddress}?subject=${subject}&body=${body}`;
   }
   function findLesson(where) {
     const [topicId, n, place] = where.split('/');
@@ -237,6 +244,7 @@
       <header class="home-hero">
         <p class="hero-hello">${greeting()}</p>
         <h1 tabindex="-1">${esc(catalog.site.title)}</h1>
+        <p class="hero-owner">אתר הלימוד של אסף קירי</p>
         <span class="hero-emblem" aria-hidden="true">${icon('book')}</span>
         <ul class="hero-stats">
           <li><b>${lessons.length}</b> שיעורים</li>
@@ -323,10 +331,10 @@
 
   async function showLesson(topic, lesson, place) {
     const key = lessonKey(topic, lesson);
+    setTitle(lesson.title);
     if (shownLesson === key && document.getElementById('lesson-root')) { closeNav(false); goToPlace(place); return; }
     leaveLesson();
     shownLesson = key;
-    setTitle(lesson.title);
     setChrome('lesson', { href: `#/${topic.id}`, label: `חזרה לשיעורים: ${topic.title}` });
     app.innerHTML = '<p class="loading">טוען את השיעור…</p>';
     let data;
