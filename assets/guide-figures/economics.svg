@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-labelledby="title desc" lang="he">
+  <title id="title">מתי החיסכון מכסה את ההשקעה?</title>
+  <desc id="desc">תוספת המחיר היא שש מאות שקלים. החיסכון המצטבר עולה במאתיים שקלים בכל שנה. הקווים נפגשים בסוף השנה השלישית.</desc>
+  <rect width="320" height="150" rx="12" fill="#f7fafc"/>
+  <text x="42" y="19" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#173554">ש״ח</text>
+  <text x="224" y="18" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#08675e">חיסכון מצטבר</text>
+  <path d="M50 117h235m-235 0V28" fill="none" stroke="#173554" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 44h220" fill="none" stroke="#99550b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <text x="27" y="48" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#99550b">600</text>
+  <path d="M50 117l68-24.3 68-24.3 68-24.4" fill="none" stroke="#08675e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="117.0" r="3.5" fill="#08675e" stroke="none" stroke-width="1"/>
+  <text x="50" y="138" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#173554">0</text>
+  <circle cx="118" cy="92.66666666666667" r="3.5" fill="#08675e" stroke="none" stroke-width="1"/>
+  <text x="118" y="138" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#173554">1</text>
+  <circle cx="186" cy="68.33333333333334" r="3.5" fill="#08675e" stroke="none" stroke-width="1"/>
+  <text x="186" y="138" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#173554">2</text>
+  <circle cx="254" cy="44.0" r="3.5" fill="#08675e" stroke="none" stroke-width="1"/>
+  <text x="254" y="138" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#173554">3</text>
+  <text x="291" y="139" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#173554">שנים</text>
+  <text x="113" y="38" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#99550b">תוספת למחיר</text>
+</svg>

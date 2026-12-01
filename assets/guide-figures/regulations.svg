@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 174" role="img" aria-label="קריאת התא במפגש בין שורה לעמודה בטבלה מדומה" aria-describedby="description">
+  <title>קריאת התא במפגש בין שורה לעמודה בטבלה מדומה</title>
+  <desc id="description">טבלת תרגול בלבד. הערכים בשורה A הם 14 ו־18. בשורה B הם 24 ו־32. התא שבמפגש שורה B עם עמודה II מכיל 32.</desc>
+  <rect width="340" height="174" rx="12" fill="#f7fafc"/>
+  <g font-family="Arial, 'Noto Sans Hebrew', sans-serif">
+    <text x="170" y="23" text-anchor="middle" direction="rtl" font-size="14" fill="#173554" font-weight="700">טבלת תרגול לדוגמה</text>
+    <rect x="43" y="35" width="254" height="115" rx="5" fill="#ffffff" stroke="#a4b9cb" stroke-width="1.5"/>
+    <rect x="44" y="36" width="252" height="36" rx="0" fill="#ebf0f5" stroke="none" stroke-width="1.5"/>
+    <rect x="211" y="36" width="85" height="36" rx="0" fill="#ffedcf" stroke="none" stroke-width="1.5"/>
+    <rect x="44" y="111" width="83" height="38" rx="0" fill="#d9f4eb" stroke="none" stroke-width="1.5"/>
+    <rect x="210" y="111" width="86" height="38" rx="0" fill="#e2f1e7" stroke="#08675e" stroke-width="2"/>
+    <path d="M127 35 L127 150" fill="none" stroke="#9fadb8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M210 35 L210 150" fill="none" stroke="#9fadb8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 72 L297 72" fill="none" stroke="#9fadb8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 110 L297 110" fill="none" stroke="#9fadb8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="85" y="59" text-anchor="middle" direction="rtl" font-size="13" fill="#48617a" font-weight="700">שורה</text>
+    <text x="169" y="59" text-anchor="middle" direction="ltr" font-size="15" fill="#173554" font-weight="700">I</text>
+    <text x="252" y="59" text-anchor="middle" direction="ltr" font-size="15" fill="#99550b" font-weight="700">II</text>
+    <text x="85" y="97" text-anchor="middle" direction="ltr" font-size="15" fill="#173554" font-weight="700">A</text>
+    <text x="85" y="137" text-anchor="middle" direction="ltr" font-size="15" fill="#08675e" font-weight="700">B</text>
+    <text x="169" y="97" text-anchor="middle" direction="ltr" font-size="15" fill="#48617a">14</text>
+    <text x="253" y="97" text-anchor="middle" direction="ltr" font-size="15" fill="#48617a">18</text>
+    <text x="169" y="137" text-anchor="middle" direction="ltr" font-size="15" fill="#48617a">24</text>
+    <text x="252" y="138" text-anchor="middle" direction="ltr" font-size="19" fill="#08675e" font-weight="700">32</text></g>
+</svg>

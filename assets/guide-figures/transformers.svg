@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-labelledby="title desc" lang="he">
+  <title id="title">המתח משתנה ביחס הליפופים</title>
+  <desc id="desc">מימין מתח הכניסה אלף וולט ומשמאל מתח היציאה מאה וולט. יחס המתחים עשר לאחת. הסמל במרכז מסמן שנאי ואינו מציג את מספר הליפופים בפועל.</desc>
+  <rect width="320" height="150" rx="12" fill="#f7fafc"/>
+  <text x="249" y="26" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">צד הכניסה</text>
+  <text x="71" y="26" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">צד היציאה</text>
+  <text x="247" y="64" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#08675e">1,000 V</text>
+  <text x="70" y="64" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#99550b">100 V</text>
+  <path d="M187 42h-10c-13 0-13 10 0 10-13 0-13 10 0 10-13 0-13 10 0 10-13 0-13 10 0 10h10" fill="none" stroke="#08675e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132 47h11c14 0 14 16 0 16 14 0 14 16 0 16h-11" fill="none" stroke="#99550b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 37v51m5-51v51" fill="none" stroke="#173554" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="160" y="109" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500" fill="#173554">יחס מתחים בשנאי אידאלי</text>
+  <text x="160" y="134" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#173554">1,000 ÷ 100 = 10</text>
+</svg>

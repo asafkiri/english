@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 174" role="img" aria-label="אותו זרם בשני קצות אזור ההגנה" aria-describedby="description">
+  <title>אותו זרם בשני קצות אזור ההגנה</title>
+  <desc id="description">בדוגמת מופע אחד הזרם הנכנס הוא מאה אמפר והיוצא מאה אמפר. שנאי הזרם נמצאים בשני הקצוות. ההשוואה מתייחסת למדידות המנורמלות ובכיוון המסומן.</desc>
+  <rect width="340" height="174" rx="12" fill="#f7fafc"/>
+  <g font-family="Arial, 'Noto Sans Hebrew', sans-serif">
+    <rect x="77" y="38" width="186" height="83" rx="8" fill="#d9f4eb" stroke="#08675e" stroke-width="1.5"/>
+    <text x="170" y="62" text-anchor="middle" direction="rtl" font-size="14" fill="#08675e" font-weight="700">האזור המוגן</text>
+    <path d="M15 82 L325 82" fill="none" stroke="#173554" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="78" cy="82" r="13" fill="#ffffff" stroke="#08675e" stroke-width="2.5"/>
+    <path d="M65 82 L91 82" fill="none" stroke="#173554" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="78" y="144" text-anchor="middle" direction="rtl" font-size="13" fill="#48617a">שנאי זרם</text>
+    <circle cx="262" cy="82" r="13" fill="#ffffff" stroke="#08675e" stroke-width="2.5"/>
+    <path d="M249 82 L275 82" fill="none" stroke="#173554" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="262" y="144" text-anchor="middle" direction="rtl" font-size="13" fill="#48617a">שנאי זרם</text>
+    <path d="M20 82 L53 82" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M47.0 85.0 L53 82 L47.0 79.0" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M283 82 L318 82" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M312.0 85.0 L318 82 L312.0 79.0" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="39" y="60" text-anchor="middle" direction="ltr" font-size="13" fill="#99550b" font-weight="700">100 A</text>
+    <text x="301" y="60" text-anchor="middle" direction="ltr" font-size="13" fill="#99550b" font-weight="700">100 A</text>
+    <text x="166" y="107" text-anchor="middle" direction="rtl" font-size="12" fill="#08675e">הזרם נכנס ויוצא</text></g>
+</svg>

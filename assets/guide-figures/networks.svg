@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-labelledby="title desc" lang="he">
+  <title id="title">איזה זרם עובר בכל קטע?</title>
+  <desc id="desc">הקו יוצא מנקודה A, עובר ב־B ומגיע ל־C. עומס B צורך חמישה אמפר ועומס C שלושה. הזרמים באותו מופע. הקטע הראשון נושא שמונה אמפר והאחרון שלושה.</desc>
+  <rect width="320" height="150" rx="12" fill="#f7fafc"/>
+  <circle cx="264" cy="60" r="4" fill="#173554" stroke="none" stroke-width="1"/>
+  <circle cx="157" cy="60" r="4" fill="#173554" stroke="none" stroke-width="1"/>
+  <circle cx="52" cy="60" r="4" fill="#173554" stroke="none" stroke-width="1"/>
+  <path d="M52 60H264" fill="none" stroke="#173554" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M235 60 L197 60" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M203.0 63.6 L197 60 L203.0 56.4" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M125 60 L87 60" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M93.0 63.6 L87 60 L93.0 56.4" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="264" y="30" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">A</text>
+  <text x="157" y="30" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">B</text>
+  <text x="52" y="30" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">C</text>
+  <text x="213" y="48" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#08675e">8 A</text>
+  <text x="105" y="48" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#08675e">3 A</text>
+  <text x="266" y="91" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500" fill="#173554">הזנה</text>
+  <path d="M157 62 L157 98" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160.6 92.0 L157 98 L153.4 92.0" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 62 L52 98" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M55.6 92.0 L52 98 L48.4 92.0" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="104" width="54" height="27" rx="5" fill="#fae9cf" stroke="none" stroke-width="1.5"/>
+  <rect x="25" y="104" width="54" height="27" rx="5" fill="#fae9cf" stroke="none" stroke-width="1.5"/>
+  <text x="157" y="123" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#99550b">5 A</text>
+  <text x="52" y="123" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#99550b">3 A</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-labelledby="title desc" lang="he">
+  <title id="title">מי משלים את הביקוש?</title>
+  <desc id="desc">הפס השלם מייצג ביקוש של שמונה קילוואט. הגג מספק חמישה קילוואט והרשת משלימה שלושה.</desc>
+  <rect width="320" height="150" rx="12" fill="#f7fafc"/>
+  <text x="160" y="27" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">ההספק שהמבנה צריך עכשיו</text>
+  <rect x="32" y="48" width="256" height="38" rx="5" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+  <rect x="128" y="48" width="160" height="38" rx="4" fill="#d8efeb" stroke="#08675e" stroke-width="1.5"/>
+  <rect x="32" y="48" width="96" height="38" rx="4" fill="#fae9cf" stroke="#99550b" stroke-width="1.5"/>
+  <text x="208" y="73" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#08675e">5 kW</text>
+  <text x="80" y="73" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#99550b">3 kW</text>
+  <text x="208" y="107" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500" fill="#08675e">מהשמש</text>
+  <text x="80" y="107" direction="rtl" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500" fill="#99550b">מהרשת</text>
+  <path d="M32 116v7h256v-7" fill="none" stroke="#173554" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="160" y="143" direction="ltr" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#173554">8 kW</text>
+</svg>

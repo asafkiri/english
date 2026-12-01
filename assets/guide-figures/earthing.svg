@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 176" role="img" aria-label="לולאת תקלה בשיטת TT" aria-describedby="description">
+  <title>לולאת תקלה בשיטת TT</title>
+  <desc id="description">ממוליך המופע הזרם עובר דרך התקלה לגוף, למוליך ההגנה ולאלקטרודת המתקן. דרך הקרקע הוא מגיע לאלקטרודת המקור המחוברת לאפס וחוזר דרך המקור אל המופע. כיוון הזרם מסומן לרגע אחד במחזור.</desc>
+  <rect width="340" height="176" rx="12" fill="#f7fafc"/>
+  <g font-family="Arial, 'Noto Sans Hebrew', sans-serif">
+    <text x="61" y="22" text-anchor="middle" direction="rtl" font-size="14" fill="#173554" font-weight="700">מקור</text>
+    <text x="275" y="22" text-anchor="middle" direction="rtl" font-size="14" fill="#173554" font-weight="700">גוף מתכתי</text>
+    <path d="M57 43h183" fill="none" stroke="#173554" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M120 43 L163 43" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M157.0 46.0 L163 43 L157.0 40.0" fill="none" stroke="#99550b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="90" y="36" text-anchor="middle" direction="ltr" font-size="13" fill="#173554" font-weight="700">L</text>
+    <rect x="237" y="33" width="73" height="63" rx="4" fill="#edf2f7" stroke="#173554" stroke-width="1.5"/>
+    <path d="M237 43h25" fill="none" stroke="#173554" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M262 44l-7 10h9l-8 13" fill="none" stroke="#99550b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M256 67v16h51" fill="none" stroke="#173554" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="198" y="69" text-anchor="middle" direction="rtl" font-size="12" fill="#99550b" font-weight="700">תקלה</text>
+    <path d="M216 66 L251 61" fill="none" stroke="#99550b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M57 43v18m0 29v46" fill="none" stroke="#173554" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="57" cy="75" r="14" fill="#ffffff" stroke="#173554" stroke-width="2"/>
+    <path d="M48 76q4 -10 8 0t8 0" fill="none" stroke="#173554" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="42" y="112" text-anchor="middle" direction="ltr" font-size="13" fill="#173554" font-weight="700">N</text>
+    <circle cx="57" cy="103" r="3" fill="#173554" stroke="none" stroke-width="2"/>
+    <path d="M307 83v13h-27v40" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M280 103 L280 123" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M277.0 117.0 L280 123 L283.0 117.0" fill="none" stroke="#08675e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="299" y="120" text-anchor="middle" direction="ltr" font-size="13" fill="#08675e" font-weight="700">PE</text>
+    <path d="M45 139h24m-19 4h14m-10 4h6" fill="none" stroke="#08675e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M268 139h24m-19 4h14m-10 4h6" fill="none" stroke="#08675e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 137 L320 137" fill="none" stroke="#acbfc5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+    <path d="M280 149q-16 12-38 12H92q-23 0-35 -12" fill="none" stroke="#08675e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+    <path d="M192 161 L164 161" fill="none" stroke="#08675e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M170.0 158.0 L164 161 L170.0 164.0" fill="none" stroke="#08675e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="169" y="147" text-anchor="middle" direction="rtl" font-size="13" fill="#08675e" font-weight="700">דרך הקרקע</text>
+    <text x="108" y="109" text-anchor="middle" direction="rtl" font-size="12" fill="#48617a">אפס המקור</text></g>
+</svg>
