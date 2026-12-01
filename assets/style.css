@@ -82,6 +82,10 @@ bdi { unicode-bidi: isolate; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
 [id] { scroll-margin-top: calc(var(--header-h, 64px) + 14px); }
 .container { max-width: 880px; margin: 0 auto; padding: 18px 16px 96px; }
+main.container { padding-bottom: 1rem; }
+.site-contact { text-align: center; padding: 0 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); }
+.site-contact a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; text-underline-offset: .2em; }
+body[data-page="lesson"] .site-contact { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
 main:focus { outline: none; }
 .loading { color: var(--muted); }
 .error { background: var(--bad-bg); color: var(--bad); border-radius: var(--radius); padding: 14px 16px; }
@@ -172,6 +176,7 @@ a.card:active { transform: scale(.985); }
   background-size: 20px 20px; mask-image: linear-gradient(to right, black, transparent);
 }
 .hero-hello { margin: 0; color: #dbeaf3; font-size: .85rem; }
+.hero-owner { margin: .15rem 0 0; color: #dbeaf3; font-size: .95rem; }
 .home-hero h1 { line-height: 1.2; font-size: clamp(1.75rem, 4vw, 2.25rem); margin: 2px 0 0; }
 .hero-emblem {
   position: absolute; inset-inline-end: clamp(20px, 5vw, 50px); inset-block-start: 14px;
