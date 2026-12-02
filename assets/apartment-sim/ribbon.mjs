@@ -87,7 +87,7 @@ const groupHome=[
   group('Block',169,[large('Insert',0,48),large('Detect and Convert',50,81,'Detect and Convert',['Detect and','Convert']),small('Create',135,3),small('Edit',135,25),small('Edit Attributes',135,46)]),
   group('Properties',107,[large('Match Properties',0,46,'Match Properties',['Match','Prop.'])],()=>[4,26,48].map((y,i)=>sel(49,y,55,i===0?'ByLayer':i===1?'━━━━':'━━',i===0?'Color':null)).join('')),
   group('Groups',65,[large('Group',0,62)]),
-  group('Utilities',69,[large('Measure',0,68)]),
+  group('Utilities',69,[large('Utilities',0,68,'Measure')]),
   group('Clipboard',66,[large('Paste',1,61)]),
   group('View',62,[large('View',0,60)]),
 ];
@@ -147,7 +147,7 @@ function drawTool(t,frame) {
   }
   if(active){
     if(t.field)body+=aim(x+w-11,y+10);
-    else if(['Insert','Measure'].includes(t.name) || (t.name==='Arc' && frame.popup==='arc'))body+=aim(x+w/2,y+53);
+    else if(['Insert','Utilities'].includes(t.name) || (t.name==='Arc' && frame.popup==='arc'))body+=aim(x+w/2,y+53);
     else body+=aim(x+(t.lines?w/2:11),y+(t.lines?23:12));
   }
   return body+'</g>';

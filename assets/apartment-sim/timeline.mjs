@@ -312,9 +312,10 @@ function insertAt(anchor,angle,makeShapes,detail,report,scaleX=1){
   return ids;
 }
 function measure(a,b,what,note){
-  selectTool('Measure','Utilities','פותחים את החץ של כלי המדידה.','Command:');
+  tool='Utilities';tab='Home';popup='utilities';prompt='Command:';
+  frame('פותחים את Utilities ואת החץ של Measure','בלשונית Home פותחים את Utilities, בין Groups ל־Clipboard. בחלונית שנפתחת לוחצים על החץ הקטן שמתחת ל־Measure.',{choice:'Measure',mouse:'left',bookmark:frames.some(f=>f.bookmark==='measure-distance')?undefined:'measure-distance'});
   popup='measure';
-  frame('בוחרים Distance','הסמל של הסרגל מודד את המרחק בין שתי נקודות.',{choice:'Distance',mouse:'left'});
+  frame('בוחרים Distance','ברשימה שמתחת ל־Measure בוחרים Distance, השורה השנייה מתחת ל־Quick. הסמל הוא סרגל שמעליו חץ דו־כיווני.',{choice:'Distance',mouse:'left'});
   popup='';prompt='Specify first point';
   click(a,'לוחצים על הקצה הראשון',what,()=>{prompt='Specify second point';},{snap:true});
   const value=Math.hypot(b[0]-a[0],b[1]-a[1]);
