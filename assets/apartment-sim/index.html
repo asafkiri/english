@@ -46,7 +46,21 @@
 <footer class="transport"><div class="transport-inner">
 <div class="timeline-head"><label for="scrub">מיקום בהדמיה</label><output id="total" for="scrub"></output></div>
 <input id="scrub" type="range" min="1" value="1">
-<div class="buttons"><button id="next" class="primary" type="button">הבא</button><button id="back" type="button">אחורה</button><button id="play" type="button" aria-pressed="false">הפעלה רציפה</button><button id="reset" type="button">להתחלה</button></div>
+<div class="buttons">
+  <button id="next" class="primary" type="button">הבא</button>
+  <button id="back" type="button">אחורה</button>
+  <div class="playback-controls">
+    <button id="play" type="button" aria-pressed="false">הפעלה רציפה</button>
+    <label for="speed">מהירות</label>
+    <select id="speed" dir="ltr">
+      <option value="0.5">0.5×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.5">1.5×</option>
+      <option value="2">2×</option>
+    </select>
+  </div>
+  <button id="reset" type="button">להתחלה</button>
+</div>
 </div></footer>
 <noscript>כדי להפעיל את ההדמיה יש לאפשר JavaScript בדפדפן.</noscript>
 </body></html>

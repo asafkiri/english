@@ -118,7 +118,7 @@ function cutViews(frame, drawing, cameraBox){
 }
 let lastPoint=null,lastCamera=null;
 let typingTimer=0;
-export function display(index,animate,forward=false) {
+export function display(index,animate,forward=false,durationScale=1) {
   const f=frames[index];ribbon(f);panel(f);updateStatus(f);
   find('templateTab').hidden=!f.templateOpen;
   for(const [id,name] of [['sourceTab',sourceName],['templateTab',templateName]]){
@@ -139,7 +139,7 @@ export function display(index,animate,forward=false) {
   let moving=changed.join('');
   if(forward&&animate&&f.motion){
     const m=f.motion;
-    const anim=(type,from,to)=>'<animateTransform attributeName="transform" type="'+type+'" from="'+from+'" to="'+to+'" dur="0.65s" begin="indefinite"/>';
+    const anim=(type,from,to)=>'<animateTransform attributeName="transform" type="'+type+'" from="'+from+'" to="'+to+'" dur="'+(650*durationScale)+'ms" begin="indefinite"/>';
     if(m.type==='rotate'){
       moving='<g>'+anim('rotate',m.angle+' '+pos(m.origin),'0 '+pos(m.origin))+moving+'</g>';
     }else if(m.type==='mirror'){
@@ -181,7 +181,7 @@ export function display(index,animate,forward=false) {
   canvas.querySelectorAll('animateTransform').forEach(a=>a.beginElement());
   if(animate&&lastPoint&&lastCamera===f.camera&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const el=canvas.querySelector('#cross'), animation=document.createElementNS('http://www.w3.org/2000/svg','animateTransform');
-    animation.setAttribute('attributeName','transform');animation.setAttribute('type','translate');animation.setAttribute('from',pos(lastPoint));animation.setAttribute('to',pos(p));animation.setAttribute('dur','0.32s');el.append(animation);animation.beginElement();
+    animation.setAttribute('attributeName','transform');animation.setAttribute('type','translate');animation.setAttribute('from',pos(lastPoint));animation.setAttribute('to',pos(p));animation.setAttribute('dur',(320*durationScale)+'ms');el.append(animation);animation.beginElement();
   }
   lastPoint=p;lastCamera=f.camera;
   canvas.setAttribute('aria-label',f.section+' — '+f.title);
@@ -191,7 +191,7 @@ export function display(index,animate,forward=false) {
     const em=document.createElement('em');label.append(em);
     if(!animate){em.textContent=f.typed;}else{
       let length=0;
-      function typeNext(){em.textContent=f.typed.slice(0,++length);if(length<f.typed.length)typingTimer=setTimeout(typeNext,Math.min(180,1800/f.typed.length));}
+      function typeNext(){em.textContent=f.typed.slice(0,++length);if(length<f.typed.length)typingTimer=setTimeout(typeNext,Math.min(180,1800/f.typed.length)*durationScale);}
       typeNext();
     }
   }

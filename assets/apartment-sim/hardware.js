@@ -125,7 +125,7 @@ export function mountHardware(root) {
       }
     }
   };
-  return ({kind, keys, mouse: mouseInput} = {}) => {
+  return ({kind, keys, mouse: mouseInput} = {}, durationScale = 1) => {
     clearTimeout(timer);
     clearKeys();
     const action = String(mouseInput || (kind === 'click' ? 'left' : '')).toLowerCase();
@@ -150,7 +150,7 @@ export function mountHardware(root) {
     const advance = () => {
       highlight(sequence[index]);
       index++;
-      if (index < sequence.length) timer = setTimeout(advance, Math.min(180, Math.max(90, 1800 / sequence.length)));
+      if (index < sequence.length) timer = setTimeout(advance, Math.min(180, Math.max(90, 1800 / sequence.length)) * durationScale);
     };
     advance();
   };
