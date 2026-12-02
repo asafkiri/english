@@ -128,7 +128,9 @@ export function display(index,animate,forward=false,durationScale=1) {
     else tab.removeAttribute('aria-current');
   }
   const [cx,cy,w,h]=f.camera;const cameraBox=[cx-w/2,-cy-h/2,w,h].join(' ');
-  canvas.setAttribute('viewBox',f.cut?'0 0 494 221':cameraBox);
+  const wholeApartmentVisible=cx-w/2<=0 && cx+w/2>=700 && cy-h/2<=0 && cy+h/2>=600;
+  const showLocator=f.cut && !wholeApartmentVisible;
+  canvas.setAttribute('viewBox',showLocator?'0 0 494 221':cameraBox);
   const selected=new Set(f.selected||[]), recent=new Set(f.recent||[]);
   const ordinary=[],changed=[];
   for(const s of f.scene){
@@ -177,7 +179,7 @@ export function display(index,animate,forward=false,durationScale=1) {
   const pointAnchor=f.mouse?'<circle data-aim="drawing" cx="'+p[0]+'" cy="'+(-p[1])+'" r=".1" fill="none"/>':'';
   if(f.cut)image+=shape(f.cut,'#ffab5b',4);
   const drawing=image+cursor+gripMenu+pointAnchor;
-  canvas.innerHTML=f.cut?cutViews(f,drawing,cameraBox):drawing;
+  canvas.innerHTML=showLocator?cutViews(f,drawing,cameraBox):drawing;
   canvas.querySelectorAll('animateTransform').forEach(a=>a.beginElement());
   if(animate&&lastPoint&&lastCamera===f.camera&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const el=canvas.querySelector('#cross'), animation=document.createElementNS('http://www.w3.org/2000/svg','animateTransform');
