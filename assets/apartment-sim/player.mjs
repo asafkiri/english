@@ -1,4 +1,7 @@
 import {frames,chapters} from './timeline.mjs';
+import {fontChapter} from './font-steps.mjs';
+import {drawDesktop} from './desktop.mjs';
+import {readPractice,drawPractice} from './lesson-practice.mjs';
 import {display} from './display.mjs';
 import {mountHardware} from './hardware.js';
 import {showClickPointer} from './pointer.mjs';
@@ -11,23 +14,33 @@ const drawingDialog=el('drawingDialog'),drawingScroll=el('drawingScroll');
 let zoomScale=1;
 function redrawLarge(){
   if(!drawingDialog.open)return;
+  const frame=frames[step];
+  const viewport=document.createElement('div');
+  viewport.className='drawing-zoom-view';
+  viewport.style.width=(zoomScale*100)+'%';viewport.style.height=(zoomScale*100)+'%';
+  if(frame.desktop || frame.practice){
+    if(frame.desktop)drawDesktop(viewport,frame);
+    else drawPractice(viewport,frame.practice);
+  }else{
+    addDrawing(viewport);
+  }
+  drawingScroll.replaceChildren(viewport);
+  el('drawingStep').textContent=frame.title+' · '+(frame.typed||frame.detail);
+  el('drawingNext').disabled=step===max;el('drawingBack').disabled=step===0;
+  el('zoomIn').disabled=zoomScale>=4;el('zoomOut').disabled=zoomScale<=1;
+}
+function addDrawing(viewport){
   const picture=el('canvas').cloneNode(true);
   picture.removeAttribute('id');
   picture.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
   picture.querySelectorAll('animateTransform').forEach(a=>a.remove());
-  const viewport=document.createElement('div');
-  viewport.className='drawing-zoom-view';
-  viewport.style.width=(zoomScale*100)+'%';viewport.style.height=(zoomScale*100)+'%';
   viewport.append(picture);
   if(!el('pop').hidden){
     const popup=el('pop').cloneNode(true);
     popup.removeAttribute('id');
     viewport.append(popup);
   }
-  drawingScroll.replaceChildren(viewport);
-  el('drawingStep').textContent=frames[step].title+' · '+(frames[step].typed||frames[step].detail);
-  el('drawingNext').disabled=step===max;el('drawingBack').disabled=step===0;
-  el('zoomIn').disabled=zoomScale>=4;el('zoomOut').disabled=zoomScale<=1;
+
 }
 function magnify(by){
   const x=(drawingScroll.scrollLeft+drawingScroll.clientWidth/2)/drawingScroll.scrollWidth;
@@ -40,7 +53,7 @@ el('inspectDrawing').onclick=()=>{stop();zoomScale=1;drawingDialog.showModal();r
 el('drawingClose').onclick=()=>drawingDialog.close();
 el('zoomIn').onclick=()=>magnify(1);el('zoomOut').onclick=()=>magnify(-1);
 el('drawingNext').onclick=()=>seek(step+1);el('drawingBack').onclick=()=>seek(step-1);
-const max=frames.length-1;
+let max=frames.length-1;
 let step=0,playing=false,timer=0;
 controls.scrub.max=frames.length;
 for(const chapter of chapters) controls.chapter.add(new Option(chapter.name,String(chapter.at)));
@@ -53,10 +66,10 @@ function schedule(){
   const delay=Math.min(6700,Math.max(2800,frames[step].detail.length*41));
   timer=setTimeout(()=>show(step+1),delay);
 }
-function show(index) {
+function show(index,persist=true) {
   const before=step;step=Math.max(0,Math.min(max,index));const frame=frames[step];
   const part=chapters.findLastIndex(ch=>ch.at<=step),ch=chapters[part],end=chapters[part+1]?.at||frames.length;
-  try{localStorage.setItem('cad-apartment-position-v3',JSON.stringify({section:ch.name,offset:step-ch.at}));}catch{}
+  if(persist)try{localStorage.setItem('cad-apartment-position-v3',JSON.stringify({section:ch.name,offset:step-ch.at}));}catch{}
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
   el('stepTitle').textContent=frame.title;el('detail').textContent=frame.detail;
   const badge=el('inputBadge'),value=frame.keys||frame.choice||(frame.target==='tool'?frame.tool:'');
@@ -65,9 +78,23 @@ function show(index) {
   controls.scrub.setAttribute('aria-valuetext','צעד '+(step+1)+' מתוך '+frames.length+' — '+frame.title);
   el('total').textContent='צעד '+(step+1)+' מתוך '+frames.length;
   controls.back.disabled=controls.reset.disabled=step===0;controls.next.disabled=controls.play.disabled=step===max;
+  const alternate=Boolean(frame.desktop || frame.practice),screen=el('lessonScreen');
+  screen.hidden=!alternate;
+  for(const cadPanel of [...screen.parentElement.children]){
+    if(cadPanel!==screen && !cadPanel.classList.contains('click-pointer'))cadPanel.inert=alternate;
+  }
+  if(frame.desktop)drawDesktop(screen,frame);
+  else if(frame.practice)drawPractice(screen,frame.practice);
+  else screen.replaceChildren();
+  document.querySelector('.reference').hidden=alternate;
+  el('inspectStatus').hidden=alternate;
+  el('cadStatus').disabled=alternate;
+  el('inspectDrawing').textContent=alternate?'הגדלת המסך':'הגדלת השרטוט';
+  el('drawingDialog').querySelector('h2').textContent=alternate?'המסך בהגדלה':'השרטוט בהגדלה';
   display(step,!reduced&&Math.abs(before-step)===1,step===before+1);input(frame);redrawLarge();showClickPointer(frame);schedule();
 }
-function seek(index){stop();show(index);}
+let navigated=false;
+function seek(index){navigated=true;stop();show(index);}
 controls.next.onclick=()=>seek(step+1);controls.back.onclick=()=>seek(step-1);controls.reset.onclick=()=>seek(0);
 controls.chapter.onchange=e=>seek(Number(e.target.value));controls.scrub.oninput=e=>seek(Number(e.target.value)-1);
 controls.play.onclick=()=>{if(playing)return stop();playing=true;controls.play.textContent='השהיה';controls.play.setAttribute('aria-pressed','true');schedule();};
@@ -96,7 +123,10 @@ function oldChapterOffset(section,offset){
   return offset;
 }
 function initialStep(){
-  const shortcut={transfer:'העברת הקירות לטמפלט חשמל',doors:'דלת הכניסה מבלוק מוכן',windows:'בחירת חלונות מוכנים והצבתם'}[location.hash.slice(1)];
+  const key=location.hash.slice(1);
+  const practice=chapters.find(ch=>ch.id===key);
+  if(practice)return practice.at;
+  const shortcut={fonts:fontChapter,transfer:'העברת הקירות לטמפלט חשמל',doors:'דלת הכניסה מבלוק מוכן',windows:'בחירת חלונות מוכנים והצבתם'}[location.hash.slice(1)];
   if(shortcut)return chapters.find(ch=>ch.name===shortcut).at;
   try{
     const saved=localStorage.getItem('cad-apartment-position-v3');
@@ -121,4 +151,15 @@ function initialStep(){
     return chapters.find(ch=>ch.name===section).at+offset;
   }catch{return 0;}
 }
-show(initialStep());
+const resumeStep=initialStep();
+show(resumeStep,false);
+readPractice().then(groups=>{
+  const plan=frames.at(-1);
+  for(const {name,id,steps} of groups){
+    const at=frames.length;
+    chapters.push({name,id,at});controls.chapter.add(new Option(name,String(at)));
+    for(const part of steps)frames.push({...plan,desktop:null,choice:null,mouse:null,keys:null,section:name,...part});
+  }
+  max=frames.length-1;controls.scrub.max=frames.length;
+  show(!navigated && !playing && step===resumeStep ? initialStep() : step);
+}).catch(()=>{el('practiceFallback').hidden=false;});

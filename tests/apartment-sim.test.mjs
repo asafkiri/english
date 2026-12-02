@@ -54,7 +54,9 @@ test('ready block tiles attach at real opening endpoints, then rotate and commit
   assert.deepEqual(picks.filter(f=>windowNames.includes(f.choice)).map(f=>f.choice),
     ['win 100','win 100','win 150','win 100','win 50','win 150','win 100']);
   for(const picked of picks){
-    const i=frames.indexOf(picked),[attach,angle,placed]=frames.slice(i+1,i+4);
+    const i=frames.indexOf(picked),attach=frames[i+1];
+    const turn=frames.findIndex((frame,index)=>index>i && frame.title==='מקלידים את זווית ההצבה');
+    const angle=frames[turn],placed=frames[turn+1];
     assert.equal(attach.snap,true);
     assert.ok(attach.scene.some(s=>[s.a,s.b].some(p=>p.every((v,n)=>v===attach.point[n]))));
     assert.equal(attach.scene.length,picked.scene.length);
@@ -63,7 +65,14 @@ test('ready block tiles attach at real opening endpoints, then rotate and commit
     assert.equal(placed.keys,'Enter');
     assert.equal(placed.scene.length-picked.scene.length,attach.preview.length);
   }
-  assert.equal(frames.filter(f=>f.crossing).length,2);
+  assert.equal(frames.filter(f=>f.crossing).length,1);
+  const x=frames.findIndex(f=>f.typed==='1.2' && f.prompt==='Specify X scale factor');
+  assert.ok(x>0);
+  assert.deepEqual(frames.slice(x,x+4).map(f=>f.keys),['1.2','Enter','1','Enter']);
+  const width=f=>Math.abs(f.preview[0].b[0]-f.preview[0].a[0]);
+  assert.equal(width(frames[x]),100);
+  assert.equal(width(frames[x+1]),120);
+  assert.equal(Math.abs(frames[x+1].preview[3].a[1]-frames[x+1].preview[0].a[1]),20);
   assert.ok(frames.every(f=>f.tool!=='Create'));
 });
 
@@ -98,4 +107,14 @@ test('walls are copied from the source drawing and appear in the template only a
   assert.ok(placed.templateOpen && placed.mouse==='left');
   assert.ok(transfer.slice(0,pasteIndex).filter(f=>f.documentName===paste.documentName).every(f=>!f.scene.length));
   assert.ok(frames.filter(f=>[...windowNames,...doorNames].includes(f.choice)).every(f=>f.documentName===paste.documentName));
+});
+
+test('course fonts move from Shared Y to the installation folder through the Windows desktop',()=>{
+  const steps=frames.filter(f=>f.desktop);
+  assert.deepEqual(steps.map(f=>f.desktop),['desktop','drives','shared','course','source','source',
+    'desktop','shortcut','install','destination','paste','copying','replace','permission','continue']);
+  assert.deepEqual(steps.filter(f=>f.keys).map(f=>f.keys),['Ctrl+A','Ctrl+C']);
+  assert.ok(steps.every(f=>!f.mouse||f.choice));
+  assert.equal(steps.at(-1).choice,'Continue');
+  assert.ok(frames.filter(f=>f.choice?.includes('Shared')).every(f=>f.choice==='Shared (Y:)'));
 });

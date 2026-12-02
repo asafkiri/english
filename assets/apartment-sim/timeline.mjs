@@ -1,3 +1,4 @@
+import {fontChapter, fontSteps} from './font-steps.mjs';
 // Each frame owns an immutable drawing snapshot. Revisiting a frame never replays a CAD edit.
 export const frames = [];
 export const chapters = [];
@@ -8,13 +9,14 @@ export const templateName = 'טמפלט חשמל';
 let documentName = sourceName, templateOpen = false;
 let camera = overview, tool = '', prompt = 'Command:', section = '', layer = '0', popup = '', tab = 'Home';
 let ink = 'wall', sequence = 0, dynamic = true, osnap = false;
+let requestScale = false;
 const pair = p => p.join(',');
 const mid = (a,b) => a.map((v,i) => (v+b[i])/2);
 const line = (a,b,color=ink) => ({type:'line',a,b,color});
 const rectangle = (a,b,color=ink) => ({type:'rect',a,b,color});
 function put(shape, id='element-'+(++sequence)) { drawing.set(id,{...shape,id}); return id; }
 function frame(title, detail, extra={}) {
-  frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera,dynamic,osnap,documentName,templateOpen,scene:[...drawing.values()],...extra});
+  frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera,dynamic,osnap,documentName,templateOpen,requestScale,scene:[...drawing.values()],...extra});
 }
 function chapter(name) {
   section = name; chapters.push({name,at:frames.length});
@@ -191,7 +193,7 @@ function blockPalette(family,first=false){
   if(first){
     frame('מאתרים את הבלוקים של התרגיל','ברשימת הקורס מחפשים את האריחים לפי השם והציור. אם הרשימה אצלכם ריקה, פותחים את שרטוט הקורס או בוחרים בלשונית Libraries את קובץ ה־DWG שמכיל את הבלוקים.');
     frame('בודקים את נקודת ההכנסה','בתחתית החלונית פותחים Insertion Options. מסמנים Insertion Point אם הוא כבוי, כדי לבחור בעצמנו את נקודת ההצבה.',{mouse:'left',choice:'Insertion Point'});
-    frame('בודקים שהמקדם הוא 1','כשהיחידות של הבלוק ושל התוכנית תואמות, משאירים את ערכי X, Y ו־Z על 1 ואת בקשת המקדם בזמן ההצבה כבויה. כך נשמר הגודל המקורי.',{choice:'Scale'});
+    if(family==='door')frame('בודקים שהמקדם הוא 1','כשהיחידות של הבלוק ושל התוכנית תואמות, משאירים את ערכי X, Y ו־Z על 1 ואת בקשת המקדם בזמן ההצבה כבויה. כך נשמר הגודל המקורי.',{choice:'Scale'});
     frame('מפעילים בחירת זווית בזמן ההצבה','מסמנים Rotation אם הוא כבוי. אחרי הלחיצה על נקודת ההצבה תופיע בקשה לזווית. להדגמה של פריט אחד בכל פעם משאירים Repeat Placement כבוי.',{mouse:'left',choice:'Rotation'});
   }
 }
@@ -200,8 +202,16 @@ function pickBlock(name,panel,detail){
   frame('בוחרים '+name,detail,{choice:name,mouse:'left'});
   popup='';prompt='Specify insertion point';
 }
-function insertAt(anchor,angle,makeShapes,detail,report){
-  click(anchor,'מצמידים את נקודת הבסיס לקצה הפתח',detail,()=>{prompt='Specify rotation angle';},{snap:true,preview:makeShapes(0)});
+function insertAt(anchor,angle,makeShapes,detail,report,scaleX=1){
+  click(anchor,'מצמידים את נקודת הבסיס לקצה הפתח',detail,()=>{prompt=scaleX===1?'Specify rotation angle':'Specify X scale factor';},{snap:true,preview:makeShapes(0,1)});
+  if(scaleX!==1){
+    input(scaleX,'מזינים את המקדם לאורך החלון','מחלקים את רוחב הפתח ברוחב הבלוק. 120 חלקי 100 שווה 1.2. מקלידים 1.2 בשדה X.',()=>{
+      prompt='Specify Y scale factor';return {preview:makeShapes(0,scaleX),note:'התצוגה המקדימה מתארכת לאורך החלון. כעת קובעים מה יקרה לעומק.'};
+    },{point:anchor,preview:makeShapes(0,1)});
+    input(1,'משאירים את העומק המקורי','מקלידים 1 עבור Y. אילו השתמשנו גם כאן במקדם 1.2, עומק של 20 ס״מ היה גדל ל־24 ס״מ.',()=>{
+      prompt='Specify rotation angle';return {note:'עומק החלון נשאר 20 ס״מ. כעת קובעים את זווית ההצבה.'};
+    },{point:anchor,preview:makeShapes(0,scaleX)});
+  }
   const angleText=angle===0?'מקלידים 0 כדי לשמור על הכיוון שמוצג בתצוגה המקדימה.':
     angle===90?'מקלידים 90 לרבע סיבוב נגד כיוון השעון סביב הפינה שסומנה.':'מקלידים מינוס 90 לרבע סיבוב עם כיוון השעון סביב הפינה שסומנה.';
   let ids;
@@ -232,7 +242,7 @@ frame('פותחים את בורר הקבצים','לוחצים על סמל התי
 tool=''; popup='thisPC'; prompt='Select File';
 frame('בוחרים This PC','בחלון בחירת הקובץ לוחצים על המחשב הזה כדי לראות את כונני המחשב והכוננים המשותפים.',{mouse:'left',choice:'This PC'});
 popup='drives';
-frame('נכנסים לכונן המשותף','פותחים את Shared (Z:), כונן הקורס בכיתה. במחשב אחר פותחים את התיקייה שבה שמור קובץ הקורס.',{mouse:'double-left',choice:'Shared (Z:)'});
+frame('נכנסים לכונן המשותף','פותחים את Shared (Y:), כונן הקורס בכיתה. במחשב אחר פותחים את התיקייה שבה שמור קובץ הקורס.',{mouse:'double-left',choice:'Shared (Y:)'});
 popup='shared';
 frame('פותחים את תיקיית הקורס','לוחצים פעמיים על התיקייה שבה נשמר שרטוט החשמל. בהדמיה היא מסומנת „תיקיית הקורס”.',{mouse:'double-left',choice:'תיקיית הקורס'});
 popup='courseFiles';
@@ -252,7 +262,12 @@ prompt='PASTECLIP Specify insertion point:';
 frame('מדביקים וממתינים לנקודת הצבה','מחזיקים Ctrl ולוחצים V. קווי הקירות מוצגים בתצוגה מקדימה ונעים עם הסמן עד לבחירת נקודה.',{keys:'Ctrl+V',scene:[],preview:wallsToCopy,point:[0,0]});
 prompt='Command:';
 click([0,0],'לוחצים ומציבים את הקירות','לוחצים בנקודת ההצבה. בהדמיה מציבים את הפינה השמאלית התחתונה בראשית הצירים כדי לשמור על הקואורדינטות בתרגיל. הקירות מופיעים כעת בשרטוט החשמל.',null,{recent:wallIds});
-frame('בוחרים את הקירות שהודבקו','לבחירת הקירות שהודבקו בהדמיה לוחצים Ctrl+A. בהמשך משייכים את הבחירה לשכבת הקירות מתוך רשימת השכבות של קובץ החשמל.',{keys:'Ctrl+A',selected:wallIds,grips:true});
+selectTool('Layer Properties','Layers','בודקים אילו שכבות כבר מוגדרות בשרטוט החשמל.','Command:');
+popup='manager';
+frame('קוראים את השורה של שכבת הקירות','מאתרים את שם שכבת הקירות בעמודת Name. העמודה Color מציגה את צבע השכבה. פותחים מנעול סגור אם צריך לערוך בה, ומפשירים שכבה קפואה כדי לראות אותה. השמות והצבעים בשחזור הם דוגמה.');
+frame('סוגרים את מנהל השכבות','לוחצים על סימן הסגירה בפינת החלונית וחוזרים לשרטוט כדי לבחור את הקירות שהודבקו.',{mouse:'left',choice:'×'});
+popup='';tool='';
+frame('בוחרים את הקירות שהודבקו','ב־Model הריק שהודגם, Ctrl+A מסמן את הקירות שהודבקו. אם כבר יש עצמים נוספים, מסמנים רק את הקירות בחלון בחירה. בהמשך משייכים את הבחירה לשכבת הקירות מתוך רשימת השכבות של קובץ החשמל.',{keys:'Ctrl+A',selected:wallIds,grips:true});
 tool='Layers';popup='layers';
 frame('פותחים את רשימת השכבות','כשהקירות מסומנים לוחצים על החץ של רשימת השכבות בלשונית Home.',{mouse:'left',target:'tool',selected:wallIds});
 popup='';layer='Walls';
@@ -266,18 +281,26 @@ for(const [i,[name,side,start,end]] of openings.slice(1).entries()){
   const width=end-start,angle=side==='top'?0:90;
   const anchor=wallPoint(side,start,side==='right'?0:20);
   const at=(distance,depth,rotation=angle)=>plus(anchor,orient([distance,depth],rotation));
-  const model=(length,rotation)=>[
-    ...[0,6,14,20].map(depth=>line(at(0,depth,rotation),at(length,depth,rotation),'window')),
-    ...[0,3,length-3,length].map(x=>line(at(x,0,rotation),at(x,20,rotation),'window'))
+  const model=(length,rotation,scaleX=1)=>[
+    ...[0,6,14,20].map(depth=>line(at(0,depth,rotation),at(length*scaleX,depth,rotation),'window')),
+    ...[0,3,length-3,length].map(x=>line(at(x*scaleX,0,rotation),at(x*scaleX,20,rotation),'window'))
   ];
   const source=width===120?100:width===160?150:width;
   zoom(at(width/2,10),Math.max(340,width+155),Math.max(265,width+100),'מאתרים את '+name+'. לפי מידת הפתח דרוש חלון ברוחב '+width+' ס״מ.');
   blockPalette('window',i===0);
+  const scaleX=width===120?width/source:1;
+  if(scaleX!==1){
+    requestScale=true;
+    frame('מבקשים קנה מידה בזמן ההצבה','בתחתית חלונית Blocks מסמנים Scale. לבלוק המאפשר מקדמים נפרדים משאירים Uniform Scale כבוי. כך אפשר להגדיל רק את הרוחב.',{mouse:'left',choice:'Scale'});
+  }else if(requestScale){
+    requestScale=false;
+    frame('מחזירים את מקדמי ההכנסה ל־1','לפני החלון הבא מכבים את הבקשה Scale ומוודאים שערכי X, Y ו־Z הם 1. החלון הבא מתאים לפתח במידתו המקורית.',{mouse:'left',choice:'Scale'});
+  }
   pickBlock('win '+source,'windows',source===width?'לוחצים על האריח עם שני הפרופילים המקבילים. רוחב הבלוק תואם לפתח.':
     'בפתח הזה דרוש רוחב '+width+'. אם קיים אצלכם בלוק במידה הזאת אפשר לבחור בו ישירות. כאן נדגים התאמה של חלון '+source+' שמופיע ברשימה המצולמת.');
-  const ids=insertAt(anchor,angle,r=>model(source,r),'בחלון המודגם נקודת הבסיס היא הפינה השמאלית התחתונה של הבלוק. לוחצים כשהריבוע הירוק מופיע בקצה הקיר המסומן.',
-    source===width?'כל החלון הוצב בבת אחת. שני הקצוות נוגעים בדפנות הפתח.':'רואים חלון של '+source+' ס״מ. נותר רווח של '+(width-source)+' ס״מ בקצה הרחוק.');
-  if(source!==width){
+  const ids=insertAt(anchor,angle,(r,factor=scaleX)=>model(source,r,factor),'בחלון המודגם נקודת הבסיס היא הפינה השמאלית התחתונה של הבלוק. לוחצים כשהריבוע הירוק מופיע בקצה הקיר המסומן.',
+    (source===width||scaleX!==1)?'כל החלון הוצב בבת אחת. שני הקצוות נוגעים בדפנות הפתח.':'רואים חלון של '+source+' ס״מ. נותר רווח של '+(width-source)+' ס״מ בקצה הרחוק.',scaleX);
+  if(source!==width && scaleX===1){
     selectTool('Explode','Modify','מפרקים את המופע הזה כדי להתאים את רוחבו. הגדרת החלון המקורית נשמרת ברשימה.','Select objects');
     click(at(source/2,6),'בוחרים את החלון','לוחצים על אחד הפרופילים. כל החלון מודגש.',null,{selected:ids});
     prompt='Command:';frame('מאשרים את הפירוק','לוחצים Enter. מעכשיו אפשר לבחור כל פרופיל בנפרד.',{keys:'Enter'});
@@ -363,3 +386,8 @@ dimensionChain([[400,580],[400,270],[400,190],[400,160],[400,80],[400,20]],345,'
 dimensionChain([[680,580],[680,180],[680,170],[680,20]],632,'v','החדרים מימין');
 tool='';tab='Home';camera=overview;prompt='Command:';
 frame('התוכנית הושלמה','בודקים חמש דלתות, שבעה חלונות ומעטפת של 700 × 600 ס״מ. בקיר הכניסה מחברים 260, 90 ו־350 ומקבלים 700. כדי לבדוק פעולה שוב אפשר לחזור אחורה או לבחור פרק.');
+
+chapter(fontChapter);
+for (const [desktop, choice, title, detail, mouse, keys] of fontSteps) {
+  frame(title, detail, {desktop, choice, mouse, keys});
+}

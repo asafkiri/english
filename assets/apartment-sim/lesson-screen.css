@@ -1,0 +1,39 @@
+.lesson-screen:not([hidden]) { position:absolute; inset:0; z-index:3; display:block; background:white; }
+.lesson-screen[hidden], .practice-fallback[hidden] { display:none; }
+.win-desktop { height:100%; box-sizing:border-box; position:relative; padding:6% 4% 9%; color:#172331; background:linear-gradient(115deg,#0763a7,#1084c5 62%,#073d7e); font:clamp(11px,1.3vw,16px)/1.2 "Segoe UI",Arial,sans-serif; }
+.win-taskbar { position:absolute; inset:auto 0 0; height:7%; padding-left:2%; display:flex; align-items:center; background:#13334b; color:white; }
+.win-icons { display:grid; align-content:start; gap:1.2em; width:6em; }
+.win-icons .win-item { display:grid; justify-items:center; gap:.4em; color:white; text-align:center; padding:.25em; }
+.win-icons .win-item svg { width:2.2em; height:2.2em; }
+.win-icons small { display:none; }
+.win-explorer { position:relative; height:100%; background:#fff; box-shadow:0 2px 9px #18365188; display:flex; flex-direction:column; }
+.win-explorer header,.win-address,.win-explorer footer { padding:.35em .7em; }
+.win-explorer header { background:#f1f4f7; font-weight:600; }
+.win-address { border-block:1px solid #ccd4dd; overflow-wrap:anywhere; }
+.win-explorer footer { margin-top:auto; font-size:.9em; color:#405567; }
+.win-item { display:flex; align-items:center; gap:.45em; padding:.14em .65em; }
+.win-item svg { width:1.15em; height:1.15em; flex-shrink:0; }
+.win-item small { margin-left:auto; color:#42556a; }
+.win-selection .win-item,.win-desktop [data-win-target] { background:#d3eafa; outline:1px solid #5b94b6; }
+.win-icons [data-win-target] { background:#185087; }
+.win-menu,.win-alert { z-index:1; position:absolute; background:#fff; border:1px solid #a6b3bf; box-shadow:0 .3em 1.5em #14253740; }
+.win-desktop>.win-menu { left:20%; top:28%; }
+.win-menu { top:50%; left:46%; padding:.55em 1.5em; }
+.win-blank { position:absolute; right:10%; bottom:11%; width:18%; height:12%; }
+.win-desktop .win-blank[data-win-target] { outline:0; background:none; }
+.win-alert { width:min(82%,27em); top:48%; left:50%; transform:translate(-50%,-50%); padding:.9em; }
+.win-alert p { margin:.8em 0; }
+.win-alert progress { width:100%; }
+.win-option,.win-check { padding:.5em; }
+.practice-art { width:100%; height:100%; border:0; display:block; pointer-events:none; }
+.practice-art { box-sizing:border-box; padding:2%; background:#f3f6fb; color:#15202f;
+  --font-dia:Arial,sans-serif; --surface:#fff; --surface-2:#eef2f8; --text:#15202f; --muted:#5d6878;
+  --border:#d9e0ea; --blue:#1d4e89; --blue-bg:#e6eef9; --teal:#0b6e6e; --purple:#5b3a8c; --bad:#b3261e; --amber:#8a4b0a; --ok:#1e7a3c;
+}
+#inspectStatus[hidden],.reference[hidden] { display:none; }
+.cad-popup.layer-manager { direction:ltr; text-align:left; background:#34404e; color:white; padding:.5em; }
+.layer-manager header { display:flex; align-items:center; justify-content:space-between; gap:1em; }
+.layer-manager header b { padding:.2em .45em; }
+.layer-manager table { width:100%; margin-top:.4em; color:white; font:inherit; border-collapse:collapse; }
+.layer-manager th,.layer-manager td { text-align:left; border-bottom:1px solid #647588; padding:.28em .45em; }
+.layer-manager i { width:.9em; height:.9em; display:inline-block; border:1px solid #ddd; }

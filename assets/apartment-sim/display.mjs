@@ -43,17 +43,17 @@ function blockTile(name,choice){
     : '<path d="M4 17h52v9H4z M4 20h52 M4 23h52 M7 17v9m46-9v9"/>';
   return '<div class="block-tile '+(choice===name?'chosen':'')+'"><svg viewBox="0 0 60 40" aria-hidden="true">'+picture+'</svg>'+name+'</div>';
 }
-function blockPanel(menu,choice){
+function blockPanel(menu,choice,requestScale){
   const names=menu==='doors'?doorNames:windowNames;
   const item=(name,visible)=>'<div class="'+(choice===name?'chosen':'')+'">'+visible+'</div>';
   return '<header>Blocks</header><div class="block-tabs">'+item('Current Drawing','Current Drawing')+'<div>Recent</div><div>Libraries</div></div>'+
     '<div class="block-content"><strong>Current Drawing Blocks</strong><div class="block-grid">'+names.map(name=>blockTile(name,choice)).join('')+'</div>'+
-    '<footer><strong>Insertion Options</strong>'+item('Insertion Point','☑ Insertion Point')+item('Scale','☐ Scale　 X 1　 Y 1　 Z 1')+item('Rotation','☑ Rotation')+'<div>☐ Repeat Placement</div></footer></div>';
+    '<footer><strong>Insertion Options</strong>'+item('Insertion Point','☑ Insertion Point')+item('Scale',requestScale?'☑ Scale　 ☐ Uniform Scale':'☐ Scale　 X 1　 Y 1　 Z 1')+item('Rotation','☑ Rotation')+'<div>☐ Repeat Placement</div></footer></div>';
 }
 const fileLocations={
   thisPC: {path:'Select File',item:'This PC',icon:'computer'},
-  drives: {path:'This PC',item:'Shared (Z:)',icon:'drive'},
-  shared: {path:'Shared (Z:)',item:'תיקיית הקורס',icon:'folder'},
+  drives: {path:'This PC',item:'Shared (Y:)',icon:'drive'},
+  shared: {path:'Shared (Y:)',item:'תיקיית הקורס',icon:'folder'},
   courseFiles: {path:'תיקיית הקורס',item:'טמפלט חשמל.dwg',icon:'dwg'}
 };
 const fileIcons={
@@ -76,9 +76,14 @@ function panel(frame) {
   if(!menu || (frame.mouse && frame.point)){pop.hidden=true;return;}
   const blocks=menu==='doors'||menu==='windows';
   const files=Object.hasOwn(fileLocations,menu);
-  pop.className='cad-popup '+(files?'file-picker':blocks?'block-palette':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
+  pop.className='cad-popup '+(menu==='manager'?'layer-manager':files?'file-picker':blocks?'block-palette':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
   if(files)pop.innerHTML=filePicker(menu,choice);
-  else if(blocks)pop.innerHTML=blockPanel(menu,choice);
+  else if(menu==='manager'){
+    const layers=[['0','#fff'],['Walls','#fff'],['Windows','#f0c371'],['Doors','#80caff'],['dim','#c898dc']];
+    pop.innerHTML='<header>Layer Properties Manager <b class="'+(choice==='×'?'chosen':'')+'">×</b></header><table><thead><tr><th>Name</th><th>Freeze</th><th>Lock</th><th>Color</th></tr></thead><tbody>'+
+      layers.map(([name,color])=>'<tr><td>'+name+'</td><td>☀</td><td>🔓</td><td><i style="background:'+color+'"></i></td></tr>').join('')+'</tbody></table>';
+  }
+  else if(blocks)pop.innerHTML=blockPanel(menu,choice,frame.requestScale);
   else if(menu==='styles')pop.innerHTML='<b>Dimension Style</b><div>'+menus.styles.slice(1).map(name=>'<span class="'+(name===choice?'chosen':'')+'"><i>╱　1.78　╱</i>'+name+'</span>').join('')+'</div>';
   else{
     const [title,...items]=menus[menu];

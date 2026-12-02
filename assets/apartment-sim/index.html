@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10233c"><title>בניית תוכנית הדירה · הדמיית AutoCAD</title>
-<link rel="stylesheet" href="player.css"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css">
+<link rel="stylesheet" href="player.css"><link rel="stylesheet" href="lesson-screen.css"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css">
 <script type="module" src="player.mjs"></script>
 </head>
 <body>
@@ -15,6 +15,7 @@
   <div class="monitor">
     <div class="bezel"><i></i></div>
     <div class="software" dir="ltr" aria-label="הדמיית מסך AutoCAD">
+      <div class="lesson-screen" id="lessonScreen" hidden></div>
       <div id="cadRibbon"></div>
       <div class="filetabs"><span>☰</span><span>Start</span><span id="sourceTab">01.12</span><span id="templateTab" dir="auto" hidden>טמפלט חשמל</span><span>＋</span></div>
       <div class="viewport"><div class="viewlabel">[Top] [2D Wireframe]</div><svg id="canvas" role="img" aria-label="מצב שרטוט הדירה בצעד הנוכחי"></svg><svg class="ucs" viewBox="0 0 55 55" aria-hidden="true"><g stroke="#bfdcdb" fill="none"><path d="M9 43V13m0 30h34M7 43h4v4H7z"/></g><g fill="#c6dddd" font-size="9" font-family="Arial"><text x="5" y="10">Y</text><text x="45" y="46">X</text></g></svg><div class="navtools" aria-hidden="true"><svg viewBox="0 0 22 106"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="m7 12 4-6 4 6z M6 39v-7c0-3 3-3 3 0v-7c0-2 3-2 3 0v6-5c0-2 3-2 3 0v7l2-2c3-1 3 1 2 3l-4 8H9z"/><circle cx="9" cy="58" r="5"/><path d="m13 62 5 6 M8 81l4-4 5 4-5 4z M7 81v7l5 4 5-4v-7M4 99h14"/></g></svg></div><div id="pop" class="cad-popup" hidden></div></div>
@@ -29,6 +30,7 @@
 </div>
 <aside class="guide">
   <div class="current"><div class="stepmeta"><span id="sectionName"></span><bdi id="chapterCount"></bdi></div><div id="instruction" aria-live="polite" aria-atomic="true"><h2 id="stepTitle"></h2><p id="detail"></p><span id="inputBadge" hidden dir="auto"></span></div></div>
+  <p class="practice-fallback" id="practiceFallback" hidden>את תרגילי ההמשך אפשר לקרוא <a href="../../#/technical-drawing/3/text" target="_top">בשיעור המלא</a>.</p>
   <details class="reference" open><summary>מפת הדירה</summary><svg id="map" role="img" aria-label="תוכנית היעד ומסגרת אזור העבודה"></svg><p id="mapNote"></p></details>
 </aside>
 </div>
