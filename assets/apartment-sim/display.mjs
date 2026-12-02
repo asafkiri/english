@@ -1,4 +1,5 @@
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
+import {layerManager,layerMenu} from './layers.mjs';
 import {mountRibbon} from './ribbon.mjs';
 import {updateStatus} from './status.mjs';
 import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs';
@@ -31,7 +32,6 @@ function dimension(s,color) {
 const find=id=>document.getElementById(id);
 const ribbon=mountRibbon(find('cadRibbon'));
 const menus={
-  layers:['Layers','0','Walls','Windows','Doors','dim'],
   insertMenu:['Insert','Recent Blocks…','Favorite Blocks…','Blocks from Libraries…'],
   measure:['Measure','Distance','Radius','Angle','Area'],
   styles:['Dimension Style','my dim 1-100','my dim 1-20','my dim 1-5','my dim 1-50']
@@ -51,10 +51,10 @@ function blockPanel(menu,choice,requestScale,windowExercise){
     '<footer><strong>Insertion Options</strong>'+item('Insertion Point','☑ Insertion Point')+item('Scale',requestScale?'☑ Scale　 ☐ Uniform Scale':'☐ Scale　 X 1　 Y 1　 Z 1')+item('Rotation','☑ Rotation')+'<div>☐ Repeat Placement</div></footer></div>';
 }
 const fileLocations={
-  thisPC: {path:'Select File',item:'This PC',icon:'computer'},
-  drives: {path:'This PC',item:'Shared (Y:)',icon:'drive'},
-  shared: {path:'Shared (Y:)',item:'תיקיית הקורס',icon:'folder'},
-  courseFiles: {path:'תיקיית הקורס',item:'טמפלט חשמל.dwg',icon:'dwg'}
+  thisPC: {path:'שולחן העבודה',entries:[['מסמכים','folder'],['הורדות','folder'],['מחשב זה','computer'],['BLOCKS','folder'],['Fonts','folder'],['טמפלט חשמל.dwg','dwg']]},
+  drives: {path:'מחשב זה',entries:[['Local Disk (C:)','drive'],['Shared (Y:)','drive']]},
+  shared: {path:'Shared (Y:)',entries:[['תיקיית הקורס','folder']]},
+  courseFiles: {path:'תיקיית הקורס',entries:[['טמפלט חשמל.dwg','dwg']]}
 };
 const fileIcons={
   computer:'<rect x="2" y="3" width="20" height="14" rx="1" fill="#a6d6ee"/><path d="M8 21h8m-4-4v4"/>',
@@ -63,11 +63,15 @@ const fileIcons={
   dwg:'<path d="M5 2h10l4 4v16H5z" fill="#fff"/><path d="m8 17 3-9h2l3 9m-7-3h6" stroke="#ab2738" stroke-width="2"/>'
 };
 function filePicker(menu,choice){
-  const {path,item,icon}=fileLocations[menu],file=menu==='courseFiles';
-  const mark='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4">'+fileIcons[icon]+'</g></svg>';
-  return '<header>Select File</header><div class="picker-path">Look in <bdi dir="auto">'+path+'</bdi></div>'+
-    '<div class="picker-list"><div class="picker-caption">Name</div><div class="picker-item '+(choice===item?'chosen':file?'picked-file':'')+'">'+mark+'<bdi dir="auto">'+item+'</bdi></div></div>'+
-    '<div class="picker-footer">File name <bdi dir="auto">'+(file?item:'')+'</bdi><strong class="'+(choice==='Open'?'chosen':'')+'">Open</strong></div>';
+  const {path,entries}=fileLocations[menu],file=menu==='courseFiles'?entries[0][0]:'';
+  const mark=type=>'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4">'+fileIcons[type]+'</g></svg>';
+  const list=entries.map(([name,type])=>'<div class="picker-item '+(name===choice?'chosen':file===name?'picked-file':'')+'">'+mark(type)+'<bdi dir="auto">'+name+'</bdi></div>').join('');
+  const places=[['History','folder'],['Documents','folder'],['Desktop','computer'],['OneDrive','drive']];
+  return '<header>Select File</header><div class="picker-path">Look in <bdi dir="auto">'+path+'</bdi> ▾</div>'+
+    '<div class="picker-main"><aside>'+places.map(([name,type])=>'<div>'+mark(type)+name+'</div>').join('')+'</aside>'+
+    '<div class="picker-list"><div class="picker-caption">שם</div>'+list+'</div><div class="picker-preview">Preview</div></div>'+
+    '<div class="picker-footer">File name <bdi dir="auto">'+file+'</bdi><strong class="'+(choice==='Open'?'chosen':'')+'">Open</strong></div>'+
+    '<div class="picker-footer">Files of type <bdi>Drawing (*.dwg)</bdi><strong>Cancel</strong></div>';
 }
 function blockDefinition(frame){
   const field=(item,value,cls='')=>'<span class="'+cls+(frame.choice===item?' chosen':'')+'">'+value+'</span>';
@@ -94,18 +98,17 @@ function snapMenu(choice,temporary=false){
 function panel(frame) {
   const pop=find('pop'),choice=frame.choice;
   let menu=frame.popup;
-  if(!menu&&['Walls','Windows','Doors','dim'].includes(choice))menu='layers';
+  if(!menu && frame.target==='layer')menu='layers';
   if(!menu || (frame.mouse && frame.point && menu!=='from')){pop.hidden=true;return;}
   const blocks=menu==='doors'||menu==='windows';
   const files=Object.hasOwn(fileLocations,menu);
-  pop.className='cad-popup '+(menu==='manager'?'layer-manager':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='from'?'snap-menu temporary-snaps':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
+  const host=menu==='manager'?find('cadRibbon').parentElement:canvas.parentElement;
+  if(pop.parentElement!==host)host.append(pop);
+  pop.className='cad-popup '+(menu==='manager'?'layer-manager':menu==='layers'?'layer-menu':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='from'?'snap-menu temporary-snaps':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
   if(menu==='osnap'||menu==='from')pop.innerHTML=snapMenu(choice,menu==='from');
   else if(files)pop.innerHTML=filePicker(menu,choice);
-  else if(menu==='manager'){
-    const layers=[['0','#fff'],['Walls','#fff'],['Windows','#f0c371'],['Doors','#80caff'],['dim','#c898dc']];
-    pop.innerHTML='<header>Layer Properties Manager <b class="'+(choice==='×'?'chosen':'')+'">×</b></header><table><thead><tr><th>Name</th><th>Freeze</th><th>Lock</th><th>Color</th></tr></thead><tbody>'+
-      layers.map(([name,color])=>'<tr><td>'+name+'</td><td>☀</td><td>🔓</td><td><i style="background:'+color+'"></i></td></tr>').join('')+'</tbody></table>';
-  }
+  else if(menu==='manager')pop.innerHTML=layerManager(frame);
+  else if(menu==='layers')pop.innerHTML=layerMenu(frame);
   else if(menu==='definition')pop.innerHTML=blockDefinition(frame);
   else if(blocks)pop.innerHTML=blockPanel(menu,choice,frame.requestScale,frame.windowExercise);
   else if(menu==='styles')pop.innerHTML='<b>Dimension Style</b><div>'+menus.styles.slice(1).map(name=>'<span class="'+(name===choice?'chosen':'')+'"><i>╱　1.78　╱</i>'+name+'</span>').join('')+'</div>';
@@ -114,6 +117,10 @@ function panel(frame) {
     pop.innerHTML='<b>'+title+'</b>'+items.map(item=>'<span class="'+(choice===item?'chosen':'')+'">'+item+'</span>').join('');
   }
   pop.hidden=false;
+  if(menu==='layers'){
+    const item=pop.querySelector('.chosen');
+    pop.scrollTop=item?Math.max(0,item.offsetTop-(pop.clientHeight-item.offsetHeight)/2):0;
+  }
 }
 const map=find('map'), canvas=find('canvas');
 map.setAttribute('viewBox','-120 -720 1160 840');

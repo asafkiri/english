@@ -79,10 +79,11 @@ function sides(id,a,b) {
   const c=[b[0],a[1]], d=[a[0],b[1]];
   return [[a,c],[c,b],[d,b],[a,d]].map(([p,q])=>put(line(p,q)));
 }
-function layerStep(next,color) {
+function layerStep(next,color,items) {
   tool='Layers';tab='Home';popup='layers';prompt='Command:';
-  frame('פותחים את רשימת השכבות','בלשונית Home, בקבוצת Layers, לוחצים על החץ שליד שם השכבה. השמות המוצגים כאן הם שמות לדוגמה.',{mouse:'left',target:'tool'});
-  layer=next;ink=color;popup='';frame('בוחרים שכבה עבור '+({Walls:'הקירות',Windows:'החלונות',Doors:'הדלתות',dim:'המידות'}[next]),'ברשימה בוחרים '+next+'. בתבנית הקורס בוחרים את השכבה המקבילה. בשרטוט ריק אפשר להמשיך בשכבה 0. הצבעים בהדמיה עוזרים לעקוב אחר הבנייה.',{mouse:'left',target:'layer',choice:next});
+  frame('פותחים את רשימת השכבות','בלשונית Home, בקבוצת Layers, לוחצים על החץ שליד שם השכבה.'+(layer===next?' אם כבר מופיע '+next+', אפשר להמשיך ישירות להצבת הבלוק.':''),{mouse:'left',target:'tool'});
+  layer=next;ink=color;popup='';
+  frame('בוחרים שכבה עבור '+items,'בתרגיל הזה בוחרים '+next+' לפני הוספת '+items+'. שם השכבה הפעילה מופיע כעת בסרט העליון.',{mouse:'left',target:'layer',choice:next});
 }
 chapter('הכרת העמדה');
 frame('מתחילים בשרטוט הקירות','קובץ העבודה 01.12 פתוח. יחידת שרטוט אחת היא סנטימטר. בונים בו את הקירות והפתחים, ובהמשך נעתיק אותם לקובץ החשמל שבו מחכות השכבות והצורות המוכנות.');
@@ -322,7 +323,7 @@ frame('מזהים את שרטוט המקור','בלשונית 01.12 רואים �
 tool='Open';
 frame('פותחים את בורר הקבצים','לוחצים על סמל התיקייה הפתוחה בסרגל העליון. אפשר גם להקיש Ctrl+O.',{mouse:'left',target:'tool'});
 tool=''; popup='thisPC'; prompt='Select File';
-frame('בוחרים This PC','בחלון בחירת הקובץ לוחצים על המחשב הזה כדי לראות את כונני המחשב והכוננים המשותפים.',{mouse:'left',choice:'This PC'});
+frame('מאתרים את טמפלט החשמל','במכללה לוחצים פעמיים על ״מחשב זה״ (This PC) כדי להגיע לכונן הקורס. אם הטמפלט מופיע כבר בשולחן העבודה, בוחרים אותו ולוחצים Open. ממשיכים בהדמיה עד לזיהוי לשונית היעד.',{mouse:'double-left',choice:'מחשב זה'});
 popup='drives';
 frame('נכנסים לכונן המשותף','פותחים את Shared (Y:), כונן הקורס בכיתה. במחשב אחר פותחים את התיקייה שבה שמור קובץ הקורס.',{mouse:'double-left',choice:'Shared (Y:)'});
 popup='shared';
@@ -346,19 +347,19 @@ prompt='Command:';
 click([0,0],'לוחצים ומציבים את הקירות','לוחצים בנקודת ההצבה. בהדמיה מציבים את הפינה השמאלית התחתונה בראשית הצירים כדי לשמור על הקואורדינטות בתרגיל. הקירות מופיעים כעת בשרטוט החשמל.',null,{recent:wallIds});
 selectTool('Layer Properties','Layers','בודקים אילו שכבות כבר מוגדרות בשרטוט החשמל.','Command:');
 popup='manager';
-frame('קוראים את השורה של שכבת הקירות','מאתרים את שם שכבת הקירות בעמודת Name. העמודה Color מציגה את צבע השכבה. פותחים מנעול סגור אם צריך לערוך בה, ומפשירים שכבה קפואה כדי לראות אותה. השמות והצבעים בשחזור הם דוגמה.');
-frame('סוגרים את מנהל השכבות','לוחצים על סימן הסגירה בפינת החלונית וחוזרים לשרטוט כדי לבחור את הקירות שהודבקו.',{mouse:'left',choice:'×'});
+frame('מאתרים את PLAN ברשימת השכבות','בעמודת Name מחפשים את PLAN, ליד תחתית הרשימה. בתרגיל הזה נשייך אליה את קווי התוכנית. הסימון ליד 0 מציין שזו כרגע השכבה הפעילה. בשלב הזה רק מסתכלים.',{bookmark:'template-layers'});
+frame('סוגרים את מנהל השכבות','לוחצים על × בפינה השמאלית העליונה של מנהל השכבות וחוזרים לשרטוט כדי לבחור את הקירות שהודבקו.',{mouse:'left',choice:'×'});
 popup='';tool='';
 frame('בוחרים את הקירות שהודבקו','ב־Model הריק שהודגם, Ctrl+A מסמן את הקירות שהודבקו. אם כבר יש עצמים נוספים, מסמנים רק את הקירות בחלון בחירה. בהמשך משייכים את הבחירה לשכבת הקירות מתוך רשימת השכבות של קובץ החשמל.',{keys:'Ctrl+A',selected:wallIds,grips:true});
 tool='Layers';popup='layers';
 frame('פותחים את רשימת השכבות','כשהקירות מסומנים לוחצים על החץ של רשימת השכבות בלשונית Home.',{mouse:'left',target:'tool',selected:wallIds});
-popup='';layer='Walls';
-frame('משייכים את הבחירה לשכבת הקירות','בוחרים את שכבת הקירות. בהדמיה שמה Walls. הבחירה משנה את השכבה של הקווים המסומנים.',{mouse:'left',choice:'Walls',selected:wallIds});
+popup='';layer='PLAN';
+frame('משייכים את הבחירה לשכבת הקירות','לוחצים על PLAN ברשימה. כיוון שקווי הקירות מסומנים, הם עוברים לשכבה הזו. אם בתרגיל שלכם הוגדרה שכבה אחרת לקירות, בוחרים אותה.',{mouse:'left',target:'layer',choice:'PLAN',selected:wallIds});
 tool='';layer='0';
 frame('מבטלים את סימון הקירות','לוחצים Esc. הקירות הועברו, ואפשר להציב בפתחים דלתות וחלונות מתוך Current Drawing Blocks. בעת השמירה בוחרים Save As ושם עבודה חדש כדי לשמור גם את קובץ הקורס המקורי.',{keys:'Esc'});
 chapter('בחירת חלונות מוכנים והצבתם');
 
-layerStep('Windows','window');
+layerStep('PLAN','window','החלונות');
 for(const [i,[name,side,start,end]] of openings.slice(1).entries()){
   const width=end-start,angle=side==='top'?0:90;
   const anchor=wallPoint(side,start,side==='right'?0:20);
@@ -488,7 +489,7 @@ function placeDoor(width,hinge,angle,hand,label,first=false){
   if(first)measure(hinge,leafTip,'לוחצים על ציר הדלת, במפגש שבין הכנף למשקוף.','לוחצים על הקצה החופשי של אותה צלע. כאן צריכים לקבל '+width+' ס״מ. בבלוק ממקור אחר בודקים את המדידה ואת יחידות ההכנסה, גם אם השם נראה מתאים.');
 }
 chapter('דלת הכניסה מבלוק מוכן');
-layerStep('Doors','door');
+layerStep('PLAN','door','הדלתות');
 placeDoor(80,[265,20],0,'l','דלת הכניסה',true);
 chapter('בחירת ארבע דלתות הפנים וסיבובן');
 placeDoor(70,[190,35],90,'l','הדלת השמאלית התחתונה',true);
@@ -526,7 +527,7 @@ function dimensionChain(points,at,orientation,label,resumeAtGrip=false) {
 }
 chapter('מידות החוץ');
 zoom([350,300],1020,900,'מחזירים את כל הדירה למסך ומשאירים שוליים מסביב למידות.');
-layerStep('dim','dim');
+layerStep('dim','dim','המידות');
 tab='Annotate';tool='Annotate';
 frame('עוברים ללשונית Annotate','לוחצים על הלשונית בחלק העליון. בקבוצת Dimensions בוחרים איך ייראו המספרים וקצות קווי המידה.',{mouse:'left',target:'tool'});
 tool='Dimension Style List';popup='styles';

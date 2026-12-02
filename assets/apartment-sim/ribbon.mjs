@@ -1,5 +1,6 @@
 // Reconstructed AutoCAD for Windows ribbon. The same artwork drives the overview,
 // the mobile group close-up and the scrollable, full-size inspection window.
+import {templateLayers} from './layers.mjs';
 const blue = '#83d7fa', gold = '#f5bd6e', white = '#e9f0f6', pale = '#b6c9db';
 const stroke = (d, c = white, width = 1.5) =>
   '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -135,7 +136,7 @@ function drawTool(t,frame) {
     body+=sel(x,y,w,'my dim 1-50','Dimension');
   }else if(t.field==='layer'){
     const name=frame.layer||'0';
-    body+=box(x+2,y+2,w-4,17,'#344457',active?'#ffd078':'#677585',1)+mark('Bulb',x+5,y+2,14)+mark('Thaw',x+22,y+2,14)+mark('Lock',x+39,y+2,14)+box(x+58,y+5,10,10,({Doors:'#80caff',Windows:'#f0c371',dim:'#c898dc'})[name]||'#f2f5f8')+label(x+74,y+14,name,12)+down(x+w-14,y+9);
+    body+=box(x+2,y+2,w-4,17,'#344457',active?'#ffd078':'#677585',1)+mark('Bulb',x+5,y+2,14)+mark('Thaw',x+22,y+2,14)+mark('Lock',x+39,y+2,14)+box(x+58,y+5,10,10,templateLayers[name]?.[1]||'#f2f5f8')+label(x+74,y+14,name,12)+down(x+w-14,y+9);
   }else if(t.lines){
     body+=mark(t.icon,x+(w-30)/2,y+2,30);
     t.lines.forEach((line,i)=>{body+=label(x+w/2,y+45+i*12,line,11.7,'middle');});
