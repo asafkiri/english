@@ -1180,7 +1180,7 @@
     },
     {
       "term": "בלוקים בשרטוט הנוכחי",
-      "aliases": ["Current Drawing Blocks", "Current Drawing", "דלתות מוכנות", "door 70 l", "door 80 r", "Insertion Options"],
+      "aliases": ["Current Drawing Blocks", "Current Drawing", "דלתות מוכנות", "door 70 l", "door 80 r", "Insertion Options", "Options", "Insertion Point", "אפשרויות הצבה"],
       "def": "רשימת הפריטים שהוגדרו בשרטוט הפתוח. בוחרים דלת או חלון לפי הציור והמידה, מצמידים לנקודה בפתח וקובעים זווית.",
       "where": "technical-drawing/3/course-blocks"
     },

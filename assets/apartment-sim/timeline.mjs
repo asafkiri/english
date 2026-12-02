@@ -9,6 +9,7 @@ export const templateName = 'טמפלט חשמל';
 let documentName = sourceName, templateOpen = false;
 let camera = overview, tool = '', prompt = 'Command:', section = '', layer = '0', popup = '', tab = 'Home';
 let ink = 'wall', sequence = 0, dynamic = true, osnap = false;
+let paletteOptionsOpen = false;
 let requestScale = false, ortho = false, windowExercise = false;
 const pair = p => p.join(',');
 const mid = (a,b) => a.map((v,i) => (v+b[i])/2);
@@ -21,7 +22,9 @@ function frame(title, detail, extra={}) {
     detail=viewNote+' '+detail;
     viewNote='';
   }
-  frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera,dynamic,osnap,documentName,templateOpen,requestScale,ortho,windowExercise,scene:[...drawing.values()],...extra});
+  const choosingBlock=['insertMenu','doors','windows'].includes(popup);
+  const frameCamera=choosingBlock && !windowExercise?overview:camera;
+  frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera:frameCamera,dynamic,osnap,documentName,templateOpen,requestScale,ortho,windowExercise,paletteOptionsOpen,scene:[...drawing.values()],...extra});
 }
 function chapter(name,id) {
   camera=overview; section = name; chapters.push({name,id,at:frames.length, oldViewOffsets:[]});
@@ -272,10 +275,14 @@ function blockPalette(family,first=false){
   popup='insertMenu';
   frame('פותחים את חלונית הבלוקים','בתפריט שנפתח מתחת ל־Insert אפשר לגלול בין אריחי הדלתות והחלונות. בתרגיל נשתמש באפשרויות ההצבה שבחלונית Blocks. כדי לפתוח אותה לוחצים למטה על Recent Blocks…',{mouse:'left',choice:'Recent Blocks…',bookmark:family==='window'&&first?'insert-gallery':undefined});
   popup=panel;
-  frame('עוברים לבלוקים שבשרטוט','לוחצים על הלשונית Current Drawing בצד החלונית. כאן רואים את הבלוקים שכבר נמצאים בקובץ הפתוח.',{mouse:'left',choice:'Current Drawing'});
+  frame('עוברים לבלוקים שבשרטוט','בצד שמאל של חלונית Blocks לוחצים על הלשונית האנכית Current Drawing. ברשימה אחת מופיעים הסמלים, הדלתות והחלונות שהוגדרו בקובץ הפתוח.',{mouse:'left',choice:'Current Drawing',bookmark:family==='window'&&first?'current-drawing-blocks':undefined});
   if(first){
-    frame('מאתרים את הבלוקים של התרגיל','ברשימת הקורס מחפשים את האריחים לפי השם והציור. אם הרשימה אצלכם ריקה, פותחים את שרטוט הקורס או בוחרים בלשונית Libraries את קובץ ה־DWG שמכיל את הבלוקים.');
-    frame('בודקים את נקודת ההכנסה','בתחתית החלונית פותחים Insertion Options. מסמנים Insertion Point אם הוא כבוי, כדי לבחור בעצמנו את נקודת ההצבה.',{mouse:'left',choice:'Insertion Point'});
+    const window=family==='window';
+    const locate=window?'גוללים בתוך רשימת האריחים, מעבר לדלתות, עד לשורת החלונות שמתחילים ב־win.':'גוללים עד לאריחים עם כנף וקשת. ליד כל דלת רשומים הרוחב וצד הפתיחה.';
+    const opening=!paletteOptionsOpen;
+    paletteOptionsOpen=true;
+    frame(opening?'פותחים את אפשרויות ההצבה':'מאתרים את הדלתות ברשימה',locate+(opening?' בתחתית החלונית לוחצים על הפס Options כדי לפרוש את ההגדרות.':' מתחת לאריחים רואים את ההגדרות שב־Options.'),{paletteFocus:window?'win 100':'door 80 l',...(opening?{mouse:'left',choice:'Options'}:{})});
+    frame('בודקים את נקודת ההכנסה','בשורה הראשונה מתחת ל־Options בודקים שיש סימן ✓ ליד Insertion Point. אם התיבה ריקה, לוחצים עליה. כך בוחרים בשרטוט את נקודת ההצבה.',{mouse:'left',choice:'Insertion Point',paletteFocus:window?'win 100':'door 80 l'});
     if(family==='door')frame('בודקים שהמקדם הוא 1','כשהיחידות של הבלוק ושל התוכנית תואמות, משאירים את ערכי X, Y ו־Z על 1 ואת בקשת המקדם בזמן ההצבה כבויה. כך נשמר הגודל המקורי.',{choice:'Scale'});
     frame('מפעילים בחירת זווית בזמן ההצבה','מסמנים Rotation אם הוא כבוי. אחרי הלחיצה על נקודת ההצבה תופיע בקשה לזווית. להדגמה של פריט אחד בכל פעם משאירים Repeat Placement כבוי.',{mouse:'left',choice:'Rotation'});
   }
@@ -374,7 +381,7 @@ for(const [i,[name,side,start,end]] of openings.slice(1).entries()){
   const scaleX=width===120?width/source:1;
   if(scaleX!==1){
     requestScale=true;
-    frame('מבקשים קנה מידה בזמן ההצבה','בתחתית חלונית Blocks מסמנים Scale. לבלוק המאפשר מקדמים נפרדים משאירים Uniform Scale כבוי. כך אפשר להגדיל רק את הרוחב.',{mouse:'left',choice:'Scale'});
+    frame('מבקשים קנה מידה בזמן ההצבה','בתחתית חלונית Blocks מסמנים Scale. בשדה הסמוך בוחרים Scale כדי להזין מקדם נפרד לכל ציר בזמן ההצבה. כך אפשר להגדיל רק את הרוחב.',{mouse:'left',choice:'Scale'});
   }else if(requestScale){
     requestScale=false;
     frame('מחזירים את מקדמי ההכנסה ל־1','לפני החלון הבא מכבים את הבקשה Scale ומוודאים שערכי X, Y ו־Z הם 1. החלון הבא מתאים לפתח במידתו המקורית.',{mouse:'left',choice:'Scale'});

@@ -975,31 +975,62 @@ main {
   transform-origin:2px 2px;
 }
 
-/* The Blocks palette occupies the right side of model space, as in the course drawing. */
-.cad-popup.block-palette {
-  left:auto; right:4px; top:4px; transform:none;
-  width:min(270px,79%); min-width:0; padding:5px;
-  font:12px/1.25 Arial,sans-serif; background:#253747; color:#eff5fb;
-  border:1px solid #637b8f; box-sizing:border-box;
+/* Blocks shares the course drawing's thumbnails with the Insert gallery. */
+.block-tile {min-width:0; text-align:center; padding:2px 0;}
+.block-tile svg {display:block; width:100%; fill:none; stroke:#e2eaf5; stroke-width:1.1;}
+.block-tile text {stroke:none; fill:#e2eaf5;}
+:is(.software,.drawing-zoom-view):has(.block-palette:not([hidden])) {
+  --blocks-width:min(82%,clamp(235px,38%,440px));
 }
-.block-palette header {font-weight:700; padding:2px 3px;}
-.block-tabs {display:flex; gap:4px; align-items:center; margin:3px 0 5px;}
-.block-tabs div {padding:2px 3px; color:#d8e1ec;}
-.block-tabs div:first-child {background:#435f75; color:white;}
-.block-palette strong {display:block; margin:3px;}
-.block-grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px;}
-.block-tile {min-width:0; text-align:center; padding:2px 0; border:1px solid #52697b; font-size:12px; white-space:nowrap;}
-.block-tile svg {display:block; width:100%; height:clamp(16px,2.4vh,23px); fill:none; stroke:#b9ebdc; stroke-width:1.8;}
-.block-palette footer {background:#1b2937; margin-top:4px; padding:2px 3px;}
-.block-palette footer div {padding:1px 3px;}
-.cad-popup.block-palette .chosen {background:#245780; color:white; outline:2px solid #ffcf76; outline-offset:-2px; border-color:transparent;}
-
-.cad-popup.block-palette:not([hidden]) {display:grid; grid-template-columns:23px minmax(0,1fr); gap:0 3px;}
-.block-palette header {grid-column:1 / -1;}
-.block-tabs {flex-direction:column; justify-content:flex-start; gap:1px; margin:0;}
-.block-tabs div {writing-mode:vertical-rl; transform:rotate(180deg); padding:3px;}
-.block-palette .block-content {min-width:0;}
-.block-content footer {line-height:1.1;}
+.software:has(.block-palette:not([hidden])) #canvas,
+.drawing-zoom-view:has(.block-palette:not([hidden])) > svg {width:calc(100% - var(--blocks-width));}
+.cad-popup.block-palette {
+  top:8%; bottom:5%; right:0; left:auto; transform:none; z-index:3;
+  width:var(--blocks-width); min-width:0; max-width:82%; box-sizing:border-box;
+  padding:4px 1px 2px; direction:ltr; text-align:left; color:#edf4ff; background:#344862;
+  border:1px solid #20344c; border-radius:2px; font:12px/1.2 "Segoe UI",Arial,sans-serif;
+}
+.cad-popup.block-palette:not([hidden]) {display:grid; grid-template-columns:1.65em minmax(0,1fr) 1.15em; gap:2px;}
+.block-tabs {display:grid; grid-template-rows:repeat(4,minmax(0,1fr)); min-height:0;}
+.block-tabs div {
+  display:grid; place-items:center; writing-mode:vertical-rl; transform:rotate(180deg);
+  overflow:hidden; font-size:.91em; background:#3d536f; border-block:1px solid #293c55;
+}
+.block-tabs div:first-child {background:#4e698b;}
+.block-content {min-width:0; min-height:0; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto;}
+.block-filter {display:flex; align-items:center; gap:.4em; margin:.35em .2em .25em;}
+.block-filter i {flex:1; padding:2px 5px; background:#415b80; border:1px solid #25374f; color:#e1ebf9;}
+.block-content>strong {font-weight:600; padding:.2em .35em;}
+.block-grid {
+  position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:clamp(49px,7vh,79px); align-content:start; min-height:0;
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#7089ab #344a66;
+  background:#405778; border:1px solid #2d405a;
+}
+.block-grid .block-tile {display:flex; flex-direction:column; justify-content:center; padding:3px 2px; gap:2px; overflow:hidden;}
+.block-grid .block-tile svg {flex:1; min-height:0; max-height:54px;}
+.block-grid .block-tile bdi {overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:clamp(9px,.85vw,12px);}
+.block-options {margin:0; background:#435c7c;}
+.block-options summary {
+  display:flex; align-items:center; gap:.4em; padding:.24em .35em; background:#283c56; cursor:pointer;
+  list-style:none; font-weight:500;
+}
+.block-options summary::-webkit-details-marker {display:none;}
+.block-options summary i {margin-left:auto; font-style:normal;}
+.block-options summary::after {content:'◂';}
+.block-options[open] summary::after {content:'▾';}
+.block-setting {display:flex; align-items:center; gap:.35em; min-height:1.55em; padding:0 .35em; font-size:.95em;}
+.block-check {display:grid; place-items:center; box-sizing:border-box; width:.95em; height:.95em; flex:none; background:#c1d7e5; border:1px solid #6b849c; color:#21405d; font:700 1em/1 Arial,sans-serif;}
+.scale-fields {display:flex; align-items:center; gap:2px; margin-left:auto;}
+.scale-fields i {min-width:1.3em; padding:0 2px; font-style:normal; background:#546e8d; border:1px solid #2c415b;}
+.block-rail {display:flex; flex-direction:column; align-items:center; gap:.5em; background:#28394d;}
+.block-rail i {font-style:normal; font-size:.8em;}
+.block-rail small {margin-top:auto; writing-mode:vertical-rl; transform:rotate(180deg); color:#cad7e9;}
+.cad-popup.block-palette .chosen {background:#315d83; color:white; outline:2px solid #ffcf76; outline-offset:-2px; border:0;}
+@media(max-width:650px){
+  :is(.software,.drawing-zoom-view):has(.block-palette:not([hidden])) {--blocks-width:min(82%,clamp(205px,61%,300px));}
+  .cad-popup.block-palette {font-size:11px;}
+}
 .cad-popup.style-gallery {background:#293c50; color:white;}
 .style-gallery > div {display:grid; grid-template-columns:1fr 1fr; gap:3px;}
 .cad-popup.style-gallery span {background:#374b5f; color:#fff; text-align:center;}
