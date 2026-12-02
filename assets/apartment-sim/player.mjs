@@ -69,7 +69,7 @@ function schedule(){
 function show(index,persist=true) {
   const before=step;step=Math.max(0,Math.min(max,index));const frame=frames[step];
   const part=chapters.findLastIndex(ch=>ch.at<=step),ch=chapters[part],end=chapters[part+1]?.at||frames.length;
-  if(persist)try{localStorage.setItem('cad-apartment-position-v3',JSON.stringify({section:ch.name,offset:step-ch.at}));}catch{}
+  if(persist)try{localStorage.setItem('cad-apartment-position-v4',JSON.stringify({section:ch.name,offset:step-ch.at}));}catch{}
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
   el('stepTitle').textContent=frame.title;el('detail').textContent=frame.detail;
   const badge=el('inputBadge'),value=frame.keys||frame.choice||(frame.target==='tool'?frame.tool:'');
@@ -86,7 +86,7 @@ function show(index,persist=true) {
   if(frame.desktop)drawDesktop(screen,frame);
   else if(frame.practice)drawPractice(screen,frame.practice);
   else screen.replaceChildren();
-  document.querySelector('.reference').hidden=alternate;
+  document.querySelector('.reference').hidden=alternate||Boolean(frame.windowExercise);
   el('inspectStatus').hidden=alternate;
   el('cadStatus').disabled=alternate;
   el('inspectDrawing').textContent=alternate?'הגדלת המסך':'הגדלת השרטוט';
@@ -129,11 +129,13 @@ function initialStep(){
   const shortcut={fonts:fontChapter,transfer:'העברת הקירות לטמפלט חשמל',doors:'דלת הכניסה מבלוק מוכן',windows:'בחירת חלונות מוכנים והצבתם'}[location.hash.slice(1)];
   if(shortcut)return chapters.find(ch=>ch.name===shortcut).at;
   try{
-    const saved=localStorage.getItem('cad-apartment-position-v3');
+    const current=localStorage.getItem('cad-apartment-position-v4');
+    const saved=current??localStorage.getItem('cad-apartment-position-v3');
     const progress=JSON.parse(saved??localStorage.getItem('cad-apartment-position-v2'));
     if(progress){
       const i=chapters.findIndex(ch=>ch.name===progress.section);
       if(i>=0 && Number.isInteger(progress.offset) && progress.offset>=0){
+        if(!current && ['מחיצות הפנים','מידות החוץ','מידות הפנים ובדיקת התוכנית'].includes(progress.section))return chapters[i].at;
         const offset=saved?progress.offset:oldChapterOffset(progress.section,progress.offset);
         return Math.min(chapters[i].at+offset,(chapters[i+1]?.at??frames.length)-1);
       }
@@ -146,9 +148,8 @@ function initialStep(){
     const legacy=[[26,'פתח הכניסה'],[54,'פתחים בקיר העליון'],[104,'פתחים בקיר השמאלי'],[179,'פתחים בקיר הימני'],
       [229,'מחיצות הפנים'],[318,'בחירת חלונות מוכנים והצבתם'],[467,'דלת הכניסה מבלוק מוכן'],[514,'בחירת ארבע דלתות הפנים וסיבובן'],
       [638,'מידות החוץ'],[724,'מידות הפנים ובדיקת התוכנית']];
-    const [start,section]=legacy.findLast(([at])=>at<=old);
-    const offset=old>=724?old-start:old>=642?old-start+2:0;
-    return chapters.find(ch=>ch.name===section).at+offset;
+    const [,section]=legacy.findLast(([at])=>at<=old);
+    return chapters.find(ch=>ch.name===section).at;
   }catch{return 0;}
 }
 const resumeStep=initialStep();

@@ -65,7 +65,7 @@ test('ready block tiles attach at real opening endpoints, then rotate and commit
     assert.equal(placed.keys,'Enter');
     assert.equal(placed.scene.length-picked.scene.length,attach.preview.length);
   }
-  assert.equal(frames.filter(f=>f.crossing).length,1);
+  assert.equal(frames.filter(f=>!f.windowExercise && f.crossing).length,1);
   const x=frames.findIndex(f=>f.typed==='1.2' && f.prompt==='Specify X scale factor');
   assert.ok(x>0);
   assert.deepEqual(frames.slice(x,x+4).map(f=>f.keys),['1.2','Enter','1','Enter']);
@@ -73,7 +73,7 @@ test('ready block tiles attach at real opening endpoints, then rotate and commit
   assert.equal(width(frames[x]),100);
   assert.equal(width(frames[x+1]),120);
   assert.equal(Math.abs(frames[x+1].preview[3].a[1]-frames[x+1].preview[0].a[1]),20);
-  assert.ok(frames.every(f=>f.tool!=='Create'));
+  assert.ok(frames.filter(f=>!f.windowExercise).every(f=>f.tool!=='Create'));
 });
 
 test('every cut leaves a clear opening between the two finished wall faces',()=>{
@@ -117,4 +117,62 @@ test('course fonts move from Shared Y to the installation folder through the Win
   assert.ok(steps.every(f=>!f.mouse||f.choice));
   assert.equal(steps.at(-1).choice,'Continue');
   assert.ok(frames.filter(f=>f.choice?.includes('Shared')).every(f=>f.choice==='Shared (Y:)'));
+});
+
+test('partition placement offsets the existing face before offsetting its thickness',()=>{
+  const start=chapters.find(c=>c.id==='partitions').at;
+  const steps=frames.slice(start,frames.findIndex((f,i)=>i>start && f.section!==frames[start].section));
+  assert.ok(steps.every(f=>f.tool!=='Line'));
+  const sourceAndOffset=distance=>{
+    const index=steps.findIndex(f=>f.typed===distance);
+    const pick=steps[index+2],placed=steps[index+3];
+    const source=pick.scene.find(s=>s.id===pick.selected[0]);
+    const offset=placed.scene.find(s=>s.id===placed.recent[0]);
+    assert.equal(pick.mouse,'left');
+    assert.equal(placed.mouse,'left');
+    assert.ok(placed.point[0]<pick.point[0]);
+    return [source,offset];
+  };
+  const [wall,first]=sourceAndOffset('270'),[chosen,second]=sourceAndOffset('10');
+  assert.deepEqual([wall.a,wall.b],[[680,20],[680,580]]);
+  assert.equal(first.id,chosen.id);
+  assert.deepEqual([first.a,first.b],[[410,20],[410,580]]);
+  assert.deepEqual([second.a,second.b],[[400,20],[400,580]]);
+});
+
+test('the spare window shortens on the right and becomes one block at the lower left base point',()=>{
+  const steps=frames.filter(f=>f.windowExercise);
+  const initial=steps[0].scene[0];
+  assert.equal(initial.type,'block');
+  assert.deepEqual(initial.b,[120,20]);
+  const index=steps.findIndex(f=>f.typed==='40');
+  const before=steps[index],after=steps[index+1];
+  const span=f=>f.scene.slice(0,4).map(line=>[line.a[0],line.b[0]]);
+  assert.ok(before.ortho);
+  assert.equal(steps.find(f=>f.crossing).selected.length,6);
+  assert.deepEqual(span(before),Array(4).fill([0,120]));
+  assert.deepEqual(span(after),Array(4).fill([0,80]));
+  assert.equal(steps.find(f=>f.choice==='OK').objectCount,8);
+  const result=steps.at(-1).scene[0];
+  assert.equal(result.name,'win-80');
+  assert.equal(result.type,'block');
+  assert.deepEqual(result.parts.map(s=>[s.a,s.b]),after.scene.map(s=>[s.a,s.b]));
+  assert.deepEqual(steps.find(f=>f.gripPoints).gripPoints,[[0,0]]);
+  assert.equal(steps.at(-1).choice,'win-80');
+  assert.ok(!frames.at(-1).scene.some(s=>s.id===result.id));
+});
+
+test('an existing dimension continues from its line-end grip to the next opening endpoint',()=>{
+  const index=frames.findIndex(f=>f.target==='gripContinue');
+  const [selected,hover,choose,next]=frames.slice(index-2,index+2);
+  assert.equal(selected.mouse,'left');
+  assert.equal(hover.mouse,'move');
+  assert.ok(hover.gripMenu && choose.gripMenu);
+  assert.deepEqual(hover.point,[100,650]);
+  assert.ok(hover.gripPoints.some(p=>p[0]===100 && p[1]===650));
+  assert.equal(choose.scene.length,selected.scene.length);
+  assert.equal(next.mouse,'left');
+  assert.ok(next.snap);
+  const added=next.scene.find(s=>s.id===next.recent[0]);
+  assert.deepEqual([added.a,added.b,added.at],[[100,600],[220,600],650]);
 });

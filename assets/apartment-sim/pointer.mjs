@@ -11,7 +11,9 @@ function action(frame){
   if(frame.practice)return frame.mouse?{selector:'.practice-art',illustration:true,menu:true}:null;
   if(frame.desktop)return frame.mouse?{selector:'[data-win-target]',label:frame.choice.length<=18?frame.choice:''}:null;
   if(frame.mouse && frame.choice)return {selector:'.cad-popup .chosen',label:frame.choice,menu:true};
+  if(frame.target==='gripContinue')return {selector:'[data-aim="gripContinue"]'};
   if(frame.target==='status'){
+    if(frame.keys==='F8')return {selector:'[data-status="ortho"]',label:'F8'};
     if(frame.keys==='F12')return {selector:'[data-status="dyn"]',label:'F12'};
     return {selector:frame.popup==='osnap'?'[data-status-arrow="osnap"]':'[data-status="osnap"]',label:'Object Snap'};
   }

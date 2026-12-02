@@ -3,23 +3,23 @@ import {fontChapter, fontSteps} from './font-steps.mjs';
 export const frames = [];
 export const chapters = [];
 export const overview = [350, 295, 1000, 870];
-const drawing = new Map();
+let drawing = new Map();
 export const sourceName = '01.12';
 export const templateName = 'טמפלט חשמל';
 let documentName = sourceName, templateOpen = false;
 let camera = overview, tool = '', prompt = 'Command:', section = '', layer = '0', popup = '', tab = 'Home';
 let ink = 'wall', sequence = 0, dynamic = true, osnap = false;
-let requestScale = false;
+let requestScale = false, ortho = false, windowExercise = false;
 const pair = p => p.join(',');
 const mid = (a,b) => a.map((v,i) => (v+b[i])/2);
 const line = (a,b,color=ink) => ({type:'line',a,b,color});
 const rectangle = (a,b,color=ink) => ({type:'rect',a,b,color});
 function put(shape, id='element-'+(++sequence)) { drawing.set(id,{...shape,id}); return id; }
 function frame(title, detail, extra={}) {
-  frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera,dynamic,osnap,documentName,templateOpen,requestScale,scene:[...drawing.values()],...extra});
+  frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera,dynamic,osnap,documentName,templateOpen,requestScale,ortho,windowExercise,scene:[...drawing.values()],...extra});
 }
-function chapter(name) {
-  section = name; chapters.push({name,at:frames.length});
+function chapter(name,id) {
+  section = name; chapters.push({name,id,at:frames.length});
   popup=''; tool=''; prompt='Command:';
 }
 function selectTool(name, group, detail, nextPrompt) {
@@ -83,7 +83,8 @@ finish();
 selectTool('Explode','Modify','מפרידים את צלעות שני המלבנים כדי לפתוח בכל פן קטע מדויק.','Select objects');
 click([350,600],'בוחרים את המעטפת החיצונית','לחיצה אחת על קו החוץ בוחרת את המלבן כולו.',null,{selected:['outer']});
 click([350,580],'מוסיפים את המלבן הפנימי','לוחצים על הפן הפנימי ליד מרכז הקיר העליון.',null,{selected:['outer','inner']});
-sides('outer',[0,0],[700,600]);sides('inner',[20,20],[680,580]);prompt='Command:';
+sides('outer',[0,0],[700,600]);
+const [bottomFace,rightFace,topFace,leftFace]=sides('inner',[20,20],[680,580]);prompt='Command:';
 frame('מאשרים את הבחירה','לוחצים Enter. כעת אפשר לבחור כל קו בנפרד, גם אם המלבנים עדיין נראים שלמים.',{keys:'Enter'});
 
 export const openings=[
@@ -125,28 +126,52 @@ function cutOpening([name,side,start,end],innerX) {
   trimFace(pt(start,thickness),pt(end,thickness),'הפן הפנימי');
   finish('יוצאים מ־Trim. רואים פתח פנוי עם דופן קצרה בכל צד.');
 }
-chapter('מחיצות הפנים');
-zoom([350,300],900,740,'עובדים בתוך המעטפת. לכל מחיצה משרטטים פן ראשון ומעתיקים אותו במקביל במרחק 10 ס״מ.');
-function partition(a,b,delta,detail){
-  selectTool('Line','Draw',detail,'Specify first point');
-  coord(a,'קובעים את נקודת ההתחלה',detail,()=>{prompt='Specify next point';});
-  let id;
-  coord(b,'משלימים את הפן הראשון','הנקודה השנייה קובעת היכן המחיצה מסתיימת.',()=>{
-    id=put(line(a,b));return {recent:[id]};
-  },{guide:line(a,b)});
+chapter('מחיצות הפנים','partitions');
+zoom([350,300],900,740,'למחיצה המרכזית מודדים מהפן הפנימי של קיר החוץ הימני. תחילה ממקמים את המחיצה ואז נותנים לה עובי.');
+function offsetFace(sourceId,delta,description,side){
+  const source=drawing.get(sourceId),distance=Math.abs(delta[0]||delta[1]);
+  const shift=p=>[p[0]+delta[0],p[1]+delta[1]];
+  selectTool('Offset','Modify',description,'Specify offset distance');
+  input(distance,'מקלידים '+distance+' ס״מ',description,()=>{prompt='Select object to offset';});
+  const center=mid(source.a,source.b);
+  click(center,'בוחרים את הקו שממנו מודדים',description,()=>{prompt='Specify point on side to offset';},{selected:[sourceId]});
+  const id=put(line(shift(source.a),shift(source.b)));
+  click(shift(center),'לוחצים '+side+' לקו','הלחיצה קובעת את הצד. הקו החדש מופיע במרחק '+distance+' ס״מ מהקו שבחרנו.',()=>{prompt='Select object to offset';},{recent:[id]});
   finish();
-  selectTool('Offset','Modify','יוצרים את הפן השני של המחיצה.','Specify offset distance');
-  input(10,'מקלידים את עובי המחיצה','רוחב מחיצת הפנים בתרגיל הוא 10 ס״מ.',()=>{prompt='Select object to offset';});
-  const center=mid(a,b),shift=p=>[p[0]+delta[0],p[1]+delta[1]];
-  click(center,'בוחרים את הקו שצויר','לוחצים באמצע הפן הראשון.',()=>{prompt='Specify point on side to offset';},{selected:[id]});
-  click(shift(center),'לוחצים בצד שבו נדרשת המחיצה','לוחצים '+(delta[0]<0?'משמאל לקו':delta[1]<0?'מתחת לקו':'מעל לקו')+'. מופיע פן מקביל במרחק 10 ס״מ.',()=>{prompt='Select object to offset';},{recent:[put(line(shift(a),shift(b)))]});
+  return id;
+}
+function partition(source,placement,side,thickness,thicknessSide,description){
+  const first=offsetFace(source,placement,description,side);
+  const second=offsetFace(first,thickness,'כעת בוחרים את קו המחיצה החדש כדי להוסיף עובי של 10 ס״מ.',thicknessSide);
+  return [first,second];
+}
+const central=partition(rightFace,[-270,0],'משמאל',[-10,0],'משמאל','בוחרים את הפן הפנימי של קיר החוץ הימני. ממנו מודדים 270 ס״מ שמאלה עד למחיצה המרכזית.');
+const right=partition(topFace,[0,-400],'מתחת',[0,-10],'מתחת','מודדים מהפן הפנימי העליון 400 ס״מ למטה עד למחיצה הימנית.');
+const left=partition(leftFace,[180,0],'מימין',[-10,0],'משמאל','מודדים מהפן הפנימי השמאלי 180 ס״מ ימינה עד למחיצה.');
+const upper=partition(topFace,[0,-280],'מתחת',[0,-10],'מתחת','מודדים מהפן הפנימי העליון 280 ס״מ למטה עד למחיצה השמאלית העליונה.');
+const lower=partition(bottomFace,[0,100],'מעל',[0,10],'מעל','מודדים מהפן הפנימי התחתון 100 ס״מ למעלה עד למחיצה השמאלית התחתונה.');
+function trimPartition(ids,boundaryId,keepStart){
+  const boundary=drawing.get(boundaryId);
+  const axis=boundary.a[0]===boundary.b[0]?0:1;
+  selectTool('Trim','Modify','מקצרים את שני פני המחיצה עד לקיר שאליו היא מתחברת.','Select object to trim or [cuTting edges]');
+  input('T','בוחרים את גבול החיתוך','באפשרויות Trim בוחרים Cutting edges כדי לקבוע איזה קיר יעצור את החיתוך.',()=>{prompt='Select cutting edges';});
+  click(boundary.a.map((v,i)=>v+0.37*(boundary.b[i]-v)),'בוחרים את הקיר שבו המחיצה מסתיימת','לוחצים על הקו שמסומן בתוכנית כגבול לשני הקיטומים.',null,{selected:[boundaryId]});
+  prompt='Select object to trim';
+  frame('מאשרים את הגבול','לוחצים Enter. כעת בוחרים את החלק הבולט בכל אחד משני פני המחיצה.',{keys:'Enter',selected:[boundaryId]});
+  for(const id of ids){
+    const face=drawing.get(id),cut=[...face.a];
+    cut[axis]=boundary.a[axis];
+    const tail=keepStart?face.b:face.a;
+    click(mid(tail,cut),'לוחצים על החלק הבולט','לוחצים מעבר לגבול שנבחר. קצה הקו מתקצר עד למפגש.',()=>{
+      drawing.set(id,{...face,a:keepStart?face.a:cut,b:keepStart?cut:face.b});
+    },{recent:[id]});
+  }
   finish();
 }
-partition([410,20],[410,580],[-10,0],'הפן הימני של המחיצה המרכזית נמצא 270 ס״מ שמאלה מהפן הפנימי הימני של הדירה.');
-partition([410,180],[680,180],[0,-10],'הפן העליון של המחיצה הימנית נמצא 400 ס״מ מתחת לפן הפנימי העליון.');
-partition([200,20],[200,300],[-10,0],'הפן הימני של המחיצה משמאל נמצא 180 ס״מ ימינה מהפן הפנימי השמאלי.');
-partition([20,300],[200,300],[0,-10],'מסמנים את המחיצה העליונה משמאל, 280 ס״מ מתחת לפן הפנימי העליון.');
-partition([20,120],[190,120],[0,10],'מסמנים את המחיצה התחתונה משמאל, 100 ס״מ מעל הפן הפנימי התחתון.');
+trimPartition(right,central[0],false);
+trimPartition(left,upper[0],true);
+trimPartition(upper,left[0],true);
+trimPartition(lower,left[1],true);
 // At each junction the adjoining partition faces bound the short piece being removed.
 selectTool('Trim','Modify','במצב Quick לוחצים על קטעי הקיר הקצרים שסוגרים את מפגשי המחיצות. מגדילים כל חיבור לפני החיתוך.','Select object to trim');
 for(const [a,b] of [
@@ -320,6 +345,73 @@ for(const [i,[name,side,start,end]] of openings.slice(1).entries()){
   if(i===0)measure(anchor,at(width,0),'מצמידים את Endpoint לפינה שממנה הצבנו את החלון.','לוחצים על הפינה הרחוקה לאורך אותו פרופיל. הצג צריך להראות '+width+' יחידות, כלומר '+width+' ס״מ בתוכנית.');
 }
 
+// The 80 cm block is made from a spare instance in the lesson, outside the seven apartment openings.
+function modelWindowWidth(width){
+  return [
+    ...[0,6,14,20].map(y=>line([0,y],[width,y],'window')),
+    ...[0,3,width-3,width].map(x=>line([x,0],[x,20],'window'))
+  ];
+}
+function windowBlock(width,name){
+  return {type:'block',name,a:[0,0],b:[width,20],color:'window',parts:modelWindowWidth(width)};
+}
+function shortenWindow(){
+  chapter('קיצור חלון ושמירת בלוק חדש','window-80');
+  const plan=drawing;
+  drawing=new Map();
+  windowExercise=true;
+  camera=[60,10,235,140];
+  const original=put(windowBlock(120,'win 120'));
+  frame('מתחילים עם חלון פנוי ברוחב 120 ס״מ','זהו תרגיל החלון מהשיעור. עובדים על מופע פנוי, מחוץ לפתחי הדירה. מקצרים את צד ימין ליצירת חלון ברוחב 80 ס״מ.');
+  selectTool('Explode','Modify','מפרקים את מופע החלון כדי לבחור את קצות הפרופילים בנפרד.','Select objects');
+  click([60,6],'בוחרים את מופע החלון','לוחצים על פרופיל אחד. כל הבלוק מסומן יחד.',null,{selected:[original]});
+  drawing.delete(original);
+  const parts=modelWindowWidth(120).map(part=>put(part));
+  prompt='Command:';
+  frame('מאשרים את הפירוק','לוחצים Enter. צורת החלון נשארת במקומה, וכעת כל פרופיל ניתן לבחירה בנפרד.',{keys:'Enter'});
+  selectTool('Stretch','Modify','בוחרים את הקצה הימני באמצעות חלון בחירה חוצה.','Select objects');
+  const first=[129,28],other=[111,-7],right=[...parts.slice(0,4),...parts.slice(-2)];
+  click(first,'מתחילים מימין לחלון','לוחצים בשטח הריק מעל הקצה הימני ומימינו.',()=>{prompt='Specify opposite corner';});
+  click(other,'גוררים את המסגרת שמאלה ולוחצים','המסגרת הירוקה חוצה את ארבעת הפרופילים ומקיפה את שני הניצבים הימניים. הקצה השמאלי נשאר בחוץ.',()=>{prompt='Select objects';},{crossing:[first,other],selected:right});
+  prompt='Specify base point';
+  frame('מאשרים את הבחירה','לוחצים Enter. כעת קובעים מאיפה תתחיל ההזזה.',{keys:'Enter',selected:right});
+  click([120,0],'בוחרים נקודת בסיס','לוחצים על הפינה הימנית התחתונה של החלון.',()=>{prompt='Specify second point';},{snap:true,selected:right});
+  ortho=true;
+  frame('מפעילים Ortho אם הוא כבוי','לוחצים F8 כדי להגביל את התנועה לאופקי או לאנכי.',{keys:'F8',target:'status',selected:right});
+  frame('מכוונים את הסמן שמאלה','מזיזים את העכבר שמאלה מנקודת הבסיס. כיוון הסמן קובע לאן ינוע הקצה.',{mouse:'move',point:[90,0],selected:right,guide:line([120,0],[90,0])});
+  input(40,'מקלידים את מרחק הקיצור','מקלידים 40 כשהסמן פונה שמאלה. הקצה השמאלי נשאר קבוע.',()=>{
+    modelWindowWidth(80).forEach((part,i)=>drawing.set(parts[i],{...part,id:parts[i]}));
+    prompt='Command:';return {recent:right,note:'רוחב החלון כעת 80 ס״מ. החסרנו 40 מ־120 ועומקו נשאר 20 ס״מ.'};
+  },{point:[80,0]});
+  measure([0,0],[80,0],'נצמדים לפינה השמאלית התחתונה שנשארה במקומה.','נצמדים לפינה הימנית החדשה. המרחק המוצג הוא 80 ס״מ.');
+  selectTool('Create','Block','החלון המקוצר עדיין מורכב מקווים. יוצרים עבורו בלוק בשם חדש.','Command:');
+  popup='definition';
+  frame('לוחצים בשדה Name','בחלון Block Definition בוחרים בשדה השם.',{choice:'Name',mouse:'left'});
+  frame('נותנים לבלוק שם חדש','מקלידים למשל win-80. בשם הזה נוכל למצוא את החלון המקוצר.',{keys:'win-80',blockName:'win-80'});
+  const definition={blockName:'win-80'};
+  frame('לוחצים על Pick point','תחת Base point לוחצים כדי לבחור בשרטוט את הנקודה שתיאחז בסמן בהצבה.',{...definition,choice:'Pick point',mouse:'left'});
+  popup='';
+  click([0,0],'בוחרים את הפינה השמאלית התחתונה','כשהריבוע הירוק של Endpoint מופיע, לוחצים על הפינה. בהצבה הבאה היא תיצמד לפתח.',null,{snap:true});
+  popup='definition';
+  frame('לוחצים על Select objects','תחת Objects בוחרים אילו חלקים ייכללו בבלוק.',{...definition,choice:'Select objects',mouse:'left'});
+  popup='';prompt='Select objects';
+  click([89,28],'מתחילים מסגרת סביב כל החלון','לוחצים בשטח הריק מעל החלון ומימינו.',()=>{prompt='Specify opposite corner';});
+  click([-8,-7],'כוללים את כל הפרופילים','לוחצים מתחת לחלון ומשמאלו. כל חלקי החלון הקצר נמצאים בתוך המסגרת.',()=>{prompt='Select objects';},{crossing:[[89,28],[-8,-7]],selected:parts});
+  popup='definition';prompt='Command:';
+  const all={...definition,objectCount:parts.length};
+  frame('מאשרים את שמונת החלקים','לוחצים Enter. חוזרים לחלון Block Definition עם החלקים שבחרנו.',{...all,keys:'Enter'});
+  frame('בוחרים Convert to block','מסמנים את האפשרות שמחליפה את הקווים המסומנים במופע של הבלוק.',{...all,choice:'Convert to block',mouse:'left'});
+  frame('מאשרים את הגדרת הבלוק','לוחצים OK לשמירת ההגדרה בשרטוט.',{...all,choice:'OK',mouse:'left'});
+  drawing.clear();
+  const short=put(windowBlock(80,'win-80'));
+  popup='';
+  frame('בודקים שהחלון נבחר כיחידה','לחיצה אחת על הפרופיל מסמנת את החלון השלם. בפינה שנבחרה מופיעה נקודת האחיזה.',{point:[40,6],mouse:'left',selected:[short],gripPoints:[[0,0]]});
+  blockPalette('window');
+  frame('מזהים את שני רוחבי החלון','ב־Current Drawing מופיעים חלון המקור והבלוק החדש win-80. אפשר להשתמש בחלון המקוצר שוב.',{choice:'win-80'});
+  drawing=plan;camera=overview;ortho=false;windowExercise=false;
+}
+shortenWindow();
+
 function placeDoor(width,hinge,angle,hand,label,first=false){
   const sign=hand==='l'?1:-1;
   const anchor=plus(hinge,orient([-5*sign,0],angle));
@@ -347,19 +439,31 @@ placeDoor(70,[190,265],90,'r','הדלת השמאלית העליונה');
 placeDoor(70,[410,195],-90,'r','הדלת הימנית העליונה');
 placeDoor(70,[410,155],-90,'l','הדלת הימנית התחתונה');
 
-function dimensionChain(points,at,orientation,label) {
+function dimensionChain(points,at,orientation,label,resumeAtGrip=false) {
   const horizontal=orientation==='h',axis=horizontal?0:1;
   const project=p=>horizontal?[p[0],at]:[at,p[1]];
   const dim=(a,b)=>put({type:'dim',a,b,at,orientation,color:'dim'});
   selectTool('Linear','Dimensions','ממקמים מידה '+(horizontal?'אופקית':'אנכית')+' עבור '+label+'.','Specify first extension line origin');
-  coord(points[0],'קובעים מאיפה מודדים','מקלידים את הנקודה הראשונה של '+label+'.',()=>{prompt='Specify second extension line origin';});
-  coord(points[1],'קובעים עד איפה מודדים','מקלידים את הנקודה השנייה, על הפן או הקצה המסומן.',()=>{prompt='Specify dimension line location';});
-  coord(project(mid(points[0],points[1])),'מציבים את קו המידה','הנקודה הזו קובעת באיזה מרחק מהקיר יופיע המספר.',()=>{prompt='Command:';return {recent:[dim(points[0],points[1])],note:'המידה המתקבלת היא '+Math.abs(points[1][axis]-points[0][axis])+' ס״מ.'};});
+  click(points[0],'בוחרים את תחילת המידה','מקרבים את הסמן לקצה הראשון של '+label+' ולוחצים עם Endpoint.',()=>{prompt='Specify second extension line origin';},{snap:true});
+  click(points[1],'בוחרים את הקצה השני','לוחצים על הקצה המסומן בשרטוט. שתי הנקודות קובעות את המרחק שיימדד.',()=>{prompt='Specify dimension line location';},{snap:true});
+  const location=project(mid(points[0],points[1]));
+  const firstId=dim(points[0],points[1]);
+  click(location,'מציבים את קו המידה','מזיזים את הסמן למיקום שבו יוצג המספר ולוחצים. המידה היא '+Math.abs(points[1][axis]-points[0][axis])+' ס״מ.',()=>{tool='';prompt='Command:';},{recent:[firstId]});
   if(points.length===2)return;
-  selectTool('Continue','Dimensions','ממשיכים מאותה מידה. סוף כל קטע הוא תחילת הקטע הבא.','Specify second extension line origin');
+  if(resumeAtGrip){
+    const grip=project(points[1]);
+    const selection={selected:[firstId],gripPoints:[points[0],points[1],project(points[0]),grip]};
+    click(location,'בוחרים את המידה שכבר הוצבה','לוחצים על קו המידה של 100 ס״מ. בקצותיו מופיעות נקודות אחיזה כחולות.',null,selection);
+    frame('מרחפים על הריבוע הכחול הימני','מניחים את הסמן על הריבוע שבקצה הימני של קו המידה וממתינים בלי ללחוץ. לידו נפתח תפריט.',{...selection,mouse:'move',point:grip,gripMenu:true});
+    frame('בוחרים Continue Dimension','בתפריט שליד הריבוע לוחצים על Continue Dimension. השרשרת תימשך מהקצה הזה.',{...selection,mouse:'left',point:grip,gripMenu:true,target:'gripContinue'});
+    prompt='Specify second extension line origin';
+  }else{
+    selectTool('Continue','Dimensions','ממשיכים מיד מן המידה האחרונה שהצבנו.','Specify second extension line origin');
+  }
   for(let i=2;i<points.length;i++){
-    coord(points[i],'ממשיכים לקצה הבא','מקלידים את נקודת היעד הבאה בשרשרת '+label+'.',
-      ()=>({recent:[dim(points[i-1],points[i])],note:'נוסף קטע של '+Math.abs(points[i][axis]-points[i-1][axis])+' ס״מ, באותו קו כמו המידה הקודמת.'}));
+    const distance=Math.abs(points[i][axis]-points[i-1][axis]);
+    click(points[i],'לוחצים על הקצה הבא בשרטוט','נצמדים לקצה הבא של '+label+'. המידה החדשה היא '+distance+' ס״מ וממשיכה על אותו קו.',null,{snap:true,recent:[dim(points[i-1],points[i])]});
+    if(resumeAtGrip && i===2)zoom([350,300],1020,900,'רואים את קו המידות ואת יתר קצות הקיר. ממשיכים ללחוץ על קצות הפתחים לפי הסדר.');
   }
   finish('לוחצים Esc כדי לצאת משרשרת המידות.');
 }
@@ -373,7 +477,10 @@ frame('פותחים את רשימת סגנונות המידה','לוחצים ע�
 frame('בוחרים my dim 1-50','לוחצים על סגנון המידה של תבנית הקורס. בשורה שנבחרה מופיעה דוגמה של מספר וקו מידה.',{mouse:'left',choice:'my dim 1-50'});
 popup='';
 dimensionChain([[0,600],[700,600]],700,'h','הרוחב הכולל');
-dimensionChain([0,100,220,500,600,700].map(x=>[x,600]),650,'h','הקיר העליון');
+chapter('המשך מידה קיימת מנקודת אחיזה','dimension-grip');
+zoom([126,635],410,205,'מתקרבים לפינה השמאלית העליונה. נציב מידה ראשונה של 100 ס״מ ונמשיך אותה דרך הריבוע שבקצה שלה.');
+dimensionChain([0,100,220,500,600,700].map(x=>[x,600]),650,'h','הקיר העליון',true);
+chapter('השלמת מידות החוץ');
 dimensionChain([0,260,350,700].map(x=>[x,0]),-50,'h','קיר הכניסה');
 dimensionChain([[0,600],[0,0]],-100,'v','האורך הכולל');
 dimensionChain([600,490,340,260,160,90,40,0].map(y=>[0,y]),-50,'v','הקיר השמאלי');
@@ -381,7 +488,7 @@ dimensionChain([600,460,300,150,50,0].map(y=>[700,y]),750,'v','הקיר הימנ
 chapter('מידות הפנים ובדיקת התוכנית');
 dimensionChain([[20,300],[200,300],[400,270],[410,270],[680,180]],350,'h','החלוקה לרוחב');
 dimensionChain([[20,580],[20,300],[20,290],[20,130],[20,120],[20,20]],55,'v','החדרים משמאל');
-dimensionChain([[190,580],[200,300],[200,270],[200,190],[200,110],[200,30],[190,20]],235,'v','הפתחים במחיצה השמאלית');
+dimensionChain([[20,580],[200,300],[200,270],[200,190],[200,110],[200,30],[190,20]],235,'v','הפתחים במחיצה השמאלית');
 dimensionChain([[400,580],[400,270],[400,190],[400,160],[400,80],[400,20]],345,'v','הפתחים במחיצה המרכזית');
 dimensionChain([[680,580],[680,180],[680,170],[680,20]],632,'v','החדרים מימין');
 tool='';tab='Home';camera=overview;prompt='Command:';
