@@ -1216,7 +1216,7 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
   .bank-answer > .bank-content { padding: 12px; }
   .bank-content table { font-size: .91rem; }
 }
-@media (max-width: 359px) {
+@media (max-width: 389px) {
   .bank-answer { margin-inline: -10px; }
   .bank-answer > .bank-content { padding-inline: 8px; }
   .calc-step > .calc-note { min-width: min(6rem, 100%); }
