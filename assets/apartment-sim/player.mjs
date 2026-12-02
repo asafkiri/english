@@ -66,7 +66,8 @@ try{
   if([...speed.options].some(option=>option.value===saved))speed.value=saved;
 }catch{}
 let playbackRate=Number(speed.value),nextStepAt=0;
-// The original timing is the 1.5× setting.
+const stepDurationAtNormalSpeed=6000;
+// The original within-step animations run at the 1.5× setting.
 const originalRate=1.5;
 controls.scrub.max=frames.length;
 for(const chapter of chapters) controls.chapter.add(new Option(chapter.name,String(chapter.at)));
@@ -91,11 +92,10 @@ function tick(){
   seconds.textContent=String(wholeSeconds);
   timer=setTimeout(tick,Math.ceil(remaining-(wholeSeconds-1)*1000));
 }
-function schedule(remainingAtNormalSpeed){
+function schedule(remainingAtNormalSpeed=stepDurationAtNormalSpeed){
   clearTimeout(timer);if(!playing)return;
   if(step===max){stop();return;}
-  const originalDelay=Math.min(6700,Math.max(2800,frames[step].detail.length*41));
-  const delay=(remainingAtNormalSpeed??originalDelay*originalRate)/playbackRate;
+  const delay=remainingAtNormalSpeed/playbackRate;
   nextStepAt=performance.now()+delay;
   countdown.hidden=false;
   tick();
