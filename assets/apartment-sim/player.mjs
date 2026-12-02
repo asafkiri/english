@@ -53,6 +53,8 @@ el('inspectDrawing').onclick=()=>{stop();zoomScale=1;drawingDialog.showModal();r
 el('drawingClose').onclick=()=>drawingDialog.close();
 el('zoomIn').onclick=()=>magnify(1);el('zoomOut').onclick=()=>magnify(-1);
 el('drawingNext').onclick=()=>seek(step+1);el('drawingBack').onclick=()=>seek(step-1);
+const dynamicInputHelp=el('dynamicInputHelp');
+dynamicInputHelp.addEventListener('toggle',()=>{if(dynamicInputHelp.open)stop();});
 let max=frames.length-1;
 let step=0,playing=false,timer=0;
 controls.scrub.max=frames.length;
@@ -72,6 +74,8 @@ function show(index,persist=true) {
   if(persist)try{localStorage.setItem('cad-apartment-position-v4',JSON.stringify({section:ch.name,offset:step-ch.at}));}catch{}
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
   el('stepTitle').textContent=frame.title;el('detail').textContent=frame.detail;
+  dynamicInputHelp.hidden=frame.target!=='status'||frame.keys!=='F12';
+  if(dynamicInputHelp.hidden)dynamicInputHelp.open=false;
   const badge=el('inputBadge'),value=frame.keys||frame.choice||(frame.target==='tool'?frame.tool:'');
   badge.hidden=!value&&!frame.point;badge.textContent=value||(frame.point?'X '+frame.point[0]+'   Y '+frame.point[1]:'');
   controls.chapter.value=String(ch.at);controls.scrub.value=step+1;
