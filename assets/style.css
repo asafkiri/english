@@ -1182,7 +1182,6 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
 .calc-note > p + p { margin-top: .45em; }
 .calc-step > .calc-work {
   flex: 6 1 55%;
-  min-width: min-content;
   max-width: 100%;
   box-sizing: border-box;
   padding: .38rem .55rem;
@@ -1216,6 +1215,13 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
   .bank-row .bank-meta { text-align: start; }
   .bank-answer > .bank-content { padding: 12px; }
   .bank-content table { font-size: .91rem; }
+}
+@media (max-width: 359px) {
+  .bank-answer { margin-inline: -10px; }
+  .bank-answer > .bank-content { padding-inline: 8px; }
+  .calc-step > .calc-note { min-width: min(6rem, 100%); }
+  .calc-step > .calc-work { padding-inline: .3rem; }
+  .calc-work .katex { font-size: 1em; }
 }
 
 .bank-figure-viewport { overflow-x: auto; direction: ltr; }
