@@ -104,6 +104,18 @@ function panel(frame) {
 const map=find('map'), canvas=find('canvas');
 map.setAttribute('viewBox','-120 -720 1160 840');
 const goal=frames.at(-1).scene.filter(s=>s.type!=='dim').map(s=>shape(s,miniColors[s.color],1)).join('');
+// Show the same cut in apartment coordinates and in the detailed work area.
+function cutViews(frame, drawing, cameraBox){
+  const [x,y]=frame.point;
+  const walls=frame.scene.filter(s=>s.type==='line' || s.type==='rect')
+    .map(s=>shape(s,'#d6e1eb',1)).join('');
+  const locator=svg('circle','cx="'+x+'" cy="'+(-y)+'" r="37" fill="none" stroke="#ffac61" stroke-width="3" vector-effect="non-scaling-stroke"');
+  const plan=svg('svg','x="5" y="30" width="161" height="184" viewBox="-60 -660 820 720"',walls+locator);
+  const closeup=svg('svg','x="181" y="28" width="310" height="190" viewBox="'+cameraBox+'"',drawing);
+  const labels=svg('g','fill="#ffe4c6" font-size="15" text-anchor="middle" font-family="Arial" direction="rtl"',
+    svg('text','x="85" y="21"','מיקום בדירה')+svg('text','x="337" y="21"','הקטע לחיתוך'));
+  return svg('rect','x="2" y="4" width="166" height="211" rx="5" fill="#172937" stroke="#506777"')+plan+closeup+labels;
+}
 let lastPoint=null,lastCamera=null;
 let typingTimer=0;
 export function display(index,animate,forward=false) {
@@ -115,7 +127,8 @@ export function display(index,animate,forward=false) {
     if(f.documentName===name)tab.setAttribute('aria-current','true');
     else tab.removeAttribute('aria-current');
   }
-  const [cx,cy,w,h]=f.camera;canvas.setAttribute('viewBox',[cx-w/2,-cy-h/2,w,h].join(' '));
+  const [cx,cy,w,h]=f.camera;const cameraBox=[cx-w/2,-cy-h/2,w,h].join(' ');
+  canvas.setAttribute('viewBox',f.cut?'0 0 494 221':cameraBox);
   const selected=new Set(f.selected||[]), recent=new Set(f.recent||[]);
   const ordinary=[],changed=[];
   for(const s of f.scene){
@@ -162,7 +175,9 @@ export function display(index,animate,forward=false) {
         '<text x="7" y="'+(15+i*19)+'" fill="#162634">'+row+'</text>').join('')+'</g>';
   }
   const pointAnchor=f.mouse?'<circle data-aim="drawing" cx="'+p[0]+'" cy="'+(-p[1])+'" r=".1" fill="none"/>':'';
-  canvas.innerHTML=image+cursor+gripMenu+pointAnchor;
+  if(f.cut)image+=shape(f.cut,'#ffab5b',4);
+  const drawing=image+cursor+gripMenu+pointAnchor;
+  canvas.innerHTML=f.cut?cutViews(f,drawing,cameraBox):drawing;
   canvas.querySelectorAll('animateTransform').forEach(a=>a.beginElement());
   if(animate&&lastPoint&&lastCamera===f.camera&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const el=canvas.querySelector('#cross'), animation=document.createElementNS('http://www.w3.org/2000/svg','animateTransform');

@@ -1,4 +1,4 @@
-import {frames,chapters} from './timeline.mjs';
+import {frames,chapters,firstJunctionCut} from './timeline.mjs';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
@@ -129,6 +129,7 @@ function oldChapterOffset(section,offset){
 }
 function initialStep(){
   const key=location.hash.slice(1);
+  if(key==='junction-cuts')return firstJunctionCut;
   const practice=chapters.find(ch=>ch.id===key);
   if(practice)return practice.at;
   const shortcut={fonts:fontChapter,transfer:'העברת הקירות לטמפלט חשמל',doors:'דלת הכניסה מבלוק מוכן',windows:'בחירת חלונות מוכנים והצבתם'}[location.hash.slice(1)];

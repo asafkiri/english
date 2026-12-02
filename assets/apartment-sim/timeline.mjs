@@ -29,6 +29,11 @@ function chapter(name,id) {
 }
 function selectTool(name, group, detail, nextPrompt) {
   tool=name; tab=['Linear','Continue'].includes(name)?'Annotate':'Home'; popup=''; prompt=nextPrompt;
+  const previous=frames.at(-1);
+  if(previous?.endedCommand===name && previous.keys==='Enter' && previous.section===section){
+    frame('מפעילים שוב את '+name+' ב־Enter','בשורת Command לוחצים Enter פעם נוספת. '+detail,{keys:'Enter'});
+    return;
+  }
   frame('לוחצים על '+name,detail+' בסרט העליון פותחים את '+tab+' ומאתרים את '+name+' בקבוצת '+group+'.',
     {mouse:'left',target:'tool'});
 }
@@ -47,7 +52,10 @@ function coord(p,title,detail,commit,extra={}) {
   input(pair(p),title,detail+' מקלידים קודם X, אחריו פסיק ואז Y.',commit,{point:p,...extra});
 }
 function finish(note='הפקודה הסתיימה. הקווים שנוצרו נשארים בשרטוט.') {
-  tool=''; popup=''; prompt='Command:'; frame('מסיימים ב־Esc',note,{keys:'Esc'});
+  const endedCommand=tool;
+  const key=['Line','Offset','Trim'].includes(tool)?'Enter':'Esc';
+  tool=''; popup=''; prompt='Command:';
+  frame('מסיימים את '+endedCommand+' ב־'+key,note,{keys:key,endedCommand});
 }
 function zoom(p,w,h,detail) {
   camera=[...p,w,h];
@@ -104,7 +112,7 @@ export const openings=[
   ['החלון העליון בקיר ימין','right',300,460],['החלון התחתון בקיר ימין','right',50,150]
 ];
 const wallPoint=(side,t,depth)=>({bottom:[t,depth],top:[t,600-depth],left:[depth,t],right:[700-depth,t]})[side];
-function trimFace(a,b,label,detail='מכוונים לאמצע הקטע שבין שני קווי העזר. רק הקטע הזה נחתך.') {
+function trimFace(a,b,label,detail='לוחצים על הקטע הכתום שבין שני קווי העזר.') {
   const axis=a[0]===b[0]?1:0, other=1-axis;
   const segment=[...drawing.values()].find(s=>s.type==='line' && s.a[other]===a[other] && s.b[other]===a[other] && s.a[axis]<=a[axis] && s.b[axis]>=b[axis]);
   if(!segment)throw Error('Missing wall segment '+pair(a));
@@ -112,7 +120,7 @@ function trimFace(a,b,label,detail='מכוונים לאמצע הקטע שבין 
     drawing.delete(segment.id);
     if(segment.a[axis]<a[axis])put(line(segment.a,a));
     if(b[axis]<segment.b[axis])put(line(b,segment.b));
-  });
+  },{cut:line(a,b)});
 }
 function cutOpening([name,side,start,end],innerX) {
   const inside=innerX!==undefined,thickness=inside?10:20;
@@ -130,8 +138,8 @@ function cutOpening([name,side,start,end],innerX) {
   }
   selectTool('Trim','Modify','בסמל המספריים בוחרים Trim. בהדמיה משתמשים במצב Quick, שבו הקווים החוצים כבר משמשים גבולות. במצב Standard לוחצים Enter לבחירת כל הגבולות.','Select object to trim');
   for(const [i,t] of [start,end].entries()){
-    click(pt(t,-4),'מקצרים את קו העזר מבחוץ','לוחצים על הזנב שמחוץ לקיר. הקטע שבין שני פני הקיר ישמש דופן לפתח.',()=>drawing.set(guides[i],{...line(pt(t,0),pt(t,thickness+8)),id:guides[i]}));
-    click(pt(t,thickness+4),'מקצרים את קו העזר מבפנים','לוחצים על הזנב שמעבר לפן הפנימי. נשאר קו קצר לאורך עובי הקיר.',()=>drawing.set(guides[i],{...line(pt(t,0),pt(t,thickness)),id:guides[i]}));
+    click(pt(t,-4),'מקצרים את קו העזר מבחוץ','לוחצים על הזנב שמחוץ לקיר. הקטע שבין שני פני הקיר ישמש דופן לפתח.',()=>drawing.set(guides[i],{...line(pt(t,0),pt(t,thickness+8)),id:guides[i]}),{cut:line(pt(t,-8),pt(t,0))});
+    click(pt(t,thickness+4),'מקצרים את קו העזר מבפנים','לוחצים על הזנב שמעבר לפן הפנימי. נשאר קו קצר לאורך עובי הקיר.',()=>drawing.set(guides[i],{...line(pt(t,0),pt(t,thickness)),id:guides[i]}),{cut:line(pt(t,thickness),pt(t,thickness+8))});
   }
   trimFace(pt(start,0),pt(end,0),'הפן החיצוני');
   trimFace(pt(start,thickness),pt(end,thickness),'הפן הפנימי');
@@ -175,7 +183,7 @@ function trimPartition(ids,boundaryId,keepStart){
     const tail=keepStart?face.b:face.a;
     click(mid(tail,cut),'לוחצים על החלק הבולט','לוחצים מעבר לגבול שנבחר. קצה הקו מתקצר עד למפגש.',()=>{
       drawing.set(id,{...face,a:keepStart?face.a:cut,b:keepStart?cut:face.b});
-    },{recent:[id]});
+    },{recent:[id],cut:line(tail,cut)});
   }
   finish();
 }
@@ -185,13 +193,21 @@ trimPartition(upper,left[0],true);
 trimPartition(lower,left[1],true);
 // At each junction the adjoining partition faces bound the short piece being removed.
 selectTool('Trim','Modify','במצב Quick לוחצים על קטעי הקיר הקצרים שסוגרים את מפגשי המחיצות. מגדילים כל חיבור לפני החיתוך.','Select object to trim');
-for(const [a,b] of [
-  [[190,290],[200,290]],[[190,290],[190,300]],[[190,120],[190,130]],[[410,170],[410,180]],
-  [[20,120],[20,130]],[[20,290],[20,300]],[[680,170],[680,180]],
-  [[190,20],[200,20]],[[400,20],[410,20]],[[400,580],[410,580]]
+export const firstJunctionCut=frames.length;
+for(const [a,b,location] of [
+  [[190,290],[200,290],'בפינה הימנית העליונה של החדר הקטן משמאל, על הקו האופקי התחתון'],
+  [[190,290],[190,300],'באותה פינה של החדר הקטן משמאל, על הקו האנכי השמאלי'],
+  [[190,120],[190,130],'בקצה הימני של המחיצה האופקית השמאלית התחתונה, על הקו האנכי השמאלי'],
+  [[410,170],[410,180],'במפגש המחיצה הימנית עם המחיצה המרכזית, על הקו האנכי הימני של המחיצה המרכזית'],
+  [[20,120],[20,130],'בקצה השמאלי של המחיצה האופקית התחתונה, על הפן הפנימי של קיר החוץ'],
+  [[20,290],[20,300],'בקצה השמאלי של המחיצה האופקית העליונה, על הפן הפנימי של קיר החוץ'],
+  [[680,170],[680,180],'בקצה הימני של המחיצה האופקית הימנית, על הפן הפנימי של קיר החוץ'],
+  [[190,20],[200,20],'בתחתית המחיצה האנכית השמאלית, על הפן הפנימי של קיר החוץ התחתון'],
+  [[400,20],[410,20],'בתחתית המחיצה המרכזית, על הפן הפנימי של קיר החוץ התחתון'],
+  [[400,580],[410,580],'בראש המחיצה המרכזית, על הפן הפנימי של קיר החוץ העליון']
 ]){
-  zoom(mid(a,b),110,95,'ממקמים את הסמן על החיבור המוצג. שני פני המחיצה מסמנים את גבולות הקטע לקיטום.');
-  trimFace(a,b,'הקו שבתוך החיבור','לוחצים על הקטע הקצר בין קווי המחיצה. שני הצדדים של המפגש מתחברים.');
+  zoom(mid(a,b),140,110,location+'.');
+  trimFace(a,b,'הקו שבתוך החיבור','לוחצים באמצע הקטע הכתום. החיתוך פותח את המפגש בין שני הקירות.');
 }
 finish('החיבורים בין הקירות פתוחים לאורך עובי המחיצה.');
 
