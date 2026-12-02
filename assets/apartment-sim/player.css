@@ -970,3 +970,12 @@ main {
 .definition-fields small {display:block;}
 .block-definition footer {display:flex; justify-content:flex-end;}
 .block-definition footer span {min-width:48px; text-align:center;}
+
+.cad-popup.snap-menu {right:12%;bottom:0;top:auto;min-width:0;padding:2px;background:#374b66;color:#fff;border:1px solid #8392a5;font:clamp(10px,1.4vh,14px)/1.22 'Segoe UI',Arial,sans-serif;max-height:100%;overflow:auto}
+.snap-row {display:flex;align-items:center;gap:5px;padding:1px 6px}
+.snap-row i {width:1em;font-style:normal}
+.snap-row svg {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.2}
+.snap-menu .chosen {background:#233650;color:white;outline:1px solid #9db5cd;border:0}
+.snap-settings {border-top:1px solid #8191a4;padding:3px 6px}
+
+.cad-popup.temporary-snaps {right:auto;bottom:auto;transform:none}

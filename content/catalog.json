@@ -897,6 +897,12 @@
       "where": ["technical-drawing/1/osnap-settings", "technical-drawing/2/snaps", "technical-drawing/3/window"]
     },
     {
+      "term": "From",
+      "aliases": ["מדידה מפינה", "נקודת ייחוס", "היסט מנקודה"],
+      "def": "קביעת נקודה לפי כיוון ומרחק מנקודת מוצא שבוחרים בשרטוט.",
+      "where": "technical-drawing/3/plan"
+    },
+    {
       "term": "Object Snap Tracking",
       "aliases": ["F11", "קווי מעקב", "מעקב"],
       "def": "קווי מעקב זמניים מנקודות שהסמן זיהה. F11 מפעיל ומכבה.",
