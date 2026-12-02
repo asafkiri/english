@@ -192,7 +192,7 @@ function trimPartition(ids,boundaryId,keepStart,boundaryName,boundaryPick,bookma
     const detail='מאתרים את '+boundaryName+'. לוחצים על '+faceName+' מעט '+side+' לגבול, במקום המסומן בכתום. החלק שבירוק נשאר.';
     click(pick,'מקצרים את '+faceName,detail,()=>{
       drawing.set(id,{...face,a:keepStart?face.a:cut,b:keepStart?cut:face.b});
-    },{recent:[id],cut:line(tail,cut),camera:[...cut,190,122],bookmark:id===ids[0]?bookmark:undefined});
+    },{recent:[id],cut:line(tail,cut),bookmark:id===ids[0]?bookmark:undefined});
   }
   finish();
 }

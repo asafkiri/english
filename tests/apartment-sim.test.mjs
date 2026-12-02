@@ -140,7 +140,7 @@ test('partition placement offsets the existing face before offsetting its thickn
   assert.deepEqual([second.a,second.b],[[400,20],[400,580]]);
 });
 
-test('partition trim targets the unwanted side near the selected boundary, in a local close-up',()=>{
+test('partition trim targets the unwanted side near the selected boundary in the full apartment view',()=>{
   const same=(p,q)=>p[0]===q[0]&&p[1]===q[1];
   const cuts=frames.filter(f=>f.section==='מחיצות הפנים' && f.cut && f.recent);
   assert.equal(cuts.length,8);
@@ -152,8 +152,8 @@ test('partition trim targets the unwanted side near the selected boundary, in a 
     assert.equal(f.point[1-axis],end[1-axis]);
     assert.equal(Math.sign(pickDistance),Math.sign(tail[axis]-end[axis]));
     assert.ok(Math.abs(pickDistance)>10 && Math.abs(pickDistance)<50);
-    assert.deepEqual(f.camera.slice(0,2),end);
-    assert.ok(f.camera[2]<250 && f.camera[3]<200);
+    const [x,y,w,h]=f.camera;
+    assert.ok(x-w/2<=0 && x+w/2>=700 && y-h/2<=0 && y+h/2>=600);
   }
   const i=frames.findIndex(f=>f.bookmark==='lower-partition-trim');
   const [bottom,top]=frames.slice(i,i+2);
