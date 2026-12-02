@@ -2,7 +2,7 @@
 import {layerManager,layerMenu} from './layers.mjs?v=template2';
 import {mountRibbon} from './ribbon.mjs?v=template2';
 import {updateStatus} from './status.mjs';
-import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs?v=blocks3';
+import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs?v=palette4';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
 const pos=p=>p[0]+' '+(-p[1]);
@@ -37,18 +37,19 @@ const menus={
   styles:['Dimension Style','my dim 1-100','my dim 1-20','my dim 1-5','my dim 1-50']
 };
 function blockTile(name,choice){
-  const door=name.startsWith('door');
-  const picture=door
-    ? '<g transform="'+(name.endsWith(' r')?'translate(60 0) scale(-1 1)':'')+'"><path d="M10 35V5h2v30 M10 5a30 30 0 0 1 30 30 M7 35h3v3H7z M40 35h3v3h-3z"/></g>'
-    : '<path d="M4 17h52v9H4z M4 20h52 M4 23h52 M7 17v9m46-9v9"/>';
-  return '<div class="block-tile '+(choice===name?'chosen':'')+'"><svg viewBox="0 0 60 40" aria-hidden="true">'+picture+'</svg>'+(name==='door 70 r'?'doot 70 r':name)+'</div>';
-}
-function blockPanel(menu,choice,requestScale,windowExercise){
-  const names=menu==='doors'?doorNames:windowExercise?['win 120','win-80']:windowNames;
-  const item=(name,visible)=>'<div class="'+(choice===name?'chosen':'')+'">'+visible+'</div>';
-  return '<header>Blocks</header><div class="block-tabs">'+item('Current Drawing','Current Drawing')+'<div>Recent</div><div>Libraries</div></div>'+
-    '<div class="block-content"><strong>Current Drawing Blocks</strong><div class="block-grid">'+names.map(name=>blockTile(name,choice)).join('')+'</div>'+
-    '<footer><strong>Insertion Options</strong>'+item('Insertion Point','☑ Insertion Point')+item('Scale',requestScale?'☑ Scale　 ☐ Uniform Scale':'☐ Scale　 X 1　 Y 1　 Z 1')+item('Rotation','☑ Rotation')+'<div>☐ Repeat Placement</div></footer></div>';
+  let art;
+  if(name.startsWith('door')){
+    const mirror=name.endsWith(' r')?'translate(60 0) scale(-1 1)':'';
+    art='<g transform="'+mirror+'"><path d="M10 35V5h2v30 M10 5a30 30 0 0 1 30 30 M7 35h3v3H7 M40 35h3v3h-3"/></g>';
+  }else if(name.startsWith('win')){
+    art='<path d="M2 14v-3h56v3 M6 23h48v4H6z M3 22h54m-54 6h54"/><path d="M4 13h52" stroke="#e597a8"/>';
+  }else if(name==='uk-ok'){
+    art='<text x="2" y="16">U.K=</text><text x="2" y="35">O.K=</text>';
+  }else{
+    art='<path d="'+gallerySymbols[name]+'"/>';
+  }
+  const label=name==='door 70 r'?'doot 70 r':name;
+  return '<div class="block-tile '+(choice===name?'chosen':'')+'" data-block="'+name+'" title="'+label+'"><svg viewBox="0 0 60 40" aria-hidden="true">'+art+'</svg><bdi>'+label+'</bdi></div>';
 }
 // Additional thumbnails visible between the door and window families in the course DWG.
 const gallerySymbols={
@@ -63,16 +64,35 @@ const gallerySymbols={
   tick:'M10 21h40M30 1v38m-9-8 18-19',tik1:'M10 21h40M30 1v38m-9-8 18-19',
   'uk-ok': ''
 };
-function insertGallery(frame){
+function courseTiles(frame){
   const symbols=Object.keys(gallerySymbols);
   const names=[...symbols.slice(0,6),...doorNames,...symbols.slice(6),...windowNames];
-  const tiles=names.map(name=>{
-    if(!Object.hasOwn(gallerySymbols,name))return blockTile(name,'');
-    const art=name==='uk-ok'?'<text x="2" y="16">U.K=</text><text x="2" y="35">O.K=</text>':'<path d="'+gallerySymbols[name]+'"/>';
-    return '<div class="block-tile"><svg viewBox="0 0 60 40" aria-hidden="true">'+art+'</svg>'+name+'</div>';
-  }).join('');
-  return '<div class="insert-tiles" tabindex="0" aria-label="גלריית בלוקים">'+tiles+'</div><footer>'+
+  if(frame.windowExercise)names.push('win 120','win-80');
+  return names.map(name=>blockTile(name,frame.choice)).join('');
+}
+function insertGallery(frame){
+  return '<div class="insert-tiles" tabindex="0" aria-label="גלריית בלוקים">'+courseTiles(frame)+'</div><footer>'+
     menus.insertMenu.slice(1).map(name=>'<div class="'+(frame.choice===name?'chosen':'')+'">'+name+'</div>').join('')+'</footer>';
+}
+function blockPanel(frame){
+  const chosen=name=>frame.choice===name?'chosen':'';
+  const tabs=['Current Drawing','Recent','Favorites','Libraries'].map(name=>'<div class="'+chosen(name)+'">'+name+'</div>').join('');
+  const scaleFields='<div class="scale-fields">'+['X','Y','Z'].map(axis=>'<small>'+axis+':</small><i>1</i>').join('')+'</div>';
+  const settings=[['Insertion Point',true],['Scale',frame.requestScale],['Rotation',true],['Auto-Placement',true],['Repeat Placement',false],['Explode',false]];
+  const rows=settings.map(([name,checked])=>'<div class="block-setting '+chosen(name)+'"><i class="block-check" aria-label="'+(checked?'מסומן':'ריק')+'">'+(checked?'✓':'')+'</i><bdi>'+name+'</bdi>'+(name==='Scale'?scaleFields:'')+'</div>').join('');
+  return '<div class="block-tabs">'+tabs+'</div><div class="block-content">'+
+    '<div class="block-filter"><i>Filter…</i><small aria-hidden="true">▾　▧</small></div><strong>Current Drawing Blocks</strong>'+
+    '<div class="block-grid" tabindex="0" aria-label="בלוקים בשרטוט הנוכחי">'+courseTiles(frame)+'</div>'+
+    '<details class="block-options" '+(frame.paletteOptionsOpen?'open':'')+'><summary class="'+chosen('Options')+'">Options<i aria-hidden="true">⚙</i></summary>'+rows+'</details></div>'+
+    '<div class="block-rail" aria-hidden="true">×<i>⚙</i><small>BLOCKS</small></div>';
+}
+export function positionBlockGrid(popup,frame){
+  const grid=popup?.querySelector('.block-grid');
+  if(!grid)return;
+  const family=frame.popup==='doors'?'door 80 l':'win 100';
+  const name=frame.paletteFocus||(frame.choice!=='Current Drawing' && frame.paletteOptionsOpen?family:'');
+  const focus=grid.querySelector('.chosen')||grid.querySelector('[data-block="'+name+'"]');
+  if(focus)grid.scrollTop=focus.offsetTop-(grid.clientHeight-focus.offsetHeight)/2;
 }
 const fileLocations={
   thisPC: {path:'שולחן העבודה',entries:[['מסמכים','folder'],['הורדות','folder'],['מחשב זה','computer'],['BLOCKS','folder'],['Fonts','folder'],['טמפלט חשמל.dwg','dwg']]},
@@ -126,7 +146,7 @@ function panel(frame) {
   if(!menu || (frame.mouse && frame.point && menu!=='from')){pop.hidden=true;return;}
   const blocks=menu==='doors'||menu==='windows';
   const files=Object.hasOwn(fileLocations,menu);
-  const host=(menu==='manager'||menu==='layers'||menu==='insertMenu')?find('cadRibbon').parentElement:canvas.parentElement;
+  const host=(menu==='manager'||menu==='layers'||menu==='insertMenu'||blocks)?find('cadRibbon').parentElement:canvas.parentElement;
   if(pop.parentElement!==host)host.append(pop);
   pop.className='cad-popup '+(menu==='insertMenu'?'insert-gallery':menu==='manager'?'layer-manager':menu==='layers'?'layer-menu':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='from'?'snap-menu temporary-snaps':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
   if(menu==='osnap'||menu==='from')pop.innerHTML=snapMenu(choice,menu==='from');
@@ -135,13 +155,14 @@ function panel(frame) {
   else if(menu==='manager')pop.innerHTML=layerManager(frame);
   else if(menu==='layers')pop.innerHTML=layerMenu(frame);
   else if(menu==='definition')pop.innerHTML=blockDefinition(frame);
-  else if(blocks)pop.innerHTML=blockPanel(menu,choice,frame.requestScale,frame.windowExercise);
+  else if(blocks)pop.innerHTML=blockPanel(frame);
   else if(menu==='styles')pop.innerHTML='<b>Dimension Style</b><div>'+menus.styles.slice(1).map(name=>'<span class="'+(name===choice?'chosen':'')+'"><i>╱　1.78　╱</i>'+name+'</span>').join('')+'</div>';
   else{
     const [title,...items]=menus[menu];
     pop.innerHTML='<b>'+title+'</b>'+items.map(item=>'<span class="'+(choice===item?'chosen':'')+'">'+item+'</span>').join('');
   }
   pop.hidden=false;
+  if(blocks)positionBlockGrid(pop,frame);
   if(menu==='insertMenu')positionRibbonMenu();
   if(menu==='layers'){
     positionRibbonMenu();

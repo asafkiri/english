@@ -1,10 +1,10 @@
-import {frames,chapters,firstJunctionCut} from './timeline.mjs?v=blocks3';
+import {frames,chapters,firstJunctionCut} from './timeline.mjs?v=palette4';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display} from './display.mjs?v=blocks3';
+import {display,positionBlockGrid} from './display.mjs?v=palette4';
 import {mountHardware} from './hardware.js';
-import {showClickPointer} from './pointer.mjs';
+import {showClickPointer} from './pointer.mjs?v=palette4';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
 const hardware=el('hardware'), input=mountHardware(hardware);
@@ -25,6 +25,7 @@ function redrawLarge(){
     addDrawing(viewport);
   }
   drawingScroll.replaceChildren(viewport);
+  positionBlockGrid(viewport,frame);
   el('drawingStep').textContent=frame.title+' · '+(frame.typed||frame.detail);
   el('drawingNext').disabled=step===max;el('drawingBack').disabled=step===0;
   el('zoomIn').disabled=zoomScale>=4;el('zoomOut').disabled=zoomScale<=1;

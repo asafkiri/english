@@ -35,7 +35,7 @@ function place(){
   const rect=target.getBoundingClientRect();
   const bounds=host.getBoundingClientRect();
   const x=rect.left+rect.width*(current.menu ? .8 : .5),centerY=rect.top+rect.height*.5;
-  const clip=anchor.closest('.cad-ribbon-scroll,#drawingScroll,#statusLarge')||host;
+  const clip=anchor.closest('.block-grid,.cad-ribbon-scroll,#drawingScroll,#statusLarge')||host;
   const visible=clip.getBoundingClientRect();
   if(x<visible.left||x>visible.right||centerY<visible.top||centerY>visible.bottom){pointer.hidden=true;return;}
   let y=centerY,above=bounds.bottom-y<44;
