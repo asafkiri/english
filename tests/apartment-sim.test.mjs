@@ -81,3 +81,21 @@ test('every cut leaves a clear opening between the two finished wall faces',()=>
       Math.min(s.a[1],s.b[1])<hi && Math.max(s.a[1],s.b[1])>lo));
   }
 });
+
+test('walls are copied from the source drawing and appear in the template only after placement',()=>{
+  const transfer=frames.filter(f=>f.section==='העברת הקירות לטמפלט חשמל');
+  const copy=transfer.find(f=>f.keys==='Ctrl+C');
+  const pasteIndex=transfer.findIndex(f=>f.keys==='Ctrl+V');
+  const paste=transfer[pasteIndex], placed=transfer[pasteIndex+1];
+  assert.ok(transfer.indexOf(copy)<pasteIndex && transfer.indexOf(copy)>=0);
+  assert.equal(copy.documentName,'01.12');
+  assert.deepEqual(copy.selected,copy.scene.map(s=>s.id));
+  assert.ok(copy.selected.length>0);
+  assert.equal(paste.documentName,'טמפלט חשמל');
+  assert.deepEqual(paste.scene,[]);
+  assert.deepEqual(paste.preview,copy.scene);
+  assert.deepEqual(placed.scene,copy.scene);
+  assert.ok(placed.templateOpen && placed.mouse==='left');
+  assert.ok(transfer.slice(0,pasteIndex).filter(f=>f.documentName===paste.documentName).every(f=>!f.scene.length));
+  assert.ok(frames.filter(f=>[...windowNames,...doorNames].includes(f.choice)).every(f=>f.documentName===paste.documentName));
+});
