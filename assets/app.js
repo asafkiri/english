@@ -433,7 +433,10 @@
     if (simulation) {
       const header = root.querySelector('.lesson-head');
       const launch = simulation.querySelector('a.btn[data-apartment-player]');
-      const artwork = simulation.querySelector('svg');
+      const artwork = document.createElement('img');
+      artwork.src = 'assets/apartment-sim/workstation.webp';
+      artwork.alt = '';
+      simulation.querySelector('svg').remove();
       launch.className = 'simulation-launch';
       launch.prepend(artwork);
       launch.insertAdjacentHTML('beforeend', '<span class="simulation-play" aria-hidden="true">▶</span>');
