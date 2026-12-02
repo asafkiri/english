@@ -1269,6 +1269,12 @@
       "where": "technical-drawing/3/properties"
     },
     {
+      "term": "העברת קירות בין שרטוטים",
+      "aliases": ["COPYCLIP", "PASTECLIP", "Ctrl+C", "Ctrl+V", "טמפלט חשמל", "DWG", "העתקה בין לשוניות"],
+      "def": "העתקת קווים מהשרטוט שבו נוצרו והצבתם בשטח המודל של שרטוט אחר, כדי להמשיך לעבוד עם השכבות והבלוקים המוגדרים בו.",
+      "where": "technical-drawing/3/walls-transfer"
+    },
+    {
       "term": "ספריית בלוקים",
       "aliases": ["Blocks Palette", "Blocks from Libraries", "Browse Block Libraries", "Insert", "הכנסת בלוק", "ספריות אוטוקאד"],
       "def": "תיקייה או קובץ שרטוט שמהם בוחרים פריטים מוכנים להצבה בשרטוט הנוכחי.",

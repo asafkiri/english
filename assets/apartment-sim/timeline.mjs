@@ -3,6 +3,9 @@ export const frames = [];
 export const chapters = [];
 export const overview = [350, 295, 1000, 870];
 const drawing = new Map();
+export const sourceName = '01.12';
+export const templateName = 'טמפלט חשמל';
+let documentName = sourceName, templateOpen = false;
 let camera = overview, tool = '', prompt = 'Command:', section = '', layer = '0', popup = '', tab = 'Home';
 let ink = 'wall', sequence = 0, dynamic = true, osnap = false;
 const pair = p => p.join(',');
@@ -11,7 +14,7 @@ const line = (a,b,color=ink) => ({type:'line',a,b,color});
 const rectangle = (a,b,color=ink) => ({type:'rect',a,b,color});
 function put(shape, id='element-'+(++sequence)) { drawing.set(id,{...shape,id}); return id; }
 function frame(title, detail, extra={}) {
-  frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera,dynamic,osnap,scene:[...drawing.values()],...extra});
+  frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera,dynamic,osnap,documentName,templateOpen,scene:[...drawing.values()],...extra});
 }
 function chapter(name) {
   section = name; chapters.push({name,at:frames.length});
@@ -61,16 +64,13 @@ function layerStep(next,color) {
   layer=next;ink=color;popup='';frame('בוחרים שכבה עבור '+({Walls:'הקירות',Windows:'החלונות',Doors:'הדלתות',dim:'המידות'}[next]),'ברשימה בוחרים '+next+'. בתבנית הקורס בוחרים את השכבה המקבילה. בשרטוט ריק אפשר להמשיך בשכבה 0. הצבעים בהדמיה עוזרים לעקוב אחר הבנייה.',{mouse:'left',target:'layer',choice:next});
 }
 chapter('הכרת העמדה');
-frame('מתחילים בשרטוט של הקורס','בתרגיל יחידת שרטוט אחת היא סנטימטר. מכינים את הקירות ומציבים בפתחים בלוקים מוכנים של חלונות ודלתות. בהדמיה הם כבר נמצאים ברשימת הבלוקים.');
-popup='new';prompt='Select template';frame('פותחים שרטוט חדש','מחזיקים Ctrl ולוחצים N. נפתח חלון לבחירת תבנית.',{keys:'Ctrl+N'});
-frame('בוחרים תבנית לשרטוט','לוחצים על תבנית הקורס. השם ברשימה תלוי בקובץ שקיבלתם. אם קיבלתם שרטוט DWG במקום תבנית, פותחים עותק שלו דרך Open.',{mouse:'left',choice:'תבנית הקורס (DWT)'});
-popup='';prompt='Command:';frame('לוחצים Open','נפתח משטח שרטוט ריק. עובדים במבט מלמעלה, כאשר ציר X פונה ימינה וציר Y כלפי מעלה.',{mouse:'left',choice:'Open'});
+frame('מתחילים בשרטוט הקירות','קובץ העבודה 01.12 פתוח. יחידת שרטוט אחת היא סנטימטר. בונים בו את הקירות והפתחים, ובהמשך נעתיק אותם לקובץ החשמל שבו מחכות השכבות והצורות המוכנות.');
 frame('בוחרים Model בתחתית משמאל','לוחצים על לשונית Model שליד Layout1 ו־Layout2. כאן בונים את הדירה בגודל מלא.',{mouse:'left',target:'modeltab'});
 tool='Home';frame('בוחרים בלשונית Home','לוחצים על Home בראש המסך. תחת Draw נמצאים כלי השרטוט, ותחת Modify נמצאים כלי העריכה.',{mouse:'left',target:'tool'});
 dynamic=false;tool='';frame('מכבים קלט דינמי אם הוא פעיל','בודקים את Dynamic Input בשורת המצב. אם הוא דולק לוחצים F12 פעם אחת. כך זוג מספרים רגיל נמדד מראשית הצירים. עובדים במקלדת באנגלית.',{keys:'F12',target:'status'});
 frame('מאתרים את שורת הפקודה','בתחתית המסך מופיעה המילה Command. כאן רואים מה התוכנה מבקשת. אם השורה מוסתרת במחשב, Ctrl+9 מחזיר אותה. בכל צעד הקלדה מחכים ל־Enter בצעד הבא.');
 chapter('מעטפת הדירה');
-layerStep('Walls','wall');
+frame('מזהים את שכבת העבודה','בשרטוט ההתחלתי עובדים בשכבה 0. בקובץ החשמל יהיו זמינות גם השכבות המוכנות של הקורס.');
 rect([0,0],[700,600],'מלבן המעטפת','outer',true);
 frame('מציגים את המלבן כולו','לוחצים לחיצה כפולה על גלגלת העכבר כדי לבצע Zoom Extents. כך ארבע הפינות נראות גם אם המלבן חרג מהמבט ההתחלתי.',{mouse:'double-middle'});
 selectTool('Offset','Modify','יוצרים פן מקביל למעטפת, במרחק קבוע.','Specify offset distance');
@@ -222,7 +222,45 @@ function measure(a,b,what,note){
   finish('לוחצים Esc כדי לחזור לשרטוט.');
 }
 
+chapter('העברת הקירות לטמפלט חשמל');
+camera=overview;
+const wallsToCopy=[...drawing.values()];
+const wallIds=wallsToCopy.map(s=>s.id);
+frame('מזהים את שרטוט המקור','בלשונית 01.12 רואים את הקירות ואת הפתחים שסיימנו. נפתח לצדה את קובץ החשמל מהכונן המשותף. הוא מכיל את השכבות ואת הגדרות הבלוקים.');
+tool='Open';
+frame('פותחים את בורר הקבצים','לוחצים על סמל התיקייה הפתוחה בסרגל העליון. אפשר גם להקיש Ctrl+O.',{mouse:'left',target:'tool'});
+tool=''; popup='thisPC'; prompt='Select File';
+frame('בוחרים This PC','בחלון בחירת הקובץ לוחצים על המחשב הזה כדי לראות את כונני המחשב והכוננים המשותפים.',{mouse:'left',choice:'This PC'});
+popup='drives';
+frame('נכנסים לכונן המשותף','פותחים את Shared (Z:), כונן הקורס בכיתה. במחשב אחר פותחים את התיקייה שבה שמור קובץ הקורס.',{mouse:'double-left',choice:'Shared (Z:)'});
+popup='shared';
+frame('פותחים את תיקיית הקורס','לוחצים פעמיים על התיקייה שבה נשמר שרטוט החשמל. בהדמיה היא מסומנת „תיקיית הקורס”.',{mouse:'double-left',choice:'תיקיית הקורס'});
+popup='courseFiles';
+frame('מסמנים את קובץ החשמל','בוחרים טמפלט חשמל.dwg. זה קובץ שרטוט שנפתח בלשונית נוספת.',{mouse:'left',choice:'טמפלט חשמל.dwg'});
+frame('לוחצים Open','לוחצים על Open כדי לפתוח את הקובץ לצד שרטוט הקירות.',{mouse:'left',choice:'Open'});
+popup='';prompt='Command:';templateOpen=true;documentName=templateName;
+frame('מזהים את לשונית היעד','טמפלט חשמל היא עכשיו הלשונית הפעילה. אזור ההדבקה פנוי. הקירות עדיין נמצאים בשרטוט המקור.',{scene:[]});
+documentName=sourceName;
+frame('חוזרים ללשונית 01.12','לוחצים על שם שרטוט המקור מעל שטח העבודה. רואים שוב את תוכנית הקירות.',{mouse:'left',target:'document'});
+frame('בוחרים את הקירות','בהדמיה אלה כל העצמים בשרטוט המקור, ולכן אפשר ללחוץ Ctrl+A. הריבועים הכחולים מסמנים את הקווים שנבחרו. אם יש בשרטוט פריטים נוספים, מסמנים רק את קווי הקירות.',{keys:'Ctrl+A',selected:wallIds,grips:true});
+prompt='COPYCLIP';
+frame('מעתיקים את הבחירה','מחזיקים Ctrl ולוחצים C. העתק של הקירות נמצא כעת בלוח ההעתקה. הקירות המקוריים נשארים בלשונית 01.12.',{keys:'Ctrl+C',selected:wallIds,grips:true});
+documentName=templateName;prompt='Command:';
+frame('עוברים ללשונית טמפלט חשמל','לוחצים על שם שרטוט היעד. כעת ההדבקה תתבצע בקובץ החשמל.',{mouse:'left',target:'document',scene:[]});
+frame('בוחרים Model בשרטוט היעד','מוודאים שלשונית Model פעילה בתחתית המסך. כאן מציבים את הקירות בגודל מלא.',{mouse:'left',target:'modeltab',scene:[]});
+prompt='PASTECLIP Specify insertion point:';
+frame('מדביקים וממתינים לנקודת הצבה','מחזיקים Ctrl ולוחצים V. קווי הקירות מוצגים בתצוגה מקדימה ונעים עם הסמן עד לבחירת נקודה.',{keys:'Ctrl+V',scene:[],preview:wallsToCopy,point:[0,0]});
+prompt='Command:';
+click([0,0],'לוחצים ומציבים את הקירות','לוחצים בנקודת ההצבה. בהדמיה מציבים את הפינה השמאלית התחתונה בראשית הצירים כדי לשמור על הקואורדינטות בתרגיל. הקירות מופיעים כעת בשרטוט החשמל.',null,{recent:wallIds});
+frame('בוחרים את הקירות שהודבקו','לבחירת הקירות שהודבקו בהדמיה לוחצים Ctrl+A. בהמשך משייכים את הבחירה לשכבת הקירות מתוך רשימת השכבות של קובץ החשמל.',{keys:'Ctrl+A',selected:wallIds,grips:true});
+tool='Layers';popup='layers';
+frame('פותחים את רשימת השכבות','כשהקירות מסומנים לוחצים על החץ של רשימת השכבות בלשונית Home.',{mouse:'left',target:'tool',selected:wallIds});
+popup='';layer='Walls';
+frame('משייכים את הבחירה לשכבת הקירות','בוחרים את שכבת הקירות. בהדמיה שמה Walls. הבחירה משנה את השכבה של הקווים המסומנים.',{mouse:'left',choice:'Walls',selected:wallIds});
+tool='';layer='0';
+frame('מבטלים את סימון הקירות','לוחצים Esc. הקירות הועברו, ואפשר להציב בפתחים דלתות וחלונות מתוך Current Drawing Blocks. בעת השמירה בוחרים Save As ושם עבודה חדש כדי לשמור גם את קובץ הקורס המקורי.',{keys:'Esc'});
 chapter('בחירת חלונות מוכנים והצבתם');
+
 layerStep('Windows','window');
 for(const [i,[name,side,start,end]] of openings.slice(1).entries()){
   const width=end-start,angle=side==='top'?0:90;

@@ -444,8 +444,8 @@
     const loopDemo = root.querySelector('.loop-demo');
     if (loopDemo) setupFaultLoop(loopDemo);
     root.querySelectorAll('figure[data-study-view]').forEach(setupDiagramViews);
-    const simulator = root.querySelector('[data-apartment-player]');
-    if (simulator) simulator.addEventListener('click', openApartmentPlayer);
+    root.querySelectorAll('[data-apartment-player]').forEach(link =>
+      link.addEventListener('click', openApartmentPlayer));
     if (root.querySelector('.sk-zoom')) setupSketchZoom(root);
     const interpolation = root.querySelector('[data-room-slider]');
     if (interpolation) setupRoomInterpolation(interpolation);

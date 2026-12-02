@@ -564,11 +564,11 @@ main {
   border-bottom:2px solid #4b6d8d;
 }
 
-.filetabs span,.filetabs b {
+.filetabs span {
   padding:2px 8px;
 }
 
-.filetabs b {
+.filetabs .current-file {
   background:#39526b;
   color:#fff;
   transform:skewX(-6deg);
@@ -729,7 +729,7 @@ main {
   .filetabs {
     font-size:9px;
   }
-  .filetabs span,.filetabs b {
+  .filetabs span {
     padding:1px 5px;
   }
   main {
@@ -904,3 +904,14 @@ main {
 .style-gallery i {display:block; color:#f0a9ea; border-bottom:1px solid; margin-bottom:3px;}
 .drawing-zoom-view {position:relative;}
 .drawing-zoom-view > svg {width:100%; height:100%;}
+
+.cad-popup.file-picker { width: min(330px, 90%); padding: 0; background: #eff2f5; text-align: left; direction: ltr; font: 12px/1.45 'Segoe UI', Arial, sans-serif; }
+.file-picker header { padding: 5px 9px; background: #263b50; color: white; }
+.picker-path, .picker-footer { display: flex; align-items: center; gap: 6px; margin: 6px 9px; }
+.picker-path bdi, .picker-footer bdi { flex: 1; min-height: 1.4em; padding: 1px 5px; background: white; border: 1px solid #a3adba; }
+.picker-list { min-height: 54px; margin: 0 9px; background: white; border: 1px solid #a3adba; }
+.picker-caption { padding-inline: 6px; color: #4c5b6b; border-bottom: 1px solid #d3dce1; }
+.picker-item { display: flex; align-items: center; gap: 6px; padding: 2px 5px; }
+.picker-item svg { width: 19px; height: 19px; }
+.picker-item.picked-file { background: #dceafa; }
+.picker-footer strong { padding: 1px 9px; border: 1px solid #8896a4; }

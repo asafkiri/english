@@ -103,11 +103,12 @@ const tabs=['Home','Insert','Annotate','Parametric','View','Manage','Output','Ad
 const ribbonW=groupHome.reduce((sum,g)=>sum+g.w,0);
 const tabWidth=t=>t.length*6.75+23;
 
-function topChrome(tab,tool) {
+function topChrome(tab,tool,documentName) {
   let art=box(0,0,ribbonW,33,'#202631')+box(0,33,ribbonW,24,'#252c37');
   art+=box(4,3,24,24,'#b92738',undefined,3)+label(16,22,'A',20,'middle')+down(31,14);
   for(const [i,k] of ['New','Open','Save','Print','Undo','Redo','Share'].entries())art+=mark(k,47+i*25,7,15.5);
-  art+=label(220,20,'Share',12,'start','#8ac7ef')+label(538,20,'AutoCAD 2026   ·   Apartment.dwg',13,'middle');
+  if(tool==='Open')art+=box(69,4,22,22,'none','#ffd078',2)+aim(80,15);
+  art+=label(220,20,'Share',12,'start','#8ac7ef')+label(538,20,'AutoCAD   ·   '+documentName+'.dwg',13,'middle');
   art+=box(ribbonW-404,5,164,22,'#151c25','#3b4858',2)+label(ribbonW-395,19,'Type a keyword or phrase',10.5,'start','#adbacb');
   art+=stroke('M'+(ribbonW-254)+' 18a5 5 0 1 1 .1 0m2-1 4 4',pale,1.6);
   art+=dot(ribbonW-215,11,3.7,pale)+solid('m'+(ribbonW-222)+' 22q1-13 14 0z',pale)+label(ribbonW-205,20,'Sign In',12);
@@ -153,7 +154,7 @@ function drawTool(t,frame) {
 function drawings(frame) {
   const tab=frame.tab==='Annotate'?'Annotate':'Home';
   const groups=tab==='Home'?groupHome:groupAnnotate;
-  let x=0, active=null, content=topChrome(tab,frame.tool);
+  let x=0, active=null, content=topChrome(tab,frame.tool,frame.documentName);
   const extension=tab==='Home'&&frame.tool==='Break';
   let extensionX=0;
   for(const g of groups){
@@ -223,7 +224,7 @@ export function mountRibbon(root) {
     }
   });
   return frame=>{
-    const next=[frame.tab,frame.tool,frame.target==='tool',frame.layer].join('|');
+    const next=[frame.tab,frame.tool,frame.target==='tool',frame.layer,frame.documentName].join('|');
     if(next===key)return;
     key=next;
     latest=drawings(frame);

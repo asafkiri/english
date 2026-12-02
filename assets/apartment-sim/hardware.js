@@ -129,14 +129,14 @@ export function mountHardware(root) {
     clearTimeout(timer);
     clearKeys();
     const action = String(mouseInput || (kind === 'click' ? 'left' : '')).toLowerCase();
-    const button = ['wheel', 'middle', 'double-middle', 'scroll', 'wheel-up', 'wheel-down'].includes(action) ? 'wheel' : action;
+    const button = ['wheel', 'middle', 'double-middle', 'scroll', 'wheel-up', 'wheel-down'].includes(action) ? 'wheel' : action==='double-left' ? 'left' : action;
     mouse.querySelectorAll('[data-part]').forEach(part => {
       part.classList.toggle('is-pressed', part.dataset.part === button);
     });
     mouse.querySelectorAll('[data-scroll]').forEach(arrow => {
       arrow.classList.toggle('is-visible', action === 'wheel-' + arrow.dataset.scroll);
     });
-    const labels = {left: 'לחצן שמאלי', right: 'לחצן ימני', middle: 'לחיצה על הגלגלת', 'double-middle': 'לחיצה כפולה על הגלגלת', wheel: 'גלגלת העכבר', scroll: 'גלגלת העכבר', 'wheel-up': 'גלילה קדימה', 'wheel-down': 'גלילה אחורה', move: 'הזזת העכבר'};
+    const labels = {'double-left': 'לחיצה כפולה בלחצן השמאלי', left: 'לחצן שמאלי', right: 'לחצן ימני', middle: 'לחיצה על הגלגלת', 'double-middle': 'לחיצה כפולה על הגלגלת', wheel: 'גלגלת העכבר', scroll: 'גלגלת העכבר', 'wheel-up': 'גלילה קדימה', 'wheel-down': 'גלילה אחורה', move: 'הזזת העכבר'};
     const tokens = Array.isArray(keys) ? keys : keys == null ? [] : [keys];
     const displayed = tokens.map(k => String(k) === ' ' ? 'Space' : String(k)).join(tokens.every(k => String(k).length === 1) ? '' : ' · ');
     readout.textContent = [displayed, labels[action]].filter(Boolean).join(' · ');

@@ -56,7 +56,7 @@ function schedule(){
 function show(index) {
   const before=step;step=Math.max(0,Math.min(max,index));const frame=frames[step];
   const part=chapters.findLastIndex(ch=>ch.at<=step),ch=chapters[part],end=chapters[part+1]?.at||frames.length;
-  try{localStorage.setItem('cad-apartment-position-v2',JSON.stringify({section:ch.name,offset:step-ch.at}));}catch{}
+  try{localStorage.setItem('cad-apartment-position-v3',JSON.stringify({section:ch.name,offset:step-ch.at}));}catch{}
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
   el('stepTitle').textContent=frame.title;el('detail').textContent=frame.detail;
   const badge=el('inputBadge'),value=frame.keys||frame.choice||(frame.target==='tool'?frame.tool:'');
@@ -90,19 +90,28 @@ hardware.addEventListener('pointerdown',e=>{
 });
 function restoreHardware(){input(frames[step]);}
 hardware.addEventListener('pointerup',restoreHardware);hardware.addEventListener('pointercancel',restoreHardware);
+function oldChapterOffset(section,offset){
+  if(section==='הכרת העמדה')return Math.max(0,offset-3);
+  if(section==='מעטפת הדירה')return Math.max(0,offset-1);
+  return offset;
+}
 function initialStep(){
-  const shortcut={doors:'דלת הכניסה מבלוק מוכן',windows:'בחירת חלונות מוכנים והצבתם'}[location.hash.slice(1)];
+  const shortcut={transfer:'העברת הקירות לטמפלט חשמל',doors:'דלת הכניסה מבלוק מוכן',windows:'בחירת חלונות מוכנים והצבתם'}[location.hash.slice(1)];
   if(shortcut)return chapters.find(ch=>ch.name===shortcut).at;
   try{
-    const progress=JSON.parse(localStorage.getItem('cad-apartment-position-v2'));
+    const saved=localStorage.getItem('cad-apartment-position-v3');
+    const progress=JSON.parse(saved??localStorage.getItem('cad-apartment-position-v2'));
     if(progress){
       const i=chapters.findIndex(ch=>ch.name===progress.section);
-      if(i>=0 && Number.isInteger(progress.offset) && progress.offset>=0)
-        return Math.min(chapters[i].at+progress.offset,(chapters[i+1]?.at??frames.length)-1);
+      if(i>=0 && Number.isInteger(progress.offset) && progress.offset>=0){
+        const offset=saved?progress.offset:oldChapterOffset(progress.section,progress.offset);
+        return Math.min(chapters[i].at+offset,(chapters[i+1]?.at??frames.length)-1);
+      }
     }
     const old=Number(localStorage.getItem('cad-apartment-position-v1'));
     if(!Number.isInteger(old)||old<0||old>805)return 0;
-    if(old<26)return old;
+    if(old<8)return oldChapterOffset('הכרת העמדה',old);
+    if(old<26)return chapters[1].at+oldChapterOffset('מעטפת הדירה',old-8);
     // Revised actions reopen at the matching chapter. The two dimension chapters retain their sequence.
     const legacy=[[26,'פתח הכניסה'],[54,'פתחים בקיר העליון'],[104,'פתחים בקיר השמאלי'],[179,'פתחים בקיר הימני'],
       [229,'מחיצות הפנים'],[318,'בחירת חלונות מוכנים והצבתם'],[467,'דלת הכניסה מבלוק מוכן'],[514,'בחירת ארבע דלתות הפנים וסיבובן'],

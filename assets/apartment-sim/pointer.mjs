@@ -14,6 +14,7 @@ function action(frame){
     return {selector:frame.popup==='osnap'?'[data-status-arrow="osnap"]':'[data-status="osnap"]',label:'Object Snap'};
   }
   if(!frame.mouse)return null;
+  if(frame.target==='document')return {selector:'.filetabs .current-file',label:frame.documentName};
   if(frame.target==='modeltab')return {selector:'[data-aim="modeltab"]',label:'Model'};
   if(frame.target==='tool')return {selector:'[data-aim="tool"]',label:frame.tool};
   return {selector:'[data-aim="drawing"]'};
