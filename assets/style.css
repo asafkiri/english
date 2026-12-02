@@ -1357,3 +1357,17 @@ body:has(.bank-viewer[open]) { overflow: hidden; }
 .apartment-dialog iframe { display:block; width:100%; height:100%; border:0; }
 .apartment-dialog::backdrop { background:#07172bd9; }
 @media(max-width:760px){.apartment-dialog { width:100%; height:100vh; height:100dvh; border-radius:0; }.apartment-entry { gap:.6rem; padding:.85rem; }.apartment-entry > svg { width:45px; }}
+
+.lesson-head .simulation-launch {
+  display:flex; align-items:center; gap:.75rem; width:fit-content; max-width:100%;
+  box-sizing:border-box; margin:.8rem 0; padding:.65rem 1rem; border-radius:14px;
+  color:#102c43; background:#b7f5e2; text-decoration:none; font-weight:800;
+  font-size:1.13rem; line-height:1.35;
+}
+.simulation-launch svg {flex:none;width:2.8rem;height:2.4rem}
+.simulation-play {margin-inline-start:auto;font-size:.9em}
+.simulation-launch:hover {background:#fff}
+.simulation-launch:focus-visible {outline:3px solid white;outline-offset:4px}
+.lesson-head.has-simulation .head-toc {background:transparent;color:white;border:1px solid #ffffff80}
+.simulation-shortcuts p {margin:.6rem 0 1rem}
+@media(max-width:600px){.lesson-head .simulation-launch{width:100%}}

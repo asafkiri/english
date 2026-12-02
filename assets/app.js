@@ -429,6 +429,19 @@
       ${navHtml(topic, lesson, data, here.length > 0)}`;
 
     const root = document.getElementById('lesson-root');
+    const simulation = root.querySelector('#apartment-simulation');
+    if (simulation) {
+      const header = root.querySelector('.lesson-head');
+      const launch = simulation.querySelector('a.btn[data-apartment-player]');
+      const artwork = simulation.querySelector('svg');
+      launch.className = 'simulation-launch';
+      launch.prepend(artwork);
+      launch.insertAdjacentHTML('beforeend', '<span class="simulation-play" aria-hidden="true">▶</span>');
+      header.querySelector('.head-chips').before(launch);
+      header.classList.add('has-simulation');
+      simulation.className = 'simulation-shortcuts';
+      simulation.querySelector('p').prepend('מעבר ישיר בהדמיה: ');
+    }
     // each section's heading carries its number, as in the table of contents
     data.sections.forEach((s, n) => {
       const h = root.querySelector(`#${CSS.escape(s.id)} > h2`);
