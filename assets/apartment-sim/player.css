@@ -1008,16 +1008,25 @@ main {
 .drawing-zoom-view {position:relative;}
 .drawing-zoom-view > svg {width:100%; height:100%;}
 
-.cad-popup.file-picker { width: min(330px, 90%); padding: 0; background: #eff2f5; text-align: left; direction: ltr; font: 12px/1.45 'Segoe UI', Arial, sans-serif; }
-.file-picker header { padding: 5px 9px; background: #263b50; color: white; }
-.picker-path, .picker-footer { display: flex; align-items: center; gap: 6px; margin: 6px 9px; }
-.picker-path bdi, .picker-footer bdi { flex: 1; min-height: 1.4em; padding: 1px 5px; background: white; border: 1px solid #a3adba; }
-.picker-list { min-height: 54px; margin: 0 9px; background: white; border: 1px solid #a3adba; }
-.picker-caption { padding-inline: 6px; color: #4c5b6b; border-bottom: 1px solid #d3dce1; }
-.picker-item { display: flex; align-items: center; gap: 6px; padding: 2px 5px; }
-.picker-item svg { width: 19px; height: 19px; }
-.picker-item.picked-file { background: #dceafa; }
-.picker-footer strong { padding: 1px 9px; border: 1px solid #8896a4; }
+.cad-popup.file-picker {
+  box-sizing:border-box; width:min(92%,480px); max-width:94%; top:2%; max-height:96%; overflow:auto;
+  padding:0 6px 5px; background:#f4f5f5; color:#27323a; text-align:left; direction:ltr;
+  font:clamp(10px,1.3vh,13px)/1.25 'Segoe UI',Arial,sans-serif;
+}
+.file-picker header { padding:4px 2px; }
+.picker-path,.picker-footer { display:flex; align-items:center; gap:6px; margin:3px 0 3px 15%; }
+.picker-path bdi,.picker-footer bdi { flex:1; min-height:1.2em; padding:1px 5px; background:white; border:1px solid #adc0cb; }
+.picker-main { display:grid; grid-template-columns:15% 56% 1fr; background:white; border:1px solid #c1cbd1; }
+.picker-main aside { background:#e5eef6; display:grid; align-content:space-around; text-align:center; }
+.picker-main aside svg { display:block; width:1.3em; height:1.3em; margin:auto; }
+.picker-list { min-width:0; }
+.picker-preview,.picker-caption { padding:2px 5px; color:#506575; }
+.picker-preview { border-left:1px solid #d7dfe5; background:#fafbfc; }
+.picker-item { display:flex; align-items:center; gap:5px; padding:1px 4px; }
+.picker-item svg { width:1.25em; height:1.25em; flex:none; }
+.picker-item.chosen,.file-picker strong.chosen { border:0; outline:2px solid #3982bd; outline-offset:-2px; }
+.picker-item.picked-file { background:#dceafa; }
+.picker-footer strong { padding:1px 5px; min-width:4em; text-align:center; font-weight:normal; border:1px solid #a6b3be; }
 
 .cad-popup.block-definition {direction:ltr; text-align:left; font:12px/1.3 'Segoe UI',Arial,sans-serif; width:min(290px,87%); box-sizing:border-box; top:4%;}
 .block-definition header {font-weight:bold; margin-bottom:5px;}
