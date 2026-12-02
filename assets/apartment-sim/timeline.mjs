@@ -15,11 +15,16 @@ const mid = (a,b) => a.map((v,i) => (v+b[i])/2);
 const line = (a,b,color=ink) => ({type:'line',a,b,color});
 const rectangle = (a,b,color=ink) => ({type:'rect',a,b,color});
 function put(shape, id='element-'+(++sequence)) { drawing.set(id,{...shape,id}); return id; }
+let viewNote = '';
 function frame(title, detail, extra={}) {
+  if(viewNote){
+    detail=viewNote+' '+detail;
+    viewNote='';
+  }
   frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera,dynamic,osnap,documentName,templateOpen,requestScale,ortho,windowExercise,scene:[...drawing.values()],...extra});
 }
 function chapter(name,id) {
-  section = name; chapters.push({name,id,at:frames.length});
+  section = name; chapters.push({name,id,at:frames.length, oldViewOffsets:[]});
   popup=''; tool=''; prompt='Command:';
 }
 function selectTool(name, group, detail, nextPrompt) {
@@ -45,8 +50,14 @@ function finish(note='הפקודה הסתיימה. הקווים שנוצרו נ�
   tool=''; popup=''; prompt='Command:'; frame('מסיימים ב־Esc',note,{keys:'Esc'});
 }
 function zoom(p,w,h,detail) {
-  const out=w>camera[2]; camera=[...p,w,h];
-  frame(out?'מתרחקים עם הגלגלת':'מתקרבים עם הגלגלת',detail,{mouse:out?'wheel-down':'wheel-up',point:p});
+  camera=[...p,w,h];
+  foldViewStep(detail);
+}
+// Previous saves counted camera-only steps in the offset within each chapter.
+function foldViewStep(detail) {
+  const ch=chapters.at(-1);
+  ch.oldViewOffsets.push(frames.length-ch.at+ch.oldViewOffsets.length);
+  viewNote=detail;
 }
 function rect(a,b,name,id,relative=false) {
   selectTool('Rectangle','Draw','מציירים '+name+'.','Specify first corner point');
@@ -74,7 +85,7 @@ frame('מאתרים את שורת הפקודה','בתחתית המסך מופי�
 chapter('מעטפת הדירה');
 frame('מזהים את שכבת העבודה','בשרטוט ההתחלתי עובדים בשכבה 0. בקובץ החשמל יהיו זמינות גם השכבות המוכנות של הקורס.');
 rect([0,0],[700,600],'מלבן המעטפת','outer',true);
-frame('מציגים את המלבן כולו','לוחצים לחיצה כפולה על גלגלת העכבר כדי לבצע Zoom Extents. כך ארבע הפינות נראות גם אם המלבן חרג מהמבט ההתחלתי.',{mouse:'double-middle'});
+foldViewStep('אם המלבן קטן מדי או שחלקו מחוץ למסך, לחצו פעמיים על הגלגלת כדי להציג את השרטוט כולו.');
 selectTool('Offset','Modify','יוצרים פן מקביל למעטפת, במרחק קבוע.','Specify offset distance');
 input(20,'מקלידים את עובי קיר החוץ','עובי הקיר בתרגיל הוא 20 ס״מ.',()=>{prompt='Select object to offset';});
 click([350,600],'בוחרים את המלבן החיצוני','לוחצים על הקו העליון של המלבן.',()=>{prompt='Specify point on side to offset';},{selected:['outer']});
@@ -127,7 +138,7 @@ function cutOpening([name,side,start,end],innerX) {
   finish('יוצאים מ־Trim. רואים פתח פנוי עם דופן קצרה בכל צד.');
 }
 chapter('מחיצות הפנים','partitions');
-zoom([350,300],900,740,'למחיצה המרכזית מודדים מהפן הפנימי של קיר החוץ הימני. תחילה ממקמים את המחיצה ואז נותנים לה עובי.');
+zoom([350,300],900,740,'אם קשה להבחין בין שני קווי הקיר, גללו קדימה מעל הקיר הימני.');
 function offsetFace(sourceId,delta,description,side){
   const source=drawing.get(sourceId),distance=Math.abs(delta[0]||delta[1]);
   const shift=p=>[p[0]+delta[0],p[1]+delta[1]];
