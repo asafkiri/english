@@ -88,7 +88,7 @@ speed.addEventListener('change',()=>{
 function show(index,persist=true) {
   const before=step;step=Math.max(0,Math.min(max,index));const frame=frames[step];
   const part=chapters.findLastIndex(ch=>ch.at<=step),ch=chapters[part],end=chapters[part+1]?.at||frames.length;
-  if(persist)try{localStorage.setItem('cad-apartment-position-v4',JSON.stringify({section:ch.name,offset:step-ch.at,version:5}));}catch{}
+  if(persist)try{localStorage.setItem('cad-apartment-position-v4',JSON.stringify({section:ch.name,offset:step-ch.at,version:6}));}catch{}
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
   el('stepTitle').textContent=frame.title;el('detail').textContent=frame.detail;
   dynamicInputHelp.hidden=frame.target!=='status'||frame.keys!=='F12';
@@ -164,7 +164,18 @@ function initialStep(){
       if(i>=0 && Number.isInteger(progress.offset) && progress.offset>=0){
         if(!current && ['מחיצות הפנים','מידות החוץ','מידות הפנים ובדיקת התוכנית'].includes(progress.section))return chapters[i].at;
         const offset=saved?progress.offset:oldChapterOffset(progress.section,progress.offset);
-        const removed=progress.version===5?0:chapters[i].oldViewOffsets?.filter(old=>old<offset).length||0;
+        const removed=progress.version>=5?0:chapters[i].oldViewOffsets?.filter(old=>old<offset).length||0;
+        // Older openings used two extended guide lines. Resume at the same opening's new workflow.
+        const openingChapter=['פתח הכניסה','פתחים בקיר העליון','פתחים בקיר השמאלי','פתחים בקיר הימני','פתחים לדלתות הפנים'].includes(progress.section);
+        if(progress.version!==6 && openingChapter){
+          const intro=progress.section==='פתח הכניסה'?3:0;
+          const previousOffset=offset-removed;
+          if(previousOffset>=intro){
+            const group=Math.floor((previousOffset-intro)/20);
+            const starts=frames.flatMap((f,index)=>f.section===progress.section && f.tool==='Line' && f.target==='tool'?[index]:[]);
+            return starts[Math.min(group,starts.length-1)]-(intro && group===0?1:0);
+          }
+        }
         return Math.min(chapters[i].at+offset-removed,(chapters[i+1]?.at??frames.length)-1);
       }
     }

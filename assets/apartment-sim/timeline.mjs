@@ -24,7 +24,7 @@ function frame(title, detail, extra={}) {
   frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera,dynamic,osnap,documentName,templateOpen,requestScale,ortho,windowExercise,scene:[...drawing.values()],...extra});
 }
 function chapter(name,id) {
-  section = name; chapters.push({name,id,at:frames.length, oldViewOffsets:[]});
+  camera=overview; section = name; chapters.push({name,id,at:frames.length, oldViewOffsets:[]});
   popup=''; tool=''; prompt='Command:';
 }
 function selectTool(name, group, detail, nextPrompt) {
@@ -125,24 +125,42 @@ function trimFace(a,b,label,detail='לוחצים על הקטע הכתום שבי
 function cutOpening([name,side,start,end],innerX) {
   const inside=innerX!==undefined,thickness=inside?10:20;
   const pt=(v,d)=>inside?[innerX+d,v]:wallPoint(side,v,d),width=end-start;
-  zoom(pt((start+end)/2,10),Math.max(230,width+150),Math.max(160,width+65),'מגדילים את אזור '+name+'. רוחב הפתח המתוכנן הוא '+width+' ס״מ. מסמנים את שני הקצוות לפני שחותכים.');
-  const guides=[];
-  for(const t of [start,end]){
-    const a=pt(t,-8),b=pt(t,thickness+8);
-    selectTool('Line','Draw','מעבירים קו עזר דרך שני פני הקיר בקצה '+(t===start?'הראשון':'השני')+' של הפתח.','Specify first point');
-    coord(a,'קובעים את תחילת קו העזר','הנקודה מעט מחוץ לקיר.',()=>{prompt='Specify next point';});
-    coord(b,'ממשיכים מעבר לפן הפנימי','קו העזר עובר דרך שני הקווים שאותם נחתוך.',()=>{
-      const id=put(line(a,b));guides.push(id);return {recent:[id]};
-    },{guide:line(a,b)});
-    finish();
-  }
-  selectTool('Trim','Modify','בסמל המספריים בוחרים Trim. בהדמיה משתמשים במצב Quick, שבו הקווים החוצים כבר משמשים גבולות. במצב Standard לוחצים Enter לבחירת כל הגבולות.','Select object to trim');
-  for(const [i,t] of [start,end].entries()){
-    click(pt(t,-4),'מקצרים את קו העזר מבחוץ','לוחצים על הזנב שמחוץ לקיר. הקטע שבין שני פני הקיר ישמש דופן לפתח.',()=>drawing.set(guides[i],{...line(pt(t,0),pt(t,thickness+8)),id:guides[i]}),{cut:line(pt(t,-8),pt(t,0))});
-    click(pt(t,thickness+4),'מקצרים את קו העזר מבפנים','לוחצים על הזנב שמעבר לפן הפנימי. נשאר קו קצר לאורך עובי הקיר.',()=>drawing.set(guides[i],{...line(pt(t,0),pt(t,thickness)),id:guides[i]}),{cut:line(pt(t,thickness),pt(t,thickness+8))});
-  }
+  camera=overview;
+  const origin=inside?20:0,base=pt(origin,0),first=pt(start,0),across=pt(start,thickness);
+  const horizontal=side==='bottom'||side==='top';
+  const along=horizontal?'ימינה':'למעלה';
+  const inward=inside||side==='left'?'ימינה':side==='right'?'שמאלה':side==='top'?'למטה':'למעלה';
+  const corner=inside?'הקצה התחתון של הפן השמאלי של המחיצה':({
+    bottom:'הפינה החיצונית השמאלית התחתונה',top:'הפינה החיצונית השמאלית העליונה',
+    left:'הפינה החיצונית השמאלית התחתונה',right:'הפינה החיצונית הימנית התחתונה'
+  })[side];
+  const distance=start-origin;
+  const measure='מתחילים מן '+corner+' ומודדים '+distance+' ס״מ '+along+'. רוחב הפתח '+width+' ס״מ.';
+  selectTool('Line','Draw','מסמנים את '+name+'. '+measure,'Specify first point');
+  popup='from';frame('פותחים את תפריט ההצמדות הזמניות','מחזיקים Shift ולוחצים לחיצה ימנית באזור השרטוט.',{keys:'Shift',mouse:'right',point:base});
+  frame('בוחרים From','האפשרות From מאפשרת למדוד מנקודה קיימת לפני שמתחילים לשרטט.',{choice:'From',mouse:'left'});
+  popup='';
+  click(base,'בוחרים נקודת מוצא למדידה',corner+' היא נקודת המוצא. לוחצים כשמופיע ריבוע Endpoint.',()=>{prompt='of <Offset>';},{snap:true});
+  input(distance,'מכוונים '+along+' ומקלידים '+distance,'מזיזים את העכבר '+along+' עם Ortho פעיל ומקלידים את המרחק. הקו המקווקו מראה את המדידה.',()=>{
+    prompt='Specify next point';return {note:'נקודת ההתחלה נקבעה על שפת הקיר. כעת מעבירים קו דרך עובי הקיר.'};
+  },{point:first,guide:line(base,first)});
+  zoom(pt((start+end)/2,thickness/2),Math.max(230,width+150),Math.max(160,width+65),'מתקרבים לאזור הפתח.');
+  let guide;
+  input(thickness,'מעבירים קו דרך עובי הקיר','מכוונים '+inward+' ומקלידים '+thickness+' ס״מ, עובי הקיר.',()=>{
+    guide=put(line(first,across));return {recent:[guide],note:'הקו מגיע עד הפן השני של הקיר.'};
+  },{point:across,guide:line(first,across)});
+  finish();
+  selectTool('Offset','Modify','יוצרים את הצד השני של הפתח במרחק רוחב הפתח.','Specify offset distance');
+  input(width,'מקלידים את רוחב הפתח','רוחב '+name+' הוא '+width+' ס״מ.',()=>{prompt='Select object to offset';});
+  click(mid(first,across),'בוחרים את הקו הקצר','לוחצים באמצע הקו החוצה את עובי הקיר.',()=>{prompt='Specify point on side to offset';},{selected:[guide]});
+  const second=pt(end,0),opposite=pt(end,thickness);
+  const copy=put(line(second,opposite));
+  click(mid(second,opposite),'בוחרים את צד ההעתקה','לוחצים '+(horizontal?'מימין לקו':'מעל לקו')+'. שני הקווים הקצרים מסמנים את גבולות הפתח.',()=>{prompt='Select object to offset';},{recent:[copy]});
+  finish();
+  selectTool('Trim','Modify','במצב Quick לוחצים בין שני קווי העזר על כל אחד משני פני הקיר. במצב Standard מאשרים את כל גבולות החיתוך ב־Enter.','Select object to trim');
   trimFace(pt(start,0),pt(end,0),'הפן החיצוני');
   trimFace(pt(start,thickness),pt(end,thickness),'הפן הפנימי');
+  camera=overview;
   finish('יוצאים מ־Trim. רואים פתח פנוי עם דופן קצרה בכל צד.');
 }
 chapter('מחיצות הפנים','partitions');
@@ -218,14 +236,17 @@ for(const [a,b,location] of [
   zoom(mid(a,b),140,110,location+'.');
   trimFace(a,b,'הקו שבתוך החיבור','לוחצים באמצע הקטע הכתום. החיתוך פותח את המפגש בין שני הקירות.');
 }
+camera=overview;
 finish('החיבורים בין הקירות פתוחים לאורך עובי המחיצה.');
 
 chapter('פתח הכניסה','openings');
 osnap=true;tool='Object Snap';
 frame('מפעילים Object Snap','בשורת המצב למטה לוחצים על Object Snap אם הוא כבוי. כשהוא פעיל הכפתור כחול.',{target:'status',mouse:'left'});
 popup='osnap';frame('פותחים את אפשרויות ההצמדה','לוחצים על החץ הזעיר הסמוך לסמל Object Snap בשורה התחתונה.',{target:'status',mouse:'left'});
-frame('מסמנים Endpoint','בוחרים Endpoint, המסומן בריבוע. כשהסמן יתקרב לקצה קו יופיע שם ריבוע הצמדה ירוק.',{choice:'Endpoint',mouse:'left'});
+frame('בודקים ש־Endpoint מסומן','מחפשים ✓ ליד Endpoint בשורה הראשונה. אם חסר סימון, לוחצים פעם אחת. אם כבר מסומן, סוגרים את התפריט בלחיצה מחוץ לו.',{choice:'Endpoint',mouse:'move'});
 popup='';tool='';prompt='Command:';
+ortho=true;
+frame('מוודאים ש־Ortho פעיל','כדי למדוד בקו ישר, בודקים את סמל הזווית בשורת המצב. אם הוא כבוי, לוחצים F8.',{keys:'F8',target:'status'});
 cutOpening(openings[0]);
 for(const [name,which] of [['פתחים בקיר העליון',[1,2]],['פתחים בקיר השמאלי',[3,4,5]],['פתחים בקיר הימני',[6,7]]]) {
   chapter(name);for(const i of which) cutOpening(openings[i]);

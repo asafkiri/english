@@ -31,7 +31,6 @@ function dimension(s,color) {
 const find=id=>document.getElementById(id);
 const ribbon=mountRibbon(find('cadRibbon'));
 const menus={
-  osnap:['Object Snap','Endpoint','Midpoint','Center','Intersection'],
   layers:['Layers','0','Walls','Windows','Doors','dim'],
   insertMenu:['Insert','Recent Blocks…','Favorite Blocks…','Blocks from Libraries…'],
   measure:['Measure','Distance','Radius','Angle','Area'],
@@ -78,15 +77,30 @@ function blockDefinition(frame){
     '<small>'+ (frame.objectCount||0)+' objects selected</small>'+field('Convert to block','◉ Convert to block')+'</fieldset></div>'+
     '<footer>'+field('OK','OK')+'</footer>';
 }
+const snaps=[
+  ['Endpoint','M2 14L14 2 M1 12h4v4H1z M12 1h4v4h-4z'],['Midpoint','M1 16L15 2 M6 7h5v5H6z'],
+  ['Center','M8 1a7 7 0 1 0 .1 0 M6 6h4v4H6z'],['Geometric Center','M1 1h14v14H1z M6 6h4v4H6z'],
+  ['Node','M2 2l12 12 M2 14L14 2 M8 5a3 3 0 1 0 .1 0'],['Quadrant','M8 1a7 7 0 1 0 .1 0 M6 1h4v3H6z'],
+  ['Intersection','M1 1l14 14 M1 15L15 1 M6 6h4v4H6z'],['Extension','M0 8h8m2 0h3m1 0h2'],
+  ['Insertion','M2 4h9v9H2z M9 9h6v6H9z'],['Perpendicular','M8 1v12 M1 13h14 M8 9h4v4'],
+  ['Tangent','M8 5a5 5 0 1 0 .1 0 M1 5h14'],['Nearest','M1 15L15 1 M6 6h5v5H6z'],
+  ['Apparent Intersection','M1 2l12 12 M3 15l12-12'],['Parallel','M1 13L12 2 M5 15L16 4']
+];
+function snapMenu(choice,temporary=false){
+  const commands=temporary?['Temporary track point','From','Mid Between 2 Points','Point Filters ▸','3D Osnap ▸']:[];
+  const shortcuts=commands.map(name=>'<div class="snap-row '+(choice===name?'chosen':'')+'">'+name+'</div>').join('');
+  return shortcuts+snaps.map(([name,path],i)=>'<div class="snap-row '+(choice===name?'chosen':'')+'"><i>'+(!temporary&&i<10?'✓':'')+'</i><svg viewBox="0 0 17 17" aria-hidden="true"><path d="'+path+'"/></svg>'+name+'</div>').join('')+(temporary?'<div class="snap-row">None</div>':'')+'<div class="snap-settings">'+(temporary?'Osnap Settings…':'Object Snap Settings…')+'</div>';
+}
 function panel(frame) {
   const pop=find('pop'),choice=frame.choice;
   let menu=frame.popup;
   if(!menu&&['Walls','Windows','Doors','dim'].includes(choice))menu='layers';
-  if(!menu || (frame.mouse && frame.point)){pop.hidden=true;return;}
+  if(!menu || (frame.mouse && frame.point && menu!=='from')){pop.hidden=true;return;}
   const blocks=menu==='doors'||menu==='windows';
   const files=Object.hasOwn(fileLocations,menu);
-  pop.className='cad-popup '+(menu==='manager'?'layer-manager':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
-  if(files)pop.innerHTML=filePicker(menu,choice);
+  pop.className='cad-popup '+(menu==='manager'?'layer-manager':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='from'?'snap-menu temporary-snaps':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
+  if(menu==='osnap'||menu==='from')pop.innerHTML=snapMenu(choice,menu==='from');
+  else if(files)pop.innerHTML=filePicker(menu,choice);
   else if(menu==='manager'){
     const layers=[['0','#fff'],['Walls','#fff'],['Windows','#f0c371'],['Doors','#80caff'],['dim','#c898dc']];
     pop.innerHTML='<header>Layer Properties Manager <b class="'+(choice==='×'?'chosen':'')+'">×</b></header><table><thead><tr><th>Name</th><th>Freeze</th><th>Lock</th><th>Color</th></tr></thead><tbody>'+
@@ -106,14 +120,14 @@ map.setAttribute('viewBox','-120 -720 1160 840');
 const goal=frames.at(-1).scene.filter(s=>s.type!=='dim').map(s=>shape(s,miniColors[s.color],1)).join('');
 // Show the same cut in apartment coordinates and in the detailed work area.
 function cutViews(frame, drawing, cameraBox){
-  const [x,y]=frame.point;
+  const [x,y]=frame.point||frame.camera;
   const walls=frame.scene.filter(s=>s.type==='line' || s.type==='rect')
     .map(s=>shape(s,'#d6e1eb',1)).join('');
   const locator=svg('circle','cx="'+x+'" cy="'+(-y)+'" r="37" fill="none" stroke="#ffac61" stroke-width="3" vector-effect="non-scaling-stroke"');
   const plan=svg('svg','x="5" y="30" width="161" height="184" viewBox="-60 -660 820 720"',walls+locator);
   const closeup=svg('svg','x="181" y="28" width="310" height="190" viewBox="'+cameraBox+'"',drawing);
   const labels=svg('g','fill="#ffe4c6" font-size="15" text-anchor="middle" font-family="Arial" direction="rtl"',
-    svg('text','x="85" y="21"','מיקום בדירה')+svg('text','x="337" y="21"','הקטע לחיתוך'));
+    svg('text','x="85" y="21"','מיקום בדירה')+svg('text','x="337" y="21"',frame.cut?'הקטע לחיתוך':'אזור העבודה'));
   return svg('rect','x="2" y="4" width="166" height="211" rx="5" fill="#172937" stroke="#506777"')+plan+closeup+labels;
 }
 let lastPoint=null,lastCamera=null;
@@ -129,7 +143,7 @@ export function display(index,animate,forward=false,durationScale=1) {
   }
   const [cx,cy,w,h]=f.camera;const cameraBox=[cx-w/2,-cy-h/2,w,h].join(' ');
   const wholeApartmentVisible=cx-w/2<=0 && cx+w/2>=700 && cy-h/2<=0 && cy+h/2>=600;
-  const showLocator=f.cut && !wholeApartmentVisible;
+  const showLocator=!wholeApartmentVisible && !f.windowExercise && !f.desktop && !f.practice;
   canvas.setAttribute('viewBox',showLocator?'0 0 494 221':cameraBox);
   const selected=new Set(f.selected||[]), recent=new Set(f.recent||[]);
   const ordinary=[],changed=[];
@@ -180,6 +194,16 @@ export function display(index,animate,forward=false,durationScale=1) {
   if(f.cut)image+=shape(f.cut,'#ffab5b',4);
   const drawing=image+cursor+gripMenu+pointAnchor;
   canvas.innerHTML=showLocator?cutViews(f,drawing,cameraBox):drawing;
+  if(f.popup==='from'){
+    const base=f.point||frames[index-1].point, origin=canvas.createSVGPoint();
+    origin.x=base[0];origin.y=-base[1];
+    const cursor=origin.matrixTransform(canvas.getScreenCTM()),area=canvas.parentElement.getBoundingClientRect();
+    const menu=find('pop');
+    menu.style.left=Math.max(0,Math.min(area.width-menu.offsetWidth,cursor.x-area.left+5))+'px';
+    menu.style.top=Math.max(0,Math.min(area.height-menu.offsetHeight,cursor.y-area.top))+'px';
+  }else{
+    find('pop').style.removeProperty('left');find('pop').style.removeProperty('top');
+  }
   canvas.querySelectorAll('animateTransform').forEach(a=>a.beginElement());
   if(animate&&lastPoint&&lastCamera===f.camera&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const el=canvas.querySelector('#cross'), animation=document.createElementNS('http://www.w3.org/2000/svg','animateTransform');
