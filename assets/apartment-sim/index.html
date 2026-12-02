@@ -44,7 +44,11 @@
 <dialog id="drawingDialog" class="status-dialog drawing-dialog"><div class="status-heading"><h2>השרטוט בהגדלה</h2><button id="drawingClose" type="button">סגירה</button></div><p id="drawingStep"></p><div id="drawingScroll" dir="ltr" tabindex="0" aria-label="שרטוט מוגדל, אפשר לגלול לצדדים ולמעלה"></div><div class="drawing-buttons"><button id="drawingNext" type="button">הבא</button><button id="drawingBack" type="button">אחורה</button><button id="zoomIn" aria-label="הגדלה נוספת" type="button">＋</button><button id="zoomOut" aria-label="הקטנת התצוגה" type="button">−</button></div></dialog>
 <dialog id="statusDialog" class="status-dialog"><div class="status-heading"><h2>שורת המצב</h2><button id="statusClose" type="button">סגירה</button></div><p>גוללים לצדדים ולוחצים על סמל כדי לקרוא מה הוא עושה.</p><div id="statusLarge" dir="ltr"></div><p id="statusInfo" aria-live="polite"></p></dialog>
 <footer class="transport"><div class="transport-inner">
-<div class="timeline-head"><label for="scrub">מיקום בהדמיה</label><output id="total" for="scrub"></output></div>
+<div class="timeline-head">
+  <label for="scrub">מיקום בהדמיה</label>
+  <span id="countdown" role="timer" aria-live="off" hidden>מעבר בעוד <bdi id="seconds"></bdi> שנ׳</span>
+  <span class="step-position"><strong id="stepCue" aria-hidden="true" hidden>שלב הבא</strong><output id="total" for="scrub"></output></span>
+</div>
 <input id="scrub" type="range" min="1" value="1">
 <div class="buttons">
   <button id="next" class="primary" type="button">הבא</button>

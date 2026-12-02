@@ -375,6 +375,8 @@ main {
 }
 
 .timeline-head {
+  flex-wrap:wrap;
+  gap:3px 6px;
   font-size:.84rem;
   color:#345369;
   font-weight:550;
@@ -382,6 +384,39 @@ main {
 
 .timeline-head output {
   font-variant-numeric:tabular-nums;
+}
+
+.timeline-head:has(#countdown:not([hidden])) label {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+
+#countdown,.step-position {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+}
+
+#countdown[hidden] {display:none;}
+#seconds {
+  min-width:2ch;
+  text-align:center;
+  color:#105853;
+  background:#dbf0eb;
+  border-radius:4px;
+  font-size:1.12rem;
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+}
+#stepCue {
+  padding:2px 6px;
+  border-radius:4px;
+  color:white;
+  background:#116b69;
 }
 
 #scrub {
@@ -759,6 +794,8 @@ main {
 }
 
 @media(max-width:450px) {
+  .timeline-head,#countdown,.step-position {column-gap:2px;}
+  #stepCue {padding-inline:4px;}
   .buttons {
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));

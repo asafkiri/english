@@ -57,6 +57,8 @@ const dynamicInputHelp=el('dynamicInputHelp');
 dynamicInputHelp.addEventListener('toggle',()=>{if(dynamicInputHelp.open)stop();});
 let max=frames.length-1;
 let step=0,playing=false,timer=0;
+const countdown=el('countdown'),seconds=el('seconds'),stepCue=el('stepCue');
+let cueTimer=0;
 const speed=el('speed');
 const speedPreference='cad-apartment-playback-speed';
 try{
@@ -70,6 +72,24 @@ controls.scrub.max=frames.length;
 for(const chapter of chapters) controls.chapter.add(new Option(chapter.name,String(chapter.at)));
 function stop(){
   clearTimeout(timer);playing=false;controls.play.textContent='הפעלה רציפה';controls.play.setAttribute('aria-pressed','false');
+  clearTimeout(cueTimer);
+  countdown.hidden=true;
+  stepCue.hidden=true;
+}
+function tick(){
+  const remaining=nextStepAt-performance.now();
+  if(remaining<=0){
+    show(step+1);
+    schedule();
+    stepCue.textContent=step===max?'שלב אחרון':'שלב הבא';
+    stepCue.hidden=false;
+    clearTimeout(cueTimer);
+    cueTimer=setTimeout(()=>{stepCue.hidden=true;},1000);
+    return;
+  }
+  const wholeSeconds=Math.ceil(remaining/1000);
+  seconds.textContent=String(wholeSeconds);
+  timer=setTimeout(tick,Math.ceil(remaining-(wholeSeconds-1)*1000));
 }
 function schedule(remainingAtNormalSpeed){
   clearTimeout(timer);if(!playing)return;
@@ -77,7 +97,8 @@ function schedule(remainingAtNormalSpeed){
   const originalDelay=Math.min(6700,Math.max(2800,frames[step].detail.length*41));
   const delay=(remainingAtNormalSpeed??originalDelay*originalRate)/playbackRate;
   nextStepAt=performance.now()+delay;
-  timer=setTimeout(()=>show(step+1),delay);
+  countdown.hidden=false;
+  tick();
 }
 speed.addEventListener('change',()=>{
   const remaining=Math.max(0,nextStepAt-performance.now())*playbackRate;
@@ -115,7 +136,7 @@ function show(index,persist=true) {
   el('drawingDialog').querySelector('h2').textContent=alternate?'המסך בהגדלה':'השרטוט בהגדלה';
   const durationScale=playing?originalRate/playbackRate:1;
   display(step,!reduced&&Math.abs(before-step)===1,step===before+1,durationScale);
-  input(frame,durationScale);redrawLarge();showClickPointer(frame);schedule();
+  input(frame,durationScale);redrawLarge();showClickPointer(frame);
 }
 let navigated=false;
 function seek(index){navigated=true;stop();show(index);}
