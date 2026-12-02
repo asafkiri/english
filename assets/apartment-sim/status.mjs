@@ -29,8 +29,8 @@ function statusSvg(large=false){
     const word=id==='model'||id==='scale';
     const wide=word?(id==='model'?62:44):31;
     const arrow=['snap','dyn','polar','tracking','osnap','scale','workspace'].includes(id);
-    const lit=(id==='osnap'&&frame.tool==='Object Snap')||(id==='dyn'&&frame.target==='status'&&frame.keys==='F12');
-    const on=['grid','tracking','anno'].includes(id)||id==='osnap'&&frame.osnap||id==='dyn'&&frame.dynamic;
+    const lit=(id==='ortho'&&frame.keys==='F8')||(id==='osnap'&&frame.tool==='Object Snap')||(id==='dyn'&&frame.target==='status'&&frame.keys==='F12');
+    const on=['grid','tracking','anno'].includes(id)||id==='osnap'&&frame.osnap||id==='ortho'&&frame.ortho||id==='dyn'&&frame.dynamic;
     const current=x;x+=wide+(arrow?9:0);
     const fill=lit?'#735e36':on?'#39749d':'#334456';
     const detail=word?'<text x="6" y="21" fill="white" font-size="15">'+draw+'</text>':'<path transform="translate(4 4)" d="'+draw+'" fill="none" stroke="'+(lit?'#ffd27b':'#d7e9f4')+'" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>';

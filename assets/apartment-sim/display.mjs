@@ -9,6 +9,7 @@ function svg(tag,attrs,body=''){return '<'+tag+' '+attrs+'>'+body+'</'+tag+'>';}
 function shape(s,color,width=1.6) {
   const att='fill="none" vector-effect="non-scaling-stroke" stroke="'+color+'" stroke-width="'+width+'"';
   if(s.type==='dim')return dimension(s,color);
+  if(s.type==='block')return s.parts.map(part=>shape(part,color,width)).join('');
   const {a,b}=s;
   if(s.type==='rect')return svg('rect','x="'+Math.min(a[0],b[0])+'" y="'+(-Math.max(a[1],b[1]))+'" width="'+Math.abs(b[0]-a[0])+'" height="'+Math.abs(b[1]-a[1])+'" '+att);
   if(s.type==='arc'){
@@ -43,8 +44,8 @@ function blockTile(name,choice){
     : '<path d="M4 17h52v9H4z M4 20h52 M4 23h52 M7 17v9m46-9v9"/>';
   return '<div class="block-tile '+(choice===name?'chosen':'')+'"><svg viewBox="0 0 60 40" aria-hidden="true">'+picture+'</svg>'+name+'</div>';
 }
-function blockPanel(menu,choice,requestScale){
-  const names=menu==='doors'?doorNames:windowNames;
+function blockPanel(menu,choice,requestScale,windowExercise){
+  const names=menu==='doors'?doorNames:windowExercise?['win 120','win-80']:windowNames;
   const item=(name,visible)=>'<div class="'+(choice===name?'chosen':'')+'">'+visible+'</div>';
   return '<header>Blocks</header><div class="block-tabs">'+item('Current Drawing','Current Drawing')+'<div>Recent</div><div>Libraries</div></div>'+
     '<div class="block-content"><strong>Current Drawing Blocks</strong><div class="block-grid">'+names.map(name=>blockTile(name,choice)).join('')+'</div>'+
@@ -69,6 +70,14 @@ function filePicker(menu,choice){
     '<div class="picker-list"><div class="picker-caption">Name</div><div class="picker-item '+(choice===item?'chosen':file?'picked-file':'')+'">'+mark+'<bdi dir="auto">'+item+'</bdi></div></div>'+
     '<div class="picker-footer">File name <bdi dir="auto">'+(file?item:'')+'</bdi><strong class="'+(choice==='Open'?'chosen':'')+'">Open</strong></div>';
 }
+function blockDefinition(frame){
+  const field=(item,value,cls='')=>'<span class="'+cls+(frame.choice===item?' chosen':'')+'">'+value+'</span>';
+  return '<header>Block Definition</header><label>Name '+field('Name',frame.blockName||'&nbsp;','name-field')+'</label>'+
+    '<div class="definition-fields"><fieldset><legend>Base point</legend>'+field('Pick point','Pick point')+'</fieldset>'+
+    '<fieldset><legend>Objects</legend>'+field('Select objects','Select objects')+
+    '<small>'+ (frame.objectCount||0)+' objects selected</small>'+field('Convert to block','◉ Convert to block')+'</fieldset></div>'+
+    '<footer>'+field('OK','OK')+'</footer>';
+}
 function panel(frame) {
   const pop=find('pop'),choice=frame.choice;
   let menu=frame.popup;
@@ -76,14 +85,15 @@ function panel(frame) {
   if(!menu || (frame.mouse && frame.point)){pop.hidden=true;return;}
   const blocks=menu==='doors'||menu==='windows';
   const files=Object.hasOwn(fileLocations,menu);
-  pop.className='cad-popup '+(menu==='manager'?'layer-manager':files?'file-picker':blocks?'block-palette':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
+  pop.className='cad-popup '+(menu==='manager'?'layer-manager':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
   if(files)pop.innerHTML=filePicker(menu,choice);
   else if(menu==='manager'){
     const layers=[['0','#fff'],['Walls','#fff'],['Windows','#f0c371'],['Doors','#80caff'],['dim','#c898dc']];
     pop.innerHTML='<header>Layer Properties Manager <b class="'+(choice==='×'?'chosen':'')+'">×</b></header><table><thead><tr><th>Name</th><th>Freeze</th><th>Lock</th><th>Color</th></tr></thead><tbody>'+
       layers.map(([name,color])=>'<tr><td>'+name+'</td><td>☀</td><td>🔓</td><td><i style="background:'+color+'"></i></td></tr>').join('')+'</tbody></table>';
   }
-  else if(blocks)pop.innerHTML=blockPanel(menu,choice,frame.requestScale);
+  else if(menu==='definition')pop.innerHTML=blockDefinition(frame);
+  else if(blocks)pop.innerHTML=blockPanel(menu,choice,frame.requestScale,frame.windowExercise);
   else if(menu==='styles')pop.innerHTML='<b>Dimension Style</b><div>'+menus.styles.slice(1).map(name=>'<span class="'+(name===choice?'chosen':'')+'"><i>╱　1.78　╱</i>'+name+'</span>').join('')+'</div>';
   else{
     const [title,...items]=menus[menu];
@@ -126,8 +136,8 @@ export function display(index,animate,forward=false) {
     }
   }
   let image=ordinary.join('')+moving;
-  if(f.grips){
-    const corners=new Set(f.scene.filter(s=>selected.has(s.id)).flatMap(s=>[pos(s.a),pos(s.b)]));
+  if(f.grips || f.gripPoints){
+    const corners=new Set(f.gripPoints?f.gripPoints.map(pos):f.scene.filter(s=>selected.has(s.id)).flatMap(s=>[pos(s.a),pos(s.b)]));
     for(const corner of corners)image+=svg('rect','transform="translate('+corner+')" x="-4" y="-4" width="8" height="8" fill="#538dff" stroke="#b4d5ff"');
   }
   if(f.preview)image+='<g stroke-dasharray="4 2">'+f.preview.map(s=>shape(s,'#8de3cf')).join('')+'</g>';
@@ -143,8 +153,16 @@ export function display(index,animate,forward=false) {
   if(!p)p=[cx,cy];
   const cursor='<g id="cross" transform="translate('+pos(p)+')"><g transform="scale('+unit+')"><path d="M-13 0h10m6 0h10M0 -13v10m0 6v10" fill="none" stroke="#edf6ff" stroke-width="1"/><rect x="-3" y="-3" width="6" height="6" fill="none" stroke="'+(f.snap?'#80ff9c':'#e5f4ff')+'" stroke-width="'+(f.snap?2:1)+'"/>'+(f.mouse==='left'&&f.point?'<circle r="9" fill="none" stroke="#ffd17c" stroke-width="1.5"/>':'')+'</g></g>';
   // Keep the teaching pointer on the final click point while the CAD crosshair travels.
+  let gripMenu='';
+  if(f.gripMenu){
+    const rows=['Stretch','Continue Dimension','Baseline Dimension'];
+    gripMenu='<g transform="translate('+pos(p)+') scale('+unit+') translate(10 -62)" font-family="Arial,sans-serif" font-size="13" text-anchor="start" direction="ltr">'+
+      '<rect width="133" height="61" rx="2" fill="#e9edf2" stroke="#4b6276"/>'+
+      rows.map((row,i)=>(i===1?'<rect data-aim="gripContinue" x="2" y="21" width="129" height="19" fill="'+(f.target==='gripContinue'?'#a6cdee':'#dbe6f0')+'"/>':'')+
+        '<text x="7" y="'+(15+i*19)+'" fill="#162634">'+row+'</text>').join('')+'</g>';
+  }
   const pointAnchor=f.mouse?'<circle data-aim="drawing" cx="'+p[0]+'" cy="'+(-p[1])+'" r=".1" fill="none"/>':'';
-  canvas.innerHTML=image+cursor+pointAnchor;
+  canvas.innerHTML=image+cursor+gripMenu+pointAnchor;
   canvas.querySelectorAll('animateTransform').forEach(a=>a.beginElement());
   if(animate&&lastPoint&&lastCamera===f.camera&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const el=canvas.querySelector('#cross'), animation=document.createElementNS('http://www.w3.org/2000/svg','animateTransform');
