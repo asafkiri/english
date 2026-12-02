@@ -374,6 +374,27 @@ main {
   max-width:850px;
 }
 
+.transport::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:0 0 auto;
+  height:4px;
+  background:#08b99b;
+  box-shadow:0 0 8px #13c7ad,0 0 16px #13c7ad88;
+  opacity:0;
+  transition:opacity .18s ease-out;
+}
+
+.transport:has(#stepCue:not([hidden]))::before {
+  opacity:1;
+  transition-duration:0s;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .transport::before {transition:none;}
+}
+
 .timeline-head {
   flex-wrap:wrap;
   gap:3px 6px;
