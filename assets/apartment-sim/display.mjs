@@ -2,7 +2,7 @@
 import {layerManager,layerMenu} from './layers.mjs?v=template2';
 import {mountRibbon} from './ribbon.mjs?v=template2';
 import {updateStatus} from './status.mjs';
-import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs?v=palette4';
+import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs?v=scalemenu';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
 const pos=p=>p[0]+' '+(-p[1]);
@@ -78,8 +78,9 @@ function blockPanel(frame){
   const chosen=name=>frame.choice===name?'chosen':'';
   const tabs=['Current Drawing','Recent','Favorites','Libraries'].map(name=>'<div class="'+chosen(name)+'">'+name+'</div>').join('');
   const scaleFields='<div class="scale-fields">'+['X','Y','Z'].map(axis=>'<small>'+axis+':</small><i>1</i>').join('')+'</div>';
+  const scaleMenu='<bdi class="scale-mode">Scale　▾</bdi>';
   const settings=[['Insertion Point',true],['Scale',frame.requestScale],['Rotation',true],['Auto-Placement',true],['Repeat Placement',false],['Explode',false]];
-  const rows=settings.map(([name,checked])=>'<div class="block-setting '+chosen(name)+'"><i class="block-check" aria-label="'+(checked?'מסומן':'ריק')+'">'+(checked?'✓':'')+'</i><bdi>'+name+'</bdi>'+(name==='Scale'?scaleFields:'')+'</div>').join('');
+  const rows=settings.map(([name,checked])=>'<div class="block-setting '+chosen(name)+'"><i class="block-check" aria-label="'+(checked?'מסומן':'ריק')+'">'+(checked?'✓':'')+'</i>'+(name==='Scale'?scaleMenu+(checked?'':scaleFields):'<bdi>'+name+'</bdi>')+'</div>').join('');
   return '<div class="block-tabs">'+tabs+'</div><div class="block-content">'+
     '<div class="block-filter"><i>Filter…</i><small aria-hidden="true">▾　▧</small></div><strong>Current Drawing Blocks</strong>'+
     '<div class="block-grid" tabindex="0" aria-label="בלוקים בשרטוט הנוכחי">'+courseTiles(frame)+'</div>'+

@@ -1077,3 +1077,5 @@ main {
 .snap-settings {border-top:1px solid #8191a4;padding:3px 6px}
 
 .cad-popup.temporary-snaps {right:auto;bottom:auto;transform:none}
+
+.scale-mode {padding:1px 5px; border:1px solid #839cb7; background:#496789;}
