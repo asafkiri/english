@@ -1,8 +1,8 @@
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
-import {layerManager,layerMenu} from './layers.mjs';
-import {mountRibbon} from './ribbon.mjs';
+import {layerManager,layerMenu} from './layers.mjs?v=template2';
+import {mountRibbon} from './ribbon.mjs?v=template2';
 import {updateStatus} from './status.mjs';
-import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs';
+import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs?v=template2';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
 const pos=p=>p[0]+' '+(-p[1]);
@@ -102,7 +102,7 @@ function panel(frame) {
   if(!menu || (frame.mouse && frame.point && menu!=='from')){pop.hidden=true;return;}
   const blocks=menu==='doors'||menu==='windows';
   const files=Object.hasOwn(fileLocations,menu);
-  const host=menu==='manager'?find('cadRibbon').parentElement:canvas.parentElement;
+  const host=(menu==='manager'||menu==='layers')?find('cadRibbon').parentElement:canvas.parentElement;
   if(pop.parentElement!==host)host.append(pop);
   pop.className='cad-popup '+(menu==='manager'?'layer-manager':menu==='layers'?'layer-menu':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='from'?'snap-menu temporary-snaps':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
   if(menu==='osnap'||menu==='from')pop.innerHTML=snapMenu(choice,menu==='from');
@@ -118,10 +118,20 @@ function panel(frame) {
   }
   pop.hidden=false;
   if(menu==='layers'){
+    positionLayerMenu();
     const item=pop.querySelector('.chosen');
     pop.scrollTop=item?Math.max(0,item.offsetTop-(pop.clientHeight-item.offsetHeight)/2):0;
   }
 }
+function positionLayerMenu(){
+  const menu=find('pop');
+  if(menu.hidden||!menu.classList.contains('layer-menu'))return;
+  const host=menu.parentElement, bounds=host.getBoundingClientRect();
+  const field=find('cadRibbon').querySelector('.cad-ribbon-overview [data-command="Layers"]').getBoundingClientRect();
+  host.style.setProperty('--layer-left',Math.max(0,Math.min(host.clientWidth-menu.offsetWidth,field.left-bounds.left-host.clientLeft))+'px');
+  host.style.setProperty('--layer-top',(field.bottom-bounds.top-host.clientTop)+'px');
+}
+new ResizeObserver(positionLayerMenu).observe(find('cadRibbon'));
 const map=find('map'), canvas=find('canvas');
 map.setAttribute('viewBox','-120 -720 1160 840');
 const goal=frames.at(-1).scene.filter(s=>s.type!=='dim').map(s=>shape(s,miniColors[s.color],1)).join('');

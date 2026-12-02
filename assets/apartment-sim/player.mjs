@@ -1,8 +1,8 @@
-import {frames,chapters,firstJunctionCut} from './timeline.mjs';
+import {frames,chapters,firstJunctionCut} from './timeline.mjs?v=template2';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display} from './display.mjs';
+import {display} from './display.mjs?v=template2';
 import {mountHardware} from './hardware.js';
 import {showClickPointer} from './pointer.mjs';
 const el=id=>document.getElementById(id);

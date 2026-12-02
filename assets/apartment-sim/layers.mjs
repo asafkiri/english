@@ -11,7 +11,9 @@ export const templateLayers = {
   green: ['84', '#289900'],
   hatch: ['blue', '#1940ff'],
   PLAN: ['253', '#adadad'],
-  text: ['9', '#c0c0c0']
+  text: ['9', '#c0c0c0'],
+  yelloe: ['yellow', '#ffff00'],
+  'חשמל': ['','#be395e']
 };
 
 const light = '<path fill="#ffeeb0" d="M8 1a4.7 4.7 0 0 0-3.3 8l1.2 1.7h4.2L11.3 9A4.7 4.7 0 0 0 8 1z"/><path d="M6 12h4m-3 2h2"/>';

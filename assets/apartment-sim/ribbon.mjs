@@ -1,6 +1,6 @@
 // Reconstructed AutoCAD for Windows ribbon. The same artwork drives the overview,
 // the mobile group close-up and the scrollable, full-size inspection window.
-import {templateLayers} from './layers.mjs';
+import {templateLayers} from './layers.mjs?v=template2';
 const blue = '#83d7fa', gold = '#f5bd6e', white = '#e9f0f6', pale = '#b6c9db';
 const stroke = (d, c = white, width = 1.5) =>
   '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
