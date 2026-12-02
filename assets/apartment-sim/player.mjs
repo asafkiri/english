@@ -12,6 +12,37 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.innerWidth<=760) document.querySelector('.reference').open=false;
 const drawingDialog=el('drawingDialog'),drawingScroll=el('drawingScroll');
 let zoomScale=1;
+const librarySteps=[
+  ['בחלונית Blocks לוחצים על הלשונית Libraries שבצד שמאל.', 'Current Drawing|Recent|Favorites|Libraries', 'Libraries'],
+  ['פותחים את בורר הספריות ובוחרים Browse Block Libraries כדי לאתר את הקובץ במחשב.', 'Libraries ▾|Browse Block Libraries…', 'Browse Block Libraries…'],
+  ['נכנסים לתיקייה שבה שמרתם את קובץ הקורס ובוחרים את קובץ ה־DWG שמכיל את הדלתות והחלונות. כאן מוצג שם לדוגמה.', 'Select File|טמפלט חשמל.dwg|Open', 'טמפלט חשמל.dwg'],
+  ['לוחצים על Open. הבלוקים שבקובץ מופיעים כאריחים בלשונית Libraries.', 'Select File|טמפלט חשמל.dwg|Open', 'Open'],
+  ['מזהים את הבלוק לפי הציור, השם והרוחב. אפשר לבחור אותו ישירות מהספרייה ולהמשיך להצבה בשרטוט הפתוח.', 'Libraries|door 80 l|win 100|win 150', 'win 100']
+];
+let libraryStep=0;
+function showLibraryStep(){
+  const [hint,labels,active]=librarySteps[libraryStep];
+  el('blockHint').textContent=(libraryStep+1)+' מתוך '+librarySteps.length+' · '+hint;
+  const demo=el('blockDemo');
+  demo.className=['help-tabs','help-menu','help-file','help-file','help-tiles'][libraryStep];
+  demo.replaceChildren(...labels.split('|').map(label=>{
+    const row=document.createElement('div');
+    if(label.startsWith('win ')||label.startsWith('door ')){
+      const tile=el('pop').querySelector('[data-block="'+label+'"] svg');
+      if(tile)row.append(tile.cloneNode(true));
+    }
+    row.append(label);row.classList.toggle('active',label===active);return row;
+  }));
+  el('blockBack').disabled=libraryStep===0;
+  el('blockNext').textContent=libraryStep===librarySteps.length-1?'סיום וחזרה לתרגיל':'הבא';
+}
+el('blockHelp').onclick=()=>{stop();libraryStep=0;showLibraryStep();el('blockHelpDialog').showModal();};
+el('blockReturn').onclick=()=>el('blockHelpDialog').close();
+el('blockBack').onclick=()=>{libraryStep--;showLibraryStep();};
+el('blockNext').onclick=()=>{
+  if(libraryStep===librarySteps.length-1){el('blockHelpDialog').close();return;}
+  libraryStep++;showLibraryStep();
+};
 function redrawLarge(){
   if(!drawingDialog.open)return;
   const frame=frames[step];
@@ -112,6 +143,7 @@ function show(index,persist=true) {
   const part=chapters.findLastIndex(ch=>ch.at<=step),ch=chapters[part],end=chapters[part+1]?.at||frames.length;
   if(persist)try{localStorage.setItem('cad-apartment-position-v4',JSON.stringify({section:ch.name,offset:step-ch.at,version:6}));}catch{}
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
+  el('blockHelp').hidden=!['doors','windows'].includes(frame.popup);
   el('stepTitle').textContent=frame.title;el('detail').textContent=frame.detail;
   dynamicInputHelp.hidden=frame.target!=='status'||frame.keys!=='F12';
   if(dynamicInputHelp.hidden)dynamicInputHelp.open=false;

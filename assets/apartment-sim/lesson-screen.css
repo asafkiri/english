@@ -85,3 +85,17 @@
 .insert-gallery footer {border-top:1px solid #253750; padding-top:2px;}
 .insert-gallery footer div {padding:2px 5px;}
 .insert-gallery footer .chosen {outline:2px solid #ffcf74; outline-offset:-2px; background:#2d4666; border:0;}
+
+#blockHelp {padding:.3em .7em; font-size:.9em;}
+#blockHelp[hidden] {display:none;}
+#blockHelpDialog {width:min(30rem,90vw);}
+#blockDemo {background:#344c69;color:white;display:grid;gap:4px;padding:10px;min-height:100px;text-align:left;}
+#blockDemo div {padding:5px 9px;background:#435e7e;}
+#blockDemo .active {outline:2px solid #ffd074;outline-offset:-2px;}
+#blockDemo.help-tabs {grid-template-columns:max-content;justify-content:start;}
+#blockDemo.help-file {background:#eef1f3;color:#29384a;}
+#blockDemo.help-file div {background:white;}
+#blockDemo.help-file div:last-child {justify-self:end;}
+#blockDemo.help-tiles {grid-template-columns:repeat(3,1fr);}
+#blockDemo.help-tiles div:first-child {grid-column:1/-1;}
+#blockDemo svg {display:block;width:100%;height:44px;fill:none;stroke:#f0f4fa;}

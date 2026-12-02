@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10233c"><title>בניית תוכנית הדירה · הדמיית AutoCAD</title>
-<link rel="stylesheet" href="player.css?v=palette4"><link rel="stylesheet" href="lesson-screen.css?v=palette4"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css">
-<script type="module" src="player.mjs?v=palette4"></script>
+<link rel="stylesheet" href="player.css?v=palette4"><link rel="stylesheet" href="lesson-screen.css?v=blockhelp1"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css">
+<script type="module" src="player.mjs?v=blockhelp1"></script>
 </head>
 <body>
 <header class="top"><div class="top-inner"><div><span class="brand-icon" aria-hidden="true">⌑</span> שרטוט טכני וסכמתי <span class="lesson-num">/ שיעור 3</span></div><a id="return" href="../../#/technical-drawing/3/plan">חזרה לשיעור</a></div></header>
@@ -29,7 +29,7 @@
   <div class="view-actions"><button id="inspectDrawing" type="button">הגדלת השרטוט</button><button id="inspectStatus" type="button">הגדלת שורת המצב</button></div>
 </div>
 <aside class="guide">
-  <div class="current"><div class="stepmeta"><span id="sectionName"></span><bdi id="chapterCount"></bdi></div><div id="instruction" aria-live="polite" aria-atomic="true"><h2 id="stepTitle"></h2><p id="detail"></p><span id="inputBadge" hidden dir="auto"></span></div>
+  <div class="current"><div class="stepmeta"><span id="sectionName"></span><bdi id="chapterCount"></bdi></div><div id="instruction" aria-live="polite" aria-atomic="true"><h2 id="stepTitle"></h2><p id="detail"></p><button type="button" id="blockHelp" hidden aria-haspopup="dialog">הבלוקים חסרים?</button><span id="inputBadge" hidden dir="auto"></span></div>
     <details id="dynamicInputHelp" hidden>
       <summary>לא רואים את הכפתור?</summary>
       <p>באוטוקאד לחצו על ☰ בקצה הימני של שורת המצב, בתחתית המסך. אם חסר ✓ ליד <bdi>Dynamic Input</bdi>, לחצו על השורה כדי להציג את הכפתור.</p>
@@ -41,6 +41,7 @@
 </aside>
 </div>
 </main>
+<dialog id="blockHelpDialog" class="status-dialog" aria-labelledby="blockHelpTitle"><div class="status-heading"><h2 id="blockHelpTitle">איתור הבלוקים של הקורס</h2><button id="blockReturn" type="button">חזרה לתרגיל</button></div><div aria-live="polite"><p id="blockHint"></p><div id="blockDemo" dir="ltr"></div></div><div class="drawing-buttons"><button id="blockNext" type="button">הבא</button><button id="blockBack" type="button">אחורה</button></div></dialog>
 <dialog id="drawingDialog" class="status-dialog drawing-dialog"><div class="status-heading"><h2>השרטוט בהגדלה</h2><button id="drawingClose" type="button">סגירה</button></div><p id="drawingStep"></p><div id="drawingScroll" dir="ltr" tabindex="0" aria-label="שרטוט מוגדל, אפשר לגלול לצדדים ולמעלה"></div><div class="drawing-buttons"><button id="drawingNext" type="button">הבא</button><button id="drawingBack" type="button">אחורה</button><button id="zoomIn" aria-label="הגדלה נוספת" type="button">＋</button><button id="zoomOut" aria-label="הקטנת התצוגה" type="button">−</button></div></dialog>
 <dialog id="statusDialog" class="status-dialog"><div class="status-heading"><h2>שורת המצב</h2><button id="statusClose" type="button">סגירה</button></div><p>גוללים לצדדים ולוחצים על סמל כדי לקרוא מה הוא עושה.</p><div id="statusLarge" dir="ltr"></div><p id="statusInfo" aria-live="polite"></p></dialog>
 <footer class="transport"><div class="transport-inner">
