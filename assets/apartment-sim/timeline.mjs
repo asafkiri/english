@@ -184,7 +184,7 @@ for(const [a,b] of [
 }
 finish('החיבורים בין הקירות פתוחים לאורך עובי המחיצה.');
 
-chapter('פתח הכניסה');
+chapter('פתח הכניסה','openings');
 osnap=true;tool='Object Snap';
 frame('מפעילים Object Snap','בשורת המצב למטה לוחצים על Object Snap אם הוא כבוי. כשהוא פעיל הכפתור כחול.',{target:'status',mouse:'left'});
 popup='osnap';frame('פותחים את אפשרויות ההצמדה','לוחצים על החץ הזעיר הסמוך לסמל Object Snap בשורה התחתונה.',{target:'status',mouse:'left'});
