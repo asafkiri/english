@@ -697,6 +697,7 @@ main {
 
 #statusLarge {
   overflow:auto;
+  margin-top:26px;
   background:#273748;
   border:3px solid #263846;
   border-radius:5px;
@@ -852,7 +853,7 @@ main {
   opacity:.4;
 }
 
-/* Keep the hotspot on the control, and the arrow legible even on a scaled-down monitor. */
+/* Drawing points use a ring. Controls keep their glyph clear and have a smaller arrow at the edge. */
 .software { position:relative; }
 .click-pointer {
   position:absolute;
@@ -907,6 +908,14 @@ main {
 .click-pointer b:empty { display:none; }
 .click-pointer.to-left b { left:auto; right:22px; }
 .click-pointer.up b { top:auto; bottom:19px; }
+.click-pointer.at-control i { display:none; }
+.click-pointer.at-control svg {
+  width:19px;
+  height:24px;
+  left:-2px;
+  top:-2px;
+  transform-origin:2px 2px;
+}
 
 /* The Blocks palette occupies the right side of model space, as in the course drawing. */
 .cad-popup.block-palette {
