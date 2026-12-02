@@ -140,6 +140,29 @@ test('partition placement offsets the existing face before offsetting its thickn
   assert.deepEqual([second.a,second.b],[[400,20],[400,580]]);
 });
 
+test('partition trim targets the unwanted side near the selected boundary, in a local close-up',()=>{
+  const same=(p,q)=>p[0]===q[0]&&p[1]===q[1];
+  const cuts=frames.filter(f=>f.section==='מחיצות הפנים' && f.cut && f.recent);
+  assert.equal(cuts.length,8);
+  for(const f of cuts){
+    const end=f.cut.b,tail=f.cut.a,axis=tail[0]===end[0]?1:0;
+    const kept=f.scene.find(s=>s.id===f.recent[0]);
+    const pickDistance=f.point[axis]-end[axis];
+    assert.ok(same(kept.a,end)||same(kept.b,end));
+    assert.equal(f.point[1-axis],end[1-axis]);
+    assert.equal(Math.sign(pickDistance),Math.sign(tail[axis]-end[axis]));
+    assert.ok(Math.abs(pickDistance)>10 && Math.abs(pickDistance)<50);
+    assert.deepEqual(f.camera.slice(0,2),end);
+    assert.ok(f.camera[2]<250 && f.camera[3]<200);
+  }
+  const i=frames.findIndex(f=>f.bookmark==='lower-partition-trim');
+  const [bottom,top]=frames.slice(i,i+2);
+  assert.deepEqual([bottom.cut.b,top.cut.b],[[190,120],[190,130]]);
+  assert.deepEqual([bottom.point,top.point],[[222,120],[222,130]]);
+  assert.deepEqual(frames[i-1].selected,frames[i-2].selected);
+  assert.equal(frames[i-2].point[0],190);
+});
+
 test('the spare window shortens on the right and becomes one block at the lower left base point',()=>{
   const steps=frames.filter(f=>f.windowExercise);
   const initial=steps[0].scene[0];

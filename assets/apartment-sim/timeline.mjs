@@ -169,28 +169,37 @@ const right=partition(topFace,[0,-400],'מתחת',[0,-10],'מתחת','מודדי
 const left=partition(leftFace,[180,0],'מימין',[-10,0],'משמאל','מודדים מהפן הפנימי השמאלי 180 ס״מ ימינה עד למחיצה.');
 const upper=partition(topFace,[0,-280],'מתחת',[0,-10],'מתחת','מודדים מהפן הפנימי העליון 280 ס״מ למטה עד למחיצה השמאלית העליונה.');
 const lower=partition(bottomFace,[0,100],'מעל',[0,10],'מעל','מודדים מהפן הפנימי התחתון 100 ס״מ למעלה עד למחיצה השמאלית התחתונה.');
-function trimPartition(ids,boundaryId,keepStart){
+function trimPartition(ids,boundaryId,keepStart,boundaryName,boundaryPick,bookmark){
   const boundary=drawing.get(boundaryId);
   const axis=boundary.a[0]===boundary.b[0]?0:1;
   selectTool('Trim','Modify','מקצרים את שני פני המחיצה עד לקיר שאליו היא מתחברת.','Select object to trim or [cuTting edges]');
   input('T','בוחרים את גבול החיתוך','באפשרויות Trim בוחרים Cutting edges כדי לקבוע איזה קיר יעצור את החיתוך.',()=>{prompt='Select cutting edges';});
-  click(boundary.a.map((v,i)=>v+0.37*(boundary.b[i]-v)),'בוחרים את הקיר שבו המחיצה מסתיימת','לוחצים על הקו שמסומן בתוכנית כגבול לשני הקיטומים.',null,{selected:[boundaryId]});
+  click(boundaryPick,'בוחרים את גבול החיתוך','לוחצים על '+boundaryName+'. שני קווי המחיצה יתקצרו עד לקו הזה.',null,{selected:[boundaryId]});
   prompt='Select object to trim';
   frame('מאשרים את הגבול','לוחצים Enter. כעת בוחרים את החלק הבולט בכל אחד משני פני המחיצה.',{keys:'Enter',selected:[boundaryId]});
   for(const id of ids){
     const face=drawing.get(id),cut=[...face.a];
     cut[axis]=boundary.a[axis];
     const tail=keepStart?face.b:face.a;
-    click(mid(tail,cut),'לוחצים על החלק הבולט','לוחצים מעבר לגבול שנבחר. קצה הקו מתקצר עד למפגש.',()=>{
+    // Keep the pick in the adjoining room, past the wall thickness and near the chosen edge.
+    const pick=[...cut];
+    pick[axis]+=Math.sign(tail[axis]-cut[axis])*Math.min(32,Math.abs(tail[axis]-cut[axis])/2);
+    const otherFace=drawing.get(ids.find(other=>other!==id));
+    const faceName=axis===0
+      ? (face.a[1]>otherFace.a[1]?'הקו האופקי העליון':'הקו האופקי התחתון')
+      : (face.a[0]>otherFace.a[0]?'הקו האנכי הימני':'הקו האנכי השמאלי');
+    const side=axis===0?(keepStart?'מימין':'משמאל'):(keepStart?'מעל':'מתחת');
+    const detail='מאתרים את '+boundaryName+'. לוחצים על '+faceName+' מעט '+side+' לגבול, במקום המסומן בכתום. החלק שבירוק נשאר.';
+    click(pick,'מקצרים את '+faceName,detail,()=>{
       drawing.set(id,{...face,a:keepStart?face.a:cut,b:keepStart?cut:face.b});
-    },{recent:[id],cut:line(tail,cut)});
+    },{recent:[id],cut:line(tail,cut),camera:[...cut,190,122],bookmark:id===ids[0]?bookmark:undefined});
   }
   finish();
 }
-trimPartition(right,central[0],false);
-trimPartition(left,upper[0],true);
-trimPartition(upper,left[0],true);
-trimPartition(lower,left[1],true);
+trimPartition(right,central[0],false,'הקו הימני של המחיצה האנכית המרכזית',[410,230]);
+trimPartition(left,upper[0],true,'הקו העליון של המחיצה האופקית שמעל החדר הקטן משמאל',[150,300]);
+trimPartition(upper,left[0],true,'הקו הימני של המחיצה האנכית הקצרה בצד שמאל של הדירה',[200,240]);
+trimPartition(lower,left[1],true,'הקו השמאלי של המחיצה האנכית הקצרה בצד שמאל של הדירה',[190,166],'lower-partition-trim');
 // At each junction the adjoining partition faces bound the short piece being removed.
 selectTool('Trim','Modify','במצב Quick לוחצים על קטעי הקיר הקצרים שסוגרים את מפגשי המחיצות. מגדילים כל חיבור לפני החיתוך.','Select object to trim');
 export const firstJunctionCut=frames.length;

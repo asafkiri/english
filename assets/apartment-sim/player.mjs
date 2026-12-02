@@ -149,6 +149,8 @@ function oldChapterOffset(section,offset){
 function initialStep(){
   const key=location.hash.slice(1);
   if(key==='junction-cuts')return firstJunctionCut;
+  const bookmarked=frames.findIndex(frame=>frame.bookmark===key);
+  if(bookmarked>=0)return bookmarked;
   const practice=chapters.find(ch=>ch.id===key);
   if(practice)return practice.at;
   const shortcut={fonts:fontChapter,transfer:'העברת הקירות לטמפלט חשמל',doors:'דלת הכניסה מבלוק מוכן',windows:'בחירת חלונות מוכנים והצבתם'}[location.hash.slice(1)];
