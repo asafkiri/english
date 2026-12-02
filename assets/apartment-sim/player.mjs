@@ -1,8 +1,8 @@
-import {frames,chapters,firstJunctionCut} from './timeline.mjs?v=scalemenu';
+import {frames,chapters,firstJunctionCut} from './timeline.mjs?v=measure2';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,positionBlockGrid} from './display.mjs?v=scalemenu';
+import {display,positionBlockGrid} from './display.mjs?v=measure2';
 import {mountHardware} from './hardware.js';
 import {showClickPointer} from './pointer.mjs?v=palette4';
 const el=id=>document.getElementById(id);

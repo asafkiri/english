@@ -1,8 +1,8 @@
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
 import {layerManager,layerMenu} from './layers.mjs?v=template2';
-import {mountRibbon} from './ribbon.mjs?v=template2';
+import {mountRibbon} from './ribbon.mjs?v=measure2';
 import {updateStatus} from './status.mjs';
-import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs?v=scalemenu';
+import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs?v=measure2';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
 const pos=p=>p[0]+' '+(-p[1]);
@@ -33,7 +33,7 @@ const find=id=>document.getElementById(id);
 const ribbon=mountRibbon(find('cadRibbon'));
 const menus={
   insertMenu:['Insert','Recent Blocks…','Favorite Blocks…','Blocks from Libraries…'],
-  measure:['Measure','Distance','Radius','Angle','Area'],
+
   styles:['Dimension Style','my dim 1-100','my dim 1-20','my dim 1-5','my dim 1-50']
 };
 function blockTile(name,choice){
@@ -140,6 +140,13 @@ function snapMenu(choice,temporary=false){
   const shortcuts=commands.map(name=>'<div class="snap-row '+(choice===name?'chosen':'')+'">'+name+'</div>').join('');
   return shortcuts+snaps.map(([name,path],i)=>'<div class="snap-row '+(choice===name?'chosen':'')+'"><i>'+(!temporary&&i<10?'✓':'')+'</i><svg viewBox="0 0 17 17" aria-hidden="true"><path d="'+path+'"/></svg>'+name+'</div>').join('')+(temporary?'<div class="snap-row">None</div>':'')+'<div class="snap-settings">'+(temporary?'Osnap Settings…':'Object Snap Settings…')+'</div>';
 }
+function utilitiesMenu(frame){
+  const paths={Quick:'',Distance:'M3 6h20m-17-3L3 6l3 3m14-6 3 3-3 3',Radius:'M7 9a6 6 0 1 0 12 0a6 6 0 1 0-12 0m6 0-5-4',Angle:'M4 14V2m0 2q9 0 12 10',Area:'M3 14V2l18 12z',Volume:'M6 4c0-4 12-4 12 0s-12 4-12 0v9c0 4 12 4 12 0V4'};
+  const icon=name=>'<svg viewBox="0 0 26 21" aria-hidden="true"><path d="'+paths[name]+'" fill="none" stroke="#e0ebf7"/><path d="M2 15h22v5H2z" fill="#eac486"/><path d="M5 15v3m3-3v2m3-2v3m3-3v2m3-2v3m3-3v2" stroke="#86704c"/></svg>';
+  const header='<div class="measure-head"><div class="'+(frame.popup==='utilities'?'chosen':'')+'">'+icon('Quick')+'Measure ▾</div><small>▧<br>▣<br>▦</small></div>';
+  if(frame.popup==='utilities')return header+'<div>◎ ID Point</div><div>✎ Point Style…</div><small>Utilities</small>';
+  return header+Object.keys(paths).map(name=>'<div class="measure-row '+(name===frame.choice?'chosen':'')+'">'+icon(name)+name+'</div>').join('');
+}
 function panel(frame) {
   const pop=find('pop'),choice=frame.choice;
   let menu=frame.popup;
@@ -147,11 +154,13 @@ function panel(frame) {
   if(!menu || (frame.mouse && frame.point && menu!=='from')){pop.hidden=true;return;}
   const blocks=menu==='doors'||menu==='windows';
   const files=Object.hasOwn(fileLocations,menu);
-  const host=(menu==='manager'||menu==='layers'||menu==='insertMenu'||blocks)?find('cadRibbon').parentElement:canvas.parentElement;
+  const utilities=menu==='utilities'||menu==='measure';
+  const host=(utilities||menu==='manager'||menu==='layers'||menu==='insertMenu'||blocks)?find('cadRibbon').parentElement:canvas.parentElement;
   if(pop.parentElement!==host)host.append(pop);
-  pop.className='cad-popup '+(menu==='insertMenu'?'insert-gallery':menu==='manager'?'layer-manager':menu==='layers'?'layer-menu':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='from'?'snap-menu temporary-snaps':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
+  pop.className='cad-popup '+(utilities?'utilities-menu':menu==='insertMenu'?'insert-gallery':menu==='manager'?'layer-manager':menu==='layers'?'layer-menu':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='from'?'snap-menu temporary-snaps':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
   if(menu==='osnap'||menu==='from')pop.innerHTML=snapMenu(choice,menu==='from');
   else if(menu==='insertMenu')pop.innerHTML=insertGallery(frame);
+  else if(utilities)pop.innerHTML=utilitiesMenu(frame);
   else if(files)pop.innerHTML=filePicker(menu,choice);
   else if(menu==='manager')pop.innerHTML=layerManager(frame);
   else if(menu==='layers')pop.innerHTML=layerMenu(frame);
@@ -164,7 +173,7 @@ function panel(frame) {
   }
   pop.hidden=false;
   if(blocks)positionBlockGrid(pop,frame);
-  if(menu==='insertMenu')positionRibbonMenu();
+  if(menu==='insertMenu'||utilities)positionRibbonMenu();
   if(menu==='layers'){
     positionRibbonMenu();
     const item=pop.querySelector('.chosen');
@@ -174,9 +183,10 @@ function panel(frame) {
 function positionRibbonMenu(){
   const menu=find('pop');
   const insert=menu.classList.contains('insert-gallery');
-  if(menu.hidden||(!insert&&!menu.classList.contains('layer-menu')))return;
+  const utilities=menu.classList.contains('utilities-menu');
+  if(menu.hidden||(!utilities&&!insert&&!menu.classList.contains('layer-menu')))return;
   const host=menu.parentElement, bounds=host.getBoundingClientRect();
-  const field=find('cadRibbon').querySelector('.cad-ribbon-overview [data-command="'+(insert?'Insert':'Layers')+'"]').getBoundingClientRect();
+  const field=find('cadRibbon').querySelector('.cad-ribbon-overview [data-command="'+(utilities?'Utilities':insert?'Insert':'Layers')+'"]').getBoundingClientRect();
   host.style.setProperty('--layer-left',Math.max(0,Math.min(host.clientWidth-menu.offsetWidth,field.left-bounds.left-host.clientLeft))+'px');
   host.style.setProperty('--layer-top',(field.bottom-bounds.top-host.clientTop)+'px');
 }

@@ -1079,3 +1079,11 @@ main {
 .cad-popup.temporary-snaps {right:auto;bottom:auto;transform:none}
 
 .scale-mode {padding:1px 5px; border:1px solid #839cb7; background:#496789;}
+
+.cad-popup.utilities-menu {direction:ltr;text-align:left;top:var(--layer-top);left:var(--layer-left);transform:none;min-width:0;width:8em;max-height:calc(100% - var(--layer-top));overflow:auto;box-sizing:border-box;padding:3px;background:#384d69;color:white;border:1px solid #223149;border-radius:0;font:12px/1.35 Arial,sans-serif;z-index:3;}
+.utilities-menu svg {width:24px;height:20px;}
+.measure-head {display:flex;align-items:center;justify-content:space-around;background:#30435d;}
+.measure-head svg {display:block;margin:auto;}
+.measure-head>div {text-align:center;padding:4px;}
+.measure-row {display:flex;align-items:center;gap:4px;padding:4px 2px;}
+.cad-popup.utilities-menu .chosen {background:#283e59;outline:2px solid #ffcf76;outline-offset:-2px;border:0;}
