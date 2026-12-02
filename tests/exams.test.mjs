@@ -80,6 +80,25 @@ test('2024 and 2025 keep the distinct forms, shared sittings and original pages'
   assert.deepEqual(q.original.map(scan => scan.page), [3, 4]);
 });
 
+test('the 2025 network-loss example pairs the worked values with their explanations', () => {
+  const question = read('content/exams/2025/summer-a.json').find(q => q.number === 7);
+  const firstPart = question.solution.split('<h3>')[1];
+  const steps = firstPart.split('<div class="calc-step">');
+  const introduction = steps.shift();
+  assert.match(introduction, /20/);
+  assert.match(introduction, /22/);
+  const calculations = steps.map(step => {
+    const [note, work] = step.split('<div class="calc-work">');
+    assert.match(note, /class="calc-note"/);
+    assert.match(note, /[א-ת]/);
+    assert.ok(work?.includes('class="tex-block"'));
+    return work;
+  });
+  assert.ok(calculations.some(work => /10.*0\.8.*8/.test(work)));
+  assert.ok(calculations.some(work => work.includes('31.79')));
+  assert.ok(calculations.some(work => work.includes('31.30')));
+});
+
 test('all questions are reachable by exam, primary topic and secondary subpart', async () => {
   const home = await examPage([]);
   const years = await examPage(['papers']);
