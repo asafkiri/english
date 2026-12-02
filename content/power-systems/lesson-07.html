@@ -1097,7 +1097,7 @@
 <section id="ex3-e" data-title="תרגיל 3, סעיף ה: נתק ב־B">
   <h2>תרגיל 3, סעיף ה | נתק ב־B</h2>
   <p class="lead" id="ex3-e-lead">B נמצא <strong>אחרי</strong> הסתעפות האיפוס. לכן כוכב העומסים מתנתק גם מענף האדמה.</p>
-  <figure id="neutral-cut-demo" data-study-view="b" class="figure">
+  <figure id="neutral-cut-demo" data-study-view="intact" class="figure">
     <svg class="dia" viewBox="0 0 380 254" role="img" aria-label="תרשים נקודות האפס, ההארקות והנתק. בחירת B או X משנה את מקום החיתוך ואת מסלול החזרה המחובר לכוכב העומסים.">
       <rect class="field" x="10" y="22" width="86" height="96" rx="6"/>
       <text class="lbl blue" x="53" y="42" text-anchor="middle">שנאי מזין</text>
@@ -1166,10 +1166,15 @@
     <figcaption class="small muted">עקוב מכוכב העומסים N₂ לכיוון השנאי. אפשר לגעת ב־B או ב־X בשרטוט.</figcaption>
     <div class="study-controls" role="group" aria-label="מיקום הנתק באפס">
       <button type="button" class="btn ghost" data-view="intact" data-note="יש דרך מתכתית רציפה מ־N₂ ל־N₁ לאורך מוליך האפס.">אפס שלם</button>
-      <button type="button" class="btn ghost" data-view="b" data-note="זה המצב בשאלה. מתחילים ב־N₂ ונעצרים בחתך לפני שמגיעים להסתעפות A. המעטפת עדיין מוארקת, אבל כוכב העומסים צף.">נתק ב־B</button>
+      <button type="button" class="btn ghost" data-view="b" data-note="זה המצב בשאלה. מתחילים ב־N₂ ונעצרים בחתך לפני שמגיעים להסתעפות A. המעטפת עדיין מוארקת, אבל כוכב העומסים צף.">נתק את האפס ב־B</button>
       <button type="button" class="btn ghost" data-view="x" data-note="תרחיש השוואה. מ־N₂ עדיין מגיעים ל־A. משם אפשר לרדת דרך C ואלקטרודת המתקן ולחזור דרך האדמה ואלקטרודת השנאי אל N₁.">נתק ב־X</button>
     </div>
     <p class="study-status" role="status" aria-live="polite"></p>
+    <table><caption>המתח על כל עומס (בוולט)</caption><thead><tr><th>עומס</th><th>מתח כעת</th><th>שינוי לעומת אפס שלם</th></tr></thead><tbody>
+<tr><th scope="row"><bdi>Z₁</bdi></th><td><span data-layer="intact">230.9</span><span data-layer="b">387.6</span><span data-layer="x">287.6</span></td><td><span data-layer="intact">ללא שינוי</span><span data-layer="b">עלייה של 156.6</span><span data-layer="x">עלייה של 56.7</span></td></tr>
+<tr><th scope="row"><bdi>Z₂</bdi></th><td><span data-layer="intact">230.9</span><span data-layer="b">70.5</span><span data-layer="x">163.0</span></td><td><span data-layer="intact">ללא שינוי</span><span data-layer="b">ירידה של 160.4</span><span data-layer="x">ירידה של 67.9</span></td></tr>
+<tr><th scope="row"><bdi>Z₃</bdi></th><td><span data-layer="intact">230.9</span><span data-layer="b">332.3</span><span data-layer="x">257.5</span></td><td><span data-layer="intact">ללא שינוי</span><span data-layer="b">עלייה של 101.4</span><span data-layer="x">עלייה של 26.6</span></td></tr>
+</tbody></table>
     <details class="study-equation"><summary>מה נכנס לחישוב?</summary>
       <p data-layer="intact">בחיבור האידיאלי שבתרגיל מתח N₂ ביחס ל־N₁ הוא אפס. על כל עומס מתקבל מתח הפאזה, כ־231 וולט.</p>
       <div data-layer="b"><p>B הוא הנתק בשאלה המקורית. במכנה של מילמן נסכמות שלוש מוליכויות העומסים בלבד.</p>
