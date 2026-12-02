@@ -61,8 +61,9 @@
 .layer-grid svg,.layer-option svg { display:inline-block; vertical-align:middle; width:1em; height:1em; }
 .layer-swatch { display:inline-block; width:.8em; height:.8em; border:1px solid #c4d3e3; margin-inline-end:.3em; vertical-align:middle; }
 .cad-popup.layer-menu {
-  width:max-content; min-width:9em; left:44%; top:0; transform:none;
-  padding:2px; max-height:96%; overflow:auto;
+  width:max-content; min-width:9em; left:var(--layer-left,44%); top:var(--layer-top,0px); transform:none; z-index:3;
+  background:#415974; border-radius:0;
+  padding:2px; max-height:calc(98% - var(--layer-top,0px)); overflow:auto;
 }
 .layer-option { display:flex; align-items:center; gap:.3em; padding:.12em .5em; }
 .cad-popup.layer-menu .chosen,.layer-manager .chosen { outline:2px solid #ffcd61; outline-offset:-2px; background:#206b92; border:0; }
