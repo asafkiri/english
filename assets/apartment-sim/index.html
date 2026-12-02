@@ -29,7 +29,13 @@
   <div class="view-actions"><button id="inspectDrawing" type="button">הגדלת השרטוט</button><button id="inspectStatus" type="button">הגדלת שורת המצב</button></div>
 </div>
 <aside class="guide">
-  <div class="current"><div class="stepmeta"><span id="sectionName"></span><bdi id="chapterCount"></bdi></div><div id="instruction" aria-live="polite" aria-atomic="true"><h2 id="stepTitle"></h2><p id="detail"></p><span id="inputBadge" hidden dir="auto"></span></div></div>
+  <div class="current"><div class="stepmeta"><span id="sectionName"></span><bdi id="chapterCount"></bdi></div><div id="instruction" aria-live="polite" aria-atomic="true"><h2 id="stepTitle"></h2><p id="detail"></p><span id="inputBadge" hidden dir="auto"></span></div>
+    <details id="dynamicInputHelp" hidden>
+      <summary>לא רואים את הכפתור?</summary>
+      <p>באוטוקאד לחצו על ☰ בקצה הימני של שורת המצב, בתחתית המסך. אם חסר ✓ ליד <bdi>Dynamic Input</bdi>, לחצו על השורה כדי להציג את הכפתור.</p>
+      <p>סגרו את התפריט. אם הכפתור בשורת המצב כחול, לחצו עליו פעם אחת כדי לכבות את הקלט הדינמי. כשהכפתור אפור אפשר להמשיך.</p>
+    </details>
+  </div>
   <p class="practice-fallback" id="practiceFallback" hidden>את תרגילי ההמשך אפשר לקרוא <a href="../../#/technical-drawing/3/text" target="_top">בשיעור המלא</a>.</p>
   <details class="reference" open><summary>מפת הדירה</summary><svg id="map" role="img" aria-label="תוכנית היעד ומסגרת אזור העבודה"></svg><p id="mapNote"></p></details>
 </aside>
