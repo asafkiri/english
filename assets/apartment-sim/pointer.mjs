@@ -8,6 +8,8 @@ const caption=pointer.querySelector('b');
 let current, pending=0;
 
 function action(frame){
+  if(frame.practice)return frame.mouse?{selector:'.practice-art',illustration:true,menu:true}:null;
+  if(frame.desktop)return frame.mouse?{selector:'[data-win-target]',label:frame.choice.length<=18?frame.choice:''}:null;
   if(frame.mouse && frame.choice)return {selector:'.cad-popup .chosen',label:frame.choice,menu:true};
   if(frame.target==='status'){
     if(frame.keys==='F12')return {selector:'[data-status="dyn"]',label:'F12'};
@@ -25,7 +27,8 @@ function place(){
   if(!current){pointer.hidden=true;return;}
   const host=document.querySelector('dialog[open]')||screen;
   // The overview precedes its optional mobile close-up. Point to the actual button on the monitor.
-  const target=host.querySelector(current.selector);
+  const anchor=host.querySelector(current.selector);
+  const target=current.illustration?anchor?.shadowRoot.querySelector('[data-sim-click]'):anchor;
   if(!target || !target.getClientRects().length){pointer.hidden=true;return;}
   const rect=target.getBoundingClientRect();
   const bounds=host.getBoundingClientRect();
