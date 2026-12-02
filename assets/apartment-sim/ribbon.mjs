@@ -107,7 +107,7 @@ function topChrome(tab,tool,documentName) {
   let art=box(0,0,ribbonW,33,'#202631')+box(0,33,ribbonW,24,'#252c37');
   art+=box(4,3,24,24,'#b92738',undefined,3)+label(16,22,'A',20,'middle')+down(31,14);
   for(const [i,k] of ['New','Open','Save','Print','Undo','Redo','Share'].entries())art+=mark(k,47+i*25,7,15.5);
-  if(tool==='Open')art+=box(69,4,22,22,'none','#ffd078',2)+aim(80,15);
+  if(tool==='Open')art+=box(69,4,22,22,'none','#ffd078',2)+aim(80,15,22,22);
   art+=label(220,20,'Share',12,'start','#8ac7ef')+label(538,20,'AutoCAD   ·   '+documentName+'.dwg',13,'middle');
   art+=box(ribbonW-404,5,164,22,'#151c25','#3b4858',2)+label(ribbonW-395,19,'Type a keyword or phrase',10.5,'start','#adbacb');
   art+=stroke('M'+(ribbonW-254)+' 18a5 5 0 1 1 .1 0m2-1 4 4',pale,1.6);
@@ -120,13 +120,13 @@ function topChrome(tab,tool,documentName) {
       art+=box(x,33,w,24,'#3d4d60')+box(x+1,33,w-2,2,tool===t?'#ffd078':'#79b8dc');
     }
     art+=label(x+w/2,50,t,12.5,'middle');
-    if(t===tool && t===tab)art+=aim(x+w/2,49);
+    if(t===tool && t===tab)art+=aim(x+w/2,45,w,24);
     x+=w;
   }
   return art;
 }
 // A point in the icon's own coordinate system follows ribbon reflow and magnification.
-const aim=(x,y)=>'<circle data-aim="tool" cx="'+x+'" cy="'+y+'" r=".1" fill="none"/>';
+const aim=(x,y,w=.2,h=.2)=>'<rect data-aim="tool" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" fill="none" pointer-events="none"/>';
 function drawTool(t,frame) {
   const {x,y,w,h}=t, active=t.name===frame.tool;
   let body='<g data-command="'+safe(t.name)+'"><title>'+safe(t.name)+'</title>';
