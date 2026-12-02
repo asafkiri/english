@@ -309,7 +309,7 @@
           <h2 id="practice-heading">הכנה למה״ט</h2>
           <div class="folder-grid">
             ${folderTile('#/guides', 'blue', icon('book'), 'לימוד עצמאי', 'מערכות הספק לפי נושאים', 'הסברים ודוגמאות פתורות')}
-            ${folderTile('#/exams', 'amber', icon('exam'), 'בחינות קודמות', 'מאגר שאלות מה״ט', 'תרגול לפי נושא או מועד')}
+            ${folderTile('#/exams', 'amber', icon('exam'), 'בחינות קודמות', 'מאגר שאלות מה״ט', 'לפי נושא, מועד או מספר שאלון')}
           </div>
         </section>
       </div>`;

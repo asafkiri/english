@@ -18,16 +18,31 @@ function readJSON(path) {
 
 const paperPath = paper => paper.year + '/' + paper.id;
 const paperLabel = paper => paper.name + ' · ' + paper.year;
-const paperCodes = paper => paper.codes?.length > 1
-  ? 'שאלונים ' + paper.codes.join(' / ')
-  : 'שאלון ' + (paper.codes?.[0] || 90624);
+const codesOf = paper => paper.codes?.length ? paper.codes : [90624];
+const paperCodes = paper => codesOf(paper).length > 1
+  ? 'שאלונים ' + codesOf(paper).join(' / ')
+  : 'שאלון ' + codesOf(paper)[0];
+const paperNumber = paper => new URL(paper.source).searchParams.get('examName') || '';
+const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+const normalizePaperQuery = value => String(value).normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/[\s/–—-]+/g, '');
+const searchPath = query => root + '/search' + (query ? '/' + encodeURIComponent(query) : '');
+const searchSuffix = query => query ? '?search=' + encodeURIComponent(query) : '';
 const questionsOf = paper => readJSON(paperPath(paper) + '.json');
 const quantity = n => n === 1 ? 'שאלה אחת' : n === 2 ? 'שתי שאלות' : n + ' שאלות';
 const topicPath = topic => root + '/topic/' + topic;
 const linkBack = (href, label) => ({ href, label });
 const tabs = current => `<nav class="bank-tabs" aria-label="דרך התרגול">
   <a href="${root}" ${current === 'topics' ? 'aria-current="page"' : ''}>לפי נושא</a>
-  <a href="${root}/papers" ${current === 'papers' ? 'aria-current="page"' : ''}>לפי שנה ומועד</a></nav>`;
+  <a href="${root}/papers" ${current === 'papers' ? 'aria-current="page"' : ''}>לפי שנה ומועד</a>
+  <a href="${root}/search" ${current === 'search' ? 'aria-current="page"' : ''}>לפי מספר שאלון</a></nav>`;
+
+// A paper can belong to more than one questionnaire; keep every sitting distinct.
+export function searchPapers(catalog, value) {
+  const query = normalizePaperQuery(value);
+  if (!/^\d+$/.test(query)) return [];
+  return catalog.papers.filter(paper =>
+    [...codesOf(paper), paperNumber(paper)].some(code => String(code).includes(query)));
+}
 
 function heading(title, caption) {
   return `<header class="page-head bank-head"><h1 tabindex="-1">${title}</h1><p class="muted">${caption}</p></header>`;
@@ -54,12 +69,84 @@ function questionList(items, hrefFor, labels, topic) {
   }).join('')}</ol>`;
 }
 
-function paperList(catalog) {
+function paperList(catalog, search = '') {
   const years = [...new Set(catalog.papers.map(p => p.year))].sort((a, b) => b - a);
   return years.map(year => `<section><h2 class="list-title">${year}</h2>
     <div class="bank-grid">${catalog.papers.filter(p => p.year === year).map(p =>
-      `<a class="card bank-choice" href="${root}/${paperPath(p)}"><strong>${p.name}</strong>
-      <span class="muted small">${paperCodes(p)}</span></a>`).join('')}</div></section>`).join('');
+      `<a class="card bank-choice${search ? ' bank-paper-result' : ''}" href="${root}/${paperPath(p)}${searchSuffix(search)}"><strong>${p.name}</strong>
+      <span class="muted small">${paperCodes(p)}</span>
+      ${search ? `<span class="small muted">מספר מלא: <bdi>${escapeHTML(paperNumber(p))}</bdi></span>` : ''}</a>`).join('')}</div></section>`).join('');
+}
+
+function paperSearchResults(catalog, value) {
+  const query = normalizePaperQuery(value);
+  const papers = searchPapers(catalog, query);
+  const status = !query ? 'הקלידו מספר שאלון או בחרו מספר מהרשימה למעלה.'
+    : !papers.length ? 'לא נמצאו מבחנים מתאימים במאגר. בדקו את המספר או נסו להקליד רק חלק ממנו.'
+    : papers.length === 1 ? 'נמצא מבחן אחד. לחצו עליו לפתיחת השאלות והפתרונות.'
+    : `נמצאו ${papers.length} מבחנים. בחרו את השנה והמועד הרצויים.`;
+  return { status, html: paperList({ papers }, query) };
+}
+
+function paperSearch(catalog, value) {
+  const codes = [...new Set(catalog.papers.flatMap(codesOf))];
+  const results = paperSearchResults(catalog, value);
+  return `<section class="bank-search" aria-labelledby="bank-search-title">
+    <h2 id="bank-search-title">חיפוש לפי מספר שאלון</h2>
+    <form class="card bank-search-form" role="search" aria-labelledby="bank-search-title">
+      <label for="bank-paper-number">מספר שאלון</label>
+      <div class="bank-search-field">
+        <input id="bank-paper-number" name="paper-number" type="search" inputmode="numeric" enterkeyhint="search"
+          dir="ltr" placeholder="${codes[0]}" value="${escapeHTML(value)}" autocomplete="off" spellcheck="false"
+          aria-describedby="bank-search-hint" aria-controls="bank-search-results">
+        <button class="btn ghost" type="reset">ניקוי</button>
+      </div>
+      <p id="bank-search-hint" class="small muted">אפשר להקליד סמל שאלון, מספר מלא של מבחן או חלק מהמספר. התוצאות מתעדכנות בזמן ההקלדה.</p>
+      <div class="bank-search-examples" aria-label="חיפוש מהיר לפי סמל שאלון">
+        <span class="small muted">חיפוש מהיר:</span>
+        ${codes.map(code => `<button class="btn ghost" type="button" data-paper-code="${code}">שאלון <bdi>${code}</bdi></button>`).join('')}
+      </div>
+    </form>
+    <p class="bank-search-status" role="status" aria-live="polite" aria-atomic="true">${results.status}</p>
+    <div id="bank-search-results">${results.html}</div>
+  </section>`;
+}
+
+function preparePaperSearch(container) {
+  const form = container.querySelector('.bank-search-form');
+  if (!form) return;
+  const input = form.querySelector('input');
+  const results = container.querySelector('#bank-search-results');
+  const status = container.querySelector('.bank-search-status');
+  // examPage already loaded this catalog; typing never fetches question files.
+  readJSON('catalog.json').then(catalog => {
+    if (!form.isConnected) return;
+    const update = () => {
+      const next = paperSearchResults(catalog, input.value);
+      results.innerHTML = next.html;
+      status.textContent = next.status;
+      // Keep focus/caret in place and restore the query on browser Back or reload.
+      history.replaceState(history.state, '', searchPath(input.value.trim()));
+    };
+    input.addEventListener('input', update);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      update();
+      results.querySelector('a')?.focus();
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      input.value = '';
+      update();
+      input.focus();
+    });
+    for (const button of form.querySelectorAll('[data-paper-code]')) {
+      button.addEventListener('click', () => {
+        input.value = button.dataset.paperCode;
+        update();
+      });
+    }
+  });
 }
 
 function topicList(items, labels) {
@@ -114,9 +201,10 @@ const pageViewer = `<dialog class="bank-viewer" aria-labelledby="bank-viewer-lab
   <div class="bank-viewer-scroll" dir="ltr" tabindex="0" aria-label="העמוד המוגדל"><img alt=""></div>
 </dialog>`;
 
-function exercisePage(paper, questions, q, labels, topic) {
+function exercisePage(paper, questions, q, labels, topic, search = '') {
   const base = (topic ? topicPath(topic) : root) + '/' + paperPath(paper);
-  const backHref = topic ? topicPath(topic) : base;
+  const suffix = searchSuffix(search);
+  const backHref = topic ? topicPath(topic) : base + suffix;
   const backLabel = topic ? labels[topic] : paperLabel(paper);
   const index = questions.indexOf(q);
   const continuations = q.original ? q.original.slice(1).map(scan => scan.page) : paper.continuations?.[q.number] || [];
@@ -129,11 +217,11 @@ function exercisePage(paper, questions, q, labels, topic) {
   const nearby = [[questions[index - 1], 'השאלה הקודמת'], [questions[index + 1], 'השאלה הבאה']];
   // Adjacent question links follow the original paper and retain its order.
   const nav = nearby.filter(([item]) => item).map(([item, label]) =>
-    `<a class="btn ghost" href="${root}/${paperPath(paper)}/${item.number}">${label} במבחן · ${item.number}</a>`).join('');
+    `<a class="btn ghost" href="${root}/${paperPath(paper)}/${item.number}${suffix}">${label} במבחן · ${item.number}</a>`).join('');
   return {
     title: q.title, back: linkBack(backHref, 'חזרה אל ' + backLabel),
     html: `<article class="bank-exercise">
-      <a class="bank-parent" href="${root}/${paperPath(paper)}">${paperLabel(paper)}</a>
+      <a class="bank-parent" href="${root}/${paperPath(paper)}${suffix}">${paperLabel(paper)}</a>
       <header class="page-head bank-head"><p class="muted">${paperCodes(paper)}</p><h1 tabindex="-1">שאלה ${q.number}</h1></header>
       <section class="card bank-original" aria-label="השאלה המקורית של מה״ט">
       ${q.original ? originalPages(paper, q) : q.prompt}
@@ -199,6 +287,7 @@ function prepareOriginalViewer(container) {
 
 // Give dense diagrams room for their original labels on a narrow screen.
 export function prepareExamContent(container) {
+  preparePaperSearch(container);
   const report = container.querySelector('[data-report-question]');
   if (report) {
     const address = document.getElementById('contact-link').href.split('?')[0];
@@ -247,11 +336,25 @@ export function prepareExamContent(container) {
 }
 
 export async function examPage(parts) {
+  // Only paper/question URLs use a search return hint. Search terms themselves
+  // remain plain route segments and are escaped before rendering.
+  let search = '';
+  if (parts[0] !== 'search' && parts.at(-1)?.includes('?')) {
+    const [segment, params] = parts.at(-1).split('?');
+    const query = normalizePaperQuery(new URLSearchParams(params).get('search') || '');
+    if (/^\d+$/.test(query)) search = query;
+    parts = [...parts.slice(0, -1), segment];
+  }
   const catalog = await readJSON('catalog.json');
   const labels = catalog.topics;
   const title = 'מאגר שאלות מה״ט';
   const back = linkBack('#/', 'חזרה לדף הבית');
   const intro = heading(title, 'מערכות הספק ומתקני חשמל · הנדסאים');
+  if (parts[0] === 'search') {
+    if (parts.length > 2) return null;
+    return { title: 'חיפוש לפי מספר שאלון', back,
+      html: intro + tabs('search') + paperSearch(catalog, parts[1] || '') };
+  }
   if (parts.length === 1 && parts[0] === 'papers') {
     return { title, back, html: intro + tabs('papers') + paperList(catalog) };
   }
@@ -274,12 +377,12 @@ export async function examPage(parts) {
   if (path.length === 3) {
     const q = questions.find(item => String(item.number) === path[2]);
     if (!q || (topic && q.topic !== topic && !q.also.some(t => t.topic === topic))) return null;
-    return exercisePage(paper, questions, q, labels, topic);
+    return exercisePage(paper, questions, q, labels, topic, search);
   }
   return {
-    title: paperLabel(paper), back: linkBack(root + '/papers', 'חזרה לשנים ולמועדים'),
+    title: paperLabel(paper), back: search ? linkBack(searchPath(search), 'חזרה לתוצאות החיפוש') : linkBack(root + '/papers', 'חזרה לשנים ולמועדים'),
     html: heading(paperLabel(paper), 'מערכות הספק ומתקני חשמל · ' + paperCodes(paper))
       + `<p class="bank-instructions">${paper.instructions} · ${sourceLink(paper)}</p>`
-      + questionList(questions.map(q => ({paper, q})), (p, q) => root + '/' + paperPath(p) + '/' + q.number, labels)
+      + questionList(questions.map(q => ({paper, q})), (p, q) => root + '/' + paperPath(p) + '/' + q.number + searchSuffix(search), labels)
   };
 }
