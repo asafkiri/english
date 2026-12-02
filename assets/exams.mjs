@@ -120,6 +120,9 @@ function exercisePage(paper, questions, q, labels, topic) {
   const backLabel = topic ? labels[topic] : paperLabel(paper);
   const index = questions.indexOf(q);
   const continuations = q.original ? q.original.slice(1).map(scan => scan.page) : paper.continuations?.[q.number] || [];
+  const calculator = q.solution.includes('class="calc-conversion"')
+    ? ' · מקשי המחשבון לפי <a href="https://support.casio.com/global/en/calc/manual/fx-570ESPLUS_991ESPLUS_en/using_calculation_modes/cmplx.html" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Casio fx-991ES PLUS</bdi></a> <bdi dir="ltr">(CMPLX · DEG)</bdi>'
+    : '';
   const key = paper.solutionSource && q.keyPage
     ? `<p class="bank-source-line"><a class="bank-source" href="${paper.solutionSource}#page=${q.keyPage}" target="_blank" rel="noopener noreferrer">הפתרון שפורסם · עמ׳ ${q.keyPage} ↗</a>${paper.keyNote ? `<small class="muted">${paper.keyNote}</small>` : ''}</p>`
     : '';
@@ -136,7 +139,7 @@ function exercisePage(paper, questions, q, labels, topic) {
       ${q.original ? originalPages(paper, q) : q.prompt}
       <p class="bank-source-line"><span class="small muted">© מה״ט, משרד העבודה</span>${sourceLink(paper, q.page)}${continuations.map(page => sourceLink(paper, page, true)).join('')}</p></section>
       <details class="card bank-answer"><summary><span class="when-closed">הצג פתרון</span><span class="when-open">הסתר פתרון</span></summary>
-      <div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר</p>
+      <div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר${calculator}</p>
       ${q.original && q.prompt ? `<details class="bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary>${q.prompt}</details>` : ''}
       ${q.solution}${key}
       <p class="small muted">ייתכנו טעויות בפתרון. מצאתם טעות? נשמח אם <a data-report-question href="#contact-link" data-paper="${paperLabel(paper)}" data-question="${q.number}" data-path="${root}/${paperPath(paper)}/${q.number}">תדווחו לנו</a>.</p></div></details>

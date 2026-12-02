@@ -164,3 +164,24 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
     assert.equal(await examPage(invalid), null);
   }
 });
+
+test('complex-number steps keep the selected Casio command between the input and the display', async () => {
+  const commands = {rect: 'SHIFT → 2 → 4 → =', polar: 'SHIFT → 2 → 3 → ='};
+  const seen = new Set();
+  for (const paper of catalog.papers) {
+    const path = [String(paper.year), paper.id];
+    for (const q of read('content/exams/' + path.join('/') + '.json')) {
+      const rows = [...q.solution.matchAll(/<span class="calc-conversion" data-to="(\w+)" dir="ltr"><bdi>([^<]+)<\/bdi><kbd>([^<]+)<\/kbd><bdi>([^<]+)<\/bdi><\/span>/g)];
+      assert.equal(rows.length, q.solution.split('class="calc-conversion"').length - 1);
+      for (const [,direction,input,keys,output] of rows) {
+        assert.equal(keys, commands[direction]);
+        assert.match(input, /\d/);
+        assert.match(output, /\d/);
+        seen.add(direction);
+      }
+      const page = await examPage([...path, String(q.number)]);
+      assert.equal(page.html.includes('Casio fx-991ES PLUS'), rows.length > 0);
+    }
+  }
+  assert.deepEqual([...seen].sort(), ['polar','rect']);
+});

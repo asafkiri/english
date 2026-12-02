@@ -1202,6 +1202,27 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
 .calc-work .katex { font-size: 1.05em; }
 .calc-work .tex-block, .calc-work .katex-display > .katex { text-align: left; }
 .calc-work .katex-display > .katex > .katex-html { margin-inline: 0 auto; }
+/* Keep the keystrokes together when a long input wraps on a phone. */
+.calc-conversion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .12em .45em;
+  max-width: 100%;
+  margin-block: .25em;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.calc-conversion > bdi { min-width: 0; overflow-wrap: anywhere; }
+.calc-conversion > kbd {
+  white-space: nowrap;
+  padding-inline: .4em;
+  font-size: .85em;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--blue);
+  border-bottom-width: 2px;
+}
 .bank-content table { border-collapse: collapse; font-size: .96rem; }
 .bank-content th, .bank-content td { padding: .4em .6em; border: 1px solid var(--border); }
 .bank-content th { background: var(--surface-2); }
