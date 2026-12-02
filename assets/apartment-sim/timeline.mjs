@@ -381,7 +381,7 @@ for(const [i,[name,side,start,end]] of openings.slice(1).entries()){
   const scaleX=width===120?width/source:1;
   if(scaleX!==1){
     requestScale=true;
-    frame('מבקשים קנה מידה בזמן ההצבה','בתחתית חלונית Blocks מסמנים Scale. בשדה הסמוך בוחרים Scale כדי להזין מקדם נפרד לכל ציר בזמן ההצבה. כך אפשר להגדיל רק את הרוחב.',{mouse:'left',choice:'Scale'});
+    frame('מבקשים קנה מידה בזמן ההצבה','תחת Options מסמנים את התיבה בשורה השנייה. אם בתפריט שלידה כתוב Uniform Scale, פותחים את החץ ובוחרים Scale. כשהתיבה מסומנת וכבר כתוב Scale, ממשיכים לבחירת החלון.',{mouse:'left',choice:'Scale',bookmark:'window-scale-mode'});
   }else if(requestScale){
     requestScale=false;
     frame('מחזירים את מקדמי ההכנסה ל־1','לפני החלון הבא מכבים את הבקשה Scale ומוודאים שערכי X, Y ו־Z הם 1. החלון הבא מתאים לפתח במידתו המקורית.',{mouse:'left',choice:'Scale'});
