@@ -1,0 +1,111 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { examPage, searchPapers } from '../assets/exams.mjs';
+
+const root = new URL('../', import.meta.url);
+const read = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
+const catalog = read('content/exams/catalog.json');
+globalThis.fetch = async path => ({ ok: true, json: () => read(path) });
+const ids = papers => papers.map(p => `${p.year}/${p.id}`);
+const paperLinks = html => [...html.matchAll(/href="(#\/exams\/\d{4}\/[^"/]+)"/g)].map(match => match[1]);
+
+test('questionnaire lookup preserves all sittings, shared codes and separate reform papers', () => {
+  const standard = searchPapers(catalog, '90624');
+  assert.equal(standard.length, 20);
+  assert.equal(new Set(ids(standard)).size, 20);
+  assert.deepEqual(ids(standard).filter(id => id.startsWith('2026/')).sort(), [
+    '2026/spring-a', '2026/spring-b', '2026/summer-a', '2026/summer-b',
+  ]);
+
+  const reform = searchPapers(catalog, '97162');
+  assert.deepEqual(ids(reform).sort(), [
+    '2024/summer-a-reform', '2024/summer-b-reform',
+    '2025/spring-a-reform', '2025/spring-b-reform',
+    '2025/summer-a', '2025/summer-b',
+  ]);
+  for (const id of ['2025/summer-a', '2025/summer-b']) {
+    assert.ok(ids(standard).includes(id));
+    assert.equal(ids(reform).filter(found => found === id).length, 1);
+  }
+});
+
+test('partial numbers and pasted spaces or hyphens find the same papers', () => {
+  const standard = ids(searchPapers(catalog, '90624'));
+  for (const query of ['9062', ' 90624 ', '90 624', '906-24']) {
+    assert.deepEqual(ids(searchPapers(catalog, query)), standard, query);
+  }
+  const reform = ids(searchPapers(catalog, '97162'));
+  for (const query of ['9716', ' 971-62 ', '97 162']) {
+    assert.deepEqual(ids(searchPapers(catalog, query)), reform, query);
+  }
+});
+
+test('the full official identifier selects one paper instead of every sitting of its code', () => {
+  for (const query of ['90624312026', '90624-3-1-2026', ' 90624 3 1 2026 ']) {
+    assert.deepEqual(ids(searchPapers(catalog, query)), ['2026/summer-a'], query);
+  }
+  assert.deepEqual(ids(searchPapers(catalog, '97162912025')), ['2025/spring-b-reform']);
+});
+
+test('blank, unknown and nonnumeric queries do not select an arbitrary paper', () => {
+  for (const query of ['', '   ', '---', '00000', 'not-a-code', '"><img src=x onerror=alert(90624)>']) {
+    assert.deepEqual(searchPapers(catalog, query), [], query);
+  }
+});
+
+test('search results link to existing complete papers with the normalized query retained', async () => {
+  const empty = await examPage(['search']);
+  assert.ok(empty);
+  assert.match(empty.html, /<form\b/);
+  assert.match(empty.html, /<input\b/);
+  assert.match(empty.html, /מספר שאלון/);
+  assert.deepEqual(paperLinks(empty.html), []);
+
+  const unique = await examPage(['search', ' 90624-3-1-2026 ']);
+  assert.ok(unique);
+  assert.deepEqual(paperLinks(unique.html), ['#/exams/2026/summer-a?search=90624312026']);
+
+  const shared = await examPage(['search', '97162']);
+  assert.deepEqual(paperLinks(shared.html).sort(), [
+    '#/exams/2024/summer-a-reform?search=97162',
+    '#/exams/2024/summer-b-reform?search=97162',
+    '#/exams/2025/spring-a-reform?search=97162',
+    '#/exams/2025/spring-b-reform?search=97162',
+    '#/exams/2025/summer-a?search=97162',
+    '#/exams/2025/summer-b?search=97162',
+  ]);
+});
+
+test('opening a paper and its questions retains the search and the original question order', async () => {
+  const paper = await examPage(['2026', 'summer-a?search=90624']);
+  assert.ok(paper);
+  assert.equal(paper.back.href, '#/exams/search/90624');
+  const links = [...paper.html.matchAll(/href="(#\/exams\/2026\/summer-a\/\d+\?search=90624)"/g)]
+    .map(match => match[1]);
+  assert.deepEqual(links, Array.from({ length: 8 }, (_, i) => `#/exams/2026/summer-a/${i + 1}?search=90624`));
+
+  const question = await examPage(['2026', 'summer-a', '1?search=90624']);
+  assert.ok(question);
+  assert.equal(question.back.href, '#/exams/2026/summer-a?search=90624');
+  assert.ok(question.html.includes('href="#/exams/2026/summer-a/2?search=90624"'));
+  assert.match(question.html, /<details class="card bank-answer">/);
+
+  const ordinaryPaper = await examPage(['2026', 'summer-a']);
+  assert.equal(ordinaryPaper.back.href, '#/exams/papers');
+  const ordinaryQuestion = await examPage(['2026', 'summer-a', '1']);
+  assert.equal(ordinaryQuestion.back.href, '#/exams/2026/summer-a');
+});
+
+test('unknown and hostile search text renders safely without matching exams', async () => {
+  for (const query of ['00000', '"><img src=x onerror=alert(90624)>', '<script>alert(90624)</script>', '" onfocus="alert(90624)" autofocus="']) {
+    const page = await examPage(['search', query]);
+    assert.ok(page);
+    assert.deepEqual(paperLinks(page.html), []);
+    assert.doesNotMatch(page.html, /<\s*(?:img|script)\b/i);
+    for (const tag of page.html.match(/<[^>]+>/g)) {
+      const outsideAttributeValues = tag.replace(/"[^"]*"|'[^']*'/g, '""');
+      assert.doesNotMatch(outsideAttributeValues, /\son(?:error|focus|load)\s*=/i);
+    }
+  }
+});
