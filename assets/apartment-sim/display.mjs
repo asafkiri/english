@@ -2,7 +2,7 @@
 import {layerManager,layerMenu} from './layers.mjs?v=template2';
 import {mountRibbon} from './ribbon.mjs?v=template2';
 import {updateStatus} from './status.mjs';
-import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs?v=template2';
+import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs?v=blocks3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
 const pos=p=>p[0]+' '+(-p[1]);
@@ -41,7 +41,7 @@ function blockTile(name,choice){
   const picture=door
     ? '<g transform="'+(name.endsWith(' r')?'translate(60 0) scale(-1 1)':'')+'"><path d="M10 35V5h2v30 M10 5a30 30 0 0 1 30 30 M7 35h3v3H7z M40 35h3v3h-3z"/></g>'
     : '<path d="M4 17h52v9H4z M4 20h52 M4 23h52 M7 17v9m46-9v9"/>';
-  return '<div class="block-tile '+(choice===name?'chosen':'')+'"><svg viewBox="0 0 60 40" aria-hidden="true">'+picture+'</svg>'+name+'</div>';
+  return '<div class="block-tile '+(choice===name?'chosen':'')+'"><svg viewBox="0 0 60 40" aria-hidden="true">'+picture+'</svg>'+(name==='door 70 r'?'doot 70 r':name)+'</div>';
 }
 function blockPanel(menu,choice,requestScale,windowExercise){
   const names=menu==='doors'?doorNames:windowExercise?['win 120','win-80']:windowNames;
@@ -49,6 +49,30 @@ function blockPanel(menu,choice,requestScale,windowExercise){
   return '<header>Blocks</header><div class="block-tabs">'+item('Current Drawing','Current Drawing')+'<div>Recent</div><div>Libraries</div></div>'+
     '<div class="block-content"><strong>Current Drawing Blocks</strong><div class="block-grid">'+names.map(name=>blockTile(name,choice)).join('')+'</div>'+
     '<footer><strong>Insertion Options</strong>'+item('Insertion Point','☑ Insertion Point')+item('Scale',requestScale?'☑ Scale　 ☐ Uniform Scale':'☐ Scale　 X 1　 Y 1　 Z 1')+item('Rotation','☑ Rotation')+'<div>☐ Repeat Placement</div></footer></div>';
+}
+// Additional thumbnails visible between the door and window families in the course DWG.
+const gallerySymbols={
+  '11111':'M4 15h52v12H4z M9 21h42',
+  'מאז_דינאמי':'M27 2v10l-4 5 8 5-5 5v11m-8-19 17-6',
+  'מאז_תלת_פאזי':'M30 1v12l-4 4 6 4-3 3v15m-7-20 14-5m-13 8 13-5',
+  'A$C40b91a32':'M14 35l10-12 9 3 9-21m-23 20-5-4',
+  'A$C9136a7dc':'M6 32V8h9m-9 10h8m5 13 7-23 8 23m-12-9h9',
+  'A$Cf76429bd':'M14 18h32v5H14z M17 20h26',
+  MCCB:'M28 2v36m-9-28h15v9H19zm5 13h12v10H24z',
+  'miflas H-T':'M3 24 29 6l28 18z','miflas T':'M6 22h48 M18 10v24 M8 22a10 10 0 1 1 20 0a10 10 0 1 1-20 0',
+  tick:'M10 21h40M30 1v38m-9-8 18-19',tik1:'M10 21h40M30 1v38m-9-8 18-19',
+  'uk-ok': ''
+};
+function insertGallery(frame){
+  const symbols=Object.keys(gallerySymbols);
+  const names=[...symbols.slice(0,6),...doorNames,...symbols.slice(6),...windowNames];
+  const tiles=names.map(name=>{
+    if(!Object.hasOwn(gallerySymbols,name))return blockTile(name,'');
+    const art=name==='uk-ok'?'<text x="2" y="16">U.K=</text><text x="2" y="35">O.K=</text>':'<path d="'+gallerySymbols[name]+'"/>';
+    return '<div class="block-tile"><svg viewBox="0 0 60 40" aria-hidden="true">'+art+'</svg>'+name+'</div>';
+  }).join('');
+  return '<div class="insert-tiles" tabindex="0" aria-label="גלריית בלוקים">'+tiles+'</div><footer>'+
+    menus.insertMenu.slice(1).map(name=>'<div class="'+(frame.choice===name?'chosen':'')+'">'+name+'</div>').join('')+'</footer>';
 }
 const fileLocations={
   thisPC: {path:'שולחן העבודה',entries:[['מסמכים','folder'],['הורדות','folder'],['מחשב זה','computer'],['BLOCKS','folder'],['Fonts','folder'],['טמפלט חשמל.dwg','dwg']]},
@@ -102,10 +126,11 @@ function panel(frame) {
   if(!menu || (frame.mouse && frame.point && menu!=='from')){pop.hidden=true;return;}
   const blocks=menu==='doors'||menu==='windows';
   const files=Object.hasOwn(fileLocations,menu);
-  const host=(menu==='manager'||menu==='layers')?find('cadRibbon').parentElement:canvas.parentElement;
+  const host=(menu==='manager'||menu==='layers'||menu==='insertMenu')?find('cadRibbon').parentElement:canvas.parentElement;
   if(pop.parentElement!==host)host.append(pop);
-  pop.className='cad-popup '+(menu==='manager'?'layer-manager':menu==='layers'?'layer-menu':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='from'?'snap-menu temporary-snaps':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
+  pop.className='cad-popup '+(menu==='insertMenu'?'insert-gallery':menu==='manager'?'layer-manager':menu==='layers'?'layer-menu':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='from'?'snap-menu temporary-snaps':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
   if(menu==='osnap'||menu==='from')pop.innerHTML=snapMenu(choice,menu==='from');
+  else if(menu==='insertMenu')pop.innerHTML=insertGallery(frame);
   else if(files)pop.innerHTML=filePicker(menu,choice);
   else if(menu==='manager')pop.innerHTML=layerManager(frame);
   else if(menu==='layers')pop.innerHTML=layerMenu(frame);
@@ -117,21 +142,23 @@ function panel(frame) {
     pop.innerHTML='<b>'+title+'</b>'+items.map(item=>'<span class="'+(choice===item?'chosen':'')+'">'+item+'</span>').join('');
   }
   pop.hidden=false;
+  if(menu==='insertMenu')positionRibbonMenu();
   if(menu==='layers'){
-    positionLayerMenu();
+    positionRibbonMenu();
     const item=pop.querySelector('.chosen');
     pop.scrollTop=item?Math.max(0,item.offsetTop-(pop.clientHeight-item.offsetHeight)/2):0;
   }
 }
-function positionLayerMenu(){
+function positionRibbonMenu(){
   const menu=find('pop');
-  if(menu.hidden||!menu.classList.contains('layer-menu'))return;
+  const insert=menu.classList.contains('insert-gallery');
+  if(menu.hidden||(!insert&&!menu.classList.contains('layer-menu')))return;
   const host=menu.parentElement, bounds=host.getBoundingClientRect();
-  const field=find('cadRibbon').querySelector('.cad-ribbon-overview [data-command="Layers"]').getBoundingClientRect();
+  const field=find('cadRibbon').querySelector('.cad-ribbon-overview [data-command="'+(insert?'Insert':'Layers')+'"]').getBoundingClientRect();
   host.style.setProperty('--layer-left',Math.max(0,Math.min(host.clientWidth-menu.offsetWidth,field.left-bounds.left-host.clientLeft))+'px');
   host.style.setProperty('--layer-top',(field.bottom-bounds.top-host.clientTop)+'px');
 }
-new ResizeObserver(positionLayerMenu).observe(find('cadRibbon'));
+new ResizeObserver(positionRibbonMenu).observe(find('cadRibbon'));
 const map=find('map'), canvas=find('canvas');
 map.setAttribute('viewBox','-120 -720 1160 840');
 const goal=frames.at(-1).scene.filter(s=>s.type!=='dim').map(s=>shape(s,miniColors[s.color],1)).join('');

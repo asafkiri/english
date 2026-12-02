@@ -71,3 +71,17 @@
   .cad-popup.layer-manager { width:97%; max-width:97%; font-size:11px; }
   .layer-work aside { flex-basis:13%; }
 }
+
+.cad-popup.insert-gallery {
+  box-sizing:border-box; top:var(--layer-top,0px); left:var(--layer-left,40%);
+  transform:none; z-index:3; width:clamp(175px,29%,320px); padding:2px;
+  direction:ltr; text-align:left; color:#eff5ff; background:#3c5272;
+  border:1px solid #233348; border-radius:0; font:12px/1.35 'Segoe UI',Arial,sans-serif;
+}
+.insert-tiles {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:54px; height:108px; overflow-y:auto; scrollbar-color:#22354c #475f80;}
+.insert-tiles .block-tile {display:flex; flex-direction:column; justify-content:center; gap:1px; border:0; font-size:10px; overflow-wrap:anywhere; white-space:normal;}
+.insert-tiles .block-tile svg {width:100%; height:32px; stroke:#e3ebf6; stroke-width:1;}
+.insert-tiles .block-tile text {stroke:none; fill:#eff5ff;}
+.insert-gallery footer {border-top:1px solid #253750; padding-top:2px;}
+.insert-gallery footer div {padding:2px 5px;}
+.insert-gallery footer .chosen {outline:2px solid #ffcf74; outline-offset:-2px; background:#2d4666; border:0;}

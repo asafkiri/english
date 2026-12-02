@@ -270,7 +270,7 @@ function blockPalette(family,first=false){
   const panel=family==='door'?'doors':'windows';
   selectTool('Insert','Block','לוחצים על החץ שמתחת לסמל Insert.','Command:');
   popup='insertMenu';
-  frame('פותחים את חלונית הבלוקים','בתחתית התפריט לוחצים Recent Blocks. החלונית נפתחת מימין למסך.',{mouse:'left',choice:'Recent Blocks…'});
+  frame('פותחים את חלונית הבלוקים','בתפריט שנפתח מתחת ל־Insert אפשר לגלול בין אריחי הדלתות והחלונות. בתרגיל נשתמש באפשרויות ההצבה שבחלונית Blocks. כדי לפתוח אותה לוחצים למטה על Recent Blocks…',{mouse:'left',choice:'Recent Blocks…',bookmark:family==='window'&&first?'insert-gallery':undefined});
   popup=panel;
   frame('עוברים לבלוקים שבשרטוט','לוחצים על הלשונית Current Drawing בצד החלונית. כאן רואים את הבלוקים שכבר נמצאים בקובץ הפתוח.',{mouse:'left',choice:'Current Drawing'});
   if(first){
@@ -282,7 +282,7 @@ function blockPalette(family,first=false){
 }
 function pickBlock(name,panel,detail){
   popup=panel;prompt='Select block';
-  frame('בוחרים '+name,detail,{choice:name,mouse:'left'});
+  frame('בוחרים '+(name==='door 70 r'?'doot 70 r':name),detail,{choice:name,mouse:'left'});
   popup='';prompt='Specify insertion point';
 }
 function insertAt(anchor,angle,makeShapes,detail,report,scaleX=1){
