@@ -57,17 +57,34 @@ const dynamicInputHelp=el('dynamicInputHelp');
 dynamicInputHelp.addEventListener('toggle',()=>{if(dynamicInputHelp.open)stop();});
 let max=frames.length-1;
 let step=0,playing=false,timer=0;
+const speed=el('speed');
+const speedPreference='cad-apartment-playback-speed';
+try{
+  const saved=localStorage.getItem(speedPreference);
+  if([...speed.options].some(option=>option.value===saved))speed.value=saved;
+}catch{}
+let playbackRate=Number(speed.value),nextStepAt=0;
+// The original timing is the 1.5× setting.
+const originalRate=1.5;
 controls.scrub.max=frames.length;
 for(const chapter of chapters) controls.chapter.add(new Option(chapter.name,String(chapter.at)));
 function stop(){
   clearTimeout(timer);playing=false;controls.play.textContent='הפעלה רציפה';controls.play.setAttribute('aria-pressed','false');
 }
-function schedule(){
+function schedule(remainingAtNormalSpeed){
   clearTimeout(timer);if(!playing)return;
   if(step===max){stop();return;}
-  const delay=Math.min(6700,Math.max(2800,frames[step].detail.length*41));
+  const originalDelay=Math.min(6700,Math.max(2800,frames[step].detail.length*41));
+  const delay=(remainingAtNormalSpeed??originalDelay*originalRate)/playbackRate;
+  nextStepAt=performance.now()+delay;
   timer=setTimeout(()=>show(step+1),delay);
 }
+speed.addEventListener('change',()=>{
+  const remaining=Math.max(0,nextStepAt-performance.now())*playbackRate;
+  playbackRate=Number(speed.value);
+  if(playing)schedule(remaining);
+  try{localStorage.setItem(speedPreference,speed.value);}catch{}
+});
 function show(index,persist=true) {
   const before=step;step=Math.max(0,Math.min(max,index));const frame=frames[step];
   const part=chapters.findLastIndex(ch=>ch.at<=step),ch=chapters[part],end=chapters[part+1]?.at||frames.length;
@@ -96,7 +113,9 @@ function show(index,persist=true) {
   el('cadStatus').disabled=alternate;
   el('inspectDrawing').textContent=alternate?'הגדלת המסך':'הגדלת השרטוט';
   el('drawingDialog').querySelector('h2').textContent=alternate?'המסך בהגדלה':'השרטוט בהגדלה';
-  display(step,!reduced&&Math.abs(before-step)===1,step===before+1);input(frame);redrawLarge();showClickPointer(frame);schedule();
+  const durationScale=playing?originalRate/playbackRate:1;
+  display(step,!reduced&&Math.abs(before-step)===1,step===before+1,durationScale);
+  input(frame,durationScale);redrawLarge();showClickPointer(frame);schedule();
 }
 let navigated=false;
 function seek(index){navigated=true;stop();show(index);}
