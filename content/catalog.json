@@ -96,7 +96,7 @@
           "n": 3,
           "title": "מתוכנית דירה לספריית בלוקים",
           "date": "2026-12-01",
-          "summary": "בונים את תוכנית הדירה מדף 19, מתאימים חלונות ודלתות ומוסיפים מידות וכיתוב עברי. מציבים ריהוט מספרייה, מותחים מכונית ומגדירים אותה כבלוק לשימוש חוזר. בסיום מעיינים במקרא סמלים ובדוגמאות ללוחות חשמל.",
+          "summary": "מדריך לכלי השיעור עם סמלים, דוגמאות והמחשות לפני ואחרי. מתרגלים בניית קירות, התאמת דלתות וחלונות, עריכת בלוקים, מידות וכיתוב בהדמיית הדירה מדף 19.",
           "file": "content/technical-drawing/lesson-03.html",
           "audio": null
         }
@@ -984,7 +984,7 @@
       "term": "Rectangle",
       "aliases": ["מלבן", "מסגרת", "ריבוע"],
       "def": "מלבן מפינה לפינה: נקודה ראשונה, ואז @רוחב,גובה, למשל @70,70, ו־Enter.",
-      "where": ["technical-drawing/1/frame", "technical-drawing/2/rect-dims", "technical-drawing/3/plan"]
+      "where": ["technical-drawing/1/frame", "technical-drawing/2/rect-dims", "technical-drawing/3/use-rectangle"]
     },
     {
       "term": "רדיוס וקוטר",
@@ -1056,13 +1056,13 @@
       "term": "Copy",
       "aliases": ["העתקה", "Multiple"],
       "def": "מסמנים, Enter, נקודת בסיס, ואז נקודת יעד אחת או יותר. המקור נשאר; Esc מסיים.",
-      "where": ["technical-drawing/1/copy-steps", "technical-drawing/2/cushions-6"]
+      "where": ["technical-drawing/1/copy-steps", "technical-drawing/2/cushions-6", "technical-drawing/3/use-copy"]
     },
     {
       "term": "Move",
       "aliases": ["הזזה"],
       "def": "כמו Copy, אבל הצורה עצמה עוברת למקום החדש, בגודל ובכיוון המקוריים.",
-      "where": ["technical-drawing/1/move", "technical-drawing/2/move"]
+      "where": ["technical-drawing/1/move", "technical-drawing/2/move", "technical-drawing/3/use-move"]
     },
     {
       "term": "בחירה בחלון",
@@ -1108,9 +1108,9 @@
     },
     {
       "term": "Offset",
-      "aliases": ["מרחק קבוע", "קו מקביל", "העתקה במרחק", "מיקום מחיצה", "עובי מחיצה"],
+      "aliases": ["אופסט", "מרחק קבוע", "קו מקביל", "העתקה במרחק", "מיקום מחיצה", "עובי מחיצה"],
       "def": "יוצר קו מקביל, או קשת ברדיוס אחר סביב אותו מרכז, במרחק קבוע. קובעים מרחק, בוחרים קו או קשת, ולוחצים בצד הרצוי; הפקודה נשארת פעילה.",
-      "where": ["technical-drawing/2/ref-offset", "technical-drawing/3/plan"]
+      "where": ["technical-drawing/2/ref-offset", "technical-drawing/3/use-offset"]
     },
     {
       "term": "Arc",
@@ -1164,7 +1164,7 @@
       "term": "שכבה בשרטוט",
       "aliases": ["Layer", "Layers", "Layer Properties", "נעילת שכבה", "הקפאת שכבה", "Freeze", "Unlock", "Layer Properties Manager"],
       "def": "קבוצת פריטים שאפשר להציג, להסתיר או לנעול יחד, למשל קירות, חלונות ומידות.",
-      "where": "technical-drawing/3/plan"
+      "where": "technical-drawing/3/use-layers"
     },
     {
       "term": "הדמיית בניית תוכנית דירה",
@@ -1176,13 +1176,13 @@
       "term": "הפסקת קו בין שתי נקודות",
       "aliases": ["Break", "First point", "פתיחת פתח לפי קואורדינטות"],
       "def": "בוחרים קו ומציינים את תחילת הקטע ואת סופו. הקטע שביניהם מוסר.",
-      "where": "technical-drawing/3/plan"
+      "where": "technical-drawing/3/use-break"
     },
     {
       "term": "בלוקים בשרטוט הנוכחי",
       "aliases": ["Current Drawing Blocks", "Current Drawing", "דלתות מוכנות", "door 70 l", "door 80 r", "Insertion Options", "Options", "Insertion Point", "אפשרויות הצבה"],
       "def": "רשימת הפריטים שהוגדרו בשרטוט הפתוח. בוחרים דלת או חלון לפי הציור והמידה, מצמידים לנקודה בפתח וקובעים זווית.",
-      "where": "technical-drawing/3/course-blocks"
+      "where": "technical-drawing/3/use-insert"
     },
     {
       "term": "פני הקיר",
@@ -1206,37 +1206,49 @@
       "term": "סיבוב סביב נקודת בסיס",
       "aliases": ["Rotate", "סיבוב דלת", "סיבוב חלון", "מרכז סיבוב"],
       "def": "שינוי כיוון של עצם סביב נקודה שנשארת במקום לאורך הסיבוב.",
-      "where": "technical-drawing/3/door-placement"
+      "where": "technical-drawing/3/use-rotate"
+    },
+    {
+      "term": "מדידת מרחק",
+      "aliases": ["Distance", "Measure", "Utilities", "סרגל", "מדידת פתח"],
+      "def": "בחירת שתי נקודות להצגת המרחק ביניהן. להוספת קו מידה קבוע משתמשים במידה קווית.",
+      "where": "technical-drawing/3/use-distance"
+    },
+    {
+      "term": "שיקוף",
+      "aliases": ["Mirror", "מראה", "היפוך דלת"],
+      "def": "יצירת תמונת מראה ביחס לציר שקובעים בעזרת שתי נקודות. אפשר לשמור את המקור או למחוק אותו.",
+      "where": "technical-drawing/3/use-mirror"
     },
     {
       "term": "חיתוך קווים",
       "aliases": ["Trim", "קיטום", "פתיחת פתח בקיר", "חיתוך שני פני הקיר"],
       "def": "הסרת הקטע שמעבר לגבול שנבחר. בתוכנית דירה חותכים את שני פני הקיר במקום של דלת.",
-      "where": "technical-drawing/3/plan"
+      "where": "technical-drawing/3/use-trim"
     },
     {
       "term": "בלוק",
       "aliases": ["Block", "Block Definition", "Create Block", "מופע בלוק", "Convert to block", "הגדרת בלוק"],
       "def": "אוסף פריטי שרטוט בעלי שם ונקודת בסיס משותפת. אפשר להציב כמה מופעים של אותה הגדרה.",
-      "where": "technical-drawing/3/new-block"
+      "where": "technical-drawing/3/use-create"
     },
     {
       "term": "מתיחה",
-      "aliases": ["Stretch", "הארכת מרכב", "מתיחת חלון"],
+      "aliases": ["Stretch", "סטראץ", "סטרץ", "הארכת מרכב", "מתיחת חלון"],
       "def": "הזזת קצות קווים שנכללו בבחירה חוצה. פריט שנבחר בשלמותו זז כיחידה אחת.",
-      "where": "technical-drawing/3/car"
+      "where": "technical-drawing/3/use-stretch"
     },
     {
       "term": "פירוק בלוק",
-      "aliases": ["Explode", "פיצוץ בלוק", "Allow exploding"],
-      "def": "פירוק מופע שניתן לפירוק לרכיבים המרכיבים אותו, כדי לבחור ולערוך אותם בנפרד.",
-      "where": "technical-drawing/3/car"
+      "aliases": ["Explode", "פיצוץ בלוק", "Allow exploding", "פיצוץ מלבן", "פירוק מלבן", "אקספלוד"],
+      "def": "פירוק מלבן לצלעות נפרדות או מופע בלוק לרכיביו, אם הותר פירוק. לאחר מכן אפשר לבחור כל חלק בנפרד.",
+      "where": "technical-drawing/3/use-explode"
     },
     {
       "term": "מידה קווית",
       "aliases": ["Linear", "DIMLINEAR", "קו מידה"],
       "def": "מדידה שמציגה מרחק אופקי או אנכי בין שתי נקודות נבחרות בשרטוט.",
-      "where": "technical-drawing/3/dimensions"
+      "where": "technical-drawing/3/use-linear"
     },
     {
       "term": "סגנון מידות",
@@ -1254,13 +1266,13 @@
       "term": "מקדם האורך בהצבת חלון",
       "aliases": ["X scale factor", "Uniform Scale", "120/100", "התאמת רוחב חלון"],
       "def": "רוחב הפתח חלקי רוחב הבלוק המקורי. במקדמים נפרדים אפשר לשנות את אורך הבלוק ולשמור על עומקו.",
-      "where": "technical-drawing/3/window"
+      "where": "technical-drawing/3/use-scale-insert"
     },
     {
       "term": "שרשרת מידות",
       "aliases": ["Continue Dimension", "Dimcontinue", "מידה המשכית", "מידות רציפות", "המשך מידה מנקודת אחיזה"],
       "def": "סדרה של מידות צמודות. נקודת הסיום של כל קטע משמשת נקודת התחלה לקטע הבא.",
-      "where": "technical-drawing/3/dimensions"
+      "where": "technical-drawing/3/use-continue"
     },
     {
       "term": "גופן שרטוט",

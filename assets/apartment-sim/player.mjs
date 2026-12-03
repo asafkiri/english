@@ -202,6 +202,15 @@ function oldChapterOffset(section,offset){
 }
 function initialStep(){
   const key=location.hash.slice(1);
+  if(key.startsWith('tool-')){
+    const tool=key.slice(5);
+    // Start repeated tools in the worked example shown in the guide.
+    const example={Stretch:'window-80',Trim:'openings'}[tool];
+    const start=example ? chapters.find(ch=>ch.id===example)?.at : 0;
+    const at=frames.findIndex((frame,index)=>
+      index>=start && frame.target==='tool' && frame.tool===tool);
+    if(at>=0)return at;
+  }
   if(key==='junction-cuts')return firstJunctionCut;
   const bookmarked=frames.findIndex(frame=>frame.bookmark===key);
   if(bookmarked>=0)return bookmarked;
