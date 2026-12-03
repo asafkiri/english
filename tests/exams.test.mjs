@@ -80,20 +80,25 @@ test('2024 and 2025 keep the distinct forms, shared sittings and original pages'
   assert.deepEqual(q.original.map(scan => scan.page), [3, 4]);
 });
 
-test('summer 2025 A gives the same boxed answer in the overview and after each part', () => {
-  const questions = read('content/exams/2025/summer-a.json');
-  for (const [number, count] of [[5, 5], [6, 5], [7, 4], [8, 5]]) {
-    const {solution} = questions.find(q => q.number === number);
-    const [overview, ...parts] = solution.split('<details class="worked-part">');
-    const answers = [...overview.matchAll(/<strong>(<span class="worked-answer-text">.*?)<\/strong>/g)];
-    assert.equal(answers.length, count);
-    assert.equal(parts.length, count);
-    parts.forEach((part, index) => {
-      const result = part.split('<div class="worked-result">')[1];
-      assert.ok(result?.includes(answers[index][1]), 'question ' + number + ', part ' + (index + 1));
-    });
-  }
-});
+for (const [paper, counts] of [
+  ['summer-a', [[5, 5], [6, 5], [7, 4], [8, 5]]],
+  ['summer-b', [[1, 5], [2, 5], [3, 4], [4, 5]]],
+]) {
+  test(`summer 2025 ${paper} repeats each boxed answer after its part`, () => {
+    const questions = read(`content/exams/2025/${paper}.json`);
+    for (const [number, count] of counts) {
+      const {solution} = questions.find(q => q.number === number);
+      const [overview, ...parts] = solution.split('<details class="worked-part">');
+      const answers = [...overview.matchAll(/<strong>(<span class="worked-answer-text">.*?)<\/strong>/g)];
+      assert.equal(answers.length, count);
+      assert.equal(parts.length, count);
+      parts.forEach((part, index) => {
+        const result = part.split('<div class="worked-result">')[1];
+        assert.ok(result?.includes(answers[index][1]), 'question ' + number + ', part ' + (index + 1));
+      });
+    }
+  });
+}
 
 test('the 2025 network-loss example explains the two voltage cases beside their calculations', () => {
   const {solution} = read('content/exams/2025/summer-a.json').find(q => q.number === 7);
