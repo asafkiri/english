@@ -1252,6 +1252,7 @@
         setChrome('other', page.back);
         app.innerHTML = page.html;
         prepareExamContent(app);
+        app.querySelectorAll('figure[data-study-view]').forEach(setupDiagramViews);
         renderMath(app);
         isolateNumbers(app);
         const target = page.target && document.getElementById(page.target);

@@ -1318,12 +1318,14 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
 }
 .worked-result { text-align: center; }
 .worked-result strong { color: var(--teal); }
-.worked-result bdi, .worked-final strong bdi {
+.worked-result > bdi, .worked-final strong > bdi, .worked-answer-text {
   display: block;
   font-weight: 700;
   font-size: 1.08rem;
   font-variant-numeric: tabular-nums;
 }
+.worked-answer-text { text-align: start; }
+.worked-result .worked-answer-text { text-align: center; }
 .worked-final { background: var(--teal-bg); border-width: 3px; }
 .worked-final h3 { margin: 0; font-size: 1.4rem; }
 .worked-final > div {
