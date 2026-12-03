@@ -131,8 +131,23 @@
   const lessonKey = (topic, lesson) => `${topic.id}/${lesson.n}`;
   const lessonHref = (topic, lesson, place) => `#/${topic.id}/${lesson.n}` + (place ? `/${place}` : '');
 
-  function setTitle(title) {
+  let previousMeasuredPage;
+  function measurePage(path) {
+    if (typeof window.gtag !== 'function') return;
+    const url = new URL(location.pathname, location.origin);
+    url.pathname = url.pathname.replace(/(?:index\.html)?$/, '').replace(/\/$/, '') + path;
+    if (url.href === previousMeasuredPage) return;
+    window.gtag('event', 'page_view', {
+      page_location: url.href,
+      page_title: document.title,
+      page_referrer: previousMeasuredPage ?? document.referrer
+    });
+    previousMeasuredPage = url.href;
+  }
+
+  function setTitle(title, measurementPath) {
     document.title = title ? `${title} · ${catalog.site.title}` : catalog.site.title;
+    if (measurementPath) measurePage(measurementPath);
     if (!contactLink) return;
     const pageUrl = location.origin + location.pathname + location.hash;
     const subject = encodeURIComponent(`פנייה בנושא ${document.title}`);
@@ -283,7 +298,7 @@
 
   function showHome() {
     leaveLesson();
-    setTitle(null);
+    setTitle(null, '/');
     setChrome('home');
     const lessons = catalog.topics.flatMap(t => t.lessons.map(l => ({ t, l })));
     const podcasts = lessons.filter(({ l }) => audioParts(l).length).length;
@@ -336,7 +351,7 @@
 
   function showTopic(topic) {
     leaveLesson();
-    setTitle(topic.title);
+    setTitle(topic.title, `/${topic.id}`);
     setChrome('topic', { href: '#/', label: 'חזרה לדף הבית' });
     const n = topic.lessons.length;
     const last = load('last');
@@ -379,7 +394,7 @@
 
   async function showLesson(topic, lesson, place) {
     const key = lessonKey(topic, lesson);
-    setTitle(lesson.title);
+    setTitle(lesson.title, `/${lessonKey(topic, lesson)}`);
     if (shownLesson === key && document.getElementById('lesson-root')) { closeNav(false); goToPlace(place); return; }
     leaveLesson();
     shownLesson = key;
@@ -1233,7 +1248,7 @@
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;
         if (!page) return showNotFound();
-        setTitle(page.title);
+        setTitle(page.title, `/${parts.map(encodeURIComponent).join('/')}`);
         setChrome('other', page.back);
         app.innerHTML = page.html;
         prepareExamContent(app);
