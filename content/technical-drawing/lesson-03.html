@@ -40,6 +40,7 @@
     </symbol>
 <symbol id="tool-stretch" data-labels="Stretch" viewBox="0 0 24 24"><path d="M2 2h10v20H2 M12 2h5l6 20H12" fill="none" stroke="var(--blue)" stroke-width="1.7"/><path d="M7 17h9m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 <symbol id="tool-explode" data-labels="Explode" viewBox="0 0 24 24"><g fill="none" stroke="var(--blue)" stroke-width="1.6"><path d="M2 9h13v13H2z M3 6l5-5h13l-6 5z M18 9l5-5v13l-5 5z"/></g></symbol>
+<symbol id="tool-break" data-labels="Break" viewBox="0 0 24 24"><path class="cad-glyph-stroke" d="M2 19L9 12M15 12L22 5"/><path class="cad-glyph-dash" d="M9 12h6"/><path class="cad-glyph-thin" d="M6 9l6 6m0-6 6 6"/></symbol>
 <symbol id="tool-trim" data-labels="Trim" viewBox="0 0 24 24"><path class="cad-glyph-stroke" d="M3 8h18 M8 4v17 M12 13l7 7m-7 0 7-7"/></symbol>
 <symbol id="tool-rotate" data-labels="Rotate" viewBox="0 0 24 24"><path class="cad-glyph-stroke" d="M7 7a7 7 0 1 1-2 9 M4 3v6h6"/></symbol>
 <symbol id="tool-mirror" data-labels="Mirror" viewBox="0 0 24 24"><path class="cad-glyph-stroke" d="M3 19l6-12v12z M21 19 15 7v12z M12 2v20"/></symbol>
@@ -184,12 +185,221 @@
 </g>
 </defs></svg>
 
-<section id="plan" data-title="בונים את תוכנית הדירה" class="cad-walkthrough">
-  <h2>בונים את תוכנית הדירה</h2>
-<p>המטרה היא להשלים את הקירות, הפתחים והמידות של תוכנית הדירה בדף 19 בחוברת. בהמשך מוסיפים כיתוב ופריטים מוכנים. אפשר להחליף שלב בשרטוט כדי לראות מה מוסיפים בכל פעם. המידות בתרגיל בסנטימטרים.</p>
+<section id="toolbox" data-title="כלי השיעור">
+<h2>כלי השיעור</h2>
+<p>פותחים כלי לפי הסמל או הפעולה שרוצים לבצע. בכל הסבר מופיעים מקום הכפתור ודוגמה מהתרגיל. מידות הדירה בסנטימטרים.</p>
+<nav class="tool-jumps" aria-label="קבוצות כלים"><a href="#tools-walls">קירות ופתחים</a> · <a href="#tools-blocks">שכבות, מדידה והצבת בלוקים</a> · <a href="#tools-edit">הזזה, העתקה והתאמה של דלת</a> · <a href="#tools-annotate-tools">מידות וכיתוב</a> · <a href="#tools-resources">ספריות ויחידות</a> · <a href="#plan">תוכנית הדירה והדוגמאות</a></nav>
 <div class="apartment-entry" id="apartment-simulation">
 <svg viewBox="0 0 76 62" width="72" height="58" aria-hidden="true"><rect x="3" y="3" width="68" height="45" rx="4" fill="#142b40"/><path d="M14 11h46v29H14z M16 13h42v25H16z M41 13v25m0-12h17" fill="none" stroke="#a4e7d9" stroke-width="1.5"/><path d="M32 49h11l2 5h-15z M16 56h41l3 3H13z" fill="#507082"/></svg>
 <div><a class="btn" data-apartment-player href="assets/apartment-sim/index.html" aria-haspopup="dialog">בונים את הדירה בהדמיה</a><p><a data-apartment-player href="assets/apartment-sim/index.html#partitions">מחיצות</a> · <a data-apartment-player href="assets/apartment-sim/index.html#openings">פתחים</a> · <a data-apartment-player href="assets/apartment-sim/index.html#doors">דלתות</a> · <a data-apartment-player href="assets/apartment-sim/index.html#windows">חלונות</a> · <a data-apartment-player href="assets/apartment-sim/index.html#dimension-grip">מידות</a></p></div></div>
+</section>
+<section id="tools-walls" data-title="קירות ופתחים" class="tool-guide">
+<h2>קירות ופתחים</h2>
+<details id="use-rectangle"><summary>Rectangle · מציירים מלבן אחד</summary>
+<p class="tool-path"><bdi>Home › Draw</bdi></p>
+<p>לוחצים על פינה ראשונה ומקלידים <code>@700,600</code> ואז <kbd>Enter</kbd>. בדירה קיבלנו מעטפת ברוחב 700 ובגובה 600 ס״מ. לחיצה על צלע מסמנת את כל המלבן.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#tool-Rectangle">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-offset"><summary>Offset · יוצרים קו מקביל במרחק קבוע</summary>
+<p class="tool-path"><bdi>Home › Modify</bdi></p>
+<p>מקלידים את המרחק ולוחצים <kbd>Enter</kbd>. בוחרים את הקו ולוחצים בצד שבו רוצים את העותק. למעטפת הדירה הקלדנו 20 ולחצנו בתוך המלבן כדי לקבל קיר בעובי 20 ס״מ. מסיימים ב־<kbd>Esc</kbd>.</p>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path d="M55 18H245V92H55Z"/><path data-layer="after" stroke="#68f2bb" stroke-width="4" class="study-draw" pathLength="1" d="M69 32H231V78H69Z"/></g></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="בוחרים את המלבן וקובעים מרחק.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="לחיצה בפנים מוסיפה מלבן מקביל. המרווח בין הקווים הוא עובי הקיר.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#tool-Offset">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-explode"><summary>Explode · פיצוץ צורה לחלקים שאפשר לבחור בנפרד</summary>
+<p class="tool-path"><bdi>Home › Modify</bdi></p>
+<p>בוחרים את שני מלבני הקירות ולוחצים <kbd>Enter</kbd>. לבדיקה לוחצים על צלע אחת. כעת רק היא נבחרת. אפשר לפרק כך גם מופע של בלוק אם הותר פירוק בזמן יצירתו.</p>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path d="M55 18H245V92H55Z"/><path data-layer="before" stroke="#68f2bb" stroke-width="4" d="M55 18H245V92H55Z"/><path data-layer="after" stroke="#68f2bb" stroke-width="4" class="study-draw" pathLength="1" d="M55 18H245"/></g></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="לפני הפירוק לחיצה על הצלע העליונה בוחרת את כל המלבן.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="אחרי הפירוק לוחצים שוב על אותה צלע. רק היא מסומנת בירוק. ארבע הצלעות נשארות במקומן.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#tool-Explode">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-line"><summary>Line · מסמנים מחיצה או גבול של פתח</summary>
+<p class="tool-path"><bdi>Home › Draw</bdi></p>
+<p>לוחצים על נקודת התחלה, מכוונים את העכבר, מקלידים אורך ולוחצים <kbd>Enter</kbd>. מסיימים ב־<kbd>Enter</kbd> נוסף. להתחלה במרחק מדויק מפינה בוחרים From בתפריט <kbd>Shift</kbd> ולחצן ימני, מצביעים על הפינה ומזינים היסט יחסי. בפתח מסמנים שני קווי עזר שחוצים את הקיר.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#tool-Line">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-trim"><summary>Trim · מסירים קטע בין גבולות</summary>
+<p class="tool-path"><bdi>Home › Modify</bdi></p>
+<p>במצב Quick לוחצים בין קווי העזר על כל אחד משני פני הקיר. מסיימים ב־<kbd>Esc</kbd> ומוחקים את קווי העזר המיותרים. אם נחתך קטע ארוך מדי, מבטלים ובודקים ששני הגבולות חוצים את הקו.</p>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path d="M100 12V98M200 12V98M20 40H100M200 40H280M20 70H100M200 70H280"/><path data-layer="before" stroke="#68f2bb" stroke-width="4" d="M100 40H200M100 70H200"/></g></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="שני הקטעים הירוקים בין קווי העזר מיועדים לחיתוך.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="הפתח פנוי בשני פני הקיר. כעת אפשר למחוק את קווי העזר.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#tool-Trim">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-break"><summary>Break · פותחים רווח בין שתי נקודות על קו</summary>
+<p class="tool-path"><bdi>Home › Modify ▾</bdi></p>
+<p>בוחרים את הקו, בוחרים <bdi>First point</bdi> ומסמנים את תחילת הקטע ואת סופו. הקטע שביניהן נעלם. בקיר חוזרים על הפעולה גם בפן השני.</p>
+<a data-apartment-player href="assets/apartment-sim/index.html#openings">לדרך עם קווי עזר וחיתוך בהדמיה</a></details>
+<details id="use-snap"><summary>Object Snap · נצמדים לנקודה מדויקת</summary>
+<p class="tool-path"><bdi>שורת המצב למטה · F3</bdi></p>
+<p>פותחים את החץ ליד הסמל ומסמנים Endpoint לקצה או Midpoint לאמצע. בהצבת חלון מקרבים את הסמן לפינת הפתח ולוחצים כשמופיע הריבוע הירוק של Endpoint. אם מופיע Extension, מזיזים מעט את הסמן חזרה לפינה.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#openings">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-ortho"><summary>Ortho · מגבילים תנועה לאופק או לאנך</summary>
+<p class="tool-path"><bdi>שורת המצב למטה · F8</bdi></p>
+<p>מפעילים, מצביעים לכיוון הרצוי ומקלידים מרחק ואז <kbd>Enter</kbd>. כך אפשר לקצר חלון בדיוק ב־40 בלי להזיז את הקצה באלכסון. לחיצה נוספת על <kbd>F8</kbd> משחררת את הכיוון.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#tool-Stretch">▶ לצפייה בהדמיה</a>
+</details>
+</section>
+<section id="tools-blocks" data-title="שכבות, מדידה והצבת בלוקים" class="tool-guide">
+<h2>שכבות, מדידה והצבת בלוקים</h2>
+<details id="use-open"><summary>Open · פותחים את טמפלט החשמל ומעבירים אליו קירות</summary>
+<p class="tool-path"><bdi>סרגל הגישה המהירה · תיקייה פתוחה</bdi></p>
+<p>פותחים את קובץ הקורס. חוזרים ללשונית הקירות, בוחרים אותם ומעתיקים עם <kbd>Ctrl+C</kbd>. עוברים לטמפלט, לוחצים <kbd>Ctrl+V</kbd> ומציבים את הקירות. שומרים עותק של התרגיל בשם חדש.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#transfer">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-layers"><summary>Layer Properties · מארגנים את השרטוט בשכבות</summary>
+<p class="tool-path"><bdi>Home › Layers</bdi></p>
+<p>מאתרים את PLAN. מנעול סגור מונע עריכה ופתית שלג מציין שכבה קפואה. לוחצים על הסמל לפי הצורך. כדי לשייך קירות קיימים מסמנים אותם ובוחרים PLAN ברשימת השכבות. בלי בחירה קובעים את השכבה לציור הבא.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#template-layers">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-distance"><summary>Distance · בודקים מרחק בין שתי נקודות</summary>
+<p class="tool-path"><bdi>Home › Utilities › Measure</bdi></p>
+<p>פותחים את Utilities, לוחצים על החץ מתחת לסרגל של Measure ובוחרים Distance בשורה השנייה. נצמדים לשני קצות הפתח בזה אחר זה, קוראים את המרחק ולוחצים <kbd>Esc</kbd>. להוספת מידה קבועה משתמשים ב־Linear.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#measure-distance">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-insert"><summary>Insert · מציבים חלון או דלת מוכנים</summary>
+<p class="tool-path"><bdi>Home › Block</bdi></p>
+<p>פותחים את החץ מתחת ל־Insert ובוחרים Recent Blocks. בחלונית מימין עוברים ל־Current Drawing וגוללים לחלונות. פותחים Options, מסמנים Insertion Point ובוחרים אריח. מצמידים את נקודת הבסיס לקצה הפתח. בדלת בוחרים גם את צד הציר.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#insert-gallery">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-scale-insert"><summary>Scale · מתאימים את רוחב החלון בזמן ההצבה</summary>
+<p class="tool-path"><bdi>Blocks › Options</bdi></p>
+<p>מסמנים Insertion Point ו־Rotation. לפני בחירת החלון מסמנים את התיבה ליד Scale ובוחרים Scale ברשימה. לפתח 120 עם חלון 100 מחשבים <bdi>120 ÷ 100 = 1.2</bdi>. אחרי לחיצה על נקודת ההצבה התצוגה עשויה לגדול עם תנועת העכבר. ממשיכים במקלדת.</p>
+<ol><li>כשמופיע X מקלידים <kbd>1.2</kbd> ואז <kbd>Enter</kbd>.</li><li>גם אם החלון נעלם לרגע, כשמופיע Y מקלידים <kbd>1</kbd> ואז <kbd>Enter</kbd> כדי לשמור על העומק.</li><li>כשמופיע Rotation מזינים <kbd>0</kbd> ואז <kbd>Enter</kbd> לחלון אופקי.</li></ol>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path data-layer="before" stroke="#68f2bb" stroke-width="4" d="M40 38H210V72H40ZM40 55H210"/><path data-layer="after" stroke="#68f2bb" stroke-width="4" class="study-draw" pathLength="1" d="M40 38H244V72H40ZM40 55H244"/></g></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="רוחב החלון המקורי 100 ס״מ.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="הרוחב גדל ל־120 ס״מ. העומק נשמר כי המקדם בציר Y הוא 1.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#window-scale-mode">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-stretch"><summary>Stretch · מאריכים או מקצרים קצה אחד</summary>
+<p class="tool-path"><bdi>Home › Modify</bdi></p>
+<p>אם החלון הוא בלוק, מפרקים את המופע לעריכה. מפעילים Stretch ומסמנים מימין לשמאל במסגרת ירוקה שחוצה את הקווים ומקיפה רק את הקצה הימני. לוחצים <kbd>Enter</kbd>, בוחרים נקודת בסיס, מכוונים שמאלה עם <kbd>F8</kbd> ומקלידים 40 ואז <kbd>Enter</kbd>. כך מקצרים מ־120 ל־80. אם הכול זז יחד, בודקים מה נכלל במסגרת.</p>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path data-layer="before" stroke="#68f2bb" stroke-width="4" d="M40 38H250V72H40ZM40 55H250"/><path data-layer="after" stroke="#68f2bb" stroke-width="4" class="study-draw" pathLength="1" d="M40 38H180V72H40ZM40 55H180"/></g><rect data-layer="before" x="209" y="19" width="65" height="72" fill="#57d98c33" stroke="#78eeae" stroke-dasharray="5 3"/></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="המסגרת חוצה את הקווים וכוללת את הקצה הימני. רוחב החלון 120 ס״מ.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="הקצה הימני נע 40 ס״מ שמאלה. הרוחב כעת 80 ס״מ והקצה השמאלי נשאר במקום.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#tool-Stretch">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-create"><summary>Create · שומרים חלקים כבלוק חדש</summary>
+<p class="tool-path"><bdi>Home › Block</bdi></p>
+<p>נותנים שם חדש, למשל <bdi>win-80</bdi>. ב־Pick point מסמנים את הפינה שתיצמד לסמן. ב־Select objects בוחרים את חלקי החלון ולוחצים <kbd>Enter</kbd>. בוחרים Convert to block ומאשרים ב־OK. מעכשיו אפשר להציב עותקים דרך Insert.</p>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path d="M40 38H240V72H40ZM40 55H240"/><path data-layer="before" stroke="#68f2bb" stroke-width="4" d="M40 38H240"/><path data-layer="after" stroke="#68f2bb" stroke-width="4" class="study-draw" pathLength="1" d="M40 38H240V72H40ZM40 55H240"/></g><circle data-layer="after" cx="40" cy="72" r="5" fill="#ffd16c"/></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="לפני יצירת הבלוק אפשר לבחור קו בודד.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="אחרי האישור לחיצה אחת בוחרת את החלון כולו. הנקודה המסומנת משמשת להצבה.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#tool-Create">▶ לצפייה בהדמיה</a>
+</details>
+</section>
+<section id="tools-edit" data-title="הזזה, העתקה והתאמה של דלת" class="tool-guide">
+<h2>הזזה, העתקה והתאמה של דלת</h2>
+<details id="use-arc"><summary>Arc · משרטטים את קשת פתיחת הדלת</summary>
+<p class="tool-path"><bdi>Home › Draw › Arc ▾</bdi></p>
+<p>בבנייה ידנית בוחרים התחלה, מרכז וסוף. מסמנים נקודה בקצה החופשי של הכנף, את הציר כמרכז ואת קצה מסלול הפתיחה. אם התקבלה הקשת הארוכה, מחליפים בין ההתחלה לסוף.</p>
+<a href="#door-build">לבניית דלת באיורים</a></details>
+<details id="use-move"><summary>Move · מעבירים פריט למקום מדויק</summary>
+<p class="tool-path"><bdi>Home › Modify</bdi></p>
+<p>בוחרים דלת ולוחצים <kbd>Enter</kbd>. לוחצים על פינת המשקוף כנקודת בסיס ואז על קצה הפתח כיעד. שתי הנקודות מתלכדות.</p>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path data-layer="before" stroke="#68f2bb" stroke-width="4" d="M60 85V20A65 65 0 0 1 125 85"/><path data-layer="after" stroke="#68f2bb" stroke-width="4" class="study-draw" pathLength="1" d="M190 85V20A65 65 0 0 1 255 85"/></g></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="בוחרים את הציר כנקודת בסיס.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="הדלת עברה ימינה בשלמותה.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a href="#course-blocks">לדוגמת הדלת באיורים</a>
+</details>
+<details id="use-copy"><summary>Copy · יוצרים עותק נוסף</summary>
+<p class="tool-path"><bdi>Home › Modify</bdi></p>
+<p>בוחרים פריט ולוחצים <kbd>Enter</kbd>. מסמנים נקודת בסיס ולוחצים בכל יעד שרוצים להציב בו עותק. מסיימים ב־<kbd>Esc</kbd>. מתאים לפתחים זהים באותו כיוון.</p>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path d="M60 85V20A65 65 0 0 1 125 85"/><path data-layer="after" stroke="#68f2bb" stroke-width="4" class="study-draw" pathLength="1" d="M190 85V20A65 65 0 0 1 255 85"/></g></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="בוחרים דלת אחת להעתקה.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="כעת יש שתי דלתות זהות.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a href="#course-blocks">לדוגמת הדלת באיורים</a>
+</details>
+<details id="use-scale"><summary>Scale · משנים את כל הגודל ביחס קבוע</summary>
+<p class="tool-path"><bdi>Home › Modify</bdi></p>
+<p>בוחרים דלת ולוחצים <kbd>Enter</kbd>. קובעים נקודת בסיס, בוחרים Reference ומצביעים על שני קצות הכנף. מקלידים את האורך הרצוי ולוחצים <kbd>Enter</kbd>. לדוגמה, בפתח 90 עם שני משקופים של 5 כל אחד, אורך הכנף הוא 80.</p>
+<a href="#door-scale">לדוגמת הדלת באיורים</a>
+</details>
+<details id="use-rotate"><summary>Rotate · מסובבים סביב ציר</summary>
+<p class="tool-path"><bdi>Home › Modify</bdi></p>
+<p>בוחרים דלת ולוחצים <kbd>Enter</kbd>. לוחצים על הציר, מקלידים זווית ולוחצים <kbd>Enter</kbd>. בכיוונים הרגילים 90 מסובב שמאלה ורבע סיבוב ימינה הוא <bdi dir="ltr">-90</bdi>. בהצבת בלוק אפשר להזין את הזווית כבר בשלב Rotation.</p>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path d="M108 95h1"/><path data-layer="before" stroke="#68f2bb" stroke-width="4" d="M108 95H190"/><path data-layer="after" stroke="#68f2bb" stroke-width="4" class="study-draw" pathLength="1" d="M108 95V13"/></g><circle cx="108" cy="95" r="5" fill="#ffd16c"/></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="הקו יוצא מנקודת הבסיס ימינה.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="סיבוב של 90 מעלות סביב אותה נקודה מפנה את הקו כלפי מעלה.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#doors">▶ להצבת דלת וסיבובה בהדמיה</a>
+</details>
+<details id="use-mirror"><summary>Mirror · הופכים את צד הפתיחה</summary>
+<p class="tool-path"><bdi>Home › Modify</bdi></p>
+<p>בוחרים דלת ולוחצים <kbd>Enter</kbd>. מסמנים שתי נקודות על קו השיקוף, למשל קו אנכי באמצע פתח אופקי. בוחרים Yes למחיקת המקור או No לשמירת שתי הדלתות. בודקים את הציר ואת קשת הפתיחה.</p>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path d="M150 8V102"/><path data-layer="before" stroke="#68f2bb" stroke-width="4" d="M60 85V20A65 65 0 0 1 125 85"/><path data-layer="after" stroke="#68f2bb" stroke-width="4" class="study-draw" pathLength="1" d="M240 85V20A65 65 0 0 0 175 85"/></g></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="הציר משמאל. הקו באמצע הוא קו השיקוף.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="הציר עבר לימין והדלת עדיין נפתחת לאותו צד של הקיר. בדוגמה מחקנו את המקור.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a href="#course-blocks">לדוגמת הדלת באיורים</a>
+</details>
+</section>
+<section id="tools-annotate-tools" data-title="מידות וכיתוב" class="tool-guide">
+<h2>מידות וכיתוב</h2>
+<details id="use-linear"><summary>Linear · מוסיפים מידה אופקית או אנכית</summary>
+<p class="tool-path"><bdi>Annotate › Dimensions</bdi></p>
+<p>בוחרים את סגנון המידות של התרגיל. מצביעים על שני קצוות ומרחיקים את הסמן מהקיר. לוחצים במקום שבו המספר וקו המידה קריאים.</p>
+<figure class="tool-demo" data-study-view="before">
+<svg viewBox="0 0 300 110" aria-hidden="true"><g fill="none" stroke="#e0ecff" stroke-width="2"><path d="M20 40H280M20 70H280"/><path data-layer="after" stroke="#68f2bb" stroke-width="4" class="study-draw" pathLength="1" d="M20 35V8M280 35V8M20 16H128M172 16H280M15 21l10 -10M275 21l10 -10"/></g><text data-layer="after" x="150" y="22" text-anchor="middle" fill="#6ff2bc">120</text></svg>
+<div class="study-controls"><button type="button" class="btn ghost" data-view="before" data-note="בוחרים את שני קצות הקו העליון.">לפני</button>
+<button type="button" class="btn ghost" data-view="after" data-note="מציבים את קו המידה מעל הקיר. המספר נשאר בשרטוט.">הצג תוצאה</button></div>
+<figcaption class="study-status" role="status" aria-live="polite"></figcaption></figure>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#tool-Linear">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-continue"><summary>Continue · ממשיכים שרשרת מידות</summary>
+<p class="tool-path"><bdi>Annotate › Dimensions</bdi></p>
+<p>אחרי המידה הראשונה בוחרים בכל פעם את הקצה הבא. הקטע החדש מתחיל בסוף הקודם. מסיימים ב־<kbd>Esc</kbd> ובודקים שסכום הקטעים מתאים למידה הכוללת.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#tool-Continue">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-writing"><summary>Text · כותבים שורה בשרטוט</summary>
+<p class="tool-path"><bdi>Home › Annotation › Text</bdi></p>
+<p>פותחים את החץ ובוחרים Single Line. מצביעים על ההתחלה, מזינים גובה אם התבקש וזווית עם <kbd>Enter</kbd> אחרי כל ערך. מקלידים את הכיתוב ומסיימים את השורה ב־<kbd>Enter</kbd>. בשורה ריקה לוחצים שוב <kbd>Enter</kbd> לסיום.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#text">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-quick"><summary>Quick Properties · מתקנים כיתוב קיים</summary>
+<p class="tool-path"><bdi>שורת המצב למטה</bdi></p>
+<p>אם הסמל חסר, פותחים את תפריט שלושת הקווים מימין ומסמנים Quick Properties. מפעילים את הכפתור ובוחרים טקסט. משנים למשל את הגובה או הזווית ומאשרים ב־<kbd>Enter</kbd>.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#properties">▶ לצפייה בהדמיה</a>
+</details>
+</section>
+<section id="tools-resources" data-title="ספריות ויחידות" class="tool-guide">
+<h2>ספריות ויחידות</h2>
+<details id="use-libraries"><summary>Libraries · מוצאים בלוק שחסר בשרטוט</summary>
+<p class="tool-path"><bdi>Blocks › Libraries</bdi></p>
+<p>בחלונית הבלוקים לוחצים על הלשונית האנכית Libraries ואז על Browse Block Libraries. בוחרים את קובץ השרטוט שמכיל את הבלוקים או את תיקיית הספרייה. בוחרים את הפריט לפי השם והציור ומציבים אותו.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#library">▶ לצפייה בהדמיה</a>
+</details>
+<details id="use-drawing-units"><summary>Units · בודקים יחידות כשפריט גדול או קטן מדי</summary>
+<p class="tool-path"><bdi>A › Drawing Utilities</bdi></p>
+<p>בודקים את יחידות ההכנסה של הקובץ ושל המקור. מטר אחד שווה 100 ס״מ. מודדים אורך מוכר בעזרת Distance לפני שבוחרים מקדם נוסף. שינוי הגדרת היחידות לבדו אינו מתקן אורך שכבר צויר.</p>
+<a data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?v=tools#units">▶ לצפייה בהדמיה</a>
+</details>
+</section>
+<section id="plan" data-title="בונים את תוכנית הדירה" class="cad-walkthrough">
+  <h2>בונים את תוכנית הדירה</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <figure class="figure" data-study-view="final"><svg class="dia" viewBox="-105 -110 880 780" role="img" aria-label="שלבי בניית תוכנית הדירה לפי דף 19">
 <use href="#sk-shell" /><use href="#sk-partitions" /><g data-layer="openings inside final"><use href="#sk-openings" /></g><g data-layer="final"><use href="#sk-outside-dims" /></g>
 <g data-layer="inside"><g transform="translate(20 260)"><path d="M0 0H660" fill="none" stroke="var(--purple)" stroke-width="2" /><path d="M-4 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><text x="90.0" y="-5" style="font-size:23px" text-anchor="middle">180</text><path d="M176 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><text x="280.0" y="-5" style="font-size:23px" text-anchor="middle">200</text><path d="M376 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><path d="M386 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><text x="525.0" y="-5" style="font-size:23px" text-anchor="middle">270</text><path d="M656 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /></g><g transform="translate(55 580) rotate(-90)"><path d="M0 0H560" fill="none" stroke="var(--purple)" stroke-width="2" /><path d="M-4 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><text x="50.0" y="-5" style="font-size:23px" text-anchor="middle">100</text><path d="M96 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><path d="M106 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><text x="190.0" y="-5" style="font-size:23px" text-anchor="middle">160</text><path d="M266 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><path d="M276 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><text x="420.0" y="-5" style="font-size:23px" text-anchor="middle">280</text><path d="M556 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /></g><g transform="translate(650 580) rotate(-90)"><path d="M0 0H560" fill="none" stroke="var(--purple)" stroke-width="2" /><path d="M-4 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><text x="75.0" y="-5" style="font-size:23px" text-anchor="middle">150</text><path d="M146 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><path d="M156 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /><text x="360.0" y="-5" style="font-size:23px" text-anchor="middle">400</text><path d="M556 5l8 -10" fill="none" stroke="var(--purple)" stroke-width="2" /></g></g></svg><div class="study-controls" role="group" aria-label="שלבי בניית תוכנית הדירה לפי דף 19"><button class="btn ghost" type="button" data-view="walls" data-note="קירות החוץ בעובי 20 והמחיצות בעובי 10. הרווחים במחיצות מיועדים לדלתות.">קירות</button>
@@ -208,10 +418,12 @@
 </svg><span aria-hidden="true">⤢ הגדלה</span></button>
 <figcaption>בתוכנית הגמורה רואים את קשתות פתיחת הדלתות, את החלונות ואת שרשראות המידות מחוץ לקירות.</figcaption>
 </figure>
+</details>
 </section>
 
 <section id="door-placement" data-title="מתאימים דלת לפתח ומסובבים אותה" class="cad-walkthrough">
 <h2>מתאימים דלת לפתח ומסובבים אותה</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <p id="course-blocks">בחלונית <bdi class="cad-control" dir="ltr">Current Drawing Blocks</bdi> של שרטוט הקורס גוללים בין דלתות, סמלים וחלונות. בין הדלתות מופיעות למשל <code>door 70 l</code> ו־<code>door 70 r</code>. מסתכלים על הכנף והקשת באריח כדי לזהות את צד הפתיחה. בתחתית החלונית פותחים את <bdi class="cad-control" dir="ltr">Options</bdi> ומסמנים <bdi class="cad-control" dir="ltr">Insertion Point</bdi> ו־<bdi class="cad-control" dir="ltr">Rotation</bdi>. כך בוחרים בלוק, לוחצים על נקודת ההצבה ומקלידים זווית. לפני הלחיצה בודקים איזו פינה צמודה לסמן. אם בקובץ שלכם נקודת הבסיס במקום אחר, אפשר להציב בצד ולהצמיד את המשקוף ב־Move כפי שמודגם בהמשך. <a href="assets/apartment-sim/index.html#doors">הדגמה צעד־צעד של בחירת דלת והצבתה</a>.</p>
 <p>מול פתח ריק בתוכנית צריך לדעת מה רוחבו, באיזה קצה נמצא הציר ולאיזה חדר הדלת נפתחת. הקו הישר הארוך הוא הכנף הפתוחה. הקשת מתארת את המסלול של הקצה שלה. כדי לבדוק בלוק שהגיע מספרייה אחרת, בדוגמה הבאה נמדוד אותו בצד לפני ההצבה. נעבוד עם פתח אנכי של 90 ס״מ וחדר משמאל, כדי שאפשר יהיה לראות מה הסיבוב משנה.</p>
 <details class="more"><summary>הצבת דלת לצד התוכנית, סיבוב סביב הציר והעברה לפתח</summary>
@@ -303,10 +515,12 @@
 </svg><span aria-hidden="true">⤢ הגדלה</span></button>
 <figcaption>הקו המקווקו ניצב לקיר וחוצה את הפתח באמצע. הדלת הירוקה היא התוצאה והקווים הבהירים מראים את המצב ההתחלתי.</figcaption>
 </figure></details>
+</details>
 </section>
 
 <section id="window" data-title="מתאימים בלוק חלון לפתח" class="cad-walkthrough">
   <h2>מתאימים בלוק חלון לפתח</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <p><strong>בלוק</strong> הוא אוסף פריטים שקיבל שם ונקודת בסיס משותפת. כל הצבה שלו בשרטוט נקראת <strong>מופע</strong>. נקודת הבסיס קובעת איזה מקום בחלון ייצמד לסמן בזמן ההצבה. להצבת דלת עם ציר וקשת פתיחה, ראו <a href="#door-placement">התאמת דלת לפתח וסיבובה</a>.</p>
 
 
@@ -316,10 +530,12 @@
 <g data-layer="original select"><path d="M25 39h168v22H25z M25 45h168m0 9H25 M31 39v22 M187 39v22" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/></g><g data-layer="original select"><text x="109" y="27" text-anchor="middle" fill="currentColor" style="font-size:24px">120</text></g><g data-layer="select"><rect x="169" y="30" width="34" height="41" fill="#29945b33" stroke="var(--teal)"/></g><g data-layer="short"><path d="M25 39h112v22H25z M25 45h112m0 9H25 M31 39v22 M131 39v22" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><text x="81" y="27" text-anchor="middle" fill="currentColor" style="font-size:24px">80</text><path d="M191 76H139m7-5-7 5 7 5" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round"/></g><g data-layer="short"><rect x="22" y="58" width="6" height="6" fill="var(--teal)" stroke="none"/></g>
 </svg><div class="study-controls" role="group" aria-label="מתיחת קצה חלון מ־120 ל־80 סנטימטרים"><button class="btn ghost" type="button" data-view="original" data-note="הרוחב 120 ס״מ. מזהים את שני קצות המסגרת.">חלון המקור</button>
 <button class="btn ghost" type="button" data-view="select" data-note="בוחרים מימין לשמאל. הקצה הימני כולו בפנים והקצה השמאלי מחוץ לחלון הירוק.">בחירת קצה</button>
-<button class="btn ghost" type="button" data-view="short" data-note="מזיזים 40 ס״מ שמאלה. הרוחב 80 ס״מ. הריבוע מסמן נקודת בסיס אפשרית לבלוק החדש.">חלון מקוצר</button></div><p class="study-status" role="status" aria-live="polite"></p></figure><p>בפרטי החוברת מסומנים ליד הדלתות עובי כנף 4 ס״מ ומשקופים של 5 ס״מ בכל צד. לכן בפתח 80 הכנף ברוחב 70, ובפתח 90 הכנף ברוחב 80. בפרט שכותרתו ״חלון 100״ מופיעות גם מידות 110, 80 ו־70 בקווי מידה שונים. בהצבת בלוק משווים את רוחב הפתח בתוכנית למידה המקבילה בפרט.</p></section>
+<button class="btn ghost" type="button" data-view="short" data-note="מזיזים 40 ס״מ שמאלה. הרוחב 80 ס״מ. הריבוע מסמן נקודת בסיס אפשרית לבלוק החדש.">חלון מקוצר</button></div><p class="study-status" role="status" aria-live="polite"></p></figure><p>בפרטי החוברת מסומנים ליד הדלתות עובי כנף 4 ס״מ ומשקופים של 5 ס״מ בכל צד. לכן בפתח 80 הכנף ברוחב 70, ובפתח 90 הכנף ברוחב 80. בפרט שכותרתו ״חלון 100״ מופיעות גם מידות 110, 80 ו־70 בקווי מידה שונים. בהצבת בלוק משווים את רוחב הפתח בתוכנית למידה המקבילה בפרט.</p></details>
+</section>
 
 <section id="dimensions" data-title="ממקמים מידות ובודקים את השרשראות" class="cad-walkthrough">
   <h2>ממקמים מידות ובודקים את השרשראות</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <p>מידה קווית מציגה את המרחק האופקי או האנכי בין שתי נקודות. <strong>שרשרת מידות</strong> מחלקת אותו מרחק לקטעים סמוכים. למשל בקיר התחתון מודדים 260 עד הפתח, 90 לרוחב הפתח ועוד 350 עד פינת הדירה.</p>
 <p>בסגנון המידות של התרגיל, <bdi>my dim 1-50</bdi>, מוגדרים מראה המספרים וסימני הקצה. למדידה מצמידים את הסמן לקצות הקיר. בקיר העליון קו המידה הכוללת מרוחק 100 ס״מ מהבניין וקו השרשרת מרוחק 50 ס״מ. <a data-apartment-player href="assets/apartment-sim/index.html#dimension-grip">לתרגול המשך מידה מנקודת האחיזה</a></p>
 <div class="table-wrap"><table><thead><tr><th>מסלול המדידה</th><th>הקטעים לפי הסדר (ס״מ)</th><th>סה״כ</th></tr></thead><tbody><tr><td>חוץ, למעלה</td><td><bdi dir="ltr">100 + 120 + 280 + 100 + 100</bdi></td><td>700</td></tr>
@@ -332,10 +548,12 @@
 <tr><td>לאורך המחיצה המרכזית</td><td><bdi dir="ltr">20 + 310 + 80 + 30 + 80 + 60 + 20</bdi></td><td>600</td></tr>
 <tr><td>פנים, מימין, כולל הקירות</td><td><bdi dir="ltr">20 + 400 + 10 + 150 + 20</bdi></td><td>600</td></tr></tbody></table></div>
 <p>בשרשרת הימנית הפנימית מתקבלים 560 בין פני קירות החוץ. הוספת 20 בכל קצה מחזירה את המידה החיצונית 600.</p>
+</details>
 </section>
 
 <section id="fonts" data-title="מכינים את הגופנים של הקורס" class="cad-walkthrough">
   <h2>מכינים את הגופנים של הקורס</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <p>סגנון טקסט בשרטוט מפנה לקובץ גופן. כאשר הסגנון משתמש בגופן עברי מסוג <code>SHX</code>, הקובץ צריך להיות זמין גם במחשב שבו פותחים את השרטוט.</p>
 <p><a data-apartment-player href="assets/apartment-sim/index.html#fonts">להדמיית העתקת הגופנים ב־Windows</a></p>
 <ol class="cad-steps">
@@ -362,10 +580,12 @@
 </figure></li>
 </ol>
 <p>פותחים מחדש את AutoCAD ואת השרטוט ובודקים מילה עברית מוכרת. כדאי לבדוק גם את הגופן שבסגנון וגם את כיוון הטקסט אחרי שמסיימים להקליד. ההגדרה המדויקת שהודגמה לתיקון כיוון ההקלדה בעברית אינה מזוהה בצילומי השיעור.</p>
+</details>
 </section>
 
 <section id="text" data-title="כותבים ומסובבים טקסט" class="cad-walkthrough">
   <h2>כותבים ומסובבים טקסט</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <p>כיתוב קצר ליד חדר או קו מידה אפשר ליצור כשורת טקסט אחת. מיקום תחילת השורה, גובה האות וזווית השורה קובעים איך היא תופיע.</p>
 <ol class="cad-steps">
 <li><strong class="cad-action">פותחים את תפריט הכיתוב</strong>ב־<bdi class="cad-control" dir="ltr">Home</bdi>, בקבוצת <bdi class="cad-control" dir="ltr">Annotation</bdi>, פותחים את החץ ▾ שמתחת ל־Text (האות A) ובוחרים Single Line. בניסוי הכיתוב משתמשים בסגנון <code>sivan</code>.
@@ -402,10 +622,12 @@
 <g data-layer="horizontal"><g transform="translate(95 93) rotate(0)"><path d="M-5 0H85" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="5" y="-2" style="font-size:21px" direction="rtl" text-anchor="end" fill="var(--blue)">אור</text></g><rect x="92" y="90" width="6" height="6" fill="var(--teal)" stroke="none"/></g><g data-layer="vertical"><g transform="translate(95 93) rotate(-90)"><path d="M-5 0H85" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="5" y="-2" style="font-size:35px" direction="rtl" text-anchor="end" fill="var(--blue)">אור</text></g><rect x="92" y="90" width="6" height="6" fill="var(--teal)" stroke="none"/></g><g data-layer="diagonal"><g transform="translate(95 93) rotate(-45)"><path d="M-5 0H85" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="5" y="-2" style="font-size:35px" direction="rtl" text-anchor="end" fill="var(--blue)">אור</text></g><rect x="92" y="90" width="6" height="6" fill="var(--teal)" stroke="none"/></g>
 </svg><div class="study-controls" role="group" aria-label="גובה וזווית של שורת כיתוב"><button class="btn ghost" type="button" data-view="horizontal" data-note="השורה אופקית. הריבוע מסמן את נקודת ההתחלה והקו המקווקו מסמן את כיוון השורה.">גובה 30 · 0°</button>
 <button class="btn ghost" type="button" data-view="vertical" data-note="אותה נקודת התחלה, אותיות גבוהות יותר ושורה אנכית.">גובה 50 · 90°</button>
-<button class="btn ghost" type="button" data-view="diagonal" data-note="השורה מסובבת באלכסון סביב נקודת ההתחלה. זו זווית השורה, בנפרד מכיוון הזזת הסמן.">זווית 45°</button></div><p class="study-status" role="status" aria-live="polite"></p></figure></section>
+<button class="btn ghost" type="button" data-view="diagonal" data-note="השורה מסובבת באלכסון סביב נקודת ההתחלה. זו זווית השורה, בנפרד מכיוון הזזת הסמן.">זווית 45°</button></div><p class="study-status" role="status" aria-live="polite"></p></figure></details>
+</section>
 
 <section id="properties" data-title="משנים כיתוב דרך המאפיינים" class="cad-walkthrough">
   <h2>משנים כיתוב דרך המאפיינים</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <ol class="cad-steps">
 <li><strong class="cad-action">מציגים את הכפתור בשורת המצב</strong>פותחים את תפריט שלושת הקווים בפינה הימנית התחתונה ומסמנים Quick Properties. הסמל יופיע בשורת המצב.
 <figure class="figure cad-sketch">
@@ -436,10 +658,12 @@
 <tr><td><bdi class="cad-control" dir="ltr">Contents</bdi></td><td>משנים את המילה עצמה, למשל ל״אור״.</td></tr>
 <tr><td><bdi class="cad-control" dir="ltr">Layer</bdi></td><td>מעבירים משכבת <code>dim</code> לשכבת <code>text</code>. כאשר הצבע מוגדר לפי השכבה, הוא עוקב אחרי שכבת היעד.</td></tr></tbody></table></div>
 <p><kbd>Ctrl+1</kbd> פותח את חלונית המאפיינים המלאה. בדוגמה, <bdi>Width factor = 1</bdi> מציין רוחב רגיל ו־<bdi>Obliquing angle = 0</bdi> מציין שהאותיות עצמן זקופות ביחס לשורה. בכיתוב מרובה שורות (MText) מופיעים גם שדות אחרים, ובהם יישור כגון <bdi>Top left</bdi>.</p>
+</details>
 </section>
 
 <section id="library" data-title="מכניסים פריט מספריית בלוקים" class="cad-walkthrough">
   <h2>מכניסים פריט מספריית בלוקים</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <p>כדי להציב שולחן ביליארד בתוכנית צריך לבחור את הספרייה, לבחור את השולחן מתוכה ולקבוע איפה יעמוד. <kbd>Current Drawing</kbd> מציג בלוקים שהוגדרו בשרטוט הפתוח, <kbd>Recent</kbd> מציג בלוקים מהשימוש האחרון, ו־<kbd>Libraries</kbd> מציגה את הספרייה שנבחרה.</p>
 <p><a data-apartment-player href="assets/apartment-sim/index.html#library">לתרגול פתיחת ספריית BLOCKS והצבת פריט</a></p>
 <ol class="cad-steps">
@@ -479,10 +703,12 @@
 <figcaption>השולחן מוצב בתוך החדר השמאלי העליון. הצורה הארוכה וצללית הכיסים עוזרות לזהות את המבט מלמעלה.</figcaption>
 </figure></li>
 </ol>
+</details>
 </section>
 
 <section id="units" data-title="בודקים את גודל הפריט בהכנסה" class="cad-walkthrough">
   <h2>בודקים את גודל הפריט בהכנסה</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <p>גודל הבלוק אחרי ההכנסה תלוי במידות שבהן צויר, בהגדרות היחידות ובהגדלה שבוחרים בהצבה. מקדם 1 שומר על הגודל שמתקבל אחרי כל המרת יחידות שחלה. לדוגמה, אורך פיזי של 1 מטר מיוצג על ידי 100 בשרטוט בסנטימטרים ועל ידי 1,000 בשרטוט במילימטרים.</p>
 <ol class="cad-steps">
 <li><strong class="cad-action">פותחים את חלון היחידות</strong>לוחצים על ה־<bdi class="cad-control" dir="ltr">A</bdi> האדומה בפינה העליונה. בוחרים Drawing Utilities ואז Units.
@@ -501,10 +727,12 @@
 </figure></li>
 </ol>
 <p>הבחירה Unitless משאירה את יחידת ההכנסה של השרטוט ללא הגדרה מפורשת. היא משפיעה על הכנסות עתידיות. אחרי ההצבה משווים מידה ידועה בבלוק למידה בשרטוט, למשל רוחב חלון מול רוחב הפתח.</p>
+</details>
 </section>
 
 <section id="car" data-title="מאריכים מכונית ושומרים על גלגלים עגולים" class="cad-walkthrough">
   <h2>מאריכים מכונית ושומרים על גלגלים עגולים</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <p>מציבים מחוץ לתוכנית מכונית במבט צד מתוך ספריית <code>Cars</code>. לחיצה על המרכב בוחרת בהתחלה גם את הגלגלים והחלונות, כי כולם שייכים למופע אחד. המטרה היא להרחיק בין הגלגלים ולשמור על קוטרם.</p>
 <p><a data-apartment-player href="assets/apartment-sim/index.html#car">לתרגול מתיחת המכונית ויצירת בלוק חדש</a></p><figure class="figure" data-study-view="start"><svg class="dia" viewBox="8 15 372 135" role="img" aria-label="הארכת מכונית באמצעות חלון בחירה חוצה">
 <g data-layer="start frontbox"><use href="#sk-car" /></g><g data-layer="frontbox"><rect x="37" y="28" width="112" height="111" fill="#31b36c" fill-opacity=".2" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 3" /></g><g data-layer="front rearbox"><use href="#sk-car-front-long" /></g><g data-layer="rearbox"><rect x="245" y="28" width="90" height="112" fill="#31b36c" fill-opacity=".2" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 3" /></g><g data-layer="end"><use href="#sk-car-long" /></g>
@@ -551,10 +779,12 @@
 </figure></li>
 </ol>
 <p><strong>למה הגלגל נשאר עגול?</strong> עצם שנמצא כולו בחלון זז בשלמותו. בקו שקצה אחד שלו בתוך החלון, הקצה הזה זז והקצה שבחוץ נשאר במקום. אם כוללים בבחירה גם את הפינה העליונה של השמשה, היא תזוז עם החזית. אם רק הפינה התחתונה בפנים, שיפוע השמשה ישתנה. לכן מספר הפריטים שנמצאו עשוי להשתנות עם מיקום חלון הבחירה.</p>
+</details>
 </section>
 
 <section id="new-block" data-title="הופכים את המכונית הערוכה לבלוק ומציבים אותה שוב" class="cad-walkthrough">
   <h2>הופכים את המכונית הערוכה לבלוק ומציבים אותה שוב</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <ol class="cad-steps">
 <li><strong class="cad-action">נותנים שם לבלוק</strong>ב־<bdi class="cad-control" dir="ltr">Home</bdi>, בקבוצת <bdi class="cad-control" dir="ltr">Block</bdi>, לוחצים Create. בחלון <bdi>Block Definition</bdi> מקלידים בשדה <bdi class="cad-control" dir="ltr">Name</bdi> שם ייחודי, למשל <code>car-long</code>. השם ישמש לבחירת המכונית הערוכה בפעם הבאה.
 <figure class="figure cad-sketch">
@@ -599,10 +829,12 @@
 <figcaption>שתי המכוניות הן מופעים של אותה הגדרה. בכל הצבה אפשר לבחור מחדש את המיקום.</figcaption>
 </figure></li>
 </ol>
+</details>
 </section>
 
 <section id="examples" data-title="מתמצאים בקובצי הדוגמאות" class="cad-walkthrough">
   <h2>מתמצאים בקובצי הדוגמאות</h2>
+<details class="more"><summary>פתיחת הדוגמה והאיורים</summary>
 <p>בספריית <code>Cars</code> כל תמונה קטנה מציגה פריט. בקובצי הדוגמאות הגדולים רואים על משטח שרטוט אחד אוסף שלם. כדי לעיין בקובץ כזה פותחים אותו דרך כפתור התיקייה Open בסרגל העליון. מצביעים על אזור שמעניין אותנו ומגלגלים קדימה כדי להגדיל. לחיצה רצופה על הגלגלת תוך כדי גרירה מזיזה את התצוגה, וגלגול לאחור מחזיר את ההקשר.</p>
 <figure class="figure cad-sketch">
 <button type="button" class="sk-zoom" aria-label="הגדלת האיור — בחירת שולחן מתוך אוסף רהיטים והגדלת המבט עליו" aria-haspopup="dialog"><svg class="dia sk-view" viewBox="0 0 280 133" role="img" aria-label="בחירת שולחן מתוך אוסף רהיטים והגדלת המבט עליו">
@@ -628,6 +860,7 @@
 </svg><span aria-hidden="true">⤢ הגדלה</span></button>
 <figcaption>עוקבים מן ההזנה למעלה אל הקו המשותף, ומשם אל קבוצות המעגלים היוצאים. השורות המסועפות הן פרט סכמטי מתוך סוג הדוגמה שנלמד.</figcaption>
 </figure>
+</details>
 </section>
 
 <section id="homework" data-title="שיעורי בית" class="cad-walkthrough">
@@ -653,6 +886,24 @@
 
 <script type="application/json" id="quiz-data">
 [
+  {
+    "q": "המלבן נראה שלם אחרי Explode. האם אפשר לבדוק שהפירוק הצליח בלחיצה על צלע אחת?",
+    "a": true,
+    "explain": "אחרי הפירוק רק הצלע שעליה לחצתם נבחרת. מיקום הצלעות נשמר.",
+    "ref": "use-explode"
+  },
+  {
+    "q": "כדי לקצר חלון מפורק מצד ימין בעזרת Stretch, האם מקיפים את כל החלון?",
+    "a": false,
+    "explain": "בוחרים מימין לשמאל רק את הקצה הימני. המסגרת חוצה את הקווים הארוכים והקצה השמאלי נשאר בחוץ.",
+    "ref": "use-stretch"
+  },
+  {
+    "q": "האם Distance מוסיף קו מידה קבוע לתוכנית?",
+    "a": false,
+    "explain": "הוא מציג את המרחק לבדיקה. להוספת מידה אופקית או אנכית משתמשים ב־Linear.",
+    "ref": "use-distance"
+  },
   {
     "q": "האם 90 בשרשרת המידות התחתונה הוא רוחב פתח הכניסה?",
     "a": true,

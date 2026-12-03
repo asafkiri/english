@@ -1371,3 +1371,15 @@ body:has(.bank-viewer[open]) { overflow: hidden; }
 .lesson-head.has-simulation .head-toc {background:transparent;color:white;border:1px solid #ffffff80}
 .simulation-shortcuts p {margin:.6rem 0 1rem}
 @media(max-width:600px){.lesson-head .simulation-launch{width:100%}}
+
+/* AutoCAD lesson tool index */
+.tool-jumps { line-height: 2; }
+.tool-guide > details { border-bottom: 1px solid var(--border); padding: .2rem 0; }
+.tool-guide > details[open] { padding-bottom: 1rem; }
+.tool-guide summary { cursor: pointer; padding: .65rem 0; font-weight: 550; }
+.tool-guide summary::marker, .tool-guide summary .cad-label { color: var(--blue); }
+.tool-guide summary .cad-inline { width: 1.8em; height: 1.8em; vertical-align: middle; }
+.tool-guide .tool-path { color: var(--teal); font-weight: 600; margin-top: .25rem; }
+.tool-demo { max-width: 400px; margin: 1rem 0; }
+.tool-demo svg { display: block; width: 100%; border-radius: 8px; background: #15293e; }
+.tool-demo figcaption { min-height: 3em; }
