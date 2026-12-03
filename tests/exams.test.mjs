@@ -80,23 +80,34 @@ test('2024 and 2025 keep the distinct forms, shared sittings and original pages'
   assert.deepEqual(q.original.map(scan => scan.page), [3, 4]);
 });
 
-test('the 2025 network-loss example pairs the worked values with their explanations', () => {
-  const question = read('content/exams/2025/summer-a.json').find(q => q.number === 7);
-  const firstPart = question.solution.split('<h3>')[1];
-  const steps = firstPart.split('<div class="calc-step">');
-  const introduction = steps.shift();
-  assert.match(introduction, /20/);
-  assert.match(introduction, /22/);
-  const calculations = steps.map(step => {
-    const [note, work] = step.split('<div class="calc-work">');
-    assert.match(note, /class="calc-note"/);
-    assert.match(note, /[א-ת]/);
-    assert.ok(work?.includes('class="tex-block"'));
-    return work;
-  });
-  assert.ok(calculations.some(work => /10.*0\.8.*8/.test(work)));
-  assert.ok(calculations.some(work => work.includes('31.79')));
-  assert.ok(calculations.some(work => work.includes('31.30')));
+test('summer 2025 A gives the same boxed answer in the overview and after each part', () => {
+  const questions = read('content/exams/2025/summer-a.json');
+  for (const [number, count] of [[5, 5], [6, 5], [7, 4], [8, 5]]) {
+    const {solution} = questions.find(q => q.number === number);
+    const [overview, ...parts] = solution.split('<details class="worked-part">');
+    const answers = [...overview.matchAll(/<strong>(<span class="worked-answer-text">.*?)<\/strong>/g)];
+    assert.equal(answers.length, count);
+    assert.equal(parts.length, count);
+    parts.forEach((part, index) => {
+      const result = part.split('<div class="worked-result">')[1];
+      assert.ok(result?.includes(answers[index][1]), 'question ' + number + ', part ' + (index + 1));
+    });
+  }
+});
+
+test('the 2025 network-loss example explains the two voltage cases beside their calculations', () => {
+  const {solution} = read('content/exams/2025/summer-a.json').find(q => q.number === 7);
+  const [intro, firstPart] = solution.split('<details class="worked-part">');
+  assert.match(intro, /מתח הרשת[^]*20[^]*לוחית השנאי[^]*22/);
+  const [main, alternative] = firstPart.split('<details class="worked-check">');
+  const steps = main.split('<h4>').slice(1);
+  assert.equal(steps.length, 3);
+  for (const step of steps) {
+    assert.match(step, /[א-ת][^]*class="tex-block"/);
+  }
+  assert.match(steps[0], /10.*0\.8.*8/);
+  assert.match(steps[2], /25\.6875[^]*18\.72717[^]*31\.789/);
+  assert.match(alternative, /22 ק״ו[^]*class="tex-block"[^]*31\.30/);
 });
 
 test('all questions are reachable by exam, primary topic and secondary subpart', async () => {
