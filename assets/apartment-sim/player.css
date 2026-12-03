@@ -142,6 +142,7 @@ main {
 }
 
 .monitor {
+  position:relative;
   max-width:960px;
   margin:auto;
   padding:0 8px;
@@ -374,25 +375,27 @@ main {
   max-width:850px;
 }
 
-.transport::before {
+/* The step cue belongs to the monitor, not the playback toolbar. */
+.monitor::after {
   content:"";
   pointer-events:none;
   position:absolute;
-  inset:0 0 auto;
-  height:4px;
-  background:#08b99b;
+  inset:0;
+  border:3px solid #08b99b;
+  border-radius:inherit;
   box-shadow:0 0 8px #13c7ad,0 0 16px #13c7ad88;
+  z-index:6;
   opacity:0;
   transition:opacity .18s ease-out;
 }
 
-.transport:has(#stepCue:not([hidden]))::before {
+body:has(#stepCue:not([hidden])) .monitor::after {
   opacity:1;
   transition-duration:0s;
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .transport::before {transition:none;}
+  .monitor::after {transition:none;}
 }
 
 .timeline-head {
