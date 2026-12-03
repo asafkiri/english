@@ -1308,6 +1308,31 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
   font-weight: 650;
   color: var(--teal);
 }
+/* Keep the complete substitution on one fraction bar, including its left edge. */
+.worked-substitution { container-type: inline-size; }
+.worked-substitution .katex { font-size: 1.28rem; }
+.worked-substitution .katex-display > .katex { white-space: nowrap; }
+.worked-substitution .katex-display > .katex > .katex-html { max-width: none; }
+.worked-zoom { display: none; }
+@container (max-width: 34rem) {
+  .worked-zoom {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 44px;
+    width: fit-content;
+    color: var(--blue);
+    cursor: pointer;
+  }
+  .worked-zoom input { width: 1.1rem; height: 1.1rem; accent-color: var(--blue); }
+  .worked-substitution .tex-block + .tex-block .katex { font-size: 3.88cqi; }
+  .worked-substitution:has(.worked-zoom input:checked) .tex-block + .tex-block .katex { font-size: 1.35rem; }
+}
+.worked-entry .tex-block { margin: .25rem 0 0; font-weight: 700; color: var(--teal); }
+.worked-calc .worked-entry { margin: 0; padding: 0; }
+@media (prefers-color-scheme: dark) {
+  .worked-substitution .katex { filter: brightness(2.2) saturate(.7); }
+}
 .worked-entry { text-align: center; }
 .worked-result, .worked-final {
   border: 2px solid var(--teal);
