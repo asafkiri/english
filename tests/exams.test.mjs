@@ -171,7 +171,7 @@ test('complex-number steps keep the selected Casio command between the input and
   for (const paper of catalog.papers) {
     const path = [String(paper.year), paper.id];
     for (const q of read('content/exams/' + path.join('/') + '.json')) {
-      const rows = [...q.solution.matchAll(/<span class="calc-conversion" data-to="(\w+)" dir="ltr"><bdi>([^<]+)<\/bdi><kbd>([^<]+)<\/kbd><bdi>([^<]+)<\/bdi><\/span>/g)];
+      const rows = [...q.solution.matchAll(/<span class="calc-conversion" data-to="(\w+)" dir="ltr"><bdi>((?:[^<]|<kbd>[^<]+<\/kbd>)+)<\/bdi><kbd>([^<]+)<\/kbd><bdi>([^<]+)<\/bdi><\/span>/g)];
       assert.equal(rows.length, q.solution.split('class="calc-conversion"').length - 1);
       for (const [,direction,input,keys,output] of rows) {
         assert.equal(keys, commands[direction]);
