@@ -1325,13 +1325,15 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
     cursor: pointer;
   }
   .worked-zoom input { width: 1.1rem; height: 1.1rem; accent-color: var(--blue); }
-  .worked-substitution .tex-block + .tex-block .katex { font-size: 3.88cqi; }
+  .worked-wide .tex-block:first-child .katex { font-size: min(1.28rem, 5cqi); }
+  .worked-substitution .tex-block + .tex-block .katex { font-size: min(1.28rem, var(--fit, 3.88cqi)); }
+  .worked-wide:has(.worked-zoom input:checked) .tex-block:first-child .katex,
   .worked-substitution:has(.worked-zoom input:checked) .tex-block + .tex-block .katex { font-size: 1.35rem; }
 }
 .worked-entry .tex-block { margin: .25rem 0 0; font-weight: 700; color: var(--teal); }
 .worked-calc .worked-entry { margin: 0; padding: 0; }
 @media (prefers-color-scheme: dark) {
-  .worked-substitution .katex { filter: brightness(2.2) saturate(.7); }
+  .worked-substitution .katex, .worked-pair .katex { filter: brightness(2.2) saturate(.7); }
 }
 .worked-entry { text-align: center; }
 .worked-result, .worked-final {
