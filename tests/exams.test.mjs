@@ -88,7 +88,7 @@ for (const [paper, counts, year = 2025] of [
   ['summer-a', [[5, 3], [6, 5], [7, 4], [8, 4]], 2022],
   ['summer-b', [[1, 3], [2, 3], [3, 3], [4, 4], [5, 4], [6, 4], [7, 3], [8, 4]], 2022],
   ['spring-a', [[1, 3], [2, 4], [3, 5], [4, 3], [5, 4], [6, 3], [7, 4], [8, 3]], 2022],
-  ['spring-b', [[1, 5], [2, 5]], 2022],
+  ['spring-b', [[1, 5], [2, 5], [3, 4], [4, 5], [5, 3], [6, 3], [7, 4], [8, 3]], 2022],
   ['spring-a', [[1, 3], [2, 4], [3, 3], [4, 3], [5, 3], [6, 4], [7, 3], [8, 5]], 2026],
   ['spring-b', [[1, 3], [2, 4], [3, 3], [4, 4], [5, 4], [6, 3], [7, 3], [8, 5]], 2026],
   ['summer-a', [[1, 5], [2, 4], [3, 3], [4, 4], [5, 4], [6, 3], [7, 3], [8, 6]], 2026],
@@ -210,4 +210,18 @@ test('complex-number steps keep the selected Casio command between the input and
     }
   }
   assert.deepEqual([...seen].sort(), ['polar','rect']);
+});
+
+test('every published exam solution has a result for each worked part', () => {
+  for (const {year, id} of catalog.papers) {
+    for (const {number, solution} of read(`content/exams/${year}/${id}.json`)) {
+      const label = `${year}/${id}/${number}`;
+      const [overview, ...parts] = solution.split('<details class="worked-part">');
+      assert.match(overview, /class="worked-final"/, label);
+      assert.ok(parts.length > 0, label);
+      for (const part of parts) {
+        assert.match(part, /class="worked-result"/, label);
+      }
+    }
+  }
 });
