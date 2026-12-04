@@ -1,36 +1,13 @@
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
-import {layerManager,layerMenu} from './layers.mjs?v=template2';
-import {mountRibbon} from './ribbon.mjs?v=measure2';
-import {updateStatus} from './status.mjs';
+import {layerManager,layerMenu} from './layers.mjs?v=short3';
+import {mountRibbon} from './ribbon.mjs?v=short3';
+import {updateStatus} from './status.mjs?v=short3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=measure2';
-import {frames,command,sourceName} from './recording.mjs?v=cmd1';
-import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=smooth2';
+import {frames,command,sourceName} from './recording.mjs?v=short3';
+import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
-const pos=p=>p[0]+' '+(-p[1]);
-function svg(tag,attrs,body=''){return '<'+tag+' '+attrs+'>'+body+'</'+tag+'>';}
-function shape(s,color,width=1.6) {
-  const att='fill="none" vector-effect="non-scaling-stroke" stroke="'+color+'" stroke-width="'+width+'"';
-  if(s.type==='dim')return dimension(s,color);
-  if(s.type==='block')return s.parts.map(part=>shape(part,color,width)).join('');
-  const {a,b}=s;
-  if(s.type==='rect')return svg('rect','x="'+Math.min(a[0],b[0])+'" y="'+(-Math.max(a[1],b[1]))+'" width="'+Math.abs(b[0]-a[0])+'" height="'+Math.abs(b[1]-a[1])+'" '+att);
-  if(s.type==='arc'){
-    const radius=Math.hypot(a[0]-s.c[0],a[1]-s.c[1]);
-    return svg('path','d="M'+pos(a)+' A'+radius+' '+radius+' 0 0 '+(s.cw?1:0)+' '+pos(b)+'" '+att);
-  }
-  return svg('path','d="M'+pos(a)+' L'+pos(b)+'" '+att);
-}
-function dimension(s,color) {
-  const {a,b,at}=s,h=s.orientation==='h';
-  const p=h?[a[0],at]:[at,a[1]], q=h?[b[0],at]:[at,b[1]];
-  const distance=Math.abs(h?q[0]-p[0]:q[1]-p[1]);
-  let lines='M'+pos(a)+' L'+pos(p)+' L'+pos(q)+' L'+pos(b);
-  for(const pt of [p,q])lines+=' M'+(pt[0]-3)+' '+(-pt[1]+4)+' l6 -8';
-  const x=(p[0]+q[0])/2-(h?0:5),y=-(p[1]+q[1])/2-(h?5:0);
-  return svg('path','d="'+lines+'" fill="none" stroke="'+color+'" vector-effect="non-scaling-stroke" stroke-width="1"')+
-    svg('text','x="'+x+'" y="'+y+'" transform="rotate('+(h?0:-90)+' '+x+' '+y+')" fill="'+color+'" font-family="Arial" font-size="'+(distance<=20?10:15)+'" text-anchor="middle" paint-order="stroke" stroke="#152331" stroke-width="2"',distance);
-}
+import {escapeText, pos, svg, shape} from './geometry.mjs';
 // Every change inside a step is a tween: an element, its window in the step and how it looks at a point of that window.
 // The markup holds the finished step; progress() draws the in-between states over it.
 let pending=[];
@@ -219,6 +196,7 @@ function utilitiesMenu(frame){
   return header+Object.keys(paths).map(name=>'<div class="measure-row '+(name===frame.choice?'chosen':'')+'">'+icon(name)+name+'</div>').join('');
 }
 function menuOf(frame){
+  if(frame.panel)return 'guide-panel';
   const menu=frame.popup||(frame.target==='layer'?'layers':'');
   return !menu || (frame.mouse && frame.point && menu!=='from') ? '' : menu;
 }
@@ -232,7 +210,13 @@ function panel(frame,index) {
   const host=(utilities||menu==='manager'||menu==='layers'||menu==='insertMenu'||blocks)?find('cadRibbon').parentElement:canvas.parentElement;
   if(pop.parentElement!==host)host.append(pop);
   pop.className='cad-popup '+(utilities?'utilities-menu':menu==='insertMenu'?'insert-gallery':menu==='manager'?'layer-manager':menu==='layers'?'layer-menu':files?'file-picker':menu==='definition'?'block-definition':blocks?'block-palette':menu==='from'?'snap-menu temporary-snaps':menu==='osnap'?'snap-menu':menu==='styles'?'style-gallery':'');
-  if(menu==='osnap'||menu==='from')pop.innerHTML=snapMenu(choice,menu==='from');
+  if(menu==='guide-panel'){
+    const {title,rows,active}=frame.panel;
+    pop.classList.add('guide-panel');
+    pop.innerHTML='<b dir="auto">'+escapeText(title)+'</b>'+rows.map((row,i)=>
+      '<span dir="auto" class="'+(active===i?'chosen':'')+'">'+escapeText(row)+'</span>').join('');
+  }
+  else if(menu==='osnap'||menu==='from')pop.innerHTML=snapMenu(choice,menu==='from');
   else if(menu==='insertMenu')pop.innerHTML=insertGallery(frame);
   else if(utilities)pop.innerHTML=utilitiesMenu(frame);
   else if(files)pop.innerHTML=filePicker(menu,choice);
@@ -246,6 +230,14 @@ function panel(frame,index) {
     pop.innerHTML='<b>'+title+'</b>'+items.map(item=>'<span class="'+(choice===item?'chosen':'')+'">'+item+'</span>').join('');
   }
   pop.hidden=false;
+  if(menu==='manager'&&frame.focusPlan){
+    const grid=pop.querySelector('.layer-grid');
+    if(grid)grid.scrollTop=grid.scrollHeight;
+  }
+  if(menu==='guide-panel'||menu==='osnap'){
+    const row=pop.querySelector('.chosen');
+    pop.scrollTop=row?Math.max(0,row.offsetTop-(pop.clientHeight-row.offsetHeight)/2):0;
+  }
   if(blocks)positionBlockGrid(pop,frame);
   if(menu==='insertMenu'||utilities)positionRibbonMenu();
   if(menu==='layers'){
@@ -311,6 +303,24 @@ function setView(el,rect,box){
   el.setAttribute('viewBox',box.join(' '));
   el.querySelector('#cross > g')?.setAttribute('transform','scale('+box[3]/280+')');
 }
+function snapMark(kind) {
+  const marks={
+    mid:'M0 -8L8 6H-8Z',center:'M7 0a7 7 0 1 0-14 0a7 7 0 1 0 14 0',
+    quadrant:'M0 -8L8 0 0 8 -8 0Z',intersection:'M-7 -7L7 7M-7 7L7 -7',
+    geometric:'M0 -8V8M-8 0H8M-6 -6L6 6M6 -6L-6 6',
+    perpendicular:'M-7 -7V7H7M-7 0H0V7',extension:'M-9 0H9',
+    tangent:'M-8 -6H8M6 0a6 6 0 1 0-12 0a6 6 0 1 0 12 0',
+    node:'M-6 -6L6 6M6 -6L-6 6M5 0a5 5 0 1 0-10 0a5 5 0 1 0 10 0'
+  };
+  return kind?'<path d="'+(marks[kind]||'M-6 -6H6V6H-6Z')+'" stroke="#80ff9c" stroke-width="2" fill="none"/>':'<rect x="-3" y="-3" width="6" height="6" fill="none" stroke="#e5f4ff"/>';
+}
+function gripLocations(s){
+  if(s.type==='block')return [s.a||s.parts[0]?.a].filter(Boolean);
+  if(s.type==='circle')return [s.c,...[[1,0],[-1,0],[0,1],[0,-1]].map(([x,y])=>[s.c[0]+x*s.r,s.c[1]+y*s.r])];
+  if(s.type==='rect')return [s.a,s.b,[s.a[0],s.b[1]],[s.b[0],s.a[1]]];
+  if(s.type==='line')return [s.a,mix(s.a,s.b,.5),s.b];
+  return [s.a,s.b].filter(Boolean);
+}
 function drawingMarkup(index,move){
   const f=frames[index], T=move&&timing(f), prev=move&&frames[index-1];
   const selected=new Set(f.selected||[]);
@@ -349,15 +359,16 @@ function drawingMarkup(index,move){
   }
   let image=fading.join('')+ordinary.join('')+moving;
   if(f.grips || f.gripPoints){
-    const corners=new Set(f.gripPoints?f.gripPoints.map(pos):f.scene.filter(s=>selected.has(s.id)).flatMap(s=>[pos(s.a),pos(s.b)]));
+    const corners=new Set(f.gripPoints?f.gripPoints.map(pos):f.scene.filter(s=>selected.has(s.id)).flatMap(gripLocations).map(pos));
     for(const corner of corners)image+=svg('rect','transform="translate('+corner+')" x="-4" y="-4" width="8" height="8" fill="#538dff" stroke="#b4d5ff"');
   }
+  if(f.hotGrip)image+=svg('rect','transform="translate('+pos(f.hotGrip)+')" x="-5" y="-5" width="10" height="10" fill="#ef5252" stroke="#ffd0c9"');
   // Guides and previews that are new in this step fade in.
   const appear=(key,markup)=>move&&JSON.stringify(prev[key])!==JSON.stringify(f[key])?'<g opacity="1"'+tw(0,TEXT,fadeIn)+'>'+markup+'</g>':markup;
   if(f.preview)image+=appear('preview','<g stroke-dasharray="4 2">'+f.preview.map(s=>shape(s,'#8de3cf')).join('')+'</g>');
   if(f.crossing){
-    const [a,b]=f.crossing;
-    image+=appear('crossing',svg('rect','x="'+b[0]+'" y="'+(-a[1])+'" width="'+(a[0]-b[0])+'" height="'+(a[1]-b[1])+'" fill="#72efaa" fill-opacity=".16" stroke="#7ce6ab" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"'));
+    const [a,b]=f.crossing, crossing=a[0]>b[0], color=crossing?'#72efaa':'#6fbaff';
+    image+=appear('crossing',svg('rect','x="'+Math.min(a[0],b[0])+'" y="'+(-Math.max(a[1],b[1]))+'" width="'+Math.abs(a[0]-b[0])+'" height="'+Math.abs(a[1]-b[1])+'" fill="'+color+'" fill-opacity=".16" stroke="'+color+'" stroke-dasharray="'+(crossing?'4 3':'none')+'" vector-effect="non-scaling-stroke"'));
   }
   if(f.guide)image+=appear('guide','<g stroke-dasharray="5 4" opacity=".85">'+shape(f.guide,'#99edce')+'</g>');
   const unit=f.camera[3]/280, p=cursorPoint(index);
@@ -367,7 +378,11 @@ function drawingMarkup(index,move){
     const from=cursorPoint(index-1);
     if(pos(from)!==pos(p))travel=tw(0,T.pointer?TRAVEL:Math.max(T.action,400),(el,k)=>el.setAttribute('transform','translate('+pos(mix(from,p,k))+')'));
   }
-  const cursor='<g id="cross" transform="translate('+pos(p)+')"'+travel+'><g transform="scale('+unit+')"><path d="M-13 0h10m6 0h10M0 -13v10m0 6v10" fill="none" stroke="#edf6ff" stroke-width="1"/><rect x="-3" y="-3" width="6" height="6" fill="none" stroke="'+(f.snap?'#80ff9c':'#e5f4ff')+'" stroke-width="'+(f.snap?2:1)+'"/>'+(f.mouse==='left'&&f.point?'<circle r="9" fill="none" stroke="#ffd17c" stroke-width="1.5"/>':'')+'</g></g>';
+  const cursor='<g id="cross" transform="translate('+pos(p)+')"'+travel+'><g transform="scale('+unit+')"><path d="M-13 0h10m6 0h10M0 -13v10m0 6v10" fill="none" stroke="#edf6ff" stroke-width="1"/>' + snapMark(f.snap)+(f.mouse==='left'&&f.point?'<circle r="9" fill="none" stroke="#ffd17c" stroke-width="1.5"/>':'')+'</g></g>';
+  if(f.dynamicText){
+    const w=String(f.dynamicText).length*8+16;
+    image+='<g transform="translate('+pos(p)+') scale('+unit+') translate('+(p[0]>f.camera[0]?-w-12:12)+' -38)" direction="ltr"><rect width="'+w+'" height="24" fill="#dce8f4"/><text x="7" y="17" fill="#10283d" font-size="13">'+escapeText(f.dynamicText)+'</text></g>';
+  }
   let gripMenu='';
   if(f.gripMenu){
     const rows=['Stretch','Continue Dimension','Baseline Dimension'];
@@ -465,11 +480,15 @@ export function display(index,animate) {
   const ghost=ribbonFade(index,moving);
   if(ghost)extra.push(ghost);
   updateStatus(f);
+  canvas.parentElement.classList.toggle('no-grid',f.grid===false||!!f.layout);
+  find('command').parentElement.hidden=Boolean(f.hideCommand);
+  if(command)find('sourceTab').textContent=f.templateOpen?sourceName:(f.documentName||sourceName);
   find('templateTab').hidden=!f.templateOpen;
   for(const [id,name] of [['sourceTab',sourceName],['templateTab',templateName]]){
     const tab=find(id);
-    tab.classList.toggle('current-file',f.documentName===name);
-    if(f.documentName===name)tab.setAttribute('aria-current','true');
+    const current=f.documentName===name||(command&&id==='sourceTab'&&!f.templateOpen);
+    tab.classList.toggle('current-file',!!current);
+    if(current)tab.setAttribute('aria-current','true');
     else tab.removeAttribute('aria-current');
   }
   step={index,moving,time:timing(f),layout:'',tweens:[],extra,closing:null};
@@ -485,6 +504,15 @@ export function display(index,animate) {
   }
   canvas.setAttribute('aria-label',f.section+' — '+f.title);
   commandText.textContent=f.prompt+' ';
+  if(f.option){
+    const at=f.prompt.toLowerCase().indexOf(f.option.toLowerCase());
+    if(at>=0){
+      const mark=document.createElement('mark');
+      mark.dataset.aim='promptOption';
+      mark.textContent=f.prompt.slice(at,at+f.option.length);
+      commandText.replaceChildren(f.prompt.slice(0,at),mark,f.prompt.slice(at+f.option.length)+' ');
+    }
+  }
   if(f.typed){step.typed=document.createElement('em');commandText.append(step.typed);step.typed.textContent=f.typed;}
   const detail=f.camera[2]<560;
   find('mapNote').textContent=detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';

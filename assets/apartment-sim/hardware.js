@@ -4,6 +4,7 @@ const letterKeys = {
   a: 'ש', s: 'ד', d: 'ג', f: 'כ', g: 'ע', h: 'י', j: 'ח', k: 'ל', l: 'ך',
   z: 'ז', x: 'ס', c: 'ב', v: 'ה', b: 'נ', n: 'מ', m: 'צ',
 };
+const hebrewKeys = Object.fromEntries(Object.entries({...letterKeys, ';':'ף', ',':'ת', '.':'ץ'}).map(([key,letter])=>[letter,key]));
 const shiftKeys = {
   '!': '1', '@': '2', '#': '3', '$': '4', '%': '5', '^': '6', '&': '7', '*': '8',
   '(': '9', ')': '0', '_': '-', '+': '=', '{': '[', '}': ']', '|': '\\', ':': ';',
@@ -63,7 +64,7 @@ export function keySequence(keys) {
     }
     return Array.from(raw).map(c => {
       if (Object.hasOwn(shiftKeys, c)) return ['shift', shiftKeys[c]];
-      return [keyAliases[c.toLowerCase()] || c.toLowerCase()];
+      return [hebrewKeys[c] || keyAliases[c.toLowerCase()] || c.toLowerCase()];
     });
   };
   return tokens.flatMap(expand);

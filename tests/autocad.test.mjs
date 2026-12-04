@@ -1,8 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { commands, groups } from '../assets/autocad.mjs';
 import { commandIds, recording } from '../assets/apartment-sim/commands.mjs';
+
+import { stepLength } from '../assets/apartment-sim/motion.mjs';
+import { shape } from '../assets/apartment-sim/geometry.mjs';
+import { keySequence } from '../assets/apartment-sim/hardware.js';
 
 const lessonIds = n => new Set([...readFileSync(`content/technical-drawing/lesson-0${n}.html`, 'utf8').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 
@@ -29,15 +33,32 @@ test('commands folder: links to lessons land on a real place', () => {
   }
 });
 
-test('command recordings: the button of the command, then its prompts, ending at an idle command line', () => {
+test('command recordings show the chosen control or shortcut, then finish at an idle command line', () => {
   for (const id of commandIds) {
     const {frames, chapters, info} = recording(id);
     const page = commands.find(c => c.id === id);
     assert.equal(chapters.length, 1);
     assert.ok(frames.length >= 5 && frames.length <= 16, `${id}: ${frames.length} steps`);
     assert.ok(frames.every(f => f.title && f.detail && Array.isArray(f.scene) && f.camera.length === 4), `${id}: incomplete step`);
-    const button = frames.find(f => f.target === 'tool');
-    assert.equal(button?.tool, page.name, `${id}: the recording presses its own button`);
+    assert.ok(frames.some(f => f.keys || f.mouse), id + ': missing input');
+    // Drawing tools have a ribbon button. Snaps, keyboard shortcuts and grips can start in the drawing.
+    if ((['draw','modify'].includes(page.group) && id !== 'array-grips') || id === 'line') {
+      const name = page.name.split(' · ')[0];
+      assert.ok(frames.some(f => f.target === 'tool' && f.tool === name), id + ': missing ribbon button');
+    }
+    assert.ok(frames.reduce((t,f) => t + stepLength(f),0) < 120000, id + ': split this long recording');
+    for (const f of frames) {
+      assert.ok(f.camera.every(Number.isFinite) && f.camera[2]>0 && f.camera[3]>0, id);
+      if (f.option) assert.ok(f.prompt.toLowerCase().includes(f.option.toLowerCase()), id + ': ' + f.option);
+      if (f.target === 'panel') assert.ok(f.panel?.rows[f.panel.active], id + ': no target in menu');
+      if (f.target === 'tool') assert.ok(f.tool, id + ': no control');
+      for (const item of [...(f.selected || []), ...(f.recent || [])]) {
+        assert.ok(f.scene.some(s => s.id === item), id + ': absent item ' + item);
+      }
+      for (const s of [...f.scene, ...(f.preview || []), f.guide, f.cut].filter(Boolean)) {
+        assert.doesNotMatch(shape(s, '#123'), /NaN|undefined|Infinity/, id + ': ' + f.title);
+      }
+    }
     assert.equal(frames.at(-1).prompt, 'Command:', `${id}: the command ends`);
     assert.ok(info.name.startsWith(page.name));
   }
@@ -45,7 +66,42 @@ test('command recordings: the button of the command, then its prompts, ending at
 });
 
 test('commands folder: no invisible direction marks', () => {
-  for (const file of ['assets/autocad.mjs', 'assets/apartment-sim/commands.mjs', 'assets/apartment-sim/recording.mjs']) {
+  const dir = 'assets/apartment-sim/';
+  const guides = readdirSync(dir).filter(name => name.endsWith('-guides.mjs')).map(name => dir + name);
+  for (const file of ['assets/autocad.mjs', dir + 'commands.mjs', dir + 'recording.mjs', ...guides]) {
     assert.ok(!/[‎‏‪-‮⁦-⁩]/.test(readFileSync(file, 'utf8')), file);
   }
+});
+
+test('TRIM selects the two limits before the cut, and Quick gives the same opening', () => {
+  const manual = recording('trim').frames, quick = recording('trim-quick').frames;
+  const cut = manual.findIndex(f => f.cut);
+  assert.ok(manual.some(f => f.typed === 'T'));
+  assert.deepEqual(manual[cut-3].selected,['left']);
+  assert.deepEqual(manual[cut-2].selected,['left','right']);
+  assert.equal(manual[cut-1].keys,'Enter');
+  assert.deepEqual(manual[cut].point,[350,300]);
+  assert.deepEqual(quick[0].scene,manual[0].scene);
+  assert.deepEqual(quick.at(-1).scene,manual.at(-1).scene);
+  for (const frames of [manual,quick]) {
+    assert.equal(frames.filter(f=>f.cut).length,1);
+    const final=Object.fromEntries(frames.at(-1).scene.map(s=>[s.id,s]));
+    assert.deepEqual(final.west.b,[250,300]);
+    assert.deepEqual(final.east.a,[450,300]);
+    for (const side of ['left','right']) assert.deepEqual(final[side],frames[0].scene.find(s=>s.id===side));
+  }
+  const single=recording('trim-one').frames;
+  assert.ok(single.some(f=>f.keys==='Enter' && f.selected?.join()==='left'));
+  assert.equal(single.filter(f=>f.cut).length,2);
+  assert.ok(single.at(-1).scene.filter(s=>s.id.startsWith('face')).every(s=>s.b[0]===160));
+});
+
+test('short exercises cover the three lessons including tools without a ribbon button', () => {
+  for (const id of ['new','line','line-relative','line-polar','rectangle','circle','circle-ttr','circle-ttt',
+    'arc','arc-direction','arc-continue','selection','zoom-pan','ortho','grid-snap','dynamic-input','osnap',
+    'midpoint','intersection','mid-between','from','move','move-snap','copy','copy-fit','array','array-polar',
+    'offset','trim','break','fillet','mirror','rotate','stretch','scale','explode','layers','insert','libraries',
+    'create','units','distance','linear','continue','text','properties','fonts']) assert.ok(recording(id),id);
+  assert.equal(recording('constructor'),null);
+  assert.deepEqual(keySequence('אור'),[['t'],['u'],['r']]);
 });

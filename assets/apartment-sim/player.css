@@ -1089,3 +1089,14 @@ main {
 .measure-head>div {text-align:center;padding:4px;}
 .measure-row {display:flex;align-items:center;gap:4px;padding:4px 2px;}
 .cad-popup.utilities-menu .chosen {background:#283e59;outline:2px solid #ffcf76;outline-offset:-2px;border:0;}
+
+/* Menus used in individual command demonstrations, including the enlarged drawing. */
+.viewport.no-grid {background-image:none}
+.cmd-row[hidden] {display:none}
+.cad-popup.guide-panel {
+  box-sizing:border-box; top:5%; max-height:90%; overflow:auto;
+  width:max-content; max-width:92%; font:clamp(12px,1.65vh,15px)/1.32 "Segoe UI",Arial,sans-serif;
+  overflow-wrap:anywhere; z-index:2;
+}
+.guide-panel > b {background:#30445b; color:white; padding:5px 8px}
+.cad-popup.guide-panel .chosen {border:2px solid #146494; background:#cfe9ff; font-weight:700}

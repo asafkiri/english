@@ -1,6 +1,6 @@
 // The simulation plays like a recording: every step has a length, and everything on screen is a function of
 // the time inside the current step. Times are milliseconds at the normal speed (1×).
-import {keySequence} from './hardware.js?v=smooth2';
+import {keySequence} from './hardware.js?v=short3';
 
 export const TRAVEL = 900;   // the pointer and the view move to the next place
 export const DRAW = 650;     // a line typed on the keyboard is drawn after Enter

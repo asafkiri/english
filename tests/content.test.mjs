@@ -2,6 +2,7 @@
 // question and concept points at a real place in its lesson, and every formula
 // renders in KaTeX. Run with: node --test
 import { test } from 'node:test';
+import {commands as cadCommands} from '../assets/autocad.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -78,6 +79,10 @@ test('lessons: links to other lessons land, and no invisible direction marks', (
   for (const [key, p] of parsed) {
     for (const link of p.lessonLinks) {
       if (link === '' || link === 'concepts') continue;
+      if (link.startsWith('autocad/')) {
+        assert.ok(cadCommands.some(c => 'autocad/' + c.id === link), key + ': unknown command ' + link);
+        continue;
+      }
       const [topicId, n, anchor] = link.split('/');
       const target = parsed.get(`${topicId}/${n}`);
       assert.ok(target, `${key}: link #/${link} goes to a lesson that does not exist`);

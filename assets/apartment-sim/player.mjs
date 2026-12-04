@@ -1,11 +1,11 @@
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=cmd1';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=short3';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=cmd1';
-import {mountHardware} from './hardware.js?v=smooth2';
-import {showClickPointer,pointerProgress} from './pointer.mjs?v=smooth2';
-import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=smooth2';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=short3';
+import {mountHardware} from './hardware.js?v=short3';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=short3';
+import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
 const hardware=el('hardware'), input=mountHardware(hardware,timing);
@@ -164,6 +164,15 @@ function drawScreen(frame){
   if(frame.desktop)drawDesktop(screen,frame);
   else drawPractice(screen,frame.practice);
 }
+// Keep the @, signs and angle bracket in keyboard order inside Hebrew sentences.
+function instructionText(node,text) {
+  node.replaceChildren();
+  for(const part of text.split(/(@[+-]?[0-9.]+(?:,|<)[+-]?[0-9.]+|[+-]?[0-9.]+°)/g)){
+    if(!part.startsWith('@')&&!part.endsWith('°')){node.append(part);continue;}
+    const input=document.createElement('bdi');
+    input.dir='ltr';input.textContent=part;node.append(input);
+  }
+}
 function show(index,persist=true) {
   step=Math.max(0,Math.min(max,index));const frame=frames[step];
   const moving=!reduced&&step>0, prev=moving?frames[step-1]:null;
@@ -174,12 +183,13 @@ function show(index,persist=true) {
   const cardBefore=card.offsetHeight;
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
   el('blockHelp').hidden=!['doors','windows'].includes(frame.popup);
-  el('stepTitle').textContent=frame.title;el('detail').textContent=frame.detail;
+  instructionText(el('stepTitle'),frame.title);instructionText(el('detail'),frame.detail);
   dynamicInputHelp.hidden=frame.target!=='status'||frame.keys!=='F12';
   if(dynamicInputHelp.hidden)dynamicInputHelp.open=false;
   const badge=el('inputBadge');
   badge.hidden=!frame.keys;
-  badge.textContent=frame.keys||'';
+  badge.textContent=Array.isArray(frame.keys)?frame.keys.join(' · '):frame.keys||'';
+  badge.dir='ltr';
   controls.chapter.value=String(ch.at);
   controls.scrub.setAttribute('aria-valuetext','צעד '+(step+1)+' מתוך '+frames.length+' — '+frame.title);
   el('total').textContent='צעד '+(step+1)+' מתוך '+frames.length;
