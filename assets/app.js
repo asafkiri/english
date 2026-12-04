@@ -332,12 +332,12 @@
     window.scrollTo(0, 0);
   }
 
-  function folderTile(href, color, symbol, label, title, detail) {
+  function folderTile(href, color, symbol, label, title, detail, lecturer = '') {
     return `<a class="card folder-tile" href="${esc(href)}" style="--folder-ink: var(--${esc(color)}); --folder-tint: var(--${esc(color)}-bg)">
       <span class="folder-top" aria-hidden="true"><span class="folder-symbol">${symbol}</span>${icon('forward', 'folder-arrow')}</span>
       <small class="folder-label">${esc(label)}</small>
       <strong class="folder-title">${esc(title)}</strong>
-      <span class="folder-detail">${esc(detail)}</span>
+      <span class="folder-detail">${lecturer ? `המרצה ${esc(lecturer)}<br>` : ''}${esc(detail)}</span>
     </a>`;
   }
 
@@ -346,7 +346,7 @@
     const count = n === 0 ? 'עוד אין שיעורים' : n === 1 ? 'שיעור אחד' : `${n} שיעורים`;
     const courseIcon = { 'power-systems': 'bolt', 'technical-drawing': 'ruler' }[topic.id];
     const symbol = courseIcon ? icon(courseIcon) : esc(topic.icon || '📘');
-    return folderTile(`#/${topic.id}`, topic.color || 'teal', symbol, 'שיעורי המכללה', topic.title, count);
+    return folderTile(`#/${topic.id}`, topic.color || 'teal', symbol, 'שיעורי המכללה', topic.title, count, topic.lecturer);
   }
 
   function showTopic(topic) {
@@ -360,6 +360,7 @@
         <span class="topic-icon" aria-hidden="true">${esc(topic.icon || '📘')}</span>
         <div>
           <h1 tabindex="-1">${esc(topic.title)}</h1>
+          ${topic.lecturer ? `<p>המרצה ${esc(topic.lecturer)}</p>` : ''}
           <p class="muted">${[topic.subtitle, n === 1 ? 'שיעור אחד' : `${n} שיעורים`].filter(Boolean).map(esc).join(' · ')}</p>
         </div>
       </header>
@@ -425,6 +426,7 @@
       <article class="lesson" id="lesson-root" style="--accent: var(--${esc(topic.color || 'teal')})">
         <header class="lesson-head" id="lesson-top">
           <div class="lesson-kicker"><a href="#/${topic.id}">${esc(topic.title)}</a> · שיעור ${lesson.n}</div>
+          ${topic.lecturer ? `<div class="lesson-kicker">המרצה ${esc(topic.lecturer)}</div>` : ''}
           <h1 tabindex="-1">${esc(lesson.title)}</h1>
           <div class="chips head-chips">${chips.join('')}</div>
           <button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button>
@@ -1155,6 +1157,18 @@
   }
   function renderResults(raw, found, texts, guides = []) {
     let html = '';
+    const query = norm(raw);
+    const words = query.split(' ');
+    const courses = query.length < 2 ? [] : catalog.topics.filter(t => {
+      if (!t.lecturer) return false;
+      const names = norm(t.lecturer).split(' ');
+      return words.every(word => names.some(name => name.startsWith(word)));
+    });
+    if (courses.length) {
+      html += '<div class="sp-group">שיעורי המכללה</div>' + courses.map(t =>
+        `<a class="sp-item" role="option" href="#/${esc(t.id)}"><span class="sp-term">${esc(t.title)}</span>
+          <span class="sp-where">המרצה ${esc(t.lecturer)}</span></a>`).join('');
+    }
     if (guides.length) {
       html += '<div class="sp-group">מערכות הספק לפי נושאים</div>' + guides.map(([id, title]) =>
         `<a class="sp-item" role="option" href="#/guides/${id}"><span class="sp-term">${esc(title)}</span></a>`).join('');
