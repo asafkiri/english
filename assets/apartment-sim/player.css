@@ -1113,7 +1113,7 @@ main {
   max-width:none;
   transform:none;
   padding:0;
-  z-index:10;
+  z-index:4;
 }
 .new-guide header {
   padding:.5em .7em;
