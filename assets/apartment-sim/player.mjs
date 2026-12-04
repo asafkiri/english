@@ -1,8 +1,8 @@
-import {frames,chapters,firstJunctionCut} from './timeline.mjs?v=measure2';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=cmd1';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=smooth2';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=cmd1';
 import {mountHardware} from './hardware.js?v=smooth2';
 import {showClickPointer,pointerProgress} from './pointer.mjs?v=smooth2';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=smooth2';
@@ -11,6 +11,15 @@ const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'
 const hardware=el('hardware'), input=mountHardware(hardware,timing);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.innerWidth<=760) document.querySelector('.reference').open=false;
+// A command from the commands folder plays alone: its own title, no chapters to choose, and a way back to its page.
+if(command){
+  document.title=command.name+' · הדמיית AutoCAD';
+  document.querySelector('.top .lesson-num').textContent='/ פקודות AutoCAD';
+  Object.assign(el('return'),{href:'../../#/autocad/'+command.id,textContent:'חזרה לפקודה'});
+  document.querySelector('.heading h1').textContent=command.name;
+  document.querySelector('.heading p').textContent='הפקודה מההתחלה ועד התוצאה, כמו סרטון קצר. אפשר לעצור בכל רגע, לגרור את פס ההתקדמות ולבחור מהירות.';
+  controls.chapter.closest('label').style.display='none';
+}
 const drawingDialog=el('drawingDialog'),drawingScroll=el('drawingScroll');
 let zoomScale=1;
 const librarySteps=[
@@ -159,7 +168,7 @@ function show(index,persist=true) {
   step=Math.max(0,Math.min(max,index));const frame=frames[step];
   const moving=!reduced&&step>0, prev=moving?frames[step-1]:null;
   const part=chapters.findLastIndex(ch=>ch.at<=step),ch=chapters[part],end=chapters[part+1]?.at||frames.length;
-  if(persist)try{localStorage.setItem('cad-apartment-position-v4',JSON.stringify({section:ch.name,offset:step-ch.at,version:6}));}catch{}
+  if(persist&&!command)try{localStorage.setItem('cad-apartment-position-v4',JSON.stringify({section:ch.name,offset:step-ch.at,version:6}));}catch{}
   around=[];
   card.style.removeProperty('height');card.style.removeProperty('overflow');
   const cardBefore=card.offsetHeight;
@@ -201,7 +210,7 @@ function show(index,persist=true) {
   }else{
     screen.hidden=true;screen.replaceChildren();
   }
-  document.querySelector('.reference').hidden=alternate||Boolean(frame.windowExercise);
+  document.querySelector('.reference').hidden=alternate||Boolean(frame.windowExercise||command);
   el('inspectStatus').hidden=alternate;
   el('cadStatus').disabled=alternate;
   el('inspectDrawing').textContent=alternate?'הגדלת המסך':'הגדלת השרטוט';
@@ -264,6 +273,7 @@ function oldChapterOffset(section,offset){
   return offset;
 }
 function initialStep(){
+  if(command)return 0;
   const key=location.hash.slice(1);
   if(key.startsWith('tool-')){
     const tool=key.slice(5);
@@ -324,8 +334,10 @@ measureRecording();
 updatePlay();
 const resumeStep=initialStep();
 show(resumeStep,false);
-setTime(Math.min(timing(frames[resumeStep]).end,lengths[resumeStep]));
-readPractice().then(groups=>{
+// A command's recording starts playing at once, like a clip. The apartment opens settled where the student stopped.
+if(command&&!reduced){setTime(0);play();}
+else setTime(Math.min(timing(frames[resumeStep]).end,lengths[resumeStep]));
+if(!command)readPractice().then(groups=>{
   const plan=frames.at(-1);
   for(const {name,id,steps} of groups){
     const at=frames.length;
