@@ -298,6 +298,12 @@
       <span class="topic-sub">מערכות הספק ומתקני חשמל · תרגול לפי נושא או מועד</span></span></a>`;
   }
 
+  function commandsEntry() {
+    return `<a class="card exam-entry" href="#/autocad"><span class="topic-icon">${icon('ruler')}</span>
+      <span class="topic-body"><b class="topic-title">פקודות AutoCAD</b>
+      <span class="topic-sub">כל פקודה לבד: הסבר, שלבים והדמיה קצרה</span></span></a>`;
+  }
+
   function showHome() {
     leaveLesson();
     setTitle(null, '/');
@@ -320,7 +326,8 @@
       <div class="home-groups">
         <section aria-labelledby="courses-heading">
           <h2 id="courses-heading">סיכומי שיעורים</h2>
-          <div class="folder-grid">${catalog.topics.map(courseFolder).join('')}</div>
+          <div class="folder-grid">${catalog.topics.map(courseFolder).join('')}
+            ${folderTile('#/autocad', 'purple', icon('ruler'), 'לומדים לפי פקודה', 'פקודות AutoCAD', 'הסבר והדמיה לכל פקודה')}</div>
         </section>
         <section aria-labelledby="practice-heading">
           <h2 id="practice-heading">הכנה למה״ט</h2>
@@ -370,7 +377,7 @@
           <p class="muted">${[topic.subtitle, n === 1 ? 'שיעור אחד' : `${n} שיעורים`].filter(Boolean).map(esc).join(' · ')}</p>
         </div>
       </header>
-      ${topic.id === 'power-systems' ? examEntry() : ''}
+      ${topic.id === 'power-systems' ? examEntry() : topic.id === 'technical-drawing' ? commandsEntry() : ''}
       <ol class="lesson-list">${topic.lessons.map(l => lessonItem(topic, l, last)).join('')}</ol>`;
     isolateNumbers(app);
     window.scrollTo(0, 0);
@@ -494,6 +501,31 @@
     if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
     followReader(topic, lesson);
     goToPlace(place);
+  }
+
+  // The AutoCAD commands folder: its pages come from autocad.mjs, with the lessons' tool icons and the simulator dialog.
+  function showCommands(rest) {
+    leaveLesson();
+    const hash = location.hash;
+    setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
+    setTitle('פקודות AutoCAD');
+    app.innerHTML = '<p class="loading" role="status">טוען…</p>';
+    import('./autocad.mjs?v=autocad1').then(async ({ commandPage }) => {
+      const page = await commandPage(rest);
+      if (hash !== location.hash) return;
+      if (!page) return showNotFound();
+      setTitle(page.title, `/${['autocad', ...rest].map(encodeURIComponent).join('/')}`);
+      setChrome('other', page.back);
+      app.innerHTML = page.html;
+      page.setup?.(app);
+      const decorate = cadToolLabels(app.querySelector('.cad-symbols'));
+      if (decorate) app.querySelectorAll('.cmd-body, .cmd-does').forEach(decorate);
+      app.querySelectorAll('[data-apartment-player]').forEach(link => link.addEventListener('click', openApartmentPlayer));
+      isolateNumbers(app);
+      window.scrollTo(0, 0);
+    }).catch(() => {
+      if (hash === location.hash) showNotFound();
+    });
   }
 
   function openApartmentPlayer(event) {
@@ -1156,12 +1188,13 @@
     if (!raw.trim()) { closeSearch(); return; }
     const found = searchConcepts(raw);
     renderResults(raw, found, null);
-    const [entries, guides] = await Promise.all([ensureTextIndex(),
-      showGuides ? import('./guides.mjs').then(module => module.searchGuides(norm, raw)).catch(() => []) : []]);
+    const [entries, guides, commands] = await Promise.all([ensureTextIndex(),
+      showGuides ? import('./guides.mjs').then(module => module.searchGuides(norm, raw)).catch(() => []) : [],
+      import('./autocad.mjs?v=autocad1').then(module => module.searchCommands(norm, raw)).catch(() => [])]);
     if (run !== searchRun) return;
-    renderResults(raw, found, searchText(entries, raw), guides);
+    renderResults(raw, found, searchText(entries, raw), guides, commands);
   }
-  function renderResults(raw, found, texts, guides = []) {
+  function renderResults(raw, found, texts, guides = [], commands = []) {
     let html = '';
     const query = norm(raw);
     const words = query.split(' ');
@@ -1174,6 +1207,10 @@
       html += '<div class="sp-group">שיעורי המכללה</div>' + courses.map(t =>
         `<a class="sp-item" role="option" href="#/${esc(t.id)}"><span class="sp-term">${esc(t.title)}</span>
           <span class="sp-where">המרצה ${esc(t.lecturer)}</span></a>`).join('');
+    }
+    if (commands.length) {
+      html += '<div class="sp-group">פקודות AutoCAD</div>' + commands.map(([id, title]) =>
+        `<a class="sp-item" role="option" href="#/autocad/${id}"><span class="sp-term"><bdi>${esc(title)}</bdi></span></a>`).join('');
     }
     if (guides.length) {
       html += '<div class="sp-group">מערכות הספק לפי נושאים</div>' + guides.map(([id, title]) =>
@@ -1272,6 +1309,7 @@
       window.scrollTo(0, 0);
       return;
     }
+    if (parts[0] === 'autocad') return showCommands(parts.slice(1));
     if (parts[0] === 'exams' || parts[0] === 'guides') {
       const guides = parts[0] === 'guides';
       leaveLesson();

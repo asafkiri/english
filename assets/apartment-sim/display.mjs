@@ -2,7 +2,8 @@
 import {layerManager,layerMenu} from './layers.mjs?v=template2';
 import {mountRibbon} from './ribbon.mjs?v=measure2';
 import {updateStatus} from './status.mjs';
-import {frames,doorNames,windowNames,sourceName,templateName} from './timeline.mjs?v=measure2';
+import {doorNames,windowNames,templateName} from './timeline.mjs?v=measure2';
+import {frames,command,sourceName} from './recording.mjs?v=cmd1';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=smooth2';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -277,11 +278,14 @@ function positionRibbonMenu(){
 }
 new ResizeObserver(positionRibbonMenu).observe(find('cadRibbon'));
 const map=find('map'), canvas=find('canvas');
+find('sourceTab').textContent=sourceName;
 map.setAttribute('viewBox','-120 -720 1160 840');
 const goal=frames.at(-1).scene.filter(s=>s.type!=='dim').map(s=>shape(s,miniColors[s.color],1)).join('');
 // The split view: the small plan with a ring on the left, the work area on the right.
 const SPLIT=[181,28,310,190];
 function split(f){
+  // A single command's recording frames its own small drawing: it never splits.
+  if(command)return false;
   const [cx,cy,w,h]=f.camera;
   const whole=cx-w/2<=0 && cx+w/2>=700 && cy-h/2<=0 && cy+h/2>=600;
   return !whole && !f.windowExercise && !f.desktop && !f.practice;
