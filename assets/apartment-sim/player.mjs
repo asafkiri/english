@@ -2,9 +2,9 @@ import {frames,chapters,firstJunctionCut} from './timeline.mjs?v=measure2';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,positionBlockGrid} from './display.mjs?v=measure2';
+import {display,positionBlockGrid} from './display.mjs?v=smooth1';
 import {mountHardware} from './hardware.js';
-import {showClickPointer} from './pointer.mjs?v=palette4';
+import {showClickPointer} from './pointer.mjs?v=smooth1';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
 const hardware=el('hardware'), input=mountHardware(hardware);
@@ -65,7 +65,7 @@ function addDrawing(viewport){
   const picture=el('canvas').cloneNode(true);
   picture.removeAttribute('id');
   picture.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
-  picture.querySelectorAll('animateTransform').forEach(a=>a.remove());
+  picture.querySelectorAll('animate,animateTransform').forEach(a=>a.remove());
   viewport.append(picture);
   if(!el('pop').hidden){
     const popup=el('pop').cloneNode(true);
@@ -88,7 +88,7 @@ el('drawingNext').onclick=()=>seek(step+1);el('drawingBack').onclick=()=>seek(st
 const dynamicInputHelp=el('dynamicInputHelp');
 dynamicInputHelp.addEventListener('toggle',()=>{if(dynamicInputHelp.open)stop();});
 let max=frames.length-1;
-let step=0,playing=false,timer=0;
+let step=0,playing=false,timer=0,screenFade=null;
 const countdown=el('countdown'),seconds=el('seconds'),stepCue=el('stepCue');
 let cueTimer=0;
 const speed=el('speed');
@@ -154,22 +154,32 @@ function show(index,persist=true) {
   controls.scrub.setAttribute('aria-valuetext','צעד '+(step+1)+' מתוך '+frames.length+' — '+frame.title);
   el('total').textContent='צעד '+(step+1)+' מתוך '+frames.length;
   controls.back.disabled=controls.reset.disabled=step===0;controls.next.disabled=controls.play.disabled=step===max;
-  const alternate=Boolean(frame.desktop || frame.practice),screen=el('lessonScreen');
-  screen.hidden=!alternate;
+  // Adjacent steps blend into each other like a recording. Jumps and reduced motion change at once.
+  const motion=!reduced&&Math.abs(before-step)===1, durationScale=playing?originalRate/playbackRate:1;
+  if(motion)el('instruction').animate([{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260*durationScale,easing:'ease-out'});
+  const alternate=Boolean(frame.desktop || frame.practice),screen=el('lessonScreen'),wasShown=!screen.hidden;
+  screenFade?.cancel();screenFade=null;
   for(const cadPanel of [...screen.parentElement.children]){
     if(cadPanel!==screen && !cadPanel.classList.contains('click-pointer'))cadPanel.inert=alternate;
   }
-  if(frame.desktop)drawDesktop(screen,frame);
-  else if(frame.practice)drawPractice(screen,frame.practice);
-  else screen.replaceChildren();
+  if(alternate){
+    screen.hidden=false;
+    if(frame.desktop)drawDesktop(screen,frame);
+    else drawPractice(screen,frame.practice);
+    if(motion&&!wasShown)screenFade=screen.animate([{opacity:0},{opacity:1}],{duration:380*durationScale,easing:'ease-in-out'});
+  }else if(motion&&wasShown){
+    const fade=screenFade=screen.animate([{opacity:1},{opacity:0}],{duration:380*durationScale,easing:'ease-in-out',fill:'forwards'});
+    fade.finished.then(()=>{screen.hidden=true;screen.replaceChildren();fade.cancel();},()=>{});
+  }else{
+    screen.hidden=true;screen.replaceChildren();
+  }
   document.querySelector('.reference').hidden=alternate||Boolean(frame.windowExercise);
   el('inspectStatus').hidden=alternate;
   el('cadStatus').disabled=alternate;
   el('inspectDrawing').textContent=alternate?'הגדלת המסך':'הגדלת השרטוט';
   el('drawingDialog').querySelector('h2').textContent=alternate?'המסך בהגדלה':'השרטוט בהגדלה';
-  const durationScale=playing?originalRate/playbackRate:1;
-  display(step,!reduced&&Math.abs(before-step)===1,step===before+1,durationScale);
-  input(frame,durationScale);redrawLarge();showClickPointer(frame);
+  display(step,motion,step===before+1,durationScale);
+  input(frame,durationScale);redrawLarge();showClickPointer(frame,{animate:motion,durationScale});
 }
 let navigated=false;
 function seek(index){navigated=true;stop();show(index);}

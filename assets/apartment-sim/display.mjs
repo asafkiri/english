@@ -29,6 +29,55 @@ function dimension(s,color) {
   return svg('path','d="'+lines+'" fill="none" stroke="'+color+'" vector-effect="non-scaling-stroke" stroke-width="1"')+
     svg('text','x="'+x+'" y="'+y+'" transform="rotate('+(h?0:-90)+' '+x+' '+y+')" fill="'+color+'" font-family="Arial" font-size="'+(distance<=20?10:15)+'" text-anchor="middle" paint-order="stroke" stroke="#152331" stroke-width="2"',distance);
 }
+// Transitions between adjacent steps, in milliseconds at the default pace.
+const MOVE=480, CAMERA=650, FADE=380, POPUP=200;
+const easing='calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"';
+function tween(attr,from,to,dur){
+  return '<animate attributeName="'+attr+'" values="'+from+';'+to+'" dur="'+Math.round(dur)+'ms" begin="indefinite" fill="freeze" '+easing+'/>';
+}
+// The static attributes keep the final state, so a copy without the animations shows the finished step.
+function animated(markup,animation){const end=markup.indexOf('>')+1;return markup.slice(0,end)+animation+markup.slice(end);}
+const lineData=s=>'M'+pos(s.a)+' L'+pos(s.b);
+function paint(s,f){
+  const chosen=(f.selected||[]).includes(s.id), fresh=(f.recent||[]).includes(s.id);
+  return [chosen?(f.grips?'#89b9ff':'#ffcf70'):fresh?'#83f7cd':colors[s.color],chosen||fresh?2.5:1.5,fresh];
+}
+function edges(s){
+  if(s.type==='line')return [[s.a,s.b]];
+  if(s.type==='rect'){
+    const [x0,y0]=s.a,[x1,y1]=s.b;
+    return [[[x0,y0],[x1,y0]],[[x1,y0],[x1,y1]],[[x1,y1],[x0,y1]],[[x0,y1],[x0,y0]]];
+  }
+  if(s.type==='block')return s.parts.flatMap(edges);
+  return [];
+}
+function onSegment(p,[a,b]){
+  const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy)||1;
+  const off=Math.abs((p[0]-a[0])*dy-(p[1]-a[1])*dx)/length;
+  const along=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(length*length);
+  return off<.5 && along>-.001 && along<1.001;
+}
+// What remains of a trimmed or exploded shape lies on the shape it replaces: it stays in place while the cut part fades.
+function remains(s,removed){
+  const own=edges(s);
+  if(!own.length)return false;
+  const old=removed.flatMap(edges);
+  return own.every(([a,b])=>old.some(segment=>onSegment(a,segment)&&onSegment(b,segment)));
+}
+function entering(s,old,element,{draw,removed,move,fade}){
+  if(old){
+    if(old.type==='line'&&s.type==='line'&&lineData(old)!==lineData(s))return animated(element,tween('d',lineData(old),lineData(s),move));
+    return element;
+  }
+  if(remains(s,removed))return element;
+  if(draw&&s.type==='line')return animated(element,tween('d','M'+pos(s.a)+' L'+pos(s.a),lineData(s),move));
+  if(draw&&s.type==='rect'){
+    const [a,b]=[s.a,s.b];
+    return animated(element,tween('x',a[0],Math.min(a[0],b[0]),move)+tween('y',-a[1],-Math.max(a[1],b[1]),move)+
+      tween('width',0,Math.abs(b[0]-a[0]),move)+tween('height',0,Math.abs(b[1]-a[1]),move));
+  }
+  return '<g>'+tween('opacity',0,1,fade)+element+'</g>';
+}
 const find=id=>document.getElementById(id);
 const ribbon=mountRibbon(find('cadRibbon'));
 const menus={
@@ -147,11 +196,12 @@ function utilitiesMenu(frame){
   if(frame.popup==='utilities')return header+'<div>◎ ID Point</div><div>✎ Point Style…</div><small>Utilities</small>';
   return header+Object.keys(paths).map(name=>'<div class="measure-row '+(name===frame.choice?'chosen':'')+'">'+icon(name)+name+'</div>').join('');
 }
-function panel(frame) {
+let shownMenu='';
+function panel(frame,animate=false,durationScale=1) {
   const pop=find('pop'),choice=frame.choice;
   let menu=frame.popup;
   if(!menu && frame.target==='layer')menu='layers';
-  if(!menu || (frame.mouse && frame.point && menu!=='from')){pop.hidden=true;return;}
+  if(!menu || (frame.mouse && frame.point && menu!=='from')){pop.hidden=true;shownMenu='';return;}
   const blocks=menu==='doors'||menu==='windows';
   const files=Object.hasOwn(fileLocations,menu);
   const utilities=menu==='utilities'||menu==='measure';
@@ -172,6 +222,9 @@ function panel(frame) {
     pop.innerHTML='<b>'+title+'</b>'+items.map(item=>'<span class="'+(choice===item?'chosen':'')+'">'+item+'</span>').join('');
   }
   pop.hidden=false;
+  // A menu that opens in this step unfolds; one that stays open only updates its choice.
+  if(animate&&menu!==shownMenu)pop.animate([{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}],{duration:POPUP*durationScale,easing:'ease-out'});
+  shownMenu=menu;
   if(blocks)positionBlockGrid(pop,frame);
   if(menu==='insertMenu'||utilities)positionRibbonMenu();
   if(menu==='layers'){
@@ -195,21 +248,54 @@ const map=find('map'), canvas=find('canvas');
 map.setAttribute('viewBox','-120 -720 1160 840');
 const goal=frames.at(-1).scene.filter(s=>s.type!=='dim').map(s=>shape(s,miniColors[s.color],1)).join('');
 // Show the same cut in apartment coordinates and in the detailed work area.
-function cutViews(frame, drawing, cameraBox){
+function cutViews(frame, drawing, cameraBox, from=null, dur=0){
   const [x,y]=frame.point||frame.camera;
   const walls=frame.scene.filter(s=>s.type==='line' || s.type==='rect')
     .map(s=>shape(s,'#d6e1eb',1)).join('');
-  const locator=svg('circle','cx="'+x+'" cy="'+(-y)+'" r="37" fill="none" stroke="#ffac61" stroke-width="3" vector-effect="non-scaling-stroke"');
+  // The ring slides across the small plan together with the work area.
+  const slide=from&&(from[0]!==x||from[1]!==y)?tween('cx',from[0],x,dur)+tween('cy',-from[1],-y,dur):'';
+  const locator=svg('circle','cx="'+x+'" cy="'+(-y)+'" r="37" fill="none" stroke="#ffac61" stroke-width="3" vector-effect="non-scaling-stroke"',slide);
   const plan=svg('svg','x="5" y="30" width="161" height="184" viewBox="-60 -660 820 720"',walls+locator);
-  const closeup=svg('svg','x="181" y="28" width="310" height="190" viewBox="'+cameraBox+'"',drawing);
+  const closeup=svg('svg','data-closeup x="181" y="28" width="310" height="190" viewBox="'+cameraBox+'"',drawing);
   const labels=svg('g','fill="#ffe4c6" font-size="15" text-anchor="middle" font-family="Arial" direction="rtl"',
     svg('text','x="85" y="21"','מיקום בדירה')+svg('text','x="337" y="21"',frame.cut?'הקטע לחיתוך':'אזור העבודה'));
   return svg('rect','x="2" y="4" width="166" height="211" rx="5" fill="#172937" stroke="#506777"')+plan+closeup+labels;
 }
-let lastPoint=null,lastCamera=null;
+let lastPoint=null,lastIndex=-1,lastLocator=null,lastMap=null;
 let typingTimer=0;
+// The view box on screen, mid-glide included, and whether the split view with the small plan was shown.
+let shownBox=null,shownSplit=null,cameraFrame=0;
+const smooth=t=>t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2;
+function glideCamera(target,from,to,dur){
+  const cross=target.querySelector('#cross > g'), start=performance.now();
+  // The first step runs before the next paint, so the final view is never shown ahead of the glide.
+  const step=now=>{
+    const t=Math.min(1,Math.max(0,(now-start)/dur)), k=smooth(t);
+    shownBox=from.map((v,i)=>v+(to[i]-v)*k);
+    target.setAttribute('viewBox',shownBox.join(' '));
+    cross?.setAttribute('transform','scale('+shownBox[3]/280+')');
+    if(t<1)cameraFrame=requestAnimationFrame(step);
+  };
+  cameraFrame=requestAnimationFrame(step);
+}
+// When the screen switches between the whole apartment and the split view, the old picture fades out over the new one.
+function crossfade(dur){
+  const outer=canvas.getBoundingClientRect(), area=canvas.parentElement.getBoundingClientRect();
+  if(!outer.width)return;
+  const ghost=canvas.cloneNode(true);
+  for(const name of ['id','role','aria-label'])ghost.removeAttribute(name);
+  ghost.setAttribute('aria-hidden','true');
+  ghost.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  ghost.querySelectorAll('animate,animateTransform').forEach(a=>a.remove());
+  ghost.classList.add('canvas-ghost');
+  Object.assign(ghost.style,{left:outer.left-area.left+'px',top:outer.top-area.top+'px',width:outer.width+'px',height:outer.height+'px'});
+  canvas.after(ghost);
+  const done=()=>ghost.remove();
+  ghost.animate([{opacity:1},{opacity:0}],{duration:dur,easing:'ease-in-out',fill:'forwards'}).finished.then(done,done);
+  canvas.animate([{opacity:0},{opacity:1}],{duration:dur,easing:'ease-in-out'});
+}
 export function display(index,animate,forward=false,durationScale=1) {
-  const f=frames[index];ribbon(f);panel(f);updateStatus(f);
+  const f=frames[index];ribbon(f);panel(f,animate,durationScale);updateStatus(f);
   find('templateTab').hidden=!f.templateOpen;
   for(const [id,name] of [['sourceTab',sourceName],['templateTab',templateName]]){
     const tab=find(id);
@@ -220,12 +306,27 @@ export function display(index,animate,forward=false,durationScale=1) {
   const [cx,cy,w,h]=f.camera;const cameraBox=[cx-w/2,-cy-h/2,w,h].join(' ');
   const wholeApartmentVisible=cx-w/2<=0 && cx+w/2>=700 && cy-h/2<=0 && cy+h/2>=600;
   const showLocator=!wholeApartmentVisible && !f.windowExercise && !f.desktop && !f.practice;
+  const box=[cx-w/2,-cy-h/2,w,h], sameView=animate&&shownSplit===showLocator&&shownBox!==null;
+  cancelAnimationFrame(cameraFrame);
+  canvas.parentElement.querySelectorAll('.canvas-ghost').forEach(ghost=>ghost.remove());
+  if(animate&&shownSplit!==null&&shownSplit!==showLocator)crossfade(FADE*durationScale);
   canvas.setAttribute('viewBox',showLocator?'0 0 494 221':cameraBox);
-  const selected=new Set(f.selected||[]), recent=new Set(f.recent||[]);
-  const ordinary=[],changed=[];
+  const selected=new Set(f.selected||[]);
+  const ordinary=[],changed=[],fading=[];
+  // From the step shown before: new lines are drawn from their first point, moved ends slide and removed parts fade.
+  const before=animate&&!f.motion&&lastIndex>=0?frames[lastIndex]:null;
+  const earlier=new Map(before?before.scene.map(s=>[s.id,s]):[]);
+  const present=new Set(f.scene.map(s=>s.id));
+  const removed=before?before.scene.filter(s=>!present.has(s.id)):[];
+  const timing={draw:forward,removed,move:MOVE*durationScale,fade:FADE*durationScale};
+  for(const s of removed){
+    const [color,width]=paint(s,before);
+    fading.push('<g opacity="0">'+tween('opacity',1,0,timing.fade)+shape(s,color,width)+'</g>');
+  }
   for(const s of f.scene){
-    const fresh=recent.has(s.id), chosen=selected.has(s.id);
-    const element=shape(s,chosen?(f.grips?'#89b9ff':'#ffcf70'):fresh?'#83f7cd':colors[s.color],chosen||fresh?2.5:1.5);
+    const [color,width,fresh]=paint(s,f);
+    let element=shape(s,color,width);
+    if(before&&earlier.get(s.id)!==s)element=entering(s,earlier.get(s.id),element,timing);
     (fresh?changed:ordinary).push(element);
   }
   let moving=changed.join('');
@@ -240,7 +341,7 @@ export function display(index,animate,forward=false,durationScale=1) {
       moving='<g>'+anim('translate',(m.from[0]-m.to[0])+' '+(m.to[1]-m.from[1]),'0 0')+moving+'</g>';
     }
   }
-  let image=ordinary.join('')+moving;
+  let image=fading.join('')+ordinary.join('')+moving;
   if(f.grips || f.gripPoints){
     const corners=new Set(f.gripPoints?f.gripPoints.map(pos):f.scene.filter(s=>selected.has(s.id)).flatMap(s=>[pos(s.a),pos(s.b)]));
     for(const corner of corners)image+=svg('rect','transform="translate('+corner+')" x="-4" y="-4" width="8" height="8" fill="#538dff" stroke="#b4d5ff"');
@@ -269,7 +370,9 @@ export function display(index,animate,forward=false,durationScale=1) {
   const pointAnchor=f.mouse?'<circle data-aim="drawing" cx="'+p[0]+'" cy="'+(-p[1])+'" r=".1" fill="none"/>':'';
   if(f.cut)image+=shape(f.cut,'#ffab5b',4);
   const drawing=image+cursor+gripMenu+pointAnchor;
-  canvas.innerHTML=showLocator?cutViews(f,drawing,cameraBox):drawing;
+  const locatorFrom=animate&&shownSplit===true&&showLocator?lastLocator:null;
+  canvas.innerHTML=showLocator?cutViews(f,drawing,cameraBox,locatorFrom,CAMERA*durationScale):drawing;
+  lastLocator=showLocator?f.point||f.camera:null;
   if(f.popup==='from'){
     const base=f.point||frames[index-1].point, origin=canvas.createSVGPoint();
     origin.x=base[0];origin.y=-base[1];
@@ -280,12 +383,18 @@ export function display(index,animate,forward=false,durationScale=1) {
   }else{
     find('pop').style.removeProperty('left');find('pop').style.removeProperty('top');
   }
-  canvas.querySelectorAll('animateTransform').forEach(a=>a.beginElement());
-  if(animate&&lastPoint&&lastCamera===f.camera&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  canvas.querySelectorAll('animate,animateTransform').forEach(a=>a.beginElement());
+  if(sameView&&lastPoint&&pos(lastPoint)!==pos(p)){
+    // The crosshair moves in drawing units, so a line being drawn stays attached to it.
     const el=canvas.querySelector('#cross'), animation=document.createElementNS('http://www.w3.org/2000/svg','animateTransform');
-    animation.setAttribute('attributeName','transform');animation.setAttribute('type','translate');animation.setAttribute('from',pos(lastPoint));animation.setAttribute('to',pos(p));animation.setAttribute('dur',(320*durationScale)+'ms');el.append(animation);animation.beginElement();
+    for(const [name,value] of [['attributeName','transform'],['type','translate'],['values',pos(lastPoint)+';'+pos(p)],['dur',Math.round(MOVE*durationScale)+'ms'],
+      ['calcMode','spline'],['keyTimes','0;1'],['keySplines','.4 0 .2 1']])animation.setAttribute(name,value);
+    el.append(animation);animation.beginElement();
   }
-  lastPoint=p;lastCamera=f.camera;
+  const view=showLocator?canvas.querySelector('[data-closeup]'):canvas;
+  if(sameView&&box.some((v,i)=>Math.abs(v-shownBox[i])>.01))glideCamera(view,shownBox,box,CAMERA*durationScale);
+  else shownBox=box;
+  shownSplit=showLocator;lastPoint=p;lastIndex=index;
   canvas.setAttribute('aria-label',f.section+' — '+f.title);
   const label=find('command').querySelector('span');label.textContent=f.prompt+' ';
   clearTimeout(typingTimer);
@@ -297,7 +406,11 @@ export function display(index,animate,forward=false,durationScale=1) {
       typeNext();
     }
   }
-  const detail=w<560;
-  map.innerHTML=goal+(detail?'<rect x="'+(cx-w/2)+'" y="'+(-cy-h/2)+'" width="'+w+'" height="'+h+'" rx="5" fill="#11857b" fill-opacity=".14" stroke="#12766c" stroke-width="1.5" stroke-dasharray="5 3"/>':'');
+  const detail=w<560, frame=[cx-w/2,-cy-h/2,w,h];
+  const glide=animate&&detail&&lastMap&&frame.some((v,i)=>v!==lastMap[i])?
+    ['x','y','width','height'].map((name,i)=>tween(name,lastMap[i],frame[i],CAMERA*durationScale)).join(''):'';
+  map.innerHTML=goal+(detail?'<rect x="'+frame[0]+'" y="'+frame[1]+'" width="'+w+'" height="'+h+'" rx="5" fill="#11857b" fill-opacity=".14" stroke="#12766c" stroke-width="1.5" stroke-dasharray="5 3">'+glide+'</rect>':'');
+  map.querySelectorAll('animate').forEach(a=>a.beginElement());
+  lastMap=detail?frame:null;
   find('mapNote').textContent=detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
 }
