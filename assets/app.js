@@ -328,8 +328,6 @@
       <section class="home-practice" aria-labelledby="small-steps-heading">
         <h2 id="small-steps-heading">לומדים מעט, בכל פעם</h2>
         <div class="folder-grid">
-          ${folderTile('#/daily', 'teal', icon('calendar'), 'סדר יומי קצר', 'קצת בכל יום', 'אוטוקאד, אנגלית ותרגיל במכונות')}
-          ${folderTile('#/english', 'purple', icon('headphones'), 'מילים ומשפטים', 'אנגלית לחשמל וליום־יום', 'שומעים, אומרים בקול ומנסים מהזיכרון')}
         </div>
       </section>
       <div class="home-groups">
@@ -538,31 +536,6 @@
     });
   }
 
-  // Short practice keeps its own browser-local progress and releases active audio on navigation.
-  async function showPractice(kind, rest) {
-    leaveLesson();
-    const render = practiceRender;
-    const hash = location.hash;
-    setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
-    setTitle(kind === 'daily' ? 'קצת בכל יום' : 'אנגלית לחשמל וליום־יום');
-    app.innerHTML = '<p class="loading" role="status">טוען את התרגול…</p>';
-    try {
-      const page = kind === 'daily'
-        ? (rest.length ? null : (await import('./daily.mjs')).dailyPage())
-        : await (await import('./english.mjs')).englishPage(rest);
-      if (hash !== location.hash || render !== practiceRender) return;
-      if (!page) return showNotFound();
-      setTitle(page.title, `/${[kind, ...rest].map(encodeURIComponent).join('/')}`);
-      setChrome('other', page.back);
-      app.innerHTML = page.html;
-      stopPractice = page.setup?.(app) || null;
-      window.scrollTo(0, 0);
-    } catch (_) {
-      if (hash !== location.hash || render !== practiceRender) return;
-      app.innerHTML = '<p class="error">טעינת התרגול נכשלה. אפשר לנסות שוב.</p><button type="button" class="btn">לנסות שוב</button>';
-      app.querySelector('button').onclick = route;
-    }
-  }
 
   function openApartmentPlayer(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -1227,14 +1200,13 @@
     if (!raw.trim()) { closeSearch(); return; }
     const found = searchConcepts(raw);
     renderResults(raw, found, null);
-    const [entries, guides, commands, english] = await Promise.all([ensureTextIndex(),
+    const [entries, guides, commands] = await Promise.all([ensureTextIndex(),
       showGuides ? import('./guides.mjs').then(module => module.searchGuides(norm, raw)).catch(() => []) : [],
-      import('./autocad.mjs?v=autocad2').then(module => module.searchCommands(norm, raw)).catch(() => []),
-      import('./english.mjs').then(module => module.searchEnglish(norm, raw)).catch(() => [])]);
+      import('./autocad.mjs?v=autocad2').then(module => module.searchCommands(norm, raw)).catch(() => [])]);
     if (run !== searchRun) return;
-    renderResults(raw, found, searchText(entries, raw), guides, commands, english);
+    renderResults(raw, found, searchText(entries, raw), guides, commands);
   }
-  function renderResults(raw, found, texts, guides = [], commands = [], english = []) {
+  function renderResults(raw, found, texts, guides = [], commands = []) {
     let html = '';
     const query = norm(raw);
     const words = query.split(' ');
@@ -1247,17 +1219,6 @@
       html += '<div class="sp-group">שיעורי המכללה</div>' + courses.map(t =>
         `<a class="sp-item" role="option" href="#/${esc(t.id)}"><span class="sp-term">${esc(t.title)}</span>
           <span class="sp-where">המרצה ${esc(t.lecturer)}</span></a>`).join('');
-    }
-    const dailyMatch = query.length >= 2 && ['קצת בכל יום', 'סדר יומי', 'שגרה יומית', 'תרגול יומי']
-      .some(label => norm(label).includes(query));
-    if (dailyMatch) html += '<div class="sp-group">תרגול קצר</div><a class="sp-item" role="option" href="#/daily"><span class="sp-term">קצת בכל יום</span><span class="sp-def">אוטוקאד, אנגלית ותרגיל במכונות</span></a>';
-    const englishMatch = query.length >= 2 && ['אנגלית לחשמל וליום יום', 'אנגלית טכנית', 'אנגלית מדוברת', 'English']
-      .some(label => norm(label).includes(query));
-    if (englishMatch || english.length) {
-      html += '<div class="sp-group">אנגלית לחשמל וליום־יום</div>';
-      if (englishMatch) html += '<a class="sp-item" role="option" href="#/english"><span class="sp-term">לתרגול הבא באנגלית</span></a>';
-      html += english.slice(0, 5).map(([id, title]) =>
-        `<a class="sp-item" role="option" href="#/english/${esc(id)}"><span class="sp-term"><bdi>${esc(title)}</bdi></span></a>`).join('');
     }
     const folderMatch = query.length >= 2 && ['פקודות AutoCAD', 'פקודות אוטוקאד', 'פעולות אוטוקד', 'פעולות AutoCAD']
       .some(label => norm(label).includes(query));
@@ -1348,7 +1309,7 @@
     closeSearch();
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
     if (!parts.length) return showHome();
-    if (parts[0] === 'daily' || parts[0] === 'english') return showPractice(parts[0], parts.slice(1));
+    if (parts[0] === 'daily' || parts[0] === 'english') return showHome();
     if (parts[0] === 'guides' && !showGuides) {
       leaveLesson();
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
