@@ -202,6 +202,25 @@ function menuOf(frame){
 }
 function panel(frame,index) {
   const pop=find('pop'),choice=frame.choice,menu=menuOf(frame);
+  pop.style.cssText='';
+  if(menu==='guide-panel' && ['Application','New','Select Template','Open'].includes(frame.panel.title) && frame.section.startsWith('New ·')){
+    const stage=frame.panel.title;
+    const appMenu=stage==='Application'||stage==='New';
+    const host=find('cadRibbon').parentElement;
+    if(pop.parentElement!==host)host.append(pop);
+    pop.className='cad-popup';
+    pop.hidden=false;
+    pop.style.cssText='position:absolute;z-index:30;direction:ltr;box-sizing:border-box;transform:none;translate:none;overflow:visible;max-height:none;max-width:none;left:'+(appMenu?'0':'23%')+';top:'+(appMenu?'0':'12%')+';width:'+(appMenu?'55%':'58%')+';font:clamp(7px,1.05vw,13px) Arial; background:'+(appMenu?'#31577e':'#f3f3f3')+';color:'+(appMenu?'#fff':'#222')+';border:1px solid #8798aa;padding:0;border-radius:3px;';
+    const selected='background:#cce4f6;color:#172b40;outline:1px solid #6a9fc8;';
+    if(appMenu){
+      const names=['New','Open','Save','Save As','Import','Export','Publish','Print','Drawing Utilities','Close'];
+      pop.innerHTML='<div style="padding:6px;text-align:right;background:#294969">Search Commands　⌕</div><div style="display:flex"><div style="width:34%;padding:4px">'+names.map((n,i)=>'<div style="padding:5px 3px;'+(i===0?selected:'')+'" class="'+(i===0&&stage==='Application'?'chosen':'')+'">▱　'+n+'　'+([0,1,3,4,5,6,7,8,9].includes(i)?'›':'')+'</div>').join('')+'</div><div style="flex:1;background:#416d99;padding:8px">'+(stage==='New'?'<b>Create a new drawing</b><div class="chosen" style="margin-top:8px;padding:8px;'+selected+'">▱　<b>Drawing</b><div>Start a new drawing with a selected drawing template file.</div></div><div style="padding:8px">▱　<b>Sheet Set</b><div>Create a sheet set data file that manages drawing layouts, file paths, and project data.</div></div>':'<b>Recent Documents</b><p>By Ordered List　▾</p><p>Drawing1.dwg</p>')+'</div></div><div style="text-align:right;padding:5px">Options　 Exit Autodesk AutoCAD 2026</div>';
+    }else{
+      const files=['SheetSets','acad - Named Plot Styles','acad - Named Plot Styles3D','acad','acad3D','acadISO - Named Plot Styles','acadISO - Named Plot Styles3D','acadiso','acadiso3D','Tutorial-iArch','Tutorial-iMfg','Tutorial-mArch','Tutorial-mMfg'];
+      pop.innerHTML='<div style="padding:6px;background:#fff">🟥 Select template <span style="float:right">×</span></div><div style="padding:5px">Look in:　<span style="background:white;border:1px solid #bbb;padding:2px">📁 Template　　▾</span>　↶　×　 Views ▾</div><div style="display:flex;padding:4px;gap:5px"><div style="width:19%;background:#dce9f5;text-align:center">'+['History','Documents','Desktop','OneDrive'].map(n=>'<div style="padding:7px 0">▣<br>'+n+'</div>').join('')+'</div><div style="width:45%;background:white;border:1px solid #ccc">'+files.map(n=>'<div style="white-space:nowrap;overflow:hidden;padding:1px;'+(n==='acadiso'?'background:#dce9f5;':'')+'">▱ '+n+'</div>').join('')+'</div><div style="flex:1">Preview<div style="background:#17283f;height:70%;margin-top:5px"></div></div></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px;padding:6px"><div>File name:　<span style="background:white;border:1px solid #bbb;padding:2px">acadiso</span></div><div style="position:relative;display:flex"><span style="border:1px solid #aaa;padding:2px 8px">Open</span><span class="'+(stage==='Select Template'?'chosen':'')+'" style="border:1px solid #aaa;padding:2px;'+(stage==='Select Template'?selected:'')+'">▾</span>'+(stage==='Open'?'<div style="position:absolute;top:100%;right:0;min-width:170px;background:#fff;border:1px solid #aaa;box-shadow:0 2px 5px #0005;z-index:2">'+['Open','Open with no Template - Imperial','Open with no Template - Metric'].map((n,i)=>'<div class="'+(i===2?'chosen':'')+'" style="white-space:nowrap;padding:5px;'+(i===2?selected:'')+'">'+n+'</div>').join('')+'</div>':'')+'</div><div>Files of type:　Drawing Template (*.dwt)</div><div>Cancel</div></div>';
+    }
+    return;
+  }
   pop.style.removeProperty('opacity');pop.style.removeProperty('translate');
   if(!menu){pop.hidden=true;return;}
   const blocks=menu==='doors'||menu==='windows';
