@@ -11,6 +11,7 @@ let current, pending=0;
 const CLICKS={left:1,right:1,middle:1,'double-left':2,'double-middle':2};
 let from=null, to=null, clicks=0, now=Infinity, stale=false;
 function action(frame){
+  if(frame.newDrawing)return {selector:'.new-guide .chosen',diagram:true};
   if(frame.practice)return frame.mouse?{selector:'.practice-art',illustration:true,menu:true}:null;
   if(frame.desktop)return frame.mouse?{selector:'[data-win-target]',label:frame.choice.length<=18?frame.choice:'',pinpoint:frame.desktop==='destination'}:null;
   if(frame.target==='panel')return {selector:'.cad-popup .chosen',menu:true};
@@ -46,7 +47,7 @@ function measure(){
   const visible=clip.getBoundingClientRect();
   if(x<visible.left||x>visible.right||centerY<visible.top||centerY>visible.bottom)return null;
   let y=centerY,above=bounds.bottom-y<44;
-  if(!current.pinpoint){
+  if(!current.pinpoint&&!current.diagram){
     // A split button's arrow is the horizontal target, but the entire button must stay visible.
     const cell=target.closest('[data-command]') || (target.hasAttribute('data-status-arrow') && target.parentElement.querySelector('[data-status]')) || target;
     const edge=cell.getBoundingClientRect();

@@ -1,9 +1,10 @@
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
+import {newDrawingDiagram} from './new-drawing.mjs';
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
 import {mountRibbon} from './ribbon.mjs?v=short3';
 import {updateStatus} from './status.mjs?v=short3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=measure2';
-import {frames,command,sourceName} from './recording.mjs?v=short3';
+import {frames,command,sourceName} from './recording.mjs?v=metric-svg1';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -196,49 +197,21 @@ function utilitiesMenu(frame){
   return header+Object.keys(paths).map(name=>'<div class="measure-row '+(name===frame.choice?'chosen':'')+'">'+icon(name)+name+'</div>').join('');
 }
 function menuOf(frame){
+  if(frame.newDrawing)return 'new-drawing';
   if(frame.panel)return 'guide-panel';
   const menu=frame.popup||(frame.target==='layer'?'layers':'');
   return !menu || (frame.mouse && frame.point && menu!=='from') ? '' : menu;
 }
-// Teaching diagrams use the real controls and their relative positions.
-function newDrawingMenu(showDrawing){
-  const commands=['New','Open','Save','Save As'];
-  return `<header>Application menu</header>
-    <div class="new-menu-grid">
-      <div>${commands.map((name,i)=>`<div class="new-guide-row ${i===0&&!showDrawing?'chosen':''}">${name}${i===0?'　›':''}</div>`).join('')}</div>
-      <div class="new-menu-detail">${showDrawing?'<header>Create a new drawing</header><div class="new-guide-row chosen">Drawing</div><div class="new-guide-row">Sheet Set</div>':'<header>Recent Documents</header><div class="new-guide-row">Drawing1.dwg</div>'}</div>
-    </div>`;
-}
-function newTemplatePicker(showMetric){
-  const files=['SheetSets','acad','acad3D','acadiso','acadiso3D'];
-  const options=['Open','Open with no Template - Imperial','Open with no Template - Metric'];
-  return `<header>Select template</header>
-    <div class="new-template-path">Look in <bdi>Template</bdi></div>
-    <div class="new-template-main">
-      <aside>History<br>Documents<br>Desktop<br>OneDrive</aside>
-      <div class="new-template-files">${files.map(name=>`<div class="${name==='acadiso'?'new-template-current':''}">${name}</div>`).join('')}</div>
-      <div class="new-template-preview">Preview</div>
-    </div>
-    <div class="new-template-footer">
-      <div>File name <bdi>acadiso</bdi></div>
-      <div class="new-template-open">
-        <div>Open</div><div class="${showMetric?'':'chosen'}" aria-label="Open dropdown">▾</div>
-        ${showMetric?`<div class="new-template-options">${options.map((name,i)=>`<div class="new-guide-row ${i===2?'chosen':''}">${name}</div>`).join('')}</div>`:''}
-      </div>
-      <div>Files of type <bdi>Drawing Template (*.dwt)</bdi></div><div>Cancel</div>
-    </div>`;
-}
 function panel(frame,index) {
   const pop=find('pop'),choice=frame.choice,menu=menuOf(frame);
   pop.style.cssText='';
-  if(menu==='guide-panel' && command?.id==='new'){
-    const stage=frame.panel.title;
-    const application=stage==='Application'||stage==='New';
+  if(menu==='new-drawing'){
     const host=find('cadRibbon').parentElement;
     if(pop.parentElement!==host)host.append(pop);
+    const application=['application','drawing'].includes(frame.newDrawing);
     pop.className='cad-popup new-guide '+(application?'new-guide-menu':'new-guide-template');
     pop.hidden=false;
-    pop.innerHTML=application?newDrawingMenu(stage==='New'):newTemplatePicker(stage==='Open');
+    pop.innerHTML=newDrawingDiagram(frame.newDrawing);
     return;
   }
   pop.style.removeProperty('opacity');pop.style.removeProperty('translate');
@@ -521,11 +494,15 @@ export function display(index,animate) {
   updateStatus(f);
   canvas.parentElement.classList.toggle('no-grid',f.grid===false||!!f.layout);
   find('command').parentElement.hidden=Boolean(f.hideCommand);
-  if(command)find('sourceTab').textContent=f.templateOpen?sourceName:(f.documentName||sourceName);
-  find('templateTab').hidden=!f.templateOpen;
-  for(const [id,name] of [['sourceTab',sourceName],['templateTab',templateName]]){
+  const newTab=command?.id==='new'&&f.documentName!==sourceName;
+  const twoTabs=f.templateOpen||newTab;
+  const secondName=newTab?f.documentName:templateName;
+  if(command)find('sourceTab').textContent=twoTabs?sourceName:(f.documentName||sourceName);
+  find('templateTab').hidden=!twoTabs;
+  find('templateTab').textContent=secondName;
+  for(const [id,name] of [['sourceTab',sourceName],['templateTab',secondName]]){
     const tab=find(id);
-    const current=f.documentName===name||(command&&id==='sourceTab'&&!f.templateOpen);
+    const current=f.documentName===name||(command&&id==='sourceTab'&&!twoTabs);
     tab.classList.toggle('current-file',!!current);
     if(current)tab.setAttribute('aria-current','true');
     else tab.removeAttribute('aria-current');

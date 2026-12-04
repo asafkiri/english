@@ -1,10 +1,10 @@
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=short3';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=metric-svg1';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=metric1';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=metric-svg1';
 import {mountHardware} from './hardware.js?v=short3';
-import {showClickPointer,pointerProgress} from './pointer.mjs?v=short3';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=metric-svg1';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
@@ -67,6 +67,12 @@ function redrawLarge(){
   }
   drawingScroll.replaceChildren(viewport);
   positionBlockGrid(viewport,frame);
+  if(frame.newDrawing){
+    const target=viewport.querySelector('.chosen').getBoundingClientRect();
+    const bounds=drawingScroll.getBoundingClientRect();
+    drawingScroll.scrollLeft+=target.left-bounds.left-bounds.width*.65;
+    drawingScroll.scrollTop+=target.top-bounds.top-bounds.height*.65;
+  }
   el('drawingStep').textContent=frame.title+' · '+(frame.typed||frame.detail);
   el('drawingNext').disabled=step===max;el('drawingBack').disabled=step===0;
   el('zoomIn').disabled=zoomScale>=4;el('zoomOut').disabled=zoomScale<=1;
@@ -84,10 +90,19 @@ function magnify(by){
   const x=(drawingScroll.scrollLeft+drawingScroll.clientWidth/2)/drawingScroll.scrollWidth;
   const y=(drawingScroll.scrollTop+drawingScroll.clientHeight/2)/drawingScroll.scrollHeight;
   zoomScale=Math.max(1,Math.min(4,zoomScale+by));redrawLarge();
+  if(frames[step].newDrawing)return;
   drawingScroll.scrollLeft=x*drawingScroll.scrollWidth-drawingScroll.clientWidth/2;
   drawingScroll.scrollTop=y*drawingScroll.scrollHeight-drawingScroll.clientHeight/2;
 }
-el('inspectDrawing').onclick=()=>{stop();zoomScale=1;drawingDialog.showModal();redrawLarge();};
+el('inspectDrawing').onclick=()=>{
+  stop();
+  drawingDialog.showModal();
+  zoomScale=frames[step].newDrawing&&drawingScroll.clientWidth<560?2:1;
+  redrawLarge();
+};
+el('pop').addEventListener('click',()=>{
+  if(frames[step].newDrawing)el('inspectDrawing').click();
+});
 el('drawingClose').onclick=()=>drawingDialog.close();
 el('zoomIn').onclick=()=>magnify(1);el('zoomOut').onclick=()=>magnify(-1);
 el('drawingNext').onclick=()=>go(step+1);el('drawingBack').onclick=()=>go(step-1);
@@ -223,10 +238,15 @@ function show(index,persist=true) {
   document.querySelector('.reference').hidden=alternate||Boolean(frame.windowExercise||command);
   el('inspectStatus').hidden=alternate;
   el('cadStatus').disabled=alternate;
-  el('inspectDrawing').textContent=alternate?'הגדלת המסך':'הגדלת השרטוט';
-  el('drawingDialog').querySelector('h2').textContent=alternate?'המסך בהגדלה':'השרטוט בהגדלה';
+  el('inspectDrawing').textContent=frame.newDrawing?'הגדלת התפריט':alternate?'הגדלת המסך':'הגדלת השרטוט';
+  el('drawingDialog').querySelector('h2').textContent=frame.newDrawing?'התפריט בהגדלה':alternate?'המסך בהגדלה':'השרטוט בהגדלה';
   display(step,moving);
   input(frame,moving);redrawLarge();showClickPointer(frame,{animate:moving});
+  if(frame.newDrawing&&!drawingDialog.open){
+    const target=el('pop').querySelector('.chosen').getBoundingClientRect();
+    const bottom=document.querySelector('.transport').getBoundingClientRect().top;
+    if(target.bottom+30>bottom)window.scrollBy(0,target.bottom+30-bottom);
+  }
 }
 // Moving to a step plays its action from the step before. While paused, the clock stops when the action is done.
 let navigated=false;

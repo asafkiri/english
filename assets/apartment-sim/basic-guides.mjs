@@ -67,10 +67,10 @@ export function basicGuides({builder, line, rectangle, view}) {
 
   add({
     id: 'new', name: 'New', he: 'פתיחת שרטוט מטרי', icon: 'basic-new', keys: 'Ctrl+N', path: 'A › New › Drawing',
-    aliases: ['Metric', 'קובץ חדש', 'תבנית'],
+    aliases: ['Metric', 'Select template', 'Open with no Template', 'קובץ חדש', 'תבנית'],
     does: 'פותחים דף ריק לתרגיל ובוחרים את האפשרות המטרית של הכיתה.',
-    steps: [[null, 'בפינה השמאלית העליונה לוחצים על A, בוחרים New ואז Drawing.'],
-      ['Select Template', 'פותחים את החץ הקטן שליד Open בתחתית החלון.'],
+    steps: [[null, 'לוחצים על A בפינה השמאלית העליונה. מעבירים את העכבר אל New ולוחצים על Drawing שמופיע מימין.'],
+      ['Select template', 'גם אם כבר מסומן קובץ כמו acadiso, לוחצים על החץ הקטן מימין ל־Open בתחתית החלון.'],
       ['Open with no Template - Metric', 'בוחרים באפשרות המטרית. נפתחת לשונית חדשה. עובדים ב־Model.']],
     tips: ['בתחילת התרגיל מחליטים מה מייצגת יחידה אחת. למשל, אם עובדים בס״מ, מקלידים 90 לדלת ברוחב 90 ס״מ.'],
     trouble: ['נפתח קובץ ישן? Open פותח קובץ קיים. כדי להתחיל מחדש חזרו לתפריט A ובחרו New.'],
@@ -78,11 +78,14 @@ export function basicGuides({builder, line, rectangle, view}) {
   }, r => {
     r.frame('פותחים שרטוט לתרגיל חדש', 'אפשר להשאיר את השרטוט הקודם פתוח. נקבל לשונית נוספת.');
     r.frame('לוחצים על האות A', 'הכפתור האדום נמצא בפינה השמאלית העליונה.', {tool: 'Application', target: 'tool', mouse: 'left'});
-    r.frame('בוחרים New', 'בתפריט היישום פותחים את אפשרויות היצירה.', panel('Application', ['New ›', 'Open ›', 'Save', 'Save As ›'], 0));
-    r.frame('בוחרים Drawing', 'נפתח חלון לבחירת תבנית.', panel('New', ['Drawing', 'Sheet Set'], 0));
-    r.frame('פותחים את החץ שליד Open', 'החץ נמצא בתחתית חלון התבניות. דרכו אפשר להתחיל גם בלי לבחור קובץ.',
-      panel('Select Template', ['File name', 'Open ▾', 'Cancel'], 1));
-    r.frame('בוחרים בשורה המטרית', 'מחפשים Metric בסוף השורה.', panel('Open', ['Open', 'Open with no Template - Imperial', 'Open with no Template - Metric'], 2));
+    r.frame('מצביעים על New', 'מזיזים את העכבר אל השורה הראשונה משמאל וממתינים רגע. מימין יופיעו שתי אפשרויות.',
+      {newDrawing: 'application', mouse: 'move'});
+    r.frame('לוחצים על Drawing', 'בצד ימין בוחרים באפשרות העליונה, מעל Sheet Set. ייפתח חלון בחירת התבנית.',
+      {newDrawing: 'drawing', mouse: 'left'});
+    r.frame('לוחצים על החץ הקטן ליד Open', 'בחלון Select template יורדים לפינה הימנית התחתונה. גם אם מסומן acadiso, לוחצים ישירות על המשולש שמימין ל־Open.',
+      {newDrawing: 'arrow', mouse: 'left'});
+    r.frame('בוחרים בשורה האחרונה', 'בתפריט שנפתח מתחת לכפתור לוחצים על Open with no Template - Metric. זו השורה שמתחת ל־Imperial.',
+      {newDrawing: 'metric', mouse: 'left'});
     r.frame('מוכנים לשרטט ב־Model', 'נפתח שרטוט ריק. השם זמני עד לשמירה הראשונה. המספר בשם עשוי להשתנות.', {documentName: 'Drawing2'});
   });
 
