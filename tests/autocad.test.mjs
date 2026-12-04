@@ -7,6 +7,7 @@ import { commandIds, recording } from '../assets/apartment-sim/commands.mjs';
 import { stepLength } from '../assets/apartment-sim/motion.mjs';
 import { shape } from '../assets/apartment-sim/geometry.mjs';
 import { keySequence } from '../assets/apartment-sim/hardware.js';
+import { newDrawingDiagram, saveDrawingDiagram } from '../assets/apartment-sim/new-drawing.mjs';
 
 const lessonIds = n => new Set([...readFileSync(`content/technical-drawing/lesson-0${n}.html`, 'utf8').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 
@@ -104,4 +105,32 @@ test('short exercises cover the three lessons including tools without a ribbon b
     'create','units','distance','linear','continue','text','properties','fonts']) assert.ok(recording(id),id);
   assert.equal(recording('constructor'),null);
   assert.deepEqual(keySequence('אור'),[['t'],['u'],['r']]);
+});
+
+test('Save starts at the disk and carries the typed filename into the document tab', () => {
+  const {frames} = recording('save');
+  const click = frames.find(f => f.mouse);
+  assert.deepEqual([click.target, click.tool, click.mouse], ['tool', 'Save', 'left']);
+  assert.ok(frames.every(f => !/ctrl\+s/i.test([f.title, f.detail, f.keys].join(' '))));
+  const dialog = frames.filter(f => f.saveDialog);
+  assert.deepEqual(dialog.map(f => f.saveDialog), ['desktop', 'name', 'select', 'type', 'confirm']);
+  for (const f of dialog) {
+    const svg = saveDrawingDiagram(f.saveDialog, f.filename);
+    assert.match(svg, /Save Drawing As/);
+    assert.ok(svg.includes(f.filename));
+    assert.equal(svg.match(/class="chosen"/g)?.length, 1);
+    assert.doesNotMatch(svg, /<image\b|undefined|NaN/);
+  }
+  assert.equal(frames.at(-1).documentName, dialog.at(-1).filename);
+});
+
+test('New keeps the template picker visible when the Open menu expands', () => {
+  for (const stage of ['arrow', 'metric']) {
+    const svg = newDrawingDiagram(stage);
+    assert.match(svg, /Select template/);
+    assert.match(svg, /acadiso/);
+    assert.equal(svg.includes('Open with no Template - Metric'), stage === 'metric');
+    assert.equal(svg.match(/class="chosen"/g)?.length, 1);
+    assert.doesNotMatch(svg, /<image\b|undefined|NaN/);
+  }
 });

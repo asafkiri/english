@@ -90,20 +90,21 @@ export function basicGuides({builder, line, rectangle, view}) {
   });
 
   add({
-    id: 'save', name: 'Save', he: 'שמירת השרטוט', icon: 'basic-save', keys: 'Ctrl+S', path: 'Quick Access › Save',
-    aliases: ['DWG', 'שמירה', 'Save As', 'Save Drawing As', 'שמירה בשם'],
+    id: 'save', name: 'Save', he: 'שמירת השרטוט', icon: 'basic-save', keys: 'Ctrl+S', showShortcut: false, path: 'Quick Access › Save',
+    aliases: ['DWG', 'שמירה', 'Save As', 'Save Drawing As', 'שמירה בשם', 'דיסקט'],
     does: 'בשמירה הראשונה בוחרים שם ותיקייה. אחר כך אפשר לשמור כל שינוי באותו קובץ.',
-    steps: [[null, 'לוחצים Ctrl+S או על סמל הדיסקט למעלה. אם הקובץ כבר נשמר בעבר, השינויים נשמרים באותו מקום.'],
+    steps: [[null, 'לוחצים על סמל הדיסקט בסרגל העליון משמאל, ליד התיקייה הפתוחה. אם הקובץ כבר נשמר בעבר, השינויים נשמרים באותו מקום.'],
       ['Save Drawing As', 'בוחרים תיקייה משמאל ובודקים את המיקום למעלה בשדה Save in. בדוגמה בחרנו בשולחן העבודה.'],
       ['File name', 'לוחצים בשדה, מסמנים את השם הזמני בעזרת Ctrl+A ומקלידים שם חדש. בשדה Files of type משאירים את פורמט DWG.'],
       ['Save', 'לוחצים ובודקים שהשם החדש מופיע בלשונית.']],
     tips: ['לעבודה על עותק של טמפלט או של תרגיל קודם בוחרים Save As ונותנים שם חדש לפני העריכה.'],
     trouble: ['אם מופיעה שאלה על החלפת קובץ קיים ורוצים לשמור את שניהם, מבטלים את ההחלפה ובוחרים שם אחר.'],
-    practice: 'שמרו קובץ תרגול חדש, הוסיפו לו קו ולחצו שוב Ctrl+S. בפעם השנייה הוא אמור להישמר באותו שם.', lessons: [setupLesson]
+    practice: 'שמרו קובץ תרגול חדש, הוסיפו לו קו ולחצו שוב על הדיסקט למעלה. בפעם השנייה הוא אמור להישמר באותו שם.', lessons: [setupLesson]
   }, r => {
     r.put(frame());
     r.frame('שומרים את התרגיל הראשון', 'לשרטוט עדיין יש שם זמני. נבחר איפה למצוא אותו בפעם הבאה.');
-    r.frame('לוחצים Ctrl+S', 'אפשר גם ללחוץ על סמל הדיסקט למעלה משמאל. בשמירה הראשונה נפתח החלון Save Drawing As.', {keys: 'Ctrl+S', tool: 'Save'});
+    r.frame('לוחצים על הדיסקט למעלה משמאל', 'בסרגל העליון לוחצים על Save, מימין לסמל התיקייה הפתוחה. בשמירה הראשונה ייפתח החלון Save Drawing As.',
+      {tool:'Save', target:'tool', mouse:'left'});
     const temporary='Drawing1.dwg', name='Practice01';
     r.frame('בוחרים את שולחן העבודה', 'לוחצים על Desktop בצד שמאל. למעלה בשדה Save in רואים איפה יישמר הקובץ. אפשר לבחור גם תיקייה אחרת.',
       {saveDialog:'desktop', filename:temporary, mouse:'left'});
@@ -115,7 +116,7 @@ export function basicGuides({builder, line, rectangle, view}) {
       {saveDialog:'type', filename:name, keys:name});
     r.frame('לוחצים על Save מימין לשם', 'בשורה התחתונה בודקים שסוג הקובץ הוא DWG. בדוגמה מופיע פורמט 2018. הקובץ יישמר בשם Practice01.dwg.',
       {saveDialog:'confirm', filename:name, mouse:'left'});
-    r.frame('בודקים את שם הלשונית', 'מעכשיו Ctrl+S ישמור את השינויים באותו קובץ. כדי לשמור עותק נפרד בוחרים Save As.', {documentName:name});
+    r.frame('בודקים את שם הלשונית', 'השם Practice01 מופיע בלשונית. אחרי השינוי הבא לוחצים שוב על הדיסקט למעלה. השרטוט יישמר באותו קובץ בלי לבחור שם מחדש.', {documentName:name});
   });
 
   add({

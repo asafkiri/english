@@ -1,10 +1,10 @@
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=save-svg1';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=save-icon2';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=save-svg1';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=save-icon2';
 import {mountHardware} from './hardware.js?v=short3';
-import {showClickPointer,pointerProgress} from './pointer.mjs?v=save-svg1';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=save-icon2';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};

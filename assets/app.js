@@ -518,7 +518,7 @@
       : { href: '#/technical-drawing', label: 'חזרה לשיעורי השרטוט' });
     setTitle('פקודות AutoCAD');
     app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-    import('./autocad.mjs?v=save-svg1').then(async ({ commandPage }) => {
+    import('./autocad.mjs?v=save-icon2').then(async ({ commandPage }) => {
       const page = await commandPage(rest, norm);
       if (hash !== location.hash) return;
       if (!page) return showNotFound();
@@ -1202,7 +1202,7 @@
     renderResults(raw, found, null);
     const [entries, guides, commands] = await Promise.all([ensureTextIndex(),
       showGuides ? import('./guides.mjs').then(module => module.searchGuides(norm, raw)).catch(() => []) : [],
-      import('./autocad.mjs?v=save-svg1').then(module => module.searchCommands(norm, raw)).catch(() => [])]);
+      import('./autocad.mjs?v=save-icon2').then(module => module.searchCommands(norm, raw)).catch(() => [])]);
     if (run !== searchRun) return;
     renderResults(raw, found, searchText(entries, raw), guides, commands);
   }

@@ -1,6 +1,6 @@
 import {shape} from './apartment-sim/geometry.mjs';
-import {guides, recording} from './apartment-sim/commands.mjs?v=save-svg1';
-import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=save-svg1';
+import {guides, recording} from './apartment-sim/commands.mjs?v=save-icon2';
+import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=save-icon2';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
 // The AutoCAD commands folder: one page per command, with what it does, where its button is, what the command line asks,
@@ -279,10 +279,10 @@ function commandHtml(c, defs) {
       <h1 tabindex="-1">${glyph(c.icon, 'cmd-head-icon')}<span>${title(c)}</span></h1>
       <p class="cmd-does">${esc(c.does)}</p>
       <p class="cmd-where"><span class="chip"><bdi>${esc(c.path)}</bdi></span>
-        <span class="chip"><kbd><bdi>${esc(c.keys)}</bdi></kbd>${c.direct ? '' : ' ואז <kbd>Enter</kbd>'}</span>
+        ${c.showShortcut===false?'':`<span class="chip"><kbd><bdi>${esc(c.keys)}</bdi></kbd>${c.direct ? '' : ' ואז <kbd>Enter</kbd>'}</span>`}
         <span class="chip">${esc(group.title)}</span></p>
     </header>
-    <a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=save-svg1">
+    <a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=save-icon2">
       ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>
     <div class="cmd-body">
       <section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">שלב אחרי שלב</h2>
