@@ -83,7 +83,7 @@ test('2024 and 2025 keep the distinct forms, shared sittings and original pages'
 for (const [paper, counts] of [
   ['summer-a', [[5, 5], [6, 5], [7, 4], [8, 5]]],
   ['summer-b', [[1, 5], [2, 5], [3, 4], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5]]],
-  ['spring-a-reform', [[1, 5], [2, 5], [3, 5], [4, 4]]],
+  ['spring-a-reform', [[1, 5], [2, 5], [3, 5], [4, 4], [5, 5], [6, 4], [7, 5], [8, 5]]],
 ]) {
   test(`2025 ${paper} repeats each boxed answer after its part`, () => {
     const questions = read(`content/exams/2025/${paper}.json`);
