@@ -376,29 +376,6 @@ main {
   max-width:850px;
 }
 
-/* The step cue belongs to the monitor, not the playback toolbar. */
-.monitor::after {
-  content:"";
-  pointer-events:none;
-  position:absolute;
-  inset:0;
-  border:3px solid #08b99b;
-  border-radius:inherit;
-  box-shadow:0 0 8px #13c7ad,0 0 16px #13c7ad88;
-  z-index:6;
-  opacity:0;
-  transition:opacity .6s ease-out;
-}
-
-/* A soft glow marks the next step without flashing over the transition. */
-body:has(#stepCue:not([hidden])) .monitor::after {
-  opacity:.55;
-  transition-duration:.3s;
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .monitor::after {transition:none;}
-}
 
 .timeline-head {
   flex-wrap:wrap;
@@ -408,41 +385,22 @@ body:has(#stepCue:not([hidden])) .monitor::after {
   font-weight:550;
 }
 
-.timeline-head output {
+.timeline-head output,#clock {
   font-variant-numeric:tabular-nums;
 }
 
-.timeline-head:has(#countdown:not([hidden])) label {
-  position:absolute;
-  width:1px;
-  height:1px;
-  overflow:hidden;
-  clip-path:inset(50%);
-}
-
-#countdown,.step-position {
+.step-position {
   display:inline-flex;
   align-items:center;
-  gap:5px;
+  gap:8px;
   white-space:nowrap;
 }
 
-#countdown[hidden] {display:none;}
-#seconds {
-  min-width:2ch;
-  text-align:center;
+#clock {
   color:#105853;
   background:#dbf0eb;
   border-radius:4px;
-  font-size:1.12rem;
-  font-weight:750;
-  font-variant-numeric:tabular-nums;
-}
-#stepCue {
-  padding:2px 6px;
-  border-radius:4px;
-  color:white;
-  background:#116b69;
+  padding:1px 6px;
 }
 
 #scrub {
@@ -507,6 +465,25 @@ body:has(#stepCue:not([hidden])) .monitor::after {
   margin-inline-start:auto;
 }
 
+.buttons button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+
+.buttons button svg {
+  width:15px;
+  height:15px;
+  flex:none;
+  fill:currentColor;
+}
+
+.buttons #play svg {
+  width:18px;
+  height:18px;
+}
+
 .reference svg * {
   vector-effect:non-scaling-stroke;
 }
@@ -540,6 +517,9 @@ body:has(#stepCue:not([hidden])) .monitor::after {
     grid-row:1;
     direction:rtl;
     padding:11px 14px;
+    /* Most instructions fit, so the monitor below stays in place from step to step. */
+    min-height:10.6rem;
+    box-sizing:border-box;
   }
   .stepmeta {
     margin-bottom:5px;
@@ -820,14 +800,17 @@ main {
 }
 
 @media(max-width:450px) {
-  .timeline-head,#countdown,.step-position {column-gap:2px;}
-  #stepCue {padding-inline:4px;}
+  .step-position {gap:5px;}
   .buttons {
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
   }
-  .buttons #next,.buttons #back {
+  .buttons #play {
     grid-column:span 2;
+  }
+  .buttons #next,.buttons #back {
+    padding-inline:4px;
+    font-size:.84rem;
   }
   .playback-controls {
     grid-column:span 3;
@@ -972,8 +955,7 @@ main {
 .click-pointer.to-left b { left:auto; right:22px; }
 .click-pointer.up b { top:auto; bottom:19px; }
 .click-pointer.at-control i { display:none; }
-/* Between adjacent steps the pointer travels to the next target, then a ring marks the click. */
-.click-pointer.glide { transition-property:left,top; transition-timing-function:cubic-bezier(.4,0,.2,1); }
+/* A ring marks each click when the pointer reaches its target. */
 .click-pointer em {
   position:absolute;
   left:-15px;
@@ -986,11 +968,7 @@ main {
   box-shadow:0 0 0 1px #19232d88;
   opacity:0;
 }
-@media(prefers-reduced-motion:reduce) {
-  .click-pointer.glide { transition:none; }
-}
-/* The previous picture fades out over the new one when the view changes layout. */
-.canvas-ghost { position:absolute; pointer-events:none; display:block; }
+
 .click-pointer.at-control svg {
   width:19px;
   height:24px;

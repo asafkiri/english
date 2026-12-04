@@ -64,7 +64,8 @@
   outline: 2px solid #ffd078; outline-offset: -2px;
 }
 @media (max-width: 760px) {
-  .cad-real-ribbon .cad-ribbon-rail { gap: 4px; min-height: 32px; }
+  /* Room for the group close-up even when no group is active, so the drawing below never jumps. */
+  .cad-real-ribbon .cad-ribbon-rail { gap: 4px; min-height: 89px; box-sizing: border-box; }
   .cad-real-ribbon .cad-ribbon-detail:not([hidden]) {
     display: block; margin-right: auto; width: min(66%,230px);
   }
@@ -72,3 +73,6 @@
   .cad-real-ribbon .cad-ribbon-zoom { max-width: 115px; min-height: 34px; }
 }
 .cad-ribbon-scroll [data-command]{cursor:pointer;pointer-events:bounding-box}.cad-ribbon-scroll .inspected{outline:2px solid #ffd17a;outline-offset:2px}
+/* The group that is left fades out over the chosen one. */
+.cad-real-ribbon .cad-ribbon-rail { position: relative; }
+.cad-real-ribbon .cad-ribbon-detail.ribbon-ghost { position: absolute; display: block; margin: 0; pointer-events: none; }

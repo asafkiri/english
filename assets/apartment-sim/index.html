@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10233c"><title>בניית תוכנית הדירה · הדמיית AutoCAD</title>
-<link rel="stylesheet" href="player.css?v=smooth1"><link rel="stylesheet" href="lesson-screen.css?v=blockhelp1"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css">
-<script type="module" src="player.mjs?v=smooth1"></script>
+<link rel="stylesheet" href="player.css?v=smooth2"><link rel="stylesheet" href="lesson-screen.css?v=blockhelp1"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css?v=smooth2">
+<script type="module" src="player.mjs?v=smooth2"></script>
 </head>
 <body>
 <header class="top"><div class="top-inner"><div><span class="brand-icon" aria-hidden="true">⌑</span> שרטוט טכני וסכמתי <span class="lesson-num">/ שיעור 3</span></div><a id="return" href="../../#/technical-drawing/3/plan">חזרה לשיעור</a></div></header>
 <main>
-<div class="heading"><div><h1>בונים את תוכנית הדירה</h1><p>כל צעד מציג פעולה אחת בעמדת השרטוט.</p></div><label for="chapter">מעבר לפרק <select id="chapter"></select></label></div>
+<div class="heading"><div><h1>בונים את תוכנית הדירה</h1><p>ההדמיה מתנגנת כמו סרטון. אפשר לעצור בכל רגע, לגרור את פס ההתקדמות ולבחור מהירות.</p></div><label for="chapter">מעבר לפרק <select id="chapter"></select></label></div>
 <div class="studio">
 <div class="work">
   <div class="monitor">
@@ -47,21 +47,20 @@
 <footer class="transport"><div class="transport-inner">
 <div class="timeline-head">
   <label for="scrub">מיקום בהדמיה</label>
-  <span id="countdown" role="timer" aria-live="off" hidden>מעבר בעוד <bdi id="seconds"></bdi> שנ׳</span>
-  <span class="step-position"><strong id="stepCue" aria-hidden="true" hidden>שלב הבא</strong><output id="total" for="scrub"></output></span>
+  <span class="step-position"><output id="total" for="scrub"></output><bdi id="clock" dir="ltr"></bdi></span>
 </div>
-<input id="scrub" type="range" min="1" value="1">
+<input id="scrub" type="range" min="0" step="any" value="0">
 <div class="buttons">
-  <button id="next" class="primary" type="button">הבא</button>
-  <button id="back" type="button">אחורה</button>
+  <button id="play" class="primary" type="button" aria-pressed="false">הפעלה</button>
+  <button id="back" type="button" title="הצעד הקודם"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4v12l8-6z M14 4h2v12h-2z"/></svg><span>צעד קודם</span></button>
+  <button id="next" type="button" title="הצעד הבא"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4v12L7 10z M4 4h2v12H4z"/></svg><span>צעד הבא</span></button>
   <div class="playback-controls">
-    <button id="play" type="button" aria-pressed="false">הפעלה רציפה</button>
     <label for="speed">מהירות</label>
     <select id="speed" dir="ltr">
-      <option value="0.5">0.5×</option>
-      <option value="1" selected>1×</option>
-      <option value="1.5">1.5×</option>
-      <option value="2">2×</option>
+      <option value="0.5">0.5× · איטי</option>
+      <option value="1" selected>1× · רגיל</option>
+      <option value="1.5">1.5× · מהיר</option>
+      <option value="2">2× · מהיר מאוד</option>
     </select>
   </div>
   <button id="reset" type="button">להתחלה</button>
