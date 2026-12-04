@@ -1128,11 +1128,12 @@ main {
   height:86%;
   color:#223751;
 }
+.software .save-guide {left:10%;width:80%;}
 .software .new-guide {cursor:zoom-in;}
 .drawing-zoom-view .new-guide {inset:0;width:100%;height:100%;cursor:default;}
 @media(max-width:1000px) {
   .cad-popup.new-guide-menu {width:76%;}
-  .cad-popup.new-guide-template {left:1%;width:98%;}
+  .software .cad-popup.new-guide-template {left:1%;width:98%;}
 }
 @media(max-width:600px) {
   .cad-popup.new-guide-menu {width:96%;}

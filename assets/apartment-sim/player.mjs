@@ -1,10 +1,10 @@
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=metric-svg1';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=save-svg1';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=metric-svg1';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=save-svg1';
 import {mountHardware} from './hardware.js?v=short3';
-import {showClickPointer,pointerProgress} from './pointer.mjs?v=metric-svg1';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=save-svg1';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
@@ -53,6 +53,7 @@ el('blockNext').onclick=()=>{
   if(libraryStep===librarySteps.length-1){el('blockHelpDialog').close();return;}
   libraryStep++;showLibraryStep();
 };
+const hasFileMenu=frame=>Boolean(frame.newDrawing||frame.saveDialog);
 function redrawLarge(){
   if(!drawingDialog.open)return;
   const frame=frames[step];
@@ -67,7 +68,7 @@ function redrawLarge(){
   }
   drawingScroll.replaceChildren(viewport);
   positionBlockGrid(viewport,frame);
-  if(frame.newDrawing){
+  if(hasFileMenu(frame)){
     const target=viewport.querySelector('.chosen').getBoundingClientRect();
     const bounds=drawingScroll.getBoundingClientRect();
     drawingScroll.scrollLeft+=target.left-bounds.left-bounds.width*.65;
@@ -82,6 +83,8 @@ function addDrawing(viewport){
   if(!el('pop').hidden){
     const popup=el('pop').cloneNode(true);
     popup.removeAttribute('id');
+    popup.style.removeProperty('opacity');
+    popup.style.removeProperty('translate');
     viewport.append(popup);
   }
 
@@ -90,18 +93,18 @@ function magnify(by){
   const x=(drawingScroll.scrollLeft+drawingScroll.clientWidth/2)/drawingScroll.scrollWidth;
   const y=(drawingScroll.scrollTop+drawingScroll.clientHeight/2)/drawingScroll.scrollHeight;
   zoomScale=Math.max(1,Math.min(4,zoomScale+by));redrawLarge();
-  if(frames[step].newDrawing)return;
+  if(hasFileMenu(frames[step]))return;
   drawingScroll.scrollLeft=x*drawingScroll.scrollWidth-drawingScroll.clientWidth/2;
   drawingScroll.scrollTop=y*drawingScroll.scrollHeight-drawingScroll.clientHeight/2;
 }
 el('inspectDrawing').onclick=()=>{
   stop();
   drawingDialog.showModal();
-  zoomScale=frames[step].newDrawing&&drawingScroll.clientWidth<560?2:1;
+  zoomScale=hasFileMenu(frames[step])&&drawingScroll.clientWidth<560?2:1;
   redrawLarge();
 };
 el('pop').addEventListener('click',()=>{
-  if(frames[step].newDrawing)el('inspectDrawing').click();
+  if(hasFileMenu(frames[step]))el('inspectDrawing').click();
 });
 el('drawingClose').onclick=()=>drawingDialog.close();
 el('zoomIn').onclick=()=>magnify(1);el('zoomOut').onclick=()=>magnify(-1);
@@ -238,11 +241,14 @@ function show(index,persist=true) {
   document.querySelector('.reference').hidden=alternate||Boolean(frame.windowExercise||command);
   el('inspectStatus').hidden=alternate;
   el('cadStatus').disabled=alternate;
-  el('inspectDrawing').textContent=frame.newDrawing?'הגדלת התפריט':alternate?'הגדלת המסך':'הגדלת השרטוט';
-  el('drawingDialog').querySelector('h2').textContent=frame.newDrawing?'התפריט בהגדלה':alternate?'המסך בהגדלה':'השרטוט בהגדלה';
+  let subject=alternate?'המסך':'השרטוט';
+  if(frame.newDrawing)subject='התפריט';
+  if(frame.saveDialog)subject='חלון השמירה';
+  el('inspectDrawing').textContent='הגדלת '+subject;
+  drawingDialog.querySelector('h2').textContent=subject+' בהגדלה';
   display(step,moving);
   input(frame,moving);redrawLarge();showClickPointer(frame,{animate:moving});
-  if(frame.newDrawing&&!drawingDialog.open){
+  if(hasFileMenu(frame)&&!drawingDialog.open){
     const target=el('pop').querySelector('.chosen').getBoundingClientRect();
     const bottom=document.querySelector('.transport').getBoundingClientRect().top;
     if(target.bottom+30>bottom)window.scrollBy(0,target.bottom+30-bottom);

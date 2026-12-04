@@ -11,7 +11,7 @@ let current, pending=0;
 const CLICKS={left:1,right:1,middle:1,'double-left':2,'double-middle':2};
 let from=null, to=null, clicks=0, now=Infinity, stale=false;
 function action(frame){
-  if(frame.newDrawing)return {selector:'.new-guide .chosen',diagram:true};
+  if(frame.newDrawing||frame.saveDialog)return {selector:'.new-guide .chosen',diagram:true};
   if(frame.practice)return frame.mouse?{selector:'.practice-art',illustration:true,menu:true}:null;
   if(frame.desktop)return frame.mouse?{selector:'[data-win-target]',label:frame.choice.length<=18?frame.choice:'',pinpoint:frame.desktop==='destination'}:null;
   if(frame.target==='panel')return {selector:'.cad-popup .chosen',menu:true};

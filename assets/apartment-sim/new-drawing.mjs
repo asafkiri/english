@@ -1,4 +1,4 @@
-// Original vector illustrations for the four menu steps. The yellow outline
+// Original vector illustrations for opening and saving drawings. The yellow outline
 // and the pointer anchor share coordinates in both the player and the zoom view.
 const symbols = {
   page: 'M5 2h9l5 5v15H5z M14 2v6h5 M8 14h8m-4-4v8',
@@ -75,10 +75,29 @@ const templates = [
   'acadISO - Named Plot Styles','acadISO - Named Plot Styles3D','acadiso','acadiso3D',
   'Tutorial-iArch','Tutorial-iMfg','Tutorial-mArch','Tutorial-mMfg'
 ];
-function templatePicker(metric) {
+function fileWindow({title,shortcut,location,files,preview,nameField,fileType,buttons}){
   const places=[['History','history'],['Documents','docs'],['Desktop','desktop'],['OneDrive','cloud']];
   const rail=places.map(([name,symbol],i)=>icon(symbol,51,113+i*75,32,'#17618b')+
     label(67,165+i*75,name,15,'#193954',500,'middle')).join('');
+  return `${box(1,1,681,526,'#f6f9fc','#758da2',8)}
+    ${box(1,1,681,41,'#19324d')}
+    ${label(17,28,title,21,'white',700)}
+    ${label(614,27,shortcut,16,'#ffdb80',600,'end')}${icon('cross',646,11,20,'white')}
+    ${box(133,51,278,30,'white','#aebfce')}${location}${down(397,66)}
+    ${icon('back',426,56,20,'#58788d')}${icon('up',456,56,20,'#58788d')}
+    ${icon('cross',486,56,20,'#b24445')}${icon('folder',518,55,22,'#b26b0d')}${icon('plus',531,65,13,'#087457')}
+    ${label(554,72,'Views ▾',14)}${label(617,72,'Tools ▾',14)}
+    ${box(12,92,111,422,'#e1edf7')}${rail}
+    ${box(133,92,280,340,'white','#c4d1db')}${label(149,114,'שם',15,'#54677b',500)}${files}
+    ${label(426,113,'Preview')}${preview}
+    ${label(134,466,'File name',15)}${box(228,445,320,29,'white','#aebfce')}
+    ${nameField}${down(534,459)}
+    ${label(134,505,'Files of type',15)}${box(228,483,320,29,'white','#aebfce')}
+    ${label(238,503,fileType,15)}${down(534,497)}
+    ${box(559,483,108,29,'white','#aebfce')}${label(587,504,'Cancel')}
+    ${buttons}`;
+}
+function templatePicker(metric) {
   const files=templates.map((name,i)=>{
     const y=125+i*22;
     const mark=i===0?icon('folder',144,y,20,'#b26b0d'):
@@ -91,28 +110,46 @@ function templatePicker(metric) {
       box(564,540,294,31,'#fff2c4')+label(572,562,'Open with no Template - Metric',17,'#152e48',700)+
       focus(564,540,294,31,843,555)
     : focus(634,443,34,33,662,466);
-  return `<svg viewBox="0 0 870 584" role="img" aria-label="${metric?'Open with no Template - Metric':'Select template — החץ ליד Open'}">
-    ${box(1,1,681,526,'#f6f9fc','#758da2',8)}
-    ${box(1,1,681,41,'#19324d')}
-    ${label(17,28,'Select template',21,'white',700)}
-    ${label(429,27,'A   ›   New   ›   Drawing',16,'#ffdb80',600)}${icon('cross',646,11,20,'white')}
-    ${label(62,73,'Look in')}${box(133,51,278,30,'white','#aebfce')}
-    ${icon('folder',140,54,22,'#b26b0d')}${label(170,72,'Template')}${down(397,66)}
-    ${icon('back',426,56,20,'#58788d')}${icon('up',456,56,20,'#58788d')}
-    ${icon('cross',486,56,20,'#b24445')}${icon('folder',518,55,22,'#b26b0d')}${icon('plus',531,65,13,'#087457')}
-    ${label(554,72,'Views ▾',14)}${label(617,72,'Tools ▾',14)}
-    ${box(12,92,111,422,'#e1edf7')}${rail}
-    ${box(133,92,280,340,'white','#c4d1db')}${label(149,114,'שם',15,'#54677b',500)}${files}
-    ${label(426,113,'Preview')}${box(425,125,243,154,'#1c2f4b')}
-    ${label(134,466,'File name',15)}${box(228,445,320,29,'white','#aebfce')}
-    ${label(238,465,'acadiso')}${down(534,459)}
-    ${label(134,505,'Files of type',15)}${box(228,483,320,29,'white','#aebfce')}
-    ${label(238,503,'Drawing Template (*.dwt)',15)}${down(534,497)}
-    ${box(559,445,76,29,'white','#7393ac')}${label(578,466,'Open',17)}
-    ${box(635,445,32,29,'#e1edf7','#7393ac')}${down(651,460)}
-    ${box(559,483,108,29,'white','#aebfce')}${label(587,504,'Cancel')}
-    ${options}
-  </svg>`;
+  const windowBody=fileWindow({
+    title:'Select template',shortcut:'A   ›   New   ›   Drawing',
+    location:label(62,73,'Look in')+icon('folder',140,54,22,'#b26b0d')+label(170,72,'Template'),
+    files,preview:box(425,125,243,154,'#1c2f4b'),
+    nameField:label(238,465,'acadiso'),fileType:'Drawing Template (*.dwt)',
+    buttons:box(559,445,76,29,'white','#7393ac')+label(578,466,'Open',17)+
+      box(635,445,32,29,'#e1edf7','#7393ac')+down(651,460)+options
+  });
+  return `<svg viewBox="0 0 870 584" role="img" aria-label="${metric?'Open with no Template - Metric':'Select template — החץ ליד Open'}">${windowBody}</svg>`;
+}
+
+export function saveDrawingDiagram(stage,filename) {
+  const files=['BLOCKS','Fonts','טמפלט חשמל','שיעור 2'].map((name,i)=>{
+    const y=128+i*28;
+    const mark=i<2?icon('folder',145,y,23,'#b26b0d'):
+      box(144,y+2,29,18,'#245e91')+label(146,y+15,'DWG',10,'white',700);
+    return mark+label(181,y+17,name);
+  }).join('');
+  const preview=box(425,125,243,174,'#eef2f7','#c4d1db')+
+    label(426,326,'Options')+box(425,338,243,94,'#f6f9fc','#c4d1db')+
+    box(440,357,16,16,'white','#7891a7')+label(466,371,'Update sheet and view',15)+
+    label(466,391,'thumbnails now',15);
+  const selected=stage==='select';
+  const nameField=(selected?box(234,448,121,23,'#235e98'):'')+
+    `<text data-save-name="" x="238" y="465" font-size="16" fill="${selected?'white':'#223751'}">${filename}</text>`;
+  let highlight=focus(227,443,322,33,400,462), target='File name';
+  if(stage==='desktop'){
+    highlight=focus(20,254,94,67,94,286);
+    target='Desktop';
+  }else if(stage==='confirm'){
+    highlight=focus(558,443,110,33,647,462);
+    target='Save';
+  }
+  const windowBody=fileWindow({
+    title:'Save Drawing As',shortcut:'Ctrl + S',
+    location:label(62,73,'Save in')+icon('desktop',140,54,22,'#17618b')+label(172,72,'שולחן העבודה'),
+    files,preview,nameField,fileType:'AutoCAD 2018 Drawing (*.dwg)',
+    buttons:box(559,445,108,29,'white','#7393ac')+label(613,466,'Save',17,'#223751',600,'middle')+highlight
+  });
+  return `<svg viewBox="-3 -3 690 535" role="img" aria-label="Save Drawing As — ${target}">${windowBody}</svg>`;
 }
 export function newDrawingDiagram(stage) {
   return stage==='application'||stage==='drawing' ? application(stage==='drawing') : templatePicker(stage==='metric');

@@ -1,10 +1,10 @@
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
-import {newDrawingDiagram} from './new-drawing.mjs';
+import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-svg1';
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
 import {mountRibbon} from './ribbon.mjs?v=short3';
 import {updateStatus} from './status.mjs?v=short3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=measure2';
-import {frames,command,sourceName} from './recording.mjs?v=metric-svg1';
+import {frames,command,sourceName} from './recording.mjs?v=save-svg1';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -197,7 +197,7 @@ function utilitiesMenu(frame){
   return header+Object.keys(paths).map(name=>'<div class="measure-row '+(name===frame.choice?'chosen':'')+'">'+icon(name)+name+'</div>').join('');
 }
 function menuOf(frame){
-  if(frame.newDrawing)return 'new-drawing';
+  if(frame.newDrawing||frame.saveDialog)return 'drawing-dialog';
   if(frame.panel)return 'guide-panel';
   const menu=frame.popup||(frame.target==='layer'?'layers':'');
   return !menu || (frame.mouse && frame.point && menu!=='from') ? '' : menu;
@@ -205,13 +205,14 @@ function menuOf(frame){
 function panel(frame,index) {
   const pop=find('pop'),choice=frame.choice,menu=menuOf(frame);
   pop.style.cssText='';
-  if(menu==='new-drawing'){
+  if(menu==='drawing-dialog'){
     const host=find('cadRibbon').parentElement;
     if(pop.parentElement!==host)host.append(pop);
     const application=['application','drawing'].includes(frame.newDrawing);
     pop.className='cad-popup new-guide '+(application?'new-guide-menu':'new-guide-template');
+    if(frame.saveDialog)pop.classList.add('save-guide');
     pop.hidden=false;
-    pop.innerHTML=newDrawingDiagram(frame.newDrawing);
+    pop.innerHTML=frame.saveDialog?saveDrawingDiagram(frame.saveDialog,frame.filename):newDrawingDiagram(frame.newDrawing);
     return;
   }
   pop.style.removeProperty('opacity');pop.style.removeProperty('translate');
@@ -529,6 +530,7 @@ export function display(index,animate) {
       commandText.replaceChildren(f.prompt.slice(0,at),mark,f.prompt.slice(at+f.option.length)+' ');
     }
   }
+  if(f.saveDialog==='type')step.typed=find('pop').querySelector('[data-save-name]');
   if(f.typed){step.typed=document.createElement('em');commandText.append(step.typed);step.typed.textContent=f.typed;}
   const detail=f.camera[2]<560;
   find('mapNote').textContent=detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
@@ -548,7 +550,8 @@ export function progress(ms) {
     if(close.shown)pop.style.opacity=1-smooth(k);
   }
   if(step.typed){
-    const text=frames[step.index].typed, shown=step.moving?text.slice(0,Math.ceil(text.length*within(ms,0,step.time.typing))):text;
+    const frame=frames[step.index];
+    const text=frame.typed||frame.filename, shown=step.moving?text.slice(0,Math.ceil(text.length*within(ms,0,step.time.typing))):text;
     if(step.typed.textContent!==shown)step.typed.textContent=shown;
   }
 }
