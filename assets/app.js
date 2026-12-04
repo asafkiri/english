@@ -7,6 +7,8 @@
   'use strict';
 
   const STORE = 'studySite.v1.';
+  // Keep the self-study material for review. This switch covers home, search and bookmarks.
+  const showGuides = false;
   const app = document.getElementById('app');
   const header = document.querySelector('.site-header');
   const searchInput = document.getElementById('search-input');
@@ -323,8 +325,8 @@
         <section aria-labelledby="practice-heading">
           <h2 id="practice-heading">הכנה למה״ט</h2>
           <div class="folder-grid">
-            ${folderTile('#/guides', 'blue', icon('book'), 'לימוד עצמאי', 'מערכות הספק לפי נושאים', 'הסברים ודוגמאות פתורות')}
-            ${folderTile('#/exams', 'amber', icon('exam'), 'בחינות קודמות', 'מאגר שאלות מה״ט', 'לפי נושא, מועד או מספר שאלון')}
+            ${showGuides ? folderTile('#/guides', 'blue', icon('book'), 'לימוד עצמאי', 'מערכות הספק לפי נושאים', 'הסברים ודוגמאות פתורות') : ''}
+            ${examFolder()}
           </div>
         </section>
       </div>`;
@@ -339,6 +341,10 @@
       <strong class="folder-title">${esc(title)}</strong>
       <span class="folder-detail">${lecturer ? `המרצה ${esc(lecturer)}<br>` : ''}${esc(detail)}</span>
     </a>`;
+  }
+
+  function examFolder() {
+    return folderTile('#/exams', 'amber', icon('exam'), 'בחינות קודמות', 'מאגר שאלות מה״ט', 'לפי נושא, מועד או מספר שאלון');
   }
 
   function courseFolder(topic) {
@@ -1151,7 +1157,7 @@
     const found = searchConcepts(raw);
     renderResults(raw, found, null);
     const [entries, guides] = await Promise.all([ensureTextIndex(),
-      import('./guides.mjs').then(module => module.searchGuides(norm, raw)).catch(() => [])]);
+      showGuides ? import('./guides.mjs').then(module => module.searchGuides(norm, raw)).catch(() => []) : []]);
     if (run !== searchRun) return;
     renderResults(raw, found, searchText(entries, raw), guides);
   }
@@ -1250,6 +1256,22 @@
     closeSearch();
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
     if (!parts.length) return showHome();
+    if (parts[0] === 'guides' && !showGuides) {
+      leaveLesson();
+      setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
+      setTitle('הלימוד העצמי אינו זמין כרגע');
+      app.innerHTML = `
+        <header class="page-head">
+          <h1 tabindex="-1">הלימוד העצמי אינו זמין כרגע</h1>
+          <p>אפשר להמשיך ללמוד מסיכומי המכללה ולתרגל שאלות מבחינות מה״ט.</p>
+        </header>
+        <nav class="folder-grid" aria-label="המשך הלימוד">
+          ${courseFolder(catalog.topics.find(t => t.id === 'power-systems'))}
+          ${examFolder()}
+        </nav>`;
+      window.scrollTo(0, 0);
+      return;
+    }
     if (parts[0] === 'exams' || parts[0] === 'guides') {
       const guides = parts[0] === 'guides';
       leaveLesson();
