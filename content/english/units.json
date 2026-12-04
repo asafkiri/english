@@ -1,0 +1,152 @@
+[
+  {
+    "id": "english-01", "title": "לבקש עזרה",
+    "words": [{"en":"help","he":"עזרה; לעזור"},{"en":"please","he":"בבקשה"}],
+    "sentence": {"en":"Can you help me, please?","he":"אתה יכול לעזור לי, בבקשה?"},
+    "recall": {"prompt":"איך מבקשים באנגלית: אתה יכול לעזור לי, בבקשה?","answer":"Can you help me, please?"}
+  },
+  {
+    "id": "english-02", "title": "לבקש שיחזרו לאט",
+    "words": [{"en":"repeat","he":"לחזור על דבר שנאמר"},{"en":"slowly","he":"לאט"}],
+    "sentence": {"en":"Please repeat that slowly.","he":"בבקשה תחזור על זה לאט."},
+    "recall": {"prompt":"השלם בעל פה: Please repeat that ___ — בבקשה תחזור על זה לאט.","answer":"slowly"}
+  },
+  {
+    "id": "english-03", "title": "כשמילה לא מובנת",
+    "words": [{"en":"understand","he":"להבין"},{"en":"word","he":"מילה"}],
+    "sentence": {"en":"I don't understand this word.","he":"אני לא מבין את המילה הזאת."},
+    "recall": {"prompt":"מה פירוש המשפט: I don't understand this word?","answer":"אני לא מבין את המילה הזאת."}
+  },
+  {
+    "id": "english-04", "title": "לבקש עוד הסבר",
+    "words": [{"en":"explain","he":"להסביר"},{"en":"again","he":"שוב"}],
+    "sentence": {"en":"Can you explain that again?","he":"אתה יכול להסביר את זה שוב?"},
+    "recall": {"prompt":"איך אומרים באנגלית: להסביר?","answer":"explain"},
+    "review": {"prompt":"בלי להציץ: מה פירוש slowly?","answer":"לאט"}
+  },
+  {
+    "id": "english-05", "title": "השרטוט והקובץ",
+    "words": [{"en":"drawing","he":"שרטוט"},{"en":"file","he":"קובץ"}],
+    "sentence": {"en":"The drawing is in this file.","he":"השרטוט נמצא בקובץ הזה."},
+    "recall": {"prompt":"איך אומרים באנגלית: שרטוט?","answer":"drawing"}
+  },
+  {
+    "id": "english-06", "title": "לשאול איפה",
+    "words": [{"en":"where","he":"איפה"},{"en":"here","he":"כאן"}],
+    "sentence": {"en":"Where is the drawing?","he":"איפה השרטוט?"},
+    "recall": {"prompt":"שואלים אותך Where is the drawing? איך עונים במילה אחת: כאן?","answer":"Here."}
+  },
+  {
+    "id": "english-07", "title": "מתח",
+    "words": [{"en":"voltage","he":"מתח חשמלי"},{"en":"volt","he":"וולט — יחידת מתח"}],
+    "sentence": {"en":"The voltage is 24 volts.","he":"המתח הוא 24 וולט."},
+    "recall": {"prompt":"איך אומרים באנגלית: מתח חשמלי?","answer":"voltage"}
+  },
+  {
+    "id": "english-08", "title": "לבדוק ערך",
+    "words": [{"en":"check","he":"לבדוק"},{"en":"value","he":"ערך"}],
+    "sentence": {"en":"Please check this value.","he":"בבקשה בדוק את הערך הזה."},
+    "recall": {"prompt":"מה מבקשים ממך במשפט: Please check this value?","answer":"לבדוק את הערך הזה."},
+    "review": {"prompt":"בלי להציץ: איך אומרים שרטוט באנגלית?","answer":"drawing"}
+  },
+  {
+    "id": "english-09", "title": "זרם",
+    "words": [{"en":"current","he":"זרם חשמלי"},{"en":"ampere","he":"אמפר — יחידת זרם"}],
+    "sentence": {"en":"The current is 5 amperes.","he":"הזרם הוא 5 אמפר."},
+    "recall": {"prompt":"מה ההבדל בין current לבין voltage?","answer":"current הוא זרם; voltage הוא מתח."}
+  },
+  {
+    "id": "english-10", "title": "גבוה ונמוך",
+    "words": [{"en":"high","he":"גבוה"},{"en":"low","he":"נמוך"}],
+    "sentence": {"en":"The voltage is low.","he":"המתח נמוך."},
+    "recall": {"prompt":"איך תשנה את המשפט The voltage is low כדי לומר שהמתח גבוה?","answer":"The voltage is high."}
+  },
+  {
+    "id": "english-11", "title": "הספק",
+    "words": [{"en":"power","he":"הספק — בהקשר החשמלי כאן"},{"en":"watt","he":"ואט — יחידת הספק"}],
+    "sentence": {"en":"The power is 100 watts.","he":"ההספק הוא 100 ואט."},
+    "recall": {"prompt":"באיזו מילה באנגלית משתמשים כאן להספק?","answer":"power"}
+  },
+  {
+    "id": "english-12", "title": "לבקש זמן",
+    "words": [{"en":"need","he":"צריך; להזדקק"},{"en":"time","he":"זמן"}],
+    "sentence": {"en":"I need more time.","he":"אני צריך עוד זמן."},
+    "recall": {"prompt":"איך אומרים באנגלית: אני צריך עוד זמן?","answer":"I need more time."},
+    "review": {"prompt":"התאם בעל פה: voltage, current, power — מה פירוש כל אחד?","answer":"voltage — מתח; current — זרם; power — הספק."}
+  },
+  {
+    "id": "english-13", "title": "כבל ומוליך",
+    "words": [{"en":"cable","he":"כבל"},{"en":"conductor","he":"מוליך"}],
+    "sentence": {"en":"The conductor is inside the cable.","he":"המוליך נמצא בתוך הכבל."},
+    "recall": {"prompt":"איך אומרים באנגלית מוליך, ואיך אומרים כבל?","answer":"conductor — מוליך; cable — כבל."}
+  },
+  {
+    "id": "english-14", "title": "נכון או לא נכון",
+    "words": [{"en":"correct","he":"נכון"},{"en":"incorrect","he":"לא נכון; שגוי"}],
+    "sentence": {"en":"This value is correct.","he":"הערך הזה נכון."},
+    "recall": {"prompt":"איך אומרים באנגלית: הערך הזה שגוי?","answer":"This value is incorrect."}
+  },
+  {
+    "id": "english-15", "title": "עומס ומנוע",
+    "words": [{"en":"load","he":"עומס"},{"en":"motor","he":"מנוע"}],
+    "sentence": {"en":"The motor is an electrical load.","he":"המנוע הוא עומס חשמלי."},
+    "recall": {"prompt":"מה פירוש motor, ומה פירוש load?","answer":"motor — מנוע; load — עומס."}
+  },
+  {
+    "id": "english-16", "title": "לפני ואחרי",
+    "words": [{"en":"before","he":"לפני"},{"en":"after","he":"אחרי"}],
+    "sentence": {"en":"We check the drawing before and after the change.","he":"אנחנו בודקים את השרטוט לפני השינוי ואחריו."},
+    "recall": {"prompt":"איך אומרים באנגלית לפני? ואיך אומרים אחרי?","answer":"before — לפני; after — אחרי."},
+    "review": {"prompt":"בלי להציץ: מה מבקשים במשפט Please check this value?","answer":"בבקשה בדוק את הערך הזה."}
+  },
+  {
+    "id": "english-17", "title": "מפסק ולוח חשמל",
+    "words": [{"en":"circuit breaker","he":"מפסק אוטומטי"},{"en":"panel","he":"לוח חשמל — בהקשר הזה"}],
+    "sentence": {"en":"The circuit breaker is in the panel.","he":"המפסק האוטומטי נמצא בלוח החשמל."},
+    "recall": {"prompt":"איך אומרים באנגלית: מפסק אוטומטי?","answer":"circuit breaker"}
+  },
+  {
+    "id": "english-18", "title": "לשלוח במייל",
+    "words": [{"en":"send","he":"לשלוח"},{"en":"email","he":"דואר אלקטרוני; מייל"}],
+    "sentence": {"en":"Please send me the drawing by email.","he":"בבקשה שלח לי את השרטוט במייל."},
+    "recall": {"prompt":"השלם: Please ___ me the drawing by email.","answer":"send"}
+  },
+  {
+    "id": "english-19", "title": "שנאי",
+    "words": [{"en":"transformer","he":"שנאי"}],
+    "sentence": {"en":"This is a transformer.","he":"זהו שנאי."},
+    "recall": {"prompt":"איך אומרים באנגלית: שנאי?","answer":"transformer"}
+  },
+  {
+    "id": "english-20", "title": "מוכנים לפגישה",
+    "words": [{"en":"ready","he":"מוכן"},{"en":"meeting","he":"פגישה; ישיבה"}],
+    "sentence": {"en":"Are you ready for the meeting?","he":"אתה מוכן לפגישה?"},
+    "recall": {"prompt":"איך אומרים באנגלית: אני מוכן?","answer":"I am ready."},
+    "review": {"prompt":"בלי להציץ: איך מבקשים ממישהו לחזור על דבריו לאט?","answer":"Please repeat that slowly."}
+  },
+  {
+    "id": "english-21", "title": "התנגדות",
+    "words": [{"en":"resistance","he":"התנגדות"},{"en":"ohm","he":"אוהם — יחידת התנגדות"}],
+    "sentence": {"en":"Resistance is measured in ohms.","he":"התנגדות נמדדת באוהם."},
+    "recall": {"prompt":"מה פירוש resistance, ובאיזו יחידה היא נמדדת?","answer":"התנגדות; היא נמדדת באוהם."}
+  },
+  {
+    "id": "english-22", "title": "תוצאת המדידה",
+    "words": [{"en":"measurement","he":"מדידה"},{"en":"result","he":"תוצאה"}],
+    "sentence": {"en":"The measurement result is correct.","he":"תוצאת המדידה נכונה."},
+    "recall": {"prompt":"מה פירוש measurement result?","answer":"תוצאת מדידה."}
+  },
+  {
+    "id": "english-23", "title": "תרשים חד־קווי",
+    "words": [{"en":"single-line diagram","he":"תרשים חד־קווי"}],
+    "sentence": {"en":"This is a single-line diagram.","he":"זהו תרשים חד־קווי."},
+    "recall": {"prompt":"איך אומרים באנגלית: תרשים חד־קווי?","answer":"single-line diagram"}
+  },
+  {
+    "id": "english-24", "title": "לעבור על השרטוט יחד",
+    "words": [{"en":"review","he":"לעבור על; לסקור"},{"en":"together","he":"יחד"}],
+    "sentence": {"en":"Let's review the drawing together.","he":"בוא נעבור על השרטוט יחד."},
+    "recall": {"prompt":"איך מציעים באנגלית: בוא נעבור על השרטוט יחד?","answer":"Let's review the drawing together."},
+    "review": {"prompt":"בחר משפט אחד שלמדת ואמור אותו בקול בלי להציץ: בקשת עזרה, בקשת הסבר או בקשה לשלוח שרטוט.","answer":"Can you help me, please? / Can you explain that again? / Please send me the drawing by email."}
+  }
+]

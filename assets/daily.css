@@ -1,0 +1,67 @@
+/* A short daily routine, shared with the existing light/dark palette. */
+.daily-entry {
+  display: flex; align-items: center; gap: 14px; margin-block: 18px 0;
+  border-color: color-mix(in srgb, var(--teal) 30%, var(--border));
+  background: linear-gradient(115deg, var(--surface), var(--teal-bg));
+}
+.daily-entry-icon {
+  display: grid; place-items: center; flex: none; width: 48px; height: 48px;
+  border-radius: 14px; background: var(--teal-bg); color: var(--teal);
+}
+.daily-icon { width: 30px; height: 30px; }
+.daily-entry-copy { display: grid; min-width: 0; gap: 2px; flex: 1; }
+.daily-entry-copy strong { font-size: 1.16rem; line-height: 1.35; }
+.daily-entry-copy > span, .daily-entry-status { font-size: .9rem; color: var(--muted); }
+.daily-entry-status { flex: none; font-weight: 600; }
+.daily-head p { max-width: 40rem; color: var(--muted); }
+.daily-summary {
+  margin-block: 20px; padding: 16px 18px; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--surface);
+}
+.daily-summary-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 16px; }
+.daily-summary-top time { color: var(--muted); font-size: .95rem; }
+.daily-summary-top strong { color: var(--teal); }
+.daily-progress {
+  display: block; width: 100%; height: 8px; margin-block: 12px; border: 0;
+  border-radius: 99px; background: var(--surface-2); accent-color: var(--teal); overflow: hidden;
+}
+.daily-progress::-webkit-progress-bar { background: var(--surface-2); border-radius: 99px; }
+.daily-progress::-webkit-progress-value { background: var(--teal); border-radius: 99px; }
+.daily-progress::-moz-progress-bar { background: var(--teal); border-radius: 99px; }
+.daily-message { margin: 0; font-size: 1rem; }
+.daily-tasks { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.daily-task { min-width: 0; border-inline-start: 4px solid var(--blue); }
+.daily-task[data-daily-card="english"] { border-inline-start-color: var(--purple); }
+.daily-task[data-daily-card="machines"] { border-inline-start-color: var(--amber); }
+.daily-task[data-done="true"] { border-inline-start-color: var(--ok); }
+.daily-task h2 { font-size: 1.15rem; margin: 0 0 4px; }
+.daily-goal { margin: 0 0 4px; font-weight: 650; }
+.daily-task-detail { margin: 0; color: var(--muted); font-size: 1rem; }
+.daily-task-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 14px; }
+.daily-task-actions .btn { min-height: 44px; padding: 8px 16px; }
+.daily-check {
+  display: inline-flex; min-height: 44px; align-items: center; gap: 9px;
+  cursor: pointer; padding: 6px 3px; font-size: 1rem; font-weight: 600;
+}
+.daily-check input { width: 22px; height: 22px; margin: 0; accent-color: var(--teal); cursor: pointer; }
+.daily-task[data-done="true"] .daily-check { color: var(--ok); }
+.daily-note { margin-top: 16px; }
+.daily-note label { display: block; margin-bottom: 6px; font-size: 1rem; font-weight: 600; }
+.daily-note label span { font-weight: 400; color: var(--muted); }
+.daily-note input {
+  display: block; width: 100%; min-height: 46px; padding: 9px 12px; font: inherit;
+  border-radius: 10px; border: 1px solid var(--border); color: var(--text); background: var(--surface-2);
+}
+.daily-note input::placeholder { color: var(--muted); opacity: 1; }
+.daily-busy { margin-top: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.daily-busy summary { min-height: 48px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+.daily-busy p { margin: 0; padding: 0 14px 14px; }
+.daily-exams { margin: 18px 0 0; color: var(--muted); font-size: 1rem; }
+.daily-storage { margin: 12px 0 0; color: var(--muted); font-size: .875rem; }
+@media (max-width: 440px) {
+  .daily-entry { flex-wrap: wrap; gap: 8px 12px; padding: 14px; }
+  .daily-entry-status { flex-basis: 100%; padding-inline-start: 60px; }
+  .daily-entry-copy > span { font-size: .875rem; }
+  .daily-task { padding: 15px 13px; }
+  .daily-summary { padding: 14px; }
+}
