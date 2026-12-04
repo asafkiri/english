@@ -84,7 +84,7 @@ for (const [paper, counts] of [
   ['summer-a', [[5, 5], [6, 5], [7, 4], [8, 5]]],
   ['summer-b', [[1, 5], [2, 5], [3, 4], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5]]],
   ['spring-a-reform', [[1, 5], [2, 5], [3, 5], [4, 4], [5, 5], [6, 4], [7, 5], [8, 5], [9, 5]]],
-  ['spring-b-reform', [[1, 5], [2, 4], [3, 5], [4, 5]]],
+  ['spring-b-reform', [[1, 5], [2, 4], [3, 5], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5]]],
 ]) {
   test(`2025 ${paper} repeats each boxed answer after its part`, () => {
     const questions = read(`content/exams/2025/${paper}.json`);
