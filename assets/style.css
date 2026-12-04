@@ -191,6 +191,10 @@ a.card:active { transform: scale(.985); }
 .hero-stats li { white-space: nowrap; }
 .hero-stats b { color: white; font-weight: 700; }
 .home-groups { display: grid; gap: 24px; margin-block-start: 24px; }
+.home-practice { margin-block-start: 24px; }
+.home-practice h2 { font-size: 1.18rem; margin: 0 0 12px; }
+.home-practice .folder-tile { min-height: 150px; }
+.home-practice .folder-label, .home-practice .folder-detail { font-size: .9rem; }
 .home-groups > section { min-width: 0; }
 .home-groups h2 { margin: 0 0 12px; font-size: 1.18rem; }
 .folder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
