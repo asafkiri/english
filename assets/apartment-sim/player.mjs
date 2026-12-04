@@ -2,7 +2,7 @@ import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=short3
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=short3';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=metric1';
 import {mountHardware} from './hardware.js?v=short3';
 import {showClickPointer,pointerProgress} from './pointer.mjs?v=short3';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
