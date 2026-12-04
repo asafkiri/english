@@ -2,12 +2,13 @@ import {frames,chapters,firstJunctionCut} from './timeline.mjs?v=measure2';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,positionBlockGrid} from './display.mjs?v=smooth1';
-import {mountHardware} from './hardware.js';
-import {showClickPointer} from './pointer.mjs?v=smooth1';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=smooth2';
+import {mountHardware} from './hardware.js?v=smooth2';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=smooth2';
+import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=smooth2';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
-const hardware=el('hardware'), input=mountHardware(hardware);
+const hardware=el('hardware'), input=mountHardware(hardware,timing);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.innerWidth<=760) document.querySelector('.reference').open=false;
 const drawingDialog=el('drawingDialog'),drawingScroll=el('drawingScroll');
@@ -62,11 +63,7 @@ function redrawLarge(){
   el('zoomIn').disabled=zoomScale>=4;el('zoomOut').disabled=zoomScale<=1;
 }
 function addDrawing(viewport){
-  const picture=el('canvas').cloneNode(true);
-  picture.removeAttribute('id');
-  picture.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
-  picture.querySelectorAll('animate,animateTransform').forEach(a=>a.remove());
-  viewport.append(picture);
+  viewport.append(drawingCopy());
   if(!el('pop').hidden){
     const popup=el('pop').cloneNode(true);
     popup.removeAttribute('id');
@@ -84,64 +81,88 @@ function magnify(by){
 el('inspectDrawing').onclick=()=>{stop();zoomScale=1;drawingDialog.showModal();redrawLarge();};
 el('drawingClose').onclick=()=>drawingDialog.close();
 el('zoomIn').onclick=()=>magnify(1);el('zoomOut').onclick=()=>magnify(-1);
-el('drawingNext').onclick=()=>seek(step+1);el('drawingBack').onclick=()=>seek(step-1);
+el('drawingNext').onclick=()=>go(step+1);el('drawingBack').onclick=()=>go(step-1);
 const dynamicInputHelp=el('dynamicInputHelp');
 dynamicInputHelp.addEventListener('toggle',()=>{if(dynamicInputHelp.open)stop();});
 let max=frames.length-1;
-let step=0,playing=false,timer=0,screenFade=null;
-const countdown=el('countdown'),seconds=el('seconds'),stepCue=el('stepCue');
-let cueTimer=0;
+// The recording: each step has a length at the normal speed, and the clock runs through them one after another.
+let step=0,at=0,playing=false,until=null,clockFrame=0,lastTick=0;
+let lengths=[],starts=[],total=0;
 const speed=el('speed');
 const speedPreference='cad-apartment-playback-speed';
 try{
   const saved=localStorage.getItem(speedPreference);
   if([...speed.options].some(option=>option.value===saved))speed.value=saved;
 }catch{}
-let playbackRate=Number(speed.value),nextStepAt=0;
-const stepDurationAtNormalSpeed=6000;
-// The original within-step animations run at the 1.5× setting.
-const originalRate=1.5;
-controls.scrub.max=frames.length;
+let playbackRate=Number(speed.value);
 for(const chapter of chapters) controls.chapter.add(new Option(chapter.name,String(chapter.at)));
+function measureRecording(){
+  lengths=frames.map(stepLength);starts=[];total=0;
+  for(const length of lengths){starts.push(total);total+=length;}
+  controls.scrub.max=String(total/1000);
+}
+const clock=el('clock');
+const minutes=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function updateBar(){
+  const now=starts[step]+at;
+  controls.scrub.value=String(now/1000);
+  const text=minutes(now)+' / '+minutes(total);
+  if(clock.textContent!==text)clock.textContent=text;
+}
+const icons={
+  play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l10.5-6.5z"/></svg>',
+  pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h3.5v13H5zm6.5 0H15v13h-3.5z"/></svg>'
+};
+function updatePlay(){
+  controls.play.innerHTML=(playing?icons.pause:icons.play)+'<span>'+(playing?'השהיה':'הפעלה')+'</span>';
+  controls.play.setAttribute('aria-pressed',String(playing));
+}
 function stop(){
-  clearTimeout(timer);playing=false;controls.play.textContent='הפעלה רציפה';controls.play.setAttribute('aria-pressed','false');
-  clearTimeout(cueTimer);
-  countdown.hidden=true;
-  stepCue.hidden=true;
+  playing=false;until=null;cancelAnimationFrame(clockFrame);clockFrame=0;updatePlay();
 }
-function tick(){
-  const remaining=nextStepAt-performance.now();
-  if(remaining<=0){
-    show(step+1);
-    schedule();
-    stepCue.textContent=step===max?'שלב אחרון':'שלב הבא';
-    stepCue.hidden=false;
-    clearTimeout(cueTimer);
-    cueTimer=setTimeout(()=>{stepCue.hidden=true;},1000);
-    return;
+function run(){
+  if(clockFrame)return;
+  lastTick=performance.now();
+  clockFrame=requestAnimationFrame(tick);
+}
+function tick(now){
+  clockFrame=0;
+  let t=at+Math.min(250,now-lastTick)*playbackRate;
+  lastTick=now;
+  if(until!==null&&t>=until){t=until;until=null;setTime(t);return;}
+  while(t>=lengths[step]){
+    if(step>=max){setTime(lengths[step]);stop();return;}
+    t-=lengths[step];show(step+1);
   }
-  const wholeSeconds=Math.ceil(remaining/1000);
-  seconds.textContent=String(wholeSeconds);
-  timer=setTimeout(tick,Math.ceil(remaining-(wholeSeconds-1)*1000));
+  setTime(t);
+  if(playing||until!==null)clockFrame=requestAnimationFrame(tick);
 }
-function schedule(remainingAtNormalSpeed=stepDurationAtNormalSpeed){
-  clearTimeout(timer);if(!playing)return;
-  if(step===max){stop();return;}
-  const delay=remainingAtNormalSpeed/playbackRate;
-  nextStepAt=performance.now()+delay;
-  countdown.hidden=false;
-  tick();
+// Things outside the monitor that fade with the step: the instruction, the card's height and the Windows screen.
+let around=[];
+function setTime(ms){
+  at=ms;
+  progress(ms);pointerProgress(ms);input.progress(ms);
+  for(const t of around){const k=within(ms,t.start,t.end);if(t.k!==k){t.k=k;t.apply(smooth(k),k);}}
+  updateBar();
 }
 speed.addEventListener('change',()=>{
-  const remaining=Math.max(0,nextStepAt-performance.now())*playbackRate;
   playbackRate=Number(speed.value);
-  if(playing)schedule(remaining);
   try{localStorage.setItem(speedPreference,speed.value);}catch{}
 });
+const card=document.querySelector('.current'), screen=el('lessonScreen');
+const alternateOf=frame=>Boolean(frame?.desktop || frame?.practice);
+function drawScreen(frame){
+  if(frame.desktop)drawDesktop(screen,frame);
+  else drawPractice(screen,frame.practice);
+}
 function show(index,persist=true) {
-  const before=step;step=Math.max(0,Math.min(max,index));const frame=frames[step];
+  step=Math.max(0,Math.min(max,index));const frame=frames[step];
+  const moving=!reduced&&step>0, prev=moving?frames[step-1]:null;
   const part=chapters.findLastIndex(ch=>ch.at<=step),ch=chapters[part],end=chapters[part+1]?.at||frames.length;
   if(persist)try{localStorage.setItem('cad-apartment-position-v4',JSON.stringify({section:ch.name,offset:step-ch.at,version:6}));}catch{}
+  around=[];
+  card.style.removeProperty('height');card.style.removeProperty('overflow');
+  const cardBefore=card.offsetHeight;
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
   el('blockHelp').hidden=!['doors','windows'].includes(frame.popup);
   el('stepTitle').textContent=frame.title;el('detail').textContent=frame.detail;
@@ -150,26 +171,33 @@ function show(index,persist=true) {
   const badge=el('inputBadge');
   badge.hidden=!frame.keys;
   badge.textContent=frame.keys||'';
-  controls.chapter.value=String(ch.at);controls.scrub.value=step+1;
+  controls.chapter.value=String(ch.at);
   controls.scrub.setAttribute('aria-valuetext','צעד '+(step+1)+' מתוך '+frames.length+' — '+frame.title);
   el('total').textContent='צעד '+(step+1)+' מתוך '+frames.length;
-  controls.back.disabled=controls.reset.disabled=step===0;controls.next.disabled=controls.play.disabled=step===max;
-  // Adjacent steps blend into each other like a recording. Jumps and reduced motion change at once.
-  const motion=!reduced&&Math.abs(before-step)===1, durationScale=playing?originalRate/playbackRate:1;
-  if(motion)el('instruction').animate([{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260*durationScale,easing:'ease-out'});
-  const alternate=Boolean(frame.desktop || frame.practice),screen=el('lessonScreen'),wasShown=!screen.hidden;
-  screenFade?.cancel();screenFade=null;
+  controls.back.disabled=controls.reset.disabled=step===0;controls.next.disabled=step===max;
+  if(moving){
+    const instruction=el('instruction');
+    around.push({start:0,end:TEXT,apply:k=>{
+      instruction.style.opacity=k<1?k:'';instruction.style.translate=k<1?'0 '+5*(1-k)+'px':'';
+    }});
+    // On a phone the card sits above the monitor: its height changes gradually, so the monitor does not jump.
+    const cardAfter=card.offsetHeight;
+    if(Math.abs(cardAfter-cardBefore)>1)around.push({start:0,end:TEXT,apply:k=>{
+      card.style.height=k<1?lerp(cardBefore,cardAfter,k)+'px':'';card.style.overflow=k<1?'hidden':'';
+    }});
+  }
+  const alternate=alternateOf(frame), leaving=moving&&!alternate&&alternateOf(prev);
   for(const cadPanel of [...screen.parentElement.children]){
     if(cadPanel!==screen && !cadPanel.classList.contains('click-pointer'))cadPanel.inert=alternate;
   }
-  if(alternate){
+  screen.style.removeProperty('opacity');
+  if(alternate||leaving){
     screen.hidden=false;
-    if(frame.desktop)drawDesktop(screen,frame);
-    else drawPractice(screen,frame.practice);
-    if(motion&&!wasShown)screenFade=screen.animate([{opacity:0},{opacity:1}],{duration:380*durationScale,easing:'ease-in-out'});
-  }else if(motion&&wasShown){
-    const fade=screenFade=screen.animate([{opacity:1},{opacity:0}],{duration:380*durationScale,easing:'ease-in-out',fill:'forwards'});
-    fade.finished.then(()=>{screen.hidden=true;screen.replaceChildren();fade.cancel();},()=>{});
+    drawScreen(alternate?frame:prev);
+    if(moving&&alternate!==alternateOf(prev))around.push({start:0,end:SCREEN,apply:k=>{
+      screen.style.opacity=alternate?k:1-k;
+      if(!alternate)screen.hidden=k>=1;
+    }});
   }else{
     screen.hidden=true;screen.replaceChildren();
   }
@@ -178,14 +206,38 @@ function show(index,persist=true) {
   el('cadStatus').disabled=alternate;
   el('inspectDrawing').textContent=alternate?'הגדלת המסך':'הגדלת השרטוט';
   el('drawingDialog').querySelector('h2').textContent=alternate?'המסך בהגדלה':'השרטוט בהגדלה';
-  display(step,motion,step===before+1,durationScale);
-  input(frame,durationScale);redrawLarge();showClickPointer(frame,{animate:motion,durationScale});
+  display(step,moving);
+  input(frame,moving);redrawLarge();showClickPointer(frame,{animate:moving});
 }
+// Moving to a step plays its action from the step before. While paused, the clock stops when the action is done.
 let navigated=false;
-function seek(index){navigated=true;stop();show(index);}
-controls.next.onclick=()=>seek(step+1);controls.back.onclick=()=>seek(step-1);controls.reset.onclick=()=>seek(0);
-controls.chapter.onchange=e=>seek(Number(e.target.value));controls.scrub.oninput=e=>seek(Number(e.target.value)-1);
-controls.play.onclick=()=>{if(playing)return stop();playing=true;controls.play.textContent='השהיה';controls.play.setAttribute('aria-pressed','true');schedule();};
+function go(index){
+  navigated=true;
+  const target=Math.max(0,Math.min(max,index));
+  show(target);
+  const done=timing(frames[target]).end;
+  if(reduced||document.querySelector('dialog[open]')){setTime(Math.min(done,lengths[target]));return;}
+  setTime(0);
+  if(!playing){until=Math.min(done,lengths[target]);run();}
+}
+function scrubTo(seconds){
+  navigated=true;
+  const ms=Math.max(0,Math.min(total,seconds*1000));
+  let index=starts.findLastIndex(start=>start<=ms);
+  index=Math.max(0,Math.min(max,index));
+  if(index!==step)show(index);
+  until=playing?null:until;
+  setTime(Math.min(ms-starts[index],lengths[index]));
+}
+controls.next.onclick=()=>go(step+1);controls.back.onclick=()=>go(step-1);
+controls.reset.onclick=()=>{stop();go(0);};
+controls.chapter.onchange=e=>go(Number(e.target.value));
+controls.scrub.oninput=e=>{if(!playing){until=null;cancelAnimationFrame(clockFrame);clockFrame=0;}scrubTo(Number(e.target.value));};
+function play(){
+  if(step>=max&&at>=lengths[step]){show(0);setTime(0);}
+  playing=true;until=null;updatePlay();run();
+}
+controls.play.onclick=()=>playing?stop():play();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 window.addEventListener('pagehide',stop);
 document.addEventListener('click',e=>{
@@ -197,13 +249,14 @@ document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]'))return;
   if(e.key==='Escape'&&parent!==window){e.preventDefault();closeLesson();return;}
   if(e.target.closest('select,input')||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(step+(e.key==='ArrowLeft'?1:-1));}
+  if(e.key===' '&&!e.target.closest('button,summary,a')){e.preventDefault();playing?stop():play();return;}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(step+(e.key==='ArrowLeft'?1:-1));}
 });
 hardware.addEventListener('pointerdown',e=>{
   const key=e.target.closest('[data-key]'),part=e.target.closest('[data-part]');
   if(key)input({keys:key.dataset.key});else if(part)input({mouse:part.dataset.part});
 });
-function restoreHardware(){input(frames[step]);}
+function restoreHardware(){input(frames[step],!reduced&&step>0);input.progress(at);}
 hardware.addEventListener('pointerup',restoreHardware);hardware.addEventListener('pointercancel',restoreHardware);
 function oldChapterOffset(section,offset){
   if(section==='הכרת העמדה')return Math.max(0,offset-3);
@@ -267,8 +320,11 @@ function initialStep(){
     return chapters.find(ch=>ch.name===section).at;
   }catch{return 0;}
 }
+measureRecording();
+updatePlay();
 const resumeStep=initialStep();
 show(resumeStep,false);
+setTime(Math.min(timing(frames[resumeStep]).end,lengths[resumeStep]));
 readPractice().then(groups=>{
   const plan=frames.at(-1);
   for(const {name,id,steps} of groups){
@@ -276,6 +332,9 @@ readPractice().then(groups=>{
     chapters.push({name,id,at});controls.chapter.add(new Option(name,String(at)));
     for(const part of steps)frames.push({...plan,desktop:null,choice:null,mouse:null,keys:null,section:name,...part});
   }
-  max=frames.length-1;controls.scrub.max=frames.length;
-  show(!navigated && !playing && step===resumeStep ? initialStep() : step);
+  max=frames.length-1;measureRecording();
+  const resume=!navigated && !playing && step===resumeStep;
+  const keep=at;
+  show(resume ? initialStep() : step,!resume);
+  setTime(resume?Math.min(timing(frames[step]).end,lengths[step]):keep);
 }).catch(()=>{el('practiceFallback').hidden=false;});

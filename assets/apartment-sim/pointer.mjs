@@ -1,4 +1,5 @@
 // One screen-sized pointer follows the current action, including in enlarged views.
+import {TRAVEL,RING,lerp,smooth,within} from './motion.mjs?v=smooth2';
 const screen=document.querySelector('.software');
 const pointer=document.createElement('div');
 pointer.className='click-pointer';
@@ -6,10 +7,9 @@ pointer.setAttribute('aria-hidden','true');
 pointer.innerHTML='<i></i><em></em><svg viewBox="-3 -3 29 37"><path d="M0 0 4 26l5-7 6 11 5-3-6-10 9-1z"/></svg><b dir="auto"></b>';
 const caption=pointer.querySelector('b'), ripple=pointer.querySelector('em');
 let current, pending=0;
-// Between adjacent steps the pointer travels to its next target and clicks there.
-const GLIDE=480, CLICKS={left:1,right:1,middle:1,'double-left':2,'double-middle':2};
-let glide=null, glideTimer=0;
-
+// In a moving step the pointer travels from where it was to its target, then a ring marks each click.
+const CLICKS={left:1,right:1,middle:1,'double-left':2,'double-middle':2};
+let from=null, to=null, clicks=0, now=Infinity, stale=false;
 function action(frame){
   if(frame.practice)return frame.mouse?{selector:'.practice-art',illustration:true,menu:true}:null;
   if(frame.desktop)return frame.mouse?{selector:'[data-win-target]',label:frame.choice.length<=18?frame.choice:'',pinpoint:frame.desktop==='destination'}:null;
@@ -27,20 +27,19 @@ function action(frame){
   return {selector:'[data-aim="drawing"]',pinpoint:true};
 }
 
-function place(){
-  pending=0;
-  if(!current){pointer.hidden=true;return;}
+// Where the pointer points for the current step, in the coordinates of the screen or dialog that shows it.
+function measure(){
   const host=document.querySelector('dialog[open]')||screen;
   // The overview precedes its optional mobile close-up. Point to the actual button on the monitor.
   const anchor=host.querySelector(current.selector);
   const target=current.illustration?anchor?.shadowRoot.querySelector('[data-sim-click]'):anchor;
-  if(!target || !target.getClientRects().length){pointer.hidden=true;glide=null;return;}
+  if(!target || !target.getClientRects().length)return null;
   const rect=target.getBoundingClientRect();
   const bounds=host.getBoundingClientRect();
   const x=rect.left+rect.width*(current.menu ? .8 : .5),centerY=rect.top+rect.height*.5;
   const clip=anchor.closest('.block-grid,.cad-ribbon-scroll,#drawingScroll,#statusLarge')||host;
   const visible=clip.getBoundingClientRect();
-  if(x<visible.left||x>visible.right||centerY<visible.top||centerY>visible.bottom){pointer.hidden=true;glide=null;return;}
+  if(x<visible.left||x>visible.right||centerY<visible.top||centerY>visible.bottom)return null;
   let y=centerY,above=bounds.bottom-y<44;
   if(!current.pinpoint){
     // A split button's arrow is the horizontal target, but the entire button must stay visible.
@@ -49,31 +48,35 @@ function place(){
     above=edge.top-bounds.top>=36;
     y=above?edge.top-4:edge.bottom+4;
   }
-  const travel=glide&&pointer.parentNode===host&&pointer.style.left!=='';
-  if(pointer.parentNode!==host)host.append(pointer);
-  // Re-anchoring after a scroll or resize keeps a glide that is under way.
-  if(glide)pointer.classList.toggle('glide',Boolean(travel));
-  if(travel){
-    pointer.style.transitionDuration=glide.duration+'ms';
-    // A pointer hidden during typing starts again from where the mouse was left.
-    if(pointer.hidden){pointer.hidden=false;getComputedStyle(pointer).left;}
-  }
-  caption.textContent=host.id==='statusDialog'?'':current.label||'';
+  return {host,left:x-bounds.left+host.scrollLeft-host.clientLeft,top:y-bounds.top+host.scrollTop-host.clientTop,
+    above,toLeft:bounds.right-x<Math.max(46,(current.label||'').length*8+40)};
+}
+function place(){
+  pending=0;
+  to=current?measure():null;
+  if(!to){pointer.hidden=true;return;}
+  if(pointer.parentNode!==to.host){to.host.append(pointer);from=null;}
+  caption.textContent=to.host.id==='statusDialog'?'':current.label||'';
   pointer.classList.toggle('at-control',!current.pinpoint);
-  pointer.style.left=(x-bounds.left+host.scrollLeft-host.clientLeft)+'px';
-  pointer.style.top=(y-bounds.top+host.scrollTop-host.clientTop)+'px';
-  pointer.classList.toggle('to-left',bounds.right-x<Math.max(46,(current.label||'').length*8+40));
-  pointer.classList.toggle('up',above);
+  pointer.classList.toggle('to-left',to.toLeft);
+  pointer.classList.toggle('up',to.above);
   pointer.hidden=false;
-  if(glide?.clicks)ripple.animate([{opacity:.95,transform:'scale(.3)'},{opacity:0,transform:'scale(1.6)'}],
-    {duration:glide.duration*.8/glide.clicks,delay:travel?glide.duration:0,iterations:glide.clicks,easing:'ease-out'});
-  if(glide){
-    clearTimeout(glideTimer);
-    glideTimer=setTimeout(()=>pointer.classList.remove('glide'),glide.duration+60);
-  }
-  glide=null;
+  draw();
+}
+function draw(){
+  if(!to)return;
+  const k=from?smooth(within(now,0,TRAVEL)):1;
+  pointer.style.left=lerp(from?.left??to.left,to.left,k)+'px';
+  pointer.style.top=lerp(from?.top??to.top,to.top,k)+'px';
+  const phase=clicks?(now-(from?TRAVEL:0))/RING:-1;
+  if(phase>=0&&phase<clicks){
+    const local=phase%1;
+    ripple.style.opacity=.95*(1-local);ripple.style.transform='scale('+(.3+1.3*local)+')';
+  }else ripple.style.opacity='0';
 }
 function refresh(){
+  // While the view still glides, the target has not reached its place: measure it once the step settles.
+  if(from&&now<TRAVEL){stale=true;return;}
   if(!pending)pending=requestAnimationFrame(place);
 }
 const resize=new ResizeObserver(refresh);
@@ -85,11 +88,19 @@ document.querySelectorAll('dialog').forEach(dialog=>{
 // Dialogs render their enlarged artwork on demand. Re-anchor after opening, zooming or scrolling.
 for(const event of ['scroll','click','keydown','input'])document.addEventListener(event,refresh,true);
 window.addEventListener('resize',refresh);
-export function showClickPointer(frame,{animate=false,durationScale=1}={}){
+export function showClickPointer(frame,{animate=false}={}){
   current=action(frame);
-  cancelAnimationFrame(pending);
-  ripple.getAnimations().forEach(a=>a.cancel());
-  if(!animate){clearTimeout(glideTimer);pointer.classList.remove('glide');}
-  glide=animate&&current?{duration:GLIDE*durationScale,clicks:CLICKS[String(frame.mouse).toLowerCase()]||0}:null;
+  cancelAnimationFrame(pending);pending=0;stale=false;
+  const was=pointer.isConnected&&pointer.style.left!==''?{host:pointer.parentNode,left:parseFloat(pointer.style.left),top:parseFloat(pointer.style.top)}:null;
+  now=animate?0:Infinity;
+  clicks=animate&&current?CLICKS[String(frame.mouse).toLowerCase()]||0:0;
+  to=current?measure():null;
+  // A pointer hidden during typing starts again from where the mouse was left.
+  from=animate&&to&&was&&was.host===to.host?was:null;
   place();
+}
+export function pointerProgress(ms){
+  now=ms;
+  if(stale&&ms>=TRAVEL){stale=false;place();return;}
+  draw();
 }

@@ -50,7 +50,7 @@ function mouseDrawing(prefix) {
   </svg>`;
 }
 
-function keySequence(keys) {
+export function keySequence(keys) {
   const tokens = Array.isArray(keys) ? keys : keys == null ? [] : [keys];
   const named = new Set(rows.flat().map(([id]) => id));
   const expand = (token) => {
@@ -69,8 +69,9 @@ function keySequence(keys) {
   return tokens.flatMap(expand);
 }
 
-// Reuse this callback for each step. A new step interrupts any old key sequence.
-export function mountHardware(root) {
+// Reuse this callback for each step. In a moving step, progress(ms) presses the keys one after another
+// and the mouse button at the click, so a paused or dragged recording shows the same moment.
+export function mountHardware(root, timing) {
   const prefix = 'cad-rig-' + ++rigCount;
   const rig = document.createElement('div');
   rig.className = 'cad-rig-hardware';
@@ -109,15 +110,15 @@ export function mountHardware(root) {
   readout.dir = 'auto';
   rig.append(keyboard, mouse, readout);
   root.replaceChildren(rig);
-  let timer = 0;
   let lastKeys = [];
+  let current = null;
   const clearKeys = () => {
     for (const key of lastKeys) key.classList.remove('is-pressed');
     lastKeys = [];
   };
   const highlight = (chord) => {
     clearKeys();
-    for (const id of chord) {
+    for (const id of chord || []) {
       const key = keysById.get(id)?.[0];
       if (key) {
         key.classList.add('is-pressed');
@@ -125,33 +126,38 @@ export function mountHardware(root) {
       }
     }
   };
-  return ({kind, keys, mouse: mouseInput} = {}, durationScale = 1) => {
-    clearTimeout(timer);
+  const labels = {'double-left': 'לחיצה כפולה בלחצן השמאלי', left: 'לחצן שמאלי', right: 'לחצן ימני', middle: 'לחיצה על הגלגלת', 'double-middle': 'לחיצה כפולה על הגלגלת', wheel: 'גלגלת העכבר', scroll: 'גלגלת העכבר', 'wheel-up': 'גלילה קדימה', 'wheel-down': 'גלילה אחורה', move: 'הזזת העכבר'};
+  const press = (button) => mouse.querySelectorAll('[data-part]').forEach(part => {
+    part.classList.toggle('is-pressed', part.dataset.part === button);
+  });
+  function progress(ms) {
+    if (!current) return;
+    const {sequence, button, clickAt, perKey} = current;
+    const index = current.animate && perKey ? Math.min(sequence.length - 1, Math.floor(ms / perKey)) : sequence.length - 1;
+    if (index !== current.index) { current.index = index; highlight(sequence[index]); }
+    const down = button && (!current.animate || ms >= clickAt);
+    if (down !== current.down) { current.down = down; press(down ? button : ''); }
+  }
+  function input(frame = {}, animate = false) {
+    const {kind, keys, mouse: mouseInput} = frame;
     clearKeys();
     const action = String(mouseInput || (kind === 'click' ? 'left' : '')).toLowerCase();
     const button = ['wheel', 'middle', 'double-middle', 'scroll', 'wheel-up', 'wheel-down'].includes(action) ? 'wheel' : action==='double-left' ? 'left' : action;
-    mouse.querySelectorAll('[data-part]').forEach(part => {
-      part.classList.toggle('is-pressed', part.dataset.part === button);
-    });
     mouse.querySelectorAll('[data-scroll]').forEach(arrow => {
       arrow.classList.toggle('is-visible', action === 'wheel-' + arrow.dataset.scroll);
     });
-    const labels = {'double-left': 'לחיצה כפולה בלחצן השמאלי', left: 'לחצן שמאלי', right: 'לחצן ימני', middle: 'לחיצה על הגלגלת', 'double-middle': 'לחיצה כפולה על הגלגלת', wheel: 'גלגלת העכבר', scroll: 'גלגלת העכבר', 'wheel-up': 'גלילה קדימה', 'wheel-down': 'גלילה אחורה', move: 'הזזת העכבר'};
     const tokens = Array.isArray(keys) ? keys : keys == null ? [] : [keys];
     const displayed = tokens.map(k => String(k) === ' ' ? 'Space' : String(k)).join(tokens.every(k => String(k).length === 1) ? '' : ' · ');
     readout.textContent = [displayed, labels[action]].filter(Boolean).join(' · ');
-    const sequence = keySequence(tokens);
-    if (!sequence.length) return;
-    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      highlight(sequence[sequence.length - 1]);
-      return;
-    }
-    let index = 0;
-    const advance = () => {
-      highlight(sequence[index]);
-      index++;
-      if (index < sequence.length) timer = setTimeout(advance, Math.min(180, Math.max(90, 1800 / sequence.length)) * durationScale);
-    };
-    advance();
-  };
+    const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const time = animate && timing ? timing(frame) : null;
+    // A click lands when the pointer arrives; the wheel and a plain move show from the start.
+    const clicks = ['left', 'right', 'double-left', 'middle', 'double-middle'].includes(action);
+    current = {sequence: keySequence(tokens), button, animate: Boolean(time) && !reduced, perKey: time?.perKey || 0,
+      clickAt: clicks && time ? time.action : 0, index: -1, down: null};
+    press('');
+    progress(0);
+  }
+  input.progress = progress;
+  return input;
 }
