@@ -366,7 +366,8 @@ main {
   background:#f8fbfdf6;
   backdrop-filter:blur(8px);
   border-top:1px solid #c6d3db;
-  z-index:2;
+  /* Above the monitor's own layers (menus, Windows screen, pointer), which may scroll beneath the bar. */
+  z-index:10;
   padding:8px 0 max(8px,env(safe-area-inset-bottom));
   box-shadow:0 -3px 16px #142d4112;
 }
@@ -386,12 +387,13 @@ main {
   box-shadow:0 0 8px #13c7ad,0 0 16px #13c7ad88;
   z-index:6;
   opacity:0;
-  transition:opacity .18s ease-out;
+  transition:opacity .6s ease-out;
 }
 
+/* A soft glow marks the next step without flashing over the transition. */
 body:has(#stepCue:not([hidden])) .monitor::after {
-  opacity:1;
-  transition-duration:0s;
+  opacity:.55;
+  transition-duration:.3s;
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -970,6 +972,25 @@ main {
 .click-pointer.to-left b { left:auto; right:22px; }
 .click-pointer.up b { top:auto; bottom:19px; }
 .click-pointer.at-control i { display:none; }
+/* Between adjacent steps the pointer travels to the next target, then a ring marks the click. */
+.click-pointer.glide { transition-property:left,top; transition-timing-function:cubic-bezier(.4,0,.2,1); }
+.click-pointer em {
+  position:absolute;
+  left:-15px;
+  top:-15px;
+  width:30px;
+  height:30px;
+  box-sizing:border-box;
+  border:2px solid #ffe373;
+  border-radius:50%;
+  box-shadow:0 0 0 1px #19232d88;
+  opacity:0;
+}
+@media(prefers-reduced-motion:reduce) {
+  .click-pointer.glide { transition:none; }
+}
+/* The previous picture fades out over the new one when the view changes layout. */
+.canvas-ghost { position:absolute; pointer-events:none; display:block; }
 .click-pointer.at-control svg {
   width:19px;
   height:24px;
