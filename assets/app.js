@@ -54,7 +54,7 @@
   // Ranges and amounts with Latin units ("60–100 A", "3 × 630 A", "L1–N", "20 ms", "עמ׳ 372–373") read left to right,
   // as in the printed summaries. Inside Hebrew text the bidi algorithm would show "60–100 A" as "A 100–60",
   // so each such run is isolated in <bdi dir="ltr">.
-  const LTR_RUN = /[A-Za-z\d][\w.,²³°Ωµ]*(?:\s?[–\-×]\s?[A-Za-z\d][\w.,²³°Ωµ]*)+(?:\s[A-Za-zΩµ][A-Za-z²³\/Ω]*)?|\d[\d.,]*\s[A-Za-zΩµ][A-Za-z²³\/Ω]*/g;
+  const LTR_RUN = /@[+-]?[\d.]+(?:,|<)[+-]?[\d.]+|[A-Za-z\d][\w.,²³°Ωµ]*(?:\s?[–\-×]\s?[A-Za-z\d][\w.,²³°Ωµ]*)+(?:\s[A-Za-zΩµ][A-Za-z²³\/Ω]*)?|\d[\d.,]*\s[A-Za-zΩµ][A-Za-z²³\/Ω]*/g;
   const NOT_PROSE = '.katex, .tex-raw, svg, script, style, bdi, code, pre, textarea';
   function isolateNumbers(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -299,9 +299,9 @@
   }
 
   function commandsEntry() {
-    return `<a class="card exam-entry" href="#/autocad"><span class="topic-icon">${icon('ruler')}</span>
+    return `<a class="card exam-entry cmd-entry" href="#/autocad"><span class="folder-symbol">${icon('ruler')}</span>
       <span class="topic-body"><b class="topic-title">פקודות AutoCAD</b>
-      <span class="topic-sub">כל פקודה לבד: הסבר, שלבים והדמיה קצרה</span></span></a>`;
+      <span class="topic-sub">תרגול קצר של פעולה אחת בכל פעם, עם הדמיה והסבר</span></span>${icon('forward')}</a>`;
   }
 
   function showHome() {
@@ -326,8 +326,7 @@
       <div class="home-groups">
         <section aria-labelledby="courses-heading">
           <h2 id="courses-heading">סיכומי שיעורים</h2>
-          <div class="folder-grid">${catalog.topics.map(courseFolder).join('')}
-            ${folderTile('#/autocad', 'purple', icon('ruler'), 'לומדים לפי פקודה', 'פקודות AutoCAD', 'הסבר והדמיה לכל פקודה')}</div>
+          <div class="folder-grid">${catalog.topics.map(courseFolder).join('')}</div>
         </section>
         <section aria-labelledby="practice-heading">
           <h2 id="practice-heading">הכנה למה״ט</h2>
@@ -359,7 +358,8 @@
     const count = n === 0 ? 'עוד אין שיעורים' : n === 1 ? 'שיעור אחד' : `${n} שיעורים`;
     const courseIcon = { 'power-systems': 'bolt', 'technical-drawing': 'ruler' }[topic.id];
     const symbol = courseIcon ? icon(courseIcon) : esc(topic.icon || '📘');
-    return folderTile(`#/${topic.id}`, topic.color || 'teal', symbol, 'שיעורי המכללה', topic.title, count, topic.lecturer);
+    const detail = topic.id === 'technical-drawing' ? `${count} · פקודות AutoCAD` : count;
+    return folderTile(`#/${topic.id}`, topic.color || 'teal', symbol, 'שיעורי המכללה', topic.title, detail, topic.lecturer);
   }
 
   function showTopic(topic) {
@@ -507,11 +507,12 @@
   function showCommands(rest) {
     leaveLesson();
     const hash = location.hash;
-    setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
+    setChrome('other', rest.length ? { href: '#/autocad', label: 'חזרה לפקודות' }
+      : { href: '#/technical-drawing', label: 'חזרה לשיעורי השרטוט' });
     setTitle('פקודות AutoCAD');
     app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-    import('./autocad.mjs?v=autocad1').then(async ({ commandPage }) => {
-      const page = await commandPage(rest);
+    import('./autocad.mjs?v=autocad2').then(async ({ commandPage }) => {
+      const page = await commandPage(rest, norm);
       if (hash !== location.hash) return;
       if (!page) return showNotFound();
       setTitle(page.title, `/${['autocad', ...rest].map(encodeURIComponent).join('/')}`);
@@ -535,9 +536,10 @@
     event.preventDefault();
     const link = event.currentTarget;
     dialog.className = 'apartment-dialog';
-    dialog.setAttribute('aria-label', 'עמדת השרטוט של הדירה');
+    const commandTitle = link.classList.contains('cmd-launch') ? link.getAttribute('aria-label') : '';
+    dialog.setAttribute('aria-label', commandTitle || 'עמדת השרטוט של הדירה');
     const player = document.createElement('iframe');
-    player.title = 'הדמיה מודרכת של בניית תוכנית הדירה';
+    player.title = commandTitle || 'הדמיה מודרכת של בניית תוכנית הדירה';
     player.src = link.href;
     dialog.append(player);
     document.body.append(dialog);
@@ -1190,7 +1192,7 @@
     renderResults(raw, found, null);
     const [entries, guides, commands] = await Promise.all([ensureTextIndex(),
       showGuides ? import('./guides.mjs').then(module => module.searchGuides(norm, raw)).catch(() => []) : [],
-      import('./autocad.mjs?v=autocad1').then(module => module.searchCommands(norm, raw)).catch(() => [])]);
+      import('./autocad.mjs?v=autocad2').then(module => module.searchCommands(norm, raw)).catch(() => [])]);
     if (run !== searchRun) return;
     renderResults(raw, found, searchText(entries, raw), guides, commands);
   }
@@ -1208,8 +1210,12 @@
         `<a class="sp-item" role="option" href="#/${esc(t.id)}"><span class="sp-term">${esc(t.title)}</span>
           <span class="sp-where">המרצה ${esc(t.lecturer)}</span></a>`).join('');
     }
-    if (commands.length) {
-      html += '<div class="sp-group">פקודות AutoCAD</div>' + commands.map(([id, title]) =>
+    const folderMatch = query.length >= 2 && ['פקודות AutoCAD', 'פקודות אוטוקאד', 'פעולות אוטוקד', 'פעולות AutoCAD']
+      .some(label => norm(label).includes(query));
+    if (folderMatch || commands.length) {
+      html += '<div class="sp-group">שרטוט טכני וסכמתי · פקודות AutoCAD</div>';
+      if (folderMatch) html += '<a class="sp-item" role="option" href="#/autocad"><span class="sp-term">כל הפקודות וההדמיות</span></a>';
+      html += commands.map(([id, title]) =>
         `<a class="sp-item" role="option" href="#/autocad/${id}"><span class="sp-term"><bdi>${esc(title)}</bdi></span></a>`).join('');
     }
     if (guides.length) {

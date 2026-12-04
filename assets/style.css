@@ -1521,7 +1521,23 @@ body:has(.bank-viewer[open]) { overflow: hidden; }
 .tool-demo figcaption { min-height: 3em; }
 
 /* AutoCAD commands folder: one page per command */
-.cmd-count { margin-top: 10px; }
+.cmd-entry { --folder-ink: var(--purple); --folder-tint: var(--purple-bg); border-inline-start: 4px solid var(--purple); }
+.cmd-entry .folder-symbol { flex: none; }
+.cmd-entry > .ico { color: var(--purple); }
+.cmd-index h1 { margin: 4px 0; }
+.cmd-count, .cmd-learn, .cmd-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.cmd-count { margin-top: 12px; }
+.cmd-resume, .cmd-nav a { max-width: 100%; line-height: 1.45; white-space: normal; overflow-wrap: anywhere; }
+.cmd-resume { display: inline-block; text-align: center; }
+.cmd-filter input, .cmd-filter select {
+  min-width: 0; min-height: 46px; padding: 8px 12px; border-radius: 12px;
+  color: var(--text); background: var(--surface); border: 1px solid var(--border); font: inherit;
+}
+.cmd-filter input { flex: 2 1 18rem; }
+.cmd-filter select { flex: 1 1 11rem; }
+.cmd-filter button { padding: 7px 15px; }
+.cmd-results:not(:empty) { margin-top: 8px; }
+.cmd-index, .cmd-page { overflow-wrap: anywhere; }
 .cmd-group { margin-block: 22px; }
 .cmd-group h2 { margin: 0 0 2px; font-size: 1.2rem; }
 .cmd-group > p { margin: 0 0 10px; }
@@ -1536,15 +1552,24 @@ body:has(.bank-viewer[open]) { overflow: hidden; }
 .cmd-head-icon { flex: none; width: 1.5em; height: 1.5em; color: var(--blue); }
 .cmd-does { font-size: 1.08rem; }
 .cmd-where { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px !important; }
-.cmd-where .chip { white-space: normal; }
-.cmd-where kbd { padding: 0 5px; font-size: .85em; }
+.cmd-where .chip, .cmd-where kbd { white-space: normal; max-width: 100%; }
+.cmd-where kbd { padding: 0 5px; font-size: .85rem; }
 .cmd-launch {
   display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .6rem;
   margin: 4px 0 18px; padding: 0 0 .75rem; overflow: hidden; border-radius: 14px;
   color: #102c43; background: #b7f5e2; text-decoration: none; text-indent: 1rem;
   font-weight: 800; font-size: clamp(1.1rem, 3vw, 1.35rem); line-height: 1.35;
 }
+.cmd-pictures {
+  grid-column:1/-1; display:flex; background:#172635; color:#edf6ff; text-align:center;
+  font-size:1rem; text-indent:0; gap:1px; padding:12px 0;
+}
+.cmd-pictures > div { flex:1; min-width:0; padding-inline:8px; }
+.cmd-pictures > div + div { border-inline-start:1px solid #536778; }
+.cmd-pictures svg { display:block; width:100%; height:clamp(96px,24vw,185px); margin-top:5px; }
 .cmd-launch img { height: clamp(150px, 38vw, 230px); }
+.cmd-launch > span:first-of-type { padding-inline-start: 1rem; text-indent: 0; }
+.cmd-launch:focus-visible { outline-color: var(--blue); }
 .cmd-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .cmd-section h2 { margin: 0 0 8px; font-size: 1.12rem; }
 .cmd-section ul { margin: 0; padding-inline-start: 1.2em; }
@@ -1564,6 +1589,26 @@ body:has(.bank-viewer[open]) { overflow: hidden; }
 }
 .cmd-practice { background: var(--purple-bg); border-color: transparent; }
 .cmd-lessons a { font-weight: 600; }
-.cmd-learn { margin: 18px 0 8px; }
-.cmd-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
-@media (max-width: 620px) { .cmd-list { grid-template-columns: 1fr; } }
+details.cmd-section { padding: 0; }
+.cmd-section > summary { padding: 12px 16px; color: var(--blue); font-weight: 700; cursor: pointer; }
+.cmd-section > summary + ul { margin: 0 16px 16px; }
+.cmd-learn .btn.ghost { background: var(--surface); border-color: var(--purple); color: var(--purple); }
+.cmd-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-block: 18px 24px; }
+@media (max-width: 620px) {
+  .cmd-list { grid-template-columns: 1fr; }
+  .cmd-card { flex-wrap: wrap; }
+  .cmd-card-text { min-width: 9rem; }
+  .cmd-nav a { padding-inline: 12px; }
+}
+@media print {
+  body:has(.cmd-page, .cmd-index) :is(.site-header, .site-contact),
+  .cmd-filter, .cmd-results, .cmd-learn, .cmd-nav, .cmd-launch, .cmd-resume { display: none; }
+  .cmd-page { font-size: 11pt; line-height: 1.4; }
+  .cmd-body, .cmd-steps { gap: 6px; }
+  .cmd-page .cmd-section { box-shadow: none; padding: 6px 10px; border: 1px solid #bbb; }
+  .cmd-card, .cmd-steps li, .cmd-practice, details.cmd-section { break-inside: avoid; }
+  .cmd-ask { color: #111; padding: 0; }
+  .cmd-section::details-content { content-visibility: visible; }
+  .cmd-section > summary { list-style: none; padding: 0 0 3px; }
+  .cmd-section > summary + ul, .cmd-practice p { margin: 0; }
+}

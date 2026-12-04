@@ -108,7 +108,9 @@ function topChrome(tab,tool,documentName) {
   let art=box(0,0,ribbonW,33,'#202631')+box(0,33,ribbonW,24,'#252c37');
   art+=box(4,3,24,24,'#b92738',undefined,3)+label(16,22,'A',20,'middle')+down(31,14);
   for(const [i,k] of ['New','Open','Save','Print','Undo','Redo','Share'].entries())art+=mark(k,47+i*25,7,15.5);
-  if(tool==='Open')art+=box(69,4,22,22,'none','#ffd078',2)+aim(80,15,22,22);
+  const quick=['New','Open','Save','Print','Undo','Redo','Share'].indexOf(tool);
+  if(quick>=0)art+=box(44+25*quick,4,22,22,'none','#ffd078',2)+aim(55+25*quick,15,22,22);
+  if(tool==='Application')art+=box(3,2,27,27,'none','#ffd078',2)+aim(16,15,24,24);
   art+=label(220,20,'Share',12,'start','#8ac7ef')+label(538,20,'AutoCAD   ·   '+documentName+'.dwg',13,'middle');
   art+=box(ribbonW-404,5,164,22,'#151c25','#3b4858',2)+label(ribbonW-395,19,'Type a keyword or phrase',10.5,'start','#adbacb');
   art+=stroke('M'+(ribbonW-254)+' 18a5 5 0 1 1 .1 0m2-1 4 4',pale,1.6);
@@ -143,10 +145,12 @@ function drawTool(t,frame) {
     if(t.lines.length===1)body+=down(x+w/2-3,y+51);
   }else{
     body+=mark(t.icon,x+2,y+2,16);
+    if(['Array','Trim','Fillet'].includes(t.name))body+=down(x+w-7,y+9);
     if(t.caption)body+=label(x+23,y+14,t.caption,11.6);
   }
   if(active){
     if(t.field)body+=aim(x+w-11,y+10);
+    else if(frame.dropdown||frame.dropDown)body+=t.lines?aim(x+w/2,y+53):aim(x+w-4,y+10);
     else if(['Insert','Utilities'].includes(t.name) || (t.name==='Arc' && frame.popup==='arc'))body+=aim(x+w/2,y+53);
     else body+=aim(x+(t.lines?w/2:11),y+(t.lines?23:12));
   }
@@ -160,15 +164,19 @@ function drawings(frame) {
   let extensionX=0;
   for(const g of groups){
     const expanded=extension&&g.name==='Modify';
-    const selected=expanded||g.tools.some(t=>t.name===frame.tool);
+    const selected=expanded||frame.tool===g.name||g.tools.some(t=>t.name===frame.tool);
     const commands=g.tools.map(t=>drawTool(t,frame)).join('');
-    const caption=label(g.w/2,83,g.name,11.2,'middle')+down(g.w/2+g.name.length*2.8+6,78);
+    const caption=label(g.w/2,83,g.name,11.2,'middle')+down(g.w/2+g.name.length*2.8+6,78)+
+      (frame.tool===g.name&&g.name==='Modify'?box(80,69,82,18,'none','#ffd078')+aim(136,80):'');
     const groupArt=box(0,0,g.w,88,'#354559')+box(0,68,g.w,20,selected?'#3c5369':'#303e50')+
       (g.extras?.(frame)||'')+commands+caption+box(g.w-1,2,1,85,'#536478');
     content+='<g transform="translate('+x+' 57)">'+groupArt+'</g>';
     if(selected)active={name:g.name,art:groupArt,w:g.w,x};
     if(expanded)extensionX=x;
     x+=g.w;
+  }
+  if(!active&&['Application','New','Open','Save','Print','Undo','Redo'].includes(frame.tool)){
+    active={name:'Quick Access',x:0,w:220,height:33,art:topChrome(tab,frame.tool,'')};
   }
   if(x<ribbonW)content+=box(x,57,ribbonW-x,88,'#354559');
   if(extension){
@@ -225,7 +233,7 @@ export function mountRibbon(root) {
     }
   });
   return frame=>{
-    const next=[frame.tab,frame.tool,frame.target==='tool',frame.layer,frame.documentName].join('|');
+    const next=[frame.tab,frame.tool,frame.target==='tool',frame.dropdown||frame.dropDown,frame.layer,frame.documentName].join('|');
     if(next===key)return;
     key=next;
     latest=drawings(frame);

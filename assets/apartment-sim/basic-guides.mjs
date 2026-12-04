@@ -1,0 +1,476 @@
+// Short practice sessions based on the controls and snap exercises in the first three lessons.
+const paths = {
+  new: 'M7 2h12l6 6v22H7z M19 2v7h6 M11 19h10m-5-5v10',
+  save: 'M4 3h21l4 4v22H4z M9 3v9h13V3 M9 29V17h14v12 M18 6v3',
+  zoom: 'M22 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M20 20l9 9 M9 13h8m-4-4v8',
+  prompt: 'M2 6h28v21H2z M7 12l5 5-5 5 M15 22h9',
+  enter: 'M2 5h28v22H2z M23 11v7H9m5-5-5 5 5 5',
+  grid: 'M4 4h24v24H4z M12 4v24m8-24v24 M4 12h24M4 20h24',
+  dynamic: 'M2 3l5 15 2-6 6-2z M13 15h16v11H13z M17 19h4m3-1v5',
+  geometric: 'M3 5h26v22H3z M16 10v12M10 16h12M12 12l8 8M12 20l8-8',
+  between: 'M6 26 26 6 M3 23h6v6H3z M23 3h6v6h-6z M16 10l6 10H10z',
+  from: 'M3 8h6v6H3z M9 11h4m3 0h3m3 0h5m-4-4 4 4-4 4 M27 17v12',
+  select: 'M3 4h23v16H3z M15 13l3 15 3-5 6 6 2-2-6-6 5-2z'
+};
+export const basicSymbols = Object.entries(paths).map(([id, d]) =>
+  `<symbol id="basic-${id}" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="${d}" stroke-linejoin="round" stroke-linecap="round"/></symbol>`).join('');
+
+const lesson = (n, id, text) => ['technical-drawing/' + n + '/' + id, 'שיעור ' + n + ' · ' + text];
+const keysLesson = lesson(1, 'keys', 'מקשי עבודה');
+const controlsLesson = lesson(2, 'status-bar', 'שורת המצב');
+const snapsLesson = lesson(2, 'snaps', 'סימני ההצמדה');
+const setupLesson = lesson(2, 'setup', 'סביבת העבודה');
+const actionsLesson = lesson(2, 'enter-esc', 'Enter, Esc והעכבר');
+const snapExample = lesson(1, 'osnap', 'ריבוע, מעוין ומעגל');
+const circle = (c, r) => ({type: 'circle', c, r, color: 'wall'});
+const panel = (title, rows, active) => ({panel: {title, rows, active}, target: 'panel', mouse: 'left'});
+const status = (statusId, keys) => ({target: 'status', statusId, keys});
+const arrow = statusId => ({target: 'status', statusId, statusArrow: true, mouse: 'left'});
+const hover = (point, snap, extra = {}) => ({point, snap, mouse: 'move', ...extra});
+const next = 'Specify next point or [Undo]:';
+const first = 'Specify first point:';
+const radius = 'Specify radius of circle or [Diameter]:';
+const lineTool = r => r.pick('Line', 'Draw', 'מתחילים קו.', first);
+const circleTool = r => r.pick('Circle', 'Draw', 'בוחרים בשיטת Center, Radius.', 'Specify center point for circle:');
+function finishCircle(r, c, size) {
+  r.type(size, 'מקלידים רדיוס ' + size, 'המרכז כבר נקבע. המספר קובע את המרחק ממנו עד שפת המעגל.', () => {
+    Object.assign(r.state, {tool: '', prompt: 'Command:'});
+    const id = r.put(circle(c, size));
+    return {title: 'לוחצים Enter ובודקים את המרכז', note: 'נוצר מעגל ברדיוס ' + size + ' סביב הנקודה שבחרנו.', extra: {recent: [id]}};
+  }, {point: [c[0] + size, c[1]], preview: [circle(c, size)]});
+}
+function drawLength(r, line, a, b, length, direction, extra = {}) {
+  r.type(length, 'מכוונים ' + direction + ' ומקלידים ' + length,
+    'מזיזים את העכבר בלי ללחוץ. הסמן קובע את הכיוון והמספר קובע את האורך.', () => {
+      const id = r.put(line(a, b));
+      return {title: 'מאשרים ב־Enter', note: 'נוצר קטע באורך ' + length + '. אפשר להמשיך מהקצה שלו.', extra: {recent: [id], dynamicText: ''}};
+    }, {point: b, guide: line(a, b), ...extra});
+}
+function temporary(r, name, detail) {
+  r.frame('פותחים את תפריט ההצמדה', 'בזמן שהפקודה מבקשת נקודה, מחזיקים Shift ולוחצים בלחצן הימני בשטח השרטוט.',
+    {popup: 'from', keys: 'Shift', mouse: 'right', point: [25, 30]});
+  r.frame('בוחרים ' + name, detail, {popup: 'from', choice: name, mouse: 'left'});
+}
+
+export function basicGuides({builder, line, rectangle, view}) {
+  const cards = [];
+  const camera = view(60, 40, 215);
+  const frame = () => rectangle([0, 10], [120, 70]);
+  function add(meta, play) {
+    const make = () => {
+      const r = builder(meta.name + ' · ' + meta.he, meta.id, camera);
+      play(r);
+      return r;
+    };
+    cards.push({group: 'basics', direct: true, ...meta, make});
+  }
+
+  add({
+    id: 'new', name: 'New', he: 'פתיחת שרטוט מטרי', icon: 'basic-new', keys: 'Ctrl+N', path: 'A › New › Drawing',
+    aliases: ['Metric', 'קובץ חדש', 'תבנית'],
+    does: 'פותחים דף ריק לתרגיל ובוחרים את האפשרות המטרית של הכיתה.',
+    steps: [[null, 'בפינה השמאלית העליונה לוחצים על A, בוחרים New ואז Drawing.'],
+      ['Select Template', 'פותחים את החץ הקטן שליד Open בתחתית החלון.'],
+      ['Open with no Template - Metric', 'בוחרים באפשרות המטרית. נפתחת לשונית חדשה. עובדים ב־Model.']],
+    tips: ['בתחילת התרגיל מחליטים מה מייצגת יחידה אחת. למשל, אם עובדים בס״מ, מקלידים 90 לדלת ברוחב 90 ס״מ.'],
+    trouble: ['נפתח קובץ ישן? Open פותח קובץ קיים. כדי להתחיל מחדש חזרו לתפריט A ובחרו New.'],
+    practice: 'פתחו שרטוט מטרי ריק ובדקו שנוספה לשונית עם שם זמני כמו Drawing2.', lessons: [lesson(1, 'new-drawing', 'האפשרות המטרית')]
+  }, r => {
+    r.frame('פותחים שרטוט לתרגיל חדש', 'אפשר להשאיר את השרטוט הקודם פתוח. נקבל לשונית נוספת.');
+    r.frame('לוחצים על האות A', 'הכפתור האדום נמצא בפינה השמאלית העליונה.', {tool: 'Application', target: 'tool', mouse: 'left'});
+    r.frame('בוחרים New', 'בתפריט היישום פותחים את אפשרויות היצירה.', panel('Application', ['New ›', 'Open ›', 'Save', 'Save As ›'], 0));
+    r.frame('בוחרים Drawing', 'נפתח חלון לבחירת תבנית.', panel('New', ['Drawing', 'Sheet Set'], 0));
+    r.frame('פותחים את החץ שליד Open', 'החץ נמצא בתחתית חלון התבניות. דרכו אפשר להתחיל גם בלי לבחור קובץ.',
+      panel('Select Template', ['File name', 'Open ▾', 'Cancel'], 1));
+    r.frame('בוחרים בשורה המטרית', 'מחפשים Metric בסוף השורה.', panel('Open', ['Open', 'Open with no Template - Imperial', 'Open with no Template - Metric'], 2));
+    r.frame('מוכנים לשרטט ב־Model', 'נפתח שרטוט ריק. השם זמני עד לשמירה הראשונה. המספר בשם עשוי להשתנות.', {documentName: 'Drawing2'});
+  });
+
+  add({
+    id: 'save', name: 'Save', he: 'שמירת השרטוט', icon: 'basic-save', keys: 'Ctrl+S', path: 'Quick Access › Save',
+    aliases: ['DWG', 'שמירה', 'Save As'],
+    does: 'בשמירה הראשונה בוחרים שם ותיקייה. אחר כך אפשר לשמור כל שינוי באותו קובץ.',
+    steps: [[null, 'לוחצים Ctrl+S או על סמל הדיסקט למעלה. אם לקובץ יש שם, הוא נשמר מיד.'],
+      ['Save Drawing As', 'בשרטוט חדש בוחרים תיקייה, כותבים שם בשדה File name ומשאירים את סוג הקובץ DWG.'],
+      ['Save', 'לוחצים ובודקים שהשם החדש מופיע בלשונית.']],
+    tips: ['לעבודה על עותק של טמפלט או של תרגיל קודם בוחרים Save As ונותנים שם חדש לפני העריכה.'],
+    trouble: ['אם מופיעה שאלה על החלפת קובץ קיים ורוצים לשמור את שניהם, מבטלים את ההחלפה ובוחרים שם אחר.'],
+    practice: 'שמרו קובץ תרגול חדש, הוסיפו לו קו ולחצו שוב Ctrl+S. בפעם השנייה הוא אמור להישמר באותו שם.', lessons: [setupLesson]
+  }, r => {
+    r.put(frame());
+    r.frame('שומרים את התרגיל הראשון', 'לשרטוט עדיין יש שם זמני. נבחר איפה למצוא אותו בפעם הבאה.');
+    r.frame('לוחצים Ctrl+S', 'אפשר גם ללחוץ על הדיסקט בסרגל העליון. בשמירה הראשונה נפתח חלון בחירת שם.', {keys: 'Ctrl+S'});
+    const rows = ['Save in · Exercises', 'File name · Practice01', 'Files of type · Drawing (*.dwg)', 'Save'];
+    r.frame('בוחרים תיקייה', 'כאן בחרנו תיקייה לדוגמה בשם Exercises. במחשב שלכם בחרו תיקייה שקל לחזור אליה.', panel('Save Drawing As', [rows[0], 'File name · Drawing1', ...rows.slice(2)], 0));
+    r.frame('נותנים שם לקובץ', 'בשדה File name מחליפים את השם הזמני בשם התרגיל. כאן נקליד Practice01.',
+      {keys: 'Practice01', panel: {title: 'Save Drawing As', rows, active: 1}});
+    r.frame('לוחצים Save', 'משאירים את סוג הקובץ DWG.', panel('Save Drawing As', rows, 3));
+    r.frame('בודקים את שם הלשונית', 'מעכשיו Ctrl+S ישמור את השינויים באותו קובץ. כדי לשמור עותק נפרד בוחרים Save As.', {documentName: 'Practice01'});
+  });
+
+  add({
+    id: 'zoom-pan', name: 'Zoom / Pan', he: 'התקרבות והזזת התצוגה', icon: 'basic-zoom', keys: 'גלגלת העכבר', path: 'Model',
+    aliases: ['זום', 'גלילה', 'Zoom Extents', 'השרטוט נעלם'],
+    does: 'מתקרבים לפרט קטן ומזיזים את התצוגה כדי לפנות מקום לעבודה. כל המידות נשמרות.',
+    steps: [[null, 'מניחים את הסמן על האזור שרוצים לראות. מסובבים את הגלגלת קדימה להתקרבות ואחורה להתרחקות.'],
+      [null, 'כדי להזיז את התמונה מחזיקים את הגלגלת לחוצה, גוררים ומשחררים.'],
+      [null, 'כדי לראות את גבולות השרטוט לוחצים פעמיים ברצף על הגלגלת.']],
+    tips: ['אפשר להתקרב ולגרור גם תוך כדי שרטוט קו. אחרי שמשחררים את הגלגלת ממשיכים מאותה נקודה.'],
+    trouble: ['הכול עדיין זעיר אחרי לחיצה כפולה? ייתכן שיש פריט מרוחק. הצביעו על הציור הרצוי והתקרבו בגלילה.'],
+    practice: 'התקרבו לפינה של מלבן, הזיזו אותה למרכז המסך וחזרו לראות את כל המלבן בלחיצה כפולה.', lessons: [setupLesson, keysLesson]
+  }, r => {
+    r.put(frame()); r.put(circle([18, 52], 8));
+    const p = [18, 52];
+    r.frame('מחפשים את המעגל הקטן', 'נתקרב אליו ונזיז את התצוגה. המעגל יישאר באותו מקום בתוך המלבן.');
+    r.frame('מצביעים על המעגל', 'מניחים את הסמן באזור שרוצים להגדיל. אין צורך לבחור את המעגל.', hover(p));
+    r.frame('מסובבים קדימה', 'המעגל נראה גדול יותר. הרדיוס שלו בשרטוט נשאר זהה.', {point:p, mouse:'wheel-up', camera:view(34,47,82)});
+    r.frame('מחזיקים את הגלגלת וגוררים ימינה', 'לוחצים על הגלגלת עצמה. גוררים ימינה עד שהמעגל במרכז ומשחררים.', {point:p, mouse:'middle', camera:view(18,52,82)});
+    r.frame('מסובבים אחורה', 'רואים שוב חלק רחב יותר מהמלבן.', {point:p, mouse:'wheel-down', camera:view(18,52,160)});
+    r.frame('לוחצים פעמיים על הגלגלת', 'כל השרטוט נכנס לתצוגה. המעגל עדיין באותה פינה.', {point:p, mouse:'double-middle', camera:view(60,40,152)});
+  });
+
+  add({
+    id: 'selection', name: 'Window / Crossing', he: 'בחירת כמה פריטים', icon: 'basic-select', keys: 'שתי לחיצות שמאליות', path: 'Model',
+    aliases: ['Select objects', 'בחירה', 'חלון ירוק', 'חלון כחול', 'Ctrl+A'],
+    does: 'כיוון פתיחת חלון הבחירה קובע אם ייבחרו גם קווים שחוצים את המסגרת.',
+    steps: [[null, 'לפריט אחד לוחצים עליו. לחלון בחירה לוחצים פעם אחת בשטח ריק ומשחררים.'],
+      ['Window', 'מזיזים ימינה ולוחצים בפינה הנגדית. ייבחרו רק פריטים שנמצאים בשלמותם בפנים.'],
+      ['Crossing', 'נסו בכיוון ההפוך. מימין לשמאל נבחרים גם פריטים שחוצים את המסגרת.'],
+      ['Select objects:', 'בתוך פקודה אפשר להוסיף פריטים לבחירה. כשסיימתם לבחור לוחצים Enter כדי להתקדם.']],
+    tips: ['Esc מנקה בחירה רגילה. Ctrl+A בוחר את כל הפריטים שניתנים לבחירה במרחב הפעיל, גם מחוץ לתצוגה.'],
+    trouble: ['נוצר קו בחירה חופשי? לחצו Esc. הפעם שחררו את הלחצן מיד אחרי בחירת הפינה הראשונה.'],
+    practice: 'שרטטו קו קצר וקו ארוך זה מעל זה. הקיפו את כל הקצר וחלק מהארוך. נסו בשני הכיוונים ובדקו מתי שניהם נבחרים.',
+    lessons: [lesson(3, 'car', 'בחירה חוצה במתיחה'), lesson(2, 'p11-row', 'בחירת צורה שלמה')]
+  }, r => {
+    r.put(line([15,55],[75,55]), 'short'); r.put(line([15,25],[135,25]), 'long');
+    r.frame('אותו שטח, שתי בחירות', 'הקו העליון ייכנס כולו למסגרת. הקו התחתון יבלוט ממנה.');
+    for (const cross of [false,true]) {
+      const a = [cross ? 95 : 0, 72], b = [cross ? 0 : 95, 8];
+      r.click(a, cross ? 'הפעם מתחילים מימין' : 'מתחילים משמאל', 'לוחצים פעם אחת בשטח ריק ומשחררים את הלחצן.', {prompt:'Specify opposite corner:'});
+      r.frame(cross ? 'מזיזים שמאלה' : 'מזיזים ימינה', cross ? 'חלון Crossing הירוק תופס גם קו שעובר דרך המסגרת.' : 'חלון Window הכחול דורש שכל הפריט יהיה בפנים.',
+        {...hover(b), crossing:[a,b], prompt:'Specify opposite corner:'});
+      r.click(b, 'לוחצים בפינה הנגדית', cross ? 'שני הקווים נבחרו. התחתון חוצה את גבול החלון.' : 'רק הקו העליון נבחר. הקו התחתון בולט מחוץ לחלון.',
+        {selected:cross ? ['short','long'] : ['short'], grips:true, gripPoints:cross ? [[15,55],[45,55],[75,55],[15,25],[75,25],[135,25]] : [[15,55],[45,55],[75,55]]});
+      r.end('Esc', 'מנקים את הבחירה', cross ? 'שני הקווים נשארו. עכשיו אפשר לבחור מחדש או להפעיל פקודה.' : 'לוחצים Esc כדי לנסות את אותו שטח בכיוון ההפוך.');
+    }
+  });
+
+  add({
+    id:'erase', name:'Erase / Undo', he:'מחיקה וביטול פעולה', icon:'cad-erase', keys:'Delete · Ctrl+Z', path:'Home › Modify › Erase',
+    aliases:['מחיקת קו עזר','ביטול','Del'],
+    does:'מוחקים קו עזר שסיימנו להשתמש בו. אם מחקנו בטעות, אפשר להחזיר אותו מיד.',
+    steps:[[null,'כשאין פקודה פעילה לוחצים על הקו ובודקים שרק הוא מסומן.'],[null,'לוחצים Delete. כדי להחזיר את הקו מיד לוחצים Ctrl+Z.'],
+      ['Select objects:', 'אם מתחילים דווקא מכפתור המחק Erase, בוחרים את הקווים אחריו ומאשרים את המחיקה ב־Enter.']],
+    tips:['Esc מנקה בחירה או עוצר פקודה. Ctrl+Z מבטל פעולה שכבר התבצעה.'],
+    trouble:['כל המלבן הודגש? הוא פריט אחד. לחצו Esc לפני המחיקה. אם צריך לערוך צלע בנפרד, בדקו את מדריך Explode.'],
+    practice:'הוסיפו אלכסון למלבן. מחקו רק את האלכסון והחזירו אותו ב־Ctrl+Z. המלבן אמור להישאר לאורך כל התרגיל.', lessons:[keysLesson, actionsLesson]
+  }, r => {
+    const diagonal = line([0,10],[120,70]);
+    r.put(frame()); r.put(diagonal,'helper');
+    r.frame('מוחקים קו עזר', 'האלכסון הוא קו נפרד. נבחר אותו בלי לפגוע במלבן.');
+    r.click([60,40], 'לוחצים על האלכסון', 'בודקים שרק הקו שרוצים למחוק מודגש.', {selected:['helper'],grips:true,gripPoints:[[0,10],[60,40],[120,70]]});
+    r.drawing.delete('helper');
+    r.frame('לוחצים Delete', 'האלכסון נמחק. ארבע צלעות המלבן נשארו.', {keys:'Delete'});
+    r.put(diagonal,'helper');
+    r.frame('מחזירים ב־Ctrl+Z', 'מחזיקים Ctrl ולוחצים Z. הפעולה האחרונה הייתה המחיקה ולכן האלכסון חוזר.', {keys:'Ctrl+Z',recent:['helper']});
+    r.frame('בודקים מה חזר', 'המלבן והאלכסון שוב על המסך. לחיצה נוספת על Ctrl+Z כבר תבטל פעולה קודמת.');
+  });
+
+  add({
+    id:'command-line', name:'Command Line', he:'החזרת שורת הפקודה', icon:'basic-prompt', keys:'Ctrl+9', path:'Command Line',
+    aliases:['שורת הפקודות','שורת חיפוש','השורה נעלמה'],
+    does:'מחזירים את השורה שבתחתית המסך וקוראים מה AutoCAD מחכה שנעשה.',
+    steps:[[null,'אם השורה נעלמה, מחזיקים Ctrl ולוחצים על 9 בשורת המספרים. אם היא כבר גלויה מדלגים על הלחיצה.'],
+      ['Command:', 'אפשר להתחיל פקודה חדשה. לחצו למשל על Line.'],
+      ['Specify first point:', 'כעת התוכנה מחכה לנקודת התחלה. בוחרים נקודה או לוחצים Esc ליציאה.']],
+    tips:['Ctrl+9 מציג ומסתיר את השורה. F12 שולט בנפרד בשדות שליד הסמן.'],
+    trouble:['הופיעה בקשה לאשר את הסתרת השורה? היא כבר פתוחה. בטלו את ההסתרה.'],
+    practice:'אתרו את השורה. הפעילו Line וראו איך הבקשה משתנה. לחצו Esc ובדקו שהשורה חזרה להמתין לפקודה.', lessons:[keysLesson,setupLesson]
+  }, r => {
+    r.frame('שורת הפקודה נעלמה', 'מתחת לשרטוט אין כרגע שורה שמראה מה הצעד הבא.', {hideCommand:true});
+    r.frame('מחזירים את השורה ב־Ctrl+9', 'מחזיקים Ctrl ולוחצים פעם אחת על 9. בתחתית מופיעה השורה עם המילה Command.', {keys:'Ctrl+9'});
+    lineTool(r);
+    r.frame('קוראים מה מבקשים למטה', 'Specify first point פירושו לבחור את נקודת ההתחלה של הקו.', {target:'prompt',mouse:'move'});
+    r.end('Esc','חוזרים למצב המתנה','כאן רק בדקנו את השורה. Esc סגר את הפקודה והשאיר את השורה גלויה.');
+  });
+
+  add({
+    id:'enter-esc', name:'Enter / Esc', he:'אישור, חזרה ויציאה', icon:'basic-enter', keys:'Enter · Esc', path:'Command Line',
+    aliases:['חזרה על פקודה','הפעלה חוזרת','סיום פקודה'],
+    does:'מפעילים שוב את הכלי האחרון בלי לחפש את הכפתור. התפקיד של Enter תלוי במה שמופיע למטה.',
+    steps:[[null,'מפעילים Line, בוחרים התחלה ומכוונים עם Ortho. מקלידים אורך ולוחצים Enter כדי לאשר אותו.'],
+      ['Specify next point', 'Enter נוסף בלי הקלדה מסיים כאן את רצף הקווים.'],
+      ['Command:', 'Enter כשהשורה ריקה מפעיל שוב את הפקודה האחרונה. Esc עוצר את הפקודה הנוכחית.']],
+    tips:['בזמן בחירת פריטים, למשל ב־Move, לחיצה על Enter מאשרת את הבחירה ומעבירה לשלב הבא.'],
+    trouble:['הפקודה הופעלה שוב בטעות? לחצו Esc. מה שכבר שורטט יישאר.'],
+    practice:'שרטטו קו, סיימו ב־Enter והפעילו שוב את Line ב־Enter נוסף. התחילו קו במקום אחר וצאו ב־Esc לפני הנקודה השנייה. רק הקו הראשון יישאר.', lessons:[actionsLesson]
+  }, r => {
+    r.state.ortho = true;
+    r.frame('אותו מקש בשלושה מצבים', 'נשרטט קו אחד ואז נפעיל את Line שוב. בדוגמה Ortho כבר פעיל.');
+    lineTool(r);
+    r.state.prompt = next;
+    r.click([10,40],'בוחרים התחלה','לוחצים בשטח פנוי.');
+    drawLength(r,line,[10,40],[110,40],100,'ימינה');
+    r.end('Enter','Enter נוסף מסיים את הקו','השורה ביקשה נקודה נוספת. לחצנו Enter בלי להקליד דבר והרצף נגמר.');
+    r.frame('Enter שוב מפעיל את Line','כשהשורה פנויה, Enter חוזר על הפקודה האחרונה. עכשיו מבקשים שוב נקודת התחלה.',{tool:'Line',prompt:first,keys:'Enter'});
+    r.end('Esc','יוצאים ב־Esc','הפעם אין צורך בקו נוסף. הפקודה נסגרת והקו הראשון נשאר.');
+  });
+
+  add({
+    id:'grid-snap', name:'Grid / Snap Mode', he:'רשת רקע וקפיצות הסמן', icon:'basic-grid', keys:'F7 · F9', path:'Status Bar › Grid / Snap',
+    aliases:['Grid Display','קפיצות עכבר','רשת','סמן קופץ'],
+    does:'מסתירים את הרשת או משחררים סמן שקופץ במרווחים קבועים. לכל פעולה יש מקש משלה.',
+    steps:[[null,'F7 מציג או מסתיר את הרשת שמאחורי השרטוט. לחצו שוב כדי להחזיר את המצב הקודם.'],
+      [null,'אם הסמן קופץ בזמן בחירת נקודה, בדקו את Snap Mode בתחתית. אם הוא דולק, כבו אותו ב־F9 כמו בתרגילי הכיתה.'],
+      [null,'השאירו את Object Snap פעיל ב־F3 כדי להיצמד לקצוות ולמרכזים.']],
+    tips:['גם כשהרשת מוסתרת אפשר לקבל קפיצות אם Snap Mode פעיל.'],
+    trouble:['אם הכפתור חסר בסרגל התחתון, פתחו את תפריט שלושת הקווים בקצה הסרגל וסמנו אותו להצגה.'],
+    practice:'הסתירו את הרשת והחזירו אותה. בדקו שבחירת נקודת התחלה ב־Line חופשית כאשר Snap Mode כבוי. סיימו ב־Esc.', lessons:[controlsLesson,keysLesson]
+  }, r => {
+    r.put(frame()); r.state.snapMode = true;
+    r.frame('שתי הגדרות נפרדות','בהתחלה רואים רשת וגם מצב הקפיצות פעיל. נסתיר את הרשת ונבדוק מה קרה לסמן.');
+    r.state.grid = false;
+    r.frame('מסתירים את הרשת ב־F7','המלבן נשאר. הכפתור הסמוך של Snap Mode עדיין דולק.',status('grid','F7'));
+    lineTool(r);
+    r.frame('מזיזים את הסמן בלי ללחוץ','כש־Snap Mode פעיל, מיקום הנקודה מוגבל למרווחים שנקבעו. בכיתה משאירים אותו כבוי.',hover([40,40]));
+    r.state.snapMode = false;
+    r.frame('מכבים את הקפיצות ב־F9','לוחצים רק אם הכפתור דולק. Object Snap נשאר פעיל ואפשר עדיין לתפוס פינות.',status('snap','F9'));
+    r.frame('עכשיו אפשר לבחור גם בין המרווחים','מזיזים את העכבר בשטח פנוי. ליד פינה עדיין תופיע הצמדה אם Endpoint מסומן.',hover([47,43]));
+    r.end('Esc','יוצאים מהבדיקה','עדיין לא בחרנו נקודה ולכן לא נוצר קו.');
+    r.frame('מחזירים את הרשת לפי הצורך','כאן לחצנו שוב F7. מצב הקפיצות נשאר כבוי.',{...status('grid','F7'),grid:true});
+  });
+
+  add({
+    id:'ortho', name:'Ortho', he:'קו אופקי או אנכי', icon:'cad-ortho', keys:'F8', path:'Status Bar › Ortho Mode',
+    aliases:['קו ישר','אנך','אופק'],
+    does:'מגבילים את הכיוון לאופק או לאנך כדי לשרטט קו ישר באורך מדויק.',
+    steps:[[null,'בודקים את סמל הזווית הישרה בתחתית. אם הוא כבוי, לוחצים F8.'],
+      [null,'לוחצים על Line ובוחרים נקודת התחלה. מזיזים את העכבר לכיוון הרצוי בלי ללחוץ.'],
+      [next,'מקלידים אורך ולוחצים Enter. לוחצים Enter נוסף כדי לסיים.']],
+    tips:['גם ב־Move וב־Stretch אפשר להיעזר ב־Ortho כדי לזוז לאורך ציר אחד.'],
+    trouble:['רוצים אלכסון? כבו את Ortho. הפעלת Polar Tracking ב־F10 מכבה אותו גם היא. במחשב נייד ייתכן שצריך Fn יחד עם F8.'],
+    practice:'שרטטו קו באורך 60 ימינה ומקצהו קו באורך 30 למעלה. צריכה להיווצר פינה ישרה.', lessons:[lesson(1,'ex-plus','כיוון ואורך'),controlsLesson]
+  }, r => {
+    r.frame('נותנים כיוון ואז אורך','ניצור פינה ישרה. מספיק לכוון בערך ימינה או למעלה כש־Ortho פעיל.');
+    r.state.ortho = true;
+    r.frame('מדליקים Ortho אם הוא כבוי','לוחצים F8 או על סמל הזווית הישרה למטה. כשהוא פעיל הכפתור מודגש.', status('ortho','F8'));
+    lineTool(r); r.state.prompt = next;
+    r.click([30,25],'לוחצים על נקודת ההתחלה','מכאן נתקדם תחילה ימינה.');
+    drawLength(r,line,[30,25],[90,25],60,'ימינה');
+    drawLength(r,line,[90,25],[90,55],30,'למעלה');
+    r.end('Enter','מסיימים ב־Enter נוסף','נוצרה פינה של 90 מעלות. Ortho נשאר פעיל גם לפקודה הבאה.');
+  });
+
+  add({
+    id:'polar-tracking', name:'Polar Tracking', he:'כיוון לפי זווית', icon:'cad-polar', keys:'F10', path:'Status Bar › Polar Tracking',
+    aliases:['קפיצות זווית','מניפות','מעקב זוויתי'],
+    does:'מכוונים קו בזווית בעזרת קו מעקב זמני. בתרגיל המניפות קובעים מרווח של 10 מעלות.',
+    steps:[[null,'מדליקים Polar Tracking ב־F10 אם הוא כבוי. פותחים את החץ שלידו ומסמנים קפיצות של 10 מעלות.'],
+      [first,'מפעילים Line ובוחרים התחלה. מזיזים את העכבר עד שמופיע הכיוון הרצוי, למשל 30 מעלות.'],
+      [next,'משאירים את העכבר בכיוון, מקלידים את האורך ולוחצים Enter. מסיימים ב־Enter נוסף.']],
+    tips:['בכיוונים הרגילים ימינה היא זווית אפס והזוויות גדלות נגד כיוון השעון. קו המעקב נעלם אחרי שבוחרים נקודה.'],
+    trouble:['לא רואים כיוון של 30 מעלות? בדקו את מרווח הזוויות. אם הפעלתם Ortho הוא כיבה את Polar Tracking.'],
+    practice:'מאותה נקודת התחלה שרטטו שני קווים באורך 60, אחד בזווית 20 מעלות והשני בזווית 40 מעלות. הזווית ביניהם תהיה 20 מעלות.',
+    lessons:[lesson(2,'fans','כיווני המניפות'),controlsLesson]
+  }, r => {
+    const a = [20,20], b = [20+40*Math.sqrt(3),60];
+    r.frame('מכוונים ל־30 מעלות','נשרטט קו באורך 80. נקבע את הכיוון בעכבר ונקליד רק את האורך.');
+    r.state.polar = true;
+    r.frame('מפעילים ב־F10 אם צריך','סמל Polar Tracking נמצא למטה ליד Ortho. כשהמעקב הזוויתי פעיל, Ortho כבוי.',status('polar','F10'));
+    r.frame('פותחים את החץ ליד Polar Tracking','מכאן בוחרים באילו זוויות יופיע קו מעקב.',arrow('polar'));
+    r.frame('בוחרים מרווח של 10 מעלות','כעת אפשר לזהות גם 20, 30, 40 מעלות וכן הלאה.',
+      panel('Polar Tracking',['90, 180, 270, 360','45, 90, 135, 180…','30, 60, 90, 120…','10, 20, 30, 40…','Tracking Settings…'],3));
+    lineTool(r); r.state.prompt = next;
+    r.click(a,'בוחרים התחלה','לוחצים פעם אחת בשטח הפנוי.');
+    r.frame('מזיזים ימינה ולמעלה','ממתינים לכיתוב שמראה 30 מעלות. עדיין לא לוחצים.',hover(b,false,{guide:line(a,b),dynamicText:'Polar  < 30°'}));
+    drawLength(r,line,a,b,80,'בזווית שנמצאה');
+    r.end('Enter','מסיימים את הקו','נשאר קו באורך 80 בזווית 30 מעלות. קו המעקב הזמני נעלם.');
+  });
+
+  add({
+    id:'dynamic-input', name:'Dynamic Input', he:'הקלדה ליד הסמן', icon:'basic-dynamic', keys:'F12', path:'Status Bar › Dynamic Input',
+    aliases:['שדות הקלדה','קלט דינמי','DYN'],
+    does:'מציגים את המידה שמקלידים ליד העכבר, או מסתירים את השדות כדי לפנות מקום בשרטוט.',
+    steps:[[null,'בזמן שרטוט קו בודקים אם מופיע שדה קלט ליד הסמן. F12 מחליף בין המצבים.'],
+      [next,'להזנת אורך מכוונים, מקלידים מספר ומאשרים ב־Enter. אפשר לעשות זאת גם כשהשדות ליד הסמן מוסתרים.']],
+    tips:['בהקלדת קואורדינטות שימו לב למצב הקלט. לדוגמה, הסימן @ בתחילת זוג ערכים מציין היסט מהנקודה הקודמת.'],
+    trouble:['חסרה השורה התחתונה עצמה? מחזירים אותה ב־Ctrl+9.'],
+    practice:'שרטטו קו באורך 50 כשהקלט ליד הסמן פועל. כבו אותו ושרטטו עוד קו באותו אורך. המידות צריכות להיות זהות.', lessons:[keysLesson]
+  }, r => {
+    const a=[10,40], b=[60,40], c=[110,40];
+    r.state.ortho = true;
+    r.frame('איפה רואים את המספר?','נשרטט שני קטעים רצופים באותו אורך. Ortho פעיל והקלט ליד הסמן כבוי.');
+    lineTool(r); r.state.prompt = next;
+    r.click(a,'בוחרים התחלה','השורה למטה מחכה לנקודה הבאה.');
+    r.frame('מפעילים את שדות הקלט','לוחצים F12 אם הכפתור כבוי. בהדמיה רואים את שדה האורך ליד הסמן.',{...status('dyn','F12'),dynamic:true,point:b,guide:line(a,b),dynamicText:'50'});
+    drawLength(r,line,a,b,50,'ימינה',{dynamic:true,dynamicText:'50'});
+    r.frame('מסתירים את השדות','לוחצים שוב F12. עדיין אפשר להקליד את אורך הקטע הבא.',status('dyn','F12'));
+    drawLength(r,line,b,c,50,'ימינה');
+    r.end('Enter','מסיימים ובודקים','שני הקטעים באורך 50 כל אחד. יחד הם נראים כמו קו רציף באורך 100.');
+  });
+
+  add({
+    group:'snaps', id:'osnap', name:'Object Snap', he:'הגדרת הצמדות מדויקות', icon:'cad-object-snap', keys:'F3', path:'Status Bar › Object Snap ▾',
+    aliases:['OSNAP','הגדרות הצמדה','Node','Extension','Perpendicular','Drafting Settings'],
+    does:'קובעים אילו נקודות AutoCAD תזהה ליד הסמן, למשל קצה, אמצע ומרכז.',
+    steps:[[null,'מוודאים ש־Object Snap פעיל. אם הוא כבוי, מדליקים ב־F3. פותחים את החץ ליד הסמל למטה.'],
+      ['Object Snap Settings…','בלשונית Object Snap בודקים את הסימונים. בכיתה סומנו Endpoint, Midpoint, Center, Geometric Center, Node, Quadrant, Intersection, Extension ו־Perpendicular.'],
+      [null,'בכיתה הופעל גם Object Snap Tracking ב־F11. מאשרים ב־OK.'],
+      [first,'מפעילים Line ומקרבים את הסמן לקצה קו קיים. מחכים לריבוע ולשם Endpoint ורק אז לוחצים.']],
+    tips:['Node מזהה נקודת שרטוט קיימת. Extension עוזר לבחור נקודה בהמשך מדומה של קו. Perpendicular עוזר להגיע לקו בזווית ישרה.',
+      'להצמדה חד־פעמית מחזיקים Shift ולוחצים בלחצן הימני בזמן שהפקודה מבקשת נקודה. בוחרים רק את סוג ההצמדה הנחוץ לאותה לחיצה.'],
+    trouble:['אין סימן ירוק? בדקו שהפקודה מחכה לנקודה, ש־F3 פעיל ושסוג ההצמדה הרצוי מסומן. אם מופיע שם אחר, התקרבו לנקודה בגלילה.'],
+    practice:'הפעילו Line ורחפו לאורך קו קיים. בקצה חפשו ריבוע ובאמצע משולש. סיימו ב־Esc בלי לצייר.', lessons:[lesson(1,'osnap-settings','סימוני הכיתה'),snapsLesson]
+  }, r => {
+    r.put(line([10,40],[110,40]));
+    r.frame('מכינים את ההצמדות פעם אחת','נאפשר לסמן לזהות נקודות מדויקות. אם ההגדרות כבר שמורות, מספיק לבדוק אותן.',{osnap:false});
+    r.frame('מדליקים ב־F3 רק אם כבוי','הכפתור Object Snap נמצא בשורת המצב. גם כשהוא דולק צריך לבחור אילו הצמדות יפעלו.',status('osnap','F3'));
+    r.frame('פותחים את החץ ליד הכפתור','לחיצה על החץ הקטן מציגה את רשימת ההצמדות.',arrow('osnap'));
+    r.frame('נכנסים להגדרות','בוחרים את השורה התחתונה בתפריט.',panel('Object Snap',['Endpoint','Midpoint','Center','…','Object Snap Settings…'],4));
+    r.frame('בודקים את שתי התיבות למעלה','בלשונית Object Snap מסמנים את הפעלת ההצמדות ואת המעקב. עכשיו נבדוק אילו נקודות מסומנות ברשימה.',
+      {panel:{title:'Drafting Settings · Object Snap',rows:['☑ Object Snap On (F3)','☑ Object Snap Tracking On (F11)'],active:0}});
+    const rows=['☑ Endpoint   ☑ Midpoint   ☑ Center','☑ Geometric Center   ☑ Node','☑ Quadrant   ☑ Intersection','☑ Extension   ☑ Perpendicular','OK'];
+    r.frame('בודקים את הסימונים של הכיתה','באותה לשונית מסמנים את תשע ההצמדות המוצגות כאן. אם הן כבר מסומנות, משאירים את הסימון.',
+      {panel:{title:'Drafting Settings · Object Snap',rows,active:0}});
+    r.frame('מאשרים ב־OK','ההגדרות נשמרות. נבדוק שהסמן מזהה את הקו.',panel('Drafting Settings · Object Snap',rows,4));
+    lineTool(r);
+    r.frame('מרחפים על קצה הקו','ריבוע ירוק מסמן Endpoint. אפשר ללחוץ כדי להתחיל כאן בדיוק. בתרגיל הזה רק בודקים.',hover([10,40],true,{dynamicText:'Endpoint'}));
+    r.end('Esc','מסיימים את הבדיקה','ההצמדות נשארות פעילות לפעם הבאה.');
+  });
+
+  // Each snap has its own repeatable exercise. Only the target and its marker change.
+  function snapCard(id, name, he, icon, does, setup, seek, p, snap, find, tip, trouble, practice) {
+    add({
+      group:'snaps',id,name,he,icon,keys:'F3',path:'Status Bar › Object Snap ▾ › '+name,
+      aliases:['הצמדה '+he,...(id==='midpoint'?['הצמדה חד־פעמית','Shift','הצמדה זמנית']:[])],
+      does,
+      steps:[[null,'מוודאים ש־Object Snap פעיל ב־F3 וש־'+name+' מסומן בחץ לידו. '+setup],
+        ['Specify center point for circle:', 'בוחרים Circle בשיטת Center, Radius. '+seek],
+        ...(id==='midpoint'?[[null,'אפשר גם לבחור אמצע פעם אחת בלבד, כמו בהדמיה. כשהתוכנה מבקשת נקודה מחזיקים Shift, לוחצים בלחצן הימני ובוחרים Midpoint.']]:[]),
+      [null,find+' לוחצים כשהשם '+name+' מופיע.'],
+        [radius,'מקלידים 6 ולוחצים Enter. מרכז המעגל הקטן יישב בדיוק על הנקודה שבחרנו.']],
+      tips:[tip],trouble:[trouble],practice,lessons:[snapsLesson,snapExample]
+    }, r => {
+      const seed = {
+        endpoint:()=>r.put(line([10,40],[110,40])),
+        midpoint:()=>r.put(line([10,40],[110,40])),
+        center:()=>r.put(circle([60,40],30)),
+        quadrant:()=>r.put(circle([60,40],30)),
+        'geometric-center':()=>r.put(frame()),
+        intersection:()=>{r.put(line([10,40],[110,40]));r.put(line([75,8],[75,72]));}
+      };
+      seed[id]();
+      r.frame('מוצאים '+he,'נמקם מעגל קטן על הנקודה המבוקשת. לפני שמתחילים בודקים ש־F3 פעיל וש־'+name+' מסומן בחץ ליד Object Snap.',{target:'status',statusId:'osnap'});
+      circleTool(r);
+      if (id==='midpoint') temporary(r,'Midpoint','כך אפשר לבקש אמצע לנקודה הזו בלבד. אם ההצמדה כבר פעילה והמשולש מופיע, אפשר לדלג על התפריט.');
+      if (id==='center'||id==='geometric-center') r.frame('מזהים את הצורה','מרחפים לרגע על השפה בלי ללחוץ. כך התוכנה מזהה לאיזו צורה שייך המרכז.',hover(id==='center'?[84,58]:[24,70]));
+      r.frame('מחפשים את הסימון של '+name,seek+' '+find,hover(p,snap,{dynamicText:name}));
+      r.state.prompt=radius;
+      r.click(p,'לוחצים על הנקודה','הנקודה שנלכדה קובעת את מרכז המעגל החדש.',{snap});
+      finishCircle(r,p,6);
+    });
+  }
+  snapCard('endpoint','Endpoint','קצה קו','cad-endpoint','מתחילים בדיוק בקצה קיים כדי למנוע רווח קטן בין פריטים.',
+    'שרטטו קו אופקי.','קרבו את הסמן לקצה השמאלי.',[10,40],true,'חפשו ריבוע ירוק.',
+    'גם פינה של מלבן נתפסת ב־Endpoint.','מופיע Extension? החזירו את הסמן אל הקצה עצמו.',
+    'הציבו מעגל קטן בכל קצה של קו. שני מרכזי המעגלים צריכים ליפול על הקצוות.');
+  snapCard('midpoint','Midpoint','אמצע קטע','cad-midpoint','מוצאים את אמצע הקו בלי למדוד את אורכו או לחלק בשתיים.',
+    'שרטטו קו אופקי.','רחפו ליד אמצע הקו.',[60,40],'mid','חפשו משולש ירוק.',
+    'במלבן יש נקודת Midpoint נפרדת לכל צלע.','מופיע ריבוע? תפסתם קצה. התרחקו מהפינה לכיוון אמצע הצלע.',
+    'חברו ב־Line את אמצע הצלע העליונה לאמצע התחתונה במלבן. הקו יחלק אותו לשני חצאים שווים.');
+  snapCard('center','Center','מרכז מעגל או קשת','cad-center','ממקמים מעגל נוסף בדיוק באותו מרכז של מעגל קיים.',
+    'שרטטו מעגל ברדיוס 30.','התחילו בריחוף על ההיקף ועברו למרכז.',[60,40],'center','חפשו עיגול ירוק.',
+    'גם לקשת יש מרכז שאפשר לזהות בריחוף על הקשת.','מופיע Quadrant? הסמן עדיין על ההיקף. עברו ממנו למרכז.',
+    'שרטטו שני מעגלים ברדיוסים 30 ו־20 עם אותו מרכז. הפער בין ההיקפים צריך להיות 10 לכל הכיוונים.');
+  snapCard('quadrant','Quadrant','נקודת רבע על מעגל','cad-quadrant','נצמדים לאחת מארבע הנקודות הקיצוניות של המעגל, למעלה, למטה, מימין או משמאל.',
+    'שרטטו מעגל ברדיוס 30.','קרבו את הסמן לצד הימני ביותר בהיקף.',[90,40],'quadrant','חפשו מעוין ירוק.',
+    'חיבור שתי נקודות רבע נגדיות נותן קוטר.','אין מעוין? ודאו ש־Quadrant מסומן וקרבו את הסמן לשפת המעגל.',
+    'חברו ב־Line בין נקודת הרבע העליונה לתחתונה. הקו אמור לעבור במרכז המעגל.');
+  snapCard('geometric-center','Geometric Center','מרכז מלבן סגור','basic-geometric','מוצאים את מרכזו של מלבן שצויר כצורה סגורה אחת.',
+    'שרטטו מלבן ב־Rectangle.','רחפו על צלע המלבן ואז עברו למרכזו.',[60,40],'geometric','חפשו את סימון המרכז הירוק.',
+    'להצמדה למרכז מעגל משתמשים ב־Center.','המלבן מורכב מארבעה קווים נפרדים? השתמשו ב־Mid Between 2 Points בין פינות נגדיות.',
+    'הציבו מעגל במרכז מלבן. המרחקים לשתי הצלעות הנגדיות בכל כיוון צריכים להיות שווים.');
+  snapCard('intersection','Intersection','מפגש של שני קווים','cad-intersection','בוחרים את נקודת החיתוך המדויקת גם כששני הקווים ממשיכים מעבר אליה.',
+    'שרטטו שני קווים שחוצים זה את זה.','קרבו את הסמן לצומת.',[75,40],'intersection','חפשו סימן X ירוק.',
+    'אפשר להיצמד כך גם למפגש של קו ומעגל.','הקווים נראים מחוברים אבל אין סימן? התקרבו ובדקו שהם באמת נפגשים וש־Intersection פעיל.',
+    'העבירו קו דרך מעגל והציבו מעגל קטן בכל אחת משתי נקודות החיתוך.');
+
+  add({
+    group:'snaps', id:'mid-between', name:'Mid Between 2 Points', he:'אמצע בין שתי נקודות', icon:'basic-between', keys:'Shift + לחצן ימני', path:'Object Snap Overrides',
+    aliases:['M2P','MTP','מרכז בין פינות','הצמדה זמנית'],
+    does:'מוצאים את האמצע בין שתי נקודות גם כשאין קו שמחבר ביניהן.',
+    steps:[[null,'כשהפקודה מבקשת נקודה מחזיקים Shift ולוחצים בלחצן הימני בשטח השרטוט.'],
+      ['Mid Between 2 Points','בוחרים באפשרות הזו ולוחצים על שתי נקודות. לדוגמה, שתי פינות נגדיות של מלבן עם Endpoint.'],
+      [null,'התוכנה משתמשת באמצע שביניהן מיד. ממשיכים בפקודה המקורית.']],
+    tips:['זו בחירה חד־פעמית. בפעם הבאה שצריך אמצע בין שתי נקודות פותחים שוב את התפריט.'],
+    trouble:['קיבלתם מרכז של צלע? נבחרו פינות סמוכות. בחרו פינות באלכסון זו לזו.'],
+    practice:'שרטטו מסגרת מארבעה קווים נפרדים ומקמו מעגל בדיוק במרכזה, בלי לצייר אלכסונים.', lessons:[snapExample,snapsLesson]
+  }, r => {
+    const a=[0,10], b=[120,70], c=[60,40];
+    const pts=[a,[120,10],b,[0,70]];
+    pts.forEach((p,i)=>r.put(line(p,pts[(i+1)%4])));
+    r.frame('מוצאים מרכז ללא אלכסונים','המסגרת מורכבת מארבעה קווים נפרדים. ניעזר בפינות נגדיות כדי להציב מעגל במרכז.');
+    circleTool(r);
+    temporary(r,'Mid Between 2 Points','המרכז של המעגל ייקבע לפי שתי נקודות שנבחר.');
+    r.click(a,'בוחרים פינה ראשונה','לוחצים על הפינה השמאלית התחתונה עם Endpoint.',{snap:true,prompt:'Second point of mid:'});
+    r.state.prompt=radius;
+    r.click(b,'בוחרים פינה נגדית','לוחצים על הפינה הימנית העליונה עם Endpoint. האמצע כבר חושב ואין צורך ללחוץ עליו.',{snap:true});
+    finishCircle(r,c,18);
+  });
+
+  add({
+    group:'snaps', id:'tracking', name:'Object Snap Tracking', he:'יישור לפי נקודה קיימת', icon:'cad-tracking', keys:'F11', path:'Status Bar › Object Snap Tracking',
+    aliases:['מעקב הצמדה','OTRACK','קו מעקב'],
+    does:'מוצאים נקודה שנמצאת בדיוק מעל קצה קיים בעזרת קו מעקב זמני.',
+    steps:[[null,'בודקים ש־F3 ו־Endpoint פעילים ומדליקים מעקב ב־F11 אם צריך.'],
+      [first,'מפעילים Line ומרחפים על הקצה בלי ללחוץ. מחכים לסימון קטן ואז מזיזים את העכבר ישר למעלה.'],
+      [null,'כאשר מופיע קו המעקב האנכי לוחצים עליו כדי להתחיל את הקו בגובה הרצוי.']],
+    tips:['קו המעקב משמש ליישור בלבד ונעלם לאחר הבחירה. אפשר להיעזר גם באמצע של צלע אם Midpoint מסומן.'],
+    trouble:['הקו התחיל בקצה עצמו? לחצתם מוקדם מדי. צאו ב־Esc, התחילו שוב ורק רחפו על הקצה.'],
+    practice:'שרטטו שני קווים אופקיים בגבהים שונים. היעזרו במעקב כדי ששני הקצוות השמאליים יעמדו בדיוק אחד מעל השני.', lessons:[controlsLesson,lesson(2,'doors','מעקב בקשת הדלת')]
+  }, r => {
+    const p=[10,20], q=[10,60], t=[110,60];
+    r.put(line(p,[110,20]));
+    r.frame('מיישרים בלי קו עזר','ניצור קו נוסף שמתחיל בדיוק מעל הקצה השמאלי. F3 ו־Endpoint כבר פעילים.',{tracking:false});
+    r.state.tracking=true;
+    r.frame('מדליקים מעקב אם הוא כבוי','לוחצים F11. כדי לקלוט נקודת ייחוס נצטרך לרחף עליה בזמן בחירת נקודה.',status('tracking','F11'));
+    lineTool(r);
+    r.frame('רק מרחפים על הקצה','מחכים לסימן Endpoint ולסימון המעקב הקטן. עדיין לא לוחצים.',hover(p,true,{dynamicText:'Endpoint'}));
+    r.frame('עולים ישר למעלה','עוקבים אחרי הקו הזמני שעולה מהקצה. הגובה חופשי בתרגיל הזה.',hover(q,false,{guide:line(p,q)}));
+    r.state.prompt=next;
+    r.click(q,'לוחצים על קו המעקב','זו נקודת ההתחלה האמיתית. לא נוצר קו אנכי.');
+    r.state.ortho=true;
+    r.frame('מפעילים Ortho אם צריך','כדי להמשיך אופקית נשתמש ב־F8.',status('ortho','F8'));
+    drawLength(r,line,q,t,100,'ימינה');
+    r.end('Enter','מסיימים ובודקים','הקצוות השמאליים מיושרים אנכית. קו המעקב נעלם.');
+  });
+
+  add({
+    group:'snaps', id:'from', name:'From', he:'התחלה במרחק מפינה', icon:'basic-from', keys:'Shift + לחצן ימני', path:'Object Snap Overrides › From',
+    aliases:['נקודת ייחוס','מרחק מפינה','היסט מנקודה'],
+    does:'קובעים נקודת התחלה לפי מרחק מפינה ידועה. כך מסמנים למשל את צד הפתח לאורך קיר.',
+    steps:[[first,'מפעילים Ortho ובוחרים Line. לפני בחירת ההתחלה מחזיקים Shift ולוחצים בלחצן הימני.'],
+      ['From','בוחרים From ולוחצים על הפינה שממנה מודדים עם Endpoint.'],
+      ['<Offset>', 'מכוונים ימינה, מקלידים 40 ולוחצים Enter. זו נקודת ההתחלה.'],
+      [next,'מכוונים למעלה, מקלידים את עובי הקיר 20 ולוחצים Enter. מסיימים ב־Enter נוסף.']],
+    tips:['המספר הראשון קובע איפה מתחילים. המספר השני קובע את אורך הקו שישורטט בפועל.'],
+    trouble:['נוצר קו לאורך הקיר? ודאו שבחרתם From לפני הלחיצה על הפינה.'],
+    practice:'שרטטו שני קווים אופקיים במרחק 20 זה מזה. סמנו קו אנכי שחוצה את העובי במרחק 60 מהפינה השמאלית.', lessons:[lesson(3,'use-line','סימון צד של פתח')]
+  }, r => {
+    const a=[0,30], b=[40,30], c=[40,50];
+    r.put(rectangle(a,[120,50]));
+    r.state.ortho=true;
+    r.frame('מסמנים צד של פתח','נמדוד 40 ימינה מהפינה ואז נשרטט קו באורך 20 כלפי מעלה. Ortho ו־Endpoint פעילים.');
+    lineTool(r);
+    temporary(r,'From','קודם נבחר מאיפה למדוד. הקו עצמו יתחיל רק בסוף המדידה.');
+    r.state.prompt='of <Offset>:';
+    r.click(a,'בוחרים את פינת הייחוס','לוחצים על הפינה השמאלית התחתונה עם Endpoint.',{snap:true});
+    r.type(40,'מכוונים ימינה ומקלידים 40','הקו המקווקו מראה את המרחק מהפינה לאורך הקיר.',()=>{
+      r.state.prompt=next;
+      return {title:'מאשרים את ההתחלה ב־Enter',note:'כאן מתחיל הקו. עדיין לא שורטט אף קטע.'};
+    },{point:b,guide:line(a,b)});
+    drawLength(r,line,b,c,20,'למעלה');
+    r.end('Enter','מסיימים ב־Enter','נוסף רק קו אנכי באורך 20. הוא נמצא במרחק 40 מהפינה השמאלית.');
+  });
+  return cards;
+}

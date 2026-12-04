@@ -1,17 +1,27 @@
+import {shape} from './apartment-sim/geometry.mjs';
+import {guides, recording} from './apartment-sim/commands.mjs?v=short3';
+import {basicSymbols} from './apartment-sim/basic-guides.mjs';
+import {stepLength} from './apartment-sim/motion.mjs?v=short3';
+
 // The AutoCAD commands folder: one page per command, with what it does, where its button is, what the command line asks,
 // a short recording of the command alone, common problems and a small exercise.
 const root = '#/autocad';
 const heading = 'פקודות AutoCAD';
 
 export const groups = [
-  {id: 'draw', title: 'ציור', ribbon: 'Draw', lead: 'פקודות שיוצרות צורות חדשות.'},
-  {id: 'modify', title: 'שינוי', ribbon: 'Modify', lead: 'פקודות שמעתיקות, חותכות ומזיזות את מה שכבר שורטט.'}
+  {id: 'basics', title: 'צעדים ראשונים', lead: 'פותחים שרטוט, לומדים לנוע בו ובוחרים בדיוק מה לערוך.'},
+  {id: 'draw', title: 'קווים, מלבנים, מעגלים וקשתות', ribbon: 'Draw', lead: 'פקודות שיוצרות צורות חדשות.'},
+  {id: 'snaps', title: 'הצמדות', ribbon: 'Object Snap', lead: 'מוצאים נקודה מדויקת גם כשהיא לא מסומנת בשרטוט.'},
+  {id: 'modify', title: 'שינוי', ribbon: 'Modify', lead: 'פקודות שמעתיקות, חותכות ומזיזות את מה שכבר שורטט.'},
+  {id: 'blocks', title: 'קבצים, שכבות ובלוקים', lead: 'עובדים עם הטמפלט, מארגנים שכבות ומשתמשים בדלתות ובחלונות מוכנים.'},
+  {id: 'annotate', title: 'מדידה, מידות וכיתוב', lead: 'בודקים מרחק, מוסיפים מידות וכותבים על התוכנית.'},
+  {id: 'extra', title: 'תרגול נוסף', lead: 'הרחבות שימושיות. רצף הפעולות בהן לא תועד במלואו בשיעורים.'}
 ];
 
 // In learning order. Each step is what the command line asks, then what to do.
-export const commands = [
+const original = [
   {
-    id: 'line', name: 'Line', he: 'קו', group: 'draw', icon: 'cad-line', keys: 'L', path: 'Home › Draw',
+    id: 'line', name: 'Line', he: 'קו', group: 'basics', icon: 'cad-line', keys: 'L', path: 'Home › Draw',
     does: 'משרטט קווים ישרים, קטע אחרי קטע. כל קטע הוא קו נפרד, והפקודה ממשיכה מהנקודה האחרונה עד שמסיימים.',
     steps: [
       ['Specify first point:', 'לוחצים בשרטוט על נקודת ההתחלה, או נצמדים לנקודה קיימת בעזרת Object Snap.'],
@@ -28,7 +38,7 @@ export const commands = [
       'הקו הגיע למקום אחר לגמרי: הוקלד זוג מספרים בלי @. כשהקלט הדינמי כבוי, זוג כזה הוא נקודה שנמדדת מראשית הצירים. למרחק מהנקודה האחרונה כותבים @ לפני המספרים.',
       'הפקודה לא נגמרת: Line ממשיך עד שלוחצים Enter או Esc, או מקלידים C.'
     ],
-    practice: 'שרטטו משולש: 300 ימינה, 400 למעלה, ואז C. הצלע האלכסונית שנסגרת צריכה לצאת באורך 500, כי 300² + 400² = 500².',
+    practice: 'שרטטו משולש: 300 ימינה, 400 למעלה, ואז C ו־Enter. הצלע האלכסונית שנסגרת צריכה לצאת באורך 500, כי 300² + 400² = 500².',
     lessons: [
       ['technical-drawing/1/ex-plus', 'שיעור 1 · כיוון ואורך עם F8'],
       ['technical-drawing/1/ex-zigzag', 'שיעור 1 · קואורדינטות יחסיות'],
@@ -63,27 +73,33 @@ export const commands = [
     ]
   },
   {
-    id: 'trim', name: 'Trim', he: 'קיצוץ', group: 'modify', icon: 'tool-trim', keys: 'TR', path: 'Home › Modify',
-    does: 'מסיר חלק של קו עד הקווים שחוצים אותו. כך פותחים פתח בקיר ומנקים קצוות מיותרים.',
+    id: 'trim', name: 'Trim', he: 'בחירת גבולות לחיתוך', group: 'modify', icon: 'tool-trim', keys: 'TR', path: 'Home › Modify',
+    aliases: ['טרים','קיצוץ','חיתוך','קיטום','פתיחת פתח','Cutting edges','Standard'],
+    does: 'בוחרים אילו קווים יעצרו את החיתוך ואז לוחצים על הקטע שרוצים להסיר. בדוגמה פותחים רווח בין שני קווי עזר.',
     steps: [
-      ['Select object to trim or shift-select to extend or [cuTting edges/Crossing/mOde/Project/eRase]:', 'במצב Quick לוחצים ישר על החלק שרוצים להסיר. AutoCAD מסירה אותו עד הקו הקרוב שחוצה אותו בכל צד.'],
-      [null, 'ממשיכים ללחוץ על חלקים נוספים. Enter או Esc מסיימים.']
+      [null, 'לוחצים על Trim. שני הקווים האנכיים יסמנו את גבולות הפתח בקו האופקי.'],
+      ['cuTting edges', 'אם התוכנה כבר מבקשת לבחור גבולות, ממשיכים לצעד הבא. אם היא מבקשת מיד מה לחתוך, לוחצים על Cutting edges בשורת הפקודה או מקלידים T ואז Enter.'],
+      ['Select cutting edges … Select objects:', 'לוחצים על הקו האנכי השמאלי ועל הימני. כששניהם מסומנים לוחצים Enter. בשלב הזה עדיין לא נחתך דבר.'],
+      ['Select object to trim', 'לוחצים על הקו האופקי בין שני הגבולות. רק האמצע נעלם. מסיימים ב־Enter.']
     ],
-    tips: [
-      'אפשר ללחוץ במקום ריק ולגרור את העכבר דרך כמה חלקים. כל חלק שהקו עובר בו נחתך.',
-      'Shift לחוץ בזמן הלחיצה הופך את Trim ל־Extend: הקו מתארך עד הגבול במקום להתקצר.',
-      'בשיעור 3 בחרנו קודם גבול בעזרת T (cuTting edges), כדי שרק קיר אחד יעצור את החיתוך.'
+    tips: ['כשיש עוד קווים שחוצים את הפתח, בחירה ידנית קובעת אילו מהם יעצרו את החיתוך.', 'בקיר עם שני קווי מתאר לוחצים בין הגבולות על כל קו מתאר בנפרד, ואז מסיימים.', 'בתרגול הבא פותחים את אותו רווח במצב Quick.'],
+    trouble: ['נעלם הקצה הימני? לחצתם מחוץ לפתח. בזמן הפקודה בחרו Undo ונסו שוב באמצע.', 'החיתוך עבר את הגבול? בדקו שסימנתם את שני הקווים ושהם באמת חוצים את הקו האופקי.'],
+    practice: 'שרטטו קו אופקי ארוך ושני קווים אנכיים שחוצים אותו. פתחו רווח ביניהם. בדקו שנשארו שני קטעים אופקיים ושני קווים אנכיים שלמים.',
+    lessons: [['technical-drawing/3/use-trim','שיעור 3 · גבולות הפתח בקיר'], ['technical-drawing/2/armchair','שיעור 2 · הכורסה']]
+  },
+  {
+    id: 'trim-quick', name: 'Trim · Quick', he: 'חיתוך מהיר', group: 'modify', icon: 'tool-trim', keys: 'TR', path: 'Home › Modify',
+    aliases: ['קיצוץ מהיר','חיתוך אוטומטי','Extend'],
+    does: 'לוחצים ישירות על הקטע המיותר. במצב Quick כל הקווים משמשים גבולות, והחיתוך נעצר במפגש הקרוב בכל צד.',
+    steps: [
+      [null,'לוחצים על Trim. אם מופיעה בקשה לבחור גבולות, אפשר ללחוץ Enter כדי להשתמש בכל העצמים כגבולות לפעולה הזו.'],
+      ['Select object to trim', 'לוחצים על הקו האופקי בין שני הקווים האנכיים. רק הקטע האמצעי נעלם.'],
+      [null,'מסיימים ב־Enter. שני הצדדים נשארים במקומם.']
     ],
-    trouble: [
-      'נחתך קטע ארוך מדי: אחד הקווים לא באמת חוצה את הקו שחותכים. מבטלים ב־Ctrl+Z, מאריכים את קו העזר עד שיחצה, וחותכים שוב.',
-      'נמחק קו שלם: לא היה לו שום גבול, ובמצב Quick קו כזה נמחק כולו. מבטלים ובודקים את קווי העזר.',
-      'הפקודה מבקשת קודם Select cutting edges: היא במצב Standard. מקלידים O (mOde) ובוחרים Quick, או בוחרים את הגבולות ומאשרים ב־Enter.'
-    ],
-    practice: 'שרטטו מלבן 400 על 200 ופוצצו אותו ב־Explode. שרטטו שני קווים אנכיים שחוצים את הצלע התחתונה, במרחק 90 זה מזה, וחתכו ביניהם פתח לדלת. בסוף מחקו את שני קווי העזר.',
-    lessons: [
-      ['technical-drawing/2/armchair', 'שיעור 2 · דף 13: הכורסה'],
-      ['technical-drawing/3/use-trim', 'שיעור 3 · Trim לפתחים בקיר']
-    ]
+    tips: ['אם רוצים לבחור גבולות מסוימים, משתמשים ב־Cutting edges כמו בהדמיה הקודמת.', 'לחיצה עם Shift בזמן Trim מאפשרת להאריך קו עד לגבול בעזרת Extend.'],
+    trouble: ['במצב Quick עצם שאין לו גבול מתאים עלול להימחק כולו. בוחרים Undo בפקודה ובודקים את נקודות המפגש.'],
+    practice: 'שרטטו קו שחוצה שלושה קווים אנכיים. לחצו על הקטע האופקי בין שני האנכיים הראשונים. ודאו שהקטע שבין השני לשלישי נשאר.',
+    lessons: [['technical-drawing/3/use-trim','שיעור 3 · פתיחת רווח במצב Quick']]
   },
   {
     id: 'move', name: 'Move', he: 'הזזה', group: 'modify', icon: 'cad-move', keys: 'M', path: 'Home › Modify',
@@ -91,7 +107,7 @@ export const commands = [
     steps: [
       ['Select objects:', 'בוחרים את מה שמזיזים, בלחיצה על כל פריט או במלבן בחירה. מסיימים את הבחירה ב־Enter.'],
       ['Specify base point or [Displacement] <Displacement>:', 'לוחצים על נקודה שקל למדוד ממנה, כמו פינה או מרכז. Object Snap מצמיד אותה בדיוק.'],
-      ['Specify second point or <use first point as displacement>:', 'לוחצים על המקום החדש של אותה נקודה, או מקלידים מרחק יחסי, למשל @300,100.']
+      ['Specify second point or <use first point as displacement>:', 'לוחצים על המקום החדש של אותה נקודה, או מקלידים מרחק יחסי, למשל @300,100, ומאשרים ב־Enter.']
     ],
     tips: [
       'אפשר לבחור קודם ורק אז ללחוץ על Move. AutoCAD מדלגת אז ישר לנקודת הבסיס.',
@@ -112,89 +128,184 @@ export const commands = [
   }
 ];
 
+// Keep variants adjacent. Start with a drawable example before the remaining controls.
+const all = [...original, ...guides];
+const order = {
+  basics:['new','line','save','zoom-pan','ortho','enter-esc','selection','erase'],
+  draw:['line-relative','line-polar','rectangle','rectangle-dimensions'],
+  modify:['move','move-snap','copy','copy-array','copy-fit','array','array-grips','array-polar',
+    'offset','offset-series','explode','trim','trim-quick','trim-one','break'],
+  blocks:['open','copy-between','layers','current-layer','layer-states','libraries','insert','insert-scale','create'],
+};
+export const commands = groups.flatMap(g => {
+  const priority = order[g.id] || [];
+  const rank = c => priority.includes(c.id) ? priority.indexOf(c.id) : priority.length;
+  return all.filter(c => c.group === g.id).sort((a,b) => rank(a)-rank(b));
+});
+
+function preview(frames) {
+  const first=frames[0], last=frames.at(-1);
+  const art = (frame,color) => frame.scene.map(s=>shape(s,color,1.7)).join('');
+  const paired=first.scene.length && String(first.camera)===String(last.camera);
+  if (!last.scene.length || art(first,'')===art(last,'') || (first.scene.length&&!paired))
+    return '<img src="assets/apartment-sim/workstation.webp" alt="">';
+  function picture(frame,label,color) {
+    const [x,y,w,h]=frame.camera;
+    const box=[x-w/2,-y-h/2,w,h].join(' ');
+    const cuts=frame===first?frames.filter(f=>f.cut).map(f=>shape(f.cut,'#ffaf66',3)).join(''):'';
+    return '<div>'+label+'<svg direction="ltr" viewBox="'+box+'" aria-hidden="true">'+art(frame,color)+cuts+'</svg></div>';
+  }
+  return '<div class="cmd-pictures">'+(paired?picture(first,'לפני','#e3edf7'):'')+picture(last,paired?'אחרי':'התוצאה','#83f7cd')+'</div>';
+}
+
+function duration(frames) {
+  const seconds = Math.floor(frames.reduce((t,f) => t + stepLength(f), 0) / 1000);
+  return Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
+}
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 const glyph = (id, cls) => `<svg class="dia ${cls}" aria-hidden="true" focusable="false"><use href="#${esc(id)}"/></svg>`;
 const title = c => `<bdi dir="ltr">${esc(c.name)}</bdi> · ${esc(c.he)}`;
 
-// The tool icons are the lessons' own: read once from lesson 3.
-let symbols = null;
+// Share the same tool drawings as the lessons. A symbol used in both appears only once.
+const extraSymbols = basicSymbols + `
+  <symbol id="tool-layout" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="M2 5h28v22H2zM6 9h20v11H6zM17 23h10"/></symbol>
+  <symbol id="tool-print" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="M8 12V3h16v9M8 23H3V12h26v11h-5M8 18h16v11H8zM24 15h1"/></symbol>`;
+let symbols;
 function readSymbols() {
-  symbols ??= fetch('content/technical-drawing/lesson-03.html')
-    .then(response => response.ok ? response.text() : '')
-    .then(text => new DOMParser().parseFromString(text, 'text/html').querySelector('.cad-symbols')?.outerHTML || '')
-    .catch(() => '');
+  symbols ??= Promise.all([3,2].map(async n => {
+    const response = await fetch('content/technical-drawing/lesson-0'+n+'.html');
+    if (!response.ok) return [];
+    return [...new DOMParser().parseFromString(await response.text(), 'text/html').querySelectorAll('symbol[id]')];
+  })).then(lists => {
+    const defs = new Map();
+    for (const node of lists.flat()) if (!defs.has(node.id)) defs.set(node.id,node.outerHTML);
+    return '<svg class="dia cad-symbols" width="0" height="0" aria-hidden="true"><defs>'+[...defs.values()].join('')+extraSymbols+'</defs></svg>';
+  }).catch(() => '');
   return symbols;
 }
 
+const course = {href:'#/technical-drawing'};
+const courseLink = '<a class="bank-parent" href="'+course.href+'">שרטוט טכני וסכמתי</a>';
 const LEARNED = 'autocad-learned';
+let sessionMarks;
 function learned() {
+  if (sessionMarks) return sessionMarks;
   try { return new Set(JSON.parse(localStorage.getItem(LEARNED)) || []); } catch { return new Set(); }
 }
 function markLearned(id, on) {
   const all = learned();
   if (on) all.add(id); else all.delete(id);
-  try { localStorage.setItem(LEARNED, JSON.stringify([...all])); } catch { /* private mode: nothing is kept */ }
+  try { localStorage.setItem(LEARNED, JSON.stringify([...all])); }
+  catch { sessionMarks = all; }
 }
 
-function indexPage(defs) {
+// Retain the chosen group and search when returning from a command on the same visit.
+const filter = {text: '', group: ''};
+function setupFilters(page, norm) {
+  const input = page.querySelector('.cmd-filter input');
+  const group = page.querySelector('.cmd-filter select');
+  const clear = page.querySelector('.cmd-filter button');
+  const status = page.querySelector('.cmd-results');
+  const sections = [...page.querySelectorAll('.cmd-group')];
+  input.value = filter.text;
+  group.value = filter.group;
+  function apply() {
+    filter.text = input.value;
+    filter.group = group.value;
+    const query = norm(input.value);
+    const matches = new Set(searchCommands(norm, query, true).map(([id]) => id));
+    let count = 0;
+    for (const section of sections) {
+      const visible = !group.value || section.dataset.group === group.value;
+      for (const card of section.querySelectorAll('.cmd-card')) {
+        card.hidden = !visible || (!!query && !matches.has(card.dataset.command));
+        if (!card.hidden) count++;
+      }
+      section.hidden = !section.querySelector('.cmd-card:not([hidden])');
+    }
+    clear.hidden = !input.value && !group.value;
+    status.textContent = clear.hidden ? '' : count ? `מספר הפעולות שנמצאו · ${count}`
+      : 'לא נמצאה פעולה מתאימה. אפשר לקצר את החיפוש או לבחור את כל הקבוצות.';
+  }
+  input.addEventListener('input', apply);
+  group.addEventListener('change', apply);
+  clear.addEventListener('click', () => { input.value = group.value = ''; apply(); input.focus(); });
+  apply();
+}
+
+function indexPage(defs, norm) {
   const done = learned();
   const count = commands.filter(c => done.has(c.id)).length;
+  const next = commands.find(c => !done.has(c.id));
+  const sections = groups.map(group => ({...group, list: commands.filter(c => c.group === group.id)}))
+    .filter(group => group.list.length);
   return {
-    title: heading, back: {href: '#/', label: 'חזרה לדף הבית'},
-    html: `${defs}<article class="cmd-index"><header class="page-head"><h1 tabindex="-1">${heading}</h1>
-      <p>כל פקודה בעמוד משלה: מה היא עושה, איפה הכפתור, מה AutoCAD שואלת ומה עונים, והדמיה קצרה של הפקודה לבד, מההתחלה ועד התוצאה.
-      מי שמכיר את הפקודות יכול לשרטט כל תרגיל.</p>
-      <p class="cmd-count"><span class="chip${count ? ' ok' : ''}">למדתי ${count} מתוך ${commands.length}</span></p></header>
-      ${groups.map(group => {
-        const list = commands.filter(c => c.group === group.id);
-        if (!list.length) return '';
-        return `<section class="cmd-group" aria-labelledby="group-${group.id}">
-          <h2 id="group-${group.id}">${esc(group.title)} · <bdi dir="ltr">${esc(group.ribbon)}</bdi></h2>
+    title: heading, back: {href: course.href, label: 'חזרה לשיעורי השרטוט'},
+    html: `${defs}<article class="cmd-index"><header class="page-head">${courseLink}<h1 tabindex="-1">${heading}</h1>
+      <p>בחרו פעולה אחת או שתיים ליום. צפו בהדמיה, נסו בעצמכם וסמנו מה תרגלתם.</p>
+      <div class="cmd-count">
+        ${next ? `<a class="btn cmd-resume" href="${root}/${next.id}">${count ? 'להמשך התרגול' : 'מתחילים כאן'} · <bdi>${title(next)}</bdi></a>`
+          : '<strong>תרגלתם את כל הפעולות! אפשר לבחור כל פעולה לחזרה.</strong>'}
+        <span class="chip${count ? ' ok' : ''}">תרגלתי ${count} מתוך ${commands.length}</span>
+      </div></header>
+      <div class="cmd-filter" role="search" aria-label="חיפוש בפקודות">
+        <input type="search" placeholder="שם פעולה או קיצור, למשל Trim" aria-label="שם פעולה או קיצור" autocomplete="off" spellcheck="false">
+        <select aria-label="קבוצת פעולות"><option value="">כל הקבוצות</option>
+          ${sections.map(g => `<option value="${esc(g.id)}">${esc(g.title)}</option>`).join('')}</select>
+        <button type="button" class="btn ghost" hidden>ניקוי</button>
+      </div><p class="small muted cmd-results" role="status"></p>
+      ${sections.map(group => `<section class="cmd-group" data-group="${esc(group.id)}" aria-labelledby="group-${group.id}">
+          <h2 id="group-${group.id}">${esc(group.title)}${group.ribbon ? ` · <bdi dir="ltr">${esc(group.ribbon)}</bdi>` : ''}</h2>
           <p class="small muted">${esc(group.lead)}</p>
-          <div class="cmd-list">${list.map(c => `<a class="card cmd-card" href="${root}/${c.id}">
+          <div class="cmd-list">${group.list.map(c => `<a class="card cmd-card" data-command="${c.id}" href="${root}/${c.id}">
             ${glyph(c.icon, 'cmd-card-icon')}
             <span class="cmd-card-text"><strong>${title(c)}</strong><span class="small muted">${esc(c.does.split('. ')[0].replace(/\.$/, ''))}.</span></span>
-            ${done.has(c.id) ? '<span class="chip ok cmd-done">למדתי</span>' : ''}</a>`).join('')}</div></section>`;
-      }).join('')}</article>`
+            ${done.has(c.id) ? '<span class="chip ok cmd-done">✓ תרגלתי</span>' : ''}</a>`).join('')}</div></section>`).join('')}</article>`,
+    setup(page) { setupFilters(page, norm); }
   };
 }
 
 function commandHtml(c, defs) {
+  const {frames} = recording(c.id);
   const at = commands.indexOf(c), next = commands[at + 1], prev = commands[at - 1];
   const group = groups.find(g => g.id === c.group);
+  // Different exercises can share a toolbar name (for example, several variants of Fillet).
+  const navName = item => commands.some(other => other !== item && other.name === item.name)
+    ? esc(item.he) : `<bdi dir="ltr">${esc(item.name)}</bdi>`;
   const list = items => `<ul>${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
   return `${defs}<article class="cmd-page">
-    <header class="page-head cmd-head"><a class="bank-parent" href="${root}">${heading}</a>
+    <header class="page-head cmd-head"><nav aria-label="מיקום באתר">${courseLink} / <a class="bank-parent" href="${root}">${heading}</a></nav>
       <h1 tabindex="-1">${glyph(c.icon, 'cmd-head-icon')}<span>${title(c)}</span></h1>
       <p class="cmd-does">${esc(c.does)}</p>
-      <p class="cmd-where"><span class="chip">כפתור: <bdi dir="ltr">${esc(c.path)}</bdi></span>
-        <span class="chip">מקלדת: <kbd>${esc(c.keys)}</kbd> ואז <kbd>Enter</kbd></span>
-        <span class="chip">קבוצה: ${esc(group.title)}</span></p>
+      <p class="cmd-where"><span class="chip"><bdi>${esc(c.path)}</bdi></span>
+        <span class="chip"><kbd><bdi>${esc(c.keys)}</bdi></kbd>${c.direct ? '' : ' ואז <kbd>Enter</kbd>'}</span>
+        <span class="chip">${esc(group.title)}</span></p>
     </header>
-    <a class="simulation-launch cmd-launch" data-apartment-player aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}">
-      <img src="assets/apartment-sim/workstation.webp" alt=""><span>צפייה בהדמיה של ${esc(c.name)}</span><span class="simulation-play" aria-hidden="true">▶</span></a>
+    <a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=short3">
+      ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>
     <div class="cmd-body">
       <section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">שלב אחרי שלב</h2>
-        <p class="small muted">בשורת הפקודה בתחתית המסך AutoCAD כותבת מה היא מחכה לו. זה מה שעונים:</p>
         <ol class="cmd-steps">${c.steps.map(([ask, answer]) => `<li>${ask ? `<code class="cmd-ask" dir="ltr">${esc(ask)}</code>` : ''}<p>${esc(answer)}</p></li>`).join('')}</ol></section>
-      <section class="card cmd-section" aria-labelledby="tips-${c.id}"><h2 id="tips-${c.id}">כדאי לדעת</h2>${list(c.tips)}</section>
-      <section class="card cmd-section" aria-labelledby="trouble-${c.id}"><h2 id="trouble-${c.id}">כשמשהו לא מצליח</h2>${list(c.trouble)}</section>
-      <section class="card cmd-section cmd-practice" aria-labelledby="practice-${c.id}"><h2 id="practice-${c.id}">נסו לבד ב־AutoCAD</h2><p>${esc(c.practice)}</p></section>
-      <section class="card cmd-section" aria-labelledby="lessons-${c.id}"><h2 id="lessons-${c.id}">בשיעורים</h2>
-        <ul class="cmd-lessons">${c.lessons.map(([href, label]) => `<li><a href="#/${esc(href)}">${esc(label)}</a></li>`).join('')}</ul></section>
+      <section class="card cmd-section cmd-practice" aria-labelledby="practice-${c.id}"><h2 id="practice-${c.id}">נסו לבד ב־AutoCAD</h2><p>${esc(c.practice)}</p>
+        <div class="cmd-learn"><button type="button" class="btn" data-learned="${c.id}" aria-pressed="false">תרגלתי</button>
+        <span class="small muted" data-save-note>הסימון נשמר בדפדפן הזה.</span></div></section>
+      <details class="card cmd-section"><summary>כדאי לדעת</summary>${list(c.tips)}</details>
+      <details class="card cmd-section"><summary>כשמשהו לא מצליח</summary>${list(c.trouble)}</details>
+      <details class="card cmd-section"><summary>${c.group==='extra'?'חומר קשור בשיעורים':'איפה תרגלנו בשיעורים?'}</summary>
+        <ul class="cmd-lessons">${c.lessons.map(([href, label]) => `<li><a href="#/${esc(href)}">${esc(label)}</a></li>`).join('')}</ul></details>
     </div>
-    <p class="cmd-learn"><button type="button" class="btn" data-learned="${c.id}" aria-pressed="false"></button></p>
     <nav class="cmd-nav" aria-label="פקודות סמוכות">
-      ${prev ? `<a class="btn ghost" href="${root}/${prev.id}">הקודמת: <bdi dir="ltr">${esc(prev.name)}</bdi></a>` : '<span></span>'}
-      ${next ? `<a class="btn ghost" href="${root}/${next.id}">הבאה: <bdi dir="ltr">${esc(next.name)}</bdi></a>` : `<a class="btn ghost" href="${root}">לכל הפקודות</a>`}
+      ${prev ? `<a class="btn ghost" href="${root}/${prev.id}">הקודמת · ${navName(prev)}</a>` : '<span></span>'}
+      ${next ? `<a class="btn" href="${root}/${next.id}">הבאה · ${navName(next)}</a>` : `<a class="btn" href="${root}">לכל הפקודות</a>`}
     </nav></article>`;
 }
 
-// The page for a route under #/autocad, or null when there is none.
-export async function commandPage(parts) {
+// Keep the original public addresses even though the folder belongs to the drawing course.
+export async function commandPage(parts, norm = text => text.trim().toLowerCase()) {
   if (parts.length > 1) return null;
   const defs = await readSymbols();
-  if (!parts.length) return indexPage(defs);
+  if (!parts.length) return indexPage(defs, norm);
   const command = commands.find(c => c.id === parts[0]);
   if (!command) return null;
   return {
@@ -205,8 +316,9 @@ export async function commandPage(parts) {
       const show = () => {
         const on = learned().has(command.id);
         button.setAttribute('aria-pressed', String(on));
-        button.textContent = on ? '✓ למדתי את הפקודה' : 'סימון: למדתי את הפקודה';
+        button.textContent = on ? '✓ תרגלתי' : 'סימון ״תרגלתי״';
         button.classList.toggle('ghost', !on);
+        if (sessionMarks) page.querySelector('[data-save-note]').textContent = 'הדפדפן מאפשר לשמור את הסימון רק עד רענון הדף.';
       };
       button.addEventListener('click', () => { markLearned(command.id, !learned().has(command.id)); show(); });
       show();
@@ -214,9 +326,17 @@ export async function commandPage(parts) {
   };
 }
 
-export function searchCommands(norm, raw) {
+export function searchCommands(norm, raw, includeInitials = false) {
   const query = norm(raw);
-  if (query.length < 2) return [];
-  return commands.filter(c => [c.name, c.he, c.keys].some(text => norm(text).includes(query)))
-    .map(c => [c.id, `${c.name} · ${c.he}`]);
+  if (!query) return [];
+  const terms = query.split(' ');
+  const results = [];
+  for (const c of commands) {
+    const names = [c.name, c.he, c.keys, ...(c.aliases || [])].map(norm);
+    const exact = names.includes(query);
+    if (exact || ((includeInitials || query.length >= 2) && terms.every(term => names.some(name => name.includes(term))))) {
+      results.push({exact, id: c.id, title: `${c.name} · ${c.he}`});
+    }
+  }
+  return results.sort((a, b) => Number(b.exact) - Number(a.exact)).map(c => [c.id, c.title]);
 }

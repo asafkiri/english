@@ -1,5 +1,5 @@
 // One screen-sized pointer follows the current action, including in enlarged views.
-import {TRAVEL,RING,lerp,smooth,within} from './motion.mjs?v=smooth2';
+import {TRAVEL,RING,lerp,smooth,within} from './motion.mjs?v=short3';
 const screen=document.querySelector('.software');
 const pointer=document.createElement('div');
 pointer.className='click-pointer';
@@ -13,9 +13,13 @@ let from=null, to=null, clicks=0, now=Infinity, stale=false;
 function action(frame){
   if(frame.practice)return frame.mouse?{selector:'.practice-art',illustration:true,menu:true}:null;
   if(frame.desktop)return frame.mouse?{selector:'[data-win-target]',label:frame.choice.length<=18?frame.choice:'',pinpoint:frame.desktop==='destination'}:null;
+  if(frame.target==='panel')return {selector:'.cad-popup .chosen',menu:true};
+  if(frame.target==='prompt')return {selector:frame.option?'[data-aim="promptOption"]':'#command'};
+  if(frame.target==='layouttab')return {selector:'[data-aim="layouttab"]',label:'Layout1'};
   if(frame.mouse && frame.choice)return {selector:'.cad-popup .chosen',label:frame.choice,menu:true};
   if(frame.target==='gripContinue')return {selector:'[data-aim="gripContinue"]'};
   if(frame.target==='status'){
+    if(frame.statusId)return {selector:'[data-status'+(frame.statusArrow?'-arrow':'')+'="'+frame.statusId+'"]',label:frame.keys||''};
     if(frame.keys==='F8')return {selector:'[data-status="ortho"]',label:'F8'};
     if(frame.keys==='F12')return {selector:'[data-status="dyn"]',label:'F12'};
     return {selector:frame.popup==='osnap'?'[data-status-arrow="osnap"]':'[data-status="osnap"]',label:'Object Snap'};
@@ -30,8 +34,9 @@ function action(frame){
 // Where the pointer points for the current step, in the coordinates of the screen or dialog that shows it.
 function measure(){
   const host=document.querySelector('dialog[open]')||screen;
-  // The overview precedes its optional mobile close-up. Point to the actual button on the monitor.
-  const anchor=host.querySelector(current.selector);
+  // On a phone, point at the larger copy of the active button when visible.
+  const large=host.querySelector('.cad-ribbon-detail:not([hidden]):not(.ribbon-ghost) '+current.selector);
+  const anchor=large?.getClientRects().length?large:host.querySelector(current.selector);
   const target=current.illustration?anchor?.shadowRoot.querySelector('[data-sim-click]'):anchor;
   if(!target || !target.getClientRects().length)return null;
   const rect=target.getBoundingClientRect();

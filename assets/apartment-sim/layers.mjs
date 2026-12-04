@@ -23,13 +23,17 @@ const printer = '<path d="M4 6V2h8v4M4 11H2V6h12v5h-2m-8-2h8v5H4z"/>';
 const stack = '<path fill="#b2e3f5" d="m1 6 7-4 7 4-7 4z"/><path d="m2 9 6 3 6-3"/>';
 const icon = art => '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">'+art+'</svg>';
 const states = [light,sun,unlocked,printer].map(icon);
+const frozen = icon('<path d="M8 0v16M1 4l14 8M1 12l14-8M5 2l3 2 3-2M5 14l3-2 3 2" stroke="#a9dfff"/>');
+const locked = icon('<path d="M5 8V5a3 3 0 0 1 6 0v3"/><rect x="3" y="7" width="10" height="7" fill="#ffe7a4"/>');
 const swatch = color => '<i class="layer-swatch" style="background:'+color+'"></i>';
 
 export function layerManager(frame) {
   const rows=Object.entries(templateLayers).map(([name,[colorName,color]])=>{
     const current=name===frame.layer;
+    const plan=name==='PLAN' && frame.focusPlan;
+    const cells=plan?[states[0],frame.planFrozen?frozen:states[1],frame.planLocked?locked:states[2],states[3]]:states;
     return '<tr class="'+(current?'current-layer':'')+'"><td>'+(current?'✓':icon(stack))+'</td><th scope="row">'+name+'</th>'+
-      states.map((symbol,i)=>'<td>'+(name==='Defpoints' && i===3?'—':symbol)+'</td>').join('')+'<td>'+swatch(color)+colorName+'</td><td>'+(name==='deshed'?'HIDDEN':'Continuous')+'</td><td>Default</td><td>0</td></tr>';
+      cells.map((symbol,i)=>'<td'+(plan && frame.choice===['On','Freeze','Lock','Plot'][i]?' class="chosen"':'')+'>'+(name==='Defpoints' && i===3?'—':symbol)+'</td>').join('')+'<td>'+swatch(color)+colorName+'</td><td>'+(name==='deshed'?'HIDDEN':'Continuous')+'</td><td>Default</td><td>0</td></tr>';
   }).join('');
   return '<div class="layer-rail"><b class="'+(frame.choice==='×'?'chosen':'')+'">×</b><small>Layer Properties Manager</small></div>'+
     '<div class="layer-body"><header>Current layer: '+frame.layer+'<i>Search for layer　⌕</i></header>'+
