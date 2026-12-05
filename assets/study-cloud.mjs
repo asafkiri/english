@@ -169,9 +169,8 @@ function setupAccount(){
   });
   dialog.querySelector('[data-cloud-logout]').addEventListener('click',async()=>{
     if(authBusy||!api)return;
-    if(state().pending(state().active()).length){
-      setAccountMessage('יש שינויים שטרם סונכרנו. נסו שוב לאחר שהשמירה תושלם.');retrySync();return;
-    }
+    if(state().pending(state().active()).length &&
+        !confirm('יש שינויים שטרם סונכרנו. הם יישארו במכשיר ויישלחו בפעם הבאה שתתחברו לאותו חשבון. להתנתק בכל זאת?'))return;
     authBusy=true;renderAccount();
     try{await api.signOut(api.auth);applyAuth(null);setAccountMessage('התנתקת. מצב האורח נפרד מהחשבון האישי.');}
     catch(_){setAccountMessage('לא הצלחנו להתנתק. נסו שוב.');}
@@ -265,7 +264,7 @@ export function mountVote(panel){
   start().then(a=>{
     if(closed)return;
     stopCount=a.onSnapshot(a.doc(a.db,'recommendations',qid),snap=>{
-      if(!closed){const n=snap.exists()?snap.data().count:0;count=Number.isInteger(n)&&n>=0?n:null;render();}
+      if(!closed){const n=snap.exists()?snap.data().count:(snap.metadata.fromCache?null:0);count=Number.isInteger(n)&&n>=0?n:null;render();}
     },()=>{count=null;render();});
     return ownVote();
   }).catch(()=>{if(!closed){status.textContent='מערכת ההמלצות אינה זמינה כרגע.';render();}});
