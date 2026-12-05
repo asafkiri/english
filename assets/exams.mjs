@@ -17,6 +17,9 @@ function readJSON(path) {
 }
 
 const paperPath = paper => paper.year + '/' + paper.id;
+export const questionId = (paper,q) => paper.year + '-' + paper.id + '-' + q.number;
+const questionKey = (id) => 'studySite.v1.exam.' + id;
+const flagsFor = id => globalThis.studyState?.get(questionKey(id)) || {};
 const paperLabel = paper => paper.name + ' · ' + paper.year;
 const codesOf = paper => paper.codes?.length ? paper.codes : [90624];
 const paperCodes = paper => codesOf(paper).length > 1
@@ -34,7 +37,9 @@ const linkBack = (href, label) => ({ href, label });
 const tabs = current => `<nav class="bank-tabs" aria-label="דרך התרגול">
   <a href="${root}" ${current === 'topics' ? 'aria-current="page"' : ''}>לפי נושא</a>
   <a href="${root}/papers" ${current === 'papers' ? 'aria-current="page"' : ''}>לפי שנה ומועד</a>
-  <a href="${root}/search" ${current === 'search' ? 'aria-current="page"' : ''}>לפי מספר שאלון</a></nav>`;
+  <a href="${root}/search" ${current === 'search' ? 'aria-current="page"' : ''}>לפי מספר שאלון</a>
+  <a href="${root}/recommended" ${current === 'recommended' ? 'aria-current="page"' : ''}>מומלצות</a>
+  <a href="${root}/personal" ${current === 'personal' ? 'aria-current="page"' : ''}>השאלות שלי</a></nav>`;
 
 // A paper can belong to more than one questionnaire; keep every sitting distinct.
 export function searchPapers(catalog, value) {
@@ -63,9 +68,9 @@ function questionList(items, hrefFor, labels, topic) {
   return `<ol class="bank-list">${items.map(({ paper, q }) => {
     const extra = q.also.find(item => item.topic === topic);
     const subject = topic ? (extra ? sectionLabel(extra.parts) : '') : labels[q.topic];
-    return `<li><a class="card bank-row" href="${hrefFor(paper, q)}">
+    return `<li data-bank-qid="${questionId(paper,q)}"><a class="card bank-row" href="${hrefFor(paper, q)}">
       <span class="bank-row-main"><span class="small muted">${topic ? paperLabel(paper) + ' · ' : ''}שאלה ${q.number}</span>
-      <strong>${q.title}</strong></span>${subject ? `<span class="bank-meta">${subject}</span>` : ''}</a></li>`;
+      <strong>${q.title}</strong><span class="cloud-count" data-bank-count hidden></span></span>${subject ? `<span class="bank-meta">${subject}</span>` : ''}</a></li>`;
   }).join('')}</ol>`;
 }
 
@@ -231,6 +236,8 @@ function exercisePage(paper, questions, q, labels, topic, search = '') {
       ${q.original && q.prompt ? `<details class="bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary>${q.prompt}</details>` : ''}
       ${q.solution}${key}
       <p class="small muted">ייתכנו טעויות בפתרון. מצאתם טעות? נשמח אם <a data-report-question href="#contact-link" data-paper="${paperLabel(paper)}" data-question="${q.number}" data-path="${root}/${paperPath(paper)}/${q.number}">תדווחו לנו</a>.</p></div></details>
+      <div class="study-question-flags" data-study-flags="${questionId(paper,q)}" aria-label="סימונים אישיים"><button type="button" data-flag="saved" aria-pressed="false">שמירה לתרגול</button><button type="button" data-flag="solved" aria-pressed="false">סימון כשאלה שנפתרה</button></div>
+      <section class="card study-vote" data-study-vote="${questionId(paper,q)}"><h2>התרגיל היה מאתגר ולמדת ממנו הרבה?</h2><p>המלץ לחברים שלך לתרגל אותו גם. אין צורך לפתוח חשבון.</p><button type="button" data-vote-button aria-pressed="false" disabled>ממליץ על התרגיל</button><p class="small muted" data-vote-count aria-live="polite">טוען המלצות…</p><p data-vote-status role="status"></p></section>
       ${topicLinks(q, labels)}
       <nav class="bank-nearby" aria-label="שאלות סמוכות באותו מבחן">${nav}</nav>
       ${q.original ? pageViewer : ''}</article>`
@@ -288,6 +295,16 @@ function prepareOriginalViewer(container) {
 // Give dense diagrams room for their original labels on a narrow screen.
 export function prepareExamContent(container) {
   preparePaperSearch(container);
+  const flagPanel=container.querySelector('[data-study-flags]');
+  if(flagPanel && globalThis.studyState){
+    const id=flagPanel.dataset.studyFlags;
+    const render=()=>{const flags=flagsFor(id);for(const btn of flagPanel.querySelectorAll('[data-flag]')){const on=flags[btn.dataset.flag]===true;btn.setAttribute('aria-pressed',String(on));btn.textContent=btn.dataset.flag==='saved'?(on?'נשמר לתרגול — ביטול':'שמירה לתרגול'):(on?'פתרתי — ביטול סימון':'סימון כשאלה שנפתרה');}};
+    flagPanel.addEventListener('click',e=>{const btn=e.target.closest('[data-flag]');if(!btn)return;const flags=flagsFor(id);studyState.set(questionKey(id),{saved:flags.saved===true,solved:flags.solved===true,[btn.dataset.flag]:flags[btn.dataset.flag]!==true});render();});
+    const onChange=e=>{if(!flagPanel.isConnected){window.removeEventListener('study-state-change',onChange);return;}if(e.detail.key===questionKey(id))render();};
+    window.addEventListener('study-state-change',onChange);window.addEventListener('hashchange',()=>window.removeEventListener('study-state-change',onChange),{once:true});render();
+  }
+  const vote=container.querySelector('[data-study-vote]'),recommend=container.querySelector('[data-recommendation-list]');
+  if(vote||recommend)import('./study-cloud.mjs?v=cloud1').then(module=>{if(vote?.isConnected)module.mountVote(vote);if(recommend?.isConnected)module.mountRecommendations(recommend);}).catch(()=>{if(vote?.isConnected)vote.querySelector('[data-vote-status]').textContent='מערכת ההמלצות אינה זמינה כרגע.';if(recommend?.isConnected)recommend.querySelector('[data-recommend-status]').textContent='מערכת ההמלצות אינה זמינה כרגע.';});
   const report = container.querySelector('[data-report-question]');
   if (report) {
     const address = document.getElementById('contact-link').href.split('?')[0];
@@ -357,6 +374,20 @@ export async function examPage(parts) {
   }
   if (parts.length === 1 && parts[0] === 'papers') {
     return { title, back, html: intro + tabs('papers') + paperList(catalog) };
+  }
+  if (parts[0] === 'recommended' || parts[0] === 'personal') {
+    const recommended = parts[0] === 'recommended';
+    const mode = parts[1] || 'saved';
+    if (recommended ? parts.length !== 1 : parts.length > 2 || !['saved','solved','unsolved'].includes(mode)) return null;
+    const groups = await Promise.all(catalog.papers.map(async paper => (await questionsOf(paper)).map(q => ({paper,q}))));
+    const items=groups.flat();
+    const hrefFor=(p,q)=>root+'/'+paperPath(p)+'/'+q.number;
+    if(recommended){
+      return {title:'שאלות מומלצות',back,html:intro+tabs('recommended')+'<section class="cloud-recommend-list" data-recommendation-list><h2 class="list-title">המלצות של תלמידים</h2><p data-recommend-status role="status" class="muted">טוען המלצות…</p>'+questionList(items,hrefFor,labels).replace('<ol class="bank-list">','<ol class="bank-list" hidden>')+'</section>'};
+    }
+    const filtered=items.filter(({paper,q})=>{const f=flagsFor(questionId(paper,q));return mode==='saved'?f.saved===true:mode==='solved'?f.solved===true:f.solved!==true;});
+    const nav=['saved','solved','unsolved'].map((m,i)=>'<a class="btn ghost" href="'+root+'/personal/'+m+'" '+(mode===m?'aria-current="page"':'')+'>'+['מועדפות','שפתרתי','שטרם סימנתי כפתורות'][i]+'</a>').join('');
+    return {title:'השאלות שלי',back,html:intro+tabs('personal')+'<nav class="cloud-personal" aria-label="סינון השאלות שלי">'+nav+'</nav><p class="muted small">'+quantity(filtered.length)+' · ההתקדמות נשמרת בדפדפן, או בחשבון האישי אם התחברתם.</p>'+(filtered.length?questionList(filtered,hrefFor,labels):'<p class="card">אין עדיין שאלות ברשימה הזאת. אפשר לסמן שאלות מתוך כל תרגיל.</p>')};
   }
   const isTopic = parts[0] === 'topic';
   const topic = isTopic ? parts[1] : null;

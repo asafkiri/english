@@ -190,12 +190,14 @@ const courseLink = '<a class="bank-parent" href="'+course.href+'">שרטוט ט�
 const LEARNED = 'autocad-learned';
 let sessionMarks;
 function learned() {
+  if (globalThis.studyState) return new Set(studyState.get(LEARNED) || []);
   if (sessionMarks) return sessionMarks;
   try { return new Set(JSON.parse(localStorage.getItem(LEARNED)) || []); } catch { return new Set(); }
 }
 function markLearned(id, on) {
   const all = learned();
   if (on) all.add(id); else all.delete(id);
+  if (globalThis.studyState) { studyState.set(LEARNED,[...all]); return; }
   try { localStorage.setItem(LEARNED, JSON.stringify([...all])); }
   catch { sessionMarks = all; }
 }

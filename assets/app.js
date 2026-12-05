@@ -33,9 +33,11 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function load(key) {
+    if (globalThis.studyState?.supports(STORE + key)) return studyState.get(STORE + key);
     try { const v = localStorage.getItem(STORE + key); return v ? JSON.parse(v) : null; } catch (_) { return null; }
   }
   function save(key, value) {
+    if (globalThis.studyState?.supports(STORE + key)) { studyState.set(STORE + key, value); return; }
     try { localStorage.setItem(STORE + key, JSON.stringify(value)); } catch (_) { /* private mode: nothing is kept */ }
   }
 
@@ -518,7 +520,7 @@
       : { href: '#/technical-drawing', label: 'חזרה לשיעורי השרטוט' });
     setTitle('פקודות AutoCAD');
     app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-    import('./autocad.mjs?v=save-icon2').then(async ({ commandPage }) => {
+    import('./autocad.mjs?v=cloud1').then(async ({ commandPage }) => {
       const page = await commandPage(rest, norm);
       if (hash !== location.hash) return;
       if (!page) return showNotFound();
@@ -1202,7 +1204,7 @@
     renderResults(raw, found, null);
     const [entries, guides, commands] = await Promise.all([ensureTextIndex(),
       showGuides ? import('./guides.mjs').then(module => module.searchGuides(norm, raw)).catch(() => []) : [],
-      import('./autocad.mjs?v=save-icon2').then(module => module.searchCommands(norm, raw)).catch(() => [])]);
+      import('./autocad.mjs?v=cloud1').then(module => module.searchCommands(norm, raw)).catch(() => [])]);
     if (run !== searchRun) return;
     renderResults(raw, found, searchText(entries, raw), guides, commands);
   }
@@ -1334,7 +1336,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=cloud1').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;
@@ -1371,6 +1373,7 @@
   const measureHeader = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
   window.addEventListener('resize', measureHeader);
   window.addEventListener('hashchange', route);
+  window.addEventListener('study-account-change', route);
   measureHeader();
 
   fetch('content/catalog.json', { cache: 'no-cache' })
