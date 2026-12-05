@@ -2,27 +2,27 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {accountView} from '../assets/study-cloud.mjs';
 import {examPage,questionId} from '../assets/exams.mjs';
 const source=readFileSync(new URL('../assets/study-state.js',import.meta.url),'utf8');
-function setup(){
-  const storage=new Map();
+function setup(storage=new Map()){
   const context=vm.createContext({localStorage:{
     get length(){return storage.size;},key(i){return [...storage.keys()][i];},
-    getItem(k){return storage.get(k)??null;},setItem(k,v){storage.set(k,v);}
+    getItem(k){return storage.get(k)??null;},setItem(k,v){storage.set(k,v);},removeItem(k){storage.delete(k);}
   }});
   vm.runInContext(source,context);
   return context.studyState;
 }
 const clone=v=>JSON.parse(JSON.stringify(v));
-test('guest and two accounts stay separate, with explicit import only',()=>{
+test('initial account takes pre-login progress once, then guest and other accounts stay separate',()=>{
   const s=setup(),k='studySite.v1.exam.2026-spring-a-1';
   s.set(k,{saved:true,solved:false});
   s.activate('one');assert.equal(s.get(k),null);
-  assert.equal(s.importGuest(),1);assert.equal(s.get(k).saved,true);
+  assert.equal(s.initializeAccount(),1);assert.equal(s.get(k).saved,true);
+  assert.equal(s.pending('one').length,1);
   s.activate('two');assert.equal(s.get(k),null);
+  assert.equal(s.initializeAccount(),0,'the consumed pre-login history cannot enter a second account');
   s.set(k,{saved:false,solved:true});
-  s.activate(null);assert.deepEqual(clone(s.get(k)),{saved:true,solved:false});
+  s.activate(null);assert.equal(s.get(k),null);
   s.activate('one');assert.deepEqual(clone(s.get(k)),{saved:true,solved:false});
   s.activate('two');assert.deepEqual(clone(s.get(k)),{saved:false,solved:true});
 });
@@ -62,36 +62,56 @@ test('community and personal routes preserve the existing question links',async(
   }finally{delete globalThis.studyState;}
 });
 
-test('no redundant import prompt for blank marks or progress that was already saved',()=>{
+test('only meaningful progress initializes the account, including its empty first session',()=>{
   const s=setup(),q='studySite.v1.exam.2026-spring-a-1',r='studySite.v1.read.power-systems/1';
   s.set(q,{saved:false,solved:false});
   s.set('autocad-learned',[]);
-  assert.equal(s.priorProgress().length,0);
-  s.set(r,{max:2,total:6});
-  assert.equal(s.priorProgress().length,1);
   s.activate('one');
-  assert.equal(s.guestChanges().length,1);
-  assert.equal(s.importGuest(),1);
-  assert.equal(s.guestChanges().length,0);
-  assert.equal(s.importGuest(),0);
+  assert.equal(s.initializeAccount(),0);
+  assert.equal(s.pending('one').length,0);
+  s.activate(null);s.set(r,{max:2,total:6});
+  s.activate('one');
+  assert.equal(s.initializeAccount(),0,'an empty first session is still a completed initialization');
+  assert.equal(s.get(r),null);
 });
-test('account view finishes sign-in when there is nothing to save, otherwise asks once',()=>{
-  const defaults={registered:true,step:'signed-in',ready:true,hasPrior:false,hasChanges:false,open:true};
-  assert.equal(accountView(defaults),'finish');
-  assert.equal(accountView({...defaults,hasPrior:true,hasChanges:true}),'keep');
-  assert.equal(accountView({...defaults,hasPrior:true,ready:false}),'keep');
-  assert.equal(accountView({...defaults,hasPrior:true,hasChanges:false,step:'keep'}),'finish');
-  assert.equal(accountView({...defaults,hasPrior:true,hasChanges:true,step:'account'}),'connected');
-  assert.equal(accountView({...defaults,step:'keep',open:false}),'connected');
-  assert.equal(accountView({...defaults,registered:false}),'intro');
+test('later guest progress cannot resurrect cleared account marks after logout or reload',()=>{
+  const storage=new Map(),k='studySite.v1.exam.2026-spring-a-1';
+  let s=setup(storage);
+  s.set(k,{saved:true,solved:true});
+  s.activate('one');s.initializeAccount();
+  s.set(k,{saved:false,solved:false});
+  s.activate(null);s.set(k,{saved:true,solved:true});
+  s=setup(storage);s.activate('one');
+  assert.equal(s.initializeAccount(),0);
+  assert.deepEqual(clone(s.get(k)),{saved:false,solved:false});
+  assert.equal(s.pending('one').length,1,'the account-owned write remains available for retry');
+  s.activate(null);
+  assert.deepEqual(clone(s.get(k)),{saved:true,solved:true},'later guest activity remains separate');
 });
-test('account markup uses clear actions, keeps disconnect separate and matches the cloud module version',()=>{
+test('all supported initial progress survives in the account cache across a reload before sync',()=>{
+  const storage=new Map();let s=setup(storage);
+  const entries=[
+    ['studySite.v1.read.power-systems/1',{max:3,total:6}],
+    ['studySite.v1.quiz.power-systems/1',{correct:2,total:3,date:'2026-12-05'}],
+    ['autocad-learned',['line','offset']],
+    ['studySite.v1.last',{key:'power-systems/1',place:'lesson-top'}]
+  ];
+  for(const [key,value] of entries)s.set(key,value);
+  s.activate('one');assert.equal(s.initializeAccount(),entries.length);
+  s=setup(storage);s.activate('one');
+  assert.equal(s.initializeAccount(),0);
+  assert.equal(s.pending('one').length,entries.length);
+  for(const [key,value] of entries)assert.deepEqual(clone(s.get(key)),value);
+  s.activate(null);
+  for(const [key] of entries)assert.equal(s.get(key),null);
+});
+test('account markup has no save, skip or import step and matches the loaded module versions',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const exams=readFileSync(new URL('../assets/exams.mjs',import.meta.url),'utf8');
   const dialog=html.split('<dialog class="cloud-dialog"')[1].split('</dialog>')[0];
-  assert.doesNotMatch(dialog,/אורח|ייבוא/);
-  assert.match(dialog,/data-cloud-save[^>]*>כן, לשמור ולהמשיך ללימודים/);
+  assert.doesNotMatch(dialog,/אורח|ייבוא|יבוא|data-cloud-(save|skip|transfer|keep)/);
   assert.match(dialog,/data-cloud-return[^>]*>חזרה ללימודים/);
   assert.match(dialog,/class="cloud-account-bottom"><button[^>]*data-cloud-logout/);
-  assert.ok(html.includes('study-cloud.mjs?v=cloud2')&&exams.includes('study-cloud.mjs?v=cloud2'));
+  assert.ok(html.includes('study-cloud.mjs?v=cloud3')&&exams.includes('study-cloud.mjs?v=cloud3'));
+  assert.ok(html.includes('study-state.js?v=3'));
 });

@@ -4,6 +4,7 @@
   'use strict';
   const STUDY = 'studySite.v1.';
   const CACHE = 'studySite.cloud.v1.';
+  const INITIALIZED = 'studySite.cloud.initialized.v1.';
   const memory = new Map();
   let uid = null;
   let sequence = 0;
@@ -18,6 +19,10 @@
   function write(key, value) {
     try { g.localStorage.setItem(key, value); memory.delete(key); }
     catch (_) { memory.set(key, value); }
+  }
+  function remove(key) {
+    try { g.localStorage.removeItem(key); memory.delete(key); }
+    catch (_) { memory.set(key, null); }
   }
   function parse(value) { try { return JSON.parse(value); } catch (_) { return null; } }
   function emit(type, detail) {
@@ -103,7 +108,7 @@
     }
     return remote; // An existing account's last reading location takes precedence.
   }
-  // Empty or cleared practice marks are not an earlier learning record worth offering.
+  // Empty or cleared marks are not earlier learning progress.
   function priorProgress() {
     return guestEntries().filter(({key,value}) => {
       if (key === 'autocad-learned') return Array.isArray(value) && value.length>0;
@@ -113,17 +118,23 @@
       return key===STUDY+'last' && typeof value.key==='string';
     });
   }
-  function guestChanges() {
-    if (!uid) return [];
-    return priorProgress().flatMap(({key,value}) => {
+  // Called only when Google creates a permanent account, never on an existing sign-in.
+  // Queue its starting progress in the UID cache before returning to the lesson.
+  function initializeAccount() {
+    if (!uid || raw(INITIALIZED+uid)) return 0;
+    const id=uid, earlier=priorProgress();
+    let count=0;
+    for (const {key,value} of earlier) {
       const current=get(key), merged=merge(key,value,current);
-      return JSON.stringify(merged)!==JSON.stringify(current)?[{key,value:merged}]:[];
-    });
+      if (JSON.stringify(merged)!==JSON.stringify(current)) { set(key,merged); count++; }
+    }
+    write(INITIALIZED+id,'1');
+    for (const {key,value} of earlier) {
+      // Retire the device copy only after its account copy is durable locally.
+      // Leave the source intact if browser storage is full or unavailable.
+      if (!memory.has(accountKey(id,key)) && JSON.stringify(parse(raw(key)))===JSON.stringify(value)) remove(key);
+    }
+    return count;
   }
-  function importGuest() {
-    const changes=guestChanges();
-    for (const {key,value} of changes) set(key,value);
-    return changes.length;
-  }
-  g.studyState = {supports:supported,get,set,activate,active:()=>uid,pending,record,putRemote,ack,guestEntries,priorProgress,guestChanges,importGuest,merge};
+  g.studyState = {supports:supported,get,set,activate,active:()=>uid,pending,record,putRemote,ack,guestEntries,priorProgress,initializeAccount,merge};
 })(globalThis);

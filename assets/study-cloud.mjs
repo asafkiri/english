@@ -106,19 +106,7 @@ function retrySync(){
   if(!syncReady){stopSync?.();watchState(id);}
   else{syncFailed=false;flush();}
 }
-let dialog, accountButton, accountStep='account', loginExtra='', noticeTimer, transferNoticeUid=null;
-// Keep this decision independent from rendering, so login/transfer/skip can be tested without Firebase.
-export function accountView({registered, step, ready, hasPrior, hasChanges, open}){
-  if(!registered)return 'intro';
-  if(step==='keep'&&open){
-    if(ready&&!hasChanges)return 'finish';
-    return 'keep';
-  }
-  if(step==='signed-in'&&open){
-    return (ready?hasChanges:hasPrior)?'keep':'finish';
-  }
-  return 'connected';
-}
+let dialog, accountButton, loginExtra='', noticeTimer;
 function setAccountMessage(message){
   if(dialog)dialog.querySelector('[data-cloud-message]').textContent=message;
 }
@@ -130,21 +118,9 @@ function showAccountNotice(message){
 }
 function finishAccount(message=''){
   const extra=loginExtra;
-  loginExtra='';accountStep='account';
+  loginExtra='';
   if(dialog?.open)dialog.close();
   if(message||extra)showAccountNotice([message,extra].filter(Boolean).join(' '));
-}
-function updateTransferNotice(){
-  if(!transferNoticeUid)return;
-  const id=transferNoticeUid;
-  if(state().active()!==id){transferNoticeUid=null;return;}
-  if(syncFailed){
-    transferNoticeUid=null;
-    showAccountNotice('ההתקדמות נשמרה במכשיר. השמירה בחשבון טרם הושלמה.');
-  }else if(!state().pending(id).length){
-    transferNoticeUid=null;
-    showAccountNotice('ההתקדמות נשמרה בחשבון שלך.');
-  }
 }
 function renderAccount(){
   if(!dialog||!accountButton)return;
@@ -153,43 +129,26 @@ function renderAccount(){
   accountButton.title=registered?'החשבון האישי שלי':'אזור אישי — התחברות לבחירה';
   const id=state()?.active();
   const pending=id?state().pending(id).length:0;
-  updateTransferNotice();
   if(!dialog.open)return;
-  const hasPrior=!!state()?.priorProgress().length;
-  const hasChanges=!!id&&syncReady&&state().guestChanges().length>0;
-  const view=accountView({registered,step:accountStep,ready:syncReady,hasPrior,hasChanges,open:dialog.open});
-  if(view==='finish'){
-    finishAccount('התחברת בהצלחה. אפשר להמשיך ללמוד.');
-    return;
-  }
-  if(view==='keep')accountStep='keep';
-  dialog.querySelector('[data-cloud-intro]').hidden=view!=='intro';
-  dialog.querySelector('[data-cloud-connected]').hidden=view!=='connected';
-  dialog.querySelector('[data-cloud-keep]').hidden=view!=='keep';
-  dialog.querySelector('#study-account-title').textContent=view==='keep'?'התחברת בהצלחה':'האזור האישי שלי';
+  dialog.querySelector('[data-cloud-intro]').hidden=registered;
+  dialog.querySelector('[data-cloud-connected]').hidden=!registered;
   const google=dialog.querySelector('[data-cloud-google]');
   google.disabled=!api||authBusy;
   google.textContent=authBusy?'מתחבר…':'התחברות עם Google';
   dialog.querySelector('[data-cloud-logout]').disabled=authBusy;
-  const transfer=dialog.querySelector('[data-cloud-transfer]');
-  transfer.hidden=!(syncReady?hasChanges:hasPrior);transfer.disabled=authBusy;
   const retry=dialog.querySelector('[data-cloud-retry]');
   retry.hidden=!registered||!syncFailed;retry.disabled=authBusy;
-  dialog.querySelector('[data-cloud-save]').disabled=authBusy||!syncReady;
   dialog.querySelector('[data-cloud-user]').textContent=registered?(user.displayName||'חשבון Google'):'';
-  dialog.querySelector('[data-cloud-status]').textContent=syncFailed?'השמירה בחשבון טרם הושלמה. אפשר לנסות שוב.'
+  dialog.querySelector('[data-cloud-status]').textContent=syncFailed?'החיבור לחשבון נקטע. השינויים ממתינים במכשיר ויישמרו כשהחיבור יחזור.'
     : !syncReady?'טוען את ההתקדמות מהחשבון…'
     : pending?'שומר את ההתקדמות בחשבון…':'ההתקדמות נשמרת בחשבון שלך.';
-  dialog.querySelector('[data-cloud-keep-status]').textContent=syncReady?''
-    : syncFailed?'לא ניתן לשמור כרגע. אפשר לחזור ללימודים ולשמור מאוחר יותר מהאזור האישי.'
-    :'בודק את ההתקדמות שכבר שמורה בחשבון…';
 }
 function setupAccount(){
   accountButton=document.getElementById('study-account-btn');
   dialog=document.getElementById('study-account-dialog');
   if(!accountButton||!dialog)return;
   accountButton.addEventListener('click',()=>{
-    setAccountMessage('');accountStep='account';loginExtra='';
+    setAccountMessage('');loginExtra='';
     if(!dialog.open)dialog.showModal();renderAccount();
     start().then(renderAccount).catch(()=>setAccountMessage('לא ניתן להתחבר כרגע. אפשר להמשיך ללמוד בלי חשבון.'));
   });
@@ -197,26 +156,32 @@ function setupAccount(){
   for(const selector of ['[data-cloud-close]','[data-cloud-continue]','[data-cloud-return]','[data-cloud-personal-link]']){
     dialog.querySelector(selector).addEventListener('click',close);
   }
-  dialog.addEventListener('close',()=>{if(!dialog.open){accountStep='account';loginExtra='';}});
+  dialog.addEventListener('close',()=>{if(!dialog.open)loginExtra='';});
   dialog.querySelector('[data-cloud-google]').addEventListener('click',async()=>{
     if(!api||authBusy)return;
     authBusy=true;renderAccount();setAccountMessage('');
     const a=api, provider=new a.GoogleAuthProvider();
-    const old=a.auth.currentUser;
+    const old=a.auth.currentUser, wasAnonymous=old?.isAnonymous===true;
     try{
-      let result;
-      if(old?.isAnonymous){
-        try{result=await a.linkWithPopup(old,provider);}
+      let result, firstAccount=false;
+      if(wasAnonymous){
+        try{result=await a.linkWithPopup(old,provider);firstAccount=true;}
         catch(error){
           const credential=a.GoogleAuthProvider.credentialFromError(error);
           if(error.code!=='auth/credential-already-in-use'||!credential)throw error;
           result=await a.signInWithCredential(a.auth,credential);
           loginExtra='המלצות שניתנו לפני ההתחברות נשארות נפרדות.';
         }
-      }else result=await a.signInWithPopup(a.auth,provider);
+      }else{
+        result=await a.signInWithPopup(a.auth,provider);
+        firstAccount=a.getAdditionalUserInfo(result)?.isNewUser===true;
+      }
       applyAuth(result.user);
-      if(dialog.open){accountStep='signed-in';}
-      else finishAccount('התחברת בהצלחה.');
+      // Account creation is the only transfer point. Restores and existing accounts
+      // always use their own progress, including on a different device.
+      const count=firstAccount?state().initializeAccount():0;
+      finishAccount('התחברת בהצלחה. אפשר להמשיך ללמוד.');
+      if(count){notify('study-account-change');scheduleSync();}
     }catch(error){
       setAccountMessage(error.code==='auth/popup-blocked'
         ? 'הדפדפן חסם את חלון ההתחברות. אפשר לפתוח את האתר ב-Safari או Chrome ולנסות שוב.'
@@ -233,20 +198,6 @@ function setupAccount(){
     catch(_){setAccountMessage('לא הצלחנו להתנתק. נסו שוב.');}
     finally{authBusy=false;renderAccount();}
   });
-  dialog.querySelector('[data-cloud-transfer]').addEventListener('click',()=>{
-    if(!state().active()||authBusy)return;
-    setAccountMessage('');accountStep='keep';renderAccount();
-    if(!syncReady)retrySync();
-  });
-  dialog.querySelector('[data-cloud-save]').addEventListener('click',()=>{
-    if(!state().active()||!syncReady||authBusy||accountStep!=='keep')return;
-    accountStep='account'; // local write events must not restart or close the keep step mid-import
-    const count=state().importGuest();
-    transferNoticeUid=count?state().active():null;
-    finishAccount(count?'ההתקדמות נוספה. שומר אותה בחשבון…':'ההתקדמות כבר שמורה בחשבון שלך.');
-    if(count){notify('study-account-change');scheduleSync();}
-  });
-  dialog.querySelector('[data-cloud-skip]').addEventListener('click',()=>finishAccount('החשבון מחובר. אפשר להמשיך ללמוד.'));
   dialog.querySelector('[data-cloud-retry]').addEventListener('click',retrySync);
   renderAccount();
   // Restore an existing session asynchronously; never open a modal automatically on reload.

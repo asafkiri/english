@@ -23,9 +23,9 @@
   window.gtag('config', 'G-2VK9HT5J62', { send_page_view: false });
 </script>
 <link rel="stylesheet" href="assets/study-cloud.css?v=2">
-<script defer src="assets/study-state.js?v=2"></script>
-<script defer src="assets/app.js?v=cloud2"></script>
-<script type="module" src="assets/study-cloud.mjs?v=cloud2"></script>
+<script defer src="assets/study-state.js?v=3"></script>
+<script defer src="assets/app.js?v=cloud3"></script>
+<script type="module" src="assets/study-cloud.mjs?v=cloud3"></script>
 </head>
 <body>
 <header class="site-header">
@@ -57,6 +57,7 @@
   <div data-cloud-intro>
     <p class="cloud-lead">לומדים מכל מכשיר, ממשיכים מאיפה שעצרנו.</p>
     <p>התחברות עם Google שומרת את ההתקדמות והשאלות שלך בחשבון האישי.</p>
+    <p class="small muted">ביצירת החשבון, ההתקדמות שצברת כאן מצטרפת אליו אוטומטית. מכאן והלאה ההתקדמות נשמרת בחשבון שלך.</p>
     <div class="cloud-actions">
       <button type="button" class="btn cloud-primary" data-cloud-google disabled>התחברות עם Google</button>
       <button type="button" class="btn ghost" data-cloud-continue>המשך ללימודים ללא התחברות</button>
@@ -69,20 +70,9 @@
     <div class="cloud-actions">
       <button type="button" class="btn cloud-primary" data-cloud-return>חזרה ללימודים</button>
       <a class="btn ghost" href="#/exams/personal" data-cloud-personal-link>השאלות שלי</a>
-      <button type="button" class="btn ghost" data-cloud-transfer hidden>לשמור גם את ההתקדמות מהמכשיר הזה</button>
-      <button type="button" class="btn ghost" data-cloud-retry hidden>נסה לשמור שוב</button>
+      <button type="button" class="btn ghost" data-cloud-retry hidden>ניסיון חיבור מחדש</button>
     </div>
     <div class="cloud-account-bottom"><button type="button" class="cloud-text-button" data-cloud-logout>התנתקות מהחשבון</button></div>
-  </div>
-  <div data-cloud-keep hidden>
-    <p class="cloud-lead">כבר למדת במכשיר הזה?</p>
-    <p>אפשר לשמור בחשבון שלך גם את ההתקדמות שכבר צברת כאן, כדי להמשיך ממנה בכל מכשיר.</p>
-    <p class="small muted" data-cloud-keep-status role="status"></p>
-    <div class="cloud-actions">
-      <button type="button" class="btn cloud-primary" data-cloud-save disabled>כן, לשמור ולהמשיך ללימודים</button>
-      <button type="button" class="btn ghost" data-cloud-skip>להמשיך בלי לשמור את ההתקדמות הקודמת</button>
-    </div>
-    <p class="small muted">אם זה מכשיר משותף וההתקדמות אינה שלך, בחר להמשיך בלי לשמור.</p>
   </div>
   <p data-cloud-message class="small muted" role="status"></p>
 </dialog>
