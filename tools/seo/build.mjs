@@ -187,6 +187,7 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
     if (files.has(outputPath)) throw new Error('Duplicate output: ' + outputPath);
     description = clip(textOf(description));
     const breadcrumbs = [{path:'study/', title:'חומרי הלימוד'},...crumbs,{path,title}];
+    const sectionLink = (target, label) => path === target ? '' : link(path, target, label);
     const schema = {'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','@id':canonical, url:canonical, name:title, description, inLanguage:'he',isPartOf:{'@type':'WebSite',name:SITE_NAME,url:baseUrl}},
       {'@type':'BreadcrumbList',itemListElement:breadcrumbs.filter((item,i,list) => i === 0 || item.path !== list[i-1].path).map((item,i)=>({'@type':'ListItem',position:i+1,name:item.title,item:new URL(item.path,baseUrl).href}))}
@@ -221,15 +222,15 @@ ${analytics}
 <a class="seo-skip" href="#main">דלג לתוכן</a>
 <header class="seo-header"><div class="container">
 ${link(path,'',`<img src="${localHref(path,'assets/icon.svg')}" alt="" width="32" height="32"><span>${SITE_NAME}</span>`,'seo-brand')}
-<nav aria-label="ניווט ראשי">${link(path,'study/','כל השיעורים')}${link(path,'exams/','מבחני מה״ט')}${link(path,'autocad/','AutoCAD')}</nav>
+<nav aria-label="ניווט ראשי">${sectionLink('study/','כל השיעורים')}${sectionLink('exams/','מבחני מה״ט')}${sectionLink('autocad/','AutoCAD')}</nav>
 </div></header>
 <main class="container" id="main">
-<nav class="seo-breadcrumbs" aria-label="מיקום באתר">${breadcrumbs.slice(0,-1).map(item=>link(path,item.path,esc(item.title))).join('<span aria-hidden="true"> / </span>')}</nav>
+${path === 'study/' ? '' : `<nav class="seo-breadcrumbs" aria-label="מיקום באתר">${breadcrumbs.slice(0,-1).map(item=>link(path,item.path,esc(item.title))).join('<span aria-hidden="true"> / </span>')}</nav>`}
 <header class="seo-title"><h1>${esc(title)}</h1><p class="muted">${esc(description)}</p></header>
 <aside class="seo-open"><a class="btn" href="${esc(appHref(path,route))}">פתיחה באתר הלימודים</a><p>לתרגול, להדמיות ולשמירת ההתקדמות.</p></aside>
 ${body}
 </main>
-<footer class="seo-footer container">${link(path,'study/','לכל חומרי הלימוד')} · <a href="${esc(appHref(path,route))}">המשך באתר הלימודים</a></footer>
+<footer class="seo-footer container">${path === 'study/' ? '' : link(path,'study/','לכל חומרי הלימוד') + ' · '}<a href="${esc(appHref(path,route))}">המשך באתר הלימודים</a></footer>
 </body>
 </html>
 `;

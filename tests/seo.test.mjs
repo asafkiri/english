@@ -96,6 +96,12 @@ test('public reading pages have unique metadata and real content without an app 
   }
 });
 
+test('the interactive footer keeps contact without sending readers to the directory', () => {
+  const footer = read('index.html').match(/<footer class="site-contact">([\s\S]*?)<\/footer>/)[1];
+  assert.match(footer, /id="contact-link"/);
+  assert.doesNotMatch(footer, /href="(?:\.\/)?study\//);
+});
+
 test('search pages form a crawlable link graph from the homepage', () => {
   const visited = new Set();
   const queue = ['index.html'];
@@ -109,6 +115,7 @@ test('search pages form a crawlable link graph from the homepage', () => {
       if (tag !== 'a' || attribute !== 'href') continue;
       const url = new URL(value, fileUrl(path));
       if (url.hash.startsWith('#/')) continue;
+      assert.notEqual(url.href, fileUrl(path).href, `${path}: redundant link to the current page`);
       const target = localFile(url);
       if (htmlFiles.has(target) && !visited.has(target)) queue.push(target);
     }
