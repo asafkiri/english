@@ -106,43 +106,98 @@ function retrySync(){
   if(!syncReady){stopSync?.();watchState(id);}
   else{syncFailed=false;flush();}
 }
-let dialog, accountButton;
+let dialog, accountButton, accountStep='account', loginExtra='', noticeTimer, transferNoticeUid=null;
+// Keep this decision independent from rendering, so login/transfer/skip can be tested without Firebase.
+export function accountView({registered, step, ready, hasPrior, hasChanges, open}){
+  if(!registered)return 'intro';
+  if(step==='keep'&&open){
+    if(ready&&!hasChanges)return 'finish';
+    return 'keep';
+  }
+  if(step==='signed-in'&&open){
+    return (ready?hasChanges:hasPrior)?'keep':'finish';
+  }
+  return 'connected';
+}
 function setAccountMessage(message){
   if(dialog)dialog.querySelector('[data-cloud-message]').textContent=message;
+}
+function showAccountNotice(message){
+  const el=document.getElementById('study-cloud-notice');
+  if(!el)return;
+  clearTimeout(noticeTimer);el.textContent=message;el.hidden=false;
+  noticeTimer=setTimeout(()=>{el.hidden=true;},6500);
+}
+function finishAccount(message=''){
+  const extra=loginExtra;
+  loginExtra='';accountStep='account';
+  if(dialog?.open)dialog.close();
+  if(message||extra)showAccountNotice([message,extra].filter(Boolean).join(' '));
+}
+function updateTransferNotice(){
+  if(!transferNoticeUid)return;
+  const id=transferNoticeUid;
+  if(state().active()!==id){transferNoticeUid=null;return;}
+  if(syncFailed){
+    transferNoticeUid=null;
+    showAccountNotice('ההתקדמות נשמרה במכשיר. השמירה בחשבון טרם הושלמה.');
+  }else if(!state().pending(id).length){
+    transferNoticeUid=null;
+    showAccountNotice('ההתקדמות נשמרה בחשבון שלך.');
+  }
 }
 function renderAccount(){
   if(!dialog||!accountButton)return;
   const registered=!!user&&!user.isAnonymous;
   accountButton.classList.toggle('cloud-connected',registered);
-  accountButton.title=registered?'החשבון האישי שלי':'אזור אישי — התחברות אופציונלית';
-  const google=dialog.querySelector('[data-cloud-google]');
-  const logout=dialog.querySelector('[data-cloud-logout]');
-  const transfer=dialog.querySelector('[data-cloud-transfer]');
-  const retry=dialog.querySelector('[data-cloud-retry]');
-  google.hidden=registered;google.disabled=!api||authBusy;
-  logout.hidden=!registered;logout.disabled=authBusy;
-  transfer.hidden=!registered;transfer.disabled=authBusy||!syncReady;
-  retry.hidden=!registered||!syncFailed;retry.disabled=authBusy;
-  dialog.querySelector('[data-cloud-user]').textContent=registered?(user.displayName||'חשבון Google מחובר'):'לומדים גם בלי חשבון';
+  accountButton.title=registered?'החשבון האישי שלי':'אזור אישי — התחברות לבחירה';
   const id=state()?.active();
   const pending=id?state().pending(id).length:0;
-  dialog.querySelector('[data-cloud-status]').textContent=registered
-    ? syncFailed?'הסנכרון טרם הושלם. הנתונים נשמרים במכשיר; אפשר לנסות שוב.'
-      : !syncReady?'טוען את ההתקדמות מהענן…'
-      : pending?'שומר את ההתקדמות בענן…':'החשבון מחובר והסנכרון פעיל.'
-    : 'ללא התחברות, ההתקדמות האישית נשמרת בדפדפן הזה.';
+  updateTransferNotice();
+  if(!dialog.open)return;
+  const hasPrior=!!state()?.priorProgress().length;
+  const hasChanges=!!id&&syncReady&&state().guestChanges().length>0;
+  const view=accountView({registered,step:accountStep,ready:syncReady,hasPrior,hasChanges,open:dialog.open});
+  if(view==='finish'){
+    finishAccount('התחברת בהצלחה. אפשר להמשיך ללמוד.');
+    return;
+  }
+  if(view==='keep')accountStep='keep';
+  dialog.querySelector('[data-cloud-intro]').hidden=view!=='intro';
+  dialog.querySelector('[data-cloud-connected]').hidden=view!=='connected';
+  dialog.querySelector('[data-cloud-keep]').hidden=view!=='keep';
+  dialog.querySelector('#study-account-title').textContent=view==='keep'?'התחברת בהצלחה':'האזור האישי שלי';
+  const google=dialog.querySelector('[data-cloud-google]');
+  google.disabled=!api||authBusy;
+  google.textContent=authBusy?'מתחבר…':'התחברות עם Google';
+  dialog.querySelector('[data-cloud-logout]').disabled=authBusy;
+  const transfer=dialog.querySelector('[data-cloud-transfer]');
+  transfer.hidden=!(syncReady?hasChanges:hasPrior);transfer.disabled=authBusy;
+  const retry=dialog.querySelector('[data-cloud-retry]');
+  retry.hidden=!registered||!syncFailed;retry.disabled=authBusy;
+  dialog.querySelector('[data-cloud-save]').disabled=authBusy||!syncReady;
+  dialog.querySelector('[data-cloud-user]').textContent=registered?(user.displayName||'חשבון Google'):'';
+  dialog.querySelector('[data-cloud-status]').textContent=syncFailed?'השמירה בחשבון טרם הושלמה. אפשר לנסות שוב.'
+    : !syncReady?'טוען את ההתקדמות מהחשבון…'
+    : pending?'שומר את ההתקדמות בחשבון…':'ההתקדמות נשמרת בחשבון שלך.';
+  dialog.querySelector('[data-cloud-keep-status]').textContent=syncReady?''
+    : syncFailed?'לא ניתן לשמור כרגע. אפשר לחזור ללימודים ולשמור מאוחר יותר מהאזור האישי.'
+    :'בודק את ההתקדמות שכבר שמורה בחשבון…';
 }
 function setupAccount(){
   accountButton=document.getElementById('study-account-btn');
   dialog=document.getElementById('study-account-dialog');
   if(!accountButton||!dialog)return;
   accountButton.addEventListener('click',()=>{
-    setAccountMessage('');
-    dialog.showModal();renderAccount();
-    start().then(renderAccount).catch(()=>setAccountMessage('לא ניתן להתחבר ל-Firebase כרגע. אפשר להמשיך ללמוד ללא חשבון.'));
+    setAccountMessage('');accountStep='account';loginExtra='';
+    if(!dialog.open)dialog.showModal();renderAccount();
+    start().then(renderAccount).catch(()=>setAccountMessage('לא ניתן להתחבר כרגע. אפשר להמשיך ללמוד בלי חשבון.'));
   });
-  dialog.querySelector('[data-cloud-close]').addEventListener('click',()=>dialog.close());
-  dialog.querySelector('[data-cloud-personal-link]').addEventListener('click',()=>dialog.close());
+  const close=()=>finishAccount();
+  for(const selector of ['[data-cloud-close]','[data-cloud-continue]','[data-cloud-return]','[data-cloud-personal-link]']){
+    dialog.querySelector(selector).addEventListener('click',close);
+  }
+  dialog.addEventListener('close',()=>{if(!dialog.open){accountStep='account';loginExtra='';}});
   dialog.querySelector('[data-cloud-google]').addEventListener('click',async()=>{
     if(!api||authBusy)return;
     authBusy=true;renderAccount();setAccountMessage('');
@@ -156,10 +211,12 @@ function setupAccount(){
           const credential=a.GoogleAuthProvider.credentialFromError(error);
           if(error.code!=='auth/credential-already-in-use'||!credential)throw error;
           result=await a.signInWithCredential(a.auth,credential);
-          setAccountMessage('נכנסת לחשבון קיים. המלצות מהחשבון האורח הקודם אינן מועברות אוטומטית.');
+          loginExtra='המלצות שניתנו לפני ההתחברות נשארות נפרדות.';
         }
       }else result=await a.signInWithPopup(a.auth,provider);
       applyAuth(result.user);
+      if(dialog.open){accountStep='signed-in';}
+      else finishAccount('התחברת בהצלחה.');
     }catch(error){
       setAccountMessage(error.code==='auth/popup-blocked'
         ? 'הדפדפן חסם את חלון ההתחברות. אפשר לפתוח את האתר ב-Safari או Chrome ולנסות שוב.'
@@ -168,24 +225,31 @@ function setupAccount(){
     }finally{authBusy=false;renderAccount();}
   });
   dialog.querySelector('[data-cloud-logout]').addEventListener('click',async()=>{
-    if(authBusy||!api)return;
-    if(state().pending(state().active()).length &&
-        !confirm('יש שינויים שטרם סונכרנו. הם יישארו במכשיר ויישלחו בפעם הבאה שתתחברו לאותו חשבון. להתנתק בכל זאת?'))return;
+    if(authBusy||!api||!state().active())return;
+    const pending=state().pending(state().active()).length;
+    if(!confirm(pending?'יש שינויים שטרם נשמרו בחשבון. הם יישארו במכשיר ויישלחו בפעם הבאה שתתחבר לאותו חשבון. להתנתק?':'להתנתק מהחשבון? ההתקדמות שכבר נשמרה תישאר בחשבון שלך.'))return;
     authBusy=true;renderAccount();
-    try{await api.signOut(api.auth);applyAuth(null);setAccountMessage('התנתקת. מצב האורח נפרד מהחשבון האישי.');}
+    try{await api.signOut(api.auth);applyAuth(null);finishAccount('התנתקת מהחשבון. אפשר להמשיך ללמוד.');}
     catch(_){setAccountMessage('לא הצלחנו להתנתק. נסו שוב.');}
     finally{authBusy=false;renderAccount();}
   });
   dialog.querySelector('[data-cloud-transfer]').addEventListener('click',()=>{
-    if(!state().active()||!syncReady)return;
-    if(!confirm('להוסיף לחשבון את ההתקדמות שנשמרה ללא התחברות בדפדפן הזה? נתוני האורח יישארו במכשיר.'))return;
-    const count=state().importGuest();
-    setAccountMessage(count?'ההתקדמות נוספה לחשבון וממתינה לסנכרון.':'אין התקדמות חדשה לייבוא.');
-    notify('study-account-change');renderAccount();
+    if(!state().active()||authBusy)return;
+    setAccountMessage('');accountStep='keep';renderAccount();
+    if(!syncReady)retrySync();
   });
+  dialog.querySelector('[data-cloud-save]').addEventListener('click',()=>{
+    if(!state().active()||!syncReady||authBusy||accountStep!=='keep')return;
+    accountStep='account'; // local write events must not restart or close the keep step mid-import
+    const count=state().importGuest();
+    transferNoticeUid=count?state().active():null;
+    finishAccount(count?'ההתקדמות נוספה. שומר אותה בחשבון…':'ההתקדמות כבר שמורה בחשבון שלך.');
+    if(count){notify('study-account-change');scheduleSync();}
+  });
+  dialog.querySelector('[data-cloud-skip]').addEventListener('click',()=>finishAccount('החשבון מחובר. אפשר להמשיך ללמוד.'));
   dialog.querySelector('[data-cloud-retry]').addEventListener('click',retrySync);
   renderAccount();
-  // Restore an existing session asynchronously; browsing doesn't need auth.
+  // Restore an existing session asynchronously; never open a modal automatically on reload.
   start().then(renderAccount).catch(()=>{});
   window.addEventListener('study-state-write',()=>{scheduleSync();renderAccount();});
   window.addEventListener('online',retrySync);

@@ -103,14 +103,27 @@
     }
     return remote; // An existing account's last reading location takes precedence.
   }
-  function importGuest() {
-    if (!uid) return 0;
-    let count=0;
-    for (const {key,value} of guestEntries()) {
-      const merged=merge(key,value,get(key));
-      if (JSON.stringify(merged)!==JSON.stringify(get(key))) { set(key,merged); count++; }
-    }
-    return count;
+  // Empty or cleared practice marks are not an earlier learning record worth offering.
+  function priorProgress() {
+    return guestEntries().filter(({key,value}) => {
+      if (key === 'autocad-learned') return Array.isArray(value) && value.length>0;
+      if (key.startsWith(STUDY+'exam.')) return value.saved===true || value.solved===true;
+      if (key.startsWith(STUDY+'read.')) return Number(value.max)>0;
+      if (key.startsWith(STUDY+'quiz.')) return Number(value.total)>0;
+      return key===STUDY+'last' && typeof value.key==='string';
+    });
   }
-  g.studyState = {supports:supported,get,set,activate,active:()=>uid,pending,record,putRemote,ack,guestEntries,importGuest,merge};
+  function guestChanges() {
+    if (!uid) return [];
+    return priorProgress().flatMap(({key,value}) => {
+      const current=get(key), merged=merge(key,value,current);
+      return JSON.stringify(merged)!==JSON.stringify(current)?[{key,value:merged}]:[];
+    });
+  }
+  function importGuest() {
+    const changes=guestChanges();
+    for (const {key,value} of changes) set(key,value);
+    return changes.length;
+  }
+  g.studyState = {supports:supported,get,set,activate,active:()=>uid,pending,record,putRemote,ack,guestEntries,priorProgress,guestChanges,importGuest,merge};
 })(globalThis);

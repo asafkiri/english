@@ -22,10 +22,10 @@
   window.gtag('js', new Date());
   window.gtag('config', 'G-2VK9HT5J62', { send_page_view: false });
 </script>
-<link rel="stylesheet" href="assets/study-cloud.css?v=1">
-<script defer src="assets/study-state.js?v=1"></script>
-<script defer src="assets/app.js?v=cloud1"></script>
-<script type="module" src="assets/study-cloud.mjs?v=cloud1"></script>
+<link rel="stylesheet" href="assets/study-cloud.css?v=2">
+<script defer src="assets/study-state.js?v=2"></script>
+<script defer src="assets/app.js?v=cloud2"></script>
+<script type="module" src="assets/study-cloud.mjs?v=cloud2"></script>
 </head>
 <body>
 <header class="site-header">
@@ -50,20 +50,43 @@
   <a id="contact-link" href="mailto:kiriasaf116@gmail.com">שליחת הודעה לאסף קירי, מנהל האתר</a>
 </footer>
 <dialog class="cloud-dialog" id="study-account-dialog" aria-labelledby="study-account-title">
-  <div class="cloud-dialog-head"><h2 id="study-account-title">האזור האישי שלי</h2><button type="button" class="icon-btn" data-cloud-close aria-label="סגירה">×</button></div>
-  <p><strong data-cloud-user>לומדים גם בלי חשבון</strong></p>
-  <p>כל חומרי הלימוד פתוחים לכולם. חשבון אישי אופציונלי מאפשר לסנכרן התקדמות בשיעורים, תרגול AutoCAD, שאלות שסומנו כפתורות ושאלות מועדפות בין המחשב לטלפון.</p>
-  <p class="small muted" data-cloud-status role="status">טוען…</p>
-  <div class="cloud-actions">
-    <button type="button" class="btn" data-cloud-google disabled>התחברות או פתיחת חשבון עם Google</button>
-    <button type="button" class="btn ghost" data-cloud-transfer hidden>ייבוא התקדמות האורח מהמכשיר</button>
-    <button type="button" class="btn ghost" data-cloud-retry hidden>נסה לסנכרן שוב</button>
-    <button type="button" class="btn ghost" data-cloud-logout hidden>התנתקות</button>
-    <a class="btn ghost" href="#/exams/personal" data-cloud-personal-link>השאלות שלי</a>
+  <div class="cloud-dialog-head">
+    <h2 id="study-account-title">האזור האישי שלי</h2>
+    <button type="button" class="icon-btn" data-cloud-close aria-label="סגירה">×</button>
+  </div>
+  <div data-cloud-intro>
+    <p class="cloud-lead">לומדים מכל מכשיר, ממשיכים מאיפה שעצרנו.</p>
+    <p>התחברות עם Google שומרת את ההתקדמות והשאלות שלך בחשבון האישי.</p>
+    <div class="cloud-actions">
+      <button type="button" class="btn cloud-primary" data-cloud-google disabled>התחברות עם Google</button>
+      <button type="button" class="btn ghost" data-cloud-continue>המשך ללימודים ללא התחברות</button>
+    </div>
+    <p class="small muted">כל חומרי הלימוד פתוחים לכולם, גם בלי חשבון.</p>
+  </div>
+  <div data-cloud-connected hidden>
+    <div class="cloud-identity"><span class="cloud-check" aria-hidden="true">✓</span><div><strong data-cloud-user></strong><p class="small muted">החשבון האישי שלך מחובר</p></div></div>
+    <p class="small muted" data-cloud-status role="status">טוען את ההתקדמות…</p>
+    <div class="cloud-actions">
+      <button type="button" class="btn cloud-primary" data-cloud-return>חזרה ללימודים</button>
+      <a class="btn ghost" href="#/exams/personal" data-cloud-personal-link>השאלות שלי</a>
+      <button type="button" class="btn ghost" data-cloud-transfer hidden>לשמור גם את ההתקדמות מהמכשיר הזה</button>
+      <button type="button" class="btn ghost" data-cloud-retry hidden>נסה לשמור שוב</button>
+    </div>
+    <div class="cloud-account-bottom"><button type="button" class="cloud-text-button" data-cloud-logout>התנתקות מהחשבון</button></div>
+  </div>
+  <div data-cloud-keep hidden>
+    <p class="cloud-lead">כבר למדת במכשיר הזה?</p>
+    <p>אפשר לשמור בחשבון שלך גם את ההתקדמות שכבר צברת כאן, כדי להמשיך ממנה בכל מכשיר.</p>
+    <p class="small muted" data-cloud-keep-status role="status"></p>
+    <div class="cloud-actions">
+      <button type="button" class="btn cloud-primary" data-cloud-save disabled>כן, לשמור ולהמשיך ללימודים</button>
+      <button type="button" class="btn ghost" data-cloud-skip>להמשיך בלי לשמור את ההתקדמות הקודמת</button>
+    </div>
+    <p class="small muted">אם זה מכשיר משותף וההתקדמות אינה שלך, בחר להמשיך בלי לשמור.</p>
   </div>
   <p data-cloud-message class="small muted" role="status"></p>
-  <p class="small muted">ההמלצות מוצגות כמספר בלבד. פרטי החשבון וההתקדמות האישית אינם מוצגים לתלמידים אחרים.</p>
 </dialog>
+<div class="cloud-notice" id="study-cloud-notice" role="status" aria-live="polite" hidden></div>
 <noscript><p class="container">האתר צריך JavaScript כדי להציג את הסיכומים.</p></noscript>
 </body>
 </html>

@@ -304,7 +304,7 @@ export function prepareExamContent(container) {
     window.addEventListener('study-state-change',onChange);window.addEventListener('hashchange',()=>window.removeEventListener('study-state-change',onChange),{once:true});render();
   }
   const vote=container.querySelector('[data-study-vote]'),recommend=container.querySelector('[data-recommendation-list]');
-  if(vote||recommend)import('./study-cloud.mjs?v=cloud1').then(module=>{if(vote?.isConnected)module.mountVote(vote);if(recommend?.isConnected)module.mountRecommendations(recommend);}).catch(()=>{if(vote?.isConnected)vote.querySelector('[data-vote-status]').textContent='מערכת ההמלצות אינה זמינה כרגע.';if(recommend?.isConnected)recommend.querySelector('[data-recommend-status]').textContent='מערכת ההמלצות אינה זמינה כרגע.';});
+  if(vote||recommend)import('./study-cloud.mjs?v=cloud2').then(module=>{if(vote?.isConnected)module.mountVote(vote);if(recommend?.isConnected)module.mountRecommendations(recommend);}).catch(()=>{if(vote?.isConnected)vote.querySelector('[data-vote-status]').textContent='מערכת ההמלצות אינה זמינה כרגע.';if(recommend?.isConnected)recommend.querySelector('[data-recommend-status]').textContent='מערכת ההמלצות אינה זמינה כרגע.';});
   const report = container.querySelector('[data-report-question]');
   if (report) {
     const address = document.getElementById('contact-link').href.split('?')[0];
