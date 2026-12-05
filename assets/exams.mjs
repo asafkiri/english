@@ -227,7 +227,16 @@ function exercisePage(paper, questions, q, labels, topic, search = '') {
     title: q.title, back: linkBack(backHref, 'חזרה אל ' + backLabel),
     html: `<article class="bank-exercise">
       <a class="bank-parent" href="${root}/${paperPath(paper)}${suffix}">${paperLabel(paper)}</a>
-      <header class="page-head bank-head"><p class="muted">${paperCodes(paper)}</p><h1 tabindex="-1">שאלה ${q.number}</h1></header>
+      <header class="page-head bank-head bank-question-head">
+        <div><p class="muted">${paperCodes(paper)}</p><h1 tabindex="-1">שאלה ${q.number}</h1></div>
+        <div class="study-vote" data-study-vote="${questionId(paper,q)}">
+          <button type="button" data-vote-button aria-label="המלצה על התרגיל" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10v10H3V10zM7 10l5-7c1.7 0 2.5 1.4 2.2 3L13.5 10H19a2 2 0 0 1 2 2.4l-1.2 6a2 2 0 0 1-2 1.6H7"/></svg>
+            <span data-vote-label>ממליץ</span><span class="study-vote-count" data-vote-count aria-hidden="true">—</span>
+          </button>
+          <p data-vote-status role="status"></p>
+        </div>
+      </header>
       <section class="card bank-original" aria-label="השאלה המקורית של מה״ט">
       ${q.original ? originalPages(paper, q) : q.prompt}
       <p class="bank-source-line"><span class="small muted">© מה״ט, משרד העבודה</span>${sourceLink(paper, q.page)}${continuations.map(page => sourceLink(paper, page, true)).join('')}</p></section>
@@ -237,7 +246,6 @@ function exercisePage(paper, questions, q, labels, topic, search = '') {
       ${q.solution}${key}
       <p class="small muted">ייתכנו טעויות בפתרון. מצאתם טעות? נשמח אם <a data-report-question href="#contact-link" data-paper="${paperLabel(paper)}" data-question="${q.number}" data-path="${root}/${paperPath(paper)}/${q.number}">תדווחו לנו</a>.</p></div></details>
       <div class="study-question-flags" data-study-flags="${questionId(paper,q)}" aria-label="סימונים אישיים"><button type="button" data-flag="saved" aria-pressed="false">שמירה לתרגול</button><button type="button" data-flag="solved" aria-pressed="false">סימון כשאלה שנפתרה</button></div>
-      <section class="card study-vote" data-study-vote="${questionId(paper,q)}"><h2>התרגיל היה מאתגר ולמדת ממנו הרבה?</h2><p>המלץ לחברים שלך לתרגל אותו גם. אין צורך לפתוח חשבון.</p><button type="button" data-vote-button aria-pressed="false" disabled>ממליץ על התרגיל</button><p class="small muted" data-vote-count aria-live="polite">טוען המלצות…</p><p data-vote-status role="status"></p></section>
       ${topicLinks(q, labels)}
       <nav class="bank-nearby" aria-label="שאלות סמוכות באותו מבחן">${nav}</nav>
       ${q.original ? pageViewer : ''}</article>`
@@ -304,7 +312,7 @@ export function prepareExamContent(container) {
     window.addEventListener('study-state-change',onChange);window.addEventListener('hashchange',()=>window.removeEventListener('study-state-change',onChange),{once:true});render();
   }
   const vote=container.querySelector('[data-study-vote]'),recommend=container.querySelector('[data-recommendation-list]');
-  if(vote||recommend)import('./study-cloud.mjs?v=cloud3').then(module=>{if(vote?.isConnected)module.mountVote(vote);if(recommend?.isConnected)module.mountRecommendations(recommend);}).catch(()=>{if(vote?.isConnected)vote.querySelector('[data-vote-status]').textContent='מערכת ההמלצות אינה זמינה כרגע.';if(recommend?.isConnected)recommend.querySelector('[data-recommend-status]').textContent='מערכת ההמלצות אינה זמינה כרגע.';});
+  if(vote||recommend)import('./study-cloud.mjs?v=cloud4').then(module=>{if(vote?.isConnected)module.mountVote(vote);if(recommend?.isConnected)module.mountRecommendations(recommend);}).catch(()=>{if(vote?.isConnected){const status=vote.querySelector('[data-vote-status]');status.textContent='ההמלצות לא זמינות כרגע.';status.classList.add('is-error');}if(recommend?.isConnected)recommend.querySelector('[data-recommend-status]').textContent='מערכת ההמלצות אינה זמינה כרגע.';});
   const report = container.querySelector('[data-report-question]');
   if (report) {
     const address = document.getElementById('contact-link').href.split('?')[0];

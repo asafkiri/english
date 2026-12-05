@@ -217,14 +217,23 @@ export function mountVote(panel){
   let closed=false,stopCount,pressed=false,busy=false,ready=false,count=null,epoch=0;
   const qid=panel.dataset.studyVote;
   const button=panel.querySelector('[data-vote-button]');
+  const label=panel.querySelector('[data-vote-label]');
   const amount=panel.querySelector('[data-vote-count]');
   const status=panel.querySelector('[data-vote-status]');
+  const setStatus=(message,error=false)=>{
+    status.textContent=message;
+    status.classList.toggle('is-error',error);
+  };
   const render=()=>{
     if(closed||!panel.isConnected)return;
     button.disabled=!ready||busy;
     button.setAttribute('aria-pressed',String(pressed));
-    button.textContent=busy?'שומר המלצה…':pressed?'המלצתי — ביטול':'ממליץ על התרגיל';
-    amount.textContent=count===null?'מספר ההמלצות אינו זמין':count===1?'תלמיד אחד ממליץ על התרגיל':count+' תלמידים ממליצים על התרגיל';
+    label.textContent=busy?'שומר…':pressed?'המלצתי':'ממליץ';
+    amount.textContent=count===null?'—':String(count);
+    const action=pressed?'ביטול ההמלצה על התרגיל':'המלצה על התרגיל';
+    const total=count===null?'מספר ההמלצות אינו זמין':count===1?'המלצה אחת':count+' המלצות';
+    button.setAttribute('aria-label',action+'. '+total);
+    button.title=action;
   };
   async function ownVote(){
     const stamp=++epoch;
@@ -234,8 +243,8 @@ export function mountVote(panel){
       const id=a.auth.currentUser?.uid;
       const found=id?await a.getDoc(a.doc(a.db,'recommendations',qid,'votes',id)):null;
       if(closed||stamp!==epoch)return;
-      pressed=!!found?.exists();ready=true;status.textContent='';
-    }catch(_){if(!closed&&stamp===epoch)status.textContent='לא ניתן לבדוק את ההמלצה כרגע. נסו לרענן.';}
+      pressed=!!found?.exists();ready=true;setStatus('');
+    }catch(_){if(!closed&&stamp===epoch)setStatus('ההמלצות לא זמינות כרגע.',true);}
     render();
   }
   function cleanup(){
@@ -253,7 +262,7 @@ export function mountVote(panel){
   button.addEventListener('click',async()=>{
     if(busy||!ready)return;
     const desired=!pressed;
-    busy=true;status.textContent='';render();
+    busy=true;setStatus('');render();
     try{
       const voter=await ensureVoter(),a=api;
       const ref=a.doc(a.db,'recommendations',qid),vote=a.doc(ref,'votes',voter.uid);
@@ -271,9 +280,9 @@ export function mountVote(panel){
       });
       if(!closed && a.auth.currentUser?.uid===voter.uid){
         epoch++;pressed=result.pressed;count=result.count;ready=true;
-        status.textContent=pressed?'ההמלצה נשמרה. תודה!':'ההמלצה בוטלה.';
+        setStatus(pressed?'ההמלצה נשמרה. תודה!':'ההמלצה בוטלה.');
       }
-    }catch(_){if(!closed)status.textContent='השמירה נכשלה. נסו שוב כשיש חיבור לאינטרנט.';}
+    }catch(_){if(!closed)setStatus('ההמלצה לא נשמרה. נסו שוב.',true);}
     finally{busy=false;render();}
   });
   start().then(a=>{
@@ -282,7 +291,7 @@ export function mountVote(panel){
       if(!closed){const n=snap.exists()?snap.data().count:(snap.metadata.fromCache?null:0);count=Number.isInteger(n)&&n>=0?n:null;render();}
     },()=>{count=null;render();});
     return ownVote();
-  }).catch(()=>{if(!closed){status.textContent='מערכת ההמלצות אינה זמינה כרגע.';render();}});
+  }).catch(()=>{if(!closed){setStatus('ההמלצות לא זמינות כרגע.',true);render();}});
   render();
 }
 export async function mountRecommendations(section){

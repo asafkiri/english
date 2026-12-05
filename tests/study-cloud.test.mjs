@@ -112,6 +112,6 @@ test('account markup has no save, skip or import step and matches the loaded mod
   assert.doesNotMatch(dialog,/אורח|ייבוא|יבוא|data-cloud-(save|skip|transfer|keep)/);
   assert.match(dialog,/data-cloud-return[^>]*>חזרה ללימודים/);
   assert.match(dialog,/class="cloud-account-bottom"><button[^>]*data-cloud-logout/);
-  assert.ok(html.includes('study-cloud.mjs?v=cloud3')&&exams.includes('study-cloud.mjs?v=cloud3'));
+  assert.ok(html.includes('study-cloud.mjs?v=cloud4')&&exams.includes('study-cloud.mjs?v=cloud4'));
   assert.ok(html.includes('study-state.js?v=3'));
 });
