@@ -2,9 +2,9 @@
 import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-icon2';
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
 import {mountRibbon} from './ribbon.mjs?v=short3';
-import {updateStatus} from './status.mjs?v=short3';
+import {updateStatus} from './status.mjs?v=dyn-icon1';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=measure2';
-import {frames,command,sourceName} from './recording.mjs?v=save-icon2';
+import {frames,command,sourceName} from './recording.mjs?v=dyn-icon1';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
