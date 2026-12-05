@@ -1,5 +1,6 @@
 // Original vector illustrations for opening and saving drawings. The yellow outline
 // and the pointer anchor share coordinates in both the player and the zoom view.
+import {original} from './save-example.mjs';
 const symbols = {
   wrench: 'M14 3a6 6 0 0 0-7 8l-5 5 4 4 5-5a6 6 0 0 0 8-7l-4 4-4-4z',
   sheets: 'M3 7V2h15v4 M6 10V5h15v14h-3 M2 9h14v13H2z M5 13h8m-8 4h5',
@@ -144,7 +145,7 @@ function templatePicker(metric) {
 }
 
 export function saveDrawingDiagram(stage,filename) {
-  const files=['BLOCKS','Fonts','טמפלט חשמל','שיעור 2'].map((name,i)=>{
+  const files=['BLOCKS','Fonts',original+'.dwg'].map((name,i)=>{
     const y=106+i*24;
     return glyph(i<2?'folder':'dwg',165,y,21)+label(188,y+16,name,15);
   }).join('');
@@ -153,7 +154,7 @@ export function saveDrawingDiagram(stage,filename) {
     label(466,331,'Options',14)+box(472,357,15,15,'#fcfcfc','#858585',2)+
     label(491,369,'Update sheet and view',14)+label(491,386,'thumbnails now',14);
   const selected=stage==='select';
-  const nameField=(selected?box(251,527,92,18,'#0078d4','none',0):'')+
+  const nameField=(selected?box(251,527,64,18,'#0078d4','none',0):'')+
     `<text data-save-name="" x="252" y="541" font-size="14" fill="${selected?'white':'#151515'}">${filename}</text>`;
   let highlight=focus(247,523,391,26,447,539), target='File name';
   if(stage==='desktop'){

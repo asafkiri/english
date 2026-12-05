@@ -1,7 +1,8 @@
+import {filePictures} from './apartment-sim/save-example.mjs';
 import {shape} from './apartment-sim/geometry.mjs';
 import {coordinateGuideMarkup} from './apartment-sim/dynamic-input-example.mjs?v=dyn-full3';
-import {guides, recording} from './apartment-sim/commands.mjs?v=dyn-full3';
-import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=dyn-full3';
+import {guides, recording} from './apartment-sim/commands.mjs?v=save-pair1';
+import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=save-pair1';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
 // The AutoCAD commands folder: one page per command, with what it does, where its button is, what the command line asks,
@@ -132,7 +133,7 @@ const original = [
 // Keep variants adjacent. Start with a drawable example before the remaining controls.
 const all = [...original, ...guides];
 const order = {
-  basics:['new','line','save','zoom-pan','ortho','enter-esc','selection','erase'],
+  basics:['new','line','save','save-as','zoom-pan','ortho','enter-esc','selection','erase'],
   draw:['line-relative','line-polar','rectangle','rectangle-dimensions'],
   modify:['move','move-snap','copy','copy-array','copy-fit','array','array-grips','array-polar',
     'offset','offset-series','explode','trim','trim-quick','trim-one','break'],
@@ -269,6 +270,24 @@ function indexPage(defs, norm) {
   };
 }
 
+const saving = ['save','save-as'];
+function saveChoices(current) {
+  return `<section class="save-comparison" aria-label="שתי הדמיות שמירה">
+    <p>בשתי ההדמיות פתחנו את <bdi>Plan.dwg</bdi> משולחן העבודה והוספנו מחיצה. מה יישמר בכל מקרה?</p>
+    <div class="save-pair">${saving.map(id=>{
+      const c=commands.find(item=>item.id===id);
+      return `<div class="save-choice"><a class="cmd-launch" data-apartment-player aria-haspopup="dialog"
+        aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" href="assets/apartment-sim/index.html?command=${id}&amp;v=save-pair1">
+        <span class="save-label">${glyph(c.icon,'save-icon')}<bdi>${esc(c.name)}</bdi></span>
+        <strong>${id==='save'?'מעדכנים את המקור':'שומרים עותק בשם חדש'}</strong>
+        <span class="save-files">${filePictures(id)}</span>
+        <span class="save-play">▶ הפעלה · <bdi>${duration(recording(id).frames)}</bdi></span></a>
+        ${current===id?'<strong>השלבים בהמשך הדף</strong>':`<a href="${root}/${id}">לשלבים של <bdi>${esc(c.name)}</bdi></a>`}</div>`;
+    }).join('')}</div>
+    <p class="small">בשמירה הראשונה של שרטוט חדש, שני הכפתורים פותחים חלון לבחירת שם ותיקייה.</p>
+  </section>`;
+}
+
 function commandHtml(c, defs) {
   const {frames} = recording(c.id);
   const at = commands.indexOf(c), next = commands[at + 1], prev = commands[at - 1];
@@ -285,10 +304,10 @@ function commandHtml(c, defs) {
         ${c.showShortcut===false?'':`<span class="chip"><kbd><bdi>${esc(c.keys)}</bdi></kbd>${c.direct ? '' : ' ואז <kbd>Enter</kbd>'}</span>`}
         <span class="chip">${esc(group.title)}</span></p>
     </header>
-    <a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=dyn-full3">
-      ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>
+    ${saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=save-pair1">
+      ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>`}
     <div class="cmd-body">
-      <section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">שלב אחרי שלב</h2>
+      <section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">${saving.includes(c.id)?'<bdi>'+esc(c.name)+'</bdi> · ':''}שלב אחרי שלב</h2>
         <ol class="cmd-steps">${c.steps.map(([ask, answer]) => `<li>${ask ? `<code class="cmd-ask" dir="ltr">${esc(ask)}</code>` : ''}<p>${esc(answer)}</p></li>`).join('')}</ol></section>
       <section class="card cmd-section cmd-practice" aria-labelledby="practice-${c.id}"><h2 id="practice-${c.id}">נסו לבד ב־AutoCAD</h2><p>${esc(c.practice)}</p>
         <div class="cmd-learn"><button type="button" class="btn" data-learned="${c.id}" aria-pressed="false">תרגלתי</button>

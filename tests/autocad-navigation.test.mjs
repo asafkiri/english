@@ -47,3 +47,16 @@ test('commands are searchable by both names, shortcuts and supplied aliases', ()
   assert.equal(searchCommands(norm, '  TRIM  ')[0][0], 'trim');
   assert.deepEqual(searchCommands(norm, '   '), []);
 });
+
+test('both save guides offer the two recordings side by side with independent progress', async () => {
+  const index=commands.findIndex(c=>c.id==='save');
+  assert.equal(commands[index+1].id,'save-as');
+  for(const id of ['save','save-as']){
+    const {html}=await commandPage([id]);
+    assert.match(html,/class="save-pair"/);
+    assert.deepEqual([...html.matchAll(/\?command=([\w-]+)/g)].map(m=>m[1]),['save','save-as']);
+    assert.ok(html.includes('data-learned="'+id+'"'));
+    assert.ok(html.includes('href="#/autocad/'+(id==='save'?'save-as':'save')+'"'));
+  }
+  assert.equal(searchCommands(norm,'דיסקט עם עיפרון')[0][0],'save-as');
+});

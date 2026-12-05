@@ -1,8 +1,9 @@
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=dyn-full3';
+import {filePictures} from './save-example.mjs';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=save-pair1';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=dyn-full3';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=save-pair1';
 import {mountHardware} from './hardware.js?v=short3';
 import {showClickPointer,pointerProgress} from './pointer.mjs?v=dyn-full3';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
@@ -225,6 +226,9 @@ function show(index,persist=true) {
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
   el('blockHelp').hidden=!['doors','windows'].includes(frame.popup);
   instructionText(el('stepTitle'),frame.title);instructionText(el('detail'),frame.detail);
+  const files=el('savedFiles');
+  files.hidden=!frame.savedState;
+  files.innerHTML=frame.savedState?'<strong>קובצי DWG בשולחן העבודה</strong><div>'+filePictures(frame.savedState)+'</div>':'';
   if(!inputComparison.hidden){
     const mode=frame.inputComparison;
     inputComparison.dataset.mode=mode;

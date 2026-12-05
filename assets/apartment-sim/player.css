@@ -1174,3 +1174,17 @@ main {
 .dyn-demo .input-comparison-buttons{grid-template-columns:1fr 1fr 1.5fr}
 .dyn-demo .input-comparison-buttons button[data-input-mode]{grid-column:auto;min-height:44px}
 .dyn-demo #inputComparisonHint{font-size:1rem;margin:8px 0 0}
+
+#savedFiles { margin-top:.65rem; padding:.5rem; border:1px solid #8194a666; border-radius:9px; text-align:center; font-size:.92rem; }
+#savedFiles > div { display:flex; justify-content:center; gap:1rem; margin-top:.35rem; }
+#savedFiles .saved-plan { display:grid; justify-items:center; gap:.12rem; }
+#savedFiles svg { width:70px; }
+@media(min-width:761px) {
+  .cad-real-ribbon .cad-ribbon-detail:not([hidden]):has([data-command="Save As"]) { display:block; margin-right:auto; width:310px; }
+}
+@media(max-width:760px) {
+  #savedFiles { padding:.3rem; font-size:.84rem; margin-top:.3rem; }
+  #savedFiles > div { gap:.6rem; margin-top:.1rem; flex-wrap:wrap; }
+  #savedFiles .saved-plan { grid-template-columns:auto auto; column-gap:.3rem; align-items:center; }
+  #savedFiles svg { width:48px; grid-row:1/3; }
+}

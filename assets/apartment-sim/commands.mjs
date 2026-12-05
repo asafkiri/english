@@ -1,5 +1,5 @@
 import {precisionGuides} from './precision-guides.mjs';
-import {basicGuides} from './basic-guides.mjs?v=dyn-full3';
+import {basicGuides} from './basic-guides.mjs?v=save-pair1';
 import {drawGuides} from './draw-guides.mjs';
 import {modifyGuides} from './modify-guides.mjs';
 import {blockGuides} from './block-guides.mjs';
@@ -19,7 +19,7 @@ function builder(name, id, view) {
   const put = (shape, key = 'shape-' + (++sequence)) => { drawing.set(key, {...shape, id: key}); return key; };
   function frame(title, detail, extra = {}) {
     frames.push({title, detail, section: name, ...state, layer: '0', camera: view,
-      documentName: 'Drawing1', templateOpen: false, requestScale: false, windowExercise: false, paletteOptionsOpen: false,
+      documentName: state.documentName ?? 'Drawing1', templateOpen: false, requestScale: false, windowExercise: false, paletteOptionsOpen: false,
       scene: [...drawing.values()], ...extra});
   }
   // The ribbon button, as in the apartment exercise.

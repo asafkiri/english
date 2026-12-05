@@ -1,10 +1,10 @@
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
-import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-icon2';
+import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-pair1';
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
-import {mountRibbon} from './ribbon.mjs?v=short3';
+import {mountRibbon} from './ribbon.mjs?v=save-pair1';
 import {updateStatus} from './status.mjs?v=dyn-full3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=dyn-compare1';
-import {frames,command,sourceName} from './recording.mjs?v=dyn-full3';
+import {frames,command,sourceName} from './recording.mjs?v=save-pair1';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -512,7 +512,7 @@ export function display(index,animate) {
   const newTab=command?.id==='new'&&f.documentName!==sourceName;
   const twoTabs=f.templateOpen||newTab;
   const secondName=newTab?f.documentName:templateName;
-  if(command)find('sourceTab').textContent=twoTabs?sourceName:(f.documentName||sourceName);
+  if(command)find('sourceTab').textContent=twoTabs?sourceName:(f.documentName||sourceName)+(f.modified?'*':'');
   find('templateTab').hidden=!twoTabs;
   find('templateTab').textContent=secondName;
   for(const [id,name] of [['sourceTab',sourceName],['templateTab',secondName]]){

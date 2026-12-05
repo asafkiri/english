@@ -1,9 +1,9 @@
 // Short practice sessions based on the controls and snap exercises in the first three lessons.
 import {dynamicInputGlyph} from './dynamic-input-icon.mjs';
 import {dynamicInputExample} from './dynamic-input-example.mjs';
+import {disk,diskPencil,original,copy} from './save-example.mjs';
 const paths = {
   new: 'M7 2h12l6 6v22H7z M19 2v7h6 M11 19h10m-5-5v10',
-  save: 'M4 3h21l4 4v22H4z M9 3v9h13V3 M9 29V17h14v12 M18 6v3',
   zoom: 'M22 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M20 20l9 9 M9 13h8m-4-4v8',
   prompt: 'M2 6h28v21H2z M7 12l5 5-5 5 M15 22h9',
   enter: 'M2 5h28v22H2z M23 11v7H9m5-5-5 5 5 5',
@@ -15,12 +15,14 @@ const paths = {
 };
 export const basicSymbols = Object.entries(paths).map(([id, d]) =>
   `<symbol id="basic-${id}" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="${d}" stroke-linejoin="round" stroke-linecap="round"/></symbol>`).join('')
+  + `<symbol id="basic-save" viewBox="0 0 28 28">${disk}</symbol><symbol id="basic-save-as" viewBox="0 0 28 28">${diskPencil}</symbol>`
   + `<symbol id="basic-dynamic" viewBox="0 0 24 24">${dynamicInputGlyph}</symbol>`;
 
 const lesson = (n, id, text) => ['technical-drawing/' + n + '/' + id, 'שיעור ' + n + ' · ' + text];
 const keysLesson = lesson(1, 'keys', 'מקשי עבודה');
 const controlsLesson = lesson(2, 'status-bar', 'שורת המצב');
 const snapsLesson = lesson(2, 'snaps', 'סימני ההצמדה');
+const saveLesson = lesson(2, 'saving', 'שמירה ושמירה בשם');
 const setupLesson = lesson(2, 'setup', 'סביבת העבודה');
 const actionsLesson = lesson(2, 'enter-esc', 'Enter, Esc והעכבר');
 const snapExample = lesson(1, 'osnap', 'ריבוע, מעוין ומעגל');
@@ -91,34 +93,59 @@ export function basicGuides({builder, line, rectangle, view}) {
     r.frame('מוכנים לשרטט ב־Model', 'נפתח שרטוט ריק. השם זמני עד לשמירה הראשונה. המספר בשם עשוי להשתנות.', {documentName: 'Drawing2'});
   });
 
-  add({
-    id: 'save', name: 'Save', he: 'שמירת השרטוט', icon: 'basic-save', keys: 'Ctrl+S', showShortcut: false, path: 'Quick Access › Save',
-    aliases: ['DWG', 'שמירה', 'Save As', 'Save Drawing As', 'שמירה בשם', 'דיסקט'],
-    does: 'בשמירה הראשונה בוחרים שם ותיקייה. אחר כך אפשר לשמור כל שינוי באותו קובץ.',
-    steps: [[null, 'לוחצים על סמל הדיסקט בסרגל העליון משמאל, ליד התיקייה הפתוחה. אם הקובץ כבר נשמר בעבר, השינויים נשמרים באותו מקום.'],
-      ['Save Drawing As', 'בוחרים תיקייה משמאל ובודקים את המיקום למעלה בשדה Save in. בדוגמה בחרנו בשולחן העבודה.'],
-      ['File name', 'לוחצים בשדה, מסמנים את השם הזמני בעזרת Ctrl+A ומקלידים שם חדש. בשדה Files of type משאירים את פורמט DWG.'],
-      ['Save', 'לוחצים ובודקים שהשם החדש מופיע בלשונית.']],
-    tips: ['לעבודה על עותק של טמפלט או של תרגיל קודם בוחרים Save As ונותנים שם חדש לפני העריכה.'],
-    trouble: ['אם מופיעה שאלה על החלפת קובץ קיים ורוצים לשמור את שניהם, מבטלים את ההחלפה ובוחרים שם אחר.'],
-    practice: 'שמרו קובץ תרגול חדש, הוסיפו לו קו ולחצו שוב על הדיסקט למעלה. בפעם השנייה הוא אמור להישמר באותו שם.', lessons: [setupLesson]
-  }, r => {
+  const firstSave = 'בשרטוט חדש שעוד לא שמרתם, גם הדיסקט הרגיל פותח חלון לבחירת שם ותיקייה.';
+  function startPlan(r) {
+    Object.assign(r.state, {documentName:original, savedState:'before'});
     r.put(frame());
-    r.frame('שומרים את התרגיל הראשון', 'לשרטוט עדיין יש שם זמני. נבחר איפה למצוא אותו בפעם הבאה.');
-    r.frame('לוחצים על הדיסקט למעלה משמאל', 'בסרגל העליון לוחצים על Save, מימין לסמל התיקייה הפתוחה. בשמירה הראשונה ייפתח החלון Save Drawing As.',
-      {tool:'Save', target:'tool', mouse:'left'});
-    const temporary='Drawing1.dwg', name='Practice01';
-    r.frame('בוחרים את שולחן העבודה', 'לוחצים על Desktop בצד שמאל. למעלה בשדה Save in רואים איפה יישמר הקובץ. אפשר לבחור גם תיקייה אחרת.',
-      {saveDialog:'desktop', filename:temporary, mouse:'left'});
-    r.frame('לוחצים בשדה File name', 'בתחתית החלון לוחצים בתוך השורה של שם הקובץ. המספר בשם הזמני עשוי להיות שונה אצלכם.',
-      {saveDialog:'name', filename:temporary, mouse:'left'});
-    r.frame('מסמנים את השם הזמני', 'כשהסמן בתוך השדה, לוחצים Ctrl+A. כל השם נצבע בכחול.',
-      {saveDialog:'select', filename:temporary, keys:'Ctrl+A'});
-    r.frame('מקלידים שם לתרגיל', 'מקלידים למשל Practice01. הטקסט שהקלדנו מחליף את השם המסומן.',
-      {saveDialog:'type', filename:name, keys:name});
-    r.frame('לוחצים על Save מימין לשם', 'בשורה התחתונה בודקים שסוג הקובץ הוא DWG. בדוגמה מופיע פורמט 2018. הקובץ יישמר בשם Practice01.dwg.',
-      {saveDialog:'confirm', filename:name, mouse:'left'});
-    r.frame('בודקים את שם הלשונית', 'השם Practice01 מופיע בלשונית. אחרי השינוי הבא לוחצים שוב על הדיסקט למעלה. השרטוט יישמר באותו קובץ בלי לבחור שם מחדש.', {documentName:name});
+    r.frame('מתחילים משרטוט שכבר שמרנו', 'בשולחן העבודה שמור Plan.dwg. יש בו חדר אחד בלי מחיצה.');
+    const divider = r.put(line([60,10],[60,70]));
+    r.state.modified = true;
+    r.frame('הוספנו מחיצה באמצע החדר', 'המחיצה כבר מופיעה בשרטוט הפתוח. בקובץ שבשולחן העבודה עדיין אין מחיצה. הכוכבית ליד השם מסמנת שיש שינוי שטרם נשמר.', {recent:[divider]});
+  }
+  add({
+    id:'save', name:'Save', he:'שמירה באותו קובץ', icon:'basic-save', keys:'Ctrl+S', showShortcut:false, path:'Quick Access › Save',
+    aliases:['DWG','שמירה','דיסקט רגיל','עדכון קובץ','QSAVE'],
+    does:'הדיסקט הרגיל שומר את השינויים באותו שם ובאותה תיקייה.',
+    steps:[[null,'פתחנו משולחן העבודה את Plan.dwg והוספנו מחיצה. ליד השם בלשונית מופיעה כוכבית.'],
+      ['Save','לוחצים פעם אחת על הדיסקט הרגיל למעלה משמאל, ליד התיקייה הפתוחה.'],
+      [null,'הכוכבית נעלמת. בשולחן העבודה נשאר שרטוט אחד בשם Plan.dwg והוא כולל את המחיצה.']],
+    tips:[firstSave,'כדי לשמור גם את הגרסה הקודמת, בוחרים מראש בדיסקט עם העיפרון ונותנים שם חדש.'],
+    trouble:['אם לא נפתח חלון, זו ההתנהגות הרגילה כשלקובץ כבר יש שם ומיקום. בדקו שהכוכבית נעלמה.'],
+    practice:'שמרו שרטוט לתרגול בשולחן העבודה. הוסיפו קו ולחצו על הדיסקט הרגיל. סגרו את השרטוט ופתחו אותו שוב מאותו מקום. הקו אמור להופיע.',
+    lessons:[saveLesson]
+  }, r => {
+    startPlan(r);
+    r.frame('לוחצים על הדיסקט הרגיל', 'בסרגל העליון משמאל לוחצים על Save, מימין לתיקייה הפתוחה.', {tool:'Save',target:'tool',mouse:'left'});
+    Object.assign(r.state,{modified:false,savedState:'save'});
+    r.frame('הכוכבית נעלמה', 'השמירה הסתיימה בלי חלון נוסף. ממשיכים לעבוד על Plan.dwg.', {target:'document',mouse:'move'});
+    r.frame('איפה נשמרה המחיצה?', 'בשולחן העבודה, בתוך Plan.dwg. אם נפתח אותו מחר, נראה את המחיצה. נשאר קובץ שרטוט אחד.');
+  });
+
+  add({
+    id:'save-as', name:'Save As', he:'שמירה בשם חדש', icon:'basic-save-as', keys:'Ctrl+Shift+S', showShortcut:false, path:'Quick Access › Save As',
+    aliases:['DWG','שמירה בשם','Save Drawing As','דיסקט עם עיפרון','דיסק עם עיפרון','עותק','SAVEAS','שמירה ראשונה'],
+    does:'הדיסקט עם העיפרון מאפשר לבחור שם ותיקייה. כשנותנים שם חדש, גם הקובץ המקורי נשאר.',
+    steps:[[null,'פתחנו משולחן העבודה את Plan.dwg והוספנו מחיצה. רוצים לשמור גם את השרטוט בלי המחיצה.'],
+      ['Save As','לוחצים למעלה משמאל על הדיסקט עם העיפרון, מימין לדיסקט הרגיל.'],
+      ['Save in','בוחרים איפה לשמור. בדוגמה בוחרים בשולחן העבודה.'],
+      ['File name','לוחצים בשדה השם, מסמנים את כולו בעזרת Ctrl+A ומקלידים Plan2. משאירים את סוג הקובץ DWG.'],
+      ['Save','לוחצים על כפתור השמירה בחלון. ממשיכים לעבוד על Plan2.dwg עם המחיצה. הקובץ Plan.dwg נשאר בלי המחיצה.']],
+    tips:[firstSave,'אפשר גם לשמור באותו שם בתיקייה אחרת. כדי לשמור על טמפלט, תנו לעותק שם חדש לפני שתתחילו לערוך.'],
+    trouble:['אם מופיעה בקשה להחליף קובץ קיים, בחרו No וחזרו לשדה השם. הקלידו שם פנוי כדי לשמור על שני הקבצים.'],
+    practice:'פתחו שרטוט לתרגול, הוסיפו קו ושמרו בשם חדש בעזרת הדיסקט עם העיפרון. פתחו את שני הקבצים. רק בעותק החדש אמור להופיע הקו.',
+    lessons:[saveLesson]
+  }, r => {
+    startPlan(r);
+    r.frame('לוחצים על הדיסקט עם העיפרון', 'בסרגל העליון משמאל לוחצים על Save As, מימין לדיסקט הרגיל.', {tool:'Save As',target:'tool',mouse:'left'});
+    const filename=original+'.dwg';
+    r.frame('בוחרים את שולחן העבודה', 'בחלון Save Drawing As בוחרים Desktop משמאל. בודקים למעלה בשדה Save in שזו התיקייה הרצויה.', {saveDialog:'desktop',filename,mouse:'left'});
+    r.frame('לוחצים בשדה File name', 'בתחתית החלון מופיע השם של השרטוט המקורי. נחליף אותו כדי לשמור את שתי הגרסאות.', {saveDialog:'name',filename,mouse:'left'});
+    r.frame('מסמנים את השם הקיים', 'כשהסמן בתוך שדה השם, לוחצים Ctrl+A. כל השם נצבע בכחול.', {saveDialog:'select',filename,keys:'Ctrl+A'});
+    r.frame('מקלידים Plan2', 'זה השם החדש. משאירים את סוג הקובץ DWG.', {saveDialog:'type',filename:copy,keys:copy});
+    r.frame('לוחצים על Save בתוך החלון', 'בודקים שבחרנו שם חדש ולוחצים על הכפתור מימין לשדה השם.', {saveDialog:'confirm',filename:copy,mouse:'left'});
+    Object.assign(r.state,{modified:false,savedState:'save-as',documentName:copy});
+    r.frame('עכשיו עובדים על Plan2', 'שם הלשונית השתנה. מעכשיו הדיסקט הרגיל יעדכן את Plan2.dwg.', {target:'document',mouse:'move'});
+    r.frame('בשולחן העבודה יש שני שרטוטים', 'המקור Plan.dwg נשאר בלי המחיצה. העותק החדש Plan2.dwg כולל את המחיצה.');
   });
 
   add({

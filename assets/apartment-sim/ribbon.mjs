@@ -1,6 +1,7 @@
 // Reconstructed AutoCAD for Windows ribbon. The same artwork drives the overview,
 // the mobile group close-up and the scrollable, full-size inspection window.
 import {templateLayers} from './layers.mjs?v=template2';
+import {disk,diskPencil} from './save-example.mjs';
 const blue = '#83d7fa', gold = '#f5bd6e', white = '#e9f0f6', pale = '#b6c9db';
 const stroke = (d, c = white, width = 1.5) =>
   '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -47,7 +48,7 @@ const icons = {
   Paste:solid('M5 6h19v20H5z','#cfaa82')+solid('M8 9h13v14H8z','#f5e7cf')+solid('M10 4h8v5h-8z',pale),
   View:solid('M2 5h24v18H2z','#d0e1ef')+solid('M3 6h22v3H3z','#7198b8'),
   New:page, Open:solid('M2 7h9l3 3h11v12H2z',gold)+solid('M3 23l3-10h21l-4 10z','#e8cf91'),
-  Save:solid('M3 3h19l3 3v19H3z','#87b3cd')+solid('M7 4h12v7H7z','#e4ecf2')+solid('M7 15h14v8H7z','#e4ecf2')+stroke('M16 5v5','#47637b'),
+  Save:disk, 'Save As':diskPencil,
   Print:solid('M3 9h22v12H3z','#a1b6c2')+solid('M7 2h14v10H7z M7 18h14v8H7z','#e9eff4'),
   Undo:stroke('M4 11h12q8 0 8 8 M10 4l-7 7 7 6'),
   Redo:stroke('M24 11H12q-8 0-8 8 M18 4l7 7-7 6'),
@@ -104,14 +105,15 @@ const tabs=['Home','Insert','Annotate','Parametric','View','Manage','Output','Ad
 const ribbonW=groupHome.reduce((sum,g)=>sum+g.w,0);
 const tabWidth=t=>t.length*6.75+23;
 
+const quickTools=['New','Open','Save','Save As','Print','Undo','Redo','Share'];
 function topChrome(tab,tool,documentName) {
   let art=box(0,0,ribbonW,33,'#202631')+box(0,33,ribbonW,24,'#252c37');
   art+=box(4,3,24,24,'#b92738',undefined,3)+label(16,22,'A',20,'middle')+down(31,14);
-  for(const [i,k] of ['New','Open','Save','Print','Undo','Redo','Share'].entries())art+=mark(k,47+i*25,7,15.5);
-  const quick=['New','Open','Save','Print','Undo','Redo','Share'].indexOf(tool);
+  for(const [i,k] of quickTools.entries())art+='<g data-command="'+k+'">'+mark(k,46+i*25,6,18)+'</g>';
+  const quick=quickTools.indexOf(tool);
   if(quick>=0)art+=box(44+25*quick,4,22,22,'none','#ffd078',2)+aim(55+25*quick,15,22,22);
   if(tool==='Application')art+=box(3,2,27,27,'none','#ffd078',2)+aim(16,15,24,24);
-  art+=label(220,20,'Share',12,'start','#8ac7ef')+label(538,20,'AutoCAD   ·   '+documentName+'.dwg',13,'middle');
+  art+=label(245,20,'Share',12,'start','#8ac7ef')+label(538,20,'AutoCAD   ·   '+documentName+'.dwg',13,'middle');
   art+=box(ribbonW-404,5,164,22,'#151c25','#3b4858',2)+label(ribbonW-395,19,'Type a keyword or phrase',10.5,'start','#adbacb');
   art+=stroke('M'+(ribbonW-254)+' 18a5 5 0 1 1 .1 0m2-1 4 4',pale,1.6);
   art+=dot(ribbonW-215,11,3.7,pale)+solid('m'+(ribbonW-222)+' 22q1-13 14 0z',pale)+label(ribbonW-205,20,'Sign In',12);
@@ -175,8 +177,8 @@ function drawings(frame) {
     if(expanded)extensionX=x;
     x+=g.w;
   }
-  if(!active&&['Application','New','Open','Save','Print','Undo','Redo'].includes(frame.tool)){
-    active={name:'Quick Access',x:0,w:220,height:33,art:topChrome(tab,frame.tool,'')};
+  if(!active&&(frame.tool==='Application'||quickTools.includes(frame.tool))){
+    active={name:'Quick Access',x:0,w:241,height:33,art:topChrome(tab,frame.tool,'')};
   }
   if(x<ribbonW)content+=box(x,57,ribbonW-x,88,'#354559');
   if(extension){

@@ -160,10 +160,22 @@ test('short exercises cover the three lessons including tools without a ribbon b
   assert.deepEqual(keySequence('אור'),[['t'],['u'],['r']]);
 });
 
-test('Save starts at the disk and carries the typed filename into the document tab', () => {
-  const {frames} = recording('save');
+test('Save updates the same drawing and Save As keeps the original beside the new drawing', async () => {
+  const {savedFiles} = await import('../assets/apartment-sim/save-example.mjs');
+  const {frames:regular} = recording('save');
+  const {frames} = recording('save-as');
+  assert.deepEqual(regular.slice(0,2).map(f=>f.scene),frames.slice(0,2).map(f=>f.scene));
+  assert.equal(regular.find(f=>f.mouse).tool,'Save');
+  assert.ok(regular.every(f=>!f.saveDialog && f.documentName==='Plan'));
+  for(const run of [regular,frames]){
+    assert.equal(run[1].modified,true);
+    assert.equal(run.at(-1).modified,false);
+    assert.ok(run.slice(0,-2).every(f=>f.savedState==='before'));
+  }
+  assert.deepEqual(savedFiles[regular.at(-1).savedState],[['Plan',true]]);
+  assert.deepEqual(savedFiles[frames.at(-1).savedState],[['Plan',false],['Plan2',true]]);
   const click = frames.find(f => f.mouse);
-  assert.deepEqual([click.target, click.tool, click.mouse], ['tool', 'Save', 'left']);
+  assert.deepEqual([click.target, click.tool, click.mouse], ['tool', 'Save As', 'left']);
   assert.ok(frames.every(f => !/ctrl\+s/i.test([f.title, f.detail, f.keys].join(' '))));
   const dialog = frames.filter(f => f.saveDialog);
   assert.deepEqual(dialog.map(f => f.saveDialog), ['desktop', 'name', 'select', 'type', 'confirm']);
