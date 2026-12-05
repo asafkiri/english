@@ -1,4 +1,5 @@
 // Short practice sessions based on the controls and snap exercises in the first three lessons.
+import {dynamicInputGlyph} from './dynamic-input-icon.mjs';
 const paths = {
   new: 'M7 2h12l6 6v22H7z M19 2v7h6 M11 19h10m-5-5v10',
   save: 'M4 3h21l4 4v22H4z M9 3v9h13V3 M9 29V17h14v12 M18 6v3',
@@ -6,14 +7,14 @@ const paths = {
   prompt: 'M2 6h28v21H2z M7 12l5 5-5 5 M15 22h9',
   enter: 'M2 5h28v22H2z M23 11v7H9m5-5-5 5 5 5',
   grid: 'M4 4h24v24H4z M12 4v24m8-24v24 M4 12h24M4 20h24',
-  dynamic: 'M2 3l5 15 2-6 6-2z M13 15h16v11H13z M17 19h4m3-1v5',
   geometric: 'M3 5h26v22H3z M16 10v12M10 16h12M12 12l8 8M12 20l8-8',
   between: 'M6 26 26 6 M3 23h6v6H3z M23 3h6v6h-6z M16 10l6 10H10z',
   from: 'M3 8h6v6H3z M9 11h4m3 0h3m3 0h5m-4-4 4 4-4 4 M27 17v12',
   select: 'M3 4h23v16H3z M15 13l3 15 3-5 6 6 2-2-6-6 5-2z'
 };
 export const basicSymbols = Object.entries(paths).map(([id, d]) =>
-  `<symbol id="basic-${id}" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="${d}" stroke-linejoin="round" stroke-linecap="round"/></symbol>`).join('');
+  `<symbol id="basic-${id}" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="${d}" stroke-linejoin="round" stroke-linecap="round"/></symbol>`).join('')
+  + `<symbol id="basic-dynamic" viewBox="0 0 24 24">${dynamicInputGlyph}</symbol>`;
 
 const lesson = (n, id, text) => ['technical-drawing/' + n + '/' + id, 'שיעור ' + n + ' · ' + text];
 const keysLesson = lesson(1, 'keys', 'מקשי עבודה');

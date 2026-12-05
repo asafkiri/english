@@ -1,10 +1,11 @@
 // The lower edge has two different Model controls: the drawing tab on the left and
 // model/paper space among the drafting aids on the right. Preserve their positions.
+import {dynamicInputGlyph} from './dynamic-input-icon.mjs';
 const controls = [
   ['model','MODEL','Model Space','מרחב המודל שבו משרטטים את הדירה בגודל מלא.'],
   ['grid','M3 4h18v16H3z M9 4v16m6-16v16M3 9h18m-18 5h18','Grid Display · F7','מציג ומסתיר את רשת הרקע.'],
   ['snap','M4 5h2m3 0h2m3 0h2m3 0h2M4 11h2m3 0h2m3 0h2m3 0h2M4 17h2m3 0h2m3 0h2m3 0h2','Snap Mode · F9','מגביל את תנועת הסמן למרווחים קבועים.'],
-  ['dyn','M3 4h15v11H3z M8 9l6 11 1-5 5-1z','Dynamic Input · F12','מציג ליד הסמן שדות להזנה. בהדמיה מכבים אותו כדי להקליד נקודות מוחלטות.'],
+  ['dyn',dynamicInputGlyph,'Dynamic Input · F12','מציג ליד הסמן שדות להזנת פקודות ומידות. F12 מפעיל ומכבה; לחיצה ימנית על הכפתור פותחת את ההגדרות.'],
   ['ortho','M4 3v17h17 M4 15h5v5','Ortho Mode · F8','מגביל את כיוון התנועה לאופקי או לאנכי.'],
   ['polar','M19 8a8 8 0 1 0 1 7 M12 12l9-8','Polar Tracking · F10','עוקב אחרי כיוונים בזוויות מוגדרות.'],
   ['iso','M3 19l9-14 9 14m-17-7 14 7','Isometric Drafting','בוחר מישור עבודה לשרטוט איזומטרי.'],
@@ -28,12 +29,13 @@ function statusSvg(large=false){
   const cells=controls.map(([id,draw,label])=>{
     const word=id==='model'||id==='scale';
     const wide=word?(id==='model'?62:44):31;
-    const arrow=['snap','dyn','polar','tracking','osnap','scale','workspace'].includes(id);
+    const arrow=['snap','polar','tracking','osnap','scale','workspace'].includes(id);
     const lit=frame.statusId===id||(id==='ortho'&&frame.keys==='F8')||(id==='osnap'&&frame.tool==='Object Snap')||(id==='dyn'&&frame.target==='status'&&frame.keys==='F12');
     const on=({grid:frame.grid!==false,tracking:frame.tracking!==false,anno:true,snap:frame.snapMode,polar:frame.polar})[id]||id==='osnap'&&frame.osnap||id==='ortho'&&frame.ortho||id==='dyn'&&frame.dynamic;
     const current=x;x+=wide+(arrow?9:0);
     const fill=lit?'#735e36':on?'#39749d':'#334456';
-    const detail=word?'<text x="6" y="21" fill="white" font-size="15">'+(id==='model'&&frame.layout?'PAPER':draw)+'</text>':'<path transform="translate(4 4)" d="'+draw+'" fill="none" stroke="'+(lit?'#ffd27b':'#d7e9f4')+'" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>';
+    const glyphColor=lit?'#ffd27b':'#d7e9f4';
+    const detail=word?'<text x="6" y="21" fill="white" font-size="15">'+(id==='model'&&frame.layout?'PAPER':draw)+'</text>':id==='dyn'?'<g transform="translate(4 4)" color="'+glyphColor+'">'+draw+'</g>':'<path transform="translate(4 4)" d="'+draw+'" fill="none" stroke="'+glyphColor+'" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>';
     return '<g transform="translate('+current+' 0)" '+(large?'role="button" tabindex="0" data-help="'+id+'" aria-label="'+label+'"':'')+'><title>'+label+'</title><rect data-status="'+id+'" x="0.7" y="1.3" width="'+(wide+(arrow?9:0)-1.5)+'" height="28" rx="2" fill="'+fill+'" stroke="'+(lit?'#ffda80':large&&selected===id?'#b1e6f3':'#526373')+'" stroke-width="'+(lit?3:1)+'"/>'+detail+(arrow?'<path data-status-arrow="'+id+'" d="M'+(wide-1)+' 12h7l-3.5 4z" fill="#cddae7"/>':'')+'</g>';
   }).join('');
   const coords=(frame.point||[]).join(', ');
