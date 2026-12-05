@@ -7,6 +7,7 @@
   'use strict';
 
   const STORE = 'studySite.v1.';
+  const homeTitle = document.title;
   // Keep the self-study material for review. This switch covers home, search and bookmarks.
   const showGuides = false;
   const app = document.getElementById('app');
@@ -152,7 +153,7 @@
   }
 
   function setTitle(title, measurementPath) {
-    document.title = title ? `${title} · ${catalog.site.title}` : catalog.site.title;
+    document.title = title ? `${title} · ${catalog.site.title}` : homeTitle;
     if (measurementPath) measurePage(measurementPath);
     if (!contactLink) return;
     const pageUrl = location.origin + location.pathname + location.hash;

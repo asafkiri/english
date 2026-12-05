@@ -1,0 +1,68 @@
+/* Public reading pages share the learning site's fonts, colors and figures. */
+.seo-page .container { max-width: 1040px; }
+.seo-header { background: var(--navy); color: var(--on-navy); padding: 1rem 0; }
+.seo-header .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0 16px; }
+.seo-brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 750; font-size: 1.05rem; color: inherit; text-decoration: none; }
+.seo-header nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.seo-header nav a { color: inherit; }
+.seo-skip { position: absolute; inset-inline-start: 1rem; top: -6rem; z-index: 10; padding: .75rem; background: var(--surface); }
+.seo-skip:focus { top: 1rem; }
+.seo-page main { padding-top: 1.25rem; padding-bottom: 2rem; }
+.seo-breadcrumbs { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .9rem; }
+.seo-title { margin: 1rem 0; }
+.seo-title h1 { font-size: clamp(1.5rem, 4.5vw, 2.25rem); line-height: 1.4; }
+.seo-title p { max-width: 72ch; }
+.seo-open { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; background: var(--teal-bg); border-inline-start: 4px solid var(--teal); border-radius: 12px; padding: 1rem; margin: 1.25rem 0 2rem; }
+.seo-open p { margin: 0; font-size: .92rem; }
+.seo-page section { scroll-margin-top: 1rem; }
+.seo-page section + section { margin-top: 2rem; }
+.seo-list { padding-inline-start: 1.4rem; }
+.seo-list li { margin: .7rem 0; }
+.seo-list a { display: block; padding: .4rem 0; }
+.seo-list a > span { display: block; }
+.seo-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: .8rem; }
+.seo-cards .card { display: flex; flex-direction: column; gap: .45rem; padding: 1rem; text-decoration: none; }
+.seo-cards .card span { font-size: .9rem; color: var(--muted); }
+.seo-page details { margin: 1rem 0; }
+.seo-page details > summary { cursor: pointer; min-height: 44px; padding: .7rem; font-weight: 650; }
+.seo-page details > :not(summary) { margin-inline: .8rem; }
+.seo-contents { border: 1px solid var(--border); border-radius: 12px; }
+.seo-topic > summary { color: var(--blue); }
+.seo-page .lesson { margin-top: 1.5rem; }
+.seo-page .lesson-body { overflow-wrap: break-word; }
+.seo-page .tex-block { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .35rem; }
+.seo-page .katex-display { margin-block: .65rem; }
+.seo-page table { display: block; max-width: 100%; overflow-x: auto; }
+.seo-page svg { max-width: 100%; }
+.seo-page audio { width: 100%; max-width: 38rem; }
+.seo-page .seo-original { margin: 0; padding: .5rem; }
+.seo-original a { display: block; }
+.seo-original img { display: block; width: 100%; height: auto; }
+.seo-original figcaption { padding: .65rem; font-size: .85rem; }
+.seo-original figcaption a { display: inline; }
+.seo-page .bank-original { overflow: hidden; }
+.seo-page .bank-content { padding: 1rem; }
+.seo-nearby { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
+.seo-control { display: flex; flex-direction: column; align-items: flex-start; flex: 1 1 210px; gap: .4rem; }
+.seo-control-link { text-decoration: underline; }
+.seo-control-note { display: block; font-size: .84rem; line-height: 1.65; text-align: start; color: var(--muted); }
+.seo-control-hint { font-size: .85em; }
+.seo-page [data-pick], .seo-page .study-pick { pointer-events: none; cursor: default; }
+.seo-quiz li { margin-block: 1rem; }
+.seo-page dt { font-weight: 700; margin-top: .8rem; }
+.seo-page dd { margin-inline-start: 0; }
+.seo-footer { border-top: 1px solid var(--border); padding-block: 1.5rem; }
+@media (max-width: 600px) {
+  .seo-header nav { font-size: .85rem; gap: .8rem; }
+  .seo-open { gap: .65rem; }
+  .seo-open .btn { width: 100%; text-align: center; }
+  .seo-page .bank-content { padding: .5rem; }
+  .seo-control { flex-basis: 100%; }
+}
+@media print {
+  .seo-header, .seo-open, .seo-footer, .seo-skip, .seo-control-hint { display: none; }
+  .seo-page main { max-width: none; padding: 0; }
+  .seo-page .tex-block, .seo-page table { overflow: visible; }
+  .seo-page details > :not(summary) { display: block !important; }
+  .seo-page .card { box-shadow: none; }
+}
