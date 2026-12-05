@@ -1,0 +1,17 @@
+name: Verify account flow
+on:
+  push:
+    branches: [study-account-flow-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/study-state.js && node --check assets/study-cloud.mjs && node --check assets/exams.mjs && node --check assets/app.js
+      - run: node --test
