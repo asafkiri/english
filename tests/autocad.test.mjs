@@ -66,39 +66,61 @@ test('command recordings show the chosen control or shortcut, then finish at an 
   assert.equal(recording('nothing'), null);
 });
 
-test('Dynamic Input compares the same length in the command line and beside the cursor', () => {
+test('Dynamic Input compares absolute and relative endpoints after the same starting point', () => {
   const {frames} = recording('dynamic-input');
-  const typed = frames.flatMap((frame, index) => frame.typed === '50' ? [{frame, index}] : []);
+  const typed = frames.flatMap((frame, index) => frame.typed === '50,20' ? [{frame, index}] : []);
   assert.deepEqual(typed.map(({frame}) => [frame.inputComparison, frame.dynamic, frame.inputFocus, frame.target]), [
     ['off', false, 'command', 'prompt'],
     ['on', true, 'dynamic', 'dynamicInput']
   ]);
+  assert.ok(typed.every(({frame}) => frame.prompt.startsWith('Specify next point')),
+    'the same pair is compared at the next-point prompt, never at the first point');
+  assert.ok(typed.every(({frame}) => frame.point[0] === 100 && frame.point[1] === 100),
+    'the cursor stays at the shared starting point during typing');
   assert.ok(!typed[0].frame.dynamicText, 'the disabled mode has no field beside the cursor');
-  assert.equal(typed[1].frame.dynamicText, '50');
+  assert.equal(typed[1].frame.dynamicText, '50,20');
+  assert.equal(typed[1].frame.dynamicCoordinates, true);
+
+  const start = frames.findIndex(frame => frame.typed === '100,100');
+  assert.ok(start >= 0 && start < typed[0].index);
+  assert.equal(frames[start].prompt, 'Specify first point:');
+  assert.equal(frames[start + 1].keys, 'Enter');
+  assert.deepEqual(frames[start + 1].point, [100, 100]);
+  assert.equal(frames[start + 1].scene.length, 0, 'a starting point alone creates no line');
 
   const toggle = frames.findIndex(frame => frame.keys === 'F12');
   assert.ok(toggle > typed[0].index && toggle < typed[1].index);
-  assert.ok(!frames[toggle].typed && !frames[toggle].dynamicText, 'F12 enables input without entering a length');
+  assert.ok(!frames[toggle].typed && !frames[toggle].dynamicText, 'F12 enables input without entering a point');
   assert.ok(frames.slice(0, toggle).every(frame => frame.dynamic === false));
   assert.ok(frames.slice(toggle).every(frame => frame.dynamic === true), 'the enabled state persists while drawing');
+  const repeatedStart = frames.slice(toggle, typed[1].index).find(frame => frame.mouse === 'left' && frame.snap === 'endpoint');
+  assert.deepEqual(repeatedStart?.point, [100, 100], 'the second line snaps to the very same first point');
 
   const committed = typed.map(({frame, index}) => {
     const next = frames[index + 1];
     assert.equal(next.keys, 'Enter');
+    assert.equal(next.comparisonResult, frame.inputComparison, 'comparison buttons land on the committed result');
     const added = next.scene.filter(item => !frame.scene.some(previous => previous.id === item.id));
     assert.equal(added.length, 1, 'Enter commits one new line');
     const line = added[0];
     assert.ok(frames.slice(0, index + 1).every(previous => !previous.scene.some(item => item.id === line.id)),
       'typing alone does not commit the line');
     assert.equal(line.type, 'line');
-    assert.equal(line.a[1], line.b[1], 'both examples draw horizontally');
-    assert.equal(Math.hypot(line.b[0] - line.a[0], line.b[1] - line.a[1]), 50);
-    assert.ok(!next.inputFocus && !next.dynamicText, 'Enter ends the highlighted value input');
+    assert.deepEqual(line.a, [100, 100]);
+    assert.ok(!next.inputFocus && !next.dynamicText && !next.dynamicCoordinates,
+      'Enter ends the highlighted coordinate input');
     return line;
   });
-  assert.notEqual(committed[0].a[1], committed[1].a[1], 'separate lines make their equal lengths comparable');
+  assert.deepEqual(committed[0].b, [50, 20], 'absolute input gives the requested destination from the origin');
+  assert.deepEqual(committed[1].b, [150, 120], 'relative input adds the requested displacement to the last point');
+  assert.deepEqual(committed[1].b.map((value, axis) => value - committed[1].a[axis]), [50, 20]);
+  assert.deepEqual(committed.map(line => line.color), ['window', 'door']);
   assert.deepEqual(frames.at(-1).scene, committed);
   assert.equal(frames.at(-1).inputComparison, 'summary');
+  assert.equal(frames.at(-1).comparisonResult, 'summary');
+  assert.equal(frames.at(-1).coordinateGuide, 'summary');
+  assert.deepEqual(frames.filter(frame => frame.comparisonResult).map(frame => frame.comparisonResult), ['off', 'on', 'summary']);
+  assert.ok(frames.every(frame => frame.camera === frames[0].camera), 'the coordinate comparison keeps a fixed view');
 });
 
 test('commands folder: no invisible direction marks', () => {

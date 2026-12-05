@@ -1,6 +1,7 @@
 import {shape} from './apartment-sim/geometry.mjs';
-import {guides, recording} from './apartment-sim/commands.mjs?v=dyn-compare1';
-import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=dyn-compare1';
+import {coordinateGuideMarkup} from './apartment-sim/dynamic-input-example.mjs';
+import {guides, recording} from './apartment-sim/commands.mjs?v=dyn-coords1';
+import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=dyn-coords1';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
 // The AutoCAD commands folder: one page per command, with what it does, where its button is, what the command line asks,
@@ -145,7 +146,7 @@ export const commands = groups.flatMap(g => {
 
 function preview(frames) {
   const first=frames[0], last=frames.at(-1);
-  const art = (frame,color) => frame.scene.map(s=>shape(s,color,1.7)).join('');
+  const art = (frame,color) => coordinateGuideMarkup(frame.coordinateGuide)+frame.scene.map(s=>shape(s,frame.coordinateGuide?({window:'#ffcf76',door:'#7fceff'}[s.color]||color):color,1.7)).join('');
   const paired=first.scene.length && String(first.camera)===String(last.camera);
   if (!last.scene.length || art(first,'')===art(last,'') || (first.scene.length&&!paired))
     return '<img src="assets/apartment-sim/workstation.webp" alt="">';
@@ -155,7 +156,7 @@ function preview(frames) {
     const cuts=frame===first?frames.filter(f=>f.cut).map(f=>shape(f.cut,'#ffaf66',3)).join(''):'';
     return '<div>'+label+'<svg direction="ltr" viewBox="'+box+'" aria-hidden="true">'+art(frame,color)+cuts+'</svg></div>';
   }
-  return '<div class="cmd-pictures">'+(paired?picture(first,'לפני','#e3edf7'):'')+picture(last,paired?'אחרי':'התוצאה','#83f7cd')+'</div>';
+  return '<div class="cmd-pictures">'+(paired?picture(first,'לפני','#e3edf7'):'')+picture(last,last.coordinateGuide?'אותה התחלה, שני יעדים':paired?'אחרי':'התוצאה','#83f7cd')+'</div>';
 }
 
 function duration(frames) {
@@ -284,7 +285,7 @@ function commandHtml(c, defs) {
         ${c.showShortcut===false?'':`<span class="chip"><kbd><bdi>${esc(c.keys)}</bdi></kbd>${c.direct ? '' : ' ואז <kbd>Enter</kbd>'}</span>`}
         <span class="chip">${esc(group.title)}</span></p>
     </header>
-    <a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=dyn-compare1">
+    <a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=dyn-coords1">
       ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>
     <div class="cmd-body">
       <section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">שלב אחרי שלב</h2>
