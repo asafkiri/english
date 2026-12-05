@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10233c"><title>בניית תוכנית הדירה · הדמיית AutoCAD</title>
-<link rel="stylesheet" href="player.css?v=save-icon2"><link rel="stylesheet" href="lesson-screen.css?v=blockhelp1"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css?v=smooth2">
-<script type="module" src="player.mjs?v=dyn-icon1"></script>
+<link rel="stylesheet" href="player.css?v=dyn-compare1"><link rel="stylesheet" href="lesson-screen.css?v=blockhelp1"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css?v=smooth2">
+<script type="module" src="player.mjs?v=dyn-compare1"></script>
 </head>
 <body>
 <header class="top"><div class="top-inner"><div><span class="brand-icon" aria-hidden="true">⌑</span> שרטוט טכני וסכמתי <span class="lesson-num">/ שיעור 3</span></div><a id="return" href="../../#/technical-drawing/3/plan">חזרה לשיעור</a></div></header>
@@ -30,10 +30,18 @@
 </div>
 <aside class="guide">
   <div class="current"><div class="stepmeta"><span id="sectionName"></span><bdi id="chapterCount"></bdi></div><div id="instruction" aria-live="polite" aria-atomic="true"><h2 id="stepTitle"></h2><p id="detail"></p><button type="button" id="blockHelp" hidden aria-haspopup="dialog">הבלוקים חסרים?</button><span id="inputBadge" hidden dir="auto"></span></div>
+    <section id="inputComparison" class="input-comparison" aria-label="השוואת קלט דינמי" hidden>
+      <p class="input-comparison-title">השוואה מהירה: מקלידים <bdi>50</bdi> בשני המצבים</p>
+      <div class="input-comparison-buttons" role="group" aria-label="צפייה בהקלדה בכל מצב">
+        <button type="button" data-input-mode="off" aria-pressed="false">צפייה: כבוי</button>
+        <button type="button" data-input-mode="on" aria-pressed="false">צפייה: פעיל</button>
+      </div>
+      <p id="inputComparisonHint" aria-live="polite"></p>
+    </section>
     <details id="dynamicInputHelp" hidden>
       <summary>לא רואים את הכפתור?</summary>
       <p>באוטוקאד לחצו על ☰ בקצה הימני של שורת המצב, בתחתית המסך. אם חסר ✓ ליד <bdi>Dynamic Input</bdi>, לחצו על השורה כדי להציג את הכפתור.</p>
-      <p>סגרו את התפריט. אם הכפתור בשורת המצב כחול, לחצו עליו פעם אחת כדי לכבות את הקלט הדינמי. כשהכפתור אפור אפשר להמשיך.</p>
+      <p>סגרו את התפריט. כחול פירושו פעיל ואפור פירושו כבוי. לחיצה על הכפתור או F12 מחליפה בין המצבים. פעלו לפי מצב הקלט שמופיע בצעד הנוכחי.</p>
     </details>
   </div>
   <p class="practice-fallback" id="practiceFallback" hidden>את תרגילי ההמשך אפשר לקרוא <a href="../../#/technical-drawing/3/text" target="_top">בשיעור המלא</a>.</p>

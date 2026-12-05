@@ -288,6 +288,29 @@ main {
   color:#24323d;
 }
 
+.command.input-focus {
+  outline:2px solid #ffd17c;
+  outline-offset:-2px;
+  box-shadow:0 0 0 2px #ffd17c55;
+}
+
+.input-comparison {
+  margin-top:14px;
+  padding:11px;
+  border:1px solid #cbd8e1;
+  border-radius:10px;
+  background:#f4f8fb;
+  font-size:.88rem;
+}
+.input-comparison[hidden] {display:none;}
+.input-comparison-title {margin:0 0 8px;font-weight:700;}
+.input-comparison-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.input-comparison-buttons button {font:inherit;font-weight:650;padding:8px 6px;border:1px solid #bdcbd6;border-radius:7px;background:white;color:#294459;cursor:pointer;}
+.input-comparison-buttons button[aria-pressed="true"] {background:#d9efff;border:2px solid #2674a9;padding:7px 5px;color:#154e76;}
+.input-comparison-buttons button[data-input-mode="off"][aria-pressed="true"] {background:#e6ebef;border-color:#64798b;color:#2c3e4b;}
+.input-comparison-buttons button:focus-visible {outline:3px solid #137c79;outline-offset:2px;}
+#inputComparisonHint {margin:8px 0 0;line-height:1.5;}
+
 .guide {
   direction:rtl;
   display:grid;

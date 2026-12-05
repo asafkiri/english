@@ -3,8 +3,8 @@ import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-ico
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
 import {mountRibbon} from './ribbon.mjs?v=short3';
 import {updateStatus} from './status.mjs?v=dyn-icon1';
-import {doorNames,windowNames,templateName} from './timeline.mjs?v=measure2';
-import {frames,command,sourceName} from './recording.mjs?v=dyn-icon1';
+import {doorNames,windowNames,templateName} from './timeline.mjs?v=dyn-compare1';
+import {frames,command,sourceName} from './recording.mjs?v=dyn-compare1';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -394,7 +394,8 @@ function drawingMarkup(index,move){
   const cursor='<g id="cross" transform="translate('+pos(p)+')"'+travel+'><g transform="scale('+unit+')"><path d="M-13 0h10m6 0h10M0 -13v10m0 6v10" fill="none" stroke="#edf6ff" stroke-width="1"/>' + snapMark(f.snap)+(f.mouse==='left'&&f.point?'<circle r="9" fill="none" stroke="#ffd17c" stroke-width="1.5"/>':'')+'</g></g>';
   if(f.dynamicText){
     const w=String(f.dynamicText).length*8+16;
-    image+='<g transform="translate('+pos(p)+') scale('+unit+') translate('+(p[0]>f.camera[0]?-w-12:12)+' -38)" direction="ltr"><rect width="'+w+'" height="24" fill="#dce8f4"/><text x="7" y="17" fill="#10283d" font-size="13">'+escapeText(f.dynamicText)+'</text></g>';
+    const focus=f.inputFocus==='dynamic';
+    image+='<g transform="translate('+pos(p)+') scale('+unit+') translate('+(p[0]>f.camera[0]?-w-12:12)+' -38)" direction="ltr"><rect data-aim="dynamicInput" width="'+w+'" height="24" fill="#dce8f4" stroke="'+(focus?'#ffd27b':'none')+'" stroke-width="2"/><text data-dynamic-input-value x="7" y="17" fill="#10283d" font-size="13">'+escapeText(f.dynamicText)+'</text></g>';
   }
   let gripMenu='';
   if(f.gripMenu){
@@ -461,6 +462,8 @@ function render(moving){
     canvas.setAttribute('viewBox',box.join(' '));
     canvas.innerHTML=drawing;
   }
+  // The drawing is replaced for moving/still layouts; typing must follow its current text node.
+  if(f.inputFocus==='dynamic'&&f.typed)step.typed=canvas.querySelector('[data-dynamic-input-value]');
   map.innerHTML=goal+mapMarkup(index,moving);
   step.tweens=[...bind(canvas),...bind(map),...(camera?[camera]:[])];
   step.layout=moving?'moving':'still';
@@ -495,6 +498,7 @@ export function display(index,animate) {
   updateStatus(f);
   canvas.parentElement.classList.toggle('no-grid',f.grid===false||!!f.layout);
   find('command').parentElement.hidden=Boolean(f.hideCommand);
+  find('command').classList.toggle('input-focus',f.inputFocus==='command');
   const newTab=command?.id==='new'&&f.documentName!==sourceName;
   const twoTabs=f.templateOpen||newTab;
   const secondName=newTab?f.documentName:templateName;
@@ -531,7 +535,7 @@ export function display(index,animate) {
     }
   }
   if(f.saveDialog==='type')step.typed=find('pop').querySelector('[data-save-name]');
-  if(f.typed){step.typed=document.createElement('em');commandText.append(step.typed);step.typed.textContent=f.typed;}
+  if(f.typed&&f.inputFocus!=='dynamic'){step.typed=document.createElement('em');commandText.append(step.typed);step.typed.textContent=f.typed;}
   const detail=f.camera[2]<560;
   find('mapNote').textContent=detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
 }

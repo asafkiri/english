@@ -1,10 +1,10 @@
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=dyn-icon1';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=dyn-compare1';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=dyn-icon1';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=dyn-compare1';
 import {mountHardware} from './hardware.js?v=short3';
-import {showClickPointer,pointerProgress} from './pointer.mjs?v=save-icon2';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=dyn-compare1';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
@@ -111,6 +111,20 @@ el('zoomIn').onclick=()=>magnify(1);el('zoomOut').onclick=()=>magnify(-1);
 el('drawingNext').onclick=()=>go(step+1);el('drawingBack').onclick=()=>go(step-1);
 const dynamicInputHelp=el('dynamicInputHelp');
 dynamicInputHelp.addEventListener('toggle',()=>{if(dynamicInputHelp.open)stop();});
+const inputComparison=el('inputComparison');
+inputComparison.hidden=command?.id!=='dynamic-input';
+const comparisonButtons=[...inputComparison.querySelectorAll('[data-input-mode]')];
+const comparisonHints={
+  off:'כבוי: מקלידים את האורך בשורת הפקודות למטה.',
+  on:'פעיל: מקלידים את האורך בשדה ליד סמן השרטוט.',
+  summary:'הקו העליון: 50 כשהקלט כבוי. הקו התחתון: 50 כשהקלט פעיל. בהזנת האורך הזאת התוצאה זהה.'
+};
+inputComparison.addEventListener('click',event=>{
+  const mode=event.target.closest('[data-input-mode]')?.dataset.inputMode;
+  if(!mode)return;
+  const index=frames.findIndex(frame=>frame.inputComparison===mode&&frame.typed==='50');
+  if(index>=0){stop();go(index);}
+});
 let max=frames.length-1;
 // The recording: each step has a length at the normal speed, and the clock runs through them one after another.
 let step=0,at=0,playing=false,until=null,clockFrame=0,lastTick=0;
@@ -202,6 +216,12 @@ function show(index,persist=true) {
   el('sectionName').textContent=ch.name;el('chapterCount').textContent=(step-ch.at+1)+' / '+(end-ch.at);
   el('blockHelp').hidden=!['doors','windows'].includes(frame.popup);
   instructionText(el('stepTitle'),frame.title);instructionText(el('detail'),frame.detail);
+  if(!inputComparison.hidden){
+    const mode=frame.inputComparison;
+    inputComparison.dataset.mode=mode;
+    for(const button of comparisonButtons)button.setAttribute('aria-pressed',String(button.dataset.inputMode===mode));
+    el('inputComparisonHint').textContent=comparisonHints[mode]||'';
+  }
   dynamicInputHelp.hidden=frame.target!=='status'||frame.keys!=='F12';
   if(dynamicInputHelp.hidden)dynamicInputHelp.open=false;
   const badge=el('inputBadge');

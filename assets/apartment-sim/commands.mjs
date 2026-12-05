@@ -1,5 +1,5 @@
 import {precisionGuides} from './precision-guides.mjs';
-import {basicGuides} from './basic-guides.mjs?v=dyn-icon1';
+import {basicGuides} from './basic-guides.mjs?v=dyn-compare1';
 import {drawGuides} from './draw-guides.mjs';
 import {modifyGuides} from './modify-guides.mjs';
 import {blockGuides} from './block-guides.mjs';
@@ -14,11 +14,11 @@ const mid = (a, b) => a.map((v, i) => (v + b[i]) / 2);
 function builder(name, id, view) {
   const frames = [], chapters = [{name, id, at: 0}];
   const drawing = new Map();
-  const state = {tool: '', prompt: 'Command:', popup: '', tab: 'Home', ortho: false, osnap: true};
+  const state = {tool: '', prompt: 'Command:', popup: '', tab: 'Home', ortho: false, osnap: true, dynamic: false};
   let sequence = 0;
   const put = (shape, key = 'shape-' + (++sequence)) => { drawing.set(key, {...shape, id: key}); return key; };
   function frame(title, detail, extra = {}) {
-    frames.push({title, detail, section: name, ...state, layer: '0', camera: view, dynamic: false,
+    frames.push({title, detail, section: name, ...state, layer: '0', camera: view,
       documentName: 'Drawing1', templateOpen: false, requestScale: false, windowExercise: false, paletteOptionsOpen: false,
       scene: [...drawing.values()], ...extra});
   }

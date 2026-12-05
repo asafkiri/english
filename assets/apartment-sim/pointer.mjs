@@ -16,6 +16,7 @@ function action(frame){
   if(frame.desktop)return frame.mouse?{selector:'[data-win-target]',label:frame.choice.length<=18?frame.choice:'',pinpoint:frame.desktop==='destination'}:null;
   if(frame.target==='panel')return {selector:'.cad-popup .chosen',menu:true};
   if(frame.target==='prompt')return {selector:frame.option?'[data-aim="promptOption"]':'#command'};
+  if(frame.target==='dynamicInput')return {selector:'[data-aim="dynamicInput"]'};
   if(frame.target==='layouttab')return {selector:'[data-aim="layouttab"]',label:'Layout1'};
   if(frame.mouse && frame.choice)return {selector:'.cad-popup .chosen',label:frame.choice,menu:true};
   if(frame.target==='gripContinue')return {selector:'[data-aim="gripContinue"]'};
