@@ -1,6 +1,6 @@
 import {shape} from './apartment-sim/geometry.mjs';
-import {guides, recording} from './apartment-sim/commands.mjs?v=dyn-icon1';
-import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=dyn-icon1';
+import {guides, recording} from './apartment-sim/commands.mjs?v=dyn-compare1';
+import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=dyn-compare1';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
 // The AutoCAD commands folder: one page per command, with what it does, where its button is, what the command line asks,
@@ -275,7 +275,7 @@ function commandHtml(c, defs) {
   // Different exercises can share a toolbar name (for example, several variants of Fillet).
   const navName = item => commands.some(other => other !== item && other.name === item.name)
     ? esc(item.he) : `<bdi dir="ltr">${esc(item.name)}</bdi>`;
-  const list = items => `<ul>${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
+  const list = items => `<ul>${items.map(item => `<li>${esc(item).replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>')}</li>`).join('')}</ul>`;
   return `${defs}<article class="cmd-page">
     <header class="page-head cmd-head"><nav aria-label="מיקום באתר">${courseLink} / <a class="bank-parent" href="${root}">${heading}</a></nav>
       <h1 tabindex="-1">${glyph(c.icon, 'cmd-head-icon')}<span>${title(c)}</span></h1>
@@ -284,7 +284,7 @@ function commandHtml(c, defs) {
         ${c.showShortcut===false?'':`<span class="chip"><kbd><bdi>${esc(c.keys)}</bdi></kbd>${c.direct ? '' : ' ואז <kbd>Enter</kbd>'}</span>`}
         <span class="chip">${esc(group.title)}</span></p>
     </header>
-    <a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=dyn-icon1">
+    <a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=dyn-compare1">
       ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>
     <div class="cmd-body">
       <section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">שלב אחרי שלב</h2>
@@ -294,6 +294,7 @@ function commandHtml(c, defs) {
         <span class="small muted" data-save-note>הסימון נשמר בדפדפן הזה.</span></div></section>
       <details class="card cmd-section"><summary>כדאי לדעת</summary>${list(c.tips)}</details>
       <details class="card cmd-section"><summary>כשמשהו לא מצליח</summary>${list(c.trouble)}</details>
+      ${c.sources?.length ? `<details class="card cmd-section"><summary>מקור מקצועי</summary><ul>${c.sources.map(([url,label])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join('')}</ul></details>` : ''}
       <details class="card cmd-section"><summary>${c.group==='extra'?'חומר קשור בשיעורים':'איפה תרגלנו בשיעורים?'}</summary>
         <ul class="cmd-lessons">${c.lessons.map(([href, label]) => `<li><a href="#/${esc(href)}">${esc(label)}</a></li>`).join('')}</ul></details>
     </div>
