@@ -1,10 +1,10 @@
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=dyn-compare1';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=dyn-coords1';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=dyn-compare1';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=dyn-coords1';
 import {mountHardware} from './hardware.js?v=short3';
-import {showClickPointer,pointerProgress} from './pointer.mjs?v=dyn-compare1';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=dyn-coords1';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
@@ -115,14 +115,14 @@ const inputComparison=el('inputComparison');
 inputComparison.hidden=command?.id!=='dynamic-input';
 const comparisonButtons=[...inputComparison.querySelectorAll('[data-input-mode]')];
 const comparisonHints={
-  off:'כבוי: מקלידים את האורך בשורת הפקודות למטה.',
-  on:'פעיל: מקלידים את האורך בשדה ליד סמן השרטוט.',
-  summary:'הקו העליון: 50 כשהקלט כבוי. הקו התחתון: 50 כשהקלט פעיל. בהזנת האורך הזאת התוצאה זהה.'
+  off:'כבוי: 50,20 הוא יעד מראשית הצירים 0,0. הקו מגיע ל־50,20.',
+  on:'פעיל: מתקדמים מההתחלה 50 ימינה ו־20 למעלה. הקו מגיע ל־150,120.',
+  summary:'מההתחלה 100,100: הקו הצהוב מסתיים ב־50,20; הקו הכחול מסתיים ב־150,120. ההקלדה זהה, נקודת הייחוס שונה.'
 };
 inputComparison.addEventListener('click',event=>{
   const mode=event.target.closest('[data-input-mode]')?.dataset.inputMode;
   if(!mode)return;
-  const index=frames.findIndex(frame=>frame.inputComparison===mode&&frame.typed==='50');
+  const index=frames.findIndex(frame=>frame.comparisonResult===mode);
   if(index>=0){stop();go(index);}
 });
 let max=frames.length-1;
@@ -196,11 +196,12 @@ function drawScreen(frame){
   if(frame.desktop)drawDesktop(screen,frame);
   else drawPractice(screen,frame.practice);
 }
-// Keep the @, signs and angle bracket in keyboard order inside Hebrew sentences.
+// Keep coordinate pairs, prefixes and angles in keyboard order inside Hebrew sentences.
 function instructionText(node,text) {
   node.replaceChildren();
-  for(const part of text.split(/(@[+-]?[0-9.]+(?:,|<)[+-]?[0-9.]+|[+-]?[0-9.]+°)/g)){
-    if(!part.startsWith('@')&&!part.endsWith('°')){node.append(part);continue;}
+  const coordinate=/^[@#]?[+-]?[0-9.]+(?:,|<)[+-]?[0-9.]+$|^[+-]?[0-9.]+°$/;
+  for(const part of text.split(/([@#]?[+-]?[0-9.]+(?:,|<)[+-]?[0-9.]+|[+-]?[0-9.]+°)/g)){
+    if(!coordinate.test(part)){node.append(part);continue;}
     const input=document.createElement('bdi');
     input.dir='ltr';input.textContent=part;node.append(input);
   }
@@ -220,7 +221,7 @@ function show(index,persist=true) {
     const mode=frame.inputComparison;
     inputComparison.dataset.mode=mode;
     for(const button of comparisonButtons)button.setAttribute('aria-pressed',String(button.dataset.inputMode===mode));
-    el('inputComparisonHint').textContent=comparisonHints[mode]||'';
+    instructionText(el('inputComparisonHint'),comparisonHints[mode]||'');
   }
   dynamicInputHelp.hidden=frame.target!=='status'||frame.keys!=='F12';
   if(dynamicInputHelp.hidden)dynamicInputHelp.open=false;

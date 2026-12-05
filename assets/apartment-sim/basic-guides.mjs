@@ -1,5 +1,6 @@
 // Short practice sessions based on the controls and snap exercises in the first three lessons.
 import {dynamicInputGlyph} from './dynamic-input-icon.mjs';
+import {dynamicInputExample} from './dynamic-input-example.mjs';
 const paths = {
   new: 'M7 2h12l6 6v22H7z M19 2v7h6 M11 19h10m-5-5v10',
   save: 'M4 3h21l4 4v22H4z M9 3v9h13V3 M9 29V17h14v12 M18 6v3',
@@ -301,46 +302,52 @@ export function basicGuides({builder, line, rectangle, view}) {
 
   add({
     id:'dynamic-input', name:'Dynamic Input', he:'הקלדה ליד הסמן', icon:'basic-dynamic', keys:'F12', path:'Status Bar › Dynamic Input',
-    aliases:['שדות הקלדה','קלט דינמי','DYN','הקלדה ליד הסמן','קלט כבוי','קלט פעיל'],
-    does:'כשמקלידים אורך של קו, קלט דינמי פעיל מציג את שדה ההקלדה ליד הסמן. כשהוא כבוי מזינים בשורת הפקודות למטה. בהדמיה משווים שני קווים באורך 50.',
-    steps:[[null,'מתחילים כשהכפתור אפור, כלומר כבוי. בוחרים Line, לוחצים על נקודת התחלה ומכוונים ימינה. Ortho פעיל בדוגמה ושומר על כיוון אופקי.'],
-      [next,'מקלידים 50 בשורת הפקודות למטה ולוחצים Enter. נוצר קו באורך 50 יחידות. Enter נוסף מסיים את הפקודה.'],
-      ['F12','מפעילים את הקלט הדינמי. הכפתור הופך לכחול. מתחילים קו נוסף מתחת לקו הראשון ומכוונים שוב ימינה.'],
-      [next,'הפעם מקלידים 50 בשדה ליד הסמן ולוחצים Enter. גם הקו הזה באורך 50 יחידות. אפשר ללחוץ בהדמיה על כפתורי ההשוואה כדי לראות שוב היכן המספר מוקלד.']],
-    tips:['בדוגמה של הזנת אורך, שתי הדרכים יוצרות קו באותו אורך. הקלט ליד הסמן מאפשר לראות ולהזין את המידה סמוך למקום שבו עובדים.',
-      'F12 מפעיל קלט ליד הסמן; הוא אינו מתג בין קואורדינטות מוחלטות ליחסיות. זוג מספרים רגיל בנקודה הראשונה של הפקודה נמדד מראשית הצירים הנוכחית גם כשהקלט הדינמי פעיל.',
-      'בנקודה השנייה והלאה, זוג מספרים בשורת הפקודות הוא מוחלט. בשדה ליד הסמן ברירת המחדל היא יחסית לנקודה הקודמת, אך אפשר לשנות אותה בהגדרות. לכן אפשר לקבל אותה תוצאה עם הכפתור ובלעדיו — תלוי היכן מקלידים ובהגדרות.',
-      'כדי לבקש במפורש נקודה יחסית מקלידים `@50,20`: חמישים ימינה ועשרים למעלה מהנקודה הקודמת. בשדה ליד הסמן, `#50,20` מבקש במפורש נקודה מראשית הצירים הנוכחית.'],
-    trouble:['הקו אינו אופקי? F8 מפעיל את Ortho. F12 שולט בקלט ליד הסמן.', 'חסרה השורה התחתונה עצמה? מחזירים אותה ב־Ctrl+9.'],
-    practice:'שרטטו שני קווים אופקיים נפרדים: הראשון כשהקלט הדינמי כבוי, והשני כשהוא פעיל. בכל אחד הקלידו 50 ואז Enter. שימו לב היכן המספר מופיע ובדקו ששני הקווים באותו אורך.', lessons:[keysLesson],
+    aliases:['שדות הקלדה','קלט דינמי','DYN','הקלדה ליד הסמן','קלט כבוי','קלט פעיל','קואורדינטות מוחלטות ויחסיות'],
+    does:'קלט דינמי מציג שדות הזנה ליד הסמן. בהדמיה מתחילים שני קווים מאותה נקודה ומקלידים לכל אחד את אותו זוג מספרים. בהדמיה רואים מתי המספרים קובעים יעד מראשית הצירים, ומתי הם מתארים התקדמות מהנקודה הקודמת. הקלט ליד הסמן מוגדר כאן כיחסי.',
+    steps:[[first,'כשהקלט הדינמי כבוי, בוחרים Line, מקלידים 100,100 ולוחצים Enter. זו נקודת ההתחלה המשותפת לשני הניסיונות.'],
+      [next,'מקלידים 50,20 בלי @ בשורת הפקודות ולוחצים Enter. הקו מגיע לנקודה 50,20 שנמדדת מראשית הצירים, ולכן מתקדם שמאלה ולמטה מההתחלה. Enter נוסף מסיים את Line.'],
+      ['F12','מפעילים קלט ליד הסמן. בדוגמה ההגדרה היא Relative Coordinates. בוחרים שוב Line ונצמדים לאותה נקודת התחלה 100,100 באמצעות Endpoint.'],
+      [next,'מקלידים שוב 50,20 בלי @, הפעם בשדה ליד הסמן, ולוחצים Enter. מתקדמים מההתחלה 50 ימינה ו־20 למעלה ומגיעים לנקודה 150,120. Enter נוסף מסיים את Line.']],
+    tips:['F12 מפעיל קלט ליד הסמן. בהדגמה משווים את הנקודה השנייה של כל קו, כשהקלט ליד הסמן מוגדר לקואורדינטות יחסיות. אפשר לשנות את ההגדרה, ולכן צבע הכפתור לבדו אינו קובע את שיטת המדידה.',
+      'הנקודה הראשונה: זוג מספרים רגיל כמו `100,100` נמדד מראשית הצירים הנוכחית גם כשהקלט הדינמי פעיל. ההבדל בהדמיה מופיע רק אחרי שנקודת ההתחלה כבר נקבעה.',
+      'בהזנה יחסית, `50,20` אומר חמישים בכיוון X ועשרים בכיוון Y מהנקודה הקודמת. שני המספרים הם התקדמות בצירים, ולא אורך הקו האלכסוני.',
+      'כדי לבקש במפורש נקודה יחסית מקלידים `@50,20`, גם כשהקלט הדינמי כבוי. בשדה ליד הסמן, `#50,20` מבקש במפורש נקודה מראשית הצירים הנוכחית.',
+      'כשמכוונים ומקלידים מספר יחיד כאורך קו, אפשר לקבל אותו קו בשני המצבים. הקלט הדינמי מאפשר לראות ולהזין את המידה ליד הסמן.'],
+    trouble:['קיבלתם אותה תוצאה? התחילו את שני הניסיונות ב־100,100, ולא בראשית הצירים. את הזוג 50,20 מזינים לנקודה הבאה באותה פקודה, ולא לנקודת ההתחלה.',
+      'הכפתור פעיל אבל הזוג עדיין מוחלט? ודאו שמקלידים ליד הסמן. לחצו לחיצה ימנית על Dynamic Input, פתחו Dynamic Input Settings, וב־Pointer Input › Settings בדקו אם מסומן Relative Coordinates.',
+      'חסרה שורת הפקודות? מחזירים אותה ב־Ctrl+9.'],
+    practice:'התחילו שני קווים נפרדים מאותה נקודה 100,100. לנקודה הבאה של כל קו הקלידו 50,20 בלי @: פעם כשהקלט כבוי בשורת הפקודות, ופעם כשהקלט ליד הסמן פעיל ומוגדר כיחסי. בדקו שהיעדים הם 50,20 ו־150,120 בהתאמה.', lessons:[keysLesson],
     sources:[['https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-DidYouKnow/files/GUID-683349C0-E5C2-4E16-8846-5523E71172A9.htm','Autodesk · הזנת קואורדינטות בקלט דינמי'],
       ['https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-F64F8008-E1C0-49CC-A268-A6B8C6E9B566.htm','Autodesk · קואורדינטות מוחלטות ויחסיות']]
   }, r => {
-    const top=[[10,55],[60,55]], bottom=[[10,25],[60,25]];
-    Object.assign(r.state,{ortho:true,dynamic:false,inputComparison:'off'});
-    r.frame('אותו אורך, עם הקלט ובלעדיו','נשרטט שני קווים באורך 50. נתחיל כשהקלט הדינמי כבוי. Ortho כבר פעיל ושומר על כיוון אופקי.');
-    lineTool(r); r.state.prompt = next;
-    r.click(top[0],'בוחרים התחלה לקו העליון','לוחצים פעם אחת. עכשיו התוכנה מבקשת את הנקודה הבאה.');
-    r.frame('כבוי: אין שדה ליד הסמן','מכוונים ימינה בלי ללחוץ. שורת הפקודות בתחתית המסך מחכה לקלט.',
-      hover([40,55],false,{guide:line(top[0],[40,55]),inputFocus:'command',target:'prompt'}));
-    r.type(50,'כבוי: מקלידים 50 למטה','שימו לב להדגשה בשורה התחתונה: שם מופיע המספר שמקלידים.',()=>{
-      const id=r.put(line(...top),'input-off');
-      return {title:'Enter — הקו העליון באורך 50',note:'המספר קבע את אורך הקו, גם בלי שדה ליד הסמן.',extra:{recent:[id],inputFocus:null,target:null}};
-    },{point:[40,55],guide:line(...top),inputFocus:'command',target:'prompt'});
-    r.end('Enter','מסיימים את הקו הראשון','Enter נוסף מסיים את Line. הקו העליון נשאר באורך 50.');
-    Object.assign(r.state,{dynamic:true,inputComparison:'on'});
-    r.frame('F12 — מפעילים קלט ליד הסמן','הכפתור הופך לכחול. בקו הבא נראה את המידה ליד סמן השרטוט.',status('dyn','F12'));
-    lineTool(r); r.state.prompt = next;
-    r.click(bottom[0],'בוחרים התחלה מתחת לקו הראשון','נבצע אותה פעולה: קו אופקי נוסף באורך 50.');
-    r.frame('פעיל: שדה מופיע ליד הסמן','מכוונים ימינה. השדה המודגש ליד הסמן מציג את האורך הנוכחי; עדיין לא הקלדנו 50.',
-      hover([40,25],false,{guide:line(bottom[0],[40,25]),dynamicText:'30',inputFocus:'dynamic',target:'dynamicInput'}));
-    r.type(50,'פעיל: מקלידים 50 ליד הסמן','עכשיו המספר מוקלד בשדה המודגש ליד הסמן. לא צריך להעביר את המבט לשורה התחתונה.',()=>{
-      const id=r.put(line(...bottom),'input-on');
-      return {title:'Enter — גם הקו התחתון באורך 50',note:'אישרנו את האורך. שני הקווים שווים, אף שהקלדנו במקומות שונים.',extra:{recent:[id],dynamicText:'',inputFocus:null,target:null}};
-    },{point:[40,25],guide:line(...bottom),dynamicText:'50',inputFocus:'dynamic',target:'dynamicInput'});
-    r.end('Enter','מסיימים את הקו השני','Enter נוסף מסיים את Line. השדה ליד הסמן נעלם כשהפקודה מסתיימת.');
-    r.frame('שני קווים באורך 50','העליון נוצר כשהקלט כבוי, והתחתון כשהוא פעיל. בדוגמת האורך הזאת התוצאה זהה; מיקום ההקלדה השתנה.',{inputComparison:'summary'});
-    for(const frame of r.frames)frame.camera=view(35,40,110);
+    const {start,entered,absolute,relative,camera:comparisonCamera}=dynamicInputExample;
+    const pair=entered.join(',');
+    Object.assign(r.state,{ortho:false,dynamic:false,inputComparison:'off',coordinateGuide:'start',point:start});
+    r.frame('אותם מספרים, שתי נקודות סיום','בשני הניסיונות נתחיל ב־100,100 ונקליד 50,20 לנקודה הבאה. קווי העזר מסבירים מאיפה מודדים.');
+    lineTool(r);
+    r.type(start.join(','),'קובעים התחלה: 100,100','מקלידים את נקודת ההתחלה בשורת הפקודות. נקודה ראשונה רגילה נמדדת מראשית הצירים גם כשהקלט ליד הסמן פעיל.',()=>{
+      r.state.prompt=next;
+      return {title:'Enter — נקודת ההתחלה נקבעה',note:'אנחנו בנקודה 100,100. עכשיו התוכנה מבקשת את הנקודה הבאה של אותו קו.',extra:{inputFocus:null,target:null}};
+    },{point:start,inputFocus:'command',target:'prompt'});
+    r.state.coordinateGuide='off';
+    r.type(pair,'כבוי: מקלידים 50,20 בלי @','מזינים את הנקודה הבאה בשורת הפקודות. המספרים מתארים את מיקום היעד ביחס לראשית הצירים.',()=>{
+      r.put(line(start,absolute,'window'),'input-off');
+      return {title:'כבוי — היעד הוא 50,20',note:'הקו הצהוב מגיע ל־50,20. מההתחלה 100,100 הוא מתקדם שמאלה ולמטה. קווי העזר נמדדים מראשית הצירים.',extra:{comparisonResult:'off',coordinateGuide:'off',inputFocus:null,target:null}};
+    },{point:start,guide:line(start,absolute,'window'),coordinateGuide:'start',inputFocus:'command',target:'prompt'});
+    r.end('Enter','מסיימים את הניסיון הראשון','Enter נוסף מסיים את Line. נשאיר את הקו כדי להשוות אליו את הניסיון הבא.');
+    Object.assign(r.state,{dynamic:true,inputComparison:'on',coordinateGuide:'start'});
+    r.frame('F12 — מפעילים קלט ליד הסמן','הכפתור הופך לכחול. בדוגמה מוגדרות קואורדינטות יחסיות: Relative Coordinates. נתחיל שוב מאותה נקודה.',status('dyn','F12'));
+    lineTool(r); r.state.prompt=next;
+    r.click(start,'חוזרים לאותה התחלה: 100,100','נצמדים ב־Endpoint לקצה הראשון של הקו הצהוב ולוחצים. נקודת ההתחלה זהה; נשנה רק את אופן הקלט.',{snap:'endpoint'});
+    r.state.coordinateGuide='on';
+    r.type(pair,'פעיל: שוב מקלידים 50,20 בלי @','מקלידים ליד הסמן. בהגדרה היחסית זה אומר: מהנקודה הקודמת, חמישים ימינה ועשרים למעלה.',()=>{
+      r.put(line(start,relative,'door'),'input-on');
+      return {title:'פעיל — היעד הוא 150,120',note:'הקו הכחול מתחיל באותו מקום ומתקדם 50 ימינה ו־20 למעלה. לכן נקודת הסיום היא 150,120.',extra:{comparisonResult:'on',coordinateGuide:'on',dynamicText:'',dynamicCoordinates:false,inputFocus:null,target:null}};
+    },{point:start,guide:line(start,relative,'door'),coordinateGuide:'start',dynamicText:pair,dynamicCoordinates:true,inputFocus:'dynamic',target:'dynamicInput'});
+    r.end('Enter','מסיימים את הניסיון השני','Enter נוסף מסיים את Line. שני הקווים נשארים בשרטוט, עם אותה התחלה ונקודות סיום שונות.');
+    Object.assign(r.state,{inputComparison:'summary',coordinateGuide:'summary'});
+    r.frame('אותה התחלה, אותה הקלדה — יעד שונה','צהוב: יעד שנמדד מראשית הצירים. כחול: התקדמות מהנקודה הקודמת, בהגדרה יחסית. ההבדל הוא בנקודת הסיום, לא רק במקום ההקלדה.',{comparisonResult:'summary'});
+    for(const frame of r.frames)frame.camera=comparisonCamera;
   });
 
   add({

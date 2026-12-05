@@ -304,12 +304,16 @@ main {
 }
 .input-comparison[hidden] {display:none;}
 .input-comparison-title {margin:0 0 8px;font-weight:700;}
+.input-comparison-data {margin:0 0 10px;line-height:1.6;}
+.input-comparison bdi {white-space:nowrap;font-variant-numeric:tabular-nums;}
 .input-comparison-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
 .input-comparison-buttons button {font:inherit;font-weight:650;padding:8px 6px;border:1px solid #bdcbd6;border-radius:7px;background:white;color:#294459;cursor:pointer;}
 .input-comparison-buttons button[aria-pressed="true"] {background:#d9efff;border:2px solid #2674a9;padding:7px 5px;color:#154e76;}
-.input-comparison-buttons button[data-input-mode="off"][aria-pressed="true"] {background:#e6ebef;border-color:#64798b;color:#2c3e4b;}
+.input-comparison-buttons button[data-input-mode="off"][aria-pressed="true"] {background:#fff1cb;border-color:#9a7022;color:#624400;}
+.input-comparison-buttons button[data-input-mode="summary"] {grid-column:1/-1;}
 .input-comparison-buttons button:focus-visible {outline:3px solid #137c79;outline-offset:2px;}
 #inputComparisonHint {margin:8px 0 0;line-height:1.5;}
+.input-comparison-setting {margin:10px 0 0;padding-top:8px;border-top:1px solid #cbd8e1;color:#465c6c;font-size:.83rem;line-height:1.5;}
 
 .guide {
   direction:rtl;

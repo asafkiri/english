@@ -4,11 +4,12 @@ import {layerManager,layerMenu} from './layers.mjs?v=short3';
 import {mountRibbon} from './ribbon.mjs?v=short3';
 import {updateStatus} from './status.mjs?v=dyn-icon1';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=dyn-compare1';
-import {frames,command,sourceName} from './recording.mjs?v=dyn-compare1';
+import {frames,command,sourceName} from './recording.mjs?v=dyn-coords1';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
 import {escapeText, pos, svg, shape} from './geometry.mjs';
+import {coordinateGuideMarkup} from './dynamic-input-example.mjs';
 // Every change inside a step is a tween: an element, its window in the step and how it looks at a point of that window.
 // The markup holds the finished step; progress() draws the in-between states over it.
 let pending=[];
@@ -370,7 +371,7 @@ function drawingMarkup(index,move){
       moving='<g'+tw(start,end,(el,k)=>el.setAttribute('transform','translate('+lerp(dx,0,k)+' '+lerp(dy,0,k)+')'))+'>'+moving+'</g>';
     }
   }
-  let image=fading.join('')+ordinary.join('')+moving;
+  let image=coordinateGuideMarkup(f.coordinateGuide)+fading.join('')+ordinary.join('')+moving;
   if(f.grips || f.gripPoints){
     const corners=new Set(f.gripPoints?f.gripPoints.map(pos):f.scene.filter(s=>selected.has(s.id)).flatMap(gripLocations).map(pos));
     for(const corner of corners)image+=svg('rect','transform="translate('+corner+')" x="-4" y="-4" width="8" height="8" fill="#538dff" stroke="#b4d5ff"');
@@ -393,9 +394,15 @@ function drawingMarkup(index,move){
   }
   const cursor='<g id="cross" transform="translate('+pos(p)+')"'+travel+'><g transform="scale('+unit+')"><path d="M-13 0h10m6 0h10M0 -13v10m0 6v10" fill="none" stroke="#edf6ff" stroke-width="1"/>' + snapMark(f.snap)+(f.mouse==='left'&&f.point?'<circle r="9" fill="none" stroke="#ffd17c" stroke-width="1.5"/>':'')+'</g></g>';
   if(f.dynamicText){
-    const w=String(f.dynamicText).length*8+16;
     const focus=f.inputFocus==='dynamic';
-    image+='<g transform="translate('+pos(p)+') scale('+unit+') translate('+(p[0]>f.camera[0]?-w-12:12)+' -38)" direction="ltr"><rect data-aim="dynamicInput" width="'+w+'" height="24" fill="#dce8f4" stroke="'+(focus?'#ffd27b':'none')+'" stroke-width="2"/><text data-dynamic-input-value x="7" y="17" fill="#10283d" font-size="13">'+escapeText(f.dynamicText)+'</text></g>';
+    if(f.dynamicCoordinates){
+      const values=String(f.dynamicText).split(',');
+      image+='<g data-aim="dynamicInput" transform="translate('+pos(p)+') scale('+unit+') translate(12 28)" direction="ltr">'+values.map((value,i)=>
+        '<g transform="translate('+(i*46)+' 0)"><rect width="40" height="24" fill="#dce8f4" stroke="'+(focus?'#ffd27b':'none')+'" stroke-width="2"/><text data-dynamic-coordinate="'+i+'" x="7" y="17" fill="#10283d" font-size="13">'+escapeText(value)+'</text></g>').join('')+'</g>';
+    }else{
+      const w=String(f.dynamicText).length*8+16;
+      image+='<g transform="translate('+pos(p)+') scale('+unit+') translate('+(p[0]>f.camera[0]?-w-12:12)+' -38)" direction="ltr"><rect data-aim="dynamicInput" width="'+w+'" height="24" fill="#dce8f4" stroke="'+(focus?'#ffd27b':'none')+'" stroke-width="2"/><text data-dynamic-input-value x="7" y="17" fill="#10283d" font-size="13">'+escapeText(f.dynamicText)+'</text></g>';
+    }
   }
   let gripMenu='';
   if(f.gripMenu){
@@ -463,7 +470,10 @@ function render(moving){
     canvas.innerHTML=drawing;
   }
   // The drawing is replaced for moving/still layouts; typing must follow its current text node.
-  if(f.inputFocus==='dynamic'&&f.typed)step.typed=canvas.querySelector('[data-dynamic-input-value]');
+  if(f.inputFocus==='dynamic'&&f.typed){
+    step.typed=canvas.querySelector('[data-dynamic-input-value]');
+    step.coordinates=[...canvas.querySelectorAll('[data-dynamic-coordinate]')];
+  }
   map.innerHTML=goal+mapMarkup(index,moving);
   step.tweens=[...bind(canvas),...bind(map),...(camera?[camera]:[])];
   step.layout=moving?'moving':'still';
@@ -553,10 +563,13 @@ export function progress(ms) {
     if(k>=1&&close.shown){panel(frames[step.index],step.index);close.shown=false;}
     if(close.shown)pop.style.opacity=1-smooth(k);
   }
-  if(step.typed){
+  if(step.typed||step.coordinates?.length){
     const frame=frames[step.index];
     const text=frame.typed||frame.filename, shown=step.moving?text.slice(0,Math.ceil(text.length*within(ms,0,step.time.typing))):text;
-    if(step.typed.textContent!==shown)step.typed.textContent=shown;
+    if(step.coordinates?.length){
+      const values=shown.split(',');
+      step.coordinates.forEach((node,i)=>{if(node.textContent!==(values[i]||''))node.textContent=values[i]||'';});
+    }else if(step.typed.textContent!==shown)step.typed.textContent=shown;
   }
 }
 // A copy of the drawing as it is now, for the enlarged view.
