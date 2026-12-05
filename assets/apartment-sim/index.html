@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10233c"><title>בניית תוכנית הדירה · הדמיית AutoCAD</title>
-<link rel="stylesheet" href="player.css?v=dyn-coords1"><link rel="stylesheet" href="lesson-screen.css?v=blockhelp1"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css?v=smooth2">
-<script type="module" src="player.mjs?v=dyn-coords1"></script>
+<link rel="stylesheet" href="player.css?v=dyn-switch2"><link rel="stylesheet" href="lesson-screen.css?v=blockhelp1"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="ribbon.css?v=smooth2">
+<script type="module" src="player.mjs?v=dyn-switch2"></script>
 </head>
 <body>
 <header class="top"><div class="top-inner"><div><span class="brand-icon" aria-hidden="true">⌑</span> שרטוט טכני וסכמתי <span class="lesson-num">/ שיעור 3</span></div><a id="return" href="../../#/technical-drawing/3/plan">חזרה לשיעור</a></div></header>
@@ -22,6 +22,7 @@
       <div class="cmd-row"><div class="cmd-icons" aria-hidden="true">⠿　×　⚒</div><div id="command" class="command"><b>›_</b><span></span></div></div>
       <button type="button" id="cadStatus" aria-label="הגדלת שורת המצב ולשוניות Model ו־Layout" title="הגדלת שורת המצב"></button>
     </div>
+    <button hidden id="dynSwitch" type="button"><span id="dynStrip" aria-hidden="true"></span><span><bdi>Dynamic Input · F12</bdi><strong id="dynState"></strong></span></button>
     <div class="chin"><i></i></div>
   </div>
   <div class="stand" aria-hidden="true"></div>
@@ -31,15 +32,12 @@
 <aside class="guide">
   <div class="current"><div class="stepmeta"><span id="sectionName"></span><bdi id="chapterCount"></bdi></div><div id="instruction" aria-live="polite" aria-atomic="true"><h2 id="stepTitle"></h2><p id="detail"></p><button type="button" id="blockHelp" hidden aria-haspopup="dialog">הבלוקים חסרים?</button><span id="inputBadge" hidden dir="auto"></span></div>
     <section id="inputComparison" class="input-comparison" aria-label="השוואת קלט דינמי" hidden>
-      <p class="input-comparison-title">אותה התחלה, אותה הקלדה — יעד שונה</p>
-      <p class="input-comparison-data">התחלה: <bdi dir="ltr">100,100</bdi><br>לנקודה הבאה מקלידים: <bdi dir="ltr">50,20</bdi></p>
       <div class="input-comparison-buttons" role="group" aria-label="השוואת נקודות הסיום">
-        <button type="button" data-input-mode="off" aria-pressed="false">כבוי: יעד מהראשית</button>
-        <button type="button" data-input-mode="on" aria-pressed="false">פעיל: תזוזה מההתחלה</button>
+        <button type="button" data-input-mode="off" aria-pressed="false">כבוי</button>
+        <button type="button" data-input-mode="on" aria-pressed="false">דולק</button>
         <button type="button" data-input-mode="summary" aria-pressed="false">שתי התוצאות יחד</button>
       </div>
       <p id="inputComparisonHint" aria-live="polite"></p>
-      <p class="input-comparison-setting">בדוגמה: הקלט ליד הסמן מוגדר לקואורדינטות יחסיות. הקווים המקווקווים הם קווי עזר להסבר.</p>
     </section>
     <details id="dynamicInputHelp" hidden>
       <summary>לא רואים את הכפתור?</summary>

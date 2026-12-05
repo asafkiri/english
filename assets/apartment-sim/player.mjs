@@ -1,10 +1,10 @@
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=dyn-coords1';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=dyn-switch2';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=dyn-coords1';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=dyn-switch2';
 import {mountHardware} from './hardware.js?v=short3';
-import {showClickPointer,pointerProgress} from './pointer.mjs?v=dyn-coords1';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=dyn-switch2';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
@@ -113,17 +113,25 @@ const dynamicInputHelp=el('dynamicInputHelp');
 dynamicInputHelp.addEventListener('toggle',()=>{if(dynamicInputHelp.open)stop();});
 const inputComparison=el('inputComparison');
 inputComparison.hidden=command?.id!=='dynamic-input';
+const dynSwitch=el('dynSwitch');
+if(!inputComparison.hidden){
+  document.body.classList.add('dyn-demo');
+  document.querySelector('.heading p').textContent='מתחילים ב־100,100 ומקלידים 50,20 לנקודה הבאה. לחצו על הכפתור המוגדל מתחת לשרטוט כדי לראות מה משתנה.';
+  dynSwitch.hidden=false;
+  dynSwitch.after(inputComparison);
+  dynSwitch.onclick=()=>inputComparison.querySelector('[data-input-mode="'+(frames[step].dynamic?'off':'on')+'"]').click();
+}
 const comparisonButtons=[...inputComparison.querySelectorAll('[data-input-mode]')];
 const comparisonHints={
-  off:'כבוי: 50,20 הוא יעד מראשית הצירים 0,0. הקו מגיע ל־50,20.',
-  on:'פעיל: מתקדמים מההתחלה 50 ימינה ו־20 למעלה. הקו מגיע ל־150,120.',
-  summary:'מההתחלה 100,100: הקו הצהוב מסתיים ב־50,20; הקו הכחול מסתיים ב־150,120. ההקלדה זהה, נקודת הייחוס שונה.'
+  off:'כבוי · מגיעים לנקודה 50,20. סופרים מהאפס.',
+  on:'דולק בקלט יחסי · זזים 50 ימינה ו־20 למעלה מההתחלה ומגיעים ל־150,120.',
+  summary:'הקלדנו 50,20 בשני המקרים. בצהוב רואים את היעד שהקלדנו ובכחול את התזוזה מההתחלה.'
 };
 inputComparison.addEventListener('click',event=>{
   const mode=event.target.closest('[data-input-mode]')?.dataset.inputMode;
   if(!mode)return;
   const index=frames.findIndex(frame=>frame.comparisonResult===mode);
-  if(index>=0){stop();go(index);}
+  if(index>=0){stop();navigated=true;show(index);setTime(Math.min(timing(frames[index]).end,lengths[index]));}
 });
 let max=frames.length-1;
 // The recording: each step has a length at the normal speed, and the clock runs through them one after another.
@@ -221,9 +229,11 @@ function show(index,persist=true) {
     const mode=frame.inputComparison;
     inputComparison.dataset.mode=mode;
     for(const button of comparisonButtons)button.setAttribute('aria-pressed',String(button.dataset.inputMode===mode));
-    instructionText(el('inputComparisonHint'),comparisonHints[mode]||'');
+    dynSwitch.setAttribute('aria-pressed',String(frame.dynamic));
+    el('dynState').textContent=(frame.dynamic?'דולק':'כבוי')+' · לחצו להחלפה';
+    instructionText(el('inputComparisonHint'),frame.comparisonResult?comparisonHints[mode]:frame.title);
   }
-  dynamicInputHelp.hidden=frame.target!=='status'||frame.keys!=='F12';
+  dynamicInputHelp.hidden=inputComparison.hidden&&(frame.target!=='status'||frame.keys!=='F12');
   if(dynamicInputHelp.hidden)dynamicInputHelp.open=false;
   const badge=el('inputBadge');
   badge.hidden=!frame.keys;

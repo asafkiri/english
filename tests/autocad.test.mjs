@@ -81,21 +81,15 @@ test('Dynamic Input compares absolute and relative endpoints after the same star
   assert.equal(typed[1].frame.dynamicText, '50,20');
   assert.equal(typed[1].frame.dynamicCoordinates, true);
 
-  const start = frames.findIndex(frame => frame.typed === '100,100');
-  assert.ok(start >= 0 && start < typed[0].index);
-  assert.equal(frames[start].prompt, 'Specify first point:');
-  assert.equal(frames[start + 1].keys, 'Enter');
-  assert.deepEqual(frames[start + 1].point, [100, 100]);
-  assert.equal(frames[start + 1].scene.length, 0, 'a starting point alone creates no line');
-
+  assert.equal(frames.length,7);
+  assert.deepEqual(frames[0].point,[100,100]);
+  assert.equal(frames[0].scene.length,0);
   const toggle = frames.findIndex(frame => frame.keys === 'F12');
   assert.ok(toggle > typed[0].index && toggle < typed[1].index);
   assert.ok(!frames[toggle].typed && !frames[toggle].dynamicText, 'F12 enables input without entering a point');
   assert.ok(frames.slice(0, toggle).every(frame => frame.dynamic === false));
   assert.ok(frames.slice(toggle).every(frame => frame.dynamic === true), 'the enabled state persists while drawing');
-  const repeatedStart = frames.slice(toggle, typed[1].index).find(frame => frame.mouse === 'left' && frame.snap === 'endpoint');
-  assert.deepEqual(repeatedStart?.point, [100, 100], 'the second line snaps to the very same first point');
-
+  assert.equal(typed[1].frame.scene.length,0,'each trial shows only its own line');
   const committed = typed.map(({frame, index}) => {
     const next = frames[index + 1];
     assert.equal(next.keys, 'Enter');

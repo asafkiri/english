@@ -33,10 +33,11 @@ function statusSvg(large=false){
     const lit=frame.statusId===id||(id==='ortho'&&frame.keys==='F8')||(id==='osnap'&&frame.tool==='Object Snap')||(id==='dyn'&&frame.target==='status'&&frame.keys==='F12');
     const on=({grid:frame.grid!==false,tracking:frame.tracking!==false,anno:true,snap:frame.snapMode,polar:frame.polar})[id]||id==='osnap'&&frame.osnap||id==='ortho'&&frame.ortho||id==='dyn'&&frame.dynamic;
     const current=x;x+=wide+(arrow?9:0);
-    const fill=lit?'#735e36':on?'#39749d':'#334456';
-    const glyphColor=lit?'#ffd27b':'#d7e9f4';
+    const focus=id==='dyn'&&frame.inputComparison;
+    const fill=focus?(on?'#147ac4':'#414851'):lit?'#735e36':on?'#39749d':'#334456';
+    const glyphColor=focus?'white':lit?'#ffd27b':'#d7e9f4';
     const detail=word?'<text x="6" y="21" fill="white" font-size="15">'+(id==='model'&&frame.layout?'PAPER':draw)+'</text>':id==='dyn'?'<g transform="translate(4 4)" color="'+glyphColor+'">'+draw+'</g>':'<path transform="translate(4 4)" d="'+draw+'" fill="none" stroke="'+glyphColor+'" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>';
-    return '<g transform="translate('+current+' 0)" '+(large?'role="button" tabindex="0" data-help="'+id+'" aria-label="'+label+'"':'')+'><title>'+label+'</title><rect data-status="'+id+'" x="0.7" y="1.3" width="'+(wide+(arrow?9:0)-1.5)+'" height="28" rx="2" fill="'+fill+'" stroke="'+(lit?'#ffda80':large&&selected===id?'#b1e6f3':'#526373')+'" stroke-width="'+(lit?3:1)+'"/>'+detail+(arrow?'<path data-status-arrow="'+id+'" d="M'+(wide-1)+' 12h7l-3.5 4z" fill="#cddae7"/>':'')+'</g>';
+    return '<g transform="translate('+current+' 0)" '+(large?'role="button" tabindex="0" data-help="'+id+'" aria-label="'+label+'"':'')+'><title>'+label+'</title><rect data-status="'+id+'" x="0.7" y="1.3" width="'+(wide+(arrow?9:0)-1.5)+'" height="28" rx="2" fill="'+fill+'" stroke="'+(focus?'#ffcf56':lit?'#ffda80':large&&selected===id?'#b1e6f3':'#526373')+'" stroke-width="'+(focus||lit?3:1)+'"/>'+detail+(arrow?'<path data-status-arrow="'+id+'" d="M'+(wide-1)+' 12h7l-3.5 4z" fill="#cddae7"/>':'')+'</g>';
   }).join('');
   const coords=(frame.point||[]).join(', ');
   return '<svg viewBox="0 0 '+(x+2)+' 32" xmlns="http://www.w3.org/2000/svg" aria-label="לשוניות המודל והגיליונות, רשת, הצמדות, קנה מידה והגדרות" font-family="Segoe UI,Arial,sans-serif"><rect width="100%" height="32" fill="#273748"/><path d="M7 9h16m-16 5h16m-16 5h16" stroke="#c7d3dd" stroke-width="2"/><rect data-aim="layouttab" x="109" y="2" width="68" height="25" fill="'+(frame.layout?'#4b6179':'none')+'" stroke="'+(frame.target==='layouttab'?'#ffd381':'none')+'" stroke-width="2"/><path data-aim="modeltab"  d="M37 2h74l-7 27H30z" fill="'+(frame.layout?'none':'#4b6179')+'" stroke="'+(frame.target==='modeltab'?'#ffd381':'none')+'" stroke-width="2"/><g fill="#f3f6fa" font-size="15"><text x="44" y="21" font-weight="700">Model</text><text x="117" y="21">Layout1</text><text x="190" y="21">Layout2</text><text x="267" y="22" font-size="21">+</text></g><path d="M177 6l-4 20m79-20-4 20" stroke="#748699"/><text x="510" y="21" text-anchor="end" font-size="12" fill="#a6bdca">'+coords+'</text>'+cells+'</svg>';
@@ -45,6 +46,14 @@ const detailDialog=get('statusDialog');
 export function updateStatus(f){
   frame=f;
   get('cadStatus').innerHTML=statusSvg();
+  if(f.inputComparison){
+    // Magnify the actual status strip, keeping the adjacent Snap and Ortho icons.
+    const svg=get('cadStatus').firstElementChild.cloneNode(true);
+    const cell=svg.querySelector('[data-status="dyn"]').parentNode;
+    const x=Number(cell.getAttribute('transform').match(/[0-9]+/)[0]);
+    svg.setAttribute('viewBox',(x-40)+' -2 102 36');
+    get('dynStrip').replaceChildren(svg);
+  }
   if(detailDialog.open)refreshDetail();
 }
 function refreshDetail(){
@@ -53,7 +62,7 @@ function refreshDetail(){
   get('statusInfo').textContent=label+' — '+exp;
 }
 function inspect(){
-  selected=frame.statusId||(frame.keys==='F8'?'ortho':frame.target==='status'&&frame.keys==='F12'?'dyn':frame.tool==='Object Snap'?'osnap':selected);
+  selected=frame.inputComparison?'dyn':frame.statusId||(frame.keys==='F8'?'ortho':frame.target==='status'&&frame.keys==='F12'?'dyn':frame.tool==='Object Snap'?'osnap':selected);
   refreshDetail();detailDialog.showModal();
   get('statusLarge').querySelector('[data-help="'+selected+'"]').scrollIntoView({block:'nearest',inline:'center'});
 }

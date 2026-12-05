@@ -303,7 +303,7 @@ export function basicGuides({builder, line, rectangle, view}) {
   add({
     id:'dynamic-input', name:'Dynamic Input', he:'הקלדה ליד הסמן', icon:'basic-dynamic', keys:'F12', path:'Status Bar › Dynamic Input',
     aliases:['שדות הקלדה','קלט דינמי','DYN','הקלדה ליד הסמן','קלט כבוי','קלט פעיל','קואורדינטות מוחלטות ויחסיות'],
-    does:'קלט דינמי מציג שדות הזנה ליד הסמן. בהדמיה מתחילים שני קווים מאותה נקודה ומקלידים לכל אחד את אותו זוג מספרים. בהדמיה רואים מתי המספרים קובעים יעד מראשית הצירים, ומתי הם מתארים התקדמות מהנקודה הקודמת. הקלט ליד הסמן מוגדר כאן כיחסי.',
+    does:'הכפתור נמצא בשורת המצב למטה. לחיצה עליו או על F12 מדליקה ומכבה את הקלט ליד הסמן. אחרי שבחרנו התחלה לקו, נסו להקליד `50,20`. כשהכפתור כבוי זו נקודת הסיום. כשהוא דולק והקלט מוגדר כיחסי, זזים מההתחלה 50 ימינה ו־20 למעלה.',
     steps:[[first,'כשהקלט הדינמי כבוי, בוחרים Line, מקלידים 100,100 ולוחצים Enter. זו נקודת ההתחלה המשותפת לשני הניסיונות.'],
       [next,'מקלידים 50,20 בלי @ בשורת הפקודות ולוחצים Enter. הקו מגיע לנקודה 50,20 שנמדדת מראשית הצירים, ולכן מתקדם שמאלה ולמטה מההתחלה. Enter נוסף מסיים את Line.'],
       ['F12','מפעילים קלט ליד הסמן. בדוגמה ההגדרה היא Relative Coordinates. בוחרים שוב Line ונצמדים לאותה נקודת התחלה 100,100 באמצעות Endpoint.'],
@@ -322,31 +322,25 @@ export function basicGuides({builder, line, rectangle, view}) {
   }, r => {
     const {start,entered,absolute,relative,camera:comparisonCamera}=dynamicInputExample;
     const pair=entered.join(',');
-    Object.assign(r.state,{ortho:false,dynamic:false,inputComparison:'off',coordinateGuide:'start',point:start});
-    r.frame('אותם מספרים, שתי נקודות סיום','בשני הניסיונות נתחיל ב־100,100 ונקליד 50,20 לנקודה הבאה. קווי העזר מסבירים מאיפה מודדים.');
-    lineTool(r);
-    r.type(start.join(','),'קובעים התחלה: 100,100','מקלידים את נקודת ההתחלה בשורת הפקודות. נקודה ראשונה רגילה נמדדת מראשית הצירים גם כשהקלט ליד הסמן פעיל.',()=>{
-      r.state.prompt=next;
-      return {title:'Enter — נקודת ההתחלה נקבעה',note:'אנחנו בנקודה 100,100. עכשיו התוכנה מבקשת את הנקודה הבאה של אותו קו.',extra:{inputFocus:null,target:null}};
-    },{point:start,inputFocus:'command',target:'prompt'});
-    r.state.coordinateGuide='off';
-    r.type(pair,'כבוי: מקלידים 50,20 בלי @','מזינים את הנקודה הבאה בשורת הפקודות. המספרים מתארים את מיקום היעד ביחס לראשית הצירים.',()=>{
-      r.put(line(start,absolute,'window'),'input-off');
-      return {title:'כבוי — היעד הוא 50,20',note:'הקו הצהוב מגיע ל־50,20. מההתחלה 100,100 הוא מתקדם שמאלה ולמטה. קווי העזר נמדדים מראשית הצירים.',extra:{comparisonResult:'off',coordinateGuide:'off',inputFocus:null,target:null}};
-    },{point:start,guide:line(start,absolute,'window'),coordinateGuide:'start',inputFocus:'command',target:'prompt'});
-    r.end('Enter','מסיימים את הניסיון הראשון','Enter נוסף מסיים את Line. נשאיר את הקו כדי להשוות אליו את הניסיון הבא.');
-    Object.assign(r.state,{dynamic:true,inputComparison:'on',coordinateGuide:'start'});
-    r.frame('F12 — מפעילים קלט ליד הסמן','הכפתור הופך לכחול. בדוגמה מוגדרות קואורדינטות יחסיות: Relative Coordinates. נתחיל שוב מאותה נקודה.',status('dyn','F12'));
-    lineTool(r); r.state.prompt=next;
-    r.click(start,'חוזרים לאותה התחלה: 100,100','נצמדים ב־Endpoint לקצה הראשון של הקו הצהוב ולוחצים. נקודת ההתחלה זהה; נשנה רק את אופן הקלט.',{snap:'endpoint'});
-    r.state.coordinateGuide='on';
-    r.type(pair,'פעיל: שוב מקלידים 50,20 בלי @','מקלידים ליד הסמן. בהגדרה היחסית זה אומר: מהנקודה הקודמת, חמישים ימינה ועשרים למעלה.',()=>{
-      r.put(line(start,relative,'door'),'input-on');
-      return {title:'פעיל — היעד הוא 150,120',note:'הקו הכחול מתחיל באותו מקום ומתקדם 50 ימינה ו־20 למעלה. לכן נקודת הסיום היא 150,120.',extra:{comparisonResult:'on',coordinateGuide:'on',dynamicText:'',dynamicCoordinates:false,inputFocus:null,target:null}};
-    },{point:start,guide:line(start,relative,'door'),coordinateGuide:'start',dynamicText:pair,dynamicCoordinates:true,inputFocus:'dynamic',target:'dynamicInput'});
-    r.end('Enter','מסיימים את הניסיון השני','Enter נוסף מסיים את Line. שני הקווים נשארים בשרטוט, עם אותה התחלה ונקודות סיום שונות.');
-    Object.assign(r.state,{inputComparison:'summary',coordinateGuide:'summary'});
-    r.frame('אותה התחלה, אותה הקלדה — יעד שונה','צהוב: יעד שנמדד מראשית הצירים. כחול: התקדמות מהנקודה הקודמת, בהגדרה יחסית. ההבדל הוא בנקודת הסיום, לא רק במקום ההקלדה.',{comparisonResult:'summary'});
+    // Replay the same next-point prompt twice. Only the input mode changes.
+    Object.assign(r.state,{prompt:next,point:start,coordinateGuide:'start',inputComparison:'off'});
+    r.frame('מתחילים באותה נקודה','בחרנו Line והתחלנו ב־100,100. עכשיו נקליד 50,20 בשני ניסיונות נפרדים, פעם כשהכפתור אפור ופעם כשהוא כחול.');
+    const results=[];
+    for(const active of [false,true]){
+      const mode=active?'on':'off', end=active?relative:absolute;
+      r.drawing.clear();
+      Object.assign(r.state,{dynamic:active,inputComparison:mode,coordinateGuide:'start'});
+      if(active)r.frame('מדליקים את הכפתור וחוזרים להתחלה','לחיצה על הסמל או על F12 הופכת אותו לכחול. ננסה שוב מאותה נקודה, כשהקלט ליד הסמן מוגדר כיחסי.',status('dyn','F12'));
+      r.type(pair,active?'מקלידים שוב 50,20 ליד הסמן':'מקלידים 50,20 בשורה למטה',
+        active?'הפעם סופרים מהנקודה שבחרנו. מתקדמים 50 ימינה ו־20 למעלה.':'המספרים הם הכתובת של סוף הקו. מחפשים את הנקודה שנמצאת 50 ימינה ו־20 למעלה מאפס.',()=>{
+          r.put(line(start,end,active?'door':'window'),'input-'+mode);
+          results.push(...r.drawing.values());
+          return {title:active?'הקו מסתיים ב־150,120':'הקו מסתיים ב־50,20',
+            note:active?'התחלנו ב־100,100. הוספנו 50 ל־X וקיבלנו 150. הוספנו 20 ל־Y וקיבלנו 120.':'הקו יוצא מהנקודה שבחרנו ופונה שמאלה ולמטה כדי להגיע לכתובת שהקלדנו.',
+            extra:{point:end,comparisonResult:mode,coordinateGuide:mode,inputFocus:null,target:null,dynamicText:'',dynamicCoordinates:false}};
+        },active?{dynamicText:pair,dynamicCoordinates:true,inputFocus:'dynamic',target:'dynamicInput'}:{inputFocus:'command',target:'prompt'});
+    }
+    r.frame('אותה הקלדה, שני קווים','כשהכפתור כבוי המספרים קובעים איפה לסיים. כשהוא דולק ומוגדר לקלט יחסי הם קובעים כמה לזוז מההתחלה.',{scene:results,prompt:'Command:',inputComparison:'summary',coordinateGuide:'summary',comparisonResult:'summary'});
     for(const frame of r.frames)frame.camera=comparisonCamera;
   });
 

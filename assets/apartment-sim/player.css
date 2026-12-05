@@ -1165,3 +1165,13 @@ main {
 @media(max-width:600px) {
   .cad-popup.new-guide-menu {width:96%;}
 }
+
+.dyn-demo #cadRibbon,.dyn-demo .filetabs,.dyn-demo #hardware,.dyn-demo .stand{display:none!important}
+#dynSwitch:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:#213345;color:white;border:0;padding:10px 4px;font:inherit;cursor:pointer;direction:ltr}
+#dynStrip{width:min(44%,175px)}
+#dynStrip svg{display:block;width:100%;overflow:hidden}
+#dynState{display:block;direction:rtl;font-size:clamp(13px,3vw,17px);color:#ffda80}
+.dyn-demo .input-comparison{margin:0;background:white;color:#18364a;direction:rtl;padding:10px}
+.dyn-demo .input-comparison-buttons{grid-template-columns:1fr 1fr 1.5fr}
+.dyn-demo .input-comparison-buttons button[data-input-mode]{grid-column:auto;min-height:44px}
+.dyn-demo #inputComparisonHint{font-size:1rem;margin:8px 0 0}

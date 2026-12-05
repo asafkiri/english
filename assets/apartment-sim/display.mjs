@@ -2,14 +2,14 @@
 import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-icon2';
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
 import {mountRibbon} from './ribbon.mjs?v=short3';
-import {updateStatus} from './status.mjs?v=dyn-icon1';
+import {updateStatus} from './status.mjs?v=dyn-switch2';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=dyn-compare1';
-import {frames,command,sourceName} from './recording.mjs?v=dyn-coords1';
+import {frames,command,sourceName} from './recording.mjs?v=dyn-switch2';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
 import {escapeText, pos, svg, shape} from './geometry.mjs';
-import {coordinateGuideMarkup} from './dynamic-input-example.mjs';
+import {coordinateGuideMarkup} from './dynamic-input-example.mjs?v=dyn-switch2';
 // Every change inside a step is a tween: an element, its window in the step and how it looks at a point of that window.
 // The markup holds the finished step; progress() draws the in-between states over it.
 let pending=[];

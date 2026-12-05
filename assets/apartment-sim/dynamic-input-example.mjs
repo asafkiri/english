@@ -49,13 +49,13 @@ export function coordinateGuideMarkup(stage) {
     + dot([0, 0], ink.axis)
     + text(17, 11, 'ראשית', ink.axis, true)
     + text(17, 21, '0,0', ink.axis)
-    + (absolute ? components('off') : '')
-    + (relative ? components('on') : '')
+    + (stage === 'off' ? components('off') : '')
+    + (stage === 'on' ? components('on') : '')
     + dot(dynamicInputExample.start, ink.start)
     + leader('M77 -107L96 -101', ink.start)
     + text(65, -122, 'התחלה', ink.start, true)
     + text(65, -111, dynamicInputExample.start.join(','), ink.start, false, 11)
-    + (stage !== 'start' ? endpoint('off') : '')
+    + (absolute ? endpoint('off') : '')
     + (relative ? endpoint('on') : '')
     + '</g>';
 }

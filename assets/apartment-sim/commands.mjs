@@ -1,5 +1,5 @@
 import {precisionGuides} from './precision-guides.mjs';
-import {basicGuides} from './basic-guides.mjs?v=dyn-coords1';
+import {basicGuides} from './basic-guides.mjs?v=dyn-switch2';
 import {drawGuides} from './draw-guides.mjs';
 import {modifyGuides} from './modify-guides.mjs';
 import {blockGuides} from './block-guides.mjs';
