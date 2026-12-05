@@ -1,7 +1,7 @@
 import {shape} from './apartment-sim/geometry.mjs';
-import {coordinateGuideMarkup} from './apartment-sim/dynamic-input-example.mjs?v=dyn-switch2';
-import {guides, recording} from './apartment-sim/commands.mjs?v=dyn-switch2';
-import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=dyn-switch2';
+import {coordinateGuideMarkup} from './apartment-sim/dynamic-input-example.mjs?v=dyn-full3';
+import {guides, recording} from './apartment-sim/commands.mjs?v=dyn-full3';
+import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=dyn-full3';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
 // The AutoCAD commands folder: one page per command, with what it does, where its button is, what the command line asks,
@@ -285,7 +285,7 @@ function commandHtml(c, defs) {
         ${c.showShortcut===false?'':`<span class="chip"><kbd><bdi>${esc(c.keys)}</bdi></kbd>${c.direct ? '' : ' ואז <kbd>Enter</kbd>'}</span>`}
         <span class="chip">${esc(group.title)}</span></p>
     </header>
-    <a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=dyn-switch2">
+    <a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=dyn-full3">
       ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>
     <div class="cmd-body">
       <section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">שלב אחרי שלב</h2>

@@ -82,6 +82,8 @@ test('Dynamic Input compares absolute and relative endpoints after the same star
   assert.equal(typed[1].frame.dynamicCoordinates, true);
 
   assert.equal(frames.length,7);
+  assert.equal(frames[0].mouse,'left','show the mouse click at the common start');
+  assert.ok(frames.every(f => ['Line','Draw'].includes(f.tool)), 'keep the Draw ribbon close-up populated');
   assert.deepEqual(frames[0].point,[100,100]);
   assert.equal(frames[0].scene.length,0);
   const toggle = frames.findIndex(frame => frame.keys === 'F12');

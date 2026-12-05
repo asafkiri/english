@@ -323,8 +323,8 @@ export function basicGuides({builder, line, rectangle, view}) {
     const {start,entered,absolute,relative,camera:comparisonCamera}=dynamicInputExample;
     const pair=entered.join(',');
     // Replay the same next-point prompt twice. Only the input mode changes.
-    Object.assign(r.state,{prompt:next,point:start,coordinateGuide:'start',inputComparison:'off'});
-    r.frame('מתחילים באותה נקודה','בחרנו Line והתחלנו ב־100,100. עכשיו נקליד 50,20 בשני ניסיונות נפרדים, פעם כשהכפתור אפור ופעם כשהוא כחול.');
+    Object.assign(r.state,{tool:'Draw',prompt:next,point:start,coordinateGuide:'start',inputComparison:'off'});
+    r.click(start,'בוחרים נקודת התחלה','אחרי שבחרנו Line, לוחצים בלחצן השמאלי בנקודה 100,100. בשני הניסיונות נקליד 50,20 לנקודה הבאה.',{tool:'Line'});
     const results=[];
     for(const active of [false,true]){
       const mode=active?'on':'off', end=active?relative:absolute;

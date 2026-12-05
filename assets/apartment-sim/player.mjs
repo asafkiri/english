@@ -1,10 +1,10 @@
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=dyn-switch2';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=dyn-full3';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=dyn-switch2';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=dyn-full3';
 import {mountHardware} from './hardware.js?v=short3';
-import {showClickPointer,pointerProgress} from './pointer.mjs?v=dyn-switch2';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=dyn-full3';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
@@ -118,7 +118,7 @@ if(!inputComparison.hidden){
   document.body.classList.add('dyn-demo');
   document.querySelector('.heading p').textContent='מתחילים ב־100,100 ומקלידים 50,20 לנקודה הבאה. לחצו על הכפתור המוגדל מתחת לשרטוט כדי לראות מה משתנה.';
   dynSwitch.hidden=false;
-  dynSwitch.after(inputComparison);
+  hardware.after(inputComparison);
   dynSwitch.onclick=()=>inputComparison.querySelector('[data-input-mode="'+(frames[step].dynamic?'off':'on')+'"]').click();
 }
 const comparisonButtons=[...inputComparison.querySelectorAll('[data-input-mode]')];
