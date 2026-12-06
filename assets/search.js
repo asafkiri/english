@@ -1,0 +1,102 @@
+// Shared Hebrew spelling rules for quick links and the full-text index.
+globalThis.studySearch = (() => {
+  'use strict';
+  const FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+  // Folds text for matching: no niqqud or quote marks, final letters as regular ones,
+  // lower case, punctuation as single spaces. map[i] is where text[i] came from in raw.
+  function normalize(raw) {
+    let text = '';
+    const map = [];
+    for (let i = 0; i < raw.length; i++) {
+      let c = raw[i];
+      if (/[֑-ֽֿ-ׇ]/.test(c)) continue;
+      if (/['"`׳״]/.test(c)) continue;
+      if (/[\s־\-–—_/\\.,:;!?()[\]{}·|]/.test(c)) c = ' ';
+      else c = FINALS[c] || c.toLowerCase();
+      if (c === ' ' && (text === '' || text.endsWith(' '))) continue;
+      text += c;
+      map.push(i);
+    }
+    return { text, map };
+  }
+  const norm = s => normalize(s).text.trim();
+  const lessonExamTopics = [
+    [], [['lighting', 'תאורה']], [['lighting', 'תאורה']], [['cables', 'כבלים'], ['protection', 'הגנות']],
+    [['protection', 'הגנות'], ['fault', 'קצר ולולאת תקלה']], [['power-factor', 'שיפור מקדם הספק']],
+    [['voltage', 'מפל מתח'], ['power-factor', 'שיפור מקדם הספק'], ['earthing', 'הארקות']],
+    [['earthing', 'הגנה בפני חישמול'], ['neutral', 'נתק באפס']]
+  ];
+
+  const aliases = {
+    lighting: ['תאורת פנים', 'תאורת חוץ', 'תאורת רחוב', 'תאורה פנימית'],
+    cables: ['כבל', 'כבלים', 'חתך כבל', 'העמסת כבלים'],
+    protection: ['הגנה', 'הגנות', 'מפסקים', 'מבטח', 'סלקטיביות'],
+    fault: ['זרם קצר', 'קצר', 'לולאת תקלה'], earthing: ['הארקה', 'חשמול'],
+    voltage: ['מפלי מתח'], 'power-factor': ['קבלים', 'קוסינוס פי', 'תיקון כופל הספק'],
+    transformers: ['שנאי'], generators: ['גנרטור'], motors: ['מנוע'], regulations: ['חוק החשמל']
+  };
+  const courseNames = {
+    'technical-drawing': ['אוטוקאד', 'אוטוקד', 'אוטו קאד', 'autocad', 'שרטוט'],
+    'power-systems': ['מערכות הספק', 'מתקני חשמל']
+  };
+  const words = list => new Set(norm(list).split(' '));
+  const exams = words('מבחן מבחני מבחנים בחינה בחינות שאלות שאלוני מהט למהט תרגול תרגילים פתרונות');
+  const audio = words('פודקאסט פודקאסטים פודקסט פודקסטים שמע האזנה podcast podcasts');
+  const filler = words('של את על לפי בנושא בנושאי מאגר קודמות קודמים עם איפה יש אפשר למצוא מחפש רוצה ללמוד לשמוע מספר מס');
+  const lessons = words('שיעור שיעורים שעור שיעורי סיכום סיכומים');
+  const matches = (tokens, labels) => {
+    const names = norm(labels.filter(Boolean).join(' ')).split(' ');
+    return tokens.every(t => names.some(n => n === t || (t.length >= 2 && n.startsWith(t))
+      || (t.length >= 4 && /^[בלוה]/.test(t) && n.startsWith(t.slice(1)))));
+  };
+
+  function destinations(raw, courses, bank) {
+    const query = norm(raw).replace(/(שיעור|שעור)(\d)/g, '$1 $2');
+    if (query.length < 2) return [];
+    const tokens = query.split(' ');
+    const wantsExam = tokens.some(t => exams.has(t));
+    const podcast = tokens.some(t => audio.has(t));
+    const lesson = tokens.some(t => lessons.has(t));
+    const number = lesson || podcast ? tokens.find(t => /^\d+$/.test(t)) : null;
+    const terms = tokens.filter(t => !filler.has(t) && !exams.has(t) && !audio.has(t) && !lessons.has(t) && t !== number);
+    const result = [];
+    const add = (href, title, detail) => result.push({href, title, detail});
+    const topicMatches = Object.entries(bank?.topics || {}).filter(([id, name]) =>
+      terms.length && matches(terms, [name, ...(aliases[id] || [])]));
+    const practice = () => {
+      for (const [id, name] of topicMatches) add('#/exams/topic/' + id, 'שאלות מה״ט · ' + name);
+      if (wantsExam && !topicMatches.length) {
+        add('#/exams', 'מבחני מה״ט לפי שנה ומועד');
+        add('#/exams/topics', 'שאלות מה״ט לפי נושא');
+      }
+    };
+    if (/^\d{5,}$/.test(terms.join('')) && !number) {
+      add('#/exams/search/' + terms.join(''), 'חיפוש לפי מספר שאלון ' + terms.join(''));
+    }
+    if (wantsExam) practice();
+    for (const c of courses) {
+      const names = [c.title, c.lecturer, ...(courseNames[c.id] || [])];
+      const explicitCourse = terms.length && matches(terms, names);
+      if (!number && !podcast && !wantsExam && (explicitCourse || (lesson && !terms.length))) {
+        add('#/' + c.id, c.title, 'כל השיעורים');
+        continue;
+      }
+      if (!number && !podcast && !terms.length) continue;
+      // Prefer a lesson whose own title matches over a related exam tag.
+      const ranked = c.lessons.slice().sort((a, b) =>
+        Number(matches(terms, [b.title])) - Number(matches(terms, [a.title])));
+      for (const l of ranked) {
+        if (number && l.n !== Number(number)) continue;
+        if (podcast && ![].concat(l.audio || []).length) continue;
+        const linked = c.id === 'power-systems' ? lessonExamTopics[l.n] || [] : [];
+        const namesForLesson = [l.title, ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
+        if (!matches(terms, namesForLesson)) continue;
+        add('#/' + c.id + '/' + l.n + (podcast ? '/podcast' : ''),
+          (podcast ? 'פודקאסט · ' : '') + 'שיעור ' + l.n + ' · ' + l.title, c.title);
+      }
+    }
+    if (!wantsExam && !podcast && !number) practice();
+    return result;
+  }
+  return { normalize, norm, destinations, lessonExamTopics };
+})();

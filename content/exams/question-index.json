@@ -1,0 +1,3578 @@
+{
+  "2026/summer-b": [
+    {
+      "number": 1,
+      "title": "קו עילי במודל π ודיאגרמת מופעים",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב–ג"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ב"
+        },
+        {
+          "topic": "energy",
+          "parts": "ד"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "כמה גופי תאורה צריך באולם ספורט?",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "switching",
+          "parts": "ד"
+        },
+        {
+          "topic": "protection",
+          "parts": "ד"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "מפל מתח והפסדים ברשת טבעתית",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א, ג"
+        },
+        {
+          "topic": "cables",
+          "parts": "ב–ג"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "זרם הלם וקצר בשני מצבי הזנה",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "networks",
+          "parts": "א, ד"
+        },
+        {
+          "topic": "transformers",
+          "parts": "א, ג"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "עלות הפסדי אנרגיה והחזר השקעה בקבלים",
+      "topic": "economics",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "א–ג"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ג–ד"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "בחירת הזנות ללוחות ופיצוי מרכזי בקבלים",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "א–ב, ד3"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "איפוס ומתח מגע כאשר חיבור ההגנה נקטע",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "ג–ד"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "חמש שאלות קצרות על כבלים, איפוס, קבלים ומנועים",
+      "topic": "protection",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "8.1"
+        },
+        {
+          "topic": "earthing",
+          "parts": "8.2"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "8.3"
+        },
+        {
+          "topic": "motors",
+          "parts": "8.4–8.5"
+        },
+        {
+          "topic": "regulations",
+          "parts": "8.1–8.4"
+        }
+      ]
+    }
+  ],
+  "2026/summer-a": [
+    {
+      "number": 1,
+      "title": "נתק באפס של עומסי כוכב ושינוי חיבור הקבלים",
+      "topic": "neutral",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "ג׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "בחירת חתכי קו וחלוקת זרם בין שתי הזנות",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "א׳, ד׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ב׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "זרם קצר לאורך שרשרת לוחות ועמידות פסי צבירה",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ב׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "קו 22 קילו־וולט במודל T ודיאגרמת מתחים",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "בחירת שנאי וכבלי הזנה למחסן קירור",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "הזנה תת־קרקעית ל־800 אמפר ועלות שנתית",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "economics",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "תאורת כביש וחישוב חתך קווי התאורה",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "שש שאלות ברירה על הגנה, מוליכים ודרגת שנאי",
+      "topic": "regulations",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳, ד׳–ה׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ג׳, ה׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ו׳"
+        }
+      ]
+    }
+  ],
+  "2026/spring-b": [
+    {
+      "number": 1,
+      "title": "חלוקת זרם ברשת המוזנת משני קצותיה",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "קצר לאדמה ברשת עם סליל פטרסן",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "מתח בקצה רשת ובחירת דרגת השנאי",
+      "topic": "voltage",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "מדחסים, חתך כבל ותיאום הגנות",
+      "topic": "protection",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ג׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "זרם הלם ברשת עם מפסק מקשר",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "switching",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "תכנון התאורה ולוח ההזנה בבית מלאכה",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "החזר השקעה בקבלים ושעות הפעלת שנאי שני",
+      "topic": "economics",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "א׳–ב׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "מיתוג, בדיקות בידוד, הארקת שיטה ותחום מתח",
+      "topic": "regulations",
+      "also": [
+        {
+          "topic": "switching",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ג׳–ד׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ה׳"
+        }
+      ]
+    }
+  ],
+  "2026/spring-a": [
+    {
+      "number": 1,
+      "title": "כמה אור מגיע למרכז הכביש ואיזה כבל מזין את העמודים?",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "תכנון הזנה למרכז אנרגיה ולוח קבלים אוטומטי",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "א׳–ד׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "חלוקת זרם ברשת המוזנת משני קצוות",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "קצר במופע L2 וכוונון סליל כיבוי",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳–ב׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "בחירת דרגת שנאי כדי לשמור 22 קילו־וולט אצל הצרכן",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "זרמי קצר מהשנאי ועד פסי הצבירה במפעל",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ב׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "חתך כלכלי לקו עם שלוש רמות עומס ביום",
+      "topic": "economics",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "א׳, ג׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "חמש שאלות הבחנה בהארקה, בזינה צפה ובהגנת כבל",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב׳, ד׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ד׳"
+        }
+      ]
+    }
+  ],
+  "2025/summer-b": [
+    {
+      "number": 1,
+      "title": "הזנת חווה חקלאית ורפת מרוחקת",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ב–ג"
+        },
+        {
+          "topic": "protection",
+          "parts": "א–ג"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ד"
+        },
+        {
+          "topic": "fault",
+          "parts": "ה"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "זרם האפס במבנים חד־מופעיים ונתק באפס",
+      "topic": "neutral",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ג–ה"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב, ד"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ד–ה"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "זרמים, הפסדי נחושת ומתח מזערי בטבעת",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ב, ד"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג"
+        },
+        {
+          "topic": "energy",
+          "parts": "ב, ד"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "חיבור לבניין רב־קומות ובחירת גנרטור חירום",
+      "topic": "generators",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ב"
+        },
+        {
+          "topic": "motors",
+          "parts": "א"
+        },
+        {
+          "topic": "protection",
+          "parts": "ה"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ב–ה"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "דרגת שנאי, פיצוי קיבולי ואספקה חלופית למפעל",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ב"
+        },
+        {
+          "topic": "fault",
+          "parts": "ג"
+        },
+        {
+          "topic": "generators",
+          "parts": "ד–ה"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ה"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "זרם קצר ועמידות מכנית של פסי צבירה מקושרים",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א"
+        },
+        {
+          "topic": "transformers",
+          "parts": "א–ד"
+        },
+        {
+          "topic": "busbars",
+          "parts": "ה"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "כיבוי קשת ברשת חלוקה משולבת ואיתור מעגל תקול",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ג–ד"
+        },
+        {
+          "topic": "networks",
+          "parts": "ב, ה"
+        },
+        {
+          "topic": "energy",
+          "parts": "ב"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "הארה נקודתית לאורך טיילת והגנת העמודים",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ד–ה"
+        },
+        {
+          "topic": "protection",
+          "parts": "ה"
+        }
+      ]
+    }
+  ],
+  "2025/summer-a": [
+    {
+      "number": 1,
+      "title": "כבל הזנה לבית מלאכה וכיוונון ההגנה",
+      "topic": "protection",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א׳, ה׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ב׳, ד׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ג׳, ה׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "עומסי כוכב בלתי מאוזנים ונתק באפס",
+      "topic": "neutral",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ג׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "הזנת בית דו־משפחתי והארקת עמדת טעינה",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "פיצוי הספק תגובתי, זרם קצר והפסדים בשלושה שנאים",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ב׳, ד׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ג׳–ד׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "מתח והפסדים ברשת עם מפסק מקשר",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳, ג׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ב׳, ד׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "זרם הלם, עמידת פסי צבירה והגנת מנועים",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "switching",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "א׳, ד׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "רשת חלוקה עם נגד הארקה ושנאי זרם",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "networks",
+          "parts": "א׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "הארה בשני מגרשי ספורט ובקרת תאורת חוץ",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳"
+        },
+        {
+          "topic": "switching",
+          "parts": "ד׳–ה׳"
+        }
+      ]
+    }
+  ],
+  "2025/spring-b-reform": [
+    {
+      "number": 1,
+      "title": "הוספת עמדת טעינה לבית בעל חיבור תלת־מופעי",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "זרימת הספק, מתח וזרם קצר בטבעת",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "משנה דרגות, קצר בלוחות והחלפת גנרטור באיפוס משותף",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "בחירת מזין וזינה חיונית לחדרי ניתוח",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "regulations",
+          "parts": "ב׳–ה׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "א׳"
+        },
+        {
+          "topic": "switching",
+          "parts": "ג׳, ה׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "זרמי עומס משולש וניתוק מופע אחד",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "ב׳, ד׳–ה׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "בחירת חתכים בשביל שמורת טבע ושיפור מקדם ההספק",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "הגבלת זרם לאדמה ושנאי זרם במסדר מתח גבוה",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "ב׳–ג׳, ה׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "הארת בריכה וסיווג אזורים בקרבת המים",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "regulations",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "כושר ניתוק, קיזוז מרכזי וחלוקת עומס בין שנאים",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "א׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "economics",
+          "parts": "ה׳"
+        }
+      ]
+    }
+  ],
+  "2025/spring-b": [
+    {
+      "number": 1,
+      "title": "הוספת עמדת טעינה לבית בעל חיבור תלת־מופעי",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ב׳, ה׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "זרימת הספק, מתח וזרם קצר בטבעת",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "משנה דרגות, זרמי קצר והחלפה לגנרטור",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "בחירת מזין וזינה חיונית לחדרי ניתוח",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "regulations",
+          "parts": "ב׳–ה׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "א׳"
+        },
+        {
+          "topic": "switching",
+          "parts": "ג׳, ה׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "זרמי עומס משולש וניתוק מופע אחד",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "ב׳, ד׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "הזנת מנוע חמרן ומתנע כוכב–משולש",
+      "topic": "protection",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ב׳–ד׳"
+        },
+        {
+          "topic": "switching",
+          "parts": "א׳, ה׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "הגבלת זרם לאדמה ושנאי זרם במסדר מתח גבוה",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "ב׳–ג׳, ה׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "הארת בריכה וסיווג אזורים בקרבת המים",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "regulations",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "כושר ניתוק, קיזוז מרכזי וחלוקת עומס בין שנאים",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "א׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "economics",
+          "parts": "ה׳"
+        }
+      ]
+    }
+  ],
+  "2025/spring-a-reform": [
+    {
+      "number": 1,
+      "title": "כבל לבית עם מערכת סולארית, איפוס והחזר השקעה",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ג׳–ד׳"
+        },
+        {
+          "topic": "economics",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "קצר במחצבה והשפעת המשרן על דעיכת זרם הקצר",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ד׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "הגבהת מתח בעזרת קבלים והזנה חלופית מגנרטור",
+      "topic": "voltage",
+      "also": [
+        {
+          "topic": "networks",
+          "parts": "א׳, ג׳–ד׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "הזנת מפעל, קיזוז ותכנון הספק גנרטור גיבוי",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "א׳, ד׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "motors",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "שלושה עומסי כוכב לא מאוזנים, נתק ופחת",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳, ה׳"
+        },
+        {
+          "topic": "neutral",
+          "parts": "ב׳, ה׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "בחירת מפסקים לשני שנאים, הארקה וקבלים",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "קצר לאדמה ברשת מבודדת ומדידות בשנאי מכשירים",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳–ד׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ג׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "תאורת מגרש מרובע והזנת העמוד",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "מקדם הספק יממתי לפני ואחרי ייצור סולארי",
+      "topic": "energy",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "א׳, ג׳–ה׳"
+        }
+      ]
+    }
+  ],
+  "2025/spring-a": [
+    {
+      "number": 1,
+      "title": "כבל לבית עם מערכת סולארית, איפוס והחזר השקעה",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ג׳–ד׳"
+        },
+        {
+          "topic": "economics",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "קצר באונייה והגבלת הזרם באמצעות משרן",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ד׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "הגבהת מתח בעזרת קבלים והזנה חלופית מגנרטור",
+      "topic": "voltage",
+      "also": [
+        {
+          "topic": "networks",
+          "parts": "א׳, ג׳–ד׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "הזנה קבורה למפעל, קיזוז ומשך התנעת מנוע",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "א׳, ד׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "motors",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "שלושה עומסי כוכב לא מאוזנים, נתק ופחת",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳, ה׳"
+        },
+        {
+          "topic": "neutral",
+          "parts": "ב׳, ה׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "בחירת מפסקים לשני שנאים, הארקה וקבלים",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "קצר לאדמה ברשת מבודדת ומדידות בשנאי מכשירים",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳–ד׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ג׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "תאורת מגרש עגול והזנת העמוד",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "מקדם הספק יממתי לפני ואחרי ייצור סולארי",
+      "topic": "energy",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "א׳, ג׳–ה׳"
+        }
+      ]
+    }
+  ],
+  "2024/summer-b-reform": [
+    {
+      "number": 1,
+      "title": "זרם האפס ומקדם ההספק בשלושה עומסים חד־מופעיים",
+      "topic": "neutral",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "א׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "בחירת שנאי וכבלי הזנה ללוחות טעינה בחניון",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳–ד׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ה׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ב׳, ה׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "מדידת עכבת לולאת תקלה בשני מצבי מתג",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳, ג׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "זרמי קצר ברשת עם שני שנאים ומנוע",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "בחירת סוללת קבלים מתוך גרף העומס היומי",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "א׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "שיפור מקדם הספק והשוואת עלות של שנאי יבש ורטוב",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "economics",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "חלוקת הספקים בטבעת ובחירת חתך לרשת 400 וולט",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "א׳, ג׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ב׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "זרם תקלה לאדמה וכוונון סליל כיבוי ברשת 22 קילו־וולט",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ד׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "תאורת פרוזדור וקיבול הסוללות לתאורת חירום",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "ג׳–ד׳"
+        }
+      ]
+    }
+  ],
+  "2024/summer-b": [
+    {
+      "number": 1,
+      "title": "בחירת הזנה והארקה למנוף באתר בנייה",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב"
+        },
+        {
+          "topic": "protection",
+          "parts": "א, ג"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ג–ד"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "הזנה לעמדות טעינה ועלות החזר בחניון משותף",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב–ג"
+        },
+        {
+          "topic": "economics",
+          "parts": "ד"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "מה מודד מכשיר לבדיקת עכבת לולאת התקלה?",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א, ג"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ב–ד"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "שלושה שנאים, קצר בפסי צבירה והזנה חוזרת",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א–ד"
+        },
+        {
+          "topic": "switching",
+          "parts": "ג–ה"
+        },
+        {
+          "topic": "protection",
+          "parts": "ד–ה"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "העמסה יומית, סוללת קבלים והחתך הכלכלי",
+      "topic": "economics",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "א–ב"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ג–ה"
+        },
+        {
+          "topic": "cables",
+          "parts": "ה"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "פיצוי מקדם הספק בצד הראשוני של שנאי",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א–ג"
+        },
+        {
+          "topic": "energy",
+          "parts": "א"
+        },
+        {
+          "topic": "motors",
+          "parts": "ד"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "הספק מרבי בצומת הניזון ממספר גנרטורים",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א, ג"
+        },
+        {
+          "topic": "generators",
+          "parts": "ב–ג"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "קיבול רשת וזרם במופע בריא בזמן תקלת אדמה",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב–ד"
+        },
+        {
+          "topic": "networks",
+          "parts": "א–ד"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "תאורת מסדרון והסוללות לתאורת המילוט",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "ג–ד"
+        }
+      ]
+    }
+  ],
+  "2024/summer-a-reform": [
+    {
+      "number": 1,
+      "title": "עומסים לא מאוזנים בבית וניתוק מוליך PEN",
+      "topic": "neutral",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳, ד׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "שני כבלי XLPE צמודים באדמה וכיוונון מבטח",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "א׳, ד׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "א׳, ג׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "ייצור סולארי, זרם ייצוא ודרגות השנאי",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "networks",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "חלוקת הספק, מפל מתח והפסדים ברשת טבעתית",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "העמסה ונצילות של שנאי ותיקון מקדם ההספק במפעל",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "ג׳–ד׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "בחירת חתכים במינימום חומר, פיצוי מקומי ופריקת קבלים",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳, ג׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "זרם קצר ברשת עם מנוע, רכיב ישר ומשרן הגבלה",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "motors",
+          "parts": "ב׳–ג׳, ה׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "מדידות זרם קיבולי וסליל כיבוי ברשת 33 ק״ו",
+      "topic": "neutral",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ה׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "תאורת במת צילום ומיקום גוף תאורה נייד",
+      "topic": "lighting",
+      "also": []
+    }
+  ],
+  "2024/summer-a": [
+    {
+      "number": 1,
+      "title": "שני גנרטורים באוניית משא ומעקב אחר הבידוד",
+      "topic": "energy",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ד׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "כבלים טמונים, אלקטרודת הארקה ומפסק מגן",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "א׳, ד׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "זרימת הספק ממתקן סולארי ומשנה דרגות",
+      "topic": "voltage",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳, ג׳–ד׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳–ב׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "תחנת טעינה, גרף עומס וקיבולת אגירה",
+      "topic": "energy",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "economics",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "לוח ראשי במפעל, עמידות בקצר וקיזוז מרכזי",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "רשת חלוקה בחתכים משתנים ופריקת סוללת קבלים",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳, ג׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "זרם קצר דרך שני שנאים ותרומה רגעית של מנוע",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "motors",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "תקלה לאדמה ברשת 33 kV וסליל כיבוי",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ד׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳, ה׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳–ג׳"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "הארת שולחן צילום בארבע מנורות ובגוף נייד",
+      "topic": "lighting",
+      "also": []
+    }
+  ],
+  "2024/spring-b": [
+    {
+      "number": 1,
+      "title": "מרכז עומסים, פסי צבירה והזנה ללוח במפעל",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "תחנת שמש בשדה חקלאי ועלות ההזנה לבית המלאכה",
+      "topic": "economics",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "רשת 690 וולט המוזנת משני קצותיה",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "מינימום נחושת במזין חד־מופעי ופיצוי בקבל",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳, ג׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "זרם האפס והסטת נקודת הכוכב בעומס לא מאוזן",
+      "topic": "neutral",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "א׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג׳, ה׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "תקלה במשאבת מתח גבוה עם נגד בנקודת הכוכב",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "א׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "מפסקים ופסי צבירה במתחם קניות",
+      "topic": "protection",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "א׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ג׳–ד׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "קצר במתח גבוה ובקצה מזין, כולל זרם רגעי",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳–ה׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "הארה בשדה עגול ואמצעי ההגנה על עמודי התאורה",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ג׳–ה׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ג׳–ה׳"
+        }
+      ]
+    }
+  ],
+  "2024/spring-a": [
+    {
+      "number": 1,
+      "title": "כושר ניתוק, קיזוז ומפסק קישור בין שני שנאים",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳, ג׳–ה׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ג׳, ה׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "בדיקות לולאת תקלה, נתיך מתח גבוה ושקע ליד בריכה",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳, ו׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב׳, ו׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ב׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "מסלולי הזנה חלופיים ברשת מתח גבוה והפסדי הולכה",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "בחירת חתכי קו לפי צפיפות זרם והגבלת מפל המתח",
+      "topic": "voltage",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "עומס כוכב לא מאוזן וניתוק מופע לפני סוללת קבלים",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "networks",
+          "parts": "א׳–ב׳, ה׳–ו׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "סליל כיבוי, זרם קיבולי ונגד הארקת נקודת הכוכב",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ה׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "א׳, ג׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "מתחם אירועים עם ייצור סולארי ושבעה כבלי הזנה במקביל",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "א׳, ד׳–ה׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "קצר תלת־מופעי ברשת דו־דרגתית בתדר 60 הרץ",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "הארה במרכז המגרש ולולאת תקלה בעמודי התאורה",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ג׳–ה׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ד׳–ה׳"
+        }
+      ]
+    }
+  ],
+  "2023/summer-b": [
+    {
+      "number": 1,
+      "title": "הזנה כפולה לחוות שרתים וקיזוז ללוח משנה",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ג"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ד"
+        },
+        {
+          "topic": "switching",
+          "parts": "ה"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "כמה חשמל יצרכו עמדות הטעינה ומתי תחזור ההשקעה?",
+      "topic": "economics",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "א–ד"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ה"
+        },
+        {
+          "topic": "protection",
+          "parts": "ה"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "זרימת ההספק בטבעת האצטדיונים במתג סגור ופתוח",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב, ד"
+        },
+        {
+          "topic": "cables",
+          "parts": "ב–ג"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "עומס כוכב לא מאוזן עם מוליך אפס",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב, ד"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ג, ה"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "נגד הארקה דרך שנאי עזר בנקודת הכוכב של גנרטור",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "א–ד"
+        },
+        {
+          "topic": "transformers",
+          "parts": "א–ד"
+        },
+        {
+          "topic": "protection",
+          "parts": "ה"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "כבלים טמונים צמודים והגנת המפעל לפי אופיין הנתיך",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "א"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב–ד"
+        },
+        {
+          "topic": "fault",
+          "parts": "ג"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "קצר בצד 33 kV ובפסי המתח הנמוך עם גנרטור ומקשר",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א–ד"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב–ג"
+        },
+        {
+          "topic": "switching",
+          "parts": "ג–ד"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "מרווח בין עמודי לד וההארה באמצע הרחוב",
+      "topic": "lighting",
+      "also": []
+    }
+  ],
+  "2023/summer-a": [
+    {
+      "number": 1,
+      "title": "מפעל עם שנאי אחד או שניים, פיצוי עומס ועמידות בקצר",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "א׳, ד׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "א׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ב׳–ג׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "קו רכבת קלה, מתח הינע ואנרגיית נסיעה",
+      "topic": "energy",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "קו חד־מופעי למערכות השקיה בצפיפות זרם אחידה",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א׳, ג׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ד׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "עומס כוכב לא מאוזן ואובדן מופע",
+      "topic": "neutral",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "זרם תקלה והרחבת סליל כיבוי ברשת 33 kV",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ד׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳, ג׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "הזנת אגף רפואי וזינה צפה לחדרי ניתוח",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "א׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב׳, ה׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ג׳–ו׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "קצר בפסי צבירה משני צדי שנאי מתח גבוה",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳, ג׳, ה׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "מרווח עמודי LED וההארה במרכז הרחוב",
+      "topic": "lighting",
+      "also": []
+    }
+  ],
+  "2023/spring-b": [
+    {
+      "number": 1,
+      "title": "כושר העמסה ומפל מתח בשני כבלים מקבילים באדמה",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "ב׳, ד׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "פסי צבירה וסוללת קבלים בקומת משרדים",
+      "topic": "protection",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "א׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ג׳–ד׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "קצר בשני לוחות ושינוי דרגת שנאי בעקבות ייצור סולארי",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ה׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ה׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "עומס כוכב לא מאוזן וניתוק מוליך PEN",
+      "topic": "neutral",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳, ה׳–ו׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "רשת טבעתית במתח 6.6 קילו־וולט עם עומס קיבולי",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "תקלה לאדמה ורכיב הזרם הנמדד בשנאי זרם מסכם",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "א׳–ה׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "א׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "קריאת עקומות כבל, מא״ז ומפסק מגן",
+      "topic": "protection",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ג׳–ה׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "קריאת עקום פוטומטרי של תאורת מגרש ספורט",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "ד׳"
+        }
+      ]
+    }
+  ],
+  "2023/spring-a": [
+    {
+      "number": 1,
+      "title": "מפעל סוללות: הספק לפני הקיזוז ואחריו",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "בניין משרדים עם עמדות טעינה: חיבור, פיצוי וכבל הזנה",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "energy",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "א׳, ד׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "תרומות שני גנרטורים לקצר דרך שנאים מקשרים",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ד׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "עומס לא מאוזן ותוצאות ניתוק PEN בבית פרטי",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "חלוקת הספק ומפל מתח בטבעת 690 וולט",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב׳–ג׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "מדידות זרם בקווים בריאים ותקולים וסליל כיבוי",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ה׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "תיאום בין אופיין המפסק לבין עמידות המוליך",
+      "topic": "protection",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ג׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "קריאת עקום פוטומטרי וחישוב ההארה במגרש ספורט",
+      "topic": "lighting",
+      "also": []
+    }
+  ],
+  "2022/summer-b": [
+    {
+      "number": 1,
+      "title": "מה זורם בקו הולכה גם כשהקצה פתוח?",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב–ג"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "א, ג"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "חיבור משולש, כוכב ועומס יחיד עם מפסק פתוח או סגור",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "neutral",
+          "parts": "א"
+        },
+        {
+          "topic": "switching",
+          "parts": "ב–ג"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "קצר בפס 400 וולט, זרם בשנאי ובדיקת הגנת המנוע",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א–ב"
+        },
+        {
+          "topic": "motors",
+          "parts": "א, ג"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ג"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "זרמים בטבעת וחישוב החתך לפי המתח בנקודה החלשה",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב"
+        },
+        {
+          "topic": "cables",
+          "parts": "ב"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ד"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "תאורה באולם תעשייתי ולוח ההזנה של 45 נורות",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ד"
+        },
+        {
+          "topic": "protection",
+          "parts": "ד"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ד"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "בחירת דרגות לשני שנאי חלוקה ופיצוי המפל בקו",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א–ד"
+        },
+        {
+          "topic": "networks",
+          "parts": "ב, ד"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "ארבעה מפוחים — מהמנוע הבודד ועד המפסק הראשי",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "motors",
+          "parts": "א–ג"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב–ג"
+        },
+        {
+          "topic": "fault",
+          "parts": "ג"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ב–ג"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "איפוס בבניין, פחת בדירה ונתק בחיבור בין הפסים",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "א–ד"
+        },
+        {
+          "topic": "regulations",
+          "parts": "א, ג–ד"
+        },
+        {
+          "topic": "fault",
+          "parts": "ב–ד"
+        }
+      ]
+    }
+  ],
+  "2022/summer-a": [
+    {
+      "number": 1,
+      "title": "שלושה פנסי כביש וגובה העמודים",
+      "topic": "lighting",
+      "also": []
+    },
+    {
+      "number": 2,
+      "title": "חלוקת זרמים ברשת המוזנת מ־400 ומ־404 וולט",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ב׳–ג׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "קצר תלת־מופעי, רכיב דועך ומרחק בין מבודדים",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "busbars",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "מסדר עם שני פסי צבירה וזיהוי הציוד בשדה",
+      "topic": "switching",
+      "also": [
+        {
+          "topic": "busbars",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב׳–ג׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "תקלה לאדמה ברשת כבלים עם סליל כיבוי",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "networks",
+          "parts": "א׳–ג׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "תכנון סוללת קבלים מדורגת למפעל",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ג׳–ד׳"
+        },
+        {
+          "topic": "switching",
+          "parts": "ג׳–ד׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "כבלים במקביל והגנת קו ההזנה למפעל",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "fault",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "neutral",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "א׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "מתח מגע בהארקת הגנה ומעבר לאיפוס",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ג׳"
+        },
+        {
+          "topic": "neutral",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ב׳, ד׳"
+        }
+      ]
+    }
+  ],
+  "2022/spring-b": [
+    {
+      "number": 1,
+      "title": "מדידת לולאת תקלה בלוח מפעל וזרם קצר רגעי",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "א׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "א׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "הזנת בניין דירות ובחירת שנאי, נתיך וכבלים מקבילים",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "power-factor",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ד׳–ה׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ה׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ב׳, ה׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "קצר בתחנת כוח ועמידות של פסי צבירה",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "generators",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "א׳–ג׳"
+        },
+        {
+          "topic": "busbars",
+          "parts": "ג׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "שיפור מקדם הספק והתאמת סליל טורי לסוללת קבלים",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "networks",
+          "parts": "ג׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "כוכב לא מאוזן וניתוק מוליך האפס",
+      "topic": "neutral",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "חלוקת הספקים וחתך מוליכים ברשת טבעתית",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "א׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב׳–ג׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "הגבלת זרם תקלה במשאבה באמצעות נגד בנקודת הכוכב",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ד׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "neutral",
+          "parts": "א׳, ג׳–ד׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "תאורת כביש וחתך כבל ההזנה לעמודים",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "cables",
+          "parts": "ג׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ג׳"
+        }
+      ]
+    }
+  ],
+  "2022/spring-a": [
+    {
+      "number": 1,
+      "title": "שלושה צרכנים במשולש וניתוק פאזה",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "כבל והגנה למשאבה בחצר חקלאית",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "א׳, ג׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ד׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "א׳–ד׳"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "קיזוז במפעל, העמסת השנאי והגנת לוח מתכתי",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "ב׳–ד׳"
+        },
+        {
+          "topic": "protection",
+          "parts": "ה׳"
+        },
+        {
+          "topic": "earthing",
+          "parts": "ה׳"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ה׳"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "רשת טבעתית עם עומס קיבולי בנקודה C",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א׳–ב׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "א׳, ג׳"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "נגד בנקודת הכוכב של שנאי במתקן קידוח",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳–ד׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "זרם קיבולי ובידוד ברשת עם סליל כיבוי",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב׳"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ג׳"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "קצר בפס צבירה עם מקשר פתוח וסגור",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "busbars",
+          "parts": "ב׳–ד׳"
+        },
+        {
+          "topic": "transformers",
+          "parts": "א׳, ד׳"
+        },
+        {
+          "topic": "switching",
+          "parts": "ד׳"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "מקדם ההספק במפעל עם ייצור סולארי",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "energy",
+          "parts": "א׳, ג׳"
+        }
+      ]
+    }
+  ]
+}

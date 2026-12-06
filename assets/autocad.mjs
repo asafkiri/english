@@ -204,37 +204,30 @@ function markLearned(id, on) {
   catch { sessionMarks = all; }
 }
 
-// Retain the chosen group and search when returning from a command on the same visit.
-const filter = {text: '', group: ''};
+// Each group is its own native disclosure. A search opens only matching groups.
 function setupFilters(page, norm) {
   const input = page.querySelector('.cmd-filter input');
-  const group = page.querySelector('.cmd-filter select');
   const clear = page.querySelector('.cmd-filter button');
   const status = page.querySelector('.cmd-results');
   const sections = [...page.querySelectorAll('.cmd-group')];
-  input.value = filter.text;
-  group.value = filter.group;
   function apply() {
-    filter.text = input.value;
-    filter.group = group.value;
     const query = norm(input.value);
-    const matches = new Set(searchCommands(norm, query, true).map(([id]) => id));
+    const matches = new Set(searchCommands(norm, input.value, true).map(([id]) => id));
     let count = 0;
     for (const section of sections) {
-      const visible = !group.value || section.dataset.group === group.value;
       for (const card of section.querySelectorAll('.cmd-card')) {
-        card.hidden = !visible || (!!query && !matches.has(card.dataset.command));
+        card.hidden = !!query && !matches.has(card.dataset.command);
         if (!card.hidden) count++;
       }
       section.hidden = !section.querySelector('.cmd-card:not([hidden])');
+      section.open = !!query && !section.hidden;
     }
-    clear.hidden = !input.value && !group.value;
-    status.textContent = clear.hidden ? '' : count ? `מספר הפעולות שנמצאו · ${count}`
-      : 'לא נמצאה פעולה מתאימה. אפשר לקצר את החיפוש או לבחור את כל הקבוצות.';
+    clear.hidden = !input.value;
+    status.textContent = !query ? '' : count ? `מספר הפעולות שנמצאו · ${count}`
+      : 'לא נמצאה פעולה מתאימה. נסו שם קצר יותר או נקו את החיפוש כדי לראות את כל הקבוצות.';
   }
   input.addEventListener('input', apply);
-  group.addEventListener('change', apply);
-  clear.addEventListener('click', () => { input.value = group.value = ''; apply(); input.focus(); });
+  clear.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });
   apply();
 }
 
@@ -247,25 +240,24 @@ function indexPage(defs, norm) {
   return {
     title: heading, back: {href: course.href, label: 'חזרה לשיעורי השרטוט'},
     html: `${defs}<article class="cmd-index"><header class="page-head">${courseLink}<h1 tabindex="-1">${heading}</h1>
-      <p>בחרו פעולה אחת או שתיים ליום. צפו בהדמיה, נסו בעצמכם וסמנו מה תרגלתם.</p>
+      <p>פתחו קבוצה ובחרו פעולה לתרגול. לכל פעולה יש הדמיה קצרה והסבר.</p>
       <div class="cmd-count">
         ${next ? `<a class="btn cmd-resume" href="${root}/${next.id}">${count ? 'להמשך התרגול' : 'מתחילים כאן'} · <bdi>${title(next)}</bdi></a>`
           : '<strong>תרגלתם את כל הפעולות! אפשר לבחור כל פעולה לחזרה.</strong>'}
-        <span class="chip${count ? ' ok' : ''}">תרגלתי ${count} מתוך ${commands.length}</span>
+        ${count ? `<span class="chip ok">תרגלתי ${count} מתוך ${commands.length}</span>` : ''}
       </div></header>
       <div class="cmd-filter" role="search" aria-label="חיפוש בפקודות">
         <input type="search" placeholder="שם פעולה או קיצור, למשל Trim" aria-label="שם פעולה או קיצור" autocomplete="off" spellcheck="false">
-        <select aria-label="קבוצת פעולות"><option value="">כל הקבוצות</option>
-          ${sections.map(g => `<option value="${esc(g.id)}">${esc(g.title)}</option>`).join('')}</select>
         <button type="button" class="btn ghost" hidden>ניקוי</button>
       </div><p class="small muted cmd-results" role="status"></p>
-      ${sections.map(group => `<section class="cmd-group" data-group="${esc(group.id)}" aria-labelledby="group-${group.id}">
-          <h2 id="group-${group.id}">${esc(group.title)}${group.ribbon ? ` · <bdi dir="ltr">${esc(group.ribbon)}</bdi>` : ''}</h2>
+      ${sections.map(group => `<details class="cmd-group" data-group="${esc(group.id)}">
+          <summary><strong>${esc(group.title)}${group.ribbon ? ` · <bdi dir="ltr">${esc(group.ribbon)}</bdi>` : ''}</strong>
+            <span class="cmd-toggle"><span class="cmd-expand">פתיחה</span><span class="cmd-collapse">סגירה</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
           <p class="small muted">${esc(group.lead)}</p>
           <div class="cmd-list">${group.list.map(c => `<a class="card cmd-card" data-command="${c.id}" href="${root}/${c.id}">
             ${glyph(c.icon, 'cmd-card-icon')}
             <span class="cmd-card-text"><strong>${title(c)}</strong><span class="small muted">${esc(c.does.split('. ')[0].replace(/\.$/, ''))}.</span></span>
-            ${done.has(c.id) ? '<span class="chip ok cmd-done">✓ תרגלתי</span>' : ''}</a>`).join('')}</div></section>`).join('')}</article>`,
+            ${done.has(c.id) ? '<span class="chip ok cmd-done">✓ תרגלתי</span>' : ''}</a>`).join('')}</div></details>`).join('')}</article>`,
     setup(page) { setupFilters(page, norm); }
   };
 }
@@ -350,7 +342,16 @@ export async function commandPage(parts, norm = text => text.trim().toLowerCase(
 }
 
 export function searchCommands(norm, raw, includeInitials = false) {
-  const query = norm(raw);
+  // Match ordinary verbs before folding final Hebrew letters for keyword search.
+  const action = raw.trim().toLowerCase().replace(/[?!.؟]+$/g, '').replace(/\s+/g, ' ')
+    .replace(/^(?:איך|כיצד) (?:אני )?/, '').replace(/ ב?(?:אוטוקאד|אוטוקד|autocad)$/, '');
+  const phrases = [
+    ['trim', /^(?:לחתוך|חותכים|חיתוך|לקצר)(?: את)? ה?(?:קו|קווים|קטע)$/],
+    ['line', /^(?:לצייר|לשרטט|מציירים|משרטטים) קו$/],
+    ['move', /^(?:להזיז|מזיזים|להעביר|מעבירים)(?: את)? ה?(?:קו|ציור|שרטוט|צורה|אובייקט)$/],
+    ['copy', /^(?:להעתיק|מעתיקים|לשכפל|משכפלים)(?: את)? ה?(?:קו|ציור|שרטוט|צורה|אובייקט)$/]
+  ];
+  const query = phrases.find(([,pattern]) => pattern.test(action))?.[0] || norm(raw);
   if (!query) return [];
   const terms = query.split(' ');
   const results = [];

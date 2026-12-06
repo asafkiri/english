@@ -229,19 +229,6 @@
     }
   }
 
-  /* ---------- how far the reader got: per lesson, and the place they stopped last */
-
-  // read.<topic/n> = {max: sections reached, total}; last = {key, place, label, idx, total}
-  function readShare(topic, lesson) {
-    const r = load('read.' + lessonKey(topic, lesson));
-    return r && r.total ? Math.min(1, r.max / r.total) : 0;
-  }
-  function progressHtml(share, label) {
-    const pct = Math.round(share * 100);
-    return `<span class="progress"><span class="bar" aria-hidden="true"><span style="width: ${pct}%"></span></span>`
-      + `<span class="progress-text">${label ? `${label} ${pct}%` : ''}</span></span>`;
-  }
-
   /* ---------- lessons */
 
   function fetchLesson(topic, lesson) {
@@ -285,13 +272,6 @@
     return h >= 5 && h < 12 ? 'בוקר טוב' : h >= 12 && h < 17 ? 'צהריים טובים' : h >= 17 && h < 22 ? 'ערב טוב' : 'לילה טוב';
   }
 
-  const lessonExamTopics = [
-    [], [['lighting', 'תאורה']], [['lighting', 'תאורה']], [['cables', 'כבלים'], ['protection', 'הגנות']],
-    [['protection', 'הגנות'], ['fault', 'קצר ולולאת תקלה']], [['power-factor', 'שיפור מקדם הספק']],
-    [['voltage', 'מפל מתח'], ['power-factor', 'שיפור מקדם הספק'], ['earthing', 'הארקות']],
-    [['earthing', 'הגנה בפני חישמול'], ['neutral', 'נתק באפס']]
-  ];
-
   function lessonExamLinks(topic, lesson) {
     const subjects = topic.id === 'power-systems' && lessonExamTopics[lesson.n];
     if (!subjects) return '';
@@ -315,26 +295,13 @@
     leaveLesson();
     setTitle(null, '/');
     setChrome('home');
-    const lessons = catalog.topics.flatMap(t => t.lessons.map(l => ({ t, l })));
-    const podcasts = lessons.filter(({ l }) => audioParts(l).length).length;
-    const quizzes = lessons.filter(({ t, l }) => load('quiz.' + lessonKey(t, l))).length;
     app.innerHTML = `
       <header class="home-hero">
         <p class="hero-hello">${greeting()}</p>
         <h1 tabindex="-1">${esc(catalog.site.title)}</h1>
         <p class="hero-owner">אתר הלימוד של אסף קירי</p>
         <span class="hero-emblem" aria-hidden="true">${icon('book')}</span>
-        <ul class="hero-stats">
-          <li><b>${lessons.length}</b> שיעורים</li>
-          ${podcasts ? `<li><b>${podcasts}</b> פודקאסטים</li>` : ''}
-          <li><bdi dir="ltr"><b>${quizzes}/${lessons.length}</b></bdi> שאלוני הבנה הושלמו</li>
-        </ul>
       </header>
-      <section class="home-practice" aria-labelledby="small-steps-heading">
-        <h2 id="small-steps-heading">לומדים מעט, בכל פעם</h2>
-        <div class="folder-grid">
-        </div>
-      </section>
       <div class="home-groups">
         <section aria-labelledby="courses-heading">
           <h2 id="courses-heading">סיכומי שיעורים</h2>
@@ -398,7 +365,6 @@
     const key = lessonKey(topic, l);
     const result = load('quiz.' + key);
     const parts = audioParts(l);
-    const share = readShare(topic, l);
     // a lesson whose date the summary does not give has none ("date": null)
     const chips = l.date ? [`<span class="chip">${icon('calendar')}${fmtDate(l.date)}</span>`] : [];
     if (parts.length) chips.push(`<span class="chip">${icon('headphones')}${parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
@@ -413,7 +379,6 @@
         <span class="lesson-title">${esc(l.title)}</span>
         <span class="chips">${chips.join('')}</span>
         ${l.summary ? `<span class="lesson-summary">${esc(l.summary)}</span>` : ''}
-        ${share > 0 ? progressHtml(share, 'נקרא') : ''}
       </span>
     </a></li>`;
   }
@@ -523,7 +488,7 @@
       : { href: '#/technical-drawing', label: 'חזרה לשיעורי השרטוט' });
     setTitle('פקודות AutoCAD');
     app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-    import('./autocad.mjs?v=save-pair1').then(async ({ commandPage }) => {
+    import('./autocad.mjs?v=simple1').then(async ({ commandPage }) => {
       const page = await commandPage(rest, norm);
       if (hash !== location.hash) return;
       if (!page) return showNotFound();
@@ -771,7 +736,6 @@
             </div>
             <button type="button" class="icon-btn" data-close-nav aria-label="סגירה">${icon('close')}</button>
           </div>
-          <div class="sheet-progress">${progressHtml(0, '')}</div>
           <ol class="sheet-list">${items.map(it => `
             <li><a class="sl-item${it.section ? ' section' : ''}" href="${lessonHref(topic, lesson, it.id)}" data-id="${esc(it.id)}">
               <span class="sl-num">${it.mark}</span><span class="sl-title">${esc(it.title)}</span>${it.section ? `<span class="sl-state">${icon('check')}</span>` : ''}</a></li>`).join('')}
@@ -782,7 +746,7 @@
 
   // Follows the reader down the lesson: the floating button and the table of contents show the
   // section on screen, a thin bar under the header fills up, and how far the reader got and where
-  // they stopped are kept for the home page and the list of lessons.
+  // they stopped are kept for the list of lessons.
   function followReader(topic, lesson) {
     const key = lessonKey(topic, lesson);
     const fabText = app.querySelector('.nav-fab .fab-text');
@@ -799,8 +763,6 @@
 
     function paintRead() {
       sections.forEach((m, n) => m.a.classList.toggle('read', n < reached));
-      sheet.querySelector('.bar > span').style.width = (total ? Math.round(reached / total * 100) : 0) + '%';
-      sheet.querySelector('.progress-text').textContent = `נקראו ${reached} מתוך ${total} פרקים`;
     }
     function update() {
       ticking = false;
@@ -1085,25 +1047,7 @@
 
   /* ---------- search */
 
-  const FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
-  // Folds text for matching: no niqqud or quote marks, final letters as regular ones,
-  // lower case, punctuation as single spaces. map[i] is where text[i] came from in raw.
-  function normalize(raw) {
-    let text = '';
-    const map = [];
-    for (let i = 0; i < raw.length; i++) {
-      let c = raw[i];
-      if (/[֑-ֽֿ-ׇ]/.test(c)) continue;
-      if (/['"`׳״]/.test(c)) continue;
-      if (/[\s־\-–—_/\\.,:;!?()[\]{}·|]/.test(c)) c = ' ';
-      else c = FINALS[c] || c.toLowerCase();
-      if (c === ' ' && (text === '' || text.endsWith(' '))) continue;
-      text += c;
-      map.push(i);
-    }
-    return { text, map };
-  }
-  const norm = s => normalize(s).text.trim();
+  const { normalize, norm, destinations, lessonExamTopics } = globalThis.studySearch;
   const escapeRe = s => s.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&');
   const PREFIXES = 'והבכלמש';
   // Hebrew glues ו, ה, ב, כ, ל, מ, ש to the word: also try without them
@@ -1199,33 +1143,40 @@
 
   let searchRun = 0;
   let active = -1;
+  let examData = null;
+  function loadExamData() {
+    return import('./exams.mjs?v=simple1').then(m => m.examCatalog())
+      .then(data => (examData = data)).catch(() => null);
+  }
   async function updateSearch() {
     const raw = searchInput.value;
     const run = ++searchRun;
-    if (!raw.trim()) { closeSearch(); return; }
-    const found = searchConcepts(raw);
-    renderResults(raw, found, null);
-    const [entries, guides, commands] = await Promise.all([ensureTextIndex(),
-      showGuides ? import('./guides.mjs').then(module => module.searchGuides(norm, raw)).catch(() => []) : [],
-      import('./autocad.mjs?v=save-pair1').then(module => module.searchCommands(norm, raw)).catch(() => [])]);
-    if (run !== searchRun) return;
-    renderResults(raw, found, searchText(entries, raw), guides, commands);
-  }
-  function renderResults(raw, found, texts, guides = [], commands = []) {
-    let html = '';
-    const query = norm(raw);
-    const words = query.split(' ');
-    const courses = query.length < 2 ? [] : catalog.topics.filter(t => {
-      if (query === norm(t.title)) return true;
-      if (!t.lecturer) return false;
-      const names = norm(t.lecturer).split(' ');
-      return words.every(word => names.some(name => name.startsWith(word)));
-    });
-    if (courses.length) {
-      html += '<div class="sp-group">שיעורי המכללה</div>' + courses.map(t =>
-        `<a class="sp-item" role="option" href="#/${esc(t.id)}"><span class="sp-term">${esc(t.title)}</span>
-          <span class="sp-where">${t.lecturer ? `המרצה ${esc(t.lecturer)}` : esc(t.subtitle || "")}</span></a>`).join('');
+    if (!catalog || !raw.trim()) { closeSearch(); return; }
+    const numbered = /^(?:שיעור|שעור) *(?:מספר |מס )?\d+$/.test(norm(raw));
+    const found = numbered ? [] : searchConcepts(raw);
+    const quick = () => destinations(raw, catalog.topics, examData);
+    renderResults(raw, quick(), found, numbered ? [] : null);
+    if (numbered) return;
+    const entries = ensureTextIndex();
+    const commands = import('./autocad.mjs?v=simple1').then(m => m.searchCommands(norm, raw)).catch(() => []);
+    const guides = showGuides ? import('./guides.mjs').then(m => m.searchGuides(norm, raw)).catch(() => []) : [];
+    // Direct links must work while the longer lesson texts are still downloading.
+    if (!examData) {
+      await loadExamData();
+      if (run !== searchRun) return;
+      renderResults(raw, quick(), found, null);
     }
+    const actions = await commands;
+    if (run !== searchRun) return;
+    renderResults(raw, quick(), found, null, [], actions);
+    const [texts, extra] = await Promise.all([entries, guides]);
+    if (run !== searchRun) return;
+    renderResults(raw, quick(), found, searchText(texts, raw), extra, actions);
+  }
+  function renderResults(raw, quick, found, texts, guides = [], commands = []) {
+    const query = norm(raw);
+    let html = quick.map(({href, title, detail}) =>
+      `<a class="sp-item sp-direct" role="option" href="${esc(href)}"><span class="sp-term">${esc(title)}</span>${detail ? `<span class="sp-where">${esc(detail)}</span>` : ''}</a>`).join('');
     const folderMatch = query.length >= 2 && ['פקודות AutoCAD', 'פקודות אוטוקאד', 'פעולות אוטוקד', 'פעולות AutoCAD']
       .some(label => norm(label).includes(query));
     if (folderMatch || commands.length) {
@@ -1257,31 +1208,51 @@
         ? '<div class="sp-empty">מחפשים…</div>'
         : `<div class="sp-empty">לא נמצא ״${esc(raw.trim())}״. אפשר לנסות מילה קצרה יותר, או מילה אחרת.</div>`;
     }
+    const same = searchPanel.dataset.query === raw && !searchPanel.hidden;
+    const selected = same && searchPanel.querySelector('.active')?.getAttribute('href');
+    const scroll = same ? searchPanel.scrollTop : 0;
+    searchPanel.dataset.query = raw;
     searchPanel.innerHTML = html;
+    const seen = new Set();
+    for (const link of searchPanel.querySelectorAll('.sp-item')) {
+      const href = link.getAttribute('href');
+      // Separate concepts can share a paragraph. Keep both definitions searchable.
+      if (seen.has(href) && !link.querySelector('.sp-def')) link.remove();
+      seen.add(href);
+    }
+    for (const group of searchPanel.querySelectorAll('.sp-group')) {
+      if (!group.nextElementSibling?.matches('.sp-item')) group.remove();
+    }
     isolateNumbers(searchPanel);
     searchPanel.hidden = false;
     searchInput.setAttribute('aria-expanded', 'true');
-    active = -1;
+    searchPanel.scrollTop = scroll;
+    const items = [...searchPanel.querySelectorAll('.sp-item')];
+    active = items.findIndex(it => it.getAttribute('href') === selected);
+    if (active >= 0) items[active].classList.add('active');
   }
   function closeSearch() {
+    ++searchRun;
     searchPanel.hidden = true;
     searchInput.setAttribute('aria-expanded', 'false');
     active = -1;
   }
   function go(href) {
     closeSearch();
+    searchInput.value = '';
     searchInput.blur();
     if (location.hash === href) route(); else location.hash = href;
   }
 
   searchInput.addEventListener('input', updateSearch);
-  searchInput.addEventListener('focus', () => { if (catalog) ensureTextIndex(); if (searchInput.value.trim()) updateSearch(); });
+  searchInput.addEventListener('focus', () => { if (catalog) { ensureTextIndex(); loadExamData(); } if (searchInput.value.trim()) updateSearch(); });
   // on a phone the search takes the whole bar while it is in use
   searchInput.addEventListener('focus', () => header.classList.add('searching'));
   searchInput.addEventListener('blur', () => setTimeout(() => {
     if (document.activeElement !== searchInput) header.classList.remove('searching');
   }, 250));
   searchInput.addEventListener('keydown', e => {
+    if (searchPanel.hidden) return;
     const items = [...searchPanel.querySelectorAll('.sp-item')];
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       if (!items.length) return;
@@ -1340,7 +1311,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=bank5').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=simple1').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;

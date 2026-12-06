@@ -324,7 +324,11 @@ ${command.sources?.length?`<details class="card cmd-section"><summary>מקור �
   files.set('sitemap.xml',sitemap);
   files.set('index.html',replaceHome(index,renderHome(siteName,topics,lessons.length,questions.length)));
   const manifest={version:1,files:Object.fromEntries([...files].filter(([path])=>path!=='index.html').sort(([a],[b])=>a.localeCompare(b,'en')).map(([path,content])=>[path,hash(content)]))};
-  return {files,pages,manifest,root};
+  // Generated alongside the reading pages, from the very same exam records.
+  const questionIndex = JSON.stringify(Object.fromEntries(papers.map(p => [
+    p.year + '/' + p.id, p.questions.map(({number,title,topic,also}) => ({number,title,topic,also}))
+  ])), null, 2) + '\n';
+  return {files,pages,manifest,root,questionIndex};
 }
 
 function ownedPath(path) {
@@ -340,6 +344,8 @@ function readManifest(root) {
 }
 export function checkSite(result,{root=result.root || DEFAULT_ROOT}={}) {
   const drift=[];
+  const indexPath=join(root,'content/exams/question-index.json');
+  if(!existsSync(indexPath) || readFileSync(indexPath,'utf8')!==result.questionIndex) drift.push('Refresh content/exams/question-index.json');
   for(const [path,expected] of result.files) {
     const full=join(root,path);
     if(!existsSync(full)) drift.push('Missing: '+path);
@@ -378,6 +384,7 @@ export function writeSite(result,{root=result.root || DEFAULT_ROOT}={}) {
   }
   for(const path of stale) if(existsSync(join(root,path))) unlinkSync(join(root,path));
   mkdirSync(dirname(join(root,MANIFEST_PATH)),{recursive:true});
+  writeFileSync(join(root,'content/exams/question-index.json'),result.questionIndex);
   writeFileSync(join(root,MANIFEST_PATH),JSON.stringify(result.manifest,null,2)+'\n');
 }
 
