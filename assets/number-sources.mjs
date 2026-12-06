@@ -253,7 +253,7 @@ export function attachNumberSources(article, reform) {
   const formulas = new Set();
   for (const node of nodes) {
     const el = node.parentElement;
-    if (el.closest('svg,figure,kbd,button,label,summary,h3,h4,sub,sup,a,.worked-keys,.calc-help,.worked-ref,.katex-mathml,.msupsub')) continue;
+    if (el.closest('svg,figure,kbd,button,label,summary,h3,h4,sub,sup,a,.calc-help,.worked-ref,.katex-mathml,.msupsub')) continue;
     const part = parts.indexOf(el.closest('.worked-part'));
     if (part<0 && !el.closest('.worked-final')) continue;
     const math = el.closest('.katex-html');

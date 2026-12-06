@@ -1254,18 +1254,6 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
 /* One reading column keeps the calculator input, command and result in order. */
 .worked-example { max-width: 40rem; margin: 1.4rem auto; line-height: 1.65; }
 .worked-example > h3 { color: var(--text); font-size: 1.45rem; margin-bottom: .4rem; }
-.worked-keys {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .45rem 1rem;
-  margin: 1rem 0 1.5rem;
-  padding: .8rem 1rem;
-  background: var(--surface-2);
-  border-radius: 10px;
-}
-.worked-keys b { width: 100%; }
-.worked-keys span { white-space: nowrap; }
 .worked-part { border-top: 1px solid var(--border); }
 .worked-part > summary, .worked-check > summary {
   cursor: pointer;
