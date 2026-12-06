@@ -1,0 +1,284 @@
+// Both versions use the same circuit. The regular solution sums displayed
+// rounded terms, while the reform solution retains more intermediate digits.
+const page3 = 'נוסחאון מה״ט, פברואר 2026, עמ׳ 3';
+const page4 = 'נוסחאון מה״ט, פברואר 2026, עמ׳ 4';
+const given = 'השאלה המקורית · עמ׳ 6';
+const angles = ['0°', '−120°', '+120°'];
+const z = ['2.5 + j3.5', '0.75 + j1.6', '5.5 − j6.3'];
+const currents = ['31.2081 − j43.6914', '−130.2170 + j11.1296', '−27.0959 + j5.3265'];
+const conjugates = ['31.2081 + j43.6914', '−130.2170 − j11.1296', '−27.0959 − j5.3265'];
+const powers = ['7.207 + j10.090', '12.810 + j27.329', '4.194 − j4.804'];
+const sub = ['₁','₂','₃'];
+
+export function explanations(reform) {
+  const p = reform ? '24.2115' : '24.211', q = reform ? '32.6145' : '32.615';
+  const angle = reform ? '53.41' : '53.412';
+  const sum = reform ? '−126.105 − j27.235' : '−126.1048 − j27.2353';
+  const rounding = reform ? 'שומרים במחשבון את הספרות המלאות של כל ענף עד לסיום החיבור. חיבור המספרים המעוגלים על המסך עשוי לתת הפרש קטן.' : 'כאן חיברו את הערכים המעוגלים שמוצגים בפתרון. אם שמרת את כל הספרות במחשבון, ייתכן הבדל קטן.';
+  const cards = {};
+  const add = (id, label, source, why, lines = [], links = [], crop) => {
+    cards[id] = { label, source, why, lines, links, crop };
+  };
+  add('line','400 V',given,'בשורה הראשונה נתון המתח הנקוב של הרשת. זה המתח בין שתי פאזות. כדי למצוא את המתח בין פאזה לאפס נחלק בשורש שלוש.',[],[], 'line');
+  add('root','√3',page3,'שני מתחי מופע שווים בגודלם ומופרדים ב־120°. המתח בין הפאזות הוא ההפרש הווקטורי שלהם. לכן גודלו פי שורש שלוש ממתח המופע. כאן מחפשים מתח מופע ולכן מחלקים.',
+    ['U_L = √3 × U_ph','U_ph = U_L ÷ √3'],['angles']);
+  add('phase','230.94 V','סעיף ב׳ · מתח מופע','כל עומס מחובר בין פאזה לאפס. כשהאפס מחובר, מחלקים את המתח שבין הפאזות בשורש שלוש. בכל שלושת הענפים מתקבל אותו גודל מתח, בזוויות שונות.',
+    ['U_ph = U_L ÷ √3','400 ÷ √3 ≈ 230.9401 V'],['line','root']);
+  add('openA','230.94 V','סעיף ד׳ · נתק בנקודה A','הנתק מנתק את הענף הראשון בלבד. הענף השני עדיין מחובר בין הפאזה השנייה לאפס ולכן נשאר עליו מתח המופע.',
+    ['|U₂| = 400 ÷ √3 ≈ 230.94 V'],['phase'],'openA');
+  add('angles','0°, −120°, +120°',page3,'מחלקים סיבוב שלם לשלושה חלקים שווים. בוחרים את הפאזה הראשונה ככיוון הייחוס. בסדר המופעים שבפתרון השנייה מפגרת ב־120° והשלישית מקדימה ב־120°.',
+    ['360° ÷ 3 = 120°','−240° + 360° = +120°']);
+  add('halfTurn','180°','סעיף ב׳ · כיוון הזרם','היפוך חץ הייחוס מכפיל את הזרם במינוס אחת. זה מסובב את הווקטור בחצי סיבוב ושומר על הגודל שלו.',['−167.81° + 180° = 12.19°'],['neutral']);
+  add('earth','0.5 Ω',given,'זה הערך של הארקת היסוד בצד ימין של האיור. בסעיף א׳ משווים את האלקטרודה המקומית לבדה לגבול המותר. שתי ההארקות קיבלו במקרה אותו ערך.',[],['limit'],'earth');
+  add('sourceEarth','0.5 Ω',given,'בצד שמאל מסומנת הארקת השיטה של השנאי. בצד ימין מופיעה הארקה נפרדת של המתקן, ולה אותו ערך.',[],['earth'],'sourceEarth');
+  add('limit','5 Ω','ספר חוק ותקנות החשמל · עמ׳ 141','בתקנות הארקות ואמצעי הגנה בפני חישמול, תקנה 49(1), נקבע הגבול להתנגדות האלקטרודה המקומית כלפי המסה הכללית של האדמה בשיטת TT. תקנה 49(2) דורשת גם בדיקת עכבת לולאת התקלה לפי תקנה 42.',
+    ['R_A ≤ 5 Ω','0.5 Ω < 5 Ω'],['earth']);
+  add('kilo','1,000','סעיף ג׳ · המרת יחידות','מכפלת וולט באמפר נותנת וולט־אמפר. כדי להציג את התוצאה בקילו־וולט־אמפר מחלקים באלף. אפשר לחלק כבר את המתח לפני הכפל.',
+    ['1 kVA = 1,000 VA','230.94 V ÷ 1,000 = 0.23094 kV']);
+  for (let i=0; i<3; i++) {
+    const n = sub[i], branch = i+1;
+    add('z'+i,'Z'+n+' = '+z[i]+' Ω',given+' · שורה '+branch+' בטבלה',
+      'מעתיקים את שני החלקים מאותה שורה. המספר הראשון הוא ההתנגדות. המקדם של j הוא ההיגב. '+(i===2?'כאן סימן המינוס מציין עומס קיבולי.':'כאן סימן הפלוס מציין עומס השראי.')+' במחשבון מקלידים i במקום j.',[],[],'z'+i);
+    add('i'+i,'I'+n+' ≈ '+currents[i]+' A','סעיף ב׳ · זרם בענף '+branch,
+      'לפי חוק אוהם מחלקים את מתח המופע בעכבה מאותה שורה בטבלה. שני המספרים בתוצאה הם החלק הממשי והחלק המדומה של אותו זרם.',
+      ['I'+n+' = U'+n+' ÷ Z'+n,'(230.9401 ∠ '+angles[i]+')','÷ ('+z[i]+')','I'+n+' ≈ '+currents[i]+' A'],['phase','angles','z'+i]);
+    add('conj'+i,'I'+n+'* ≈ '+conjugates[i]+' A','סעיף ג׳ · הצמוד של הזרם',
+      'הזרם מגיע מסעיף ב׳. בחישוב ההספק משתמשים בצמוד שלו, ולכן הופכים רק את סימן החלק המדומה. אם משתמשים בפעולת הצמוד במחשבון, מזינים את הזרם המקורי כדי לא להפוך פעמיים.',
+      ['I'+n+' ≈ '+currents[i]+' A','I'+n+'* ≈ '+conjugates[i]+' A'],['i'+i]);
+    add('s'+i,'S'+n+' ≈ '+powers[i]+' kVA','סעיף ג׳ · הספק ענף '+branch,
+      'כופלים את מתח הענף בצמוד של הזרם ומחלקים באלף. המספר הראשון הוא ההספק הפעיל בקילוואט. המקדם של j הוא ההספק התגובתי בקילו־ואר.'+(i===2?' הסימן השלילי בענף הקיבולי מקטין את הסכום התגובתי.':''),
+      ['S'+n+' = U'+n+' × I'+n+'* ÷ 1,000','(230.9401 ∠ '+angles[i]+')','× ('+conjugates[i]+') ÷ 1,000','S'+n+' ≈ '+powers[i]+' kVA'],['phase','angles','conj'+i,'kilo']);
+  }
+  add('sum','Iₙ','סעיף ב׳ · חיבור הזרמים','בכיוון החזרה לשנאי מחברים את שלושת הזרמים עם הסימנים. מחברים ממשי עם ממשי ומדומה עם מדומה. '+rounding,
+    reform ? ['31.208 − 130.217 − 27.096 ≈ −126.105','−43.691 + 11.130 + 5.327 ≈ −27.235','Iₙ ≈ '+sum+' A'] :
+    ['31.2081 − 130.2170 − 27.0959','≈ −126.1048','−43.6914 + 11.1296 + 5.3265','≈ −27.2353','Iₙ ≈ '+sum+' A'],['i0','i1','i2']);
+  add('neutral','129.01 ∠ −167.81° A','סעיף ב׳ · גודל וזווית','זה אותו זרם בשתי צורות כתיבה. במחשבון במצב מרוכבים ומעלות ממירים את הסכום להצגה עם זווית. המספר הראשון הוא הגודל באמפר והשני הוא הכיוון ביחס לפאזה הראשונה.',
+    ['Iₙ ≈ '+sum+' A','SHIFT → 2 → 3 → =','Iₙ ≈ 129.01 ∠ −167.81° A'],['sum','angles']);
+  add('p',p+' kW','סעיף ג׳ · ההספק הפעיל','לוקחים מכל ענף את החלק הממשי של ההספק ומחברים. '+rounding,
+    ['P = P₁ + P₂ + P₃','P ≈ 7.207 + 12.810 + 4.194','P ≈ '+p+' kW'],['s0','s1','s2']);
+  add('q',q+' kvar','סעיף ג׳ · ההספק התגובתי','מחברים את המקדמים של j. הענף השלישי קיבולי, ולכן מחסרים את התרומה שלו. '+rounding,
+    ['Q = Q₁ + Q₂ + Q₃','Q ≈ 10.090 + 27.329 − 4.804','Q ≈ '+q+' kvar'],['s0','s1','s2']);
+  add('total','40.619 kVA','סעיף ג׳ · גודל ההספק הכולל','מציבים את ההספק הפעיל והתגובתי במשולש ההספקים. היתר הוא גודל ההספק המרוכב. במחשבון אפשר לקבל יחד את הגודל ואת הזווית במעלות.',
+    ['|S| = √(P² + Q²)','√('+p+'² + '+q+'²) ≈ 40.619',p+' + '+q+'i','SHIFT → 2 → 3 → =','40.619 ∠ '+angle+'° kVA'],['p','q']);
+  add('pf','0.596','סעיף ג׳ · מקדם ההספק','מחלקים את ההספק הפעיל בגודל ההספק הכולל. היחידות מצטמצמות. התוצאה בין אפס לאחד, וההספק התגובתי החיובי מציין אופי השראי.',
+    ['PF = P ÷ |S|',p+' ÷ 40.619 ≈ 0.596'],['p','total']);
+  add('openB','0 A','סעיף ה׳ · נתק בנקודה B','מוליך האפס פתוח ולכן אין בו זרם. בהנחת השאלה אין זליגה. הזרמים בשלוש הפאזות משתנים וסכומם כעת אפס. לכן גם זרם ההפרש אפס. הזרם בכל פאזה יכול להיות שונה מאפס.',
+    ['Iₙ = 0 A','I₁ + I₂ + I₃ = 0','IΔ = 0 A'],[],'openB');
+  if (reform) {
+    add('y','ΣY',page4,'הופכים כל עכבה כדי לקבל מתירות בסימנס. מחברים את שלוש התוצאות עם הסימנים ומעגלים בסוף.',
+      ['Y = 1 ÷ Z','Y₁ ≈ 0.13514 − j0.18919','Y₂ ≈ 0.24019 − j0.51241','Y₃ ≈ 0.07864 + j0.09008','ΣY ≈ 0.45397 − j0.61152 S'],['z0','z1','z2']);
+    add('shift','Uₙ',page4,'כשהאפס נפתח, נקודת הכוכב צפה. לפי משפט מילמן מחלקים את סכום מתחי המקור חלקי העכבות בסכום המתירויות. המונה שווה מספרית לסכום שחישבנו לפני הנתק בסעיף ב׳. במוליך המנותק עצמו אין זרם.',
+      ['Uₙ = Σ(U ÷ Z) ÷ ΣY','≈ (−126.105 − j27.235) ÷','(0.45397 − j0.61152)','Uₙ ≈ −69.98 − j154.26 V'],['sum','y']);
+    ['338.2','64.5','357.2'].forEach((v,i)=>add('float'+i,v+' V','סעיף ה׳ · מתח על עומס '+(i+1),
+      'מחסרים ממתח הפאזה את מתח נקודת הכוכב הצפה. מבצעים את החיסור במספרים מרוכבים ואז לוקחים את הגודל בוולטים.',
+      ['U'+sub[i]+' ≈ 230.94 ∠ '+angles[i]+' V','Uₙ ≈ −69.98 − j154.26 V','|U'+sub[i]+' − Uₙ| ≈ '+v+' V'],['phase','angles','shift']));
+  }
+  return cards;
+}
+
+// Coordinates in the existing exam scan at width 800. Only the top margin
+// differs between the two editions. Each inset uses that edition's own scan.
+function inset(scan, key, reform) {
+  const offset = reform ? 30 : 0;
+  const crops = {
+    line: [[22,61,425,45],[45,70,56,27]],
+    earth: [[465,446,246,100],[548,479,117,51]],
+    sourceEarth: [[177,448,239,95],[246,470,121,55]],
+    openA: [[265,305,378,152],[374,311,36,45]],
+    openB: [[268,308,374,150],[376,402,37,47]],
+    ...Object.fromEntries([0,1,2].map(i=>['z'+i,[[267,123,252,122],[283,176+20*i,220,19]]]))
+  };
+  const [[x,y,w,h],[a,b,c,d]] = crops[key];
+  const ns = 'http://www.w3.org/2000/svg';
+  function svg(tag, attrs) {
+    const node = document.createElementNS(ns,tag);
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+    return node;
+  }
+  const view = svg('svg',{viewBox:[x,y-offset,w,h].join(' '),'aria-hidden':'true',class:'origin-scan'});
+  view.append(svg('image',{href:scan.src,width:800,height:800*scan.height/scan.width,preserveAspectRatio:'none'}),
+    svg('rect',{x:a,y:b-offset,width:c,height:d,rx:2,fill:'#ffd747','fill-opacity':.32,stroke:'#bd5900','stroke-width':1.6}));
+  return view;
+}
+
+const values = new Map();
+for (const [id,numbers] of Object.entries({
+  line:'400', phase:'230.94 230.9401', angles:'120', halfTurn:'180', kilo:'1000 1,000',
+  z0:'2.5 3.5', z1:'0.75 1.6', z2:'5.5 6.3',
+  i0:'31.208 31.2081 43.691 43.6914', i1:'130.217 130.2170 11.130 11.1296',
+  i2:'27.096 27.0959 5.327 5.3265', sum:'126.105 126.1048 27.235 27.2353',
+  neutral:'129.01 167.81', s0:'7.207 10.090', s1:'12.810 27.329', s2:'4.194 4.804',
+  p:'24.211 24.2115', q:'32.615 32.6145', total:'40.619 53.412 53.41', pf:'0.596',
+  y:'0.45397 0.61152', shift:'69.98 154.26', float0:'338.2', float1:'64.5', float2:'357.2'
+})) for (const n of numbers.split(' ')) values.set(n,id);
+
+export function lookup(n,part,{root=false,sourceEarth=false,degree=false}={}) {
+  if (n==='0.5') return sourceEarth ? 'sourceEarth' : 'earth';
+  if (n==='5' && (part===0 || part===-1)) return 'limit';
+  if (n==='3' && root) return 'root';
+  if (n==='0') return part===4 ? 'openB' : degree ? 'angles' : null;
+  if (n==='230.94' && (part===3 || part===-1)) return 'openA';
+  const id = values.get(n);
+  if (part===2 && /^i[012]$/.test(id)) return 'conj'+id[1];
+  return id;
+}
+
+function element(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text) el.textContent = text;
+  return el;
+}
+function button(cls,text) {
+  const b = element('button',cls,text);
+  b.type = 'button';
+  return b;
+}
+
+function makeViewer(article, cards, scan, reform) {
+  const dialog = element('dialog','origin-dialog');
+  dialog.setAttribute('aria-labelledby','origin-title');
+  const bar = element('div','origin-bar');
+  const close = button('origin-close','סגירה ×');
+  const back = button('origin-back','חזרה להסבר הקודם');
+  const body = element('div','origin-body');
+  const title = element('h2');
+  title.id = 'origin-title';
+  title.tabIndex = -1;
+  const trail = [];
+  bar.append(close,back);
+  dialog.append(bar,body);
+  article.append(dialog);
+  close.onclick = ()=>dialog.close();
+  back.onclick = ()=>{ trail.pop(); show(trail.pop()); };
+  dialog.onclose = ()=>{ trail.length = 0; };
+  dialog.onclick = event=>{
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) dialog.close();
+  };
+  function show(id) {
+    const {source,label,why,lines,links,crop} = cards[id];
+    if (trail.includes(id)) trail.splice(trail.indexOf(id));
+    trail.push(id);
+    back.hidden = trail.length < 2;
+    title.replaceChildren(element('bdi','',label));
+    title.firstChild.dir = 'ltr';
+    body.replaceChildren(element('div','origin-source',source),title);
+    if (crop) body.append(inset(scan,crop,reform));
+    if (id==='angles') {
+      const diagram = element('div','origin-phases');
+      diagram.innerHTML = '<svg viewBox="0 0 286 147" dir="ltr" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M132 74H209m-10 -5 10 5 -10 5"/><path d="M132 74L95 138m0 -12 0 12 10 -6"/><path d="M132 74L95 10m0 12 0 -12 10 6"/></g><g fill="currentColor" font-size="16"><text x="218" y="79">L1 · 0°</text><text x="4" y="136">L2 · −120°</text><text x="4" y="22">L3 · +120°</text></g></svg>';
+      body.append(diagram);
+    }
+    if (id==='total') {
+      const triangle = element('div','origin-phases');
+      triangle.innerHTML = '<svg viewBox="0 0 285 179" dir="ltr" aria-hidden="true"><path d="M44 147H142V15Z" fill="var(--blue-bg)" stroke="currentColor" stroke-width="2.4"/><path d="M131 147V136H142" stroke="currentColor" fill="none"/><g fill="currentColor" font-size="15"><text x="93" y="169" text-anchor="middle">P = '+cards.p.label+'</text><text x="150" y="87">Q = '+cards.q.label+'</text><text transform="translate(81 73) rotate(-53.4)" text-anchor="middle">|S| = 40.619 kVA</text></g></svg>';
+      body.append(triangle);
+    }
+    body.append(element('p','',why));
+    if (lines.length) {
+      const calc = element('div','origin-lines');
+      calc.dir = 'ltr';
+      for (const line of lines) calc.append(element('div','',line));
+      body.append(calc);
+    }
+    if (links.length) {
+      const more = element('div','origin-links');
+      more.append(element('strong','','מאיפה הגיעו הנתונים?'));
+      for (const link of links) {
+        const b = button('btn ghost',cards[link].label);
+        b.dir = 'ltr';
+        b.onclick = ()=>show(link);
+        more.append(b);
+      }
+      body.append(more);
+    }
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    title.focus({preventScroll:true});
+  }
+  return show;
+}
+
+// Keep the original MathML intact for screen readers. In the visual copy
+// expose only the new buttons, so the formula is still read exactly once.
+function exposeButtons(node) {
+  for (const child of [...node.childNodes]) {
+    if (child.nodeType===3) {
+      if (!child.textContent.trim()) continue;
+      const span = element('span','',child.textContent);
+      span.setAttribute('aria-hidden','true');
+      child.replaceWith(span);
+    } else if (!child.matches('button')) {
+      if (child.querySelector('button')) exposeButtons(child);
+      else child.setAttribute('aria-hidden','true');
+    }
+  }
+}
+
+export function attachNumberSources(article, reform) {
+  const solution = article.querySelector('.worked-example');
+  const scan = article.querySelector('.bank-page img');
+  if (!solution || !scan || solution.querySelector('.origin-tip')) return;
+  const cards = explanations(reform);
+  const show = makeViewer(article,cards,scan,reform);
+  const parts = [...solution.querySelectorAll('.worked-part')];
+  // KaTeX attaches the degree sign to just the last digit. Reunite
+  // the three digits so 120° has a single, full-width touch target.
+  for (const sup of solution.querySelectorAll('.katex-html .msupsub')) {
+    const last = sup.previousElementSibling?.firstChild;
+    const prefix = sup.parentElement.previousElementSibling?.lastChild;
+    if (sup.textContent.includes('∘') && last?.data==='0' && prefix?.data?.endsWith('12')) {
+      prefix.data = prefix.data.slice(0,-2);
+      last.data = '120';
+    }
+  }
+  const walker = document.createTreeWalker(solution,NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  const formulas = new Set();
+  for (const node of nodes) {
+    const el = node.parentElement;
+    if (el.closest('svg,figure,kbd,button,label,summary,h3,h4,sub,sup,a,.worked-keys,.worked-ref,.katex-mathml,.msupsub')) continue;
+    const part = parts.indexOf(el.closest('.worked-part'));
+    if (part<0 && !el.closest('.worked-final')) continue;
+    const math = el.closest('.katex-html');
+    const degreeBase = el.nextElementSibling?.matches('.msupsub');
+    const fragment = document.createDocumentFragment();
+    let start = 0;
+    for (const match of node.data.matchAll(/1,000|\d+(?:\.\d+)?/g)) {
+      const n = match[0];
+      const root = el.closest('.sqrt');
+      const id = lookup(n,part,{
+        root:!!root || node.data[match.index-1]==='√',
+        sourceEarth:el.closest('tr')?.textContent.includes('הארקת שיטה'),
+        degree:degreeBase || node.data[match.index+n.length]==='°' || node.data.includes('∠(0)')
+      });
+      if (!cards[id]) continue;
+      const b = button('origin-number',n);
+      b.dataset.origin = id;
+      b.setAttribute('aria-haspopup','dialog');
+      b.setAttribute('aria-label','מאיפה הגיע '+n+'? '+cards[id].label);
+      if (root) root.classList.add('origin-root');
+      fragment.append(node.data.slice(start,match.index),b);
+      start = match.index+n.length;
+      if (math) formulas.add(math);
+    }
+    if (start) {
+      fragment.append(node.data.slice(start));
+      node.replaceWith(fragment);
+    }
+  }
+  for (const math of formulas) {
+    exposeButtons(math);
+    math.removeAttribute('aria-hidden');
+  }
+  const tip = element('p','origin-tip');
+  tip.append(element('strong','','מאיפה הגיע המספר?'),' לחצו על מספר עם קו מקווקו כדי לראות את המקור או את החישוב.');
+  solution.prepend(tip);
+  solution.addEventListener('click',event=>{
+    const b = event.target.closest('[data-origin]') || event.target.closest('.origin-root')?.querySelector('[data-origin]');
+    if (b) show(b.dataset.origin);
+  });
+}
