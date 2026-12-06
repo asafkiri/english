@@ -218,10 +218,12 @@ test('complex-number steps keep the selected Casio command between the input and
   assert.deepEqual([...seen].sort(), ['polar','rect']);
 });
 
-test('every published exam solution has a result for each worked part', () => {
+test('exam solutions omit generic key lists and have content and results for each worked part', () => {
   for (const {year, id} of catalog.papers) {
     for (const {number, solution} of read(`content/exams/${year}/${id}.json`)) {
       const label = `${year}/${id}/${number}`;
+      assert.doesNotMatch(solution, /worked-keys|<summary>(?:הגדרות ומקשי מחשבון|מקשי המחשבון|מקשי מחשבון)<\/summary>/, label);
+      assert.doesNotMatch(solution, /<summary>[^<]*<\/summary>\s*<\/details>/, label);
       const [overview, ...parts] = solution.split('<details class="worked-part">');
       assert.match(overview, /class="worked-final"/, label);
       assert.ok(parts.length > 0, label);
