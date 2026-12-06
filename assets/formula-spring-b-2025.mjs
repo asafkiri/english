@@ -1,4 +1,6 @@
-// Only this paper uses these examples. Match reviewed TeX within the stable
+import { reformProofs } from './formula-spring-b-reform-2025.mjs?v=reformB1';
+
+// Share proofs between the two versions only where the examples also match. Use the stable
 // question ID so reordering steps cannot attach a proof to a different formula.
 export function springBProofs({key, book, rules, card, step, phase, current, percent, voltageDrop}) {
   const r = String.raw;
@@ -116,6 +118,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`A_{PE,\min}=A_{ph}=10\,\mathrm{mm^2}`)));
 
   add([
+    ['reform-1', r`I_k=\frac{U_{ph}}{Z_s}\quad\Rightarrow\quad Z_s=\frac{U_{ph}}{I_k}`],
     [1, r`Z_{\rm lim}=\frac{U_{ph}}{I_{\rm lim}}`]
   ], card("חוק אוהם · איור 1 בשאלה · קריאה מקורבת של גבול הסלקטיביות",
     step("איזה מתח דוחף את זרם התקלה?",
@@ -127,6 +130,13 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`|Z|_{\rm lim}=\frac{230}{200}=1.15\,\Omega`)));
 
   add([
+    ['reform-2', r`\varphi_C=-\cos^{-1}(0.88)=-28.358^\circ`],
+    ['reform-2', r`\varphi_D=\cos^{-1}(0.92)=23.074^\circ`],
+    ['reform-2', r`P=S\cos\varphi,\quad Q=S\sin\varphi`],
+    ['reform-3', r`P=S\cos\varphi,\qquad Q=S\sin\varphi`],
+    ['reform-9', r`\varphi=\cos^{-1}(PF),\quad \underline S=P+jQ`],
+    ['reform-9', r`P=S\cos\varphi,\quad Q=S\sin\varphi`],
+    ['reform-9', r`\underline S_1=360\angle\cos^{-1}(0.85)`],
     [2, r`\varphi=\cos^{-1}(\mathrm{PF})`],
     [2, r`S=P+jQ=|S|\angle(\pm\varphi)`],
     [2, r`S_A=48.4211\angle(\cos^{-1}0.95)`],
@@ -189,6 +199,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`P_{OA}=\frac{\sum_i P_i l_i}{L}\qquad Q_{OA}=\frac{\sum_i Q_i l_i}{L}`)));
 
   add([
+    ['reform-2', r`\underline S_{AB}=\underline S_{OA}-\underline S_A`],
     [2, r`S_{AB}=S_{OA}-S_A`],
     [2, r`S_{BC}=S_{AB}-S_B`],
     [2, r`S_{CD}=S_{BC}-S_C`],
@@ -281,6 +292,12 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`Z_k=\frac{Z_1Z_2}{Z_1+Z_2}`)));
 
   add([
+    ['reform-2', r`I_{k3}=\frac{U}{\sqrt3 Z_k}=\frac{400}{\sqrt3\cdot0.020106}`],
+    ['reform-2', r`I_{k,\max}=1.1I_{k3}\approx12.63\ \mathrm{kA}`],
+    ['reform-3', r`I_{k3,A}=\frac{U_n}{\sqrt3\,Z_A}`],
+    ['reform-3', r`I_{k3,\max}=\frac{1.1U_n}{\sqrt3 Z_1}`],
+    ['reform-9', r`I_{k,\max}=\frac{1.1U}{\sqrt3\,\lvert Z_\Sigma\rvert}`],
+    ['reform-9', r`I_{k,\max}=\frac{440}{\sqrt3\cdot6.60099}\approx38.48\ \mathrm{kA}`],
     [2, r`I_{k3}=\frac{U_n}{\sqrt3\,|Z_k|}`],
     [2, r`I_{k,\max}=\frac{1.1\,U_n}{\sqrt3\,|Z_k|}`],
     [3, r`I_{k3,A}=\frac{U_n}{\sqrt3\,|Z_A|}`],
@@ -297,6 +314,10 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`I_{k,\max}=\frac{1.1U_n}{\sqrt3\,|Z_k|}`)));
 
   add([
+    ['reform-3', r`U_{k,LL}=\frac{7.5}{100}\cdot400=30\ \mathrm V`],
+    ['reform-3', r`U_{k,ph}=\frac{30}{\sqrt3}=17.32\ \mathrm V`],
+    ['reform-7', r`U_{k,ph}=\frac{u_k\%}{100}\cdot U_{ph}`],
+    ['reform-9', r`U_{k,ph}=\frac{u_k\%}{100}\frac{U}{\sqrt3}=\frac{6}{100}\frac{400}{\sqrt3}`],
     [3, r`U_{k,ph}=\frac{u_k\%}{100}\cdot\frac{U_n}{\sqrt3}`],
     [7, r`U_{k,ph}=\frac{u_k\%}{100}\cdotU_{ph}`]
   ], card(book + "3, 12 · משמעות מתח הקצר באחוזים",
@@ -309,6 +330,9 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`U_{k,ph}=\frac{u_k\%}{100}U_{ph}`)));
 
   add([
+    ['reform-3', r`Z_T=\frac{U_{k,ph}}{I_n}=\frac{17.32}{1443.38}`],
+    ['reform-7', r`Z_T=\frac{U_{k,ph}}{I_{n,2}}=\frac{415.692}{801.88}`],
+    ['reform-9', r`Z_T=\frac{U_{k,ph}}{I_n}=\frac{13.856}{2309.40}`],
     [3, r`|Z_T|=\frac{U_{k,ph}}{I_n}`],
     [7, r`X_T\approx|Z_T|=\frac{U_{k,ph}}{I_{n,2}}`],
     [9, r`|Z_T|=\frac{u_k\%}{100}\cdot\frac{U_2^2}{S_n}`]
@@ -326,6 +350,10 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`|Z_T|=\frac{u_k\%}{100}\frac{U_n^2}{S_n}`)));
 
   add([
+    ['reform-3', r`P_{Cu}=3I_n^2R_T`],
+    ['reform-3', r`R_T=\frac{P_{Cu}}{3I_n^2}=\frac{14700}{3\cdot1443.38^2}`],
+    ['reform-9', r`P_{Cu}=3I_n^2R_T`],
+    ['reform-9', r`R_T=\frac{14\,000}{3\cdot2309.40^2}=0.000875\ \Omega`],
     [3, r`R_T=\frac{P_{Cu}}{3I_n^2}`],
     [9, r`R_T=\frac{P_{Cu,n}\cdotU_2^2}{S_n^2}`]
   ], card(book + "9, 12 · התנגדות השנאי מהפסדי הנחושת הנקובים",
@@ -339,6 +367,9 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`R_T=\frac{P_{Cu,n}}{3\cdot S_n^2/(3U_n^2)}=\frac{P_{Cu,n}U_n^2}{S_n^2}`)));
 
   add([
+    ['reform-3', r`X_T=\sqrt{Z_T^2-R_T^2}`],
+    ['reform-9', r`X_T=\sqrt{Z_T^2-R_T^2}`],
+    ['reform-9', r`\underline Z_T=R_T+jX_T`],
     [3, r`X_T=\sqrt{|Z_T|^2-R_T^2}`],
     [9, r`X_T=\sqrt{|Z_T|^2-R_T^2}`],
     [9, r`Z_T\approx 0.875+j5.93586\ \mathrm{m\Omega}`]
@@ -414,6 +445,13 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`Z=R+jX`)));
 
   add([
+    ['reform-3', r`\underline Z_A=jX_s+\underline Z_T+\underline Z_0`],
+    ['reform-3', r`R_A=0.002352+0.00030=0.002652`],
+    ['reform-3', r`X_A=0.000457+0.011767+0.00120`],
+    ['reform-3', r`Z_A=\sqrt{R_A^2+X_A^2}`],
+    ['reform-3', r`Z_1=\sqrt{0.004692^2+0.021584^2}`],
+    ['reform-9', r`Z_\Sigma=\underline Z_T+Z_g^{\prime}`],
+    ['reform-9', r`\lvert Z_\Sigma\rvert=\sqrt{0.87502^2+5.93605^2}`],
     [3, r`Z_H=R_H+j(X_Q+X_H)`],
     [3, r`Z_A=Z_H^\prime+Z_T+Z_{15}`],
     [3, r`Z_B=Z_A+Z_{120}`],
@@ -429,6 +467,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`|Z_k|=\sqrt{(R_1+R_2)^2+(X_1+X_2)^2}`)));
 
   add([
+    ['reform-9', r`Z_g^{\prime}=Z_g\left(\frac{U_L}{U_H}\right)^2`],
     [3, r`Z_H^\prime=Z_H\left(\frac{U_L}{U_H}\right)^2`],
     [9, r`Z'_Q=Z_Q\left(\frac{U_2}{U_1}\right)^2`]
   ], card(book + "13 · שיקוף עכבות",
@@ -468,6 +507,8 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`X_L(60\,\mathrm{Hz})\approx7.54\,\Omega`)));
 
   add([
+    ['reform-5', r`I_{\Delta}=\frac{U_L}{Z}=\frac{400}{11.510}=34.7524\ \mathrm A`],
+    ['reform-5', r`I_\Delta=400/13.4079=29.8332\ \mathrm A`],
     [5, r`Z=R+jX_L`],
     [5, r`|I_{12}|=\frac{U_{12}}{|Z_{12}|}`],
     [5, r`|I_{ph}|=\frac{400}{8.83227}\approx45.2885\ \mathrm A`]
@@ -480,6 +521,8 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`\underline I=\frac{\underline U}{Z}\qquad |I|=\frac{|U|}{|Z|}`)));
 
   add([
+    ['reform-5', r`I_{L1}=\sqrt3 I_{\Delta}`],
+    ['reform-5', r`I_{L,60}=\sqrt3\frac{400}{13.4079}=51.67\ \mathrm A`],
     [5, r`|I_{L1}|=\sqrt3\cdot|I_{12}|`],
     [5, r`|I_L|=\sqrt3\cdot45.2885\approx78.44\ \mathrm A`],
     [6, r`I_{\rm winding}=\frac{I_n}{\sqrt3}`]
@@ -679,6 +722,8 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`I_s=100\cdot\frac5{150}\approx3.33\,A`)));
 
   add([
+    ['reform-8', r`y=\frac{17}{2}+2-3.5=7\ \mathrm m`],
+    ['reform-8', r`y_B=3.5-2=1.5\ \mathrm m`],
     [8, r`x=\frac{8}{2}+(4-2)=6\ \mathrm m`],
     [8, r`y=\frac{17}{2}+2-3.5=7\ \mathrm m`],
     [8, r`y_B=3.5-2=1.5\ \mathrm m`]
@@ -692,6 +737,10 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`y_B=|3.5-2|=1.5\,\mathrm m`)));
 
   add([
+    ['reform-8', r`\tan\alpha=\frac{d}{h}`],
+    ['reform-8', r`\alpha=\tan^{-1}\left(\frac{d}{h}\right)`],
+    ['reform-8', r`\alpha_2=\tan^{-1}\left(\frac{d_2}{h}\right)`],
+    ['reform-8', r`\alpha_B=\tan^{-1}\left(\frac{d_B}{h}\right)`],
     [8, r`\tan\alpha=\frac{d}{h}`],
     [8, r`\alpha=\tan^{-1}\left(\frac{d}{h}\right)`],
     [8, r`\alpha_2=\tan^{-1}\left(\frac{d_2}{h}\right)`],
@@ -706,6 +755,8 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`\tan^{-1}(6/6)=45^\circ`)));
 
   add([
+    ['reform-8', r`d_2=\sqrt{x^2+y^2}`],
+    ['reform-8', r`d_B=\sqrt{6^2+1.5^2}\approx6.18466\ \mathrm m`],
     [8, r`d_2=\sqrt{x^2+y^2}`],
     [8, r`d_B=\sqrt{6^2+1.5^2}\approx6.18466\ \mathrm m`]
   ], card("משפט פיתגורס · איור 8 במבט על",
@@ -718,6 +769,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`d_B=\sqrt{6^2+1.5^2}`)));
 
   add([
+    ['reform-8', r`E=\frac{I\cdot(\cos\alpha)^3}{h^2}`],
     [8, r`E=\frac{I\cdot(\cos\alpha)^3}{h^2}`]
   ], card(book + "19 · הארה בנקודה על מישור אופקי · פיתוח החזקה השלישית",
     step("מתחילים מהמרחק האלכסוני",
@@ -733,6 +785,10 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`E=\frac{I\cos^3\alpha}{h^2}`)));
 
   add([
+    ['reform-8', r`E_A=2\cdot\frac{I\cos^3\alpha_1}{h^2}+4\cdot\frac{I\cos^3\alpha_2}{h^2}`],
+    ['reform-8', r`I=\frac{E_A h^2}{2\cos^3\alpha_1+4\cos^3\alpha_2}`],
+    ['reform-8', r`104.27+95.73=200\ \mathrm{lx}`],
+    ['reform-8', r`E_B=2\cdot\frac{I\cos^3(\alpha_B)}{h^2}`],
     [8, r`E_A=2\cdot\frac{I\cos^3\alpha_1}{h^2}+4\cdot\frac{I\cos^3\alpha_2}{h^2}`],
     [8, r`I=\frac{E_A h^2}{2\cos^3\alpha_1+4\cos^3\alpha_2}`],
     [8, r`104.27+95.73=200\ \mathrm{lx}`],
@@ -753,6 +809,8 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`104.27+95.73=200\,\mathrm{lx}`)));
 
   add([
+    ['reform-8', r`I=\frac{\Phi}{\Omega}`],
+    ['reform-8', r`\Phi=I\cdot\Omega`],
     [8, r`I=\frac{\Phi}{\Omega}`],
     [8, r`\Phi=I\cdot\Omega`]
   ], card(book + "19 · שטף אור, עוצמת אור וזווית מרחבית",
@@ -765,6 +823,9 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`\Phi=2\pi I`)));
 
   add([
+    ['reform-8', r`\eta_E=\frac{\Phi}{P}`],
+    ['reform-8', r`P=\frac{\Phi}{\eta_E}`],
+    ['reform-8', r`333.56\cdot100=33356\ \mathrm{lm}`],
     [8, r`\eta_E=\frac{\Phi}{P}`],
     [8, r`P=\frac{\Phi}{\eta_E}`]
   ], card(book + "19 · נצילות אורית",
@@ -777,6 +838,8 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`P\approx\frac{33356}{100}=333.56\,W`)));
 
   add([
+    ['reform-9', r`Z_\Sigma=(0.875+j5.93586)+(0.05+j0.6)`],
+    ['reform-9', r`\lvert Z_\Sigma\rvert=\sqrt{0.925^2+6.53586^2}`],
     [9, r`|Z_k|=|0.925+j6.53586|\approx6.601\ \mathrm{m\Omega}`]
   ], card("חוק אוהם ומשפט פיתגורס · חלופת הייחוס בסעיף א׳",
     step("מתי משתמשים בחלופה הזאת?",
@@ -788,6 +851,9 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`|Z_k|=\sqrt{R^2+X^2}\approx6.601\,\mathrm{m\Omega}`)));
 
   add([
+    ['reform-9', r`Q_{goal}=P\tan(\cos^{-1}(PF_{goal}))`],
+    ['reform-9', r`Q_C=Q-Q_{goal}=592.47-393.45`],
+    ['reform-9', r`Q^{\prime}=592.47-5\cdot40=392.47\ \mathrm{kvar}`],
     [9, r`Q_c=P(\tan\varphi_1-\tan\varphi_2)`],
     [9, r`Q_c=Q-P\tan(\cos^{-1}(\mathrm{PF}_{2}))`],
     [9, r`\underline S_2=P+j(Q-Q_c)`]
@@ -817,6 +883,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`5\cdot40=200\,\mathrm{kvar}`)));
 
   add([
+    ['reform-9', r`I_C=\frac{Q_{unit}}{\sqrt3\,U}=\frac{40\,000}{\sqrt3\cdot400}`],
     [9, r`I_c=\frac{Q_c}{\sqrt3\cdotU}`]
   ], card(book + "16 · זרם קו של סוללת קבלים תלת־מופעית",
     step("למה אין מקדם הספק במכנה?",
@@ -828,6 +895,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`I_c=\frac{Q_c}{\sqrt3 U_L}=\frac{40000}{\sqrt3\cdot400}\approx57.74\,A`)));
 
   add([
+    ['reform-9', r`\beta=\frac{S^{\prime}}{S_n}=\frac{1003.53}{1600}=0.6272`],
     [9, r`\beta=\frac{|S_2|}{S_n}\approx\frac{1003.53}{1600}\approx0.6272`]
   ], card(book + "21, 24 · מקדם העמסת שנאי",
     step("איזה חלק מהדירוג מנוצל?",
@@ -839,6 +907,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`\beta\approx1003.53/1600\approx0.6272`)));
 
   add([
+    ['reform-9', r`\beta_*=\sqrt{\frac{N(N+1)P_0}{P_{Cu,n}}}=\sqrt{\frac{1\cdot2\cdot0.8}{7}}`],
     [9, r`\beta=\sqrt{\frac{N(N+1)\cdot\Delta P_{Fe}}{\Delta P_{Cu,n}}}`],
     [9, r`S_{\rm switch}=\beta S_n\approx0.47809\cdot800\approx382.47\ \mathrm{kVA}`]
   ], card(book + "21, 24 · פיתוח נקודת המעבר בין מספרי שנאים",
@@ -909,5 +978,6 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`I_{e,K1}\ge I_B,\qquad I_{e,K2}\ge I_B`,
       r`I_B\approx438.41\,A`)));
 
+  reformProofs({register:add, book, rules, card, step, phase, current, percent, sketch, impedance});
   return byQuestion;
 }

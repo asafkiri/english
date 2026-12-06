@@ -1867,6 +1867,7 @@ html:has(.formula-window[open]) { overflow: hidden; }
   .formula-scroll > .tex-block .katex { filter: brightness(2.2) saturate(.7); }
 }
 @media print {
+  body:has(.bank-answer) .site-header { display: none; }
   .formula-open, .formula-window[open] { display: none !important; }
   .formula-row { padding: 0; min-height: 0; }
   .formula-row > .formula-trigger { overflow: visible; }
