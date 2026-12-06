@@ -1,3 +1,4 @@
+import { summerBProofs } from './formula-summer-b-2025.mjs?v=summerB1';
 import { summerAProofs } from "./formula-summer-a-2025.mjs?v=summerA1";
 import { springBProofs } from './formula-spring-b-2025.mjs?v=reformB1';
 import { enableFormulaWindows } from './formula-window.mjs';
@@ -112,10 +113,11 @@ function key(tex) {
 }
 const springB = springBProofs({key, book, rules, card, step, phase, current, percent, voltageDrop});
 const summerA = summerAProofs({key, book, rules, card, step, current, phase});
+const summerB = summerBProofs({key, book, rules, card, step, current, phase, percent});
 
 function proof(tex,id) {
   const k=key(tex);
-  const reviewed = springB.get(id)?.get(k) ?? summerA.get(id)?.get(k);
+  const reviewed = springB.get(id)?.get(k) ?? summerA.get(id)?.get(k) ?? summerB.get(id)?.get(k);
   if (reviewed) return reviewed;
   const local=id===regular || id===reform;
   if (/^\\DeltaU(?:_\{(?:AB|CD)\})?(?:\\approx|\\simeq|=)\\frac\{P(?:_\{AB\})?R\+Q(?:_\{AB\})?X\}\{U(?:_[Ln])?\}$/.test(k)) return voltageDrop(id);
