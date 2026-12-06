@@ -42,24 +42,26 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
   assert.equal(readingFormulas(untouched,other),untouched);
 });
 
-for (const [paperName, counts, examples] of [
-  ['summer-b',[16,16,27,22,25,41,36,27],
+for (const [year, paperName, counts, examples] of [
+  [2026,'spring-a',[31,46,28,28,19,27,13,6],
+    ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
+  [2025,'summer-b',[16,16,27,22,25,41,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
-  ['summer-a',[26,20,10,40,25,35,37,26],
+  [2025,'summer-a',[26,20,10,40,25,35,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
-  ['spring-b',[7,36,27,18,19,13,9,18,20],
+  [2025,'spring-b',[7,36,27,18,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
     'החלוקה בשלוש','יחס שנאי הזרם','החזקה השלישית','נקודת המעבר']],
-  ['spring-b-reform',[16,31,34,24,27,45,12,19,35],
+  [2025,'spring-b-reform',[16,31,34,24,27,45,12,19,35],
     ['תקנה 25(ד)','ארבע חלקי חמש','מקדם ההלם','חלופת 500','שתי עכבות שוות',
      'צפיפות זרם אחידה','אמפר־כריכות','החזקה השלישית','נקודת השוויון']]
-]) test(paperName+' exposes reviewed derivations for every question in both views',()=>{
-  const questions=JSON.parse(readFileSync(new URL('../content/exams/2025/'+paperName+'.json',import.meta.url)));
+]) test(year+' '+paperName+' exposes reviewed derivations for every question in both views',()=>{
+  const questions=JSON.parse(readFileSync(new URL('../content/exams/'+year+'/'+paperName+'.json',import.meta.url)));
   assert.equal(questions.length,counts.length);
   const katexPath=new URL('../assets/katex/katex.min.js',import.meta.url);
   return import(katexPath).then(({default:katex})=>{
     for (const {number,solution} of questions) {
-      const id='2025-'+paperName+'-'+number;
+      const id=year+'-'+paperName+'-'+number;
       const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
       const decode=t=>t.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
       const proofs=lines.map(([,tex])=>formulaHelp(decode(tex),id)).filter(Boolean);
@@ -105,4 +107,32 @@ test('summer B distinguishes both coil settings and reverses the cube before the
   const side=(33-3000*Math.SQRT1_2**3/36)/2;
   const radians=Math.acos(Math.cbrt(side*36/3000));
   assert.equal(Math.sqrt((6*Math.tan(radians))**2-36).toFixed(2),'19.94');
+});
+
+test('spring 2026 A ties the discharge limit and tap setting to the correct question',()=>{
+  const eq='R_{max}=\\frac{t}{C\\ln(U_0/50)}';
+  const discharge=formulaHelp(eq,'2026-spring-a-2');
+  assert.match(discharge,/תקנה 47/);
+  assert.ok(discharge.includes('\\ln(U_c/U_0)'));
+  assert.ok(discharge.includes('\\ln(U_0/U_c)'));
+  assert.equal(formulaHelp(eq,'2026-spring-a-3'),'');
+  assert.equal(formulaHelp(eq,'2025-spring-a-2'),'');
+  const c=20000/(3*2*Math.PI*50*400**2);
+  const peak=Math.SQRT2*400;
+  assert.equal((60/(c*Math.log(peak/50))/1000).toFixed(2),'186.47');
+  assert.ok(peak*Math.exp(-60/(180000*c))<50);
+  const taps=formulaHelp('U_0(n)=\\frac{22.051}{1-0.025n}\\ge23.900','2026-spring-a-5');
+  assert.match(taps,/3\.095/);
+  const atLoad=n=>161.37*22/161/(1-.025*n)-1.900;
+  assert.ok(atLoad(3)<22 && atLoad(4)>=22);
+});
+
+test('spring 2026 A distinguishes equivalent loss hours from energy consumption hours',()=>{
+  const eq='T_{\\max}=\\sum_i\\left(\\frac{S_i}{S_{\\max}}\\right)^2t_i';
+  const proof=formulaHelp(eq,'2026-spring-a-7');
+  const weights=[[3,1872],[10,2808],[1.5,2808],[.5,1248]];
+  for(const exponent of [1,2]){
+    const hours=weights.reduce((sum,[load,time])=>sum+(load/10)**exponent*time,0);
+    assert.ok(proof.includes(String(+hours.toFixed(2))));
+  }
 });
