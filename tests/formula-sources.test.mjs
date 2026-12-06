@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2025,'spring-a',[12,49,33,35,20,30,17,22,21],
+    ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
   [2026,'summer-b',[38,20,38,36,25,49,11,14],
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
   [2026,'summer-a',[26,34,18,30,24,31,31,5],
@@ -84,6 +86,40 @@ for (const [year, paperName, counts, examples] of [
       }
     }
   });
+});
+
+test('spring 2025 A uses full precision before cable selection and rounds a maximum starting time downward',()=>{
+  const id='2025-spring-a-4';
+  const grouped=formulaHelp(raw`I'_{z,4}=624.624\ \mathrm A<630\ \mathrm A`,id);
+  assert.match(grouped,/תקנה 8\(א\)/);
+  assert.match(grouped,/אינה|אין זו הוכחה/);
+  assert.ok(4*286*.91*.60<630);
+  assert.ok(5*219*.91*.55<630);
+  assert.ok(5*253*.91*.55>=630);
+  const start=7.2*100000/(Math.sqrt(3)*400*.8);
+  const time=44e6/start**2;
+  assert.equal(time.toFixed(6),'26.074074');
+  assert.ok(start**2*26<=44e6);
+  assert.ok(start**2*27>44e6);
+  const thermal=formulaHelp(raw`I_{start}^2\cdot t\le (I^2t)_{max}`,id);
+  assert.match(thermal,/זרם התנעה קבוע/);
+  assert.ok(thermal.includes(raw`43.875\cdot10^6`));
+  assert.ok(thermal.includes(raw`45.5625\cdot10^6`));
+  assert.equal(formulaHelp(raw`I_{start}^2\cdot t\le (I^2t)_{max}`,'2025-spring-a-reform-4'),'');
+});
+
+test('spring 2025 A distinguishes three-phase fault current from an assumed earth fault and keeps the LV material example conditional',()=>{
+  const id='2025-spring-a-6';
+  const network=formulaHelp(raw`S_k=\sqrt3\,U\,I_{k3}`,id);
+  assert.match(network,/הנתונים אינם מוכיחים/);
+  assert.match(network,/אומדן מפורש בלבד/);
+  const example=formulaHelp(raw`A_{\min}=\frac{I_E\sqrt t}{k}`,id);
+  assert.match(example,/להדגמת יחידות בלבד/);
+  assert.match(example,/אינו חתך שאושר להתקנה/);
+  const ik=200e6/(Math.sqrt(3)*12600);
+  assert.equal((ik*Math.sqrt(.5)/1000).toFixed(6),'6.480132');
+  assert.equal((ik**2*.5/1e6).toFixed(6),'41.992105');
+  assert.equal((ik*Math.sqrt(.5)/143).toFixed(6),'45.315606');
 });
 
 test('summer 2026 B preserves the fault initial condition and distinguishes network switching from halving the old impedance',()=>{
