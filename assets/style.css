@@ -1736,3 +1736,64 @@ html:has(.origin-dialog[open]) { overflow: hidden; }
   border-top: 1px solid var(--border); padding: .55rem 0;
 }
 .angle-step { text-align: left; font-variant-numeric: tabular-nums; margin: .4rem 0; }
+
+/* Formula origins. The native summary also works on the static reading pages. */
+.formula-trigger, .formula-help > summary { cursor: pointer; }
+.worked-body .tex-block.formula-trigger { margin-bottom: 0; }
+.bank-content .formula-help > summary {
+  list-style: none; text-align: center; padding: 0; font-weight: 400;
+}
+.formula-help > summary::-webkit-details-marker { display: none; }
+.formula-help > summary .tex-block { display: block; margin-bottom: 0; }
+.formula-label {
+  display: inline-flex; align-items: center; gap: .42rem; min-height: 44px;
+  color: var(--blue); font-size: .91rem; font-weight: 600;
+}
+.formula-label::before {
+  content: ''; width: .45rem; height: .45rem; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg);
+}
+.formula-help[open] .formula-label::before { transform: translateY(2px) rotate(225deg); }
+.formula-help summary:hover .formula-label { text-decoration: underline; }
+.formula-help summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.bank-content .formula-help > .formula-proof {
+  max-width: 35rem; margin: .15rem auto 1rem; border: 1px solid var(--border);
+  border-radius: 14px; background: var(--surface); text-align: right;
+  color: var(--text); font-size: 1rem; font-weight: 400; line-height: 1.55; overflow: hidden;
+}
+.formula-ref { padding: .7rem 1rem; color: var(--blue); background: var(--blue-bg); font-size: .93rem; font-weight: 600; }
+.formula-proof ol { list-style: none; padding: 0; margin: 0; counter-reset: derivation; }
+.formula-proof ol > li { counter-increment: derivation; margin: 0; padding: .9rem 1rem; }
+.formula-proof li + li, .formula-more { border-top: 1px solid var(--border); }
+.formula-proof li > strong { display: flex; align-items: center; gap: .5rem; }
+.formula-proof li > strong::before {
+  content: counter(derivation); background: var(--teal-bg); color: var(--teal);
+  flex: none; width: 1.6rem; line-height: 1.6rem; border-radius: 50%; text-align: center;
+}
+.formula-proof p { margin: .5rem 0; }
+.formula-proof .tex-block { margin: .45rem 0; padding: .2rem; }
+.formula-proof .tex-block .katex-display > .katex { font-size: 1.14rem; }
+.formula-proof .tex-block .katex-display > .katex > .katex-html { max-width: none; }
+.formula-more { padding: .25rem 1rem; }
+.formula-more > summary { padding: .6rem 0; cursor: pointer; color: var(--blue); font-weight: 600; }
+.formula-more[open] { padding-bottom: 1rem; }
+@container (max-width: 34rem) {
+  .worked-wide > .formula-help:first-child > summary .tex-block .katex { font-size: min(1.28rem, 5cqi); }
+  .worked-substitution > .formula-help + .tex-block .katex { font-size: min(1.28rem, var(--fit, 3.88cqi)); }
+  .worked-substitution:has(.worked-zoom input:checked) > .formula-help + .tex-block .katex,
+  .worked-wide:has(.worked-zoom input:checked) > .formula-help:first-child > summary .tex-block .katex { font-size: 1.35rem; }
+  .formula-proof .tex-block .katex-display > .katex { font-size: clamp(.92rem, 5cqi, 1.14rem); }
+}
+@media print {
+  .formula-help .formula-label, .bank-content .formula-help > .formula-proof { display: none !important; }
+  .formula-help > summary { min-height: 0; }
+}
+.formula-return { display: block; margin: .5rem auto .9rem; min-height: 44px; }
+@media (max-width: 420px) {
+  .seo-page .bank-answer > .bank-content,
+  .seo-page .worked-part > .worked-body,
+  .seo-page .formula-proof .formula-more > :not(summary) { margin-inline: 0; }
+  .formula-proof ol > li, .formula-more { padding-inline: .55rem; }
+  .formula-proof .tex-block { padding-inline: 0; }
+  .bank-content .formula-help .formula-proof .tex-block .katex-display > .katex { font-size: 1rem; }
+}

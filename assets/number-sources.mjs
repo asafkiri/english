@@ -297,7 +297,7 @@ export function attachNumberSources(article, qid) {
   const formulas = new Set();
   for (const node of nodes) {
     const el = node.parentElement;
-    if (el.closest('svg,figure,kbd,button,label,select,output,[contenteditable],summary,h3,h4,sub,sup,a,.calc-help,.worked-ref,.katex-mathml,.msupsub')) continue;
+    if (el.closest('svg,figure,kbd,button,label,select,output,[contenteditable],summary,h3,h4,sub,sup,a,.formula-help,.calc-help,.worked-ref,.katex-mathml,.msupsub')) continue;
     let part = parts.indexOf(el.closest('.worked-part'));
     if (!pilot && part < 0) {
       const row = el.closest('.worked-final > div');

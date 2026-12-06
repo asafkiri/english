@@ -1,3 +1,5 @@
+import { attachFormulaSources } from './formula-sources.mjs';
+
 const root = '#/exams';
 const files = new Map();
 
@@ -351,6 +353,7 @@ function prepareOriginalViewer(container) {
 export function prepareExamContent(container) {
   preparePaperSearch(container);
   const flagPanel=container.querySelector('[data-study-flags]');
+  if (flagPanel) attachFormulaSources(container, flagPanel.dataset.studyFlags);
   if(flagPanel && globalThis.studyState){
     const id=flagPanel.dataset.studyFlags;
     const render=()=>{const flags=flagsFor(id);for(const btn of flagPanel.querySelectorAll('[data-flag]')){const on=flags[btn.dataset.flag]===true;btn.setAttribute('aria-pressed',String(on));btn.textContent=btn.dataset.flag==='saved'?(on?'נשמר לתרגול — ביטול':'שמירה לתרגול'):(on?'פתרתי — ביטול סימון':'סימון כשאלה שנפתרה');}};
