@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2026,'spring-b',[27,20,31,18,29,19,32,6],
+    ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[31,46,28,28,19,27,13,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,41,36,27],
@@ -135,4 +137,52 @@ test('spring 2026 A distinguishes equivalent loss hours from energy consumption 
     const hours=weights.reduce((sum,[load,time])=>sum+(load/10)**exponent*time,0);
     assert.ok(proof.includes(String(+hours.toFixed(2))));
   }
+});
+
+test('spring 2026 B derives a source impedance through current and keeps peak and instantaneous fault currents separate',()=>{
+  const id='2026-spring-b-5';
+  const source=formulaHelp(raw`X_Q=\frac{U^2}{S_k}=\frac{400^2}{400\cdot10^6}=0.400\,\mathrm{m}\Omega`,id);
+  assert.ok(source.includes(raw`I_{k,Q}=\frac{S_k}{\sqrt3\,U}`));
+  assert.ok(source.includes(raw`Z_Q=\frac{U_f}{I_{k,Q}}`));
+  const active=formulaHelp(raw`R_T=\frac{0.01\cdot400/\sqrt3}{1804.22}\cdot1000=1.280`,id);
+  assert.ok(active.includes('U_{a,f}'));
+  assert.ok(!active.includes('U_{r,f}'));
+  const transient=raw`i_a=\sqrt2 I_k\sin\varphi\cdot e^{-t/\tau}`;
+  const proof=formulaHelp(transient,id);
+  assert.ok(proof.includes(raw`\sin(-\varphi)=-\sin\varphi`));
+  assert.equal(formulaHelp(transient,'2026-spring-b-4'),'');
+  const xt=Math.sqrt(7.68**2-1.28**2);
+  const r=1.28+(.3*(.4+xt+3)-1.28)/2;
+  const x=.4+xt+1.5;
+  const ik=400/(Math.sqrt(3)*Math.hypot(r,x));
+  const phi=Math.atan2(x,r), tau=x/(2*Math.PI*50*r);
+  const periodic=t=>Math.SQRT2*ik*Math.sin(2*Math.PI*50*t-phi);
+  const decaying=t=>Math.SQRT2*ik*Math.sin(phi)*Math.exp(-t/tau);
+  assert.ok(Math.abs(periodic(0)+decaying(0))<1e-12);
+  assert.equal((periodic(.007)+decaying(.007)).toFixed(2),'44.68');
+  const k=1.5+(r/x-.2)/(.3-.2)*(1.4-1.5);
+  assert.equal((Math.SQRT2*k*ik).toFixed(2),'48.89');
+});
+
+test('spring 2026 B explains the limiting thermal time and the first transformer tap that meets the terminal voltage',()=>{
+  const thermal=formulaHelp(raw`t_{th}=\left(\frac{kS}{I_{k,\min}}\right)^2`,'2026-spring-b-4');
+  assert.match(thermal,/תקנה 10\(א\)/);
+  assert.ok(thermal.includes(raw`\min(t_{th},5)=5`));
+  assert.equal(Math.min((143*95/2000)**2,5),5);
+  const fast=formulaHelp(raw`\int i^2dt<k^2S^2`,'2026-spring-b-4');
+  assert.match(fast,/תקנה 10\(ב\)/);
+  assert.match(fast,/0\.1/);
+  const tap=formulaHelp(raw`U_0=400\frac{22.32}{U_{1,tap}}\ge423.197`,'2026-spring-b-3');
+  assert.ok(tap.includes('21.10'));
+  assert.equal(formulaHelp(raw`U_0=400\frac{22.32}{U_{1,tap}}\ge423.197`,'2026-spring-b-5'),'');
+  const sin=Math.sqrt(1-.82**2);
+  const rn=200/(34*4*240),xn=.2*.08/4;
+  const inRated=1e6/(Math.sqrt(3)*400);
+  const zt=(.06*400/Math.sqrt(3))/inRated;
+  const rt=10700/(3*inRated**2),xt=Math.sqrt(zt**2-rt**2);
+  const drop=Math.sqrt(3)*(900*(rn*.82+xn*sin)+1000*(rt*.82+xt*sin));
+  const end=n=>400*22.32/(22*(1+.025*n))-drop;
+  assert.equal(end(-1).toFixed(2),'393.03');
+  assert.equal(end(-2).toFixed(2),'403.98');
+  assert.ok(end(-1)<400 && end(-2)>=400);
 });
