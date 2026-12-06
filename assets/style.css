@@ -206,6 +206,8 @@ a.card:active { transform: scale(.985); }
 .folder-arrow { width: 15px; height: 15px; color: var(--muted); }
 .folder-label { color: var(--folder-ink); font-size: .75rem; font-weight: 600; line-height: 1.45; }
 .folder-title { margin-top: 3px; font-size: clamp(1.03rem, 2.5vw, 1.2rem); font-weight: 750; line-height: 1.26; }
+.cad-title { display: block; font-size: 1.35rem; direction: ltr; text-align: right; }
+.cad-subtitle { display: block; font-size: .93rem; font-weight: 500; margin-top: 4px; }
 .folder-detail { margin-top: 9px; color: var(--muted); font-size: .83rem; line-height: 1.4; }
 @media (min-width: 760px) {
   .home-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -237,7 +239,7 @@ a.card:active { transform: scale(.985); }
 .lesson-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
 .lesson-title { font-weight: 700; font-size: 1.1rem; line-height: 1.4; }
 .here-tag { align-self: flex-start; font-size: .75rem; font-weight: 700; color: var(--teal); background: var(--teal-bg); border-radius: 999px; padding: 1px 10px; }
-.lesson-summary { color: var(--muted); font-size: .93rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.lesson-summary { color: var(--muted); font-size: .93rem; line-height: 1.5; text-wrap: pretty; }
 .badge { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 999px; padding: 0 8px; background: var(--ok-bg); color: var(--ok); }
 
 /* ---------- lesson page */
@@ -247,6 +249,9 @@ a.card:active { transform: scale(.985); }
 .lesson-kicker a { color: inherit; }
 .lesson-head h1 { margin: 4px 0 12px; font-size: 1.9rem; }
 .head-chips .chip { color: #fff; background: rgba(255, 255, 255, .15); }
+.lesson-actions, .share-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lesson-actions { margin-top: 14px; flex-wrap: wrap; }
+.lesson-actions .head-toc { margin-top: 0; min-height: 44px; }
 .head-toc {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 18px; border: 0; border-radius: 999px; cursor: pointer;
   font: inherit; font-weight: 700; font-size: .95rem; color: #12294a; background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
@@ -1102,8 +1107,15 @@ kbd { display: inline-block; font: inherit; font-weight: 800; font-size: .9em; d
 /* The exam bank uses the same cards and type as the lessons. */
 .exam-entry { display: flex; align-items: center; gap: 14px; margin-block: 14px; }
 .exam-entry .topic-icon { width: 44px; height: 44px; color: var(--teal); }
-.lesson-exam-links { margin-block: 22px; }
-.lesson-exam-links .btn { margin-block: 3px; }
+.lesson-exam-links { margin-block: 28px; scroll-margin-top: calc(var(--header-h) + 16px); }
+.lesson-exam-links h2 { font-size: 1.15rem; margin: 0 0 10px; }
+.lesson-exam-links > div { display: flex; flex-wrap: wrap; gap: 9px; }
+.lesson-exam-links .btn {
+  flex: 1 1 12rem; justify-content: space-between; min-height: 50px; border-radius: 13px;
+  background: #096860; border-color: #096860; color: white; line-height: 1.45;
+}
+.lesson-exam-links .btn:hover { background: #07524c; }
+.lesson-exam-links .ico { flex: none; }
 .bank-head { margin-block: 12px 20px; }
 .bank-head h1 { margin-bottom: .2em; }
 .bank-head p { margin: 0; }

@@ -89,7 +89,7 @@ globalThis.studySearch = (() => {
         if (number && l.n !== Number(number)) continue;
         if (podcast && ![].concat(l.audio || []).length) continue;
         const linked = c.id === 'power-systems' ? lessonExamTopics[l.n] || [] : [];
-        const namesForLesson = [l.title, ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
+        const namesForLesson = [l.title, l.topicsLine, ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
         if (!matches(terms, namesForLesson)) continue;
         add('#/' + c.id + '/' + l.n + (podcast ? '/podcast' : ''),
           (podcast ? 'פודקאסט · ' : '') + 'שיעור ' + l.n + ' · ' + l.title, c.title);

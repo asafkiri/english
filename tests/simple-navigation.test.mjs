@@ -56,3 +56,39 @@ test('entering the same question from a sitting keeps the original exam sequence
   assert.match(page.html, /href="#\/exams\/2026\/summer-b\/3">השאלה הבאה במבחן/);
   assert.doesNotMatch(page.html, /השאלה הבאה בנושא/);
 });
+
+test('short topic lines stay searchable and the full lesson descriptions remain available', () => {
+  for (const course of courses.filter(c => ['power-systems','technical-drawing'].includes(c.id))) {
+    for (const lesson of course.lessons) {
+      assert.ok(lesson.topicsLine && lesson.topicsLine.length < lesson.summary.length, lesson.title);
+    }
+  }
+  assert.ok(find('נתיכים').includes('#/power-systems/3'));
+});
+
+test('every power lesson links to the same valid practice topics in the reading copy', () => {
+  for (const lesson of courses.find(c => c.id === 'power-systems').lessons) {
+    const topics = globalThis.studySearch.lessonExamTopics[lesson.n];
+    assert.ok(topics?.length, lesson.title);
+    const html = readFileSync(new URL('../power-systems/' + lesson.n + '/index.html', import.meta.url), 'utf8');
+    const nav = html.match(/<nav class="lesson-exam-links"[^>]*>(.*?)<\/nav>/s)[1];
+    for (const [id] of topics) {
+      assert.ok(bank.topics[id], id);
+      assert.ok(nav.includes('#/exams/topic/' + id + '"'), id);
+    }
+  }
+});
+
+test('sharing preserves the question and topic, drops the search hint and keeps the answer closed', async () => {
+  for (const prefix of [[], ['topic', 'lighting']]) {
+    const path = [...prefix, '2026', 'summer-b', '2'];
+    const page = await examPage([...path.slice(0,-1), '2?search=90624']);
+    assert.equal(page.share.href, '#/exams/' + path.join('/'));
+    assert.match(page.share.title, /שאלה 2/);
+    const opened = await examPage(page.share.href.split('/').slice(2));
+    assert.equal(opened.title, page.title);
+    const answer = opened.html.match(/<details[^>]*class="[^"]*bank-answer[^"]*"[^>]*>/)?.[0];
+    assert.ok(answer);
+    assert.doesNotMatch(answer, /\bopen\b/);
+  }
+});
