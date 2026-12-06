@@ -1,3 +1,4 @@
+import { springB26Proofs } from './formula-spring-b-2026.mjs?v=spring26B1';
 import { spring26Proofs } from './formula-spring-a-2026.mjs?v=spring26A1';
 import { summerBProofs } from './formula-summer-b-2025.mjs?v=summerB1';
 import { summerAProofs } from "./formula-summer-a-2025.mjs?v=summerA1";
@@ -117,10 +118,12 @@ const summerA = summerAProofs({key, book, rules, card, step, current, phase});
 const summerB = summerBProofs({key, book, rules, card, step, current, phase, percent});
 
 const spring26 = spring26Proofs({key, book, rules, card, step, phase, more, voltageDrop});
+const springB26 = springB26Proofs({key, book, rules, card, step});
 
 function proof(tex,id) {
   const k=key(tex);
-  const reviewed = springB.get(id)?.get(k) ?? summerA.get(id)?.get(k) ?? summerB.get(id)?.get(k) ?? spring26.get(id)?.get(k);
+  const reviewed = springB.get(id)?.get(k) ?? summerA.get(id)?.get(k) ?? summerB.get(id)?.get(k)
+    ?? spring26.get(id)?.get(k) ?? springB26.get(id)?.get(k);
   if (reviewed) return reviewed;
   const local=id===regular || id===reform;
   if (/^\\DeltaU(?:_\{(?:AB|CD)\})?(?:\\approx|\\simeq|=)\\frac\{P(?:_\{AB\})?R\+Q(?:_\{AB\})?X\}\{U(?:_[Ln])?\}$/.test(k)) return voltageDrop(id);
