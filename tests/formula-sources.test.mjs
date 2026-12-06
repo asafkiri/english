@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [paperName, counts, examples] of [
+  ['summer-b',[16,16,27,22,25,41,36,27],
+    ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
   ['summer-a',[26,20,10,40,25,35,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
   ['spring-b',[7,36,27,18,19,13,9,18,20],
@@ -90,4 +92,17 @@ test('regular spring B examples stay tied to their exact question and equation',
   const load=Math.sqrt(2*0.8/7)*800;
   assert.equal(load.toFixed(2),'382.47');
   assert.ok(Math.abs((0.8+7*(load/800)**2)-2*(0.8+7*(load/1600)**2))<1e-12);
+});
+
+test('summer B distinguishes both coil settings and reverses the cube before the cosine',()=>{
+  const coil='I_{L,+}=66.4395+5=71.4395\\,\\mathrm A';
+  const proof=formulaHelp(coil,'2025-summer-b-7');
+  assert.match(proof,/61\.44/);
+  assert.match(proof,/71\.44/);
+  assert.equal(formulaHelp(coil,'2025-summer-a-7'),'');
+  const angle=formulaHelp('\\cos^3\\alpha=\\frac{E_{\\rm side}\\,h^2}{I_\\alpha}','2025-summer-b-8');
+  assert.match(angle,/\\sqrt\[3\].*\\arccos/s);
+  const side=(33-3000*Math.SQRT1_2**3/36)/2;
+  const radians=Math.acos(Math.cbrt(side*36/3000));
+  assert.equal(Math.sqrt((6*Math.tan(radians))**2-36).toFixed(2),'19.94');
 });
