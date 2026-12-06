@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { explanations, lookup } from '../assets/number-sources.mjs';
+import { explanations, lookup, guideFor } from '../assets/number-sources.mjs';
 
 test('the same number can have different sources at different steps', () => {
   assert.equal(lookup('0.5',0,{sourceEarth:true}), 'sourceEarth');
@@ -59,3 +59,82 @@ test('both Q5 editions show the signed angle and expanded conjugate before calcu
     assert.match(html, /<kbd>SHIFT → \(−\)<\/kbd> <kbd>\(−\)<\/kbd> 120/);
   }
 });
+
+test('explanations stay within the selected sitting and edition', () => {
+  for (const id of ['2025-spring-b-8','2025-summer-a-5','2024-spring-a-1','2025-spring-a-10','2025-spring-a-reform-0']) {
+    assert.equal(guideFor(id),null);
+  }
+});
+
+for (const reform of [false,true]) {
+  const paper = reform ? 'spring-a-reform' : 'spring-a';
+  const guide = n => guideFor('2025-'+paper+'-'+n);
+  test(paper+' has a complete explanation graph and valid highlights for every scan', () => {
+    const questions = JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)));
+    assert.equal(questions.length,9);
+    for (const question of questions) {
+      const {cards,number,reform:edition} = guide(question.number);
+      assert.equal(number,question.number);
+      assert.equal(edition,reform);
+      const scan = question.original[0];
+      const visited = new Set();
+      function check(id, trail=[]) {
+        assert.ok(!trail.includes(id),trail.join(' → ')+' → '+id);
+        if (visited.has(id)) return;
+        const c = cards[id];
+        assert.ok(c?.label && c.source && c.why,paper+' '+number+' '+id);
+        if (Array.isArray(c.crop)) {
+          const [x,y,w,h] = c.crop;
+          assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*scan.height/scan.width,id);
+          if (c.source.includes('השאלה המקורית')) assert.ok(c.source.endsWith(' '+scan.page));
+        }
+        for (const link of c.links) check(link,[...trail,id]);
+        visited.add(id);
+      }
+      for (const id of Object.keys(cards)) check(id);
+      assert.ok(Object.values(cards).some(c=>c.crop));
+    }
+  });
+
+  test(paper+' distinguishes identical values by part, units and calculation', () => {
+    const house = guide(1), plant = guide(4), lighting = guide(8), day = guide(9);
+    assert.equal(house.resolve('25',1),'tape');
+    assert.equal(house.resolve(reform?'20':'25',3),'breaker');
+    assert.equal(house.resolve('10',3,{after:'%'}),'low');
+    assert.equal(house.resolve('10',3,{math:true}),'trip');
+    assert.equal(house.cards.soil.label,reform?'35 °C':'40 °C');
+    assert.equal(plant.resolve('300',1),'four');
+    assert.equal(plant.resolve('0.75',1),'group');
+    assert.equal(plant.resolve('0.75',0,{text:'22.5'}),'other');
+    assert.ok(plant.cards[reform?'backup':'duration']);
+    assert.equal(lighting.resolve('0.87',3,{math:true,text:String.raw`I_z=20\cdot0.87=17.4\ \mathrm A`}),'temp');
+    assert.equal(lighting.resolve('0.87',3,{math:true,text:String.raw`I_b=0.87\ \mathrm A<17.40\ \mathrm A`}),'current');
+    assert.equal(lighting.resolve('0.87',3,{math:true,text:String.raw`0.87\%`}),'percent');
+    assert.equal(lighting.resolve('100',2),'eff');
+    assert.equal(lighting.resolve('100',3,{math:true,text:'90+10=100'}),'length');
+    assert.equal(lighting.resolve('100',3,{math:true,text:'2/230 × 100'}),null);
+    assert.equal(lighting.resolve('20',3,{before:'עמ׳ '}),undefined);
+    assert.equal(day.resolve('0.92',0),'period1');
+    assert.equal(day.resolve('0.92',3),'goal');
+  });
+
+  test(paper+' follows the results back to the relevant inputs in this version', () => {
+    const roots = ['years','peak','generator',reform?'backup':'duration','pf',reform?'full':'cap','meter','edge','solar'];
+    const expected = ['bill','gen','goal','motors','z1','row1','ratio','flux','pv'];
+    roots.forEach((id,i)=>{
+      const {cards} = guide(i+1);
+      const reaches = key => key===expected[i] || cards[key].links.some(reaches);
+      assert.ok(reaches(id),id);
+    });
+    assert.equal(guide(7).cards.an.label,reform?'20 kV':'0 V');
+    assert.equal(guide(7).resolve('20',0,{text:'0.170 × 20 km'}),'cable');
+    assert.equal(guide(7).resolve('20',0,{text:'20 kV'}),'line');
+    const I = 4*5000/(2*Math.PI), h = Math.sqrt(I/80);
+    const E = I*Math.cos(Math.atan(10/h))**3/h**2;
+    assert.equal(guide(8).resolve(E.toFixed(2),1),'edge');
+    const Q = (P,pf) => P*Math.tan(Math.acos(pf));
+    const W = 6*Q(135,.82)+10*Q(230,.92)+2*Q(230,.84)+6*Q(135,.86);
+    const pf = reform ? 120/Math.hypot(120,Q(230,.92)) : 3280/Math.hypot(3280,W);
+    assert.equal(guide(9).resolve(pf.toFixed(4),4),'solar');
+  });
+}
