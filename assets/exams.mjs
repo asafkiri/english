@@ -16,6 +16,19 @@ function readJSON(path) {
   return files.get(path);
 }
 
+export const examCatalog = () => readJSON('catalog.json');
+
+// Lists and adjacent links only need titles and topic tags. Keep full solutions
+// out of the first download, including when a topic question opens from a bookmark.
+async function questionIndex(catalog) {
+  const index = await readJSON('question-index.json').catch(() => null);
+  const groups = await Promise.all(catalog.papers.map(async paper => {
+    const rows = index?.[paperPath(paper)] || await questionsOf(paper);
+    return rows.map(q => ({ paper, q }));
+  }));
+  return groups.flat();
+}
+
 const paperPath = paper => paper.year + '/' + paper.id;
 export const questionId = (paper,q) => paper.year + '-' + paper.id + '-' + q.number;
 const questionKey = (id) => 'studySite.v1.exam.' + id;
@@ -176,10 +189,17 @@ function topicList(items, labels) {
     <span class="bank-meta">${quantity(counts.get(id))}</span></a>`).join('')}</div>`;
 }
 
-function topicSections(items, id, labels) {
+function topicGroups(items, id) {
   const primary = items.filter(({ q }) => q.topic === id);
   const related = items.filter(({ q }) => q.also.some(item => item.topic === id));
-  const hrefFor = (paper, q) => topicPath(id) + '/' + paperPath(paper) + '/' + q.number;
+  return { primary, related };
+}
+
+const topicQuestion = (id, paper, q) => topicPath(id) + '/' + paperPath(paper) + '/' + q.number;
+
+function topicSections(items, id, labels) {
+  const { primary, related } = topicGroups(items, id);
+  const hrefFor = (paper, q) => topicQuestion(id, paper, q);
   const main = primary.length
     ? `<section><h2 class="list-title">שאלות שזה הנושא העיקרי שלהן</h2>${questionList(primary, hrefFor, labels, id)}</section>`
     : '';
@@ -218,7 +238,20 @@ const pageViewer = `<dialog class="bank-viewer" aria-labelledby="bank-viewer-lab
   <div class="bank-viewer-scroll" dir="ltr" tabindex="0" aria-label="העמוד המוגדל"><img alt=""></div>
 </dialog>`;
 
-function exercisePage(paper, questions, q, labels, topic, search = '') {
+function topicNavigation(items, topic, label, paper, q) {
+  const { primary, related } = topicGroups(items, topic);
+  const ordered = [...primary, ...related];
+  const i = ordered.findIndex(item => questionId(item.paper, item.q) === questionId(paper, q));
+  if (i < 0) return '';
+  const link = (item, text) => item
+    ? `<a class="btn ghost" href="${topicQuestion(topic, item.paper, item.q)}">${text} בנושא</a>` : '';
+  const parts = q.also.find(item => item.topic === topic)?.parts;
+  return `<p class="bank-position">${label} · שאלה ${i + 1} מתוך ${ordered.length}${parts ? ' · ' + sectionLabel(parts) : ''}</p>
+    <nav class="bank-nearby" aria-label="שאלות בנושא ${label}">${link(ordered[i - 1], 'השאלה הקודמת')}
+    ${link(ordered[i + 1], 'השאלה הבאה') || `<a class="btn ghost" href="${topicPath(topic)}">חזרה לשאלות בנושא ${label}</a>`}</nav>`;
+}
+
+function exercisePage(paper, questions, q, labels, topic, search = '', items = []) {
   const base = (topic ? topicPath(topic) : root) + '/' + paperPath(paper);
   const suffix = searchSuffix(search);
   const backHref = topic ? topicPath(topic) : base + suffix;
@@ -232,8 +265,8 @@ function exercisePage(paper, questions, q, labels, topic, search = '') {
     ? `<p class="bank-source-line"><a class="bank-source" href="${paper.solutionSource}#page=${q.keyPage}" target="_blank" rel="noopener noreferrer">הפתרון שפורסם · עמ׳ ${q.keyPage} ↗</a>${paper.keyNote ? `<small class="muted">${paper.keyNote}</small>` : ''}</p>`
     : '';
   const nearby = [[questions[index - 1], 'השאלה הקודמת'], [questions[index + 1], 'השאלה הבאה']];
-  // Adjacent question links follow the original paper and retain its order.
-  const nav = nearby.filter(([item]) => item).map(([item, label]) =>
+
+  const paperLinks = nearby.filter(([item]) => item).map(([item, label]) =>
     `<a class="btn ghost" href="${root}/${paperPath(paper)}/${item.number}${suffix}">${label} במבחן · ${item.number}</a>`).join('');
   return {
     title: q.title, back: linkBack(backHref, 'חזרה אל ' + backLabel),
@@ -259,7 +292,8 @@ function exercisePage(paper, questions, q, labels, topic, search = '') {
       <p class="small muted">ייתכנו טעויות בפתרון. מצאתם טעות? נשמח אם <a data-report-question href="#contact-link" data-paper="${paperLabel(paper)}" data-question="${q.number}" data-path="${root}/${paperPath(paper)}/${q.number}">תדווחו לנו</a>.</p></div></details>
       <div class="study-question-flags" data-study-flags="${questionId(paper,q)}" aria-label="סימונים אישיים"><button type="button" data-flag="saved" aria-pressed="false">שמירה לתרגול</button><button type="button" data-flag="solved" aria-pressed="false">סימון כשאלה שנפתרה</button></div>
       ${topicLinks(q, labels)}
-      <nav class="bank-nearby" aria-label="שאלות סמוכות באותו מבחן">${nav}</nav>
+      ${topic ? topicNavigation(items, topic, labels[topic], paper, q)
+        : `<nav class="bank-nearby" aria-label="שאלות סמוכות באותו מבחן">${paperLinks}</nav>`}
       ${q.original ? pageViewer : ''}</article>`
   };
 }
@@ -382,7 +416,7 @@ export async function examPage(parts) {
     if (/^\d+$/.test(query)) search = query;
     parts = [...parts.slice(0, -1), segment];
   }
-  const catalog = await readJSON('catalog.json');
+  const catalog = await examCatalog();
   const labels = catalog.topics;
   const title = 'מאגר שאלות מה״ט';
   const back = linkBack('#/', 'חזרה לדף הבית');
@@ -399,8 +433,7 @@ export async function examPage(parts) {
     const recommended = parts[0] === 'recommended';
     const mode = parts[1] || 'saved';
     if (recommended ? parts.length !== 1 : parts.length > 2 || !['saved','solved','unsolved'].includes(mode)) return null;
-    const groups = await Promise.all(catalog.papers.map(async paper => (await questionsOf(paper)).map(q => ({paper,q}))));
-    const items=groups.flat();
+    const items = await questionIndex(catalog);
     const hrefFor=(p,q)=>root+'/'+paperPath(p)+'/'+q.number;
     if(recommended){
       return {title:'שאלות מומלצות',back,html:intro+tabs('recommended')+'<section class="cloud-recommend-list" data-recommendation-list><h2 class="list-title">המלצות של תלמידים</h2><p data-recommend-status role="status" class="muted">טוען המלצות…</p>'+questionList(items,hrefFor,labels).replace('<ol class="bank-list">','<ol class="bank-list" hidden>')+'</section>'};
@@ -413,9 +446,7 @@ export async function examPage(parts) {
   const topic = isTopic ? parts[1] : null;
   if (isTopic && (!Object.hasOwn(labels, topic) || parts.length < 2)) return null;
   if ((parts.length === 1 && parts[0] === 'topics') || (isTopic && parts.length === 2)) {
-    const groups = await Promise.all(catalog.papers.map(async paper =>
-      (await questionsOf(paper)).map(q => ({ paper, q }))));
-    const items = groups.flat();
+    const items = await questionIndex(catalog);
     if (!topic) return { title, back, html: intro + tabs('topics') + topicList(items, labels) };
     return { title: labels[topic], back: linkBack(topicsPath, 'חזרה לנושאי התרגול'),
       html: heading(labels[topic], 'תרגול מבחינות מה״ט') + topicSections(items, topic, labels) };
@@ -428,7 +459,7 @@ export async function examPage(parts) {
   if (path.length === 3) {
     const q = questions.find(item => String(item.number) === path[2]);
     if (!q || (topic && q.topic !== topic && !q.also.some(t => t.topic === topic))) return null;
-    return exercisePage(paper, questions, q, labels, topic, search);
+    return exercisePage(paper, questions, q, labels, topic, search, topic ? await questionIndex(catalog) : []);
   }
   return {
     title: paperLabel(paper), back: search ? linkBack(searchPath(search), 'חזרה לתוצאות החיפוש') : linkBack(root + '/papers', 'חזרה לשנים ולמועדים'),
