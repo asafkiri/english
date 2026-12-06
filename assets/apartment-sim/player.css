@@ -1194,3 +1194,8 @@ main {
   .top-inner > div { display: none; }
   .top-inner .share-button { margin-inline-start: 0; }
 }
+
+/* Keep the return link usable while the first drawing and its controls load. */
+.player-loading { display: none; text-align: center; margin: 2rem auto; }
+body:has(#stepTitle:empty) .player-loading { display: block; }
+body:has(#stepTitle:empty) :is(main, .transport) { visibility: hidden; }
