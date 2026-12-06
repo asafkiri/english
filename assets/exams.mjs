@@ -34,12 +34,19 @@ const questionsOf = paper => readJSON(paperPath(paper) + '.json');
 const quantity = n => n === 1 ? 'שאלה אחת' : n === 2 ? 'שתי שאלות' : n + ' שאלות';
 const topicPath = topic => root + '/topic/' + topic;
 const linkBack = (href, label) => ({ href, label });
-const tabs = current => `<nav class="bank-tabs" aria-label="דרך התרגול">
-  <a href="${root}" ${current === 'topics' ? 'aria-current="page"' : ''}>לפי נושא</a>
-  <a href="${root}/papers" ${current === 'papers' ? 'aria-current="page"' : ''}>לפי שנה ומועד</a>
-  <a href="${root}/search" ${current === 'search' ? 'aria-current="page"' : ''}>לפי מספר שאלון</a>
-  <a href="${root}/recommended" ${current === 'recommended' ? 'aria-current="page"' : ''}>מומלצות</a>
-  <a href="${root}/personal" ${current === 'personal' ? 'aria-current="page"' : ''}>השאלות שלי</a></nav>`;
+const topicsPath = root + '/topics';
+const tabs = current => `<nav class="bank-nav" aria-label="ניווט במאגר">
+  <div class="bank-shortcuts">
+    <a href="${root}/recommended" ${current === 'recommended' ? 'aria-current="page"' : ''}>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H3V10zM7 10l5-7c1.7 0 2.5 1.4 2.2 3L13.5 10H19a2 2 0 0 1 2 2.4l-1.2 6a2 2 0 0 1-2 1.6H7"/></svg>מומלצות</a>
+    <a href="${root}/personal" ${current === 'personal' ? 'aria-current="page"' : ''}>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4z"/></svg>השאלות שלי</a>
+  </div>
+  <div class="bank-tabs">
+    <a href="${root}" ${current === 'papers' ? 'aria-current="page"' : ''}>לפי שנה ומועד</a>
+    <a href="${topicsPath}" ${current === 'topics' ? 'aria-current="page"' : ''}>לפי נושא</a>
+  </div>
+</nav>`;
 
 // A paper can belong to more than one questionnaire; keep every sitting distinct.
 export function searchPapers(catalog, value) {
@@ -74,13 +81,18 @@ function questionList(items, hrefFor, labels, topic) {
   }).join('')}</ol>`;
 }
 
+// Keep the sitting and its optional version distinct in both public indexes.
+export function sittingLabel(name) {
+  const [sitting, ...version] = name.split(' · ');
+  return `<strong>${escapeHTML(sitting)}${version.length ? ` <small class="bank-version">${escapeHTML(version.join(' · '))}</small>` : ''}</strong>`;
+}
+
 function paperList(catalog, search = '') {
   const years = [...new Set(catalog.papers.map(p => p.year))].sort((a, b) => b - a);
   return years.map(year => `<section><h2 class="list-title">${year}</h2>
-    <div class="bank-grid">${catalog.papers.filter(p => p.year === year).map(p =>
-      `<a class="card bank-choice${search ? ' bank-paper-result' : ''}" href="${root}/${paperPath(p)}${searchSuffix(search)}"><strong>${p.name}</strong>
-      <span class="muted small">${paperCodes(p)}</span>
-      ${search ? `<span class="small muted">מספר מלא: <bdi>${escapeHTML(paperNumber(p))}</bdi></span>` : ''}</a>`).join('')}</div></section>`).join('');
+    <div class="bank-grid${search ? '' : ' bank-sittings'}">${catalog.papers.filter(p => p.year === year).map(p =>
+      `<a class="card bank-choice${search ? ' bank-paper-result' : ''}" href="${root}/${paperPath(p)}${searchSuffix(search)}">${sittingLabel(p.name)}
+      ${search ? `<span class="muted small">${paperCodes(p)}</span><span class="small muted">מספר מלא: <bdi>${escapeHTML(paperNumber(p))}</bdi></span>` : ''}</a>`).join('')}</div></section>`).join('');
 }
 
 function paperSearchResults(catalog, value) {
@@ -374,13 +386,13 @@ export async function examPage(parts) {
   const labels = catalog.topics;
   const title = 'מאגר שאלות מה״ט';
   const back = linkBack('#/', 'חזרה לדף הבית');
-  const intro = heading(title, 'מערכות הספק ומתקני חשמל · הנדסאים');
+  const intro = `<h1 class="bank-title" tabindex="-1">${title}</h1>`;
   if (parts[0] === 'search') {
     if (parts.length > 2) return null;
     return { title: 'חיפוש לפי מספר שאלון', back,
       html: intro + tabs('search') + paperSearch(catalog, parts[1] || '') };
   }
-  if (parts.length === 1 && parts[0] === 'papers') {
+  if (!parts.length || (parts.length === 1 && parts[0] === 'papers')) {
     return { title, back, html: intro + tabs('papers') + paperList(catalog) };
   }
   if (parts[0] === 'recommended' || parts[0] === 'personal') {
@@ -400,12 +412,12 @@ export async function examPage(parts) {
   const isTopic = parts[0] === 'topic';
   const topic = isTopic ? parts[1] : null;
   if (isTopic && (!Object.hasOwn(labels, topic) || parts.length < 2)) return null;
-  if (!parts.length || (isTopic && parts.length === 2)) {
+  if ((parts.length === 1 && parts[0] === 'topics') || (isTopic && parts.length === 2)) {
     const groups = await Promise.all(catalog.papers.map(async paper =>
       (await questionsOf(paper)).map(q => ({ paper, q }))));
     const items = groups.flat();
     if (!topic) return { title, back, html: intro + tabs('topics') + topicList(items, labels) };
-    return { title: labels[topic], back: linkBack(root, 'חזרה לנושאי התרגול'),
+    return { title: labels[topic], back: linkBack(topicsPath, 'חזרה לנושאי התרגול'),
       html: heading(labels[topic], 'תרגול מבחינות מה״ט') + topicSections(items, topic, labels) };
   }
   const path = isTopic ? parts.slice(2) : parts;

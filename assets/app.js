@@ -302,7 +302,7 @@
   function examEntry() {
     return `<a class="card exam-entry" href="#/exams"><span class="topic-icon">${icon('book')}</span>
       <span class="topic-body"><b class="topic-title">מאגר שאלות מה״ט</b>
-      <span class="topic-sub">מערכות הספק ומתקני חשמל · תרגול לפי נושא או מועד</span></span></a>`;
+      <span class="topic-sub">מערכות הספק ומתקני חשמל · תרגול לפי שנה ומועד או לפי נושא</span></span></a>`;
   }
 
   function commandsEntry() {
@@ -362,7 +362,7 @@
   }
 
   function examFolder() {
-    return folderTile('#/exams', 'amber', icon('exam'), 'בחינות קודמות', 'מאגר שאלות מה״ט', 'לפי נושא, מועד או מספר שאלון');
+    return folderTile('#/exams', 'amber', icon('exam'), 'בחינות קודמות', 'מאגר שאלות מה״ט', 'לפי שנה ומועד או לפי נושא');
   }
 
   function courseFolder(topic) {
@@ -1340,7 +1340,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=cloud4').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=bank5').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;

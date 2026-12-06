@@ -25,7 +25,6 @@
 .cloud-count{font-weight:650;color:var(--teal);font-size:.82rem}
 .cloud-personal{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .cloud-personal a[aria-current="page"]{font-weight:800;border-color:var(--teal);color:var(--teal)}
-.bank-tabs{flex-wrap:wrap}
 
 /* Clear primary return action; disconnect is deliberately secondary. */
 .cloud-dialog .cloud-primary{background:#12294a;color:#fff;border-color:#12294a;min-height:46px;font-weight:750}
