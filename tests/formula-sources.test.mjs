@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2026,'summer-b',[38,20,38,36,25,49,11,14],
+    ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
   [2026,'summer-a',[26,34,18,30,24,31,31,5],
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
   [2026,'spring-b',[27,20,31,18,29,19,32,6],
@@ -82,6 +84,52 @@ for (const [year, paperName, counts, examples] of [
       }
     }
   });
+});
+
+test('summer 2026 B preserves the fault initial condition and distinguishes network switching from halving the old impedance',()=>{
+  const id='2026-summer-b-4';
+  const transient=formulaHelp(raw`i_a=-\sqrt2 I_k\sin(\delta)e^{-t/\tau}`,id);
+  assert.ok(transient.includes(raw`C=-\sqrt2 I_k\sin\delta`));
+  assert.match(transient,/זרם זניח לפני הקצר/);
+  const r=2.1,x=.3456*(13.2/6)**2+3.4848+3.15;
+  const ik=13200/(Math.sqrt(3)*Math.hypot(r,x));
+  const delta=Math.PI/4-Math.atan2(x,r),tau=x/(2*Math.PI*50*r);
+  const periodic=t=>Math.SQRT2*ik*Math.sin(2*Math.PI*50*t+delta);
+  const decaying=t=>-Math.SQRT2*ik*Math.sin(delta)*Math.exp(-t/tau);
+  assert.ok(Math.abs(periodic(0)+decaying(0))<1e-12);
+  assert.equal(periodic(.015).toFixed(1),'-1080.2');
+  assert.equal((periodic(.015)+decaying(.015)).toFixed(1),'-884.5');
+  const closed=formulaHelp(raw`Z_{eq}=Z_{path}/2=1.5+j4.82875\ \Omega`,id);
+  assert.match(closed,/אין לחלק את עכבת המצב הקודם בשתיים/);
+  const ic=13200/(Math.sqrt(3)*Math.hypot(1.5,(x-3.15+4.5)/2));
+  assert.equal(ic.toFixed(2),'1507.21');
+  assert.ok(ic>ik && ic<2*ik);
+  assert.equal(formulaHelp(raw`i_a=-\sqrt2 I_k\sin(\delta)e^{-t/\tau}`,'2026-summer-a-4'),'');
+});
+
+test('summer 2026 B changes all cable grouping factors and preserves the capacitor conductor exception',()=>{
+  const id='2026-summer-b-6';
+  const grouping=formulaHelp(raw`I_{z,300}^{\prime}=553\cdot1\cdot0.79=436.87\ \mathrm A`,id);
+  assert.match(grouping,/גם עבור A ו־B/);
+  assert.ok(553*.79<500);
+  assert.ok(267*.75>=200 && 220*.75<200);
+  assert.ok(2*356*.75>=500 && 2*309*.75<500);
+  const parallel=formulaHelp(raw`I_b\le I_n\le n\,cI_z`,id);
+  assert.match(parallel,/העומד בטמפרטורה הנמוכה ביותר/);
+  const capacitor=formulaHelp(raw`1.43I_{cap}=1.43\cdot43.30=61.92\ \mathrm A`,id);
+  assert.match(capacitor,/תקנה 46\(ב\)/);
+  assert.match(capacitor,/61\.920816/);
+  const current=30000/(Math.sqrt(3)*400);
+  assert.equal((1.43*current).toFixed(2),'61.92');
+  assert.ok(current>38 && current<=50);
+  assert.ok(current>50*.73 && current<=68*.73);
+  assert.ok(1.43*current<63);
+  const compensation=formulaHelp(raw`Q_{cap}=342.82-202.75=140.07\ \mathrm{kvar}`,id);
+  assert.match(compensation,/זרמי ההזנות.*נשארים כפי שחושבו/);
+  const totalQ=105*Math.tan(Math.acos(.82))+96+280*Math.tan(Math.acos(.85));
+  assert.equal((totalQ-513*Math.tan(Math.acos(.93))).toFixed(2),'140.07');
+  assert.ok(513/Math.hypot(513,totalQ-120)<.93);
+  assert.ok(513/Math.hypot(513,totalQ-150)>.93);
 });
 
 test('regular spring B examples stay tied to their exact question and equation',()=>{
