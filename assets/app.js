@@ -8,6 +8,7 @@
 
   const STORE = 'studySite.v1.';
   const homeTitle = document.title;
+  const siteName = document.querySelector('meta[property="og:site_name"]').content;
   // Keep the self-study material for review. This switch covers home, search and bookmarks.
   const showGuides = false;
   const app = document.getElementById('app');
@@ -153,7 +154,8 @@
   }
 
   function setTitle(title, measurementPath) {
-    document.title = title ? `${title} · ${catalog.site.title}` : homeTitle;
+    const pageTitle = title && !title.includes(siteName) ? `${title} · ${siteName}` : title;
+    document.title = pageTitle || homeTitle;
     if (measurementPath) measurePage(measurementPath);
     if (!contactLink) return;
     const pageUrl = location.origin + location.pathname + location.hash;
@@ -1214,6 +1216,7 @@
     const query = norm(raw);
     const words = query.split(' ');
     const courses = query.length < 2 ? [] : catalog.topics.filter(t => {
+      if (query === norm(t.title)) return true;
       if (!t.lecturer) return false;
       const names = norm(t.lecturer).split(' ');
       return words.every(word => names.some(name => name.startsWith(word)));
@@ -1221,7 +1224,7 @@
     if (courses.length) {
       html += '<div class="sp-group">שיעורי המכללה</div>' + courses.map(t =>
         `<a class="sp-item" role="option" href="#/${esc(t.id)}"><span class="sp-term">${esc(t.title)}</span>
-          <span class="sp-where">המרצה ${esc(t.lecturer)}</span></a>`).join('');
+          <span class="sp-where">${t.lecturer ? `המרצה ${esc(t.lecturer)}` : esc(t.subtitle || "")}</span></a>`).join('');
     }
     const folderMatch = query.length >= 2 && ['פקודות AutoCAD', 'פקודות אוטוקאד', 'פעולות אוטוקד', 'פעולות AutoCAD']
       .some(label => norm(label).includes(query));

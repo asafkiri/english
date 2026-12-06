@@ -96,6 +96,26 @@ test('public reading pages have unique metadata and real content without an app 
   }
 });
 
+test('search and sharing use the course name without repeating it in page titles', () => {
+  const name = catalog.topics.find(t => t.id === 'power-systems').title;
+  for (const [path, html] of htmlFiles) {
+    const head = html.split('</head>')[0];
+    const title = decode(head.match(/<title>(.*?)<\/title>/)[1]);
+    assert.equal(title.split(name).length, 2, path);
+    assert.ok(head.includes(`<meta property="og:site_name" content="${name}">`), path);
+    if (path === 'index.html') {
+      const author = attr(head.match(/<meta name="author"[^>]*>/)[0], 'content');
+      assert.equal(title, `${name} – סיכומים ומבחני מה״ט | ${author}`);
+      assert.ok(head.includes(`<meta property="og:title" content="${title}">`));
+      assert.match(head, /<meta name="description" content="[^"]*הנדסאי חשמל שנה ג׳/);
+      assert.ok(html.includes(`<h1 id="seo-home-title">${name}`));
+    } else {
+      const schema = JSON.parse(head.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+      assert.equal(schema['@graph'][0].isPartOf.name, name, path);
+    }
+  }
+});
+
 test('the interactive footer keeps contact without sending readers to the directory', () => {
   const footer = read('index.html').match(/<footer class="site-contact">([\s\S]*?)<\/footer>/)[1];
   assert.match(footer, /id="contact-link"/);
