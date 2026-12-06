@@ -30,9 +30,17 @@ for (const reform of [false,true]) {
       assert.ok(card.label && card.why && card.source);
       for (const link of card.links) assert.ok(cards[link],link);
     }
-    for (const value of [reform?'24.2115':'24.211',reform?'32.6145':'32.615','40.619']) {
+    for (const value of [reform?'24.2115':'24.212',reform?'32.6145':'32.615','40.619']) {
       assert.ok(question.solution.includes(value));
       assert.ok(cards.total.lines.some(line=>line.includes(value)));
+    }
+    for (const [value,id] of [[reform?'24.2115':'24.212','p'],[reform?'53.41':'53.411','total'],[reform?'126.105':'126.1047','sum']]) {
+      assert.equal(lookup(value,2),id);
+      assert.ok(cards[id].lines.some(line=>line.includes(value)));
+    }
+    if (!reform) {
+      assert.ok(cards.total.lines.includes('24.2115265143 + 32.6145017651i'));
+      assert.doesNotMatch(JSON.stringify(cards),/53\.412|126\.1048/);
     }
     assert.deepEqual(cards.pf.links,['p','total']);
     assert.deepEqual(cards.total.links,['p','q']);
@@ -173,6 +181,19 @@ for (const reform of [false,true]) {
       const reaches = key => key===expected[i] || cards[key].links.some(reaches);
       assert.ok(reaches(id),id);
     });
+    if (!reform) {
+      for (const [value,id] of [['172.502150183','after'],['2418.67175','loss'],['232.19483','loss'],['2650.87','loss']]) {
+        assert.equal(guide(3).resolve(value,2),id);
+        assert.ok(guide(3).cards[id].lines.some(line=>line.replaceAll(',','').includes(value)));
+      }
+      assert.equal((3*(172.502150183**2*110+77**2*53)/(58*70)).toFixed(2),'2650.87');
+      const cap=(222.751337623-352.5*Math.tan(Math.acos(.93))).toFixed(5);
+      assert.equal(cap,'83.43442');
+      assert.equal(guide(4).resolve(cap,2),'cap');
+      assert.ok(guide(4).cards.cap.lines.some(line=>line.includes(cap)));
+      assert.equal(guide(4).resolve('222.751337623',2),'q');
+      assert.equal(guide(4).resolve('139.316914456',2),'target');
+    }
     assert.equal(guide(7).cards.an.label,reform?'20 kV':'0 V');
     assert.equal(guide(7).resolve('20',0,{text:'0.170 × 20 km'}),'cable');
     assert.equal(guide(7).resolve('20',0,{text:'20 kV'}),'line');
