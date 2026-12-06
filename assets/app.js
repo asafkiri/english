@@ -1345,6 +1345,14 @@
         app.querySelectorAll('figure[data-study-view]').forEach(setupDiagramViews);
         renderMath(app);
         isolateNumbers(app);
+        // Load the pilot only on the two editions of this exam question.
+        const article = app.querySelector('.bank-exercise');
+        const qid = article?.querySelector('[data-study-flags]')?.dataset.studyFlags;
+        if (qid === '2025-spring-a-5' || qid === '2025-spring-a-reform-5') {
+          import('./number-sources.mjs').then(({ attachNumberSources }) => {
+            if (article.isConnected) attachNumberSources(article, qid.includes('-reform-'));
+          }).catch(error => console.warn('Number explanations unavailable', error));
+        }
         const target = page.target && document.getElementById(page.target);
         if (target) {
           target.focus({ preventScroll: true });
