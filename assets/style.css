@@ -1797,15 +1797,32 @@ html:has(.origin-dialog[open]) { overflow: hidden; }
   .bank-content .formula-help .formula-proof .tex-block .katex-display > .katex { font-size: 1rem; }
 }
 
-/* Keep the help control physically to the left of the equation in RTL pages. */
+/* Give KaTeX a normal block, as in the substitution below it. Never size the
+   equation as a shrinking flex item. A long expression scrolls from its left
+   edge. The separate help button sits in the gutter on older browsers. */
 .formula-row {
-  display: flex; direction: ltr; align-items: center; justify-content: center;
-  gap: .25rem; min-width: 0; margin: .75rem 0;
+  position: relative; direction: ltr; min-height: 44px; min-width: 0;
+  margin: .75rem 0; padding-left: 48px;
+}
+@media (min-width: 700px) {
+  .formula-row { padding-right: 48px; }
 }
 .formula-row > .tex-block.formula-trigger { display: block; min-width: 0; margin: 0; }
+.formula-row .formula-trigger .katex-display > .katex > .katex-html {
+  width: max-content; max-width: none; white-space: nowrap; padding-inline: .15em;
+}
+@supports (anchor-scope: --equation) and (left: anchor(left)) {
+  .formula-row { anchor-scope: --equation; }
+  .formula-row .formula-trigger .katex-html { anchor-name: --equation; }
+  .formula-row > .formula-open {
+    position-anchor: --equation;
+    left: max(0px, calc(anchor(left, 48px) - 48px));
+  }
+}
 .formula-row > .formula-help[hidden] { display: none !important; }
 .formula-open {
-  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; display: grid; place-items: center;
   border: 0; padding: 0; background: transparent; color: var(--blue); cursor: pointer;
 }
 .formula-open > span {
@@ -1851,5 +1868,6 @@ html:has(.formula-window[open]) { overflow: hidden; }
 }
 @media print {
   .formula-open, .formula-window[open] { display: none !important; }
-  .formula-row { display: block; }
+  .formula-row { padding: 0; min-height: 0; }
+  .formula-row > .formula-trigger { overflow: visible; }
 }
