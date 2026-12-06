@@ -126,7 +126,7 @@ test('the 2025 network-loss example explains the two voltage cases beside their 
 });
 
 test('all questions are reachable by exam, primary topic and secondary subpart', async () => {
-  const home = await examPage([]);
+  const topicsIndex = await examPage(['topics']);
   const years = await examPage(['papers']);
   for (const p of catalog.papers) {
     const path = [String(p.year), p.id];
@@ -170,8 +170,9 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
       assert.ok(direct.html.indexOf(q.solution) > direct.html.indexOf('<details'), label);
       for (const topic of topics) {
         assert.ok(catalog.topics[topic], label + ': ' + topic);
-        assert.ok(home.html.includes(`href="#/exams/topic/${topic}"`), topic);
+        assert.ok(topicsIndex.html.includes(`href="#/exams/topic/${topic}"`), topic);
         const topicPage = await examPage(['topic',topic]);
+        assert.equal(topicPage.back.href, '#/exams/topics');
         const url = `#/exams/topic/${topic}/${label}`;
         assert.ok(topicPage.html.includes(`href="${url}"`), url);
         const page = await examPage(url.slice('#/exams/'.length).split('/'));

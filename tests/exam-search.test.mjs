@@ -109,3 +109,22 @@ test('unknown and hostile search text renders safely without matching exams', as
     }
   }
 });
+
+test('the bank opens by year with two primary choices and smaller personal shortcuts', async () => {
+  const home = await examPage([]);
+  assert.equal(home.html, (await examPage(['papers'])).html);
+  assert.deepEqual(paperLinks(home.html).sort(), ids(catalog.papers).map(id => '#/exams/' + id).sort());
+  assert.doesNotMatch(home.html, /מספר שאלון|90624|97162/);
+  assert.match(home.html, /רפורמה/);
+  const years = [...home.html.matchAll(/<h2 class="list-title">(\d{4})<\/h2>/g)].map(m => m[1]);
+  assert.deepEqual(years, [...new Set(catalog.papers.map(p => String(p.year)))].sort().reverse());
+
+  for (const [path, active] of [[[], ''], [['topics'], '/topics'], [['recommended'], '/recommended'], [['personal'], '/personal']]) {
+    const { html } = await examPage(path);
+    const nav = html.match(/<nav class="bank-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    const links = [...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
+    assert.deepEqual(links.map(m => m[1]), ['#/exams/recommended', '#/exams/personal', '#/exams', '#/exams/topics']);
+    assert.deepEqual(links.filter(m => m[2].includes('aria-current="page"')).map(m => m[1]), ['#/exams' + active]);
+    assert.match(nav, /bank-shortcuts[^]*מומלצות[^]*השאלות שלי[^]*bank-tabs[^]*לפי שנה ומועד[^]*לפי נושא/);
+  }
+});
