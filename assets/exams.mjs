@@ -1,4 +1,4 @@
-import { attachFormulaSources } from './formula-sources.mjs';
+import { attachFormulaSources } from './formula-sources.mjs?v=window1';
 
 const root = '#/exams';
 const files = new Map();

@@ -233,3 +233,16 @@ test('published search output is current with the source files and its ownership
     assert.equal(createHash('sha256').update(content).digest('hex'), hash, `${path}: manifest digest`);
   }
 });
+
+test('formula reading pages load the shared window and retain a no-script explanation', () => {
+  let found = false;
+  for (const [path, html] of htmlFiles) {
+    const hasHelp = html.includes('<details class="formula-help">');
+    assert.equal(html.includes('assets/formula-window.mjs'), hasHelp, path);
+    if (!hasHelp) continue;
+    found = true;
+    assert.match(html, /<details class="formula-help"><summary><span class="tex-block">/);
+    assert.ok(html.includes('class="formula-proof"'), path);
+  }
+  assert.ok(found);
+});
