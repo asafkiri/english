@@ -43,14 +43,17 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [paperName, counts, examples] of [
+  ['summer-a',[26,20,10,40,25,35,37,26],
+    ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
   ['spring-b',[7,36,27,18,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
     'החלוקה בשלוש','יחס שנאי הזרם','החזקה השלישית','נקודת המעבר']],
   ['spring-b-reform',[16,31,34,24,27,45,12,19,35],
     ['תקנה 25(ד)','ארבע חלקי חמש','מקדם ההלם','חלופת 500','שתי עכבות שוות',
      'צפיפות זרם אחידה','אמפר־כריכות','החזקה השלישית','נקודת השוויון']]
-]) test(paperName+' exposes reviewed derivations for all nine questions in both views',()=>{
+]) test(paperName+' exposes reviewed derivations for every question in both views',()=>{
   const questions=JSON.parse(readFileSync(new URL('../content/exams/2025/'+paperName+'.json',import.meta.url)));
+  assert.equal(questions.length,counts.length);
   const katexPath=new URL('../assets/katex/katex.min.js',import.meta.url);
   return import(katexPath).then(({default:katex})=>{
     for (const {number,solution} of questions) {
