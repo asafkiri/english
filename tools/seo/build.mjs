@@ -10,7 +10,6 @@ export const MANIFEST_PATH = 'tools/seo/generated-files.json';
 export const HOME_START = '<!-- seo-home:start -->';
 export const HOME_END = '<!-- seo-home:end -->';
 const DEFAULT_ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const SITE_NAME = 'הנדסאי חשמל — הלימודים שלי';
 const TOPIC_IDS = new Set(['power-systems', 'technical-drawing']);
 const attrPattern = /\b([\w:-]+)\s*=\s*("[^"]*"|'[^']*')/g;
 const htmlTag = /<(?:[^>"']|"[^"]*"|'[^']*')*>/g;
@@ -50,10 +49,10 @@ function homeContents(index) {
   return index.slice(start + HOME_START.length, end).trim();
 }
 
-function renderHome(topics, lessonCount, questionCount) {
+function renderHome(siteName, topics, lessonCount, questionCount) {
   return `<section class="seo-home-content" aria-labelledby="seo-home-title">
-  <h1 id="seo-home-title">הנדסאי חשמל — סיכומים, תרגול ומבחני מה״ט</h1>
-  <p>לומדים מערכות הספק ומתקני חשמל ושרטוט טכני ב־AutoCAD: ${lessonCount} שיעורים, הסברים, שרטוטים ו־${questionCount} שאלות מבחינות מה״ט עם פתרונות לימודיים.</p>
+  <h1 id="seo-home-title">${esc(siteName)} – סיכומים ומבחני מה״ט</h1>
+  <p>חומרי לימוד להנדסאי חשמל שנה ג׳. באתר ${lessonCount} שיעורים במערכות הספק ובשרטוט טכני, הדמיות AutoCAD ו־${questionCount} שאלות ממבחני מה״ט עם פתרונות.</p>
   <nav aria-label="חומרי הלימוד"><ul>
 ${topics.map(t => `    <li><a href="${esc(t.id)}/">${esc(t.title)}</a></li>`).join('\n')}
     <li><a href="exams/">מבחני מה״ט במערכות הספק ומתקני חשמל</a></li>
@@ -76,6 +75,7 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
   const catalog = json('content/catalog.json');
   const topics = catalog.topics.filter(topic => TOPIC_IDS.has(topic.id));
   if (topics.length !== TOPIC_IDS.size) throw new Error('Published course allowlist no longer matches the catalog');
+  const siteName = topics.find(topic => topic.id === 'power-systems').title;
   const examCatalog = json('content/exams/catalog.json');
   const papers = examCatalog.papers.map(paper => {
     validateNumber(paper.year); validateId(paper.id);
@@ -189,7 +189,7 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
     const breadcrumbs = [{path:'study/', title:'חומרי הלימוד'},...crumbs,{path,title}];
     const sectionLink = (target, label) => path === target ? '' : link(path, target, label);
     const schema = {'@context':'https://schema.org','@graph':[
-      {'@type':'WebPage','@id':canonical, url:canonical, name:title, description, inLanguage:'he',isPartOf:{'@type':'WebSite',name:SITE_NAME,url:baseUrl}},
+      {'@type':'WebPage','@id':canonical, url:canonical, name:title, description, inLanguage:'he',isPartOf:{'@type':'WebSite',name:siteName,url:baseUrl}},
       {'@type':'BreadcrumbList',itemListElement:breadcrumbs.filter((item,i,list) => i === 0 || item.path !== list[i-1].path).map((item,i)=>({'@type':'ListItem',position:i+1,name:item.title,item:new URL(item.path,baseUrl).href}))}
     ]};
     const analytics = measurementId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"></script>
@@ -202,12 +202,12 @@ ${GENERATED_MARKER}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#12294a">
-<title>${esc(title)} · ${SITE_NAME}</title>
+<title>${esc(title.includes(siteName) ? title : title + ' · ' + siteName)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<meta property="og:site_name" content="${SITE_NAME}">
+<meta property="og:site_name" content="${esc(siteName)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
@@ -221,7 +221,7 @@ ${analytics}
 <body class="seo-page">
 <a class="seo-skip" href="#main">דלג לתוכן</a>
 <header class="seo-header"><div class="container">
-${link(path,'',`<img src="${localHref(path,'assets/icon.svg')}" alt="" width="32" height="32"><span>${SITE_NAME}</span>`,'seo-brand')}
+${link(path,'',`<img src="${localHref(path,'assets/icon.svg')}" alt="" width="32" height="32"><span>${esc(siteName)}</span>`,'seo-brand')}
 <nav aria-label="ניווט ראשי">${sectionLink('study/','כל השיעורים')}${sectionLink('exams/','מבחני מה״ט')}${sectionLink('autocad/','AutoCAD')}</nav>
 </div></header>
 <main class="container" id="main">
@@ -310,7 +310,7 @@ ${originals && prompt?`<details class="card bank-reading"><summary>פירוט ה
 ${command.sources?.length?`<details class="card cmd-section"><summary>מקור מקצועי</summary><ul>${command.sources.map(([href,label])=>`<li><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`).join('')}</ul></details>`:''}
 <section><h2>${command.group==='extra'?'חומר קשור בשיעורים':'איפה תרגלנו בשיעורים?'}</h2><ul>${command.lessons.map(([href,label])=>`<li><a href="${esc(hashLink(path,'#/'+href))}">${esc(label)}</a></li>`).join('')}</ul></section></article>`});
   }
-  add({path:'study/',title:'כל חומרי הלימוד להנדסאי חשמל',description:'סיכומי שיעורים במערכות הספק ומתקני חשמל ובשרטוט טכני וסכמתי, מבחני מה״ט ופקודות AutoCAD. כל חומרי הלימוד פתוחים לקריאה.',route:'',kind:'catalog',body:
+  add({path:'study/',title:'חומרי הלימוד לשנה ג׳',description:'סיכומי שיעורים במערכות הספק ומתקני חשמל ובשרטוט טכני וסכמתי, מבחני מה״ט ופקודות AutoCAD. כל חומרי הלימוד פתוחים לקריאה.',route:'',kind:'catalog',body:
     topics.map(topic=>`<section><h2>${link('study/',topic.id+'/',esc(topic.title))}</h2><ol class="seo-list">${topic.lessons.map(l=>`<li>${link('study/',`${topic.id}/${l.n}/`,`שיעור ${l.n} — ${esc(l.title)}`)}</li>`).join('')}</ol></section>`).join('')+
     `<section><h2>${link('study/','exams/','מבחני מה״ט')}</h2><p>${questions.length} שאלות במערכות הספק ומתקני חשמל, לפי נושא, שנה ומועד.</p></section><section><h2>${link('study/','autocad/','פקודות AutoCAD')}</h2><p>${commands.length} מדריכים עם הסבר, תרגול והדמיה.</p></section>`});
   pages.sort((a,b)=>a.path.localeCompare(b.path,'en'));
@@ -318,7 +318,7 @@ ${command.sources?.length?`<details class="card cmd-section"><summary>מקור �
   const urls=[baseUrl,...pages.map(page=>page.canonical)];
   const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n${GENERATED_MARKER}\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url=>`  <url><loc>${esc(url)}</loc></url>`).join('\n')}\n</urlset>\n`;
   files.set('sitemap.xml',sitemap);
-  files.set('index.html',replaceHome(index,renderHome(topics,lessons.length,questions.length)));
+  files.set('index.html',replaceHome(index,renderHome(siteName,topics,lessons.length,questions.length)));
   const manifest={version:1,files:Object.fromEntries([...files].filter(([path])=>path!=='index.html').sort(([a],[b])=>a.localeCompare(b,'en')).map(([path,content])=>[path,hash(content)]))};
   return {files,pages,manifest,root};
 }
