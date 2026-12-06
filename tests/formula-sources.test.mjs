@@ -41,3 +41,44 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
   const untouched='<div class="tex-block">x=y</div><p>test</p>';
   assert.equal(readingFormulas(untouched,other),untouched);
 });
+
+test('all nine regular spring B solutions expose the reviewed derivations in both views',()=>{
+  const questions=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-b.json',import.meta.url)));
+  const counts=[7,36,27,18,19,13,9,18,20];
+  const examples=['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
+    'החלוקה בשלוש','יחס שנאי הזרם','החזקה השלישית','נקודת המעבר'];
+  const katexPath=new URL('../assets/katex/katex.min.js',import.meta.url);
+  return import(katexPath).then(({default:katex})=>{
+    for (const {number,solution} of questions) {
+      const id='2025-spring-b-'+number;
+      const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
+      const decode=t=>t.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
+      const proofs=lines.map(([,tex])=>formulaHelp(decode(tex),id)).filter(Boolean);
+      const reading=readingFormulas(solution,id);
+      assert.equal(proofs.length,counts[number-1],id);
+      assert.equal(reading.match(/<details class="formula-help">/g)?.length,proofs.length,id);
+      assert.ok(proofs.some(p=>p.includes(examples[number-1])),id);
+      for (const proof of new Set(proofs)) {
+        assert.match(proof,/class="formula-ref">[^<]+/);
+        assert.ok(proof.match(/<li>/g).length>=2);
+        assert.ok(reading.includes(proof.slice(proof.indexOf('<div class="formula-proof">'))));
+        for (const [,tex] of proof.matchAll(/<div class="tex-block">([^<]+)<\/div>/g))
+          katex.renderToString(decode(tex),{displayMode:true,throwOnError:true});
+      }
+    }
+  });
+});
+
+test('regular spring B examples stay tied to their exact question and equation',()=>{
+  const equation='X_L=2\\pi fL';
+  assert.match(formulaHelp(equation,'2025-spring-b-5'),/מיליהנרי/);
+  for (const id of ['2025-spring-b-reform-5','2025-spring-b-6','2025-spring-a-5','2026-spring-b-5'])
+    assert.equal(formulaHelp(equation,id),'');
+  assert.equal(formulaHelp('X_L=2\\pi fC','2025-spring-b-5'),'');
+  const transfer='\\beta=\\sqrt{\\frac{N(N+1)\\cdot\\Delta P_{Fe}}{\\Delta P_{Cu,n}}}';
+  const proof=formulaHelp(transfer,'2025-spring-b-9');
+  assert.match(proof,/382\.47/);
+  const load=Math.sqrt(2*0.8/7)*800;
+  assert.equal(load.toFixed(2),'382.47');
+  assert.ok(Math.abs((0.8+7*(load/800)**2)-2*(0.8+7*(load/1600)**2))<1e-12);
+});
