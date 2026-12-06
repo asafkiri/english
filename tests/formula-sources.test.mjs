@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2026,'spring-b',[32,22,34,23,29,19,32,6],
+    ['לקצה הנגדי','שלוש הזזות','חלופת הנחושת','דירוג המסגרת','הרכיב הדועך','מקדם האולם','נקודת המעבר','תקנה 44']],
   [2026,'spring-a',[31,46,28,28,19,27,13,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,41,36,27],
@@ -135,4 +137,19 @@ test('spring 2026 A distinguishes equivalent loss hours from energy consumption 
     const hours=weights.reduce((sum,[load,time])=>sum+(load/10)**exponent*time,0);
     assert.ok(proof.includes(String(+hours.toFixed(2))));
   }
+});
+
+test('spring 2026 B keeps tap, breaker and coil explanations tied to their own data',()=>{
+  const get=(n,tex)=>formulaHelp(tex,'2026-spring-b-'+n);
+  const tap=get(3,'U_{1,tap}=22(1+0.025n)\\,\\mathrm{kV}');
+  assert.match(tap,/21\.45/);
+  assert.match(tap,/20\.90/);
+  assert.match(tap,/<svg role="img" aria-label=/);
+  const trip=get(4,'I_k/I_r=2000/200=10');
+  assert.match(trip,/2500/);
+  assert.match(trip,/נתוני היצרן/);
+  const coil='X_L=2\\pi fL';
+  assert.match(get(2,coil),/0\.741/);
+  assert.equal(get(5,coil),'');
+  assert.equal(get(2,'X_L=2\\pi fC'),'');
 });
