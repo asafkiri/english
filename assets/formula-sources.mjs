@@ -1,3 +1,4 @@
+import { springBProofs } from './formula-spring-b-2025.mjs';
 import { enableFormulaWindows } from './formula-window.mjs';
 
 // Reviewed derivations only. The same steps serve the app and the no-JS reading pages.
@@ -108,8 +109,12 @@ function key(tex) {
   return tex.replace(/\\textcolor\{#[\da-f]{6}\}\{((?:[^{}]|\{[^{}]*\})*)\}/gi,'$1')
     .replace(/\\(?:cdot|,)|\s/g,'').replaceAll('&gt;','>').replaceAll('&lt;','<');
 }
+const springB = springBProofs({key, book, rules, card, step, phase, current, percent, voltageDrop});
+
 function proof(tex,id) {
   const k=key(tex);
+  const reviewed = springB.get(id)?.get(k);
+  if (reviewed) return reviewed;
   const local=id===regular || id===reform;
   if (/^\\DeltaU(?:_\{(?:AB|CD)\})?(?:\\approx|\\simeq|=)\\frac\{P(?:_\{AB\})?R\+Q(?:_\{AB\})?X\}\{U(?:_[Ln])?\}$/.test(k)) return voltageDrop(id);
   if (/^P=nP_(?:1|u|\{(?:unit|\\rmunit)\})k$/.test(k)) return load;
