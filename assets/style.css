@@ -1788,7 +1788,6 @@ html:has(.origin-dialog[open]) { overflow: hidden; }
   .formula-help .formula-label, .bank-content .formula-help > .formula-proof { display: none !important; }
   .formula-help > summary { min-height: 0; }
 }
-.formula-return { display: block; margin: .5rem auto .9rem; min-height: 44px; }
 @media (max-width: 420px) {
   .seo-page .bank-answer > .bank-content,
   .seo-page .worked-part > .worked-body,
@@ -1796,4 +1795,61 @@ html:has(.origin-dialog[open]) { overflow: hidden; }
   .formula-proof ol > li, .formula-more { padding-inline: .55rem; }
   .formula-proof .tex-block { padding-inline: 0; }
   .bank-content .formula-help .formula-proof .tex-block .katex-display > .katex { font-size: 1rem; }
+}
+
+/* Keep the help control physically to the left of the equation in RTL pages. */
+.formula-row {
+  display: flex; direction: ltr; align-items: center; justify-content: center;
+  gap: .25rem; min-width: 0; margin: .75rem 0;
+}
+.formula-row > .tex-block.formula-trigger { display: block; min-width: 0; margin: 0; }
+.formula-row > .formula-help[hidden] { display: none !important; }
+.formula-open {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; padding: 0; background: transparent; color: var(--blue); cursor: pointer;
+}
+.formula-open > span {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--blue-bg); border: 1px solid currentColor; font: 650 1rem/1 Rubik,sans-serif;
+}
+.formula-open:hover > span { background: var(--blue); color: var(--surface); }
+.formula-open:focus-visible, .formula-bar button:focus-visible { outline: 2px solid var(--blue); border-radius: 8px; }
+@container (max-width: 34rem) {
+  .worked-wide > .formula-row:first-child .formula-trigger .katex { font-size: min(1.28rem, 5cqi); }
+  .worked-substitution > .formula-row + .tex-block .katex { font-size: min(1.28rem, var(--fit, 3.88cqi)); }
+  .worked-substitution:has(.worked-zoom input:checked) > .formula-row + .tex-block .katex,
+  .worked-wide:has(.worked-zoom input:checked) > .formula-row:first-child .formula-trigger .katex { font-size: 1.35rem; }
+}
+html:has(.formula-window[open]) { overflow: hidden; }
+.formula-window {
+  width: min(94vw, 34rem); max-width: 96vw; max-height: 86vh; max-height: 86dvh;
+  padding: 0; border: 1px solid var(--border); border-radius: 18px;
+  color: var(--text); background: var(--surface); box-shadow: var(--shadow-float);
+  overflow: hidden; text-align: right;
+}
+.formula-window[open] { display: flex; flex-direction: column; }
+.formula-window::backdrop { background: rgb(11 23 41 / .5); }
+.formula-bar {
+  flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: .3rem 1rem .3rem .45rem; border-bottom: 1px solid var(--border);
+}
+.formula-bar button {
+  width: 44px; height: 44px; padding: 0; color: var(--blue); background: transparent;
+  border: 0; border-radius: 50%; cursor: pointer; font: 400 2rem/1 sans-serif;
+}
+.formula-bar button:hover { background: var(--blue-bg); }
+.formula-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.formula-scroll > .tex-block { display: block; margin: .6rem; }
+.formula-window .formula-more { margin: 0; }
+.formula-window .formula-more > :not(summary) { margin-inline: 0; }
+.formula-window .formula-more .tex-block { margin-inline: 0; }
+@media (max-width: 380px) {
+  .formula-window .tex-block .katex-display > .katex { font-size: 1rem; }
+}
+@media (prefers-color-scheme: dark) {
+  .formula-scroll > .tex-block .katex { filter: brightness(2.2) saturate(.7); }
+}
+@media print {
+  .formula-open, .formula-window[open] { display: none !important; }
+  .formula-row { display: block; }
 }

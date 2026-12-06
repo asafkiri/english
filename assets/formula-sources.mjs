@@ -1,3 +1,5 @@
+import { enableFormulaWindows } from './formula-window.mjs';
+
 // Reviewed derivations only. The same steps serve the app and the no-JS reading pages.
 const raw = String.raw;
 const book = 'נוסחאון מה״ט, פברואר 2026, עמ׳ ';
@@ -147,26 +149,10 @@ export function readingFormulas(html,id) {
 // still open its own dialog without toggling the formula. Run before KaTeX.
 export function attachFormulaSources(container,id) {
   for (const line of container.querySelectorAll('.bank-answer .tex-block')) {
-    if (line.closest('.formula-help') || line.nextElementSibling?.matches('.formula-help')) continue;
+    if (line.closest('.formula-help,.formula-row,.formula-window') || line.nextElementSibling?.matches('.formula-help')) continue;
     const html=formulaHelp(line.textContent,id);
     if (!html) continue;
     line.insertAdjacentHTML('afterend',html);
-    const help=line.nextElementSibling;
-    const summary=help.querySelector('summary');
-    const close=document.createElement('button');
-    close.type='button';
-    close.className='btn ghost formula-return';
-    close.textContent='סגירה וחזרה לחישוב';
-    close.addEventListener('click',()=>{
-      help.open=false;
-      summary.focus({preventScroll:true});
-      line.scrollIntoView({block:'center'});
-    });
-    help.querySelector('.formula-proof').append(close);
-    line.classList.add('formula-trigger');
-    line.addEventListener('click',event=>{
-      if (event.target.closest('button,a,.origin-root') || window.getSelection()?.toString()) return;
-      help.open=!help.open;
-    });
   }
+  enableFormulaWindows(container);
 }
