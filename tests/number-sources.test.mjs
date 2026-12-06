@@ -61,44 +61,43 @@ test('both Q5 editions show the signed angle and expanded conjugate before calcu
 });
 
 test('explanations stay within the selected sitting and edition', () => {
-  for (const id of ['2025-spring-b-reform-10','2025-summer-a-5','2024-spring-a-1','2025-spring-a-10','2025-spring-a-reform-0']) {
+  for (const id of ['2025-summer-a-9','2025-summer-a-reform-1','2025-spring-b-reform-10','2025-summer-b-5','2024-spring-a-1','2025-spring-a-10','2025-spring-a-reform-0']) {
     assert.equal(guideFor(id),null);
   }
 });
 
-for (const reform of [false,true]) {
-  for (const sitting of ['a','b']) {
-    const paper = 'spring-'+sitting+(reform?'-reform':'');
-    const guide = n => guideFor('2025-'+paper+'-'+n);
-    test(paper+' has a complete explanation graph and valid highlights for every scan', () => {
-      const questions = JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)));
-      assert.equal(questions.length,9);
-      for (const question of questions) {
-        const {cards,number,reform:edition} = guide(question.number);
-        assert.equal(number,question.number);
-        assert.equal(edition,reform);
-        const scan = question.original[0];
-        const visited = new Set();
-        function check(id, trail=[]) {
-          assert.ok(!trail.includes(id),trail.join(' → ')+' → '+id);
-          if (visited.has(id)) return;
-          const c = cards[id];
-          assert.ok(c?.label && c.source && c.why,paper+' '+number+' '+id);
-          if (Array.isArray(c.crop)) {
-            const [x,y,w,h] = c.crop;
-            assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*scan.height/scan.width,id);
-            if (c.source.includes('השאלה המקורית')) assert.ok(c.source.endsWith(' '+scan.page));
-          }
-          for (const link of c.links) check(link,[...trail,id]);
-          visited.add(id);
+for (const paper of ['spring-a','spring-a-reform','spring-b','spring-b-reform','summer-a']) {
+  const reform = paper.endsWith('-reform');
+  const guide = n => guideFor('2025-'+paper+'-'+n);
+  test(paper+' has a complete explanation graph and valid highlights for every scan', () => {
+    const questions = JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)));
+    assert.equal(questions.length,paper==='summer-a'?8:9);
+    for (const question of questions) {
+      const {cards,number,reform:edition} = guide(question.number);
+      assert.equal(number,question.number);
+      assert.equal(edition,reform);
+      const scan = question.original[0];
+      const visited = new Set();
+      function check(id, trail=[]) {
+        assert.ok(!trail.includes(id),trail.join(' → ')+' → '+id);
+        if (visited.has(id)) return;
+        const c = cards[id];
+        assert.ok(c?.label && c.source && c.why,paper+' '+number+' '+id);
+        if (Array.isArray(c.crop)) {
+          const [x,y,w,h] = c.crop;
+          assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*scan.height/scan.width,id);
+          if (c.source.includes('השאלה המקורית')) assert.ok(c.source.endsWith(' '+scan.page));
         }
-        for (const id of Object.keys(cards)) check(id);
-        assert.ok(Object.values(cards).some(c=>c.crop));
+        for (const link of c.links) check(link,[...trail,id]);
+        visited.add(id);
       }
-    });
+      for (const id of Object.keys(cards)) check(id);
+      assert.ok(Object.values(cards).some(c=>c.crop));
+    }
+  });
+}
 
-  }
-
+for (const reform of [false,true]) {
   const b = n => guideFor('2025-spring-b'+(reform?'-reform':'')+'-'+n);
   test('Spring B resolves repeated values by meaning, edition '+reform, () => {
     const {resolve:pool} = b(8);
@@ -186,3 +185,71 @@ for (const reform of [false,true]) {
     assert.equal(guide(9).resolve(pf.toFixed(4),4),'solar');
   });
 }
+
+const summer = n => guideFor('2025-summer-a-'+n);
+
+test('Summer A distinguishes equal numbers by units, part and electrical meaning', () => {
+  const math = text => ({text,math:true});
+  assert.equal(summer(1).resolve('50',0),'soil');
+  assert.equal(summer(1).resolve('50',2),'period');
+  assert.equal(summer(1).resolve('1.10',0),'factors');
+  assert.equal(summer(1).resolve('1.1',2),'ik');
+  assert.equal(summer(2).resolve('28.16343',0),'i0');
+  assert.equal(summer(2).resolve('28.16343',1),'conj0');
+  assert.equal(summer(2).resolve('3',0,{root:true}),'root');
+  assert.equal(summer(2).resolve('3',0,math('3-j4')),'z2');
+  assert.equal(summer(3).resolve('25',0),'cable');
+  assert.equal(summer(3).resolve('25',2),'charger');
+  assert.equal(summer(4).resolve('400',1,{after:' A'}),'switch');
+  assert.equal(summer(4).resolve('400',1,{after:' וולט'}),'u');
+  assert.equal(summer(4).resolve('185',3),'single');
+  assert.equal(summer(5).resolve('120',1,{after:' kVA'}),'C');
+  assert.equal(summer(5).resolve('120',1,{after:' mm²'}),'wire');
+  assert.equal(summer(6).resolve('7',2,math('0.32+7+0.00140+0.57143+3.2')),'source');
+  assert.equal(summer(6).resolve('7',2,math('0.08 × 50 ÷ 7')),'first');
+  assert.equal(summer(7).resolve('20',0),'network');
+  assert.equal(summer(7).resolve('22',0),'plate');
+  assert.equal(summer(8).resolve('8',1,math('h=8')),'height');
+  assert.equal(summer(8).resolve('8',1,{before:'עמ׳ '}),undefined);
+});
+
+test('Summer A results link back to the printed data and the relevant assumptions', () => {
+  const paths = [['larger','settings'],['result','z2'],['limit','charger'],['idle','tr'],
+    ['saving','length'],['stress','bar'],['fault','given'],['A','mid']];
+  paths.forEach(([start,end],i)=>{
+    const {cards}=summer(i+1);
+    const reaches=id=>id===end || cards[id].links.some(reaches);
+    assert.ok(reaches(start),start+' → '+end);
+    assert.ok(cards[end].crop);
+  });
+  assert.match(summer(7).cards.inclusive.why,/כבר כוללים/);
+  assert.match(summer(8).cards.mid.why,/מניחים/);
+});
+
+test('Summer A keeps the tie-line losses at full precision until summation', () => {
+  const U = Math.sqrt(3)*400;
+  const current = (I,pf) => [I*pf,-I*Math.sqrt(1-pf*pf)];
+  const a = current(100,.9), b = current(77000/(U*.83),.83), c = current(120000/U,.94);
+  const left = a.map((x,i)=>x+b[i]);
+  const loss = (I,L) => 3*Math.hypot(...I)**2*L/(58*120);
+  const open = loss(left,55)+loss(c,60);
+  const feed = left.map((x,i)=>(127*x+60*c[i])/182);
+  const tie = feed.map((x,i)=>x-left[i]);
+  const closed = loss(feed,55)+loss(tie,67)+loss(c.map((x,i)=>x-tie[i]),60);
+  assert.equal(open.toFixed(3),'2066.616');
+  assert.equal(summer(5).resolve(open.toFixed(3),1),'lossOpen');
+  assert.equal(summer(5).resolve(closed.toFixed(2),3),'lossClosed');
+  assert.equal(summer(5).resolve((open-closed).toFixed(2),3),'saving');
+  const q=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-a.json',import.meta.url)))[4];
+  assert.ok(q.solution.includes(open.toFixed(3)));
+});
+
+test('Summer A sports fields use four lamps per pole and three distinct paths to B', () => {
+  const I = 4*150*400/(2*Math.PI);
+  const E = r => I*8/(r*r+64)**1.5;
+  const atA = E(22.5)+2*E(7.5);
+  const atB = E(15)+E(Math.hypot(15,15))+E(Math.hypot(15,30));
+  assert.equal(summer(8).resolve(atA.toFixed(2),1),'A');
+  assert.equal(summer(8).resolve(atB.toFixed(2),2),'B');
+  assert.deepEqual(summer(8).cards.B.links,['B1','B2','B3']);
+});
