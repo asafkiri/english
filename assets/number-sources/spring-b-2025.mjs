@@ -1,32 +1,8 @@
-// The printed page of Qn is n+1 in both papers. Rectangles refer to that
-// edition's own scan at width 480. Never infer a source from magnitude alone
-// when the same value has different meanings in different parts.
-const sheet = p => 'נוסחאון מה״ט, פברואר 2026, עמ׳ '+p;
-const load = 'תקנות העמסה והגנה על מוליכים וכבלים';
-const words = s => s.split(' ').filter(Boolean);
-const key = n => n.includes('.') ? n.replace(/0+$/,'').replace(/\.$/,'') : n;
+import {buildGuide, sheet, load, key} from './guide.mjs';
+
 export function springBGuide(number,r) {
-  const cards = {}, aliases = new Map();
-  function a(id,nums,label,source,why,lines='',links='',crop) {
-    cards[id] = {label,source:source.length===1?'סעיף '+source+'׳':source,why,
-      lines:lines?lines.split('|'):[],links:words(links),crop};
-    for (const n of words(nums)) {
-      if (aliases.has(key(n)) && aliases.get(key(n))!==id) throw Error('Ambiguous value '+n+' in Q'+number);
-      aliases.set(key(n),id);
-    }
-  }
-  const g = (id,nums,label,why,box,lines='') =>
-    a(id,nums,label,'השאלה המקורית · עמ׳ '+(number+1),why,lines,'',box);
-  if(number!==8) a('root','','√3',sheet(3),'במערכת מאוזנת שני מתחי מופע שווים בגודלם והזווית ביניהם היא 120 מעלות. גודל ההפרש ביניהם הוא שורש שלוש כפול מתח המופע. מכאן מגיע גם הגורם בנוסחת ההספק הכולל.','U = √3 × Uₚₕ|S = 3 × Uₚₕ × I = √3 × U × I');
-  const special = [null,charging,ring,transformer,hospital,delta,r?feeder:motor,neutral,pool,factory][number]({a,g,r});
-  function resolve(n,p,{root=false,math=false,text='',before='',after='',cell=''}={}) {
-    if(n==='3' && root && cards.root) return 'root';
-    if(!math && (/(?:עמ׳|עמוד|טבלה|תקנה|סעיף|איור|שאלון)\s*$/.test(before) ||
-      /[A-Za-z]$/.test(before) && !/[jC]$/.test(before) || /^:/.test(after) || /:$/.test(before))) return;
-    const selected = special?.(n,p,text,before,after,math,cell);
-    return selected===undefined ? aliases.get(key(n)) : selected;
-  }
-  return {cards,resolve};
+  const describe = [null,charging,ring,transformer,hospital,delta,r?feeder:motor,neutral,pool,factory][number];
+  return buildGuide(number,describe,{r,threePhase:number!==8});
 }
 
 function charging({a,g,r}) {
@@ -390,7 +366,7 @@ function feeder({a,g}) {
     const id=seg[i], next=seg[i+1], load='BCDE'[i];
     a(id,ns+' '+I+' '+pf,id+' · '+I+' A','א',next?'לקטע הזה מחברים את הצרכן שבקצהו ואת כל מה שממשיך לקטע הבא. מחברים בנפרד הספק פעיל ותגובתי.':'הקטע האחרון מזין רק את הצרכן שבקצה הקו.',id+' = '+load+(next?' + '+next:'')+' ≈ '+pq+' kVA|S = √(P² + Q²)|I = S ÷ (√3 × 0.4) ≈ '+I+' A|PF = P ÷ S ≈ '+pf,load+' wire root'+(next?' '+next:''));
     a(id+'Size',min+' '+size,id+' · '+size+' mm²','א','מחלקים את הזרם בצפיפות המשותפת. עוברים לחתך המסחרי הבא וממנו מחשבים מחדש מפל מתח והפסדים.',I+' ÷ 2.0286 ≈ '+min+' mm²|→ '+size+' mm²',id+' density');
-    const [R,X,U,P,Q]=words(values);
+    const [R,X,U,P,Q]=values.split(" ");
     a(id+'Loss',values,id+' · '+U+' V · '+P+' W','סעיפים א׳, ב׳ ו־ד׳','מציבים את האורך והחתך של הקטע הזה. למפל משתמשים בהספק בוואט ובוואר. להפסדים כופלים בשלוש כי יש שלושה מופעים.','R = '+L+' ÷ (58 × '+size+') ≈ '+R+' Ω|X = 0.00012 × '+L+' = '+X+' Ω|ΔU = (PR + QX) ÷ 400 ≈ '+U+' V|3 × '+I+'² × R ≈ '+P+' W|3 × '+I+'² × X ≈ '+Q+' var',id+'Size '+id+' length wire');
   });
   g('limit','1.5','1.5% · 6 V','בסעיף א׳ נתון המפל המרבי מקצה לקצה. מכפילים את האחוז במתח הקווי.',[259,354,184,20],'1.5 × 400 ÷ 100 = 6 V');

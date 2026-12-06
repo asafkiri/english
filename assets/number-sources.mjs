@@ -1,3 +1,4 @@
+import { summerAGuide } from './number-sources/summer-a-2025.mjs';
 import { springBGuide } from './number-sources/spring-b-2025.mjs';
 import { springGuide } from './number-sources/spring-2025.mjs';
 
@@ -244,6 +245,11 @@ function exposeButtons(node) {
 }
 
 export function guideFor(qid) {
+  const summer = /^2025-summer-a-([1-8])$/.exec(qid);
+  if (summer) {
+    const number = Number(summer[1]);
+    return {...summerAGuide(number), number, reform:false};
+  }
   const match = /^2025-spring-([ab])(-reform)?-([1-9])$/.exec(qid);
   if (!match) return null;
   const reform = !!match[2], number = Number(match[3]);

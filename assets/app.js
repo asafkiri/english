@@ -1348,8 +1348,8 @@
         // Use the stable question ID even when opened from a topic or a bookmark.
         const article = app.querySelector('.bank-exercise');
         const qid = article?.querySelector('[data-study-flags]')?.dataset.studyFlags;
-        if (/^2025-spring-[ab](?:-reform)?-[1-9]$/.test(qid)) {
-          import('./number-sources.mjs?v=spring25b').then(({ attachNumberSources }) => {
+        if (/^2025-(?:spring-[ab](?:-reform)?-[1-9]|summer-a-[1-8])$/.test(qid)) {
+          import('./number-sources.mjs?v=summer25a').then(({ attachNumberSources }) => {
             if (article.isConnected) attachNumberSources(article, qid);
           }).catch(error => console.warn('Number explanations unavailable', error));
         }
