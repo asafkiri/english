@@ -61,41 +61,89 @@ test('both Q5 editions show the signed angle and expanded conjugate before calcu
 });
 
 test('explanations stay within the selected sitting and edition', () => {
-  for (const id of ['2025-spring-b-8','2025-summer-a-5','2024-spring-a-1','2025-spring-a-10','2025-spring-a-reform-0']) {
+  for (const id of ['2025-spring-b-reform-10','2025-summer-a-5','2024-spring-a-1','2025-spring-a-10','2025-spring-a-reform-0']) {
     assert.equal(guideFor(id),null);
   }
 });
 
 for (const reform of [false,true]) {
-  const paper = reform ? 'spring-a-reform' : 'spring-a';
-  const guide = n => guideFor('2025-'+paper+'-'+n);
-  test(paper+' has a complete explanation graph and valid highlights for every scan', () => {
-    const questions = JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)));
-    assert.equal(questions.length,9);
-    for (const question of questions) {
-      const {cards,number,reform:edition} = guide(question.number);
-      assert.equal(number,question.number);
-      assert.equal(edition,reform);
-      const scan = question.original[0];
-      const visited = new Set();
-      function check(id, trail=[]) {
-        assert.ok(!trail.includes(id),trail.join(' → ')+' → '+id);
-        if (visited.has(id)) return;
-        const c = cards[id];
-        assert.ok(c?.label && c.source && c.why,paper+' '+number+' '+id);
-        if (Array.isArray(c.crop)) {
-          const [x,y,w,h] = c.crop;
-          assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*scan.height/scan.width,id);
-          if (c.source.includes('השאלה המקורית')) assert.ok(c.source.endsWith(' '+scan.page));
+  for (const sitting of ['a','b']) {
+    const paper = 'spring-'+sitting+(reform?'-reform':'');
+    const guide = n => guideFor('2025-'+paper+'-'+n);
+    test(paper+' has a complete explanation graph and valid highlights for every scan', () => {
+      const questions = JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)));
+      assert.equal(questions.length,9);
+      for (const question of questions) {
+        const {cards,number,reform:edition} = guide(question.number);
+        assert.equal(number,question.number);
+        assert.equal(edition,reform);
+        const scan = question.original[0];
+        const visited = new Set();
+        function check(id, trail=[]) {
+          assert.ok(!trail.includes(id),trail.join(' → ')+' → '+id);
+          if (visited.has(id)) return;
+          const c = cards[id];
+          assert.ok(c?.label && c.source && c.why,paper+' '+number+' '+id);
+          if (Array.isArray(c.crop)) {
+            const [x,y,w,h] = c.crop;
+            assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*scan.height/scan.width,id);
+            if (c.source.includes('השאלה המקורית')) assert.ok(c.source.endsWith(' '+scan.page));
+          }
+          for (const link of c.links) check(link,[...trail,id]);
+          visited.add(id);
         }
-        for (const link of c.links) check(link,[...trail,id]);
-        visited.add(id);
+        for (const id of Object.keys(cards)) check(id);
+        assert.ok(Object.values(cards).some(c=>c.crop));
       }
-      for (const id of Object.keys(cards)) check(id);
-      assert.ok(Object.values(cards).some(c=>c.crop));
+    });
+
+  }
+
+  const b = n => guideFor('2025-spring-b'+(reform?'-reform':'')+'-'+n);
+  test('Spring B resolves repeated values by meaning, edition '+reform, () => {
+    const {resolve:pool} = b(8);
+    assert.equal(pool('30',4,{after:' V DC'}),'selv');
+    assert.equal(pool('30',4,{after:' mA'}),'rcd');
+    assert.equal(pool('6',2,{text:'d_B=√(6² + 1.5²)',math:true}),'x');
+    assert.equal(pool('6',2,{text:'cos(45.86825°) / 6²',math:true}),'height');
+    assert.equal(b(4).resolve('500',2),'contact');
+    assert.equal(b(4).resolve('500',0),reform?'alt':'size');
+    assert.equal(b(9).resolve('400',1),'row3');
+    assert.equal(b(9).resolve('400',0),'tr');
+    assert.equal(b(2).resolve('3',1,{root:true}),'root');
+    assert.equal(b(2).resolve('400',1,{before:'עמ׳ '}),undefined);
+    assert.equal(b(1).resolve(reform?'1.5':'10',1),'pe');
+    if(reform){
+      assert.equal(b(1).resolve('1.5',0,{text:'קרקע 1.5 K·m/W'}),'soil');
+      assert.equal(b(1).resolve('1.5',0,{text:'1.5 ממ״ר בקרקע'}),'wire');
+      assert.equal(b(1).resolve('1.50',2),'insulation');
+      assert.equal(b(6).resolve('35',1,{text:'58×35'}),'BCSize');
+      assert.equal(b(6).resolve('35',1,{text:'CD 35 m',cell:'35'}),'length');
     }
   });
 
+  test('Spring B results lead back to inputs in their own paper, edition '+reform, () => {
+    const paths = [['limit','graph'],['ik','length'],['tap','plate'],['drop','row5'],
+      [reform?'c60':'voltage',reform?'goal':'open'],reform?['rated','B']:['size','tray'],
+      ['read','ct'],['edge','lux'],['switch','small']];
+    for(const [i,[from,to]] of paths.entries()){
+      const {cards}=b(i+1);
+      const reaches=id=>id===to || cards[id].links.some(reaches);
+      assert.ok(reaches(from),from+' → '+to);
+    }
+    const current = (reform?11000:22000)/(Math.sqrt(3)*400*.95);
+    assert.equal(b(1).resolve(current.toFixed(2),0),'ib');
+    const angle = d => Math.atan(d/6);
+    const I = 200*36/(2*Math.cos(angle(6))**3+4*Math.cos(angle(Math.hypot(6,7)))**3);
+    const E = 2*I*Math.cos(angle(Math.hypot(6,1.5)))**3/36;
+    assert.equal(b(8).resolve(E.toFixed(2),2),'edge');
+    const q6 = reform?8.7988*(480/400)**2:65*746/(.9*Math.sqrt(3)*400*.85);
+    assert.equal(b(6).resolve(q6.toFixed(2),reform?4:1),reform?'rated':'ib');
+    assert.equal(b(6).resolve(reform?'91.49':'12.67',0),undefined);
+  });
+
+  const paper = reform ? 'spring-a-reform' : 'spring-a';
+  const guide = n => guideFor('2025-'+paper+'-'+n);
   test(paper+' distinguishes identical values by part, units and calculation', () => {
     const house = guide(1), plant = guide(4), lighting = guide(8), day = guide(9);
     assert.equal(house.resolve('25',1),'tape');

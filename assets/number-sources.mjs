@@ -1,3 +1,4 @@
+import { springBGuide } from './number-sources/spring-b-2025.mjs';
 import { springGuide } from './number-sources/spring-2025.mjs';
 
 // Both versions use the same circuit. The regular solution sums displayed
@@ -160,7 +161,7 @@ function phasorLine(text) {
   return line;
 }
 
-function makeViewer(article, cards, scan, reform) {
+function makeViewer(article, cards, scan, reform, pilot) {
   const dialog = element('dialog','origin-dialog');
   dialog.setAttribute('aria-labelledby','origin-title');
   const bar = element('div','origin-bar');
@@ -191,12 +192,12 @@ function makeViewer(article, cards, scan, reform) {
     title.firstChild.dir = 'ltr';
     body.replaceChildren(element('div','origin-source',source),title);
     if (crop) body.append(inset(scan,crop,reform));
-    if (id==='angles') {
+    if (id==='angles' && pilot) {
       const diagram = element('div','origin-phases');
       diagram.innerHTML = '<svg viewBox="0 0 286 147" dir="ltr" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M132 74H209m-10 -5 10 5 -10 5"/><path d="M132 74L95 138m0 -12 0 12 10 -6"/><path d="M132 74L95 10m0 12 0 -12 10 6"/></g><g fill="currentColor" font-size="16"><text x="218" y="79">L1 · 0°</text><text x="4" y="136">L2 · −120°</text><text x="4" y="22">L3 · +120°</text></g></svg>';
       body.append(diagram);
     }
-    if (id==='total' && cards.p && cards.q) {
+    if (id==='total' && pilot && cards.p && cards.q) {
       const triangle = element('div','origin-phases');
       triangle.innerHTML = '<svg viewBox="0 0 285 179" dir="ltr" aria-hidden="true"><path d="M44 147H142V15Z" fill="var(--blue-bg)" stroke="currentColor" stroke-width="2.4"/><path d="M131 147V136H142" stroke="currentColor" fill="none"/><g fill="currentColor" font-size="15"><text x="93" y="169" text-anchor="middle">P = '+cards.p.label+'</text><text x="150" y="87">Q = '+cards.q.label+'</text><text transform="translate(81 73) rotate(-53.4)" text-anchor="middle">|S| = 40.619 kVA</text></g></svg>';
       body.append(triangle);
@@ -243,9 +244,10 @@ function exposeButtons(node) {
 }
 
 export function guideFor(qid) {
-  const match = /^2025-spring-a(-reform)?-([1-9])$/.exec(qid);
+  const match = /^2025-spring-([ab])(-reform)?-([1-9])$/.exec(qid);
   if (!match) return null;
-  const reform = !!match[1], number = Number(match[2]);
+  const reform = !!match[2], number = Number(match[3]);
+  if (match[1] === 'b') return {...springBGuide(number,reform), reform, number};
   return number === 5 ? {cards: explanations(reform), resolve: lookup, reform, number}
     : {...springGuide(number, reform), reform, number};
 }
@@ -256,8 +258,9 @@ export function attachNumberSources(article, qid) {
   if (!solution || !scan || solution.querySelector('.origin-tip')) return;
   const guide = guideFor(qid);
   if (!guide) return;
-  const {cards,resolve,reform,number} = guide;
-  const show = makeViewer(article,cards,scan,reform);
+  const {cards,resolve,reform} = guide;
+  const pilot = resolve === lookup;
+  const show = makeViewer(article,cards,scan,reform,pilot);
   const parts = [...solution.querySelectorAll('.worked-part')];
   // KaTeX may put the last digit under an exponent or a degree sign
   // in a separate span. Keep the number together without moving the script.
@@ -288,9 +291,9 @@ export function attachNumberSources(article, qid) {
   const formulas = new Set();
   for (const node of nodes) {
     const el = node.parentElement;
-    if (el.closest('svg,figure,kbd,button,label,summary,h3,h4,sub,sup,a,.calc-help,.worked-ref,.katex-mathml,.msupsub')) continue;
+    if (el.closest('svg,figure,kbd,button,label,select,output,[contenteditable],summary,h3,h4,sub,sup,a,.calc-help,.worked-ref,.katex-mathml,.msupsub')) continue;
     let part = parts.indexOf(el.closest('.worked-part'));
-    if (number !== 5 && part < 0) {
+    if (!pilot && part < 0) {
       const row = el.closest('.worked-final > div');
       if (row) part = [...row.parentElement.querySelectorAll(':scope > div')].indexOf(row);
     }
@@ -302,11 +305,11 @@ export function attachNumberSources(article, qid) {
     for (const match of node.data.matchAll(/(?:\d{1,3}(?:[,\u2009]\d{3})+|\d+)(?:\.\d+)?/g)) {
       const n = match[0];
       const root = el.closest('.sqrt');
-      const id = resolve(number === 5 ? n : n.replace(/[,\u2009]/g,''),part,{
+      const id = resolve(pilot ? n : n.replace(/[,\u2009]/g,''),part,{
         text: math?.closest('.katex')?.querySelector('annotation')?.textContent
           || el.closest('tr,p,.worked-result,.worked-final > div,.worked-entry,.calc-press')?.textContent || node.data,
         before:node.data.slice(0,match.index), after:node.data.slice(match.index+n.length),
-        math:!!math,
+        math:!!math, cell:el.closest('td,th')?.textContent,
         root:root?.textContent.replace(/\u200b/g,'').trim()==='3' || node.data[match.index-1]==='√',
         sourceEarth:el.closest('tr')?.textContent.includes('הארקת שיטה'),
         degree:degreeBase || node.data[match.index+n.length]==='°' || node.data.includes('∠(0)')
