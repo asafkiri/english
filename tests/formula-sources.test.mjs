@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2026,'summer-a',[26,34,18,30,24,31,31,5],
+    ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
   [2026,'spring-b',[27,20,31,18,29,19,32,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[31,46,28,28,19,27,13,6],
@@ -185,4 +187,46 @@ test('spring 2026 B explains the limiting thermal time and the first transformer
   assert.equal(end(-1).toFixed(2),'393.03');
   assert.equal(end(-2).toFixed(2),'403.98');
   assert.ok(end(-1)<400 && end(-2)>=400);
+});
+
+test('summer 2026 A separates fault RMS current from the squared mechanical peak effect',()=>{
+  const id='2026-summer-a-3';
+  const equation=raw`I_{max}=1.1\lvert I_k\rvert`;
+  const breaking=formulaHelp(equation,id);
+  assert.match(breaking,/תקנה 9\(ב\)/);
+  assert.match(breaking,/ערך יעיל/);
+  const mechanical=formulaHelp(raw`96.8426\cdot1.1^2\approx117.18<1250`,id);
+  assert.ok(mechanical.includes(raw`\sigma'=1.1^2\sigma`));
+  assert.equal(formulaHelp(raw`96.8426\cdot1.1^2\approx117.18<1250`,'2026-summer-b-3'),'');
+  const uf=400/Math.sqrt(3),za=uf/27300;
+  const r=za*Math.cos(85*Math.PI/180)+70/(58*2*120)+30/(58*50);
+  const x=za*Math.sin(85*Math.PI/180)+.08*.07/2+.08*.03;
+  const ik=uf/Math.hypot(r,x)/1000;
+  const peak=Math.sqrt(2)*1.05*ik;
+  const stress=current=>1.76*current**2*50/(100*10)*50/12;
+  assert.equal(ik.toFixed(4),'10.9444');
+  assert.equal(stress(peak).toFixed(4),'96.8426');
+  assert.equal(stress(1.1*peak).toFixed(2),'117.18');
+  assert.ok(Math.abs(stress(1.1*peak)/stress(peak)-1.21)<1e-12);
+  assert.match(formulaHelp(raw`\sigma=\frac{Fl}{12W}=\frac{23.24\cdot50}{12\cdot1}`,id),/תנאי תמיכה אחרים/);
+});
+
+test('summer 2026 A sizes parallel cables for the chosen transformer and flags the conflicting loop measurement',()=>{
+  const id='2026-summer-a-5';
+  const capacity=formulaHelp(raw`I'_{z,\Sigma}=\textcolor{#1d4e89}{n} I_z k_T \textcolor{#087066}{k_g}`,id);
+  for(const value of ['90.8','490','0.91','0.88','0.82','תקנה 8(א)']) assert.ok(capacity.includes(value),value);
+  const rated=630000/(Math.sqrt(3)*400);
+  assert.ok(2*490*.91*.88<rated);
+  assert.ok(3*490*.91*.82>rated);
+  assert.ok(2*384<rated);
+  const reserve=formulaHelp(raw`S_{req}=1.10\cdot526.69=579.36\,kVA`,id);
+  const rows=[[270,.84],[120,.82],[43.2,.8],[5,.95]];
+  const p=rows.reduce((sum,[active])=>sum+active,0);
+  const q=rows.reduce((sum,[active,pf])=>sum+active*Math.tan(Math.acos(pf)),0);
+  assert.equal((Math.hypot(p,q)*1.1).toFixed(2),'579.36');
+  assert.match(reserve,/579\.360716/);
+  const loop=formulaHelp(raw`400/0.060=6.67\,kA`,id);
+  assert.ok(loop.includes('229.8'));
+  assert.ok(loop.includes('אינם עקביים'));
+  assert.equal(formulaHelp(raw`400/0.060=6.67\,kA`,'2026-spring-b-5'),'');
 });
