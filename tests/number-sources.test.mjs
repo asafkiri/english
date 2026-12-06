@@ -44,3 +44,18 @@ for (const reform of [false,true]) {
     assert.equal((Math.hypot(24.2115265143,32.6145017651)).toFixed(3),'40.619');
   });
 }
+
+test('both Q5 editions show the signed angle and expanded conjugate before calculator help', () => {
+  for (const paper of ['spring-a','spring-a-reform']) {
+    const questions = JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)));
+    const html = questions.find(q=>q.number===5).solution;
+    const visible = html.replace(/<details class="calc-help">[\s\S]*?<\/details>/g,'');
+    assert.match(visible, /230\.9401<span class="phase-angle"><span>∠<\/span>−120°/);
+    assert.match(visible, /−130\.2170?\s*−\s*11\.(1296|130)i/);
+    assert.match(visible, /12\.810 \+ 27\.329i kVA/);
+    assert.match(visible, /SHIFT → 2 → 4 → =/);
+    assert.doesNotMatch(visible, /<kbd>(?:ENG|SHIFT → \(−\)|SHIFT → 2 → 2)<\/kbd>/);
+    assert.match(html, /<details class="calc-help"><summary>איך מקלידים במחשבון\?<\/summary>/);
+    assert.match(html, /<kbd>SHIFT → \(−\)<\/kbd> <kbd>\(−\)<\/kbd> 120/);
+  }
+});

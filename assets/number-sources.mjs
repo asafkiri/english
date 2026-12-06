@@ -135,6 +135,19 @@ function button(cls,text) {
   return b;
 }
 
+// Match the written and calculator notation in the explanation as well.
+function phasorLine(text) {
+  const line = element('div');
+  const match = text.match(/([0-9.]+) ∠ ([+−]?[0-9.]+°)/);
+  if (!match) { line.textContent = text; return line; }
+  const value = element('span','phasor',match[1]);
+  const angle = element('span','phase-angle');
+  angle.append(element('span','','∠'),match[2]);
+  value.append(angle);
+  line.append(text.slice(0,match.index),value,text.slice(match.index+match[0].length));
+  return line;
+}
+
 function makeViewer(article, cards, scan, reform) {
   const dialog = element('dialog','origin-dialog');
   dialog.setAttribute('aria-labelledby','origin-title');
@@ -180,7 +193,7 @@ function makeViewer(article, cards, scan, reform) {
     if (lines.length) {
       const calc = element('div','origin-lines');
       calc.dir = 'ltr';
-      for (const line of lines) calc.append(element('div','',line));
+      for (const line of lines) calc.append(phasorLine(line));
       body.append(calc);
     }
     if (links.length) {
@@ -240,7 +253,7 @@ export function attachNumberSources(article, reform) {
   const formulas = new Set();
   for (const node of nodes) {
     const el = node.parentElement;
-    if (el.closest('svg,figure,kbd,button,label,summary,h3,h4,sub,sup,a,.worked-keys,.worked-ref,.katex-mathml,.msupsub')) continue;
+    if (el.closest('svg,figure,kbd,button,label,summary,h3,h4,sub,sup,a,.worked-keys,.calc-help,.worked-ref,.katex-mathml,.msupsub')) continue;
     const part = parts.indexOf(el.closest('.worked-part'));
     if (part<0 && !el.closest('.worked-final')) continue;
     const math = el.closest('.katex-html');

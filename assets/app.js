@@ -1349,7 +1349,7 @@
         const article = app.querySelector('.bank-exercise');
         const qid = article?.querySelector('[data-study-flags]')?.dataset.studyFlags;
         if (qid === '2025-spring-a-5' || qid === '2025-spring-a-reform-5') {
-          import('./number-sources.mjs').then(({ attachNumberSources }) => {
+          import('./number-sources.mjs?v=angles1').then(({ attachNumberSources }) => {
             if (article.isConnected) attachNumberSources(article, qid.includes('-reform-'));
           }).catch(error => console.warn('Number explanations unavailable', error));
         }
