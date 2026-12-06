@@ -275,8 +275,10 @@
   function lessonExamLinks(topic, lesson) {
     const subjects = topic.id === 'power-systems' && lessonExamTopics[lesson.n];
     if (!subjects) return '';
-    return `<nav class="lesson-exam-links" aria-label="תרגול בנושאי השיעור"><h2>תרגול בשאלות מה״ט</h2>
-      ${subjects.map(([id, name]) => `<a class="btn ghost" href="#/exams/topic/${id}">${name}</a>`).join(' ')}</nav>`;
+    const single = subjects.length === 1;
+    return `<nav id="exam-practice" class="lesson-exam-links" aria-label="תרגול בנושאי השיעור">
+      ${single ? '' : '<h2>תרגול בשאלות מה״ט</h2>'}
+      <div>${subjects.map(([id, name]) => `<a class="btn" href="#/exams/topic/${id}">${single ? 'לתרגול שאלות מה״ט בנושא ' : ''}${esc(name)}${icon('forward')}</a>`).join('')}</div></nav>`;
   }
 
   function examEntry() {
@@ -323,7 +325,7 @@
     return `<a class="card folder-tile" href="${esc(href)}" style="--folder-ink: var(--${esc(color)}); --folder-tint: var(--${esc(color)}-bg)">
       <span class="folder-top" aria-hidden="true"><span class="folder-symbol">${symbol}</span>${icon('forward', 'folder-arrow')}</span>
       <small class="folder-label">${esc(label)}</small>
-      <strong class="folder-title">${esc(title)}</strong>
+      <strong class="folder-title">${href === '#/technical-drawing' ? `<bdi class="cad-title">AutoCAD</bdi><span class="cad-subtitle">${esc(title)}</span>` : esc(title)}</strong>
       <span class="folder-detail">${lecturer ? `המרצה ${esc(lecturer)}<br>` : ''}${esc(detail)}</span>
     </a>`;
   }
@@ -337,7 +339,7 @@
     const count = n === 0 ? 'עוד אין שיעורים' : n === 1 ? 'שיעור אחד' : `${n} שיעורים`;
     const courseIcon = { 'power-systems': 'bolt', 'technical-drawing': 'ruler' }[topic.id];
     const symbol = courseIcon ? icon(courseIcon) : esc(topic.icon || '📘');
-    const detail = topic.id === 'technical-drawing' ? `${count} · פקודות AutoCAD` : count;
+    const detail = topic.id === 'technical-drawing' ? `${count} · הדמיות ופקודות` : count;
     return folderTile(`#/${topic.id}`, topic.color || 'teal', symbol, 'שיעורי המכללה', topic.title, detail, topic.lecturer);
   }
 
@@ -377,8 +379,8 @@
       <span class="lesson-info">
         ${here ? `<span class="here-tag">כאן עצרתי${last.idx ? ` · פרק ${last.idx}` : ''}</span>` : ''}
         <span class="lesson-title">${esc(l.title)}</span>
-        <span class="chips">${chips.join('')}</span>
-        ${l.summary ? `<span class="lesson-summary">${esc(l.summary)}</span>` : ''}
+        ${l.topicsLine || l.summary ? `<span class="lesson-summary">${esc(l.topicsLine || l.summary)}</span>` : ''}
+        ${chips.length ? `<span class="chips">${chips.join('')}</span>` : ''}
       </span>
     </a></li>`;
   }
@@ -419,14 +421,14 @@
           ${topic.lecturer ? `<div class="lesson-kicker">המרצה ${esc(topic.lecturer)}</div>` : ''}
           <h1 tabindex="-1">${esc(lesson.title)}</h1>
           <div class="chips head-chips">${chips.join('')}</div>
-          <button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button>
+          <div class="lesson-actions"><button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button></div>
         </header>
         ${parts.length ? podcastHtml(parts) : ''}
         <div class="lesson-body">${data.body}</div>
         ${here.length ? conceptsHtml(here, data) : ''}
         ${data.quiz.length ? quizHtml(data.quiz) : ''}
-        ${data.footer}
         ${lessonExamLinks(topic, lesson)}
+        ${data.footer}
         <nav class="lesson-nav" aria-label="שיעורים סמוכים">
           ${prev ? `<a class="card nav-card prev" href="${lessonHref(topic, prev)}"><span class="nc-dir">${icon('back')}השיעור הקודם</span><span class="nc-title">${esc(prev.title)}</span></a>` : ''}
           ${next ? `<a class="card nav-card next" href="${lessonHref(topic, next)}"><span class="nc-dir">השיעור הבא${icon('forward')}</span><span class="nc-title">${esc(next.title)}</span></a>` : ''}
@@ -436,6 +438,8 @@
       ${navHtml(topic, lesson, data, here.length > 0)}`;
 
     const root = document.getElementById('lesson-root');
+    root.querySelector('.lesson-actions').append(studyShare.page('שיתוף השיעור',
+      `${topic.title} · שיעור ${lesson.n} · ${lesson.title}`, lessonHref(topic, lesson)));
     const simulation = root.querySelector('#apartment-simulation');
     if (simulation) {
       const header = root.querySelector('.lesson-head');
@@ -496,6 +500,13 @@
       setChrome('other', page.back);
       app.innerHTML = page.html;
       page.setup?.(app);
+      const commandNav = app.querySelector('.cmd-head nav');
+      if (commandNav) {
+        commandNav.classList.add('share-row');
+        const crumbs = document.createElement('span');
+        crumbs.append(...commandNav.childNodes);
+        commandNav.append(crumbs, studyShare.page('שיתוף מדריך הפקודה', page.title, '#/autocad/' + rest[0]));
+      }
       const decorate = cadToolLabels(app.querySelector('.cad-symbols'));
       if (decorate) app.querySelectorAll('.cmd-body, .cmd-does').forEach(decorate);
       app.querySelectorAll('[data-apartment-player]').forEach(link => link.addEventListener('click', openApartmentPlayer));
@@ -518,6 +529,7 @@
     dialog.setAttribute('aria-label', commandTitle || 'עמדת השרטוט של הדירה');
     const player = document.createElement('iframe');
     player.title = commandTitle || 'הדמיה מודרכת של בניית תוכנית הדירה';
+    player.allow = 'web-share';
     player.src = link.href;
     dialog.append(player);
     document.body.append(dialog);
@@ -721,6 +733,9 @@
     data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
     if (data.quiz.length) items.push({ id: 'quiz', mark: icon('question'), title: 'שאלות הבנה' });
+    if (topic.id === 'power-systems' && lessonExamTopics[lesson.n]) {
+      items.push({ id: 'exam-practice', mark: icon('book'), title: 'תרגול בשאלות מה״ט' });
+    }
     return `
       <button type="button" class="nav-fab" data-open-nav aria-haspopup="dialog" aria-controls="toc-sheet">
         ${icon('list')}<span class="fab-text">תוכן השיעור</span>
@@ -1145,7 +1160,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=simple1').then(m => m.examCatalog())
+    return import('./exams.mjs?v=clear2').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1311,7 +1326,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=simple1').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=clear2').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;
@@ -1319,6 +1334,13 @@
         setTitle(page.title, `/${parts.map(encodeURIComponent).join('/')}`);
         setChrome('other', page.back);
         app.innerHTML = page.html;
+        if (page.share) {
+          const paper = app.querySelector('.bank-exercise > .bank-parent');
+          const row = document.createElement('div');
+          row.className = 'share-row';
+          paper.before(row);
+          row.append(paper, studyShare.page('שיתוף השאלה', page.share.title, page.share.href));
+        }
         prepareExamContent(app);
         app.querySelectorAll('figure[data-study-view]').forEach(setupDiagramViews);
         renderMath(app);

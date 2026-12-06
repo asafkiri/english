@@ -270,6 +270,7 @@ function exercisePage(paper, questions, q, labels, topic, search = '', items = [
     `<a class="btn ghost" href="${root}/${paperPath(paper)}/${item.number}${suffix}">${label} במבחן · ${item.number}</a>`).join('');
   return {
     title: q.title, back: linkBack(backHref, 'חזרה אל ' + backLabel),
+    share: {title: `מה״ט · ${paperLabel(paper)} · שאלה ${q.number} · ${q.title}`, href: base + '/' + q.number},
     html: `<article class="bank-exercise">
       <a class="bank-parent" href="${root}/${paperPath(paper)}${suffix}">${paperLabel(paper)}</a>
       <header class="page-head bank-head bank-question-head">

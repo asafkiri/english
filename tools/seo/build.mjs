@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import '../../assets/search.js';
 import { sittingLabel } from '../../assets/exams.mjs';
 
 export const SITE_URL = 'https://asafkiri.github.io/english/';
@@ -245,7 +246,7 @@ ${body}
   for (const topic of topics) {
     const path = topic.id + '/';
     add({path, title:topic.title, description:`סיכומי שיעורים ב${topic.title}, עם הסברים, שרטוטים, נוסחאות ושאלות הבנה.${topic.subtitle ? ' '+topic.subtitle+'.' : ''}`,route:topic.id,kind:'topic',body:
-      `<section><h2>השיעורים</h2><ol class="seo-list">${topic.lessons.map(l=>`<li>${link(path,`${topic.id}/${l.n}/`,`<strong>שיעור ${l.n} — ${esc(l.title)}</strong><span>${esc(l.summary || '')}</span>`)}</li>`).join('')}</ol></section>
+      `<section><h2>השיעורים</h2><ol class="seo-list">${topic.lessons.map(l=>`<li>${link(path,`${topic.id}/${l.n}/`,`<strong>שיעור ${l.n} — ${esc(l.title)}</strong><span>${esc(l.topicsLine || l.summary || '')}</span>`)}</li>`).join('')}</ol></section>
       <p>${topic.id==='technical-drawing'?link(path,'autocad/','תרגול פקודות AutoCAD עם הדמיות'):link(path,'exams/','תרגול שאלות ממבחני מה״ט')}</p>`});
     for (const lesson of topic.lessons) {
       const lessonPath = `${topic.id}/${lesson.n}/`, route = `${topic.id}/${lesson.n}`;
@@ -255,6 +256,9 @@ ${body}
       const quiz = quizSource ? JSON.parse(quizSource) : [];
       const audio = [].concat(lesson.audio || []).map((part,i) => typeof part === 'string' ? {file:part,title:`פודקאסט${Array.isArray(lesson.audio)?' · חלק '+(i+1):''}`} : {file:part.file,title:part.title || `פודקאסט · חלק ${i+1}`});
       const concepts = catalog.concepts.filter(c=>[].concat(c.where || []).some(where=>where.startsWith(route+'/')));
+      const practice = topic.id === 'power-systems' && globalThis.studySearch.lessonExamTopics[lesson.n];
+      const practiceLinks = practice ? `<nav class="lesson-exam-links" aria-label="תרגול בנושאי השיעור">
+<h2>תרגול בשאלות מה״ט</h2><div>${practice.map(([id,name]) => `<a class="btn" href="${appHref(lessonPath, 'exams/topic/' + id)}">${esc(name)} ←</a>`).join('')}</div></nav>` : '';
       const body = `<article class="lesson" id="lesson-root">
 <p class="small muted">${esc(topic.title)} · שיעור ${lesson.n}${lesson.date ? ' · '+esc(lesson.date.split('-').reverse().join('.')) : ''}</p>
 <details class="seo-contents"><summary>תוכן השיעור</summary><ol>${sections.map(s=>`<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol></details>
@@ -262,7 +266,7 @@ ${audio.length ? `<section id="podcast"><h2>האזנה לשיעור</h2>${audio.
 <div class="lesson-body">${fragment(raw,lessonPath,lesson.file,route)}</div>
 ${concepts.length?`<details id="lesson-concepts"><summary>מושגים בשיעור</summary><dl>${concepts.map(c=>`<dt>${esc(c.term)}</dt><dd>${rich(c.def)}</dd>`).join('')}</dl></details>`:''}
 ${quiz.length?`<section id="quiz"><h2>שאלות הבנה</h2><ol class="seo-quiz">${quiz.map(q=>`<li><p>${rich(q.q)}</p><details><summary>תשובה והסבר</summary><p><strong>${q.a?'נכון':'לא נכון'}.</strong> ${rich(q.explain)}</p><a href="#${esc(q.ref)}">לקריאה בסיכום</a></details></li>`).join('')}</ol></section>`:''}
-</article>`;
+${practiceLinks}</article>`;
       add({path:lessonPath,title:`${lesson.title} — שיעור ${lesson.n} ב${topic.title}`,description:lesson.summary || `${topic.title}: ${lesson.title}. סיכום עם הסברים, נוסחאות, שרטוטים ושאלות הבנה.`,route,kind:'lesson',crumbs:[{path,title:topic.title}],body});
     }
   }

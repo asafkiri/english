@@ -1,0 +1,25 @@
+button.share-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; padding: 6px 10px; border-radius: 12px; white-space: nowrap;
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  font: inherit; font-size: .9rem; font-weight: 600; color: inherit; background: transparent; cursor: pointer;
+}
+button.share-button:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.share-options {
+  width: min(22rem, calc(100% - 32px)); max-height: 90dvh; padding: 16px;
+  border: 1px solid var(--border, #d7dfe5); border-radius: 18px; text-align: start;
+  background: var(--surface, white); color: var(--text, #14273d); font: inherit;
+}
+.share-options::backdrop { background: #091c35a8; }
+.share-options form { display: flex; justify-content: space-between; align-items: center; }
+.share-options button, .share-options a, .share-options input {
+  display: block; box-sizing: border-box; width: 100%; margin-top: 10px; padding: 10px;
+  border-radius: 10px; border: 1px solid var(--border, #cad5df); background: transparent;
+  color: inherit; font: inherit; text-align: center; min-height: 44px;
+}
+.share-options form button { width: 44px; margin: 0; padding: 0; font-size: 1.5rem; border: 0; }
+.share-options a { background: #096b56; color: white; text-decoration: none; font-weight: 650; }
+.share-options input { text-align: left; font-size: 16px; }
+.share-options p { margin: 8px 0; }
+.share-options [role=status]:empty { display: none; }
+@media print { button.share-button, dialog.share-options { display: none; } }

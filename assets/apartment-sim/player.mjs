@@ -345,6 +345,9 @@ function oldChapterOffset(section,offset){
 }
 function initialStep(){
   if(command)return 0;
+  // A shared apartment step takes priority over the recipient's local bookmark.
+  const shared = /^#step-([1-9]\d*)$/.exec(location.hash);
+  if(shared)return Math.min(Number(shared[1])-1,max);
   const key=location.hash.slice(1);
   if(key.startsWith('tool-')){
     const tool=key.slice(5);
@@ -403,6 +406,13 @@ function initialStep(){
 }
 measureRecording();
 updatePlay();
+el('return').before(studyShare.button(command ? 'שיתוף ההדמיה' : 'שיתוף השלב הזה בהדמיה', () => {
+  stop();
+  const url = new URL('index.html', location.href);
+  if(command)url.searchParams.set('command',command.id);
+  else url.hash='step-'+(step+1);
+  return {title: command ? document.title : 'בניית הדירה באוטוקאד · שלב '+(step+1), url:url.href};
+}));
 const resumeStep=initialStep();
 show(resumeStep,false);
 // A command's recording starts playing at once, like a clip. The apartment opens settled where the student stopped.
