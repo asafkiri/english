@@ -1,3 +1,5 @@
+import { springGuide } from './number-sources/spring-2025.mjs';
+
 // Both versions use the same circuit. The regular solution sums displayed
 // rounded terms, while the reform solution retains more intermediate digits.
 const page3 = 'נוסחאון מה״ט, פברואר 2026, עמ׳ 3';
@@ -28,9 +30,9 @@ export function explanations(reform) {
     ['|U₂| = 400 ÷ √3 ≈ 230.94 V'],['phase'],'openA');
   add('angles','0°, −120°, +120°',page3,'מחלקים סיבוב שלם לשלושה חלקים שווים. בוחרים את הפאזה הראשונה ככיוון הייחוס. בסדר המופעים שבפתרון השנייה מפגרת ב־120° והשלישית מקדימה ב־120°.',
     ['360° ÷ 3 = 120°','−240° + 360° = +120°']);
-  add('halfTurn','180°','סעיף ב׳ · כיוון הזרם','היפוך חץ הייחוס מכפיל את הזרם במינוס אחת. זה מסובב את הווקטור בחצי סיבוב ושומר על הגודל שלו.',['−167.81° + 180° = 12.19°'],['neutral']);
-  add('earth','0.5 Ω',given,'זה הערך של הארקת היסוד בצד ימין של האיור. בסעיף א׳ משווים את האלקטרודה המקומית לבדה לגבול המותר. שתי ההארקות קיבלו במקרה אותו ערך.',[],['limit'],'earth');
-  add('sourceEarth','0.5 Ω',given,'בצד שמאל מסומנת הארקת השיטה של השנאי. בצד ימין מופיעה הארקה נפרדת של המתקן, ולה אותו ערך.',[],['earth'],'sourceEarth');
+  if (!reform) add('halfTurn','180°','סעיף ב׳ · כיוון הזרם','היפוך חץ הייחוס מכפיל את הזרם במינוס אחת. זה מסובב את הווקטור בחצי סיבוב ושומר על הגודל שלו.',['−167.81° + 180° = 12.19°'],['neutral']);
+  add('earth','0.5 Ω',given,'זה הערך של הארקת היסוד בצד ימין של האיור. בסעיף א׳ משווים את האלקטרודה המקומית לבדה לגבול המותר. שתי ההארקות קיבלו במקרה אותו ערך.',[],[],'earth');
+  if (!reform) add('sourceEarth','0.5 Ω',given,'בצד שמאל מסומנת הארקת השיטה של השנאי. בצד ימין מופיעה הארקה נפרדת של המתקן, ולה אותו ערך.',[],['earth'],'sourceEarth');
   add('limit','5 Ω','ספר חוק ותקנות החשמל · עמ׳ 141','בתקנות הארקות ואמצעי הגנה בפני חישמול, תקנה 49(1), נקבע הגבול להתנגדות האלקטרודה המקומית כלפי המסה הכללית של האדמה בשיטת TT. תקנה 49(2) דורשת גם בדיקת עכבת לולאת התקלה לפי תקנה 42.',
     ['R_A ≤ 5 Ω','0.5 Ω < 5 Ω'],['earth']);
   add('kilo','1,000','סעיף ג׳ · המרת יחידות','מכפלת וולט באמפר נותנת וולט־אמפר. כדי להציג את התוצאה בקילו־וולט־אמפר מחלקים באלף. אפשר לחלק כבר את המתח לפני הכפל.',
@@ -88,16 +90,26 @@ function inset(scan, key, reform) {
     openB: [[268,308,374,150],[376,402,37,47]],
     ...Object.fromEntries([0,1,2].map(i=>['z'+i,[[267,123,252,122],[283,176+20*i,220,19]]]))
   };
-  const [[x,y,w,h],[a,b,c,d]] = crops[key];
+  // Other questions mark a rectangle in their own scan, scaled to width 480.
+  const custom = Array.isArray(key);
+  const width = custom ? 480 : 800;
+  const height = width * Number(scan.getAttribute('height')) / Number(scan.getAttribute('width'));
+  const [a,b,c,d] = custom ? key : crops[key][1];
+  const paddedWidth = Math.min(width,c+105), top = Math.max(0,b-24);
+  const [x,y,w,h] = custom ? [
+    Math.max(0,Math.min(width-paddedWidth,a-52)), top,
+    paddedWidth, Math.min(height-top,d+48)
+  ] : crops[key][0];
+  const dy = custom ? 0 : offset;
   const ns = 'http://www.w3.org/2000/svg';
   function svg(tag, attrs) {
     const node = document.createElementNS(ns,tag);
     for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
     return node;
   }
-  const view = svg('svg',{viewBox:[x,y-offset,w,h].join(' '),'aria-hidden':'true',class:'origin-scan'});
-  view.append(svg('image',{href:scan.src,width:800,height:800*scan.height/scan.width,preserveAspectRatio:'none'}),
-    svg('rect',{x:a,y:b-offset,width:c,height:d,rx:2,fill:'#ffd747','fill-opacity':.32,stroke:'#bd5900','stroke-width':1.6}));
+  const view = svg('svg',{viewBox:[x,y-dy,w,h].join(' '),'aria-hidden':'true',class:'origin-scan'});
+  view.append(svg('image',{href:scan.src,width,height,preserveAspectRatio:'none'}),
+    svg('rect',{x:a,y:b-dy,width:c,height:d,rx:2,fill:'#ffd747','fill-opacity':.32,stroke:'#bd5900','stroke-width':1.6}));
   return view;
 }
 
@@ -184,7 +196,7 @@ function makeViewer(article, cards, scan, reform) {
       diagram.innerHTML = '<svg viewBox="0 0 286 147" dir="ltr" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M132 74H209m-10 -5 10 5 -10 5"/><path d="M132 74L95 138m0 -12 0 12 10 -6"/><path d="M132 74L95 10m0 12 0 -12 10 6"/></g><g fill="currentColor" font-size="16"><text x="218" y="79">L1 · 0°</text><text x="4" y="136">L2 · −120°</text><text x="4" y="22">L3 · +120°</text></g></svg>';
       body.append(diagram);
     }
-    if (id==='total') {
+    if (id==='total' && cards.p && cards.q) {
       const triangle = element('div','origin-phases');
       triangle.innerHTML = '<svg viewBox="0 0 285 179" dir="ltr" aria-hidden="true"><path d="M44 147H142V15Z" fill="var(--blue-bg)" stroke="currentColor" stroke-width="2.4"/><path d="M131 147V136H142" stroke="currentColor" fill="none"/><g fill="currentColor" font-size="15"><text x="93" y="169" text-anchor="middle">P = '+cards.p.label+'</text><text x="150" y="87">Q = '+cards.q.label+'</text><text transform="translate(81 73) rotate(-53.4)" text-anchor="middle">|S| = 40.619 kVA</text></g></svg>';
       body.append(triangle);
@@ -230,22 +242,45 @@ function exposeButtons(node) {
   }
 }
 
-export function attachNumberSources(article, reform) {
+export function guideFor(qid) {
+  const match = /^2025-spring-a(-reform)?-([1-9])$/.exec(qid);
+  if (!match) return null;
+  const reform = !!match[1], number = Number(match[2]);
+  return number === 5 ? {cards: explanations(reform), resolve: lookup, reform, number}
+    : {...springGuide(number, reform), reform, number};
+}
+
+export function attachNumberSources(article, qid) {
   const solution = article.querySelector('.worked-example');
   const scan = article.querySelector('.bank-page img');
   if (!solution || !scan || solution.querySelector('.origin-tip')) return;
-  const cards = explanations(reform);
+  const guide = guideFor(qid);
+  if (!guide) return;
+  const {cards,resolve,reform,number} = guide;
   const show = makeViewer(article,cards,scan,reform);
   const parts = [...solution.querySelectorAll('.worked-part')];
-  // KaTeX attaches the degree sign to just the last digit. Reunite
-  // the three digits so 120° has a single, full-width touch target.
+  // KaTeX may put the last digit under an exponent or a degree sign
+  // in a separate span. Keep the number together without moving the script.
   for (const sup of solution.querySelectorAll('.katex-html .msupsub')) {
     const last = sup.previousElementSibling?.firstChild;
     const prefix = sup.parentElement.previousElementSibling?.lastChild;
-    if (sup.textContent.includes('∘') && last?.data==='0' && prefix?.data?.endsWith('12')) {
-      prefix.data = prefix.data.slice(0,-2);
-      last.data = '120';
+    const digits = prefix?.data?.match(/\d+(?:\.\d*)?$/)?.[0];
+    if (digits && prefix.parentElement.matches('.mord') && /^\d$/.test(last?.data)) {
+      prefix.data = prefix.data.slice(0,-digits.length);
+      last.data = digits + last.data;
     }
+  }
+  // A thin space in a grouped amount (e.g. 12 720) becomes three
+  // separate KaTeX spans. Join only recognized amounts in the visual copy.
+  for (const gap of solution.querySelectorAll('.katex-html .mspace')) {
+    const left = gap.previousElementSibling, right = gap.nextElementSibling;
+    if (!left?.matches('.mord') || !right?.matches('.mord') ||
+        left.children.length || right.children.length || gap.textContent ||
+        !/^\d{1,3}$/.test(left.textContent) || !/^\d{3}$/.test(right.textContent) ||
+        !resolve(left.textContent + right.textContent, parts.indexOf(gap.closest('.worked-part')), {math:true})) continue;
+    left.textContent += '\u2009' + right.textContent;
+    gap.remove();
+    right.remove();
   }
   const walker = document.createTreeWalker(solution,NodeFilter.SHOW_TEXT);
   const nodes = [];
@@ -254,17 +289,25 @@ export function attachNumberSources(article, reform) {
   for (const node of nodes) {
     const el = node.parentElement;
     if (el.closest('svg,figure,kbd,button,label,summary,h3,h4,sub,sup,a,.calc-help,.worked-ref,.katex-mathml,.msupsub')) continue;
-    const part = parts.indexOf(el.closest('.worked-part'));
+    let part = parts.indexOf(el.closest('.worked-part'));
+    if (number !== 5 && part < 0) {
+      const row = el.closest('.worked-final > div');
+      if (row) part = [...row.parentElement.querySelectorAll(':scope > div')].indexOf(row);
+    }
     if (part<0 && !el.closest('.worked-final')) continue;
     const math = el.closest('.katex-html');
     const degreeBase = el.nextElementSibling?.matches('.msupsub');
     const fragment = document.createDocumentFragment();
     let start = 0;
-    for (const match of node.data.matchAll(/1,000|\d+(?:\.\d+)?/g)) {
+    for (const match of node.data.matchAll(/(?:\d{1,3}(?:[,\u2009]\d{3})+|\d+)(?:\.\d+)?/g)) {
       const n = match[0];
       const root = el.closest('.sqrt');
-      const id = lookup(n,part,{
-        root:!!root || node.data[match.index-1]==='√',
+      const id = resolve(number === 5 ? n : n.replace(/[,\u2009]/g,''),part,{
+        text: math?.closest('.katex')?.querySelector('annotation')?.textContent
+          || el.closest('tr,p,.worked-result,.worked-final > div,.worked-entry,.calc-press')?.textContent || node.data,
+        before:node.data.slice(0,match.index), after:node.data.slice(match.index+n.length),
+        math:!!math,
+        root:root?.textContent.replace(/\u200b/g,'').trim()==='3' || node.data[match.index-1]==='√',
         sourceEarth:el.closest('tr')?.textContent.includes('הארקת שיטה'),
         degree:degreeBase || node.data[match.index+n.length]==='°' || node.data.includes('∠(0)')
       });
@@ -273,7 +316,7 @@ export function attachNumberSources(article, reform) {
       b.dataset.origin = id;
       b.setAttribute('aria-haspopup','dialog');
       b.setAttribute('aria-label','מאיפה הגיע '+n+'? '+cards[id].label);
-      if (root) root.classList.add('origin-root');
+      if (root && id==='root') root.classList.add('origin-root');
       fragment.append(node.data.slice(start,match.index),b);
       start = match.index+n.length;
       if (math) formulas.add(math);
@@ -287,6 +330,7 @@ export function attachNumberSources(article, reform) {
     exposeButtons(math);
     math.removeAttribute('aria-hidden');
   }
+  if (!solution.querySelector('.origin-number')) return;
   const tip = element('p','origin-tip');
   tip.append(element('strong','','מאיפה הגיע המספר?'),' לחצו על מספר עם קו מקווקו כדי לראות את המקור או את החישוב.');
   solution.prepend(tip);

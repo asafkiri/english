@@ -1345,12 +1345,12 @@
         app.querySelectorAll('figure[data-study-view]').forEach(setupDiagramViews);
         renderMath(app);
         isolateNumbers(app);
-        // Load the pilot only on the two editions of this exam question.
+        // Use the stable question ID even when opened from a topic or a bookmark.
         const article = app.querySelector('.bank-exercise');
         const qid = article?.querySelector('[data-study-flags]')?.dataset.studyFlags;
-        if (qid === '2025-spring-a-5' || qid === '2025-spring-a-reform-5') {
-          import('./number-sources.mjs?v=angles1').then(({ attachNumberSources }) => {
-            if (article.isConnected) attachNumberSources(article, qid.includes('-reform-'));
+        if (/^2025-spring-a(?:-reform)?-[1-9]$/.test(qid)) {
+          import('./number-sources.mjs?v=spring25').then(({ attachNumberSources }) => {
+            if (article.isConnected) attachNumberSources(article, qid);
           }).catch(error => console.warn('Number explanations unavailable', error));
         }
         const target = page.target && document.getElementById(page.target);

@@ -1642,7 +1642,7 @@ details.cmd-section { padding: 0; }
 }
 @media print { .save-comparison { display:none; } }
 
-/* Optional explanations in the spring 2025 worked example. Keep the
+/* Optional explanations in worked exam solutions. Keep the
    original line heights, fraction bars and calculator key spacing. */
 .origin-tip {
   padding: .7rem .9rem; border-radius: 10px; background: var(--blue-bg);
@@ -1676,7 +1676,7 @@ html:has(.origin-dialog[open]) { overflow: hidden; }
 }
 .origin-body { padding: 1rem 1.2rem 1.25rem; line-height: 1.55; }
 .origin-source { font-size: .94rem; color: var(--teal); font-weight: 600; }
-.origin-body h2 { margin: .15rem 0 .65rem; font-size: 1.45rem; outline: none; }
+.origin-body h2 { overflow-wrap: anywhere; margin: .15rem 0 .65rem; font-size: 1.45rem; outline: none; }
 .origin-body p { margin: .7rem 0; }
 .origin-scan { display: block; width: 100%; background: white; border: 1px solid var(--border); border-radius: 9px; }
 .origin-phases, .origin-phases svg, .origin-phases text { direction: ltr; }
@@ -1688,7 +1688,7 @@ html:has(.origin-dialog[open]) { overflow: hidden; }
 .origin-lines > :last-child { font-weight: 650; color: var(--teal); }
 .origin-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
 .origin-links strong { width: 100%; font-size: .94rem; }
-.origin-links .btn { min-height: 44px; padding: .45rem .8rem; }
+.origin-links .btn { white-space: normal; overflow-wrap: anywhere; max-width: 100%; min-height: 44px; padding: .45rem .8rem; }
 @media print {
   .origin-dialog, .origin-tip { display: none !important; }
   button.origin-number { text-decoration: none; }
