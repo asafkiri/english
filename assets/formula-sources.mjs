@@ -1,4 +1,4 @@
-import { springBProofs } from './formula-spring-b-2025.mjs';
+import { springBProofs } from './formula-spring-b-2025.mjs?v=reformB1';
 import { enableFormulaWindows } from './formula-window.mjs';
 
 // Reviewed derivations only. The same steps serve the app and the no-JS reading pages.
@@ -107,7 +107,7 @@ const phase = card(book+'3 · מתחים שלובים במערכת סימטרי�
 // numbers, component choices and nonstandard symbols to the matching paper.
 function key(tex) {
   return tex.replace(/\\textcolor\{#[\da-f]{6}\}\{((?:[^{}]|\{[^{}]*\})*)\}/gi,'$1')
-    .replace(/\\(?:cdot|,)|\s/g,'').replaceAll('&gt;','>').replaceAll('&lt;','<');
+    .replace(/\\(?:cdot|,)|\s/g,'').replaceAll('&gt;','>').replaceAll('&lt;','<').replaceAll('&amp;','&');
 }
 const springB = springBProofs({key, book, rules, card, step, phase, current, percent, voltageDrop});
 
