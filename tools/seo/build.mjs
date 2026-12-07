@@ -74,7 +74,7 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
   const json = path => JSON.parse(read(path));
   const require = createRequire(pathToFileURL(join(root, 'tools/seo/build.mjs')));
   const katex = require('../../assets/katex/katex.min.js');
-  const { commands, groups, axesSymbol, axesReading, firstScreen } = await import(pathToFileURL(join(root, 'assets/autocad.mjs')).href);
+  const { commands, groups, axesSymbol, axesReading } = await import(pathToFileURL(join(root, 'assets/autocad.mjs')).href);
   const { basicSymbols } = await import(pathToFileURL(join(root, 'assets/apartment-sim/basic-guides.mjs')).href);
   const catalog = json('content/catalog.json');
   const topics = catalog.topics.filter(topic => TOPIC_IDS.has(topic.id));
@@ -312,8 +312,8 @@ ${originals && prompt?`<details class="card bank-reading"><summary>פירוט ה
     const list=items=>`<ul>${items.map(item=>`<li>${esc(item).replace(/`([^`]+)`/g,'<code dir="ltr">$1</code>')}</li>`).join('')}</ul>`;
     add({path,title:`${command.name} — ${command.he} ב־AutoCAD`,description:command.does,route:'autocad/'+command.id,kind:'command',crumbs:[{path:'technical-drawing/',title:'שרטוט טכני וסכמתי'},{path:'autocad/',title:'פקודות AutoCAD'}],body:
       `${command.id==='axes'?symbols.replace('</defs>',axesSymbol+'</defs>'):symbols}<article class="cmd-page"><p class="cmd-where"><svg class="dia cmd-head-icon" aria-hidden="true"><use href="#${esc(command.icon)}"/></svg><span class="chip"><bdi>${esc(command.path)}</bdi></span>${command.showShortcut===false?'':`<span class="chip"><kbd><bdi>${esc(command.keys)}</bdi></kbd>${command.direct?'':' ואז Enter'}</span>`}<span class="chip">${esc(group.title)}</span></p>
-${command.id==='axes'?axesReading():command.id==='first-line'?firstScreen:''}<p><a class="btn" href="${esc(localHref(path,'assets/apartment-sim/index.html?command='+command.id))}">פתיחת ההדמיה של <bdi>${esc(command.name)}</bdi> ↗</a></p>
-<section class="card cmd-section"><h2>שלב אחרי שלב</h2><ol class="cmd-steps">${command.steps.map(([ask,answer])=>`<li>${ask?`<code class="cmd-ask" dir="ltr">${esc(ask)}</code>`:''}<p>${esc(answer)}</p></li>`).join('')}</ol></section>
+${command.id==='axes'?axesReading()+'<details class="ax-placement"><summary>הצבת חלון חדש בקיר אנכי · הדמיה ושלבים</summary>':''}<p><a class="btn" href="${esc(localHref(path,'assets/apartment-sim/index.html?command='+command.id))}">פתיחת ההדמיה של <bdi>${esc(command.name)}</bdi> ↗</a></p>
+<section class="card cmd-section"><h2>${command.id==='axes'?'הצבת חלון חדש בקיר אנכי':'שלב אחרי שלב'}</h2><ol class="cmd-steps">${command.steps.map(([ask,answer])=>`<li>${ask?`<code class="cmd-ask" dir="ltr">${esc(ask)}</code>`:''}<p>${esc(answer)}</p></li>`).join('')}</ol></section>${command.id==='axes'?'</details>':''}
 <section class="card cmd-section"><h2>נסו לבד ב־AutoCAD</h2><p>${esc(command.practice)}</p></section>
 <details class="card cmd-section"><summary>כדאי לדעת</summary>${list(command.tips)}</details><details class="card cmd-section"><summary>כשמשהו לא מצליח</summary>${list(command.trouble)}</details>
 ${command.sources?.length?`<details class="card cmd-section"><summary>מקור מקצועי</summary><ul>${command.sources.map(([href,label])=>`<li><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`).join('')}</ul></details>`:''}

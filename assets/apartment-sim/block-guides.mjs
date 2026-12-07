@@ -1,4 +1,4 @@
-import {axesGuide} from './axes-guides.mjs?v=cadStart2';
+import {axesGuide} from './axes-guides.mjs?v=cadDirect1';
 // Self-contained exercises based on the course drawing. Dimensions are in centimetres.
 export function blockGuides({builder, line, rectangle, view}) {
   const guides = [];

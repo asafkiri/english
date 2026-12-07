@@ -1,8 +1,8 @@
 import {precisionGuides} from './precision-guides.mjs';
-import {basicGuides} from './basic-guides.mjs?v=cadStart2';
+import {basicGuides} from './basic-guides.mjs?v=cadDirect1';
 import {drawGuides} from './draw-guides.mjs';
 import {modifyGuides} from './modify-guides.mjs';
-import {blockGuides} from './block-guides.mjs?v=cadStart2';
+import {blockGuides} from './block-guides.mjs?v=cadDirect1';
 import {annotateGuides} from './annotate-guides.mjs';
 
 // Short recordings for the commands folder: each shows one AutoCAD command on a small drawing, from the button to the result.
@@ -80,8 +80,8 @@ const scripts = {
   line() {
     const r = builder('Line · קו', 'line', view(350, 275, 580));
     const corners = [[150, 150], [550, 150], [550, 400], [150, 400]];
-    r.frame('Line משרטט קו ישר בין שתי נקודות',
-      'נשרטט מסגרת מארבעה קווים: 400 ימינה, 250 למעלה, 400 שמאלה, ובסוף נסגור אותה חזרה לנקודת ההתחלה.');
+    r.frame('שרטוט מסגרת בגודל 400 על 250',
+      'בחרו בתפריט Home. נשתמש ב־Line ונקליד את אורך כל צלע.');
     r.state.ortho = true;
     r.frame('אם Ortho כבוי, מדליקים ב־F8', 'אם הכפתור כבר כחול, ממשיכים בלי ללחוץ. כש־Ortho דולק הקו זז רק לאופק או לאנך. העכבר קובע רק את הכיוון, והאורך מוקלד.',
       {keys: 'F8', target: 'status'});
