@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2024,'summer-b',[29,24,11,34,26,54,60,19,20],
+    ['טבלה 90.4','מפלס יחיד','מחסרים קריאות','המקשר','זמן ניצול השיא','המגנוט','תבנין','הסתירה','החזקה השלישית']],
   [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
   [2025,'spring-a-reform',[9,47,38,35,37,65,29,28,27],
@@ -409,4 +411,66 @@ test('summer 2026 A sizes parallel cables for the chosen transformer and flags t
   assert.ok(loop.includes('229.8'));
   assert.ok(loop.includes('אינם עקביים'));
   assert.equal(formulaHelp(raw`400/0.060=6.67\,kA`,'2026-spring-b-5'),'');
+});
+
+const summer24B = JSON.parse(readFileSync(new URL('../content/exams/2024/summer-b.json', import.meta.url)));
+function regular24Help(number, prefix) {
+  const lines = summer24B[number-1].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g);
+  const tex = [...lines].find(([,line]) => line.startsWith(prefix))?.[1];
+  assert.ok(tex, prefix);
+  return formulaHelp(tex, '2024-summer-b-' + number);
+}
+
+test('90624 uses its own loop readings and distinguishes the magnitude difference from complex subtraction', () => {
+  const help = regular24Help(3, 'Z_{LT}=');
+  const magnitudeDiff = (236.178608 - 235.046374) / 15.919349;
+  assert.ok(help.includes(magnitudeDiff.toFixed(6)));
+  assert.ok(help.includes((2*Math.hypot(.035,.01)).toFixed(6)));
+  assert.doesNotMatch(help, /97162/);
+});
+
+test('90624 computes loss hours with squares and keeps full precision in the annual cost', () => {
+  const loads = [[550,6],[2200,10],[1460,2],[1020,6]];
+  const hours = power => 365*loads.reduce((sum,[p,h])=>sum+h*(p/2200)**power,0);
+  const time = regular24Help(5, 'T_');
+  assert.ok(time.includes(hours(1).toFixed(2)));
+  assert.ok(time.includes(hours(2).toFixed(3)));
+  const amps = 2200/(Math.sqrt(3)*7.2*.94);
+  const loss = 3*amps**2*hours(2)*.6/37;
+  const cost = regular24Help(5,'C(A)');
+  for (const value of [loss.toFixed(0),Math.sqrt(loss/150).toFixed(2)]) assert.ok(cost.includes(value));
+  assert.ok(150*240+loss/240 < 150*185+loss/185);
+});
+
+test('90624 checks compensation on the high side and converts only the extra bank to 440 V', () => {
+  const t = Math.tan(Math.acos(.89)), qx = Math.sqrt((.054*3500)**2-15.4**2);
+  function required(growth) {
+    let p=0,q=0;
+    for(const [i,pf] of [[770*growth,.75],[800,.79],[560,.93]]) {
+      const s=Math.sqrt(3)*.4*i;
+      p+=s*pf;
+      q+=s*Math.sqrt(1-pf**2);
+    }
+    const k=(qx-15.4*t)/3500**2, d=t*(p+3.1)-k*p**2;
+    const x=2*d/(1+Math.sqrt(1+4*k*d)), beta2=(p*p+x*x)/3500**2;
+    const ph=p+3.1+15.4*beta2, qh=x+qx*beta2;
+    assert.ok(Math.abs(ph/Math.hypot(ph,qh)-.89)<1e-12);
+    return q-x;
+  }
+  const extra=required(1.05**5)-required(1);
+  const help=regular24Help(6,'Q_{n,');
+  assert.ok(help.includes(extra.toFixed(5)));
+  assert.ok(help.includes((extra*(440/400)**2).toFixed(2)));
+});
+
+test('90624 distinguishes the network voltage in the wording from the figure and derives both coils', () => {
+  for(const [u,prefix] of [[33000,'L=\\frac{\\dfrac{\\textcolor'],[22000,'L=\\frac{22000']]) {
+    const current=1.15*Math.sqrt(3)*5e6/u;
+    const inductance=(u/Math.sqrt(3))/(2*Math.PI*50*current);
+    assert.ok(regular24Help(8,prefix).includes(inductance.toFixed(5)));
+  }
+  const angles=regular24Help(9,'\\alpha_1=');
+  assert.match(angles,/<svg role="img" aria-label=/);
+  const lux=2*450/2.5**2*(Math.cos(Math.atan(1))**3+Math.cos(Math.atan(3))**3);
+  assert.ok(regular24Help(9,'E_A=').includes(lux.toFixed(2)));
 });
