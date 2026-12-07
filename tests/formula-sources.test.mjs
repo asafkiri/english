@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2022,'spring-a',[39,27,32,58,19,17,49,17],
+    ['מחלק מתח','מקדם הקיבוץ','ריבוע','במרחק הנגדי','ניסוי קצר','חוצה הזווית','שיקוף עכבה','הייצור המקומי']],
   [2022,'spring-b',[31,37,29,36,27,46,24,54],
     ['לולאת התקלה','מקדם הקיבוץ','שיקוף עכבה','תהודה טורית','צמוד הזרם','המרחק הנגדי','היפוך נקודות הייחוס','החזקה השלישית']],
   [2022,'summer-a',[12,19,55,0,20,89,31,6],
@@ -1229,4 +1231,111 @@ test('Spring B 2022 reverses the neutral voltage, adds road lighting and account
   inSpring22B(8,end(4),2);
   inSpring22B(8,end(6),2);
   assert.ok(end(4)<.97*230 && end(6)>.97*230);
+});
+
+const spring22A=JSON.parse(readFileSync(new URL('../content/exams/2022/spring-a.json',import.meta.url)));
+function inSpring22A(number,value,places) {
+  const expected=value.toFixed(places);
+  assert.ok(spring22A[number-1].solution.replaceAll('−','-').includes(expected),'Q'+number+' missing '+expected);
+}
+
+test('Spring A 2022 links every displayed line in its own question, including continuation lines',()=>{
+  const cards=new Set();
+  let total=0;
+  for (const {number,solution} of spring22A) {
+    const id='2022-spring-a-'+number;
+    for (const [,line] of solution.matchAll(/<div class="tex-block">([\s\S]*?)<\/div>/g)) {
+      const tex=line.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
+      const help=formulaHelp(tex,id);
+      assert.ok(help,id+' '+tex);
+      assert.doesNotMatch(help,/#(?:series|ring|earth|sum|tie|pow)\b/);
+      for (const svg of help.match(/<svg [^>]*>/g)||[]) assert.match(svg,/role="img" aria-label="[^"]+"/);
+      cards.add(help);
+      total++;
+    }
+  }
+  assert.equal(total,258);
+  assert.equal(cards.size,136);
+  const line='V_{2}=V_1-U_{12}^{new}';
+  assert.match(formulaHelp(line,'2022-spring-a-1'),/נקודה הצפה/);
+  assert.equal(formulaHelp(line,'2022-spring-b-1'),'');
+});
+
+test('Spring A 2022 uses earth as the voltage reference and checks the pump cable after grouping',()=>{
+  const u=400/Math.sqrt(3),a=400**2/2000,b=400**2/1200;
+  const k=a/(a+b);
+  const v=Math.hypot(u-k*1.5*u,k*200);
+  inSpring22A(1,400*k,0);
+  inSpring22A(1,v,2);
+  const i=18000/.85/(Math.sqrt(3)*400*.83);
+  const drop=Math.sqrt(3)*i*(50/(57*16)*.83+.005*Math.sqrt(1-.83**2));
+  inSpring22A(2,i,2);
+  inSpring22A(2,drop,2);
+  assert.ok(i<57*.65 && 57*.65<40 && 40<73*.65 && drop<8);
+  assert.match(spring22A[1].solution,/תשפ״ה/);
+});
+
+test('Spring A 2022 scales capacitor nameplate power and distinguishes optimal loading from actual loading',()=>{
+  const loads=[[70,.85],[50,.9],[25,.83],[70,.8]];
+  const p=loads.reduce((sum,[s,pf])=>sum+s*pf,0);
+  const q=loads.reduce((sum,[s,pf])=>sum+s*Math.sqrt(1-pf**2),0);
+  inSpring22A(3,(q-p*Math.tan(Math.acos(.93)))*(440/400)**2,5);
+  inSpring22A(3,100*p/.93/800,2);
+  inSpring22A(3,800*Math.sqrt(1200/8600),2);
+  inSpring22A(3,400/Math.sqrt(3)/340,3);
+});
+
+test('Spring A 2022 ring agrees from both directions including the reactive flow from G to D',()=>{
+  const lengths=[36,60,40,35,40];
+  const loads=[[22,88/3],[30,0],[35,-26.25],[36,48]];
+  const sum=arr=>arr.reduce((a,b)=>a+b,0);
+  const left=k=>sum(loads.map((z,i)=>z[k]*sum(lengths.slice(i+1))))/sum(lengths);
+  let p=left(0),q=left(1),mp=0,mq=0;
+  const drops=[],areas=[];
+  lengths.forEach((l,i)=>{
+    if(i===4) {
+      inSpring22A(4,-q,5);
+      inSpring22A(4,-1000*q,2);
+      assert.doesNotMatch(spring22A[3].solution,/26\.98622|26986\.22/);
+    }
+    mp+=1000*p*l; mq+=1000*q*l;
+    drops.push((mp/(58*16)+.0001*mq)/400);
+    areas.push(mp/(58*(400*12-.0001*mq)));
+    if(loads[i]) {p-=loads[i][0];q-=loads[i][1];}
+  });
+  assert.ok(Math.abs(mp)<1e-7 && Math.abs(mq)<1e-7);
+  assert.equal(areas.indexOf(Math.max(...areas)),2);
+  assert.equal(drops.indexOf(Math.max(...drops)),2);
+  inSpring22A(4,areas[2],4);
+  inSpring22A(4,400-drops[2],2);
+});
+
+test('Spring A 2022 distinguishes limiting and rounded resistances and the two capacitive projections',()=>{
+  const u=6900/Math.sqrt(3),i=6e6/(Math.sqrt(3)*6900),x=.088*u/i;
+  const r=Math.sqrt((u/15)**2-x*x);
+  inSpring22A(5,r,4);
+  inSpring22A(5,u/Math.hypot(Math.ceil(r),x),4);
+  inSpring22A(5,225*r/1000,2);
+  const ic=33000/Math.sqrt(3)*100*Math.PI*(45*8e-9+30*.17e-6);
+  const projection=Math.sqrt(3)*ic*Math.cos(Math.PI/6);
+  inSpring22A(6,ic,2);
+  inSpring22A(6,projection,2);
+  inSpring22A(6,2*projection,2);
+});
+
+test('Spring A 2022 keeps the common transformer in series and checks the solar compensation increment',()=>{
+  const u=400/Math.sqrt(3);
+  for (const paths of [1,2]) {
+    const z=(a,b,l)=>160*a/30+(160*b/.63+1000*l*(.4/22)**2)/paths;
+    const r=z(.02,.015,4),x=z(.14,.04,8);
+    const i=u/Math.hypot(r,x),k=1.4-(r/x-.3);
+    inSpring22A(7,i,3);
+    inSpring22A(7,Math.SQRT2*k*i,2);
+    inSpring22A(7,1.1*Math.SQRT2*k*i,2);
+  }
+  const p=870000/8760,q=550000/8760,k=Math.tan(Math.acos(.92));
+  const bank=pv=>q-(p-pv)*k;
+  inSpring22A(8,p/Math.hypot(p,q),4);
+  inSpring22A(8,bank(0),3);
+  inSpring22A(8,bank(25)-bank(0),2);
 });
