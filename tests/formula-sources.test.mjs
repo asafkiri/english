@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2025,'spring-a-reform',[9,47,38,35,37,65,29,28,27],
+    ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מילמן','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
   [2025,'spring-a',[12,49,33,35,20,30,17,22,21],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
   [2026,'summer-b',[38,20,38,36,25,49,11,14],
@@ -86,6 +88,52 @@ for (const [year, paperName, counts, examples] of [
       }
     }
   });
+});
+
+test('spring 2025 A reform keeps generator starting power conditional and does not reuse the regular starting scenario',()=>{
+  const id='2025-spring-a-reform-4';
+  const start=formulaHelp(raw`P_{start}=S_{start}\cos\varphi_{start}`,id);
+  assert.match(start,/לא נמסר/);
+  assert.match(start,/תשובה מותנית/);
+  const generator=formulaHelp(raw`P_G=2P_n+P_{start}+P_{other}`,id);
+  assert.ok(generator.includes(raw`252.5+375PF_{\mathrm{start}}`));
+  assert.match(generator,/552\.5/);
+  assert.match(generator,/560/);
+  const motorCurrent=100000/(Math.sqrt(3)*400*.8);
+  const startingKva=Math.sqrt(3)*400*(3*motorCurrent)/1000;
+  assert.ok(Math.abs(startingKva-375)<1e-10);
+  assert.equal(2*100+startingKva*.8+30+22.5,552.5);
+  assert.equal((2*100+startingKva*.6+30+22.5).toFixed(1),'477.5');
+  assert.equal(formulaHelp(raw`P_G=2P_n+P_{start}+P_{other}`,'2025-spring-a-4'),'');
+});
+
+test('spring 2025 A reform derives transformer load losses with beta squared and keeps compensation models consistent',()=>{
+  const id='2025-spring-a-reform-6';
+  const scaling=formulaHelp(raw`\Delta P=\beta^2 P_{Cu,n},\quad\Delta Q=\beta^2\Delta Q_n`,id);
+  assert.match(scaling,/עמ׳ 24/);
+  assert.match(scaling,/ריבוע הזרם/);
+  assert.ok(scaling.includes(raw`3(\beta I_n)^2`));
+  let p1=0,q1=0;
+  for(const [i,pf] of [[350,.75],[330,.79],[450,.93]]) {
+    const s=Math.sqrt(3)*.4*i;
+    p1+=s*pf; q1+=s*Math.sqrt(1-pf**2);
+  }
+  const b1=Math.hypot(p1,q1)/1600;
+  const pl=p1+480*.9,ql=q1+480*Math.sqrt(1-.9**2);
+  const p=pl+b1**2*15.4+.6**2*10.2;
+  const q=ql+b1**2*Math.sqrt((.054*1600)**2-15.4**2)+.6**2*Math.sqrt((.074*800)**2-10.2**2);
+  const target=Math.sqrt(1-.94**2)/.94;
+  assert.equal(p.toFixed(6),'1091.698365');
+  assert.equal(q.toFixed(6),'665.239338');
+  assert.equal((Math.hypot(p,q)/(Math.sqrt(3)*12.6)).toFixed(6),'58.578897');
+  assert.equal((q-p*target).toFixed(2),'269.01');
+  assert.equal((ql-pl*target).toFixed(2),'230.79');
+  const compensation=formulaHelp(raw`Q_c=Q-P\tan\varphi_2`,id);
+  assert.match(compensation,/12\.6/);
+  assert.match(compensation,/יחייב|ידרוש חישוב חוזר/);
+  const thermal=formulaHelp(raw`A_{\min}=\frac{I_e\sqrt t}{k}=\frac{6480}{143}\approx45.3\ \mathrm{mm^2}`,id);
+  assert.match(thermal,/הדגמת יחידות בלבד/);
+  assert.match(thermal,/אינו חתך מוליך שנבחר או אומת/);
 });
 
 test('spring 2025 A uses full precision before cable selection and rounds a maximum starting time downward',()=>{

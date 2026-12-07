@@ -1,6 +1,6 @@
 import { summerAGuide } from './number-sources/summer-a-2025.mjs';
 import { springBGuide } from './number-sources/spring-b-2025.mjs';
-import { springGuide } from './number-sources/spring-2025.mjs?v=spring25A1';
+import { springGuide } from './number-sources/spring-2025.mjs?v=spring25AR1';
 
 // Both versions use the same circuit. Keep each edition's displayed precision
 // while retaining the intermediate values needed to reproduce its results.
@@ -41,27 +41,31 @@ export function explanations(reform) {
     ['1 kVA = 1,000 VA','230.94 V ÷ 1,000 = 0.23094 kV']);
   for (let i=0; i<3; i++) {
     const n = sub[i], branch = i+1;
+    const current = reform ? ['31.208123 − j43.691372','−130.216987 + j11.129571','−27.095872 + j5.326546'][i] : currents[i];
+    const conjugate = reform ? ['31.208123 + j43.691372','−130.216987 − j11.129571','−27.095872 − j5.326546'][i] : conjugates[i];
+    const power = reform ? ['7.207207 + j10.090090','12.810248 + j27.328529','4.194071 − j4.804118'][i] : powers[i];
+    const voltage = reform ? '(400 ÷ √3)' : '230.9401';
     add('z'+i,'Z'+n+' = '+z[i]+' Ω',given+' · שורה '+branch+' בטבלה',
       'מעתיקים את שני החלקים מאותה שורה. המספר הראשון הוא ההתנגדות. המקדם של j הוא ההיגב. '+(i===2?'כאן סימן המינוס מציין עומס קיבולי.':'כאן סימן הפלוס מציין עומס השראי.')+' במחשבון מקלידים i במקום j.',[],[],'z'+i);
-    add('i'+i,'I'+n+' ≈ '+currents[i]+' A','סעיף ב׳ · זרם בענף '+branch,
-      'לפי חוק אוהם מחלקים את מתח המופע בעכבה מאותה שורה בטבלה. שני המספרים בתוצאה הם החלק הממשי והחלק המדומה של אותו זרם.',
-      ['I'+n+' = U'+n+' ÷ Z'+n,'(230.9401 ∠ '+angles[i]+')','÷ ('+z[i]+')','I'+n+' ≈ '+currents[i]+' A'],['phase','angles','z'+i]);
-    add('conj'+i,'I'+n+'* ≈ '+conjugates[i]+' A','סעיף ג׳ · הצמוד של הזרם',
-      'הזרם מגיע מסעיף ב׳. בחישוב ההספק משתמשים בצמוד שלו, ולכן הופכים רק את סימן החלק המדומה. אם משתמשים בפעולת הצמוד במחשבון, מזינים את הזרם המקורי כדי לא להפוך פעמיים.',
-      ['I'+n+' ≈ '+currents[i]+' A','I'+n+'* ≈ '+conjugates[i]+' A'],['i'+i]);
-    add('s'+i,'S'+n+' ≈ '+powers[i]+' kVA','סעיף ג׳ · הספק ענף '+branch,
-      'כופלים את מתח הענף בצמוד של הזרם ומחלקים באלף. המספר הראשון הוא ההספק הפעיל בקילוואט. המקדם של j הוא ההספק התגובתי בקילו־ואר.'+(i===2?' הסימן השלילי בענף הקיבולי מקטין את הסכום התגובתי.':''),
-      ['S'+n+' = U'+n+' × I'+n+'* ÷ 1,000','(230.9401 ∠ '+angles[i]+')','× ('+conjugates[i]+') ÷ 1,000','S'+n+' ≈ '+powers[i]+' kVA'],['phase','angles','conj'+i,'kilo']);
+    add('i'+i,'I'+n+' ≈ '+current+' A','סעיף ב׳ · זרם בענף '+branch,
+      'לפי חוק אוהם מחלקים את מתח המופע בעכבה מאותה שורה בטבלה. שני המספרים בתוצאה הם החלק הממשי והחלק המדומה של אותו זרם.'+(reform?' מציבים את המנה 400 חלקי שורש שלוש ושומרים את הזרם המלא במחשבון לפני עיגול.':''),
+      ['I'+n+' = U'+n+' ÷ Z'+n,'('+voltage+' ∠ '+angles[i]+')','÷ ('+z[i]+')','I'+n+' ≈ '+current+' A'],['phase','angles','z'+i]);
+    add('conj'+i,'I'+n+'* ≈ '+conjugate+' A','סעיף ג׳ · הצמוד של הזרם',
+      'הזרם מגיע מסעיף ב׳. בחישוב ההספק משתמשים בצמוד שלו, ולכן הופכים רק את סימן החלק המדומה. אם משתמשים בפעולת הצמוד במחשבון, מזינים את הזרם המקורי כדי לא להפוך פעמיים.'+(reform?' מפעילים את הצמוד על ערך הזרם השמור לפני עיגול; שש הספרות כאן הן לתצוגה.':''),
+      ['I'+n+' ≈ '+current+' A','I'+n+'* ≈ '+conjugate+' A'],['i'+i]);
+    add('s'+i,'S'+n+' ≈ '+power+' kVA','סעיף ג׳ · הספק ענף '+branch,
+      'כופלים את מתח הענף בצמוד של הזרם ומחלקים באלף. המספר הראשון הוא ההספק הפעיל בקילוואט. המקדם של j הוא ההספק התגובתי בקילו־ואר.'+(i===2?' הסימן השלילי בענף הקיבולי מקטין את הסכום התגובתי.':'')+(reform?' מתח המופע מחושב כ־400 חלקי שורש שלוש. את הצמוד ואת ההספק מחשבים מן הערכים השמורים לפני עיגול; conj מסמן את פעולת הצמוד.':''),
+      ['S'+n+' = U'+n+' × I'+n+'* ÷ 1,000',...(reform?['U'+n+' = ('+voltage+' ∠ '+angles[i]+') V','I'+n+'* = conj(U'+n+' ÷ Z'+n+')']:['(230.9401 ∠ '+angles[i]+')','× ('+conjugate+') ÷ 1,000']),'S'+n+' ≈ '+power+' kVA'],['phase','angles','conj'+i,'kilo']);
   }
   add('sum','Iₙ','סעיף ב׳ · חיבור הזרמים','בכיוון החזרה לשנאי מחברים את שלושת הזרמים עם הסימנים. מחברים ממשי עם ממשי ומדומה עם מדומה. '+rounding,
-    reform ? ['31.208 − 130.217 − 27.096 ≈ −126.105','−43.691 + 11.130 + 5.327 ≈ −27.235','Iₙ ≈ '+sum+' A'] :
+    reform ? ['31.208123 − 130.216987 − 27.095872','≈ −126.105','−43.691372 + 11.129571 + 5.326546','≈ −27.235','Iₙ ≈ '+sum+' A'] :
     ['31.208123 − 130.216987 − 27.095872','≈ −126.1047','−43.691372 + 11.129571 + 5.326546','≈ −27.2353','Iₙ ≈ '+sum+' A'],['i0','i1','i2']);
   add('neutral','129.01 ∠ −167.81° A','סעיף ב׳ · גודל וזווית','זה אותו זרם בשתי צורות כתיבה. במחשבון במצב מרוכבים ומעלות ממירים את הסכום להצגה עם זווית. המספר הראשון הוא הגודל באמפר והשני הוא הכיוון ביחס לפאזה הראשונה.',
     ['Iₙ ≈ '+sum+' A','SHIFT → 2 → 3 → =','Iₙ ≈ 129.01 ∠ −167.81° A'],['sum','angles']);
   add('p',p+' kW','סעיף ג׳ · ההספק הפעיל','לוקחים מכל ענף את החלק הממשי של ההספק ומחברים. '+rounding,
-    ['P = P₁ + P₂ + P₃',reform?'P ≈ 7.207 + 12.810 + 4.194':'P ≈ 7.207207 + 12.810248 + 4.194071','P ≈ '+p+' kW'],['s0','s1','s2']);
+    ['P = P₁ + P₂ + P₃','P ≈ 7.207207 + 12.810248 + 4.194071','P ≈ '+p+' kW'],['s0','s1','s2']);
   add('q',q+' kvar','סעיף ג׳ · ההספק התגובתי','מחברים את המקדמים של j. הענף השלישי קיבולי, ולכן מחסרים את התרומה שלו. '+rounding,
-    ['Q = Q₁ + Q₂ + Q₃',reform?'Q ≈ 10.090 + 27.329 − 4.804':'Q ≈ 10.090090 + 27.328529 − 4.804118','Q ≈ '+q+' kvar'],['s0','s1','s2']);
+    ['Q = Q₁ + Q₂ + Q₃','Q ≈ 10.090090 + 27.328529 − 4.804118','Q ≈ '+q+' kvar'],['s0','s1','s2']);
   add('total','40.619 kVA','סעיף ג׳ · גודל ההספק הכולל','מציבים את ההספק הפעיל והתגובתי במשולש ההספקים. היתר הוא גודל ההספק המרוכב. במחשבון אפשר לקבל יחד את הגודל ואת הזווית במעלות.',
     reform?['|S| = √(P² + Q²)','√('+p+'² + '+q+'²) ≈ 40.619',p+' + '+q+'i','SHIFT → 2 → 3 → =','40.619 ∠ '+angle+'° kVA']:
     ['P ≈ '+p+' kW, Q ≈ '+q+' kvar','|S| = √(P² + Q²)','משתמשים בערכים השמורים לפני עיגול:','√(24.2115265143² + 32.6145017651²)','≈ 40.619 kVA','24.2115265143 + 32.6145017651i','SHIFT → 2 → 3 → =','40.619 ∠ '+angle+'° kVA'],['p','q']);
@@ -136,6 +140,20 @@ export function lookup(n,part,{root=false,sourceEarth=false,degree=false}={}) {
   const id = values.get(n);
   if (part===2 && /^i[012]$/.test(id)) return 'conj'+id[1];
   return id;
+}
+
+// These six-decimal spellings were added to the reform solution. Keep the
+// regular paper's existing number links unchanged.
+const reformValues = new Map();
+for (const [id,numbers] of Object.entries({
+  i0:'31.208123 43.691372', i1:'130.216987 11.129571', i2:'27.095872 5.326546',
+  s0:'7.207207 10.090090', s1:'12.810248 27.328529', s2:'4.194071 4.804118'
+})) for (const n of numbers.split(' ')) reformValues.set(n,id);
+
+function lookupReform(n,part,context={}) {
+  const id = reformValues.get(n);
+  if (id) return part===2 && /^i[012]$/.test(id) ? 'conj'+id[1] : id;
+  return lookup(n,part,context);
 }
 
 function element(tag, cls, text) {
@@ -255,7 +273,7 @@ export function guideFor(qid) {
   if (!match) return null;
   const reform = !!match[2], number = Number(match[3]);
   if (match[1] === 'b') return {...springBGuide(number,reform), reform, number};
-  return number === 5 ? {cards: explanations(reform), resolve: lookup, reform, number}
+  return number === 5 ? {cards: explanations(reform), resolve: reform ? lookupReform : lookup, reform, number}
     : {...springGuide(number, reform), reform, number};
 }
 
@@ -266,7 +284,7 @@ export function attachNumberSources(article, qid) {
   const guide = guideFor(qid);
   if (!guide) return;
   const {cards,resolve,reform} = guide;
-  const pilot = resolve === lookup;
+  const pilot = resolve === lookup || resolve === lookupReform;
   const show = makeViewer(article,cards,scan,reform,pilot);
   const parts = [...solution.querySelectorAll('.worked-part')];
   // KaTeX may put the last digit under an exponent or a degree sign
