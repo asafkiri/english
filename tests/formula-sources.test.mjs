@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2024,'summer-b',[29,24,11,34,26,54,60,19,20],
+    ['האלקטרודה','תקנה 8(א)','צמוד הזרם','המקשר','זמן ניצול השיא','השורש השלילי','מתח תבנין','חוצה הזווית','החזקה השלישית']],
   [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
   [2025,'spring-a-reform',[9,47,38,35,37,65,29,28,27],
@@ -409,4 +411,38 @@ test('summer 2026 A sizes parallel cables for the chosen transformer and flags t
   assert.ok(loop.includes('229.8'));
   assert.ok(loop.includes('אינם עקביים'));
   assert.equal(formulaHelp(raw`400/0.060=6.67\,kA`,'2026-spring-b-5'),'');
+});
+
+test('90624 keeps the two transformer compensation periods and the capacitor nameplate voltage distinct',()=>{
+  const proof=formulaHelp('Q_C=Q-X','2024-summer-b-6');
+  const t=Math.tan(Math.acos(.89));
+  const K=(Math.sqrt((.054*3500)**2-15.4**2)-15.4*t)/3500**2;
+  const needed=(P,Q)=>{
+    const D=t*(P+3.1)-K*P**2;
+    const X=2*D/(1+Math.sqrt(1+4*K*D));
+    return Q-X;
+  };
+  const now=needed(1198.7870049345713,835.2821475236917);
+  const later=needed(1309.3282904302548,932.770397866015);
+  for (const q of [now,later]) assert.ok(proof.includes(q.toFixed(5)));
+  const rating=formulaHelp(raw`Q_{n,\rm add}=\Delta Q_{400}\left(\frac{U_n}{U}\right)^2`,'2024-summer-b-6');
+  assert.ok(rating.includes(((later-now)*(440/400)**2).toFixed(5)));
+  assert.match(rating,/55.52/);
+});
+
+test('90624 separates the text and diagram voltages and derives horizontal illuminance from the slant distance',()=>{
+  const q=JSON.parse(readFileSync(new URL('../content/exams/2024/summer-b.json',import.meta.url)));
+  const lines=n=>[...q[n-1].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const coil=U=>(U/Math.sqrt(3))/(2*Math.PI*50*1.15*Math.sqrt(3)*5e6/U);
+  for (const [i,U,other] of [[14,33000,22000],[18,22000,33000]]) {
+    const proof=formulaHelp(lines(8)[i],'2024-summer-b-8');
+    assert.ok(proof.includes(coil(U).toFixed(5)));
+    assert.ok(!proof.includes(coil(other).toFixed(5)));
+  }
+  const horizontal=lines(9).find(t=>t.startsWith('E_A='));
+  const proof=formulaHelp(horizontal,'2024-summer-b-9');
+  const lux=[2.5,7.5].reduce((sum,d)=>sum+2*450*2.5/Math.hypot(d,2.5)**3,0);
+  assert.ok(proof.includes(lux.toFixed(2)));
+  assert.ok(proof.includes(raw`s=h/\cos\alpha`));
+  assert.equal(formulaHelp(horizontal,'2024-summer-b-reform-9'),'');
 });
