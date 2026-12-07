@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2022,'summer-b',[44,35,65,70,24,46,28,7],
+    ['מחצית','היפוך כיוון','חוק אוהם','המרחק הנגדי','אינטרפולציה','היגב שקול','מקדם הקיבוץ','זרם הגוף']],
   [2023,'spring-a',[15,30,50,38,37,19,9,16],
     ['הבסיס המשותף','טבלה 70.4','שיקוף עכבה','משפט מילמן','במרחק הנגדי','חוצה הזווית','הולם החום','החזקה השלישית']],
   [2023,'spring-b',[25,29,32,36,20,27,7,19],
@@ -885,4 +887,106 @@ test('Spring A 2023 checks power, ring drop, resonance, time units and lighting 
   const lux=(x,y,i)=>18.9*i*Math.cos(Math.atan(Math.hypot(x,y)/h))**3/h**2;
   has(8,4*lux(10,5,260),1);
   has(8,2*(lux(10,0,270)+lux(10,10,260)),1);
+});
+
+const summer22B=JSON.parse(readFileSync(new URL('../content/exams/2022/summer-b.json',import.meta.url)));
+const has22=(n,value,digits)=>{
+  const s=summer22B[n-1].solution.replace(/<svg.*?<\/svg>/gs,'').replaceAll('\\,','');
+  assert.ok(s.includes(value.toFixed(digits)),'Q'+n+' missing '+value.toFixed(digits));
+};
+
+test('Summer B 2022 links every line, including the two half-line drops, in its own context',()=>{
+  const distinct=new Set();
+  for (const {number,solution} of summer22B) {
+    const id='2022-summer-b-'+number;
+    for (const [,line] of solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)) {
+      const tex=line.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
+      const help=formulaHelp(tex,id);
+      assert.ok(help,id+' '+tex);
+      for (const svg of help.match(/<svg [^>]*>/g)||[]) assert.match(svg,/role="img" aria-label="[^"]+"/);
+      distinct.add(help);
+    }
+  }
+  assert.equal(distinct.size,136);
+  const id='2022-summer-b-1';
+  assert.match(formulaHelp('V_M=V_A-I_AZ_h',id),/מחצית הראשונה/);
+  assert.match(formulaHelp('\\Delta V_2=I_B Z_h',id),/מחצית השנייה/);
+  assert.equal(formulaHelp('\\Delta V_2=I_B Z_h','2023-summer-b-1'),'');
+  const s=summer22B[2].solution;
+  const order=['I_{k,g}=','U_{ph,g}=','X_g\\approx','X_g=\\frac{U_g^2}'].map(x=>s.indexOf(x));
+  assert.ok(order[0]>=0 && order.slice(1).every((v,i)=>v>order[i]));
+});
+
+test('Summer B 2022 checks charging length, both loaded T drops and the receiving-end phase angle',()=>{
+  const u=400000,w=100*Math.PI,c=8e-9, len=40e6/(w*c*u*u);
+  const r=.12*len/2,x=.42*len/2,b=w*c*len;
+  const ia=270,ja=-300*Math.sqrt(1-.9**2);
+  const vm=u/Math.sqrt(3)-r*ia+x*ja,wm=-x*ia-r*ja;
+  const ib=ia+b*wm,jb=ja-b*vm;
+  const vb=vm-r*ib+x*jb,wb=wm-x*ib-r*jb;
+  has22(1,len,5);
+  has22(1,Math.hypot(ib,jb),2);
+  has22(1,Math.sqrt(3)*Math.hypot(vb,wb)/1000,2);
+  has22(1,Math.cos(Math.atan2(wb,vb)-Math.atan2(jb,ib)),4);
+});
+
+test('Summer B 2022 adds branch phasors and distinguishes transformer line and delta winding currents',()=>{
+  const v=400/Math.sqrt(3);
+  const sum=terms=>Math.hypot(...[Math.cos,Math.sin].map(f=>terms.reduce((a,[m,d])=>a+m*f(d*Math.PI/180),0)));
+  has22(2,sum([[50,5],[50,-55],[v/12,-50]]),2);
+  has22(2,sum([[50,125],[v/12,70]]),2);
+  has22(2,sum([[50,-175],[v/12,-170],[v/4,-130]]),2);
+  const ig=800/(Math.sqrt(3)*160),xg=(160/Math.sqrt(3))/ig*(400/160000)**2;
+  has22(3,ig,5);
+  const xt=.06*400**2/2.5e6, rp=2.4/90**2,xp=8/90**2+.11*400**2/55e6;
+  const io=v/Math.hypot(rp,xg+xp+xt);
+  has22(3,io/90,1);
+  has22(3,io/(90*Math.sqrt(3)),1);
+  const im=150*746/(Math.sqrt(3)*400*.93*.88);
+  const current=(r,x)=>[v*r/(r*r+x*x),-v*x/(r*r+x*x)];
+  const [a,b]=current(rp/2,xg+xp/2+xt),[d,e]=current(80/(57*70),v/(6.5*im));
+  has22(3,Math.hypot(a+d,b+e)/1000,3);
+  assert.ok(im>.65*250);
+});
+
+test('Summer B 2022 finds the worst ring node with signed reactive currents and includes losses once',()=>{
+  const k=.4*Math.sqrt(3),tan=pf=>Math.tan(Math.acos(pf));
+  const loads=[[32/k,-24/k],[50/k,-50*tan(.9)/k],[70*.707,70*Math.sqrt(1-.707**2)],[38/k,-38*tan(.83)/k]];
+  const [r,j]=[0,1].map(d=>loads.reduce((a,z,i)=>a+z[d]*[245,185,130,50][i]/285,0));
+  let a=r,b=j,drop=0,m=0;
+  const drops=[40,60,55,80,50].map((l,i)=>{
+    m+=l*(a*a+b*b);
+    drop+=Math.sqrt(3)*l*(a/(57*25)-.0001*b);
+    if (loads[i]) { a-=loads[i][0]; b-=loads[i][1]; }
+    return drop;
+  });
+  assert.ok(Math.abs(drop)<1e-9);
+  assert.equal(drops.indexOf(Math.max(...drops)),1);
+  has22(4,drops[1],2);
+  has22(4,3*m/(57*25*1000),3);
+  has22(4,k*(50+r-a)+3*m/(57*25*1000),4);
+  has22(4,-k*(j-b)+3*.0001*m/1000,4);
+});
+
+test('Summer B 2022 checks lighting interpolation, tap margin, series compensation and protection examples',()=>{
+  const index=(2*25+40)/(6*(7-.2-.8)),eff=(60+(index-2)*6)/100;
+  const flux=600*25*40/(45*.8*eff);
+  has22(5,flux/106,2);
+  has22(5,11250/(Math.sqrt(3)*400*.92),2);
+  const sin=Math.sqrt(1-.85**2),In=630000/(400*Math.sqrt(3)),r=5460/(3*In**2);
+  const x=Math.sqrt((16/Math.sqrt(3)/In)**2-r**2);
+  const dt=500000/400*(r*.85+x*sin),dl=Math.sqrt(3)*100*(3.51*.85+4.5*sin);
+  const secondary=t=>400*(24000-dl)/(22000*(1+t))-dt;
+  has22(6,secondary(.05),2);
+  has22(6,secondary(.025),2);
+  assert.ok(secondary(.05)<400 && secondary(.025)>400);
+  has22(6,dl/(2*Math.sqrt(3)*100*sin),4);
+  has22(7,.75*(4*.85*30000/.88+20000)/(Math.sqrt(3)*400*.85),2);
+  has22(7,96*.95*.77,3);
+  has22(7,236*.95*.75,2);
+  has22(7,286*.95*.75,3);
+  has22(8,230/900,4);
+  has22(8,(230/900)/.03,1);
+  assert.match(formulaHelp('I_\\Delta=\\lvert I_L-I_N\\rvert','2022-summer-b-8'),/זרם הגוף/);
+  assert.match(formulaHelp('I_\\Delta=\\lvert I_L-I_N\\rvert=\\lvert I_f-I_f\\rvert=0','2022-summer-b-8'),/קצר טהור/);
 });

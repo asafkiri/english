@@ -1,3 +1,4 @@
+import { summerB22Proofs } from './formula-summer-b-2022.mjs?v=summer22B1';
 import { springA23Proofs } from './formula-spring-a-2023.mjs?v=spring23A1';
 import { springB23Proofs } from './formula-spring-b-2023.mjs?v=spring23B1';
 import { summerA23Proofs } from './formula-summer-a-2023.mjs?v=summer23A1';
@@ -137,6 +138,7 @@ const summerA26 = summerA26Proofs({key, book, rules, card, step, phase, current,
 const summerB26 = summerB26Proofs({key, book, rules, card, step, phase, current, percent, more, voltageDrop});
 const springA25 = springA25Proofs({key, book, rules, card, step, phase, current, percent, more, voltageDrop});
 const springA25Reform = springA25ReformProofs({key, book, rules, card, step, phase, current, percent, more, voltageDrop});
+const summerB22 = summerB22Proofs({key, book, rules, card, step});
 const springA23 = springA23Proofs({key, book, rules, card, step});
 const springB23 = springB23Proofs({key, book, rules, card, step});
 const summerA23 = summerA23Proofs({key, book, rules, card, step});
@@ -150,7 +152,7 @@ const summerB24Reform = summerB24ReformProofs({key, book, rules, card, step, pha
 
 function proof(tex,id) {
   const k=key(tex);
-  const reviewed = springB.get(id)?.get(k) ?? summerA.get(id)?.get(k) ?? summerB.get(id)?.get(k) ?? spring26.get(id)?.get(k) ?? springB26.get(id)?.get(k) ?? summerA26.get(id)?.get(k) ?? summerB26.get(id)?.get(k) ?? springA25.get(id)?.get(k) ?? springA25Reform.get(id)?.get(k) ?? summerB24Reform.get(id)?.get(k) ?? summerB24.get(id)?.get(k) ?? summerAR24.get(id)?.get(k) ?? summerA24.get(id)?.get(k) ?? springB24.get(id)?.get(k) ?? springA24.get(id)?.get(k) ?? summerB23.get(id)?.get(k) ?? summerA23.get(id)?.get(k) ?? springB23.get(id)?.get(k) ?? springA23.get(id)?.get(k);
+  const reviewed = springB.get(id)?.get(k) ?? summerA.get(id)?.get(k) ?? summerB.get(id)?.get(k) ?? spring26.get(id)?.get(k) ?? springB26.get(id)?.get(k) ?? summerA26.get(id)?.get(k) ?? summerB26.get(id)?.get(k) ?? springA25.get(id)?.get(k) ?? springA25Reform.get(id)?.get(k) ?? summerB24Reform.get(id)?.get(k) ?? summerB24.get(id)?.get(k) ?? summerAR24.get(id)?.get(k) ?? summerA24.get(id)?.get(k) ?? springB24.get(id)?.get(k) ?? springA24.get(id)?.get(k) ?? summerB23.get(id)?.get(k) ?? summerA23.get(id)?.get(k) ?? springB23.get(id)?.get(k) ?? springA23.get(id)?.get(k) ?? summerB22.get(id)?.get(k);
   if (reviewed) return reviewed;
   const local=id===regular || id===reform;
   if (/^\\DeltaU(?:_\{(?:AB|CD)\})?(?:\\approx|\\simeq|=)\\frac\{P(?:_\{AB\})?R\+Q(?:_\{AB\})?X\}\{U(?:_[Ln])?\}$/.test(k)) return voltageDrop(id);
