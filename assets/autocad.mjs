@@ -1,9 +1,9 @@
-import {axesLab,mountAxesLab} from './axes-lab.mjs?v=cadStart2';
+import {axesLab,mountAxesLab} from './axes-lab.mjs?v=cadDirect1';
 import {filePictures} from './apartment-sim/save-example.mjs';
 import {shape} from './apartment-sim/geometry.mjs';
 import {coordinateGuideMarkup} from './apartment-sim/dynamic-input-example.mjs?v=dyn-full3';
-import {guides, recording} from './apartment-sim/commands.mjs?v=cadStart2';
-import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=cadStart2';
+import {guides, recording} from './apartment-sim/commands.mjs?v=cadDirect1';
+import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=cadDirect1';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
 // The AutoCAD commands folder: one page per command, with what it does, where its button is, what the command line asks,
@@ -12,7 +12,6 @@ const root = '#/autocad';
 const heading = 'פקודות AutoCAD';
 
 export const groups = [
-  {id:'foundations',title:'מושגי יסוד והבנת התוכנה',lead:'איפה בוחרים כלי? איפה מציירים? איך מסיימים פעולה?'},
   {id: 'basics', title: 'צעדים ראשונים', lead: 'פותחים שרטוט, לומדים לנוע בו ובוחרים בדיוק מה לערוך.'},
   {id: 'draw', title: 'קווים, מלבנים, מעגלים וקשתות', ribbon: 'Draw', lead: 'פקודות שיוצרות צורות חדשות.'},
   {id: 'snaps', title: 'הצמדות', ribbon: 'Object Snap', lead: 'מוצאים נקודה מדויקת גם כשהיא לא מסומנת בשרטוט.'},
@@ -26,11 +25,12 @@ export const groups = [
 const original = [
   {
     id: 'line', name: 'Line', he: 'קו', group: 'basics', icon: 'cad-line', keys: 'L', path: 'Home › Draw',
-    does: 'משרטט קווים ישרים, קטע אחרי קטע. כל קטע הוא קו נפרד, והפקודה ממשיכה מהנקודה האחרונה עד שמסיימים.',
+    does: 'שרטוט קו באורך מדויק וסיום הפקודה.',
     steps: [
-      ['Specify first point:', 'לוחצים בשרטוט על נקודת ההתחלה, או נצמדים לנקודה קיימת בעזרת Object Snap.'],
-      ['Specify next point or [Undo]:', 'מכוונים את העכבר לכיוון הקו, מקלידים את האורך ולוחצים Enter. אפשר גם להקליד נקודה יחסית: @400,0 הוא 400 ימינה, ו־@400<30 הוא 400 בזווית של 30°.'],
-      ['Specify next point or [Close/Undo]:', 'ממשיכים לקטע הבא באותה דרך. C סוגר את הצורה חזרה לנקודת ההתחלה, ו־Enter מסיים בלי לסגור.']
+      ['', 'בחרו Line בלשונית Home, בקבוצת Draw.'],
+      ['Specify first point', 'לחצו במקום שבו הקו יתחיל.'],
+      ['Specify next point', 'לקו אופקי או אנכי, הפעילו Ortho בעזרת F8 אם הוא כבוי. הזיזו את העכבר ימינה, הקלידו 400 ולחצו Enter.'],
+      ['', 'לסיום לחצו שוב על Enter. כדי להמשיך לקו נוסף, כוונו את העכבר והקלידו את האורך הבא.']
     ],
     tips: [
       'כש־Ortho דולק (F8) הקו זז רק לאופק או לאנך. העכבר קובע את הכיוון, והמספר קובע את האורך.',
@@ -42,7 +42,7 @@ const original = [
       'הקו הגיע למקום אחר לגמרי: הוקלד זוג מספרים בלי @. כשהקלט הדינמי כבוי, זוג כזה הוא נקודה שנמדדת מראשית הצירים. למרחק מהנקודה האחרונה כותבים @ לפני המספרים.',
       'הפקודה לא נגמרת: Line ממשיך עד שלוחצים Enter או Esc, או מקלידים C.'
     ],
-    practice: 'שרטטו משולש: 300 ימינה, 400 למעלה, ואז C ו־Enter. הצלע האלכסונית שנסגרת צריכה לצאת באורך 500, כי 300² + 400² = 500².',
+    practice: 'שרטטו מסגרת כמו בהדמיה. כוונו ימינה והקלידו 400, למעלה 250 ושמאלה 400. לחצו Enter אחרי כל מספר. לסגירה הקלידו C ולחצו Enter.',
     lessons: [
       ['technical-drawing/1/ex-plus', 'שיעור 1 · כיוון ואורך עם F8'],
       ['technical-drawing/1/ex-zigzag', 'שיעור 1 · קואורדינטות יחסיות'],
@@ -139,35 +139,13 @@ const order = {
   draw:['line-relative','line-polar','rectangle','rectangle-dimensions'],
   modify:['move','move-snap','copy','copy-array','copy-fit','array','array-grips','array-polar',
     'offset','offset-series','explode','trim','trim-quick','trim-one','break'],
-  blocks:['open','copy-between','layers','current-layer','layer-states','libraries','insert','insert-scale','axes','create'],
+  blocks:['open','copy-between','layers','current-layer','layer-states','libraries','insert','insert-scale','create','dynamic-block','units','axes'],
 };
 export const commands = groups.flatMap(g => {
   const priority = order[g.id] || [];
   const rank = c => priority.includes(c.id) ? priority.indexOf(c.id) : priority.length;
   return all.filter(c => c.group === g.id).sort((a,b) => rank(a)-rank(b));
 });
-
-// A small map of the screen. The recording shows the full interface.
-export const firstScreen = `<svg class="first-screen" viewBox="0 0 420 222" role="img" aria-label="למעלה בוחרים את כלי הקו, באמצע מציירים ולמטה רואים מה התוכנה מבקשת" direction="ltr" xmlns="http://www.w3.org/2000/svg" style="display:block;grid-column:1/-1;width:100%;max-width:640px;margin:auto;background:#182635;print-color-adjust:exact">
-  <g font-family="Arial,sans-serif" font-size="15" fill="#edf4ff">
-    <path fill="#303d4e" d="M0 0h420v72H0z"/><path fill="#425269" d="M0 0h70v22H0z"/>
-    <text x="14" y="16">Home</text><text x="82" y="16" fill="#acbbca">Insert</text>
-    <rect x="9" y="25" width="51" height="43" rx="3" fill="#215777" stroke="#7cf3d5" stroke-width="2"/>
-    <path d="M23 47l22-17" stroke="#fff" stroke-width="2"/><path fill="#8bcfff" d="M20 44h6v6h-6zM42 27h6v6h-6z"/>
-    <text x="21" y="63">Line</text>
-    <g stroke="#aabccf" stroke-width="1.6" fill="none"><circle cx="85" cy="42" r="10"/><path d="M110 33h24v17h-24zM153 51q2-21 23-19"/></g>
-    <path d="M38 156L173 94" stroke="#7cf3d5" stroke-width="3"/>
-    <g fill="#7cf3d5"><circle cx="38" cy="156" r="5"/><circle cx="173" cy="94" r="5"/></g>
-    <path d="M173 77v34M156 94h34" stroke="#fff" stroke-width="1.2"/>
-    <rect x="8" y="180" width="205" height="33" rx="2" fill="#e9edf3"/>
-    <text x="16" y="202" fill="#152c40" font-size="16">Specify next point:</text>
-    <g direction="rtl" font-size="19" font-weight="bold" text-anchor="start">
-      <text x="403" y="49">כאן בוחרים כלי</text>
-      <text x="403" y="128">כאן מציירים</text>
-      <text x="403" y="202">כאן כתוב מה לעשות</text>
-    </g>
-  </g>
-</svg>`;
 
 function preview(frames) {
   const first=frames[0], last=frames.at(-1);
@@ -191,10 +169,10 @@ function duration(frames) {
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 const glyph = (id, cls) => `<svg class="dia ${cls}" aria-hidden="true" focusable="false"><use href="#${esc(id)}"/></svg>`;
-const title = c => c.id==='first-line' ? esc(c.name+' · '+c.he) : `<bdi dir="ltr">${esc(c.name)}</bdi> · ${esc(c.he)}`;
+const title = c => `<bdi dir="ltr">${esc(c.name)}</bdi> · ${esc(c.he)}`;
 
 // Share the same tool drawings as the lessons. A symbol used in both appears only once.
-export {axesReading} from './axes-lab.mjs?v=cadStart2';
+export {axesReading} from './axes-lab.mjs?v=cadDirect1';
 export const axesSymbol = `<symbol id="tool-axes" viewBox="0 0 32 32"><g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="#cf553f" d="M12 20l16 7m-6 1 6-1-3-5"/><path stroke="#159569" d="M12 20 3 26m1-6-1 6 6 1"/><path stroke="#378dde" d="M12 20V3m-4 5 4-5 4 5"/></g></symbol>`;
 const extraSymbols = basicSymbols + `
   ${axesSymbol}
@@ -267,7 +245,7 @@ function indexPage(defs, norm) {
   return {
     title: heading, back: {href: course.href, label: 'חזרה לשיעורי השרטוט'},
     html: `${defs}<article class="cmd-index"><header class="page-head">${courseLink}<h1 tabindex="-1">${heading}</h1>
-      <p>פתחו קבוצה ובחרו מושג או פעולה לתרגול. בכל מדריך יש הסבר והדמיה קצרה.</p>
+      <p>בחרו פעולה לצפייה בהדמיה ובשלבי הביצוע.</p>
       <div class="cmd-count">
         ${next ? `<a class="btn cmd-resume" href="${root}/${next.id}">${count ? 'להמשך התרגול' : 'מתחילים כאן'} · <bdi>${title(next)}</bdi></a>`
           : '<strong>תרגלתם את כל הפעולות! אפשר לבחור כל פעולה לחזרה.</strong>'}
@@ -315,10 +293,10 @@ function commandHtml(c, defs) {
   const navName = item => item.id==='axes' ? esc(item.he) : commands.some(other => other !== item && other.name === item.name)
     ? esc(item.he) : `<bdi dir="ltr">${esc(item.name)}</bdi>`;
   const list = items => `<ul>${items.map(item => `<li>${esc(item).replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>')}</li>`).join('')}</ul>`;
-  const steps = `<section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">${saving.includes(c.id)?'<bdi>'+esc(c.name)+'</bdi> · ':''}שלב אחרי שלב</h2>
+  const steps = `<section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">${saving.includes(c.id)?'<bdi>'+esc(c.name)+'</bdi> · ':''}${c.id==='axes'?'הצבת חלון חדש בקיר אנכי':'שלב אחרי שלב'}</h2>
         <ol class="cmd-steps">${c.steps.map(([ask, answer]) => `<li>${ask ? `<code class="cmd-ask" dir="ltr">${esc(ask)}</code>` : ''}<p>${esc(answer)}</p></li>`).join('')}</ol></section>`;
-  const launch = saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=cadStart2">
-      ${c.id==='first-line'?firstScreen:preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>`;
+  const launch = saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=cadDirect1">
+      ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>`;
   return `${defs}<article class="cmd-page">
     <header class="page-head cmd-head"><nav aria-label="מיקום באתר">${courseLink} / <a class="bank-parent" href="${root}">${heading}</a></nav>
       <h1 tabindex="-1">${glyph(c.icon, 'cmd-head-icon')}<span>${title(c)}</span></h1>
@@ -329,7 +307,7 @@ function commandHtml(c, defs) {
     </header>
     ${c.id==='insert-scale'?'<p><a href="#/autocad/axes">איך מאריכים חלון בלי לשנות את העובי?</a></p>':''}
     ${c.id==='axes'
-      ? axesLab()+'<details class="ax-placement"><summary>איך מציבים את החלון בקיר אנכי באוטוקאד?</summary>'+launch+steps+'</details>'
+      ? axesLab()+'<details class="ax-placement"><summary>הצבת חלון חדש בקיר אנכי · הדמיה ושלבים</summary>'+launch+steps+'</details>'
       : launch}
     <div class="cmd-body">
       ${c.id==='axes'?'':steps}

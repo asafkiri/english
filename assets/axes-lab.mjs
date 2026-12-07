@@ -4,18 +4,18 @@ const initial = {x:1,y:1,turn:0,tilt:0};
 const colors=['#ff998b','#65e2b2','#8ccaff'];
 export const dimensions = ({x,y}) => [100*x,20*y];
 const options = (key,label,items) => `<div class="ax-row" role="group" aria-label="${label}"><strong>${label}</strong><div>${items.map(([v,t])=>`<button type="button" data-${key}="${v}" aria-pressed="${initial[key]===v}">${t}</button>`).join('')}</div></div>`;
-const example = `<h2>מה מקלידים?</h2>
-  <p><bdi>Scale X</bdi> · כדי להאריך, מקלידים <strong>1.6</strong>.</p>
-  <p><bdi>Scale Y</bdi> · כדי לשמור על העובי, מקלידים <strong>1</strong>.</p>
-  <p>לא צריך לדעת מה העובי. כל מידה כפול 1 נשארת כמו שהיא.</p>`;
+const example = `<h2>שינוי חלון שכבר נמצא בשרטוט</h2>
+  <ol class="cmd-steps">
+    <li><p>בחרו את החלון. לחצו עליו בלחצן הימני ובחרו <bdi>Properties</bdi>.</p></li>
+    <li><p>תחת <bdi>Geometry</bdi>, הקלידו <strong>1.6</strong> בשדה <bdi>Scale X</bdi> ולחצו <kbd>Enter</kbd>.</p></li>
+    <li><p>השאירו את <bdi>Scale Y</bdi> כמו שהוא. כך העובי נשמר גם אם לא יודעים מה המידה שלו.</p></li>
+  </ol>`;
 const why = `<details><summary>איך הגענו ל־1.6?</summary>
-  <p>השדה <bdi>Scale</bdi> שואל פי כמה להגדיל. מחלקים את האורך שרוצים באורך שיש, שניהם בסנטימטרים.</p>
-  <p><bdi dir="ltr">160 ÷ 100 = 1.6</bdi></p>
-  <p>אם החלון המקורי היה באורך 80 ס״מ, היינו מקלידים 2 כדי להגיע לאותו פתח.</p></details>
-  <details><summary>אפשר פשוט ללחוץ Enter בשדה Y?</summary>
-  <p>אם כתוב <code dir="ltr">&lt;use X scale factor&gt;</code>, לחיצה על Enter תעתיק את 1.6 גם לעובי. לכן מקלידים <strong>1</strong> ואז לוחצים Enter.</p></details>
-  <details><summary>מה עושים אם מופיע גם Z?</summary>
-  <p>דמיינו את התוכנית על שולחן. הכיוון של Z הוא למעלה מהשולחן. החלון כאן מצויר במבט מלמעלה. אם נשאלים על <bdi>Scale Z</bdi>, מקלידים <strong>1</strong> ולוחצים Enter.</p></details>`;
+  <p>מחלקים את האורך שרוצים באורך המקורי של הבלוק, באותן יחידות.</p>
+  <p><bdi dir="ltr">160 ÷ 100 = 1.6</bdi></p></details>
+  <details><summary>מה מקלידים כשמציבים חלון חדש?</summary>
+  <p>בחלון הזה מקלידים <strong>1.6</strong> ב־X ו־<strong>1</strong> ב־Y לשמירת העובי המקורי. אם מופיע גם Z, מקלידים בו <strong>1</strong>. מאשרים כל ערך ב־Enter.</p>
+  <p>אם מופיע <code dir="ltr">&lt;use X scale factor&gt;</code>, לחיצה על Enter בלי להקליד 1 תגדיל גם את העובי.</p></details>`;
 function figure(content=''){
   return `<div class="ax-figure"><svg viewBox="0 0 400 274" direction="ltr" role="img" aria-label="חלון במבט מלמעלה בתוך פתח בקיר">
     <defs><pattern id="ax-wall" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 8L8 0" stroke="#62809a"/></pattern></defs>
@@ -87,8 +87,7 @@ export function axesReading(){
     <p>החלון התארך מ־100 ל־160 ס״מ. העובי נשאר 20 ס״מ.</p>
     ${why}
     <p><a href="../../#/autocad/axes">השוו בין החלון לפני ההארכה ואחריה</a></p>
-    <h2>הצבה בקיר אנכי</h2>
-    <p>כשמסובבים את החלון, X מסתובב איתו ועדיין קובע את האורך.</p></section>`;
+</section>`;
 }
 export function mountAxesLab(page){
   const root=page.querySelector('.axes-lab'), art=root.querySelector('[data-art]');

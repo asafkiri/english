@@ -1612,9 +1612,6 @@ details.cmd-section { padding: 0; }
 @media print {
   body:has(.cmd-page, .cmd-index) :is(.site-header, .site-contact),
   .cmd-filter, .cmd-results, .cmd-learn, .cmd-nav, .cmd-launch, .cmd-resume { display: none; }
-  .cmd-launch:has(.first-screen) { display:block; background:none; padding:0; }
-  .cmd-launch:has(.first-screen) > span { display:none; }
-  .cmd-page .first-screen { max-height:64mm; break-inside:avoid; }
   .cmd-page { font-size: 11pt; line-height: 1.4; }
   .cmd-body, .cmd-steps { gap: 6px; }
   .cmd-page .cmd-section { box-shadow: none; padding: 6px 10px; border: 1px solid #bbb; }

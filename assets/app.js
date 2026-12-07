@@ -492,7 +492,7 @@
       : { href: '#/technical-drawing', label: 'חזרה לשיעורי השרטוט' });
     setTitle('פקודות AutoCAD');
     app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-    import('./autocad.mjs?v=cadStart2').then(async ({ commandPage }) => {
+    import('./autocad.mjs?v=cadDirect1').then(async ({ commandPage }) => {
       const page = await commandPage(rest, norm);
       if (hash !== location.hash) return;
       if (!page) return showNotFound();
@@ -1173,7 +1173,7 @@
     renderResults(raw, quick(), found, numbered ? [] : null);
     if (numbered) return;
     const entries = ensureTextIndex();
-    const commands = import('./autocad.mjs?v=cadStart2').then(m => m.searchCommands(norm, raw)).catch(() => []);
+    const commands = import('./autocad.mjs?v=cadDirect1').then(m => m.searchCommands(norm, raw)).catch(() => []);
     const guides = showGuides ? import('./guides.mjs').then(m => m.searchGuides(norm, raw)).catch(() => []) : [];
     // Direct links must work while the longer lesson texts are still downloading.
     if (!examData) {
@@ -1318,6 +1318,7 @@
       window.scrollTo(0, 0);
       return;
     }
+    if (parts[0] === 'autocad' && parts[1] === 'first-line') { location.replace('#/autocad/line'); return; }
     if (parts[0] === 'autocad') return showCommands(parts.slice(1));
     if (parts[0] === 'exams' || parts[0] === 'guides') {
       const guides = parts[0] === 'guides';

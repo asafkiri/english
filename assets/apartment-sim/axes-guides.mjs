@@ -1,11 +1,11 @@
 // The local origin of win 100 is its lower left corner. A clockwise quarter turn
 // maps (x,y) to (y,-x), putting that corner at the upper left of the wall opening.
 export function axesGuide({builder,rectangle,line,palette,windowParts,block}) {
-  const id='axes', name='X, Y, Z', he='הארכת חלון בלי לשנות את העובי';
+  const id='axes', name='Scale X', he='שינוי אורך חלון בלי לשנות את העובי';
   return {
-    id,name,he,group:'blocks',icon:'tool-axes',path:'win 100',keys:'XYZ',direct:true,showShortcut:false,
-    aliases:['צירים','הכרת הצירים','ציר X','ציר Y','ציר Z','צירי הבלוק','צירי השרטוט','עומק חלון','עובי חלון','מקדם הגדלה','Scale X','Scale Y','Scale Z','חלון מסובב','win 100','קואורדינטות','axes','שינוי גודל חלון','הארכת חלון'],
-    does:'נאריך חלון מ־100 ל־160 ס״מ ונשאיר את העובי כמו שהוא.',
+    id,name,he,group:'blocks',icon:'tool-axes',path:'Properties › Geometry',keys:'XYZ',direct:true,showShortcut:false,
+    aliases:['X, Y, Z','הארכת חלון בלי לשנות את העובי','צירים','הכרת הצירים','ציר X','ציר Y','ציר Z','צירי הבלוק','צירי השרטוט','עומק חלון','עובי חלון','מקדם הגדלה','Scale X','Scale Y','Scale Z','חלון מסובב','win 100','קואורדינטות','axes','שינוי גודל חלון','הארכת חלון'],
+    does:'בדוגמה מאריכים חלון מסוג win 100 מ־100 ל־160 ס״מ.',
     steps:[
       ['Home › Block › Insert ▾','פותחים Recent Blocks. ב־Options מסמנים Insertion Point, Scale ו־Rotation. ברשימה בוחרים Scale כדי לשנות כל כיוון בנפרד.'],
       ['win 100','לוחצים על החלון. מצמידים את הפינה שלו לקצה השמאלי העליון של הפתח ולוחצים כשמופיע הריבוע של Endpoint.'],
@@ -13,9 +13,9 @@ export function axesGuide({builder,rectangle,line,palette,windowParts,block}) {
       ['Enter Y scale factor <use X scale factor>','מקלידים 1 ולוחצים Enter כדי לשמור על העובי. אם מופיעה גם שאלה על Z, מקלידים 1 ומאשרים.'],
       ['Specify rotation angle','בקיר האנכי שבהדמיה מקלידים מינוס 90 ולוחצים Enter. החלון מסתובב רבע סיבוב כלפי מטה.']
     ],
-    practice:'נסו להאריך את אותו חלון ל־120 ס״מ. הפעם הקלידו 1.2 ב־X ו־1 ב־Y. בדקו שהעובי נשאר 20 ס״מ.',
-    tips:['כדי למצוא מה להקליד ב־Scale מחלקים את המידה הרצויה במידה המקורית. משתמשים באותן יחידות לשתיהן.','הערך 1 שומר על הגודל המקורי. אם כבר שיניתם את העובי בעבר ורוצים לשמור עליו כמו שהוא עכשיו, השאירו את הערך הקיים ב־Properties.'],
-    trouble:['החלון כבר בשרטוט? בחרו אותו, לחצו עליו בלחצן הימני ופתחו Properties. תחת Geometry אפשר לשנות את Scale X בלבד.','העובי גדל בטעות ל־32 ס״מ? החזירו את Scale Y ל־1 כדי לחזור לעובי המקורי.','כל המידות משתנות יחד? בחרו Scale במקום Uniform Scale ובדקו שהבלוק מאפשר לשנות כל כיוון בנפרד.'],
+    practice:'שנו את אורך אותו חלון ל־120 ס״מ. הקלידו 1.2 ב־Scale X ולחצו Enter.',
+    tips:['בחלון הזה Scale X קובע את האורך גם כשהחלון מסובב.'],
+    trouble:['כל המידות משתנות יחד? בדקו שהבלוק מאפשר שינוי נפרד בכל כיוון. בזמן ההצבה בחרו Scale במקום Uniform Scale.','שיניתם בטעות את העובי? החזירו את הערך הקודם של Scale Y. אם העובי היה מקורי, הערך הוא 1.'],
     lessons:[['technical-drawing/1/ex-zigzag','שיעור 1 · תנועה לאורך הצירים'],['technical-drawing/3/use-scale-insert','שיעור 3 · התאמת חלון לפתח של 120 ס״מ']],
     sources:[['https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas%2Fdocumentation%2FACD%2F2014%2FENU%2Ffiles%2FGUID-E658D5E7-EE5C-4A06-BF34-F71CDB363A71-htm.html','Autodesk · מערכת הצירים בשרטוט'],['https://help.autodesk.com/cloudhelp/2020/ENG/AutoCAD-Core/files/GUID-E3413A03-8EEF-44D5-B5C7-8B345A9257FE.htm','Autodesk · אפשרויות הצבה בחלונית הבלוקים']],
     make(){
