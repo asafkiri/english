@@ -1,4 +1,4 @@
-import { summerB24Proofs } from './formula-summer-b-2024.mjs?v=summer24B1';
+import { summerB24Proofs } from './formula-summer-b-2024.mjs?v=summer24B2';
 import { summerB24ReformProofs } from './formula-summer-b-reform-2024.mjs?v=summer24BR1';
 import { springA25ReformProofs } from './formula-spring-a-reform-2025.mjs?v=spring25AR1';
 import { springA25Proofs } from './formula-spring-a-2025.mjs?v=spring25A1';
