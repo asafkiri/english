@@ -2,7 +2,7 @@ import {precisionGuides} from './precision-guides.mjs';
 import {basicGuides} from './basic-guides.mjs?v=save-pair1';
 import {drawGuides} from './draw-guides.mjs';
 import {modifyGuides} from './modify-guides.mjs';
-import {blockGuides} from './block-guides.mjs';
+import {blockGuides} from './block-guides.mjs?v=axes1';
 import {annotateGuides} from './annotate-guides.mjs';
 
 // Short recordings for the commands folder: each shows one AutoCAD command on a small drawing, from the button to the result.

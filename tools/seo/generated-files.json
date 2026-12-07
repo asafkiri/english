@@ -7,6 +7,7 @@
     "autocad/array-grips/index.html": "7464381aa1b5b8d15abb00aad5a5f2f7e43c58479a6e611bc1dd80b8d9d468ee",
     "autocad/array-polar/index.html": "f47102f4d484016ee6252a44ffecfa5cb358a823f500eb674d584d29bc2f3948",
     "autocad/array/index.html": "c25fbcccaec86d033738be730e8538b2fe597a965c7095163054a5c4395bb4e8",
+    "autocad/axes/index.html": "6f1aa7a38b71837ef768908c9b70b20c95538a8b100b4063066e78ccb7e4f065",
     "autocad/break/index.html": "0188a5c21ba7c555544446c753f519a6d631779a1868b8647ff935386d1b1ac7",
     "autocad/center/index.html": "4a93abed6c5671472021a891784b2a7051e62521759eafca2e38086989c9cb72",
     "autocad/circle-2p/index.html": "4d2cfcf341eb134d23de0bdc9c06d32258cdd6ef4fca45e4b3254022aca90e2a",
@@ -38,7 +39,7 @@
     "autocad/from/index.html": "dfdd432c86489b31c426915b11aaebaa72718410575fb84b3e3fd1238ebc729f",
     "autocad/geometric-center/index.html": "e51ab28f425d6bdbecc253e6e8c177f1b93a2ee6ab9bc79dee710add0e0faf17",
     "autocad/grid-snap/index.html": "83ded2e2d36b95f935e334a310e16a673632090ed44d4f875f04dad93a715918",
-    "autocad/index.html": "134f19aeddf10ab14aadce7b9681a3e5e0823bb429c1b4552053e5d69b9e4bc0",
+    "autocad/index.html": "09e777d5e47f3b564806222921f50c812325f03a4e86ec2844365d6e955ac690",
     "autocad/insert-scale/index.html": "b90f65d20bf5518fcf0632c6ea389368238df0ffd96aaed34daef7a96893a9d0",
     "autocad/insert/index.html": "2f25bd5f756f7e96785a8a434eb928a6490d414f306ce509d0b49e3875793e8b",
     "autocad/intersection/index.html": "b798553bdcf422600149aef917b5a67bce27b205f629fdcc56f868f02a6f939c",
@@ -322,11 +323,11 @@
     "power-systems/6/index.html": "eed3503694cea58db8621a696993a55928b7bccc2c56616fc01df2ddbafd2a85",
     "power-systems/7/index.html": "63b98e219b2848cd23e722da9a37cc6a8e572b12e432fc1424f7631fb5947e42",
     "power-systems/index.html": "c5be62455eff1bee4748b4498f56d09183afc1f8354cff294b49f74a28ff18bd",
-    "sitemap.xml": "59fb5997288066cb1b109e50d046eccd9e5153e98dac6a088ac056b6b1685742",
-    "study/index.html": "5a4e8539cab9ee62afbfdcb2ce5622228907d3fadfa71332264dae1c1c5f8bb4",
+    "sitemap.xml": "5b495fd79693c061380df7c681154726eb200bd31cd99389158ebc48accd2f39",
+    "study/index.html": "af14c08863f18e5ccc2fefb1267a06fb89f1699491cffa7bc0c2dd532f6a36c7",
     "technical-drawing/1/index.html": "1aec4c001cbc592e7fa6ac0dac41fb614ef0eee04eb4fa278fb9800e5866018a",
     "technical-drawing/2/index.html": "e0d0d36aca38addf6d3654f494ca52a8618f191fb09957d4ecfb6eba24f3e643",
-    "technical-drawing/3/index.html": "1a64564ac65a83cc3ea0a80e39a16fc5ca6caccc0683c82ade2c9bd1453f6423",
+    "technical-drawing/3/index.html": "da7bec5b49324c9a121ebfc8ba1ba729c088e85c49468fd15bc5c29d6cfdd952",
     "technical-drawing/index.html": "9c581dcd1fa315fd4813986b3283676df732520c6d13498f0c6da337c378b452"
   }
 }

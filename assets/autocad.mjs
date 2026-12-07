@@ -1,7 +1,8 @@
+import {axesLab,mountAxesLab} from './axes-lab.mjs';
 import {filePictures} from './apartment-sim/save-example.mjs';
 import {shape} from './apartment-sim/geometry.mjs';
 import {coordinateGuideMarkup} from './apartment-sim/dynamic-input-example.mjs?v=dyn-full3';
-import {guides, recording} from './apartment-sim/commands.mjs?v=save-pair1';
+import {guides, recording} from './apartment-sim/commands.mjs?v=axes1';
 import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=save-pair1';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
@@ -11,6 +12,7 @@ const root = '#/autocad';
 const heading = 'פקודות AutoCAD';
 
 export const groups = [
+  {id:'foundations',title:'מושגי יסוד והבנת התוכנה',lead:'מתחילים בכיוונים ובמידות. משנים ערך ורואים מה קורה בשרטוט.'},
   {id: 'basics', title: 'צעדים ראשונים', lead: 'פותחים שרטוט, לומדים לנוע בו ובוחרים בדיוק מה לערוך.'},
   {id: 'draw', title: 'קווים, מלבנים, מעגלים וקשתות', ribbon: 'Draw', lead: 'פקודות שיוצרות צורות חדשות.'},
   {id: 'snaps', title: 'הצמדות', ribbon: 'Object Snap', lead: 'מוצאים נקודה מדויקת גם כשהיא לא מסומנת בשרטוט.'},
@@ -170,7 +172,10 @@ const glyph = (id, cls) => `<svg class="dia ${cls}" aria-hidden="true" focusable
 const title = c => `<bdi dir="ltr">${esc(c.name)}</bdi> · ${esc(c.he)}`;
 
 // Share the same tool drawings as the lessons. A symbol used in both appears only once.
+export {axesReading} from './axes-lab.mjs';
+export const axesSymbol = `<symbol id="tool-axes" viewBox="0 0 32 32"><g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="#cf553f" d="M12 20l16 7m-6 1 6-1-3-5"/><path stroke="#159569" d="M12 20 3 26m1-6-1 6 6 1"/><path stroke="#378dde" d="M12 20V3m-4 5 4-5 4 5"/></g></symbol>`;
 const extraSymbols = basicSymbols + `
+  ${axesSymbol}
   <symbol id="tool-layout" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="M2 5h28v22H2zM6 9h20v11H6zM17 23h10"/></symbol>
   <symbol id="tool-print" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="M8 12V3h16v9M8 23H3V12h26v11h-5M8 18h16v11H8zM24 15h1"/></symbol>`;
 let symbols;
@@ -240,7 +245,7 @@ function indexPage(defs, norm) {
   return {
     title: heading, back: {href: course.href, label: 'חזרה לשיעורי השרטוט'},
     html: `${defs}<article class="cmd-index"><header class="page-head">${courseLink}<h1 tabindex="-1">${heading}</h1>
-      <p>פתחו קבוצה ובחרו פעולה לתרגול. לכל פעולה יש הדמיה קצרה והסבר.</p>
+      <p>פתחו קבוצה ובחרו מושג או פעולה לתרגול. בכל מדריך יש הסבר והדמיה קצרה.</p>
       <div class="cmd-count">
         ${next ? `<a class="btn cmd-resume" href="${root}/${next.id}">${count ? 'להמשך התרגול' : 'מתחילים כאן'} · <bdi>${title(next)}</bdi></a>`
           : '<strong>תרגלתם את כל הפעולות! אפשר לבחור כל פעולה לחזרה.</strong>'}
@@ -296,7 +301,9 @@ function commandHtml(c, defs) {
         ${c.showShortcut===false?'':`<span class="chip"><kbd><bdi>${esc(c.keys)}</bdi></kbd>${c.direct ? '' : ' ואז <kbd>Enter</kbd>'}</span>`}
         <span class="chip">${esc(group.title)}</span></p>
     </header>
-    ${saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=save-pair1">
+    ${c.id==='axes'?axesLab()+'<h2 class="ax-demo">כך מציבים את החלון באוטוקאד</h2>':''}
+    ${c.id==='insert-scale'?'<p><a href="#/autocad/axes">מה משנים הצירים של החלון? נסו לסובב ולהאריך אותו</a></p>':''}
+    ${saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=axes1">
       ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>`}
     <div class="cmd-body">
       <section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">${saving.includes(c.id)?'<bdi>'+esc(c.name)+'</bdi> · ':''}שלב אחרי שלב</h2>
@@ -327,6 +334,7 @@ export async function commandPage(parts, norm = text => text.trim().toLowerCase(
     title: `${command.name} · ${command.he}`, back: {href: root, label: 'חזרה לפקודות'},
     html: commandHtml(command, defs),
     setup(page) {
+      if(command.id==='axes')mountAxesLab(page);
       const button = page.querySelector('[data-learned]');
       const show = () => {
         const on = learned().has(command.id);
