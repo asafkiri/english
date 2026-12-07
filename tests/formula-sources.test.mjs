@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2023,'summer-a',[24,22,56,33,36,31,49,36],
+    ['ניסוי קצר','רוחב המשולש','צפיפות זרם אחידה','משפט מילמן','חוצה הזווית','טבלה 90.4','שיקוף עכבה','שורש שלישי']],
   [2023,'summer-b',[45,46,38,22,18,28,38,23],
     ['זרם נקוב','שעות הטעינה','המרחק הנגדי','צמוד הזרם','שיקוף','טבלה 5','חצי מחזור','הקוסינוס הרביעי']],
   [2024,'spring-a',[27,20,64,55,42,45,84,42,21],
@@ -654,4 +656,78 @@ test('Summer B 2023 separates fuse and breaker cases and checks the half-cycle c
   assert.ok(Math.abs(2*E(L/2)+E(1.5*L)-45)<1e-6);
   assert.ok(summer23BHelp(8,17).includes((E(7.5)+2*E(Math.hypot(7.5,L))).toFixed(2)));
   assert.match(summer23BHelp(8,12),/<svg [^>]*role="img"/);
+});
+
+const summer23A = JSON.parse(readFileSync(new URL('../content/exams/2023/summer-a.json',import.meta.url)));
+function summer23AHelp(number,index) {
+  const rows=[...summer23A[number-1].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
+  return formulaHelp(rows[index][1].replaceAll('&amp;', '&'), '2023-summer-a-'+number);
+}
+
+test('Summer A 2023 averages the train loss over the section before reporting energy',()=>{
+  const length=30/4, hours=2*30/30, current=4*200/5;
+  const area=current**2*.02*length**2/2;
+  const kWh=2*area/length*hours/1000;
+  assert.equal(kWh,7.68);
+  assert.ok(summer23AHelp(2,16).includes((64*kWh).toFixed(2)));
+  assert.ok(!summer23A[1].solution.includes('45.61'));
+  assert.match(summer23AHelp(2,9),/A\/L/);
+  assert.match(summer23AHelp(2,9),/<svg [^>]*role="img"/);
+  assert.ok(summer23AHelp(2,8).includes(String(kWh)));
+  assert.ok(summer23A[1].solution.includes(kWh+' kWh</bdi>'));
+  assert.ok(!summer23A[1].solution.includes('57.6 kWh</bdi>'));
+  assert.ok(summer23AHelp(2,17).includes(((41920+64*kWh)/1000).toFixed(2)));
+});
+
+test('Summer A 2023 derives neutral displacement and checks compensation and grouping assumptions',()=>{
+  assert.match(summer23AHelp(4,12),/I_1\+I_2\+I_3=0/);
+  assert.match(summer23AHelp(4,24),/צמוד/);
+  const c=(40*.008+65*.2)*1e-6, leq=1/(3*(100*Math.PI)**2*c);
+  assert.ok(summer23AHelp(5,25).includes((1/(1/leq-1/.5)).toFixed(5)));
+  assert.equal(summer23AHelp(6,16),summer23AHelp(6,27));
+  for(const [row,k] of [[17,.70],[29,.79]])
+    assert.ok(summer23AHelp(6,row).includes((500/(3*.95*k)).toFixed(2)));
+});
+
+test('Summer A 2023 distinguishes pole voltage from line magnitude difference and checks street geometry',()=>{
+  const drop=400*.6*(.078-.068);
+  assert.ok(summer23AHelp(7,45).includes((drop*Math.sqrt(1-.93**2)).toFixed(2)));
+  assert.ok(summer23AHelp(7,48).includes((drop/Math.sqrt(3)).toFixed(2)));
+  const h=8, half=Math.sqrt((2*5500*h/25)**(2/3)-h*h);
+  const help=summer23AHelp(8,7);
+  assert.match(help,/<svg [^>]*role="img"/);
+  assert.ok(help.includes((2*half).toFixed(2)));
+  assert.ok(summer23AHelp(8,10).includes(Math.hypot(half,4).toFixed(4)));
+});
+
+test('Summer A 2023 links every displayed row and keeps the derivations specific to this sitting',()=>{
+  const explanations=new Set();
+  for(const {number,solution} of summer23A) {
+    const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
+    for(const [,tex] of rows) {
+      const help=formulaHelp(tex.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'),'2023-summer-a-'+number);
+      assert.ok(help,'Missing explanation in question '+number+' for '+tex);
+      explanations.add(help);
+    }
+  }
+  assert.equal(explanations.size,133);
+});
+
+test('Summer A 2023 checks transformer fault current, capacitor rating and feeder losses before rounding',()=>{
+  const rt=8600*400**2/1250000**2;
+  const z=Math.hypot(rt,400**2/125e6+Math.sqrt((.062*400**2/1250000)**2-rt**2));
+  const ik=1.1*400/(Math.sqrt(3)*z*1000);
+  assert.ok(summer23A[0].solution.includes(ik.toFixed(3)+' kA'));
+  const qc=[[250,.85],[160,.9],[120,.83],[135,.8]].reduce((q,[s,pf])=>
+    q+s*(Math.sqrt(1-pf**2)-pf*Math.tan(Math.acos(.94))),0)*(480/400)**2;
+  assert.ok(summer23A[0].solution.includes(qc.toFixed(2)+' kvar'));
+  let re=0,im=0,loss=0;
+  for(const [length,area,current,pf,sign] of [
+    [10,10,3300/(230*.9),.9,-1],[35,16,25,.65,1],[25,35,9200/230,1,0],[15,50,36,.82,-1]
+  ]) {
+    re+=current*pf;
+    im+=sign*current*Math.sqrt(1-pf**2);
+    loss+=2*length/(58*area)*(re**2+im**2);
+  }
+  assert.ok(summer23A[2].solution.includes(loss.toFixed(2)));
 });

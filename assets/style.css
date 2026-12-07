@@ -1868,6 +1868,13 @@ html:has(.formula-window[open]) { overflow: hidden; }
 }
 @media print {
   body:has(.bank-answer) .site-header { display: none; }
+  /* Leave room for the question heading above tall scans on A4. */
+  .bank-original > .bank-page:first-of-type img {
+    width: auto;
+    max-width: 100%;
+    max-height: 210mm;
+    margin-inline: auto;
+  }
   .formula-open, .formula-window[open] { display: none !important; }
   .formula-row { padding: 0; min-height: 0; }
   .formula-row > .formula-trigger { overflow: visible; }
