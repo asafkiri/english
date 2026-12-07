@@ -70,6 +70,35 @@ export function basicGuides({builder, line, rectangle, view}) {
   }
 
   add({
+    id:'first-line', group:'foundations', name:'היכרות עם המסך', he:'קו ראשון',
+    icon:'cad-line', keys:'first-line', showShortcut:false, path:'Home › Draw › Line',
+    aliases:['מושגי יסוד','הבנת התוכנה','פעם ראשונה','איפה מתחילים','הכרת המסך','הקו הראשון שלי','מתחילים','סביבת העבודה'],
+    does:'נכיר את המסך דרך ציור של קו אחד. אפשר להתחיל בצפייה בלבד, גם בלי לפתוח את התוכנה.',
+    steps:[
+      [null,'למעלה, בלשונית Home, לוחצים על הסמל של הקו האלכסוני. מתחתיו כתוב Line.'],
+      [null,'בשטח השרטוט לוחצים פעם אחת בלחצן השמאלי. כאן הקו מתחיל. משחררים ומזיזים את העכבר.'],
+      [null,'לוחצים שוב במקום שבו הקו ייגמר. האורך והכיוון לא חשובים כרגע.'],
+      [null,'לוחצים Enter במקלדת כדי לסיים. נשאר קו אחד על המסך.']
+    ],
+    practice:'בשרטוט ריק נסו לצייר קו אחד. הזיזו את העכבר אחרי שסיימתם. אם הקו נשאר במקום, הצלחתם.',
+    tips:['בתחתית המסך נמצאת שורת הפקודות. היא אומרת מה לעשות עכשיו.','Specify first point מבקש לבחור את נקודת ההתחלה.','Specify next point מבקש לבחור את הנקודה הבאה. אם כבר ציירתם את הקו שרציתם, אפשר לסיים ב־Enter.'],
+    trouble:['עוד קו זז עם העכבר? התוכנה מחכה להמשך. לחצו פעם אחת על Enter.','לחצתם בטעות על כלי אחר? לחצו Esc כדי לצאת ממנו, ואז בחרו שוב Line.'],
+    sources:[['https://help.autodesk.com/cloudhelp/2022/ENU/AutoCAD-Core/files/GUID-E8C1190C-A26C-484C-ADDD-DDF81666F69F.htm','Autodesk · Line']],
+    lessons:[lesson(1,'new-drawing','פתיחת שרטוט ריק'),lesson(1,'ex-plus','המשך לקו באורך מדויק'),actionsLesson]
+  }, r=>{
+    const a=[4,12], b=[112,63], segment=line(a,b);
+    r.frame('נתחיל בקו אחד','תסתכלו על המסך. למעלה יש כפתורים, ובשטח הגדול שבאמצע מציירים.');
+    r.pick('Line','Draw','הסמל נראה כמו קו אלכסוני.',first);
+    r.frame('איפה כתוב מה לעשות עכשיו?', 'בשורה למטה כתוב Specify first point. התוכנה שואלת איפה הקו מתחיל.',{target:'prompt',mouse:'move'});
+    r.state.prompt=next;
+    r.click(a,'לוחצים פעם אחת בשרטוט','זו נקודת ההתחלה. עכשיו משחררים את הלחצן השמאלי.');
+    r.frame('מזיזים את העכבר בלי ללחוץ','קצה הקו זז עם העכבר. למטה כתוב Specify next point. עכשיו בוחרים איפה הקו ייגמר.',{point:b,mouse:'move',preview:[segment]});
+    const id=r.put(segment);
+    r.click(b,'לוחצים שוב','הקו הראשון מוכן. התוכנה מחכה לעוד נקודה כי אפשר להמשיך לצייר.',{recent:[id]});
+    r.end('Enter','מסיימים בלחיצה על Enter','נשאר קו אחד. אפשר להזיז את העכבר בלי להמשיך את הקו.',{recent:[id],point:b});
+  });
+
+  add({
     id: 'new', name: 'New', he: 'פתיחת שרטוט מטרי', icon: 'basic-new', keys: 'Ctrl+N', path: 'A › New › Drawing',
     aliases: ['Metric', 'Select template', 'Open with no Template', 'קובץ חדש', 'תבנית'],
     does: 'פותחים דף ריק לתרגיל ובוחרים את האפשרות המטרית של הכיתה.',

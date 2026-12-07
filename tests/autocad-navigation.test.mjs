@@ -61,11 +61,37 @@ test('both save guides offer the two recordings side by side with independent pr
   assert.equal(searchCommands(norm,'דיסקט עם עיפרון')[0][0],'save-as');
 });
 
-test('the first foundations guide connects the local axes, window exercise and lesson', async () => {
-  assert.equal(commands[0].id, 'axes');
+test('first visit introduces the screen with one line and no size entry', async () => {
+  assert.equal(commands[0].id,'first-line');
+  assert.equal(commands[0].group,'foundations');
+  assert.equal(searchCommands(norm,'Line')[0][0],'line');
+  assert.equal(searchCommands(norm,'מושגי יסוד')[0][0],'first-line');
+  const folder=await commandPage([]);
+  assert.match(folder.html,/cmd-resume" href="#\/autocad\/first-line"/);
+  const {html}=await commandPage(['first-line']);
+  assert.match(html,/כאן בוחרים כלי/);
+  assert.match(html,/href="#\/autocad\/new"/);
+  assert.doesNotMatch(html,/Scale X|win 100/);
+  const {recording}=await import('../assets/apartment-sim/commands.mjs');
+  const {frames}=recording('first-line');
+  assert.ok(frames.some(f=>f.target==='prompt' && f.prompt.includes('first point')));
+  assert.deepEqual(frames.filter(f=>f.mouse==='left' && f.point).map(f=>f.point),
+    [frames.at(-1).scene[0].a,frames.at(-1).scene[0].b]);
+  assert.equal(frames.at(-1).scene.length,1);
+  assert.equal(frames.at(-1).keys,'Enter');
+  assert.ok(!frames.some(f=>f.typed));
+});
+
+test('window resizing follows block insertion and keeps optional details folded', async () => {
+  const i=commands.findIndex(c=>c.id==='axes');
+  assert.equal(commands[i].group,'blocks');
+  assert.equal(commands[i-1].id,'insert-scale');
   assert.equal(searchCommands(norm, 'ציר Z')[0][0], 'axes');
   const {html} = await commandPage(['axes']);
   assert.match(html, /class="card axes-lab"/);
+  assert.match(html, /<details class="ax-more">/);
+  assert.match(html, /<details class="ax-placement">/);
+  assert.match(html, /אחרי ההארכה/);
   assert.match(html, /data-tilt="1"/);
   assert.match(html, /data-turn="1"/);
   assert.match(html, /data-answer="X"/);
