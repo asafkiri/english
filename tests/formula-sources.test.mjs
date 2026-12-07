@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
+    ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
   [2025,'spring-a-reform',[9,47,38,35,37,65,29,28,27],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מילמן','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
   [2025,'spring-a',[12,49,33,35,20,30,17,22,21],
@@ -88,6 +90,52 @@ for (const [year, paperName, counts, examples] of [
       }
     }
   });
+});
+
+test('summer 2024 B reform keeps the loop tester magnitude reading distinct from a phasor subtraction',()=>{
+  const questions=JSON.parse(readFileSync(new URL('../content/exams/2024/summer-b-reform.json',import.meta.url)));
+  const q=questions[2], id='2024-summer-b-reform-3';
+  const formula=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)]
+    .find(([,tex])=>tex.startsWith(raw`Z_{LT}=\frac{\textcolor`))[1];
+  const explanation=formulaHelp(formula,id);
+  assert.match(explanation,/גדלים/);
+  const v1=240-(.4*(30000/720)-.2*(-15000/720));
+  const i2=v1/Math.hypot(13.8,7.4);
+  const v2=i2*Math.hypot(13,7);
+  const indicated=(v1-v2)/i2;
+  const phasorLoop=Math.hypot(.8,.4);
+  assert.equal(v1.toFixed(5),'219.16667');
+  assert.equal(v2.toFixed(5),'206.65338');
+  assert.equal(indicated.toFixed(8),'0.89404024');
+  assert.equal(phasorLoop.toFixed(8),'0.89442719');
+  assert.ok(indicated<phasorLoop);
+});
+
+test('summer 2024 B reform separates nominal RMS, shock peak and the specified instantaneous current',()=>{
+  const questions=JSON.parse(readFileSync(new URL('../content/exams/2024/summer-b-reform.json',import.meta.url)));
+  const q=questions[3], id='2024-summer-b-reform-4';
+  const formula=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)]
+    .find(([,tex])=>tex.startsWith('i(t)='))[1];
+  const explanation=formulaHelp(formula,id);
+  assert.ok(explanation.includes(raw`C=-\sqrt2 I_k\sin\delta`));
+  assert.match(explanation,/תנאי ההתחלה/);
+  const w=2*Math.PI*50;
+  const rhv=22**2/45*.015+6*.18;
+  const xhv=22**2/350+22**2/45*.12+6*w*.0013;
+  const reflect=1000*(.4/22)**2;
+  const r=rhv*reflect+.5632+.07*230;
+  const x=xhv*reflect+Math.sqrt(4.48**2-.5632**2)+w*.33*.23;
+  const ik=400/(Math.sqrt(3)*Math.hypot(r,x)),tau=x/(w*r);
+  const delta=35*Math.PI/180-Math.atan2(x,r);
+  const periodic=t=>Math.SQRT2*ik*Math.sin(w*t+delta);
+  const decaying=t=>-Math.SQRT2*ik*Math.sin(delta)*Math.exp(-t/tau);
+  assert.equal(ik.toFixed(8),'6.69324750');
+  assert.equal((Math.SQRT2*1.2*ik).toFixed(8),'11.35881767');
+  assert.ok(Math.abs(periodic(0)+decaying(0))<1e-12);
+  assert.equal((periodic(.01)+decaying(.01)).toFixed(8),'4.72848841');
+  const peak=formulaHelp(raw`i_{\rm peak}=\sqrt2\cdot K_{sh}\cdot\lvert I_{k,B}\rvert`,id);
+  assert.match(peak,/תרומת המנוע/);
+  assert.equal(formulaHelp(formula,'2024-summer-b-4'),'');
 });
 
 test('spring 2025 A reform keeps generator starting power conditional and does not reuse the regular starting scenario',()=>{
