@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2024,'summer-a-reform',[21,20,15,36,13,33,35,23,21],
+    ['מתח שלוב','תקנה 8','זרם הצרכן','משולש ההספקים','סכום ההספקים','מינימום חומר','קבוע הזמן','סליל פטרסן','החזקה השלישית']],
   [2024,'summer-b',[29,24,11,34,26,54,60,19,20],
     ['האלקטרודה','תקנה 8(א)','צמוד הזרם','המקשר','זמן ניצול השיא','השורש השלילי','מתח תבנין','חוצה הזווית','החזקה השלישית']],
   [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
@@ -482,4 +484,16 @@ test('90624 shows the two symmetric light pairs beside the angle calculation', (
   assert.match(angles,/<svg role="img" aria-label=/);
   assert.match(angles,/7\.5 m/);
   assert.doesNotMatch(regular24Help(9,'P_1='),/מבט מהצד/);
+});
+
+test('97162 Summer A keeps the motor contribution when halving the fault current',()=>{
+  const E=1.1*3.6/Math.sqrt(3), R=.10276, X=.358069;
+  const J=5.5*.8/(Math.sqrt(3)*3.6*.9*.75);
+  const total=x=>Math.hypot(E*R/(R*R+x*x),E*x/(R*R+x*x)+J);
+  const questions=JSON.parse(readFileSync(new URL('../content/exams/2024/summer-a-reform.json',import.meta.url)));
+  const formulas=[...questions[6].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
+  const proof=formulaHelp(formulas.at(-1)[1],'2024-summer-a-reform-7');
+  const added=Number(proof.match(/=(0\.\d+)\\,\\Omega/)[1]);
+  assert.ok(Math.abs(total(X+added)-total(X)/2)<0.00001);
+  assert.ok(proof.includes((1000*added/(2*Math.PI*50)).toFixed(3)));
 });
