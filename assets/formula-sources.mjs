@@ -1,3 +1,4 @@
+import { summerA24Proofs } from './formula-summer-a-2024.mjs?v=summer24A1';
 import { summerAR24Proofs } from './formula-summer-a-reform-2024.mjs?v=summer24AR1';
 import { summerB24Proofs } from './formula-summer-b-2024.mjs?v=summer24B2';
 import { summerB24ReformProofs } from './formula-summer-b-reform-2024.mjs?v=summer24BR1';
@@ -130,13 +131,14 @@ const summerA26 = summerA26Proofs({key, book, rules, card, step, phase, current,
 const summerB26 = summerB26Proofs({key, book, rules, card, step, phase, current, percent, more, voltageDrop});
 const springA25 = springA25Proofs({key, book, rules, card, step, phase, current, percent, more, voltageDrop});
 const springA25Reform = springA25ReformProofs({key, book, rules, card, step, phase, current, percent, more, voltageDrop});
+const summerA24 = summerA24Proofs({key, book, rules, card, step});
 const summerAR24 = summerAR24Proofs({key, book, rules, card, step});
 const summerB24 = summerB24Proofs({key, book, rules, card, step});
 const summerB24Reform = summerB24ReformProofs({key, book, rules, card, step, phase, current, percent, more, voltageDrop});
 
 function proof(tex,id) {
   const k=key(tex);
-  const reviewed = springB.get(id)?.get(k) ?? summerA.get(id)?.get(k) ?? summerB.get(id)?.get(k) ?? spring26.get(id)?.get(k) ?? springB26.get(id)?.get(k) ?? summerA26.get(id)?.get(k) ?? summerB26.get(id)?.get(k) ?? springA25.get(id)?.get(k) ?? springA25Reform.get(id)?.get(k) ?? summerB24Reform.get(id)?.get(k) ?? summerB24.get(id)?.get(k) ?? summerAR24.get(id)?.get(k);
+  const reviewed = springB.get(id)?.get(k) ?? summerA.get(id)?.get(k) ?? summerB.get(id)?.get(k) ?? spring26.get(id)?.get(k) ?? springB26.get(id)?.get(k) ?? summerA26.get(id)?.get(k) ?? summerB26.get(id)?.get(k) ?? springA25.get(id)?.get(k) ?? springA25Reform.get(id)?.get(k) ?? summerB24Reform.get(id)?.get(k) ?? summerB24.get(id)?.get(k) ?? summerAR24.get(id)?.get(k) ?? summerA24.get(id)?.get(k);
   if (reviewed) return reviewed;
   const local=id===regular || id===reform;
   if (/^\\DeltaU(?:_\{(?:AB|CD)\})?(?:\\approx|\\simeq|=)\\frac\{P(?:_\{AB\})?R\+Q(?:_\{AB\})?X\}\{U(?:_[Ln])?\}$/.test(k)) return voltageDrop(id);
