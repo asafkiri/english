@@ -1867,7 +1867,9 @@ html:has(.formula-window[open]) { overflow: hidden; }
   .formula-scroll > .tex-block .katex { filter: brightness(2.2) saturate(.7); }
 }
 @media print {
-  body:has(.bank-answer) .site-header { display: none; }
+  /* Screen controls can otherwise occupy an extra sheet after the solution. */
+  body:has(.bank-answer) :is(.site-header, .site-contact),
+  .bank-answer ~ :is(.study-question-flags, .bank-topics, .bank-nearby) { display: none; }
   /* Leave room for the question heading above tall scans on A4. */
   .bank-original > .bank-page:first-of-type img {
     width: auto;
