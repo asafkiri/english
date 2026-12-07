@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2023,'spring-b',[25,29,32,36,20,27,7,19],
+    ['טבלה 90.6','מאמץ כפיפה','עכבת השנאי','צמוד הזרם','במרחק הנגדי','הזרם הקיבולי','גבול החימום','החזקה השלישית']],
   [2023,'summer-a',[24,22,56,33,36,31,49,36],
     ['ניסוי קצר','רוחב המשולש','צפיפות זרם אחידה','משפט מילמן','חוצה הזווית','טבלה 90.4','שיקוף עכבה','שורש שלישי']],
   [2023,'summer-b',[45,46,38,22,18,28,38,23],
@@ -730,4 +732,73 @@ test('Summer A 2023 checks transformer fault current, capacitor rating and feede
     loss+=2*length/(58*area)*(re**2+im**2);
   }
   assert.ok(summer23A[2].solution.includes(loss.toFixed(2)));
+});
+
+const spring23B = JSON.parse(readFileSync(new URL('../content/exams/2023/spring-b.json',import.meta.url)));
+function spring23Rows(n) {
+  return [...spring23B[n-1].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)]
+    .map(([,tex])=>tex.replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>'));
+}
+test('Spring B 2023 links every line to the correct context, including both zero CT readings',()=>{
+  const unique=new Set();
+  for (const {number} of spring23B) {
+    for (const line of spring23Rows(number)) {
+      const help=formulaHelp(line,'2023-spring-b-'+number);
+      assert.ok(help,line);
+      unique.add(help);
+      for (const svg of help.match(/<svg [^>]*>/g) || []) assert.match(svg,/role="img" aria-label="[^"]+"/);
+    }
+  }
+  assert.equal(unique.size,91);
+  assert.match(formulaHelp(raw`I_\Sigma=I_R=0\ \mathrm A`,'2023-spring-b-6'),/מצב תקין עם נגד/);
+  assert.match(formulaHelp(raw`I_\Sigma=I_L=0\ \mathrm A`,'2023-spring-b-6'),/מצב תקין עם סליל/);
+  assert.equal(formulaHelp(raw`I_\Sigma=I_L=0\ \mathrm A`,'2023-spring-a-6'),'');
+  const rows=spring23Rows(4);
+  assert.match(formulaHelp(rows.find(t=>t.startsWith('Q\\approx')),'2023-spring-b-4'),/הענף השלישי/);
+  assert.match(formulaHelp(rows.find(t=>t.includes('45.619')),'2023-spring-b-4'),/בפיתגורס/);
+  assert.match(formulaHelp(rows.find(t=>t.includes('I_1-I_2')),'2023-spring-b-4'),/צומת המשולש/);
+  assert.ok(rows.findIndex(t=>t.startsWith('I_k='))<rows.findIndex(t=>t.includes('Z_1^*')));
+});
+
+test('Spring B 2023 derives transformer impedance and unbalanced delta line current from phase currents',()=>{
+  const E=400/Math.sqrt(3), In=1250000/(Math.sqrt(3)*400), base=1000*E/In;
+  assert.equal(base.toFixed(3),'128.000');
+  assert.ok(spring23B[2].solution.includes(In.toFixed(2)));
+  let P=0,Q=0;
+  const I=[[2.8,1.2,0],[2.6,.7,-120],[5.4,-1.3,120]].map(([r,x,deg])=>{
+    const a=deg*Math.PI/180, u=E*Math.cos(a), v=E*Math.sin(a), z2=r*r+x*x;
+    const re=(u*r+v*x)/z2, im=(v*r-u*x)/z2;
+    P+=(u*re+v*im)/1000;
+    Q+=(v*re-u*im)/1000;
+    assert.ok(spring23B[3].solution.includes(Math.hypot(re,im).toFixed(3)));
+    return [re,im];
+  });
+  const line=Math.hypot(I[0][0]-I[1][0],I[0][1]-I[1][1])/(22000/E);
+  for (const value of [P,Q,P/Math.hypot(P,Q),line]) assert.ok(spring23B[3].solution.includes(value.toFixed(3)));
+  assert.equal(line.toFixed(3),'1.406');
+});
+
+test('Spring B 2023 checks cable limits, thermal area, ring, neutral current, loop and point lighting',()=>{
+  const has=(n,v,d)=>assert.ok(spring23B[n-1].solution.includes(v.toFixed(d)),n+' missing '+v.toFixed(d));
+  has(1,1.45*2*326*.91*.75,2);
+  has(1,1.3*400,0);
+  const fault=1.1*400/Math.sqrt(3)/Math.hypot(.028,.006);
+  has(2,fault*Math.sqrt(3)/176,2);
+  const loads=[[566,.5],[395,.78],[465,-.8],[1100,.6]].map(([p,pf])=>[p,Math.sign(pf)*p*Math.tan(Math.acos(Math.abs(pf)))]);
+  const moment=[0,1].map(k=>{
+    const oa=loads.reduce((sum,s,i)=>sum+s[k]*[660,305,245,200][i]/745,0);
+    const od=loads.reduce((sum,s)=>sum+s[k],0)-oa;
+    return 200*od+45*(od-loads[3][k]);
+  });
+  has(5,moment[0]/(58*(6.6*198-.00012*moment[1])),4);
+  has(5,(moment[0]/232+.00012*moment[1])/6.6,2);
+  const u=24000/Math.sqrt(3), omega=100*Math.PI, ic=3*omega*10.05e-6*u;
+  has(6,Math.hypot(u/35,ic),2);
+  has(6,ic-u/(omega*.4),2);
+  has(7,400/Math.sqrt(3)/Math.hypot(.544,.203),2);
+  const flux=163*150/1000, h=Math.sqrt(275*flux/112);
+  const lux=(x,i)=>i*flux*Math.cos(Math.atan(Math.hypot(x,7.5)/h))**3/h**2;
+  has(8,4*lux(17.5,270),5);
+  has(8,2*(lux(0,300)+lux(35,100)),2);
+  has(8,150*50/(4*lux(17.5,270)),2);
 });
