@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2024,'spring-b',[23,20,18,27,18,19,22,39,21],
+    ['מרכז עומסים','זמן החזר','זרם השוואה','מינימום חומר','הסטת נקודת הכוכב','מתח המופע','בדיקת תהודה','שיקוף עכבה','משושה משוכלל']],
   [2024,'summer-a',[42,19,18,26,34,36,25,17,26],
     ['גנרטור','רשת ההארקה','הספק הממיר','החזר השקעה','הפסדי הנחושת','מינימום חומר','מתח תבנין','סליל הכיבוי','הזווית ביחס לאנך']],
   [2024,'summer-a-reform',[21,20,15,36,13,33,35,23,21],
@@ -526,4 +528,46 @@ test('Summer A 90624 explains the extra grid voltage and measures the lighting a
   const angle = regularA24Help(9,6);
   assert.match(angle,/<svg role="img" aria-label=/);
   assert.ok(angle.includes((Math.atan(Math.hypot(3.5,2.5)/3.8)*180/Math.PI).toFixed(2)));
+});
+
+const spring24B = JSON.parse(readFileSync(new URL('../content/exams/2024/spring-b.json', import.meta.url)));
+function spring24BHelp(number, index) {
+  const rows = [...spring24B[number-1].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
+  return formulaHelp(rows[index][1].replaceAll('&amp;', '&'), '2024-spring-b-'+number);
+}
+
+test('Spring B 90624 starts with the measured impedances and keeps the conjugate shortcut optional', () => {
+  const s=spring24B[4].solution;
+  const first=s.indexOf('מוצאים כל עכבה לפי חוק אוהם');
+  const shortcut=s.indexOf('<summary>דרך נוספת בעזרת ההספק הצמוד');
+  assert.ok(first>=0 && shortcut>first);
+  const y=[[.92376,18.195],[.56327,32.860],[1.35847,41.410]];
+  const component=f=>y.reduce((sum,[z,angle])=>sum+f(angle*Math.PI/180)/z,0);
+  const re=component(Math.cos), im=-component(Math.sin);
+  assert.ok(s.slice(first,shortcut).includes(re.toFixed(5)+' − '+(-im).toFixed(5)+'i'));
+  assert.equal((135.9311/Math.hypot(re,im)).toFixed(2),'38.24');
+  assert.match(spring24BHelp(5,8),/חוק אוהם/);
+  assert.match(spring24BHelp(5,12),/הספק/);
+});
+
+test('Spring B 90624 distinguishes the pole and cabinet limits and shows the inscribed triangle', () => {
+  const triangle=spring24BHelp(9,3);
+  assert.match(triangle,/<svg role="img" aria-label=/);
+  assert.ok(triangle.includes(Math.sqrt(100**2-50**2).toFixed(2)));
+  const pole=spring24BHelp(9,17), cabinet=spring24BHelp(9,19);
+  assert.match(pole,/תקנה 49/);
+  assert.match(cabinet,/תקנה 39\(ג\)/);
+  assert.equal(pole,spring24BHelp(9,18));
+  assert.equal(cabinet,spring24BHelp(9,20));
+});
+
+test('Spring B 90624 explains opposite-end distances and both possible phase references', () => {
+  const split=spring24BHelp(3,8);
+  assert.ok(split.includes('210I_B+155I_{CF}+80I_D'));
+  const current=spring24BHelp(8,38);
+  for (const shift of [-120,0]) {
+    const beta=(15+shift-61.0744)*Math.PI/180;
+    const amps=Math.SQRT2*6.27285*(Math.sin(216*Math.PI/180+beta)-Math.sin(beta)*Math.exp(-12/5.76009));
+    assert.ok(current.includes(amps.toFixed(2)));
+  }
 });
