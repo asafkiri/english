@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2023,'summer-b',[45,46,38,22,18,28,38,23],
+    ['זרם נקוב','שעות הטעינה','המרחק הנגדי','צמוד הזרם','שיקוף','טבלה 5','חצי מחזור','הקוסינוס הרביעי']],
   [2024,'spring-a',[27,20,64,55,42,45,84,42,21],
     ['זרם נקוב','יחס ליפופים','הכפלת מתח','צפיפות זרם','משוואת הצומת','סליל הכיבוי','טבלה 90.6','שיקוף עכבה','הזווית נמדדת']],
   [2024,'spring-b',[23,20,18,27,18,19,22,39,21],
@@ -608,4 +610,48 @@ test('Spring A 90624 derives horizontal illuminance and keeps unknown return imp
   assert.ok(spring24AHelp(9,5).includes((2*near+4*far).toFixed(2)));
   assert.match(spring24AHelp(9,17),/R_B\+Z_s/);
   assert.match(spring24AHelp(9,20),/חלופה/);
+});
+
+const summer23B = JSON.parse(readFileSync(new URL('../content/exams/2023/summer-b.json',import.meta.url)));
+function summer23BHelp(number,index) {
+  const rows=[...summer23B[number-1].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
+  return formulaHelp(rows[index][1].replaceAll('&amp;', '&'), '2023-summer-b-'+number);
+}
+
+test('Summer B 2023 derives the conjugate shortcut from the phase reference and Ohm’s law',()=>{
+  const s=summer23B[3].solution;
+  const u=400/Math.sqrt(3), i=u/Math.hypot(2,2), p=u*i*Math.cos(Math.PI/4)/1000;
+  const start=s.indexOf(i.toFixed(5)), product=s.indexOf(String.raw`\underline U_1\underline I_1^*`,start);
+  assert.ok(start>0 && product>start && s.indexOf('מאיפה מגיע המתח בריבוע',product)>product);
+  assert.ok(s.slice(product).includes(p.toFixed(5)+'+'+p.toFixed(5)+'i'));
+  assert.match(summer23BHelp(4,7),/חוק אוהם/);
+  assert.match(summer23BHelp(4,12),/2.4\+16i/);
+  const left=Math.hypot(.085197+.488998,2.129925-3.259984);
+  assert.ok(summer23BHelp(4,20).includes(((.085197+.488998)/left).toFixed(3)));
+});
+
+test('Summer B 2023 explains opposite ring distances, the two source models and both sides of the resistor',()=>{
+  const fromA=([325,560,280,854].reduce((s,p,k)=>s+p*[4.35,1.85,1.05,.20][k],0))/4.90;
+  assert.ok(summer23BHelp(3,6).includes(fromA.toFixed(4)));
+  assert.match(summer23BHelp(3,2),/<svg [^>]*role="img"/);
+  assert.match(summer23BHelp(1,34),/מקור משותף/);
+  assert.match(summer23BHelp(1,38),/עצמאיים/);
+  assert.equal(summer23BHelp(5,1),summer23BHelp(5,6));
+  const i=.5*20e6/(Math.sqrt(3)*15000);
+  const r=15000/(Math.sqrt(3)*100**2*i);
+  assert.ok(summer23BHelp(5,14).includes(r.toFixed(5)));
+  assert.ok(summer23BHelp(5,17).includes((r*100**2).toFixed(1)));
+});
+
+test('Summer B 2023 separates fuse and breaker cases and checks the half-cycle current and lighting geometry',()=>{
+  for(const [row,k] of [[15,.5],[17,.6],[27,.7]])
+    assert.ok(summer23BHelp(6,row).includes((6*253*.91*k).toFixed(row===17?3:2)));
+  assert.match(summer23BHelp(6,23),/לדוגמה בלבד/);
+  const delta=(90-89.535529)*Math.PI/180;
+  const current=-Math.SQRT2*59.74553*Math.sin(delta)*(1+Math.exp(-.01/.392649));
+  assert.ok(summer23BHelp(7,37).includes(current.toFixed(5)));
+  const L=20.19501975, E=d=>900000/(100+d*d)**2;
+  assert.ok(Math.abs(2*E(L/2)+E(1.5*L)-45)<1e-6);
+  assert.ok(summer23BHelp(8,17).includes((E(7.5)+2*E(Math.hypot(7.5,L))).toFixed(2)));
+  assert.match(summer23BHelp(8,12),/<svg [^>]*role="img"/);
 });
