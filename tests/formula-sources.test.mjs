@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2022,'spring-b',[31,37,29,36,27,46,24,54],
+    ['לולאת התקלה','מקדם הקיבוץ','שיקוף עכבה','תהודה טורית','צמוד הזרם','המרחק הנגדי','היפוך נקודות הייחוס','החזקה השלישית']],
   [2022,'summer-a',[12,19,55,0,20,89,31,6],
     ['החזקה השלישית','במרחק הנגדי','שיקוף עכבה',null,'חוצה הזווית','נגד הפריקה','מקדם הקיבוץ','מחלק מתח']],
   [2022,'summer-b',[44,35,65,70,24,46,28,7],
@@ -1090,4 +1092,141 @@ test('Summer A 2022 checks coil compensation, all discharge times, protection an
   const min=.9*400/Math.sqrt(3)/Math.hypot(2*rc,12+2*.96);
   has22A(7,(143*150/(min*1000/5))**2,1);
   has22A(8,50*5/(400/Math.sqrt(3)-50),3);
+});
+
+const spring22B=JSON.parse(readFileSync(new URL('../content/exams/2022/spring-b.json',import.meta.url)));
+function inSpring22B(number,value,places) {
+  const expected=value.toFixed(places);
+  assert.ok(spring22B[number-1].solution.replaceAll('−','-').includes(expected),'Q'+number+' missing '+expected);
+}
+
+test('Spring B 2022 links every displayed line in its own question, including continuation lines',()=>{
+  const cards=new Set();
+  let total=0;
+  for (const {number,solution} of spring22B) {
+    const id='2022-spring-b-'+number;
+    for (const [,line] of solution.matchAll(/<div class="tex-block">([\s\S]*?)<\/div>/g)) {
+      const tex=line.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
+      const help=formulaHelp(tex,id);
+      assert.ok(help,id+' '+tex);
+      assert.doesNotMatch(help,/#(?:imp|branches|lc|conj|ring|sign|neutral|poles|light|pow)\b/);
+      for (const svg of help.match(/<svg [^>]*>/g)||[]) assert.match(svg,/role="img" aria-label="[^"]+"/);
+      cards.add(help);
+      total++;
+    }
+  }
+  assert.equal(total,284);
+  assert.equal(cards.size,155);
+  const line='\\sum (U_m-V)Y_m=0';
+  assert.match(formulaHelp(line,'2022-spring-b-5'),/אחרי ניתוק האפס/);
+  assert.equal(formulaHelp(line,'2022-spring-a-5'),'');
+  assert.match(formulaHelp('=31.04\\,A','2022-spring-b-4'),/מחסרים היגבים/);
+});
+
+test('Spring B 2022 distinguishes fault loops, nominal load, fuse limits and cable grouping',()=>{
+  const phi=Math.acos(.3/.53),tau=Math.tan(phi)/(100*Math.PI);
+  const wave=Math.SQRT2*430*Math.sin(Math.PI-phi);
+  const decay=Math.SQRT2*430*Math.sin(phi)*Math.exp(-.01/tau);
+  inSpring22B(1,6.98*2/Math.sqrt(3),2);
+  inSpring22B(1,tau*1000,3);
+  inSpring22B(1,wave+decay,1);
+  const apt=.51*(28*8+28*9+4*10),p=apt+110;
+  const q=apt*Math.tan(Math.acos(.95))+110*Math.tan(Math.acos(.9));
+  const s=Math.hypot(p,q);
+  inSpring22B(2,1000*s/(400*Math.sqrt(3)),2);
+  inSpring22B(2,p*1.44/.925,2);
+  inSpring22B(2,s*1.44,2);
+  const load=630000/(400*Math.sqrt(3)),need=1600/1.45,one=426*.91;
+  inSpring22B(2,load,2);
+  inSpring22B(2,need,2);
+  assert.ok(load<3*one*.82 && 3*one*.82<need);
+  assert.ok(4*one*.77>need && 2*one<need && 3*one>need);
+  for (const allowed of [3*one*.82,4*one*.77,3*one]) inSpring22B(2,allowed,2);
+});
+
+test('Spring B 2022 reflects each source to the faulted bus and tunes at 189 Hz but operates at 50 Hz',()=>{
+  const root=Math.sqrt(3);
+  const reactance=(u,s,uk)=>(u/root)*uk/(s/(root*u));
+  const g=reactance(11500,92e6,.14);
+  const fault=(u,s,uk)=>u/root/(g*(u/11500)**2+reactance(u,s,uk));
+  const b=fault(720,5e6,.11);
+  inSpring22B(3,fault(161000,92e6,.20),2);
+  inSpring22B(3,b/1000,3);
+  inSpring22B(3,b*root/155,2);
+  inSpring22B(3,1.1*b*root/155,2);
+  const diff=Math.tan(Math.acos(.68))-Math.tan(Math.acos(.92));
+  const w=100*Math.PI,c=20000/(w*400**2),l=1/((2*Math.PI*189)**2*c);
+  const xc=1/(w*c),xl=w*l,uc=400/root*xc/(xc-xl);
+  inSpring22B(4,60/diff,3);
+  inSpring22B(4,c*1e6,2);
+  inSpring22B(4,l*1000,4);
+  inSpring22B(4,uc,2);
+  inSpring22B(4,100*(uc*root/400-1),2);
+  inSpring22B(4,60/(1-xl/xc)/diff,2);
+});
+
+test('Spring B 2022 builds complex power from the conjugate current, then solves the floating star',()=>{
+  const s=spring22B[4].solution;
+  assert.ok(s.indexOf('I_1^*')>=0 && s.indexOf('I_1^*')<s.indexOf('U(U/Z)^*'));
+  const u=400/Math.sqrt(3);
+  let a=0,b=0,g=0,h=0,p=0,q=0;
+  for (const [r,x,angle] of [[5,8,0],[10,5,-120],[20,-2,120]]) {
+    const v=u*Math.cos(angle*Math.PI/180),w=u*Math.sin(angle*Math.PI/180);
+    const d=r*r+x*x,re=(v*r+w*x)/d,im=(w*r-v*x)/d;
+    a+=re; b+=im; g+=r/d; h-=x/d;
+    p+=v*re+w*im; q+=w*re-v*im;
+  }
+  inSpring22B(5,Math.hypot(a,b),2);
+  inSpring22B(5,p/Math.hypot(p,q),4);
+  const re=(a*g+b*h)/(g*g+h*h),im=(b*g-a*h)/(g*g+h*h);
+  inSpring22B(5,Math.hypot(re,im),2);
+  inSpring22B(5,Math.abs(Math.atan2(im,re)*180/Math.PI),2);
+});
+
+test('Spring B 2022 checks all ring nodes and retains the sign of the capacitive load',()=>{
+  const loads=[[56,.5],[25,.78],[53,-.8],[36,.6]].map(([p,pf])=>[p,p*Math.tan(Math.acos(Math.abs(pf)))*Math.sign(pf)]);
+  const lengths=[42,33,40,45,20],weights=[138,105,65,20];
+  const share=k=>loads.reduce((sum,z,i)=>sum+z[k]*weights[i]/180,0);
+  let p=share(0),q=share(1),mp=0,mq=0;
+  const drops=[],areas=[];
+  lengths.forEach((l,i)=>{
+    mp+=1000*p*l; mq+=1000*q*l;
+    drops.push((mp/(58*25)+.0001*mq)/400);
+    areas.push(mp/(58*(400*8-.0001*mq)));
+    if (loads[i]) {p-=loads[i][0]; q-=loads[i][1];}
+  });
+  assert.ok(Math.abs(drops[4])<1e-9);
+  assert.equal(areas.indexOf(Math.max(...areas)),1);
+  assert.equal(drops.indexOf(Math.max(...drops)),1);
+  inSpring22B(6,areas[1],4);
+  inSpring22B(6,400-drops[1],4);
+});
+
+test('Spring B 2022 reverses the neutral voltage, adds road lighting and accounts for the return conductor',()=>{
+  const e=3600/Math.sqrt(3),i=6e6/(Math.sqrt(3)*3600),z=e/i,x=.088*z;
+  const r=Math.sqrt(z*z-x*x);
+  const re=-e*r*r/(z*z)-e/2,im=e*r*x/(z*z)-1800;
+  inSpring22B(7,r,7);
+  inSpring22B(7,Math.hypot(re,im),1);
+  inSpring22B(7,Math.atan2(im,re)*180/Math.PI,2);
+  assert.doesNotMatch(spring22B[6].solution,/3,<span class="phasor">498/);
+  const lux=(cd,d)=>18*cd*7/(49+d*d)**1.5;
+  inSpring22B(8,2*lux(220,Math.hypot(10,4)),2);
+  inSpring22B(8,lux(205,8)+2*lux(130,Math.hypot(20,8)),2);
+  const distances=[0,0,0];
+  for (let n=0;n<21;n++) distances[n%3]+=20*n;
+  assert.deepEqual(distances,[1260,1400,1540]);
+  const end=area=>{
+    let v=230,w=0;
+    distances.forEach((l,m)=>{
+      const theta=[-120,120,0][m]*Math.PI/180-Math.acos(.92);
+      // All three contribute to the neutral drop. The last phase also feeds the lamp.
+      const d=(m===2?2:1)*l*150/(230*.92*34*area);
+      v-=d*Math.cos(theta); w-=d*Math.sin(theta);
+    });
+    return Math.hypot(v,w);
+  };
+  inSpring22B(8,end(4),2);
+  inSpring22B(8,end(6),2);
+  assert.ok(end(4)<.97*230 && end(6)>.97*230);
 });
