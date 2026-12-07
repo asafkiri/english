@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2022,'summer-a',[12,19,55,0,20,89,31,6],
+    ['החזקה השלישית','במרחק הנגדי','שיקוף עכבה',null,'חוצה הזווית','נגד הפריקה','מקדם הקיבוץ','מחלק מתח']],
   [2022,'summer-b',[44,35,65,70,24,46,28,7],
     ['מחצית','היפוך כיוון','חוק אוהם','המרחק הנגדי','אינטרפולציה','היגב שקול','מקדם הקיבוץ','זרם הגוף']],
   [2023,'spring-a',[15,30,50,38,37,19,9,16],
@@ -99,6 +101,11 @@ for (const [year, paperName, counts, examples] of [
       const proofs=lines.map(([,tex])=>formulaHelp(decode(tex),id)).filter(Boolean);
       const reading=readingFormulas(solution,id);
       assert.equal(proofs.length,counts[number-1],id);
+      if (counts[number-1] === 0) {
+        assert.equal(lines.length,0,id);
+        assert.doesNotMatch(reading,/<details class="formula-help">/);
+        continue;
+      }
       assert.equal(reading.match(/<details class="formula-help">/g)?.length,proofs.length,id);
       assert.ok(proofs.some(p=>p.includes(examples[number-1])),id);
       for (const proof of new Set(proofs)) {
@@ -989,4 +996,98 @@ test('Summer B 2022 checks lighting interpolation, tap margin, series compensati
   has22(8,(230/900)/.03,1);
   assert.match(formulaHelp('I_\\Delta=\\lvert I_L-I_N\\rvert','2022-summer-b-8'),/זרם הגוף/);
   assert.match(formulaHelp('I_\\Delta=\\lvert I_L-I_N\\rvert=\\lvert I_f-I_f\\rvert=0','2022-summer-b-8'),/קצר טהור/);
+});
+
+const summer22A=JSON.parse(readFileSync(new URL('../content/exams/2022/summer-a.json',import.meta.url)));
+function has22A(n,value,digits) {
+  const expected=value.toFixed(digits);
+  assert.ok(summer22A[n-1].solution.includes(expected),'Q'+n+' missing '+expected);
+}
+
+test('Summer A 2022 covers raw comparisons, keeps the theory answer plain and isolates each stage',()=>{
+  const distinct=new Set();
+  let total=0;
+  for (const {number,solution} of summer22A) {
+    const id='2022-summer-a-'+number;
+    for (const [,line] of solution.matchAll(/<div class="tex-block">([\s\S]*?)<\/div>/g)) {
+      assert.doesNotMatch(line,/</);
+      const tex=line.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
+      const proof=formulaHelp(tex,id);
+      assert.ok(proof,id+' '+tex);
+      for (const svg of proof.match(/<svg [^>]*>/g)||[]) assert.match(svg,/role="img" aria-label="[^"]+"/);
+      distinct.add(proof);
+      total++;
+    }
+  }
+  assert.equal(total,232);
+  assert.equal(distinct.size,130);
+  const theory=summer22A[3].solution;
+  assert.equal(readingFormulas(theory,'2022-summer-a-4'),theory);
+  const line='4\\times20=80<81.74\\ \\mathrm{kvar}';
+  assert.match(formulaHelp(line,'2022-summer-a-6'),/לפחות חמש/);
+  assert.equal(formulaHelp(line,'2022-summer-b-6'),'');
+  for (const [stage,resistance] of [[20,180],[15,240]]) {
+    const help=formulaHelp('t_{50,'+stage+'}\\approx57.92\\ \\mathrm s','2022-summer-a-6');
+    assert.ok(help.includes(resistance+'\\cdot'),stage);
+  }
+});
+
+test('Summer A 2022 checks the three light contributions and the two-feed phasor at C',()=>{
+  const h=Math.sqrt(250*21/94),lux=(i,d)=>21*i*(h/Math.hypot(h,d))**3/h**2;
+  has22A(1,h,5);
+  has22A(1,2*lux(550,Math.hypot(15,6))+lux(310,6),1);
+  const root=Math.sqrt(3),r=1/(34*50),x=.3/1000;
+  const loads=[65,60000/(root*400*.85),50000/(root*400),80];
+  const pf=[.707,.85,.65,.9],dist=[280,200,140,90];
+  const real=loads.map((i,n)=>i*pf[n]);
+  const imag=loads.map((i,n)=>(n===2?1:-1)*i*Math.sin(Math.acos(pf[n])));
+  const share=v=>v.reduce((sum,i,n)=>sum+i*dist[n]/350,0);
+  const k=4/(root*350*(r*r+x*x));
+  const re=share(real)-k*r,im=share(imag)+k*x;
+  const a=150*re-80*real[0],b=150*im-80*imag[0];
+  has22A(2,Math.hypot(400-root*(r*a-x*b),root*(r*b+x*a)),2);
+});
+
+test('Summer A 2022 derives source and transformer by Ohm’s law before the compact forms',()=>{
+  const s=summer22A[2].solution;
+  for (const sequence of [['I_{kA}=','U_{A,\\phi}=','X_s\\simeq','X_s=\\frac'],
+    ['I_n=\\frac','U_{k,\\phi}=','|Z_T|=','R_T=','X_T=','Z_T=\\frac']]) {
+    const positions=sequence.map(t=>s.indexOf(t));
+    assert.ok(positions.every((p,i)=>p>=0 && (!i || p>positions[i-1])),sequence);
+  }
+  const u=400/Math.sqrt(3),i=400000/(Math.sqrt(3)*400);
+  const z=1000*.044*u/i,rt=1000*.012*u/i;
+  const xs=(24/Math.sqrt(3))/(400/(Math.sqrt(3)*24));
+  const ratio=1000*(.4/22)**2;
+  const r=1.6*ratio+rt/2+25000/(57*150),x=(xs+2.4)*ratio+Math.sqrt(z*z-rt*rt)/2+2.5;
+  const peak=Math.SQRT2*u/Math.hypot(r,x),theta=Math.PI/2-Math.atan2(x,r);
+  const tau=x/(100*Math.PI*r),shock=peak*(1.7-r/x);
+  has22A(3,r,5);
+  has22A(3,Math.abs(peak*Math.sin(1.5*Math.PI+theta)),2);
+  has22A(3,peak*Math.sin(theta)*Math.exp(-.015/tau),2);
+  has22A(3,Math.sqrt(12*1300*(8/6)*15*100/(1.76*shock**2)),2);
+});
+
+test('Summer A 2022 checks coil compensation, all discharge times, protection and TT voltage',()=>{
+  const w=100*Math.PI,u=24000/Math.sqrt(3),ic=3*w*.21e-6*60*u;
+  has22A(5,ic,2);
+  has22A(5,u/(w*(ic+10)),3);
+  const tan=pf=>Math.tan(Math.acos(pf));
+  const q=.8*(150*tan(.82)+100*tan(.75)+75*tan(.8));
+  has22A(6,q-276*tan(.92),2);
+  has22A(6,276/Math.hypot(276,q-82.5),4);
+  for (const [varTotal,r] of [[20000,180000],[15000,240000],[12500,270000]]) {
+    const c=varTotal/(3*w*400**2),log=Math.log(400*Math.SQRT2/50);
+    has22A(6,c*1e6,2);
+    has22A(6,60/(c*log)/1000,2);
+    has22A(6,r*c*log,2);
+    assert.ok(r*c*log<60);
+  }
+  const limit=1.45*5*383*.95*.75,rc=.0175*40*1000/(5*150);
+  has22A(7,limit,2);
+  assert.ok(1.3*1250<limit && limit<1.6*1250);
+  has22A(7,2*rc,3);
+  const min=.9*400/Math.sqrt(3)/Math.hypot(2*rc,12+2*.96);
+  has22A(7,(143*150/(min*1000/5))**2,1);
+  has22A(8,50*5/(400/Math.sqrt(3)-50),3);
 });
