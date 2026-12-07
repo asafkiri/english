@@ -1,4 +1,4 @@
-import { attachFormulaSources } from './formula-sources.mjs?v=spring23B1';
+import { attachFormulaSources } from './formula-sources.mjs?v=spring23A1';
 
 const root = '#/exams';
 const files = new Map();

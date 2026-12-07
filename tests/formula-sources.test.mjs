@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2023,'spring-a',[15,30,50,38,37,19,9,16],
+    ['הבסיס המשותף','טבלה 70.4','שיקוף עכבה','משפט מילמן','במרחק הנגדי','חוצה הזווית','הולם החום','החזקה השלישית']],
   [2023,'spring-b',[25,29,32,36,20,27,7,19],
     ['טבלה 90.6','מאמץ כפיפה','עכבת השנאי','צמוד הזרם','במרחק הנגדי','הזרם הקיבולי','גבול החימום','החזקה השלישית']],
   [2023,'summer-a',[24,22,56,33,36,31,49,36],
@@ -801,4 +803,86 @@ test('Spring B 2023 checks cable limits, thermal area, ring, neutral current, lo
   has(8,4*lux(17.5,270),5);
   has(8,2*(lux(0,300)+lux(35,100)),2);
   has(8,150*50/(4*lux(17.5,270)),2);
+});
+
+const spring23A=JSON.parse(readFileSync(new URL('../content/exams/2023/spring-a.json',import.meta.url)));
+test('each 2023 equation has a derivation in its own question, including repeated substitutions',()=>{
+  for (const [name,total,distinct] of [['summer-b',258,114],['summer-a',287,133],['spring-b',195,91],['spring-a',214,106]]) {
+    const questions=JSON.parse(readFileSync(new URL('../content/exams/2023/'+name+'.json',import.meta.url)));
+    const proofs=new Set();
+    let count=0;
+    for (const {number,solution} of questions) {
+      const id='2023-'+name+'-'+number;
+      for (const [,line] of solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)) {
+        const tex=line.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
+        const proof=formulaHelp(tex,id);
+        assert.ok(proof,id+' '+tex);
+        proofs.add(proof);
+        count++;
+      }
+    }
+    assert.equal(count,total,name);
+    assert.equal(proofs.size,distinct,name);
+    for (const proof of proofs) {
+      for (const svg of proof.match(/<svg [^>]*>/g) || []) assert.match(svg,/role="img" aria-label="[^"]+"/);
+    }
+  }
+});
+
+test('Spring A 2023 distinguishes the two transformer sides and derives the current before the shortcut',()=>{
+  const id='2023-spring-a-3';
+  const a='X_{G}=0.18\\ \\Omega', b='X_{G,B}=128\\ \\Omega';
+  assert.match(formulaHelp(a,id),/0\.18/);
+  assert.match(formulaHelp(b,id),/128/);
+  assert.equal(formulaHelp(b,'2023-spring-b-3'),'');
+  const s=spring23A[2].solution;
+  assert.ok(s.indexOf('I_n=\\frac')>=0 && s.indexOf('I_n=\\frac')<s.indexOf(a));
+  const phase=15/Math.sqrt(3), x=(pct,mva)=>pct*phase/(mva/(Math.sqrt(3)*15));
+  const g=x(.08,100), t1=x(.08,160), t2=x(.085,160);
+  const ia=phase*(1/g+1/(g+t1+t2));
+  const ib=phase*(15/400)*(1/(g+t1)+1/(g+t2));
+  for (const v of [ia.toFixed(5),ib.toFixed(6),(1.1*2*Math.SQRT2*ia).toFixed(3)]) assert.ok(s.includes(v),v);
+});
+
+test('Spring A 2023 separates the requested pre-break approximation from recalculated star displacement',()=>{
+  const s=spring23A[3].solution, e=400/Math.sqrt(3);
+  let a=0,b=0,g=1/3,h=0,p=0,q=0;
+  for (const [r,x,angle] of [[8,5,0],[15,10,-120],[14,-3,120]]) {
+    const d=r*r+x*x, u=e*Math.cos(angle*Math.PI/180), v=e*Math.sin(angle*Math.PI/180);
+    const real=(u*r+v*x)/d, imag=(v*r-u*x)/d;
+    a+=real; b+=imag; g+=r/d; h-=x/d;
+    p+=(u*real+v*imag)/1000; q+=(v*real-u*imag)/1000;
+  }
+  const voltage=(re,im)=>Math.hypot(-e/2-re,200-im);
+  const approx=voltage(3*a,3*b), exact=voltage((a*g+b*h)/(g*g+h*h),(b*g-a*h)/(g*g+h*h));
+  for (const v of [p,q,approx,exact]) assert.ok(s.includes(v.toFixed(5)),String(v));
+  assert.ok(s.includes(approx.toFixed(1)+' V'));
+});
+
+test('Spring A 2023 checks power, ring drop, resonance, time units and lighting before rounding',()=>{
+  const has=(n,v,d)=>assert.ok(spring23A[n-1].solution.includes(v.toFixed(d)),n+' missing '+v.toFixed(d));
+  const tan=pf=>Math.tan(Math.acos(pf));
+  const p=106/tan(.92);
+  has(1,Math.hypot(p,181),2);
+  has(1,Math.hypot(p,106)/(.4*Math.sqrt(3)),2);
+  has(2,Math.hypot(134.52,104.52*tan(.90)+30*tan(.85))/(.4*Math.sqrt(3)),2);
+  has(2,194*.84,2);
+  const loads=[[77,77*tan(.5)],[15/tan(.936),15],[50,-50*tan(.89)],[47,47*tan(.85)]];
+  const [mp,mq]=[0,1].map(k=>{
+    const ga=loads.reduce((sum,s,i)=>sum+s[k]*[314,182,112,60][i]/344,0);
+    return 30*ga+132*(ga-loads[0][k]);
+  });
+  const drop=area=>(1000*mp/(58*area)+.12*mq)/690;
+  assert.ok(drop(16)>13.8 && drop(25)<13.8);
+  has(5,drop(25),4);
+  const omega=100*Math.PI, c=8.28e-6;
+  has(6,1/(3*omega**2*c),6);
+  has(6,Math.sqrt(3)*omega*c*24000,2);
+  has(7,(115*1.5/1000)**2,3);
+  assert.ok(spring23A[6].solution.includes('\\lt\\ k^2S^2'));
+  assert.match(spring23A[6].solution,/30 ms.*30 s/s);
+  const h=Math.sqrt(275*18.9/108);
+  const lux=(x,y,i)=>18.9*i*Math.cos(Math.atan(Math.hypot(x,y)/h))**3/h**2;
+  has(8,4*lux(10,5,260),1);
+  has(8,2*(lux(10,0,270)+lux(10,10,260)),1);
 });
