@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2024,'spring-a',[27,20,64,55,42,45,84,42,21],
+    ['זרם נקוב','יחס ליפופים','הכפלת מתח','צפיפות זרם','משוואת הצומת','סליל הכיבוי','טבלה 90.6','שיקוף עכבה','הזווית נמדדת']],
   [2024,'spring-b',[23,20,18,27,18,19,22,39,21],
     ['מרכז עומסים','זמן החזר','זרם השוואה','מינימום חומר','הסטת נקודת הכוכב','מתח המופע','בדיקת תהודה','שיקוף עכבה','משושה משוכלל']],
   [2024,'summer-a',[42,19,18,26,34,36,25,17,26],
@@ -570,4 +572,40 @@ test('Spring B 90624 explains opposite-end distances and both possible phase ref
     const amps=Math.SQRT2*6.27285*(Math.sin(216*Math.PI/180+beta)-Math.sin(beta)*Math.exp(-12/5.76009));
     assert.ok(current.includes(amps.toFixed(2)));
   }
+});
+
+const spring24A = JSON.parse(readFileSync(new URL('../content/exams/2024/spring-a.json', import.meta.url)));
+function spring24AHelp(number,index) {
+  const rows=[...spring24A[number-1].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
+  return formulaHelp(rows[index][1].replaceAll('&amp;', '&'), '2024-spring-a-'+number);
+}
+
+test('Spring A 90624 uses the pre-break current and phase angles before taking the reciprocal',()=>{
+  const s=spring24A[4].solution;
+  const v=400/Math.sqrt(3), i=8300/(v*.89), angle=Math.acos(.89);
+  const z=v/i, y=1/z;
+  for (const value of [i.toFixed(5),z.toFixed(5),(angle*180/Math.PI).toFixed(5),
+    (y*Math.cos(angle)).toFixed(6),(-y*Math.sin(angle)).toFixed(8)]) assert.ok(s.includes(value),value);
+  assert.ok(s.includes(String.raw`\frac{\underline V_3}{\underline I_3}`));
+  assert.match(spring24AHelp(5,23),/צמוד מרוכב/);
+  assert.match(spring24AHelp(5,26),/Y_3\+2Y_C/);
+  assert.notEqual(spring24AHelp(5,36),spring24AHelp(5,39));
+});
+
+test('Spring A 90624 keeps the station branch and the total earth fault current distinct',()=>{
+  const v=33000/Math.sqrt(3),limit=45e6/(2*3*v);
+  const x=.12*33**2/45,ic=3*2*Math.PI*50*14.58e-6*v;
+  assert.ok(spring24AHelp(6,33).includes(Math.sqrt((v/limit)**2-x*x).toFixed(3)));
+  assert.ok(spring24AHelp(6,42).includes((v/Math.sqrt(limit**2-ic**2)).toFixed(2)));
+  assert.match(spring24AHelp(7,46),/טבלאות 2–4/);
+  assert.notEqual(spring24AHelp(7,67),spring24AHelp(7,69));
+});
+
+test('Spring A 90624 derives horizontal illuminance and keeps unknown return impedances',()=>{
+  const near=7500*15/(15**2+17.5**2)**1.5;
+  const far=7500*15/(15**2+17.5**2+40**2)**1.5;
+  assert.match(spring24AHelp(9,1),/<svg [^>]*role="img" aria-label=/);
+  assert.ok(spring24AHelp(9,5).includes((2*near+4*far).toFixed(2)));
+  assert.match(spring24AHelp(9,17),/R_B\+Z_s/);
+  assert.match(spring24AHelp(9,20),/חלופה/);
 });
