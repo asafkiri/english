@@ -43,6 +43,8 @@ test('only reviewed formulas get help and shared equations do not inherit a diff
 });
 
 for (const [year, paperName, counts, examples] of [
+  [2024,'summer-a',[42,19,18,26,34,36,25,17,26],
+    ['גנרטור','רשת ההארקה','הספק הממיר','החזר השקעה','הפסדי הנחושת','מינימום חומר','מתח תבנין','סליל הכיבוי','הזווית ביחס לאנך']],
   [2024,'summer-a-reform',[21,20,15,36,13,33,35,23,21],
     ['מתח שלוב','תקנה 8','זרם הצרכן','משולש ההספקים','סכום ההספקים','מינימום חומר','קבוע הזמן','סליל פטרסן','החזקה השלישית']],
   [2024,'summer-b',[29,24,11,34,26,54,60,19,20],
@@ -496,4 +498,32 @@ test('97162 Summer A keeps the motor contribution when halving the fault current
   const added=Number(proof.match(/=(0\.\d+)\\,\\Omega/)[1]);
   assert.ok(Math.abs(total(X+added)-total(X)/2)<0.00001);
   assert.ok(proof.includes((1000*added/(2*Math.PI*50)).toFixed(3)));
+});
+
+const regularA24 = JSON.parse(readFileSync(new URL('../content/exams/2024/summer-a.json', import.meta.url)));
+function regularA24Help(number, index) {
+  const rows = [...regularA24[number-1].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
+  return formulaHelp(rows[index][1].replaceAll('&amp;', '&'), '2024-summer-a-'+number);
+}
+
+test('Summer A 90624 uses charging energy alone for revenue in the formula, calculator and explanation', () => {
+  const hours = [6,4,4.5,1.5,2,6];
+  const energy = percentages => 286.72 * hours.reduce((sum,t,i)=>sum+t*percentages[i],0)/100;
+  const total = energy([15,130,100,40,140,20]);
+  const ev = energy([5,120,85,25,125,10]);
+  const section = regularA24[3].solution.split('לרווח סופרים')[1];
+  assert.ok(regularA24Help(4,8).includes(total.toFixed(3)));
+  assert.ok(regularA24Help(4,23).includes(ev.toFixed(3)));
+  assert.match(section,/W_\{EV\}=/);
+  assert.ok(section.includes(ev.toLocaleString('en-US')+' kWh'));
+  assert.ok(!section.includes(total.toLocaleString('en-US')+' kWh'));
+  assert.ok(section.includes(Math.round(ev*.5*.03*365*5).toLocaleString('en-US')));
+});
+
+test('Summer A 90624 explains the extra grid voltage and measures the lighting angle from vertical', () => {
+  assert.ok(regularA24Help(7,9).includes('Z_p(1/Z_G+1/Z_M)=1'));
+  assert.ok(regularA24Help(7,10).includes('7.2/0.4'));
+  const angle = regularA24Help(9,6);
+  assert.match(angle,/<svg role="img" aria-label=/);
+  assert.ok(angle.includes((Math.atan(Math.hypot(3.5,2.5)/3.8)*180/Math.PI).toFixed(2)));
 });
