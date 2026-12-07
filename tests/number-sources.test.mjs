@@ -68,6 +68,41 @@ test('both Q5 editions show the signed angle and expanded conjugate before calcu
   }
 });
 
+test('Spring A reform precision aliases follow the corrected arithmetic without changing regular links', () => {
+  const questions = JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a-reform.json',import.meta.url)));
+  const cases = [
+    [3,0,[['70.840000','ib'],['30.177714','ib'],['86.602540','ic'],['86.628698','ic']]],
+    [5,1,[['31.208123','i0'],['43.691372','i0'],['130.216987','i1'],['11.129571','i1'],['27.095872','i2'],['5.326546','i2']]],
+    [5,2,[['7.207207','s0'],['10.090090','s0'],['12.810248','s1'],['27.328529','s1'],['4.194071','s2'],['4.804118','s2']]],
+    [6,0,[['181.865335','board1'],['160.390149','board1'],['180.618258','board2'],['140.175051','board2'],['289.945305','board3'],['114.593717','board3']]]
+  ];
+  for (const [number,part,aliases] of cases) {
+    const reform = guideFor('2025-spring-a-reform-'+number);
+    const regular = guideFor('2025-spring-a-'+number);
+    const html = questions.find(q=>q.number===number).solution;
+    for (const [value,id] of aliases) {
+      assert.ok(html.includes(value),number+' / '+value+' exists in the corrected solution');
+      assert.equal(reform.resolve(value,part,{math:true}),id);
+      assert.ok(reform.cards[id].lines.some(line=>line.includes(value)),number+' / '+value+' appears in its explanation');
+      assert.equal(regular.resolve(value,part,{math:true}),undefined);
+      if (/^i[012]$/.test(id)) assert.equal(reform.resolve(value,2,{math:true}),'conj'+id[1]);
+    }
+  }
+  const star = guideFor('2025-spring-a-reform-5').cards;
+  assert.ok(star.sum.lines.includes('31.208123 − 130.216987 − 27.095872'));
+  assert.ok(star.sum.lines.includes('−43.691372 + 11.129571 + 5.326546'));
+  assert.ok(star.sum.lines.includes('≈ −126.105'));
+  assert.ok(star.sum.lines.includes('≈ −27.235'));
+  assert.ok(star.p.lines.includes('P ≈ 7.207207 + 12.810248 + 4.194071'));
+  assert.ok(star.q.lines.includes('Q ≈ 10.090090 + 27.328529 − 4.804118'));
+  const transformers = guideFor('2025-spring-a-reform-6').cards;
+  assert.ok(transformers.first.lines.includes('P ≈ 181.865335 + 180.618258 + 289.945305'));
+  assert.ok(transformers.first.lines.includes('Q ≈ 160.390149 + 140.175051 + 114.593717'));
+  assert.match(transformers.loss1.source,/24/);
+  assert.match(transformers.loss2.source,/24/);
+  assert.match(transformers.second.why,/יחס ההספק המדומה בעומס להספק הנקוב/);
+});
+
 test('explanations stay within the selected sitting and edition', () => {
   for (const id of ['2025-summer-a-9','2025-summer-a-reform-1','2025-spring-b-reform-10','2025-summer-b-5','2024-spring-a-1','2025-spring-a-10','2025-spring-a-reform-0']) {
     assert.equal(guideFor(id),null);
