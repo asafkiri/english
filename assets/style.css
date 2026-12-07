@@ -1870,6 +1870,9 @@ html:has(.formula-window[open]) { overflow: hidden; }
   /* Screen controls can otherwise occupy an extra sheet after the solution. */
   body:has(.bank-answer) :is(.site-header, .site-contact),
   .bank-answer ~ :is(.study-question-flags, .bank-topics, .bank-nearby) { display: none; }
+  /* Trailing screen spacing can push an empty box onto the last sheet. */
+  main.container:has(.bank-answer) { padding-bottom: 0; }
+  .bank-exercise:has(.bank-answer), .bank-exercise .bank-answer { margin-bottom: 0; }
   /* Leave room for the question heading above tall scans on A4. */
   .bank-original > .bank-page:first-of-type img {
     width: auto;
