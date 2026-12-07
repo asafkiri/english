@@ -60,3 +60,31 @@ test('both save guides offer the two recordings side by side with independent pr
   }
   assert.equal(searchCommands(norm,'דיסקט עם עיפרון')[0][0],'save-as');
 });
+
+test('the first foundations guide connects the local axes, window exercise and lesson', async () => {
+  assert.equal(commands[0].id, 'axes');
+  assert.equal(searchCommands(norm, 'ציר Z')[0][0], 'axes');
+  const {html} = await commandPage(['axes']);
+  assert.match(html, /class="card axes-lab"/);
+  assert.match(html, /data-tilt="1"/);
+  assert.match(html, /data-turn="1"/);
+  assert.match(html, /data-answer="X"/);
+  assert.match(html, /technical-drawing\/3\/use-scale-insert/);
+  assert.match((await commandPage(['insert-scale'])).html, /href="#\/autocad\/axes"/);
+});
+
+test('win 100 keeps its original depth only when Y stays at 1, including after rotation', async () => {
+  const {dimensions} = await import('../assets/axes-lab.mjs');
+  const {recording} = await import('../assets/apartment-sim/commands.mjs');
+  assert.deepEqual(dimensions({x:1.6,y:1.6}),[160,32]);
+  assert.deepEqual(dimensions({x:1.6,y:1}),[160,20]);
+  const {frames}=recording('axes');
+  assert.deepEqual(frames.filter(f=>f.typed).map(f=>f.typed),['1.6','1','-90']);
+  assert.match(frames.find(f=>f.typed==='1').prompt,/use X scale factor/);
+  const parts=frames.at(-1).scene.find(s=>s.type==='block').parts;
+  const points=parts.flatMap(s=>[s.a,s.b]);
+  for(const [i,min,max] of [[0,0,20],[1,-160,0]]){
+    assert.equal(Math.min(...points.map(p=>p[i])),min);
+    assert.equal(Math.max(...points.map(p=>p[i])),max);
+  }
+});

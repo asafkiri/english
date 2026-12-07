@@ -1,3 +1,4 @@
+import {axesGuide} from './axes-guides.mjs';
 // Self-contained exercises based on the course drawing. Dimensions are in centimetres.
 export function blockGuides({builder, line, rectangle, view}) {
   const guides = [];
@@ -55,6 +56,7 @@ export function blockGuides({builder, line, rectangle, view}) {
     pick(r,'בוחרים את האריח ' + tile,scale?'לוחצים על החלון ברוחב 100. את ההתאמה לפתח נעשה בזמן ההצבה.':'לוחצים על הדלת שהכנף שלה משמאל בתמונה. הכנף, המשקופים והקשת נעים יחד עם הסמן.',
       popup,tile,{...options,requestScale:scale});
   };
+  guides.push(axesGuide({builder,rectangle,line,palette,windowParts,block}));
   const angle = (r, parts, name, color, note) => {
     r.type(0,'מקלידים זווית 0','שומרים על כיוון הבלוק כפי שהוא נראה באריח.',()=>{
       const id = r.put(block(name,parts,color));
