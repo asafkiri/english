@@ -446,3 +446,40 @@ test('90624 separates the text and diagram voltages and derives horizontal illum
   assert.ok(proof.includes(raw`s=h/\cos\alpha`));
   assert.equal(formulaHelp(horizontal,'2024-summer-b-reform-9'),'');
 });
+
+const summer24B = JSON.parse(readFileSync(new URL('../content/exams/2024/summer-b.json', import.meta.url)));
+function regular24Help(number, prefix) {
+  const lines = summer24B[number-1].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g);
+  const tex = [...lines].find(([,line]) => line.startsWith(prefix))?.[1];
+  assert.ok(tex, prefix);
+  return formulaHelp(tex, '2024-summer-b-' + number);
+}
+
+test('90624 uses its own loop readings and distinguishes the magnitude difference from complex subtraction', () => {
+  const help = regular24Help(3, 'Z_{LT}=');
+  const magnitudeDiff = (236.178608 - 235.046374) / 15.919349;
+  assert.ok(help.includes(magnitudeDiff.toFixed(6)));
+  assert.ok(help.includes((2*Math.hypot(.035,.01)).toFixed(6)));
+  assert.doesNotMatch(help, /97162/);
+});
+
+test('90624 computes loss hours with squares and keeps full precision in the annual cost', () => {
+  const loads = [[550,6],[2200,10],[1460,2],[1020,6]];
+  const hours = power => 365*loads.reduce((sum,[p,h])=>sum+h*(p/2200)**power,0);
+  const time = regular24Help(5, 'T_');
+  assert.ok(time.includes(hours(1).toFixed(2)));
+  assert.ok(time.includes(hours(2).toFixed(3)));
+  const amps = 2200/(Math.sqrt(3)*7.2*.94);
+  const loss = 3*amps**2*hours(2)*.6/37;
+  const cost = regular24Help(5,'C(A)');
+  assert.ok(cost.includes(loss.toFixed(0)));
+  assert.ok(regular24Help(5,'A=').includes(Math.sqrt(loss/150).toFixed(2)));
+  assert.ok(150*240+loss/240 < 150*185+loss/185);
+});
+
+test('90624 shows the two symmetric light pairs beside the angle calculation', () => {
+  const angles=regular24Help(9,'\\alpha_1=');
+  assert.match(angles,/<svg role="img" aria-label=/);
+  assert.match(angles,/7\.5 m/);
+  assert.doesNotMatch(regular24Help(9,'P_1='),/מבט מהצד/);
+});
