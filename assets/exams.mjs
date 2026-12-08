@@ -1,4 +1,4 @@
-import { withConcepts } from './exam-concepts.mjs?v=visual4';
+import { withConcepts } from './exam-concepts.mjs?v=summer1';
 import { enableConceptWindows } from './concept-window.mjs?v=visual4';
 import { attachFormulaSources } from './formula-sources.mjs?v=spring22A1';
 
