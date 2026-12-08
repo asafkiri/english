@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {concepts} from '../assets/concepts-reform-2025.mjs';
+import {regular} from '../assets/concepts-spring-a-2025.mjs';
 import {withConcepts} from '../assets/exam-concepts.mjs';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -26,7 +27,7 @@ test('each concept has a unique anchor, a diagram, a source and a readable stati
       assert.ok(html.includes('<summary>'+item.title+'</summary>'));
       assert.ok(page.includes('<summary>'+item.title+'</summary>'));
     }
-    assert.equal(withConcepts(q.solution,'2025-spring-a-'+q.number),q.solution);
+    assert.equal(withConcepts(q.solution,'2025-spring-b-'+q.number),q.solution);
     assert.equal(withConcepts(q.solution+q.solution,id),q.solution+q.solution);
   }
 });
@@ -79,4 +80,59 @@ test('the neutral break at B is visible only in the broken-neutral example',()=>
   const [,rcd]=concepts.get('2025-spring-a-reform-5');
   assert.match(rcd.states[0].art,/M46 134H83M101 134H264/);
   assert.match(rcd.states[1].art,/M46 134H264/);
+});
+
+test('90624 has a unique anchor, source and static fallback for each explanation',()=>{
+  const questions=JSON.parse(read('content/exams/2025/spring-a.json'));
+  assert.equal(regular.size,9);
+  for(const q of questions){
+    const id='2025-spring-a-'+q.number;
+    const items=regular.get(id);
+    const html=withConcepts(q.solution,id);
+    const page=read('exams/2025/spring-a/'+q.number+'/index.html');
+    assert.equal(items.length,[1,5,8].includes(q.number)?2:1);
+    assert.equal(html.split('class="concept-slot"').length-1,items.length,id);
+    assert.equal(withConcepts(q.solution+q.solution,id),q.solution+q.solution);
+    assert.equal(withConcepts(q.solution,'2025-spring-b-'+q.number),q.solution);
+    assert.ok(page.includes('assets/concept-window.mjs'));
+    for(const item of items){
+      assert.match(item.book,/עמ׳/);
+      assert.doesNotMatch(item.book,/97162/);
+      assert.ok(page.includes('<summary>'+item.title+'</summary>'));
+      if(item.answerTerm){
+        const answers=html.split('<h3>דרך הפתרון</h3>')[0];
+        assert.equal(answers.split('>'+item.answerTerm+'</bdi>').length,2);
+      }
+      for(const state of item.states){
+        assert.match(state.art,/<svg [^>]+role="img" aria-label="[^"]+"/);
+        assert.ok(page.includes(state.note));
+      }
+    }
+  }
+});
+
+test('shared protection diagrams keep the verified connections in both papers',()=>{
+  const [tt,rcd]=regular.get('2025-spring-a-5');
+  const [otherTT,otherRCD]=concepts.get('2025-spring-a-reform-5');
+  assert.deepEqual(tt.states,otherTT.states);
+  assert.deepEqual(rcd.states.slice(1),otherRCD.states);
+  assert.match(rcd.states[0].art,/M46 134H264/);
+  assert.doesNotMatch(rcd.states[0].art,/concept-flow/);
+  assert.deepEqual(regular.get('2025-spring-a-1')[1].states,concepts.get('2025-spring-a-reform-1')[0].states);
+  assert.match(regular.get('2025-spring-a-1')[0].book,/231.*35/);
+  assert.match(regular.get('2025-spring-a-8')[1].book,/34.*230/);
+});
+
+test('90624 uses its own voltage assumption, motor factor, phase, route and daily energy',()=>{
+  const states=n=>regular.get('2025-spring-a-'+n)[0].states;
+  assert.match(states(2)[0].art,/42.35 kA/);
+  assert.match(states(2)[1].note,/10.9415/);
+  assert.match(states(4)[1].art,/280 kW/);
+  assert.match(states(7)[0].art,/נקודת הכוכב מבודדת/);
+  assert.match(states(7)[1].art,/M180 52L110 92/);
+  assert.match(states(7)[2].art,/M180 52L110 173/);
+  assert.match(states(8)[1].art,/90 \+ 10 = 100 m/);
+  assert.match(states(9)[1].art,/3280 kWh.*0.8161/);
+  assert.match(concepts.get('2025-spring-a-reform-4')[0].states[1].art,/300 kW/);
+  assert.match(concepts.get('2025-spring-a-reform-7')[0].states[1].art,/M40 52L110 173/);
 });
