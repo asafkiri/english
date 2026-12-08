@@ -1,3 +1,5 @@
+import { withConcepts } from './exam-concepts.mjs';
+import { enableConceptWindows } from './concept-window.mjs';
 import { attachFormulaSources } from './formula-sources.mjs?v=spring22A1';
 
 const root = '#/exams';
@@ -291,7 +293,7 @@ function exercisePage(paper, questions, q, labels, topic, search = '', items = [
       <details class="card bank-answer"><summary><span class="when-closed">הצג פתרון</span><span class="when-open">הסתר פתרון</span></summary>
       <div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר${calculator}</p>
       ${q.original && q.prompt ? `<details class="bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary>${q.prompt}</details>` : ''}
-      ${q.solution}${key}
+      ${withConcepts(q.solution,questionId(paper,q))}${key}
       <p class="small muted">ייתכנו טעויות בפתרון. מצאתם טעות? נשמח אם <a data-report-question href="#contact-link" data-paper="${paperLabel(paper)}" data-question="${q.number}" data-path="${root}/${paperPath(paper)}/${q.number}">תדווחו לנו</a>.</p></div></details>
       <div class="study-question-flags" data-study-flags="${questionId(paper,q)}" aria-label="סימונים אישיים"><button type="button" data-flag="saved" aria-pressed="false">שמירה לתרגול</button><button type="button" data-flag="solved" aria-pressed="false">סימון כשאלה שנפתרה</button></div>
       ${topicLinks(q, labels)}
@@ -352,6 +354,7 @@ function prepareOriginalViewer(container) {
 // Give dense diagrams room for their original labels on a narrow screen.
 export function prepareExamContent(container) {
   preparePaperSearch(container);
+  enableConceptWindows(container);
   const flagPanel=container.querySelector('[data-study-flags]');
   if (flagPanel) attachFormulaSources(container, flagPanel.dataset.studyFlags);
   if(flagPanel && globalThis.studyState){

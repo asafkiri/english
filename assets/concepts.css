@@ -1,0 +1,41 @@
+.concept-open {
+  display:inline-grid; place-items:center; vertical-align:middle; width:44px; height:44px;
+  padding:0; margin-block:-6px; border:0; background:transparent; color:var(--blue); cursor:pointer;
+}
+.concept-open b {
+  display:grid; place-items:center; width:26px; height:26px; border:1px solid currentColor;
+  border-radius:50%; background:var(--blue-bg); font:650 1rem/1 Rubik,sans-serif;
+}
+.concept-open:hover b,.concept-switch button[aria-pressed=true] { background:#1d4e89; color:white; }
+.concept-help[hidden],.concept-panel[hidden],.concept-panel strong[hidden] { display:none !important; }
+.concept-window .formula-bar { font-size:1.08rem; line-height:1.4; }
+.concept-window .formula-bar button { flex:none; }
+.concept-body { padding:.8rem 1rem 1rem; line-height:1.6; font-size:1rem; }
+.concept-body p { margin:0 0 .7rem; }
+.concept-body small { display:block; margin-bottom:.6rem; }
+.concept-body footer {
+  margin:.75rem 0 0; padding:.7rem .85rem; border:1px solid var(--border); border-radius:12px;
+  text-align:right; background:var(--blue-bg); color:var(--text); font-size:.94rem;
+}
+.concept-body footer p { margin:.3rem 0 0; }
+.concept-panel svg {
+  display:block; width:100%; height:auto; max-width:26rem; margin:.6rem auto;
+  background:#fff; border:1px solid #cbd9e5; border-radius:12px; font-family:Rubik,Arial,sans-serif;
+}
+.concept-switch { display:flex; gap:.35rem; }
+.concept-switch button {
+  flex:1; min-height:44px; border:1px solid var(--blue); border-radius:10px;
+  color:var(--blue); background:var(--surface); line-height:1.3; font-family:inherit;
+  font-size:.96rem; font-weight:600; padding:.45rem .25rem; cursor:pointer;
+}
+.concept-window :focus-visible,.concept-open:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+@media (min-width:76rem) { .concept-window { margin-inline-end:clamp(1rem,4vw,5rem); } }
+@media (max-width:400px) { .concept-body { padding:.65rem; } }
+@media (prefers-reduced-motion:no-preference) {
+  .concept-window .concept-flow { animation:concept-current 1.1s linear 4; }
+  @keyframes concept-current { to { stroke-dashoffset:-40; } }
+}
+@media print { .concept-open,.concept-help,.concept-window[open] { display:none !important; } }
+.concept-body footer small { margin:.4rem 0 0; }
+.concept-window .concept-body { -webkit-tap-highlight-color:transparent; }
+.concept-open { flex:none; }

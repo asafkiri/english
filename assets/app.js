@@ -1160,7 +1160,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=spring22A1').then(m => m.examCatalog())
+    return import('./exams.mjs?v=concepts1').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1327,7 +1327,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=spring22A1').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=concepts1').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;
@@ -1350,7 +1350,7 @@
         const article = app.querySelector('.bank-exercise');
         const qid = article?.querySelector('[data-study-flags]')?.dataset.studyFlags;
         if (/^2025-(?:spring-[ab](?:-reform)?-[1-9]|summer-a-[1-8])$/.test(qid)) {
-          import('./number-sources.mjs?v=spring25AR1').then(({ attachNumberSources }) => {
+          import('./number-sources.mjs?v=concepts1').then(({ attachNumberSources }) => {
             if (article.isConnected) attachNumberSources(article, qid);
           }).catch(error => console.warn('Number explanations unavailable', error));
         }
