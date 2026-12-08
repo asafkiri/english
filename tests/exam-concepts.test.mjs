@@ -5,6 +5,9 @@ import {concepts} from '../assets/concepts-reform-2025.mjs';
 import {regular} from '../assets/concepts-spring-a-2025.mjs';
 import {withConcepts} from '../assets/exam-concepts.mjs';
 
+import {springB} from '../assets/concepts-spring-b-2025.mjs';
+import {springBReform} from '../assets/concepts-spring-b-reform-2025.mjs';
+
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const paper=JSON.parse(read('content/exams/2025/spring-a-reform.json'));
 test('each concept has a unique anchor, a diagram, a source and a readable static alternative',()=>{
@@ -134,5 +137,87 @@ test('90624 uses its own voltage assumption, motor factor, phase, route and dail
   assert.match(states(8)[1].art,/90 \+ 10 = 100 m/);
   assert.match(states(9)[1].art,/3280 kWh.*0.8161/);
   assert.match(concepts.get('2025-spring-a-reform-4')[0].states[1].art,/300 kW/);
-  assert.match(concepts.get('2025-spring-a-reform-7')[0].states[1].art,/M40 52L110 173/);
+  assert.match(concepts.get('2025-spring-a-reform-7')[0].states[2].art,/M40 52L110 173/);
+});
+
+test('each spring diagram has a distinct reading step and a revealable question in both editions',()=>{
+  for(const [id,items] of [...concepts,...regular,...springB,...springBReform]){
+    const [,paperName,n]=id.match(/^2025-(.+)-(\d+)$/);
+    const q=JSON.parse(read('content/exams/2025/'+paperName+'.json'))[Number(n)-1];
+    const html=withConcepts(q.solution,id);
+    const page=read('exams/2025/'+paperName+'/'+n+'/index.html');
+    for(const {title,states,check} of items){
+      assert.ok(check.question.endsWith('?') && check.answer.length>20,title);
+      for(const content of [html,page]){
+        assert.ok(content.includes('<p>'+check.question+'</p><details class="concept-check"><summary>הצג תשובה והסבר</summary><p>'+check.answer+'</p>'),title);
+        if(check.art)assert.ok(content.includes(check.art),title);
+      }
+      // Ignore colour, emphasis and the accessible description. A change
+      // should still be visible in the geometry, values or on-diagram labels.
+      const views=states.map(({art})=>art.replace(/ (?:aria-label|fill|stroke|stroke-width)="[^"]*"/g,''));
+      assert.equal(new Set(views).size,views.length,title);
+    }
+  }
+});
+
+test('medical IT separates the secondary, the case terminal and the combined view in both papers',()=>{
+  for(const [bank,key] of [[springB,'spring-b'],[springBReform,'spring-b-reform']]){
+    const id='2025-'+key+'-4';
+    const it=bank.get(id).find(item=>item.answerTerm==='IT');
+    const q=JSON.parse(read('content/exams/2025/'+key+'.json'))[3];
+    assert.equal(withConcepts(q.solution,id).split('<h3>דרך הפתרון')[0].split('>IT</bdi>').length,2);
+    const [live,body,both]=it.states.map(s=>s.art);
+    assert.match(live,/data-it="secondary"/);
+    assert.doesNotMatch(live,/data-it="protective"|>PE</);
+    assert.doesNotMatch(body,/data-it="secondary"/);
+    for(const [art,bottom,lead] of [[body,139,'M225 139v42'],[both,174,'M268 174v42']]){
+      const [,y,height]=art.match(/data-it="case"><rect x="\d+" y="(\d+)" width="\d+" height="(\d+)"/);
+      assert.equal(+y + +height,bottom);
+      assert.ok(art.includes('data-it="protective"><path d="'+lead+'"'));
+    }
+    assert.ok(both.includes(live.match(/<g data-it="secondary">.*?<\/g>/)[0]));
+    for(const y of [55,137])assert.ok(both.includes('x="187" y="'+y+'" width="22" height="22"'));
+    assert.match(both,/>I<.*>T</);
+  }
+});
+
+test('fault paths, switching and motor leads retain the electrical distinctions',()=>{
+  const tn=concepts.get('2025-spring-a-reform-1')[0];
+  for(const s of tn.states)assert.match(s.art,/M163 132V197M163 180H281V160/);
+  assert.match(tn.states[1].art,/V160H281V180H163V132H52/);
+  const tt=concepts.get('2025-spring-a-reform-5')[0];
+  assert.match(tt.states[2].art,/V251H35V140"[^>]+class="concept-flow" stroke-dasharray="9 6"/);
+  const change=springBReform.get('2025-spring-b-reform-3')[4];
+  for(const [i,s] of change.states.entries()){
+    for(const y of [58,119,180])assert.ok(s.art.includes('M156 '+(y+(i?14:-14))+'L206 '+y+'H269'));
+  }
+  const motor=springB.get('2025-spring-b-6')[0];
+  assert.equal(motor.states[0].art.match(/91.49 A/g).length,3);
+  assert.equal(motor.states[1].art.match(/H258c18.*?H87/g).length,3);
+});
+
+test('trace the actual circuit before changing to a voltage diagram',()=>{
+  const regularSteps=springB.get('2025-spring-b-5')[0].states;
+  const reformSteps=springBReform.get('2025-spring-b-reform-5')[1].states;
+  for(const i of [0,1])assert.equal(regularSteps[i].art,reformSteps[i].art);
+  assert.match(regularSteps[2].art,/UOB = −230.94 V/);
+  assert.match(regularSteps[3].art,/UOB = 115.47 V/);
+  assert.match(reformSteps[2].art,/UEB ≈ 115.47/);
+  assert.equal(regular.get('2025-spring-a-7')[0].states[0].art,
+    concepts.get('2025-spring-a-reform-7')[0].states[0].art);
+});
+
+test('unlabelled practice diagrams change the decisive connection in both versions',()=>{
+  for(const [bank,key] of [[regular,'spring-a'],[concepts,'spring-a-reform']]){
+    const {art,answer}=bank.get('2025-'+key+'-5')[0].check;
+    assert.match(art,/M47 60V170M47 142H291M291 108V170/);
+    assert.doesNotMatch(art,/TN-S|>TT</);
+    assert.match(answer,/TN-S/);
+  }
+  for(const [bank,key] of [[springB,'spring-b'],[springBReform,'spring-b-reform']]){
+    const {art,answer}=bank.get('2025-'+key+'-4').find(i=>i.answerTerm==='IT').check;
+    assert.match(art,/M65 95H34V174M275 152V174/);
+    assert.match(art,/cx="65" cy="95"/);
+    assert.match(answer,/מאמצע הליפוף/);
+  }
 });

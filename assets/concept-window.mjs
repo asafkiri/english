@@ -15,7 +15,12 @@ function interactive(body){
     const button=document.createElement('button');
     button.type='button';
     const label=panel.querySelector('strong');
-    button.textContent=label.textContent;
+    const number=document.createElement('span');
+    number.className='concept-number';
+    number.setAttribute('aria-hidden','true');
+    number.textContent=i+1;
+    button.append(number,document.createTextNode(label.textContent));
+    button.setAttribute('aria-label','שלב '+(i+1)+' מתוך '+panels.length+', '+label.textContent);
     label.hidden=true;
     controls.append(button);
     result.append(panel);

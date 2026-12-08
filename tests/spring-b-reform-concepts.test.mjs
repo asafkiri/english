@@ -39,7 +39,7 @@ test('97162 attaches every explanation once in the solution and the reading page
       }
     }
   }
-  assert.equal(states,61);
+  assert.equal(states,62);
 });
 
 test('the assumed PEN and the single bond stay connected in both supply views',()=>{

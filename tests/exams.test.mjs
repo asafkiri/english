@@ -170,6 +170,8 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
       // Removing only the optional concept annotations must restore the
       // complete original solution verbatim, in its original position.
       const plain=direct.html.replaceAll('<i class="concept-slot"></i>', '')
+        // Strip the nested self-check before matching its outer disclosure.
+        .replace(/<details class="concept-check">[\s\S]*?<\/details>/g,'')
         .replace(/<details class="concept-help">[\s\S]*?<\/details>/g,'');
       assert.ok(plain.indexOf(q.solution) > plain.indexOf('<details'), label);
       for (const topic of topics) {

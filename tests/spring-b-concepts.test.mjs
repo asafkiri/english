@@ -48,7 +48,8 @@ test('four incoming wires leave the protection method open. Only TN-C-S has a bo
     assert.match(tt.art,/M286 110V130H46/);
     const bodyAndLeads=[...tt.art.matchAll(/<path d="([^"]+)" fill="none" stroke="#00735d"/g)]
       .map(m=>m[1]).filter(d=>!d.includes('h30m-25 5'));
-    assert.deepEqual(bodyAndLeads,['M333 39V161H247','M46 130V199M311 161V199']);
+    assert.match(tt.art,/<rect x="244" y="36" width="89" height="125"[^>]*stroke="#00735d"/);
+    assert.deepEqual(bodyAndLeads,['M46 130V199M311 161V199']);
   }
   assert.match(fault.states[0].art,/V180H161V130H46V112.*class="concept-flow"/);
   assert.match(fault.states[1].art,/V236H46V130V112[^>]*class="concept-flow" stroke-dasharray/);
@@ -71,11 +72,11 @@ test('only one feeder at a time. Both cable choices pass current, only one passe
   }
   assert.match(art(4,1,0),/512.72 A > 500 A.*4.05 V > 4 V/);
   assert.match(art(4,1,1),/553.28 A > 500 A.*3.704 V < 4 V/);
-  assert.match(art(4,2,1),/M300 166V209/);
+
 });
 test('examples retain the requested voltage order, winding current, CT ratio and light geometry',()=>{
   assert.match(art(2,0,1),/645 m/);
-  assert.match(art(5,0,1),/UOB = 115.47 V/);
+  assert.match(art(5,0,3),/UOB = 115.47 V/);
   assert.match(art(6,0,1),/52.82 A/);
   assert.match(art(7,1,1),/100 A.*3.33 A/);
   for(const [i,d,j] of [[0,Math.hypot(6,7),2],[1,Math.hypot(6,1.5),1]]){

@@ -218,7 +218,7 @@ ${GENERATED_MARKER}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <link rel="icon" href="${localHref(path,'assets/icon.svg')}" type="image/svg+xml">
-${body.includes('class="concept-help"')?'<link rel="stylesheet" href="'+localHref(path,'assets/concepts.css')+'">\n<script type="module" src="'+localHref(path,'assets/concept-window.mjs')+'"></script>\n':''}<link rel="stylesheet" href="${localHref(path,'assets/style.css')}${body.includes('class="formula-help"')?'?v=equations2':''}">${body.includes('class="formula-help"')?'\n<script type="module" src="'+localHref(path,'assets/formula-window.mjs')+'"></script>':''}
+${body.includes('class="concept-help"')?'<link rel="stylesheet" href="'+localHref(path,'assets/concepts.css')+'?v=visual4">\n<script type="module" src="'+localHref(path,'assets/concept-window.mjs')+'?v=visual4"></script>\n':''}<link rel="stylesheet" href="${localHref(path,'assets/style.css')}${body.includes('class="formula-help"')?'?v=equations2':''}">${body.includes('class="formula-help"')?'\n<script type="module" src="'+localHref(path,'assets/formula-window.mjs')+'"></script>':''}
 <link rel="stylesheet" href="${localHref(path,'assets/katex/katex.min.css')}">
 <link rel="stylesheet" href="${localHref(path,'assets/seo.css')}">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
