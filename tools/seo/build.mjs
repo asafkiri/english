@@ -5,6 +5,7 @@ import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import '../../assets/search.js';
+import { withConcepts } from '../../assets/exam-concepts.mjs';
 import { readingFormulas } from '../../assets/formula-sources.mjs';
 import { sittingLabel, questionId } from '../../assets/exams.mjs';
 
@@ -217,7 +218,7 @@ ${GENERATED_MARKER}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <link rel="icon" href="${localHref(path,'assets/icon.svg')}" type="image/svg+xml">
-<link rel="stylesheet" href="${localHref(path,'assets/style.css')}${body.includes('class="formula-help"')?'?v=equations2':''}">${body.includes('class="formula-help"')?'\n<script type="module" src="'+localHref(path,'assets/formula-window.mjs')+'"></script>':''}
+${body.includes('class="concept-help"')?'<link rel="stylesheet" href="'+localHref(path,'assets/concepts.css')+'">\n<script type="module" src="'+localHref(path,'assets/concept-window.mjs')+'"></script>\n':''}<link rel="stylesheet" href="${localHref(path,'assets/style.css')}${body.includes('class="formula-help"')?'?v=equations2':''}">${body.includes('class="formula-help"')?'\n<script type="module" src="'+localHref(path,'assets/formula-window.mjs')+'"></script>':''}
 <link rel="stylesheet" href="${localHref(path,'assets/katex/katex.min.css')}">
 <link rel="stylesheet" href="${localHref(path,'assets/seo.css')}">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
@@ -289,7 +290,7 @@ ${practiceLinks}</article>`;
         return `<figure class="seo-original"><a href="${esc(localHref(path,src))}" target="_blank" rel="noopener noreferrer"><img src="${esc(localHref(path,src))}" alt="${esc(label)}" width="${scan.width}" height="${scan.height}" loading="${i?'lazy':'eager'}"></a><figcaption>${sourceLink(paper,scan.page,'השאלה במקור')} · לפתיחת התמונה בגודל מלא, לחצו עליה.</figcaption></figure>`;
       }).join('');
       const rawPath=`content/exams/${paper.year}/${paper.id}.json`;
-      const prompt=fragment(q.prompt || '',path,rawPath,route), solution=fragment(readingFormulas(q.solution || '',questionId(paper,q)),path,rawPath,route);
+      const prompt=fragment(q.prompt || '',path,rawPath,route), solution=fragment(readingFormulas(withConcepts(q.solution || '',questionId(paper,q)),questionId(paper,q)),path,rawPath,route);
       const other=[paper.questions[at-1],paper.questions[at+1]].filter(Boolean);
       const key=paper.solutionSource && q.keyPage ? `<p><a href="${esc(paper.solutionSource+'#page='+q.keyPage)}" target="_blank" rel="noopener noreferrer">הפתרון שפורסם · עמ׳ ${q.keyPage} ↗</a>${paper.keyNote?`<span class="small muted"> ${esc(paper.keyNote)}</span>`:''}</p>`:'';
       add({path,title:`${q.title} — שאלה ${q.number}, ${paperLabel(paper)}`,description:`${examCatalog.topics[q.topic]} במבחן מה״ט במערכות הספק ומתקני חשמל. ${codes}, ${paperLabel(paper)}, שאלה ${q.number}. השאלה המקורית ופתרון לימודי.`,route,kind:'question',crumbs:[{path:'exams/',title:'מבחני מה״ט'},{path:paper.path,title:paperLabel(paper)}],body:

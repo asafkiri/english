@@ -167,7 +167,11 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
       } else {
         assert.ok(direct.html.indexOf(q.prompt) < direct.html.indexOf('<details'), label);
       }
-      assert.ok(direct.html.indexOf(q.solution) > direct.html.indexOf('<details'), label);
+      // Removing only the optional concept annotations must restore the
+      // complete original solution verbatim, in its original position.
+      const plain=direct.html.replaceAll('<i class="concept-slot"></i>', '')
+        .replace(/<details class="concept-help">[\s\S]*?<\/details>/g,'');
+      assert.ok(plain.indexOf(q.solution) > plain.indexOf('<details'), label);
       for (const topic of topics) {
         assert.ok(catalog.topics[topic], label + ': ' + topic);
         assert.ok(topicsIndex.html.includes(`href="#/exams/topic/${topic}"`), topic);
