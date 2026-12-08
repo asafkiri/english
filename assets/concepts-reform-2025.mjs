@@ -15,7 +15,7 @@ const ref=(n,part)=>source('איפה בשאלה?',`שאלון 97162 · אביב 
 const state=(label,art,note)=>({label,art,note});
 const coil='M52 132V119c-19 0 -19 -17 0 -17c-19 0 -19 -17 0 -17c-19 0 -19 -17 0 -17V53';
 function tnProtection(fault){
-  const loop=coil+'H260V83L283 100L272 103L307 124V160H298H163V132H52';
+  const loop=coil+'H260V64L286 77L277 80L307 96V160H163V132H52';
   return svg(215,'מוליך משותף עד הפילר ומוליכי אפס והגנה נפרדים אחריו',
     box(13,32,80,120,'#e6effa')+t(53,22,'שנאי')+wire(coil)+wire('M28 67V118M23 67V118',muted,2)+
     box(226,32,81,128,'#f2f5f8',green)+t(267,22,'גוף מתכתי',green)+
@@ -25,8 +25,8 @@ function tnProtection(fault){
       dot(163,132,green)+dot(163,160,green)+earth(163,187)+t(244,180,'PE',green)+t(105,181,'פילר')+
       wire('M52 132V187',green)+earth(52,187)+
     dot(298,160,green)+
-    (fault?flow(loop)+dot(307,124,red)+t(177,77,'מגע בגוף',red,15)+wire('M211 79L278 96',red,1.5)+
-      arrow(177,53)+arrow(282,110,35)+arrow(52,61,-90)+
+    (fault?flow(loop)+dot(307,96,red)+t(173,84,'מגע בגוף מימין',red,15)+
+      arrow(177,53)+arrow(295,90,28)+arrow(52,61,-90)+
       arrow(211,160,180)+arrow(105,132,180):
       t(156,87,'פיצול בפילר',muted,15)));
 }
@@ -41,7 +41,10 @@ function identifyTT(mode){
     'משמאל נקודת הכוכב מוארקת. מימין האפס מגיע לעומסים ומוליך ההגנה מגיע להארקה המקומית. אין חיבור מתכתי ביניהם';
   return svg(269,label,
     box(9,31,77,123,'#edf2f8')+t(47,21,'שנאי')+
-    box(195,31,140,147,'#f6faf9')+wire('M195 31H335V178',green,2)+t(265,21,'מתקן הצרכן')+
+    // The dashed outline is the enclosure, not a conductor. The solid
+    // strip on the right is the metal body touched in the fault view.
+    '<rect x="191" y="31" width="144" height="137" rx="5" fill="#f6faf9" stroke="#8294a4" stroke-width="1.5" stroke-dasharray="6 5"/>'+
+    wire('M335 83V168',ink,5)+t(265,21,'מתקן הצרכן')+
     [302,257,212].map((x,i)=>{
       const y=46+i*23;
       return wire(`M35 ${y}H${x}V140`,muted,2)+box(44,y-5,27,10,muted,'none',1)+
@@ -49,12 +52,16 @@ function identifyTT(mode){
     }).join('')+
     wire('M35 46V140',muted,2)+wire('M35 140H302',blue,3.5)+
     t(95,132,tn?'PEN':'N',blue,16)+dot(35,140,blue)+
-    (tn?t(186,132,'N',blue,14):dot(121,140,blue)+t(121,132,'B',blue,14))+
-    wire('M35 140V218M155 178H335M335 178V218',green,3.5)+
-    dot(335,178,green)+t(212,171,'PE',green,15)+t(280,169,'גוף מתכתי',green,14)+
-    (fault?'':box(142,144,26,30,'#fff0c5','none',4)+
-      t(tn?102:79,165,tn?'יש חיבור':'אין חיבור',accent,15))+
-    (tn?wire('M155 140V178',accent,5)+dot(155,140,accent)+dot(155,178,accent):'')+
+    (tn?t(175,132,'N',blue,14):dot(121,140,blue)+t(121,132,'B',blue,14))+
+    // In both TT views the local PE goes straight down from the body.
+    // Only the TN-C-S comparison has a branch back to the PEN split.
+    wire('M35 140V218',green,3.5)+
+    wire('M335 168V218',green,3.5,'data-conductor="local-pe"')+
+    t(270,161,'גוף מתכתי',ink,14)+t(312,198,'PE',green,14)+
+    (tn?box(142,142,26,45,'#fff0c5','none',4)+
+      wire('M155 140V180H335',green,3.5,'data-conductor="pen-bond"')+
+      dot(155,140,green)+dot(335,180,green)+t(98,167,'חיבור לאיפוס',accent,15):'')+
+    dot(335,168,green)+
     earth(35,218)+earth(335,218)+
     t(101,213,'הארקת שיטה',green,14)+t(263,213,tn?'הארקה מקומית':'הארקת יסוד',green,14)+
     (tn?'':t(101,234,'0.5 Ω',muted,15)+t(263,234,'0.5 Ω',muted,15))+
@@ -62,7 +69,7 @@ function identifyTT(mode){
     (fault?flow('M35 140V46H302V62L323 74L314 80L335 96V251H35V140')+
       dot(335,96,red)+arrow(154,46)+arrow(335,157,90)+arrow(117,251,180)+arrow(35,186,-90)+
       t(151,114,'מגע בגוף מימין',red,13):
-      tn?'':mark(35,196,1,green)+mark(335,196,2,green)+mark(125,160,3,accent)));
+      tn?'':mark(57,185,1,green)+mark(270,186,2,green)+mark(121,165,3,accent)));
 }
 const tt={
   at:'כך מזהים הארקת הגנה <bdi dir="ltr">TT</bdi>',answerTerm:'TT',title:'איך מזהים הארקת הגנה TT?',
@@ -73,11 +80,11 @@ const tt={
       '<b>2. במתקן</b> מוליך ההגנה הירוק (<bdi>PE</bdi>) מחבר את הגוף להארקה נפרדת משלו. זו ה־T השנייה.<br>'+
       '<b>3. איך מוודאים?</b> עקבו מנקודה <bdi>B</bdi> ימינה. האפס הכחול (<bdi>N</bdi>) מגיע לעומסים ונשאר נפרד מהירוק. הדרך מהגוף לשנאי עוברת באדמה. <b>לכן זו שיטת TT.</b>'),
     state('השוואה לאיפוס',identifyTT('tn'),
-      '<b>מה השתנה?</b> במקום המסומן בצהוב יש עכשיו חיבור. אפשר לעקוב מהגוף בירוק, לעלות דרך החיבור ולהגיע עד השנאי דרך מוליך <bdi>PEN</bdi>. בנקודת החיבור הוא מתפצל לאפס ולהגנה. זו דוגמה לאיפוס <bdi>TN-C-S</bdi> כמו בשאלה 1.'),
+      '<b>מה השתנה?</b> כאן יש מוליך ירוק שחוזר שמאלה ומתחבר בנקודה המסומנת בצהוב למוליך <bdi>PEN</bdi>. בנקודת החיבור הוא מתפצל לאפס ולהגנה. זו דוגמה לאיפוס <bdi>TN-C-S</bdi> כמו בשאלה 1.'),
     state('הפעל תקלה',identifyTT('fault'),
       'חזרנו ל־<bdi>TT</bdi> של השאלה. נניח שהפאזה נוגעת בגוף המתכתי. עקבו אחרי האדום. הזרם מגיע לגוף, יורד להארקה הימנית, עובר באדמה להארקה השמאלית וחוזר לשנאי. כך נסגרת לולאת התקלה. החצים מראים רגע אחד לפני ניתוק.')
   ],
-  after:'השרטוט מפושט. הפחת הושמט כדי להבליט את החיבורים. את ההתנגדות בודקים אחרי הזיהוי.',
+  after:'הקו המקווקו מסמן את גבול המתקן. הפחת הושמט כדי להבליט את החיבורים. את ההתנגדות בודקים אחרי הזיהוי.',
   book:source('איפה רואים את זה בספר?',
     '<b>עמ׳ 152, איור 2</b> מציג הארקת הגנה TT. להשוואה, בעמ׳ 151 באיור 1 רואים את החיבור באיפוס. תקנה <bdi>2(ב)</bdi> בעמ׳ 118 מפנה לשני האיורים בתוספת.',
     'ההגדרות בתקנה 1, איפוס בעמ׳ 112 והארקת הגנה בעמ׳ 113.',
@@ -94,12 +101,12 @@ const tn={
 };
 function ring(leak){
   return svg(207,'כל שלוש הפאזות והאפס עוברים בטבעת. מוליך ההגנה עובר מחוץ לה',
-    box(264,14,82,145,'#eef3f8',green)+t(305,101,'צרכנים')+
+    box(264,14,82,145,'#eef3f8',green)+t(leak?298:305,101,'צרכנים',ink,15)+
     '<ellipse cx="192" cy="87" rx="28" ry="74" fill="#e6effa" stroke="#205ca3" stroke-width="5"/>'+
-    ['L1','L2','L3','N'].map((s,i)=>t(24,46+i*31,s)+wire(i===3&&!leak?'M46 134H72M76 131L104 116M107 134H264':`M46 ${41+i*31}H264`,i===3?blue:ink)).join('')+
+    ['L1','L2','L3','N'].map((s,i)=>t(24,46+i*31,s)+wire(i===3&&!leak?'M46 134H83M101 134H264':`M46 ${41+i*31}H264`,i===3?blue:ink)).join('')+
     wire('M304 159V183H83',green)+earth(83,183)+t(240,177,'PE',green)+
-    (leak?flow('M46 41H329V159H304V183H83')+arrow(137,41)+arrow(175,183,180)+t(83,169,'זליגה',red):
-      t(89,160,'נתק באפס',red,15)));
+    (leak?flow('M46 41H329V159H304V183H83')+arrow(137,41)+arrow(175,183,180)+t(83,164,'זליגה',red):
+      dot(83,134,blue)+dot(101,134,blue)+t(92,159,'נתק באפס בנקודה B',red,14)));
 }
 const rcd={
   at:'מזהים את מפסק המגן',title:'למה הפחת לא מנתק כשנקרע האפס?',
@@ -113,7 +120,7 @@ function reactor(on){
     box(9,33,79,62)+t(48,59,'שנאי')+t(48,80,'TR1')+
     wire('M88 64H144M216 64H307V78')+
     (on?wire('M144 64'+ 'a9 12 0 0 1 18 0'.repeat(4),green,3.5)+t(180,31,'משרן',green):wire('M144 64H216'))+
-    arrow(114,64,0,ink)+dot(307,64,red)+t(308,43,'B')+wire('M311 75L299 94H312L301 111',red,4)+t(231,99,'קצר תלת־מופעי',red,15)+
+    arrow(114,64,0,ink)+dot(307,64,red)+t(308,43,'B')+wire('M307 78L299 94H312L301 111',red,4)+t(231,99,'קצר תלת־מופעי',red,15)+
     t(158,141,on?'15 kA':'38.50 kA',blue,24));
 }
 const reactorHelp={
@@ -123,10 +130,10 @@ const reactorHelp={
     state('הוסף משרן',reactor(true),'באותו מתח, עכבה גדולה יותר נותנת זרם קטן יותר. כדי להגיע ליעד מוסיפים רק את ההיגב שחסר, כ־<bdi>9.402 mΩ</bdi> לכל פאזה.')],book:ref(2,'ג׳')
 };
 function capacitor(on){
-  return svg(201,'הרשת מימין מזינה את הקטע עד C. סוללת הקבלים מחוברת בנקודה C',
+  return svg(201,'הרשת מימין מזינה את הקטע עד C. מפסק סוללת הקבלים '+(on?'סגור':'פתוח'),
     t(303,29,'D')+t(139,29,'C')+t(35,29,'B')+wire('M34 51H303')+dot(139,51)+dot(303,51)+dot(34,51)+
-    wire('M139 51V91M139 114V139M119 139H159M119 147H159M139 147V163',green)+
-    wire(on?'M139 91V114':'M139 91L156 109',green)+t(88,152,'קבלים',green)+
+    wire('M139 51V91M139 114V130',green)+box(24,130,138,49,'#e8f6ef',green,5)+
+    wire(on?'M139 91V114':'M139 91L156 109',green)+dot(139,91,green)+dot(139,114,green)+t(95,106,'SW2',ink,14)+t(93,160,'סוללת קבלים',green,16)+
     wire(on?'M272 69H222':'M272 69H167',blue,4)+arrow(on?222:167,69,180,blue)+
     t(249,95,'זרם היגבי מהרשת',blue,14)+t(256,147,'המתח בנקודה C')+t(256,174,on?'410 V':'408.94 V',green,21));
 }
@@ -149,7 +156,7 @@ function bars(p){
 function short(body){
   return svg(210,body?'פאזה נוגעת בגוף השנאי והזרם עובר בהארקה':'שלוש הפאזות מקוצרות זו לזו',
     box(212,20,116,132,'#eef3f8',green)+t(269,46,'שנאי')+
-    [0,1,2].map(i=>t(27,64+34*i,'L'+(i+1))+wire(`M50 ${59+34*i}H240`)).join('')+
+    [0,1,2].map(i=>t(27,64+34*i,'L'+(i+1))+wire(`M50 ${59+34*i}H240`)+dot(240,59+34*i)).join('')+
     wire('M294 152V183',green)+earth(294,183)+
     (body?flow('M50 59H272L294 152V183')+dot(294,152,red)+arrow(153,59)+t(136,177,'זרם במוליך ההארקה',red):
       wire('M149 59V127',red,5)+[59,93,127].map(y=>dot(149,y,red)).join('')+t(126,177,'קצר תלת־מופעי',red)));
