@@ -24,7 +24,7 @@ test('commands folder: every command is complete, grouped and has its own record
 });
 
 test('commands folder: links to lessons land on a real place', () => {
-  const places = {1: lessonIds(1), 2: lessonIds(2), 3: lessonIds(3)};
+  const places = {1: lessonIds(1), 2: lessonIds(2), 3: lessonIds(3), 4: lessonIds(4)};
   for (const c of commands) {
     for (const [href] of c.lessons) {
       const [topic, n, id] = href.split('/');
@@ -198,4 +198,44 @@ test('New keeps the template picker visible when the Open menu expands', () => {
     assert.equal(svg.match(/class="chosen"/g)?.length, 1);
     assert.doesNotMatch(svg, /<image\b|undefined|NaN/);
   }
+});
+
+test('lesson 4 uses the same standalone illustrations and click targets in the lesson and player', () => {
+  const html=readFileSync('content/technical-drawing/lesson-04.html','utf8');
+  for(const page of commands.filter(c=>c.group==='workshop')){
+    assert.ok(html.includes('?command='+page.id+'&amp;'),page.id);
+    assert.ok(html.includes('href="#/autocad/'+page.id+'"'),page.id);
+    for(const frame of recording(page.id).frames){
+      const svg=frame.practice.svg;
+      assert.match(svg,/^<svg /);
+      assert.doesNotMatch(svg,/undefined|NaN|<image\b|<script\b/);
+      assert.equal((svg.match(/data-sim-click=/g)||[]).length,frame.mouse?1:0,page.id);
+    }
+  }
+  assert.ok(html.indexOf('id="in-class"')<html.indexOf('id="homework"'));
+  assert.match(html,/id="homework"[\s\S]*?<details[\s\S]*?command=board-home/);
+});
+test('Model plot, private PDF destination and paper printing stay separate and in order',()=>{
+  const plot=recording('plot-model').frames, save=recording('plot-save').frames;
+  assert.match(plot[2].practice.svg,/High Quality Print[\s\S]*DWG To PDF/);
+  assert.match(plot[3].practice.svg,/ISO full bleed A4/);
+  assert.match(plot[8].detail,/Center the plot/);
+  assert.match(plot[9].detail,/Fit to paper/);
+  assert.match(plot[10].detail,/monochrome.ctb/);
+  assert.equal(plot[13].keys,'Esc');
+  assert.match(save[5].practice.svg,/Privte \(Y:\)[\s\S]*Board-01.pdf/);
+  assert.match(save[6].practice.svg,/Microsoft Edge/);
+  assert.match(save.at(-1).practice.svg,/Classroom printer/);
+});
+test('the two board exercises keep their own geometry and numbering',async()=>{
+  const {board,numbers}=await import('../assets/apartment-sim/board-art.mjs');
+  assert.deepEqual(numbers,[9,10,21,22,23,24,25,26,27,30,31,32,33,36,37,40,41,42]);
+  const home=board('home'), classroom=board('class');
+  assert.equal((home.match(/<circle [^>]*fill="currentColor"/g)||[]).length,6+7+6);
+  assert.equal((home.match(/M-4 68H4L0 83Z/g)||[]).length,5);
+  assert.match(home,/C380 441 364 441 364 452/);
+  assert.equal((classroom.match(/>10A</g)||[]).length,9);
+  assert.equal((classroom.match(/>16A</g)||[]).length,9);
+  for(const kind of ['home','class'])for(let i=0;i<6;i++)
+    assert.equal((board(kind,i).match(/#008853/g)||[]).length,1);
 });

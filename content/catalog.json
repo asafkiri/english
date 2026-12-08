@@ -111,6 +111,15 @@
           "summary": "מדריך לכלי השיעור עם סמלים, דוגמאות והמחשות לפני ואחרי. מתרגלים בניית קירות, התאמת דלתות וחלונות, עריכת בלוקים, מידות וכיתוב בהדמיית הדירה מדף 19.",
           "file": "content/technical-drawing/lesson-03.html",
           "audio": null
+        },
+        {
+          "n": 4,
+          "title": "מבלוק לסכמה ולהדפסה ב־AutoCAD",
+          "date": "2026-12-08",
+          "topicsLine": "עריכת בלוקים · Polygon ו־Hatch · הפקת PDF · לוח הדירה",
+          "summary": "מתרגלים מתיחה ועריכת בלוק, מצולעים, בחירת גבול ותיקון צפיפות המילוי. פותחים את קובצי הכיתה, בוחרים גיליון מתוך המודל ושומרים PDF בכונן האישי. תרגיל כיתה ושיעורי בית עם שרטוטים מוגדלים ורמזים.",
+          "file": "content/technical-drawing/lesson-04.html",
+          "audio": null
         }
       ]
     }
@@ -924,7 +933,7 @@
       "term": "Ortho",
       "aliases": ["F8", "אורתו", "אופקי ואנכי"],
       "def": "F8: הסמן הולך רק לאופקי או לאנכי. Ortho מיישר את הכיוון; את האורך מקלידים.",
-      "where": ["technical-drawing/1/ortho-idea", "technical-drawing/2/ortho-polar", "technical-drawing/3/car"]
+      "where": ["technical-drawing/1/ortho-idea", "technical-drawing/2/ortho-polar", "technical-drawing/3/car", "technical-drawing/4/grips"]
     },
     {
       "term": "רשת רקע",
@@ -1068,13 +1077,13 @@
       "term": "נקודת בסיס",
       "aliases": ["Base Point", "Specify base point", "נקודת אחיזה"],
       "def": "הנקודה שממנה מודדים הזזה או העתקה; היא מגיעה בדיוק ליעד. אינה חייבת להיות על האובייקט שנבחר.",
-      "where": ["technical-drawing/1/base-point", "technical-drawing/3/new-block"]
+      "where": ["technical-drawing/1/base-point", "technical-drawing/3/new-block", "technical-drawing/4/blocks"]
     },
     {
       "term": "Copy",
       "aliases": ["העתקה", "Multiple"],
       "def": "מסמנים, Enter, נקודת בסיס, ואז נקודת יעד אחת או יותר. המקור נשאר; Esc מסיים.",
-      "where": ["technical-drawing/1/copy-steps", "technical-drawing/2/cushions-6", "technical-drawing/3/use-copy"]
+      "where": ["technical-drawing/1/copy-steps", "technical-drawing/2/cushions-6", "technical-drawing/3/use-copy", "technical-drawing/4/blocks"]
     },
     {
       "term": "Move",
@@ -1092,7 +1101,7 @@
       "term": "Array",
       "aliases": ["Rectangular Array", "מערך", "Columns", "Rows", "Between", "Total", "Levels"],
       "def": "חוזר על אובייקט בשורות ובעמודות. Between: המרחק בין נקודות תואמות בשני עותקים (ריבוע 60 ורווח 30: 90). Total: מהעותק הראשון לאחרון.",
-      "where": ["technical-drawing/1/between", "technical-drawing/2/between2"]
+      "where": ["technical-drawing/1/between", "technical-drawing/2/between2", "technical-drawing/4/homework"]
     },
     {
       "term": "לשונית Home",
@@ -1134,7 +1143,7 @@
       "term": "Arc",
       "aliases": ["קשת", "Start, Center, End", "Start, End, Direction"],
       "def": "פקודת הקשת, ובחץ שמתחת לכפתור בוחרים שיטה. ב־Start, Center, End הקשת נבנית נגד כיוון השעון, מ־Start אל End; לכן הסדר חשוב.",
-      "where": "technical-drawing/2/ref-arc"
+      "where": ["technical-drawing/2/ref-arc", "technical-drawing/4/homework"]
     },
     {
       "term": "Direction",
@@ -1248,19 +1257,19 @@
       "term": "בלוק",
       "aliases": ["Block", "Block Definition", "Create Block", "מופע בלוק", "Convert to block", "הגדרת בלוק"],
       "def": "אוסף פריטי שרטוט בעלי שם ונקודת בסיס משותפת. אפשר להציב כמה מופעים של אותה הגדרה.",
-      "where": "technical-drawing/3/use-create"
+      "where": ["technical-drawing/3/use-create", "technical-drawing/4/blocks"]
     },
     {
       "term": "מתיחה",
       "aliases": ["Stretch", "סטראץ", "סטרץ", "הארכת מרכב", "מתיחת חלון"],
       "def": "הזזת קצות קווים שנכללו בבחירה חוצה. פריט שנבחר בשלמותו זז כיחידה אחת.",
-      "where": "technical-drawing/3/use-stretch"
+      "where": ["technical-drawing/3/use-stretch", "technical-drawing/4/blocks"]
     },
     {
       "term": "פירוק בלוק",
       "aliases": ["Explode", "פיצוץ בלוק", "Allow exploding", "פיצוץ מלבן", "פירוק מלבן", "אקספלוד"],
       "def": "פירוק מלבן לצלעות נפרדות או מופע בלוק לרכיביו, אם הותר פירוק. לאחר מכן אפשר לבחור כל חלק בנפרד.",
-      "where": "technical-drawing/3/use-explode"
+      "where": ["technical-drawing/3/use-explode", "technical-drawing/4/blocks"]
     },
     {
       "term": "מידה קווית",
@@ -1302,7 +1311,7 @@
       "term": "גופן שרטוט",
       "aliases": ["SHX", "Fonts", "גופן עברי", "פונטים לאוטוקאד", "התקנת גופנים", "גופני הקורס", "Open file location", "AAC_HEB"],
       "def": "קובץ שמגדיר את צורת האותיות שבה משתמש סגנון הטקסט בשרטוט.",
-      "where": "technical-drawing/3/fonts"
+      "where": ["technical-drawing/3/fonts", "technical-drawing/4/files"]
     },
     {
       "term": "טקסט בשורה אחת",
@@ -1314,13 +1323,13 @@
       "term": "נקודת אחיזה",
       "aliases": ["Grip", "Grips", "ידיות אחיזה", "ריבוע כחול"],
       "def": "סימון על עצם נבחר שמאפשר לערוך אותו ישירות. לחיצה על הסימון מפעילה אותו.",
-      "where": "technical-drawing/3/text"
+      "where": ["technical-drawing/3/text", "technical-drawing/4/grips"]
     },
     {
       "term": "מאפיינים מהירים",
       "aliases": ["Quick Properties", "Height", "Rotation", "Ctrl+1", "מאפייני טקסט"],
       "def": "חלון המציג שדות של הפריט שנבחר ומאפשר לשנות, למשל, את השכבה או את גובה הכיתוב.",
-      "where": "technical-drawing/3/properties"
+      "where": ["technical-drawing/3/properties", "technical-drawing/4/files"]
     },
     {
       "term": "העברת קירות בין שרטוטים",
@@ -1345,6 +1354,136 @@
       "aliases": ["מקרא חשמל", "סימנים מוסכמים", "סמלים בשרטוט חשמל"],
       "def": "טבלה המקשרת בין סימן גרפי לתיאורו כדי לזהות מה הוא מייצג באותו שרטוט.",
       "where": "technical-drawing/3/examples"
+    },
+    {
+      "term": "עורך הבלוקים",
+      "aliases": [
+        "Block Editor",
+        "BEDIT",
+        "BCLOSE",
+        "Close Block Editor"
+      ],
+      "where": "technical-drawing/4/blocks",
+      "def": "עריכת הגדרה משותפת. שמירתה משנה את המופעים של אותו בלוק בשרטוט."
+    },
+    {
+      "term": "מצולע משוכלל",
+      "aliases": [
+        "Polygon",
+        "משולש",
+        "משושה",
+        "Inscribed in circle"
+      ],
+      "where": "technical-drawing/4/polygon",
+      "def": "צורה סגורה שצלעותיה וזוויותיה שוות. במצולע חסום הקודקודים נמצאים על מעגל הייחוס."
+    },
+    {
+      "term": "מילוי שטח",
+      "aliases": [
+        "Hatch",
+        "האצ׳",
+        "הצלבה",
+        "SOLID",
+        "ANSI31",
+        "Pick Points",
+        "Select Objects"
+      ],
+      "where": "technical-drawing/4/fill",
+      "def": "הוספת דוגמה או צבע אחיד לשטח לפי נקודה פנימית או בחירת גבולות."
+    },
+    {
+      "term": "אי במילוי",
+      "aliases": [
+        "Island detection",
+        "זיהוי איים"
+      ],
+      "where": "technical-drawing/4/fill",
+      "def": "אזור בעל גבול סגור בתוך שטח המילוי. אופן זיהוי האיים קובע אילו אזורים יישארו ריקים."
+    },
+    {
+      "term": "צפיפות המילוי",
+      "aliases": [
+        "Spacing",
+        "User Defined",
+        "Pattern Scale",
+        "Hatch Editor",
+        "מילוי אדום"
+      ],
+      "where": "technical-drawing/4/spacing",
+      "def": "במילוי שהמשתמש מגדיר משנים את המרווח בין הקווים. בדוגמה מוכנה משנים את קנה המידה של הדוגמה."
+    },
+    {
+      "term": "כונני הכיתה",
+      "aliases": [
+        "Shared",
+        "Privte",
+        "Private",
+        "כונן משותף",
+        "כונן אישי"
+      ],
+      "where": "technical-drawing/4/files",
+      "def": "במחשבי הכיתה פותחים את קובצי התרגול בכונן Z ושומרים פלט אישי בכונן Y."
+    },
+    {
+      "term": "עריכת כיתוב",
+      "aliases": [
+        "TEXTEDIT",
+        "Multiple"
+      ],
+      "where": "technical-drawing/4/files",
+      "def": "משנים את התוכן של טקסט קיים. במצב עריכה רציפה אפשר לבחור כיתוב נוסף."
+    },
+    {
+      "term": "חלון הדפסה במודל",
+      "aliases": [
+        "Plot",
+        "Window",
+        "What to plot",
+        "Preview",
+        "Full bleed",
+        "Landscape"
+      ],
+      "where": "technical-drawing/4/plot",
+      "def": "בחירה בשתי פינות נגדיות של האזור שיופיע בגיליון. לפני השמירה בודקים את התצוגה המקדימה."
+    },
+    {
+      "term": "מרכוז ההדפסה",
+      "aliases": [
+        "Center the plot",
+        "סנטר"
+      ],
+      "where": "technical-drawing/4/plot",
+      "def": "חישוב ההיסט הדרוש למיקום האזור שנבחר במרכז שטח ההדפסה."
+    },
+    {
+      "term": "התאמה לדף",
+      "aliases": [
+        "Fit to paper",
+        "התאם לדף"
+      ],
+      "where": "technical-drawing/4/plot",
+      "def": "בחירת קנה מידה אוטומטי כדי שכל האזור המסומן ייכנס לשטח הזמין בדף."
+    },
+    {
+      "term": "סגנון הדפסה",
+      "aliases": [
+        "Plot style table",
+        "monochrome.ctb",
+        "CTB",
+        "שחור לבן"
+      ],
+      "where": "technical-drawing/4/plot",
+      "def": "טבלה לקביעת מראה הפלט. בתרגיל בחרנו סגנון להדפסה בשחור ובדקנו את התוצאה בתצוגה מקדימה."
+    },
+    {
+      "term": "שמירת פלט PDF",
+      "aliases": [
+        "Browse for Plot File",
+        "DWG To PDF",
+        "High Quality Print"
+      ],
+      "where": "technical-drawing/4/save-pdf",
+      "def": "לאחר בחירת מדפסת PDF ואישור חלון ההדפסה בוחרים כונן ושם לקובץ הפלט."
     }
   ]
 }

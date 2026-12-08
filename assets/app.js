@@ -154,7 +154,8 @@
   }
 
   function setTitle(title, measurementPath) {
-    const pageTitle = title && !title.includes(siteName) ? `${title} · ${siteName}` : title;
+    const subjectName = /^\/(technical-drawing|autocad)(?:\/|$)/.test(measurementPath || location.hash.slice(1)) ? 'שרטוט טכני וסכמתי' : siteName;
+    const pageTitle = title && !title.includes(subjectName) ? `${title} · ${subjectName}` : title;
     document.title = pageTitle || homeTitle;
     if (measurementPath) measurePage(measurementPath);
     if (!contactLink) return;
@@ -492,7 +493,7 @@
       : { href: '#/technical-drawing', label: 'חזרה לשיעורי השרטוט' });
     setTitle('פקודות AutoCAD');
     app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-    import('./autocad.mjs?v=cadDirect1').then(async ({ commandPage }) => {
+    import('./autocad.mjs?v=cadWorkshop4').then(async ({ commandPage }) => {
       const page = await commandPage(rest, norm);
       if (hash !== location.hash) return;
       if (!page) return showNotFound();
@@ -525,7 +526,7 @@
     event.preventDefault();
     const link = event.currentTarget;
     dialog.className = 'apartment-dialog';
-    const commandTitle = link.classList.contains('cmd-launch') ? link.getAttribute('aria-label') : '';
+    const commandTitle = link.getAttribute('aria-label') || (link.href.includes('?command=') ? link.textContent.trim() : '');
     dialog.setAttribute('aria-label', commandTitle || 'עמדת השרטוט של הדירה');
     const player = document.createElement('iframe');
     player.title = commandTitle || 'הדמיה מודרכת של בניית תוכנית הדירה';
@@ -1173,7 +1174,7 @@
     renderResults(raw, quick(), found, numbered ? [] : null);
     if (numbered) return;
     const entries = ensureTextIndex();
-    const commands = import('./autocad.mjs?v=cadDirect1').then(m => m.searchCommands(norm, raw)).catch(() => []);
+    const commands = import('./autocad.mjs?v=cadWorkshop4').then(m => m.searchCommands(norm, raw)).catch(() => []);
     const guides = showGuides ? import('./guides.mjs').then(m => m.searchGuides(norm, raw)).catch(() => []) : [];
     // Direct links must work while the longer lesson texts are still downloading.
     if (!examData) {

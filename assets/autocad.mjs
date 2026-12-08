@@ -1,9 +1,10 @@
-import {axesLab,mountAxesLab} from './axes-lab.mjs?v=cadDirect1';
+import {workshopIcons} from './apartment-sim/workshop-art.mjs';
+import {axesLab,mountAxesLab} from './axes-lab.mjs?v=cadWorkshop4';
 import {filePictures} from './apartment-sim/save-example.mjs';
 import {shape} from './apartment-sim/geometry.mjs';
 import {coordinateGuideMarkup} from './apartment-sim/dynamic-input-example.mjs?v=dyn-full3';
-import {guides, recording} from './apartment-sim/commands.mjs?v=cadDirect1';
-import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=cadDirect1';
+import {guides, recording} from './apartment-sim/commands.mjs?v=cadWorkshop4';
+import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=cadWorkshop4';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
 // The AutoCAD commands folder: one page per command, with what it does, where its button is, what the command line asks,
@@ -18,6 +19,7 @@ export const groups = [
   {id: 'modify', title: 'שינוי', ribbon: 'Modify', lead: 'פקודות שמעתיקות, חותכות ומזיזות את מה שכבר שורטט.'},
   {id: 'blocks', title: 'קבצים, שכבות ובלוקים', lead: 'עובדים עם הטמפלט, מארגנים שכבות ומשתמשים בדלתות ובחלונות מוכנים.'},
   {id: 'annotate', title: 'מדידה, מידות וכיתוב', lead: 'בודקים מרחק, מוסיפים מידות וכותבים על התוכנית.'},
+  {id:'workshop', title:'שיעור 4 · עריכה, מילוי והדפסה', lead:'מתרגלים כל פעולה בנפרד ומחברים את הפעולות בשתי סכמות של לוחות חשמל.'},
   {id: 'extra', title: 'תרגול נוסף', lead: 'הרחבות שימושיות. רצף הפעולות בהן לא תועד במלואו בשיעורים.'}
 ];
 
@@ -134,6 +136,16 @@ const original = [
 
 // Keep variants adjacent. Start with a drawable example before the remaining controls.
 const all = [...original, ...guides];
+const lessonFour = {
+  insert:'blocks','insert-scale':'blocks',explode:'blocks',stretch:'blocks',create:'blocks',
+  copy:'blocks',erase:'blocks',ortho:'grips','copy-between':'files',fonts:'files',
+  'quick-properties':'files',text:'files',plot:'plot','copy-fit':'homework',arc:'homework'
+};
+for (const page of all) {
+  const section = lessonFour[page.id];
+  if (section && !page.lessons.some(([href])=>href==='technical-drawing/4/'+section))
+    page.lessons = [...page.lessons,['technical-drawing/4/'+section,'שיעור 4 · תרגול בשרטוט חשמל']];
+}
 const order = {
   basics:['new','line','save','save-as','zoom-pan','ortho','enter-esc','selection','erase'],
   draw:['line-relative','line-polar','rectangle','rectangle-dimensions'],
@@ -148,6 +160,7 @@ export const commands = groups.flatMap(g => {
 });
 
 function preview(frames) {
+  if(frames[0].practice?.svg) return frames.at(-1).practice.svg;
   const first=frames[0], last=frames.at(-1);
   const art = (frame,color) => coordinateGuideMarkup(frame.coordinateGuide)+frame.scene.map(s=>shape(s,frame.coordinateGuide?({window:'#ffcf76',door:'#7fceff'}[s.color]||color):color,1.7)).join('');
   const paired=first.scene.length && String(first.camera)===String(last.camera);
@@ -172,9 +185,9 @@ const glyph = (id, cls) => `<svg class="dia ${cls}" aria-hidden="true" focusable
 const title = c => `<bdi dir="ltr">${esc(c.name)}</bdi> · ${esc(c.he)}`;
 
 // Share the same tool drawings as the lessons. A symbol used in both appears only once.
-export {axesReading} from './axes-lab.mjs?v=cadDirect1';
+export {axesReading} from './axes-lab.mjs?v=cadWorkshop4';
 export const axesSymbol = `<symbol id="tool-axes" viewBox="0 0 32 32"><g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="#cf553f" d="M12 20l16 7m-6 1 6-1-3-5"/><path stroke="#159569" d="M12 20 3 26m1-6-1 6 6 1"/><path stroke="#378dde" d="M12 20V3m-4 5 4-5 4 5"/></g></symbol>`;
-const extraSymbols = basicSymbols + `
+const extraSymbols = basicSymbols + workshopIcons + `
   ${axesSymbol}
   <symbol id="tool-layout" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="M2 5h28v22H2zM6 9h20v11H6zM17 23h10"/></symbol>
   <symbol id="tool-print" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="M8 12V3h16v9M8 23H3V12h26v11h-5M8 18h16v11H8zM24 15h1"/></symbol>`;
@@ -295,7 +308,7 @@ function commandHtml(c, defs) {
   const list = items => `<ul>${items.map(item => `<li>${esc(item).replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>')}</li>`).join('')}</ul>`;
   const steps = `<section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">${saving.includes(c.id)?'<bdi>'+esc(c.name)+'</bdi> · ':''}${c.id==='axes'?'הצבת חלון חדש בקיר אנכי':'שלב אחרי שלב'}</h2>
         <ol class="cmd-steps">${c.steps.map(([ask, answer]) => `<li>${ask ? `<code class="cmd-ask" dir="ltr">${esc(ask)}</code>` : ''}<p>${esc(answer)}</p></li>`).join('')}</ol></section>`;
-  const launch = saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=cadDirect1">
+  const launch = saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=cadWorkshop4">
       ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>`;
   return `${defs}<article class="cmd-page">
     <header class="page-head cmd-head"><nav aria-label="מיקום באתר">${courseLink} / <a class="bank-parent" href="${root}">${heading}</a></nav>

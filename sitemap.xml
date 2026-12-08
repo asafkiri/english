@@ -3,6 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://asafkiri.github.io/english/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/arc-bridge/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/arc-continue/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/arc-direction/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/arc/</loc></url>
@@ -10,6 +11,9 @@
   <url><loc>https://asafkiri.github.io/english/autocad/array-polar/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/array/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/axes/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/block-editor/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/board-class/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/board-home/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/break/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/center/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/circle-2p/</loc></url>
@@ -30,6 +34,7 @@
   <url><loc>https://asafkiri.github.io/english/autocad/distance/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/dynamic-block/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/dynamic-input/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/edit-text/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/endpoint/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/enter-esc/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/erase/</loc></url>
@@ -41,6 +46,10 @@
   <url><loc>https://asafkiri.github.io/english/autocad/from/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/geometric-center/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/grid-snap/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/grip-stretch/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/hatch-objects/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/hatch-spacing/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/hatch/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/insert-scale/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/insert/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/intersection/</loc></url>
@@ -64,8 +73,11 @@
   <url><loc>https://asafkiri.github.io/english/autocad/open/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/ortho/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/osnap/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/plot-model/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/plot-save/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/plot/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/polar-tracking/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/polygon/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/properties/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/quadrant/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/quick-properties/</loc></url>
@@ -78,6 +90,7 @@
   <url><loc>https://asafkiri.github.io/english/autocad/scale-reference/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/scale/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/selection/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/shared-drive/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/stretch/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/text-grip/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/text-style/</loc></url>
@@ -329,4 +342,5 @@
   <url><loc>https://asafkiri.github.io/english/technical-drawing/1/</loc></url>
   <url><loc>https://asafkiri.github.io/english/technical-drawing/2/</loc></url>
   <url><loc>https://asafkiri.github.io/english/technical-drawing/3/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/technical-drawing/4/</loc></url>
 </urlset>

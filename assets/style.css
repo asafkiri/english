@@ -1931,3 +1931,27 @@ html:has(.formula-window[open]) { overflow: hidden; }
   .ax-figure,.ax-result,.ax-quiz,.ax-placement .cmd-section { break-inside:avoid; }
   .axes-lab details::details-content, .ax-placement::details-content { content-visibility:visible; }
 }
+
+/* Lesson 4 uses native SVG lettering so circuit labels stay legible when enlarged. */
+.ws-figure svg, .cmd-launch > svg { display:block; width:100%; height:auto; max-height:31rem; direction:ltr; }
+.cmd-launch > svg { grid-column:1/-1; height:clamp(165px,35vw,260px); background:#eef2f7; }
+.sk-dialog:has(.ws-art) { width:min(75rem,97vw); }
+.sk-dialog .ws-art { display:block; width:100%; min-width:760px; height:auto; direction:ltr; }
+.sk-dialog:has(.ws-art) > button { position:sticky; top:0; right:0; z-index:1; }
+.ws-demo { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; }
+.ws-demo svg { width:1.8rem; height:1.8rem; vertical-align:middle; margin-inline-end:.5rem; direction:ltr; }
+.ws-method { padding:.8rem; margin-block:1rem; border:1px solid var(--border); border-radius:.65rem; }
+.ws-method summary { font-weight:bold; cursor:pointer; color:var(--blue); }
+@media print {
+ .ws-demo { display:none; }
+ .ws-figure { break-inside:avoid; }
+ .ws-figure svg { max-height:155mm; print-color-adjust:exact; }
+}
+.cad-sketch.ws-figure { max-width:48rem; }
+@media print {
+ body:has(.ws-figure) :is(.site-header,.nav-fab,.ws-demo,[data-apartment-player],.sheet-wrap) { display:none !important; }
+ body:has(.ws-figure) :is(h2,h3) { break-after:avoid; }
+ body:has(.ws-figure) :is(#homework,#in-class) { break-before:page; }
+ body:has(.ws-figure) details::details-content { content-visibility:visible; }
+ body:has(.ws-figure) { background:white; }
+}

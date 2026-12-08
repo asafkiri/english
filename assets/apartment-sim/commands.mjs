@@ -1,3 +1,4 @@
+import {workshopGuides} from './workshop-guides.mjs';
 import {precisionGuides} from './precision-guides.mjs';
 import {basicGuides} from './basic-guides.mjs?v=cadDirect1';
 import {drawGuides} from './draw-guides.mjs';
@@ -162,7 +163,7 @@ const scripts = {
 
 // New guides keep their text and recording together. Construct a fresh drawing on replay.
 const helpers = {builder, line, rectangle, view, mid};
-export const guides = [basicGuides, drawGuides, modifyGuides, blockGuides, annotateGuides, precisionGuides]
+export const guides = [basicGuides, drawGuides, modifyGuides, blockGuides, annotateGuides, precisionGuides, workshopGuides]
   .flatMap(build => build(helpers));
 for (const page of guides) {
   if (Object.hasOwn(scripts, page.id)) throw new Error('Duplicate guide: ' + page.id);

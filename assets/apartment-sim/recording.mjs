@@ -1,7 +1,7 @@
 // The recording the simulator plays: the apartment exercise, or one command from the commands folder (?command=offset).
 import * as apartment from './timeline.mjs?v=dyn-compare1';
 const asked = new URLSearchParams(location.search).get('command');
-const single = asked ? (await import('./commands.mjs?v=cadDirect1')).recording(asked === 'first-line' ? 'line' : asked) : null;
+const single = asked ? (await import('./commands.mjs?v=cadWorkshop4')).recording(asked === 'first-line' ? 'line' : asked) : null;
 const source = single || apartment;
 export const command = single ? single.info : null;
 export const frames = source.frames, chapters = source.chapters;
