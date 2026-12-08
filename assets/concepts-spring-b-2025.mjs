@@ -138,12 +138,9 @@ const parallel={
   book:ref(3,'סעיפים ב׳–ג׳, שני קטעי המתח הנמוך באיור 3')
 };
 
-const feeds={
-  at:'מוצאים את הזרם שכל קו זינה צריך להעביר',title:'למה כל הזנה צריכה לשאת את כל הזרם?',
-  intro:'עקבו אחרי הקו הפעיל עד הלוח. כל קו בשרטוט מייצג הזנה שלמה. המגענים K1 ו־K2 בוחרים איזו הזנה מחוברת.',
-  states:[1,2].map(active=>state('הזנה '+active,
+export const feedStates=current=>[1,2].map(active=>state('הזנה '+active,
     svg(183,'רק מגען אחד סגור ומעביר את מלוא העומס',
-      frame(262,47,91,89)+t(307,83,'לוח')+t(307,108,'438.41 A')+
+      frame(262,47,91,89)+t(307,83,'לוח')+t(307,108,current+' A')+
       [1,2].map(i=>{
         const y=i===1?56:129,on=i===active,c=on?green:muted;
         return frame(9,y-19,76,38,on?green:blue)+t(47,y+5,'הזנה '+i)+
@@ -151,7 +148,11 @@ const feeds={
           wire('M141 '+y+'L188 '+(on?y:y-22),c,3)+dot(141,y,c)+dot(188,y,c)+
           t(165,y+24,on?'סגור':'פתוח',c)+t(163,y-27,'K'+i,c);
       }).join('')+dot(232,92,green)+wire('M232 92H262',green,4)),
-    'רק K'+active+' סגור. בכל מופע של ההזנה הפעילה עובר מלוא זרם התכנון, כ־438.41 אמפר. בזמן החלפה פותחים את המגען הפעיל לפני שסוגרים את האחר. לכן אי אפשר לחלק את הזרם בשתיים.')),
+    'רק K'+active+' סגור. בכל מופע של ההזנה הפעילה עובר מלוא זרם התכנון, כ־'+current+' אמפר. בזמן החלפה פותחים את המגען הפעיל לפני שסוגרים את האחר. לכן אי אפשר לחלק את הזרם בשתיים.'));
+const feeds={
+  at:'מוצאים את הזרם שכל קו זינה צריך להעביר',title:'למה כל הזנה צריכה לשאת את כל הזרם?',
+  intro:'עקבו אחרי הקו הפעיל עד הלוח. כל קו בשרטוט מייצג הזנה שלמה. המגענים K1 ו־K2 בוחרים איזו הזנה מחוברת.',
+  states:feedStates('438.41'),
   book:ref(4,'סעיפים א׳, ג׳ ו־ה׳',med+'עמ׳ 417–418, תקנה 6(ב)(1) ו־(5). כל קו מסוגל לשאת את מלוא העומס ומונעים חיבור של שתי ההזנות יחד.')
 };
 const cables={
@@ -331,3 +332,6 @@ export const springB=new Map([
   [4,[feeds,cables,floating]],[5,[midpoint]],[6,[motor]],[7,[neutralHelp,ct]],
   [8,[lightA,lightB]],[9,[banks,losses]]
 ].map(([number,items])=>['2025-spring-b-'+number,items]));
+
+// Shared only where the original diagrams and conditions agree.
+export {b,frame,dash,side,selectivity,floating,neutralHelp,banks,losses};
