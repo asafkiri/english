@@ -80,8 +80,10 @@ export function enableConceptWindows(host){
     button.innerHTML='<b aria-hidden="true">?</b>';
     slot.replaceWith(button);
     help.hidden=true;
-    button.onclick=()=>{
-      const top=button.getBoundingClientRect().top;
+    // Both entry points open the same explanation and restore their own position.
+    const open=event=>{
+      const trigger=event.currentTarget;
+      const top=trigger.getBoundingClientRect().top;
       const body=help.querySelector('.concept-body').cloneNode(true);
       interactive(body);
       dialog.setAttribute('aria-label',title);
@@ -89,13 +91,23 @@ export function enableConceptWindows(host){
       scroll.replaceChildren(body);
       dialog.addEventListener('close',()=>{
         scroll.replaceChildren();
-        if(!button.isConnected)return;
-        button.focus({preventScroll:true});
-        window.scrollBy({top:button.getBoundingClientRect().top-top,behavior:'instant'});
+        if(!trigger.isConnected)return;
+        trigger.focus({preventScroll:true});
+        window.scrollBy({top:trigger.getBoundingClientRect().top-top,behavior:'instant'});
       },{once:true});
       dialog.showModal();
       scroll.scrollTop=0;
     };
+    button.onclick=open;
+    const term=help.querySelector('.concept-body').dataset.answerTerm;
+    if(!term)continue;
+    const matches=[...help.closest('.bank-answer').querySelectorAll('.worked-final bdi')]
+      .filter(el=>el.textContent.trim()===term);
+    if(matches.length===1){
+      const shortcut=button.cloneNode(true);
+      shortcut.onclick=open;
+      matches[0].after(shortcut);
+    }
   }
 }
 if(typeof document!=='undefined' && document.body?.classList.contains('seo-page')){
