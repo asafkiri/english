@@ -101,25 +101,58 @@ const groupAnnotate=[
   group('Markup',147,[large('Revision Cloud',0,79,'Cloud',['Revision','Cloud']),large('Wipeout',80,66)]),
   group('Annotation Scaling',143,[small('Add Scales',4,4,132,'Scale','Add Scales'),small('Delete Scales',4,25,132,'Erase','Delete Scales'),small('Synchronize',4,46,132,'Rotate','Synchronize')]),
 ];
+// Contextual tabs use the same tool sizes, group close-ups and pointer as Home.
+icons.Close=stroke('M4 4l20 20M24 4L4 24','#ed7265',4);
+icons.Pick=icons.Hatch+stroke('M19 9v18M10 18h18',gold,2);
+icons.Objects=icons.Rectangle+stroke('M17 12l9 10-5 0-2 5z',gold,2);
+icons.Polygon=stroke('M14 2L26 11L21 25H7L2 11Z',blue);
+function hatchGroups(frame){
+  const editing=frame.tab==='Hatch Editor', close='Close '+frame.tab;
+  const field=(name,y,value)=>({name,x:8,y,w:222,h:20,field:'property',value});
+  return [
+    group('Boundaries',218,[large('Pick Points',1,63,'Pick',['Pick','Points']),large('Select Objects',66,69,'Objects',['Select','Objects']),small('Remove',138,6,76,'Erase','Remove'),small('Recreate',138,28,76,'Rectangle','Recreate')]),
+    group('Pattern',269,['SOLID','ANSI31','ANSI32','ANSI33','ANGLE'].map((name,i)=>({name,x:4+50*i,y:3,w:48,h:60,field:'pattern',index:i})),()=>down(257,53)),
+    group('Properties',241,[field('Pattern Type',2,editing?'User Defined':'Pattern'),field('Angle',23,'0'),field(editing?'Spacing':'Scale',44,frame.spacing||'1')]),
+    group('Color',162,[],()=>sel(4,3,153,'ByLayer','Color')+sel(4,25,153,'None')+label(10,59,'Transparency     0')),
+    group('Options',245,[large('Associative',1,78,'Group'),large('Annotative',80,74,'Style'),large('Match Properties',155,86,'Match Properties',['Match','Properties'])]),
+    group('Close',108,[large(close,1,105,'Close',['Close',frame.tab])])
+  ];
+}
+const editorGroups=[
+  group('Open / Save',169,[large('Edit Block',2,75,'Edit',['Edit','Block']),large('Save Block',82,81,'Save',['Save','Block'])]),
+  group('Geometric',200,[large('Auto Constrain',0,90,'Group',['Auto','Constrain']),small('Horizontal',94,8,100,'Line','Horizontal'),small('Vertical',94,32,100,'Line','Vertical')]),
+  group('Dimensional',162,[large('Linear',1,71,'Linear'),large('Aligned',75,83,'Dimension')]),
+  group('Block Authoring',248,[large('Parameters',2,77,'Create'),large('Actions',83,69,'Move'),large('Parameter Sets',157,86,'Layers',['Parameter','Sets'])]),
+  group('Visibility',201,[large('Visibility States',2,94,'Layer Properties',['Visibility','States']),small('Visible',97,4,90,'Bulb','Visible')]),
+  group('Close',125,[large('Close Block Editor',0,125,'Close',['Close Block','Editor'])])
+];
+export function ribbonPicture(frame){
+  const r=drawings(frame);
+  return svg(r.art,ribbonW,r.h,'AutoCAD · '+r.tab);
+}
+
+
 const tabs=['Home','Insert','Annotate','Parametric','View','Manage','Output','Add-ins','Collaborate','Express Tools','Featured Apps'];
 const ribbonW=groupHome.reduce((sum,g)=>sum+g.w,0);
 const tabWidth=t=>t.length*6.75+23;
 
 const quickTools=['New','Open','Save','Save As','Print','Undo','Redo','Share'];
-function topChrome(tab,tool,documentName) {
+function topChrome(tab,tool,documentName,frame={}) {
   let art=box(0,0,ribbonW,33,'#202631')+box(0,33,ribbonW,24,'#252c37');
   art+=box(4,3,24,24,'#b92738',undefined,3)+label(16,22,'A',20,'middle')+down(31,14);
   for(const [i,k] of quickTools.entries())art+='<g data-command="'+k+'">'+mark(k,46+i*25,6,18)+'</g>';
   const quick=quickTools.indexOf(tool);
   if(quick>=0)art+=box(44+25*quick,4,22,22,'none','#ffd078',2)+aim(55+25*quick,15,22,22);
   if(tool==='Application')art+=box(3,2,27,27,'none','#ffd078',2)+aim(16,15,24,24);
-  art+=label(245,20,'Share',12,'start','#8ac7ef')+label(538,20,'AutoCAD   ·   '+documentName+'.dwg',13,'middle');
+  art+=label(245,20,'Share',12,'start','#8ac7ef')+label(538,20,(frame.workshop?'Autodesk AutoCAD 2021     ':'AutoCAD   ·   ')+documentName+'.dwg'+(frame.readOnly?' – Read Only':''),13,'middle');
   art+=box(ribbonW-404,5,164,22,'#151c25','#3b4858',2)+label(ribbonW-395,19,'Type a keyword or phrase',10.5,'start','#adbacb');
   art+=stroke('M'+(ribbonW-254)+' 18a5 5 0 1 1 .1 0m2-1 4 4',pale,1.6);
   art+=dot(ribbonW-215,11,3.7,pale)+solid('m'+(ribbonW-222)+' 22q1-13 14 0z',pale)+label(ribbonW-205,20,'Sign In',12);
   art+=label(ribbonW-110,20,'?    ⌄',14)+label(ribbonW-14,21,'−        □        ×',15,'end');
   let x=3;
-  for(const t of tabs){
+  const contextual=tab.startsWith('Hatch')?tab:frame.editingBlock?'Block Editor':'';
+  for(const t of contextual?[...tabs,contextual]:tabs){
+    if(t===contextual)art+=box(x,33,tabWidth(t),24,'#447047');
     const w=tabWidth(t);
     if(t===tab){
       art+=box(x,33,w,24,'#3d4d60')+box(x+1,33,w-2,2,tool===t?'#ffd078':'#79b8dc');
@@ -136,7 +169,17 @@ function drawTool(t,frame) {
   const {x,y,w,h}=t, active=t.name===frame.tool;
   let body='<g data-command="'+safe(t.name)+'"><title>'+safe(t.name)+'</title>';
   if(active)body+=box(x,y,w,h,frame.target==='tool'?'#594a36':'#3b5068',frame.target==='tool'?'#ffd078':'#7b9ab5',2);
-  if(t.field==='style'){
+  if(t.field==='property'){
+    body+=label(x+6,y+14,t.name,12)+box(x+91,y+1,122,18,active?'#1764a2':'#29394b',active?'#ffcd71':'#687d90')+label(x+99,y+14,t.value,12).replace('<text ',frame.typingSpacing&&t.name==='Spacing'?'<text data-ws-type="" ':'<text ')+down(x+201,y+9);
+    if(active)body+=aim(x+128,y+10);
+    return body+'</g>';
+  }else if(t.field==='pattern'){
+    body+=box(x+4,y+4,39,32,t.index?'#253646':'#f0f4fa',pale);
+    if(t.index)for(let j=-24;j<38;j+=t.index===1?8:5)body+=stroke('M'+(x+4+Math.max(0,j))+' '+(y+35+Math.min(j,0))+'L'+(x+4+Math.min(38,j+30))+' '+(y+5+Math.max(0,j+30-38)),white,1);
+    body+=label(x+24,y+53,t.name,11,'middle');
+    if(active)body+=aim(x+24,y+18);
+    return body+'</g>';
+  }else if(t.field==='style'){
     body+=sel(x,y,w,'my dim 1-50','Dimension');
   }else if(t.field==='layer'){
     const name=frame.layer||'0';
@@ -152,6 +195,7 @@ function drawTool(t,frame) {
   }
   if(active){
     if(t.field)body+=aim(x+w-11,y+10);
+    else if(frame.workshop&&frame.dropdown&&t.name==='Rectangle')body+=aim(199,13);
     else if(frame.dropdown||frame.dropDown)body+=t.lines?aim(x+w/2,y+53):aim(x+w-4,y+10);
     else if(['Insert','Utilities'].includes(t.name) || (t.name==='Arc' && frame.popup==='arc'))body+=aim(x+w/2,y+53);
     else body+=aim(x+(t.lines?w/2:11),y+(t.lines?23:12));
@@ -159,9 +203,9 @@ function drawTool(t,frame) {
   return body+'</g>';
 }
 function drawings(frame) {
-  const tab=frame.tab==='Annotate'?'Annotate':'Home';
-  const groups=tab==='Home'?groupHome:groupAnnotate;
-  let x=0, active=null, content=topChrome(tab,frame.tool,frame.documentName);
+  const tab=['Annotate','Hatch Creation','Hatch Editor','Block Editor'].includes(frame.tab)?frame.tab:'Home';
+  const groups=tab.startsWith('Hatch')?hatchGroups(frame):tab==='Block Editor'?editorGroups:tab==='Home'?groupHome:groupAnnotate;
+  let x=0, active=null, content=topChrome(tab,frame.tool,frame.documentName,frame);
   const extension=tab==='Home'&&frame.tool==='Break';
   let extensionX=0;
   for(const g of groups){
@@ -178,7 +222,7 @@ function drawings(frame) {
     x+=g.w;
   }
   if(!active&&(frame.tool==='Application'||quickTools.includes(frame.tool))){
-    active={name:'Quick Access',x:0,w:241,height:33,art:topChrome(tab,frame.tool,'')};
+    active={name:'Quick Access',x:0,w:241,height:33,art:topChrome(tab,frame.tool,'',frame)};
   }
   if(x<ribbonW)content+=box(x,57,ribbonW-x,88,'#354559');
   if(extension){
@@ -235,11 +279,11 @@ export function mountRibbon(root) {
     }
   });
   return frame=>{
-    const next=[frame.tab,frame.tool,frame.target==='tool',frame.dropdown||frame.dropDown,frame.layer,frame.documentName].join('|');
+    const next=[frame.tab,frame.tool,frame.target==='tool',frame.dropdown||frame.dropDown,frame.layer,frame.documentName,frame.spacing,frame.typingSpacing,frame.editingBlock,frame.readOnly].join('|');
     if(next===key)return;
     key=next;
     latest=drawings(frame);
-    const description=latest.tab+' — '+(latest.active?latest.active.name+' — '+frame.tool:'AutoCAD 2026');
+    const description=latest.tab+' — '+(latest.active?latest.active.name+' — '+frame.tool:frame.workshop?'AutoCAD 2021':'AutoCAD 2026');
     latestArt=svg(latest.art,ribbonW,latest.h,description);
     overview.innerHTML=latestArt;
     const a=latest.active;

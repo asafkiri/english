@@ -1,11 +1,12 @@
+import {workshopPicture} from './workshop-art.mjs?v=desk4';
 import {filePictures} from './save-example.mjs';
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=cadWorkshop4';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=desk4';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
-import {readPractice,drawPractice} from './lesson-practice.mjs?v=cadWorkshop4';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=cadWorkshop4';
+import {readPractice,drawPractice} from './lesson-practice.mjs?v=desk4';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=desk4';
 import {mountHardware} from './hardware.js?v=short3';
-import {showClickPointer,pointerProgress} from './pointer.mjs?v=dyn-full3';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=desk4';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
@@ -61,7 +62,8 @@ function redrawLarge(){
   const viewport=document.createElement('div');
   viewport.className='drawing-zoom-view';
   viewport.style.width=(zoomScale*100)+'%';viewport.style.height=(zoomScale*100)+'%';
-  if(frame.desktop || frame.practice){
+  if(frame.workshop)viewport.innerHTML=workshopPicture(frame);
+  else if(frame.desktop || frame.practice){
     if(frame.desktop)drawDesktop(viewport,frame);
     else drawPractice(viewport,frame.practice);
   }else{
@@ -69,6 +71,14 @@ function redrawLarge(){
   }
   drawingScroll.replaceChildren(viewport);
   positionBlockGrid(viewport,frame);
+  if(frame.workshop&&zoomScale>1){
+    const pin=viewport.querySelector(frame.target==='tool'?'[data-aim="tool"]':'[data-ws-target]');
+    if(pin){
+      const a=pin.getBoundingClientRect(),b=drawingScroll.getBoundingClientRect();
+      drawingScroll.scrollLeft+=a.left-b.left-b.width/2;
+      drawingScroll.scrollTop+=a.top-b.top-b.height/2;
+    }
+  }
   if(hasFileMenu(frame)){
     const target=viewport.querySelector('.chosen').getBoundingClientRect();
     const bounds=drawingScroll.getBoundingClientRect();
@@ -94,16 +104,17 @@ function magnify(by){
   const x=(drawingScroll.scrollLeft+drawingScroll.clientWidth/2)/drawingScroll.scrollWidth;
   const y=(drawingScroll.scrollTop+drawingScroll.clientHeight/2)/drawingScroll.scrollHeight;
   zoomScale=Math.max(1,Math.min(4,zoomScale+by));redrawLarge();
-  if(hasFileMenu(frames[step]))return;
+  if(hasFileMenu(frames[step])||frames[step].workshop&&frames[step].mouse)return;
   drawingScroll.scrollLeft=x*drawingScroll.scrollWidth-drawingScroll.clientWidth/2;
   drawingScroll.scrollTop=y*drawingScroll.scrollHeight-drawingScroll.clientHeight/2;
 }
 el('inspectDrawing').onclick=()=>{
   stop();
   drawingDialog.showModal();
-  zoomScale=hasFileMenu(frames[step])&&drawingScroll.clientWidth<560?2:1;
+  zoomScale=(hasFileMenu(frames[step])||frames[step].workshop&&frames[step].mouse)&&drawingScroll.clientWidth<560?2:1;
   redrawLarge();
 };
+document.querySelector('.software').addEventListener('click',e=>{if(frames[step].workshop&&e.target.closest('.ws-window,#canvas'))el('inspectDrawing').click();});
 el('pop').addEventListener('click',()=>{
   if(hasFileMenu(frames[step]))el('inspectDrawing').click();
 });
@@ -277,10 +288,16 @@ function show(index,persist=true) {
   el('inspectStatus').hidden=alternate;
   el('cadStatus').disabled=alternate;
   let subject=alternate?'המסך':'השרטוט';
+  if(frame.workshop)subject='המסך';
+  if(frame.workshop?.overlay){el('inspectStatus').hidden=true;el('cadStatus').disabled=true;}
   if(frame.newDrawing)subject='התפריט';
   if(frame.saveDialog)subject='חלון השמירה';
   el('inspectDrawing').textContent='הגדלת '+subject;
   drawingDialog.querySelector('h2').textContent=subject+' בהגדלה';
+  if(frame.workshop&&frame.mouse){
+    badge.hidden=false;badge.dir='rtl';
+    badge.textContent=frame.mouse==='double-left'?'לחיצה כפולה בעכבר':'לחיצה שמאלית';
+  }
   display(step,moving);
   input(frame,moving);redrawLarge();showClickPointer(frame,{animate:moving});
   if(hasFileMenu(frame)&&!drawingDialog.open){

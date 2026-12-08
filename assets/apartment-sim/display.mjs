@@ -1,10 +1,12 @@
+import {taskbar} from './workshop-windows.mjs';
+import {svg as screenSVG} from './workshop-svg.mjs';
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
 import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-pair1';
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
-import {mountRibbon} from './ribbon.mjs?v=save-pair1';
+import {mountRibbon} from './ribbon.mjs?v=desk4';
 import {updateStatus} from './status.mjs?v=dyn-full3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=dyn-compare1';
-import {frames,command,sourceName} from './recording.mjs?v=cadWorkshop4';
+import {frames,command,sourceName} from './recording.mjs?v=desk4';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -451,8 +453,40 @@ function mapMarkup(index,move){
 }
 // The step on screen: its frame, whether it moves in from the step before, and the tweens of the current layout.
 let step=null;
+// Dialogs float over the same AutoCAD workstation used by the earlier commands.
+// The detail strip crops a second copy of the active control, never the pointer target.
+function workshopScreen(f,moving){
+  step.layout=moving?'moving':'still';
+  if(step.screen)return;
+  const {body,view,overlay:o}=f.workshop,host=canvas.closest('.software');
+  document.body.classList.add('workshop');
+  if(!host.querySelector('.ws-taskbar'))host.insertAdjacentHTML('beforeend',screenSVG([0,0,1365,36],taskbar(),'class="ws-taskbar" aria-hidden="true"'));
+  host.querySelector('.ws-window')?.remove();
+  document.querySelector('.ws-detail')?.remove();
+  host.classList.toggle('ws-full',o?.kind==='full');
+  host.classList.toggle('ws-modal',!!o);
+  canvas.setAttribute('viewBox',view.join(' '));
+  canvas.innerHTML=body;
+  if(o){
+    const layer=document.createElement('div');
+    layer.className='ws-window ws-'+o.kind;
+    layer.innerHTML=screenSVG(o.view,o.body);
+    host.append(layer);
+    if(o.body.includes('data-ws-target')){
+      const detail=document.createElement('div');
+      detail.className='ws-detail';detail.dir='ltr';detail.setAttribute('aria-hidden','true');
+      detail.innerHTML=screenSVG(o.close,o.body.replace('data-ws-target','data-detail-pin').replaceAll('id="wall"','id="wall-detail"').replaceAll('url(#wall)','url(#wall-detail)'));
+      host.parentNode.after(detail);
+    }
+  }
+  step.screen=true;
+  step.growing=[...canvas.querySelectorAll('[data-ws-grow]')].map(el=>[el,el.getTotalLength()]);
+  step.reveal=[...canvas.querySelectorAll('[data-ws-add]')];
+  step.writing=[...document.querySelectorAll('.work [data-ws-type]')].map(el=>[el,el.textContent]);
+}
 function render(moving){
   const {index}=step, f=frames[index], prev=moving&&frames[index-1];
+  if(f.workshop)return workshopScreen(f,moving);
   pending=[];
   const drawing=drawingMarkup(index,moving);
   const here=split(f), box=boxOf(f);
@@ -554,6 +588,16 @@ export function progress(ms) {
   if(!step)return;
   const moving=step.moving&&ms<step.time.end;
   if((moving?'moving':'still')!==step.layout)render(moving);
+  if(step.screen){
+    for(const [el,length] of step.growing){
+      const fraction=within(ms,step.time.action,step.time.action+620);
+      el.style.strokeDasharray=length+' '+length;
+      el.style.strokeDashoffset=String((1-fraction)*length);
+    }
+    for(const el of step.reveal)el.style.opacity=String(within(ms,step.time.action,step.time.action+450));
+    const n=Math.floor(ms/(step.time.perKey||1));
+    for(const [el,text] of step.writing)if(el.isConnected&&el.textContent!==text.slice(0,n))el.textContent=text.slice(0,n);
+  }
   if(moving)for(const t of step.tweens)applyTween(t,ms);
   for(const t of step.extra)if(t.el.isConnected)applyTween(t,ms);
   const close=step.closing;

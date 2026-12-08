@@ -1,4 +1,4 @@
-import {workshopGuides} from './workshop-guides.mjs';
+import {workshopGuides} from './workshop-guides.mjs?v=desk4';
 import {precisionGuides} from './precision-guides.mjs';
 import {basicGuides} from './basic-guides.mjs?v=cadDirect1';
 import {drawGuides} from './draw-guides.mjs';

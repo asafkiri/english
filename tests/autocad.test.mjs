@@ -200,16 +200,26 @@ test('New keeps the template picker visible when the Open menu expands', () => {
   }
 });
 
-test('lesson 4 uses the same standalone illustrations and click targets in the lesson and player', () => {
+import {workshopPicture} from '../assets/apartment-sim/workshop-art.mjs';
+test('lesson 4 uses the shared AutoCAD ribbon, model space and real click targets', () => {
   const html=readFileSync('content/technical-drawing/lesson-04.html','utf8');
   for(const page of commands.filter(c=>c.group==='workshop')){
     assert.ok(html.includes('?command='+page.id+'&amp;'),page.id);
     assert.ok(html.includes('href="#/autocad/'+page.id+'"'),page.id);
     for(const frame of recording(page.id).frames){
-      const svg=frame.practice.svg;
+      assert.ok(!frame.practice);
+      const svg=workshopPicture(frame);
+      if(frame.workshop.overlay?.kind!=='full'){
+        assert.match(svg,/Autodesk AutoCAD 2021/);
+        assert.match(svg,/Layout1/);
+        assert.match(svg,/2D Wireframe/);
+      }
       assert.match(svg,/^<svg /);
       assert.doesNotMatch(svg,/undefined|NaN|<image\b|<script\b/);
-      assert.equal((svg.match(/data-sim-click=/g)||[]).length,frame.mouse?1:0,page.id);
+      if(frame.mouse){
+        const target=frame.target==='tool'?/data-aim="tool"/g:/data-ws-target=/g;
+        assert.equal((svg.match(target)||[]).length,1,page.id+' '+frame.title);
+      }
     }
   }
   assert.ok(html.indexOf('id="in-class"')<html.indexOf('id="homework"'));
@@ -217,15 +227,15 @@ test('lesson 4 uses the same standalone illustrations and click targets in the l
 });
 test('Model plot, private PDF destination and paper printing stay separate and in order',()=>{
   const plot=recording('plot-model').frames, save=recording('plot-save').frames;
-  assert.match(plot[2].practice.svg,/High Quality Print[\s\S]*DWG To PDF/);
-  assert.match(plot[3].practice.svg,/ISO full bleed A4/);
+  assert.match(plot[2].workshop.overlay.body,/High Quality Print[\s\S]*DWG To PDF/);
+  assert.match(plot[3].workshop.overlay.body,/ISO full bleed A4/);
   assert.match(plot[8].detail,/Center the plot/);
   assert.match(plot[9].detail,/Fit to paper/);
   assert.match(plot[10].detail,/monochrome.ctb/);
   assert.equal(plot[13].keys,'Esc');
-  assert.match(save[5].practice.svg,/Privte \(Y:\)[\s\S]*Board-01.pdf/);
-  assert.match(save[6].practice.svg,/Microsoft Edge/);
-  assert.match(save.at(-1).practice.svg,/Classroom printer/);
+  assert.match(save[5].workshop.overlay.body,/Privte \(Y:\)[\s\S]*Board-01/);
+  assert.match(save[6].workshop.overlay.body,/Microsoft Edge/);
+  assert.match(save.at(-1).workshop.overlay.body,/HP LaserJet/);
 });
 test('the two board exercises keep their own geometry and numbering',async()=>{
   const {board,numbers}=await import('../assets/apartment-sim/board-art.mjs');
@@ -238,4 +248,32 @@ test('the two board exercises keep their own geometry and numbering',async()=>{
   assert.equal((classroom.match(/>16A</g)||[]).length,9);
   for(const kind of ['home','class'])for(let i=0;i<6;i++)
     assert.equal((board(kind,i).match(/#008853/g)||[]).length,1);
+});
+
+test('workshop follows context tabs, mouse actions, keys and Windows transitions',()=>{
+  const steps=id=>recording(id).frames;
+  assert.equal(commands.filter(c=>c.group==='workshop').length,13);
+  assert.deepEqual(steps('polygon')[2].keys,['3','Enter']);
+  assert.equal(steps('edit-text')[0].mouse,'double-left');
+  assert.match(steps('edit-text')[2].workshop.body,/data-ws-type="">21/);
+  assert.equal(steps('hatch')[1].tab,'Hatch Creation');
+  assert.equal(steps('hatch-objects')[2].tool,'Select Objects');
+  assert.equal(steps('hatch-spacing')[3].tab,'Hatch Editor');
+  assert.equal(steps('hatch-spacing')[3].spacing,'1000');
+  assert.equal(steps('block-editor')[8].tool,'Close Block Editor');
+  assert.deepEqual(steps('shared-drive').map(f=>f.workshop.overlay?.kind),['full','full','full','full',undefined]);
+  assert.deepEqual(steps('board-home')[11].keys,['5','Enter']);
+  assert.deepEqual(steps('board-class')[11].keys,['18','Enter']);
+  assert.equal(steps('plot-model')[0].tool,'Print');
+  assert.equal(steps('plot-model')[6].workshop.overlay,null);
+  for(const page of commands.filter(c=>c.group==='workshop')){
+    for(const f of steps(page.id)){
+      const dialog=f.workshop.overlay;
+      if(!dialog||!f.mouse)continue;
+      const pin=dialog.body.match(/data-ws-target="" cx="([\d.]+)" cy="([\d.]+)"/);
+      assert.ok(pin,page.id);
+      const [x,y,w,h]=dialog.close;
+      assert.ok(+pin[1]>=x&&+pin[1]<=x+w&&+pin[2]>=y&&+pin[2]<=y+h,page.id+' phone detail');
+    }
+  }
 });

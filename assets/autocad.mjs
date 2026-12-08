@@ -1,10 +1,10 @@
-import {workshopIcons} from './apartment-sim/workshop-art.mjs';
-import {axesLab,mountAxesLab} from './axes-lab.mjs?v=cadWorkshop4';
+import {workshopIcons,commandPicture} from './apartment-sim/workshop-art.mjs?v=desk4';
+import {axesLab,mountAxesLab} from './axes-lab.mjs?v=desk4';
 import {filePictures} from './apartment-sim/save-example.mjs';
 import {shape} from './apartment-sim/geometry.mjs';
 import {coordinateGuideMarkup} from './apartment-sim/dynamic-input-example.mjs?v=dyn-full3';
-import {guides, recording} from './apartment-sim/commands.mjs?v=cadWorkshop4';
-import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=cadWorkshop4';
+import {guides, recording} from './apartment-sim/commands.mjs?v=desk4';
+import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=desk4';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
 // The AutoCAD commands folder: one page per command, with what it does, where its button is, what the command line asks,
@@ -160,7 +160,7 @@ export const commands = groups.flatMap(g => {
 });
 
 function preview(frames) {
-  if(frames[0].practice?.svg) return frames.at(-1).practice.svg;
+  if(frames[0].workshop)return commandPicture(frames);
   const first=frames[0], last=frames.at(-1);
   const art = (frame,color) => coordinateGuideMarkup(frame.coordinateGuide)+frame.scene.map(s=>shape(s,frame.coordinateGuide?({window:'#ffcf76',door:'#7fceff'}[s.color]||color):color,1.7)).join('');
   const paired=first.scene.length && String(first.camera)===String(last.camera);
@@ -185,7 +185,7 @@ const glyph = (id, cls) => `<svg class="dia ${cls}" aria-hidden="true" focusable
 const title = c => `<bdi dir="ltr">${esc(c.name)}</bdi> · ${esc(c.he)}`;
 
 // Share the same tool drawings as the lessons. A symbol used in both appears only once.
-export {axesReading} from './axes-lab.mjs?v=cadWorkshop4';
+export {axesReading} from './axes-lab.mjs?v=desk4';
 export const axesSymbol = `<symbol id="tool-axes" viewBox="0 0 32 32"><g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="#cf553f" d="M12 20l16 7m-6 1 6-1-3-5"/><path stroke="#159569" d="M12 20 3 26m1-6-1 6 6 1"/><path stroke="#378dde" d="M12 20V3m-4 5 4-5 4 5"/></g></symbol>`;
 const extraSymbols = basicSymbols + workshopIcons + `
   ${axesSymbol}
@@ -308,7 +308,7 @@ function commandHtml(c, defs) {
   const list = items => `<ul>${items.map(item => `<li>${esc(item).replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>')}</li>`).join('')}</ul>`;
   const steps = `<section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">${saving.includes(c.id)?'<bdi>'+esc(c.name)+'</bdi> · ':''}${c.id==='axes'?'הצבת חלון חדש בקיר אנכי':'שלב אחרי שלב'}</h2>
         <ol class="cmd-steps">${c.steps.map(([ask, answer]) => `<li>${ask ? `<code class="cmd-ask" dir="ltr">${esc(ask)}</code>` : ''}<p>${esc(answer)}</p></li>`).join('')}</ol></section>`;
-  const launch = saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=cadWorkshop4">
+  const launch = saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=desk4">
       ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>`;
   return `${defs}<article class="cmd-page">
     <header class="page-head cmd-head"><nav aria-label="מיקום באתר">${courseLink} / <a class="bank-parent" href="${root}">${heading}</a></nav>

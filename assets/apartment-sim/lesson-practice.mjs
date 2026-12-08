@@ -30,12 +30,6 @@ export function drawPractice(host,practice){
   const panel=document.createElement('div');
   panel.className='practice-art';
   const root=panel.attachShadow({mode:'open'});
-  if(practice.svg){
-    // First-party, self-contained SVG frames also work in the enlarged view.
-    root.innerHTML=practice.svg;
-    host.replaceChildren(panel);
-    return;
-  }
   const style=document.createElement('link');
   style.rel='stylesheet';
   style.href=new URL('../style.css',import.meta.url).href;
