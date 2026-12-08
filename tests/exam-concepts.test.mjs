@@ -56,3 +56,27 @@ test('the answer shortcut identifies exactly one matching term in this paper',()
     assert.ok(read('exams/2025/spring-a-reform/'+number+'/index.html').includes('data-answer-term="'+term+'"'));
   }
 });
+
+test('figure 5 has only two vertical earth leads in TT, including during a fault',()=>{
+  const [tt]=concepts.get('2025-spring-a-reform-5');
+  const [normal,comparison,fault]=tt.states.map(s=>s.art);
+  // Check all solid green paths, including unlabelled ones. This also catches
+  // a stray segment added to the same path as one of the earth leads.
+  const paths=art=>[...art.matchAll(/<path d="([^"]+)" fill="none" stroke="#00735d"[^>]*>/g)]
+    .map(m=>m[1]).filter(d=>!d.includes('h30m-25 5h20m-15 5h10'));
+  for(const art of [normal,fault]){
+    assert.deepEqual(paths(art),['M35 140V218','M335 168V218']);
+    assert.doesNotMatch(art,/pen-bond|>PEN</);
+    assert.match(art,/M35 140H302"/); // neutral ends at Z1, short of the body
+    assert.match(art,/M335 83V168"/); // body touches the local PE
+  }
+  assert.deepEqual(paths(comparison),['M35 140V218','M335 168V218','M155 140V180H335']);
+  assert.match(comparison,/data-conductor="pen-bond"/);
+  assert.match(fault,/L335 96V251H35V140[^>]*class="concept-flow"/);
+});
+
+test('the neutral break at B is visible only in the broken-neutral example',()=>{
+  const [,rcd]=concepts.get('2025-spring-a-reform-5');
+  assert.match(rcd.states[0].art,/M46 134H83M101 134H264/);
+  assert.match(rcd.states[1].art,/M46 134H264/);
+});
