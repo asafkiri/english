@@ -1,4 +1,7 @@
-import { concepts } from './concepts-reform-2025.mjs';
+import { concepts as reform } from './concepts-reform-2025.mjs?v=spring-a2';
+import { regular } from './concepts-spring-a-2025.mjs';
+
+const concepts=new Map([...reform,...regular]);
 
 // Keep the source solution intact. A missing or ambiguous anchor must never
 // attach a diagram to the wrong step. The build tests check every anchor.

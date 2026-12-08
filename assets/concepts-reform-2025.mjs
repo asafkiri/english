@@ -99,14 +99,14 @@ const tn={
     state('הפעל תקלה',tnProtection(true),'במגע פאזה בגוף, מסלול החזרה העיקרי עובר במוליך ההגנה אל הפילר ומשם במוליך PEN לשנאי. החצים מראים רגע אחד לפני הניתוק.')],
   book:source(law,'עמ׳ 151, איור 1 בתוספת לתקנה <bdi>2(ב)</bdi>. עקבו אחרי החיבור בין פס ההארקה למוליך PEN. בעמ׳ 152, איור 2, רואים את ההארקה הנפרדת בשיטת TT.','פרק ז׳, סימן א׳. תקנה 36 בעמ׳ 135 עוסקת באיפוס, תקנה 40 בעמ׳ 136–137 בחיבור מוליך PEN ותקנה 42 בעמ׳ 137–138 בעכבת הלולאה.')
 };
-function ring(leak){
+function ring(leak,broken=!leak){
   return svg(207,'כל שלוש הפאזות והאפס עוברים בטבעת. מוליך ההגנה עובר מחוץ לה',
     box(264,14,82,145,'#eef3f8',green)+t(leak?298:305,101,'צרכנים',ink,15)+
     '<ellipse cx="192" cy="87" rx="28" ry="74" fill="#e6effa" stroke="#205ca3" stroke-width="5"/>'+
-    ['L1','L2','L3','N'].map((s,i)=>t(24,46+i*31,s)+wire(i===3&&!leak?'M46 134H83M101 134H264':`M46 ${41+i*31}H264`,i===3?blue:ink)).join('')+
+    ['L1','L2','L3','N'].map((s,i)=>t(24,46+i*31,s)+wire(i===3&&broken?'M46 134H83M101 134H264':`M46 ${41+i*31}H264`,i===3?blue:ink)).join('')+
     wire('M304 159V183H83',green)+earth(83,183)+t(240,177,'PE',green)+
     (leak?flow('M46 41H329V159H304V183H83')+arrow(137,41)+arrow(175,183,180)+t(83,164,'זליגה',red):
-      dot(83,134,blue)+dot(101,134,blue)+t(92,159,'נתק באפס בנקודה B',red,14)));
+      broken?dot(83,134,blue)+dot(101,134,blue)+t(92,159,'נתק באפס בנקודה B',red,14):''));
 }
 const rcd={
   at:'מזהים את מפסק המגן',title:'למה הפחת לא מנתק כשנקרע האפס?',
@@ -115,13 +115,13 @@ const rcd={
     state('דוגמת זליגה',ring(true),'כאן האפס שלם ונוספה תקלה אחרת. חלק מהזרם חוזר דרך ההארקה מחוץ לטבעת. הפחת מנתק כשההפרש מקיים את תנאי ההפעלה שלו.')],
   book:source(law,'תקנה 1, עמ׳ 116, בהגדרה ״מפסק מגן״. בשאלה 5 סימן הטבעת מקיף את ארבעת המוליכים.')
 };
-function reactor(on){
+function reactor(on,before='38.50 kA'){
   return svg(166,'קצר בנקודה B בענף השנאי הראשון כאשר מפסק הקישור פתוח',
     box(9,33,79,62)+t(48,59,'שנאי')+t(48,80,'TR1')+
     wire('M88 64H144M216 64H307V78')+
     (on?wire('M144 64'+ 'a9 12 0 0 1 18 0'.repeat(4),green,3.5)+t(180,31,'משרן',green):wire('M144 64H216'))+
     arrow(114,64,0,ink)+dot(307,64,red)+t(308,43,'B')+wire('M307 78L299 94H312L301 111',red,4)+t(231,99,'קצר תלת־מופעי',red,15)+
-    t(158,141,on?'15 kA':'38.50 kA',blue,24));
+    t(158,141,on?'15 kA':before,blue,24));
 }
 const reactorHelp={
   at:'משרן אידאלי',title:'איך משרן מגביל את זרם הקצר?',
@@ -167,14 +167,15 @@ const thermal={
   states:[state('קצר בין הפאזות',short(false),'מהספק הקצר של הרשת אפשר לחשב את זרם הקצר התלת־מופעי.'),
     state('קצר לגוף',short(true),'כאן מעניין הזרם שעובר במוליך ההארקה. הוא תלוי גם במסלול החזרה למקור. חסרים נתונים לחישוב ודאי, ולכן השימוש בזרם הקצר התלת־מופעי בפתרון הוא הנחה בלבד.')],book:ref(6,'ג׳')
 };
-function isolated(fault){
+function isolated(fault,phase=1){
+  const start=phase===2?180:40;
   return svg(227,'משולש מתחי הפאזות נשאר קבוע. נקודת הייחוס לאדמה עוברת אל הפאזה התקולה',
     wire('M40 52H180L110 173Z')+dot(40,52)+dot(180,52)+dot(110,173)+
     t(40,33,'L1')+t(180,33,'L2')+t(74,178,'L3')+
-    wire(fault?'M40 52L110 173':'M40 52L110 92',blue,4)+dot(110,92,muted)+t(128,96,'N',muted)+
+    wire(`M${start} 52L110 ${fault?173:92}`,blue,4)+dot(110,92,muted)+t(phase===2?91:128,96,'N',muted)+
     '<circle cx="110" cy="'+(fault?173:92)+'" r="10" stroke="'+green+'" stroke-width="3" fill="none"/>'+t(122,211,'העיגול מסמן את מתח האדמה',green,14)+
-    t(278,74,'בין פאזה לאדמה',ink,14)+t(278,108,fault?'L1   20 kV':'L1   11.55 kV',blue,15)+
-    t(278,135,fault?'L2   20 kV':'L2   11.55 kV',ink,15)+t(278,162,fault?'L3   0 kV':'L3   11.55 kV',ink,15));
+    t(278,74,'בין פאזה לאדמה',ink,14)+t(278,108,fault?'L1   20 kV':'L1   11.55 kV',phase===1?blue:ink,15)+
+    t(278,135,fault?'L2   20 kV':'L2   11.55 kV',phase===2?blue:ink,15)+t(278,162,fault?'L3   0 kV':'L3   11.55 kV',ink,15));
 }
 const floating={
   at:'נקודת כוכב מבודדת',title:'למה המתח לאדמה עולה בפאזות התקינות?',
@@ -209,3 +210,8 @@ const pv={
 };
 export const concepts = new Map([[1,[tn]],[2,[reactorHelp]],[3,[cap]],[4,[demand]],[5,[tt,rcd]],[6,[thermal]],[7,[floating]],[8,[depth]],[9,[pv]]]
   .map(([number,items])=>['2025-spring-a-reform-'+number,items]));
+
+// The two spring A papers share some figures. Keep the wiring in one place.
+// Each paper supplies its own anchors, numerical examples and exam references.
+export {tn,tt,rcd,ring,depth,cap,thermal,reactor,bars,isolated,source,state,
+  svg,box,t,wire,dot,arrow,ink,blue,green,muted};
