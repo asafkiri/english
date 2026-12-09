@@ -1965,3 +1965,16 @@ html:has(.formula-window[open]) { overflow: hidden; }
   #class-notch h3 {break-after:avoid}
   #class-notch table, #class-notch .notch-recording {break-inside:avoid}
 }
+
+#snap-boards .snap-sheet {display:block;width:100%;max-width:36rem;margin:auto;height:auto;background:white}
+#snap-boards td:first-child {min-width:7rem}
+#snap-boards td a, #circles-table td a {display:inline-block;padding:.55rem .15rem}
+#homework .hw-solution .btn {white-space:normal;max-width:100%}
+@media print {
+  #homework details::details-content {content-visibility:visible}
+  #homework details summary, #homework .hw-solution a.btn {display:none}
+  #homework .cad-grid {display:block}
+  #homework .cad-grid figure, #snap-boards tr {break-inside:avoid}
+  #homework .cad-grid svg, #snap-boards .snap-sheet {max-height:88mm}
+  #snap-boards h3 {break-after:avoid}
+}

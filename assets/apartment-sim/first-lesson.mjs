@@ -1,6 +1,8 @@
+import {construction} from './first-constructions.mjs';
+export {constructionSketch} from './first-constructions.mjs';
 // Offsets use AutoCAD's positive Y up. Keep the printed tables and these
 // paths in agreement (tests/first-lesson.test.mjs). No classroom media is embedded.
-import {helpers} from './commands.mjs?v=lesson1';
+import {helpers} from './commands.mjs?v=lesson1b';
 const {builder,line,view}=helpers;
 const exercises={
   plus:{section:'ex-plus',name:'פלוס בכיוון ובאורך',mode:'distance',ortho:true,
@@ -23,7 +25,7 @@ function explain(x,y){
     +(x&&y?'.':x?'. הגובה נשאר קבוע, לכן Y הוא אפס.':'. נשארים באותו קו אנכי, לכן X הוא אפס.');
 }
 export function firstLesson(id){
-  if(!Object.hasOwn(exercises,id))return null;
+  if(!Object.hasOwn(exercises,id))return construction(id);
   const ex=exercises[id], distance=ex.mode==='distance', polar=ex.mode==='polar';
   const moves=ex.moves??ex.angles.map(angle=>{
     const rad=angle*Math.PI/180;

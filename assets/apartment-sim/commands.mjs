@@ -19,7 +19,7 @@ function builder(name, id, view) {
   let sequence = 0;
   const put = (shape, key = 'shape-' + (++sequence)) => { drawing.set(key, {...shape, id: key}); return key; };
   function frame(title, detail, extra = {}) {
-    frames.push({title, detail, section: name, ...state, layer: '0', camera: view,
+    frames.push({title, detail, section: name, ...state, layer: '0', camera: state.camera ?? view,
       documentName: state.documentName ?? 'Drawing1', templateOpen: false, requestScale: false, windowExercise: false, paletteOptionsOpen: false,
       scene: [...drawing.values()], ...extra});
   }

@@ -150,7 +150,7 @@ function topChrome(tab,tool,documentName,frame={}) {
   art+=dot(ribbonW-215,11,3.7,pale)+solid('m'+(ribbonW-222)+' 22q1-13 14 0z',pale)+label(ribbonW-205,20,'Sign In',12);
   art+=label(ribbonW-110,20,'?    ⌄',14)+label(ribbonW-14,21,'−        □        ×',15,'end');
   let x=3;
-  const contextual=tab.startsWith('Hatch')?tab:frame.editingBlock?'Block Editor':'';
+  const contextual=tab.startsWith('Hatch')||tab==='Array Creation'?tab:frame.editingBlock?'Block Editor':'';
   for(const t of contextual?[...tabs,contextual]:tabs){
     if(t===contextual)art+=box(x,33,tabWidth(t),24,'#447047');
     const w=tabWidth(t);
@@ -202,7 +202,32 @@ function drawTool(t,frame) {
   }
   return body+'</g>';
 }
+// The contextual tab keeps the drawing visible while editing the array.
+// Show the active group at reading size on narrow screens.
+function arrayRibbon(frame){
+  const [cols,dx,rows,dy,levels]=frame.arrayFields, k=frame.activeField;
+  const tab='Array Creation';
+  const group=(name,n,gap,start)=>{
+    let art=box(0,0,158,88,'#354559')+label(79,83,name,12,'middle');
+    [name,'Between','Total'].forEach((title,i)=>{
+      const y=3+i*22,selected=k===start+i&&(i===0||i===1&&start!==4);
+      const value=[n,gap,(n-1)*gap][i];
+      art+=label(6,y+14,title,13)+box(72,y,79,19,selected?'#106aa4':'#202b38',selected?gold:'#63748a')+
+        label(78,y+14,String(value),13)+down(140,y+8);
+      if(selected)art+=aim(107,y+9,65,17);
+    });
+    return art;
+  };
+  const groups=[group('Columns',cols,dx,0),group('Rows',rows,dy,2),group('Levels',levels,1,4),
+    box(0,0,100,88,'#354559',k===5?gold:undefined)+stroke('M34 21l10 11 22-24','#88d684',5)+
+    label(50,52,'Close Array',13,'middle')+(k===5?aim(50,24,45,30):'')];
+  const index=k===5?3:k<0?0:Math.floor(k/2);
+  let art=topChrome(tab,'',frame.documentName,frame)+box(0,57,ribbonW,88,'#304055');
+  groups.forEach((g,i)=>{art+='<g transform="translate('+(159*i)+' 57)">'+g+'</g>';});
+  return {art,h:145,tab,active:{name:tab,art:groups[index],x:index*159,w:index===3?100:158}};
+}
 function drawings(frame) {
+  if(frame.arrayFields)return arrayRibbon(frame);
   const tab=['Annotate','Hatch Creation','Hatch Editor','Block Editor'].includes(frame.tab)?frame.tab:'Home';
   const groups=tab.startsWith('Hatch')?hatchGroups(frame):tab==='Block Editor'?editorGroups:tab==='Home'?groupHome:groupAnnotate;
   let x=0, active=null, content=topChrome(tab,frame.tool,frame.documentName,frame);
@@ -279,7 +304,7 @@ export function mountRibbon(root) {
     }
   });
   return frame=>{
-    const next=[frame.tab,frame.tool,frame.target==='tool',frame.dropdown||frame.dropDown,frame.layer,frame.documentName,frame.spacing,frame.typingSpacing,frame.editingBlock,frame.readOnly].join('|');
+    const next=[frame.tab,frame.tool,frame.target==='tool',frame.dropdown||frame.dropDown,frame.layer,frame.documentName,frame.spacing,frame.typingSpacing,frame.editingBlock,frame.readOnly,frame.arrayFields,frame.activeField].join('|');
     if(next===key)return;
     key=next;
     latest=drawings(frame);

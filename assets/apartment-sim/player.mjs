@@ -1,10 +1,10 @@
 import {workshopPicture} from './workshop-art.mjs?v=build5';
 import {filePictures} from './save-example.mjs';
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=lesson1';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=lesson1b';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs?v=build5';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=lesson1';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=lesson1b';
 import {mountHardware} from './hardware.js?v=short3';
 import {showClickPointer,pointerProgress} from './pointer.mjs?v=build5';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
@@ -29,7 +29,7 @@ if(command){
 if(command?.lesson){
   document.querySelector('.top .lesson-num').textContent='/ שיעור 1';
   Object.assign(el('return'),{href:'../../#/technical-drawing/1/'+command.lesson,textContent:'חזרה לשיעור'});
-  document.querySelector('.reference summary').textContent='צורת היעד והקטע הנוכחי';
+  document.querySelector('.reference summary').textContent=command.goal?'השרטוט הסופי להשוואה':'צורת היעד והקטע הנוכחי';
   el('instruction').insertAdjacentHTML('afterbegin','<div class="edge-preview" aria-hidden="true">צורת היעד<svg id="edgePreview"></svg></div>');
 }
 const drawingDialog=el('drawingDialog'),drawingScroll=el('drawingScroll');

@@ -3,10 +3,10 @@ import {svg as screenSVG} from './workshop-svg.mjs';
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
 import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-pair1';
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
-import {mountRibbon} from './ribbon.mjs?v=build5';
+import {mountRibbon} from './ribbon.mjs?v=lesson1b';
 import {updateStatus} from './status.mjs?v=dyn-full3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=dyn-compare1';
-import {frames,command,sourceName} from './recording.mjs?v=lesson1';
+import {frames,command,sourceName} from './recording.mjs?v=lesson1b';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -205,6 +205,13 @@ function menuOf(frame){
   const menu=frame.popup||(frame.target==='layer'?'layers':'');
   return !menu || (frame.mouse && frame.point && menu!=='from') ? '' : menu;
 }
+function circleIcon(i){
+  const path=['M12 12l6-6','M6 18L18 6','','','M3 1v20h20','M3 1v20h20M1 3h22'][i];
+  const dots=[[[12,12]],[[12,12]],[[6,18],[18,6]],[[3,12],[12,3],[21,12]],[[3,12],[12,21]],[[3,12],[12,21],[12,3]]][i];
+  if(!dots)return '';
+  return '<svg width="20" height="20" style="vertical-align:middle;margin-right:7px" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="'+path+'"/></g>'+
+    dots.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.1" fill="#087fac"/>').join('')+'</svg>';
+}
 function panel(frame,index) {
   const pop=find('pop'),choice=frame.choice,menu=menuOf(frame);
   pop.style.cssText='';
@@ -230,7 +237,7 @@ function panel(frame,index) {
     const {title,rows,active}=frame.panel;
     pop.classList.add('guide-panel');
     pop.innerHTML='<b dir="auto">'+escapeText(title)+'</b>'+rows.map((row,i)=>
-      '<span dir="auto" class="'+(active===i?'chosen':'')+'">'+escapeText(row)+'</span>').join('');
+      '<span dir="auto" class="'+(active===i?'chosen':'')+'">'+(title==='Circle'?circleIcon(i):'')+escapeText(row)+'</span>').join('');
   }
   else if(menu==='osnap'||menu==='from')pop.innerHTML=snapMenu(choice,menu==='from');
   else if(menu==='insertMenu')pop.innerHTML=insertGallery(frame);
@@ -285,7 +292,7 @@ function positionRibbonMenu(){
   host.style.setProperty('--layer-top',(field.bottom-bounds.top-host.clientTop)+'px');
 }
 new ResizeObserver(positionRibbonMenu).observe(find('cadRibbon'));
-const targetSketch=command?.lesson?(await import('./first-lesson.mjs')).targetSketch:null;
+const targetSketch=command?.lesson?(await import('./first-lesson.mjs?v=lesson1b'))[command.goal?'constructionSketch':'targetSketch']:null;
 const map=find('map'), canvas=find('canvas');
 find('sourceTab').textContent=sourceName;
 map.setAttribute('viewBox','-120 -720 1160 840');
@@ -513,7 +520,7 @@ function render(moving){
     step.coordinates=[...canvas.querySelectorAll('[data-dynamic-coordinate]')];
   }
   if(targetSketch){
-    targetSketch(map,command.points,f);
+    targetSketch(map,command.goal??command.points,f);
     const small=find('edgePreview');
     small.setAttribute('viewBox',map.getAttribute('viewBox'));
     small.innerHTML=map.innerHTML;
@@ -591,7 +598,7 @@ export function display(index,animate) {
   if(f.saveDialog==='type')step.typed=find('pop').querySelector('[data-save-name]');
   if(f.typed&&f.inputFocus!=='dynamic'){step.typed=document.createElement('em');commandText.append(step.typed);step.typed.textContent=f.typed;}
   const detail=f.camera[2]<560;
-  find('mapNote').textContent=targetSketch?'זהו השרטוט הגמור להשוואה. במסך המחשב הקטע המקווקו זמני והקטע הירוק הרציף כבר אושר.':detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
+  find('mapNote').textContent=command?.goal?'כאן רואים את התוצאה הסופית. במסך העבודה התוספת האחרונה מודגשת בירוק. קו מקווקו מציג את הפעולה לפני האישור.':targetSketch?'זהו השרטוט הגמור להשוואה. במסך המחשב הקטע המקווקו זמני והקטע הירוק הרציף כבר אושר.':detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
 }
 // The picture at a time inside the current step, in milliseconds at the normal speed.
 export function progress(ms) {
