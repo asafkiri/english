@@ -63,6 +63,7 @@
   .seo-header, .seo-open, .seo-footer, .seo-skip, .seo-control-hint { display: none; }
   .seo-page main { max-width: none; padding: 0; }
   .seo-page .tex-block, .seo-page table { overflow: visible; }
-  .seo-page details > :not(summary) { display: block !important; }
+  /* Expanding solutions must not override the print rule for nested diagram dialogs. */
+  .seo-page details > :not(summary):not(.concept-help) { display: block !important; }
   .seo-page .card { box-shadow: none; }
 }
