@@ -1,3 +1,4 @@
+import { summerA24 } from './concepts-summer-a-2024.mjs?v=summer24a';
 import { springB24 } from './concepts-spring-b-2024.mjs?v=spring24b';
 import { springA24 } from './concepts-spring-a-2024.mjs?v=spring24a';
 import { summerB26 } from './concepts-summer-b-2026.mjs?v=summer26b';
@@ -11,7 +12,7 @@ import { springBReform } from './concepts-spring-b-reform-2025.mjs?v=visual3';
 import { concepts as reform } from './concepts-reform-2025.mjs?v=visual3';
 import { regular } from './concepts-spring-a-2025.mjs?v=visual3';
 
-const concepts=new Map([...reform,...regular,...springB,...springBReform,...summerA,...summerB,...springA26,...springB26,...summerA26,...summerB26,...springA24,...springB24]);
+const concepts=new Map([...reform,...regular,...springB,...springBReform,...summerA,...summerB,...springA26,...springB26,...summerA26,...summerB26,...springA24,...springB24,...summerA24]);
 
 // Keep the source solution intact. A missing or ambiguous anchor must never
 // attach a diagram to the wrong step. The build tests check every anchor.
