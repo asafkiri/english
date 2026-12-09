@@ -1,10 +1,10 @@
 import {workshopPicture} from './workshop-art.mjs?v=build5';
 import {filePictures} from './save-example.mjs';
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=lesson2';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=lesson3';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
-import {readPractice,drawPractice} from './lesson-practice.mjs?v=build5';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=lesson2';
+import {readPractice,drawPractice} from './lesson-practice.mjs?v=lesson3';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=lesson3';
 import {mountHardware} from './hardware.js?v=short3';
 import {showClickPointer,pointerProgress} from './pointer.mjs?v=build5';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
@@ -284,6 +284,7 @@ function show(index,persist=true) {
       card.style.height=k<1?lerp(cardBefore,cardAfter,k)+'px':'';card.style.overflow=k<1?'hidden':'';
     }});
   }
+  if(!command)document.querySelector('.reference summary').textContent=frame.studyGoal?'השרטוט בסיום התרגיל':'מפת הדירה';
   const alternate=alternateOf(frame), leaving=moving&&!alternate&&alternateOf(prev);
   for(const cadPanel of [...screen.parentElement.children]){
     if(cadPanel!==screen && !cadPanel.classList.contains('click-pointer'))cadPanel.inert=alternate;
@@ -391,7 +392,7 @@ function initialStep(){
     if(at>=0)return at;
   }
   if(key==='junction-cuts')return firstJunctionCut;
-  const bookmarked=frames.findIndex(frame=>frame.bookmark===key);
+  const bookmarked=frames.findIndex(frame=>frame.bookmark===key||frame.landmark===key);
   if(bookmarked>=0)return bookmarked;
   const practice=chapters.find(ch=>ch.id===key);
   if(practice)return practice.at;
@@ -455,7 +456,7 @@ if(!command)readPractice().then(groups=>{
   for(const {name,id,steps} of groups){
     const at=frames.length;
     chapters.push({name,id,at});controls.chapter.add(new Option(name,String(at)));
-    for(const part of steps)frames.push({...plan,desktop:null,choice:null,mouse:null,keys:null,section:name,...part});
+    for(const part of steps)frames.push(part.practice?{...plan,desktop:null,choice:null,mouse:null,keys:null,section:name,...part}:{...part,section:name});
   }
   max=frames.length-1;measureRecording();
   const resume=!navigated && !playing && step===resumeStep;

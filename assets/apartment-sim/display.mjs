@@ -5,8 +5,8 @@ import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-pai
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
 import {mountRibbon} from './ribbon.mjs?v=lesson2';
 import {updateStatus} from './status.mjs?v=dyn-full3';
-import {doorNames,windowNames,templateName} from './timeline.mjs?v=dyn-compare1';
-import {frames,command,sourceName} from './recording.mjs?v=lesson2';
+import {doorNames,windowNames,templateName} from './timeline.mjs?v=lesson3';
+import {frames,command,sourceName} from './recording.mjs?v=lesson3';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -236,8 +236,9 @@ function panel(frame,index) {
   if(menu==='guide-panel'){
     const {title,rows,active}=frame.panel;
     pop.classList.add('guide-panel');
+    const tile=frame.tile?'<svg viewBox="-65 -160 530 176" width="106" height="36" aria-hidden="true">'+shape(frame.tile,'#20354a',1)+'</svg> ':'';
     pop.innerHTML='<b dir="auto">'+escapeText(title)+'</b>'+rows.map((row,i)=>
-      '<span dir="auto" class="'+(active===i?'chosen':'')+'">'+(title==='Circle'?circleIcon(i):'')+escapeText(row)+'</span>').join('');
+      '<span dir="auto" class="'+(active===i?'chosen':'')+'">'+(title==='Circle'?circleIcon(i):i===0?tile:'')+escapeText(row)+'</span>').join('');
   }
   else if(menu==='osnap'||menu==='from')pop.innerHTML=snapMenu(choice,menu==='from');
   else if(menu==='insertMenu')pop.innerHTML=insertGallery(frame);
@@ -276,6 +277,9 @@ function panel(frame,index) {
     pop.style.top=Math.max(0,Math.min(area.height-pop.offsetHeight,cursor.y-area.top))+'px';
   }else{
     pop.style.removeProperty('left');pop.style.removeProperty('top');
+    if(frame.panel?.dock){
+      Object.assign(pop.style,{left:'1%',transform:'none',minWidth:'0',maxWidth:'46%'});
+    }
   }
 }
 function positionRibbonMenu(){
@@ -292,7 +296,7 @@ function positionRibbonMenu(){
   host.style.setProperty('--layer-top',(field.bottom-bounds.top-host.clientTop)+'px');
 }
 new ResizeObserver(positionRibbonMenu).observe(find('cadRibbon'));
-const targetSketch=command?.number===2?(await import('./second-lesson.mjs')).secondSketch:command?.lesson?(await import('./first-lesson.mjs?v=lesson1b'))[command.goal?'constructionSketch':'targetSketch']:null;
+const targetSketch=command?.number>=2?(await import('./second-lesson.mjs')).secondSketch:command?.lesson?(await import('./first-lesson.mjs?v=lesson1b'))[command.goal?'constructionSketch':'targetSketch']:null;
 const map=find('map'), canvas=find('canvas');
 find('sourceTab').textContent=sourceName;
 map.setAttribute('viewBox','-120 -720 1160 840');
@@ -301,7 +305,7 @@ const goal=frames.at(-1).scene.filter(s=>s.type!=='dim').map(s=>shape(s,miniColo
 const SPLIT=[181,28,310,190];
 function split(f){
   // A single command's recording frames its own small drawing: it never splits.
-  if(command)return false;
+  if(command||f.studyGoal)return false;
   const [cx,cy,w,h]=f.camera;
   const whole=cx-w/2<=0 && cx+w/2>=700 && cy-h/2<=0 && cy+h/2>=600;
   return !whole && !f.windowExercise && !f.desktop && !f.practice;
@@ -365,7 +369,10 @@ function drawingMarkup(index,move){
     if(before){
       const old=earlier.get(s.id), [oldColor,oldWidth]=old?paint(old,before):[];
       const same=old&&(old===s||shape(old,'')===shape(s,''))&&oldColor===color&&oldWidth===width;
-      if(!same)element=entering(s,old,element,T,removed,before,ends);
+      if(f.stretchParts&&old?.c&&s.c&&(old.c[0]!==s.c[0]||old.c[1]!==s.c[1])){
+        const dx=old.c[0]-s.c[0],dy=s.c[1]-old.c[1];
+        element='<g'+tw(T.drawAt,T.drawEnd,(el,k)=>el.setAttribute('transform','translate('+lerp(dx,0,k)+' '+lerp(dy,0,k)+')'))+'>'+element+'</g>';
+      }else if(!same)element=entering(s,old,element,T,removed,before,ends);
     }
     (fresh?changed:ordinary).push(element);
   }
@@ -374,6 +381,10 @@ function drawingMarkup(index,move){
     const m=f.motion, start=T.action, end=T.action+TRAVEL;
     if(m.type==='rotate'){
       moving='<g'+tw(start,end,(el,k)=>el.setAttribute('transform','rotate('+lerp(m.angle,0,k)+' '+pos(m.origin)+')'))+'>'+moving+'</g>';
+    }else if(m.type==='align'){
+      // Render the final geometry in its original pose, then align both reference points together.
+      const dx=m.from[0]-m.to[0],dy=m.to[1]-m.from[1];
+      moving='<g'+tw(start,end,(el,k)=>el.setAttribute('transform','translate('+lerp(dx,0,k)+' '+lerp(dy,0,k)+') rotate('+lerp(m.angle,0,k)+' '+pos(m.to)+')'))+'>'+moving+'</g>';
     }else if(m.type==='mirror'){
       moving='<g transform="translate('+pos(m.origin)+')"><g'+tw(start,end,(el,k)=>el.setAttribute('transform','scale('+lerp(-1,1,k)+' 1)'))+'><g transform="translate('+(-m.origin[0])+' '+m.origin[1]+')">'+moving+'</g></g></g>';
     }else if(m.type==='move'){
@@ -397,6 +408,13 @@ function drawingMarkup(index,move){
   if(f.guide)image+=appear('guide','<g stroke-dasharray="5 4" opacity=".85">'+shape(f.guide,'#99edce')+'</g>');
   const unit=f.camera[3]/280, p=cursorPoint(index);
   for(const point of f.trackingPoints||[])image+='<g transform="translate('+pos(point)+') scale('+unit+')"><path d="M-5 0H5M0 -5V5" stroke="#80ff9c" stroke-width="1.7"/></g>';
+  if(f.hotPoint)image+='<rect transform="translate('+pos(f.hotPoint)+') scale('+unit+')" x="-5" y="-5" width="10" height="10" fill="#ff564f"/>';
+  // Number the precise snap points without putting the labels over the cursor.
+  for(const [i,point] of (f.pins||[]).entries()){
+    if(!point)continue;
+    const dx=i%2?23:-23,dy=i<2?19:-19;
+    image+='<g transform="translate('+pos(point)+') scale('+unit+')" stroke="#ffce6a" fill="none"><circle r="6"/><path d="M0 0L'+dx+' '+dy+'"/><circle cx="'+dx+'" cy="'+dy+'" r="10" fill="#ffce6a"/><text x="'+dx+'" y="'+(dy+4)+'" text-anchor="middle" stroke="none" fill="#101c2a" font-size="13" font-weight="bold">'+(i+1)+'</text></g>';
+  }
   let travel='';
   if(move){
     // The crosshair moves in drawing units, so a line being placed stays attached to it.
@@ -526,7 +544,14 @@ function render(moving){
     small.setAttribute('viewBox',map.getAttribute('viewBox'));
     small.innerHTML=map.innerHTML;
   }
-  else map.innerHTML=goal+mapMarkup(index,moving);
+  else if(f.studyGoal){
+    const [cx,cy,w,h]=f.studyGoal.camera;
+    map.setAttribute('viewBox',[cx-w/2,-cy-h/2,w,h].join(' '));
+    map.innerHTML=f.studyGoal.scene.map(g=>shape(g,'#435972',1.5)).join('');
+  }else{
+    map.setAttribute('viewBox','-120 -720 1160 840');
+    map.innerHTML=goal+mapMarkup(index,moving);
+  }
   step.tweens=[...bind(canvas),...bind(map),...(camera?[camera]:[])];
   step.layout=moving?'moving':'still';
 }
@@ -564,12 +589,12 @@ export function display(index,animate) {
   const newTab=command?.id==='new'&&f.documentName!==sourceName;
   const twoTabs=f.templateOpen||newTab;
   const secondName=newTab?f.documentName:templateName;
-  if(command)find('sourceTab').textContent=twoTabs?sourceName:(f.documentName||sourceName)+(f.modified?'*':'');
+  find('sourceTab').textContent=twoTabs?sourceName:(f.documentName||sourceName)+(f.modified?'*':'');
   find('templateTab').hidden=!twoTabs;
   find('templateTab').textContent=secondName;
   for(const [id,name] of [['sourceTab',sourceName],['templateTab',secondName]]){
     const tab=find(id);
-    const current=f.documentName===name||(command&&id==='sourceTab'&&!twoTabs);
+    const current=f.documentName===name||(id==='sourceTab'&&!twoTabs);
     tab.classList.toggle('current-file',!!current);
     if(current)tab.setAttribute('aria-current','true');
     else tab.removeAttribute('aria-current');
@@ -599,7 +624,7 @@ export function display(index,animate) {
   if(f.saveDialog==='type')step.typed=find('pop').querySelector('[data-save-name]');
   if(f.typed&&f.inputFocus!=='dynamic'){step.typed=document.createElement('em');commandText.append(step.typed);step.typed.textContent=f.typed;}
   const detail=f.camera[2]<560;
-  find('mapNote').textContent=command?.goal?'כאן רואים את התוצאה הסופית. במסך העבודה התוספת האחרונה מודגשת בירוק. קו מקווקו מציג את הפעולה לפני האישור.':targetSketch?'זהו השרטוט הגמור להשוואה. במסך המחשב הקטע המקווקו זמני והקטע הירוק הרציף כבר אושר.':detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
+  find('mapNote').textContent=f.studyGoal?'משווים לתוצאה בסוף התרגיל. במסך העבודה רואים רק את מה שכבר בוצע ואת התצוגה המקדימה.':command?.goal?'כאן רואים את התוצאה הסופית. במסך העבודה התוספת האחרונה מודגשת בירוק. קו מקווקו מציג את הפעולה לפני האישור.':targetSketch?'זהו השרטוט הגמור להשוואה. במסך המחשב הקטע המקווקו זמני והקטע הירוק הרציף כבר אושר.':detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
 }
 // The picture at a time inside the current step, in milliseconds at the normal speed.
 export function progress(ms) {

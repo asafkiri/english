@@ -2,6 +2,8 @@ import {fontChapter, fontSteps} from './font-steps.mjs';
 // Each frame owns an immutable drawing snapshot. Revisiting a frame never replays a CAD edit.
 export const frames = [];
 export const chapters = [];
+const landmarks=new Map();
+function mark(id){landmarks.set(frames.length,id);}
 export const overview = [350, 295, 1000, 870];
 let drawing = new Map();
 export const sourceName = '01.12';
@@ -24,7 +26,7 @@ function frame(title, detail, extra={}) {
   }
   const choosingBlock=['insertMenu','doors','windows'].includes(popup);
   const frameCamera=choosingBlock && !windowExercise?overview:camera;
-  frames.push({title,detail,section,tool,prompt,layer,popup,tab,camera:frameCamera,dynamic,osnap,documentName,templateOpen,requestScale,ortho,windowExercise,paletteOptionsOpen,scene:[...drawing.values()],...extra});
+  frames.push({landmark:landmarks.get(frames.length),title,detail,section,tool,prompt,layer,popup,tab,camera:frameCamera,dynamic,osnap,documentName,templateOpen,requestScale,ortho,windowExercise,paletteOptionsOpen,scene:[...drawing.values()],...extra});
 }
 function chapter(name,id) {
   camera=overview; section = name; chapters.push({name,id,at:frames.length, oldViewOffsets:[]});
@@ -89,12 +91,12 @@ function layerStep(next,color,items) {
   frame('בוחרים שכבה עבור '+items,'בתרגיל הזה בוחרים '+next+' לפני הוספת '+items+'. שם השכבה הפעילה מופיע כעת בסרט העליון.',{mouse:'left',target:'layer',choice:next});
 }
 chapter('הכרת העמדה');
-frame('מתחילים בשרטוט הקירות','קובץ העבודה 01.12 פתוח. יחידת שרטוט אחת היא סנטימטר. בונים בו את הקירות והפתחים, ובהמשך נעתיק אותם לקובץ החשמל שבו מחכות השכבות והצורות המוכנות.');
+frame('מתחילים בשרטוט הקירות','בדוגמה שם קובץ העבודה הוא 01.12. אפשר לעבוד בקובץ בשם אחר. יחידת שרטוט אחת היא סנטימטר. בונים בו את הקירות והפתחים, ובהמשך נעתיק אותם לקובץ החשמל שבו מחכות השכבות והצורות המוכנות.');
 frame('בוחרים Model בתחתית משמאל','לוחצים על לשונית Model שליד Layout1 ו־Layout2. כאן בונים את הדירה בגודל מלא.',{mouse:'left',target:'modeltab'});
 tool='Home';frame('בוחרים בלשונית Home','לוחצים על Home בראש המסך. תחת Draw נמצאים כלי השרטוט, ותחת Modify נמצאים כלי העריכה.',{mouse:'left',target:'tool'});
 dynamic=false;tool='';frame('בתרגיל הזה עובדים כשהקלט הדינמי כבוי','בודקים את Dynamic Input בשורת המצב. אם הוא כחול לוחצים F12 פעם אחת. בהדגמה מקלידים בשורת הפקודות, שבה זוג מספרים בלי @ נמדד מראשית הצירים הנוכחית. עובדים במקלדת באנגלית.',{keys:'F12',target:'status'});
 frame('מאתרים את שורת הפקודה','בתחתית המסך מופיעה המילה Command. כאן רואים מה התוכנה מבקשת. אם השורה מוסתרת במחשב, Ctrl+9 מחזיר אותה. בכל צעד הקלדה מחכים ל־Enter בצעד הבא.');
-chapter('מעטפת הדירה');
+chapter('מעטפת הדירה','shell');
 frame('מזהים את שכבת העבודה','בשרטוט ההתחלתי עובדים בשכבה 0. בקובץ החשמל יהיו זמינות גם השכבות המוכנות של הקורס.');
 rect([0,0],[700,600],'מלבן המעטפת','outer',true);
 foldViewStep('אם המלבן קטן מדי או שחלקו מחוץ למסך, לחצו פעמיים על הגלגלת כדי להציג את השרטוט כולו.');
@@ -127,6 +129,7 @@ function trimFace(a,b,label,detail='לוחצים על הקטע הכתום שבי
   },{cut:line(a,b)});
 }
 function cutOpening([name,side,start,end],innerX) {
+  mark('cut-'+(innerX??side)+'-'+start);
   const inside=innerX!==undefined,thickness=inside?10:20;
   const pt=(v,d)=>inside?[innerX+d,v]:wallPoint(side,v,d),width=end-start;
   camera=overview;
@@ -187,9 +190,13 @@ function partition(source,placement,side,thickness,thicknessSide,description){
   return [first,second];
 }
 const central=partition(rightFace,[-270,0],'משמאל',[-10,0],'משמאל','בוחרים את הפן הפנימי של קיר החוץ הימני. ממנו מודדים 270 ס״מ שמאלה עד למחיצה המרכזית.');
+mark('partition-right');
 const right=partition(topFace,[0,-400],'מתחת',[0,-10],'מתחת','מודדים מהפן הפנימי העליון 400 ס״מ למטה עד למחיצה הימנית.');
+mark('partition-left');
 const left=partition(leftFace,[180,0],'מימין',[-10,0],'משמאל','מודדים מהפן הפנימי השמאלי 180 ס״מ ימינה עד למחיצה.');
+mark('partition-upper');
 const upper=partition(topFace,[0,-280],'מתחת',[0,-10],'מתחת','מודדים מהפן הפנימי העליון 280 ס״מ למטה עד למחיצה השמאלית העליונה.');
+mark('partition-lower');
 const lower=partition(bottomFace,[0,100],'מעל',[0,10],'מעל','מודדים מהפן הפנימי התחתון 100 ס״מ למעלה עד למחיצה השמאלית התחתונה.');
 function trimPartition(ids,boundaryId,keepStart,boundaryName,boundaryPick,bookmark){
   const boundary=drawing.get(boundaryId);
@@ -349,6 +356,7 @@ frame('מעתיקים את הבחירה','מחזיקים Ctrl ולוחצים C. 
 documentName=templateName;prompt='Command:';
 frame('עוברים ללשונית טמפלט חשמל','לוחצים על שם שרטוט היעד. כעת ההדבקה תתבצע בקובץ החשמל.',{mouse:'left',target:'document',scene:[]});
 frame('בוחרים Model בשרטוט היעד','מוודאים שלשונית Model פעילה בתחתית המסך. כאן מציבים את הקירות בגודל מלא.',{mouse:'left',target:'modeltab',scene:[]});
+mark('paste-walls');
 prompt='PASTECLIP Specify insertion point:';
 frame('מדביקים וממתינים לנקודת הצבה','מחזיקים Ctrl ולוחצים V. קווי הקירות מוצגים בתצוגה מקדימה ונעים עם הסמן עד לבחירת נקודה.',{keys:'Ctrl+V',scene:[],preview:wallsToCopy,point:[0,0]});
 prompt='Command:';
@@ -369,6 +377,7 @@ chapter('בחירת חלונות מוכנים והצבתם');
 
 layerStep('PLAN','window','החלונות');
 for(const [i,[name,side,start,end]] of openings.slice(1).entries()){
+  mark('insert-'+side+'-'+start);
   const width=end-start,angle=side==='top'?0:90;
   const anchor=wallPoint(side,start,side==='right'?0:20);
   const at=(distance,depth,rotation=angle)=>plus(anchor,orient([distance,depth],rotation));
@@ -395,6 +404,7 @@ for(const [i,[name,side,start,end]] of openings.slice(1).entries()){
     selectTool('Explode','Modify','מפרקים את המופע הזה כדי להתאים את רוחבו. הגדרת החלון המקורית נשמרת ברשימה.','Select objects');
     click(at(source/2,6),'בוחרים את החלון','לוחצים על אחד הפרופילים. כל החלון מודגש.',null,{selected:ids});
     prompt='Command:';frame('מאשרים את הפירוק','לוחצים Enter. מעכשיו אפשר לבחור כל פרופיל בנפרד.',{keys:'Enter'});
+    mark('extend-160');
     selectTool('Stretch','Modify','מותחים רק את הקצה הרחוק עד לדופן השנייה של הפתח.','Select objects');
     const endPoint=at(source,0),farCorner=at(source,20);
     const first=[Math.max(endPoint[0],farCorner[0])+9,Math.max(endPoint[1],farCorner[1])+9];
@@ -479,6 +489,7 @@ function shortenWindow(){
 shortenWindow();
 
 function placeDoor(width,hinge,angle,hand,label,first=false){
+  mark('door-'+hinge.join('-'));
   const sign=hand==='l'?1:-1;
   const anchor=plus(hinge,orient([-5*sign,0],angle));
   const at=(x,y,rotation)=>plus(anchor,orient([(x+5)*sign,y],rotation));
@@ -506,6 +517,7 @@ placeDoor(70,[410,195],-90,'r','הדלת הימנית העליונה');
 placeDoor(70,[410,155],-90,'l','הדלת הימנית התחתונה');
 
 function dimensionChain(points,at,orientation,label,resumeAtGrip=false) {
+  mark('dim-'+orientation+'-'+at);
   const horizontal=orientation==='h',axis=horizontal?0:1;
   const project=p=>horizontal?[p[0],at]:[at,p[1]];
   const dim=(a,b)=>put({type:'dim',a,b,at,orientation,color:'dim'});
@@ -533,7 +545,7 @@ function dimensionChain(points,at,orientation,label,resumeAtGrip=false) {
   }
   finish('לוחצים Esc כדי לצאת משרשרת המידות.');
 }
-chapter('מידות החוץ');
+chapter('מידות החוץ','outside');
 zoom([350,300],1020,900,'מחזירים את כל הדירה למסך ומשאירים שוליים מסביב למידות.');
 layerStep('dim','dim','המידות');
 tab='Annotate';tool='Annotate';
@@ -551,13 +563,14 @@ dimensionChain([0,260,350,700].map(x=>[x,0]),-50,'h','קיר הכניסה');
 dimensionChain([[0,600],[0,0]],-100,'v','האורך הכולל');
 dimensionChain([600,490,340,260,160,90,40,0].map(y=>[0,y]),-50,'v','הקיר השמאלי');
 dimensionChain([600,460,300,150,50,0].map(y=>[700,y]),750,'v','הקיר הימני');
-chapter('מידות הפנים ובדיקת התוכנית');
+chapter('מידות הפנים ובדיקת התוכנית','inside');
 dimensionChain([[20,300],[200,300],[400,270],[410,270],[680,180]],350,'h','החלוקה לרוחב');
 dimensionChain([[20,580],[20,300],[20,290],[20,130],[20,120],[20,20]],55,'v','החדרים משמאל');
 dimensionChain([[20,580],[200,300],[200,270],[200,190],[200,110],[200,30],[190,20]],235,'v','הפתחים במחיצה השמאלית');
 dimensionChain([[400,580],[400,270],[400,190],[400,160],[400,80],[400,20]],345,'v','הפתחים במחיצה המרכזית');
 dimensionChain([[680,580],[680,180],[680,170],[680,20]],632,'v','החדרים מימין');
 tool='';tab='Home';camera=overview;prompt='Command:';
+mark('complete-plan');
 frame('התוכנית הושלמה','בודקים חמש דלתות, שבעה חלונות ומעטפת של 700 × 600 ס״מ. בקיר הכניסה מחברים 260, 90 ו־350 ומקבלים 700. כדי לבדוק פעולה שוב אפשר לחזור אחורה או לבחור פרק.');
 
 chapter(fontChapter);

@@ -1994,3 +1994,44 @@ body:has(#p9-circles) li a[data-apartment-player][href*="?exercise="] {
   body:has(#p9-circles) :is(.site-contact,.lesson-nav,.to-list,p:has(> a[data-apartment-player][href*="?exercise="]),br:has(+ a[data-apartment-player])) { display: none; }
   :is(#fan-lines,#doors-table,#sofa-widths,#status-keys) { break-inside: avoid; }
 }
+
+/* Lesson 3. The numbered targets are HTML links so the same plan works
+   with a keyboard, with the embedded player, and on the static reading page. */
+.dw-plan { position:relative; width:min(100%,620px); margin:1rem auto; border-radius:12px; background:white; }
+.dw-plan svg {display:block;width:100%;height:auto}
+.dw-plan a {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;
+  width:8.7%;max-width:46px;aspect-ratio:1;border-radius:50%;background:#144573;color:#fff!important;
+  font:bold clamp(13px,3vw,19px)/1 system-ui;text-decoration:none!important;box-shadow:0 0 0 2px #fff}
+.dw-plan a::after {content:"";position:absolute;width:max(100%,40px);height:max(100%,40px)}
+.dw-plan a:hover,.dw-plan a:focus-visible {background:#00776a;outline:3px solid #df9229}
+.dw-openings {width:100%;white-space:normal}
+.dw-openings td,.dw-openings th {white-space:normal!important}
+.dw-openings td:last-child a,.dw-links a,.dw-step {display:inline-block;padding:.48rem .65rem;margin:.15rem 0;border:1px solid currentColor;border-radius:.55rem;font-weight:650;line-height:1.55;text-decoration:none}
+.dw-links {display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0 1rem}
+.dw-step {font-size:.9rem}
+.dw-stops {list-style:none;padding:0!important}
+.dw-stops li {padding:.65rem 0;border-bottom:1px solid #8291a555}
+.dw-stops bdi {display:inline-block;font-variant-numeric:tabular-nums;min-width:5em;font-weight:700}
+.dw-stops a {display:inline-block;padding:.35rem 0}
+.dw-check {padding:.75rem 1rem;margin:.8rem 0;border-inline-start:4px solid #13877c;background:#13877c0c}
+.dw-check summary {cursor:pointer;font-weight:700}
+.dw-check p:last-child {margin-bottom:0}
+.dw-method {margin:1rem 0;padding:.8rem 1rem;border:1px solid #8497a770;border-radius:12px}
+.dw-method h3 {margin-top:0}
+.dw-method svg {display:block;width:min(100%,490px);height:auto;margin:auto;background:white;border-radius:8px}
+@media(max-width:540px){
+  .dw-openings td,.dw-openings th {padding:.42rem!important;font-size:.93rem}
+  .dw-openings td:last-child {width:6.7rem}
+  .dw-openings td:last-child a {padding:.46rem .35rem;width:100%;text-align:center}
+}
+@media print{
+  body:has(#drawing-route) :is(.site-contact,.lesson-nav,.to-list,.dw-links,.dw-step,.dw-stops a[data-apartment-player],.dw-openings :is(th,td):last-child) {display:none!important}
+  .dw-plan {width:113mm;break-inside:avoid}
+  .dw-plan a {background:white;color:black!important;border:1.4pt solid black}
+  .dw-method,.dw-check,.dw-openings tr,.dw-stops li {break-inside:avoid}
+  .dw-method svg {max-height:53mm}
+  .dw-check>*,#drawing-route details>* {display:block!important}
+  .dw-check::details-content,#drawing-route details::details-content {content-visibility:visible}
+  body:has(#drawing-route) details.more::details-content {content-visibility:visible}
+  body:has(#drawing-route) details.more>summary {display:none}
+}
