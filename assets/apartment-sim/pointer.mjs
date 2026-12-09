@@ -11,7 +11,7 @@ let current, pending=0;
 const CLICKS={left:1,right:1,middle:1,'double-left':2,'double-middle':2};
 let from=null, to=null, clicks=0, now=Infinity, stale=false;
 function action(frame){
-  if(frame.workshop)return frame.mouse?{selector:frame.target==='tool'?'[data-aim="tool"]':'[data-ws-target]',pinpoint:true}:null;
+  if(frame.workshop)return frame.mouse?{uncover:!!frame.workshop.added?.length,selector:frame.target==='tool'?'[data-aim="tool"]':'[data-ws-target]',pinpoint:true}:null;
   if(frame.newDrawing||frame.saveDialog)return {selector:'.new-guide .chosen',diagram:true};
   if(frame.practice)return frame.mouse?{selector:'.practice-art',illustration:true,menu:true}:null;
   if(frame.desktop)return frame.mouse?{selector:'[data-win-target]',label:frame.choice.length<=18?frame.choice:'',pinpoint:frame.desktop==='destination'}:null;
@@ -74,6 +74,7 @@ function place(){
 function draw(){
   if(!to)return;
   const k=from?smooth(within(now,0,TRAVEL)):1;
+  pointer.style.opacity=current?.uncover?String(1-.78*within(now,TRAVEL+350,TRAVEL+750)):'1';
   pointer.style.left=lerp(from?.left??to.left,to.left,k)+'px';
   pointer.style.top=lerp(from?.top??to.top,to.top,k)+'px';
   const phase=clicks?(now-(from?TRAVEL:0))/RING:-1;
@@ -105,6 +106,11 @@ export function showClickPointer(frame,{animate=false}={}){
   to=current?measure():null;
   // A pointer hidden during typing starts again from where the mouse was left.
   from=animate&&to&&was&&was.host===to.host?was:null;
+  if(animate&&to&&frame.workshop?.origin){
+    const m=screen.querySelector('#canvas').getScreenCTM();
+    const p=new DOMPoint(...frame.workshop.origin).matrixTransform(m),bounds=to.host.getBoundingClientRect();
+    from={host:to.host,left:p.x-bounds.left-to.host.clientLeft,top:p.y-bounds.top-to.host.clientTop};
+  }
   place();
 }
 export function pointerProgress(ms){

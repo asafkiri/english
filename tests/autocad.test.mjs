@@ -38,8 +38,12 @@ test('command recordings show the chosen control or shortcut, then finish at an 
   for (const id of commandIds) {
     const {frames, chapters, info} = recording(id);
     const page = commands.find(c => c.id === id);
-    assert.equal(chapters.length, 1);
-    assert.ok(frames.length >= 5 && frames.length <= 16, `${id}: ${frames.length} steps`);
+    const board=['board-home','board-class'].includes(id);
+    if(board)assert.ok(chapters.length>10);
+    else{
+      assert.equal(chapters.length, 1);
+      assert.ok(frames.length >= 5 && frames.length <= 16, `${id}: ${frames.length} steps`);
+    }
     assert.ok(frames.every(f => f.title && f.detail && Array.isArray(f.scene) && f.camera.length === 4), `${id}: incomplete step`);
     assert.ok(frames.some(f => f.keys || f.mouse), id + ': missing input');
     // Drawing tools have a ribbon button. Snaps, keyboard shortcuts and grips can start in the drawing.
@@ -47,7 +51,7 @@ test('command recordings show the chosen control or shortcut, then finish at an 
       const name = page.name.split(' · ')[0];
       assert.ok(frames.some(f => f.target === 'tool' && f.tool === name), id + ': missing ribbon button');
     }
-    assert.ok(frames.reduce((t,f) => t + stepLength(f),0) < 120000, id + ': split this long recording');
+    if(!board)assert.ok(frames.reduce((t,f) => t + stepLength(f),0) < 120000, id + ': split this long recording');
     for (const f of frames) {
       assert.ok(f.camera.every(Number.isFinite) && f.camera[2]>0 && f.camera[3]>0, id);
       if (f.option) assert.ok(f.prompt.toLowerCase().includes(f.option.toLowerCase()), id + ': ' + f.option);
@@ -262,8 +266,8 @@ test('workshop follows context tabs, mouse actions, keys and Windows transitions
   assert.equal(steps('hatch-spacing')[3].spacing,'1000');
   assert.equal(steps('block-editor')[8].tool,'Close Block Editor');
   assert.deepEqual(steps('shared-drive').map(f=>f.workshop.overlay?.kind),['full','full','full','full',undefined]);
-  assert.deepEqual(steps('board-home')[11].keys,['5','Enter']);
-  assert.deepEqual(steps('board-class')[11].keys,['18','Enter']);
+  assert.ok(steps('board-home').some(f=>f.typed==='5'&&f.prompt.includes('items')));
+  assert.ok(steps('board-class').some(f=>f.typed==='18'&&f.prompt.includes('items')));
   assert.equal(steps('plot-model')[0].tool,'Print');
   assert.equal(steps('plot-model')[6].workshop.overlay,null);
   for(const page of commands.filter(c=>c.group==='workshop')){
@@ -275,5 +279,54 @@ test('workshop follows context tabs, mouse actions, keys and Windows transitions
       const [x,y,w,h]=dialog.close;
       assert.ok(+pin[1]>=x&&+pin[1]<=x+w&&+pin[2]>=y&&+pin[2]<=y+h,page.id+' phone detail');
     }
+  }
+});
+
+test('board exercises require each drawing input before committing geometry',()=>{
+  for(const id of ['board-class','board-home']){
+    const {frames,chapters}=recording(id);
+    assert.ok(chapters.every((ch,i)=>ch.at>(chapters[i-1]?.at??-1)&&frames[ch.at].section===ch.name));
+    let count=0,copies=0;
+    for(const [i,f] of frames.entries()){
+      const w=f.workshop,prev=frames[i-1];
+      if(f.tool||!w.op)assert.equal(w.added.length,0,id+' '+i+' premature drawing');
+      if(w.op==='circle'){
+        assert.equal(frames[i-2].tool,'Circle');
+        assert.match(prev.prompt,/center point/);
+        assert.match(f.prompt,/radius/);
+        assert.match(w.body,/data-rubber/);
+        assert.equal(w.added.length,1);
+      }
+      if(w.op==='line'){
+        assert.match(f.prompt,/next point/);
+        assert.equal(w.added.length,1);
+        assert.ok(w.origin.every(Number.isFinite));
+      }
+      if(w.op==='fill')assert.equal(prev.tool,'Pick Points');
+      if(w.op==='copy'){
+        copies++;
+        assert.equal(prev.typed,'F');
+        assert.match(f.prompt,/second point for array/);
+        assert.ok(w.added.length>1);
+        assert.equal(w.added.length%(Number(frames[i-2].typed)-1),0);
+      }else assert.ok(w.added.length<=1,id+' '+i+' built multiple parts');
+      if(w.op==='edit')assert.equal(w.count,count);
+      else assert.equal(w.count,count+w.added.length);
+      count=w.count;
+      if(f.mouse&&f.target!=='tool'){
+        const [,px,py]=w.body.match(/data-ws-target="" cx="([^"]+)" cy="([^"]+)"/);
+        const [x,y,width,height]=w.view;
+        assert.ok(+px>=x&&+px<=x+width&&+py>=y&&+py<=y+height,id+' offscreen click '+i);
+      }
+    }
+    assert.equal(copies,id==='board-class'?1:4);
+    const first=frames.findIndex(f=>f.tool==='Circle');
+    assert.doesNotMatch(frames[first].workshop.body,/data-board-new/);
+    assert.equal(frames[first+1].workshop.count,frames[first].workshop.count);
+    assert.equal(frames[first+2].workshop.count,frames[first].workshop.count+1);
+    const last=frames.at(-1).workshop.body;
+    assert.doesNotMatch(last,/data-ws-target|data-ws-old|data-rubber/);
+    for(const label of id==='board-class'?['401','42','מזגן מיני מרכזי']:['לוח הדירה','פס האפס','הארקת יסוד'])
+      assert.ok(last.includes('>'+label+'</text>'),label);
   }
 });

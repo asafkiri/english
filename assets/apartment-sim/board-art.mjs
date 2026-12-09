@@ -6,7 +6,7 @@ const label=(x,y,t,size=17,rot=0)=>`<text transform="translate(${x} ${y}) rotate
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const shift=(x,y,s)=>`<g transform="translate(${x} ${y})">${s}</g>`;
 export const numbers=[9,10,21,22,23,24,25,26,27,30,31,32,33,36,37,40,41,42];
-const names=['גלאי עצמאי','תריס חשמלי',...Array(7).fill('מאור ומכשירים'),...Array(4).fill('ח״ק מטבח'),'ח״ק דוד מים חמים','ח״ק מכונת כביסה','מזגן מיני מרכזי','ח״ק חימום אמבטיה','ח״ק חימום אמבטיה'];
+export const names=['גלאי עצמאי','תריס חשמלי',...Array(7).fill('מאור ומכשירים'),...Array(4).fill('ח״ק מטבח'),'ח״ק דוד מים חמים','ח״ק מכונת כביסה','מזגן מיני מרכזי','ח״ק חימום אמבטיה','ח״ק חימום אמבטיה'];
 function breaker(n=1,trip=false){
   return path('M0 36L-9 3M-3 5l-25 7',1.6)+
     (trip?path('M-26 5l4 14',1.6):path('M-33 14l10 -5 1 4Z',1,'fill="currentColor"'))+

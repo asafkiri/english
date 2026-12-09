@@ -1,4 +1,4 @@
-import {workshopGuides} from './workshop-guides.mjs?v=desk4';
+import {workshopGuides} from './workshop-guides.mjs?v=build5';
 import {precisionGuides} from './precision-guides.mjs';
 import {basicGuides} from './basic-guides.mjs?v=cadDirect1';
 import {drawGuides} from './draw-guides.mjs';
@@ -173,6 +173,6 @@ export const commandIds = Object.keys(scripts);
 export function recording(id) {
   if (!Object.hasOwn(scripts, id)) return null;
   const make = scripts[id];
-  const {frames, chapters} = make();
-  return {frames, chapters, info: {id, name: chapters[0].name}};
+  const {frames, chapters, title} = make();
+  return {frames, chapters, info: {id, name: title ?? chapters[0].name}};
 }

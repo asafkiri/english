@@ -1,26 +1,30 @@
-import {workshopPicture} from './workshop-art.mjs?v=desk4';
+import {workshopPicture} from './workshop-art.mjs?v=build5';
 import {filePictures} from './save-example.mjs';
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=desk4';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=build5';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
-import {readPractice,drawPractice} from './lesson-practice.mjs?v=desk4';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=desk4';
+import {readPractice,drawPractice} from './lesson-practice.mjs?v=build5';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=build5';
 import {mountHardware} from './hardware.js?v=short3';
-import {showClickPointer,pointerProgress} from './pointer.mjs?v=desk4';
+import {showClickPointer,pointerProgress} from './pointer.mjs?v=build5';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
 const el=id=>document.getElementById(id);
 const controls={next:el('next'),back:el('back'),play:el('play'),reset:el('reset'),scrub:el('scrub'),chapter:el('chapter')};
 const hardware=el('hardware'), input=mountHardware(hardware,timing);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.innerWidth<=760) document.querySelector('.reference').open=false;
-// A command from the commands folder plays alone: its own title, no chapters to choose, and a way back to its page.
+// Single commands play as short clips. The two complete drawings also have a chapter picker.
 if(command){
   document.title=command.name+' · הדמיית AutoCAD';
   document.querySelector('.top .lesson-num').textContent='/ פקודות AutoCAD';
   Object.assign(el('return'),{href:'../../#/autocad/'+command.id,textContent:'חזרה לפקודה'});
   document.querySelector('.heading h1').textContent=command.name;
   document.querySelector('.heading p').textContent='הפקודה מההתחלה ועד התוצאה, כמו סרטון קצר. אפשר לעצור בכל רגע, לגרור את פס ההתקדמות ולבחור מהירות.';
-  controls.chapter.closest('label').style.display='none';
+  if(chapters.length===1)controls.chapter.closest('label').style.display='none';
+  else{
+    document.body.classList.add('board-walk');
+    document.querySelector('.heading p').textContent='אפשר לבחור חלק בשרטוט ולעבור בין הפעולות בעזרת צעד קודם וצעד הבא.';
+  }
 }
 const drawingDialog=el('drawingDialog'),drawingScroll=el('drawingScroll');
 let zoomScale=1;
@@ -62,7 +66,11 @@ function redrawLarge(){
   const viewport=document.createElement('div');
   viewport.className='drawing-zoom-view';
   viewport.style.width=(zoomScale*100)+'%';viewport.style.height=(zoomScale*100)+'%';
-  if(frame.workshop)viewport.innerHTML=workshopPicture(frame);
+  if(frame.workshop){
+    // A paused close-up must show the same moment as the monitor.
+    const live=frame.workshop.added?{...frame,workshop:{...frame.workshop,body:el('canvas').innerHTML,after:el('command').querySelector('span').textContent}}:frame;
+    viewport.innerHTML=workshopPicture(live);
+  }
   else if(frame.desktop || frame.practice){
     if(frame.desktop)drawDesktop(viewport,frame);
     else drawPractice(viewport,frame.practice);
@@ -204,6 +212,7 @@ function setTime(ms){
   at=ms;
   progress(ms);pointerProgress(ms);input.progress(ms);
   for(const t of around){const k=within(ms,t.start,t.end);if(t.k!==k){t.k=k;t.apply(smooth(k),k);}}
+  if(drawingDialog.open&&frames[step].workshop?.added)redrawLarge();
   updateBar();
 }
 speed.addEventListener('change',()=>{
@@ -361,10 +370,10 @@ function oldChapterOffset(section,offset){
   return offset;
 }
 function initialStep(){
-  if(command)return 0;
   // A shared apartment step takes priority over the recipient's local bookmark.
   const shared = /^#step-([1-9]\d*)$/.exec(location.hash);
   if(shared)return Math.min(Number(shared[1])-1,max);
+  if(command)return chapters.find(c=>c.id===location.hash.slice(1))?.at??0;
   const key=location.hash.slice(1);
   if(key.startsWith('tool-')){
     const tool=key.slice(5);
@@ -427,13 +436,13 @@ el('return').before(studyShare.button(command ? 'שיתוף ההדמיה' : 'ש�
   stop();
   const url = new URL('index.html', location.href);
   if(command)url.searchParams.set('command',command.id);
-  else url.hash='step-'+(step+1);
+  if(!command||chapters.length>1)url.hash='step-'+(step+1);
   return {title: command ? document.title : 'בניית הדירה באוטוקאד · שלב '+(step+1), url:url.href};
 }));
 const resumeStep=initialStep();
 show(resumeStep,false);
 // A command's recording starts playing at once, like a clip. The apartment opens settled where the student stopped.
-if(command&&!reduced){setTime(0);play();}
+if(command&&!reduced&&!location.hash){setTime(0);play();}
 else setTime(Math.min(timing(frames[resumeStep]).end,lengths[resumeStep]));
 if(!command)readPractice().then(groups=>{
   const plan=frames.at(-1);

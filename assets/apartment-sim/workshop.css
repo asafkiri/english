@@ -47,3 +47,12 @@
  .workshop .cad-ribbon-zoom {min-height:28px;font-size:11px}
 }
 .workshop #canvas {cursor:zoom-in}
+.workshop.board-walk .heading {display:flex;align-items:center;gap:8px}
+.board-walk .heading label {min-width:0}
+.board-walk #chapter {max-width:100%;min-height:42px}
+@media(max-width:760px){
+ .board-walk .heading>div {display:none}
+ .workshop.board-walk .heading {margin:4px 0;padding:0}
+ .board-walk .heading label {display:flex;flex-direction:row;align-items:center;gap:7px;width:100%;white-space:nowrap}
+ .board-walk #chapter {flex:1;min-width:0;width:0;font-size:16px}
+}

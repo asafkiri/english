@@ -1,4 +1,4 @@
-import {studioFrame} from './workshop-art.mjs?v=desk4';
+import {studioFrame} from './workshop-art.mjs?v=build5';
 
 // A row describes the same action in the written instructions and the player.
 // Optional columns specify keyboard input and mouse button. The drawing owns all hit positions.
@@ -108,48 +108,17 @@ const lessons=[
  ['בודקים בהגדלה','הקשת מסומנת בירוק. מתחתיה אין קטע אופקי ישר. הקו האנכי רציף ואין נקודת חיבור. הריבועים הירוקים בזמן הבחירה מסמנים הצמדה לקצה.']
 ],'נסו שוב עם נקודה אמצעית נמוכה יותר ובדקו איך הקשת משתנה.','אפשר להגדיל את אזור החצייה בגלגלת לפני בחירת הקצוות.','אם הקשת התהפכה, בדקו שהלחיצה השנייה הייתה מעל הרווח.']
 ];
-const exercises=[
- ['class','תרגיל כיתה · לוח עם 18 יציאות',[
- ['בונים יציאה אחת','הוסיפו קווים ב־Line. ציירו שני מגעים, קו נטוי, חץ, קו יורד ועיגול למספר. היצמדו ל־Endpoint ול־Center. כבו Ortho לקו הנטוי.','Enter'],
- ['עורכים כל סימון','הוסיפו מספרים וטקסט נפרד. סובבו את התיאורים ב־Rotate סביב נקודת הבסיס ב־90 מעלות. השוו כל מספר לדף, כולל הדילוגים והסימון ליד 40 ו־41.','90 Enter'],
- ['משלימים את מרכז הלוח','ציירו קו אנכי מעל הפס, העתיקו את סימני המגעים והוסיפו את הפסים הקצרים והכיתובים לפי הדוגמה. ציירו עיגול לסימון 401.','Esc'],
- ['מוסיפים את החלק העליון','בנו את המסגרת הקטנה, הריבוע, המעגל וקופסת המהדקים. השלימו את הכותרת. בדקו שהמסגרת הגדולה מכילה את כל המספרים.','Enter']
- ]],
- ['home','שיעורי בית · לוח הדירה',[
- ['יציאה אחת','ציירו שני עיגולים קטנים ב־Circle וקווים ב־Line. לקו משופע כבו את Ortho. סגרו כל ראש חץ בשלושה קווים, בחרו Hatch עם SOLID ולחצו בתוכו. סיימו את הבחירה ב־Enter.','F8'],
- ['שלושת הפסים המנוקדים','הכינו מלבן ועיגול אחד עם מילוי SOLID. העתיקו את העיגול עם המילוי במרווח קבוע. למעלה ובשמאל יש שש נקודות, בימין שבע. מקמו את הפסים בעזרת Move והוסיפו שמות.','Esc'],
- ['העמוד המרכזי','השתמשו ב־Rectangle למלבנים, ב־Text לכיתוב וב־Line לקווים ישרים. העתיקו את צורת המפסק מאחת היציאות והתאימו אותה. היצמדו ל־Endpoint ול־Midpoint לפי המיקום.','Enter'],
- ['החצייה וסיום','השאירו רווח קטן בקו האופקי שחוצה את הקו האנכי. ב־Draw בחרו Arc דרך שלוש נקודות. לחצו בקצה הרווח, מעל האמצע ובקצה השני. בדקו שהקו האנכי רציף. הוסיפו את סמל ההארקה.','Esc']
- ]]
-];
-// The same copy sequence is demonstrated on each sheet with its own count and endpoint.
-function construction(kind,rows){
-  const home=kind==='home',n=home?'5':'18';
-  return [
-    ['פותחים מלבן','בלשונית Home לחצו על Rectangle בקבוצת Draw. השאירו מקום מעל המסגרת.'],
-    ['מסמנים פינה','לחצו במקום שבו תהיה הפינה השמאלית העליונה.'],
-    ['סוגרים את המסגרת','לחצו בפינה הימנית התחתונה.'+(home?' הוסיפו את הכותרת בעזרת Text.':' בחרו למסגרת סוג קו מקווקו כפי שמופיע בדף.')],
-    ['בוחרים קו','בקבוצת Draw לחצו על Line. ודאו ש־Ortho פעיל לקו האופקי. אפשר להחליף מצב בעזרת F8.'],
-    ['מציירים את הפס','לחצו בקצה השמאלי המסומן, הזיזו ימינה ולחצו בקצה השני. סיימו ב־Enter.'+(home?'':' הגדילו את עובי הפס ב־Properties.')],
-    ['בונים יציאה אחת','בחרו במרכז וברדיוס של כל עיגול באמצעות Circle בקבוצת Draw. '+rows[0][1]],
-    ['מפעילים העתקה','בלשונית Home לחצו Copy בקבוצת Modify.'],
-    ['בוחרים את היציאה','סמנו את כל חלקי היציאה הראשונה בחלון בחירה. השאירו את הפס המשותף מחוץ לבחירה.'],
-    ['מאשרים את הבחירה','לחצו Enter כדי לעבור לבחירת נקודת הבסיס.','Enter'],
-    ['קובעים נקודת בסיס','היצמדו ל־Endpoint בקצה השמאלי של הפס ולחצו. כך כל העותקים יישבו באותו גובה.'],
-    ['בוחרים סדרת עותקים','בחרו Array באפשרויות של Copy. אפשר גם להקליד A וללחוץ Enter.'],
-    ['מזינים כמות','הקלידו '+n+' ולחצו Enter. המספר כולל את היציאה המקורית.',n+' Enter'],
-    ['קובעים את הקצה האחרון','בחרו Fit. '+(home?'היצמדו לקצה הימני של הפס.':'כוונו ימינה עד מעט לפני קצה הפס, כמו בדף.')+' לחצו למיקום העותק האחרון. שאר העותקים מתפזרים במרווח אחיד. סיימו ב־Esc.'],
-    ...rows.slice(1).map(([title,detail])=>[title,detail])
-  ];
-}
+import {walk,boardSteps} from './board-walk.mjs?v=build5';
+const exercises=[['class','תרגיל כיתה · לוח עם 18 יציאות'],['home','שיעורי בית · לוח הדירה']];
 export function workshopGuides({builder}){
-  const pages=[...lessons,...exercises.map(([id,he,rows])=>['board-'+id,'Drawing · '+(id==='home'?'Home':'Class'),he,'exercise',id==='home'?'homework':'in-class','Home › Draw + Modify','דרך מוצעת לבנייה. התוספות מסומנות בירוק. שלבי ההשלמה האחרונים מרכזים כמה פעולות בכל צעד.',[],construction(id,rows),'נסו לבנות לבד והשוו לדף המלא.','אפשר לבחור מרווחים נוחים. בדף אין מידות גאומטריות מחייבות.','אם כל העותקים משתנים יחד, בדקו אם ערכתם הגדרת בלוק משותפת.'])];
+  const pages=[...lessons,...exercises.map(([id,he])=>['board-'+id,'Drawing · '+(id==='home'?'Home':'Class'),he,'exercise',id==='home'?'homework':'in-class','Home › Draw + Modify','דרך מוצעת לבנייה. התוספות מסומנות בירוק. בתפריט הפרקים אפשר לחזור לכל חלק בבנייה. השכבות וההצמדות מוכנות בדוגמה.',[],boardSteps(id),'נסו לבנות לבד והשוו לדף המלא.','אפשר לבחור מרווחים נוחים. בדף אין מידות גאומטריות מחייבות.','אם כל העותקים משתנים יחד, בדקו אם ערכתם הגדרת בלוק משותפת.'])];
   return pages.map(([id,name,he,icon,section,path,does,aliases,rows,practice,tip,trouble])=>({
     id,name,he,icon:'ws-'+icon,group:'workshop',keys:name,direct:true,showShortcut:false,path,does,aliases,practice,
-    steps:rows.map(([title,detail])=>['',title+' — '+detail]),tips:[tip],trouble:[trouble],
+    steps:rows.map(([title,detail])=>['',title?title+' — '+detail:detail]),tips:[tip],trouble:[trouble],
     lessons:[['technical-drawing/4/'+section,'שיעור 4 · '+he]],
     make(){
       const r=builder(name+' · '+he,id,[0,0,760,420]);
+      if(icon==='exercise')return walk(id.slice(6),r);
       rows.forEach(([title,detail,keys,mouse],i)=>{
         r.frame(title,detail,studioFrame(id,i,keys,mouse));
       });

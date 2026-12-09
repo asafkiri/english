@@ -3,10 +3,10 @@ import {svg as screenSVG} from './workshop-svg.mjs';
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
 import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-pair1';
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
-import {mountRibbon} from './ribbon.mjs?v=desk4';
+import {mountRibbon} from './ribbon.mjs?v=build5';
 import {updateStatus} from './status.mjs?v=dyn-full3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=dyn-compare1';
-import {frames,command,sourceName} from './recording.mjs?v=desk4';
+import {frames,command,sourceName} from './recording.mjs?v=build5';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -480,6 +480,9 @@ function workshopScreen(f,moving){
     }
   }
   step.screen=true;
+  step.rubber=canvas.querySelector('[data-rubber]');
+  step.guides=canvas.querySelector('[data-board-guides]');
+  step.old=[...canvas.querySelectorAll('[data-ws-old]')];
   step.growing=[...canvas.querySelectorAll('[data-ws-grow]')].map(el=>[el,el.getTotalLength()]);
   step.reveal=[...canvas.querySelectorAll('[data-ws-add]')];
   step.writing=[...document.querySelectorAll('.work [data-ws-type]')].map(el=>[el,el.textContent]);
@@ -594,7 +597,35 @@ export function progress(ms) {
       el.style.strokeDasharray=length+' '+length;
       el.style.strokeDashoffset=String((1-fraction)*length);
     }
-    for(const el of step.reveal)el.style.opacity=String(within(ms,step.time.action,step.time.action+450));
+    const f=frames[step.index],ws=f.workshop,acted=ms>=step.time.action;
+    if(ws.after!==undefined && step.acted!==acted){
+      step.acted=acted;
+      commandText.textContent=(acted?ws.after:f.prompt)+' ';
+      if(!acted&&step.typed)commandText.append(step.typed);
+    }
+    if(step.rubber){
+      // The temporary outline follows the pointer. Only the endpoint click commits it.
+      const k=smooth(within(ms,0,step.time.action)),[x,y]=ws.origin;
+      const pin=step.guides.querySelector('[data-ws-target]');
+      const dx=(+pin.getAttribute('cx')-x)*k,dy=(+pin.getAttribute('cy')-y)*k;
+      step.rubber.setAttribute('visibility',acted?'hidden':'visible');
+      const window=step.guides.querySelector('[data-selection]');
+      if(window){
+        window.setAttribute('x',x+Math.min(0,dx));window.setAttribute('y',y+Math.min(0,dy));
+        window.setAttribute('width',Math.abs(dx));window.setAttribute('height',Math.abs(dy));
+      }
+      const d=ws.op==='rectangle'?'h'+dx+'v'+dy+'h'+(-dx)+'Z':'l'+dx+' '+dy;
+      step.rubber.querySelector('path').setAttribute('d',window?'':'M'+x+' '+y+d);
+      const circle=step.rubber.querySelector('circle');
+      if(circle){
+        circle.setAttribute('cx',x);circle.setAttribute('cy',y);
+        circle.setAttribute('r',Math.hypot(dx,dy));
+      }
+    }
+    if(step.guides&&ws.op==='text')step.guides.style.opacity=acted?'0':'1';
+    if(step.guides&&ws.added.length&&f.mouse)step.guides.style.opacity=String(1-.85*within(ms,step.time.action+300,step.time.action+700));
+    for(const el of step.old)el.style.display=ms>0?'none':'';
+    for(const el of step.reveal)el.style.opacity=String(ws.op==='edit'?Number(ms>0):ws.origin||ws.op==='text'?Number(acted):within(ms,step.time.action,step.time.action+450));
     const n=Math.floor(ms/(step.time.perKey||1));
     for(const [el,text] of step.writing)if(el.isConnected&&el.textContent!==text.slice(0,n))el.textContent=text.slice(0,n);
   }
