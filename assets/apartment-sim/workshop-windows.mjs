@@ -20,7 +20,8 @@ function menu(x,y,w,rows,sel,printers=false){
 }
 const printers=['None','Send To OneNote 2016','OneNote for Windows 10','HP LaserJet Pro M501dn','HP LaserJet P2055dn','Microsoft XPS Document Writer','Microsoft Print to PDF','Fax','Brother HL-L5100DN series Printer','AutoCAD PDF (General Documentation).pc3','AutoCAD PDF (High Quality Print).pc3','AutoCAD PDF (Smallest File).pc3','AutoCAD PDF (Web and Mobile).pc3','DWF6 ePlot.pc3','DWG To PDF.pc3','PublishToWeb JPG.pc3'];
 const paper='ISO full bleed A4 (297.00 x 210.00 MM)';
-function plotBody(i){
+function plotBody(stage){
+  const i=({paper:3,area:5,style:10,ready:13})[stage]??stage;
   const pdf=i>=3,wide=i>=4,window=i>=8,fit=i>=9,style=i>=11;
   let s=title(850,596,'Plot – Model')+
   group(12,53,552,54,'Page setup')+text(24,87,'Name:')+input(80,70,371,'&lt;None&gt;',true)+btn(464,69,86,'Add…')+
@@ -39,15 +40,15 @@ function plotBody(i){
   group(578,479,257,68,'Drawing orientation')+radio(599,494,'Portrait',!wide)+radio(599,514,'Landscape',wide)+(i===4?focus(590,503,103,19):'')+check(592,528,'Plot upside-down',false)+box(775,490,wide?39:29,wide?29:40,white)+center(790,512,'A',blue,19)+
   btn(13,559,106,'Preview…',i===12,!pdf)+btn(373,559,133,'Apply to Layout')+btn(513,559,90,'OK',i===14)+btn(611,559,90,'Cancel')+btn(709,559,90,'Help')+dot(819,572,10,edge)+center(819,577,'❮');
   if(i===2)s+=menu(80,170,329,printers,14,true);
-  if(i===3)s+=menu(24,350,361,['ISO A4 (297.00 x 210.00 MM)','ISO full bleed A3 (420.00 x 297.00 MM)',paper,'ISO full bleed A4 (210.00 x 297.00 MM)','ISO full bleed A5 (210.00 x 148.00 MM)'],2);
-  if(i===5)s+=menu(24,445,133,['Display','Extents','Limits','Window'],3);
-  if(i===10)s+=menu(591,98,198,['⚠ 01-2021.ctb (missing)','acad.ctb','DWF Virtual Pens.ctb','EL.ctb','Fill Patterns.ctb','Grayscale.ctb','monochrome.ctb','Screening 100%.ctb','Screening 25%.ctb','New…'],6);
+  if(stage===3)s+=menu(24,350,361,['ISO A4 (297.00 x 210.00 MM)','ISO full bleed A3 (420.00 x 297.00 MM)',paper,'ISO full bleed A4 (210.00 x 297.00 MM)','ISO full bleed A5 (210.00 x 148.00 MM)'],2);
+  if(stage===5)s+=menu(24,445,133,['Display','Extents','Limits','Window'],3);
+  if(stage===10)s+=menu(591,98,198,['⚠ 01-2021.ctb (missing)','acad.ctb','DWF Virtual Pens.ctb','EL.ctb','Fill Patterns.ctb','Grayscale.ctb','monochrome.ctb','Screening 100%.ctb','Screening 25%.ctb','New…'],6);
   if(i===11)s+=at(198,194,title(445,158,'Question')+dot(39,76,18,blue,blue)+center(39,84,'?',white,22)+text(70,82,'Assign this plot style table to all layouts?',ink,15)+btn(234,114,91,'Yes')+btn(333,114,91,'No',true));
   return s;
 }
-const plotPoints={1:[353,157],2:[204,461],3:[214,401],4:[599,514],5:[68,516],8:[151,508],9:[309,411],10:[668,229],11:[574,322],12:[54,571],14:[553,572]};
+const plotPoints={paper:[373,338],area:[145,432],style:[777,86],1:[353,157],2:[204,461],3:[214,401],4:[599,514],5:[68,516],8:[151,508],9:[309,411],10:[668,229],11:[574,322],12:[54,571],14:[553,572]};
 export function plotWindow(i){
-  return windowArt(850,596,plotBody(i),plotPoints[i],'plot',({2:[75,366,342,123],3:[20,320,375,110],5:[15,414,288,116],10:[581,151,254,107]})[i]);
+  return windowArt(850,596,plotBody(i),plotPoints[i],'plot',({paper:[12,305,389,69],area:[12,385,269,85],style:[580,49,249,78],2:[75,366,342,123],3:[20,320,375,110],5:[15,414,288,116],10:[581,151,254,107]})[i]);
 }
 
 const folder=(x,y)=>at(x,y,box(0,0,13,7,'#efab35','none')+box(0,4,30,18,'#ffdb73','#e6ab37')+box(2,7,26,3,'#fff3ce','none'));
@@ -106,14 +107,14 @@ export function browse(i){
 }
 const sheet=()=>box(0,0,735,520,white,'#888')+box(24,22,687,476,'none',ink)+inside(board('class').replace('class="ws-art"','').replaceAll('#132334','#111'),108,30,519,427)+line('M24 457H711M24 479H711M190 457V498M520 457V498',ink,1)+text(697,474,'סכמה ללוח חשמל דירתי')+text(695,493,'קומת קרקע')+text(37,473,'Drawing    01')+text(37,493,'A4      /      Model');
 export function preview(mode){
- const print=mode==='print',edgeView=mode==='pdf';
+ const print=mode==='print',edgeView=mode==='pdf'||mode==='review';
  let s=box(0,0,1100,660,'#a8adb5','none')+at(print?409:183,109,sheet(),print?.86:1);
  if(edgeView)s+=box(0,0,1100,90,white)+box(0,0,1100,26,'#e4e8ed')+text(19,18,'Board-01.pdf   –   Microsoft Edge        ×      +')+text(17,47,'←    ↻       File     Y:/Board-01.pdf')+text(21,78,'☰      Draw     ▾           Add text')+text(475,78,'−     +       1    of    1      ↻')+printIcon(974,60)+focus(969,57,32,28)+text(1020,78,'□     ⋯');
  else if(print)s+=box(0,0,345,660,white)+text(24,49,'Print',ink,27)+text(24,87,'Printer')+input(24,98,285,'HP LaserJet Pro M501dn',true)+text(24,155,'Copies')+input(24,167,102,'1')+text(24,228,'Layout')+input(24,240,285,'Landscape',true)+text(24,300,'Pages')+radio(33,326,'All',true)+text(24,374,'Paper size')+input(24,386,285,'A4',true)+text(24,449,'More settings    ▾')+btn(24,597,140,'Print',true)+btn(180,597,138,'Cancel');
  else s+=box(0,0,1100,40,'#394659','none')+printIcon(22,8)+text(60,25,'Plot Preview       |       Zoom       Pan       Close Preview',white)+box(0,632,1100,28,ink,'none')+text(25,651,'Press ESC or ENTER to exit, or right-click to display shortcut menu.',white);
- return windowArt(1100,660,s,print?[91,609]:edgeView?[986,72]:null,'full',!print&&!edgeView?[204,558,698,74]:null);
+ return windowArt(1100,660,s,print?[91,609]:mode==='pdf'?[986,72]:null,'full',!print&&!edgeView?[204,558,698,74]:null);
 }
-export function blockWindow(save){
+export function blockWindow(save,second=false){
  if(save)return windowArt(484,211,title(484,211,'Block Editor – Changes Not Saved')+text(24,66,'Save changes to SOCKET?',blue,18)+box(24,85,429,38,white)+text(37,109,'→   Save the changes to SOCKET',blue,16)+focus(24,85,429,38)+text(37,153,'→   Discard the changes and close Block Editor',blue,16)+btn(374,174,79,'Cancel'),[131,104]);
- return windowArt(555,374,title(555,374,'Edit Block Definition')+text(18,57,'Block to create or edit:')+input(18,67,272,'SOCKET')+box(18,98,272,218,white)+menu(19,99,270,['&lt;Current Drawing&gt;','SOCKET'],1)+text(316,57,'Preview')+box(314,67,219,204,'#213040')+box(393,101,60,135,'none',white)+dot(423,141,12)+btn(280,334,78,'OK',true)+btn(367,334,78,'Cancel')+btn(454,334,78,'Help'),[314,346]);
+ return windowArt(555,374,title(555,374,'Edit Block Definition')+text(18,57,'Block to create or edit:')+input(18,67,272,'SOCKET')+box(18,98,272,218,white)+menu(19,99,270,['&lt;Current Drawing&gt;','SOCKET'],1)+text(316,57,'Preview')+box(314,67,219,204,'#213040')+box(393,101,60,135,'none',white)+dot(423,141,12)+(second?dot(423,196,12):'')+btn(280,334,78,'OK',true)+btn(367,334,78,'Cancel')+btn(454,334,78,'Help'),[314,346]);
 }

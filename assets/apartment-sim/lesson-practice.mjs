@@ -1,6 +1,6 @@
 // Keep the worked illustrations and their Hebrew instructions in the lesson's source.
 import {thirdLesson} from './third-lesson.mjs';
-import {recording} from './commands.mjs?v=practice';
+import {recording} from './commands.mjs?v=class4';
 const sections = ['text','properties','library','units','car','new-block','examples'];
 // Use the same click-by-click recordings in the continuous player and short exercises.
 // Retain the illustrated examples for browsing the course files and for print.
@@ -52,7 +52,7 @@ export function drawPractice(host,practice){
   const root=panel.attachShadow({mode:'open'});
   const style=document.createElement('link');
   style.rel='stylesheet';
-  style.href=new URL('../style.css',import.meta.url).href;
+  style.href=new URL('../style.css?v=class4',import.meta.url).href;
   const sizing=document.createElement('style');
   sizing.textContent='.cad-symbols{position:absolute;width:0;height:0}.sk-view{display:block;width:100%;height:100%;max-height:none}';
   root.append(style,sizing,practice.definitions.cloneNode(true),practice.art.cloneNode(true));

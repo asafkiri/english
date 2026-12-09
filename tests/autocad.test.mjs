@@ -42,7 +42,7 @@ test('command recordings show the chosen control or shortcut, then finish at an 
     if(board)assert.ok(chapters.length>10);
     else{
       assert.equal(chapters.length, 1);
-      assert.ok(frames.length >= 5 && frames.length <= (id==='array'?19:16), `${id}: ${frames.length} steps`);
+      assert.ok(frames.length >= 5 && frames.length <= ({array:19,polygon:20,'block-editor':19,'plot-model':18}[id]??16), `${id}: ${frames.length} steps`);
     }
     assert.ok(frames.every(f => f.title && f.detail && Array.isArray(f.scene) && f.camera.length === 4), `${id}: incomplete step`);
     assert.ok(frames.some(f => f.keys || f.mouse), id + ': missing input');
@@ -232,11 +232,11 @@ test('lesson 4 uses the shared AutoCAD ribbon, model space and real click target
 test('Model plot, private PDF destination and paper printing stay separate and in order',()=>{
   const plot=recording('plot-model').frames, save=recording('plot-save').frames;
   assert.match(plot[2].workshop.overlay.body,/High Quality Print[\s\S]*DWG To PDF/);
-  assert.match(plot[3].workshop.overlay.body,/ISO full bleed A4/);
-  assert.match(plot[8].detail,/Center the plot/);
-  assert.match(plot[9].detail,/Fit to paper/);
-  assert.match(plot[10].detail,/monochrome.ctb/);
-  assert.equal(plot[13].keys,'Esc');
+  assert.match(plot[4].workshop.overlay.body,/ISO full bleed A4/);
+  assert.match(plot[10].detail,/Center the plot/);
+  assert.match(plot[11].detail,/Fit to paper/);
+  assert.match(plot[13].detail,/monochrome.ctb/);
+  assert.equal(plot[16].keys,'Esc');
   assert.match(save[5].workshop.overlay.body,/Privte \(Y:\)[\s\S]*Board-01/);
   assert.match(save[6].workshop.overlay.body,/Microsoft Edge/);
   assert.match(save.at(-1).workshop.overlay.body,/HP LaserJet/);
@@ -257,7 +257,7 @@ test('the two board exercises keep their own geometry and numbering',async()=>{
 test('workshop follows context tabs, mouse actions, keys and Windows transitions',()=>{
   const steps=id=>recording(id).frames;
   assert.equal(commands.filter(c=>c.group==='workshop').length,13);
-  assert.deepEqual(steps('polygon')[2].keys,['3','Enter']);
+  assert.deepEqual(steps('polygon').slice(2,4).map(f=>f.keys),['3','Enter']);
   assert.equal(steps('edit-text')[0].mouse,'double-left');
   assert.match(steps('edit-text')[2].workshop.body,/data-ws-type="">21/);
   assert.equal(steps('hatch')[1].tab,'Hatch Creation');
@@ -269,7 +269,7 @@ test('workshop follows context tabs, mouse actions, keys and Windows transitions
   assert.ok(steps('board-home').some(f=>f.typed==='5'&&f.prompt.includes('items')));
   assert.ok(steps('board-class').some(f=>f.typed==='18'&&f.prompt.includes('items')));
   assert.equal(steps('plot-model')[0].tool,'Print');
-  assert.equal(steps('plot-model')[6].workshop.overlay,null);
+  assert.equal(steps('plot-model')[8].workshop.overlay,null);
   for(const page of commands.filter(c=>c.group==='workshop')){
     for(const f of steps(page.id)){
       const dialog=f.workshop.overlay;

@@ -1,4 +1,4 @@
-import {taskbar} from './workshop-windows.mjs';
+import {taskbar} from './workshop-windows.mjs?v=class4';
 import {svg as screenSVG} from './workshop-svg.mjs';
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
 import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-pair1';
@@ -6,7 +6,7 @@ import {layerManager,layerMenu} from './layers.mjs?v=short3';
 import {mountRibbon} from './ribbon.mjs?v=practice';
 import {updateStatus} from './status.mjs?v=dyn-full3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=lesson3';
-import {frames,command,sourceName} from './recording.mjs?v=practice';
+import {frames,command,sourceName} from './recording.mjs?v=class4';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -509,6 +509,7 @@ function workshopScreen(f,moving){
   step.screen=true;
   step.rubber=canvas.querySelector('[data-rubber]');
   step.guides=canvas.querySelector('[data-board-guides]');
+  step.untilAction=canvas.querySelector('[data-ws-until-action]');
   step.old=[...canvas.querySelectorAll('[data-ws-old]')];
   step.growing=[...canvas.querySelectorAll('[data-ws-grow]')].map(el=>[el,el.getTotalLength()]);
   step.reveal=[...canvas.querySelectorAll('[data-ws-add]')];
@@ -664,6 +665,7 @@ export function progress(ms) {
     }
     if(step.guides&&ws.op==='text')step.guides.style.opacity=acted?'0':'1';
     if(step.guides&&ws.added.length&&f.mouse)step.guides.style.opacity=String(1-.85*within(ms,step.time.action+300,step.time.action+700));
+    if(step.untilAction)step.untilAction.style.display=acted?'none':'';
     for(const el of step.old)el.style.display=ms>0?'none':'';
     for(const el of step.reveal)el.style.opacity=String(ws.op==='edit'?Number(ms>0):ws.origin||ws.op==='text'?Number(acted):within(ms,step.time.action,step.time.action+450));
     const n=Math.floor(ms/(step.time.perKey||1));

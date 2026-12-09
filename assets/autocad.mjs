@@ -1,10 +1,10 @@
-import {classSymbols,learning,lessonNumbers,practice,examples} from './command-learning.mjs';
-import {workshopIcons,commandPicture} from './apartment-sim/workshop-art.mjs?v=build5';
+import {classSymbols,learning,lessonNumbers,practice,examples} from './command-learning.mjs?v=class4';
+import {workshopIcons,commandPicture} from './apartment-sim/workshop-art.mjs?v=class4';
 import {axesLab,mountAxesLab} from './axes-lab.mjs?v=build5';
 import {filePictures} from './apartment-sim/save-example.mjs';
 import {shape} from './apartment-sim/geometry.mjs?v=practice';
 import {coordinateGuideMarkup} from './apartment-sim/dynamic-input-example.mjs?v=dyn-full3';
-import {guides, recording} from './apartment-sim/commands.mjs?v=practice';
+import {guides, recording} from './apartment-sim/commands.mjs?v=class4';
 import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=build5';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
@@ -325,7 +325,7 @@ function commandHtml(c, defs) {
   const list = items => `<ul>${items.map(item => `<li>${esc(item).replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>')}</li>`).join('')}</ul>`;
   const steps = `<section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">${saving.includes(c.id)?'<bdi>'+esc(c.name)+'</bdi> · ':''}${c.id==='axes'?'הצבת חלון חדש בקיר אנכי':'שלב אחרי שלב'}</h2>
         <ol class="cmd-steps">${c.steps.map(([ask, answer]) => `<li>${ask ? `<code class="cmd-ask" dir="ltr">${esc(ask)}</code>` : ''}<p>${esc(answer)}</p></li>`).join('')}</ol></section>`;
-  const launch = saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=practice">
+  const launch = saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=class4">
       ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>`;
   return `${defs}<article class="cmd-page">
     <header class="page-head cmd-head"><nav aria-label="מיקום באתר">${courseLink} / <a class="bank-parent" href="${root}">${heading}</a></nav>

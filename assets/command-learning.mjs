@@ -1,4 +1,4 @@
-import {practice,examples,related} from './command-practice.mjs';
+import {practice,examples,related,boardPractice} from './command-practice.mjs?v=class4';
 export {practice,examples};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 export const classSymbols=Object.entries({
@@ -12,7 +12,7 @@ export const classSymbols=Object.entries({
 }).map(([id,d])=>'<symbol id="class-'+id+'" viewBox="0 0 32 32"><path class="cad-glyph-stroke" fill="none" stroke="currentColor" stroke-width="2" d="'+d+'"/></symbol>').join('');
 const player='assets/apartment-sim/index.html';
 export function lessonNumbers(c){
-  return [...new Set([...c.lessons.map(([path])=>path.split('/')[1]),...(examples.get(c.id)||[]).map(e=>e.n)])].sort();
+  return [...new Set([...c.lessons.map(([path])=>path.split('/')[1]),...(examples.get(c.id)||[]).map(e=>e.n),...(boardPractice.some(b=>b.id===c.id)?["4"]:[])])].sort();
 }
 // The static reader uses relative links. The app opens the very same recordings in its player.
 export function learning(c,commands,clip,href=x=>x){
@@ -25,6 +25,9 @@ export function learning(c,commands,clip,href=x=>x){
   const cases=examples.get(c.id)||[];
   const demos=cases.length?'<section class="cmd-cases"><h2>תרגול מתוך השיעורים</h2>'+cases.map(({n,stage,label})=>
     play(stage.startsWith('#')?stage:'?exercise='+stage,'<span>▶ שיעור '+n+'</span><bdi>'+esc(label)+'</bdi>','שיעור '+n+' · '+label)).join('')+'</section>':'';
+  const boards=boardPractice.filter(b=>b.id===c.id);
+  const drills=boards.length?'<section class="cmd-cases"><h2>שיעור 4 · דרך פתרון אפשרית</h2>'+boards.map(({kind,part,label})=>
+    play('?command=board-'+kind+'#part-'+part,'<span>▶ '+(kind==='class'?'תרגיל כיתה':'שיעורי בית')+'</span><bdi>'+esc(label)+'</bdi>','שיעור 4 · '+label)).join('')+'</section>':'';
   const readable=s=>esc(s).replace(/@?\d+(?:,|&lt;)-?\d+/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
   const check='<details class="cmd-check"><summary><small>בדיקה עצמית · לחצו להסבר</small>'+readable(question)+'</summary><p>'+readable(answer)+'</p></details>';
   const siblings=[...new Set(related.filter(ids=>ids.includes(c.id)).flat())];
@@ -32,6 +35,6 @@ export function learning(c,commands,clip,href=x=>x){
     const other=commands.find(p=>p.id===id);
     return '<a href="'+esc(href('#/autocad/'+id))+'"><bdi>'+esc(other.name)+'</bdi> · '+esc(other.he)+'</a>';
   });
-  return {jump,demos,check,more:more.length?'<nav class="cmd-related" aria-label="פעולות קרובות"><h2>פעולות קשורות</h2>'+more.join('')+'</nav>':'',
+  return {jump,demos:demos+drills,check,more:more.length?'<nav class="cmd-related" aria-label="פעולות קרובות"><h2>פעולות קשורות</h2>'+more.join('')+'</nav>':'',
     note:c.supplement?'<p class="cmd-supplement">תרגול משלים לנושא מהשיעור. סדר הלחיצות כאן הוא דוגמה לתרגול עצמאי.</p>':''};
 }

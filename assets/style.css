@@ -2067,3 +2067,16 @@ body:has(#p9-circles) li a[data-apartment-player][href*="?exercise="] {
   .cmd-check::details-content {content-visibility:visible;display:block}
   .cmd-check p {display:block!important;padding:0 .6rem .4rem}
 }
+.ws-chapters {margin-block:1rem}
+.ws-chapters ol {columns:2 18rem;padding-inline-start:2rem}
+.ws-chapters li {break-inside:avoid}
+.ws-chapters a {display:block;padding:.6rem .3rem;min-height:44px}
+@media print { .ws-chapters {display:none} }
+@media print {
+  body:has(.ws-figure) :is(.site-contact,.lesson-nav,.quiz-count,.quiz-bar,.quiz-intro,.q-actions,.quiz-summary,.ws-chapters,.lesson-body p:has(> a[data-apartment-player])) {display:none!important}
+  body:has(.ws-figure) :is(.lesson-body,.lesson-concepts,.quiz) {font-size:11pt;line-height:1.48}
+  body:has(.ws-figure) :is(.concept-rows li,.q,.lesson-body li,tr) {break-inside:avoid}
+  body:has(.ws-figure) .q {padding:3mm;margin:0 0 2mm}
+  body:has(.ws-figure) .q-text::after {content:"    □ כן    □ לא";white-space:pre}
+  body:has(.ws-figure) .quiz {break-before:page}
+}
