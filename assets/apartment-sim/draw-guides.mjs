@@ -287,7 +287,13 @@ export function drawGuides({builder, line, rectangle, view}) {
   }
 
   const arrays=['Rectangular Array','Path Array','Polar Array'];
-  const close=(r,detail)=>panel(r,'Array Creation',['Close Array'],0,'לוחצים על Close Array',detail,idle);
+  function setField(r,values,show,draw,i,value,name,why){
+    r.frame('לוחצים בשדה '+name,'מסמנים את המספר הקיים להחלפה. '+why,{...show(i),target:'tool',mouse:'left'});
+    values[i]=value;
+    r.frame('מקלידים '+value,'בודקים את הערך בשדה המסומן לפני האישור.',{...show(i),keys:String(value)});
+    draw();
+    r.frame('מאשרים ב־Enter',why,{...show(i),keys:'Enter'});
+  }
   add({id:'array',tool:'Array',method:'Rectangular',he:'שורות ועמודות',keys:'ARRAYRECT',aliases:['מערך מלבני','Between','Columns','Rows'],
     does:'מסדרים עותקים בשורות ובעמודות וקובעים את המרחק ביניהם.',
     tip:'Between נמדד בין נקודות תואמות. לריבוע ברוחב 60 ורווח ריק של 30 מזינים 90. בתרגיל שטוח משאירים Levels על 1.',
@@ -298,14 +304,23 @@ export function drawGuides({builder, line, rectangle, view}) {
     r.frame('מריבוע אחד לשישה','מכינים ריבוע של 60. ניצור שלוש עמודות ושתי שורות עם רווח פנוי של 30 לכל כיוון.');
     menu(r,'Array',arrays,arrays[0],'בוחרים סידור בשורות ובעמודות.',select);
     selectOne(r,[30,60],'לוחצים על צלע אחת של הריבוע.','Array Creation');
-    const entries=[['Columns',3,'שלוש עמודות כולל הריבוע הראשון.'],['Columns › Between',90,'מחברים רוחב 60 ורווח 30.'],['Rows',2,'שתי שורות בסך הכול.'],['Rows › Between',90,'גם לגובה רוצים רווח פנוי של 30.']];
-    entries.forEach(([field,v,why],i)=>{
-      const rows=entries.map(([name,val],j)=>name+(j<=i?'   '+val:''));
-      const changed=[];
-      if(i===3)for(const y of [0,90])for(const x of [0,90,180])if(x||y)changed.push(r.put(rectangle([x,y],[x+60,y+60])));
-      panel(r,'Array Creation',rows,i,field+' · '+v,'בשדה למעלה מקלידים '+v+' ומאשרים ב־Enter. '+why,'Array Creation',{keys:[String(v),'Enter'],recent:changed});
-    });
-    close(r,'לוחצים בסרגל העליון כדי לסיים את העריכה.');
+    const v=[2,75,1,75,1],show=i=>({arrayFields:[...v],activeField:i,tool:'Array',tab:'Array Creation'});
+    const draw=()=>{
+      r.drawing.clear();
+      for(let col=0;col<v[0];col++)for(let row=0;row<v[2];row++){
+        const x=col*v[1],y=row*v[3];
+        r.put(rectangle([x,y],[x+60,y+60]),col||row?'box-'+col+'-'+row:'source');
+      }
+    };
+    // A real array displays copies immediately on confirmation of the selection.
+    draw();
+    Object.assign(r.frames.at(-1),show(-1),{scene:[...r.drawing.values()],selected:[],detail:'נפתחת תצוגה מקדימה. כאן מתחילים בשתי עמודות ושורה אחת. ערכי ההתחלה אצלכם עשויים להיות שונים.'});
+    setField(r,v,show,draw,0,3,'Columns','סופרים שלוש עמודות כולל הריבוע הראשון.');
+    setField(r,v,show,draw,1,90,'Between מתחת ל־Columns','כל צעד ימינה הוא צלע 60 ועוד רווח 30.');
+    setField(r,v,show,draw,2,2,'Rows','כעת יש שתי שורות של שלושה ריבועים.');
+    setField(r,v,show,draw,3,90,'Between מתחת ל־Rows','גם לגובה עוברים 90 בין פינות תואמות. משאירים Levels על 1.');
+    r.state.prompt=idle;
+    r.frame('לוחצים על Close Array','סוגרים את לשונית העריכה. העותקים נשארים בשרטוט.',{...show(5),target:'tool',mouse:'left'});
     r.frame('סופרים שישה ריבועים','שלוש עמודות כפול שתי שורות. מהפינה השמאלית של הראשון עד הפינה התואמת באחרון יש 180 לרוחב ו־90 לגובה.');
   });
   add({id:'array-grips',tool:'Array',method:'Row Count',he:'שינוי מספר השורות בידית',aliases:['ידיות כחולות','עריכת מערך','Grips'],
@@ -337,12 +352,23 @@ export function drawGuides({builder, line, rectangle, view}) {
     menu(r,'Array',arrays,arrays[2],'בוחרים סידור סביב מרכז.',select);
     selectOne(r,[6,40],'לוחצים רק על המלבן שמעל הקו.','Specify center point of array:');
     click(r,[0,0],'קובעים את מרכז הסיבוב','לוחצים בקצה הימני של קו העזר. נפתחת לשונית Array Creation. אם מופיעה כמות אחרת בתצוגה המקדימה, נשנה אותה מיד.','Array Creation',{snap:true});
-    const rows=['Items   4','Fill Angle   360°','Rotate Items   On'];
-    panel(r,'Array Creation',rows,0,'מזינים 4 בשדה Items','מקלידים 4 ומאשרים ב־Enter. הכמות כוללת את המלבן המקורי.','Array Creation',{keys:['4','Enter']});
-    panel(r,'Array Creation',rows,1,'בודקים את Fill Angle','לסיבוב מלא מזינים 360 ומאשרים ב־Enter.','Array Creation',{keys:['360','Enter']});
-    const added=[rectangle([-55,-6],[-25,6]),rectangle([-6,-55],[6,-25]),rectangle([25,-6],[55,6])].map(s=>r.put(s));
-    panel(r,'Array Creation',rows,2,'מוודאים ש־Rotate Items פעיל','לוחצים רק אם הוא כבוי. כך גם המלבן עצמו מסתובב בכל מיקום.','Array Creation',{recent:added});
-    close(r,'מסיימים את עריכת המערך בסרגל העליון.');
+    const v=[3,180,false],show=i=>({polarFields:[...v],activeField:i,tool:'Array',tab:'Array Creation'});
+    const draw=()=>{
+      for(const k of [...r.drawing.keys()])if(k.startsWith('copy-'))r.drawing.delete(k);
+      for(let i=1;i<v[0];i++){
+        const t=i*v[1]*Math.PI/180/(v[1]===360?v[0]:v[0]-1);
+        const x=Math.round(-40*Math.sin(t)*1000)/1000,y=Math.round(40*Math.cos(t)*1000)/1000;
+        const [dx,dy]=v[2]&&i%2?[15,6]:[6,15];
+        r.put(rectangle([x-dx,y-dy],[x+dx,y+dy]),'copy-'+i);
+      }
+    };
+    draw();Object.assign(r.frames.at(-1),show(0),{scene:[...r.drawing.values()],detail:'לוחצים בקצה הימני של קו העזר. בדוגמה נפתחת תצוגה של שלושה מלבנים בחצי סיבוב. הערכים אצלכם יכולים להיות שונים.'});
+    setField(r,v,show,draw,0,4,'Items','סופרים ארבעה מלבנים כולל המקור.');
+    setField(r,v,show,draw,1,360,'Fill Angle','סיבוב מלא מחלק את המעגל לארבעה מרווחים של 90°. בינתיים כל המלבנים עומדים.');
+    v[2]=true;draw();
+    r.frame('מפעילים Rotate Items','לוחצים רק אם הכפתור כבוי. המלבנים שבצדדים מסתובבים כעת עם המערך.',{...show(2),target:'tool',mouse:'left'});
+    r.state.prompt=idle;
+    r.frame('לוחצים על Close Array','מסיימים את העריכה בסרגל העליון.',{...show(3),target:'tool',mouse:'left'});
     r.frame('בודקים את הכיוון','ארבעה מלבנים סביב מרכז אחד. העליון והתחתון עומדים, הימני והשמאלי שוכבים.');
   });
   add({id:'offset-series',tool:'Offset',he:'סדרה של קווים וקשתות מקבילים',aliases:['שכפול קשתות','לולאות','קווים מקבילים'],

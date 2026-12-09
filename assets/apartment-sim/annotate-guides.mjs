@@ -15,6 +15,31 @@ export function annotateGuides({builder, line, rectangle, view}) {
     const make = () => {
       const r = builder(page.name + ' · ' + page.he, page.id, camera);
       run(r);
+      // Show the uncommitted value on the previous drawing. Only Enter changes the model.
+      const actions=[];
+      for(const f of r.frames){
+        if(Array.isArray(f.keys)&&f.keys.length===2&&f.keys[1]==='Enter'){
+          const prev=actions.at(-1),value=f.keys[0];
+          const entry={...prev,title:'מקלידים '+value,detail:'בודקים את הערך לפני האישור.',keys:value,mouse:null,target:null,recent:[],motion:null};
+          if(prev.panel){
+            const panel=f.panel||prev.panel,rows=[...panel.rows],i=panel.active;
+            rows[i]=rows[i].replace(/\S+$/,value);
+            entry.panel={...panel,rows};
+          }else if(value==='אור'){
+            entry.preview=f.scene.filter(g=>g.id==='word');
+            entry.detail='עוברים לעברית וכותבים בשורה שנפתחה.';
+          }else entry.typed=value;
+          actions.push(entry);
+          f.keys='Enter';f.title='מאשרים ב־Enter';
+        }
+        if(['properties','quick-properties'].includes(page.id)&&f.panel?.title.includes('Properties')){
+          f.panel.dock=true;
+          f.camera=page.id==='properties'?view(46,80,560):view(40,82,410);
+          f.selected=['word'];
+        }
+        actions.push(f);
+      }
+      r.frames=actions;
       return r;
     };
     result.push({group:'annotate', ...page, make,
@@ -163,6 +188,7 @@ export function annotateGuides({builder, line, rectangle, view}) {
     r.frame('מסמנים Quick Properties','הסימון מוסיף את הכפתור לשורת המצב. לוחצים מחוץ לתפריט כדי לסגור אותו.',panel('Customization',['Object Snap','Quick Properties','Lineweight'],1));
     r.frame('מפעילים את המאפיינים המהירים','לוחצים על הסמל שנוסף או מקישים Ctrl+Shift+P פעם אחת אם האפשרות כבויה.',{keys:'Ctrl+Shift+P'});
     r.click([98,66],'בוחרים את שורת הטקסט','החלונית מציגה את מאפייני הפריט שנבחר. בשדה Rotation מופיע הערך 90.',{selected:['word']});
+    r.frames.at(-1).panel={title:'Quick Properties',rows,active:-1};
     r.frame('לוחצים על הערך ליד Rotation','מסמנים את הערך הקיים כדי להחליף אותו.',panel('Quick Properties',rows,2));
     r.put(txt(a,'A1',50,45),'word');
     r.frame('מקלידים 45 ולוחצים Enter','הערך החדש הוא הזווית הסופית של השורה. גובה האות נשאר 50.',{keys:['45','Enter'],...panel('Quick Properties',[...rows.slice(0,2),'Rotation   45',rows[3]],2,false)});
@@ -172,12 +198,12 @@ export function annotateGuides({builder, line, rectangle, view}) {
     id:'properties',name:'Properties',he:'שינוי גובה ותוכן במאפיינים',icon:'tool-quick-properties',
     keys:'Ctrl+1',direct:true,path:'בחירת פריט › Properties',aliases:['מאפיינים מלאים','Height','Contents','Style','Layer','גודל אות'],
     does:'פותחים את חלון המאפיינים המלא ומשנים את הכיתוב בלי לכתוב אותו מחדש.',
-    tips:['Style בוחר סגנון מתוך השרטוט. בתבנית הכיתה אפשר להשוות בין sivan ל־moran.', 'Layer מעביר את הפריט לשכבה אחרת. אם צבע הפריט הוא ByLayer גם הצבע מתעדכן לפי שכבת היעד.'],
+    tips:['Rotation מסובב את השורה כולה. Obliquing angle מטה את האותיות בתוך השורה. בדוגמת הכיתה ערך 0 משאיר אותן זקופות. Width factor שולט ברוחב האותיות וערך 1 משאיר את הרוחב הרגיל.', 'Style בוחר סגנון מתוך השרטוט. בתבנית הכיתה אפשר להשוות בין sivan ל־moran.', 'Layer מעביר את הפריט לשכבה אחרת. אם צבע הפריט הוא ByLayer גם הצבע מתעדכן לפי שכבת היעד.'],
     trouble:['השדות תלויים בסוג הפריט. ודאו שבחרתם שורת Text אחת. ל־MText ולבלוקים יש שדות אחרים.'],
     practice:'בחרו מילה בגובה 30. החליפו את התוכן ושנו את הגובה ל־60. פתחו שוב את המאפיינים ובדקו ששני הערכים נשמרו.',
     refs:[['properties','גובה, תוכן, סגנון ושכבה']]
   },view(150,80,480),r => {
-    const a=[100,35], rows=['Text','Layer   dim','Contents   A1','Height   50','Rotation   0'];
+    const a=[100,35], rows=['Text','Layer   dim','Contents   A1','Height   50','Rotation   0','Width factor   1','Obliquing angle   0'];
     r.put(txt(a,'A1',50),'word');
     r.frame('מתקנים תווית ומגדילים אותה','נשנה את A1 ל־A2 ונכפיל את גובה האותיות.');
     r.click([124,53],'בוחרים את הכיתוב','לוחצים על השורה שרוצים לערוך.',{selected:['word']});
@@ -185,11 +211,12 @@ export function annotateGuides({builder, line, rectangle, view}) {
     r.frame('לוחצים בערך של Contents','מסמנים את התוכן הקיים.',panel('Properties',rows,2));
     const changed=rows.map(x=>x.replace('A1','A2'));
     r.put(txt(a,'A2',50),'word');
-    r.frame('מקלידים A2 ולוחצים Enter','הסימון החדש מופיע באותה נקודה.',{keys:['A2','Enter'],recent:['word']});
+    r.frame('מקלידים A2 ולוחצים Enter','הסימון החדש מופיע באותה נקודה.',{keys:['A2','Enter'],recent:['word'],...panel('Properties',changed,2,false)});
     r.frame('לוחצים בערך של Height','כאן הגובה הוא 50. מסמנים את המספר.',panel('Properties',changed,3));
     r.put(txt(a,'A2',100),'word');
-    r.frame('מקלידים 100 ולוחצים Enter','גובה האותיות הוכפל. נקודת הבסיס נשארה במקום.',{keys:['100','Enter'],recent:['word']});
-    r.end('Esc','מבטלים את הבחירה','אפשר לסגור את חלונית המאפיינים בלחיצה נוספת על Ctrl+1.',{point:[260,20]});
+    r.frame('מקלידים 100 ולוחצים Enter','גובה האותיות הוכפל. נקודת הבסיס נשארה במקום.',{keys:['100','Enter'],recent:['word'],...panel('Properties',changed.map(x=>x.replace('Height   50','Height   100')),3,false)});
+    r.frame('סוגרים את החלונית','לוחצים שוב על Ctrl+1. בודקים שרואים A2 בגובה כפול.',{keys:'Ctrl+1',selected:['word']});
+    r.end('Esc','מבטלים את הבחירה','הכיתוב נשאר בגובה 100.',{point:[260,20]});
     for (const f of r.frames) f.layer='dim';
   });
   add({

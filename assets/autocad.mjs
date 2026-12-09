@@ -1,9 +1,10 @@
+import {classSymbols,learning,lessonNumbers,practice,examples} from './command-learning.mjs';
 import {workshopIcons,commandPicture} from './apartment-sim/workshop-art.mjs?v=build5';
 import {axesLab,mountAxesLab} from './axes-lab.mjs?v=build5';
 import {filePictures} from './apartment-sim/save-example.mjs';
-import {shape} from './apartment-sim/geometry.mjs';
+import {shape} from './apartment-sim/geometry.mjs?v=practice';
 import {coordinateGuideMarkup} from './apartment-sim/dynamic-input-example.mjs?v=dyn-full3';
-import {guides, recording} from './apartment-sim/commands.mjs?v=build5';
+import {guides, recording} from './apartment-sim/commands.mjs?v=practice';
 import {basicSymbols} from './apartment-sim/basic-guides.mjs?v=build5';
 import {stepLength} from './apartment-sim/motion.mjs?v=short3';
 
@@ -150,8 +151,8 @@ const order = {
   basics:['new','line','save','save-as','zoom-pan','ortho','enter-esc','selection','erase'],
   draw:['line-relative','line-polar','rectangle','rectangle-dimensions'],
   modify:['move','move-snap','copy','copy-array','copy-fit','array','array-grips','array-polar',
-    'offset','offset-series','explode','trim','trim-quick','trim-one','break'],
-  blocks:['open','copy-between','layers','current-layer','layer-states','libraries','insert','insert-scale','create','dynamic-block','units','axes'],
+    'offset','offset-series','align','explode','trim','trim-quick','trim-one','break'],
+  blocks:['open','copy-between','layers','current-layer','layer-states','libraries','insert','insert-scale','repeat-insert','create','dynamic-block','units','axes'],
 };
 export const commands = groups.flatMap(g => {
   const priority = order[g.id] || [];
@@ -187,7 +188,7 @@ const title = c => `<bdi dir="ltr">${esc(c.name)}</bdi> · ${esc(c.he)}`;
 // Share the same tool drawings as the lessons. A symbol used in both appears only once.
 export {axesReading} from './axes-lab.mjs?v=build5';
 export const axesSymbol = `<symbol id="tool-axes" viewBox="0 0 32 32"><g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="#cf553f" d="M12 20l16 7m-6 1 6-1-3-5"/><path stroke="#159569" d="M12 20 3 26m1-6-1 6 6 1"/><path stroke="#378dde" d="M12 20V3m-4 5 4-5 4 5"/></g></symbol>`;
-const extraSymbols = basicSymbols + workshopIcons + `
+const extraSymbols = basicSymbols + classSymbols + workshopIcons + `
   ${axesSymbol}
   <symbol id="tool-layout" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="M2 5h28v22H2zM6 9h20v11H6zM17 23h10"/></symbol>
   <symbol id="tool-print" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="M8 12V3h16v9M8 23H3V12h26v11h-5M8 18h16v11H8zM24 15h1"/></symbol>`;
@@ -223,29 +224,45 @@ function markLearned(id, on) {
 }
 
 // Each group is its own native disclosure. A search opens only matching groups.
+let lastFilter={text:'',lesson:''};
 function setupFilters(page, norm) {
   const input = page.querySelector('.cmd-filter input');
   const clear = page.querySelector('.cmd-filter button');
   const status = page.querySelector('.cmd-results');
   const sections = [...page.querySelectorAll('.cmd-group')];
+  const lesson=page.querySelector('.cmd-lesson-filter');
+  const byId=new Map(commands.map(c=>[c.id,lessonNumbers(c)]));
+  const best=page.querySelector('.cmd-best');
+  input.value=lastFilter.text;
+  lesson.value=lastFilter.lesson;
   function apply() {
+    lastFilter={text:input.value,lesson:lesson.value};
     const query = norm(input.value);
     const matches = new Set(searchCommands(norm, input.value, true).map(([id]) => id));
     let count = 0;
     for (const section of sections) {
       for (const card of section.querySelectorAll('.cmd-card')) {
-        card.hidden = !!query && !matches.has(card.dataset.command);
+        card.hidden = (!!query && !matches.has(card.dataset.command)) ||
+          (!!lesson.value && !byId.get(card.dataset.command).includes(lesson.value));
         if (!card.hidden) count++;
       }
       section.hidden = !section.querySelector('.cmd-card:not([hidden])');
-      section.open = !!query && !section.hidden;
+      section.open = !!(query||lesson.value) && !section.hidden;
     }
-    clear.hidden = !input.value;
-    status.textContent = !query ? '' : count ? `מספר הפעולות שנמצאו · ${count}`
+    const first=[...matches].find(id=>!lesson.value||byId.get(id).includes(lesson.value));
+    best.hidden=!query||count<2||!first;
+    if(!best.hidden){
+      const c=commands.find(c=>c.id===first);
+      best.href=root+'/'+first;
+      best.textContent='התאמה ראשונה · '+c.name+' · '+c.he;
+    }
+    clear.hidden = !input.value && !lesson.value;
+    status.textContent = !query && !lesson.value ? '' : count ? `מספר הפעולות שנמצאו · ${count}`
       : 'לא נמצאה פעולה מתאימה. נסו שם קצר יותר או נקו את החיפוש כדי לראות את כל הקבוצות.';
   }
+  lesson.addEventListener('change',apply);
   input.addEventListener('input', apply);
-  clear.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });
+  clear.addEventListener('click', () => { input.value = ''; lesson.value = ''; apply(); input.focus(); });
   apply();
 }
 
@@ -258,23 +275,23 @@ function indexPage(defs, norm) {
   return {
     title: heading, back: {href: course.href, label: 'חזרה לשיעורי השרטוט'},
     html: `${defs}<article class="cmd-index"><header class="page-head">${courseLink}<h1 tabindex="-1">${heading}</h1>
-      <p>בחרו פעולה לצפייה בהדמיה ובשלבי הביצוע.</p>
+      <p>אפשר לחפש גם לפי מה שרוצים לעשות, למשל ״איך מאריכים חלון״. בכל פעולה אפשר לבחור צעד בהדמיה ולבדוק את עצמכם.</p>
       <div class="cmd-count">
         ${next ? `<a class="btn cmd-resume" href="${root}/${next.id}">${count ? 'להמשך התרגול' : 'מתחילים כאן'} · <bdi>${title(next)}</bdi></a>`
           : '<strong>תרגלתם את כל הפעולות! אפשר לבחור כל פעולה לחזרה.</strong>'}
-        ${count ? `<span class="chip ok">תרגלתי ${count} מתוך ${commands.length}</span>` : ''}
+        <span class="chip ok">${count ? "תרגלתי "+count+" מתוך "+commands.length : commands.length+" פעולות"}</span>
       </div></header>
       <div class="cmd-filter" role="search" aria-label="חיפוש בפקודות">
-        <input type="search" placeholder="שם פעולה או קיצור, למשל Trim" aria-label="שם פעולה או קיצור" autocomplete="off" spellcheck="false">
+        <input type="search" placeholder="פעולה, קיצור או שאלה בעברית" aria-label="שם פעולה או קיצור" autocomplete="off" spellcheck="false">
         <button type="button" class="btn ghost" hidden>ניקוי</button>
-      </div><p class="small muted cmd-results" role="status"></p>
+      </div><label class="cmd-by-lesson">חומר קשור לשיעור <select class="cmd-lesson-filter"><option value="">כל הפעולות</option>${[1,2,3,4].map(n=>'<option value="'+n+'">שיעור '+n+'</option>').join('')}</select></label><p class="small muted cmd-results" role="status"></p><a hidden class="cmd-best"></a>
       ${sections.map(group => `<details class="cmd-group" data-group="${esc(group.id)}">
           <summary><strong>${esc(group.title)}${group.ribbon ? ` · <bdi dir="ltr">${esc(group.ribbon)}</bdi>` : ''}</strong>
             <span class="cmd-toggle"><span class="cmd-expand">פתיחה</span><span class="cmd-collapse">סגירה</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
           <p class="small muted">${esc(group.lead)}</p>
           <div class="cmd-list">${group.list.map(c => `<a class="card cmd-card" data-command="${c.id}" href="${root}/${c.id}">
             ${glyph(c.icon, 'cmd-card-icon')}
-            <span class="cmd-card-text"><strong>${title(c)}</strong><span class="small muted">${esc(c.does.split('. ')[0].replace(/\.$/, ''))}.</span></span>
+            <span class="cmd-card-text"><strong>${title(c)}</strong><span class="small muted">${c.supplement?"תרגול משלים · ":""}${esc(c.does.split('. ')[0].replace(/\.$/, ''))}.</span></span>
             ${done.has(c.id) ? '<span class="chip ok cmd-done">✓ תרגלתי</span>' : ''}</a>`).join('')}</div></details>`).join('')}</article>`,
     setup(page) { setupFilters(page, norm); }
   };
@@ -299,7 +316,7 @@ function saveChoices(current) {
 }
 
 function commandHtml(c, defs) {
-  const {frames} = recording(c.id);
+  const clip=recording(c.id),{frames}=clip,learn=learning(c,commands,clip);
   const at = commands.indexOf(c), next = commands[at + 1], prev = commands[at - 1];
   const group = groups.find(g => g.id === c.group);
   // Different exercises can share a toolbar name (for example, several variants of Fillet).
@@ -308,12 +325,12 @@ function commandHtml(c, defs) {
   const list = items => `<ul>${items.map(item => `<li>${esc(item).replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>')}</li>`).join('')}</ul>`;
   const steps = `<section class="card cmd-section" aria-labelledby="steps-${c.id}"><h2 id="steps-${c.id}">${saving.includes(c.id)?'<bdi>'+esc(c.name)+'</bdi> · ':''}${c.id==='axes'?'הצבת חלון חדש בקיר אנכי':'שלב אחרי שלב'}</h2>
         <ol class="cmd-steps">${c.steps.map(([ask, answer]) => `<li>${ask ? `<code class="cmd-ask" dir="ltr">${esc(ask)}</code>` : ''}<p>${esc(answer)}</p></li>`).join('')}</ol></section>`;
-  const launch = saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=build5">
+  const launch = saving.includes(c.id)?saveChoices(c.id):`<a class="simulation-launch cmd-launch" data-apartment-player aria-label="הדמיה של ${esc(c.name)} · ${esc(c.he)}" aria-haspopup="dialog" href="assets/apartment-sim/index.html?command=${c.id}&amp;v=practice">
       ${preview(frames)}<span>צפייה בהדמיה · <bdi dir="ltr">${duration(frames)}</bdi></span><span class="simulation-play" aria-hidden="true">▶</span></a>`;
   return `${defs}<article class="cmd-page">
     <header class="page-head cmd-head"><nav aria-label="מיקום באתר">${courseLink} / <a class="bank-parent" href="${root}">${heading}</a></nav>
       <h1 tabindex="-1">${glyph(c.icon, 'cmd-head-icon')}<span>${title(c)}</span></h1>
-      <p class="cmd-does">${esc(c.does)}</p>
+      <p class="cmd-does">${esc(c.does)}</p>${learn.note}
       <p class="cmd-where"><span class="chip"><bdi>${esc(c.path)}</bdi></span>
         ${c.showShortcut===false?'':`<span class="chip"><kbd><bdi>${esc(c.keys)}</bdi></kbd>${c.direct ? '' : ' ואז <kbd>Enter</kbd>'}</span>`}
         <span class="chip">${esc(group.title)}</span></p>
@@ -322,17 +339,19 @@ function commandHtml(c, defs) {
     ${c.id==='axes'
       ? axesLab()+'<details class="ax-placement"><summary>הצבת חלון חדש בקיר אנכי · הדמיה ושלבים</summary>'+launch+steps+'</details>'
       : launch}
+    ${learn.jump}${learn.demos}
     <div class="cmd-body">
       ${c.id==='axes'?'':steps}
-      <section class="card cmd-section cmd-practice" aria-labelledby="practice-${c.id}"><h2 id="practice-${c.id}">נסו לבד ב־AutoCAD</h2><p>${esc(c.practice)}</p>
+      <section class="card cmd-section cmd-practice" aria-labelledby="practice-${c.id}"><h2 id="practice-${c.id}">נסו לבד ב־AutoCAD</h2><p>${esc(c.practice)}</p>${learn.check}
         <div class="cmd-learn"><button type="button" class="btn" data-learned="${c.id}" aria-pressed="false">תרגלתי</button>
         <span class="small muted" data-save-note>הסימון נשמר בדפדפן הזה.</span></div></section>
       <details class="card cmd-section"><summary>כדאי לדעת</summary>${list(c.tips)}</details>
       <details class="card cmd-section"><summary>כשמשהו לא מצליח</summary>${list(c.trouble)}</details>
       ${c.sources?.length ? `<details class="card cmd-section"><summary>מקור מקצועי</summary><ul>${c.sources.map(([url,label])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join('')}</ul></details>` : ''}
-      <details class="card cmd-section"><summary>${c.group==='extra'?'חומר קשור בשיעורים':'איפה תרגלנו בשיעורים?'}</summary>
+      <details class="card cmd-section"><summary>${c.group==='extra'||c.supplement?'חומר קשור בשיעורים':'איפה תרגלנו בשיעורים?'}</summary>
         <ul class="cmd-lessons">${c.lessons.map(([href, label]) => `<li><a href="#/${esc(href)}">${esc(label)}</a></li>`).join('')}</ul></details>
     </div>
+    ${learn.more}
     <nav class="cmd-nav" aria-label="פקודות סמוכות">
       ${prev ? `<a class="btn ghost" href="${root}/${prev.id}">הקודמת · ${navName(prev)}</a>` : '<span></span>'}
       ${next ? `<a class="btn" href="${root}/${next.id}">הבאה · ${navName(next)}</a>` : `<a class="btn" href="${root}">לכל הפקודות</a>`}
@@ -375,16 +394,34 @@ export function searchCommands(norm, raw, includeInitials = false) {
     ['move', /^(?:להזיז|מזיזים|להעביר|מעבירים)(?: את)? ה?(?:קו|ציור|שרטוט|צורה|אובייקט)$/],
     ['copy', /^(?:להעתיק|מעתיקים|לשכפל|משכפלים)(?: את)? ה?(?:קו|ציור|שרטוט|צורה|אובייקט)$/]
   ];
-  const query = phrases.find(([,pattern]) => pattern.test(action))?.[0] || norm(raw);
-  if (!query) return [];
-  const terms = query.split(' ');
-  const results = [];
-  for (const c of commands) {
-    const names = [c.name, c.he, c.keys, ...(c.aliases || [])].map(norm);
-    const exact = names.includes(query);
-    if (exact || ((includeInitials || query.length >= 2) && terms.every(term => names.some(name => name.includes(term))))) {
-      results.push({exact, id: c.id, title: `${c.name} · ${c.he}`});
-    }
+  const verbs={
+    'מאריכים':'להאריך','מקצרים':'לקצר','מסובבים':'לסובב','מצמידים':'להצמיד','מיישרים':'ליישר',
+    'מזיזים':'להזיז','משכפלים':'לשכפל','מעתיקים':'להעתיק','מעגלים':'לעגל','מגדילים':'להגדיל',
+    'מקטינים':'להקטין','מכניסים':'להכניס','מציבים':'להציב','משנים':'לשנות','מפרקים':'לפרק',
+    'חותכים':'לחתוך','מסמנים':'לסמן','בוחרים':'בחירה','מוחקים':'למחוק','מודדים':'למדוד',
+    'מוסיפים':'להוסיף','מציירים':'לצייר','משרטטים':'לשרטט','מדפיסים':'להדפיס','שומרים':'לשמור',
+    'פותחים':'לפתוח','כותבים':'לכתוב','מחזירים':'להחזיר','יוצרים':'ליצור','מחברים':'לחבר',
+    'מאריך':'להאריך','מקצר':'לקצר','מסובב':'לסובב','מזיז':'להזיז','מעתיק':'להעתיק','מיישר':'ליישר',
+    'מותחים':'מתיחה','מוציאים':'להוציא','מוציא':'להוציא','מסירים':'להוציא','מסיר':'להוציא',
+    'מבטלים':'לבטל','מבטל':'לבטל','מפרק':'לפרק','מגדיל':'להגדיל','מקטין':'להקטין','מצמיד':'להצמיד'
+  };
+  const plain=action.replace(/^(?:אפשר |צריך |אני רוצה |אני צריך |רוצים )/,'').split(' ')
+    .filter(w=>!['את','של','לי','אפשר'].includes(w)).map(w=>verbs[w]||w).join(' ');
+  const query=phrases.find(([,pattern])=>pattern.test(action))?.[0]||norm(plain);
+  const literal=norm(raw);
+  if(!literal)return [];
+  const terms=query.split(' ').filter(Boolean);
+  const contains=(names,t)=>names.some(n=>n.includes(t)||(t.length>3&&/^[הבל]/.test(t)&&n.includes(t.slice(1))));
+  const results=[];
+  for(const c of commands){
+    const names=[c.name,c.he,c.keys,...(c.aliases||[])].map(norm);
+    const hints=practice.get(c.id).terms.map(norm);
+    const cases=(examples.get(c.id)||[]).map(e=>norm(e.label));
+    const score=names.includes(literal)?6:names.includes(query)?5:hints.includes(query)?4:
+      (!terms.length||(!includeInitials&&query.length<2))?0:
+      terms.every(t=>contains(names,t))?3:terms.every(t=>contains([...names,...hints],t))?2:
+      terms.every(t=>contains([...names,...hints,...cases],t))?1:0;
+    if(score)results.push({score,id:c.id,title:c.name+' · '+c.he});
   }
-  return results.sort((a, b) => Number(b.exact) - Number(a.exact)).map(c => [c.id, c.title]);
+  return results.sort((a,b)=>b.score-a.score).map(c=>[c.id,c.title]);
 }

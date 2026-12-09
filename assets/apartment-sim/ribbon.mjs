@@ -33,6 +33,7 @@ const icons = {
   Erase:solid('m5 17 12-13 7 6-12 13H8z',gold)+stroke('M3 25h19M6 16l7 6'),
   Explode:stroke('m2 7 10-6 9 2-10 6z M2 11l9 2v13l-9-4z M15 12l9-6v13l-9 7z',blue),
   Offset:stroke('M4 7h20M5 12h9a5 5 0 0 1 0 10H5a5 5 0 0 1 0-10z',blue),
+  Align:stroke('M3 21h20v4H3z M4 5l16 7-2 4L2 9z')+stroke('M5 11v8m-3-3 3 3 3-3M18 15v4m-3-3 3 3 3-3',gold,1.5),
   Break:stroke('m2 23 8-8m8-7 8-7',blue,2)+stroke('m9 11 4 3-1 5 6-7-4-1 2-5',gold),
   Text:glyph('A',28), Dimension:dim, Linear:dim,
   Continue:dim+stroke('M14 4v20m-4-16 4 3-4 3',blue),
@@ -247,7 +248,7 @@ function drawings(frame) {
   const tab=['Annotate','Hatch Creation','Hatch Editor','Block Editor'].includes(frame.tab)?frame.tab:'Home';
   const groups=tab.startsWith('Hatch')?hatchGroups(frame):tab==='Block Editor'?editorGroups:tab==='Home'?groupHome:groupAnnotate;
   let x=0, active=null, content=topChrome(tab,frame.tool,frame.documentName,frame);
-  const extension=tab==='Home'&&frame.tool==='Break';
+  const extension=tab==='Home'&&['Break','Align'].includes(frame.tool);
   let extensionX=0;
   for(const g of groups){
     const expanded=extension&&g.name==='Modify';
@@ -267,7 +268,7 @@ function drawings(frame) {
   }
   if(x<ribbonW)content+=box(x,57,ribbonW-x,88,'#354559');
   if(extension){
-    const drawer=box(0,0,232,24,'#354559','#65829e')+drawTool(small('Break',4,2,90,'Break','Break'),frame);
+    const drawer=box(0,0,232,24,'#354559','#65829e')+drawTool(small('Break',4,2,90,'Break','Break'),frame)+drawTool(small('Align',110,2,90,'Align','Align'),frame);
     content+=box(0,145,ribbonW,25,'#273340')+'<g transform="translate('+extensionX+' 145)">'+drawer+'</g>';
     if(active){active.art+='<g transform="translate(0 88)">'+drawer+'</g>';active.height=113;}
   }

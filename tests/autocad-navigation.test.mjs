@@ -54,7 +54,7 @@ test('both save guides offer the two recordings side by side with independent pr
   for(const id of ['save','save-as']){
     const {html}=await commandPage([id]);
     assert.match(html,/class="save-pair"/);
-    assert.deepEqual([...html.matchAll(/\?command=([\w-]+)/g)].map(m=>m[1]),['save','save-as']);
+    assert.deepEqual([...html.split('<details class="cmd-jumps">')[0].matchAll(/\?command=([\w-]+)/g)].map(m=>m[1]),['save','save-as']);
     assert.ok(html.includes('data-learned="'+id+'"'));
     assert.ok(html.includes('href="#/autocad/'+(id==='save'?'save-as':'save')+'"'));
   }

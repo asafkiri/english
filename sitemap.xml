@@ -3,6 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://asafkiri.github.io/english/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/align/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/arc-bridge/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/arc-continue/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/arc-direction/</loc></url>
@@ -39,8 +40,10 @@
   <url><loc>https://asafkiri.github.io/english/autocad/enter-esc/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/erase/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/explode/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/extension/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/fillet-parallel/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/fillet-polyline/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/fillet-zero/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/fillet/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/fonts/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/from/</loc></url>
@@ -52,6 +55,7 @@
   <url><loc>https://asafkiri.github.io/english/autocad/hatch/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/insert-scale/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/insert/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/insertion/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/intersection/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/layer-states/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/layers/</loc></url>
@@ -59,6 +63,7 @@
   <url><loc>https://asafkiri.github.io/english/autocad/libraries/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/line-polar/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/line-relative/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/line-undo/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/line/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/linear/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/mid-between/</loc></url>
@@ -68,14 +73,17 @@
   <url><loc>https://asafkiri.github.io/english/autocad/move-snap/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/move/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/new/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/node/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/offset-series/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/offset/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/open/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/ortho/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/osnap/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/perpendicular/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/plot-model/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/plot-save/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/plot/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/polar-absolute/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/polar-tracking/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/polygon/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/properties/</loc></url>
@@ -83,6 +91,8 @@
   <url><loc>https://asafkiri.github.io/english/autocad/quick-properties/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/rectangle-dimensions/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/rectangle/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/remove-selection/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/repeat-insert/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/rotate-reference/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/rotate/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/save-as/</loc></url>
@@ -92,6 +102,7 @@
   <url><loc>https://asafkiri.github.io/english/autocad/selection/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/shared-drive/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/stretch/</loc></url>
+  <url><loc>https://asafkiri.github.io/english/autocad/tangent/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/text-grip/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/text-style/</loc></url>
   <url><loc>https://asafkiri.github.io/english/autocad/text/</loc></url>

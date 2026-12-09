@@ -1,10 +1,10 @@
 import {workshopPicture} from './workshop-art.mjs?v=build5';
 import {filePictures} from './save-example.mjs';
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=lesson3';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=practice';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
-import {readPractice,drawPractice} from './lesson-practice.mjs?v=lesson3';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=lesson3';
+import {readPractice,drawPractice} from './lesson-practice.mjs?v=practice';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=practice';
 import {mountHardware} from './hardware.js?v=short3';
 import {showClickPointer,pointerProgress} from './pointer.mjs?v=build5';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
@@ -439,14 +439,23 @@ function initialStep(){
 }
 measureRecording();
 updatePlay();
-el('return').before(studyShare.button(command ? 'שיתוף ההדמיה' : 'שיתוף השלב הזה בהדמיה', () => {
+el('return').before(studyShare.button('שיתוף השלב הזה בהדמיה', () => {
   stop();
   const url = new URL('index.html', location.href);
   if(command)url.searchParams.set(command.lesson?'exercise':'command',command.id);
-  if(!command||chapters.length>1)url.hash='step-'+(step+1);
+  url.hash='step-'+(step+1);
   return {title: command ? document.title : 'בניית הדירה באוטוקאד · שלב '+(step+1), url:url.href};
 }));
-const resumeStep=initialStep();
+let resumeStep=initialStep();
+// A second shared link to the same recording changes only the fragment.
+// Re-evaluate it after delayed apartment chapters arrive, unless the learner moves on.
+window.addEventListener('hashchange',()=>{
+  stop();
+  navigated=false;
+  resumeStep=initialStep();
+  show(resumeStep,false);
+  setTime(Math.min(timing(frames[resumeStep]).end,lengths[resumeStep]));
+});
 show(resumeStep,false);
 // A command's recording starts playing at once, like a clip. The apartment opens settled where the student stopped.
 if(command&&!reduced&&!location.hash){setTime(0);play();}

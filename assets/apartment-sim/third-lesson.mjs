@@ -1,6 +1,6 @@
 // The apartment is one continuous drawing. These short exercises isolate operations
 // that are hard to see at the scale of the whole plan. Coordinates are in cm.
-import {helpers} from './commands.mjs?v=lesson1b';
+import {helpers} from './drawing-tools.mjs';
 const {builder,line,rectangle}=helpers;
 const add=([x,y],[u,v])=>[x+u,y+v];
 const transform=(g,fn)=>({...g,...Object.fromEntries(['a','b','c'].filter(k=>g[k]).map(k=>[k,fn(g[k])])),
@@ -19,7 +19,7 @@ const meta={
  'car-long':['car','מתיחת מכונית ושמירה כבלוק',[-95,-236,485,165]],
  'room-text':['text','גובה, כיוון ומאפיינים של כיתוב',[0,0,420,240]]
 };
-export function thirdLesson(id){
+export function thirdLesson(id, {useRibbon=false}={}){
   if(!Object.hasOwn(meta,id))return null;
   const [lesson,name,bounds]=meta[id],r=builder('הכנה','start',box(bounds)),s=r.state,D=r.drawing;
   Object.assign(s,{grid:false,ortho:false,osnap:true,documentName:'Drawing1'});
@@ -70,7 +70,10 @@ export function thirdLesson(id){
     frame('איזה קצה מתאים לאיזה קצה?','משמאל חלון מוכן באורך 150. מימין הפתח העליון בקיר השמאלי, גם הוא באורך 150. הצלע התחתונה של החלון צריכה להפוך לצלע הימנית בפתח. הנקודות הממוספרות הן סימני עזר בהדמיה.',{pins:[a,u,b,v]});
     part('command','הפעלת ALIGN ובחירה');
     frame('מוודאים שהצמדת הקצה פעילה','בשורת המצב בודקים ש־Object Snap פעיל. בחץ שלידו מסמנים Endpoint אם צריך.',{target:'status',statusId:'osnap',statusArrow:true});
-    input('AL','כך הופעלה הפקודה בהקלטה. מקלידים כשהשרטוט פעיל ומוודאים שמופיע ALIGN. אפשר גם לבחור Align בהרחבה של קבוצת Modify בלשונית Home בגרסה המלאה.',select,
+    if(useRibbon){
+      frame('פותחים את ההרחבה של Modify','בלשונית Home לוחצים על החץ הקטן לצד שם הקבוצה Modify.',{tool:'Modify',target:'tool',mouse:'left'});
+      r.pick('Align','Modify','בוחרים Align בשורה שנפתחה. אם הכפתור חסר, אפשר להקליד AL וללחוץ Enter כפי שנעשה בהקלטה.',select);
+    }else input('AL','כך הופעלה הפקודה בהקלטה. מקלידים כשהשרטוט פעיל ומוודאים שמופיע ALIGN. אפשר גם לבחור Align בהרחבה של קבוצת Modify בלשונית Home בגרסה המלאה.',select,
       ()=>({panel:null,note:'מופיעה הבקשה Select objects. בוחרים רק את מה שרוצים להזיז.'}),{panel:{title:'AL',rows:['AL (ALIGN)'],active:0}});
     s.tool='';choose(key,[-121,76]);
     press('Enter','סוגרים את הבחירה','מכאן כל לחיצה מציינת נקודה. מחכים לריבוע הירוק של Endpoint.','Specify first source point:',{selected:[key]});

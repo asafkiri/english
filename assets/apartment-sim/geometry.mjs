@@ -4,6 +4,7 @@ const pos=p=>p[0]+' '+(-p[1]);
 function svg(tag,attrs,body=''){return '<'+tag+' '+attrs+'>'+body+'</'+tag+'>';}
 function shape(s,color,width=1.6) {
   const att='fill="none" vector-effect="non-scaling-stroke" stroke="'+color+'" stroke-width="'+width+'"';
+  if(s.type==='node')return '<g transform="translate('+pos(s.a)+')"><circle r="2.8" '+att+'/><path d="M-4 0H4M0 -4V4" '+att+'/></g>';
   if(s.type==='dim')return dimension(s,color);
   if(s.type==='block')return s.parts.map(part=>shape(part,color,width)).join('');
   const {a,b}=s;

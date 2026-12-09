@@ -3,14 +3,14 @@ import {svg as screenSVG} from './workshop-svg.mjs';
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
 import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-pair1';
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
-import {mountRibbon} from './ribbon.mjs?v=lesson2';
+import {mountRibbon} from './ribbon.mjs?v=practice';
 import {updateStatus} from './status.mjs?v=dyn-full3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=lesson3';
-import {frames,command,sourceName} from './recording.mjs?v=lesson3';
+import {frames,command,sourceName} from './recording.mjs?v=practice';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
-import {escapeText, pos, svg, shape} from './geometry.mjs';
+import {escapeText, pos, svg, shape} from './geometry.mjs?v=practice';
 import {coordinateGuideMarkup} from './dynamic-input-example.mjs?v=dyn-full3';
 // Every change inside a step is a tween: an element, its window in the step and how it looks at a point of that window.
 // The markup holds the finished step; progress() draws the in-between states over it.
@@ -131,7 +131,7 @@ function blockPanel(frame){
   const tabs=['Current Drawing','Recent','Favorites','Libraries'].map(name=>'<div class="'+chosen(name)+'">'+name+'</div>').join('');
   const scaleFields='<div class="scale-fields">'+['X','Y','Z'].map(axis=>'<small>'+axis+':</small><i>1</i>').join('')+'</div>';
   const scaleMenu='<bdi class="scale-mode">Scale　▾</bdi>';
-  const settings=[['Insertion Point',true],['Scale',frame.requestScale],['Rotation',true],['Auto-Placement',true],['Repeat Placement',false],['Explode',false]];
+  const settings=[['Insertion Point',true],['Scale',frame.requestScale],['Rotation',!frame.fixedRotation],['Auto-Placement',!frame.fixedRotation],['Repeat Placement',!!frame.repeat],['Explode',false]];
   const rows=settings.map(([name,checked])=>'<div class="block-setting '+chosen(name)+'"><i class="block-check" aria-label="'+(checked?'מסומן':'ריק')+'">'+(checked?'✓':'')+'</i>'+(name==='Scale'?scaleMenu+(checked?'':scaleFields):'<bdi>'+name+'</bdi>')+'</div>').join('');
   return '<div class="block-tabs">'+tabs+'</div><div class="block-content">'+
     '<div class="block-filter"><i>Filter…</i><small aria-hidden="true">▾　▧</small></div><strong>Current Drawing Blocks</strong>'+
@@ -179,7 +179,7 @@ function blockDefinition(frame){
     '<footer>'+field('OK','OK')+'</footer>';
 }
 const snaps=[
-  ['Endpoint','M2 14L14 2 M1 12h4v4H1z M12 1h4v4h-4z'],['Midpoint','M1 16L15 2 M6 7h5v5H6z'],
+  ['Endpoint','M2 14L14 2 M1 12h4v4H1z M12 1h4v4h-4z'],['Midpoint','M1 16L15 2 M8 5l4 7H4Z'],
   ['Center','M8 1a7 7 0 1 0 .1 0 M6 6h4v4H6z'],['Geometric Center','M1 1h14v14H1z M6 6h4v4H6z'],
   ['Node','M2 2l12 12 M2 14L14 2 M8 5a3 3 0 1 0 .1 0'],['Quadrant','M8 1a7 7 0 1 0 .1 0 M6 1h4v3H6z'],
   ['Intersection','M1 1l14 14 M1 15L15 1 M6 6h4v4H6z'],['Extension','M0 8h8m2 0h3m1 0h2'],
@@ -190,7 +190,7 @@ const snaps=[
 function snapMenu(choice,temporary=false){
   const commands=temporary?['Temporary track point','From','Mid Between 2 Points','Point Filters ▸','3D Osnap ▸']:[];
   const shortcuts=commands.map(name=>'<div class="snap-row '+(choice===name?'chosen':'')+'">'+name+'</div>').join('');
-  return shortcuts+snaps.map(([name,path],i)=>'<div class="snap-row '+(choice===name?'chosen':'')+'"><i>'+(!temporary&&i<10?'✓':'')+'</i><svg viewBox="0 0 17 17" aria-hidden="true"><path d="'+path+'"/></svg>'+name+'</div>').join('')+(temporary?'<div class="snap-row">None</div>':'')+'<div class="snap-settings">'+(temporary?'Osnap Settings…':'Object Snap Settings…')+'</div>';
+  return shortcuts+snaps.map(([name,path],i)=>'<div class="snap-row '+(choice===name?'chosen':'')+'"><i>'+(!temporary&&!['Insertion','Tangent','Nearest','Apparent Intersection','Parallel'].includes(name)?'✓':'')+'</i><svg viewBox="0 0 17 17" aria-hidden="true"><path d="'+path+'"/></svg>'+name+'</div>').join('')+(temporary?'<div class="snap-row">None</div>':'')+'<div class="snap-settings">'+(temporary?'Osnap Settings…':'Object Snap Settings…')+'</div>';
 }
 function utilitiesMenu(frame){
   const paths={Quick:'',Distance:'M3 6h20m-17-3L3 6l3 3m14-6 3 3-3 3',Radius:'M7 9a6 6 0 1 0 12 0a6 6 0 1 0-12 0m6 0-5-4',Angle:'M4 14V2m0 2q9 0 12 10',Area:'M3 14V2l18 12z',Volume:'M6 4c0-4 12-4 12 0s-12 4-12 0v9c0 4 12 4 12 0V4'};
@@ -258,7 +258,7 @@ function panel(frame,index) {
     const grid=pop.querySelector('.layer-grid');
     if(grid)grid.scrollTop=grid.scrollHeight;
   }
-  if(menu==='guide-panel'||menu==='osnap'){
+  if(menu==='guide-panel'||menu==='osnap'||menu==='from'){
     const row=pop.querySelector('.chosen');
     pop.scrollTop=row?Math.max(0,row.offsetTop-(pop.clientHeight-row.offsetHeight)/2):0;
   }
@@ -338,7 +338,7 @@ function snapMark(kind) {
     geometric:'M0 -8V8M-8 0H8M-6 -6L6 6M6 -6L-6 6',
     perpendicular:'M-7 -7V7H7M-7 0H0V7',extension:'M-9 0H9',
     tangent:'M-8 -6H8M6 0a6 6 0 1 0-12 0a6 6 0 1 0 12 0',
-    node:'M-6 -6L6 6M6 -6L-6 6M5 0a5 5 0 1 0-10 0a5 5 0 1 0 10 0'
+    insertion:'M-8 -8H2V2H-8Z M-2 -2H8V8H-2Z',node:'M-6 -6L6 6M6 -6L-6 6M5 0a5 5 0 1 0-10 0a5 5 0 1 0 10 0'
   };
   return kind?'<path d="'+(marks[kind]||'M-6 -6H6V6H-6Z')+'" stroke="#80ff9c" stroke-width="2" fill="none"/>':'<rect x="-3" y="-3" width="6" height="6" fill="none" stroke="#e5f4ff"/>';
 }

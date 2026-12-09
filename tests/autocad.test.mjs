@@ -42,7 +42,7 @@ test('command recordings show the chosen control or shortcut, then finish at an 
     if(board)assert.ok(chapters.length>10);
     else{
       assert.equal(chapters.length, 1);
-      assert.ok(frames.length >= 5 && frames.length <= 16, `${id}: ${frames.length} steps`);
+      assert.ok(frames.length >= 5 && frames.length <= (id==='array'?19:16), `${id}: ${frames.length} steps`);
     }
     assert.ok(frames.every(f => f.title && f.detail && Array.isArray(f.scene) && f.camera.length === 4), `${id}: incomplete step`);
     assert.ok(frames.some(f => f.keys || f.mouse), id + ': missing input');

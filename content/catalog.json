@@ -1123,7 +1123,7 @@
     },
     {
       "term": "Polar Tracking",
-      "aliases": ["F10", "Polar", "קפיצות זווית", "Absolute", "Tracking Settings"],
+      "aliases": ["F10", "Polar", "קפיצות זווית", "Polar Angle Measurement", "Absolute", "Tracking Settings"],
       "def": "עוזר לכוון קו לפי זוויות, בקפיצות שנבחרו, למשל 10°. נדלק ב־F10, ולא פועל יחד עם Ortho. ב־Absolute הזווית נמדדת מהאופקי ימינה.",
       "where": "technical-drawing/2/polar-setup"
     },
@@ -1171,8 +1171,8 @@
     },
     {
       "term": "Fillet",
-      "aliases": ["עיגול פינה", "Radius", "Multiple", "Trim", "Polyline", "עיגול פינות", "כורסה", "ספה עם כריות"],
-      "def": "מעגל מפגש של שני קטעים לפי רדיוס. בין ישרים מקבילים נוצר חצי מעגל שרדיוסו מחצית המרחק ביניהם. Multiple מאפשר להמשיך לפינה הבאה ו־Polyline מעגל פינות של מתאר שלם.",
+      "aliases": ["עיגול פינה", "Radius", "Multiple", "Trim", "Polyline", "עיגול פינות", "Radius 0", "פינה חדה", "כורסה", "ספה עם כריות"],
+      "def": "מעגל מפגש של שני קטעים לפי רדיוס. בין ישרים מקבילים נוצר חצי מעגל שרדיוסו מחצית המרחק ביניהם. Multiple מאפשר להמשיך לפינה הבאה ו־Polyline מעגל פינות של מתאר שלם. ברדיוס אפס ובמצב Trim שני ישרים לא מקבילים נפגשים בפינה חדה.",
       "where": "technical-drawing/2/ref-fillet"
     },
     {
@@ -1206,8 +1206,50 @@
       "where": "technical-drawing/3/use-layers"
     },
     {
+      "term": "Node",
+      "aliases": ["הצמדה לנקודת סימון", "נקודת POINT"],
+      "def": "מאתרת נקודה שנוצרה כעצם נקודה בשרטוט. לקצה של קו משתמשים ב־Endpoint.",
+      "where": "technical-drawing/1/osnap-settings"
+    },
+    {
+      "term": "Perpendicular",
+      "aliases": ["הורדת אנך", "הצמדה בניצב"],
+      "def": "מאתרת על עצם את הנקודה שבה הקטע שמגיע מנקודת ההתחלה יפגוש אותו בזווית ישרה.",
+      "where": "technical-drawing/1/osnap-settings"
+    },
+    {
+      "term": "Extension",
+      "aliases": ["המשך מדומה", "הצמדה להמשך קו"],
+      "def": "מרחפים מעל קצה ומזיזים את הסמן בהמשך שלו. קו המעקב זמני והקו המקורי שומר על אורכו.",
+      "where": "technical-drawing/1/osnap-settings"
+    },
+    {
+      "term": "Insertion",
+      "aliases": ["הצמדה לנקודת הכנסה", "בסיס של מופע"],
+      "def": "מאפשרת להיצמד לנקודת ההכנסה של מופע בלוק גם כשאין שם קצה של קו.",
+      "where": "technical-drawing/1/osnap-settings"
+    },
+    {
+      "term": "ביטול קטע בתוך Line",
+      "aliases": ["Line Undo", "תיקון קטע אחרון"],
+      "def": "Undo בזמן שרטוט רצוף מסיר את הקטע האחרון ומאפשר להמשיך מהנקודה הקודמת. Close מחבר להתחלה של הרצף הפעיל.",
+      "where": "technical-drawing/1/class-notch"
+    },
+    {
+      "term": "הסרה מבחירה",
+      "aliases": ["Shift בחירה", "הוצאת פריט מבחירה"],
+      "def": "בזמן בחירה מרובה מחזיקים Shift ולוחצים על פריט מסומן כדי להסיר אותו מהבחירה. הפריט נשאר בשרטוט.",
+      "where": "technical-drawing/1/selection"
+    },
+    {
+      "term": "Repeat Placement",
+      "aliases": ["הצבה חוזרת", "הכנסת אותו בלוק כמה פעמים"],
+      "def": "מאפשרת להציב כמה מופעים של אותו בלוק ברצף. בוחרים נקודה לכל מופע ומסיימים ב־Esc.",
+      "where": "technical-drawing/3/library"
+    },
+    {
       "term": "ALIGN",
-      "aliases": ["AL", "יישור חלון", "יישור לפי נקודות", "שני זוגות נקודות", "נקודת מקור", "נקודת יעד", "third source point"],
+      "aliases": ["AL", "יישור חלון", "איך מיישרים חלון", "יישור לפי נקודות", "שני זוגות נקודות", "נקודת מקור", "נקודת יעד", "third source point"],
       "def": "מצמידים נקודת מקור ליעד וחוזרים על כך בזוג שני כדי לקבוע כיוון. במישור מאשרים ב־Enter. בחירה ב־No שומרת על המידות.",
       "where": "technical-drawing/3/align-window"
     },
