@@ -1,5 +1,5 @@
 <!--
-  שרטוט טכני וסכמתי · AutoCAD 2021 · שיעור 2 · לומדים דרך הכפתורים (הסיכום עודכן ב־11.11.2026; תאריך השיעור לא צוין)
+  שרטוט טכני וסכמתי · AutoCAD 2021 · שיעור 2 · לומדים דרך הכפתורים · 10.11.2026
   המבנה כמו בשאר השיעורים: כל <section> עם id ו־data-title, קישורים פנימיים ב־href="#id", והשאלות בסוף ב־quiz-data.
   התרגילים מהחוברת, דפים 9–13, שורטטו מחדש לפי המידות שלהם; הצילומים אינם מועלים. לכל תרגיל: הציור הגמור עם המידות
   מהחוברת, ושלבי הבנייה, שבכל אחד מהם מה שנוסף בירוק. ״דף״ הוא עמוד בחוברת של הקורס.
@@ -144,6 +144,20 @@
 <section id="setup" data-title="לפני שמתחילים">
   <h2>לפני שמתחילים</h2>
   <p class="lead">בשיעור לומדים את הכפתורים של AutoCAD דרך התרגילים בדפים 9–13 של החוברת. כל התרגילים נבנים באותו קובץ, זה ליד זה.</p>
+  <p>פותחים את <a href="#p9-circles">תרגיל המעגלים</a> ומנסים קודם את הריבוע. ליד כל שלב אפשר להפעיל הדמיה מאותה פעולה, לעצור ולחזור צעד אחד. בנגן רואים את העכבר, את המקשים ואת התוצאה. בכל תרגיל מתחילים באזור פנוי כדי להתרכז בצורה אחת. ההדמיות משחזרות את דרך הבנייה לפי המידות וסיכום השיעור. אפשר להגיע לאותה תוצאה גם בסדר לחיצות שונה.</p>
+  <details><summary>איפה רואים את התרגילים בהקלטה של 10.11.2026?</summary>
+    <p>אלו נקודות להתמצאות בתוך ההקלטה שבידיעון. בכל אחת מהן אפשר לזהות את התרגיל בדף או במסך השרטוט.</p>
+    <ul>
+      <li><bdi>00:25:54</bdi> · <a href="#p9-circles">ארבעת המעגלים</a> והריבוע הראשון.</li>
+      <li><bdi>00:44:10</bdi> · <a href="#p9-frame">המסגרת והמעוין</a>. אפשר לראות את סימון הרדיוס בצד ימין.</li>
+      <li><bdi>00:58:51</bdi> · <a href="#doors">דלת ברוחב 70</a> וכיוון הקשת.</li>
+      <li><bdi>01:28:37</bdi> · <a href="#fans">מניפות</a>. במסך השרטוט רואים את הזווית ליד העכבר. הכיוון שמוצג כ־50° מתחת לאופקי מתאים ל־310° נגד כיוון השעון.</li>
+      <li><bdi>02:10:01</bdi> · <a href="#p11-loops">הלולאות</a> מתחת לשורת חמש הצורות.</li>
+      <li><bdi>02:38:21</bdi> · <a href="#i-shapes">שמונה צורות I</a> זו לצד זו והמידה 130.</li>
+      <li><bdi>02:46:42</bdi> · <a href="#two-u">שתי הקשתות בכיוונים מנוגדים</a> כבר בנויות במסך השרטוט.</li>
+      <li><bdi>03:09:58</bdi> · <a href="#armchair">דף הריהוט</a> עם הכורסה והספה.</li>
+    </ul>
+  </details>
   <ul>
     <li>עובדים בלשונית <strong>Model</strong> שבתחתית, ובלשונית <strong>Home</strong> שבסרגל העליון.</li>
     <li id="ortho-or-polar"><strong>Ortho</strong> לקווים אופקיים ואנכיים, <strong>Polar</strong> לזוויות; בכל תרגיל כתוב איזה מהם. <strong>Snap Mode</strong> כבוי, ו־<strong>Object Snap</strong> פעיל.</li>
@@ -372,6 +386,7 @@
 
 <section id="p9-circles" data-title="דף 9: ארבעה מעגלים וקווים">
   <h2>דף 9 | ארבעה מעגלים וקווים</h2>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ארבעה מעגלים" href="assets/apartment-sim/index.html?exercise=p9-circles">▶ הדמיה · ארבעה מעגלים</a></p>
   <p class="source">החוברת, דף 9, התרגיל העליון</p>
   <p class="lead">בונים ריבוע ומציבים מעגל בכל פינה. ב־<strong>Offset</strong> מוסיפים ארבעה קווים שוכבים וארבעה עומדים, במרחק 50 מצלעות הריבוע, ואת האלכסונים מחברים בעזרת ההצמדות.</p>
   <figure class="figure narrow" id="p9c-final">
@@ -447,14 +462,14 @@
     <li id="p9c-1"><svg class="dia st" viewBox="-25.7 -108.3 134 134" role="img" aria-label="שלב 1: ריבוע 200 ב־Line">
       <polygon class="cad-new" points="0,0 82.7,0 82.7,-82.7 0,-82.7"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>ריבוע 200 ב־Line.</strong> Ortho ו־Object Snap דולקים, ו־Endpoint מסומן. לוחצים במקום פנוי, הפינה השמאלית התחתונה, ומקלידים: ימינה <code>200</code>, למעלה <code>200</code>, שמאלה <code>200</code>. סוגרים בלחיצה על נקודת ההתחלה ו־<kbd>Enter</kbd>. כל צלע היא קו נפרד.</div></li>
+    </svg><div><strong>ריבוע 200 ב־Line.</strong> Ortho ו־Object Snap דולקים, ו־Endpoint מסומן. לוחצים במקום פנוי, הפינה השמאלית התחתונה, ומקלידים: ימינה <code>200</code>, למעלה <code>200</code>, שמאלה <code>200</code>. סוגרים בלחיצה על נקודת ההתחלה ו־<kbd>Enter</kbd>. כל צלע היא קו נפרד.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ארבעה מעגלים משלב 1" href="assets/apartment-sim/index.html?exercise=p9-circles#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="p9c-2"><svg class="dia st" viewBox="-25.7 -108.3 134 134" role="img" aria-label="שלב 2: מעגל R50 בכל פינה">
       <polygon class="cad-old" points="0,0 82.7,0 82.7,-82.7 0,-82.7"/>
       <circle class="cad-new" cx="0" cy="0" r="20.7"/>
       <circle class="cad-new" cx="82.7" cy="0" r="20.7"/>
       <circle class="cad-new" cx="82.7" cy="-82.7" r="20.7"/>
       <circle class="cad-new" cx="0" cy="-82.7" r="20.7"/>
-    </svg><div><strong>מעגל בכל פינה.</strong> החץ של Circle, Center, Radius. לוחצים על פינה כשמופיע Endpoint, מקלידים <code>50</code> ו־<kbd>Enter</kbd>. <kbd>Enter</kbd> מפעיל שוב את המעגל, לפינה הבאה.</div></li>
+    </svg><div><strong>מעגל בכל פינה.</strong> החץ של Circle, Center, Radius. לוחצים על פינה כשמופיע Endpoint, מקלידים <code>50</code> ו־<kbd>Enter</kbd>. <kbd>Enter</kbd> מפעיל שוב את המעגל, לפינה הבאה.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ארבעה מעגלים משלב 2" href="assets/apartment-sim/index.html?exercise=p9-circles#s2">▶ הדמיה משלב 2</a></div></li>
     <li id="p9c-3"><svg class="dia st" viewBox="-25.7 -108.3 134 134" role="img" aria-label="שלב 3: Offset 50 מכל צלע, לשני הצדדים">
       <polygon class="cad-old" points="0,0 82.7,0 82.7,-82.7 0,-82.7"/>
       <circle class="cad-old" cx="0" cy="0" r="20.7"/>
@@ -469,7 +484,7 @@
       <line class="cad-new" x1="20.7" y1="0" x2="20.7" y2="-82.7"/>
       <line class="cad-new" x1="62" y1="0" x2="62" y2="-82.7"/>
       <line class="cad-new" x1="103.3" y1="0" x2="103.3" y2="-82.7"/>
-    </svg><div><strong>Offset 50, שמונה פעמים.</strong> בחץ של Object Snap מסמנים גם Quadrant. Offset, <code>50</code> ו־<kbd>Enter</kbd>. בכל העתקה: לוחצים על צלע של הריבוע המקורי, ואז במקום ריק בצד שבו רוצים את הקו. כל צלע פעמיים, פנימה והחוצה, ובסוף <kbd>Enter</kbd>.</div></li>
+    </svg><div><strong>Offset 50, שמונה פעמים.</strong> בחץ של Object Snap מסמנים גם Quadrant. Offset, <code>50</code> ו־<kbd>Enter</kbd>. בכל העתקה: לוחצים על צלע של הריבוע המקורי, ואז במקום ריק בצד שבו רוצים את הקו. כל צלע פעמיים, פנימה והחוצה, ובסוף <kbd>Enter</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ארבעה מעגלים משלב 3" href="assets/apartment-sim/index.html?exercise=p9-circles#s3">▶ הדמיה משלב 3</a></div></li>
     <li id="p9c-4"><svg class="dia st" viewBox="-25.7 -108.3 134 134" role="img" aria-label="שלב 4: ארבעה איקסים בין נקודות הרבע">
       <polygon class="cad-old" points="0,0 82.7,0 82.7,-82.7 0,-82.7"/>
       <circle class="cad-old" cx="0" cy="0" r="20.7"/>
@@ -492,7 +507,7 @@
       <line class="cad-new" x1="20.7" y1="0" x2="-20.7" y2="-82.7"/>
       <line class="cad-new" x1="62" y1="0" x2="103.3" y2="-82.7"/>
       <line class="cad-new" x1="103.3" y1="0" x2="62" y2="-82.7"/>
-    </svg><div><strong>ארבעה איקסים.</strong> אם Ortho דולק, מכבים אותו בכפתור שבסרגל התחתון או בלחיצה על <kbd>F8</kbd>, כדי שאפשר יהיה לצייר באלכסון. בוחרים Line ומחברים שתי נקודות רבע (Quadrant) במעגלים סמוכים: למעלה, מהנקודה העליונה של המעגל השמאלי העליון לתחתונה של הימני העליון, ומהתחתונה לעליונה. כך גם למטה, משמאל ומימין.</div></li>
+    </svg><div><strong>ארבעה איקסים.</strong> אם Ortho דולק, מכבים אותו בכפתור שבסרגל התחתון או בלחיצה על <kbd>F8</kbd>, כדי שאפשר יהיה לצייר באלכסון. בוחרים Line ומחברים שתי נקודות רבע (Quadrant) במעגלים סמוכים: למעלה, מהנקודה העליונה של המעגל השמאלי העליון לתחתונה של הימני העליון, ומהתחתונה לעליונה. כך גם למטה, משמאל ומימין.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ארבעה מעגלים משלב 4" href="assets/apartment-sim/index.html?exercise=p9-circles#s4">▶ הדמיה משלב 4</a></div></li>
     <li id="p9c-5"><svg class="dia st" viewBox="-25.7 -108.3 134 134" role="img" aria-label="שלב 5: אלכסונים וצלב בריבוע האמצעי">
       <polygon class="cad-old" points="0,0 82.7,0 82.7,-82.7 0,-82.7"/>
       <circle class="cad-old" cx="0" cy="0" r="20.7"/>
@@ -519,7 +534,7 @@
       <line class="cad-new" x1="20.7" y1="-62" x2="62" y2="-20.7"/>
       <line class="cad-new" x1="41.3" y1="-20.7" x2="41.3" y2="-62"/>
       <line class="cad-new" x1="20.7" y1="-41.3" x2="62" y2="-41.3"/>
-    </svg><div><strong>הריבוע האמצעי.</strong> ב־Line מחברים את נקודות החיתוך (Intersection) שבפינות ליצירת שני אלכסונים. לצלב נעזרים בסימון האמצע (Midpoint): קו עומד מאמצע הקו השוכב שמעל המעגלים התחתונים לאמצע הקו שמתחת לעליונים, וקו שוכב מאמצע הקו העומד הפנימי השמאלי לאמצע הימני.</div></li>
+    </svg><div><strong>הריבוע האמצעי.</strong> ב־Line מחברים את נקודות החיתוך (Intersection) שבפינות ליצירת שני אלכסונים. לצלב נעזרים בסימון האמצע (Midpoint): קו עומד מאמצע הקו השוכב שמעל המעגלים התחתונים לאמצע הקו שמתחת לעליונים, וקו שוכב מאמצע הקו העומד הפנימי השמאלי לאמצע הימני.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ארבעה מעגלים משלב 5" href="assets/apartment-sim/index.html?exercise=p9-circles#s5">▶ הדמיה משלב 5</a></div></li>
   </ol>
   <p class="callout" id="p9c-check"><strong>בדיקה:</strong> ארבעה מעגלים ברדיוס 50, ו־200 בין מרכזים סמוכים; המעטפת כולה 300 על 300. שישה קווים מלאים בכל כיוון, באורך 200, ברווחים של 50, 50, 100, 50 ו־50. לריבוע המרכזי צלע 100.</p>
   <p class="note" id="offset-source">ב־Offset בוחרים בכל פעם את הצלע המקורית, וההעתקים במרחק 50 ממנה. לא ממשיכים להעתיק מהקו החדש: הרווח באמצע הוא 100, ואין בו קו מלא.</p>
@@ -527,6 +542,8 @@
 
 <section id="p9-frame" data-title="דף 9: מסגרת, מעוין ומעגלים">
   <h2>דף 9 | מסגרת, מעוין ומעגלים</h2>
+  <p>לפני שמוחקים את קווי העזר, לוחצים על החלק הבולט מכל אחד מהם. באזור החפיפה אפשר בטעות לבחור בצלע של המלבן הקטן.</p>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין" href="assets/apartment-sim/index.html?exercise=p9-frame">▶ הדמיה · מסגרת ומעוין</a></p>
   <p class="source">החוברת, דף 9, התרגיל התחתון</p>
   <p class="lead">מסגרת 300 על 200, ובתוכה מלבן, מעוין, מלבן קטן וחמישה מעגלים. רק שני קווי ה־Offset הזמניים נמחקים; כל שאר הקווים נשארים.</p>
   <figure class="figure narrow" id="p9f-final">
@@ -619,25 +636,25 @@
     <li id="p9f-1"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 1: מסגרת 300 על 200">
       <polygon class="cad-new" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>מסגרת.</strong> Object Snap עם Endpoint, Midpoint ו־Intersection; Ortho דולק. Line: ימינה <code>300</code>, למעלה <code>200</code>, שמאלה <code>300</code>, וסוגרים על נקודת ההתחלה.</div></li>
+    </svg><div><strong>מסגרת.</strong> Object Snap עם Endpoint, Midpoint ו־Intersection; Ortho דולק. Line: ימינה <code>300</code>, למעלה <code>200</code>, שמאלה <code>300</code>, וסוגרים על נקודת ההתחלה.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין משלב 1" href="assets/apartment-sim/index.html?exercise=p9-frame#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="p9f-2"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 2: Offset 30: שני קווי עזר">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <line class="cad-aux-new" x1="12.4" y1="0" x2="12.4" y2="-82.7"/>
       <line class="cad-aux-new" x1="0" y1="-12.4" x2="124" y2="-12.4"/>
-    </svg><div><strong>Offset 30.</strong> <code>30</code> ו־<kbd>Enter</kbd>; לוחצים על הצלע השמאלית ואז בפנים, ובאותה פקודה על הצלע התחתונה ואז בפנים. שני קווי עזר זמניים.</div></li>
+    </svg><div><strong>Offset 30.</strong> <code>30</code> ו־<kbd>Enter</kbd>; לוחצים על הצלע השמאלית ואז בפנים, ובאותה פקודה על הצלע התחתונה ואז בפנים. שני קווי עזר זמניים.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין משלב 2" href="assets/apartment-sim/index.html?exercise=p9-frame#s2">▶ הדמיה משלב 2</a></div></li>
     <li id="p9f-3"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 3: מלבן פנימי 150 על 140 מנקודת החיתוך">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <line class="cad-aux" x1="12.4" y1="0" x2="12.4" y2="-82.7"/>
       <line class="cad-aux" x1="0" y1="-12.4" x2="124" y2="-12.4"/>
       <polygon class="cad-new" points="12.4,-12.4 74.4,-12.4 74.4,-70.3 12.4,-70.3"/>
       <circle class="vx" cx="12.4" cy="-12.4" r="3.4"/>
-    </svg><div><strong>מלבן פנימי.</strong> Line מנקודת החיתוך של קווי העזר (Intersection), 30 מימין ו־30 מעל פינת המסגרת: ימינה <code>150</code>, למעלה <code>140</code>, שמאלה <code>150</code>, וסוגרים.</div></li>
+    </svg><div><strong>מלבן פנימי.</strong> Line מנקודת החיתוך של קווי העזר (Intersection), 30 מימין ו־30 מעל פינת המסגרת: ימינה <code>150</code>, למעלה <code>140</code>, שמאלה <code>150</code>, וסוגרים.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין משלב 3" href="assets/apartment-sim/index.html?exercise=p9-frame#s3">▶ הדמיה משלב 3</a></div></li>
     <li id="p9f-4"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 4: מוחקים את קווי העזר">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <polygon class="cad-old" points="12.4,-12.4 74.4,-12.4 74.4,-70.3 12.4,-70.3"/>
       <line class="cad-del" x1="12.4" y1="0" x2="12.4" y2="-82.7"/>
       <line class="cad-del" x1="0" y1="-12.4" x2="124" y2="-12.4"/>
-    </svg><div><strong>מוחקים את העזר.</strong> בוחרים רק את שני קווי העזר, ו־<kbd>Delete</kbd> או Erase.</div></li>
+    </svg><div><strong>מוחקים את העזר.</strong> בוחרים רק את שני קווי העזר, ו־<kbd>Delete</kbd> או Erase.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין משלב 4" href="assets/apartment-sim/index.html?exercise=p9-frame#s4">▶ הדמיה משלב 4</a></div></li>
     <li id="p9f-5"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 5: ארבעה קווים בין הפינות">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <polygon class="cad-old" points="12.4,-12.4 74.4,-12.4 74.4,-70.3 12.4,-70.3"/>
@@ -645,7 +662,7 @@
       <line class="cad-new" x1="0" y1="-82.7" x2="12.4" y2="-70.3"/>
       <line class="cad-new" x1="124" y1="-82.7" x2="74.4" y2="-70.3"/>
       <line class="cad-new" x1="124" y1="0" x2="74.4" y2="-12.4"/>
-    </svg><div><strong>ארבע פינות.</strong> מכבים Ortho. Line מכל פינה של המסגרת לפינה הקרובה של המלבן הפנימי; <kbd>Enter</kbd> מפעיל שוב את Line לקו הבא.</div></li>
+    </svg><div><strong>ארבע פינות.</strong> מכבים Ortho. Line מכל פינה של המסגרת לפינה הקרובה של המלבן הפנימי; <kbd>Enter</kbd> מפעיל שוב את Line לקו הבא.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין משלב 5" href="assets/apartment-sim/index.html?exercise=p9-frame#s5">▶ הדמיה משלב 5</a></div></li>
     <li id="p9f-6"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 6: מעוין על אמצעי הצלעות">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <polygon class="cad-old" points="12.4,-12.4 74.4,-12.4 74.4,-70.3 12.4,-70.3"/>
@@ -654,7 +671,7 @@
       <line class="cad-old" x1="124" y1="-82.7" x2="74.4" y2="-70.3"/>
       <line class="cad-old" x1="124" y1="0" x2="74.4" y2="-12.4"/>
       <polygon class="cad-new" points="12.4,-41.3 43.4,-70.3 74.4,-41.3 43.4,-12.4"/>
-    </svg><div><strong>מעוין.</strong> Line מאמצע לאמצע של צלעות המלבן הפנימי (Midpoint): משמאל, למעלה, ימינה, למטה, וסוגרים.</div></li>
+    </svg><div><strong>מעוין.</strong> Line מאמצע לאמצע של צלעות המלבן הפנימי (Midpoint): משמאל, למעלה, ימינה, למטה, וסוגרים.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין משלב 6" href="assets/apartment-sim/index.html?exercise=p9-frame#s6">▶ הדמיה משלב 6</a></div></li>
     <li id="p9f-7"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 7: מלבן קטן 75 על 70 על אמצעי צלעות המעוין">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <polygon class="cad-old" points="12.4,-12.4 74.4,-12.4 74.4,-70.3 12.4,-70.3"/>
@@ -664,7 +681,7 @@
       <line class="cad-old" x1="124" y1="0" x2="74.4" y2="-12.4"/>
       <polygon class="cad-old" points="12.4,-41.3 43.4,-70.3 74.4,-41.3 43.4,-12.4"/>
       <polygon class="cad-new" points="27.9,-26.9 58.9,-26.9 58.9,-55.8 27.9,-55.8"/>
-    </svg><div><strong>מלבן קטן.</strong> Line דרך אמצעי צלעות המעוין (Midpoint), וסוגרים: מלבן 75 על 70.</div></li>
+    </svg><div><strong>מלבן קטן.</strong> Line דרך אמצעי צלעות המעוין (Midpoint), וסוגרים: מלבן 75 על 70.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין משלב 7" href="assets/apartment-sim/index.html?exercise=p9-frame#s7">▶ הדמיה משלב 7</a></div></li>
     <li id="p9f-8"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 8: קווים מפינות המלבן אל המלבן הקטן, וצלב">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <polygon class="cad-old" points="12.4,-12.4 74.4,-12.4 74.4,-70.3 12.4,-70.3"/>
@@ -680,7 +697,7 @@
       <line class="cad-new" x1="12.4" y1="-70.3" x2="27.9" y2="-55.8"/>
       <line class="cad-new" x1="43.4" y1="-26.9" x2="43.4" y2="-55.8"/>
       <line class="cad-new" x1="27.9" y1="-41.3" x2="58.9" y2="-41.3"/>
-    </svg><div><strong>קווים פנימיים.</strong> ב־Line מחברים מכל פינה של המלבן הפנימי לפינה הקרובה של המלבן הקטן, ובתוך המלבן הקטן קו עומד וקו שוכב, מאמצע צלע לאמצע הצלע שמולה.</div></li>
+    </svg><div><strong>קווים פנימיים.</strong> ב־Line מחברים מכל פינה של המלבן הפנימי לפינה הקרובה של המלבן הקטן, ובתוך המלבן הקטן קו עומד וקו שוכב, מאמצע צלע לאמצע הצלע שמולה.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין משלב 8" href="assets/apartment-sim/index.html?exercise=p9-frame#s8">▶ הדמיה משלב 8</a></div></li>
     <li id="p9f-9"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 9: ארבעה קוטרים">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <polygon class="cad-old" points="12.4,-12.4 74.4,-12.4 74.4,-70.3 12.4,-70.3"/>
@@ -700,7 +717,7 @@
       <line class="cad-new" x1="43.4" y1="-70.3" x2="43.4" y2="-82.7"/>
       <line class="cad-new" x1="43.4" y1="-12.4" x2="43.4" y2="0"/>
       <line class="cad-new" x1="74.4" y1="-41.3" x2="124" y2="-41.3"/>
-    </svg><div><strong>ארבעה קוטרים.</strong> מדליקים שוב Ortho ובוחרים Line. מאמצע כל צלע של המלבן הפנימי, קו ישר עד המסגרת: משמאל, למעלה ולמטה <code>30</code>, ומימין <code>120</code>. כל קו כזה הוא קוטר של מעגל.</div></li>
+    </svg><div><strong>ארבעה קוטרים.</strong> מדליקים שוב Ortho ובוחרים Line. מאמצע כל צלע של המלבן הפנימי, קו ישר עד המסגרת: משמאל, למעלה ולמטה <code>30</code>, ומימין <code>120</code>. כל קו כזה הוא קוטר של מעגל.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין משלב 9" href="assets/apartment-sim/index.html?exercise=p9-frame#s9">▶ הדמיה משלב 9</a></div></li>
     <li id="p9f-10"><svg class="dia st" viewBox="-5 -87.7 134 92.7" role="img" aria-label="שלב 10: המעגלים: R15, R60 ו־R10">
       <polygon class="cad-old" points="0,0 124,0 124,-82.7 0,-82.7"/>
       <polygon class="cad-old" points="12.4,-12.4 74.4,-12.4 74.4,-70.3 12.4,-70.3"/>
@@ -725,13 +742,15 @@
       <circle class="cad-new" cx="43.4" cy="-6.2" r="6.2"/>
       <circle class="cad-new" cx="99.2" cy="-41.3" r="24.8"/>
       <circle class="cad-new" cx="99.2" cy="-41.3" r="4.1"/>
-    </svg><div><strong>מעגלים.</strong> Circle, Center, Radius, עם המרכז באמצע של כל קוטר: <code>15</code> בשלושת הקצרים, ו־<code>60</code> ואז <code>10</code> בימני.</div></li>
+    </svg><div><strong>מעגלים.</strong> Circle, Center, Radius, עם המרכז באמצע של כל קוטר: <code>15</code> בשלושת הקצרים, ו־<code>60</code> ואז <code>10</code> בימני.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מסגרת ומעוין משלב 10" href="assets/apartment-sim/index.html?exercise=p9-frame#s10">▶ הדמיה משלב 10</a></div></li>
   </ol>
   <p class="callout" id="p9f-check"><strong>בדיקה:</strong> מסגרת 300 על 200; משמאל 30, 140, 30, ולמטה 30, 150, 120. המלבן הקטן 75 על 70, וכל פינה שלו באמצע צלע של המעוין.</p>
 </section>
 
 <section id="doors" data-title="דף 10: ארבע דלתות">
   <h2>דף 10 | ארבע דלתות</h2>
+  <p>לפני שבוחרים Direction, מצביעים על נקודת ההתחלה ומדמיינים לאן העיפרון יזוז במילימטר הראשון של הקשת. זה הכיוון שמקלידים. אפשר להשוות בין ארבע הדלתות באותו שלב בנגן.</p>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית דלת 1 · כנף 70" href="assets/apartment-sim/index.html?exercise=door-1">▶ הדמיה · דלת 1 · כנף 70</a> <a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית דלת 2 · כנף 60" href="assets/apartment-sim/index.html?exercise=door-2">▶ הדמיה · דלת 2 · כנף 60</a> <a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית דלת 3 · כנף 80" href="assets/apartment-sim/index.html?exercise=door-3">▶ הדמיה · דלת 3 · כנף 80</a> <a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית דלת 4 · כנף 90" href="assets/apartment-sim/index.html?exercise=door-4">▶ הדמיה · דלת 4 · כנף 90</a></p>
   <p class="source">החוברת, דף 10, השורה העליונה</p>
   <p class="lead">בכל דלת: כנף צרה, מלבן בעובי 5; שני משקופים בעומק 10; וקשת הפתיחה, ב־<strong>Arc: Start, End, Direction</strong>.</p>
   <p class="callout" id="direction"><strong>Direction הוא הכיוון שבו הקשת יוצאת מנקודת ההתחלה,</strong> כיוון המשיק בתחילת הקשת. הוא לא מרכז המעגל. מקלידים רק את הזווית, למשל <code>180</code> לשמאלה.</p>
@@ -932,17 +951,17 @@
     <li id="door-s1"><svg class="dia st" viewBox="-121.2 -113.5 134 134" role="img" aria-label="שלב 1: כנף הדלת: מלבן 5 על 70">
       <polygon class="cad-new" points="0,0 0,-108.5 -7.8,-108.5 -7.8,0"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>הכנף.</strong> Ortho ו־Endpoint. לוחצים במקום פנוי: זה ציר הדלת. Line: למעלה <code>70</code>, שמאלה <code>5</code>, למטה <code>70</code>, וסוגרים בלחיצה על הציר, ו־<kbd>Enter</kbd>.</div></li>
+    </svg><div><strong>הכנף.</strong> Ortho ו־Endpoint. לוחצים במקום פנוי: זה ציר הדלת. Line: למעלה <code>70</code>, שמאלה <code>5</code>, למטה <code>70</code>, וסוגרים בלחיצה על הציר, ו־<kbd>Enter</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית דלת 1 · כנף 70 משלב 1" href="assets/apartment-sim/index.html?exercise=door-1#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="door-s2"><svg class="dia st" viewBox="-121.2 -113.5 134 134" role="img" aria-label="שלב 2: קו עזר באורך 70 אל המשקוף הרחוק">
       <polygon class="cad-old" points="0,0 0,-108.5 -7.8,-108.5 -7.8,0"/>
       <line class="cad-aux-new" x1="0" y1="0" x2="-108.5" y2="0"/>
-    </svg><div><strong>קו עזר.</strong> מהציר, Line שמאלה <code>70</code>, ו־<kbd>Enter</kbd> נוסף לסיום. הקצה שלו הוא מקום המשקוף הרחוק.</div></li>
+    </svg><div><strong>קו עזר.</strong> מהציר, Line שמאלה <code>70</code>, ו־<kbd>Enter</kbd> נוסף לסיום. הקצה שלו הוא מקום המשקוף הרחוק.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית דלת 1 · כנף 70 משלב 2" href="assets/apartment-sim/index.html?exercise=door-1#s2">▶ הדמיה משלב 2</a></div></li>
     <li id="door-s3"><svg class="dia st" viewBox="-121.2 -113.5 134 134" role="img" aria-label="שלב 3: המשקוף ליד הציר">
       <polygon class="cad-old" points="0,0 0,-108.5 -7.8,-108.5 -7.8,0"/>
       <line class="cad-aux" x1="0" y1="0" x2="-108.5" y2="0"/>
       <line class="cad-new" x1="0" y1="0" x2="7.8" y2="0"/>
       <polyline class="cad-new" points="0,0 0,15.5 7.8,15.5"/>
-    </svg><div><strong>המשקוף ליד הציר.</strong> ב־Line מציירים מהציר ימינה <code>5</code>. ושוב מהציר: למטה <code>10</code>, ימינה <code>5</code>.</div></li>
+    </svg><div><strong>המשקוף ליד הציר.</strong> ב־Line מציירים מהציר ימינה <code>5</code>. ושוב מהציר: למטה <code>10</code>, ימינה <code>5</code>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית דלת 1 · כנף 70 משלב 3" href="assets/apartment-sim/index.html?exercise=door-1#s3">▶ הדמיה משלב 3</a></div></li>
     <li id="door-s4"><svg class="dia st" viewBox="-121.2 -113.5 134 134" role="img" aria-label="שלב 4: המשקוף הרחוק">
       <polygon class="cad-old" points="0,0 0,-108.5 -7.8,-108.5 -7.8,0"/>
       <line class="cad-aux" x1="0" y1="0" x2="-108.5" y2="0"/>
@@ -950,7 +969,7 @@
       <polyline class="cad-old" points="0,0 0,15.5 7.8,15.5"/>
       <line class="cad-new" x1="-108.5" y1="0" x2="-116.2" y2="0"/>
       <polyline class="cad-new" points="-108.5,0 -108.5,15.5 -116.2,15.5"/>
-    </svg><div><strong>המשקוף הרחוק.</strong> ב־Line מציירים מקצה קו העזר שמאלה <code>5</code>. ושוב מאותו קצה: למטה <code>10</code>, שמאלה <code>5</code>.</div></li>
+    </svg><div><strong>המשקוף הרחוק.</strong> ב־Line מציירים מקצה קו העזר שמאלה <code>5</code>. ושוב מאותו קצה: למטה <code>10</code>, שמאלה <code>5</code>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית דלת 1 · כנף 70 משלב 4" href="assets/apartment-sim/index.html?exercise=door-1#s4">▶ הדמיה משלב 4</a></div></li>
     <li id="door-s5"><svg class="dia st" viewBox="-121.2 -113.5 134 134" role="img" aria-label="שלב 5: קשת Start, End, Direction">
       <polygon class="cad-old" points="0,0 0,-108.5 -7.8,-108.5 -7.8,0"/>
       <line class="cad-aux" x1="0" y1="0" x2="-108.5" y2="0"/>
@@ -959,7 +978,7 @@
       <line class="cad-old" x1="-108.5" y1="0" x2="-116.2" y2="0"/>
       <polyline class="cad-old" points="-108.5,0 -108.5,15.5 -116.2,15.5"/>
       <path class="cad-new" d="M0 -108.5 A108.5 108.5 0 0 0 -108.5 0"/>
-    </svg><div><strong>הקשת.</strong> החץ של Arc, Start, End, Direction. Start: הקצה העליון של הצלע הארוכה הראשונה של הכנף, בצד הציר. End: קצה קו העזר, במשקוף הרחוק. Direction: מקלידים <code>180</code> ו־<kbd>Enter</kbd>, כי הקשת יוצאת שמאלה.</div></li>
+    </svg><div><strong>הקשת.</strong> החץ של Arc, Start, End, Direction. Start: הקצה העליון של הצלע הארוכה הראשונה של הכנף, בצד הציר. End: קצה קו העזר, במשקוף הרחוק. Direction: מקלידים <code>180</code> ו־<kbd>Enter</kbd>, כי הקשת יוצאת שמאלה.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית דלת 1 · כנף 70 משלב 5" href="assets/apartment-sim/index.html?exercise=door-1#s5">▶ הדמיה משלב 5</a></div></li>
     <li id="door-s6"><svg class="dia st" viewBox="-121.2 -113.5 134 134" role="img" aria-label="שלב 6: מוחקים את קו העזר">
       <polygon class="cad-old" points="0,0 0,-108.5 -7.8,-108.5 -7.8,0"/>
       <line class="cad-old" x1="0" y1="0" x2="7.8" y2="0"/>
@@ -968,7 +987,7 @@
       <polyline class="cad-old" points="-108.5,0 -108.5,15.5 -116.2,15.5"/>
       <path class="cad-old" d="M0 -108.5 A108.5 108.5 0 0 0 -108.5 0"/>
       <line class="cad-del" x1="0" y1="0" x2="-108.5" y2="0"/>
-    </svg><div><strong>מוחקים את קו העזר:</strong> לוחצים עליו, ו־<kbd>Delete</kbd>.</div></li>
+    </svg><div><strong>מוחקים את קו העזר:</strong> לוחצים עליו, ו־<kbd>Delete</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית דלת 1 · כנף 70 משלב 6" href="assets/apartment-sim/index.html?exercise=door-1#s6">▶ הדמיה משלב 6</a></div></li>
   </ol>
   <div class="table-wrap" id="doors-table">
     <table class="data">
@@ -981,11 +1000,13 @@
       </tbody>
     </table>
   </div>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית הקשת בדלת 2" href="assets/apartment-sim/index.html?exercise=door-2#s5">▶ הקשת בדלת 2</a> <a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית הקשת בדלת 3" href="assets/apartment-sim/index.html?exercise=door-3#s5">▶ הקשת בדלת 3</a> <a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית הקשת בדלת 4" href="assets/apartment-sim/index.html?exercise=door-4#s5">▶ הקשת בדלת 4</a></p>
   <p class="small muted">בדלתות 3 ו־4 הכנף יורדת מהציר, והמשקופים עולים 10 מעליו. בצילום מהחוברת יש גם חץ עבה שמראה את כיוון הפתיחה; אותו לא משרטטים.</p>
 </section>
 
 <section id="fans" data-title="דף 10: קשתות וזוויות">
   <h2>דף 10 | קשתות וזוויות</h2>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מניפות בזוויות" href="assets/apartment-sim/index.html?exercise=fans">▶ הדמיה · מניפות בזוויות</a></p>
   <p class="source">החוברת, דף 10: שתי מניפות מאותה נקודה</p>
   <p class="lead">ארבעת הקווים יוצאים מאותה נקודה. <strong>Polar Tracking</strong> מוצא את הכיוון, והאורך שמקלידים קובע איפה הקו נגמר. אחר כך מחברים בקשת את קצות הקווים.</p>
   <figure class="figure narrow" id="fans-final">
@@ -1043,21 +1064,21 @@
       <line class="cad-new" x1="0" y1="0" x2="62" y2="-35.8"/>
       <line class="cad-new" x1="0" y1="0" x2="-62" y2="-35.8"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>שני הקווים העליונים.</strong> Line מנקודה פנויה, המרכז המשותף. מזיזים את העכבר ימינה ולמעלה עד שמסלול Polar מראה 30°, מקלידים <code>40</code>, <kbd>Enter</kbd>, ועוד <kbd>Enter</kbd> לסיום. שוב מאותו מרכז (Endpoint), עד 150°, ו־<code>40</code>.</div></li>
+    </svg><div><strong>שני הקווים העליונים.</strong> Line מנקודה פנויה, המרכז המשותף. מזיזים את העכבר ימינה ולמעלה עד שמסלול Polar מראה 30°, מקלידים <code>40</code>, <kbd>Enter</kbd>, ועוד <kbd>Enter</kbd> לסיום. שוב מאותו מרכז (Endpoint), עד 150°, ו־<code>40</code>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מניפות בזוויות משלב 1" href="assets/apartment-sim/index.html?exercise=fans#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="fans-2"><svg class="dia st" viewBox="-67 -76.6 134 135.3" role="img" aria-label="שלב 2: שני הקווים התחתונים, 30 ב־250° וב־310°">
       <line class="cad-old" x1="0" y1="0" x2="62" y2="-35.8"/>
       <line class="cad-old" x1="0" y1="0" x2="-62" y2="-35.8"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
       <line class="cad-new" x1="0" y1="0" x2="-18.4" y2="50.5"/>
       <line class="cad-new" x1="0" y1="0" x2="34.5" y2="41.1"/>
-    </svg><div><strong>שני הקווים התחתונים.</strong> ב־Line, מאותו מרכז: 250° ו־<code>30</code>; ושוב 310° ו־<code>30</code>.</div></li>
+    </svg><div><strong>שני הקווים התחתונים.</strong> ב־Line, מאותו מרכז: 250° ו־<code>30</code>; ושוב 310° ו־<code>30</code>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מניפות בזוויות משלב 2" href="assets/apartment-sim/index.html?exercise=fans#s2">▶ הדמיה משלב 2</a></div></li>
     <li id="fans-3"><svg class="dia st" viewBox="-67 -76.6 134 135.3" role="img" aria-label="שלב 3: קשת עליונה: Start, Center, End">
       <line class="cad-old" x1="0" y1="0" x2="62" y2="-35.8"/>
       <line class="cad-old" x1="0" y1="0" x2="-62" y2="-35.8"/>
       <line class="cad-old" x1="0" y1="0" x2="-18.4" y2="50.5"/>
       <line class="cad-old" x1="0" y1="0" x2="34.5" y2="41.1"/>
       <path class="cad-new" d="M62 -35.8 A71.6 71.6 0 0 0 -62 -35.8"/>
-    </svg><div><strong>הקשת העליונה.</strong> החץ של Arc, Start, Center, End. Start: הקצה החיצוני של הקו העליון הימני. Center: הנקודה המשותפת. End: הקצה החיצוני של הקו העליון השמאלי.</div></li>
+    </svg><div><strong>הקשת העליונה.</strong> החץ של Arc, Start, Center, End. Start: הקצה החיצוני של הקו העליון הימני. Center: הנקודה המשותפת. End: הקצה החיצוני של הקו העליון השמאלי.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מניפות בזוויות משלב 3" href="assets/apartment-sim/index.html?exercise=fans#s3">▶ הדמיה משלב 3</a></div></li>
     <li id="fans-4"><svg class="dia st" viewBox="-67 -76.6 134 135.3" role="img" aria-label="שלב 4: קשת תחתונה: Start, Center, End">
       <line class="cad-old" x1="0" y1="0" x2="62" y2="-35.8"/>
       <line class="cad-old" x1="0" y1="0" x2="-62" y2="-35.8"/>
@@ -1065,7 +1086,7 @@
       <line class="cad-old" x1="0" y1="0" x2="34.5" y2="41.1"/>
       <path class="cad-old" d="M62 -35.8 A71.6 71.6 0 0 0 -62 -35.8"/>
       <path class="cad-new" d="M-18.4 50.5 A53.7 53.7 0 0 0 34.5 41.1"/>
-    </svg><div><strong>הקשת התחתונה.</strong> בתפריט Arc בוחרים שוב Start, Center, End. Start: הקצה של הקו התחתון השמאלי. Center: הנקודה המשותפת. End: הקצה של הקו התחתון הימני.</div></li>
+    </svg><div><strong>הקשת התחתונה.</strong> בתפריט Arc בוחרים שוב Start, Center, End. Start: הקצה של הקו התחתון השמאלי. Center: הנקודה המשותפת. End: הקצה של הקו התחתון הימני.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מניפות בזוויות משלב 4" href="assets/apartment-sim/index.html?exercise=fans#s4">▶ הדמיה משלב 4</a></div></li>
   </ol>
   <p class="callout" id="arc-ccw"><strong>ב־Start, Center, End הקשת נבנית נגד כיוון השעון,</strong> מ־Start אל End. לכן הסדר חשוב: מתחילים בקצה הלא נכון, ויוצאת הקשת המשלימה, מהצד השני.</p>
   <p class="note" id="fans-check"><strong>בדיקה:</strong> מניפה עליונה ברדיוס 40 ובזווית 120°, ומניפה תחתונה ברדיוס 30 ובזווית 60°. קצות הקשת הם קצות הקווים החיצוניים, וה־Center הוא נקודת המפגש שלהם.</p>
@@ -1073,6 +1094,8 @@
 
 <section id="head" data-title="דף 10: ראש מעוגל וחור">
   <h2>דף 10 | ראש מעוגל וחור</h2>
+  <p>הסימן שהמעקב הצליח הוא מפגש של שני קווי עזר זמניים. אם הקשת מתחילה להיבנות כבר בזמן הריחוף, כנראה לחצתם מוקדם. יוצאים ב־Esc ומתחילים שוב מראש הדופן הימנית.</p>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ראש מעוגל" href="assets/apartment-sim/index.html?exercise=head">▶ הדמיה · ראש מעוגל</a></p>
   <p class="source">החוברת, דף 10</p>
   <p class="lead">שלושה קווים, חצי מעגל ועיגול. את מרכז הקשת מוצאים בלי קו עזר, בעזרת <strong>Object Snap Tracking</strong>.</p>
   <figure class="figure narrow" id="head-final">
@@ -1108,29 +1131,30 @@
     <li id="head-1"><svg class="dia st" viewBox="-5 -143 102 148" role="img" aria-label="שלב 1: שלושה קווים: למטה 40, ימינה 40, למעלה 40">
       <polyline class="cad-new" points="0,-92 0,0 92,0 92,-92"/>
       <circle class="vx" cx="0" cy="-92" r="3.4"/>
-    </svg><div><strong>שלושה קווים.</strong> Ortho; לוחצים במקום פנוי, ראש הדופן השמאלית. Line: למטה <code>40</code>, ימינה <code>40</code>, למעלה <code>40</code>, ו־<kbd>Enter</kbd>.</div></li>
+    </svg><div><strong>שלושה קווים.</strong> Ortho; לוחצים במקום פנוי, ראש הדופן השמאלית. Line: למטה <code>40</code>, ימינה <code>40</code>, למעלה <code>40</code>, ו־<kbd>Enter</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ראש מעוגל משלב 1" href="assets/apartment-sim/index.html?exercise=head#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="head-2"><svg class="dia st" viewBox="-5 -143 102 148" role="img" aria-label="שלב 2: מרכז בעזרת Object Snap Tracking">
       <polyline class="cad-old" points="0,-92 0,0 92,0 92,-92"/>
       <line class="cad-aux-new" x1="46" y1="0" x2="46" y2="-92"/>
       <line class="cad-aux-new" x1="0" y1="-92" x2="46" y2="-92"/>
       <circle class="vx" cx="46" cy="-92" r="3.4"/>
-    </svg><div><strong>מוצאים את המרכז.</strong> Object Snap עם Endpoint ו־Midpoint, Object Snap Tracking דולק (<kbd>F11</kbd>), ו־Ortho כבוי. Arc, Start, Center, End; Start: ראש הדופן הימנית. כשהתוכנה מבקשת Center, מרחפים בלי ללחוץ על אמצע הבסיס, ואז על ראש הדופן השמאלית. לוחצים במקום שבו שני קווי המעקב נפגשים: 20 מכל צד.</div></li>
+    </svg><div><strong>מוצאים את המרכז.</strong> Object Snap עם Endpoint ו־Midpoint, Object Snap Tracking דולק (<kbd>F11</kbd>), ו־Ortho כבוי. Arc, Start, Center, End; Start: ראש הדופן הימנית. כשהתוכנה מבקשת Center, מרחפים בלי ללחוץ על אמצע הבסיס, ואז על ראש הדופן השמאלית. לוחצים במקום שבו שני קווי המעקב נפגשים: 20 מכל צד.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ראש מעוגל משלב 2" href="assets/apartment-sim/index.html?exercise=head#s2">▶ הדמיה משלב 2</a></div></li>
     <li id="head-3"><svg class="dia st" viewBox="-5 -143 102 148" role="img" aria-label="שלב 3: חצי מעגל R20: Start, Center, End">
       <polyline class="cad-old" points="0,-92 0,0 92,0 92,-92"/>
       <circle class="vx" cx="46" cy="-92" r="3.4"/>
       <path class="cad-new" d="M92 -92 A46 46 0 0 0 0 -92"/>
-    </svg><div><strong>חצי מעגל.</strong> ממשיכים באותה פקודת Arc. כשהתוכנה מבקשת End, לוחצים על ראש הדופן השמאלית. נוצר חצי מעגל ברדיוס 20.</div></li>
+    </svg><div><strong>חצי מעגל.</strong> ממשיכים באותה פקודת Arc. כשהתוכנה מבקשת End, לוחצים על ראש הדופן השמאלית. נוצר חצי מעגל ברדיוס 20.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ראש מעוגל משלב 3" href="assets/apartment-sim/index.html?exercise=head#s3">▶ הדמיה משלב 3</a></div></li>
     <li id="head-4"><svg class="dia st" viewBox="-5 -143 102 148" role="img" aria-label="שלב 4: עיגול R15 באותו מרכז">
       <polyline class="cad-old" points="0,-92 0,0 92,0 92,-92"/>
       <path class="cad-old" d="M92 -92 A46 46 0 0 0 0 -92"/>
       <circle class="cad-new" cx="46" cy="-92" r="34.5"/>
-    </svg><div><strong>החור.</strong> Circle, Center, Radius: מרחפים על הקשת כדי לזהות את המרכז, לוחצים על סימון <bdi class="cad-label" dir="ltr"><svg class="dia cad-inline" aria-hidden="true" focusable="false"><use href="#cad-center"/></svg>Center</bdi>, ומקלידים <code>15</code>.</div></li>
+    </svg><div><strong>החור.</strong> Circle, Center, Radius: מרחפים על הקשת כדי לזהות את המרכז, לוחצים על סימון <bdi class="cad-label" dir="ltr"><svg class="dia cad-inline" aria-hidden="true" focusable="false"><use href="#cad-center"/></svg>Center</bdi>, ומקלידים <code>15</code>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ראש מעוגל משלב 4" href="assets/apartment-sim/index.html?exercise=head#s4">▶ הדמיה משלב 4</a></div></li>
   </ol>
   <p class="callout" id="head-check"><strong>בדיקה:</strong> רוחב 40; גובה כולל <span class="tex">40 + 20 = 60</span>; בין העיגול לקשת נשאר <span class="tex">20 - 15 = 5</span>.</p>
 </section>
 
 <section id="p11-row" data-title="דף 11: צורה אחת, ואז חמש">
   <h2>דף 11 | צורה אחת, ואז חמש</h2>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שכפול בשורה" href="assets/apartment-sim/index.html?exercise=p11-row">▶ הדמיה · שכפול בשורה</a></p>
   <p class="source">החוברת, דף 11, התרגיל העליון</p>
   <p class="lead">צורה אחת משלושה קווים, קשת ועיגול; הקשת ממשיכה את הקו האחרון. בסוף משכפלים את הצורה לחמש, ב־<strong>Rectangular Array</strong>.</p>
   <div class="cad-grid">
@@ -1220,18 +1244,18 @@
     <li id="p11-1"><svg class="dia st" viewBox="-8.3 -139.7 82.3 148" role="img" aria-label="שלב 1: שלושה קווים: למטה 200, שמאלה 100, למעלה 300">
       <polyline class="cad-new" points="32.9,-65.7 32.9,0 0,0 0,-98.6"/>
       <circle class="vx" cx="32.9" cy="-65.7" r="3.4"/>
-    </svg><div><strong>שלושה קווים.</strong> Ortho. לוחצים במקום פנוי: ראש הקו הימני, הקצר. Line: למטה <code>200</code>, שמאלה <code>100</code>, למעלה <code>300</code>, ו־<kbd>Enter</kbd>.</div></li>
+    </svg><div><strong>שלושה קווים.</strong> Ortho. לוחצים במקום פנוי: ראש הקו הימני, הקצר. Line: למטה <code>200</code>, שמאלה <code>100</code>, למעלה <code>300</code>, ו־<kbd>Enter</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שכפול בשורה משלב 1" href="assets/apartment-sim/index.html?exercise=p11-row#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="p11-2"><svg class="dia st" viewBox="-8.3 -139.7 82.3 148" role="img" aria-label="שלב 2: Arc Continue חזרה לנקודת ההתחלה">
       <polyline class="cad-old" points="32.9,-65.7 32.9,0 0,0 0,-98.6"/>
       <path class="cad-new" d="M32.9 -65.7 A32.9 32.9 0 1 0 0 -98.6"/>
       <circle class="vx" cx="32.9" cy="-65.7" r="3.4"/>
-    </svg><div><strong>Arc Continue.</strong> מיד אחרי הקווים: החץ שמתחת ל־Arc, Continue. הקשת מתחילה בראש הקו השמאלי וממשיכה בכיוון שלו; לוחצים על ראש הקו הקצר (Endpoint). נוצרים שלושה רבעים של מעגל, ברדיוס 100.</div></li>
+    </svg><div><strong>Arc Continue.</strong> מיד אחרי הקווים: החץ שמתחת ל־Arc, Continue. הקשת מתחילה בראש הקו השמאלי וממשיכה בכיוון שלו; לוחצים על ראש הקו הקצר (Endpoint). נוצרים שלושה רבעים של מעגל, ברדיוס 100.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שכפול בשורה משלב 2" href="assets/apartment-sim/index.html?exercise=p11-row#s2">▶ הדמיה משלב 2</a></div></li>
     <li id="p11-3"><svg class="dia st" viewBox="-8.3 -139.7 82.3 148" role="img" aria-label="שלב 3: עיגול R50 במרכז הקשת">
       <polyline class="cad-old" points="32.9,-65.7 32.9,0 0,0 0,-98.6"/>
       <path class="cad-old" d="M32.9 -65.7 A32.9 32.9 0 1 0 0 -98.6"/>
       <circle class="cad-new" cx="32.9" cy="-98.6" r="16.4"/>
       <circle class="vx" cx="32.9" cy="-98.6" r="3.4"/>
-    </svg><div><strong>העיגול הפנימי.</strong> Circle, Center, Radius. מרחפים על הקשת, לוחצים על סימון <bdi class="cad-label" dir="ltr"><svg class="dia cad-inline" aria-hidden="true" focusable="false"><use href="#cad-center"/></svg>Center</bdi> שבמרכז, ומקלידים <code>50</code>. לא בוחרים מרכז לפי העין.</div></li>
+    </svg><div><strong>העיגול הפנימי.</strong> Circle, Center, Radius. מרחפים על הקשת, לוחצים על סימון <bdi class="cad-label" dir="ltr"><svg class="dia cad-inline" aria-hidden="true" focusable="false"><use href="#cad-center"/></svg>Center</bdi> שבמרכז, ומקלידים <code>50</code>. לא בוחרים מרכז לפי העין.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שכפול בשורה משלב 3" href="assets/apartment-sim/index.html?exercise=p11-row#s3">▶ הדמיה משלב 3</a></div></li>
     <li id="p11-4"><svg class="dia st" viewBox="-6.1 -50.4 134 56.5" role="img" aria-label="שלב 4: Rectangular Array: עמודות 5, Between 220">
       <polyline class="cad-old" points="11.1,-22.1 11.1,0 0,0 0,-33.2"/>
       <path class="cad-old" d="M11.1 -22.1 A11.1 11.1 0 1 0 0 -33.2"/>
@@ -1248,7 +1272,7 @@
       <polyline class="cad-new" points="108.5,-22.1 108.5,0 97.4,0 97.4,-33.2"/>
       <path class="cad-new" d="M108.5 -22.1 A11.1 11.1 0 1 0 97.4 -33.2"/>
       <circle class="cad-new" cx="108.5" cy="-33.2" r="5.5"/>
-    </svg><div><strong>חמש צורות.</strong> החץ של Array, Rectangular Array. בוחרים את כל הצורה בחלון משמאל לימין, ו־<kbd>Enter</kbd>. בלשונית <samp>Array Creation</samp>, בכל שדה מקלידים ו־<kbd>Enter</kbd>; בסוף Close Array.</div></li>
+    </svg><div><strong>חמש צורות.</strong> החץ של Array, Rectangular Array. בוחרים את כל הצורה בחלון משמאל לימין, ו־<kbd>Enter</kbd>. בלשונית <samp>Array Creation</samp>, בכל שדה מקלידים ו־<kbd>Enter</kbd>; בסוף Close Array.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שכפול בשורה משלב 4" href="assets/apartment-sim/index.html?exercise=p11-row#s4">▶ הדמיה משלב 4</a></div></li>
   </ol>
   <ul class="pills" id="p11-array">
     <li>Rows <code>1</code></li><li>Columns <code>5</code></li><li>Between <code>220</code></li>
@@ -1259,6 +1283,8 @@
 
 <section id="p11-loops" data-title="דף 11: לולאות לארבעה כיוונים">
   <h2>דף 11 | לולאות לארבעה כיוונים</h2>
+  <p>יש כאן שני מרכזים שונים. את הקשת בונים סביב ראש הקו הראשון. את כל היחידה מסובבים סביב תחתית אותו קו. בחירה בראש הקו בשתי הפעולות תערום את הקשתות זו על זו.</p>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית לולאות סביב מרכז" href="assets/apartment-sim/index.html?exercise=p11-loops">▶ הדמיה · לולאות סביב מרכז</a></p>
   <p class="source">החוברת, דף 11, התרגיל התחתון, שכותרתו OFFSET</p>
   <p class="lead">קו אחד, ועוד ארבעה ב־Offset; קשת אחת, ועוד שלוש ב־Offset; ובסוף <strong>Polar Array</strong>: ארבע יחידות סביב נקודה אחת.</p>
   <figure class="figure narrow" id="loops-final">
@@ -1334,14 +1360,14 @@
     <li id="loops-1"><svg class="dia st" viewBox="-67 -126 134 134" role="img" aria-label="שלב 1: קו אחד, למעלה 200">
       <line class="cad-new" x1="0" y1="0" x2="0" y2="-59"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>קו 1.</strong> Ortho ו־Endpoint. Line מנקודה פנויה: למעלה <code>200</code>, ו־<kbd>Enter</kbd>. זה הקו המרכזי.</div></li>
+    </svg><div><strong>קו 1.</strong> Ortho ו־Endpoint. Line מנקודה פנויה: למעלה <code>200</code>, ו־<kbd>Enter</kbd>. זה הקו המרכזי.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית לולאות סביב מרכז משלב 1" href="assets/apartment-sim/index.html?exercise=p11-loops#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="loops-2"><svg class="dia st" viewBox="-67 -126 134 134" role="img" aria-label="שלב 2: Offset 50, ארבע פעמים ימינה">
       <line class="cad-old" x1="0" y1="0" x2="0" y2="-59"/>
       <line class="cad-new" x1="14.8" y1="0" x2="14.8" y2="-59"/>
       <line class="cad-new" x1="29.5" y1="0" x2="29.5" y2="-59"/>
       <line class="cad-new" x1="44.3" y1="0" x2="44.3" y2="-59"/>
       <line class="cad-new" x1="59" y1="0" x2="59" y2="-59"/>
-    </svg><div><strong>Offset לקווים.</strong> <code>50</code> ו־<kbd>Enter</kbd>. לוחצים על הקו, ואז במקום ריק מימינו. בכל פעם בוחרים את הקו הימני החדש, בלי להקליד שוב 50. ארבע העתקות: חמישה קווים.</div></li>
+    </svg><div><strong>Offset לקווים.</strong> <code>50</code> ו־<kbd>Enter</kbd>. לוחצים על הקו, ואז במקום ריק מימינו. בכל פעם בוחרים את הקו הימני החדש, בלי להקליד שוב 50. ארבע העתקות: חמישה קווים.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית לולאות סביב מרכז משלב 2" href="assets/apartment-sim/index.html?exercise=p11-loops#s2">▶ הדמיה משלב 2</a></div></li>
     <li id="loops-3"><svg class="dia st" viewBox="-67 -126 134 134" role="img" aria-label="שלב 3: קשת R50: Start, Center, End">
       <line class="cad-old" x1="0" y1="0" x2="0" y2="-59"/>
       <line class="cad-old" x1="14.8" y1="0" x2="14.8" y2="-59"/>
@@ -1350,7 +1376,7 @@
       <line class="cad-old" x1="59" y1="0" x2="59" y2="-59"/>
       <path class="cad-new" d="M14.8 -59 A14.8 14.8 0 0 0 -14.8 -59"/>
       <circle class="vx" cx="0" cy="-59" r="3.4"/>
-    </svg><div><strong>הקשת הראשונה.</strong> Arc, Start, Center, End. Start: ראש קו 2. Center: ראש קו 1. מזיזים את העכבר שמאלה, מעבר לקו 1, וכשרואים חצי מעגל עליון, לוחצים במקום ריק באותו גובה. הלחיצה רק בוחרת את כיוון הסיום.</div></li>
+    </svg><div><strong>הקשת הראשונה.</strong> Arc, Start, Center, End. Start: ראש קו 2. Center: ראש קו 1. מזיזים את העכבר שמאלה, מעבר לקו 1, וכשרואים חצי מעגל עליון, לוחצים במקום ריק באותו גובה. הלחיצה רק בוחרת את כיוון הסיום.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית לולאות סביב מרכז משלב 3" href="assets/apartment-sim/index.html?exercise=p11-loops#s3">▶ הדמיה משלב 3</a></div></li>
     <li id="loops-4"><svg class="dia st" viewBox="-67 -126 134 134" role="img" aria-label="שלב 4: Offset 50 לקשת, שלוש פעמים החוצה">
       <line class="cad-old" x1="0" y1="0" x2="0" y2="-59"/>
       <line class="cad-old" x1="14.8" y1="0" x2="14.8" y2="-59"/>
@@ -1361,7 +1387,7 @@
       <path class="cad-new" d="M29.5 -59 A29.5 29.5 0 0 0 -29.5 -59"/>
       <path class="cad-new" d="M44.3 -59 A44.3 44.3 0 0 0 -44.3 -59"/>
       <path class="cad-new" d="M59 -59 A59 59 0 0 0 -59 -59"/>
-    </svg><div><strong>Offset לקשת.</strong> בכל פעם בוחרים את הקשת החיצונית החדשה ולוחצים מעליה. שלוש העתקות, ברדיוסים 100, 150 ו־200; כל אחת מגיעה לראש הקו הבא. Offset של קשת משנה את הרדיוס ושומר על המרכז.</div></li>
+    </svg><div><strong>Offset לקשת.</strong> בכל פעם בוחרים את הקשת החיצונית החדשה ולוחצים מעליה. שלוש העתקות, ברדיוסים 100, 150 ו־200; כל אחת מגיעה לראש הקו הבא. Offset של קשת משנה את הרדיוס ושומר על המרכז.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית לולאות סביב מרכז משלב 4" href="assets/apartment-sim/index.html?exercise=p11-loops#s4">▶ הדמיה משלב 4</a></div></li>
     <li id="loops-5"><svg class="dia st" viewBox="-67 -67 134 134" role="img" aria-label="שלב 5: Polar Array: ארבעה פריטים סביב תחתית הקו הראשון">
       <line class="cad-old" x1="0" y1="0" x2="0" y2="-30.2"/>
       <line class="cad-old" x1="7.6" y1="0" x2="7.6" y2="-30.2"/>
@@ -1400,7 +1426,7 @@
       <path class="cad-new" d="M30.2 22.7 A22.7 22.7 0 0 0 30.2 -22.7"/>
       <path class="cad-new" d="M30.2 30.2 A30.2 30.2 0 0 0 30.2 -30.2"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>Polar Array.</strong> החץ של Array, Polar Array. בוחרים בחלון את כל היחידה, תשעה חלקים, ו־<kbd>Enter</kbd>. המרכז: הקצה התחתון של קו 1. ב־<samp>Array Creation</samp> ממלאים את השדות, ובסוף Close Array.</div></li>
+    </svg><div><strong>Polar Array.</strong> החץ של Array, Polar Array. בוחרים בחלון את כל היחידה, תשעה חלקים, ו־<kbd>Enter</kbd>. המרכז: הקצה התחתון של קו 1. ב־<samp>Array Creation</samp> ממלאים את השדות, ובסוף Close Array.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית לולאות סביב מרכז משלב 5" href="assets/apartment-sim/index.html?exercise=p11-loops#s5">▶ הדמיה משלב 5</a></div></li>
   </ol>
   <ul class="pills" id="loops-array">
     <li>Items <code>4</code></li><li>Fill Angle <code>360</code></li><li>Rotate Items פעיל</li>
@@ -1411,6 +1437,7 @@
 
 <section id="pluses" data-title="דף 12: ארבעה פלוסים">
   <h2>דף 12 | ארבעה פלוסים</h2>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ארבעה פלוסים" href="assets/apartment-sim/index.html?exercise=pluses">▶ הדמיה · ארבעה פלוסים</a></p>
   <p class="source">החוברת, דף 12, התרגיל העליון</p>
   <p class="lead">פלוס אחד מקטעים באורך 10, ואז ארבעה פלוסים בשורה, עם רווח ריק של 5 ביניהם.</p>
   <figure class="figure narrow" id="pluses-final">
@@ -1470,19 +1497,21 @@
     <li id="pluses-1"><svg class="dia st" viewBox="-5 -32.6 134 37.6" role="img" aria-label="שלב 1: פלוס: 12 קטעים באורך 10">
       <polygon class="cad-new" points="9.2,0 18.4,0 18.4,-9.2 27.6,-9.2 27.6,-18.4 18.4,-18.4 18.4,-27.6 9.2,-27.6 9.2,-18.4 0,-18.4 0,-9.2 9.2,-9.2"/>
       <circle class="vx" cx="9.2" cy="0" r="3.4"/>
-    </svg><div><strong>פלוס.</strong> Ortho. מתחילים בפינה השמאלית בתחתית הרגל. Line, ובכל קטע משנים רק את כיוון העכבר; המידה תמיד <code>10</code>: ימינה, למעלה, ימינה, למעלה, שמאלה, למעלה, שמאלה, למטה, שמאלה, למטה, ימינה. הקטע ה־12 נסגר בלחיצה על נקודת ההתחלה, ו־<kbd>Enter</kbd>.</div></li>
+    </svg><div><strong>פלוס.</strong> Ortho. מתחילים בפינה השמאלית בתחתית הרגל. Line, ובכל קטע משנים רק את כיוון העכבר; המידה תמיד <code>10</code>: ימינה, למעלה, ימינה, למעלה, שמאלה, למעלה, שמאלה, למטה, שמאלה, למטה, ימינה. הקטע ה־12 נסגר בלחיצה על נקודת ההתחלה, ו־<kbd>Enter</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ארבעה פלוסים משלב 1" href="assets/apartment-sim/index.html?exercise=pluses#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="pluses-2"><svg class="dia st" viewBox="-5 -32.6 134 37.6" role="img" aria-label="שלב 2: Rectangular Array: עמודות 4, Between 35">
       <polygon class="cad-old" points="9.2,0 18.4,0 18.4,-9.2 27.6,-9.2 27.6,-18.4 18.4,-18.4 18.4,-27.6 9.2,-27.6 9.2,-18.4 0,-18.4 0,-9.2 9.2,-9.2"/>
       <polygon class="cad-new" points="41.3,0 50.5,0 50.5,-9.2 59.7,-9.2 59.7,-18.4 50.5,-18.4 50.5,-27.6 41.3,-27.6 41.3,-18.4 32.1,-18.4 32.1,-9.2 41.3,-9.2"/>
       <polygon class="cad-new" points="73.5,0 82.7,0 82.7,-9.2 91.9,-9.2 91.9,-18.4 82.7,-18.4 82.7,-27.6 73.5,-27.6 73.5,-18.4 64.3,-18.4 64.3,-9.2 73.5,-9.2"/>
       <polygon class="cad-new" points="105.6,0 114.8,0 114.8,-9.2 124,-9.2 124,-18.4 114.8,-18.4 114.8,-27.6 105.6,-27.6 105.6,-18.4 96.4,-18.4 96.4,-9.2 105.6,-9.2"/>
-    </svg><div><strong>ארבעה פלוסים.</strong> Rectangular Array: בוחרים את הפלוס בחלון, <kbd>Enter</kbd>, ובשדות: Rows <code>1</code>, Columns <code>4</code>, Between <code>35</code>.</div></li>
+    </svg><div><strong>ארבעה פלוסים.</strong> Rectangular Array: בוחרים את הפלוס בחלון, <kbd>Enter</kbd>, ובשדות: Rows <code>1</code>, Columns <code>4</code>, Between <code>35</code>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ארבעה פלוסים משלב 2" href="assets/apartment-sim/index.html?exercise=pluses#s2">▶ הדמיה משלב 2</a></div></li>
   </ol>
   <p class="callout" id="pluses-between"><strong>35 = 30 + 5:</strong> רוחב הפלוס ועוד הרווח. אם מקלידים ב־Between רק 5, הפלוסים חופפים.</p>
 </section>
 
 <section id="i-shapes" data-title="דף 12: שמונה צורות I">
   <h2>דף 12 | שמונה צורות I</h2>
+  <p>מדדו בין שתי הפינות השמאליות הקיצוניות. צריך לקבל 130. במדידה מקצה לקצה כולל רוחב הצורה האחרונה צריך לקבל 140.</p>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית חלוקה שווה עם Fit" href="assets/apartment-sim/index.html?exercise=i-shapes">▶ הדמיה · חלוקה שווה עם Fit</a></p>
   <p class="source">החוברת, דף 12, התרגיל האמצעי</p>
   <p class="lead">צורת I אחת, ואז <strong>Copy</strong> עם <samp>Array</samp> ו־<samp>Fit</samp>: שמונה צורות, והאחרונה במרחק 130 מהראשונה.</p>
   <figure class="figure narrow" id="ishapes-final">
@@ -1544,7 +1573,7 @@
     <li id="ishapes-1"><svg class="dia st" viewBox="-5 -49.3 134 54.3" role="img" aria-label="שלב 1: צורת I אחת: 12 קטעים">
       <polygon class="cad-new" points="0,0 8.9,0 8.9,-4.4 6.2,-4.4 6.2,-39.9 8.9,-39.9 8.9,-44.3 0,-44.3 0,-39.9 2.7,-39.9 2.7,-4.4 0,-4.4"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>צורת I.</strong> מפעילים Ortho ובוחרים Line. מהפינה השמאלית התחתונה: ימינה <code>10</code>, למעלה <code>5</code>, שמאלה <code>3</code>, למעלה <code>40</code>, ימינה <code>3</code>, למעלה <code>5</code>, שמאלה <code>10</code>, למטה <code>5</code>, ימינה <code>3</code>, למטה <code>40</code>, שמאלה <code>3</code>, וסוגרים על נקודת ההתחלה.</div></li>
+    </svg><div><strong>צורת I.</strong> מפעילים Ortho ובוחרים Line. מהפינה השמאלית התחתונה: ימינה <code>10</code>, למעלה <code>5</code>, שמאלה <code>3</code>, למעלה <code>40</code>, ימינה <code>3</code>, למעלה <code>5</code>, שמאלה <code>10</code>, למטה <code>5</code>, ימינה <code>3</code>, למטה <code>40</code>, שמאלה <code>3</code>, וסוגרים על נקודת ההתחלה.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית חלוקה שווה עם Fit משלב 1" href="assets/apartment-sim/index.html?exercise=i-shapes#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="ishapes-2"><svg class="dia st" viewBox="-5 -49.3 134 54.3" role="img" aria-label="שלב 2: Copy, Array, 8, Fit: האחרונה במרחק 130">
       <polygon class="cad-old" points="0,0 8.9,0 8.9,-4.4 6.2,-4.4 6.2,-39.9 8.9,-39.9 8.9,-44.3 0,-44.3 0,-39.9 2.7,-39.9 2.7,-4.4 0,-4.4"/>
       <polygon class="cad-new" points="16.4,0 25.3,0 25.3,-4.4 22.6,-4.4 22.6,-39.9 25.3,-39.9 25.3,-44.3 16.4,-44.3 16.4,-39.9 19.1,-39.9 19.1,-4.4 16.4,-4.4"/>
@@ -1554,7 +1583,7 @@
       <polygon class="cad-new" points="82.2,0 91.1,0 91.1,-4.4 88.4,-4.4 88.4,-39.9 91.1,-39.9 91.1,-44.3 82.2,-44.3 82.2,-39.9 84.9,-39.9 84.9,-4.4 82.2,-4.4"/>
       <polygon class="cad-new" points="98.7,0 107.6,0 107.6,-4.4 104.9,-4.4 104.9,-39.9 107.6,-39.9 107.6,-44.3 98.7,-44.3 98.7,-39.9 101.4,-39.9 101.4,-4.4 98.7,-4.4"/>
       <polygon class="cad-new" points="115.1,0 124,0 124,-4.4 121.3,-4.4 121.3,-39.9 124,-39.9 124,-44.3 115.1,-44.3 115.1,-39.9 117.8,-39.9 117.8,-4.4 115.1,-4.4"/>
-    </svg><div><strong>Copy עם Fit.</strong> Copy; בוחרים את כל הצורה בחלון, <kbd>Enter</kbd>, ונקודת בסיס בפינה השמאלית התחתונה. בשורת הפקודה לוחצים על המילה <samp>Array</samp>, כפתור טקסט בתוך Copy; מקלידים <code>8</code> ו־<kbd>Enter</kbd>; לוחצים על <samp>Fit</samp>; מזיזים ימינה, מקלידים <code>130</code> ו־<kbd>Enter</kbd>. אם Copy עדיין מחכה, עוד <kbd>Enter</kbd>.</div></li>
+    </svg><div><strong>Copy עם Fit.</strong> Copy; בוחרים את כל הצורה בחלון, <kbd>Enter</kbd>, ונקודת בסיס בפינה השמאלית התחתונה. בשורת הפקודה לוחצים על המילה <samp>Array</samp>, כפתור טקסט בתוך Copy; מקלידים <code>8</code> ו־<kbd>Enter</kbd>; לוחצים על <samp>Fit</samp>; מזיזים ימינה, מקלידים <code>130</code> ו־<kbd>Enter</kbd>. אם Copy עדיין מחכה, עוד <kbd>Enter</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית חלוקה שווה עם Fit משלב 2" href="assets/apartment-sim/index.html?exercise=i-shapes#s2">▶ הדמיה משלב 2</a></div></li>
   </ol>
   <p class="callout" id="fit"><strong>Fit מחלק את העותקים בשווה בין הראשון לאחרון,</strong> ולכן הנתון הוא המרחק עד הצורה האחרונה, 130. בין שתי שכנות: <span class="tex">130/7 \approx 18.57</span>, מספר שלא נוח להקליד; Fit מחשב אותו לבד.</p>
   <p class="note" id="ishapes-check"><strong>בדיקה:</strong> שמונה צורות ושבעה רווחים. רוחב 10 וגובה 50; הראש והבסיס בעובי 5, והעמוד באמצע ברוחב <span class="tex">10 - 2 \cdot 3 = 4</span> ובגובה 40.</p>
@@ -1562,6 +1591,7 @@
 
 <section id="two-u" data-title="דף 12: שני U עם Offset">
   <h2>דף 12 | שני U עם Offset</h2>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שני חלקים עם קו משותף" href="assets/apartment-sim/index.html?exercise=two-u">▶ הדמיה · שני חלקים עם קו משותף</a></p>
   <p class="source">החוברת, דף 12, התרגיל התחתון</p>
   <p class="lead">בונים את המסגרת החיצונית של כל U, ואז מעתיקים כל קשת וכל קו פנימה במרחק 10. שתי הצורות מתחברות בקו משותף אחד.</p>
   <figure class="figure narrow" id="twou-final">
@@ -1624,20 +1654,20 @@
       <polyline class="cad-new" points="0,0 62,0 62,24.8"/>
       <line class="cad-new" x1="0" y1="0" x2="0" y2="24.8"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>מסגרת השמאלית.</strong> Ortho, Endpoint ו־Midpoint. מהפינה השמאלית העליונה: Line ימינה <code>50</code>, למטה <code>20</code>, ו־<kbd>Enter</kbd>. <kbd>Enter</kbd> מפעיל שוב את Line: מהקצה השמאלי של הקו העליון, למטה <code>20</code>.</div></li>
+    </svg><div><strong>מסגרת השמאלית.</strong> Ortho, Endpoint ו־Midpoint. מהפינה השמאלית העליונה: Line ימינה <code>50</code>, למטה <code>20</code>, ו־<kbd>Enter</kbd>. <kbd>Enter</kbd> מפעיל שוב את Line: מהקצה השמאלי של הקו העליון, למטה <code>20</code>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שני חלקים עם קו משותף משלב 1" href="assets/apartment-sim/index.html?exercise=two-u#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="twou-2"><svg class="dia st" viewBox="-5 -36 134 96.8" role="img" aria-label="שלב 2: קו עזר מאמצע הקו העליון, למטה 20">
       <polyline class="cad-old" points="0,0 62,0 62,24.8"/>
       <line class="cad-old" x1="0" y1="0" x2="0" y2="24.8"/>
       <line class="cad-aux-new" x1="31" y1="0" x2="31" y2="24.8"/>
       <circle class="vx" cx="31" cy="24.8" r="3.4"/>
-    </svg><div><strong>קו עזר.</strong> Line מאמצע הקו העליון (Midpoint), למטה <code>20</code>. הקצה התחתון שלו הוא מרכז הקשת.</div></li>
+    </svg><div><strong>קו עזר.</strong> Line מאמצע הקו העליון (Midpoint), למטה <code>20</code>. הקצה התחתון שלו הוא מרכז הקשת.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שני חלקים עם קו משותף משלב 2" href="assets/apartment-sim/index.html?exercise=two-u#s2">▶ הדמיה משלב 2</a></div></li>
     <li id="twou-3"><svg class="dia st" viewBox="-5 -36 134 96.8" role="img" aria-label="שלב 3: חצי מעגל R25 סביב קצה קו העזר">
       <polyline class="cad-old" points="0,0 62,0 62,24.8"/>
       <line class="cad-old" x1="0" y1="0" x2="0" y2="24.8"/>
       <line class="cad-del" x1="31" y1="0" x2="31" y2="24.8"/>
       <circle class="vx" cx="31" cy="24.8" r="3.4"/>
       <path class="cad-new" d="M0 24.8 A31 31 0 0 0 62 24.8"/>
-    </svg><div><strong>חצי מעגל.</strong> Arc, Start, Center, End: Start בקצה התחתון של הרגל השמאלית, Center בקצה קו העזר, End בקצה הרגל הימנית. אחר כך לוחצים על קו העזר, רחוק מהקצוות, ו־<kbd>Delete</kbd>.</div></li>
+    </svg><div><strong>חצי מעגל.</strong> Arc, Start, Center, End: Start בקצה התחתון של הרגל השמאלית, Center בקצה קו העזר, End בקצה הרגל הימנית. אחר כך לוחצים על קו העזר, רחוק מהקצוות, ו־<kbd>Delete</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שני חלקים עם קו משותף משלב 3" href="assets/apartment-sim/index.html?exercise=two-u#s3">▶ הדמיה משלב 3</a></div></li>
     <li id="twou-4"><svg class="dia st" viewBox="-5 -36 134 96.8" role="img" aria-label="שלב 4: Offset 10: קשתות R15 ו־R5 וארבעה קווים">
       <polyline class="cad-old" points="0,0 62,0 62,24.8"/>
       <line class="cad-old" x1="0" y1="0" x2="0" y2="24.8"/>
@@ -1648,7 +1678,7 @@
       <line class="cad-new" x1="24.8" y1="0" x2="24.8" y2="24.8"/>
       <line class="cad-new" x1="37.2" y1="0" x2="37.2" y2="24.8"/>
       <line class="cad-new" x1="49.6" y1="0" x2="49.6" y2="24.8"/>
-    </svg><div><strong>Offset 10 פנימה.</strong> <code>10</code> ו־<kbd>Enter</kbd>. הקשת פעמיים, R15 ואז R5; כל רגל פעמיים. בכל פעם בוחרים חלק אחד, ולוחצים בצד הפנימי.</div></li>
+    </svg><div><strong>Offset 10 פנימה.</strong> <code>10</code> ו־<kbd>Enter</kbd>. הקשת פעמיים, R15 ואז R5; כל רגל פעמיים. בכל פעם בוחרים חלק אחד, ולוחצים בצד הפנימי.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שני חלקים עם קו משותף משלב 4" href="assets/apartment-sim/index.html?exercise=two-u#s4">▶ הדמיה משלב 4</a></div></li>
     <li id="twou-5"><svg class="dia st" viewBox="-5 -36 134 96.8" role="img" aria-label="שלב 5: הצורה הימנית: ימינה 50, למעלה 20, וקו עזר">
       <polyline class="cad-old" points="0,0 62,0 62,24.8"/>
       <line class="cad-old" x1="0" y1="0" x2="0" y2="24.8"/>
@@ -1662,7 +1692,7 @@
       <polyline class="cad-new" points="62,24.8 124,24.8 124,0"/>
       <line class="cad-aux-new" x1="93" y1="24.8" x2="93" y2="0"/>
       <circle class="vx" cx="93" cy="0" r="3.4"/>
-    </svg><div><strong>המסגרת הימנית.</strong> מהקצה התחתון של הקו הימני: Line ימינה <code>50</code>, למעלה <code>20</code>. הקו שבין הצורות כבר קיים, והוא משמש את שתיהן. קו עזר מאמצע הקו התחתון החדש, למעלה <code>20</code>.</div></li>
+    </svg><div><strong>המסגרת הימנית.</strong> מהקצה התחתון של הקו הימני: Line ימינה <code>50</code>, למעלה <code>20</code>. הקו שבין הצורות כבר קיים, והוא משמש את שתיהן. קו עזר מאמצע הקו התחתון החדש, למעלה <code>20</code>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שני חלקים עם קו משותף משלב 5" href="assets/apartment-sim/index.html?exercise=two-u#s5">▶ הדמיה משלב 5</a></div></li>
     <li id="twou-6"><svg class="dia st" viewBox="-5 -36 134 96.8" role="img" aria-label="שלב 6: חצי מעגל R25 למעלה">
       <polyline class="cad-old" points="0,0 62,0 62,24.8"/>
       <line class="cad-old" x1="0" y1="0" x2="0" y2="24.8"/>
@@ -1677,7 +1707,7 @@
       <line class="cad-del" x1="93" y1="24.8" x2="93" y2="0"/>
       <circle class="vx" cx="93" cy="0" r="3.4"/>
       <path class="cad-new" d="M124 0 A31 31 0 0 0 62 0"/>
-    </svg><div><strong>חצי מעגל למעלה.</strong> בוחרים Arc בשיטת Start, Center, End. Start בראש הרגל הימנית, Center בראש קו העזר, End בראש הקו המשותף. בוחרים את קו העזר ומוחקים ב־<kbd>Delete</kbd>.</div></li>
+    </svg><div><strong>חצי מעגל למעלה.</strong> בוחרים Arc בשיטת Start, Center, End. Start בראש הרגל הימנית, Center בראש קו העזר, End בראש הקו המשותף. בוחרים את קו העזר ומוחקים ב־<kbd>Delete</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שני חלקים עם קו משותף משלב 6" href="assets/apartment-sim/index.html?exercise=two-u#s6">▶ הדמיה משלב 6</a></div></li>
     <li id="twou-7"><svg class="dia st" viewBox="-5 -36 134 96.8" role="img" aria-label="שלב 7: Offset 10 גם כאן">
       <polyline class="cad-old" points="0,0 62,0 62,24.8"/>
       <line class="cad-old" x1="0" y1="0" x2="0" y2="24.8"/>
@@ -1696,7 +1726,7 @@
       <line class="cad-new" x1="86.8" y1="24.8" x2="86.8" y2="0"/>
       <line class="cad-new" x1="99.2" y1="24.8" x2="99.2" y2="0"/>
       <line class="cad-new" x1="111.6" y1="24.8" x2="111.6" y2="0"/>
-    </svg><div><strong>Offset 10.</strong> הקשת פעמיים, מתחתיה; מהקו המשותף פעמיים ימינה; והרגל הימנית פעמיים פנימה.</div></li>
+    </svg><div><strong>Offset 10.</strong> הקשת פעמיים, מתחתיה; מהקו המשותף פעמיים ימינה; והרגל הימנית פעמיים פנימה.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית שני חלקים עם קו משותף משלב 7" href="assets/apartment-sim/index.html?exercise=two-u#s7">▶ הדמיה משלב 7</a></div></li>
   </ol>
   <p class="callout" id="twou-shared"><strong>את הקו המשותף מציירים פעם אחת.</strong> שני קווים חופפים באותו מקום מפריעים אחר כך לבחירה ולמחיקה.</p>
   <p class="note" id="twou-check"><strong>בדיקה:</strong> משמאל שלוש קשתות שפונות למטה, ומימין שלוש שפונות למעלה, ברדיוסים 25, 15 ו־5. כל הקטעים הישרים באורך 20, במרווחים של 10. כל חצי ברוחב 50, ויחד 100. Offset מעתיק חלק אחד בכל פעם, קשת או קו.</p>
@@ -1704,6 +1734,7 @@
 
 <section id="armchair" data-title="דף 13: הכורסה (בכיתה)">
   <h2>דף 13 | הכורסה</h2>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית כורסה" href="assets/apartment-sim/index.html?exercise=armchair">▶ הדמיה · כורסה</a></p>
   <p class="source">החוברת, דף 13, הציור השני. זה הציור שנעשה בכיתה; שלושת האחרים בדף הם שיעורי הבית.</p>
   <p class="lead">מסגרת ברוחב 101, פינות מעוגלות ב־<strong>Fillet</strong>, ומושב אחד ב־<strong>Rectangle</strong>. המקום בלוח חופשי; המידות בציור מדויקות.</p>
   <figure class="figure narrow" id="armchair-final">
@@ -1796,17 +1827,17 @@
     <li id="armchair-1"><svg class="dia st" viewBox="-5 -89.7 134 104.5" role="img" aria-label="שלב 1: למעלה 69, ימינה 101, למטה 69; התחתית נשארת פתוחה">
       <polyline class="cad-new" points="0,0 0,-84.7 124,-84.7 124,0"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>המסגרת החיצונית.</strong> Ortho ו־Endpoint. Line מנקודה פנויה: למעלה <code>69</code>, ימינה <code>101</code>, למטה <code>69</code>, ו־<kbd>Enter</kbd>. התחתית נשארת פתוחה. 69 ולא 77: הקשת התחתונה תוסיף עוד 8 מתחת לנקודת ההתחלה, ו־<span class="tex">77 - 8 = 69</span>.</div></li>
+    </svg><div><strong>המסגרת החיצונית.</strong> Ortho ו־Endpoint. Line מנקודה פנויה: למעלה <code>69</code>, ימינה <code>101</code>, למטה <code>69</code>, ו־<kbd>Enter</kbd>. התחתית נשארת פתוחה. 69 ולא 77: הקשת התחתונה תוסיף עוד 8 מתחת לנקודת ההתחלה, ו־<span class="tex">77 - 8 = 69</span>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית כורסה משלב 1" href="assets/apartment-sim/index.html?exercise=armchair#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="armchair-2"><svg class="dia st" viewBox="-5 -89.7 134 104.5" role="img" aria-label="שלב 2: קו עזר 16, ואז למעלה 53, ימינה 69, למטה 53">
       <polyline class="cad-old" points="0,0 0,-84.7 124,-84.7 124,0"/>
       <line class="cad-aux-new" x1="0" y1="0" x2="19.6" y2="0"/>
       <polyline class="cad-new" points="19.6,0 19.6,-65.1 104.4,-65.1 104.4,0"/>
-    </svg><div><strong>המסגרת הפנימית.</strong> <kbd>Enter</kbd> מפעיל שוב את Line, מהקצה התחתון של הקו השמאלי: ימינה <code>16</code>, קו עזר לעובי המסגרת; ואז למעלה <code>53</code>, ימינה <code>69</code>, למטה <code>53</code>. <span class="tex">53 = 69 - 16</span>, ו־<span class="tex">69 = 101 - 2 \cdot 16</span>.</div></li>
+    </svg><div><strong>המסגרת הפנימית.</strong> <kbd>Enter</kbd> מפעיל שוב את Line, מהקצה התחתון של הקו השמאלי: ימינה <code>16</code>, קו עזר לעובי המסגרת; ואז למעלה <code>53</code>, ימינה <code>69</code>, למטה <code>53</code>. <span class="tex">53 = 69 - 16</span>, ו־<span class="tex">69 = 101 - 2 \cdot 16</span>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית כורסה משלב 2" href="assets/apartment-sim/index.html?exercise=armchair#s2">▶ הדמיה משלב 2</a></div></li>
     <li id="armchair-3"><svg class="dia st" viewBox="-5 -89.7 134 104.5" role="img" aria-label="שלב 3: מוחקים את קו העזר">
       <polyline class="cad-old" points="0,0 0,-84.7 124,-84.7 124,0"/>
       <polyline class="cad-old" points="19.6,0 19.6,-65.1 104.4,-65.1 104.4,0"/>
       <line class="cad-del" x1="0" y1="0" x2="19.6" y2="0"/>
-    </svg><div><strong>מוחקים את קו העזר</strong> הקצר שלמטה: לוחצים עליו ו־<kbd>Delete</kbd>.</div></li>
+    </svg><div><strong>מוחקים את קו העזר</strong> הקצר שלמטה: לוחצים עליו ו־<kbd>Delete</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית כורסה משלב 3" href="assets/apartment-sim/index.html?exercise=armchair#s3">▶ הדמיה משלב 3</a></div></li>
     <li id="armchair-4"><svg class="dia st" viewBox="-5 -89.7 134 104.5" role="img" aria-label="שלב 4: Fillet R19 בשתי הפינות החיצוניות">
       <polyline class="cad-old" points="19.6,0 19.6,-65.1 104.4,-65.1 104.4,0"/>
       <polyline class="cad-new" points="0,0 0,-61.4"/>
@@ -1814,7 +1845,7 @@
       <line class="cad-new" x1="23.3" y1="-84.7" x2="100.7" y2="-84.7"/>
       <path class="cad-new" d="M124 -61.4 A23.3 23.3 0 0 0 100.7 -84.7"/>
       <polyline class="cad-new" points="124,-61.4 124,0"/>
-    </svg><div><strong>Fillet R19.</strong> הכפתור עם הפינה המעוגלת; אם מופיע Chamfer, פותחים את החץ שלידו. בשורת הפקודה: <samp>Trim</samp> ואז <samp>Trim</samp>, Radius <code>19</code>, ו־Multiple, כדי לעגל כמה פינות ברצף. בכל פינה לוחצים על שני הקווים, קרוב לפינה: הקו החיצוני השמאלי ליד ראשו, ואז הקו העליון לידו; וכך בימין.</div></li>
+    </svg><div><strong>Fillet R19.</strong> הכפתור עם הפינה המעוגלת; אם מופיע Chamfer, פותחים את החץ שלידו. בשורת הפקודה: <samp>Trim</samp> ואז <samp>Trim</samp>, Radius <code>19</code>, ו־Multiple, כדי לעגל כמה פינות ברצף. בכל פינה לוחצים על שני הקווים, קרוב לפינה: הקו החיצוני השמאלי ליד ראשו, ואז הקו העליון לידו; וכך בימין.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית כורסה משלב 4" href="assets/apartment-sim/index.html?exercise=armchair#s4">▶ הדמיה משלב 4</a></div></li>
     <li id="armchair-5"><svg class="dia st" viewBox="-5 -89.7 134 104.5" role="img" aria-label="שלב 5: Fillet R3 בשתי הפינות הפנימיות">
       <polyline class="cad-old" points="0,0 0,-61.4"/>
       <path class="cad-old" d="M23.3 -84.7 A23.3 23.3 0 0 0 0 -61.4"/>
@@ -1826,7 +1857,7 @@
       <line class="cad-new" x1="23.3" y1="-65.1" x2="100.7" y2="-65.1"/>
       <path class="cad-new" d="M104.4 -61.4 A3.7 3.7 0 0 0 100.7 -65.1"/>
       <polyline class="cad-new" points="104.4,-61.4 104.4,0"/>
-    </svg><div><strong>Fillet R3.</strong> עדיין ב־Fillet: Radius <code>3</code>, ושתי הפינות הפנימיות באותה דרך. זום בגלגלת עוזר להבדיל בין הקו הפנימי לחיצוני.</div></li>
+    </svg><div><strong>Fillet R3.</strong> עדיין ב־Fillet: Radius <code>3</code>, ושתי הפינות הפנימיות באותה דרך. זום בגלגלת עוזר להבדיל בין הקו הפנימי לחיצוני.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית כורסה משלב 5" href="assets/apartment-sim/index.html?exercise=armchair#s5">▶ הדמיה משלב 5</a></div></li>
     <li id="armchair-6"><svg class="dia st" viewBox="-5 -89.7 134 104.5" role="img" aria-label="שלב 6: Fillet בין קווים מקבילים: חצי מעגל R8">
       <polyline class="cad-old" points="0,0 0,-61.4"/>
       <path class="cad-old" d="M23.3 -84.7 A23.3 23.3 0 0 0 0 -61.4"/>
@@ -1840,7 +1871,7 @@
       <polyline class="cad-old" points="104.4,-61.4 104.4,0"/>
       <path class="cad-new" d="M0 0 A9.8 9.8 0 0 0 19.6 0"/>
       <path class="cad-new" d="M104.4 0 A9.8 9.8 0 0 0 124 0"/>
-    </svg><div><strong>סוגרים את הידיות.</strong> עדיין ב־Fillet: הקו החיצוני השמאלי ליד תחתיתו, ואז הקו הפנימי השמאלי ליד תחתיתו. הקווים מקבילים ו־16 זה מזה, ולכן Fillet בונה ביניהם חצי מעגל R8 לבד, גם אם הרדיוס האחרון היה 3. כך גם בימין, ו־<kbd>Enter</kbd> לסיום.</div></li>
+    </svg><div><strong>סוגרים את הידיות.</strong> עדיין ב־Fillet: הקו החיצוני השמאלי ליד תחתיתו, ואז הקו הפנימי השמאלי ליד תחתיתו. הקווים מקבילים ו־16 זה מזה, ולכן Fillet בונה ביניהם חצי מעגל R8 לבד, גם אם הרדיוס האחרון היה 3. כך גם בימין, ו־<kbd>Enter</kbd> לסיום.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית כורסה משלב 6" href="assets/apartment-sim/index.html?exercise=armchair#s6">▶ הדמיה משלב 6</a></div></li>
     <li id="armchair-7"><svg class="dia st" viewBox="-5 -89.7 134 104.5" role="img" aria-label="שלב 7: קווי עזר 3 ו־3, ואז Rectangle 63 על 47">
       <polyline class="cad-old" points="0,0 0,-61.4"/>
       <path class="cad-old" d="M23.3 -84.7 A23.3 23.3 0 0 0 0 -61.4"/>
@@ -1858,7 +1889,7 @@
       <line class="cad-aux-new" x1="23.3" y1="0" x2="23.3" y2="-3.7"/>
       <circle class="vx" cx="23.3" cy="-3.7" r="3.4"/>
       <polygon class="cad-new" points="23.3,-3.7 100.7,-3.7 100.7,-61.4 23.3,-61.4"/>
-    </svg><div><strong>המושב.</strong> Line מהקצה התחתון של הקו הפנימי השמאלי, במקום שבו הוא פוגש את הקשת: ימינה <code>3</code>, למעלה <code>3</code>, קווי עזר. Rectangle: בשורת הפקודה <samp>Fillet</samp> <code>0</code>, לפינות חדות; פינה ראשונה בקצה קווי העזר; Dimensions: Length <code>63</code>, Width <code>47</code>; ולחיצה אחת בצד שבו המלבן צריך להיפתח.</div></li>
+    </svg><div><strong>המושב.</strong> Line מהקצה התחתון של הקו הפנימי השמאלי, במקום שבו הוא פוגש את הקשת: ימינה <code>3</code>, למעלה <code>3</code>, קווי עזר. Rectangle: בשורת הפקודה <samp>Fillet</samp> <code>0</code>, לפינות חדות; פינה ראשונה בקצה קווי העזר; Dimensions: Length <code>63</code>, Width <code>47</code>; ולחיצה אחת בצד שבו המלבן צריך להיפתח.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית כורסה משלב 7" href="assets/apartment-sim/index.html?exercise=armchair#s7">▶ הדמיה משלב 7</a></div></li>
     <li id="armchair-8"><svg class="dia st" viewBox="-5 -89.7 134 104.5" role="img" aria-label="שלב 8: מוחקים את קווי העזר">
       <polyline class="cad-old" points="0,0 0,-61.4"/>
       <path class="cad-old" d="M23.3 -84.7 A23.3 23.3 0 0 0 0 -61.4"/>
@@ -1875,7 +1906,7 @@
       <polygon class="cad-old" points="23.3,-3.7 100.7,-3.7 100.7,-61.4 23.3,-61.4"/>
       <line class="cad-del" x1="19.6" y1="0" x2="23.3" y2="0"/>
       <line class="cad-del" x1="23.3" y1="0" x2="23.3" y2="-3.7"/>
-    </svg><div><strong>מוחקים את שני קווי העזר</strong> הקטנים ב־<kbd>Delete</kbd> ושומרים: <kbd>Ctrl+S</kbd>.</div></li>
+    </svg><div><strong>מוחקים את שני קווי העזר</strong> הקטנים ב־<kbd>Delete</kbd> ושומרים: <kbd>Ctrl+S</kbd>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית כורסה משלב 8" href="assets/apartment-sim/index.html?exercise=armchair#s8">▶ הדמיה משלב 8</a></div></li>
   </ol>
   <p class="callout" id="rect-dims"><strong>ב־Rectangle, Length הוא האורך בכיוון ימין־שמאל, ו־Width הוא הגובה.</strong> הלחיצה האחרונה רק בוחרת לאיזה צד המלבן נפתח; המידות כבר נקבעו, ואין צורך לכוון אותן בעין.</p>
   <p class="note" id="armchair-check"><strong>בדיקה:</strong> 101 על 77, ועובי 16. שתי פינות חיצוניות R19, שתי פנימיות R3, ושתי תחתיות R8. המושב 63 על 47, 3 מהמסגרת מכל צד, ו־11 מעל הנקודה הנמוכה של הידיות: <span class="tex">8 + 3 = 11</span>. בין הידיות אין קו שסוגר את המסגרת. אם Fillet יצר קשת בצד הלא נכון: <kbd>Ctrl+Z</kbd>, ובוחרים את הקווים קרוב לפינה הרצויה.</p>
@@ -1883,6 +1914,8 @@
 
 <section id="sofas" data-title="שיעורי בית: ספות של שניים ושלושה">
   <h2>שיעורי בית | ספות של שני מושבים ושלושה</h2>
+  <p>נסו לחשב את רוחב הספה לפני פתיחת ההדמיה. כל מקום נוסף דורש מושב ברוחב 63 ועוד רווח של 3. את הידיות סופרים פעם אחת לכל הספה.</p>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ספה לשניים" href="assets/apartment-sim/index.html?exercise=sofa-2">▶ הדמיה · ספה לשניים</a> <a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ספה לשלושה" href="assets/apartment-sim/index.html?exercise=sofa-3">▶ הדמיה · ספה לשלושה</a></p>
   <p class="source">החוברת, דף 13, הציורים השלישי והרביעי</p>
   <p class="lead">אותה מסגרת ואותם רדיוסים כמו בכורסה. משתנים רק רוחב המסגרת ומספר המושבים.</p>
   <div class="table-wrap" id="sofa-widths">
@@ -1895,6 +1928,7 @@
       </tbody>
     </table>
   </div>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית העתקת המושב השני" href="assets/apartment-sim/index.html?exercise=sofa-2#s9">▶ העתקת המושב השני</a> <a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית מערך של שלושה מושבים" href="assets/apartment-sim/index.html?exercise=sofa-3#s9">▶ מערך של שלושה מושבים</a></p>
   <p id="sofa-rule">ברוחב הפנימי יש 3 בכל צד, 63 לכל מושב, ו־3 בין שני מושבים. עם <span class="tex">n</span> מושבים:</p>
   <div class="table-wrap">
     <table class="data">
@@ -2121,6 +2155,8 @@
 
 <section id="cushions" data-title="שיעורי בית: ספה עם כריות">
   <h2>שיעורי בית | ספה עם כריות</h2>
+  <p>נסו לבנות צד אחד ולבחור בנפרד את הכריות ואת הידית. הכריות עוברות ברוחב מושב אחד. הידית צריכה להגיע מעבר לשני המושבים.</p>
+  <p><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ספה עם כריות" href="assets/apartment-sim/index.html?exercise=cushions">▶ הדמיה · ספה עם כריות</a></p>
   <p class="source">החוברת, דף 13, הציור הראשון</p>
   <p class="lead">כרית גדולה, שתי כריות צרות וידית, מעוגלות ב־Fillet, ואז מעתיקים ימינה. כדאי לשים לב למידה הקטנה 1.5, הצפופה ליד ה־13.</p>
   <figure class="figure narrow" id="cushions-final">
@@ -2267,21 +2303,21 @@
     <li id="cushions-1"><svg class="dia st" viewBox="-15.6 -76.8 134 81.8" role="img" aria-label="שלב 1: Rectangle 63 על 64">
       <polygon class="cad-new" points="0,0 51.4,0 51.4,-52.2 0,-52.2"/>
       <circle class="vx" cx="0" cy="0" r="3.4"/>
-    </svg><div><strong>הכרית הגדולה.</strong> Rectangle; בשורת הפקודה <samp>Fillet</samp> <code>0</code>. פינה ראשונה במקום פנוי, הפינה השמאלית התחתונה; Dimensions: <code>63</code> ו־<code>64</code>; לחיצה ימינה ולמעלה.</div></li>
+    </svg><div><strong>הכרית הגדולה.</strong> Rectangle; בשורת הפקודה <samp>Fillet</samp> <code>0</code>. פינה ראשונה במקום פנוי, הפינה השמאלית התחתונה; Dimensions: <code>63</code> ו־<code>64</code>; לחיצה ימינה ולמעלה.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ספה עם כריות משלב 1" href="assets/apartment-sim/index.html?exercise=cushions#s1">▶ הדמיה משלב 1</a></div></li>
     <li id="cushions-2"><svg class="dia st" viewBox="-15.6 -76.8 134 81.8" role="img" aria-label="שלב 2: קווי עזר: 14 ו־1.5 למעלה, 13 ו־3 משמאל">
       <polygon class="cad-old" points="0,0 51.4,0 51.4,-52.2 0,-52.2"/>
       <line class="cad-aux-new" x1="0" y1="-52.2" x2="0" y2="-63.6"/>
       <line class="cad-aux-new" x1="0" y1="-63.6" x2="1.2" y2="-63.6"/>
       <line class="cad-aux-new" x1="0" y1="0" x2="-10.6" y2="0"/>
       <line class="cad-aux-new" x1="-10.6" y1="0" x2="-10.6" y2="-2.4"/>
-    </svg><div><strong>קווי עזר.</strong> Line מהפינה השמאלית העליונה: למעלה <code>14</code>, ימינה <code>1.5</code>. ומהפינה השמאלית התחתונה: שמאלה <code>13</code>, למעלה <code>3</code>. ה־1.5: כרית ברוחב 60 ממורכזת מעל כרית ברוחב 63, וההפרש 3 מתחלק לשני הצדדים. ה־3: תחתית הידית 3 מעל תחתית הכרית.</div></li>
+    </svg><div><strong>קווי עזר.</strong> Line מהפינה השמאלית העליונה: למעלה <code>14</code>, ימינה <code>1.5</code>. ומהפינה השמאלית התחתונה: שמאלה <code>13</code>, למעלה <code>3</code>. ה־1.5: כרית ברוחב 60 ממורכזת מעל כרית ברוחב 63, וההפרש 3 מתחלק לשני הצדדים. ה־3: תחתית הידית 3 מעל תחתית הכרית.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ספה עם כריות משלב 2" href="assets/apartment-sim/index.html?exercise=cushions#s2">▶ הדמיה משלב 2</a></div></li>
     <li id="cushions-3"><svg class="dia st" viewBox="-15.6 -76.8 134 81.8" role="img" aria-label="שלב 3: Fillet: R4 למעלה, R6 למטה">
       <line class="cad-aux" x1="0" y1="-52.2" x2="0" y2="-63.6"/>
       <line class="cad-aux" x1="0" y1="-63.6" x2="1.2" y2="-63.6"/>
       <line class="cad-aux" x1="0" y1="0" x2="-10.6" y2="0"/>
       <line class="cad-aux" x1="-10.6" y1="0" x2="-10.6" y2="-2.4"/>
       <path class="cad-new" d="M4.9 0 L46.5 0 A4.9 4.9 0 0 0 51.4 -4.9 L51.4 -48.9 A3.3 3.3 0 0 0 48.1 -52.2 L3.3 -52.2 A3.3 3.3 0 0 0 0 -48.9 L0 -4.9 A4.9 4.9 0 0 0 4.9 0 Z"/>
-    </svg><div><strong>Fillet לכרית הגדולה.</strong> Trim, Radius <code>4</code>, Multiple: שתי הפינות העליונות. Radius <code>6</code>: שתי התחתונות. קווי העזר נשארים בינתיים: הם שומרים נקודות התחלה מדויקות גם אחרי שהפינות מתעגלות.</div></li>
+    </svg><div><strong>Fillet לכרית הגדולה.</strong> Trim, Radius <code>4</code>, Multiple: שתי הפינות העליונות. Radius <code>6</code>: שתי התחתונות. קווי העזר נשארים בינתיים: הם שומרים נקודות התחלה מדויקות גם אחרי שהפינות מתעגלות.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ספה עם כריות משלב 3" href="assets/apartment-sim/index.html?exercise=cushions#s3">▶ הדמיה משלב 3</a></div></li>
     <li id="cushions-4"><svg class="dia st" viewBox="-15.6 -76.8 134 81.8" role="img" aria-label="שלב 4: כרית 60 על 14 וכרית 60 על 10, Polyline R4">
       <line class="cad-aux" x1="0" y1="-52.2" x2="0" y2="-63.6"/>
       <line class="cad-aux" x1="0" y1="-63.6" x2="1.2" y2="-63.6"/>
@@ -2291,7 +2327,7 @@
       <path class="cad-new" d="M4.5 -52.2 L46.9 -52.2 A3.3 3.3 0 0 0 50.2 -55.5 L50.2 -60.4 A3.3 3.3 0 0 0 46.9 -63.6 L4.5 -63.6 A3.3 3.3 0 0 0 1.2 -60.4 L1.2 -55.5 A3.3 3.3 0 0 0 4.5 -52.2 Z"/>
       <path class="cad-new" d="M4.5 -63.6 L46.9 -63.6 A3.3 3.3 0 0 0 50.2 -66.9 L50.2 -68.5 A3.3 3.3 0 0 0 46.9 -71.8 L4.5 -71.8 A3.3 3.3 0 0 0 1.2 -68.5 L1.2 -66.9 A3.3 3.3 0 0 0 4.5 -63.6 Z"/>
       <circle class="vx" cx="1.2" cy="-63.6" r="3.4"/>
-    </svg><div><strong>שתי הכריות הצרות.</strong> Rectangle מהקצה הימני של קו העזר העליון: <code>60</code> על <code>14</code>, ימינה ולמטה. Fillet, Radius <code>4</code>, ובשורת הפקודה <strong>Polyline</strong>, ולחיצה על צלע של המלבן: ארבע הפינות מתעגלות יחד. שוב מאותה נקודה: <code>60</code> על <code>10</code>, ימינה ולמעלה, ו־Polyline R4.</div></li>
+    </svg><div><strong>שתי הכריות הצרות.</strong> Rectangle מהקצה הימני של קו העזר העליון: <code>60</code> על <code>14</code>, ימינה ולמטה. Fillet, Radius <code>4</code>, ובשורת הפקודה <strong>Polyline</strong>, ולחיצה על צלע של המלבן: ארבע הפינות מתעגלות יחד. שוב מאותה נקודה: <code>60</code> על <code>10</code>, ימינה ולמעלה, ו־Polyline R4.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ספה עם כריות משלב 4" href="assets/apartment-sim/index.html?exercise=cushions#s4">▶ הדמיה משלב 4</a></div></li>
     <li id="cushions-5"><svg class="dia st" viewBox="-15.6 -76.8 134 81.8" role="img" aria-label="שלב 5: ידית 13 על 77, Polyline R6; מוחקים את קווי העזר">
       <path class="cad-old" d="M4.9 0 L46.5 0 A4.9 4.9 0 0 0 51.4 -4.9 L51.4 -48.9 A3.3 3.3 0 0 0 48.1 -52.2 L3.3 -52.2 A3.3 3.3 0 0 0 0 -48.9 L0 -4.9 A4.9 4.9 0 0 0 4.9 0 Z"/>
       <path class="cad-old" d="M4.5 -52.2 L46.9 -52.2 A3.3 3.3 0 0 0 50.2 -55.5 L50.2 -60.4 A3.3 3.3 0 0 0 46.9 -63.6 L4.5 -63.6 A3.3 3.3 0 0 0 1.2 -60.4 L1.2 -55.5 A3.3 3.3 0 0 0 4.5 -52.2 Z"/>
@@ -2301,7 +2337,7 @@
       <line class="cad-del" x1="0" y1="0" x2="-10.6" y2="0"/>
       <line class="cad-del" x1="-10.6" y1="0" x2="-10.6" y2="-2.4"/>
       <path class="cad-new" d="M-5.7 -2.4 L-4.9 -2.4 A4.9 4.9 0 0 0 0 -7.3 L0 -60.4 A4.9 4.9 0 0 0 -4.9 -65.3 L-5.7 -65.3 A4.9 4.9 0 0 0 -10.6 -60.4 L-10.6 -7.3 A4.9 4.9 0 0 0 -5.7 -2.4 Z"/>
-    </svg><div><strong>הידית.</strong> מוחקים את קווי העזר שמעל הכרית. Rectangle מהקצה העליון של קו העזר השמאלי: <code>13</code> על <code>77</code>, ימינה ולמעלה. מוחקים את קווי העזר שמתחת לידית, ו־Fillet Radius <code>6</code> עם Polyline.</div></li>
+    </svg><div><strong>הידית.</strong> מוחקים את קווי העזר שמעל הכרית. Rectangle מהקצה העליון של קו העזר השמאלי: <code>13</code> על <code>77</code>, ימינה ולמעלה. מוחקים את קווי העזר שמתחת לידית, ו־Fillet Radius <code>6</code> עם Polyline.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ספה עם כריות משלב 5" href="assets/apartment-sim/index.html?exercise=cushions#s5">▶ הדמיה משלב 5</a></div></li>
     <li id="cushions-6"><svg class="dia st" viewBox="-15.6 -76.8 134 81.8" role="img" aria-label="שלב 6: Copy לשלוש הכריות, 63 ימינה">
       <path class="cad-old" d="M4.9 0 L46.5 0 A4.9 4.9 0 0 0 51.4 -4.9 L51.4 -48.9 A3.3 3.3 0 0 0 48.1 -52.2 L3.3 -52.2 A3.3 3.3 0 0 0 0 -48.9 L0 -4.9 A4.9 4.9 0 0 0 4.9 0 Z"/>
       <path class="cad-old" d="M4.5 -52.2 L46.9 -52.2 A3.3 3.3 0 0 0 50.2 -55.5 L50.2 -60.4 A3.3 3.3 0 0 0 46.9 -63.6 L4.5 -63.6 A3.3 3.3 0 0 0 1.2 -60.4 L1.2 -55.5 A3.3 3.3 0 0 0 4.5 -52.2 Z"/>
@@ -2310,7 +2346,7 @@
       <path class="cad-new" d="M56.3 0 L97.9 0 A4.9 4.9 0 0 0 102.8 -4.9 L102.8 -48.9 A3.3 3.3 0 0 0 99.5 -52.2 L54.7 -52.2 A3.3 3.3 0 0 0 51.4 -48.9 L51.4 -4.9 A4.9 4.9 0 0 0 56.3 0 Z"/>
       <path class="cad-new" d="M55.9 -52.2 L98.3 -52.2 A3.3 3.3 0 0 0 101.6 -55.5 L101.6 -60.4 A3.3 3.3 0 0 0 98.3 -63.6 L55.9 -63.6 A3.3 3.3 0 0 0 52.6 -60.4 L52.6 -55.5 A3.3 3.3 0 0 0 55.9 -52.2 Z"/>
       <path class="cad-new" d="M55.9 -63.6 L98.3 -63.6 A3.3 3.3 0 0 0 101.6 -66.9 L101.6 -68.5 A3.3 3.3 0 0 0 98.3 -71.8 L55.9 -71.8 A3.3 3.3 0 0 0 52.6 -68.5 L52.6 -66.9 A3.3 3.3 0 0 0 55.9 -63.6 Z"/>
-    </svg><div><strong>Copy לכריות.</strong> לוחצים על צלע של כל אחת משלוש הכריות; מלבן של Rectangle הוא אובייקט אחד. <kbd>Enter</kbd>, נקודת בסיס בפינה, Ortho, ימינה <code>63</code> ו־<kbd>Enter</kbd>, ו־<kbd>Esc</kbd> לסיום.</div></li>
+    </svg><div><strong>Copy לכריות.</strong> לוחצים על צלע של כל אחת משלוש הכריות; מלבן של Rectangle הוא אובייקט אחד. <kbd>Enter</kbd>, נקודת בסיס בפינה, Ortho, ימינה <code>63</code> ו־<kbd>Enter</kbd>, ו־<kbd>Esc</kbd> לסיום.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ספה עם כריות משלב 6" href="assets/apartment-sim/index.html?exercise=cushions#s6">▶ הדמיה משלב 6</a></div></li>
     <li id="cushions-7"><svg class="dia st" viewBox="-15.6 -76.8 134 81.8" role="img" aria-label="שלב 7: Copy לידית, 139 ימינה">
       <path class="cad-old" d="M4.9 0 L46.5 0 A4.9 4.9 0 0 0 51.4 -4.9 L51.4 -48.9 A3.3 3.3 0 0 0 48.1 -52.2 L3.3 -52.2 A3.3 3.3 0 0 0 0 -48.9 L0 -4.9 A4.9 4.9 0 0 0 4.9 0 Z"/>
       <path class="cad-old" d="M4.5 -52.2 L46.9 -52.2 A3.3 3.3 0 0 0 50.2 -55.5 L50.2 -60.4 A3.3 3.3 0 0 0 46.9 -63.6 L4.5 -63.6 A3.3 3.3 0 0 0 1.2 -60.4 L1.2 -55.5 A3.3 3.3 0 0 0 4.5 -52.2 Z"/>
@@ -2320,7 +2356,7 @@
       <path class="cad-old" d="M55.9 -52.2 L98.3 -52.2 A3.3 3.3 0 0 0 101.6 -55.5 L101.6 -60.4 A3.3 3.3 0 0 0 98.3 -63.6 L55.9 -63.6 A3.3 3.3 0 0 0 52.6 -60.4 L52.6 -55.5 A3.3 3.3 0 0 0 55.9 -52.2 Z"/>
       <path class="cad-old" d="M55.9 -63.6 L98.3 -63.6 A3.3 3.3 0 0 0 101.6 -66.9 L101.6 -68.5 A3.3 3.3 0 0 0 98.3 -71.8 L55.9 -71.8 A3.3 3.3 0 0 0 52.6 -68.5 L52.6 -66.9 A3.3 3.3 0 0 0 55.9 -63.6 Z"/>
       <path class="cad-new" d="M107.7 -2.4 L108.5 -2.4 A4.9 4.9 0 0 0 113.4 -7.3 L113.4 -60.4 A4.9 4.9 0 0 0 108.5 -65.3 L107.7 -65.3 A4.9 4.9 0 0 0 102.8 -60.4 L102.8 -7.3 A4.9 4.9 0 0 0 107.7 -2.4 Z"/>
-    </svg><div><strong>Copy לידית:</strong> ימינה <code>139</code>, כי <span class="tex">63 + 63 + 13 = 139</span>.</div></li>
+    </svg><div><strong>Copy לידית:</strong> ימינה <code>139</code>, כי <span class="tex">63 + 63 + 13 = 139</span>.<br><a class="btn" data-apartment-player aria-haspopup="dialog" aria-label="הדמיית ספה עם כריות משלב 7" href="assets/apartment-sim/index.html?exercise=cushions#s7">▶ הדמיה משלב 7</a></div></li>
   </ol>
   <p class="callout" id="polyline-fillet"><strong>Polyline ב־Fillet מעגל את כל המלבן בפעולה אחת,</strong> כשכל הפינות באותו רדיוס. בכרית הגדולה, עם R4 למעלה ו־R6 למטה, מעגלים פינה אחר פינה.</p>
   <p class="note" id="cushions-check"><strong>בדיקה:</strong> שמונה חלקים: שתי כריות גדולות 63 על 64, שתי כריות 60 על 14, שתיים 60 על 10, ושתי ידיות 13 על 77 בפינות R6. רוחב כולל <span class="tex">13 + 63 + 63 + 13 = 152</span>, וגובה <span class="tex">64 + 14 + 10 = 88</span>. מספר אחרי R הוא רדיוס: כמה גדול העיגול בפינה.</p>
@@ -2392,7 +2428,7 @@
 <footer class="lesson-sources" id="sources">
   <h2>מקורות</h2>
   <ul>
-    <li>סיכום השיעור ״לומדים דרך הכפתורים״, AutoCAD 2021, עודכן ב־11.11.2026. תאריך השיעור עצמו לא צוין.</li>
+    <li>הקלטת השיעור מ־10.11.2026 וסיכום ״לומדים דרך הכפתורים״ שעודכן למחרת. נקודות הזמן מציינות רגעים שבהם רואים את הדף בהקלטה. רצפי הלחיצות בהדמיות שוחזרו לפי הסיכום והמידות. מיקום הסמלים וערכי הפתיחה עשויים להשתנות בין גרסאות וקבצים.</li>
     <li>החוברת של הקורס: דף 9 (ארבעה מעגלים; מסגרת, מעוין ומעגלים), דף 10 (ארבע דלתות; קשתות וזוויות; ראש מעוגל), דף 11 (צורה אחת ואז חמש; לולאות), דף 12 (פלוסים; צורות I; שני U), דף 13 (כורסה ושלוש ספות).</li>
     <li>בדף 13 נעשתה בכיתה הכורסה, הציור השני; הציורים הראשון, השלישי והרביעי הם שיעורי הבית. סדר הבנייה בסיכום הוא הסבר לתרגול לפי מידות הדף, לא תיעוד של כל לחיצה בכיתה.</li>
   </ul>
@@ -2553,6 +2589,30 @@
     "a": false,
     "explain": "לא. Esc עוצר פעולה שמתבצעת עכשיו; Ctrl+Z מבטל פעולה שהושלמה.",
     "ref": "keys2"
+  },
+  {
+    "q": "אם ארבע הלולאות נמצאות במקומות הנכונים אבל כולן פונות למעלה, כדאי לבדוק את Rotate Items.",
+    "a": true,
+    "explain": "מרכז המערך קובע את מיקום העותקים. הפעלת Rotate Items מסובבת גם את הצורה עצמה בכל רבע סיבוב.",
+    "ref": "loops-5"
+  },
+  {
+    "q": "בהעתקת שלוש הכריות והידית הימנית אפשר להשתמש באותו מרחק העתקה.",
+    "a": false,
+    "explain": "את שלוש הכריות מעתיקים יחד 63 ימינה. מהידית השמאלית עד אותה נקודה בידית הימנית עוברים שני מושבים ועוד רוחב ידית, ובסך הכול 139.",
+    "ref": "cushions-7"
+  },
+  {
+    "q": "כדי לקבוע את מרכז הראש המעוגל חייבים ללחוץ על אמצע הבסיס.",
+    "a": false,
+    "explain": "מרחפים על האמצע ועל ראש הדופן כדי לקלוט את שתי הנקודות למעקב. לוחצים רק במפגש המסלולים.",
+    "ref": "head-2"
+  },
+  {
+    "q": "כדי להפוך כורסה ברוחב 101 לספה לשלושה מוסיפים פעמיים 66.",
+    "a": true,
+    "explain": "לכל מושב נוסף נדרשות 63 יחידות ועוד 3 לרווח. הרוחב הסופי הוא 233.",
+    "ref": "sofas"
   }
 ]
 </script>

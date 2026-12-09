@@ -1978,3 +1978,19 @@ html:has(.formula-window[open]) { overflow: hidden; }
   #homework .cad-grid svg, #snap-boards .snap-sheet {max-height:88mm}
   #snap-boards h3 {break-after:avoid}
 }
+
+/* Drawing lesson 2 keeps the short exercise controls together on narrow screens.
+   In print the dimensioned drawings and the written steps stand on their own. */
+body:has(#p9-circles) a[data-apartment-player][href*="?exercise="] {
+  margin-block: .35rem;
+  white-space: normal;
+}
+body:has(#p9-circles) li a[data-apartment-player][href*="?exercise="] {
+  font-size: .9rem;
+  padding: .5rem .85rem;
+  min-height: 44px;
+}
+@media print {
+  body:has(#p9-circles) :is(.site-contact,.lesson-nav,.to-list,p:has(> a[data-apartment-player][href*="?exercise="]),br:has(+ a[data-apartment-player])) { display: none; }
+  :is(#fan-lines,#doors-table,#sofa-widths,#status-keys) { break-inside: avoid; }
+}

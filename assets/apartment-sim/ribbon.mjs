@@ -226,7 +226,23 @@ function arrayRibbon(frame){
   groups.forEach((g,i)=>{art+='<g transform="translate('+(159*i)+' 57)">'+g+'</g>';});
   return {art,h:145,tab,active:{name:tab,art:groups[index],x:index*159,w:index===3?100:158}};
 }
+function polarRibbon(frame){
+  const [items,angle,rotate]=frame.polarFields,k=frame.activeField,tab='Array Creation';
+  const groups=['Items','Fill Angle','Rotate Items','Close Array'].map((name,i)=>{
+    const active=i===k;
+    let content=box(0,0,145,88,'#354559')+label(72,73,name,13,'middle');
+    if(i<2)content+=box(17,15,111,26,active?'#106aa4':'#202b38',active?gold:'#63748a')+
+      label(72,33,String(i?angle:items),15,'middle');
+    else if(i===2)content+=box(52,9,40,38,rotate?'#106aa4':'#202b38')+stroke('M61 30a12 12 0 1 1 18 9 M60 22l1 9 8-4',blue,2);
+    else content+=stroke('M56 25l10 11 22-24','#88d684',5);
+    return content+(active?aim(72,28,60,24):'');
+  });
+  let art=topChrome(tab,'',frame.documentName,frame)+box(0,57,ribbonW,88,'#304055');
+  groups.forEach((g,i)=>{art+='<g transform="translate('+(146*i)+' 57)">'+g+'</g>';});
+  return {art,h:145,tab,active:{name:tab,art:groups[k],x:k*146,w:145}};
+}
 function drawings(frame) {
+  if(frame.polarFields)return polarRibbon(frame);
   if(frame.arrayFields)return arrayRibbon(frame);
   const tab=['Annotate','Hatch Creation','Hatch Editor','Block Editor'].includes(frame.tab)?frame.tab:'Home';
   const groups=tab.startsWith('Hatch')?hatchGroups(frame):tab==='Block Editor'?editorGroups:tab==='Home'?groupHome:groupAnnotate;
@@ -304,7 +320,7 @@ export function mountRibbon(root) {
     }
   });
   return frame=>{
-    const next=[frame.tab,frame.tool,frame.target==='tool',frame.dropdown||frame.dropDown,frame.layer,frame.documentName,frame.spacing,frame.typingSpacing,frame.editingBlock,frame.readOnly,frame.arrayFields,frame.activeField].join('|');
+    const next=[frame.tab,frame.tool,frame.target==='tool',frame.dropdown||frame.dropDown,frame.layer,frame.documentName,frame.spacing,frame.typingSpacing,frame.editingBlock,frame.readOnly,frame.arrayFields,frame.polarFields,frame.activeField].join('|');
     if(next===key)return;
     key=next;
     latest=drawings(frame);

@@ -3,10 +3,10 @@ import {svg as screenSVG} from './workshop-svg.mjs';
 // World coordinates are in centimetres, with +Y pointing up. SVG text stays upright.
 import {newDrawingDiagram,saveDrawingDiagram} from './new-drawing.mjs?v=save-pair1';
 import {layerManager,layerMenu} from './layers.mjs?v=short3';
-import {mountRibbon} from './ribbon.mjs?v=lesson1b';
+import {mountRibbon} from './ribbon.mjs?v=lesson2';
 import {updateStatus} from './status.mjs?v=dyn-full3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=dyn-compare1';
-import {frames,command,sourceName} from './recording.mjs?v=lesson1b';
+import {frames,command,sourceName} from './recording.mjs?v=lesson2';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -292,7 +292,7 @@ function positionRibbonMenu(){
   host.style.setProperty('--layer-top',(field.bottom-bounds.top-host.clientTop)+'px');
 }
 new ResizeObserver(positionRibbonMenu).observe(find('cadRibbon'));
-const targetSketch=command?.lesson?(await import('./first-lesson.mjs?v=lesson1b'))[command.goal?'constructionSketch':'targetSketch']:null;
+const targetSketch=command?.number===2?(await import('./second-lesson.mjs')).secondSketch:command?.lesson?(await import('./first-lesson.mjs?v=lesson1b'))[command.goal?'constructionSketch':'targetSketch']:null;
 const map=find('map'), canvas=find('canvas');
 find('sourceTab').textContent=sourceName;
 map.setAttribute('viewBox','-120 -720 1160 840');
@@ -396,6 +396,7 @@ function drawingMarkup(index,move){
   }
   if(f.guide)image+=appear('guide','<g stroke-dasharray="5 4" opacity=".85">'+shape(f.guide,'#99edce')+'</g>');
   const unit=f.camera[3]/280, p=cursorPoint(index);
+  for(const point of f.trackingPoints||[])image+='<g transform="translate('+pos(point)+') scale('+unit+')"><path d="M-5 0H5M0 -5V5" stroke="#80ff9c" stroke-width="1.7"/></g>';
   let travel='';
   if(move){
     // The crosshair moves in drawing units, so a line being placed stays attached to it.
@@ -520,7 +521,7 @@ function render(moving){
     step.coordinates=[...canvas.querySelectorAll('[data-dynamic-coordinate]')];
   }
   if(targetSketch){
-    targetSketch(map,command.goal??command.points,f);
+    targetSketch(map,command.goal??command.points,f,command.bounds);
     const small=find('edgePreview');
     small.setAttribute('viewBox',map.getAttribute('viewBox'));
     small.innerHTML=map.innerHTML;

@@ -2,7 +2,7 @@
 import * as apartment from './timeline.mjs?v=dyn-compare1';
 const asked = new URLSearchParams(location.search).get('command');
 const exercise = new URLSearchParams(location.search).get('exercise');
-const lesson = exercise ? (await import('./first-lesson.mjs?v=lesson1b')).firstLesson(exercise) : null;
+const lesson = exercise ? (await import('./first-lesson.mjs?v=lesson1b')).firstLesson(exercise) ?? (await import('./second-lesson.mjs')).secondLesson(exercise) : null;
 const single = lesson || (asked ? (await import('./commands.mjs?v=build5')).recording(asked === 'first-line' ? 'line' : asked) : null);
 const source = single || apartment;
 export const command = single ? single.info : null;
