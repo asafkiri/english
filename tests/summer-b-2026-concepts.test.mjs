@@ -124,3 +124,13 @@ test('all five short questions use their own printed pages and retain the discha
   assert.match(art(8,4,2),/M76 158H284/);
   assert.match(art(8,4,2),/>W2<.*>U2<.*>V2</);
 });
+
+test('the simplified overview places 9 before the split and A only on the bond',()=>{
+  const s=paper[6].prompt;
+  assert.match(s,/M42 35V86H122V109H161V86H351/);
+  assert.match(s,/cx="122" cy="109"/);
+  assert.match(s,/x1="122.0" y1="109.0" x2="122.0" y2="173.0"/);
+  assert.match(s,/y="104.0"[^>]*>9 · PEN</);
+  assert.match(s,/y="137.0"[^>]*>A</);
+  assert.equal((s.match(/width="33" height="9"/g)||[]).length,3);
+});
