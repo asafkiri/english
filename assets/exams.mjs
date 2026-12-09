@@ -1,6 +1,6 @@
-import { withConcepts } from './exam-concepts.mjs?v=summer24a';
+import { withConcepts } from './exam-concepts.mjs?v=reform24a';
 import { enableConceptWindows } from './concept-window.mjs?v=visual4';
-import { attachFormulaSources } from './formula-sources.mjs?v=spring24B2';
+import { attachFormulaSources } from './formula-sources.mjs?v=reform24a';
 
 const root = '#/exams';
 const files = new Map();

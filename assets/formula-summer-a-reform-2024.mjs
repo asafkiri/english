@@ -432,7 +432,7 @@ export function summerAR24Proofs({key, book, rules, card, step}) {
       r`\Delta U_R=\frac{\rho}{FU}\sum_iP_i\ell_i`,
       r`\sum_iP_i\ell_i=10^6\cdot1000\cdot\Re M`),
     step("מבודדים חתך",
-      "כופלים בחתך ומחלקים במפל שנותר להתנגדות. משתמשים במפורש בנתון האלומיניום מהשאלה. עולים לחתך המסחרי הבא.",
+      "כופלים בחתך ומחלקים במפל שנותר להתנגדות. משתמשים בהתנגדות הסגולית 1/34 שניתנה, למרות הכיתוב נחושת בשאלה. עולים לחתך המסחרי הבא.",
       r`F_{\min}=\frac{10^9\Re M}{34U\Delta U_R}`,
       r`F_{\min}\approx\frac{10^9\cdot4.032332}{34\cdot13200\cdot97.4267}\approx92.22\,\mathrm{mm^2}`,
       r`F=95\,\mathrm{mm^2}`));

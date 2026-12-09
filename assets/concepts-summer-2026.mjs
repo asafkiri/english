@@ -9,12 +9,12 @@ const step=(label,h,art,note)=>state(label,svg(h,label+'. '+note,art),note);
 const form=p=>'נוסחאון מה״ט, פברואר 2026, עמ׳ '+p+'.';
 const protection='תקנות הארקות ואמצעי הגנה בפני חישמול במתח עד 1,000 וולט, ';
 const loading='תקנות העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך, ';
-function paperAdd(items,key,sitting){
+function paperAdd(items,key,sitting,questionnaire='90624'){
   return function add(n,page,at,title,intro,states,question,answer,ref='',art,answerTerm){
     const id=key+'-'+n;
     if(!items.has(id))items.set(id,[]);
     items.get(id).push({at,title,intro,states,check:{question,answer,art},answerTerm,
-    book:source('איפה בודקים?', sitting+' · 90624 · שאלה '+n+' · עמ׳ '+page+' בשאלון.',...[ref].filter(Boolean))});
+    book:source('איפה בודקים?', sitting+' · '+questionnaire+' · שאלה '+n+' · עמ׳ '+page+' בשאלון.',...[ref].filter(Boolean))});
   };
 }
 function bars(rows,max,limit){
