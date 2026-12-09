@@ -1,4 +1,4 @@
-import { summerAReform24 } from './concepts-summer-a-reform-2024.mjs?v=reform24a';
+import { summerAReform24 } from './concepts-summer-a-reform-2024.mjs?v=reform24a2';
 import { summerA24 } from './concepts-summer-a-2024.mjs?v=summer24a';
 import { springB24 } from './concepts-spring-b-2024.mjs?v=spring24b';
 import { springA24 } from './concepts-spring-a-2024.mjs?v=spring24a';
