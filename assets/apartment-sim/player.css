@@ -1199,3 +1199,10 @@ main {
 .player-loading { display: none; text-align: center; margin: 2rem auto; }
 body:has(#stepTitle:empty) .player-loading { display: block; }
 body:has(#stepTitle:empty) :is(main, .transport) { visibility: hidden; }
+
+.edge-preview {display:none}
+@media(max-width:760px) {
+  .edge-preview {display:block;float:left;width:27%;margin:0 10px 4px 0;text-align:center;color:#465d72;font-size:.74rem}
+  .edge-preview svg {width:100%;height:64px;display:block}
+  .edge-preview svg * {vector-effect:non-scaling-stroke}
+}

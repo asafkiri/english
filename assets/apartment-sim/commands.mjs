@@ -162,7 +162,7 @@ const scripts = {
 };
 
 // New guides keep their text and recording together. Construct a fresh drawing on replay.
-const helpers = {builder, line, rectangle, view, mid};
+export const helpers = {builder, line, rectangle, view, mid};
 export const guides = [basicGuides, drawGuides, modifyGuides, blockGuides, annotateGuides, precisionGuides, workshopGuides]
   .flatMap(build => build(helpers));
 for (const page of guides) {

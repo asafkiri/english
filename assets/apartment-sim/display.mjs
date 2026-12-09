@@ -6,7 +6,7 @@ import {layerManager,layerMenu} from './layers.mjs?v=short3';
 import {mountRibbon} from './ribbon.mjs?v=build5';
 import {updateStatus} from './status.mjs?v=dyn-full3';
 import {doorNames,windowNames,templateName} from './timeline.mjs?v=dyn-compare1';
-import {frames,command,sourceName} from './recording.mjs?v=build5';
+import {frames,command,sourceName} from './recording.mjs?v=lesson1';
 import {timing,TRAVEL,FADE,TEXT,lerp,within,smooth} from './motion.mjs?v=short3';
 const colors={wall:'#e1eaf0',window:'#ffcf76',door:'#7fceff',dim:'#c8a1e4'};
 const miniColors={wall:'#263d51',window:'#ac6216',door:'#1075a3',dim:'#7d548e'};
@@ -285,6 +285,7 @@ function positionRibbonMenu(){
   host.style.setProperty('--layer-top',(field.bottom-bounds.top-host.clientTop)+'px');
 }
 new ResizeObserver(positionRibbonMenu).observe(find('cadRibbon'));
+const targetSketch=command?.lesson?(await import('./first-lesson.mjs')).targetSketch:null;
 const map=find('map'), canvas=find('canvas');
 find('sourceTab').textContent=sourceName;
 map.setAttribute('viewBox','-120 -720 1160 840');
@@ -511,7 +512,13 @@ function render(moving){
     step.typed=canvas.querySelector('[data-dynamic-input-value]');
     step.coordinates=[...canvas.querySelectorAll('[data-dynamic-coordinate]')];
   }
-  map.innerHTML=goal+mapMarkup(index,moving);
+  if(targetSketch){
+    targetSketch(map,command.points,f);
+    const small=find('edgePreview');
+    small.setAttribute('viewBox',map.getAttribute('viewBox'));
+    small.innerHTML=map.innerHTML;
+  }
+  else map.innerHTML=goal+mapMarkup(index,moving);
   step.tweens=[...bind(canvas),...bind(map),...(camera?[camera]:[])];
   step.layout=moving?'moving':'still';
 }
@@ -584,7 +591,7 @@ export function display(index,animate) {
   if(f.saveDialog==='type')step.typed=find('pop').querySelector('[data-save-name]');
   if(f.typed&&f.inputFocus!=='dynamic'){step.typed=document.createElement('em');commandText.append(step.typed);step.typed.textContent=f.typed;}
   const detail=f.camera[2]<560;
-  find('mapNote').textContent=detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
+  find('mapNote').textContent=targetSketch?'זהו השרטוט הגמור להשוואה. במסך המחשב הקטע המקווקו זמני והקטע הירוק הרציף כבר אושר.':detail?'המסגרת הירוקה מראה איזה אזור בדירה מוגדל כרגע על המסך.':'כך תיראה החלוקה בסוף הבנייה. במסך המחשב רואים מה כבר שורטט.';
 }
 // The picture at a time inside the current step, in milliseconds at the normal speed.
 export function progress(ms) {

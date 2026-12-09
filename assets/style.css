@@ -1955,3 +1955,13 @@ html:has(.formula-window[open]) { overflow: hidden; }
  body:has(.ws-figure) details::details-content { content-visibility:visible; }
  body:has(.ws-figure) { background:white; }
 }
+
+/* Printed copies include the second half of the outline even when folded. */
+#class-notch summary {cursor:pointer;font-weight:650;padding:.6rem 0;color:var(--teal)}
+#class-notch .lesson-demo-link {display:inline-block;padding:.35rem .2rem;direction:ltr}
+@media print {
+  #class-notch details::details-content {content-visibility:visible}
+  #class-notch details > summary, .lesson-body a[data-apartment-player][href*="?exercise="].btn {display:none}
+  #class-notch h3 {break-after:avoid}
+  #class-notch table, #class-notch .notch-recording {break-inside:avoid}
+}

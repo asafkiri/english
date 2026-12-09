@@ -1,10 +1,10 @@
 import {workshopPicture} from './workshop-art.mjs?v=build5';
 import {filePictures} from './save-example.mjs';
-import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=build5';
+import {frames,chapters,firstJunctionCut,command} from './recording.mjs?v=lesson1';
 import {fontChapter} from './font-steps.mjs';
 import {drawDesktop} from './desktop.mjs';
 import {readPractice,drawPractice} from './lesson-practice.mjs?v=build5';
-import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=build5';
+import {display,progress,drawingCopy,positionBlockGrid} from './display.mjs?v=lesson1';
 import {mountHardware} from './hardware.js?v=short3';
 import {showClickPointer,pointerProgress} from './pointer.mjs?v=build5';
 import {timing,stepLength,within,smooth,lerp,TEXT,SCREEN} from './motion.mjs?v=short3';
@@ -25,6 +25,12 @@ if(command){
     document.body.classList.add('board-walk');
     document.querySelector('.heading p').textContent='אפשר לבחור חלק בשרטוט ולעבור בין הפעולות בעזרת צעד קודם וצעד הבא.';
   }
+}
+if(command?.lesson){
+  document.querySelector('.top .lesson-num').textContent='/ שיעור 1';
+  Object.assign(el('return'),{href:'../../#/technical-drawing/1/'+command.lesson,textContent:'חזרה לשיעור'});
+  document.querySelector('.reference summary').textContent='צורת היעד והקטע הנוכחי';
+  el('instruction').insertAdjacentHTML('afterbegin','<div class="edge-preview" aria-hidden="true">צורת היעד<svg id="edgePreview"></svg></div>');
 }
 const drawingDialog=el('drawingDialog'),drawingScroll=el('drawingScroll');
 let zoomScale=1;
@@ -293,7 +299,7 @@ function show(index,persist=true) {
   }else{
     screen.hidden=true;screen.replaceChildren();
   }
-  document.querySelector('.reference').hidden=alternate||Boolean(frame.windowExercise||command);
+  document.querySelector('.reference').hidden=alternate||Boolean(frame.windowExercise||(command&&!command.lesson));
   el('inspectStatus').hidden=alternate;
   el('cadStatus').disabled=alternate;
   let subject=alternate?'המסך':'השרטוט';
@@ -435,7 +441,7 @@ updatePlay();
 el('return').before(studyShare.button(command ? 'שיתוף ההדמיה' : 'שיתוף השלב הזה בהדמיה', () => {
   stop();
   const url = new URL('index.html', location.href);
-  if(command)url.searchParams.set('command',command.id);
+  if(command)url.searchParams.set(command.lesson?'exercise':'command',command.id);
   if(!command||chapters.length>1)url.hash='step-'+(step+1);
   return {title: command ? document.title : 'בניית הדירה באוטוקאד · שלב '+(step+1), url:url.href};
 }));
