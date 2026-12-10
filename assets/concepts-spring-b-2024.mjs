@@ -1,3 +1,4 @@
+import {extend} from './review-2024.mjs?v=review24';
 // Short, independent teaching views for the shared exam answers.
 import {red,pale,mint,dash,tag,vec,earth,step,form,protection,loading,bars,paperAdd,box,t,wire,dot,arrow,ink,blue,green,muted,svg} from './concepts-summer-2026.mjs';
 export const springB24=new Map();
@@ -284,3 +285,5 @@ add(9,'עוקבים שוב אחרי גוף','למה עמוד 2 נשאר בהאר
  [step('בודקים את העמוד גם אחרי האיפוס',202,cabinet(true)+wire('M267 111H249V127H267M320 111H338V127H320',red,2),'הגוף עדיין מחובר רק לאלקטרודה של 1.5 אוהם. האפס מגיע להדק הנורה והוא מבודד מהגוף. הגשר שנוסף במרכזייה אינו מגיע אל המתכת של העמוד.'),
  step('מבודדים את מסלול ההגנה של העמוד',199,scheme('TT',true),'זהו תרשים עקרוני של החזרה דרך הקרקע למערכת המוארקת בצד המקור. פרטי המרכזייה הושמטו. לפי החיבורים העמוד נשאר ב־TT. קביעה זו אינה מאשרת שהמתקן עומד בכל תנאי ההפרדה והניתוק.')],
  'בתרגיל נפרד, האם אפשר לעקוב מהגוף עד למקור בלי לעבור בקרקע?', 'כן. עוקבים דרך PE ואז PEN. זהו TN-C-S. בעמוד שבשאלה חסר חיבור כזה.',gref,quiz('TN-C-S'),'נשאר בהארקת הגנה TT');
+
+extend(springB24,'spring-b');

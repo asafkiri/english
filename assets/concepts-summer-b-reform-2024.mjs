@@ -1,3 +1,4 @@
+import {extend} from './review-2024.mjs?v=review24';
 // Summer B 2024, reform paper 97162. Each entry attaches to the canonical solution.
 import {red,pale,mint,dash,tag,vec,earth,step,form,protection,loading,bars,paperAdd,box,t,wire,dot,arrow,ink,blue,green,muted,svg} from './concepts-summer-2026.mjs?v=summer24b';
 
@@ -329,3 +330,5 @@ add(9,'כל סוללה מזינה גוף חירום אחד בהספק','האם �
  step('מסמנים זוג אחד',141,emergency+wire('M47 58V91',green)+tag(8,91,78,'12 V',green)+t(213,113,'25 W × 2 h = 50 Wh'),'כל סוללה צריכה לספק לגוף שלה 50 ואט־שעה. מחלקים במתח כדי לעבור לאמפר־שעה.'),
  step('חוזרים על אותו זוג ארבע פעמים',178,emergency+[0,1,2,3].map(i=>wire('M'+(47+87*i)+' 58V91',green)+tag(8+87*i,91,78,'12 V',green)).join('')+t(180,158,'50 Wh / 12 V ≈ 4.17 Ah'),'התוצאה היא כ־4.17 אמפר־שעה לכל סוללה. רק בחלופה של סוללה משותפת באותו מתח סוכמים את ארבע הדרישות לכ־16.67 אמפר־שעה.')
 ],'אם זמן הגיבוי יוכפל באותו הספק ובאותו מתח, מה יקרה לקיבולת המחושבת?','גם האנרגיה וגם הקיבולת יוכפלו. בארבע שעות יידרשו כ־8.33 אמפר־שעה לכל גוף במודל האידיאלי.','סעיף ד׳. הקשר בין אנרגיה, מתח וקיבולת נגזר מהספק כפול זמן.');
+
+extend(summerBReform24,'summer-b-reform');

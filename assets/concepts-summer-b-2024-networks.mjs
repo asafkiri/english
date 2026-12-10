@@ -69,7 +69,7 @@ add(4,'מחברים במקביל רק את שני הענפים','איך מצב �
 function switchH(x,y,closed){return dot(x,y)+dot(x+24,y)+line(x,y,x+24,closed?y:y-13,ink,2.5);}
 function switchV(x,y,closed){return dot(x,y)+dot(x,y+24)+line(x,y,closed?x:x+13,y+24,ink,2.5);}
 function transformerLayout({q2=true,q12=true,q23=true,flow='',work=false}={}){
- let art=t(43,26,'A')+t(187,26,'22 / 0.4 kV')+wire('M42 49V268',ink,4);
+ let art=t(43,26,'A')+t(288,24,'22 / 0.4 kV')+wire('M42 49V268',ink,4);
  [65,155,245].forEach((y,i)=>{
   const n=3-i;art+=line(42,y,82,y)+switchH(82,y,n===2?q2:true)+line(106,y,164,y)
    +circle(181,y,17)+circle(201,y,17)+line(218,y,268,y)+wire(`M268 ${y-21}v42`,ink,4)

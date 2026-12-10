@@ -285,7 +285,7 @@ add(3,'מקדם הספק לבדו אינו קובע את סימן Q','איזה �
 
 function conjugatePower(current=false){
  const y=current?130:44;
- return wire('M43 87H325M83 16V164',muted,1.5)+t(329,108,'Re',muted,12)+t(100,20,'Im',muted,12)
+ return wire('M43 87H325M83 16V164',muted,1.5)+t(329,108,'Re',muted,12)+t(61,23,'Im',muted,12)
   +vec(83,87,284,y,current?green:blue)+wire('M284 '+y+'V87',muted,1.5,dash)
   +t(184,current?155:32,current?'I_B = 229.497 − j29.254 A':'S_B = 159 + j20.268 kVA',current?green:blue,14)
   +t(186,204,current?'∠I_B = −7.264°':'∠S_B = +7.264°',ink,16);
