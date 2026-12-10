@@ -1881,6 +1881,23 @@ html:has(.formula-window[open]) { overflow: hidden; }
     content: " · ייתכנו טעויות בפתרון";
   }
   .bank-answer > .bank-content { padding-bottom: 0; }
+  /* Print the source beside the introductory material so it cannot take a sheet alone. */
+  .bank-answer > .bank-content:has(> .bank-source-line) {
+    display: flex;
+    flex-direction: column;
+  }
+  .bank-answer > .bank-content > .bank-byline { order: -2; }
+  .bank-answer > .bank-content > .bank-source-line {
+    order: -1;
+    margin-block: 0 8px;
+    padding-top: 4px;
+    break-before: avoid;
+    break-after: avoid;
+  }
+  .bank-answer .worked-result {
+    break-before: avoid;
+    break-inside: avoid;
+  }
   .bank-content > .worked-example, .bank-content .worked-part:last-child .worked-body {
     margin-bottom: 0;
     padding-bottom: 0;

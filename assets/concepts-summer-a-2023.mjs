@@ -1,3 +1,4 @@
+import {extend23} from './review-2023.mjs?v=review23';
 // Summer A 2023, paper 90624. The scans and solutions stay in the shared exam bank.
 import {red,pale,mint,dash,tag,vec,earth,step,form,loading,bars,paperAdd,box,t,wire,dot,arrow,ink,blue,green,muted,svg} from './concepts-summer-2026.mjs?v=summer24b';
 
@@ -330,3 +331,5 @@ add(8,"נל״ג היא נורת נתרן בלחץ גבוה",'מה אפשר לה�
  join('צריכת אנרגיה','הספק כולל','שעות עבודה','kW × h = kWh','אפשרות עמעום בגוף לד מתאים עשויה להקטין את הצריכה. כדי לכמת חיסכון צריך נתונים על שתי החלופות.'),
  step('עוד שיקולים',151,row(10,'מסירת צבע',blue)+row(58,'אורך חיים ותחזוקה',green)+cap(180,130,'בודקים נתוני דגם ותנאי עבודה'),'לד מתאים עשוי לשפר הבחנה בצבעים ולהפחית החלפות. בודקים גם את אורך חיי הדרייבר ותנאי הסביבה.')
 ],'האם אפשר לחשב אחוז חיסכון מהנתון 150 לומן לוואט לבדו?','לא. חסרים בין היתר נתוני חלופת הנתרן, פיזור האור ושעות ההפעלה.','סעיף ד׳. היתרונות תלויים במוצרים ובאופן ההפעלה.');
+
+extend23(summerA23,'summer-a');

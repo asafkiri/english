@@ -114,7 +114,7 @@ test('floating neutral obeys KCL, reverse voltage and opening L3',()=>{
   const open=offset(y.slice(0,2)),angle=v=>Math.atan2(v[1],v[0])*180/Math.PI;
   close(mag(sub(emf[0],open)),150);
   contains(4,...currents.map(v=>fixed(mag(v))),fixed(mag(n)),fixed(angle(scale(n,-1))),fixed(mag(open)),fixed(angle(open)),'4.839');
-  const views=items(4).at(-1).states;
+  const views=items(4).find(x=>x.title.includes('איזה מעגל נשאר')).states;
   assert.ok(views[0].art.includes('M146 161l27 -19M187 161H317'));
   assert.ok(!views[0].art.includes('M146 161H317'));
 });

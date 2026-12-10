@@ -1,3 +1,4 @@
+import {extend23} from './review-2023.mjs?v=review23';
 // Summer B 2023, paper 90624. The scans and solutions stay in the shared exam bank.
 import {red,pale,mint,dash,tag,vec,earth,step,form,protection,loading,bars,paperAdd,box,t,wire,dot,arrow,ink,blue,green,muted,svg} from './concepts-summer-2026.mjs?v=summer24b';
 
@@ -324,3 +325,5 @@ add(8,"עונה על השאלה כמה אור הפנס מפיק מכל ואט ח
  join('הפקת אור','30000 lm','200 W','150 lm/W','נצילות אורית היא שטף אור חלקי הספק חשמלי. היחידה היא לומן לוואט.'),
  step('אור שימושי',163,disk(180,26,9)+box(82,125,196,21,mint,green)+cap(180,141,'כביש')+[29,117,180,243,331].map(x=>vec(180,37,x,121,x<82||x>278?muted:green)).join(''),'נצילות ההארה היא אחוז השטף שמגיע לכביש מתוך השטף הנפלט. כיוון, פיזור, גובה, רוחב והחזרות משפיעים עליה. החצים מסמנים כיוונים בלבד.')
 ],'אפשר לחשב את האחוז משתי קריאות בלוקס?','לא. צריך את השטף על פני כל השטח המוגדר. שתי נקודות אינן מספיקות.',form('18–19'));
+
+extend23(summerB23,'summer-b');

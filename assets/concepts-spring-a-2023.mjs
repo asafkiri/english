@@ -1,3 +1,4 @@
+import {extend23} from './review-2023.mjs?v=review23';
 // Spring A 2023, paper 90624. The scans and solutions stay in the shared exam bank.
 import {red,pale,mint,dash,tag,vec,earth,step,form,protection,loading,bars,paperAdd,box,t,wire,dot,arrow,ink,blue,green,muted,svg} from './concepts-summer-2026.mjs?v=summer24b';
 
@@ -337,3 +338,5 @@ add(8,"בגרף שבסעיף א׳ אפשר לעבור בין שתי הזוויו
  step('קוראים עבור הזוג הרחוק',358,polarRead(236.06,128.39,true)+t(175,346,'63.87° → ≈ 260 cd/klm',green),'כאן הקוסינוס קטן יותר. בהצבה באותה נוסחה מתקבלים כ־17.44 לוקס לשני הגופים הרחוקים יחד.'),
  chart('מחברים את שני הזוגות', 'הסכום בנקודה B הוא כ־56.7 לוקס. כל פס כבר כולל שני עמודים. התוצאה משוערת ותלויה בקריאות ובכיוון הגופים.','הארה בלוקס',[['1 + 2',39.27],['3 + 4',17.44]],43)
 ],'למה בדוגמת השיעור אפשר לקבל ערך קרוב אבל שונה?', 'אם קוראים כ־260 לשני הזוגות במקום כ־270 לקרוב וכ־260 לרחוק, מתקבלים כ־55.26 לוקס. חשוב לציין באיזה עקום ובאילו קריאות השתמשנו.',form('19')+' איורים א׳–ב׳ בעמ׳ 9 בשאלון.');
+
+extend23(springA23,'spring-a');

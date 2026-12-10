@@ -126,7 +126,7 @@ test('neutral branch determines the summation CT reading under either grounding 
   const ratings=[16,25,63].map(s=>s*1000/(24*root3));
   assert.ok(ratings[0]<r && ratings[1]>Math.hypot(r,c));
   contains(6,...[r,l,c,Math.hypot(r,c),c-l].map(x=>fixed(x)),...ratings.map(x=>fixed(x,1)));
-  const resistor=items(6)[0].states[1].art,coil=items(6).at(-1).states[0].art;
+  const resistor=items(6)[0].states[1].art,coil=items(6).find(x=>x.title.includes('מה הסליל מקזז')).states[0].art;
   for(const [art,a,b] of [[resistor,17,0],[coil,0,17]]){
     assert.ok(art.includes('M62 191l'+a+' -29') && art.includes('M148 191l'+b+' -29'));
     assert.ok(art.includes('M289 112V213') && art.includes('CTΣ'));

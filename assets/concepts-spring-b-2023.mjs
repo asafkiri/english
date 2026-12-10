@@ -1,3 +1,4 @@
+import {extend23} from './review-2023.mjs?v=review23';
 // Spring B 2023, paper 90624. The scans and solutions stay in the shared exam bank.
 import {red,pale,mint,dash,tag,vec,earth,step,form,protection,loading,bars,paperAdd,box,t,wire,dot,arrow,ink,blue,green,muted,svg} from './concepts-summer-2026.mjs?v=summer24b';
 
@@ -340,3 +341,5 @@ add(8,"חוזרים למרכז המגרש ומשתמשים בתוצאת סעיף
  chart('משווים ליעד באותה נקודה','מחלקים את היעד בהארה שחושבה במרכז לפני עיגול. נדרש בערך פי 2.12 אור.','הארה במרכז בלוקס',[['קיים',23.55633,'23.56'],['יעד',50]],52),
  calc('מפרידים בין נורה אחת לכל המגרש','מכפילים את ההספק המקורי של כל נורה ביחס. רק בשורה האחרונה מכפילים בארבע לקבלת ההספק הכולל. זו תוצאה תאורטית.','150 × 50 / 23.55633 ≈ 318.39 W','4 × 318.39 ≈ 1274 W')
 ],'האם 50 לוקס במרכז מוכיחים שיש 50 לוקס בממוצע בכל המגרש?', 'לא. המרכז הוא נקודה אחת. להערכת ממוצע ואחידות צריך לבדוק נקודות נוספות על פני השטח.',lightRef);
+
+extend23(springB23,'spring-b');
