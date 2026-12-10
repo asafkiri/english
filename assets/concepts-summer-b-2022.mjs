@@ -1,3 +1,4 @@
+import {extend22} from './review-2022.mjs?v=review22';
 // Summer B, paper 90624. All anchors point into the shared worked solutions.
 import {paperAdd,form as f,protection,loading,step as view,bars,tag,t,wire,dot,box,arrow,vec,earth,svg,ink,blue,green,red,muted,dash} from './concepts-summer-2026.mjs?v=summer24b';
 
@@ -372,3 +373,5 @@ add(8,"מפסקי המגן בדירות עדיין יכולים לנתק זרם 
  view('איפה יש מפסק מגן?',150,wire('M25 72H330')+z(180,72,'מגן')+t(65,46,'לפני',red)+t(286,46,'אחרי',green)+dot(65,72,red)+dot(286,72,green)+vec(286,80,286,119,green)+vec(65,80,65,119,red),'מוצגים שני מקומות חלופיים לזליגה. המגן הדירתי עשוי לנתק זליגה אחריו. הוא אינו מכסה תקלה בקטע שלפניו.'),
  join('מה חסר לקביעה?','עצם קיום האלקטרודה אינו מוכיח עמידה בתנאי TT. חסרים נתוני התנגדות ועכבת לולאה מול המבטח. במתקן אמיתי זהו מצב מסוכן שמצריך חשמלאי בעל רישיון מתאים.','התנגדות אלקטרודה','תנאי ניתוק','אין אישור לתקינות ההגנה')],
  'אפשר לשנות אוטומטית את שם השיטה ל־TT תקין?','לא. הגשר הפגום פוגע באיפוס המתוכנן. תנאי ההגנה החלופית לא הוכחו.',protection+'תקנות 40 ו־42 עמ׳ 136–138 ותקנה 49 עמ׳ 141.');
+
+extend22(summerB22,'summer-b');

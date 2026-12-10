@@ -63,11 +63,11 @@ const inv=([a,b])=>scale([a,-b],1/(a*a+b*b));
 const arg=([a,b])=>Math.atan2(b,a)*180/Math.PI;
 const phase=400/root3;
 
-test('62 explanations, 138 views, eight sketches and working scan references',()=>{
+test('62 explanations, 141 views, eight sketches and working scan references',()=>{
   const all=[...summerB22.values()].flat();
   assert.equal(all.length,62);
   assert.equal(all.filter(i=>i.check.art).length,8);
-  assert.equal(all.flatMap(i=>i.states).length,138);
+  assert.equal(all.flatMap(i=>i.states).length,141);
   for(const {number:n,original} of paper){
     const html=read('exams/2022/summer-b/'+n+'/index.html');
     for(const {art} of items(n).flatMap(i=>i.states)){

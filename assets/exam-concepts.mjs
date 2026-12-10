@@ -1,7 +1,7 @@
-import { summerB22 } from './concepts-summer-b-2022.mjs?v=summer22b';
-import { summerA22 } from './concepts-summer-a-2022.mjs?v=summer22a';
-import { springB22 } from './concepts-spring-b-2022.mjs?v=spring22b';
-import { springA22 } from './concepts-spring-a-2022.mjs?v=spring22a';
+import { summerB22 } from './concepts-summer-b-2022.mjs?v=review22';
+import { summerA22 } from './concepts-summer-a-2022.mjs?v=review22';
+import { springB22 } from './concepts-spring-b-2022.mjs?v=review22';
+import { springA22 } from './concepts-spring-a-2022.mjs?v=review22';
 import { summerB23 } from './concepts-summer-b-2023.mjs?v=review23';
 import { summerA23 } from './concepts-summer-a-2023.mjs?v=review23';
 import { springB23 } from './concepts-spring-b-2023.mjs?v=review23';

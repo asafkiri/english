@@ -1,3 +1,4 @@
+import {extend22} from './review-2022.mjs?v=review22';
 // Spring A 2022, paper 90624. The scans and solutions stay in the shared exam bank.
 import {red,pale,dash,tag,vec,earth,step,form,protection,loading,bars,paperAdd,t,wire,dot,arrow,ink,blue,green,muted,svg} from './concepts-summer-2026.mjs?v=summer24b';
 
@@ -255,3 +256,5 @@ add(8,"למשל, ייצור מקומי של 25 קילוואט מוסיף",'הא�
 calc('תוספת לכל קילוואט','כל קילוואט שמיוצר במקום מקטין את הרכיב העיוור המותר מהרשת בכ־0.426 קילוואר.','ΔQc = Psolar × tan φtarget','25 × 0.426 ≈ 10.65 kvar'),
 bar('הסוללה הכוללת','קילוואר לפי ייצור מקומי בקילוואט',45,[['0',20.48],['25',31.13],['50',41.78]],'כשהייצור נפסק חוזרים לדרישה המקורית באותו עומס. נתוני המונים לבדם אינם קובעים הספק שיא או מדרגות קיזוז.')
 ],'האם אפשר להמשיך את החישוב באותה צורה אם המפעל מתחיל לייצא?','במעבר ליצוא כיוון ההספק משתנה. צריך להגדיר מחדש את היעד בנקודת החיבור ולבדוק גם את אופן הפעלת הממיר.',f(16));
+
+extend22(springA22,'spring-a');

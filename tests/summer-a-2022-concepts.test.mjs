@@ -61,7 +61,7 @@ test('each question has a monochrome exercise and the two reading modes share th
 test('summer A 2022 totals and original scan overlays in both modes',()=>{
   const all=[...summerA22.values()].flat();
   assert.equal(all.length,58);
-  assert.equal(all.flatMap(i=>i.states).length,127);
+  assert.equal(all.flatMap(i=>i.states).length,130);
   assert.equal(all.filter(i=>i.check.art).length,8);
   for(const [n,file,count] of [[1,'q1-p2',3],[7,'q7-p8',4],[8,'q8-p10',2]]){
     const path='content/exams/2022/originals/summer-a/'+file+'.webp';

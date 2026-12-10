@@ -137,7 +137,7 @@ test('road lighting uses the selected approximate readings, horizontal distances
 test('all steps, TN-S shortcut and original polar plot survive the reading page build',()=>{
   const all=[...springB22.values()].flat();
   assert.equal(all.length,55);
-  assert.equal(all.flatMap(i=>i.states).length,122);
+  assert.equal(all.flatMap(i=>i.states).length,125);
   assert.equal(all.filter(i=>i.check.art).length,8);
   assert.equal(items(2).filter(i=>i.answerTerm==='TN-S').length,1);
   assert.ok(read('exams/2022/spring-b/2/index.html').includes('data-answer-term="TN-S"'));

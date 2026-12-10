@@ -1,3 +1,4 @@
+import {extend22} from './review-2022.mjs?v=review22';
 // Summer A, paper 90624. All anchors point into the shared worked solutions.
 import {paperAdd,form as f,protection,loading,step as view,bars,tag,t,wire,dot,box,arrow,vec,earth,svg,ink,blue,green,red,muted,dash} from './concepts-summer-2026.mjs?v=summer24b';
 
@@ -367,3 +368,5 @@ add(8,"נדרש אישור של בעל הרשת והתאמת רשת האספקה
  join('התאמה לאיפוס','בסעיף ד׳ מציינים אישור בעל הרשת והתאמת הרשת, הארקה והשוואת פוטנציאלים לפי תנאי המבנה. בודקים גם את המוליך המשולב וחיבורו.','צד הרשת','צד המבנה','בדיקת תנאי האיפוס'),
  calc('בודקים ניתוק','צריך לדעת את עכבת הלולאה ואת מאפייני המבטח. בודקים גם את דרישות ההארקה והשילוט. שינוי בפועל מחייב תכנון ובדיקה בידי בעלי רישיון מתאים.','עכבת לולאה','זרם תקלה צפוי','זמן ניתוק לפי האופיין')
 ],'האם 1.38 אוהם מסעיף ב׳ מאשרים את האיפוס?','המספר שייך למגבלת מתח המגע במודל TT. תנאי האיפוס ובדיקת הניתוק נבחנים בנפרד.',tnRef);
+
+extend22(summerA22,'summer-a');
