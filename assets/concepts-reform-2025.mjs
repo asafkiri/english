@@ -1,3 +1,4 @@
+import {extend} from './review-2025.mjs?v=review25';
 // Original teaching diagrams for paper 97162. The coordinates follow the exam
 // (source on the left). Keep SVG labels independent of the surrounding RTL page.
 const ink='#17334f', blue='#205ca3', green='#00735d', red='#bd3721', muted='#526981';
@@ -249,3 +250,6 @@ export const concepts = new Map([[1,[tn]],[2,[reactorHelp]],[3,[cap]],[4,[demand
 // Each paper supplies its own anchors, numerical examples and exam references.
 export {tn,tt,rcd,ring,depth,cap,thermal,reactor,bars,isolated,source,state,
   svg,box,t,wire,dot,arrow,ink,blue,green,muted};
+
+export const reviewPaper=(map,name)=>extend(map,name,{source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted});
+reviewPaper(concepts,'spring-a-reform');

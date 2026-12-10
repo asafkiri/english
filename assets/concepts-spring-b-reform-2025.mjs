@@ -1,6 +1,6 @@
 // Spring B 97162. Match point names, assumptions and page references to this paper.
-import {source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=visual3';
-import {b,frame,dash,delta,side,selectivity,feedStates,floating,itReference,neutralHelp,banks,losses} from './concepts-spring-b-2025.mjs?v=visual3';
+import {reviewPaper,source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=review25';
+import {b,frame,dash,delta,side,selectivity,feedStates,floating,itReference,neutralHelp,banks,losses} from './concepts-spring-b-2025.mjs?v=review25';
 
 const ref=(n,part,...lines)=>source('איפה בשאלה?',
   'שאלון 97162 · אביב 2025 מועד ב׳ · שאלה '+n+' · '+part+' · עמ׳ '+(n+1)+' בשאלון.',...lines);
@@ -385,3 +385,4 @@ export const springBReform=new Map([
   [4,[feeds,cables,it]],[5,[frequency,eb]],[6,[radial,density,ups,rating]],
   [7,[neutral,ct]],[8,[lightA,lightB,zones]],[9,[compensation,transformers]]
 ].map(([n,items])=>['2025-spring-b-reform-'+n,items]));
+reviewPaper(springBReform,'spring-b-reform');

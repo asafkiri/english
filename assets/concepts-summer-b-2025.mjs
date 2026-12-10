@@ -1,5 +1,5 @@
 // The two paper codes share the same original pages and worked solutions.
-import {source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=visual3';
+import {reviewPaper,source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=review25';
 export const summerB=new Map();
 const red='#ab3826', pale='#edf4fb', mint='#def4eb', dash='stroke-dasharray="6 5"';
 const earth=(x,y)=>wire('M'+(x-16)+' '+y+'h32m-26 6h20m-15 6h10',green);
@@ -333,3 +333,4 @@ add(8,'ה׳','מוצאים את זרם הניתוק הנדרש','למה מחלק
  'לבדיקה לפי הקצה העליון של תחום C משתמשים בפי עשרה מהדירוג. כדי שיתקבל לפחות זרם כזה ב־230 וולט, העכבה יכולה להיות לכל היותר 0.92 אוהם לפי המודל. חלופת זמן הניתוק בפתרון מחייבת אופיין מתאים.')],
  'אם עכבת הלולאה תגדל באותו מתח, האם הזרם יגיע בקלות רבה יותר לסף המגנטי?', 'להפך. לפי חוק אוהם הזרם יקטן. לכן בחישוב הזה מחפשים גבול עליון לעכבה.',
  law+'תקנה 42 בעמ׳ 137–138 ותקנה 49 בעמ׳ 141. החישוב לפי אופיין C בפתרון נפרד מטבלת תקנה 42.');
+reviewPaper(summerB,'summer-b');

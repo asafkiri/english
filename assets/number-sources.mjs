@@ -1,4 +1,4 @@
-import { summerAGuide } from './number-sources/summer-a-2025.mjs';
+import { summerAGuide } from './number-sources/summer-a-2025.mjs?v=review25';
 import { springBGuide } from './number-sources/spring-b-2025.mjs';
 import { springGuide } from './number-sources/spring-2025.mjs?v=spring25AR1';
 

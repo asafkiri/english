@@ -17,7 +17,7 @@ test('97162 attaches every explanation once in the solution and the reading page
     const html=withConcepts(solution,key(n));
     const published=read('exams/2025/spring-b-reform/'+n+'/index.html');
     const anchors=[...solution.matchAll(/<(p|h4)>([\s\S]*?)<\/\1>/g)];
-    assert.equal(items(n).length,[3,2,5,3,2,4,2,3,2][n-1]);
+    assert.equal(items(n).length,[3,3,5,3,3,4,2,4,3][n-1]);
     assert.equal(html.split('class="concept-slot"').length-1,items(n).length);
     assert.equal(withConcepts(solution+solution,key(n)),solution+solution);
     const shortcut={3:'TN-C-S',4:'IT',5:'EB'}[n];
@@ -39,7 +39,7 @@ test('97162 attaches every explanation once in the solution and the reading page
       }
     }
   }
-  assert.equal(states,62);
+  assert.equal(states,70);
 });
 
 test('the assumed PEN and the single bond stay connected in both supply views',()=>{

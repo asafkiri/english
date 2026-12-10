@@ -1,6 +1,6 @@
 // Spring B, 90624. Keep the original question intact. These sketches explain
 // one decision at a time and use the same point names as the printed figures.
-import {source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=visual3';
+import {reviewPaper,source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=review25';
 
 const red='#a53620', pale='#e3f4ee', grey='#f1f4f7';
 const b=s=>'<bdi dir="ltr">'+s+'</bdi>';
@@ -395,6 +395,7 @@ const banks={
     svg(175,'כל מלבן מייצג סוללת קבלים אחת של ארבעים קילו־ואר',
       t(180,25,'הספק לקיזוז בקילו־ואר')+
       [0,1,2,3,4].map(i=>box(19+i*64,45,60,41,i<n?green:grey)+t(49+i*64,71,i<n?'40':'', 'white')).join('')+
+      wire('M19 93H'+(19+64*n-4),ink,3)+(n===4?wire('M287 56l25 19m0 -19l-25 19',muted,2):'')+
       t(180,122,n===4?'4 × 40 = 160 kvar':'5 × 40 = 200 kvar',n===4?red:green,19)+
       t(180,152,n===4?'PF ≈ 0.906':'PF ≈ 0.92035')),
     n===4?'ארבע סוללות מקזזות רק 160 קילו־ואר. הרשת עדיין מספקת כ־432.47 קילו־ואר ומקדם ההספק נשאר מתחת ל־0.92.':
@@ -429,3 +430,4 @@ export const springB=new Map([
 
 // Shared only where the original diagrams and conditions agree.
 export {b,frame,dash,side,selectivity,floating,itReference,neutralHelp,banks,losses};
+reviewPaper(springB,'spring-b');

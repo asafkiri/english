@@ -1,5 +1,5 @@
 // The same summer paper serves both codes. Diagrams show only the conductors named in each view.
-import {source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=visual3';
+import {reviewPaper,source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=review25';
 export const summerA=new Map();
 const red='#ad3825',mint='#dcf3ec',pale='#eef3f9';
 const law='תקנות הארקות ואמצעי הגנה בפני חישמול במתח עד 1,000 וולט, ';
@@ -237,3 +237,4 @@ add(8,'ג׳','מסתכלים על הפינה הימנית','איפה מציבי�
  [state('מלמעלה',plan,'מתחילים בריבוע 2. שני הקווים המקווקווים נמצאים על הקרקע. לפי פיתגורס, השורש של סכום הריבועים של 15 ו־15 נותן כ־21.21 מטר. זה המרחק מבסיס העמוד עד הפינה.'),
  state('מהצד',side,'דמיינו שעומדים בצד ומסתכלים על אותו אלכסון. הוא הפך לבסיס המשולש. עכשיו מוסיפים את גובה העמוד. הזווית המבוקשת נמצאת למעלה, בין העמוד לקרן. במצב מעלות במחשבון מפעילים טנגנס הפוך על המרחק האופקי חלקי 8.')]);
 check(8,'עברו לעמוד 1 באותה מפה. מה יהיה אורך הבסיס במבט הצד?', '15 מטר. עמוד 1 נמצא באותה שורה כמו B במפה, ולכן זזים רק ימינה. במבט הצד גובה העמוד עדיין 8 מטר.',plan);
+reviewPaper(summerA,'summer-a');

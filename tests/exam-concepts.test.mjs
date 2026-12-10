@@ -17,7 +17,7 @@ test('each concept has a unique anchor, a diagram, a source and a readable stati
     const items=concepts.get(id);
     const html=withConcepts(q.solution,id);
     const page=read('exams/2025/spring-a-reform/'+q.number+'/index.html');
-    assert.equal(items.length,q.number===5?2:1);
+    assert.equal(items.length,[1,2,2,2,3,1,2,2,2][q.number-1]);
     assert.equal(html.split('class="concept-slot"').length-1,items.length,id);
     assert.ok(page.includes('assets/concept-window.mjs'));
     for(const item of items){
@@ -93,7 +93,7 @@ test('90624 has a unique anchor, source and static fallback for each explanation
     const items=regular.get(id);
     const html=withConcepts(q.solution,id);
     const page=read('exams/2025/spring-a/'+q.number+'/index.html');
-    assert.equal(items.length,[1,5,8].includes(q.number)?2:1);
+    assert.equal(items.length,[2,2,2,2,3,1,2,3,2][q.number-1]);
     assert.equal(html.split('class="concept-slot"').length-1,items.length,id);
     assert.equal(withConcepts(q.solution+q.solution,id),q.solution+q.solution);
     assert.equal(withConcepts(q.solution,'2025-spring-b-'+q.number),q.solution);

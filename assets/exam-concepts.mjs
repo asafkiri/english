@@ -16,12 +16,12 @@ import { summerB26 } from './concepts-summer-b-2026.mjs?v=review26';
 import { summerA26 } from './concepts-summer-a-2026.mjs?v=review26';
 import { springB26 } from "./concepts-spring-b-2026.mjs?v=review26";
 import { springA26 } from './concepts-spring-a-2026.mjs?v=review26';
-import { summerB } from './concepts-summer-b-2025.mjs?v=summer2';
-import { summerA } from './concepts-summer-a-2025.mjs?v=summer1';
-import { springB } from './concepts-spring-b-2025.mjs?v=visual3';
-import { springBReform } from './concepts-spring-b-reform-2025.mjs?v=visual3';
-import { concepts as reform } from './concepts-reform-2025.mjs?v=visual3';
-import { regular } from './concepts-spring-a-2025.mjs?v=visual3';
+import { summerB } from './concepts-summer-b-2025.mjs?v=review25';
+import { summerA } from './concepts-summer-a-2025.mjs?v=review25';
+import { springB } from './concepts-spring-b-2025.mjs?v=review25';
+import { springBReform } from './concepts-spring-b-reform-2025.mjs?v=review25';
+import { concepts as reform } from './concepts-reform-2025.mjs?v=review25';
+import { regular } from './concepts-spring-a-2025.mjs?v=review25';
 
 const concepts=new Map([...reform,...regular,...springB,...springBReform,...summerA,...summerB,...springA26,...springB26,...summerA26,...summerB26,...springA24,...springB24,...summerA24,...summerAReform24,...summerB24,...summerBReform24,...springA23,...springB23,...summerA23,...summerB23,...springA22,...springB22,...summerA22,...summerB22]);
 

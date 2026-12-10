@@ -16,7 +16,7 @@ test('spring B 90624 attaches every explanation once to the original step and th
     const html=withConcepts(solution,id);
     const published=read('exams/2025/spring-b/'+n+'/index.html');
     const anchors=[...solution.matchAll(/<(p|h4)>([\s\S]*?)<\/\1>/g)];
-    assert.equal(items(n).length,[3,2,2,3,1,1,2,2,2][n-1]);
+    assert.equal(items(n).length,[3,3,2,3,2,2,2,3,3][n-1]);
     assert.equal(html.split('class="concept-slot"').length-1,items(n).length);
     assert.equal(withConcepts(solution+solution,id),solution+solution);
     for(const item of items(n)){

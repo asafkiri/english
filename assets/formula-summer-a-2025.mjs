@@ -426,10 +426,10 @@ export function summerAProofs({key, book, rules, card, step, current, phase}) {
   add([
     [4, r`I_{PE}=\frac{I_f}{6}\approx\frac{24880}{6}\approx4146.67\ \mathrm A`],
     [4, r`A_{\min}=\frac{I_{PE}\sqrt{t}}{k}`],
-    [4, r`A_{\min}\approx\frac{(44306/6)\sqrt{0.5}}{115}\approx45.41\ \mathrm{mm^2}`],
+    [4, r`A_{\min}\approx\frac{(44306/6)\sqrt{0.5}}{115}\approx45.40\ \mathrm{mm^2}`],
     [4, r`\frac{24880\sqrt{0.5}}{115}\approx152.98\ \mathrm{mm^2}`],
     [4, r`\frac{44306\sqrt{0.5}}{115}\approx272.43\ \mathrm{mm^2}`]
-  ], card(book + "14 · עמידות תרמית · תקנות העמסה והגנה, תקנה 10 וטבלת המקדם בעמ׳ 375–376",
+  ], card(book + "14 · עמידות תרמית בפרק פסי צבירה · למקדם של המוליך ראו תקנות העמסה והגנה, תקנה 10 וטבלת המקדם בעמ׳ 375–376",
     step("איזה זרם מציבים?",
       "בחישוב ההשוואה משתמשים בזרם התקלה שהונח בפתרון. מחלקים בשש רק בהנחה שיש שישה נתיבי הגנה שווים במקביל. מספר מוליכי הזינה לבדו אינו מוכיח זאת. בנתיב יחיד עובר כל הזרם.",
       r`I_{PE}=I_f/n,\quad n=6\ \mathrm{or}\ 1`) +

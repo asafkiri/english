@@ -19,7 +19,7 @@ import { summerA26Proofs } from './formula-summer-a-2026.mjs?v=summer26A1';
 import { springB26Proofs } from './formula-spring-b-2026.mjs?v=spring26B1';
 import { spring26Proofs } from './formula-spring-a-2026.mjs?v=spring26A1';
 import { summerBProofs } from './formula-summer-b-2025.mjs?v=summerB1';
-import { summerAProofs } from "./formula-summer-a-2025.mjs?v=summerA1";
+import { summerAProofs } from "./formula-summer-a-2025.mjs?v=review25";
 import { springBProofs } from './formula-spring-b-2025.mjs?v=reformB1';
 import { enableFormulaWindows } from './formula-window.mjs';
 

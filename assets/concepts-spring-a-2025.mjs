@@ -1,7 +1,7 @@
 // Spring A 90624. Only reuse diagrams whose connections and quantities
 // agree with this paper. In particular the motor factor and measured phase differ.
-import {tn,tt,rcd,ring,depth,cap,thermal,reactor,bars,isolated,star,source,state,
-  svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=visual3';
+import {tn,tt,rcd,ring,depth,cap,thermal,reactor,bars,isolated,star,reviewPaper,source,state,
+  svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=review25';
 
 const ref=(n,part)=>source('איפה בשאלה?',
   `שאלון 90624 · אביב 2025 מועד א׳ · שאלה ${n}, סעיף ${part} · עמ׳ ${n+1} בשאלון.`);
@@ -111,3 +111,4 @@ const items=[
   [daily]
 ];
 export const regular=new Map(items.map((list,i)=>['2025-spring-a-'+(i+1),list]));
+reviewPaper(regular,'spring-a');
