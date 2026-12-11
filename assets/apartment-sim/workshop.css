@@ -56,3 +56,5 @@
  .board-walk .heading label {display:flex;flex-direction:row;align-items:center;gap:7px;width:100%;white-space:nowrap}
  .board-walk #chapter {flex:1;min-width:0;width:0;font-size:16px}
 }
+
+.ws-window.ws-properties {inset:29% 15% auto auto;width:23%;height:29%}

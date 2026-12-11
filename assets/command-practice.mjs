@@ -83,6 +83,10 @@ quick-properties|חלונית קטנה,מאפיינים מהירים,להחזי�
 properties|Width factor,Obliquing angle,נטיית אותיות,רוחב אותיות,חלונית מאפיינים,גובה אות,להגדיל כתב,לערוך מלל,רוחב אות|למה שדות הטקסט נעלמו?|בודקים בראש החלונית מה נבחר. מנקים בחירה ומסמנים שורת טקסט אחת. בשדה Height בודקים את הגובה וב־Contents את המילים.
 text-style|שינוי גופן,סגנון כתב,בחירת פונט|מה משנים כדי להשאיר את הכיתוב בשכבה שלו ולהחליף את צורת האותיות?|משנים את Style של השורה ובודקים שהסגנון הרצוי מוגדר בקובץ ושהגופן זמין.
 fonts|ריבועים במקום אותיות,אותיות חסרות,התקנת פונטים,גופן חסר,קובץ שייפ|איך בודקים שהגופן נטען?|פותחים מחדש את השרטוט ומשווים מילה מוכרת לצורתה הצפויה. אם מופיעה החלפת גופן, בודקים איזה קובץ חסר ומה דורש הסגנון.
+class-library|ספריית מכוניות,בלוק רכב,קובץ car003s|מה עושים אחרי שבוחרים את הקובץ בחלון Open Block Libraries?|בוחרים את תמונת הבלוק בחלונית ואז לוחצים בשרטוט כדי לקבוע את נקודת ההכנסה.
+class-template|טמפלט חשמל,איפה לשמור את התרגיל,כונן רשת פרטי|מאיזה כונן פותחים את המקור ולאן שומרים עותק לעריכה?|פותחים את הטמפלט מתוך Shared (Y:) ושומרים בשם אישי בכונן Privte (Z:) כקובץ DWG.
+class-hatch|מילוי בין צורות,חפיפה במשושה,מילוי חלק מעיגול|היכן לוחצים כדי שרק החיתוך בין משושה למשולש יתמלא?|לוחצים ב־Pick Points בתוך השטח ששייך לשתי הצורות. בודקים בתצוגה שהמילוי נעצר בגבולותיו.
+class-label|מספור מעגל,גובה סימון,שינוי Ck1|איזה שדה משנה את הספרה ואיזה שדה מגדיל את האותיות?|Contents משנה את הכיתוב. Height קובע את גובהו ביחידות השרטוט.
 grip-stretch|הארכת קו בידית,ריבוע כחול בקצה|איך יודעים שהארכנו את הקו במקום להזיז אותו?|קצה אחד נשאר באותה נקודה והאורך השתנה. אם שני הקצוות זזו יחד, בדקו באיזו ידית ובאיזה מצב השתמשתם.
 block-editor|לשנות את כל המופעים,לשנות את כל הבלוקים,עריכת בלוק קיים|מה יקרה למופע השני כששומרים שינוי בהגדרה?|גם הוא יתעדכן אם הוא משתמש באותה הגדרה. לשינוי נפרד יוצרים הגדרה בשם אחר.
 polygon|לצייר משושה,משולש שווה צלעות,מצולע חסום או חוסם|מה נוגע במעגל הייחוס כשבוחרים Inscribed?|הקודקודים על ההיקף. ב־Circumscribed הצלעות משיקות להיקף, ולכן באותו רדיוס המצולע גדול יותר.
@@ -246,9 +250,9 @@ export const related=[
   ['node','insertion','from','osnap'],['move','move-snap','copy'],['copy-array','copy-fit','array','array-grips','array-polar'],
   ['offset','offset-series'],['trim','trim-quick','trim-one','break'],['fillet','fillet-zero','fillet-parallel','fillet-polyline'],
   ['rotate','rotate-reference','align','mirror'],['scale','scale-reference','stretch','insert-scale','axes'],
-  ['insert','repeat-insert','libraries','create','dynamic-block'],['open','copy-between','shared-drive'],
+  ['insert','repeat-insert','libraries','class-library','create','dynamic-block'],['open','copy-between','shared-drive','class-template'],
   ['layers','current-layer','layer-states'],['distance','linear','continue','continue-grip'],
   ['text','text-grip','quick-properties','properties','edit-text'],['text-style','fonts','mirrtext'],
   ['hatch','hatch-objects','hatch-spacing'],['plot-model','plot-save','plot','layout','title-block'],
-  ['align','move-snap','stretch'],['rectangle','fillet-zero'],['block-editor','grip-stretch','create'],['board-class','board-home'],['new','save','save-as']
+  ['align','move-snap','stretch'],['rectangle','fillet-zero'],['block-editor','grip-stretch','create'],['class-hatch','hatch','hatch-spacing'],['class-label','quick-properties','edit-text'],['board-class','board-home'],['new','save','save-as']
 ];

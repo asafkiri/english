@@ -6,6 +6,7 @@ export const workshopIcons=Object.entries(glyphs).map(([k,v])=>'<symbol id="ws-'
 
 import {ink,blue,green,dark,white,box,t,line,dot,printIcon,at,aim,focus,svg,inside} from './workshop-svg.mjs';
 import {taskbar,plotWindow,browse,preview,explorer,blockWindow} from './workshop-windows.mjs?v=class4';
+import {classroomFrame} from './class-four.mjs';
 import {board} from './board-art.mjs';
 import {ribbonPicture} from './ribbon.mjs?v=build5';
 const cyan='#53ecff',gold='#ffe18a',bg='#152331',red='#ff5260',sel='#55acff';
@@ -105,7 +106,9 @@ export function studioFrame(id,i,keys,mouse){
  let p=null,button=false;
  const pick=name=>{f.tool=name||'';button=!!name};
  const prompt=(...list)=>{f.prompt=list[i]||'Command:'};
- if(id==='grip-stretch'){
+ if(id.startsWith('class-')){
+  p=classroomFrame(id,i,f);button=f.target==='tool';
+ }else if(id==='grip-stretch'){
   const end=i>=3?573:433;
   w.body=line('M118 194H433',i===0||i===4?white:sel,3)+(i>=2?(i===3?draw:s=>s)(line('M433 194H573',i===2?gold:green,3)):'')+
    (i>0&&i<4?[118,(118+end)/2,end].map(x=>grip(x,194,i===2&&x===433?red:undefined)).join(''):'')+(i===2?cross(573,194):'');
@@ -186,13 +189,13 @@ export function workshopPicture(f){
  const body=f.workshop.body.replaceAll('<g data-ws-until-action="">','<g display="none">');
  if(o?.kind==='full')return svg(o.view,o.body,'role="img" aria-label="'+f.title+'"');
  const ribbon=ribbonPicture(f),W=Number(ribbon.match(/viewBox="0 0 (\d+)/)[1]),H=850;
- const w=o?.kind==='dialog'?Math.min(720,o.view[2]*1.25):920;
+ const w=o?.kind==='properties'?285:o?.kind==='dialog'?Math.min(720,o.view[2]*1.25):920;
  const h=o?w*o.view[3]/o.view[2]:0;
- const bar=box(0,145,W,29,'#293746','none')+box(86,146,259,28,'#425268','none')+t(17,165,'Start',white)+t(f.readOnly?329:96,165,f.documentName+'.dwg',white,14)+t(358,165,'+',white)+t(12,199,'[Top] [2D Wireframe]',white,13);
+ const bar=box(0,145,W,29,'#293746','none')+box(86,146,259,28,'#425268','none')+t(17,165,'Start',white)+t((f.readOnly||/[א-ת]/.test(f.documentName))?329:96,165,f.documentName+'.dwg',white,14)+t(358,165,'+',white)+t(12,199,'[Top] [2D Wireframe]',white,13);
  const foot=box(0,H-40,W,40,'#2b3846','none')+box(10,H-36,80,30,'#50647a','none')+t(22,H-15,'Model       Layout1       Layout2       +',white,15)+t(W-400,H-15,'MODEL       ⊞      ∟      ◯      ◇      □      1:1      ⚙      ☰',white)+box(230,H-76,W-460,32,'#e9ebef')+t(244,H-54,'›_    '+(f.workshop.after??f.prompt),ink,15);
- return svg([0,0,W,H+36],at(0,H,taskbar(),W/1365)+box(0,0,W,H,bg,'none')+inside(ribbon,0,0,W,145)+bar+inside(svg(view,body),30,185,W-60,H-273)+foot+(o?inside(svg(o.view,o.body),(W-w)/2,(H-h)/2+26,w,h):''),'role="img" aria-label="'+f.title+'"');
+ return svg([0,0,W,H+36],at(0,H,taskbar(),W/1365)+box(0,0,W,H,bg,'none')+inside(ribbon,0,0,W,145)+bar+inside(svg(view,body),30,185,W-60,H-273)+foot+(o?inside(svg(o.view,o.body),o.kind==='properties'?W*.58:(W-w)/2,o.kind==='properties'?H*.30:(H-h)/2+26,w,h):''),'role="img" aria-label="'+f.title+'"');
 }
 export function commandPicture(frames){
- const index=({'plot-model':15,'plot-save':5,'shared-drive':3,'block-editor':8,'edit-text':1,'hatch-spacing':4,hatch:4,'hatch-objects':6})[frames[0].workshop.id];
+ const index=({'class-library':4,'class-template':3,'class-label':3,'class-hatch':5,'plot-model':15,'plot-save':5,'shared-drive':3,'block-editor':8,'edit-text':1,'hatch-spacing':4,hatch:4,'hatch-objects':6})[frames[0].workshop.id];
  return workshopPicture(frames[index??frames.length-1]);
 }

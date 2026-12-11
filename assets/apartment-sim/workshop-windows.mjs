@@ -61,55 +61,56 @@ export function taskbar(){
 }
 function desk(){
  let s='<defs><linearGradient id="wall"><stop stop-color="#0479c5"/><stop offset=".6" stop-color="#00a1ea"/><stop offset="1" stop-color="#004dc3"/></linearGradient></defs>'+box(0,0,1100,660,'url(#wall)','none')+line('M688 232L917 196V441L688 406Z','#5fdcff',2,'#0379de')+line('M788 217V423M688 316H917','#00c9ff',5);
- for(const [j,v] of ['Recycle Bin','Microsoft Edge','Control Panel','This PC','Downloads','AutoCAD 2021','Projects','Shared (Z:)','Revit 2023','Documents'].entries()){
+ for(const [j,v] of ['Recycle Bin','Microsoft Edge','Control Panel','This PC','Downloads','AutoCAD 2021','Documents'].entries()){
   const x=42+92*Math.floor(j/5),y=18+85*(j%5);
   s+=j===5?box(x-16,y,32,33,white)+text(x-11,y+26,'A','#bd1538',30):j===7?drive(x-15,y):[4,6,9].includes(j)?folder(x-15,y):j===1?dot(x,y+14,15,'#29dad3','#16469b')+center(x,y+23,'e',white,27):j===0?box(x-12,y,24,30,'#deebff')+center(x,y+21,'♲',blue,19):pc(x-15,y);
   s+=center(x,y+49,v,white,12);
  }
  return s+box(0,619,1100,41,'#192638','none')+win(14,629)+box(46,620,236,39,gray,'none')+text(63,645,'⚲    Type here to search')+folder(333,629)+dot(398,638,11,'#52bf90','#1b83d7')+box(442,626,27,26,white)+text(447,646,'A','#be1532',22)+text(948,644,'⌃    ◉    ENG     19:10',white);
 }
-const drives=(x,y)=>drive(x,y)+text(x+38,y+14,'Privte (Y:)')+drive(x+212,y)+text(x+250,y+14,'Shared (Z:)')+[x+38,x+250].map(a=>box(a,y+20,146,11,gray)+box(a,y+20,17,11,active,'none')+text(a,y+47,'831 GB free of 894 GB',ink,11)).join('');
-const folders=(x,y)=>['Desktop','Documents','Downloads','Pictures','Music','Videos'].map((s,j)=>at(x+j%3*156,y+Math.floor(j/3)*43,folder(0,0)+text(39,15,s))).join('');
-const nav=(x,y)=>['Quick access','Desktop','Downloads','Documents','Pictures','OneDrive','This PC','Local Disk (C:)','Privte (Y:)','Shared (Z:)'].map((v,j)=>at(x,j*28+y,(j>=7?at(0,1,drive(0,0),.54):j===6?at(0,1,pc(0,0),.54):at(0,1,folder(0,0),.54))+text(23,13,v))).join('');
-export function explorer(i){
+const drives=(x,y)=>drive(x,y)+text(x+38,y+14,'Shared (Y:)')+drive(x+212,y)+text(x+250,y+14,'Privte (Z:)')+[x+38,x+250].map(a=>box(a,y+20,146,11,gray)+box(a,y+20,17,11,active,'none')).join('');
+const folders=(x,y)=>['3D Objects','Desktop','Documents','Downloads','Music','Pictures','Videos'].map((s,j)=>at(x+j%3*156,y+Math.floor(j/3)*29,folder(0,0)+text(39,15,s))).join('');
+const localDisks=(x,y)=>['Local Disk (C:)','USB Drive (D:)','USB Drive (E:)'].map((label,i)=>at(x+i*155,y,drive(0,0)+text(35,15,label))).join('');
+const nav=(x,y)=>['Quick access','Desktop','Downloads','Documents','Pictures','OneDrive','This PC','Local Disk (C:)','Shared (Y:)','Privte (Z:)'].map((v,j)=>at(x,j*28+y,(j>=7?at(0,1,drive(0,0),.54):j===6?at(0,1,pc(0,0),.54):at(0,1,folder(0,0),.54))+text(23,13,v))).join('');
+export function explorer(i,selected=5){
  let s=desk(),point=[44,286];
  if(!i)return windowArt(1100,660,s+focus(8,262,69,72),point,'full',[0,247,225,94]);
- const path=['','This PC','This PC    ›    Shared (Z:)','This PC    ›    Shared (Z:)    ›'][i];
- let b=box(0,0,820,487,white,edge)+text(20,20,['','This PC','Shared (Z:)','Folder'][i])+text(727,20,'—      □      ×')+box(0,30,55,25,blue,'none')+text(15,47,'File',white)+text(70,47,'Home          Share          View')+box(0,55,820,74,'#f6f7f9',edge);
+ const path=['','This PC','This PC    ›    Shared (Y:)','This PC    ›    Shared (Y:)    ›'][i];
+ let b=box(0,0,820,487,white,edge)+text(20,20,['','This PC','Shared (Y:)','Folder'][i])+text(727,20,'—      □      ×')+box(0,30,55,25,blue,'none')+text(15,47,'File',white)+text(70,47,'Home          Share          View')+box(0,55,820,74,'#f6f7f9',edge);
  ['Pin to Quick access','Copy','Paste','Cut','Move to','Copy to','Delete','Rename','New folder','Properties','Open','Select all'].forEach((v,j)=>{
    const x=j===0?62:100+j*59;
    b+=j===6?line('M'+(x-9)+' 67l18 19m0 -19l-18 19','#b1504c',4):[4,5,8].includes(j)?folder(x-14,66):box(x-9,64,19,25,white,'#5c849a')+at(x-5,70,line('M0 1H10M0 6H10M0 11H10',blue,1));
    b+=center(x,106,v,ink,11);
  });
- b+=text(12,153,'←    →     ↑')+input(85,135,526,path,true)+(i===3?text(354,152,'תיקיית הקורס'):'')+input(622,135,185,'Search')+nav(15,178)+line('M159 168V460',edge,1);
+ b+=text(12,153,'←    →     ↑')+input(85,135,526,path,true)+(i===3?text(435,152,'תיקיית הקורס'):'')+input(622,135,185,'Search')+nav(15,178)+line('M159 168V460',edge,1);
  if(i===1){
-  b+=text(175,186,'⌄  Folders (6)',blue,16)+folders(195,208)+text(175,307,'⌄  Devices and drives (1)',blue,16)+drive(195,326)+text(235,340,'Local Disk (C:)')+text(175,386,'⌄  Network locations (2)',blue,16)+drives(195,401)+focus(404,397,188,52);
-  point=[634,467];
+  b+=text(175,186,'⌄  Folders (7)',blue,16)+folders(195,208)+text(175,307,'⌄  Devices and drives (3)',blue,16)+localDisks(195,326)+text(175,386,'⌄  Network locations (2)',blue,16)+drives(195,401)+focus(191,397,198,43);
+  point=[432,463];
  }else{
   b+=text(183,184,'Name')+text(470,184,'Date modified')+text(629,184,'Type')+text(755,184,'Size');
-  (i===2?['תיקיית הקורס']:['BLOCKS','Fonts','EL.ctb','טמפלט חשמל.dwg','מקרא חשמל.dwg','קובץ דוגמאות לבלוקים חשמל.dwg']).forEach((v,j)=>{
-   const y=202+j*29,hot=i===2||j===5,dir=i===2||j<2;
-   b+=(hot?box(176,y-4,618,26,'#cfe9fc','none')+focus(177,y-4,273,26):'')+(dir?at(186,y,folder(0,0),.68):box(188,y,15,18,blue)+text(191,y+13,'D',white,10))+text(/[א-ת]/.test(v)?438:213,y+14,v)+text(470,y+14,'08/12/26   17:12')+text(629,y+14,dir?'File folder':j===2?'CTB File':'DWG File');
+  (i===2?['תיקיית הקורס']:['BLOCKS','Fonts','EL','טמפלט חשמל','מקרא חשמל','קובץ דוגמאות לבלוקים חשמל']).forEach((v,j)=>{
+   const y=202+j*29,hot=i===2||j===selected,dir=i===2||j<2;
+   b+=(hot?box(176,y-4,618,26,'#cfe9fc','none')+focus(177,y-4,273,26):'')+(dir?at(186,y,folder(0,0),.68):box(188,y,15,18,blue)+text(191,y+13,'D',white,10))+text(/[א-ת]/.test(v)?438:213,y+14,v)+text(629,y+14,dir?'File folder':j===2?'CTB File':'DWG File');
   });
-  point=[523,i===2?260:405];
+  point=[523,i===2?260:260+selected*29];
  }
  return windowArt(1100,660,s+at(146,48,b),point,'full',i===1?[324,428,424,83]:[315,point[1]-49,305,90]);
 }
 export function browse(i){
- const loc=i===1?'Desktop':i===2?'This PC':'Privte (Y:)';
+ const loc=i===1?'Desktop':i===2?'This PC':'Privte (Z:)';
  let b=title(640,455,'Browse for Plot File')+text(100,57,'Save in:')+input(163,41,280,loc,true)+text(459,57,'←    ↑     ◇      Views ▾   Tools ▾')+box(102,75,522,290,white);
  ['History','Documents','Desktop','Places'].forEach((v,j)=>{b+=(j===2?pc:folder)(34,92+67*j)+center(48,130+67*j,v)});
  if(i===1)b+=nav(122,80)+focus(118,246,139,22);
- else if(i===2)b+=text(117,94,'Folders (6)',blue)+folders(131,112)+text(117,209,'Devices and drives (1)',blue)+drive(131,222)+text(170,237,'Local Disk (C:)')+text(117,278,'Network locations (2)',blue)+drives(131,294)+focus(127,288,187,55);
+ else if(i===2)b+=text(117,94,'Folders (7)',blue)+folders(131,112)+text(117,209,'Devices and drives (3)',blue)+localDisks(131,222)+text(117,278,'Network locations (2)',blue)+drives(131,294)+focus(338,288,191,51);
  else b+=text(120,96,'Name')+text(338,96,'Date modified')+text(490,96,'Type')+line('M103 108H624',edge,1)+text(124,132,'PDF', '#b0272d',11)+text(159,132,'Example.pdf')+text(338,132,'08/12/26   19:48')+text(490,132,'PDF Document');
  b+=text(104,391,'File name:')+input(192,374,319,i<3?'Drawing-Model.pdf':'',true,i===3||i===4)+(i===3?box(196,376,135,19,active,'none')+text(199,391,'Drawing-Model.pdf',white):i>=4?text(199,391,i===4?'<tspan data-ws-type="">Board-01</tspan>':'Board-01'):'')+text(104,426,'Files of type:')+input(192,409,319,'PDF (*.pdf)',true)+btn(526,373,95,'Save',i===5)+btn(526,408,95,'Cancel');
- return windowArt(850,596,plotBody(13)+at(105,69,b),[null,[272,326],[299,378],[370,455],[370,455],[672,455]][i],'plot',i===4?[284,431,342,80]:null);
+ return windowArt(850,596,plotBody(13)+at(105,69,b),[null,[272,326],[534,378],[370,455],[370,455],[672,455]][i],'plot',i===4?[284,431,342,80]:null);
 }
 const sheet=()=>box(0,0,735,520,white,'#888')+box(24,22,687,476,'none',ink)+inside(board('class').replace('class="ws-art"','').replaceAll('#132334','#111'),108,30,519,427)+line('M24 457H711M24 479H711M190 457V498M520 457V498',ink,1)+text(697,474,'סכמה ללוח חשמל דירתי')+text(695,493,'קומת קרקע')+text(37,473,'Drawing    01')+text(37,493,'A4      /      Model');
 export function preview(mode){
  const print=mode==='print',edgeView=mode==='pdf'||mode==='review';
  let s=box(0,0,1100,660,'#a8adb5','none')+at(print?409:183,109,sheet(),print?.86:1);
- if(edgeView)s+=box(0,0,1100,90,white)+box(0,0,1100,26,'#e4e8ed')+text(19,18,'Board-01.pdf   –   Microsoft Edge        ×      +')+text(17,47,'←    ↻       File     Y:/Board-01.pdf')+text(21,78,'☰      Draw     ▾           Add text')+text(475,78,'−     +       1    of    1      ↻')+printIcon(974,60)+focus(969,57,32,28)+text(1020,78,'□     ⋯');
+ if(edgeView)s+=box(0,0,1100,90,white)+box(0,0,1100,26,'#e4e8ed')+text(19,18,'Board-01.pdf   –   Microsoft Edge        ×      +')+text(17,47,'←    ↻       File     Z:/Board-01.pdf')+text(21,78,'☰      Draw     ▾           Add text')+text(475,78,'−     +       1    of    1      ↻')+printIcon(974,60)+focus(969,57,32,28)+text(1020,78,'□     ⋯');
  else if(print)s+=box(0,0,345,660,white)+text(24,49,'Print',ink,27)+text(24,87,'Printer')+input(24,98,285,'HP LaserJet Pro M501dn',true)+text(24,155,'Copies')+input(24,167,102,'1')+text(24,228,'Layout')+input(24,240,285,'Landscape',true)+text(24,300,'Pages')+radio(33,326,'All',true)+text(24,374,'Paper size')+input(24,386,285,'A4',true)+text(24,449,'More settings    ▾')+btn(24,597,140,'Print',true)+btn(180,597,138,'Cancel');
  else s+=box(0,0,1100,40,'#394659','none')+printIcon(22,8)+text(60,25,'Plot Preview       |       Zoom       Pan       Close Preview',white)+box(0,632,1100,28,ink,'none')+text(25,651,'Press ESC or ENTER to exit, or right-click to display shortcut menu.',white);
  return windowArt(1100,660,s,print?[91,609]:mode==='pdf'?[986,72]:null,'full',!print&&!edgeView?[204,558,698,74]:null);
@@ -117,4 +118,39 @@ export function preview(mode){
 export function blockWindow(save,second=false){
  if(save)return windowArt(484,211,title(484,211,'Block Editor – Changes Not Saved')+text(24,66,'Save changes to SOCKET?',blue,18)+box(24,85,429,38,white)+text(37,109,'→   Save the changes to SOCKET',blue,16)+focus(24,85,429,38)+text(37,153,'→   Discard the changes and close Block Editor',blue,16)+btn(374,174,79,'Cancel'),[131,104]);
  return windowArt(555,374,title(555,374,'Edit Block Definition')+text(18,57,'Block to create or edit:')+input(18,67,272,'SOCKET')+box(18,98,272,218,white)+menu(19,99,270,['&lt;Current Drawing&gt;','SOCKET'],1)+text(316,57,'Preview')+box(314,67,219,204,'#213040')+box(393,101,60,135,'none',white)+dot(423,141,12)+(second?dot(423,196,12):'')+btn(280,334,78,'OK',true)+btn(367,334,78,'Cancel')+btn(454,334,78,'Help'),[314,346]);
+}
+
+// The file type and destination stay visible when the active field changes.
+export function drawingSave(i){
+ const entry='תרגיל-04';
+ let body=title(704,435,'Save Drawing As')+text(96,56,'Save in:')+input(155,39,366,'Privte (Z:)',true)+text(542,55,'←     ↑     ▦    Tools ▾')+box(100,75,583,256,white)+text(118,97,'Name')+text(448,97,'Date modified')+text(601,97,'Type')+line('M101 106H682',edge,1);
+ ['History','Documents','Desktop','Places'].forEach((v,j)=>{body+=(j===2?pc:folder)(30,91+57*j)+center(44,123+57*j,v)});
+ body+=text(99,365,'File name:')+input(177,347,373,'',true)+text(477,364,i===5?'טמפלט חשמל':entry)+text(99,403,'Files of type:')+input(177,384,373,'AutoCAD 2018 Drawing (*.dwg)',true)+btn(576,346,102,'Save',i===7)+btn(576,383,102,'Cancel');
+ if(i<7)body+=focus(177,347,373,23);
+ return windowArt(704,435,body,i===7?[627,358]:[426,358],'dialog',i===7?[529,328,168,75]:[164,332,394,82]);
+}
+export function libraryPicker(stage){
+ const inCourse=stage===1, pickingFile=stage===3;
+ const path=inCourse?'Shared (Y:)':pickingFile?'Cars':'BLOCKS';
+ const names=inCourse?['BLOCKS','Fonts','EL','טמפלט חשמל','מקרא חשמל','קובץ דוגמאות לבלוקים חשמל']:pickingFile?['car003s.dwg']:['Cars'];
+ let body=title(698,418,'Select a folder or file for Block Library')+text(94,56,'Look in:')+input(154,39,348,path,true)+box(100,74,579,239,white)+text(118,95,'Name')+text(502,95,'Type');
+ ['History','Documents','Desktop'].forEach((v,j)=>{body+=(j===2?pc:folder)(27,90+64*j)+center(43,122+64*j,v)});
+ names.forEach((v,j)=>{
+  const y=109+30*j,dir=inCourse?j<2:!pickingFile;
+  if(j===0)body+=box(105,y-3,563,25,'#d1eafa','none');
+  body+=(dir?at(115,y,folder(0,0),.69):box(115,y,17,18,blue)+text(119,y+14,'D',white,11))+text(/[א-ת]/.test(v)?402:143,y+15,v)+text(502,y+15,dir?'File folder':inCourse&&j===2?'Plot Style Table':'DWG File');
+ });
+ body+=text(93,347,'File name:')+input(162,330,382,pickingFile?'car003s.dwg':'',true)+text(93,383,'Files of type:')+input(162,367,382,'Drawing (*.dwg)',true)+btn(565,329,107,'Open',pickingFile)+btn(565,366,107,'Cancel');
+ if(pickingFile){
+  body+=box(100,74,579,239,white)+text(116,94,'Name')+text(432,94,'Preview')+line('M408 76V312',edge,1);
+  const side=line('M1 18L4 12L13 11L22 5H40L52 11L61 12L65 18H57M45 18H18M7 18H1',ink,1.6)+dot(12,18,4,ink)+dot(51,18,4,ink);
+  const top=box(7,5,51,17,white,ink,'rx="7"')+box(21,6,23,15,white,ink,'rx="3"');
+  ['car002s','car003','car003b','car003f','car003s'].forEach((v,j)=>{
+   const x=125+(j%2)*109,y=106+Math.floor(j/2)*63;
+   if(j===4)body+=box(x-7,y-4,87,57,'#d5eafb','none');
+   body+=at(x,y,j%2?top:side)+text(x+3,y+46,v);
+  });
+ }
+ if(!pickingFile)body+=focus(109,106,311,25);
+ return windowArt(698,418,body,pickingFile?[617,342]:[203,119]);
 }

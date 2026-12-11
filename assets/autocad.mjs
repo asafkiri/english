@@ -138,7 +138,7 @@ const original = [
 // Keep variants adjacent. Start with a drawable example before the remaining controls.
 const all = [...original, ...guides];
 const lessonFour = {
-  insert:'blocks','insert-scale':'blocks',explode:'blocks',stretch:'blocks',create:'blocks',
+  open:'class-start','save-as':'class-start',libraries:'library-car',layers:'class-start',selection:'files',insert:'blocks','insert-scale':'blocks',explode:'blocks',stretch:'blocks',create:'blocks',
   copy:'blocks',erase:'blocks',ortho:'grips','copy-between':'files',fonts:'files',
   'quick-properties':'files',text:'files',plot:'plot','copy-fit':'homework',arc:'homework'
 };

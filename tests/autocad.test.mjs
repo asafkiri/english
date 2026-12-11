@@ -237,7 +237,7 @@ test('Model plot, private PDF destination and paper printing stay separate and i
   assert.match(plot[11].detail,/Fit to paper/);
   assert.match(plot[13].detail,/monochrome.ctb/);
   assert.equal(plot[16].keys,'Esc');
-  assert.match(save[5].workshop.overlay.body,/Privte \(Y:\)[\s\S]*Board-01/);
+  assert.match(save[5].workshop.overlay.body,/Privte \(Z:\)[\s\S]*Board-01/);
   assert.match(save[6].workshop.overlay.body,/Microsoft Edge/);
   assert.match(save.at(-1).workshop.overlay.body,/HP LaserJet/);
 });
@@ -256,7 +256,7 @@ test('the two board exercises keep their own geometry and numbering',async()=>{
 
 test('workshop follows context tabs, mouse actions, keys and Windows transitions',()=>{
   const steps=id=>recording(id).frames;
-  assert.equal(commands.filter(c=>c.group==='workshop').length,13);
+  assert.equal(commands.filter(c=>c.group==='workshop').length,17);
   assert.deepEqual(steps('polygon').slice(2,4).map(f=>f.keys),['3','Enter']);
   assert.equal(steps('edit-text')[0].mouse,'double-left');
   assert.match(steps('edit-text')[2].workshop.body,/data-ws-type="">21/);
@@ -329,4 +329,18 @@ test('board exercises require each drawing input before committing geometry',()=
     for(const label of id==='board-class'?['401','42','מזגן מיני מרכזי']:['לוח הדירה','פס האפס','הארקת יסוד'])
       assert.ok(last.includes('>'+label+'</text>'),label);
   }
+});
+
+test('classroom files and examples retain the destinations and values visible in lesson four',()=>{
+  const steps=id=>recording(id).frames;
+  const template=steps('class-template');
+  assert.match(template[1].workshop.overlay.body,/Network locations \(2\)[\s\S]*Shared \(Y:\)[\s\S]*Privte \(Z:\)/);
+  assert.match(template[3].workshop.overlay.body,/טמפלט חשמל[\s\S]*DWG File/);
+  assert.match(template[5].workshop.overlay.body,/Save Drawing As[\s\S]*Privte \(Z:\)[\s\S]*AutoCAD 2018 Drawing/);
+  assert.match(steps('class-library')[3].workshop.overlay.body,/Cars[\s\S]*car003s/);
+  assert.match(steps('class-library')[5].prompt,/insertion point/);
+  assert.match(steps('class-label')[3].workshop.overlay.body,/Ck2[\s\S]*Height[\s\S]*13\.5/);
+  const hatch=steps('class-hatch');
+  assert.match(hatch[2].workshop.body,/mask="url\(#class-rect-cut\)"/);
+  assert.match(hatch[4].workshop.body,/clip-path="url\(#class-hex\)"/);
 });
