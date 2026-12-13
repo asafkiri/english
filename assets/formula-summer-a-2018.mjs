@@ -194,5 +194,55 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`U_{20}=U_A\,\frac{U_{2n}}{U_{1n}}`,
       String.raw`U_{20}=165\cdot\frac{24}{161}\approx24.60\,\mathrm{kV}`
     ]);
+
+  add(3, "נוסחאון מה״ט, פברואר 2026, עמ׳ 19 · שטף אור ונצילות אורית",
+    "הנצילות היא כמות הלומן לכל ואט. מכפילים בהספק של פנס יחיד.", [
+      String.raw`\eta=\Phi/P\Rightarrow\Phi=P\eta`,
+      String.raw`I_\alpha=i_\alpha\Phi_{\rm klm}`
+    ],
+    "האות הקטנה מייצגת קריאה לכל אלף לומן והגדולה את העוצמה בפועל בקנדלה. כופלים ב־30 פעם אחת.", [
+      String.raw`\Phi=\textcolor{#1d4e89}{200}\cdot\textcolor{#087066}{150}=30000\,\mathrm{lm}`,
+      String.raw`\Phi_{\rm klm}=30000/1000=30`
+    ]);
+
+  add(3, "נוסחאון מה״ט, פברואר 2026, עמ׳ 19 · תאורת חוץ, רמת הארה בנקודה מסוימת",
+    "המרחק האופקי הוא הניצב מול הזווית והגובה הוא הניצב הצמוד. בעוצמה אלכסונית גם המרחק גדל וגם זווית הפגיעה משתנה.", [
+      String.raw`\tan\alpha=d/h`,
+      String.raw`s=h/\cos\alpha`,
+      String.raw`E=I_\alpha\cos\alpha/s^2`,
+      String.raw`E=I_\alpha\cos^3\alpha/h^2`
+    ],
+    "משתמשים באותה נוסחה לכל פנס. תרומות שוות אפשר לכפול במספר הפנסים השווים ואז לחבר.", [
+      String.raw`E=\frac{\textcolor{#1d4e89}{i_\alpha}\cdot30\cdot\cos^3\alpha}{\textcolor{#087066}{12^2}}`,
+      String.raw`E_2=\frac{\textcolor{#1d4e89}{45}\cdot30}{\textcolor{#087066}{12^2}}=9.375\,\mathrm{lx}`,
+      String.raw`\alpha=\tan^{-1}(24/12)\approx63.435^\circ`,
+      String.raw`E_1=E_3=\frac{\textcolor{#1d4e89}{151}\cdot30\cos^3\alpha}{\textcolor{#087066}{12^2}}`,
+      String.raw`E_1=E_3\approx2.814\,\mathrm{lx}`,
+      String.raw`E_A\approx9.375+2\cdot2.814\approx15.0\,\mathrm{lx}`
+    ]);
+
+  add(3, "נוסחאון מה״ט, פברואר 2026, עמ׳ 19 · חתך צד בתאורת חוץ ונתוני איור א׳",
+    "מוצאים תחילה את המרחק על הקרקע לפי פיתגורס. עוברים לחתך אנכי כדי למצוא את זווית הקרן.", [
+      String.raw`d=\sqrt{x^2+y^2}`,
+      String.raw`\alpha=\tan^{-1}(d/h)`
+    ],
+    "לנקודה B אין הסטה לרוחב. לנקודה C יש הסטה בשני הצירים ולכן הזווית שלה גדולה יותר.", [
+      String.raw`d_B=24/2=12\,\mathrm m`,
+      String.raw`\alpha_B=\tan^{-1}(12/12)=45^\circ`,
+      String.raw`d_C=\sqrt{12^2+12^2}=12\sqrt2\,\mathrm m`,
+      String.raw`\alpha_C=\tan^{-1}(\sqrt2)\approx54.736^\circ`
+    ]);
+
+  add(3, "נוסחאון מה״ט, פברואר 2026, עמ׳ 19 · סכום ההארות בנקודה",
+    "לכל נקודה שתי תרומות שוות בגובה ובמרחק. גורם שתיים סופר פנסים ואילו גורם 30 ממיר את קריאת הגרף לעוצמה ממשית.", [
+      String.raw`E_{\rm total}=E_2+E_3`,
+      String.raw`E_{\rm total}=2i_\alpha\Phi_{\rm klm}\cos^3\alpha/h^2`
+    ],
+    "שומרים בזיכרון את הזווית המלאה. דיוק התוצאה מוגבל על ידי הקריאה בגרף.", [
+      String.raw`E_B=\frac{2\cdot \textcolor{#1d4e89}{192}\cdot30\cos^3 45^\circ}{12^2}`,
+      String.raw`E_B\approx28.28\,\mathrm{lx}`,
+      String.raw`E_C=\frac{2\cdot \textcolor{#1d4e89}{174}\cdot30\cos^3\alpha_C}{12^2}`,
+      String.raw`E_C\approx13.95\,\mathrm{lx}`
+    ]);
   return papers;
 }

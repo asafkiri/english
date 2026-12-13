@@ -3609,6 +3609,27 @@
           "parts": "א"
         }
       ]
+    },
+    {
+      "number": 3,
+      "title": "הארה בשלוש נקודות בכביש וקריאת עקומה",
+      "topic": "lighting",
+      "also": []
+    },
+    {
+      "number": 4,
+      "title": "הגנה ואטמטרית ברשת מפוצה וכיבוי קשת",
+      "topic": "protection",
+      "also": [
+        {
+          "topic": "earthing",
+          "parts": "א–ב"
+        },
+        {
+          "topic": "switching",
+          "parts": "ג"
+        }
+      ]
     }
   ]
 }

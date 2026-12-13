@@ -102,3 +102,60 @@ test('two inductive loads, one series capacitor, transformer reference and sendi
   assert.ok(165*24/161<bus/1000);
   answer(2,'U(B) ≈ '+(bus/1000).toFixed(3)+' kV');
 });
+
+test('summer 2018 A road illumination uses the specified lamps and readings per kilolumen',()=>{
+  const height=12,klm=200*150/1000;
+  // Inverse square using slant distance, independent of the cos³ calculation.
+  const lux=(reading,d)=>reading*klm*height/Math.hypot(height,d)**3;
+  const diagonal=Math.hypot(12,12);
+  const angle=d=>Math.atan2(d,height)*180/Math.PI;
+  assert.equal(angle(24).toFixed(3),'63.435');
+  assert.equal(angle(diagonal).toFixed(3),'54.736');
+  const totals=[lux(45,0)+2*lux(151,24),2*lux(192,12),2*lux(174,diagonal)];
+  totals.forEach((v,i)=>answer(3,'E('+'ABC'[i]+') ≈ '+v.toFixed(1)+' lx'));
+  const {cards,resolve}=guideFor(id(3));
+  assert.equal(resolve('45',0),'direct');
+  assert.equal(resolve('45',1),'bAngle');
+  for(const name of ['direct','side','b','c'])assert.equal(cards[name].scanIndex,1);
+  assert.ok(!cards.lamp.scanIndex);
+  const formulas=[...solution(3).matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
+  assert.equal(formulas.length,16);
+  for(const [,tex] of formulas)assert.match(formulaHelp(tex,id(3)),/פברואר 2026, עמ׳ 19/);
+});
+
+test('summer 2018 A W relay and the four interruption media have distinct explanations',()=>{
+  const {cards,resolve}=guideFor(id(4));
+  for(const [i,label] of ['סליל פטרסון','מפסק זרם','ממסר ואטמטרי','משנה זרם'].entries())
+    assert.equal(cards[resolve(String(i+1),0)].label,label);
+  for(const term of ['הספק הפעיל השיורי','הנגד R','אוויר דחוס','במימן','אדי מתכת','אלקטרונים חופשיים'])
+    assert.ok(solution(4).includes(term),term);
+});
+
+test('summer 2018 A pages 4–6 and their teaching panels are available in both modes',()=>{
+  for(const [n,pages,parts] of [[3,[4,5],2],[4,[6],3]]){
+    const q=paper.find(item=>item.number===n);
+    assert.deepEqual(q.original.map(o=>o.page),pages);
+    const page=read('exams/2018/summer-a/'+n+'/index.html');
+    const rendered=withConcepts(q.solution,id(n));
+    assert.equal(occurrences(rendered,'class="worked-result"'),parts);
+    assert.equal(occurrences(rendered,'data-view='),4);
+    for(const pg of pages)assert.ok(page.includes('q'+n+'-p'+pg+'.webp'));
+    const items=summerA18.get(id(n));
+    assert.equal(items.length,n===3?4:5);
+    assert.equal(occurrences(rendered,'class="concept-slot"'),items.length);
+    for(const {title,states,book,check} of items){
+      assert.ok(pages.some(pg=>book.includes('עמ׳ '+pg+' בשאלון')));
+      assert.ok(states.length>=2 && check.question && check.answer);
+      for(const html of [rendered,page]){
+        assert.equal(occurrences(html,'<summary>'+title+'</summary>'),1);
+        assert.ok(html.includes(check.answer) && states.every(s=>html.includes(s.note)));
+      }
+    }
+    for(const {crop,links,scanIndex=0} of Object.values(guideFor(id(n)).cards)){
+      for(const key of links)assert.ok(guideFor(id(n)).cards[key]);
+      if(!crop)continue;
+      const [x,y,w,h]=crop,scan=q.original[scanIndex];
+      assert.ok(x>=0 && y>=0 && x+w<=480 && y+h<=scan.height*480/scan.width);
+    }
+  }
+});

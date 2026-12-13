@@ -1,4 +1,4 @@
-import { summerA18Guide } from './number-sources/summer-a-2018.mjs';
+import { summerA18Guide } from './number-sources/summer-a-2018.mjs?v=summer18b';
 import { summerAGuide } from './number-sources/summer-a-2025.mjs?v=review25';
 import { springBGuide } from './number-sources/spring-b-2025.mjs';
 import { springGuide } from './number-sources/spring-2025.mjs?v=spring25AR1';
@@ -212,7 +212,7 @@ function makeViewer(article, cards, scan, reform, pilot) {
     title.replaceChildren(element('bdi','',label));
     title.firstChild.dir = 'ltr';
     body.replaceChildren(element('div','origin-source',source),title);
-    if (crop) body.append(inset(scan,crop,reform));
+    if (crop) body.append(inset(article.querySelectorAll('.bank-page img')[cards[id].scanIndex ?? 0] || scan,crop,reform));
     if (id==='angles' && pilot) {
       const diagram = element('div','origin-phases');
       diagram.innerHTML = '<svg viewBox="0 0 286 147" dir="ltr" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M132 74H209m-10 -5 10 5 -10 5"/><path d="M132 74L95 138m0 -12 0 12 10 -6"/><path d="M132 74L95 10m0 12 0 -12 10 6"/></g><g fill="currentColor" font-size="16"><text x="218" y="79">L1 · 0°</text><text x="4" y="136">L2 · −120°</text><text x="4" y="22">L3 · +120°</text></g></svg>';
@@ -265,7 +265,7 @@ function exposeButtons(node) {
 }
 
 export function guideFor(qid) {
-  const summer18 = /^2018-summer-a-([12])$/.exec(qid);
+  const summer18 = /^2018-summer-a-([1-4])$/.exec(qid);
   if (summer18) {
     const number = Number(summer18[1]);
     return {...summerA18Guide(number), number, reform:false};
