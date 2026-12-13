@@ -42,7 +42,7 @@ globalThis.studySearch = (() => {
   };
   const words = list => new Set(norm(list).split(' '));
   const exams = words('מבחן מבחני מבחנים בחינה בחינות שאלות שאלוני מהט למהט תרגול תרגילים פתרונות');
-  const audio = words('פודקאסט פודקאסטים פודקסט פודקסטים שמע האזנה podcast podcasts');
+  const audio = words('פודקאסט פודקאסטים פודקסט פודקסטים שמע האזנה להאזנה קריינות קולי קולית audio podcast podcasts');
   const filler = words('של את על לפי בנושא בנושאי מאגר קודמות קודמים עם איפה יש אפשר למצוא מחפש רוצה ללמוד לשמוע מספר מס');
   const lessons = words('שיעור שיעורים שעור שיעורי סיכום סיכומים');
   const matches = (tokens, labels) => {
@@ -57,9 +57,10 @@ globalThis.studySearch = (() => {
     const tokens = query.split(' ');
     const wantsExam = tokens.some(t => exams.has(t));
     const podcast = tokens.some(t => audio.has(t));
+    const narrated = tokens.some(t => ['קולי','קולית','קריינות'].includes(t));
     const lesson = tokens.some(t => lessons.has(t));
     const number = lesson || podcast ? tokens.find(t => /^\d+$/.test(t)) : null;
-    const terms = tokens.filter(t => !filler.has(t) && !exams.has(t) && !audio.has(t) && !lessons.has(t) && t !== number);
+    const terms = tokens.filter(t => !(podcast && t === 'הסבר') && !filler.has(t) && !exams.has(t) && !audio.has(t) && !lessons.has(t) && t !== number);
     const result = [];
     const add = (href, title, detail) => result.push({href, title, detail});
     const topicMatches = Object.entries(bank?.topics || {}).filter(([id, name]) =>
@@ -89,11 +90,12 @@ globalThis.studySearch = (() => {
       for (const l of ranked) {
         if (number && l.n !== Number(number)) continue;
         if (podcast && ![].concat(l.audio || []).length) continue;
+        if (narrated && !l.listening) continue;
         const linked = c.id === 'power-systems' ? lessonExamTopics[l.n] || [] : [];
-        const namesForLesson = [l.title, l.topicsLine, ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
+        const namesForLesson = [l.title, l.topicsLine, ...(l.listening ? ['הסבר קולי'] : []), ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
         if (!matches(terms, namesForLesson)) continue;
         add('#/' + c.id + '/' + l.n + (podcast ? '/podcast' : ''),
-          (podcast ? 'פודקאסט · ' : '') + 'שיעור ' + l.n + ' · ' + l.title, c.title);
+          (podcast ? (l.listening ? 'הסבר קולי · ' : 'פודקאסט · ') : '') + 'שיעור ' + l.n + ' · ' + l.title, c.title);
       }
     }
     if (!wantsExam && !podcast && !number) practice();

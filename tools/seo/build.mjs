@@ -250,7 +250,7 @@ ${GENERATED_MARKER}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <link rel="icon" href="${localHref(path,'assets/icon.svg')}" type="image/svg+xml">
-${body.includes('class="concept-help"')?'<link rel="stylesheet" href="'+localHref(path,'assets/concepts.css')+'?v=visual4">\n<script type="module" src="'+localHref(path,'assets/concept-window.mjs')+'?v=visual4"></script>\n':''}<link rel="stylesheet" href="${localHref(path,'assets/style.css')}${body.includes('class="formula-help"')?'?v=equations2':''}">${body.includes('class="formula-help"')?'\n<script type="module" src="'+localHref(path,'assets/formula-window.mjs')+'"></script>':''}
+${body.includes('class="concept-help"')?'<link rel="stylesheet" href="'+localHref(path,'assets/concepts.css')+'?v=visual4">\n<script type="module" src="'+localHref(path,'assets/concept-window.mjs')+'?v=visual4"></script>\n':''}<link rel="stylesheet" href="${localHref(path,'assets/style.css')}${body.includes('data-listening=')?'?v=listen8':body.includes('class="formula-help"')?'?v=equations2':''}">${body.includes('class="formula-help"')?'\n<script type="module" src="'+localHref(path,'assets/formula-window.mjs')+'"></script>':''}
 <link rel="stylesheet" href="${localHref(path,'assets/katex/katex.min.css')}">
 <link rel="stylesheet" href="${localHref(path,'assets/seo.css')}">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
@@ -297,7 +297,10 @@ ${body}
       const body = `<article class="lesson" id="lesson-root">
 <p class="small muted">${esc(topic.title)} · שיעור ${lesson.n}${lesson.date ? ' · '+esc(lesson.date.split('-').reverse().join('.')) : ''}</p>
 <details class="seo-contents"><summary>תוכן השיעור</summary><ol>${sections.map(s=>`<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol></details>
-${audio.length ? `<section id="podcast"><h2>האזנה לשיעור</h2>${audio.map(part=>`<figure><figcaption>${esc(part.title)}</figcaption><audio controls preload="none" src="${esc(localHref(lessonPath,part.file))}"></audio></figure>`).join('')}</section>` : ''}
+${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(localHref(lessonPath,lesson.listening))}">
+          <h2>הסבר קולי ותרגול</h2>
+          <audio controls preload="metadata" src="${esc(localHref(lessonPath,lesson.audio))}"></audio>
+        </section><script type="module" src="${localHref(lessonPath,'assets/guided-audio.mjs')}?v=1"></script>` : audio.length ? `<section id="podcast"><h2>האזנה לשיעור</h2>${audio.map(part=>`<figure><figcaption>${esc(part.title)}</figcaption><audio controls preload="none" src="${esc(localHref(lessonPath,part.file))}"></audio></figure>`).join('')}</section>` : ''}
 <div class="lesson-body">${lessonContent(raw,lessonPath,lesson.file,route)}</div>
 ${concepts.length?`<details id="lesson-concepts"><summary>מושגים בשיעור</summary><dl>${concepts.map(c=>`<dt>${esc(c.term)}</dt><dd>${rich(c.def)}</dd>`).join('')}</dl></details>`:''}
 ${quiz.length?`<section id="quiz"><h2>שאלות הבנה</h2><ol class="seo-quiz">${quiz.map(q=>`<li><p>${rich(q.q)}</p><details><summary>תשובה והסבר</summary><p><strong>${q.a?'נכון':'לא נכון'}.</strong> ${rich(q.explain)}</p><a href="#${esc(q.ref)}">לקריאה בסיכום</a></details></li>`).join('')}</ol></section>`:''}
