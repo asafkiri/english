@@ -3630,6 +3630,32 @@
           "parts": "ג"
         }
       ]
+    },
+    {
+      "number": 5,
+      "title": "רשת המוזנת משני קצותיה בחתכים שונים",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "ב–ד"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "זרמי לוחות, פיצוי מקדם הספק ונגדי פריקה",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "motors",
+          "parts": "א–ב"
+        },
+        {
+          "topic": "energy",
+          "parts": "א–ג"
+        }
+      ]
     }
   ]
 }
