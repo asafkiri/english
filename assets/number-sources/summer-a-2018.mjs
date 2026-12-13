@@ -2,6 +2,8 @@ import {buildGuide, sheet} from './guide.mjs';
 
 // Coordinates on the original, before trimming the page header, at 870 px wide.
 export function summerA18Guide(number) {
+  if (number===3) return road();
+  if (number===4) return relay();
   return buildGuide(number, ({a,g}) => {
     function given(id, nums, label, why, [x,y,w,h], lines) {
       g(id, nums, label, why, [x, y-(number===1?100:42), w, h].map(v=>v*480/870), lines);
@@ -81,4 +83,44 @@ function drop(a,g) {
     if (n==='10' && (t.includes('10^3') || p!==0)) return null;
     if (n==='6' && !math && t.includes('עמ׳')) return null;
   };
+}
+
+// Q3 spans two scans. The curve and the road plan use different page origins.
+const area=(x,y,w,h,top)=>[x,y-top,w,h].map(v=>v*480/870);
+function road(){
+  const guide=buildGuide(3,({a,g})=>{
+    g('lamp','200 150','200 W · 150 lm/W','הספק הנורה ונצילותה מתייחסים לפנס אחד.',area(103,591,292,58,90));
+    g('height','12','12 m','גובה התקנת הפנס מעל הכביש.',area(433,568,260,27,90));
+    g('spacing','24','24 m','המרחק בין מרכזי שני עמודים סמוכים.',area(348,255,177,30,90));
+    g('half','','12 m','חצי המרווח בין עמודים הוא גם רוחב הכביש כאן.',area(240,281,280,127,90));
+    g('unit','1000','1,000 lm','יחידת השטף שאליה מתייחסת כל קריאה בגרף.',area(387,619,113,26,90));
+    a('flux','30000 30','30,000 lm',sheet(19),'מכפילים את ההספק בנצילות וממירים לאלפי לומן.','200 × 150 = 30,000 lm|30,000 / 1,000 = 30 klm','lamp unit');
+    for(const [id,num,x,y,angle] of [['direct',45,140,324,'0°'],['side',151,622,397,'63.43°'],['b',192,624,620,'45°'],['c',174,648,506,'54.74°']]){
+      a(id,String(num),num+' cd/klm','השאלה המקורית · עמ׳ 5','בכיוון '+angle+' קוראים את הקשת שעוברת בנקודת החיתוך עם הקו העבה. הקריאה מקורבת.',num+' × 30 = '+num*30+' cd','flux',area(x-10,y-10,20,20,91));
+    }
+    a('aAngle','63.435','63.435°','א','מחלקים את המרחק האופקי בגובה ומפעילים טנגנס הפוך.','tan⁻¹(24 / 12) ≈ 63.435°','spacing height');
+    a('bAngle','','45°','ב','בחתך הצד הגובה שווה למרחק האופקי.','tan⁻¹(12 / 12) = 45°','half height');
+    a('cAngle','54.736 54.74','54.736°','ב','האלכסון במבט על הוא המרחק האופקי בחתך הצד.','d = √(12² + 12²) ≈ 16.97 m|tan⁻¹(d / 12) ≈ 54.736°','half height');
+    a('above','9.375','9.375 lx','א','בזווית אפס הקוסינוס שווה לאחד.','45 × 30 / 12² = 9.375 lx','direct flux height');
+    a('adjacent','2.814','2.814 lx','א','תרומה של פנס מרוחק אחד.','151 × 30 × cos³(63.435°) / 12²','side aAngle');
+    a('A','15.0','15.0 lx','א','סוכמים פנס ישיר ושני שכנים.','9.375 + 2 × 2.814 ≈ 15.0 lx','above adjacent');
+    a('B','28.28 28.3','28.3 lx','ב','מצרפים שתי תרומות זהות.','2 × 192 × 30 × cos³(45°) / 12²','b bAngle');
+    a('C','13.95 14.0','14.0 lx','ב','המרחק והזווית שווים לשני הפנסים.','2 × 174 × 30 × cos³(54.736°) / 12²','c cAngle');
+    return (n,p,t,b,f,math)=>{
+      if(t.includes('למשל בקריאות') || t.includes('בין 30 ל־60') && ['30','150'].includes(n))return null;
+      if(n==='45' && p===1)return 'bAngle';
+      if(n==='12' && p===1 && (!math || t.includes('d_') || (t.includes('tan') && f.startsWith('/'))))return 'half';
+    };
+  },{threePhase:false});
+  for(const k of ['direct','side','b','c'])guide.cards[k].scanIndex=1;
+  return guide;
+}
+function relay(){
+  return buildGuide(4,({a})=>{
+    const item=(n,label,why,x,y,w,h)=>a('part'+n,String(n),label,'השאלה המקורית · עמ׳ 6',why,'','',area(x,y,w,h,95));
+    item(1,'סליל פטרסון','מחבר את נקודת האפס לאדמה ומפצה על הזרם הקיבולי.',248,323,106,158);
+    item(2,'מפסק זרם','מקבל פקודת פתיחה מהממסר.',424,250,94,65);
+    item(3,'ממסר ואטמטרי','משווה בין אות המתח לאות הזרם.',444,329,55,80);
+    item(4,'משנה זרם','מספק את אות הזרם לצורך זיהוי הקו התקול.',549,267,75,53);
+  },{threePhase:false});
 }
