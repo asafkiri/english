@@ -3656,6 +3656,36 @@
           "parts": "א–ג"
         }
       ]
+    },
+    {
+      "number": 7,
+      "title": "בחירת מוליך לקו עילי, מודל T והפסדי הספק",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "cables",
+          "parts": "א"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג–ד"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "הגנה דיפרנציאלית לשנאי, משני זרם, מנתקים וממסר לחץ",
+      "topic": "protection",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א–ב, ד"
+        },
+        {
+          "topic": "switching",
+          "parts": "ג"
+        }
+      ]
     }
   ]
 }

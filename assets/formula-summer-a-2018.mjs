@@ -489,5 +489,147 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`U(60)\approx565.685\,e^{-60/17.599}`,
       String.raw`U(60)\approx18.70\,\mathrm V<24\,\mathrm V`
     ]);
+
+  add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 20 · זרם הקו מההספק הפעיל",
+    "מסדרים את משוואת ההספק כך שהזרם יהיה לבדו. המתח בין הקווים כולל את היחס בין מתח קווי למתח מופעי.", [
+      String.raw`P=\sqrt3\,U I\cos\varphi`,
+      String.raw`I=P/(\sqrt3\,U\cos\varphi)`
+    ],
+    "משתמשים בוואט ובוולט כדי לקבל אמפר. מחלקים במקדם ההספק פעם אחת.", [
+      String.raw`I=\frac{\textcolor{#1d4e89}{P}}{\sqrt3\,U\,\textcolor{#087066}{\cos\varphi}}`,
+      String.raw`I=\frac{\textcolor{#1d4e89}{33\cdot10^6}}{\sqrt3\cdot36000\cdot\textcolor{#087066}{0.88}}`,
+      String.raw`I\approx601.40653\,\mathrm A`
+    ]);
+
+  add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6 ו־23 · התנגדות מופע",
+    "ככל שהמוליך ארוך יותר ההתנגדות גדלה. הגדלת החתך מקטינה אותה.", [
+      String.raw`R=\rho\ell/A`,
+      String.raw`\rho=1/\gamma`
+    ],
+    "האורך בנוסחה במטרים. נסמן את אורך הקו בקילומטרים באות L.", [
+      String.raw`R=\frac{\textcolor{#1d4e89}{\ell}}{\gamma\,\textcolor{#087066}{A}}`,
+      String.raw`R=\frac{\textcolor{#1d4e89}{12000}}{57\cdot\textcolor{#087066}{240}}`,
+      String.raw`R\approx0.877193\,\Omega`
+    ]);
+
+  add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 23 · מרחק בין מוליכים ורדיוס",
+    "האות d בטבלה מציינת קוטר. בנוסחאות להיגב ולקיבול מופיע הרדיוס r. את המנה מחשבים ביחידות זהות.", [
+      String.raw`D_m=\sqrt[3]{D_{RS}D_{ST}D_{TR}}`,
+      String.raw`r=d/2`
+    ],
+    "מחלקים את הקוטר בשניים וממירים ממילימטרים לסנטימטרים. מחשבים לוגריתם עשרוני פעם אחת ושומרים להמשך.", [
+      String.raw`D_m=\sqrt[3]{3\cdot3\cdot3}=3\,\mathrm m`,
+      String.raw`D_m=300\,\mathrm{cm}`,
+      String.raw`r=\frac{20.3}{2}=10.15\,\mathrm{mm}`,
+      String.raw`r=1.015\,\mathrm{cm}`,
+      String.raw`g=\log_{10}\frac{\textcolor{#1d4e89}{300}}{\textcolor{#087066}{1.015}}`,
+      String.raw`g\approx2.4706552`
+    ]);
+
+  add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 23 · היגב השראתי של הקו",
+    "המרחק והרדיוס נכנסים דרך הלוגריתם שחושב. המקדם בנוסחה כבר מותאם לתדר השאלה.", [
+      String.raw`x_0=0.144\log_{10}(D_m/r)+0.016`,
+      String.raw`X=x_0 L`
+    ],
+    "התוספת 0.016 נמצאת מחוץ ללוגריתם. כופלים את כל ההיגב לקילומטר באורך.", [
+      String.raw`x_0\approx0.144\cdot \textcolor{#1d4e89}{2.4706552}+0.016`,
+      String.raw`x_0\approx0.37177435\,\Omega/\mathrm{km}`,
+      String.raw`X\approx0.37177435\cdot12`,
+      String.raw`X\approx4.461292\,\Omega`
+    ]);
+
+  add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 23 · קיבול הקו",
+    "בקיבול מחלקים באותה תוצאת לוגריתם. יחידת התוצאה הראשונה היא מיקרופאראד לקילומטר.", [
+      String.raw`C_0=0.0242/\log_{10}(D_m/r)`,
+      String.raw`C=C_0L`
+    ],
+    "הקיבול כאן מתייחס למופע אחד לאורך כל הקו.", [
+      String.raw`C_0\approx\frac{0.0242}{\textcolor{#1d4e89}{2.4706552}}`,
+      String.raw`C_0\approx0.00979497\,\mu\mathrm F/\mathrm{km}`,
+      String.raw`C\approx0.00979497\cdot12`,
+      String.raw`C\approx0.11754\,\mu\mathrm F`
+    ]);
+
+  add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 23 · מעגל תמורה T",
+    "החלק הטורי כולל התנגדות והיגב. סכום העכבות משני הצדדים שווה לעכבת המוליך המלאה.", [
+      String.raw`Z=R+jX`,
+      String.raw`Z_1=Z_2=Z/2`
+    ],
+    "האות j מסמנת את הרכיב ההשראתי. הערכים בשרטוט מעוגלים רק לאחר החלוקה.", [
+      String.raw`R/2\approx0.877193/2\approx0.43860\,\Omega`,
+      String.raw`X/2\approx4.461292/2\approx2.23065\,\Omega`
+    ]);
+
+  add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 23 · הפסד הספק פעיל בקו",
+    "בכל מופע מתפתח חום בשיעור ריבוע הזרם כפול ההתנגדות. שלושת המופעים זהים.", [
+      String.raw`\Delta P=3 I^2 R_0 L`,
+      String.raw`R_0 L=R`
+    ],
+    "משתמשים בערכי הביניים המלאים. מוואט לקילוואט מחלקים באלף.", [
+      String.raw`\Delta P=3\,\textcolor{#1d4e89}{I^2}\,\textcolor{#087066}{R}`,
+      String.raw`\Delta P\approx3\cdot601.40653^2\cdot0.877193`,
+      String.raw`\Delta P\approx951815.30\,\mathrm W`,
+      String.raw`\Delta P\approx951.82\,\mathrm{kW}`
+    ]);
+
+  add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 23 · הספק עיוור השראתי",
+    "ההיגב מחליף את ההתנגדות בנוסחת ההפסד. התוצאה מתקבלת בוואר.", [
+      String.raw`\Delta Q_L=3 I^2 x_0 L`,
+      String.raw`x_0 L=X`
+    ],
+    "אין צורך להכפיל שוב באורך הקו או במספר הזרועות.", [
+      String.raw`\Delta Q_L=3\,\textcolor{#1d4e89}{I^2}\,\textcolor{#087066}{X}`,
+      String.raw`\Delta Q_L\approx3\cdot601.40653^2\cdot4.461292`,
+      String.raw`\Delta Q_L\approx4840811.86\,\mathrm{var}`,
+      String.raw`\Delta Q_L\approx4840.81\,\mathrm{kvar}`
+    ]);
+
+  add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 23 · זרם הטעינה למופע",
+    "מכפילים את המתח המופעי בתדירות הזוויתית ובקיבול בפאראד. הקיבול C כולל את כל האורך.", [
+      String.raw`\omega=2\pi f`,
+      String.raw`I_C=\frac{U}{\sqrt3}\omega C_0L\cdot10^{-6}`
+    ],
+    "ממירים ממיקרופאראד לפאראד פעם אחת. מתח הקו 36,000 וולט.", [
+      String.raw`\omega=2\pi\cdot50=100\pi\,\mathrm{rad/s}`,
+      String.raw`C\approx0.11753967\cdot10^{-6}\,\mathrm F`,
+      String.raw`\begin{aligned}I_C&\approx\frac{36000}{\sqrt3}\cdot100\pi\\&\cdot0.11753967\cdot10^{-6}\end{aligned}`,
+      String.raw`I_C\approx0.767496\,\mathrm A`
+    ]);
+
+  add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 23 · גודל ההספק הקיבולי",
+    "מסכמים שלושה מופעים. שלוש כפול מתח המופע שווה לשורש שלוש כפול מתח הקו.", [
+      String.raw`\Delta Q_C=3 U_{ph} I_C`,
+      String.raw`\Delta Q_C=\sqrt3\,U I_C`
+    ],
+    "מציגים גודל חיובי עבור כל אחת משתי התוצאות בשאלה. במאזן העיוור תרומת הקבל מקטינה את הצריכה.", [
+      String.raw`\Delta Q_C\approx\sqrt3\cdot36000\cdot0.767496`,
+      String.raw`\Delta Q_C\approx47856.32\,\mathrm{var}`,
+      String.raw`\Delta Q_C\approx47.86\,\mathrm{kvar}`
+    ]);
+
+  add(8, "נוסחאון מה״ט, פברואר 2026, עמ׳ 20–21 · זרמי הקו בשני צדי השנאי",
+    "משווים הספקים מדומים ומצמצמים את שורש שלוש משני הצדדים. מחלקים במתח של הצד המבוקש.", [
+      String.raw`S=\sqrt3\,U I`,
+      String.raw`\sqrt3 U_1 I_1\simeq\sqrt3 U_2 I_2`,
+      String.raw`I_2\simeq I_1 U_1/U_2`
+    ],
+    "שני המתחים באותה יחידה ולכן יחס המתחים חסר יחידות. המספר 50 הוא זרם הייחוס בצד הראשוני.", [
+      String.raw`U_1 I_1\approx U_2 I_2`,
+      String.raw`I_2\approx I_1\frac{U_1}{U_2}`,
+      String.raw`I_2\approx \textcolor{#1d4e89}{50}\cdot\frac{\textcolor{#087066}{170}}{22}`,
+      String.raw`I_2\approx386.36\,\mathrm A`
+    ]);
+
+  add(8, "שאלון 90624, קיץ 2018, עמ׳ 10, סעיף ב׳ · בדיקת יחסי המדידה של משני הזרם",
+    "מחלקים את זרם הקו ביחס של משנה הזרם באותו צד. מסמנים את זרמי המדידה באות הקטנה i.", [
+      String.raw`n_{CT}=I_{primary}/i_{secondary}`,
+      String.raw`i=I/n_{CT}`
+    ],
+    "מקבלים שני אותות קרובים. בממסר שמאפשר התאמת יחס אפשר להביא אותם לבסיס זהה לפני ההשוואה.", [
+      String.raw`i_{A1}=50/50=1\,\mathrm A`,
+      String.raw`i_{A2}\approx386.36/400`,
+      String.raw`i_{A2}\approx0.96591\,\mathrm A`,
+      String.raw`\Delta i\approx1-0.96591=0.03409\,\mathrm A`
+    ]);
   return papers;
 }

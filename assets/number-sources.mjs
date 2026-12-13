@@ -1,4 +1,4 @@
-import { summerA18Guide } from './number-sources/summer-a-2018.mjs?v=summer18d';
+import { summerA18Guide } from './number-sources/summer-a-2018.mjs?v=summer18e';
 import { summerAGuide } from './number-sources/summer-a-2025.mjs?v=review25';
 import { springBGuide } from './number-sources/spring-b-2025.mjs';
 import { springGuide } from './number-sources/spring-2025.mjs?v=spring25AR1';
@@ -265,7 +265,7 @@ function exposeButtons(node) {
 }
 
 export function guideFor(qid) {
-  const summer18 = /^2018-summer-a-([1-6])$/.exec(qid);
+  const summer18 = /^2018-summer-a-([1-8])$/.exec(qid);
   if (summer18) {
     const number = Number(summer18[1]);
     return {...summerA18Guide(number), number, reform:false};

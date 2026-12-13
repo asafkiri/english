@@ -1,4 +1,4 @@
-import { summerA18 } from './concepts-summer-a-2018.mjs?v=summer18d';
+import { summerA18 } from './concepts-summer-a-2018.mjs?v=summer18e';
 import { summerB22 } from './concepts-summer-b-2022.mjs?v=review22';
 import { summerA22 } from './concepts-summer-a-2022.mjs?v=review22';
 import { springB22 } from './concepts-spring-b-2022.mjs?v=review22';
