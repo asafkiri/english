@@ -191,6 +191,34 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
   const paperCodes = paper => 'שאלון ' + (paper.codes || [90624]).join(' / ');
   const sourceLink = (paper, page, title = 'השאלון המקורי של מה״ט') => `<a href="${esc(paper.source + (page ? '#page=' + page : ''))}" target="_blank" rel="noopener noreferrer">${esc(title)}${page ? ' · עמ׳ ' + page : ''} ↗</a>`;
 
+  function readingQuestion(paper, q, path, route) {
+    const originals=(q.original || []).map((scan,i)=>{
+      const src=`content/exams/${paper.year}/originals/${paper.id}/q${q.number}-p${scan.page}.webp`;
+      const label=`${scan.caption || 'שאלה '+q.number} · עמ׳ ${scan.page} · ${paperLabel(paper)}`;
+      return `<figure class="seo-original"><a href="${esc(localHref(path,src))}" target="_blank" rel="noopener noreferrer"><img src="${esc(localHref(path,src))}" alt="${esc(label)}" width="${scan.width}" height="${scan.height}" loading="${i?'lazy':'eager'}"></a><figcaption>${sourceLink(paper,scan.page,'השאלה במקור')} · לפתיחת התמונה בגודל מלא, לחצו עליה.</figcaption></figure>`;
+    }).join('');
+    const rawPath=`content/exams/${paper.year}/${paper.id}.json`;
+    const prompt=fragment(q.prompt || '',path,rawPath,route), solution=fragment(readingFormulas(withConcepts(q.solution || '',questionId(paper,q)),questionId(paper,q)),path,rawPath,route);
+    const key=paper.solutionSource && q.keyPage ? `<p><a href="${esc(paper.solutionSource+'#page='+q.keyPage)}" target="_blank" rel="noopener noreferrer">הפתרון שפורסם · עמ׳ ${q.keyPage} ↗</a>${paper.keyNote?`<span class="small muted"> ${esc(paper.keyNote)}</span>`:''}</p>`:'';
+    return `<section class="card bank-original" aria-label="השאלה המקורית של מה״ט">${originals || prompt}<p class="bank-source-line">© מה״ט, משרד העבודה · ${sourceLink(paper,q.page)}</p></section>
+${originals && prompt?`<details class="card bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary><div class="bank-content">${prompt}</div></details>`:''}
+<details class="card bank-answer"><summary>הצג פתרון</summary><div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר</p>${solution}${key}<p class="small muted">ייתכנו טעויות בפתרון. ניתן לדווח על טעות מתוך השאלה באתר הלימודים.</p></div></details>`;
+  }
+
+  function lessonContent(raw, path, file, route) {
+    const content = fragment(raw, path, file, route);
+    return content.replace(/<div class="bank-exercise" data-exam-question="([^"]+)"><\/div>/g, (tag, id, offset) => {
+      const entry = questions.find(({paper, q}) => questionId(paper, q) === id);
+      if (!entry) throw new Error(`${file}: unknown question ${id}`);
+      const { paper, q } = entry;
+      const section = [...content.slice(0, offset).matchAll(/<section id="([^"]+)"/g)].at(-1)?.[1];
+      return `<div class="bank-exercise" data-exam-question="${id}">
+        <p class="source">${esc(paperCodes(paper))} · ${link(path, paper.path + q.number + '/', 'לשאלה במאגר')}</p>
+        ${readingQuestion(paper, q, path, section ? route + '/' + section : route)}
+      </div>`;
+    });
+  }
+
   function add({path, title, description, route, kind, body, crumbs = [], credit = ''}) {
     if (!paths.has(path)) throw new Error('Page is outside published route allowlist: ' + path);
     const outputPath = path + 'index.html', canonical = new URL(path, baseUrl).href;
@@ -270,7 +298,7 @@ ${body}
 <p class="small muted">${esc(topic.title)} · שיעור ${lesson.n}${lesson.date ? ' · '+esc(lesson.date.split('-').reverse().join('.')) : ''}</p>
 <details class="seo-contents"><summary>תוכן השיעור</summary><ol>${sections.map(s=>`<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol></details>
 ${audio.length ? `<section id="podcast"><h2>האזנה לשיעור</h2>${audio.map(part=>`<figure><figcaption>${esc(part.title)}</figcaption><audio controls preload="none" src="${esc(localHref(lessonPath,part.file))}"></audio></figure>`).join('')}</section>` : ''}
-<div class="lesson-body">${fragment(raw,lessonPath,lesson.file,route)}</div>
+<div class="lesson-body">${lessonContent(raw,lessonPath,lesson.file,route)}</div>
 ${concepts.length?`<details id="lesson-concepts"><summary>מושגים בשיעור</summary><dl>${concepts.map(c=>`<dt>${esc(c.term)}</dt><dd>${rich(c.def)}</dd>`).join('')}</dl></details>`:''}
 ${quiz.length?`<section id="quiz"><h2>שאלות הבנה</h2><ol class="seo-quiz">${quiz.map(q=>`<li><p>${rich(q.q)}</p><details><summary>תשובה והסבר</summary><p><strong>${q.a?'נכון':'לא נכון'}.</strong> ${rich(q.explain)}</p><a href="#${esc(q.ref)}">לקריאה בסיכום</a></details></li>`).join('')}</ol></section>`:''}
 ${practiceLinks}</article>`;
@@ -289,20 +317,10 @@ ${practiceLinks}</article>`;
       `<p>${esc(paper.instructions)}</p><p>${sourceLink(paper)}</p>${questionList(paper.path,paper.questions.map(q=>({paper,q})))}`});
     for (let at=0;at<paper.questions.length;at++) {
       const q=paper.questions[at], path=paper.path+q.number+'/', route=`exams/${paper.year}/${paper.id}/${q.number}`;
-      const originals=(q.original || []).map((scan,i)=>{
-        const src=`content/exams/${paper.year}/originals/${paper.id}/q${q.number}-p${scan.page}.webp`;
-        const label=`${scan.caption || 'שאלה '+q.number} · עמ׳ ${scan.page} · ${paperLabel(paper)}`;
-        return `<figure class="seo-original"><a href="${esc(localHref(path,src))}" target="_blank" rel="noopener noreferrer"><img src="${esc(localHref(path,src))}" alt="${esc(label)}" width="${scan.width}" height="${scan.height}" loading="${i?'lazy':'eager'}"></a><figcaption>${sourceLink(paper,scan.page,'השאלה במקור')} · לפתיחת התמונה בגודל מלא, לחצו עליה.</figcaption></figure>`;
-      }).join('');
-      const rawPath=`content/exams/${paper.year}/${paper.id}.json`;
-      const prompt=fragment(q.prompt || '',path,rawPath,route), solution=fragment(readingFormulas(withConcepts(q.solution || '',questionId(paper,q)),questionId(paper,q)),path,rawPath,route);
       const other=[paper.questions[at-1],paper.questions[at+1]].filter(Boolean);
-      const key=paper.solutionSource && q.keyPage ? `<p><a href="${esc(paper.solutionSource+'#page='+q.keyPage)}" target="_blank" rel="noopener noreferrer">הפתרון שפורסם · עמ׳ ${q.keyPage} ↗</a>${paper.keyNote?`<span class="small muted"> ${esc(paper.keyNote)}</span>`:''}</p>`:'';
       add({path,title:`${q.title} — שאלה ${q.number}, ${paperLabel(paper)}`,description:`${examCatalog.topics[q.topic]} במבחן מה״ט במערכות הספק ומתקני חשמל. ${codes}, ${paperLabel(paper)}, שאלה ${q.number}. השאלה המקורית ופתרון לימודי.`,route,kind:'question',crumbs:[{path:'exams/',title:'מבחני מה״ט'},{path:paper.path,title:paperLabel(paper)}],body:
         `<article class="bank-exercise"><p class="muted">${esc(codes)} · שאלה ${q.number}</p>
-<section class="card bank-original" aria-label="השאלה המקורית של מה״ט">${originals || prompt}<p class="bank-source-line">© מה״ט, משרד העבודה · ${sourceLink(paper,q.page)}</p></section>
-${originals && prompt?`<details class="card bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary><div class="bank-content">${prompt}</div></details>`:''}
-<details class="card bank-answer"><summary>הצג פתרון</summary><div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר</p>${solution}${key}<p class="small muted">ייתכנו טעויות בפתרון. ניתן לדווח על טעות מתוך השאלה באתר הלימודים.</p></div></details>
+${readingQuestion(paper, q, path, route)}
 <nav class="bank-topics" aria-label="נושאי השאלה">${[q.topic,...q.also.map(t=>t.topic)].map(id=>link(path,'exams/#topic-'+id,esc(examCatalog.topics[id]))).join(' ')}</nav>
 <nav class="seo-nearby" aria-label="שאלות סמוכות">${other.map(item=>link(path,paper.path+item.number+'/',`שאלה ${item.number} — ${esc(item.title)}`,'btn ghost')).join('')}</nav></article>`});
     }
