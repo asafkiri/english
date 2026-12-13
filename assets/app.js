@@ -419,7 +419,7 @@
       <article class="lesson" id="lesson-root" style="--accent: var(--${esc(topic.color || 'teal')})">
         <header class="lesson-head" id="lesson-top">
           <div class="lesson-kicker"><a href="#/${topic.id}">${esc(topic.title)}</a> · שיעור ${lesson.n}</div>
-          ${topic.lecturer ? `<div class="lesson-kicker">המרצה ${esc(topic.lecturer)}</div>` : ''}
+          ${topic.lecturer ? `<div class="lesson-kicker">${esc(topic.lessonCreditPrefix || 'סיכום עצמאי משיעור של')} ${esc(topic.lecturer)}</div>` : ''}
           <h1 tabindex="-1">${esc(lesson.title)}</h1>
           <div class="chips head-chips">${chips.join('')}</div>
           <div class="lesson-actions"><button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button></div>

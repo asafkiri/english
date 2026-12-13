@@ -112,6 +112,7 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
     paths.add(path);
   }
   const index = read('index.html');
+  const siteNotice = index.match(/<p class="site-notice">[^<]+<\/p>/)?.[0] || '';
   const measurementId = index.match(/googletagmanager\.com\/gtag\/js\?id=(G-[A-Z0-9]+)/)?.[1];
   const files = new Map(), pages = [];
   const mathCache = new Map();
@@ -190,7 +191,7 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
   const paperCodes = paper => 'שאלון ' + (paper.codes || [90624]).join(' / ');
   const sourceLink = (paper, page, title = 'השאלון המקורי של מה״ט') => `<a href="${esc(paper.source + (page ? '#page=' + page : ''))}" target="_blank" rel="noopener noreferrer">${esc(title)}${page ? ' · עמ׳ ' + page : ''} ↗</a>`;
 
-  function add({path, title, description, route, kind, body, crumbs = []}) {
+  function add({path, title, description, route, kind, body, crumbs = [], credit = ''}) {
     if (!paths.has(path)) throw new Error('Page is outside published route allowlist: ' + path);
     const outputPath = path + 'index.html', canonical = new URL(path, baseUrl).href;
     if (files.has(outputPath)) throw new Error('Duplicate output: ' + outputPath);
@@ -235,11 +236,11 @@ ${link(path,'',`<img src="${localHref(path,'assets/icon.svg')}" alt="" width="32
 </div></header>
 <main class="container" id="main">
 ${path === 'study/' ? '' : `<nav class="seo-breadcrumbs" aria-label="מיקום באתר">${breadcrumbs.slice(0,-1).map(item=>link(path,item.path,esc(item.title))).join('<span aria-hidden="true"> / </span>')}</nav>`}
-<header class="seo-title"><h1>${esc(title)}</h1><p class="muted">${esc(description)}</p></header>
+<header class="seo-title">${credit ? `<div class="lesson-kicker muted">${esc(credit)}</div>` : ''}<h1>${esc(title)}</h1><p class="muted">${esc(description)}</p></header>
 <aside class="seo-open"><a class="btn" href="${esc(appHref(path,route))}">פתיחה באתר הלימודים</a><p>לתרגול, להדמיות ולשמירת ההתקדמות.</p></aside>
 ${body}
 </main>
-<footer class="seo-footer container">${path === 'study/' ? '' : link(path,'study/','לכל חומרי הלימוד') + ' · '}<a href="${esc(appHref(path,route))}">המשך באתר הלימודים</a></footer>
+<footer class="seo-footer container">${path === 'study/' ? '' : link(path,'study/','לכל חומרי הלימוד') + ' · '}<a href="${esc(appHref(path,route))}">המשך באתר הלימודים</a>${kind === 'lesson' ? siteNotice : ''}</footer>
 </body>
 </html>
 `;
@@ -250,6 +251,7 @@ ${body}
   // Courses and their actual published lesson files, not a filesystem glob.
   for (const topic of topics) {
     const path = topic.id + '/';
+    const credit = topic.lecturer ? `${topic.lessonCreditPrefix || 'סיכום עצמאי משיעור של'} ${topic.lecturer}` : '';
     add({path, title:topic.title, description:`סיכומי שיעורים ב${topic.title}, עם הסברים, שרטוטים, נוסחאות ושאלות הבנה.${topic.subtitle ? ' '+topic.subtitle+'.' : ''}`,route:topic.id,kind:'topic',body:
       `<section><h2>השיעורים</h2><ol class="seo-list">${topic.lessons.map(l=>`<li>${link(path,`${topic.id}/${l.n}/`,`<strong>שיעור ${l.n} — ${esc(l.title)}</strong><span>${esc(l.topicsLine || l.summary || '')}</span>`)}</li>`).join('')}</ol></section>
       <p>${topic.id==='technical-drawing'?link(path,'autocad/','תרגול פקודות AutoCAD עם הדמיות'):link(path,'exams/','תרגול שאלות ממבחני מה״ט')}</p>`});
@@ -272,7 +274,7 @@ ${audio.length ? `<section id="podcast"><h2>האזנה לשיעור</h2>${audio.
 ${concepts.length?`<details id="lesson-concepts"><summary>מושגים בשיעור</summary><dl>${concepts.map(c=>`<dt>${esc(c.term)}</dt><dd>${rich(c.def)}</dd>`).join('')}</dl></details>`:''}
 ${quiz.length?`<section id="quiz"><h2>שאלות הבנה</h2><ol class="seo-quiz">${quiz.map(q=>`<li><p>${rich(q.q)}</p><details><summary>תשובה והסבר</summary><p><strong>${q.a?'נכון':'לא נכון'}.</strong> ${rich(q.explain)}</p><a href="#${esc(q.ref)}">לקריאה בסיכום</a></details></li>`).join('')}</ol></section>`:''}
 ${practiceLinks}</article>`;
-      add({path:lessonPath,title:`${lesson.title} — שיעור ${lesson.n} ב${topic.title}`,description:lesson.summary || `${topic.title}: ${lesson.title}. סיכום עם הסברים, נוסחאות, שרטוטים ושאלות הבנה.`,route,kind:'lesson',crumbs:[{path,title:topic.title}],body});
+      add({path:lessonPath,title:`${lesson.title} — שיעור ${lesson.n} ב${topic.title}`,description:lesson.summary || `${topic.title}: ${lesson.title}. סיכום עם הסברים, נוסחאות, שרטוטים ושאלות הבנה.`,route,kind:'lesson',credit,crumbs:[{path,title:topic.title}],body});
     }
   }
 
