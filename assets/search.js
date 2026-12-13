@@ -24,7 +24,8 @@ globalThis.studySearch = (() => {
     [], [['lighting', 'תאורה']], [['lighting', 'תאורה']], [['cables', 'כבלים'], ['protection', 'הגנות']],
     [['protection', 'הגנות'], ['fault', 'קצר ולולאת תקלה']], [['power-factor', 'שיפור מקדם הספק']],
     [['voltage', 'מפל מתח'], ['power-factor', 'שיפור מקדם הספק'], ['earthing', 'הארקות']],
-    [['earthing', 'הגנה בפני חישמול'], ['neutral', 'נתק באפס']]
+    [['earthing', 'הגנה בפני חישמול'], ['neutral', 'נתק באפס']],
+    [['fault', 'זרמי קצר'], ['transformers', 'שנאים'], ['generators', 'גנרטורים'], ['busbars', 'פסי צבירה']]
   ];
 
   const aliases = {

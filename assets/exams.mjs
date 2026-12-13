@@ -229,9 +229,9 @@ function originalPages(paper, q) {
   }).join('');
 }
 
-const pageViewer = `<dialog class="bank-viewer" aria-labelledby="bank-viewer-label">
+const pageViewer = id => `<dialog class="bank-viewer" aria-labelledby="bank-viewer-label-${id}">
   <div class="bank-viewer-tools">
-    <strong id="bank-viewer-label"></strong>
+    <strong id="bank-viewer-label-${id}"></strong>
     <div class="bank-zoom-controls" dir="ltr">
       <button type="button" data-smaller aria-label="הקטנה">−</button>
       <output aria-live="polite"></output>
@@ -255,12 +255,7 @@ function topicNavigation(items, topic, label, paper, q) {
     ${link(ordered[i + 1], 'השאלה הבאה') || `<a class="btn ghost" href="${topicPath(topic)}">חזרה לשאלות בנושא ${label}</a>`}</nav>`;
 }
 
-function exercisePage(paper, questions, q, labels, topic, search = '', items = []) {
-  const base = (topic ? topicPath(topic) : root) + '/' + paperPath(paper);
-  const suffix = searchSuffix(search);
-  const backHref = topic ? topicPath(topic) : base + suffix;
-  const backLabel = topic ? labels[topic] : paperLabel(paper);
-  const index = questions.indexOf(q);
+function questionBody(paper, q) {
   const continuations = q.original ? q.original.slice(1).map(scan => scan.page) : paper.continuations?.[q.number] || [];
   const calculator = q.solution.includes('class="calc-conversion"')
     ? ' · מקשי המחשבון לפי <a href="https://support.casio.com/global/en/calc/manual/fx-570ESPLUS_991ESPLUS_en/using_calculation_modes/cmplx.html" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Casio fx-991ES PLUS</bdi></a> <bdi dir="ltr">(CMPLX · DEG)</bdi>'
@@ -268,6 +263,33 @@ function exercisePage(paper, questions, q, labels, topic, search = '', items = [
   const key = paper.solutionSource && q.keyPage
     ? `<p class="bank-source-line"><a class="bank-source" href="${paper.solutionSource}#page=${q.keyPage}" target="_blank" rel="noopener noreferrer">הפתרון שפורסם · עמ׳ ${q.keyPage} ↗</a>${paper.keyNote ? `<small class="muted">${paper.keyNote}</small>` : ''}</p>`
     : '';
+  return `<section class="card bank-original" aria-label="השאלה המקורית של מה״ט">
+      ${q.original ? originalPages(paper, q) : q.prompt}
+      <p class="bank-source-line"><span class="small muted">© מה״ט, משרד העבודה</span>${sourceLink(paper, q.page)}${continuations.map(page => sourceLink(paper, page, true)).join('')}</p></section>
+      <details class="card bank-answer"><summary><span class="when-closed">הצג פתרון</span><span class="when-open">הסתר פתרון</span></summary>
+      <div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר${calculator}</p>
+      ${q.original && q.prompt ? `<details class="bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary>${q.prompt}</details>` : ''}
+      ${withConcepts(q.solution,questionId(paper,q))}${key}
+      <p class="small muted">ייתכנו טעויות בפתרון. מצאתם טעות? נשמח אם <a data-report-question href="#contact-link" data-paper="${paperLabel(paper)}" data-question="${q.number}" data-path="${root}/${paperPath(paper)}/${q.number}">תדווחו לנו</a>.</p></div></details>`;
+}
+
+// Keep one question ID and one renderer across the bank and all lessons.
+export async function lessonQuestion(id) {
+  const catalog = await examCatalog();
+  const paperKey = id.slice(0, id.lastIndexOf('-'));
+  const paper = catalog.papers.find(p => p.year + '-' + p.id === paperKey);
+  const q = paper && (await questionsOf(paper)).find(item => questionId(paper, item) === id);
+  if (!q) throw new Error('Unknown exam question: ' + id);
+  return `<p class="source">${paperCodes(paper)} · <a href="${root}/${paperPath(paper)}/${q.number}">לשאלה במאגר</a></p>
+    ${questionBody(paper, q)}${q.original ? pageViewer(id) : ''}`;
+}
+
+function exercisePage(paper, questions, q, labels, topic, search = '', items = []) {
+  const base = (topic ? topicPath(topic) : root) + '/' + paperPath(paper);
+  const suffix = searchSuffix(search);
+  const backHref = topic ? topicPath(topic) : base + suffix;
+  const backLabel = topic ? labels[topic] : paperLabel(paper);
+  const index = questions.indexOf(q);
   const nearby = [[questions[index - 1], 'השאלה הקודמת'], [questions[index + 1], 'השאלה הבאה']];
 
   const paperLinks = nearby.filter(([item]) => item).map(([item, label]) =>
@@ -287,19 +309,12 @@ function exercisePage(paper, questions, q, labels, topic, search = '', items = [
           <p data-vote-status role="status"></p>
         </div>
       </header>
-      <section class="card bank-original" aria-label="השאלה המקורית של מה״ט">
-      ${q.original ? originalPages(paper, q) : q.prompt}
-      <p class="bank-source-line"><span class="small muted">© מה״ט, משרד העבודה</span>${sourceLink(paper, q.page)}${continuations.map(page => sourceLink(paper, page, true)).join('')}</p></section>
-      <details class="card bank-answer"><summary><span class="when-closed">הצג פתרון</span><span class="when-open">הסתר פתרון</span></summary>
-      <div class="bank-content"><p class="bank-byline">פתרון לימודי של האתר${calculator}</p>
-      ${q.original && q.prompt ? `<details class="bank-reading"><summary>פירוט השאלה ועזרי פתרון</summary>${q.prompt}</details>` : ''}
-      ${withConcepts(q.solution,questionId(paper,q))}${key}
-      <p class="small muted">ייתכנו טעויות בפתרון. מצאתם טעות? נשמח אם <a data-report-question href="#contact-link" data-paper="${paperLabel(paper)}" data-question="${q.number}" data-path="${root}/${paperPath(paper)}/${q.number}">תדווחו לנו</a>.</p></div></details>
+      ${questionBody(paper, q)}
       <div class="study-question-flags" data-study-flags="${questionId(paper,q)}" aria-label="סימונים אישיים"><button type="button" data-flag="saved" aria-pressed="false">שמירה לתרגול</button><button type="button" data-flag="solved" aria-pressed="false">סימון כשאלה שנפתרה</button></div>
       ${topicLinks(q, labels)}
       ${topic ? topicNavigation(items, topic, labels[topic], paper, q)
         : `<nav class="bank-nearby" aria-label="שאלות סמוכות באותו מבחן">${paperLinks}</nav>`}
-      ${q.original ? pageViewer : ''}</article>`
+      ${q.original ? pageViewer(questionId(paper, q)) : ''}</article>`
   };
 }
 
@@ -356,7 +371,8 @@ export function prepareExamContent(container) {
   preparePaperSearch(container);
   enableConceptWindows(container);
   const flagPanel=container.querySelector('[data-study-flags]');
-  if (flagPanel) attachFormulaSources(container, flagPanel.dataset.studyFlags);
+  const question = flagPanel?.dataset.studyFlags || container.dataset?.examQuestion;
+  if (question) attachFormulaSources(container, question);
   if(flagPanel && globalThis.studyState){
     const id=flagPanel.dataset.studyFlags;
     const render=()=>{const flags=flagsFor(id);for(const btn of flagPanel.querySelectorAll('[data-flag]')){const on=flags[btn.dataset.flag]===true;btn.setAttribute('aria-pressed',String(on));btn.textContent=btn.dataset.flag==='saved'?(on?'נשמר לתרגול — ביטול':'שמירה לתרגול'):(on?'פתרתי — ביטול סימון':'סימון כשאלה שנפתרה');}};
