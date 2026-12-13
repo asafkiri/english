@@ -16,17 +16,17 @@ const answer=(n,s)=>assert.equal(occurrences(solution(n),s),2,s+' in summary and
 
 test('90624 summer 2018 A uses the official pages in both reading modes',()=>{
   assert.deepEqual(entries.map(q=>q.number),paper.map(q=>q.number));
-  for(const n of [1,2]){
+  for(const n of [1,2,5,6]){
     const q=paper.find(q=>q.number===n), rendered=withConcepts(q.solution,id(n));
     const page=read('exams/2018/summer-a/'+n+'/index.html');
-    assert.equal(q.page,n+1);
+    assert.equal(q.page,n+(n<3?1:2));
     assert.equal(q.original[0].page,q.page);
     assert.ok(page.includes('90624312018') && page.includes('q'+n+'-p'+q.page+'.webp'));
     assert.equal(occurrences(rendered,'class="worked-part"'),4);
     assert.equal(occurrences(rendered,'class="worked-result"'),4);
     assert.equal(occurrences(rendered,'data-view='),4);
     const items=summerA18.get(id(n));
-    assert.equal(items.length,n===1?8:6);
+    assert.equal(items.length,({1:8,2:6,5:8,6:9})[n]);
     assert.equal(occurrences(rendered,'class="concept-slot"'),items.length);
     assert.ok(items.some(item=>item.check.art));
     for(const {title,states,book,check} of items){
@@ -39,20 +39,24 @@ test('90624 summer 2018 A uses the official pages in both reading modes',()=>{
       }
     }
     const expressions=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
-    assert.equal(expressions.length,n===1?36:35);
-    for(const [,tex] of expressions) assert.match(formulaHelp(tex,id(n)),/פברואר 2026/,tex);
+    assert.equal(expressions.length,({1:36,2:35,5:43,6:46})[n]);
+    for(const [i,[,tex]] of expressions.entries()){
+      const source=n===6 && i<5?/הגדרת נצילות והספקי הצרכנים/:/פברואר 2026/;
+      assert.match(formulaHelp(tex,id(n)),source,tex);
+    }
     assert.equal(occurrences(page,'class="formula-help"'),expressions.length);
   }
 });
 
 test('number explanations keep units, repeated values, and original crops distinct',()=>{
-  for(const n of [1,2]){
+  for(const n of [1,2,5,6]){
     const {cards}=guideFor(id(n));
     const {width,height}=paper.find(q=>q.number===n).original[0];
     for(const card of Object.values(cards)){
       assert.ok(card.label && card.why && card.source);
       for(const target of card.links)assert.ok(cards[target],target);
       if(!card.crop)continue;
+      assert.equal(card.source,'השאלה המקורית · עמ׳ '+paper.find(q=>q.number===n).page);
       const [x,y,w,h]=card.crop;
       assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*height/width,card.label);
     }
@@ -158,4 +162,75 @@ test('summer 2018 A pages 4–6 and their teaching panels are available in both 
       assert.ok(x>=0 && y>=0 && x+w<=480 && y+h<=scan.height*480/scan.width);
     }
   }
+});
+
+test('summer 2018 A checks signed line currents and voltage minimum with actual section resistances',()=>{
+  const nodes='ACDEB', R=[60/50,50/25,20/25,50/50].map(x=>x/57);
+  const sum=a=>a.reduce((s,x)=>s+x,0);
+  const loads=[[30,40],[80,-60],[70*.707,-70*Math.sqrt(1-.707**2)]];
+  // For each component, KCL fixes the change from one segment to the next.
+  // KVL sets the unknown current at the left terminal.
+  const segments=(k,delta)=>{
+    const used=R.map((_,i)=>sum(loads.slice(0,i).map(load=>load[k])));
+    const start=(delta/Math.sqrt(3)+sum(used.map((x,i)=>x*R[i])))/sum(R);
+    return used.map(x=>start-x);
+  };
+  answer(5,'I₀ ≈ '+(6/Math.sqrt(3)/sum(R)).toFixed(3)+' A');
+  for(const left of [400,394]){
+    const re=segments(0,left-400),im=segments(1,0),volts=[left];
+    for(const [i,r] of R.entries()){
+      const dir=Math.sign(re[i]),j=im[i]*dir;
+      const arrow=dir>0?nodes[i]+' → '+nodes[i+1]:nodes[i+1]+' → '+nodes[i];
+      answer(5,arrow+' · '+Math.abs(re[i]).toFixed(3)+(j<0?' − j':' + j')+Math.abs(j).toFixed(3));
+      assert.ok(solution(5).includes(Math.hypot(re[i],im[i]).toFixed(2)));
+      volts.push(volts.at(-1)-Math.sqrt(3)*r*re[i]);
+    }
+    assert.ok(Math.abs(volts.at(-1)-400)<1e-9);
+    const min=Math.min(...volts);
+    assert.equal(nodes[volts.indexOf(min)],left===400?'D':'C');
+    if(left===394){
+      const other=400+Math.sqrt(3)*sum(R.map((r,i)=>r*re[i]).slice(1));
+      assert.ok(Math.abs(min-other)<1e-9);
+      answer(5,'Uₘᵢₙ ≈ '+min.toFixed(2)+' V');
+    }
+  }
+  const {resolve}=guideFor(id(5));
+  assert.equal(resolve('100',0,{math:true,text:'I_D'}),'D');
+  assert.equal(resolve('100',0,{math:true,text:'60+100+40+50'}),'cdLength');
+  assert.equal(resolve('41.101',2,{math:true,text:'I_{DC}'}),'realDC');
+});
+
+test('summer 2018 A checks the two compensation alternatives, delta capacitance and discharge',()=>{
+  const u=400, target=.92, peak=u*Math.SQRT2;
+  const q=(p,c)=>Math.sqrt((p/c)**2-p**2);
+  for(const hp of [.746,.736]){
+    const p=[20*15/.82,15*16*hp/.88,10*12.5],pf=[.8,.82,1];
+    const amps=p.map((x,i)=>1000*x/(pf[i]*Math.sqrt(3)*u));
+    const local=p.map((x,i)=>Math.max(0,q(x,pf[i])-q(x,target)));
+    const total=p.reduce((s,x)=>s+x),before=p.reduce((s,x,i)=>s+q(x,pf[i]),0);
+    const central=before-q(total,target);
+    assert.ok(Math.abs(total/Math.hypot(total,before-central)-target)<1e-10);
+    assert.ok(Math.abs(local[0]+local[1]-central-q(p[2],target))<1e-10);
+    const cap=central*1000/(3*u*u*2*Math.PI*50);
+    const limit=60/(cap*Math.log(peak/(.06*u)));
+    const residual=peak*Math.exp(-60/(22000*cap));
+    assert.ok(residual<.06*u);
+    if(hp===.746){
+      for(const [i,sub] of ['₁','₂','₃'].entries()){
+        answer(6,'I'+sub+' ≈ '+amps[i].toFixed(2)+' A');
+        answer(6,'Qc'+sub+(i===2?' = 0':' ≈ '+local[i].toFixed(2))+' kvar');
+      }
+      answer(6,'<bdi dir="ltr">Qc ≈ '+central.toFixed(2)+' kvar</bdi>');
+      answer(6,'Rₘₐₓ ≈ '+(limit/1000).toFixed(3)+' kΩ');
+      answer(6,'U(60 s) ≈ '+residual.toFixed(2)+' V');
+      assert.ok(solution(6).includes((cap*1e6).toFixed(2)));
+    }else{
+      for(const [v,unit] of [[amps[1],'A'],[local[1],'kvar'],[central,'kvar'],[cap*1e6,'μF'],[limit/1000,'kΩ']])
+        assert.ok(solution(6).includes(v.toFixed(unit==='kΩ'?3:2)+' '+unit));
+    }
+  }
+  const {resolve}=guideFor(id(6));
+  assert.equal(resolve('0.82',0,{math:true,text:'P_1='}),'m1');
+  assert.equal(resolve('0.82',0,{math:true,text:'I_2'}),'m2');
+  assert.equal(resolve('15',0,{math:true,text:'15 × 16 × 0.746'}),'m2');
 });

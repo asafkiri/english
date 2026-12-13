@@ -244,5 +244,244 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`E_C=\frac{2\cdot \textcolor{#1d4e89}{174}\cdot30\cos^3\alpha_C}{12^2}`,
       String.raw`E_C\approx13.95\,\mathrm{lx}`
     ]);
+
+  add(5, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6 · רכיבי זרם פעיל ועיוור",
+    "הגודל והקוסינוס נתונים. מחשבים את הסינוס לפי פיתגורס ובוחרים סימן לפי אופי הצרכן.", [
+      String.raw`I_a=I\cos\varphi`,
+      String.raw`I_r=I\sqrt{1-\cos^2\varphi}`,
+      String.raw`\bar I=I_a\pm jI_r`
+    ],
+    "ב־C הזרם מקדים. בשני הצרכנים האחרים הוא מפגר. משתמשים במקדם 0.707 כפי שנדפס.", [
+      String.raw`\bar I=I(c\pm j\sqrt{1-c^2})`,
+      String.raw`\bar I_C=\textcolor{#1d4e89}{50}(\textcolor{#087066}{0.6}+j\sqrt{1-0.6^2})`,
+      String.raw`\bar I_C=30+j40\,\mathrm A`,
+      String.raw`\bar I_D=\textcolor{#1d4e89}{100}(\textcolor{#087066}{0.8}-j\sqrt{1-0.8^2})`,
+      String.raw`\bar I_D=80-j60\,\mathrm A`,
+      String.raw`\bar I_E=\textcolor{#1d4e89}{70}(\textcolor{#087066}{0.707}-j\sqrt{1-0.707^2})`,
+      String.raw`\bar I_E\approx49.490-j49.505\,\mathrm A`
+    ]);
+
+  add(5, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6 ו־8 · מעבר לחתך אחיד",
+    "משווים בין התנגדות הקטע הנתון להתנגדות מוליך מנחושת בשטח הייחוס. המוליכות שווה בשניהם ולכן מצטמצמת.", [
+      String.raw`R_i=\frac{\ell_i}{\gamma S_i}=\frac{\ell_i^\prime}{\gamma S_0}`,
+      String.raw`\ell_i^\prime=\ell_i S_0/S_i`
+    ],
+    "בקטעים החיצוניים החתך כבר שווה לשטח הייחוס. רק האורכים של שני הקטעים הפנימיים מוכפלים.", [
+      String.raw`\ell_i^\prime=\ell_i\frac{S_0}{S_i}`,
+      String.raw`\ell^\prime_{CD}=\textcolor{#1d4e89}{50}\cdot\frac{\textcolor{#087066}{50}}{25}=100\,\mathrm m`,
+      String.raw`\ell^\prime_{DE}=\textcolor{#1d4e89}{20}\cdot\frac{\textcolor{#087066}{50}}{25}=40\,\mathrm m`
+    ]);
+
+  add(5, "נוסחאון מה״ט, פברואר 2026, עמ׳ 8 · חלוקת זרמים לפי העכבות",
+    "בחלוקת זרם בין שני מסלולים החלק שמגיע מצד A נקבע לפי התנגדות המסלול שמצד B. אחרי המעבר לחתך אחיד ההתנגדויות יחסיות לאורכים השקולים.", [
+      String.raw`\bar I_{A,k}=\bar I_k\frac{R_{kB}}{R_{AB}}`,
+      String.raw`\bar I_{AC}=\frac{\sum_k \bar I_k\ell^\prime_{kB}}{\ell^\prime_{AB}}`
+    ],
+    "מציבים כל זרם מרוכב עם המשקל שלו. האות M מסמנת את סכום מכפלות הזרמים באורכים, ביחידות אמפר כפול מטר.", [
+      String.raw`L^\prime=60+100+40+50=250\,\mathrm m`,
+      String.raw`\ell^\prime_{CB}=100+40+50=190\,\mathrm m`,
+      String.raw`\ell^\prime_{DB}=40+50=90\,\mathrm m`,
+      String.raw`\ell^\prime_{EB}=50\,\mathrm m`,
+      String.raw`M=\textcolor{#1d4e89}{190}\bar I_C+\textcolor{#087066}{90}\bar I_D+\textcolor{#733b94}{50}\bar I_E`,
+      String.raw`\begin{aligned}M&\approx190(30+j40)\\&+90(80-j60)\\&+50(49.490-j49.505)\end{aligned}`,
+      String.raw`M\approx15374.5-j275.2474\,\mathrm{A\,m}`,
+      String.raw`\bar I_{AC}=\frac{M}{250}`,
+      String.raw`\bar I_{AC}\approx61.498-j1.101\,\mathrm A`
+    ]);
+
+  add(5, "נוסחאון מה״ט, פברואר 2026, עמ׳ 8 · מאזן זרמים בצמתים",
+    "בכל צומת חלק מהזרם עובר לצרכן. את היתרה רושמים לפי הכיוון הקבוע משמאל לימין.", [
+      String.raw`\bar I_{\rm out}=\bar I_{\rm in}-\bar I_{\rm load}`,
+      String.raw`\bar I_{YX}=-\bar I_{XY}`
+    ],
+    "כשמשנים את כיוון החץ הופכים את שני הסימנים. הגודל נשאר זהה.", [
+      String.raw`\bar I_{CD}=\bar I_{AC}-\bar I_C`,
+      String.raw`\bar I_{CD}\approx61.498-j1.101-(30+j40)`,
+      String.raw`\bar I_{CD}\approx31.498-j41.101\,\mathrm A`,
+      String.raw`\bar I_{DE}=\bar I_{CD}-\bar I_D`,
+      String.raw`\begin{aligned}\bar I_{DE}&\approx31.498-j41.101\\&-(80-j60)\end{aligned}`,
+      String.raw`\bar I_{DE}\approx-48.502+j18.899\,\mathrm A`,
+      String.raw`\bar I_{EB}=\bar I_{DE}-\bar I_E`,
+      String.raw`\begin{aligned}\bar I_{EB}&\approx-48.502+j18.899\\&-(49.490-j49.505)\end{aligned}`,
+      String.raw`\bar I_{EB}\approx-97.992+j68.404\,\mathrm A`
+    ]);
+
+  add(5, "נוסחאון מה״ט, פברואר 2026, עמ׳ 8 · זרם משלים ברשת תלת־מופעית",
+    "חוק אוהם חל על מסלול של מופע אחד. המתח הנתון הוא בין קווים ולכן עוברים למתח מופעי לפני החלוקה בהתנגדות.", [
+      String.raw`R_\Sigma=\frac{L^\prime}{\gamma S_0}`,
+      String.raw`I_0=\frac{U_B-U_A}{\sqrt3\,R_\Sigma}`
+    ],
+    "המתח ב־B גבוה יותר. בהיעדר היגב הזרם הזה ממשי, וכל ארבעת הקטעים נושאים אותו.", [
+      String.raw`R_\Sigma=\frac{\textcolor{#1d4e89}{250}}{\textcolor{#087066}{57}\cdot50}\approx0.087719\,\Omega`,
+      String.raw`I_0=\frac{\textcolor{#1d4e89}{400-394}}{\sqrt3\cdot\textcolor{#087066}{0.087719}}`,
+      String.raw`I_0\approx39.491\,\mathrm A`
+    ]);
+
+  add(5, "נוסחאון מה״ט, פברואר 2026, עמ׳ 8 · זרם עומס וזרם משלים",
+    "בוחרים כיוון חיובי אחד לכל החישוב. בקטע שבו זרם העומס כבר פנה שמאלה, החיסור מגדיל את גודל הרכיב הפעיל.", [
+      String.raw`\bar I^{(c)}_{XY}=\bar I^{(a)}_{XY}-I_0`
+    ],
+    "בסעיף א׳ עברו לכיוון D כ־31.5 אמפר פעילים מצד C. זרם ההשוואה בכיוון ההפוך גדול יותר ולכן כיוון ההזנה בקטע זה מתחלף.", [
+      String.raw`\bar I_{AC}\approx(61.498-39.491)-j1.101`,
+      String.raw`\bar I_{CD}\approx(31.498-39.491)-j41.101`,
+      String.raw`\bar I_{DE}\approx-48.502-39.491+j18.899`,
+      String.raw`\bar I_{EB}\approx-97.992-39.491+j68.404`
+    ]);
+
+  add(5, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6 ו־8 · גודל וכיוון זרם",
+    "היפוך החץ שקול לכפל במספר מינוס אחת, כלומר לסיבוב של 180 מעלות. אורך הווקטור נשמר.", [
+      String.raw`\bar I_{DC}=-\bar I_{CD}`,
+      String.raw`I=\sqrt{I_a^2+I_r^2}`
+    ],
+    "הזרם הכולל גדול מהרכיב הפעיל לבדו. מחשבים באותו אופן את יתר הגדלים בטבלה.", [
+      String.raw`\bar I_{DC}\approx7.993+j41.101\,\mathrm A`,
+      String.raw`I_{DC}\approx\sqrt{7.993^2+41.101^2}`,
+      String.raw`I_{DC}\approx41.87\,\mathrm A`
+    ]);
+
+  add(5, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6–7 · מפל מתח אורכי בוולטים",
+    "כאשר היגב הקו זניח רק הרכיב הפעיל תורם למפל האורכי. מחשבים את ההפרש בין המתחים הקוויים.", [
+      String.raw`\Delta U\simeq\sqrt3(I_aR+I_rX)`,
+      String.raw`X=0\Rightarrow\Delta U\simeq\sqrt3\,I_aR`,
+      String.raw`U_C\simeq U_A-\Delta U_{AC}`
+    ],
+    "מציבים את הרכיב הממשי של הזרם מסעיף ג׳ ואת ההתנגדות של קטע AC בלבד.", [
+      String.raw`R_{AC}=\frac{60}{57\cdot50}\approx0.021053\,\Omega`,
+      String.raw`\Delta U_{AC}\approx\sqrt3\cdot \textcolor{#1d4e89}{22.007}\frac{\textcolor{#087066}{60}}{57\cdot50}`,
+      String.raw`\Delta U_{AC}\approx0.80248\,\mathrm V`,
+      String.raw`U_C\approx394-0.80248`,
+      String.raw`U_C\approx393.20\,\mathrm V`
+    ]);
+
+  add(6, "הגדרת נצילות והספקי הצרכנים · שאלון 90624, עמ׳ 8",
+    "מספר הצרכנים כפול ההספק של כל אחד נותן את הספק היציאה הכולל. הפסדי המנוע מגדילים את ההספק הנדרש מהרשת.", [
+      String.raw`\eta=P_{\rm out}/P_{\rm in}`,
+      String.raw`P_{\rm in}=\frac{nP_{\rm shaft}}{\eta}`
+    ],
+    "למנועי הלוח הראשון נתונה נצילות 82%. בלוח השני הנצילות 88% ואילו 0.82 הוא מקדם ההספק שלו.", [
+      String.raw`P_1=\frac{\textcolor{#1d4e89}{20}\cdot\textcolor{#087066}{15}}{0.82}\approx365.854\,\mathrm{kW}`,
+      String.raw`P_{2,\rm out}=15\cdot16\cdot0.746`,
+      String.raw`P_{2,\rm out}=179.04\,\mathrm{kW}`,
+      String.raw`P_2=\frac{179.04}{0.88}\approx203.455\,\mathrm{kW}`,
+      String.raw`P_3=10\cdot12.5=125\,\mathrm{kW}`
+    ]);
+
+  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6 ו־20 · זרם קווי מצריכה פעילה",
+    "ההספק הפעיל שווה להספק המדומה כפול מקדם ההספק. מבטאים את ההספק המדומה באמצעות המתח הקווי והזרם.", [
+      String.raw`P=S\cos\varphi`,
+      String.raw`S=\sqrt3\,U I`,
+      String.raw`I=\frac{P}{\sqrt3\,U\cos\varphi}`
+    ],
+    "מציבים את ערכי מקדם ההספק לפני השיפור. שומרים במחשבון את ההספק המלא לפני העיגול.", [
+      String.raw`I=\frac{\textcolor{#1d4e89}{P_{\rm in}}}{\sqrt3\,U\,\textcolor{#087066}{\cos\varphi}}`,
+      String.raw`I_1\approx\frac{365.854\cdot1000}{\sqrt3\cdot400\cdot0.80}`,
+      String.raw`I_1\approx660.08\,\mathrm A`,
+      String.raw`I_2\approx\frac{203.455\cdot1000}{\sqrt3\cdot400\cdot0.82}`,
+      String.raw`I_2\approx358.12\,\mathrm A`,
+      String.raw`I_3=\frac{125000}{\sqrt3\cdot400\cdot1}`,
+      String.raw`I_3\approx180.42\,\mathrm A`
+    ]);
+
+  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6 ו־16 · ממקדם ההספק ליחס שבין ההספקים",
+    "תחילה מוצאים את זווית העומס בעזרת קוסינוס הפוך. הטנגנס של אותה זווית נותן את היחס הדרוש.", [
+      String.raw`\cos\varphi=c`,
+      String.raw`\varphi=\cos^{-1}c`,
+      String.raw`\tan\varphi=Q/P`
+    ],
+    "מסמנים את הטנגנס הרצוי באות t עם כוכבית. שומרים את מלוא הספרות לשלב הבא.", [
+      String.raw`t_1=\tan(\cos^{-1}0.80)=0.75`,
+      String.raw`t_2=\tan(\cos^{-1}0.82)\approx0.698004`,
+      String.raw`t_*=\tan(\cos^{-1}0.92)\approx0.425998`
+    ]);
+
+  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · הספק הסוללה לשיפור מקדם ההספק",
+    "גודל ההספק הקיבולי הדרוש מתקבל מחיסור שני ההספקים העיוורים. אם המקדם כבר עומד ביעד, אין צורך להוסיף קבלים.", [
+      String.raw`Q=P\tan\varphi`,
+      String.raw`Q_C=Q_{\rm before}-Q_{\rm target}`,
+      String.raw`Q_C=P(t-t_*)`
+    ],
+    "בלוח החימום מקדם ההספק שווה לאחד. קבלים רק יוסיפו רכיב קיבולי מיותר.", [
+      String.raw`Q_C=P(\textcolor{#1d4e89}{t}-\textcolor{#087066}{t_*})`,
+      String.raw`Q_{C1}\approx365.854(0.75-0.425998)`,
+      String.raw`Q_{C1}\approx118.54\,\mathrm{kvar}`,
+      String.raw`Q_{C2}\approx203.455(0.6980-0.4260)`,
+      String.raw`Q_{C2}\approx55.34\,\mathrm{kvar}`,
+      String.raw`Q_{C3}=0\,\mathrm{kvar}`
+    ]);
+
+  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6 ו־16 · מאזן ההספקים בפס הראשי",
+    "ללוחות מקדמי הספק שונים. את הסכום מקבלים לפי שני הצירים המשותפים של משולשי ההספקים.", [
+      String.raw`P_\Sigma=\sum_iP_i`,
+      String.raw`Q_\Sigma=\sum_i P_i\tan\varphi_i`
+    ],
+    "סוכמים לפני עיגול הספקי הלוחות. לשני סוגי המנועים אופי השראתי ולכן התרומות העיוורות מצטרפות.", [
+      String.raw`P_\Sigma=\frac{300}{0.82}+\frac{179.04}{0.88}+125`,
+      String.raw`P_\Sigma\approx694.3082\,\mathrm{kW}`,
+      String.raw`Q_1=\frac{300}{0.82}\cdot0.75\approx274.3902\,\mathrm{kvar}`,
+      String.raw`Q_2\approx\frac{179.04}{0.88}\cdot0.698004`,
+      String.raw`Q_2\approx142.0121\,\mathrm{kvar}`,
+      String.raw`Q_\Sigma=Q_1+Q_2+0`,
+      String.raw`Q_\Sigma\approx416.4024\,\mathrm{kvar}`
+    ]);
+
+  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · פיצוי מרכזי",
+    "מכפילים את כלל ההספק הפעיל ביחס הרצוי. מה שהרשת צריכה לספק אחרי התיקון נקבע לפי המפעל כולו.", [
+      String.raw`Q_* = P_\Sigma t_*`,
+      String.raw`Q_{C,\Sigma}=Q_\Sigma-Q_*`
+    ],
+    "ההפרש הוא גודל הסוללה המרכזית. הסוללות המקומיות אינן מחוברות בחלופה הזו.", [
+      String.raw`Q_*\approx694.3082\cdot0.425998`,
+      String.raw`Q_*\approx295.7741\,\mathrm{kvar}`,
+      String.raw`Q_{C,\Sigma}\approx416.4024-295.7741`,
+      String.raw`Q_{C,\Sigma}\approx120.63\,\mathrm{kvar}`
+    ]);
+
+  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · קיבול לצלע בחיבור משולש",
+    "בכל צלע ההספק העיוור הוא מכפלת התדירות הזוויתית, הקיבול וריבוע המתח. סכום שלוש הצלעות שווה להספק הסוללה.", [
+      String.raw`\omega=2\pi f`,
+      String.raw`Q_{C,\Sigma}=3\omega C_\Delta U^2`,
+      String.raw`C_\Delta=\frac{Q_{C,\Sigma}}{3\cdot2\pi f U^2}`
+    ],
+    "ממירים מקילו־ואר לוואר לפני ההצבה. הקיבול המתקבל הוא של צלע אחת. לא מחלקים אותו שוב בשלוש.", [
+      String.raw`C_\Delta=\frac{\textcolor{#1d4e89}{Q_{C,\Sigma}}}{3\cdot2\pi f\,\textcolor{#087066}{U^2}}`,
+      String.raw`C_\Delta\approx\frac{120628.33}{3\cdot2\pi\cdot50\cdot400^2}`,
+      String.raw`C_\Delta\approx0.0007999415\,\mathrm F`,
+      String.raw`C_\Delta\approx799.94\,\mu\mathrm F`
+    ]);
+
+  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · מתח התחלתי ומתח סופי",
+    "מתח השיא של סינוס גדול פי שורש שתיים מהערך היעיל. לעומת זאת אחוז היעד מתייחס למתח העבודה הנתון.", [
+      String.raw`U_0=\sqrt2\,U`,
+      String.raw`U_f=0.06\,U`
+    ],
+    "מכאן שהיחס בלוגריתם הוא 24 חלקי 565.685. הצבה של 0.06 לבדו הייתה מתייחסת לשישה אחוזים ממתח השיא.", [
+      String.raw`U_0=\sqrt2\cdot400\approx565.685\,\mathrm V`,
+      String.raw`U_f=0.06\cdot400=24\,\mathrm V`
+    ]);
+
+  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · התנגדות מרבית לפריקה",
+    "מתח הקבל דועך מעריכית. מחלקים במתח ההתחלתי ומפעילים לוגריתם טבעי כדי להוריד את הזמן מהמעריך.", [
+      String.raw`U(t)=U_0e^{-t/(R C_\Delta)}`,
+      String.raw`\ln(U_f/U_0)=-\frac{t}{RC_\Delta}`,
+      String.raw`R_{\max}=\frac{t}{C_\Delta\ln(U_0/U_f)}`
+    ],
+    "הלוגריתם של היחס הקטן מאחד שלילי. סימן המינוס בנוסחה משאיר התנגדות חיובית. מחשבים עם הקיבול בפאראד.", [
+      String.raw`R_{\max}=\frac{-t}{C_\Delta\ln(U_f/U_0)}`,
+      String.raw`R_{\max}\approx\frac{-60}{0.0007999415\ln\left(\tfrac{24}{565.685}\right)}`,
+      String.raw`R_{\max}\approx23736.03\,\Omega`,
+      String.raw`R_{\max}\approx23.736\,\mathrm{k}\Omega`
+    ]);
+
+  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · בדיקה באמצעות משוואת הפריקה",
+    "מחזירים את ההתנגדות שנבחרה למשוואת הדעיכה ומוודאים שמתח הקבל אינו עולה על היעד.", [
+      String.raw`\tau=R C_\Delta`,
+      String.raw`U(t)=U_0e^{-t/\tau}`
+    ],
+    "הערך 22 קילו־אוהם הוא דוגמה לחישוב. השאלה מבקשת את ערך הנגדים לפי זמן הפריקה.", [
+      String.raw`\tau\approx22000\cdot0.0007999415`,
+      String.raw`\tau\approx17.599\,\mathrm s`,
+      String.raw`U(60)\approx565.685\,e^{-60/17.599}`,
+      String.raw`U(60)\approx18.70\,\mathrm V<24\,\mathrm V`
+    ]);
   return papers;
 }
