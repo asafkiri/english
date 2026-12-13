@@ -529,8 +529,9 @@
     if (slots.length || listeningReady) {
       const hash = location.hash;
       const pending = Promise.all([listeningReady, ...slots.map(loadLessonQuestion)]);
-      // Wait for the scans to occupy their space before scrolling to a deep link.
-      if (place) await pending;
+      // The player sits above the exams and already has native controls.
+      // Other anchors need the scans and player to occupy their final space.
+      if (place && !(listeningReady && place === 'podcast')) await pending;
       if (!root.isConnected || hash !== location.hash) return;
     }
     goToPlace(place);
