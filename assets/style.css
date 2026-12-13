@@ -2102,3 +2102,18 @@ body:has(#p9-circles) li a[data-apartment-player][href*="?exercise="] {
   body:has(.ws-figure) .q-text::after {content:"    □ כן    □ לא";white-space:pre}
   body:has(.ws-figure) .quiz {break-before:page}
 }
+
+/* Fault-current lesson: keep the selected diagram and the reader's open solutions on paper. */
+@media print {
+  body:has(#fault-start) :is(.site-header,.site-contact,.lesson-nav,.lesson-actions,.nav-fab,.sheet-wrap,.read-progress,.study-controls,.quiz-count,.quiz-bar,.quiz-intro,.q-actions,.quiz-summary,.to-list,.lesson-exam-links,#lesson-concepts:not([open]),.bank-page-tools,.bank-answer:not([open])) { display: none !important; }
+  body:has(#fault-start) :is(.lesson-body,.lesson-concepts,.quiz) { font-size: 11pt; line-height: 1.45; }
+  body:has(#fault-start) :is(h2,h3,.bank-exercise > .source) { break-after: avoid; }
+  body:has(#fault-start) :is(.figure,.tex-block,.table-wrap,.bank-page,.concept-rows li,.q) { break-inside: avoid; }
+  body:has(#fault-start) .lesson-body > section:has([data-exam-question]) { break-before: page; margin-top: 0; }
+  body:has(#fault-start) :is(.bank-original,.bank-answer) { box-shadow: none; }
+  body:has(#fault-start) .bank-original img { max-height: 182mm; max-width: 100%; width: auto; margin-inline: auto; }
+  body:has(#fault-start) .bank-original { break-inside: avoid; }
+  body:has(#fault-start) .q { margin-block: 5pt; padding: 6pt; }
+  body:has(#fault-start) .figure .dia { max-height: 75mm; }
+  body:has(#fault-start) .lesson-body > section { margin-top: 16pt; }
+}

@@ -75,6 +75,15 @@
           "summary": "הזרם צריך דרך חזרה: שיטות ההגנה בפני חישמול, TT, איפוס, זינה צפה, הפרד מגן, מתח נמוך מאוד, בידוד מגן ופחת, עם ההפניות לתקנות. במחשבון: זרם האפס, הספק עם צמוד, ומילמן לנתק באפס. שלוש שאלות מה״ט פתורות.",
           "file": "content/power-systems/lesson-07.html",
           "audio": [{"title": "האדמה לא בולעת", "file": "audio/power-systems/lesson-07-1.m4a"}, {"title": "איך מונעים התחשמלות ללא ניתוק החשמל", "file": "audio/power-systems/lesson-07-2.m4a"}, {"title": "איך עובדים מפסק פחת ובידוד כפול", "file": "audio/power-systems/lesson-07-3.m4a"}, {"title": "איך הארקה ומפסק פחת מונעים התחשמלות", "file": "audio/power-systems/lesson-07-4.m4a"}]
+        },
+        {
+          "n": 8,
+          "title": "זרמי קצר",
+          "date": "2026-12-13",
+          "topicsLine": "כושר ניתוק · זמן ניתוק · זרם הלם",
+          "summary": "למה בודקים גם את הקצר הגדול ביותר וגם את הקטן ביותר? מחשבים את עכבות הרשת, הגנרטור, השנאי והכבל, משקפים אותן לצד הקצר ומבחינים בין כוח רגעי להתחממות. שלוש שאלות מה״ט עם פתרונות.",
+          "file": "content/power-systems/lesson-08.html",
+          "audio": null
         }
       ]
     },
@@ -185,7 +194,7 @@
       "term": "משפט פיתגורס",
       "aliases": ["פיתגורס", "שורש"],
       "def": "במשולש ישר־זווית, היתר בריבוע שווה לסכום ריבועי הניצבים. כך מוצאים את המרחק על הקרקע: \\(l = \\sqrt{10^2 + 5^2}\\).",
-      "where": ["power-systems/1/top-view", "power-systems/5/pqs-formulas", "technical-drawing/1/diagonal"]
+      "where": ["power-systems/1/top-view", "power-systems/5/pqs-formulas", "technical-drawing/1/diagonal", "power-systems/8/triangle"]
     },
     {
       "term": "הזווית אלפא",
@@ -383,7 +392,7 @@
       "term": "מפסק אוטומטי",
       "aliases": ["מפסק", "breaker"],
       "def": "מנגנון שפותח מגעים כשהזרם ותנאי הזמן מחייבים ניתוק. אחרי טיפול בתקלה בדרך כלל אפשר להחזיר אותו לפעולה.",
-      "where": "power-systems/3/breaker"
+      "where": ["power-systems/3/breaker", "power-systems/8/breaking"]
     },
     {
       "term": "מא״ז ומאמ״ת",
@@ -413,13 +422,13 @@
       "term": "קצר",
       "aliases": ["זרם קצר", "short"],
       "def": "מסלול תקלה בעל עכבה נמוכה, שעלול לגרום לזרם גדול מאוד. נדרשת הפסקה מהירה ומותאמת.",
-      "where": ["power-systems/3/short-circuit", "power-systems/4/overload-vs-short"]
+      "where": ["power-systems/3/short-circuit", "power-systems/4/overload-vs-short", "power-systems/8/fault-types"]
     },
     {
       "term": "אופיין זמן–זרם",
       "aliases": ["אופיין", "B", "C", "D", "I/In", "עקומת ניתוק"],
       "def": "מראה כמה זמן יעבור עד הניתוק בכל זרם. הציר האופקי הוא \\(x = I/I_n\\). תחום מגנטי: B פי 3–5, C פי 5–10, D פי 10–20 מהזרם הנקוב.",
-      "where": ["power-systems/3/trip-curves", "power-systems/4/ranges-20a"]
+      "where": ["power-systems/3/trip-curves", "power-systems/4/ranges-20a", "power-systems/8/minimum"]
     },
     {
       "term": "זרם התנעה",
@@ -437,7 +446,7 @@
       "term": "זרם נקוב",
       "aliases": ["In", "I_n", "זרם כוונון"],
       "def": "הזרם הנקוב, או זרם הכוונון, של אמצעי ההגנה. בוחרים אותו מהרשימה כך ש־\\(I_b \\le I_n\\).",
-      "where": ["power-systems/3/sym-in", "power-systems/4/symbols", "power-systems/5/ex2-breaker", "power-systems/6/breaker-500", "power-systems/7/rcd-marks-table"]
+      "where": ["power-systems/3/sym-in", "power-systems/4/symbols", "power-systems/5/ex2-breaker", "power-systems/6/breaker-500", "power-systems/7/rcd-marks-table", "power-systems/8/fault-start"]
     },
     {
       "term": "הספק היגבי",
@@ -545,13 +554,13 @@
       "term": "לולאת תקלה",
       "aliases": ["Z1", "Ik", "עמוד 138", "תקנה 42"],
       "def": "טבלת העזר בעמ׳ 137–138: לכל \\(I_n\\) מופיעים \\(Z_1\\) ו־\\(I_k\\), ו־\\(I_k \\cdot Z_1 \\approx 230\\,\\text{V}\\). היא אינה טבלת העמסה לבחירת חתך.",
-      "where": ["power-systems/3/fault-loop", "power-systems/4/q5-loop", "power-systems/6/fault-loop-tt", "power-systems/7/tt-conditions"]
+      "where": ["power-systems/3/fault-loop", "power-systems/4/q5-loop", "power-systems/6/fault-loop-tt", "power-systems/7/tt-conditions", "power-systems/8/minimum"]
     },
     {
       "term": "חתך מוליך",
       "aliases": ["שטח חתך", "ממ״ר", "mm²"],
       "def": "שטח המתכת של מוליך אחד, בממ״ר. לא קוטר הכבל ולא שטח המעטפת. בטבלאות מסוימות מסומן גם הוא S.",
-      "where": ["power-systems/3/cable-section", "power-systems/4/q6-cable", "power-systems/6/iz-required"]
+      "where": ["power-systems/3/cable-section", "power-systems/4/q6-cable", "power-systems/6/iz-required", "power-systems/8/thermal-limit"]
     },
     {
       "term": "סלקטיביות",
@@ -593,7 +602,7 @@
       "term": "הספק נקוב של שנאי",
       "aliases": ["שנאי", "Sn", "התפתחות עתידית", "בחירת שנאי"],
       "def": "ההספק המדומה שהשנאי מיועד לספק. בוחרים את הקטן מבין הערכים המוצעים שמכסה את הדרישה, כולל תוספת להתפתחות עתידית.",
-      "where": "power-systems/4/q5-transformer"
+      "where": ["power-systems/4/q5-transformer", "power-systems/8/transformer"]
     },
     {
       "term": "שיטת הארקה TT",
@@ -731,13 +740,13 @@
       "term": "התנגדות הקו",
       "aliases": ["RL", "R_L", "ρ", "רו", "התנגדות סגולית", "1/34"],
       "def": "\\(R_L = \\rho L/(nA)\\): אורך גדול מגדיל אותה; חתך גדול ומוליכים במקביל מקטינים. לאלומיניום \\(\\rho = 1/34\\,\\Omega \\cdot \\text{mm}^2/\\text{m}\\).",
-      "where": "power-systems/6/rl"
+      "where": ["power-systems/6/rl", "power-systems/8/line"]
     },
     {
       "term": "היגב הקו",
       "aliases": ["XL", "X_L", "x0", "היגב", "היגב השראתי"],
       "def": "ההיגב ההשראתי של הקו: \\(X_L = x_0 L_{km}/n\\), כש־\\(x_0\\) נתון באוהם לקילומטר.",
-      "where": "power-systems/6/xl"
+      "where": ["power-systems/6/xl", "power-systems/8/line"]
     },
     {
       "term": "חישמול",
@@ -881,7 +890,7 @@
       "term": "עכבה",
       "aliases": ["Z", "R + jX", "אימפדנס"],
       "def": "\\(Z = R + jX\\), באוהם: R התנגדות ו־X היגב. \\(+jX\\) השראי, \\(-jX\\) קיבולי.",
-      "where": "power-systems/7/calc-divide"
+      "where": ["power-systems/7/calc-divide", "power-systems/8/method"]
     },
     {
       "term": "זרם באפס",
@@ -1576,6 +1585,108 @@
       ],
       "where": "technical-drawing/4/save-pdf",
       "def": "לאחר בחירת מדפסת PDF ואישור חלון ההדפסה בוחרים כונן ושם לקובץ הפלט."
+    },
+    {
+      "term": "כושר ניתוק",
+      "aliases": ["כושר הפסקה", "Icu", "כושר ניתוק של מפסק"],
+      "def": "זרם הקצר המרבי שהמפסק מסוגל להפסיק במתח נתון ובתנאי הבדיקה המוגדרים. בנתוני המפסק הוא מופיע בדרך כלל בקילו־אמפר.",
+      "where": "power-systems/8/breaking"
+    },
+    {
+      "term": "קצר תלת־מופעי",
+      "aliases": ["קצר תלת פאזי", "קצר תלת מופעי", "קצר בין שלוש פאזות"],
+      "def": "תקלה שמחברת את שלוש הפאזות יחד. בקצר סימטרי אפשר לחשב את הזרם במעגל תמורה למופע אחד.",
+      "where": "power-systems/8/fault-types"
+    },
+    {
+      "term": "זרם קצר מרבי",
+      "aliases": ["זרם קצר מקסימלי", "Ikmax", "מקדם מתח", "זרם קצר מירבי"],
+      "def": "הזרם הגדול ביותר הצפוי בתנאי הקצר שנבדקים. משווים אותו לכושר ההפסקה של המבטח במתח המתאים.",
+      "where": "power-systems/8/voltage-factor"
+    },
+    {
+      "term": "קצר חד־מופעי",
+      "aliases": ["קצר חד פאזי", "קצר חד מופעי", "קצר פאזה אפס", "קצר לאדמה"],
+      "def": "תקלה בין פאזה אחת לאפס או לאדמה. מסלול החזרה קובע איזו עכבה לצרף לעכבת הפאזה.",
+      "where": "power-systems/8/minimum"
+    },
+    {
+      "term": "זרם קצר מזערי",
+      "aliases": ["זרם קצר מינימלי", "Ikmin", "זרם קצר מינימאלי"],
+      "def": "הזרם הקטן ביותר הצפוי בתנאי הקצר שנבדקים. בעזרתו בודקים באופיין אם המבטח יפסיק את הזרם בזמן.",
+      "where": "power-systems/8/minimum"
+    },
+    {
+      "term": "זמן ניתוק מרבי",
+      "aliases": ["זמן ניתוק מותר", "זמן ניתוק מקסימלי"],
+      "def": "גבול הזמן להפסקת התקלה. בבדיקת המוליך מביאים בחשבון את חומר המוליך, הבידוד, החתך וזרם הקצר, וכן את מגבלת הזמן שבתקנות.",
+      "where": "power-systems/8/thermal-limit"
+    },
+    {
+      "term": "זרם קצר מתמיד",
+      "aliases": ["זרם קצר תמידי", "זרם קצר יציב", "זרם קצר במצב מתמיד"],
+      "def": "הערך האפקטיבי של רכיב זרם הקצר המחזורי לאחר דעיכת תופעות המעבר, בהנחה שהקצר נמשך.",
+      "where": "power-systems/8/peak"
+    },
+    {
+      "term": "זרם הלם",
+      "aliases": ["Ish", "Ishock", "זרם שיא", "זרם קצר בשיא"],
+      "def": "השיא הרגעי הגדול של הזרם בתחילת הקצר. לפיו בודקים את הכוחות המכניים על פסי הצבירה והתומכות.",
+      "where": "power-systems/8/peak"
+    },
+    {
+      "term": "מקדם הלם",
+      "aliases": ["Ksh", "Kshock", "מקדם ההלם"],
+      "def": "מקדם שמתחשב בהשפעת רכיב המעבר על שיא הזרם. בקירוב הנלמד מוצאים אותו לפי יחס ההתנגדות להיגב במסלול הקצר.",
+      "where": "power-systems/8/peak-factor"
+    },
+    {
+      "term": "עמידות דינמית",
+      "aliases": ["עמידות מכנית", "עמידות אלקטרודינמית", "כוח בין פסי צבירה"],
+      "def": "יכולת הציוד ותומכותיו לשאת את הכוחות המתפתחים בזמן שיא זרם הקצר.",
+      "where": "power-systems/8/peak"
+    },
+    {
+      "term": "מעגל תמורה",
+      "aliases": ["מעגל שקול", "עכבת קצר", "Zk"],
+      "def": "ייצוג של מקורות ורכיבים באמצעות מעגל פשוט יותר. בחישוב קצר מחפשים את העכבה השקולה שרואים מנקודת התקלה.",
+      "where": "power-systems/8/method"
+    },
+    {
+      "term": "הספק קצר",
+      "aliases": ["Sk", "הספק הקצר של הרשת", "עכבת הרשת"],
+      "def": "גודל המבטא את יכולת הרשת לספק זרם קצר בנקודה מסוימת. באותו מתח, הספק קצר גבוה יותר מתאים לעכבת מקור קטנה יותר.",
+      "where": "power-systems/8/supply"
+    },
+    {
+      "term": "עכבת גנרטור",
+      "aliases": ["היגב הגנרטור", "XG", "עכבת הגנרטור"],
+      "def": "עכבה פנימית שמגבילה את תרומת הגנרטור לזרם הקצר. בייצוג השראי מחשבים את ההיגב מהערך האחוזי המתאים ומהנתונים הנקובים.",
+      "where": "power-systems/8/generator"
+    },
+    {
+      "term": "מתח קצר באחוזים",
+      "aliases": ["Uk%", "אחוז מתח קצר", "מתח הקצר של השנאי"],
+      "def": "אחוז מהמתח הנקוב שיש להפעיל על צד אחד של שנאי כדי שיזרום זרם נקוב כאשר הצד השני מקוצר. ממנו מוצאים את גודל עכבת השנאי.",
+      "where": "power-systems/8/transformer"
+    },
+    {
+      "term": "עכבת השנאי",
+      "aliases": ["עכבת שנאי", "ZTR", "RTR", "XTR", "הפסדי נחושת"],
+      "def": "ההתנגדות וההיגב השקולים של השנאי כשהם מיוחסים לאותו צד. אם ידועים הגודל וההתנגדות, מוצאים את ההיגב בעזרת משפט פיתגורס.",
+      "where": "power-systems/8/triangle"
+    },
+    {
+      "term": "שיקוף עכבות",
+      "aliases": ["שיקוף עכבה", "העברת עכבות", "יחס השנאה"],
+      "def": "הצגת עכבה בצד מתח אחר של השנאי. מכפילים אותה בריבוע היחס בין המתח הרצוי למתח שאליו היא מיוחסת כעת.",
+      "where": "power-systems/8/reflection"
+    },
+    {
+      "term": "עמידות תרמית",
+      "aliases": ["Ith", "I²t", "עמידות בחום", "פסי צבירה בקצר"],
+      "def": "יכולת הציוד לשאת את ההתחממות בזמן התקלה. משווים את ריבוע הזרם כפול הזמן המותר לפי הדירוג לערך הצפוי עד הניתוק.",
+      "where": "power-systems/8/withstand"
     }
   ]
 }
