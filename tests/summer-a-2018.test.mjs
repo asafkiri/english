@@ -26,7 +26,7 @@ test('90624 summer 2018 A uses the official pages in both reading modes',()=>{
     assert.equal(occurrences(rendered,'class="worked-result"'),4);
     assert.equal(occurrences(rendered,'data-view='),4);
     const items=summerA18.get(id(n));
-    assert.equal(items.length,({1:8,2:6,5:8,6:9})[n]);
+    assert.equal(items.length,({1:9,2:6,5:8,6:9})[n]);
     assert.equal(occurrences(rendered,'class="concept-slot"'),items.length);
     assert.ok(items.some(item=>item.check.art));
     for(const {title,states,book,check} of items){
@@ -74,7 +74,7 @@ test('number explanations keep units, repeated values, and original crops distin
 });
 
 test('fault levels from short-circuit powers, parallel lines, and a separate peak factor',()=>{
-  const amps=(kv,z)=>1000*kv/(Math.sqrt(3)*z);
+  const amps=(kv,z)=>1.1*1000*kv/(Math.sqrt(3)*z);
   const shortPower=1/(.10/25+.08/10);
   const k=161**2/shortPower, r=10*.70/2, x=k+10*.35/2;
   const rm=r*(22/161)**2+6*.70;
@@ -83,9 +83,15 @@ test('fault levels from short-circuit powers, parallel lines, and a separate pea
   answer(1,'Iₖ(K) ≈ '+amps(161,k).toFixed(2)+' A');
   answer(1,'Iₖ(L) ≈ '+amps(161,Math.hypot(r,x)).toFixed(2)+' A');
   assert.equal((rm/xm).toFixed(4),'0.3963');
-  assert.equal(rms.toFixed(2),'1097.03');
-  for(const factor of [1.30,1.41-(rm/xm-.3)*1.1])
-    answer(1,'iₚ ≈ '+(rms*Math.SQRT2*factor/1000).toFixed(2)+' kA');
+  assert.equal(rms.toFixed(2),'1206.73');
+  const guide=guideFor(id(1));
+  assert.equal(guide.resolve('1.1',0,{math:true}),'voltageFactor');
+  assert.equal(guide.resolve('298.84',0),'nominal');
+  for(const key of ['ik','il','im'])assert.ok(guide.cards[key].links.includes('voltageFactor'));
+  assert.ok(solution(1).includes('2.23') || formulaHelp(String.raw`R_M/X_M\approx0.3963`,id(1)).includes('2.23'));
+  answer(1,'iₚ ≈ '+(rms*Math.SQRT2*1.30/1000).toFixed(2)+' kA');
+  const interpolated=1.41-(rm/xm-.3)*1.1;
+  assert.equal((rms*Math.SQRT2*interpolated/1000).toFixed(2),'2.23');
   assert.ok(1/(.10/25+.08/12)/115>shortPower/161);
   answer(1,'Iₖ(N) > Iₖ(K)');
   assert.ok(!solution(1).split('class="worked-part"').at(-1).includes('tex-block'));

@@ -1,4 +1,4 @@
-import { summerA18Proofs } from './formula-summer-a-2018.mjs?v=summer18c';
+import { summerA18Proofs } from './formula-summer-a-2018.mjs?v=summer18d';
 import { springA22Proofs } from './formula-spring-a-2022.mjs?v=spring22A1';
 import { springB22Proofs } from './formula-spring-b-2022.mjs?v=spring22B1';
 import { summerA22Proofs } from './formula-summer-a-2022.mjs?v=summer22A1';
