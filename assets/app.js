@@ -1161,7 +1161,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=summer18d').then(m => m.examCatalog())
+    return import('./exams.mjs?v=summer18e').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1328,7 +1328,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=summer18d').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=summer18e').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;
@@ -1350,8 +1350,8 @@
         // Use the stable question ID even when opened from a topic or a bookmark.
         const article = app.querySelector('.bank-exercise');
         const qid = article?.querySelector('[data-study-flags]')?.dataset.studyFlags;
-        if (/^2018-summer-a-[1-6]$/.test(qid) || /^2025-(?:spring-[ab](?:-reform)?-[1-9]|summer-a-[1-8])$/.test(qid)) {
-          import('./number-sources.mjs?v=summer18d').then(({ attachNumberSources }) => {
+        if (/^2018-summer-a-[1-8]$/.test(qid) || /^2025-(?:spring-[ab](?:-reform)?-[1-9]|summer-a-[1-8])$/.test(qid)) {
+          import('./number-sources.mjs?v=summer18e').then(({ attachNumberSources }) => {
             if (article.isConnected) attachNumberSources(article, qid);
           }).catch(error => console.warn('Number explanations unavailable', error));
         }

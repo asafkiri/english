@@ -16,7 +16,7 @@ const answer=(n,s)=>assert.equal(occurrences(solution(n),s),2,s+' in summary and
 
 test('90624 summer 2018 A uses the official pages in both reading modes',()=>{
   assert.deepEqual(entries.map(q=>q.number),paper.map(q=>q.number));
-  for(const n of [1,2,5,6]){
+  for(const n of [1,2,5,6,7,8]){
     const q=paper.find(q=>q.number===n), rendered=withConcepts(q.solution,id(n));
     const page=read('exams/2018/summer-a/'+n+'/index.html');
     assert.equal(q.page,n+(n<3?1:2));
@@ -26,7 +26,7 @@ test('90624 summer 2018 A uses the official pages in both reading modes',()=>{
     assert.equal(occurrences(rendered,'class="worked-result"'),4);
     assert.equal(occurrences(rendered,'data-view='),4);
     const items=summerA18.get(id(n));
-    assert.equal(items.length,({1:9,2:6,5:8,6:9})[n]);
+    assert.equal(items.length,({1:9,2:6,5:8,6:9,7:9,8:8})[n]);
     assert.equal(occurrences(rendered,'class="concept-slot"'),items.length);
     assert.ok(items.some(item=>item.check.art));
     for(const {title,states,book,check} of items){
@@ -39,9 +39,10 @@ test('90624 summer 2018 A uses the official pages in both reading modes',()=>{
       }
     }
     const expressions=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
-    assert.equal(expressions.length,({1:36,2:35,5:43,6:46})[n]);
+    assert.equal(expressions.length,({1:36,2:35,5:43,6:46,7:37,8:8})[n]);
     for(const [i,[,tex]] of expressions.entries()){
-      const source=n===6 && i<5?/הגדרת נצילות והספקי הצרכנים/:/פברואר 2026/;
+      const source=n===6 && i<5?/הגדרת נצילות והספקי הצרכנים/:
+        n===8 && i>=4?/עמ׳ 10, סעיף ב׳ · בדיקת יחסי המדידה/:/פברואר 2026/;
       assert.match(formulaHelp(tex,id(n)),source,tex);
     }
     assert.equal(occurrences(page,'class="formula-help"'),expressions.length);
@@ -49,7 +50,7 @@ test('90624 summer 2018 A uses the official pages in both reading modes',()=>{
 });
 
 test('number explanations keep units, repeated values, and original crops distinct',()=>{
-  for(const n of [1,2,5,6]){
+  for(const n of [1,2,5,6,7,8]){
     const {cards}=guideFor(id(n));
     const {width,height}=paper.find(q=>q.number===n).original[0];
     for(const card of Object.values(cards)){
@@ -239,4 +240,55 @@ test('summer 2018 A checks the two compensation alternatives, delta capacitance 
   assert.equal(resolve('0.82',0,{math:true,text:'P_1='}),'m1');
   assert.equal(resolve('0.82',0,{math:true,text:'I_2'}),'m2');
   assert.equal(resolve('15',0,{math:true,text:'15 × 16 × 0.746'}),'m2');
+});
+
+test('summer 2018 A has the full original sequence including the continuation of Q3',()=>{
+  assert.deepEqual(paper.map(q=>q.number),[1,2,3,4,5,6,7,8]);
+  assert.deepEqual(paper.flatMap(q=>q.original.map(o=>o.page)),[2,3,4,5,6,7,8,9,10]);
+  const sitting=JSON.parse(read('content/exams/catalog.json')).papers.find(q=>q.id==='summer-a' && q.year===2018);
+  assert.deepEqual(sitting.codes,[90624]);
+  assert.ok(sitting.source.includes('90624312018'));
+  assert.equal(sitting.instructions,'4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה');
+});
+
+test('summer 2018 A sizes the conductor by ampacity and computes losses with load current, using a per-phase T',()=>{
+  const U=36000,I=33e6/.88/U/Math.sqrt(3);
+  const table=[[120,411,12],[150,477,15.8],[185,544,17.5],[240,641,20.3],[300,747,22.5]];
+  const [area,rating,d]=table.find(([,rating])=>rating>=I);
+  assert.equal(rating,641);
+  answer(7,'I ≈ '+I.toFixed(2)+' A');
+  answer(7,'A = '+area+' mm²');
+  answer(7,'<bdi dir="ltr">d = '+d+' mm</bdi>');
+  // Use mm throughout the geometry, and derive the per-phase losses from both arms.
+  const g=Math.log(3000/(d/2))/Math.LN10;
+  const halfR=6000/(57*area),halfX=6*(.144*g+.016),C=12*.0242/g;
+  answer(7,'Z/2 ≈ '+halfR.toFixed(5)+' + j'+halfX.toFixed(5)+' Ω');
+  answer(7,'C ≈ '+C.toFixed(5)+' μF');
+  const qL=6*halfX*I**2/1000,qC=U**2*2*Math.PI*50*C*1e-9;
+  answer(7,'ΔP ≈ '+(6*halfR*I**2/1000).toFixed(2)+' kW');
+  answer(7,'ΔQ<sub>L</sub> ≈ '+qL.toFixed(2)+' kvar');
+  answer(7,'ΔQ<sub>C</sub> ≈ '+qC.toFixed(2)+' kvar');
+  assert.ok(solution(7).includes((2*Math.PI*50*C).toFixed(2)+' μS'));
+  assert.ok(solution(7).includes((qL-qC).toFixed(2)+' kvar'));
+  const {resolve}=guideFor(id(7));
+  assert.equal(resolve('300',0),'larger');
+  assert.equal(resolve('300',1),'spacing');
+  assert.equal(resolve('3',1,{root:true}),'root');
+  assert.equal(resolve('3',2,{math:true,text:'Delta P'}),'phases');
+  assert.equal(resolve('20.3',0),'column');
+});
+
+test('summer 2018 A matches transformer CTs by apparent power and explains the residual',()=>{
+  const S=Math.sqrt(3)*170e3*50,ideal=S/(Math.sqrt(3)*22e3);
+  const options=[50,100,200,300,400,500,800,1200,1500];
+  const chosen=options.reduce((a,b)=>Math.abs(a-ideal)<Math.abs(b-ideal)?a:b);
+  answer(8,'A2 = '+chosen+'/1 A');
+  const {resolve}=guideFor(id(8));
+  assert.equal(resolve(ideal.toFixed(2),1),'ideal');
+  assert.equal(resolve(String(chosen),1),'choice');
+  assert.equal(resolve('50',1),'ct1');
+  for(const v of [ideal.toFixed(2),(ideal/chosen).toFixed(5),(1-ideal/chosen).toFixed(5)])
+    assert.ok(solution(8).includes(v),v);
+  for(const term of ['87T','הסטת המופע','קצר מחוץ לתחום','מרווח בידוד','ממסר סף','עליית לחץ פתאומית'])
+    assert.ok(solution(8).includes(term),term);
 });
