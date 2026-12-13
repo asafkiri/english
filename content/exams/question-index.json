@@ -3574,5 +3574,41 @@
         }
       ]
     }
+  ],
+  "2018/summer-a": [
+    {
+      "number": 1,
+      "title": "קצר תלת־מופעי וזרם הלם בארבע נקודות",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א–ד"
+        },
+        {
+          "topic": "generators",
+          "parts": "א–ג"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "מפל מתח בקו עם קבל טורי ובשנאי",
+      "topic": "voltage",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "ג–ד"
+        },
+        {
+          "topic": "networks",
+          "parts": "א–ד"
+        },
+        {
+          "topic": "energy",
+          "parts": "א"
+        }
+      ]
+    }
   ]
 }
