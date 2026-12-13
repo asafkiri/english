@@ -20,7 +20,10 @@ test('common Hebrew queries lead straight to the lesson, audio or exam topic', (
   assert.deepEqual(find('שיעור 1'), ['#/power-systems/1', '#/technical-drawing/1']);
   assert.deepEqual(find('אוטוקאד שיעור 1'), ['#/technical-drawing/1']);
   assert.deepEqual(find('שיעור 17'), []);
-  assert.deepEqual(find('פודקאסט'), [2,3,5,7].map(n => '#/power-systems/' + n + '/podcast'));
+  assert.deepEqual(find('פודקאסט'), [2,3,5,7,8].map(n => '#/power-systems/' + n + '/podcast'));
+  for (const query of ['הסבר קולי', 'הסבר קולי שיעור 8', 'האזנה זרמי קצר', 'פודקאסט 8']) {
+    assert.equal(find(query)[0], '#/power-systems/8/podcast');
+  }
   assert.equal(find('90624')[0], '#/exams/search/90624');
   assert.equal(searchCommands(norm, 'איך חותכים קו?')[0][0], 'trim');
   assert.equal(searchCommands(norm, 'איך מעתיקים ציור')[0][0], 'copy');

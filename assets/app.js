@@ -26,6 +26,7 @@
   const lessonCache = new Map();   // "topic/n" -> Promise of the parsed lesson
   let textIndex = null;            // Promise of every lesson section's text, for search
   let shownLesson = null;          // "topic/n" of the lesson on screen
+  let stopListening = null;
   let stopFollowing = null;        // stops following the reader through the lesson on screen
   let stopPractice = null;         // cleans up speech and day-change listeners on short practice pages
   let practiceRender = 0;
@@ -370,7 +371,7 @@
     const parts = audioParts(l);
     // a lesson whose date the summary does not give has none ("date": null)
     const chips = l.date ? [`<span class="chip">${icon('calendar')}${fmtDate(l.date)}</span>`] : [];
-    if (parts.length) chips.push(`<span class="chip">${icon('headphones')}${parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
+    if (parts.length) chips.push(`<span class="chip">${icon('headphones')}${l.listening ? 'הסבר קולי' : parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
     if (result) chips.push(`<span class="chip ok">${icon('check')}שאלות: ${result.correct} מתוך ${result.total}</span>`);
     // the lesson the reader left last opens where they stopped
     const here = last && last.key === key;
@@ -444,7 +445,7 @@
     const chips = [...(lesson.date ? [`<span class="chip">${icon('calendar')}${fmtDate(lesson.date)}</span>`] : []),
       `<span class="chip">${icon('list')}${data.sections.length} פרקים</span>`];
     if (data.quiz.length) chips.push(`<span class="chip">${icon('question')}${data.quiz.length} שאלות</span>`);
-    if (parts.length) chips.push(`<span class="chip">${icon('headphones')}${parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
+    if (parts.length && !lesson.listening) chips.push(`<span class="chip">${icon('headphones')}${parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
     app.innerHTML = `
       <article class="lesson" id="lesson-root" style="--accent: var(--${esc(topic.color || 'teal')})">
         <header class="lesson-head" id="lesson-top">
@@ -454,7 +455,10 @@
           <div class="chips head-chips">${chips.join('')}</div>
           <div class="lesson-actions"><button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button></div>
         </header>
-        ${parts.length ? podcastHtml(parts) : ''}
+        ${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(lesson.listening)}">
+          <h2>הסבר קולי ותרגול</h2>
+          <audio controls preload="metadata" src="${esc(lesson.audio)}"></audio>
+        </section>` : parts.length ? podcastHtml(parts) : ''}
         <div class="lesson-body">${data.body}</div>
         ${here.length ? conceptsHtml(here, data) : ''}
         ${data.quiz.length ? quizHtml(data.quiz) : ''}
@@ -510,12 +514,21 @@
     const decorateTools = cadToolLabels(root.querySelector('.cad-symbols'));
     if (decorateTools) root.querySelectorAll('.lesson-body, .q-text, .concept-term').forEach(decorateTools);
     if (data.quiz.length) setupQuiz(root.querySelector('.quiz'), data.quiz, key, topic, lesson, decorateTools);
-    if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
+    let listeningReady;
+    if (lesson.listening) {
+      const panel = root.querySelector('[data-listening]');
+      listeningReady = import('./guided-audio.mjs?v=1')
+        .then(module => module.mountListening(panel, lessonHref(topic, lesson)))
+        .then(dispose => {
+          if (root.isConnected) stopListening = dispose;
+          else dispose?.();
+        }).catch(error => console.warn('Native audio controls in use', error));
+    } else if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
     followReader(topic, lesson);
     const slots = [...root.querySelectorAll('[data-exam-question]')];
-    if (slots.length) {
+    if (slots.length || listeningReady) {
       const hash = location.hash;
-      const pending = Promise.all(slots.map(loadLessonQuestion));
+      const pending = Promise.all([listeningReady, ...slots.map(loadLessonQuestion)]);
       // Wait for the scans to occupy their space before scrolling to a deep link.
       if (place) await pending;
       if (!root.isConnected || hash !== location.hash) return;
@@ -768,7 +781,7 @@
 
   function navHtml(topic, lesson, data, hasConcepts) {
     const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
-    if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: 'פודקאסט השיעור' });
+    if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : 'פודקאסט השיעור' });
     data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
     if (data.quiz.length) items.push({ id: 'quiz', mark: icon('question'), title: 'שאלות הבנה' });
@@ -847,6 +860,7 @@
   function leaveLesson() {
     practiceRender++;
     closeNav(false);
+    if (stopListening) { stopListening(); stopListening = null; }
     if (stopFollowing) { stopFollowing(); stopFollowing = null; }
     if (stopPractice) { stopPractice(); stopPractice = null; }
     shownLesson = null;

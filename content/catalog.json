@@ -83,7 +83,8 @@
           "topicsLine": "כושר ניתוק · זמן ניתוק · זרם הלם",
           "summary": "למה בודקים גם את הקצר הגדול ביותר וגם את הקטן ביותר? מחשבים את עכבות הרשת, הגנרטור, השנאי והכבל, משקפים אותן לצד הקצר ומבחינים בין כוח רגעי להתחממות. שלוש שאלות מה״ט עם פתרונות.",
           "file": "content/power-systems/lesson-08.html",
-          "audio": null
+          "audio": "audio/power-systems/lesson-08.m4a",
+          "listening": "content/power-systems/lesson-08-audio.json"
         }
       ]
     },
