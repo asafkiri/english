@@ -28,19 +28,25 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`X'_G=103.684\,\Omega`
     ]);
 
-  add(1, "נוסחאון מה״ט, פברואר 2026, עמ׳ 11–12 · שנאי וקצר תלת־מופעי",
+  add(1, "נוסחאון מה״ט, פברואר 2026, עמ׳ 12 · עכבת השנאי",
     "בעכבה השראתית טהורה כל מתח הקצר שייך להיגב. המחולל והשנאי נושאים אותו זרם במעגל השקול ולכן העכבות מסתכמות.", [
-      String.raw`X_T=\frac{u_k U_n^2}{100S_n}`,
-      String.raw`U_{ph}=U_n/\sqrt3`,
-      String.raw`I_k=U_{ph}/\lvert Z_k\rvert`
+      String.raw`X_T=\frac{u_k U_n^2}{100S_n}`
     ],
-    "במכנה מציבים את גודל עכבת המסלול. המתח הנתון קווי ולכן מחלקים בשורש שלוש לקבלת מתח המופע.", [
+    "מחשבים את העכבה לפי המתח הנקוב של השנאי בצד הקצר.", [
       String.raw`X_{T1}=0.08\frac{161^2}{10}=207.368\,\Omega`,
       String.raw`Z_K=j(103.684+207.368)`,
-      String.raw`Z_K=j311.052\,\Omega`,
-      String.raw`I_k=\frac{\textcolor{#1d4e89}{U_n}}{\sqrt3\,\textcolor{#087066}{|Z_K|}}`,
-      String.raw`I_k(K)=\frac{\textcolor{#1d4e89}{161000}}{\sqrt3\cdot \textcolor{#087066}{311.052}}`,
-      String.raw`I_k(K)\approx298.84\,\mathrm A`
+      String.raw`Z_K=j311.052\,\Omega`
+    ]);
+
+  add(1, "נוסחאון מה״ט, פברואר 2026, עמ׳ 11 · זרם קצר מרבי",
+    "לכל מופע אותה עכבה. מחלקים את מתח המופע המתוקן בגודל עכבת המסלול.", [
+      String.raw`U_{ph}=U_n/\sqrt3`,
+      String.raw`I_{k,\max}=1.1U_{ph}/\lvert Z_k\rvert`
+    ],
+    "ממירים 161 קילו־וולט לוולט. מקדם המתח נכנס למונה פעם אחת בלבד.", [
+      String.raw`I_{k,\max}=\frac{\textcolor{#1d4e89}{1.1}\,U_n}{\sqrt3\,\textcolor{#087066}{|Z_K|}}`,
+      String.raw`I_k(K)=\frac{\textcolor{#1d4e89}{1.1}\cdot161000}{\sqrt3\cdot \textcolor{#087066}{311.052}}`,
+      String.raw`I_k(K)\approx328.72\,\mathrm A`
     ]);
 
   add(1, "נוסחאון מה״ט, פברואר 2026, עמ׳ 13 · קו חלוקה וחיבור במקביל",
@@ -58,15 +64,15 @@ export function summerA18Proofs({key, card, step}) {
     "מחברים חלק ממשי לממשי ומדומה למדומה. את גודל הסכום מוצאים לפי פיתגורס.", [
       String.raw`Z_L=Z_K+Z_{12}`,
       String.raw`\lvert Z_L\rvert=\sqrt{R_L^2+X_L^2}`,
-      String.raw`I_k(L)=\frac{U_L}{\sqrt3\lvert Z_L\rvert}`
+      String.raw`I_k(L)=\frac{1.1U_L}{\sqrt3\lvert Z_L\rvert}`
     ],
     "שומרים את העכבה המרוכבת עבור הסעיף הבא. משתמשים בגודל שלה רק לחישוב גודל הזרם.", [
       String.raw`Z_L=3.5+j(311.052+1.75)`,
       String.raw`Z_L=3.5+j312.802\,\Omega`,
       String.raw`|Z_L|=\sqrt{3.5^2+312.802^2}`,
       String.raw`|Z_L|\approx312.82158\,\Omega`,
-      String.raw`I_k(L)\approx\frac{161000}{\sqrt3\cdot312.82158}`,
-      String.raw`I_k(L)\approx297.15\,\mathrm A`
+      String.raw`I_k(L)\approx\frac{1.1\cdot161000}{\sqrt3\cdot312.82158}`,
+      String.raw`I_k(L)\approx326.86\,\mathrm A`
     ]);
 
   add(1, "נוסחאון מה״ט, פברואר 2026, עמ׳ 12–13 · מעבר לצד 22 ק״ו",
@@ -84,17 +90,17 @@ export function summerA18Proofs({key, card, step}) {
   add(1, "נוסחאון מה״ט, פברואר 2026, עמ׳ 11 · גודל הזרם המחזורי",
     "כל רכיב נכלל פעם אחת במסלול עד נקודת הקצר.", [
       String.raw`Z_M=Z'_L+jX_{45}+Z_{L4}`,
-      String.raw`I_k(M)=\frac{U_M}{\sqrt3\lvert Z_M\rvert}`
+      String.raw`I_k(M)=\frac{1.1U_M}{\sqrt3\lvert Z_M\rvert}`
     ],
-    "מחברים עכבות לפני שמחשבים גודל. זהו הערך האפקטיבי של זרם הקצר.", [
+    "מחברים עכבות לפני שמחשבים גודל. המתח הנקוב בצד זה הוא 22 ק״ו. גם כאן מחילים את מקדם המתח על המונה בלבד.", [
       String.raw`Z_M=Z^\prime_L+jX_{45}+Z_{L4}`,
       String.raw`R_M\approx0.06535+4.2=4.26535\,\Omega`,
       String.raw`X_M\approx5.84068+2.82333+2.1`,
       String.raw`X_M\approx10.76401\,\Omega`,
       String.raw`|Z_M|=\sqrt{4.26535^2+10.76401^2}`,
       String.raw`|Z_M|\approx11.5783\,\Omega`,
-      String.raw`I_k(M)\approx\frac{22000}{\sqrt3\cdot11.5783}`,
-      String.raw`I_k(M)\approx1097.03\,\mathrm A`
+      String.raw`I_k(M)\approx\frac{1.1\cdot22000}{\sqrt3\cdot11.5783}`,
+      String.raw`I_k(M)\approx1206.73\,\mathrm A`
     ]);
 
   add(1, "נוסחאון מה״ט, פברואר 2026, עמ׳ 13 · זרם הלם וטבלת שאלה 1 בעמ׳ 2",
@@ -102,12 +108,12 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`k_{\rm sh}=f(R_M/X_M)`,
       String.raw`i_p=\sqrt2\,k_{\rm sh}I_k`
     ],
-    "היחס חסר יחידות. אם מבצעים אינטרפולציה בין 0.3 ל־0.4 מקבלים כ־1.304 ושוב כ־2.02 קילו־אמפר.", [
+    "היחס חסר יחידות. אם מבצעים אינטרפולציה בין 0.3 ל־0.4 מקבלים כ־1.304 ולכן שיא של כ־2.23 קילו־אמפר. בתשובה השתמשנו בערך הטבלה הקרוב, 1.30.", [
       String.raw`R_M/X_M\approx4.26535/10.76401`,
       String.raw`R_M/X_M\approx0.3963`,
       String.raw`i_p=\sqrt2\,k_{\rm sh}I_k(M)`,
-      String.raw`i_p\approx\sqrt2\cdot \textcolor{#1d4e89}{1.30}\cdot \textcolor{#087066}{1097.03}`,
-      String.raw`i_p\approx2017\,\mathrm A\approx2.02\,\mathrm{kA}`
+      String.raw`i_p\approx\sqrt2\cdot \textcolor{#1d4e89}{1.30}\cdot \textcolor{#087066}{1206.73}`,
+      String.raw`i_p\approx2219\,\mathrm A\approx2.22\,\mathrm{kA}`
     ]);
 
   add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6 · משולש ההספקים",
