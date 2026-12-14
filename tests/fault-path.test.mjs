@@ -69,6 +69,13 @@ test('the six films use the original figures and worked answers from summer 2023
   }
   assert.match(render('xs').body,/0\.00128 Ω = 1\.28 mΩ/);
   assert.match(render('zk').body,/9\.2092 mΩ = 0\.0092092 Ω/);
+  const z = render('zk');
+  assert.equal(v.zkAngle,(Math.atan2(xt+xs,rt)*180/Math.PI).toFixed(2));
+  assert.doesNotMatch(z.body+z.guideHtml,/פיתגורס|\\sqrt|איך מקלידים|data-calc/);
+  const [input,output] = z.body.split('SHIFT → 2 → 3 → =');
+  assert.ok(input.includes(`Z_k\\approx ${v.rt}+j${v.xt}+j${v.xs}`));
+  assert.ok(output.includes(`${v.zk}\\angle ${v.zkAngle}^\\circ`));
+  assert.match(render('xt').body,/X_\{TR\}=\\sqrt/);
   assert.match(render('ik').body,/0\.0092092 Ω/);
   assert.equal(render('model').options[render('model').correct],'בטור');
   assert.equal(render('path').options[render('path').correct],'הרשת והשנאי');
@@ -77,7 +84,7 @@ test('the six films use the original figures and worked answers from summer 2023
 test('there is no keyboard or submission gate in the short-circuit walkthrough', () => {
   const dialog = readFileSync(new URL('../assets/fault-intro.mjs',import.meta.url),'utf8');
   for (const html of [dialog,...['path','model','xs','zt','rt','xt','zk','ik'].map(k => render(k).body)]) {
-    assert.doesNotMatch(html,/<(?:input|textarea|form)\b|contenteditable|inputmode|checkNumber|fi-entry/);
+    assert.doesNotMatch(html,/<(?:input|textarea|form)\b|contenteditable|inputmode|checkNumber|fi-entry|data-calc|calc-press/);
   }
   assert.match(dialog,/data-skip/);
   assert.match(dialog,/data-watch/);

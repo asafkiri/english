@@ -421,6 +421,7 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 .fi-frames > li > span { display: block; font-size: .92rem; font-weight: 550; }
 .fi-frames > [aria-current=step] { box-shadow: inset 0 0 0 2px var(--teal); color: var(--teal); }
 .fi-frames .fi-equation { background: transparent; padding-block: 0; }
+.fi-frames kbd { margin-top: .18rem; font-size: .9rem; color: var(--teal); background: var(--teal-bg); }
 .fi-frames .katex-display { margin: .22em 0; font-size: clamp(.93rem, 4.45vw, 1.12rem); }
 .fi-frames .fi-outcome { background: var(--teal-bg); color: var(--teal); }
 .fi-frames .fi-outcome [dir=rtl] { font-size: 1rem; }

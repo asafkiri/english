@@ -1,10 +1,18 @@
-import { workedLines } from './fault-work.mjs?v=3';
+import { workedLines } from './fault-work.mjs?v=4';
 
 const raw = String.raw;
 const clean = line => line.replace(/\\textcolor\{#[\da-fA-F]+\}\{([^{}]+)\}/g,'$1');
 const rows = line => line.replace('\\begin{aligned}','').replace('\\end{aligned}','')
   .replaceAll('&','').split(/\\\\\[\d+pt\]/);
 const decimal = /^\d+(?:\.\d+)?$/;
+// Preserve the bank's impedance and precision. Only its polar angle is
+// missing from the 2018 solution. Both examples are in the first quadrant.
+const complexOhms = line => line?.match(/(?:=|\\approx)([\d.]+\+j[\d.]+)\\,\\Omega$/)?.[1];
+function polarStep(point,rect,magnitude) {
+  const [r,x] = rect.split('+j').map(Number);
+  const angle = (Math.atan2(x,r)*180/Math.PI).toFixed(2);
+  return ['עוברים לצורה פולארית',raw`Z_${point}\approx ${magnitude}\angle ${angle}^\circ\,\Omega`,'polar'];
+}
 
 // Read only the relevant parts. Their results, substitutions, worked table
 // and original scans live on the lesson's shared exam cards.
@@ -25,9 +33,9 @@ export function readChapter(key, host) {
     const table = b?.querySelector('table.data');
     if (!table) return null;
     const boards = [...table.querySelectorAll('tbody tr')].map(tr => {
-      const [,polar,p,q] = [...tr.cells].map(c => c.textContent.trim());
+      const [,polar] = [...tr.cells].map(c => c.textContent.trim());
       const [,s,pf] = polar?.match(/([\d.]+)\s*∠.*\(([\d.]+)\)/) || [];
-      return {s,pf,p,q};
+      return {s,pf};
     });
     const [,p,q] = [...table.querySelectorAll('tfoot th')].map(c => c.textContent.trim());
     const angle = b.querySelector('.angle-step')?.textContent.match(/([\d.]+)°/)?.[1];
@@ -37,6 +45,9 @@ export function readChapter(key, host) {
   const letters = {loading:'ג',thermal:'ד',backup:'ה',weights:'ו',share:'ו',
     lines:'ב',reflect:'ג',atM:'ג',shock:'ג',paths:'א',dynamic:'ג'};
   const source = read(letters[key]);
+  if (key === 'lines' && source) {
+    source.zk = read('א')?.lines.find(s => /^Z_K=j\d/.test(s))?.match(/=j([\d.]+)/)?.[1];
+  }
   return source && {...chapter,...source};
 }
 
@@ -65,9 +76,9 @@ export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
     if (!answer || steps.some(([,s]) => !s)) return null;
     return {title,body:`<p>${intro}</p>`+film(visual,steps,conclusion,answer),guideHtml,more,nextLabel};
   }
-  const loadGuide = () => guide('בעמ׳ 6, תחת הספקים, מבודדים את שני הרכיבים של ההספק המדומה.',
-    raw`P=S\cos\varphi,\quad Q=S\sin\varphi`,
-    'במחשבון במצב מעלות (DEG) מוצאים את הזווית בעזרת SHIFT ו־cos. אפשר גם להמיר מצורה קוטבית למלבנית. המספר שליד j הוא Q.',[6]);
+  const loadGuide = () => guide('בעמ׳ 6, תחת ״הספקים״, ההספק המרוכב מסומן בקו מתחת לאות S.',
+    raw`\underline S=S\angle\varphi=P+jQ`,
+    'מקדם ההספק בטבלה הוא הקוסינוס של הזווית. לכל לוח מציבים את ההספק המדומה ואת הזווית שלו.',[6]);
   if (key === 'row' || key === 'sum') {
     const {boards,p,q,angle} = v;
     const board = boards[0];
@@ -75,18 +86,19 @@ export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
     const table = factory('724 558 810 '+(first?'214':'518'),'טבלת העומסים בשאלה, מימין מספר הלוח, ההספק המדומה ומקדם ההספק',
       first ? mark(0,746,679,226,65)+mark(1,988,679,325,65)+mark(2,746,679,567,65) :
         boards.map((_,i) => mark(i,745,676+96*i,760,79)).join(''));
-    if (first) return screen('מה עושים עם השורה הראשונה?',
-      'בסעיף ב׳ רוצים לפצות על ההספק התגובתי של כל המפעל. מתחילים בלוח אחד ומפרידים בין ההספק הפעיל P לתגובתי Q.',
+    const term = ({s,pf}) => raw`${s}\angle\cos^{-1}(${pf})`;
+    if (first) return screen('מה הזווית של לוח 1?',
+      'כדי לבחור סוללת קבלים נצטרך את ההספק הכולל. לכל לוח יש גודל וזווית. כל ארבעת הלוחות השראתיים, לכן הזוויות חיוביות.',
       table,[
-        ['מקדם ההספק הוא הקוסינוס של הזווית',raw`\varphi=\cos^{-1}(${board.pf})\approx ${angle}^\circ`],
-        ['ההספק הפעיל בקילוואט',raw`P_1=${board.s}\cdot ${board.pf}=${board.p}`],
-        ['ההספק התגובתי בקילו־ואר',raw`Q_1=${board.s}\sin\varphi\approx ${board.q}`]
-      ],'שומרים כל רכיב בנפרד',number(`${board.p} kW · ${board.q} kvar`),loadGuide(),'','לכל ארבעת הלוחות');
-    return screen('מה מחברים בטבלה?',
-      'לכל לוח זווית שונה. מחברים את כל ערכי P לחוד ואת כל ערכי Q לחוד. בכל שורה P משמאל ו־Q ליד j.',
-      table,boards.map(({p,q,s,pf},i) => [
-        `לוח ${i+1} · הספק \u2066${s} kVA\u2069 ומקדם ${pf}`,raw`P_{${i+1}}+jQ_{${i+1}}\approx ${p}+j${q}`
-      ]),'סכום ארבעת הלוחות לפני הקיזוז',number(`${p} kW · ${q} kvar`),loadGuide(),'','כמה צריך לקזז?');
+        ['מוצאים את הזווית ממקדם ההספק',raw`\varphi_1=\cos^{-1}(${board.pf})\approx ${angle}^\circ`],
+        ['מצרפים את הזווית להספק המדומה',raw`\underline S_1=${term(board)}`]
+      ],'ההספק המרוכב של לוח 1',math(raw`\underline S_1\approx ${board.s}\angle ${angle}^\circ\ \mathrm{kVA}`),loadGuide(),'','לחיבור ארבעת הלוחות');
+    return screen('איך מחברים את ארבעת הלוחות?',
+      'מחברים את ארבעת ההספקים עם הזוויות שלהם בביטוי אחד. עוברים לצורה קרטזית רק בסוף כדי לקבל את P ואת Q.',
+      table,[
+        ...boards.map((b,i) => [`לוח ${i+1}`,(i ? '{}+' : raw`\underline S_\Sigma=`)+term(b)]),
+        ['הספק כולל לפני הקיזוז',raw`\underline S_\Sigma\approx ${p}+j${q}\ \mathrm{kVA}`,'rect']
+      ],'להמשך הקיזוז',number(`P = ${p} kW`)+'<br>'+number(`Q₁ ≈ ${q} kvar`),loadGuide(),'','כמה צריך לקזז?');
   }
   if (key === 'compensate' || key === 'rating') {
     const diff = rows(find(raw`\begin{aligned}Q_{C,`) || '');
@@ -115,7 +127,7 @@ export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
          ['מחסרים את מה שנשאר ממה שהיה',diff[1]]],
         'זה מה שצריך לקבל מהסוללה במתח המפעל',math('Q_{C,'+actual+'}'+diff[2]),
         guide('בעמ׳ 16, בשיפור מקדם ההספק, כל מכפלה של P בטנגנס היא ערך של Q.',
-          raw`Q_C=P(\tan\varphi_1-\tan\varphi_2)`,'כאן כבר מצאנו את Q הראשון בטבלה. לכן מחשבים רק את השני ומחסרים.',[16]),text,'מה צריך להיות רשום על הסוללה?');
+          raw`Q_C=P(\tan\varphi_1-\tan\varphi_2)`,'מהחיבור הווקטורי כבר קיבלנו את ההספק התגובתי לפני הקיזוז. מחשבים כמה יישאר אחריו ומחסרים.',[16]),text,'מה צריך להיות רשום על הסוללה?');
     }
     return screen('איזה הספק צריך להופיע על הסוללה?',
       `במפעל יש ${number(actual+' V')}, אבל היצרן מדרג את הסוללה ב־${number(rated+' V')}. במתח נמוך יותר היא מספקת פחות, לכן מחפשים דירוג גדול יותר.`,
@@ -248,10 +260,10 @@ export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
   const relay = (title,short,visual,pairs,caption,answer,ref,more,next) => {
     // Each row is selected by its mathematical content, without copying
     // the worked answer into the animation or relying on the position of a row.
-    const select = pattern => lines.find(s => pattern.test(s));
+    const select = pattern => typeof pattern === 'string' ? pattern : lines.find(s => pattern.test(s));
     const outcome = select(answer);
     if (!outcome) return null;
-    return screen(title,short,visual,pairs.map(([c,p]) => [c,select(p)]),caption,math(outcome),ref,more,next);
+    return screen(title,short,visual,pairs.map(([c,p,conversion]) => [c,select(p),conversion]),caption,math(outcome),ref,more,next);
   };
   const current = raw`I_{kmax}=\frac{1.1\,U_n}{\sqrt3\,|Z_k|}`;
   const atL = () => crop('network','525 968 624 289','שני הקווים המקבילים בין K ל־L',
@@ -259,21 +271,26 @@ export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
   const atM = () => crop('network','975 924 609 335','מנקודה L דרך השנאים T4 ו־T5 במקביל והקו L4 עד M',
     examPath(0,'M1075 1135V1057H1310V1135')+examPath(1,'M1075 1135V1214H1310V1135')+
     examPath(2,'M1310 1135H1526'));
-  if (key === 'lines') return relay('איך ממשיכים מ־K ל־L?',
-    'קיץ 2018, שאלה 1 ב׳. מתחילים מהעכבה שמצאנו ב־K בסעיף א׳. שני קווים זהים מחברים את אותן נקודות, כך שהעכבה המשותפת היא חצי מעכבת קו אחד.',
-    atL(),[
-      ['כופלים את נתוני הקו לקילומטר באורך הקו',/^Z_\{L1\}=Z/],
-      ['זו העכבה של כל אחד מהקווים',/^Z_\{L1\}=\d/],
-      ['מחלקים בשתיים בגלל החיבור במקביל',/^Z_\{12\}=/],
-      ['מוסיפים בטור את ההיגב שמצאנו ב־K',/^Z_L=.*j\(/],
-      ['מחברים את ההיגבים',/^Z_L=.*\\Omega/],
-      ['מחשבים את הגודל בעזרת פיתגורס',/^\|Z_L\|=/],
-      ['זאת העכבה במכנה של נוסחת הזרם',/^\|Z_L\|\\approx/],
-      ['מציבים את המתח בנקודה L בוולט',/^I_k\(L\).*frac/]
-    ],'סעיף ב׳ · זרם הקצר ב־L',/^I_k\(L\).*mathrm/,
-    guide('בעמ׳ 13, תחת קו הולכה, מחשבים התנגדות והיגב לפי האורך. בעמ׳ 11 עוברים מעכבה לזרם.',current,
-      'בין K ל־L נשארים באותה רמת מתח. מקדם המתח 1.1 משמש בשיטת הקורס לחישוב המרבי.',[11,13]),
-    clue(crop('network','747 319 854 58','סעיף ב׳ מבקש את זרם הקצר ב־L'),'שני הקווים מגיעים לאותו פס. אין צורך לעבור בשנאים שמימין ל־L.'),'לצד של נקודה M');
+  if (key === 'lines') {
+    const cable = complexOhms(find('Z_{12}='));
+    const total = complexOhms(lines.find(line => /^Z_L=.*Omega/.test(line)));
+    const magnitude = find(raw`|Z_L|\approx`)?.match(/approx([\d.]+)/)?.[1];
+    if (!v.zk || !cable || !total || !magnitude) return null;
+    return relay('איך ממשיכים מ־K ל־L?',
+      'קיץ 2018, שאלה 1 ב׳. מתחילים מהעכבה שמצאנו ב־K בסעיף א׳. שני קווים זהים מחברים את אותן נקודות, כך שהעכבה המשותפת היא חצי מעכבת קו אחד.',
+      atL(),[
+        ['כופלים את נתוני הקו לקילומטר באורך הקו',/^Z_\{L1\}=Z/],
+        ['זו העכבה של כל אחד מהקווים',/^Z_\{L1\}=\d/],
+        ['מחלקים בשתיים בגלל החיבור במקביל',/^Z_\{12\}=/],
+        ['מחברים בטור את עכבת K ועכבת הקווים',raw`Z_L=j${v.zk}+(${cable})`],
+        ['את העכבה הזאת נשקף בהמשך',/^Z_L=.*\\Omega/],
+        polarStep('L',total,magnitude),
+        ['במכנה מציבים את הגודל שלפני הזווית',/^I_k\(L\).*frac/]
+      ],'סעיף ב׳ · זרם הקצר ב־L',/^I_k\(L\).*mathrm/,
+      guide('בעמ׳ 13, תחת קו הולכה, מחשבים התנגדות והיגב לפי האורך. בעמ׳ 11 עוברים מעכבה לזרם.',current,
+        'בין K ל־L נשארים באותה רמת מתח. מקדם המתח 1.1 משמש בשיטת הקורס לחישוב המרבי.',[11,13]),
+      clue(crop('network','747 319 854 58','סעיף ב׳ מבקש את זרם הקצר ב־L'),'שני הקווים מגיעים לאותו פס. אין צורך לעבור בשנאים שמימין ל־L.'),'לצד של נקודה M');
+  }
   if (key === 'reflect') return relay('למה עוברים למתח של M?',
     'קיץ 2018, שאלה 1 ג׳. ב־L המתח הוא 161 קילו־וולט וב־M הוא 22. לפני החיבור מעבירים את העכבה שכבר חישבנו לצד של הקצר.',
     atM(),[
@@ -286,18 +303,26 @@ export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
       raw`Z'_k=Z_k\left(\frac{U_k}{U'}\right)^2`,
       'בשנאים נתון רק מתח הקצר. לפי קירוב התרגיל מתייחסים לעכבה שלהם כהיגב. בחישוב בקילו־וולט ובמגה־וולט־אמפר מתקבלים אוהם.',[12,13]),
     '', 'לחישוב הזרם ב־M');
-  if (key === 'atM') return relay('מהו הזרם היעיל ב־M?',
-    'ביקשו את זרם השיא. כדי להגיע אליו צריך קודם את הזרם היעיל ואת היחס בין ההתנגדות להיגב. לכן שומרים את שני הרכיבים בנפרד.',
-    atM(),[
-      ['מחברים את ההתנגדויות של הרשת המשוקפת ושל הקו',/^R_M/],
-      ['להיגב מצטרפים גם השנאים',/^X_M.*\+/],
-      ['סך ההיגב',/^X_M.*Omega/],
-      ['מחשבים את גודל העכבה',/^\|Z_M\|=/],
-      ['זה גודל עכבת הקצר באוהם',/^\|Z_M\|\\approx/],
-      ['מציבים את המתח של M בוולט',/^I_k\(M\).*frac/]
-    ],'זה הזרם היעיל. נשאר למצוא את השיא',/^I_k\(M\).*mathrm/,
-    guide('בעמ׳ 11 בוחרים בזרם קצר מקסימלי לפי שיטת הקורס.',current,
-      'כבר הכנסנו את מקדם המתח. בשלב הבא יופיע מקדם הלם, שתפקידו אחר.',[11]),'','מהזרם היעיל לזרם ההלם');
+  if (key === 'atM') {
+    const reflected = complexOhms(find(raw`Z'_L\approx`));
+    const pairX = find('X_{45}=')?.match(/approx([\d.]+)/)?.[1];
+    const cable = complexOhms(find('Z_{L4}='));
+    const ratio = lines.find(s => /^R_M\/X_M\\approx[\d.]+\//.test(s))?.match(/approx([\d.]+)\/([\d.]+)/);
+    const magnitude = find(raw`|Z_M|\approx`)?.match(/approx([\d.]+)/)?.[1];
+    if (!reflected || !pairX || !cable || !ratio || !magnitude) return null;
+    const total = ratio[1]+'+j'+ratio[2];
+    return relay('מהו הזרם היעיל ב־M?',
+      'מחברים את שלוש העכבות בטור בצד של M. לזרם היעיל צריך את הגודל. לזרם ההלם נשתמש גם בצורה הקרטזית.',
+      atM(),[
+        ['העכבה המשוקפת, השנאים והקו',/^Z_M=/],
+        ['מציבים את שלוש העכבות באוהם',raw`\begin{aligned}Z_M&\approx(${reflected})\\&\quad+j${pairX}\\&\quad+(${cable})\end{aligned}`],
+        ['שומרים את התוצאה ליחס בין ההתנגדות להיגב',raw`Z_M\approx ${total}\,\Omega`],
+        polarStep('M',total,magnitude),
+        ['מציבים את גודל העכבה במכנה',/^I_k\(M\).*frac/]
+      ],'זה הזרם היעיל. נשאר למצוא את השיא',/^I_k\(M\).*mathrm/,
+      guide('בעמ׳ 11 בוחרים בזרם קצר מקסימלי לפי שיטת הקורס.',current,
+        'כבר הכנסנו את מקדם המתח. בשלב הבא יופיע מקדם הלם, שתפקידו אחר.',[11]),'','מהזרם היעיל לזרם ההלם');
+  }
   if (key === 'shock') {
     const table = crop('network','381 642 478 164','מתוך הטבלה בשאלה, בעמודת היחס 0.4 מופיע מקדם הלם 1.30',
       mark(1,577,654,87,63)+mark(2,577,725,87,65)+mark(3,577,654,87,135)+mark(4,577,654,87,135));

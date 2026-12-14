@@ -1,6 +1,6 @@
-import { labTask, attachScans, playLab } from './fault-lab.mjs?v=4';
-import { readWork, readIndependent } from './fault-work.mjs?v=3';
-import { readChapter } from './fault-chapters.mjs?v=1';
+import { labTask, attachScans, playLab } from './fault-lab.mjs?v=5';
+import { readWork, readIndependent } from './fault-work.mjs?v=4';
+import { readChapter } from './fault-chapters.mjs?v=2';
 
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
 const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;
@@ -440,14 +440,6 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
     attachScans(step,source);
     const lab = step.querySelector('.fi-lab');
     if (lab) playLab(lab, animatePanel);
-    if (key === 'zk') {
-      const keys = source.querySelector('.worked-part .calc-press');
-      const place = step.querySelector('[data-calc]');
-      if (keys) {
-        place.innerHTML = '<p>במחשבון Casio fx-991ES PLUS במצב CMPLX ו־DEG, מקלידים את העכבה ומעבירים להצגה קוטבית. לוקחים את המספר שלפני הזווית.</p>';
-        place.append(keys.cloneNode(true));
-      } else place.closest('details').remove();
-    }
     const full = step.querySelector('[data-full-scan]');
     if (full) {
       const page = source.querySelector('.bank-page img');

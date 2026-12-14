@@ -1,4 +1,4 @@
-import { chapterTask } from "./fault-chapters.mjs?v=1";
+import { chapterTask } from "./fault-chapters.mjs?v=2";
 // Geometry belongs to the teaching overlay. The underlying scans, worked numbers
 // and full answers are the exam cards already in the lesson.
 const raw = String.raw;
@@ -27,27 +27,34 @@ function route(model) {
     ${label(37,103,'רשת')}${label(136,103,'שנאי')}${label(223,103,'ראשי')}${label(294,103,'משנה')}`);
 }
 
-// The same scale is used on both axes. The short horizontal side is the real component.
-function triangle(v, total) {
-  const scale = 118 / (+v.xt + +v.xs);
-  const right = 110 + v.rt * scale, top = 140 - v.xt * scale;
-  const end = total ? 22 : top;
-  const missing = value => `<tspan data-missing="${value}">?</tspan>`;
-  return art(170, total ? 'מוסיפים להיגב השנאי את היגב הרשת בכיוון האנכי. היתר החדש הוא גודל עכבת הקצר.' :
-    'ההתנגדות אופקית, ההיגב אנכי וגודל עכבת השנאי הוא היתר.',`
-    <path d="M110 140L${right} ${end}V140Z" stroke="var(--muted)" stroke-width="1.2" opacity=".55" stroke-dasharray="3 4"/>
-    <path d="M${right-6} 140v-6h6" stroke-width="1.2" stroke="var(--muted)"/>
-    <path d="M110 140H${right}" stroke="var(--amber)" stroke-width="4"/>
-    <path data-leg d="M${right} 140V${top}" stroke="var(--teal)" stroke-width="3" pathLength="1" stroke-dasharray="1"/>
-    ${total ? `<path data-extra d="M${right} ${top}V22" stroke="var(--blue)" stroke-width="4" pathLength="1" stroke-dasharray="1"/>` : ''}
-    <path data-hyp d="M110 140L${right} ${end}" stroke="var(--blue)" pathLength="1" stroke-dasharray="1"/>
-    <path d="M${total ? 102 : 88} 82H111M${right+5} 85h30M${right+5} 140h30" stroke="var(--muted)" stroke-width="1"/>
-    ${label(total ? 50 : 54,86,total ? '|Zₖ| = '+missing(v.zk) : '|Zᴛʀ|','var(--blue)')}
-    ${label(215,91,total ? 'Xᴛʀ = '+v.xt : 'Xᴛʀ = '+missing(v.xt),'var(--teal)')}
-    ${label(215,145,'Rᴛʀ = '+v.rt,'var(--amber)')}
-    ${total ? `<path d="M${right+5} 30h30" stroke="var(--muted)" stroke-width="1"/>` : ''}
-    ${total ? label(197,31,'Xₛ = '+v.xs,'var(--blue)') : label(54,108,v.zt,'var(--blue)')}
+// The triangle is only needed to recover the missing transformer reactance.
+function triangle(v) {
+  const right = 106 + 112 * v.rt / v.xt;
+  return art(166,'גודל עכבת השנאי וההתנגדות ידועים. ההיגב הוא הרכיב האנכי החסר.',`
+    <path d="M106 136L${right} 24V136Z" stroke="var(--muted)" stroke-width="1.2" opacity=".55" stroke-dasharray="3 4"/>
+    <path d="M${right-6} 136v-6h6" stroke-width="1.2" stroke="var(--muted)"/>
+    <path d="M106 136H${right}" stroke="var(--amber)" stroke-width="4"/>
+    <path d="M106 136L${right} 24" stroke="var(--blue)"/>
+    <path data-leg d="M${right} 136V24" stroke="var(--teal)" stroke-width="3" pathLength="1" stroke-dasharray="1"/>
+    <path d="M85 80H108M${right+5} 80h30M${right+5} 136h30" stroke="var(--muted)" stroke-width="1"/>
+    ${label(49,84,'|Zᴛʀ|','var(--blue)')}${label(49,106,v.zt,'var(--blue)')}
+    ${label(215,85,'Xᴛʀ = <tspan data-missing="'+v.xt+'">?</tspan>','var(--teal)')}
+    ${label(215,141,'Rᴛʀ = '+v.rt,'var(--amber)')}
     ${label(287,23,'mΩ','var(--muted)')}`);
+}
+
+function seriesPath(v) {
+  return art(86,'מהרשת דרך השנאי עד לקצר בלוח הראשי. העכבות מחוברות בטור ונקובות במיליאוהם.',`
+    <path d="M6 42H293" stroke="var(--border)" stroke-width="4"/>
+    <path data-trace="0" d="M6 42H293" stroke="var(--teal)" pathLength="1" stroke-dasharray="1" stroke-width="4"/>
+    <rect x="20" y="26" width="65" height="32" rx="6" stroke="var(--blue)" fill="var(--surface)"/>
+    <rect x="109" y="26" width="153" height="32" rx="6" stroke="var(--teal)" fill="var(--surface)"/>
+    ${label(52,16,'רשת')}${label(185,16,'שנאי')}${label(293,16,'קצר')}
+    ${label(52,47,'jXₛ','var(--blue)')}${label(185,47,'Zᴛʀ','var(--teal)')}
+    ${label(52,79,'j'+v.xs,'var(--blue)')}
+    ${label(185,79,v.rt+' + j'+v.xt,'var(--teal)')}
+    ${label(293,79,'mΩ','var(--muted)')}
+    <path d="M298 25 282 45h10l-5 14 17-21h-10Z" stroke="#975308" fill="#ffcd5c"/>`);
 }
 
 // Tight viewBoxes keep the exam's printed data readable on a phone, without a second image.
@@ -93,7 +100,7 @@ export function playLab(panel, animate) {
   const marks = all('[data-mark]'), nodes = all('[data-reveal]');
   const traces = all('[data-trace]'), highlights = all('[data-phase]');
   const route = one('[data-path]'), models = all('[data-model]'), machines = all('[data-machine]');
-  const leg = one('[data-leg]'), extra = one('[data-extra]'), hyp = one('[data-hyp]');
+  const leg = one('[data-leg]');
   const fromGenerator = one('[data-generator]'), throughTransformer = one('[data-transformer]');
   const atK = one('[data-at-k]');
   const frames = all('[data-frame]'), bar = one('.fi-track i');
@@ -158,11 +165,7 @@ export function playLab(panel, animate) {
       draw(throughTransformer, t-3);
       atK.setAttribute('opacity',clamp((t-3.8)*4));
     }
-    if (leg) {
-      draw(leg,t*1.3);
-      if (extra) draw(extra,(t-1)*1.6);
-      draw(hyp,(t-1.8)*1.5);
-    }
+    if (leg) draw(leg,t*1.3);
     marks.forEach((mark,i) => mark.setAttribute('opacity',clamp((t-i-.1)*2)));
     nodes.forEach((el,i) => {
       const start = Number(el.dataset.reveal || i);
@@ -209,10 +212,12 @@ export function labTask(key, v, tex, pageLink) {
       'בסעיף א׳ מבקשים את כושר הניתוק של המפסק הראשי. המחשת המסלול מבוססת על תיאור המפעל בשאלה.')
   };
   // Keep the explanation with its equation as each line is added to the solution.
+  const commands = {polar:'SHIFT → 2 → 3 → =', rect:'SHIFT → 2 → 4 → ='};
   const film = (visual, frames, finalCaption, result) => {
     const phases = [...frames.map(([caption]) => caption),finalCaption];
-    const equations = frames.map(([caption,src]) =>
+    const equations = frames.map(([caption,src,conversion]) =>
       `<li data-frame hidden><span>${caption}</span>
+        ${conversion ? `<kbd dir="ltr" title="Casio fx-991ES PLUS · CMPLX · DEG">${commands[conversion]}</kbd>` : ''}
         <div class="fi-equation" dir="ltr">${tex(src,true)}</div></li>`).join('');
     return story(phases.join('|'),`<div class="fi-track" aria-hidden="true"><i></i></div>
       <button type="button" data-skip>הצגת כל הפתרון</button>
@@ -225,7 +230,7 @@ export function labTask(key, v, tex, pageLink) {
   };
   if (v.chapter) return chapterTask(key,v,{math,guide,film,clue,number,art,label});
   const tr = name => math(name+'_{TR}');
-  const series = 'Z_k=R_{TR}+j(X_{TR}+X_s)';
+  const series = 'Z_k=Z_{TR}+jX_s';
   const book = 'בתחתית עמ׳ 11, תחת ״זרם קצר תמידי״, בשורה ״זרם קצר מקסימלי״.';
   const current = raw`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt{3}\cdot Z_k}`;
   if (key === 'solo') {
@@ -266,7 +271,6 @@ export function labTask(key, v, tex, pageLink) {
   const loss = chip(raw`\Delta P_{cu}`,v.p+' W');
   const milli = value => `${ohms(value)} Ω = ${value} mΩ`;
   const helpUnits = 'הצבה בוולט ובוולט־אמפר נותנת אוהם. הכפל באלף מציג את התוצאה במיליאוהם.';
-  const sumX = Number((+v.xt + +v.xs).toPrecision(9));
   const givens = {
     xs: () => ({
       title: `איך מוצאים את היגב הרשת ${math('X_s')}?`,
@@ -288,7 +292,7 @@ export function labTask(key, v, tex, pageLink) {
           ['מאתרים את הספק השנאי',raw`|Z_{TR}|=\frac{U_{k\%}}{100}\cdot\frac{U_n^2}{S_n}`],
           ['מחלקים את האחוז ב־100',raw`|Z_{TR}|=\frac{${v.uk}}{100}\cdot\frac{U_n^2}{S_n}`],
           ['מציבים את המתח ואת ההספק',raw`|Z_{TR}|=\frac{${v.uk}}{100}\cdot\frac{${v.u}^2}{${v.sn}}`]
-        ],'זה אורך היתר במשולש העכבות',milli(v.zt)),
+        ],'זה גודל עכבת השנאי',milli(v.zt)),
       guideHtml: guide('תחת ״שנאי״, בשורה עם אחוז מתח הקצר הכולל.',raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
         `בפתרון ${math('|Z_T|')} הוא גודל עכבת השנאי. ${helpUnits}`)
     }),
@@ -299,34 +303,32 @@ export function labTask(key, v, tex, pageLink) {
           ['מאתרים את הפסדי הנחושת',raw`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`],
           ['מעלים את ההספק בריבוע',raw`R_{TR}=\frac{${v.p}\cdot U_n^2}{${v.sn}^2}`],
           ['גם את המתח מעלים בריבוע',raw`R_{TR}=\frac{${v.p}\cdot${v.u}^2}{${v.sn}^2}`]
-        ],'מצאנו את הצלע האופקית',milli(v.rt)),
+        ],'זאת התנגדות השנאי',milli(v.rt)),
       guideHtml:guide('תחת ״שנאי״, בשורה עם הפסדי הנחושת.',raw`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`,
         `הסימון ${math('P_{cu}')} בפתרון מציין את אותם הפסדי נחושת. ${helpUnits}`),
       more:clue(excerpt('power','ההספק הנקוב'),'במכנה משתמשים בהספק הנקוב של השנאי.')
     }),
     xt: () => ({
       title: `מה היגב השנאי ${tr('X')}?`,
-      body: `<p>מכירים את היתר ואת הצלע האופקית. כדי למצוא את הצלע האנכית מחסרים את הריבועים ומוציאים שורש.</p>` +
-        film(triangle(v,false),[
-          ['מחפשים את הצלע האנכית',raw`X_{TR}=\sqrt{|Z_{TR}|^2-R_{TR}^2}`],
-          ['מציבים את אורך היתר',raw`X_{TR}=\sqrt{${v.zt}^2-R_{TR}^2}`],
-          ['מחסרים את ריבוע ההתנגדות',raw`X_{TR}=\sqrt{${v.zt}^2-${v.rt}^2}`]
-        ],'זה היגב השנאי',`${tr('X')} ≈ ${v.xt} mΩ`),
+      body: `<p>כבר מצאנו את גודל העכבה ואת ההתנגדות. להשלמת עכבת השנאי חסר ההיגב.</p>` +
+        film(triangle(v),[
+          ['נוסחת היגב השנאי מעמ׳ 12',raw`X_{TR}=\sqrt{|Z_{TR}|^2-R_{TR}^2}`],
+          ['מציבים במיליאוהם',raw`X_{TR}=\sqrt{${v.zt}^2-${v.rt}^2}`],
+          ['היגב השנאי',raw`X_{TR}\approx ${v.xt}\ \mathrm{m\Omega}`]
+        ],'עכבת השנאי לשלב הבא',math(raw`Z_{TR}\approx ${v.rt}+j${v.xt}`)+' mΩ'),
       guideHtml:guide('תחת ״שנאי״, בשורה האחרונה של הנוסחאות.',raw`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,
         'כאן משתמשים בגודל העכבה. בפתרון האות T מציינת את השנאי שמסומן בנוסחאון באותיות TR.')
     }),
     zk: () => ({
       title: `מה גודל עכבת הקצר ${math('|Z_k|')}?`,
-      body: `<p>היגב הרשת מאריך את הצלע האנכית. ההתנגדות נשארת על הצלע האופקית. הפעם מחפשים את היתר.</p>` +
-        film(triangle(v,true),[
-          ['מחברים את עכבות השנאי והרשת',series],
-          ['מחברים את שני ההיגבים',`X_k=${v.xt}+${v.xs}=${sumX}`],
-          ['מוצאים את היתר לפי פיתגורס',raw`|Z_k|=\sqrt{R_k^2+X_k^2}`],
-          ['מציבים את שני הניצבים',raw`|Z_k|=\sqrt{${v.rt}^2+${sumX}^2}`]
-        ],'לשלב הבא ממירים לאוהם',`${v.zk} mΩ = ${ohms(v.zk)} Ω`),
+      body: `<p>השנאי והרשת בטור. מחברים את העכבות ישירות ולוקחים את הגודל שלפני סימן הזווית.</p>` +
+        film(seriesPath(v),[
+          ['מחברים את עכבת השנאי ואת עכבת הרשת',series],
+          ['מציבים במיליאוהם',raw`Z_k\approx ${v.rt}+j${v.xt}+j${v.xs}`],
+          ['עוברים לצורה פולארית',raw`Z_k\approx ${v.zk}\angle ${v.zkAngle}^\circ\ \mathrm{m\Omega}`,'polar']
+        ],'גודל העכבה לחישוב זרם הקצר',`${v.zk} mΩ = ${ohms(v.zk)} Ω`),
       guideHtml:guide('בעמ׳ 12 מוצאים את רכיבי הרשת והשנאי. החיבור בטור נובע ממעגל התמורה.',series,
-        `${math('R_k=R_{TR}')} הוא החלק האופקי, ו־${math('X_k=X_{TR}+X_s')} הוא החלק האנכי. לפי פיתגורס, גודל העכבה הוא ${math(raw`\sqrt{R_k^2+X_k^2}`)}. זהו ${math('Z_k')} במכנה בעמ׳ 11.`,[11,12]),
-      more:'<details><summary>איך מקלידים במחשבון?</summary><div data-calc></div></details>'
+        `בעמ׳ 11 מציבים במכנה את ${math('|Z_k|')} באוהם. בנוסחאון הגודל הזה מסומן ${math('Z_k')}.`,[11,12])
     }),
     ik: () => ({
       title: `מה זרם הקצר המרבי ${math('I_{kmax}')}?`,
