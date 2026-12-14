@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import katex from '../assets/katex/katex.min.js';
 import {labTask} from '../assets/fault-lab.mjs';
-import {workedValues, independentCurrent, checkNumber} from '../assets/fault-work.mjs';
+import {workedValues, independentCurrent, independentSteps} from '../assets/fault-work.mjs';
 
 function partA(year) {
   const exam = JSON.parse(readFileSync(new URL('../content/exams/'+year+'/summer-a.json',import.meta.url)));
@@ -18,7 +18,7 @@ const v = workedValues(lines, polar, result(2023));
 const render = (name, values=v) => labTask(name,values,
   (src,displayMode) => katex.renderToString(src,{displayMode,throwOnError:true}),page=>'#page='+page);
 
-test('all six entries use the actual worked values of 2023 part A, regardless of row order', () => {
+test('the six films use the original figures and worked answers from summer 2023 part A', () => {
   assert.ok(v);
   assert.deepEqual(workedValues(lines.toReversed(),polar,result(2023)),v);
   assert.equal(workedValues([],polar,result(2023)),null);
@@ -30,34 +30,47 @@ test('all six entries use the actual worked values of 2023 part A, regardless of
   const ik = 1.1*v.u/(Math.sqrt(3)*zk);
   for (const [name,value] of Object.entries({xs,zt,rt,xt,zk,ik})) {
     const task = render(name);
-    assert.ok(Math.abs(value-task.value)<.00051,name);
-    assert.equal(checkNumber(String(value),task.value,task.tolerance),'ok');
-    assert.match(task.body,/data-story/);
+    assert.ok(Math.abs(value-v[name])<.00051,name);
+    const frames = [...task.body.matchAll(/data-frame /g)];
+    assert.ok(frames.length >= 3,name);
+    assert.equal(task.body.match(/data-story="([^"]+)"/)[1].split('|').length, frames.length+1);
+    assert.match(task.body,/data-skip/);
+    const outcome = text(task.body.split('data-final')[1]);
+    assert.ok(outcome.includes(v[name]+(name==='ik'?' kA':' mΩ')),name);
     assert.match(task.guideHtml,name==='ik'?/#page=11/:/#page=12/);
     assert.doesNotMatch(task.body,/undefined|NaN|99999999/);
   }
+  assert.match(render('xs').body,/0\.00128 Ω = 1\.28 mΩ/);
+  assert.match(render('zk').body,/9\.2092 mΩ = 0\.0092092 Ω/);
   assert.match(render('ik').body,/0\.0092092 Ω/);
-  assert.equal(checkNumber(String(zt+xs),v.zk,render('zk').tolerance),'retry');
   assert.equal(render('model').options[render('model').correct],'בטור');
   assert.equal(render('path').options[render('path').correct],'הרשת והשנאי');
 });
 
-test('rounding, comma keyboards and an answer in a different unit give distinct feedback', () => {
-  for (const a of ['9,21','9.209','9.2092']) assert.equal(checkNumber(a,v.zk,.00051),'ok');
-  assert.equal(checkNumber('0.0092092',v.zk,.00051),'small');
-  assert.equal(checkNumber('27585',v.ik,.01),'large');
-  assert.equal(checkNumber('.881',v.rt,.00051),'ok');
-  for (const a of ['9 21','', 'NaN','1.2.3','-2','1e2']) assert.equal(checkNumber(a,v.zk,.00051),'invalid');
+test('there is no keyboard or submission gate in the short-circuit walkthrough', () => {
+  const dialog = readFileSync(new URL('../assets/fault-intro.mjs',import.meta.url),'utf8');
+  for (const html of [dialog,...['path','model','xs','zt','rt','xt','zk','ik'].map(k => render(k).body)]) {
+    assert.doesNotMatch(html,/<(?:input|textarea|form)\b|contenteditable|inputmode|checkNumber|fi-entry/);
+  }
+  assert.match(dialog,/data-skip/);
+  assert.match(dialog,/data-watch/);
 });
 
-test('the independent exercise uses the other original, at K, without displaying its answer up front', () => {
+test('the optional 2018 film follows the shared solution and the hints do not spoil it', () => {
   const solo = independentCurrent(result(2018));
-  const task = render('solo',{solo});
+  const source = [...partA(2018).matchAll(/class="tex-block">([^<]+)</g)].map(m => text(m[1]));
+  const steps = independentSteps(source);
+  assert.equal(steps.length,7);
+  assert.deepEqual(independentSteps(source.toReversed()),steps);
+  assert.deepEqual(independentSteps([]),[]);
+  const task = render('solo',{solo,steps});
   assert.match(task.body,/2018/);
-  assert.equal(task.unit,'A');
   assert.equal(task.hints.length,4);
-  assert.ok(!task.body.includes(solo));
+  assert.ok(![task.body,...task.hints].join('').includes(solo));
+  assert.equal(task.solution.match(/data-frame /g).length,steps.length);
+  assert.match(task.solution,/data-at-k/);
+  assert.ok(task.solution.includes(solo+' A'));
+  assert.doesNotMatch(task.body+task.solution,/<(?:input|textarea|form)\b|undefined/);
   const impedance = (.1/25+.08/10)*161**2;
-  assert.equal(checkNumber(String(1.1*161000/Math.sqrt(3)/impedance),solo,task.tolerance),'ok');
-  assert.equal(checkNumber(String(161000/Math.sqrt(3)/impedance),solo,task.tolerance),'retry');
+  assert.equal((1.1*161000/Math.sqrt(3)/impedance).toFixed(2),solo);
 });

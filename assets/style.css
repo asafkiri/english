@@ -341,9 +341,8 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 }
 .fi-options button:disabled { opacity: 1; cursor: default; color: var(--muted); border-color: var(--border); }
 .fi-options:has(button:nth-child(3)) button { flex: 1 1 0; padding-inline: .18rem; font-size: clamp(.94rem, 4.3vw, 1.08rem); }
-.fi-options .fi-selected { color: var(--amber); border-color: currentColor; background: var(--amber-bg); }
-.fi-solved .fi-selected { color: var(--ok); border-color: currentColor; background: var(--ok-bg); }
-.fi-solved .fi-selected::before { content: "✓"; margin-inline-end: .3em; }
+.fi-options button.fi-selected { color: var(--ok); border-color: currentColor; background: var(--ok-bg); }
+.fi-options .fi-selected::before { content: "✓"; margin-inline-end: .3em; }
 .fi-note:not(:empty) { margin-block: .6rem; padding: .75rem; background: var(--amber-bg); border-radius: 12px; }
 .fi-solved .fi-note { background: var(--ok-bg); }
 .fi-step details { text-align: start; margin: .25rem auto; font-size: 1rem; }
@@ -367,7 +366,7 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 }
 .fi-lab svg, .fi-original svg, .fi-clue svg { display: block; width: 100%; color: var(--blue); }
 .fi-lab svg text { font: 550 15px var(--font); direction: ltr; }
-.fi-lab .fi-playback { padding: 0; margin-bottom: .35rem; }
+.fi-lab .fi-playback { min-height: 3rem; padding: 0; margin-bottom: .35rem; }
 .fi-lab .fi-playback button { min-width: 3.8rem; padding: .35rem; }
 .fi-excerpt { background: white; border-radius: .45rem; isolation: isolate; margin-bottom: .35rem; }
 .fi-excerpt.fi-percent, .fi-excerpt.fi-volts { max-width: 9rem; margin-inline: auto; }
@@ -378,22 +377,26 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 }
 .fi-givens span[data-reveal] { white-space: nowrap; border-radius: .35rem; padding: .18rem; }
 .fi-lab .fi-equation { padding-block: .18rem; }
-.fi-entry { display: flex; align-items: stretch; gap: .55rem; margin-top: .85rem; }
-.fi-entry label {
-  display: flex; align-items: center; gap: .35rem; min-width: 0; padding-inline: .6rem; flex: 1;
-  border-radius: .75rem; border: 1.5px solid var(--blue); background: var(--surface);
-  color: var(--blue); min-height: 52px;
+.fi-track { height: 3px; margin: 0 0 .65rem; background: var(--border); border-radius: 3px; overflow: hidden; }
+.fi-track i { display: block; height: 100%; background: var(--teal); transform-origin: right; }
+.fi-lab .fi-frames {
+  display: grid; align-items: center; margin-top: .2rem; min-height: 4.4rem;
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border);
 }
-.fi-entry label:focus-within { outline: 3px solid var(--teal); outline-offset: 2px; }
-.fi-entry input {
-  min-width: 0; width: 100%; padding: .5rem 0; color: var(--text); background: transparent;
-  font: 600 1.12rem var(--font); text-align: center; border: none; outline: none;
+.fi-frames > [data-frame] { grid-area: 1 / 1; min-width: 0; }
+.fi-frames > [aria-hidden=true] { visibility: hidden; }
+.fi-frames .katex-display { font-size: clamp(.93rem, 4.45vw, 1.12rem); }
+.fi-outcome {
+  display: grid; place-items: center; min-height: 3rem; margin: .35rem 0 0;
+  font-size: clamp(.94rem, 4.3vw, 1.16rem); color: var(--teal);
 }
-.fi-entry label span { white-space: nowrap; font-size: 1rem; }
-.fi-entry button { background: var(--teal); color: var(--surface); padding-inline: 1.1rem; }
-.fi-entry label:has(input[aria-invalid]) { border-color: var(--amber); }
-.fi-solved .fi-entry, .fi-shown .fi-entry, .fi-entry [hidden] { display: none; }
-.fi-shown .fi-note { background: var(--bg); }
+.fi-outcome strong { background: var(--teal-bg); border-radius: .65rem; padding: .58rem .2rem; width: 100%; }
+.fi-outcome [hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .fi-frames > [aria-hidden=false], .fi-outcome strong:not([hidden]) { animation: fi-place .32s ease-out; }
+}
+@keyframes fi-place { from { opacity: .2; transform: translateY(-5px); } }
+
 .fi-note p:last-child { margin-bottom: 0; }
 .fi-tips:not(:empty) { margin: .65rem auto; padding: .7rem; background: var(--bg); border-radius: .85rem; }
 .fi-tips > div + div { margin-top: .5rem; }
@@ -404,18 +407,16 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 .fi-whole .fi-zoom img { width: 68rem; }
 .fi-other { display: inline-block; padding: .7rem; font-size: .99rem; color: var(--blue); }
 @media (max-width: 380px) {
-  .fi-entry { gap: .3rem; }
-  .fi-entry label { padding-inline: .35rem; gap: .2rem; }
-  .fi-entry button { padding-inline: .65rem; }
-  .fi-entry .katex, .fi-equation .katex-display { font-size: 1rem; }
+  .fi-reference .fi-equation .katex-display { font-size: 1rem; }
+  .fi-frames .katex-display { font-size: clamp(.85rem, 4.25vw, 1rem); }
   .fi-lab .fi-playback { font-size: .84rem; }
 }
 .fi-step blockquote { margin: .6rem 0; padding: .2rem .8rem; border-inline-start: 3px solid var(--teal); }
-.fi-step .fi-next { width: 100%; min-height: 50px; margin-top: .75rem; color: white; background: #096860; font-size: 1.08rem; }
+.fi-step .fi-next, .fi-step .fi-watch { width: 100%; min-height: 50px; margin-top: .75rem; color: white; background: #096860; font-size: 1.08rem; }
 .fi-step [data-reset] { margin-top: .3rem; }
 @media (hover: hover) {
   .fi-options button:enabled:hover { background: var(--blue-bg); }
-  .fi-step .fi-next:hover { background: #07524c; }
+  .fi-step .fi-next:hover, .fi-step .fi-watch:hover { background: #07524c; }
 }
 @media print {
   .fault-launch, .fault-intro, .fault-intro::backdrop { display: none !important; }
