@@ -1,6 +1,6 @@
-import { labTask, attachScans, playLab } from './fault-lab.mjs?v=11';
+import { labTask, attachScans, playLab } from './fault-lab.mjs?v=12';
 import { readWork, readIndependent } from './fault-work.mjs?v=6';
-import { readChapter } from './fault-chapters.mjs?v=8';
+import { readChapter } from './fault-chapters.mjs?v=9';
 
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
 const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;
@@ -336,6 +336,8 @@ const chapters = [
   {name:'קיץ 2018', title:'קצר בנקודה K', items:['solo'], source:'network', start:'לנסות לבד · קיץ 2018'},
   {name:'קיץ 2018', title:'מ־K ל־L ולזרם ההלם ב־M', items:['lines','reflect','atM','shock'],
     source:'network', start:'ממשיכים לנקודה L'},
+  {name:'קיץ 2018', title:'סעיף ד׳ · השוואת N ו־K ללא חישוב', items:['compareNK'],
+    source:'network', start:'לסעיף ד׳ · השוואת N ו־K'},
   {name:'אביב 2023', title:'מהיגב הגנרטור לעמידות של BB2', items:['generators','transformers','paths','dynamic'],
     source:'station', start:'שני גנרטורים ושני שנאים · אביב 2023'}
 ];

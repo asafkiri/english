@@ -27,8 +27,12 @@ function card(id,number) {
       summary:html.match(/<summary>(.*?)<\/summary>/s)?.[1],
       '.worked-result':result,
       '.worked-result .worked-answer-text':result.match(/class="worked-answer-text">(.*?)<\/span>/s)?.[1],
+      '.worked-result bdi':result.match(/<bdi[^>]*>(.*?)<\/bdi>/s)?.[1],
       '.angle-step':html.match(/class="angle-step"[^>]*>(.*?)<\/div>/s)?.[1]
     };
+    for (const [,name,paragraph] of html.matchAll(/<p data-fault-comparison="([^"]+)">(.*?)<\/p>/gs)) {
+      pieces[`[data-fault-comparison="${name}"]`] = paragraph;
+    }
     return {
       querySelector:s => s==='table.data'?table:pieces[s] && {textContent:text(pieces[s])},
       querySelectorAll:() => [...html.matchAll(/class="tex-block">([^<]+)</g)].map(m =>
@@ -223,6 +227,31 @@ test('2018 follows the parallel lines through M and spring 2023 uses the two pat
   const a = base*15*(1/.18+1/(.18+.1125+.11953125));
   film('paths',spring,a.toFixed(2),11);
   film('dynamic',spring,(Math.SQRT2*2*a).toFixed(1),14);
+});
+
+test('2018 part D reuses the shared qualitative comparison without calculating fault currents',()=>{
+  const values = readChapter('compareNK',network);
+  assert.ok(values);
+  assert.equal(values.answerValue,'Iₖ(N) > Iₖ(K)');
+  assert.equal(values.lines.length,0);
+  assert.match(values.comparison.k,/T1.*10/);
+  assert.match(values.comparison.n,/T2.*T3.*במקביל.*6/);
+  assert.match(values.comparison.reactance,/8%.*16 ק״ו.*היגב.*המחולל נשאר משותף/);
+  assert.match(values.comparison.voltage,/115.*161.*עבור אותו הספק קצר/);
+  const task = labTask('compareNK',values,tex,n=>'#page='+n);
+  assert.ok(task);
+  const frames = task.body.split('<ol class="fi-frames"')[1];
+  assert.equal((frames.match(/class="fi-explanation"/g) || []).length,4);
+  assert.doesNotMatch(frames,/class="fi-equation"|katex|517\.|328\.|1\.575|<kbd/);
+  assert.match(frames,/Iₖ\(N\) &gt; Iₖ\(K\)/);
+  assert.match(task.body,/שני מקרי קצר נפרדים/);
+  assert.match(task.guideHtml,/#page=12/);
+  assert.match(task.more,/סעיף ד׳ המקורי.*ללא חישוב/);
+  const changed = {...values,comparison:{...values.comparison,k:'הסבר מעודכן < מהמקור'}};
+  const updated = labTask('compareNK',changed,tex,String).body;
+  assert.match(updated,/הסבר מעודכן &lt; מהמקור/);
+  assert.ok(!updated.includes(values.comparison.k));
+  assert.equal(labTask('compareNK',{...values,comparison:{...values.comparison,n:''}},tex,String),null);
 });
 
 test('the lesson is found through both parts of the exam without duplicate links',()=>{

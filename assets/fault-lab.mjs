@@ -1,4 +1,4 @@
-import { chapterTask } from "./fault-chapters.mjs?v=8";
+import { chapterTask } from "./fault-chapters.mjs?v=9";
 // Geometry belongs to the teaching overlay. The underlying scans, worked numbers
 // and full answers are the exam cards already in the lesson.
 const raw = String.raw;
@@ -106,7 +106,7 @@ export function playLab(panel, animate) {
   const frames = all('[data-frame]'), bar = one('.fi-track i');
   const dialog = frames.length && panel.closest('dialog');
   const result = one('[data-final]');
-  const stepTime = frames.length ? 2600 : 2200;
+  const stepTime = one('.fi-explanation') ? 6500 : frames.length ? 2600 : 2200;
   let active = -1;
   const draw = (path, progress) => path.setAttribute('stroke-dashoffset',1-clamp(progress));
   const duration = (frames.length ? phases.length - 1 : phases.length) * stepTime;
@@ -214,12 +214,14 @@ export function labTask(key, v, tex, pageLink) {
   };
   // Keep the explanation with its equation as each line is added to the solution.
   const commands = {polar:'SHIFT → 2 → 3 → =', rect:'SHIFT → 2 → 4 → ='};
+  const escapeText = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const film = (visual, frames, finalCaption, result) => {
     const phases = [...frames.map(([caption]) => caption),finalCaption];
     const equations = frames.map(([caption,src,conversion]) =>
       `<li data-frame hidden><span>${caption}</span>
-        ${conversion ? `<kbd dir="ltr" title="Casio fx-991ES PLUS · CMPLX · DEG">${commands[conversion]}</kbd>` : ''}
-        <div class="fi-equation" dir="ltr">${tex(src,true)}</div></li>`).join('');
+        ${commands[conversion] ? `<kbd dir="ltr" title="Casio fx-991ES PLUS · CMPLX · DEG">${commands[conversion]}</kbd>` : ''}
+        ${conversion === 'text' ? `<p class="fi-explanation" dir="rtl">${escapeText(src)}</p>` :
+          `<div class="fi-equation" dir="ltr">${tex(src,true)}</div>`}</li>`).join('');
     return story(phases.join('|'),`<div class="fi-track" aria-hidden="true"><i></i></div>
       <button type="button" data-skip>הצגת כל הפתרון</button>
       ${visual}

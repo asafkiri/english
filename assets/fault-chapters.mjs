@@ -28,6 +28,18 @@ export function readChapter(key, host) {
     return {lines,result,answer};
   };
   const chapter = {chapter:true};
+  if (key === 'compareNK') {
+    const d = part('ד');
+    if (!d) return null;
+    // The comparison is qualitative. Read its explanation and conclusion from
+    // the shared answer, without requiring numerical worked lines in part D.
+    const comparison = Object.fromEntries(['source','k','n','reactance','voltage'].map(name =>
+      [name,d.querySelector(`[data-fault-comparison="${name}"]`)?.textContent.trim()]));
+    const answerValue = d.querySelector('.worked-result bdi')?.textContent.trim();
+    const rule = read('א')?.lines.find(line => line.startsWith('Z_{TR}='));
+    if (!Object.values(comparison).every(Boolean) || !answerValue || !rule) return null;
+    return {...chapter,...read('ד'),comparison,answerValue,rule};
+  }
   if (['row','sum','compensate','rating'].includes(key)) {
     const b = part('ב');
     const table = b?.querySelector('table.data');
@@ -406,6 +418,30 @@ export function chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,l
         'בשאלה הזו מצורפת טבלה משלה. מקדם ההלם נלקח ממנה לפי היחס שחישבנו, ומקדם המתח כבר נכלל בזרם היעיל.',[13]),
       clue(crop('network','32 640 1582 170','הטבלה המלאה מתוך שאלה 1 קיץ 2018'),
         'בשורה העליונה מופיע היחס בין ההתנגדות להיגב ובשורה התחתונה המקדם המתאים.'));
+  }
+  if (key === 'compareNK') {
+    const {comparison,answerValue,rule,answer} = v;
+    if (!comparison || !answerValue || !rule || !answer ||
+        !['source','k','n','reactance','voltage'].every(name => comparison[name])) return null;
+    const routes = crop('network','155 965 510 590',
+      'שני מקרי קצר נפרדים: אל K דרך T1 בכחול; אל N דרך T2 ו־T3 במקביל בירוק',
+      trace(0,'M323 1214H369V1135H604','#2166ad',9)+
+      trace(1,'M323 1214H369V1291H604V1369','#008575',9)+
+      trace(1,'M369 1291V1448H604V1369','#008575',9)+
+      mark(2,386,1018,188,78)+mark(2,386,1175,188,78)+mark(2,386,1331,188,78)+
+      mark(3,552,978,110,48)+mark(3,552,1488,110,48));
+    return screen('סעיף ד׳ · איפה זרם הקצר גדול יותר?',comparison.source,
+      `<figure class="fi-comparison">${routes}<figcaption><bdi dir="ltr">K</bdi> בכחול · <bdi dir="ltr">N</bdi> בירוק<br>שני מקרי קצר נפרדים</figcaption></figure>`,[
+        ['המסלול אל K · שנאי אחד',comparison.k,'text'],
+        ['המסלול אל N · שני שנאים במקביל',comparison.n,'text'],
+        ['משווים את השנאים באותו צד מתח',comparison.reactance,'text'],
+        ['בודקים גם את המתח בנקודת הקצר',comparison.voltage,'text']
+      ],answer,number(answerValue.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')),
+      guide('בעמ׳ 12, תחת ״שנאי״, מסתכלים על ההספק הנקוב במכנה. אין צורך להציב מספרים בסעיף ד׳.',rule,
+        'כשמתח הקצר באחוזים וצד המתח זהים, הספק נקוב גדול יותר מתאים להיגב קטן יותר. לכן משווים תחילה את שתי האפשרויות בצד המשותף של 16 ק״ו. היגב המחולל נשאר משותף לשני המקרים.',[12]),
+      clue(crop('network','300 460 1320 98','סעיף ד׳ המקורי: השוואת N מול K עם תשובה מנומקת ללא חישוב'),
+        'עוקבים מהמחולל רק עד K או עד N. הקווים שמימין לנקודות האלה נמצאים אחרי הקצר ואינם חלק ממסלול ההזנה אליו.')+
+      '<details class="fi-whole"><summary>לכל השאלה והאיור בהגדלה</summary><div data-full-scan></div></details>');
   }
   if (key === 'generators') {
     const rule = find(raw`X_G=\frac`);
