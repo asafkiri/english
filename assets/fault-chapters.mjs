@@ -69,7 +69,7 @@ const peak = raw`I_{shok}=\sqrt2\,I_{K\Sigma}\,K_{shok}`;
 
 // Keep each caption beside its line. The same player implements pause,
 // full solution, replay, reading order and reduced motion for all sections.
-export function chapterTask(key,v,{math,eq,guide,film,clue,number,art,label}) {
+export function chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,label}) {
   const {lines,result} = v;
   const find = prefix => lines.find(s => s.startsWith(prefix));
   function screen(title,intro,visual,steps,conclusion,answer,guideHtml,more='',nextLabel) {
@@ -169,6 +169,7 @@ export function chapterTask(key,v,{math,eq,guide,film,clue,number,art,label}) {
     const current = result.match(/([\d.]+)\s*kA/)?.[1];
     // This shortcut belongs to the two equal one-second intervals in part D.
     if (!rule || !current || substitution !== raw`I_{th}^2\cdot1\ge${current}^2\cdot1`) return null;
+    const location = 'בפרק 4, <strong>״פסי צבירה״</strong>, חפשו מתחת לציורים את הנוסחה הראשונה תחת <strong>״עמידות בהלם טרמי״</strong>.';
     const section = raw`A=\sqrt{\frac{\boxed{I_K^2\cdot t}}{k^2}}`;
     const squared = Number(current)**2;
     const rounded = Math.round(squared);
@@ -177,10 +178,17 @@ export function chapterTask(key,v,{math,eq,guide,film,clue,number,art,label}) {
     const grouped = n => n.toLocaleString('en-US',{maximumFractionDigits:6}).replaceAll(',',raw`\,`);
     const units = `<details class="fi-units"><summary>דרך נוספת · חישוב לפי <bdi dir="ltr">I²t</bdi></summary>
       <div class="fi-reference">
-        <p>אפשר לחשב קודם את מדד החימום ${math('I_k^2t')}. זו דרך ארוכה יותר שמובילה לאותו זרם עמידה.</p>
-        ${eq(raw`${current}^2\cdot1=${precise}`)}
-        ${eq(raw`I_k^2t\approx ${rounded}\,(\mathrm{kA})^2\cdot\mathrm{s}`)}
-        <p>כדי לחזור לזרם מחלקים בזמן הייחוס של הפס ומוציאים שורש. משתמשים בערך שלפני העיגול ל־${rounded}.</p>
+        <div><strong>נוסחאון מה״ט · פברואר 2026</strong> ${pageLink(14)}</div>
+        <p>${location}</p>
+        ${eq(section)}
+        <p>זו נוסחה לשטח חתך. כאן מחשבים רק את <strong>המונה שבמסגרת</strong>. מציבים את זרם הקצר מסעיף א׳ ואת משך הקצר מסעיף ד׳. הזמן ${math('t')} מסומן אצלנו ${math('t_{cut}')}.</p>
+        ${eq(raw`I_k^2\cdot t_{cut}=${current}^2\cdot1`)}
+        ${eq(raw`\begin{aligned}&=${precise}\,(\mathrm{kA})^2\cdot\mathrm{s}\\&\approx ${rounded}\,(\mathrm{kA})^2\cdot\mathrm{s}\end{aligned}`)}
+        <p><strong>איך חוזרים לזרם?</strong> בכיתה השווינו בין יכולת הפס משמאל למדד החימום שחישבנו מימין.</p>
+        ${eq(rule)}
+        <p>מחלקים בזמן הייחוס של הפס ומוציאים שורש משני האגפים.</p>
+        ${eq(raw`I_{th}\ge\sqrt{\frac{I_k^2\cdot t_{cut}}{t_{ref}}}`)}
+        <p>כאן זמן הייחוס הוא שנייה אחת. מציבים את הערך שלפני העיגול ל־${rounded}.</p>
         ${eq(raw`I_{th}\ge\sqrt{\frac{${precise}}{1}}`)}
         ${eq(raw`I_{th}\ge ${current}\,\mathrm{kA}`)}
         <strong>למה קילו ולא מגה?</strong>
@@ -229,7 +237,7 @@ export function chapterTask(key,v,{math,eq,guide,film,clue,number,art,label}) {
         ['שני הזמנים שווים, ולכן אפשר לצמצם אותם',raw`I_{th}^2\ge ${current}^2`]
       ],'מוציאים שורש ומקבלים את זרם העמידה הנדרש לשנייה אחת',
       math(raw`I_{th}\ge ${current}\,\mathrm{kA}`),
-      guide('בעמ׳ 14, בפרק <strong>״פסי צבירה״</strong>, חפשו מתחת לציורים את הכותרת <strong>״עמידות בהלם טרמי״</strong>. זו הנוסחה הראשונה.',
+      guide(location,
         section,
         `במונה שבתוך השורש מסומן ריבוע זרם הקצר כפול הזמן. משתמשים בנוסחה כולה כשמבקשים שטח חתך, ואז מציבים זרם באמפר.</p>
         <p><strong>מה הוספנו בכיתה?</strong> משווים את מדד החימום שהפס יכול לשאת למדד החימום בזמן הקצר.</p>
