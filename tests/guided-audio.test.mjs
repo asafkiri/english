@@ -6,13 +6,19 @@ import { clock, position } from '../assets/guided-audio.mjs';
 const read = path => readFileSync(new URL('../'+path, import.meta.url));
 const courses = JSON.parse(read('content/catalog.json')).topics;
 
-test('lesson 8 keeps its three shared exam questions without a recording', () => {
+test('lesson 8 uses the regular multipart podcast player and keeps its three shared exam questions', () => {
   const lesson = courses.find(t=>t.id==='power-systems').lessons.find(l=>l.n===8);
-  assert.equal(lesson.audio, null);
+  assert.ok(Array.isArray(lesson.audio));
+  assert.equal(lesson.audio[0].file, 'audio/power-systems/lesson-08-1.m4a');
+  assert.ok(lesson.audio[0].title.trim());
   assert.equal(lesson.listening, undefined);
   const ids = [...String(read(lesson.file)).matchAll(/data-exam-question="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(ids, ['2018-summer-a-1','2023-summer-a-1','2023-spring-a-3']);
-  assert.doesNotMatch(String(read('power-systems/8/index.html')), /<audio\b|data-listening=|id="podcast"/);
+  const page = String(read('power-systems/8/index.html'));
+  assert.match(page, /id="podcast"/);
+  assert.doesNotMatch(page, /data-listening=|lesson-08\.m4a/);
+  assert.deepEqual([...page.matchAll(/<audio\b[^>]*src="\.\.\/\.\.\/([^"]+)"/g)].map(m => m[1]),
+    lesson.audio.map(part => part.file));
 });
 
 test('guided audio follows the current cue and counts down only during thinking time', () => {
