@@ -10,6 +10,18 @@ const reading = read('power-systems/8/index.html');
 const slots = html => [...html.matchAll(/data-exam-question="([^"]+)"/g)].map(m => m[1]);
 const ids = ['2018-summer-a-1', '2023-summer-a-1', '2023-spring-a-3'];
 
+test('lesson 8 intro links to the interactive route and uses the shared exam data', async () => {
+  const intro = read('assets/fault-intro.mjs');
+  const bank = await lessonQuestion('2023-summer-a-1');
+  assert.match(raw, /id="first-steps"[^>]+aria-haspopup="dialog"/);
+  assert.match(reading, /id="first-steps" href="\.\.\/\.\.\/#\/power-systems\/8\/first-steps"/);
+  assert.match(intro, /data-exam-question="2023-summer-a-1"/);
+  assert.doesNotMatch(intro, /27\.585|\/originals\/|worked-example/);
+  assert.match(bank, /q1-p2\.webp"[^>]+width="1702" height="1914"/);
+  const result = bank.match(/class="worked-result"[\s\S]*?class="worked-answer-text">[^<]*<bdi>([\d.]+) kA/);
+  assert.ok(result && Number(result[1]) > 25 && Number(result[1]) < 36);
+});
+
 test('power lesson 8 keeps the class order and refers to the bank without a second solution', () => {
   assert.deepEqual(slots(raw), ids);
   assert.deepEqual(slots(reading), ids);

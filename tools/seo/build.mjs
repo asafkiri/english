@@ -168,7 +168,7 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
     // Controls lead to the working interactive view, rather than becoming inert.
     const sectionAt = offset => [...html.slice(0,offset).matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].at(-1)?.[1];
     html = html.replace(/<button\b([^>]*)>([\s\S]*?)<\/button\s*>/gi, (all, attributes, body, offset) => {
-      const a = attrs(attributes), section = sectionAt(offset);
+      const a = attrs(attributes), section = sectionAt(offset) || a.id;
       const target = appHref(page, route + (section && TOPIC_IDS.has(route.split('/')[0]) ? '/' + section : ''));
       const classes = esc((a.class || '') + ' seo-control-link');
       const link = `<a class="${classes}"${a.id ? ` id="${esc(a.id)}"` : ''} href="${esc(target)}" title="פתיחת ההמחשה באתר הלימודים">${body}<span class="seo-control-hint"> ↗</span></a>`;
