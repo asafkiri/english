@@ -308,9 +308,14 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 }
 .fi-number { color: var(--blue); font-size: 1.45rem; font-weight: 650; padding: 1.25rem .4rem; }
 .fi-circuit { display: grid; grid-template-columns: repeat(2, 1fr); font-size: .92rem; }
+.fi-circuit .fi-playback {
+  grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between;
+  text-align: start; padding-inline: .55rem .25rem; gap: .25rem; margin-top: -.55rem; font-weight: 550;
+}
+.fi-playback button { background: var(--surface); min-width: 4.5rem; font-size: .94rem; }
 .fi-circuit svg { grid-column: 1/-1; width: 100%; margin-bottom: .4rem; }
 .fi-circuit strong, .fi-voltage strong { display: block; font-size: clamp(1.02rem, 4.6vw, 1.24rem); }
-.fi-circuit div:first-of-type strong { color: var(--amber); }
+.fi-circuit div:nth-last-child(2) strong { color: var(--amber); }
 .fi-circuit div:last-of-type strong { color: var(--teal); }
 .fi-voltage { display: grid; grid-template-columns: 1fr .9fr 1fr; direction: ltr; align-items: center; }
 .fi-voltage div { direction: rtl; font-size: .95rem; }
