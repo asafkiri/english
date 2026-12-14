@@ -95,6 +95,8 @@ export function playLab(panel, animate) {
   const fromGenerator = one('[data-generator]'), throughTransformer = one('[data-transformer]');
   const atK = one('[data-at-k]');
   const frames = all('[data-frame]'), bar = one('.fi-track i');
+  const dialog = frames.length && panel.closest('dialog');
+  const result = one('[data-final]');
   const stepTime = frames.length ? 2600 : 2200;
   let active = -1;
   const draw = (path, progress) => path.setAttribute('stroke-dashoffset',1-clamp(progress));
@@ -103,15 +105,22 @@ export function playLab(panel, animate) {
     const t = time / stepTime;
     const phase = Math.min(phases.length - 1, Math.floor(t));
     if (phase !== active) {
-      caption(phases[phase]);
-      active = phase;
-      frames.forEach((frame,i) => {
-        // Leave the full substitution on screen alongside the final value.
-        const visible = i === Math.min(phase,frames.length-1);
-        frame.setAttribute('aria-hidden',String(!visible));
-      });
       const done = phase === phases.length - 1;
-      for (const el of all('[data-final]')) el.hidden = !done;
+      caption(frames.length ? (done ? 'הפתרון המלא' : '') : phases[phase]);
+      // Follow normal playback only while the learner is reading the latest line.
+      // Skipping to the full solution leaves the first lines in place for reading.
+      let follow = false;
+      if (dialog && active >= 0 && phase === active + 1 && !dialog.querySelector('details[open]')) {
+        const bottom = frames[active].getBoundingClientRect().bottom;
+        follow = bottom > one('.fi-playback').getBoundingClientRect().bottom &&
+          (bottom <= dialog.getBoundingClientRect().bottom + 1 || (active === 0 && !dialog.scrollTop));
+      }
+      frames.forEach((frame,i) => {
+        frame.hidden = i > phase;
+        if (i === phase) frame.setAttribute('aria-current','step');
+        else frame.removeAttribute('aria-current');
+      });
+      if (result) result.hidden = !done;
       const skip = one('[data-skip]');
       if (skip) {
         if (done && skip === document.activeElement) one('[data-play]').focus({preventScroll:true});
@@ -120,6 +129,13 @@ export function playLab(panel, animate) {
       for (const name of all('[data-missing]')) {
         name.textContent = done ? name.dataset.missing : '?';
       }
+      if (follow) {
+        const row = done ? result : frames[phase];
+        const overflow = row.getBoundingClientRect().bottom + 16 - dialog.getBoundingClientRect().bottom;
+        if (overflow > 0) dialog.scrollBy({top:overflow,behavior:'smooth'});
+      }
+      if (dialog && !phase && active > 0) panel.scrollIntoView({block:'start'});
+      active = phase;
     }
     if (bar) bar.style.transform = 'scaleX(' + clamp(t/(phases.length-1)) + ')';
     if (route) {
@@ -186,19 +202,20 @@ export function labTask(key, v, tex, pageLink) {
     more: clue(excerpt('board','מיקום הלוח הראשי')+excerpt('task','כושר הניתוק של המפסק הראשי'),
       'בסעיף א׳ מבקשים את כושר הניתוק של המפסק הראשי. המחשת המסלול מבוססת על תיאור המפעל בשאלה.')
   };
-  // Each caption follows a change in the actual expression. Its final frame
-  // stays on screen, so a learner can compare the substitution and the result.
+  // Keep the explanation with its equation as each line is added to the solution.
   const film = (visual, frames, finalCaption, result) => {
     const phases = [...frames.map(([caption]) => caption),finalCaption];
-    const equations = frames.map(([,src]) =>
-      `<div data-frame aria-hidden="true">${tex(src,true)}</div>`).join('');
+    const equations = frames.map(([caption,src]) =>
+      `<li data-frame hidden><span>${caption}</span>
+        <div class="fi-equation" dir="ltr">${tex(src,true)}</div></li>`).join('');
     return story(phases.join('|'),`<div class="fi-track" aria-hidden="true"><i></i></div>
+      <button type="button" data-skip>הצגת כל הפתרון</button>
       ${visual}
-      <div class="fi-equation fi-frames" dir="ltr">${equations}</div>
-      <div class="fi-outcome" aria-live="polite">
-        <button type="button" data-skip>הצגת התוצאה</button>
-        <strong data-final dir="ltr" hidden>${result}</strong>
-      </div>`);
+      <ol class="fi-frames" role="list" aria-label="דרך הפתרון" aria-live="polite">
+        ${equations}
+        <li class="fi-outcome" data-final hidden><span>${finalCaption}</span>
+          <strong dir="ltr">${result}</strong></li>
+      </ol>`);
   };
   const tr = name => math(name+'_{TR}');
   const series = 'Z_k=R_{TR}+j(X_{TR}+X_s)';
@@ -214,7 +231,7 @@ export function labTask(key, v, tex, pageLink) {
       </g>`);
     const captions = [
       'מחשבים את היגב המחולל', 'משקפים לצד הקצר', 'זה היגב המחולל בצד הגבוה',
-      'מחשבים את היגב השנאי', 'מחברים את שני ההיגבים', 'לוקחים את גודל העכבה', 'מציבים בנוסחת הזרם המרבי'
+      'מחשבים את היגב השנאי', 'מחברים את שני ההיגבים', 'זו עכבת הקצר בנקודה K', 'מציבים את גודל העכבה בנוסחת הזרם'
     ];
     const result = `${math('I_k(K)')} ≈ ${v.solo} A`;
     return {
@@ -295,7 +312,7 @@ export function labTask(key, v, tex, pageLink) {
       title: `מה גודל עכבת הקצר ${math('|Z_k|')}?`,
       body: `<p>היגב הרשת מאריך את הצלע האנכית. ההתנגדות נשארת על הצלע האופקית. הפעם מחפשים את היתר.</p>` +
         film(triangle(v,true),[
-          ['מתחילים בהיגב השנאי',series],
+          ['מחברים את עכבות השנאי והרשת',series],
           ['מחברים את שני ההיגבים',`X_k=${v.xt}+${v.xs}=${sumX}`],
           ['מוצאים את היתר לפי פיתגורס',raw`|Z_k|=\sqrt{R_k^2+X_k^2}`],
           ['מציבים את שני הניצבים',raw`|Z_k|=\sqrt{${v.rt}^2+${sumX}^2}`]
