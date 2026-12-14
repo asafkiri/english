@@ -66,8 +66,16 @@ test('summer 2023 B–F follow the bank table, the compensated load and the orig
   assert.equal(reactive.toFixed(2),q);
   const load = active/0.94;
   const qc = reactive-active*Math.tan(Math.acos(0.94));
-  film('row',summer,boards[0].q,6);
-  film('sum',summer,q,6);
+  const angle = (Math.acos(boards[0].pf)*180/Math.PI).toFixed(5);
+  const firstBoard = film('row',summer,angle,6);
+  const total = film('sum',summer,q,6);
+  assert.doesNotMatch(firstBoard+total,/P_\{\d|Q_\{\d|לחוד|SHIFT → cos|איך מקלידים/);
+  const terms = total.split('SHIFT → 2 → 4 → =');
+  assert.equal(terms.length,2);
+  for (const {s,pf} of boards) assert.ok(terms[0].includes(String.raw`${s}\angle\cos^{-1}(${pf})`));
+  assert.equal(terms[0].split('{}+').length,4);
+  assert.ok(terms[1].includes(p+'+j'+q));
+  assert.ok(terms[1].includes(p+' kW') && terms[1].includes(q+' kvar'));
   film('compensate',summer,qc.toFixed(2),16);
   film('rating',summer,(qc*(480/400)**2).toFixed(2),16);
   film('loading',summer,(100*load/1250).toFixed(2),6);
@@ -88,9 +96,18 @@ test('2018 follows the parallel lines through M and spring 2023 uses the two pat
   const x = l*ratio+0.07*22**2/12+2.1;
   const r = 3.5*ratio+4.2;
   const m = base*22000/Math.hypot(x,r);
-  film('lines',network,(base*161000/Math.hypot(l,3.5)).toFixed(2),11);
+  const atL = film('lines',network,(base*161000/Math.hypot(l,3.5)).toFixed(2),11);
   film('reflect',network,'Z_M',13);
-  film('atM',network,m.toFixed(2),11);
+  const atM = film('atM',network,m.toFixed(2),11);
+  for (const [body,real,imag,places] of [[atL,3.5,l,5],[atM,r,x,4]]) {
+    assert.doesNotMatch(body,/פיתגורס|\\sqrt\{|מחברים את ההתנגדויות|מחברים את ההיגבים/);
+    const [input,output] = body.split('SHIFT → 2 → 3 → =');
+    assert.ok(input.includes(+real.toFixed(5)+'+j'+(+imag.toFixed(5))));
+    const angle = (Math.atan2(imag,real)*180/Math.PI).toFixed(2);
+    assert.ok(output.includes(Math.hypot(real,imag).toFixed(places)+String.raw`\angle ${angle}^\circ`));
+  }
+  assert.ok(atL.includes('j311.052+(3.5+j1.75)'));
+  assert.ok(atM.includes('(0.06535+j5.84068)') && atM.includes('+j2.82333') && atM.includes('+(4.2+j2.1)'));
   assert.equal((r/x).toFixed(1),'0.4');
   film('shock',network,(Math.SQRT2*1.3*m/1000).toFixed(2),13);
   const a = base*15*(1/.18+1/(.18+.1125+.11953125));
@@ -99,7 +116,7 @@ test('2018 follows the parallel lines through M and spring 2023 uses the two pat
 });
 
 test('the lesson is found through both parts of the exam without duplicate links',()=>{
-  for (const term of ['פסי צבירה','קבלים','שנאים']) {
+  for (const term of ['פסי צבירה','קבלים','שנאים','חיבור וקטורי']) {
     const found = globalThis.studySearch.destinations(term,read('catalog').topics,read('exams/catalog'));
     assert.equal(found.filter(x=>x.href==='#/power-systems/8').length,1,term);
   }

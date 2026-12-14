@@ -12,6 +12,7 @@ export function workedValues(lines, polar, result) {
     rt: mOhms(resistance),
     xt: mOhms(find(raw`\begin{aligned}X_T`)),
     zk: polar?.match(/^([\d.]+)∠/)?.[1],
+    zkAngle: polar?.match(/∠([\d.]+)°/)?.[1],
     ik: result?.match(/([\d.]+)\s*kA/)?.[1],
     u: find(raw`X_s=\frac`)?.match(/\{(\d+)\^2\}/)?.[1],
     sk: find(raw`X_s=\frac`)?.match(/\{(\d+)\\cdot10\^6/)?.[1],
