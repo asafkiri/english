@@ -475,6 +475,24 @@
     const root = document.getElementById('lesson-root');
     root.querySelector('.lesson-actions').append(studyShare.page('שיתוף השיעור',
       `${topic.title} · שיעור ${lesson.n} · ${lesson.title}`, lessonHref(topic, lesson)));
+    const intro = root.querySelector('.fault-launch');
+    if (intro) {
+      root.querySelector('.lesson-head').after(intro);
+      intro.addEventListener('click', async () => {
+        if (intro.disabled) return;
+        const startingHash = location.hash;
+        intro.disabled = true;
+        try {
+          const { openFaultIntro } = await import('./fault-intro.mjs');
+          if (root.isConnected && location.hash === startingHash) openFaultIntro(root, intro);
+        } catch (error) {
+          console.warn('Fault exercise unavailable', error);
+          intro.textContent = 'התרגול לא נטען. לחצו כדי לנסות שוב';
+        } finally {
+          intro.disabled = false;
+        }
+      });
+    }
     const simulation = root.querySelector('#apartment-simulation');
     if (simulation) {
       const header = root.querySelector('.lesson-head');
@@ -531,7 +549,7 @@
       const pending = Promise.all([listeningReady, ...slots.map(loadLessonQuestion)]);
       // The player sits above the exams and already has native controls.
       // Other anchors need the scans and player to occupy their final space.
-      if (place && !(listeningReady && place === 'podcast')) await pending;
+      if (place && place !== intro?.id && !(listeningReady && place === 'podcast')) await pending;
       if (!root.isConnected || hash !== location.hash) return;
     }
     goToPlace(place);
@@ -769,6 +787,7 @@
   function goToPlace(place) {
     const el = place && document.getElementById(place);
     if (!el || place === 'lesson-top') { window.scrollTo(0, 0); return; }
+    if (el.matches('.fault-launch')) { el.click(); return; }
     for (let p = el.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
     if (el.tagName === 'DETAILS') el.open = true;
     el.scrollIntoView({ block: 'start' });
@@ -782,6 +801,7 @@
 
   function navHtml(topic, lesson, data, hasConcepts) {
     const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
+    if (data.places['first-steps']) items.push({ id: 'first-steps', mark: icon('bolt'), title: 'נלמד מההתחלה' });
     if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : 'פודקאסט השיעור' });
     data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
@@ -821,7 +841,7 @@
     const sheet = document.getElementById('toc-sheet');
     const marks = [...sheet.querySelectorAll('.sl-item')]
       .map(a => ({ a, id: a.dataset.id, el: document.getElementById(a.dataset.id), title: a.querySelector('.sl-title').textContent, section: a.classList.contains('section') }))
-      .filter(m => m.el);
+      .filter(m => m.el && !m.el.matches('.fault-launch'));
     const sections = marks.filter(m => m.section);
     const total = sections.length;
     const lastSection = marks.indexOf(sections[total - 1]);
@@ -1171,8 +1191,9 @@
           doc.querySelectorAll('.tex, .tex-block, svg').forEach(n => n.remove());
           // keep words from neighbouring boxes apart ("הספק חשמלי" + "כמה…")
           doc.querySelectorAll('p, li, h2, h3, h4, div, figcaption, strong, b, span').forEach(n => n.after(' '));
-          for (const s of doc.querySelectorAll('section[id][data-title]')) {
-            const raw = s.textContent.replace(/\s+/g, ' ').trim();
+          for (const s of doc.querySelectorAll('section[id][data-title], button[id][data-title][aria-haspopup="dialog"]')) {
+            const title = s.tagName === 'BUTTON' ? s.dataset.title + ' · ' : '';
+            const raw = title + s.textContent.replace(/\s+/g, ' ').trim();
             entries.push({ topic: item.t, lesson: item.l, id: s.id, title: s.dataset.title, raw, n: normalize(raw) });
           }
         }
