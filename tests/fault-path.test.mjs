@@ -67,7 +67,15 @@ test('the six films use the original figures and worked answers from summer 2023
     assert.match(task.guideHtml,name==='ik'?/#page=11/:/#page=12/);
     assert.doesNotMatch(task.body,/undefined|NaN|99999999/);
   }
-  assert.match(render('xs').body,/0\.00128 Ω = 1\.28 mΩ/);
+  for (const [name,symbol] of [['xs','X_s'],['zt','Z_{TR}'],['rt','R_{TR}']]) {
+    const frames = render(name).body.split('<ol class="fi-frames"')[1];
+    const equations = [...frames.matchAll(/<annotation encoding="application\/x-tex">([^<]+)</g)].map(m=>m[1]);
+    const ohms = Number(v[name])/1000;
+    const inOhms = equations.indexOf(String.raw`${symbol}=${ohms}\ \Omega`);
+    const conversion = equations.indexOf(String.raw`${symbol}=${ohms}\cdot1000`);
+    assert.ok(inOhms >= 0 && conversion === inOhms+1,name);
+    assert.ok(frames.split('data-final')[1].includes(`${v[name]} mΩ`),name);
+  }
   assert.match(render('zk').body,/9\.2092 mΩ = 0\.0092092 Ω/);
   const z = render('zk');
   assert.equal(v.zkAngle,(Math.atan2(xt+xs,rt)*180/Math.PI).toFixed(2));

@@ -51,11 +51,11 @@ for (const [year, paperName, counts, examples] of [
     ['החזקה השלישית','במרחק הנגדי','שיקוף עכבה',null,'חוצה הזווית','נגד הפריקה','מקדם הקיבוץ','מחלק מתח']],
   [2022,'summer-b',[44,35,65,70,24,46,28,7],
     ['מחצית','היפוך כיוון','חוק אוהם','המרחק הנגדי','אינטרפולציה','היגב שקול','מקדם הקיבוץ','זרם הגוף']],
-  [2023,'spring-a',[15,30,50,38,37,19,9,16],
+  [2023,'spring-a',[15,30,65,38,37,19,9,16],
     ['הבסיס המשותף','טבלה 70.4','שיקוף עכבה','משפט מילמן','במרחק הנגדי','חוצה הזווית','הולם החום','החזקה השלישית']],
   [2023,'spring-b',[25,29,32,36,20,27,7,19],
     ['טבלה 90.6','מאמץ כפיפה','עכבת השנאי','צמוד הזרם','במרחק הנגדי','הזרם הקיבולי','גבול החימום','החזקה השלישית']],
-  [2023,'summer-a',[26,22,56,33,36,31,49,36],
+  [2023,'summer-a',[30,22,56,33,36,31,49,36],
     ['ניסוי קצר','רוחב המשולש','צפיפות זרם אחידה','משפט מילמן','חוצה הזווית','טבלה 90.4','שיקוף עכבה','שורש שלישי']],
   [2023,'summer-b',[45,46,38,22,18,28,38,23],
     ['זרם נקוב','שעות הטעינה','המרחק הנגדי','צמוד הזרם','שיקוף','טבלה 5','חצי מחזור','הקוסינוס הרביעי']],
@@ -820,7 +820,7 @@ test('Spring B 2023 checks cable limits, thermal area, ring, neutral current, lo
 
 const spring23A=JSON.parse(readFileSync(new URL('../content/exams/2023/spring-a.json',import.meta.url)));
 test('each 2023 equation has a derivation in its own question, including repeated substitutions',()=>{
-  for (const [name,total,distinct] of [['summer-b',258,114],['summer-a',289,133],['spring-b',195,91],['spring-a',214,106]]) {
+  for (const [name,total,distinct] of [['summer-b',258,114],['summer-a',293,133],['spring-b',195,91],['spring-a',229,107]]) {
     const questions=JSON.parse(readFileSync(new URL('../content/exams/2023/'+name+'.json',import.meta.url)));
     const proofs=new Set();
     let count=0;
@@ -842,7 +842,19 @@ test('each 2023 equation has a derivation in its own question, including repeate
   }
 });
 
-test('Spring A 2023 distinguishes the two transformer sides and derives the current before the shortcut',()=>{
+test('2023 substitutes percentages over 100 and uses the printed sharing formula',()=>{
+  const spring=spring23A[2].solution;
+  const summer=JSON.parse(readFileSync(new URL('../content/exams/2023/summer-a.json',import.meta.url)))[0].solution;
+  for (const [solution,id] of [[spring,'2023-spring-a-3'],[summer,'2023-summer-a-1']]) {
+    for (const [,line] of solution.matchAll(/class="tex-block">([^<]+)</g)) {
+      assert.doesNotMatch(line+formulaHelp(line,id),/\b0\.0(?:8|85|62)(?!\d)/,line);
+    }
+  }
+  assert.ok(spring.includes(String.raw`S_1=\frac{S_T}{\dfrac{160}{8}+\dfrac{160}{8.5}}\cdot\frac{160}{8}`));
+  assert.ok(summer.includes('0.007936') && summer.includes('7.936'));
+});
+
+test('Spring A 2023 distinguishes both transformer sides and preserves the phase-current derivation',()=>{
   const id='2023-spring-a-3';
   const a='X_{G}=0.18\\ \\Omega', b='X_{G,B}=128\\ \\Omega';
   assert.match(formulaHelp(a,id),/0\.18/);

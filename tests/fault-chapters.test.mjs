@@ -188,6 +188,17 @@ test('summer 2018 shows the handbook rule and one transformer before combining T
   assert.equal(labTask('reflect',{...values,lines:values.lines.filter(l=>l!==rule)},tex,String),null);
 });
 
+test('Spring 2023 shows the generator, each transformer and both currents before adding them',()=>{
+  const g=film('generators',spring,'0.18',12);
+  const tr=film('transformers',spring,'0.11953125',12);
+  const currents=film('paths',spring,'76.04',11);
+  assert.ok(g.includes(String.raw`\frac{8\cdot15^2}{100\cdot100}`));
+  for (const pct of ['8','8.5']) assert.ok(tr.includes(String.raw`\frac{${pct}\cdot15^2}{100\cdot160}`));
+  const frames = [...currents.matchAll(/<annotation encoding="application\/x-tex">([^<]+)</g)].map(m=>m[1]);
+  assert.match(frames.join(' ').replaceAll(String.raw`\,{+}\,`,'+'),/48\.11252.*0\.18\+0\.1125\+0\.11953125.*21\.01844.*48\.11252\+21\.01844.*69\.13096.*1\.1.*76\.04/);
+  assert.equal(labTask('generators',{...readChapter('generators',spring),lines:[]},tex,String),null);
+});
+
 test('2018 follows the parallel lines through M and spring 2023 uses the two paths to BB2',()=>{
   const base = 1.1/Math.sqrt(3);
   const l = 0.1*161**2/25+0.08*161**2/10+1.75;
