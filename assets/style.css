@@ -292,7 +292,17 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 .fault-intro { scroll-padding-top: 3.5rem; }
 .fi-top button:disabled { visibility: hidden; }
 .fi-top [data-close] { justify-self: end; font: 1.65rem/1 Arial,sans-serif; color: var(--muted); width: 44px; }
-.fi-count { font-size: .92rem; font-weight: 500; color: var(--muted); }
+.fi-jump {
+  position: relative; justify-self: center; min-height: 44px; display: flex; gap: .35rem;
+  align-items: center; color: var(--teal); padding-inline: .6rem; font-size: .94rem;
+  font-weight: 600; background: var(--teal-bg); border-radius: 12px;
+}
+.fi-jump select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; }
+.fi-jump:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
+@media (max-width: 360px) {
+  .fi-top { grid-template-columns: 3.5rem 1fr 3.5rem; }
+  .fi-jump { padding-inline: .3rem; font-size: .85rem; }
+}
 .fault-intro progress {
   appearance: none; width: 100%; height: 4px; border: 0; background: var(--surface-2); display: block;
 }
@@ -398,6 +408,7 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 .fi-frames .fi-equation { background: transparent; padding-block: 0; }
 .fi-frames .katex-display { margin: .22em 0; font-size: clamp(.93rem, 4.45vw, 1.12rem); }
 .fi-frames .fi-outcome { background: var(--teal-bg); color: var(--teal); }
+.fi-frames .fi-outcome [dir=rtl] { font-size: 1rem; }
 .fi-outcome strong {
   display: block; padding: .25rem 0; font-size: clamp(.94rem, 4.3vw, 1.16rem);
 }
