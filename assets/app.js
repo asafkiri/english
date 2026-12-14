@@ -483,8 +483,8 @@
         const startingHash = location.hash;
         intro.disabled = true;
         try {
-          const { openFaultIntro } = await import('./fault-intro.mjs?v=4');
-          if (root.isConnected && location.hash === startingHash) openFaultIntro(root, intro);
+          const { openFaultIntro } = await import('./fault-intro.mjs?v=5');
+          if (root.isConnected && location.hash === startingHash) openFaultIntro(root, intro, tex);
         } catch (error) {
           console.warn('Fault exercise unavailable', error);
           intro.textContent = 'התרגול לא נטען. לחצו כדי לנסות שוב';
