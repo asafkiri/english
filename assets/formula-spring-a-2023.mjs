@@ -307,7 +307,8 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`I_n=S_n/(\sqrt3 U_L)`));
 
   add(3, [
-    r`I_{n,G}=\frac{100}{\sqrt3\cdot15}\approx3.84900\,\mathrm{kA}`
+    r`I_{n,G}=\frac{100}{\sqrt3\cdot15}`,
+    r`I_{n,G}\approx3.84900\,\mathrm{kA}`
   ], book + "6 ו־12 · זרם נקוב של כל גנרטור",
     step("קוראים את נתוני הגנרטור",
       "אחרי חלוקה במקדם ההספק קיבלנו 100 מגה־וולט־אמפר. הגנרטור מחובר לפסים של 15 ק״ו.",
@@ -317,7 +318,8 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`I_{n,G}\approx3.84900\,kA`));
 
   add(3, [
-    r`I_{n,T}=\frac{160}{\sqrt3\cdot15}\approx6.15840\,\mathrm{kA}`
+    r`I_{n,T}=\frac{160}{\sqrt3\cdot15}`,
+    r`I_{n,T}\approx6.15840\,\mathrm{kA}`
   ], book + "6 ו־12 · זרם נקוב של כל שנאי בצד הנמוך",
     step("לכל רכיב בוחרים את ההספק שלו",
       "לשני השנאים נתון ישירות הספק מדומה של 160 מגה־וולט־אמפר. מחשבים בצד 15 ק״ו כדי לחבר בהמשך את ההיגבים באותו צד.",
@@ -346,39 +348,43 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`X\approx\lvert Z\rvert=U_{k,ph}/I_n`));
 
   add(3, [
-    r`X_{G}\approx\frac{\textcolor{#087066}{0.08}\cdot8.66025}{3.84900}\approx 0.18\,\Omega`
+    r`X_{G}\approx\frac{8\cdot8.66025}{100\cdot3.84900}`,
+    r`X_{G}\approx 0.18\,\Omega`
   ], book + "12 · חוק אוהם לגנרטור, איור 3",
     step("מוצאים את המתח שעל ההיגב",
       "לכל גנרטור נתון מתח קצר של שמונה אחוזים. כופלים במתח המופע בצד 15 ק״ו.",
-      r`U_{k,G}=0.08\frac{15}{\sqrt3}\approx0.69282\,kV`),
+      r`U_{k,G}=\frac{8\cdot15}{100\cdot\sqrt3}\approx0.69282\,kV`),
     step("מחלקים בזרם הגנרטור",
       "קילו־וולט חלקי קילו־אמפר נותן אוהם. מציבים את הזרם המלא שנשמר במחשבון.",
       r`X_G\approx0.69282/3.84900\approx0.18\,\Omega`));
 
   add(3, [
-    r`X_{T1}\approx\frac{\textcolor{#733b94}{0.08}\cdot8.66025}{6.15840}\approx 0.1125\,\Omega`
+    r`X_{T1}\approx\frac{8\cdot8.66025}{100\cdot6.15840}`,
+    r`X_{T1}\approx 0.1125\,\Omega`
   ], book + "12 · חוק אוהם לשנאי הראשון",
     step("למה התוצאה שונה מהגנרטור?",
       "גם כאן נתונים שמונה אחוזים באותו מתח. המפל זהה, אבל לשנאי הספק נקוב גדול יותר ולכן גם זרם נקוב גדול יותר.",
-      r`U_{k,T1}=0.08\frac{15}{\sqrt3}\approx0.69282\,kV`),
+      r`U_{k,T1}=\frac{8\cdot15}{100\cdot\sqrt3}\approx0.69282\,kV`),
     step("מחלקים בזרם של השנאי",
       "אותו מתח חלקי זרם גדול יותר נותן היגב קטן יותר.",
       r`X_{T1}\approx0.69282/6.15840\approx0.1125\,\Omega`));
 
   add(3, [
-    r`X_{T2}\approx\frac{\textcolor{#994910}{0.085}\cdot8.66025}{6.15840}\approx 0.11953125\,\Omega`
+    r`X_{T2}\approx\frac{8.5\cdot8.66025}{100\cdot6.15840}`,
+    r`X_{T2}\approx 0.11953125\,\Omega`
   ], book + "12 · חוק אוהם לשנאי השני",
     step("מחליפים את אחוז מתח הקצר",
       "לשנאי העליון באיור נתונים 8.5 אחוזים. הזרם הנקוב נשאר כמו בשנאי הראשון כי הדירוג זהה.",
-      r`U_{k,T2}=0.085\frac{15}{\sqrt3}\approx0.73612\,kV`),
-    step("בודקים לפי היחס בין השנאים",
-      "מחלקים את המתח בזרם הנקוב. אפשר לבדוק על ידי הגדלת ההיגב הראשון ביחס שבין האחוזים.",
-      r`X_{T2}=\frac{U_{k,T2}}{I_{n,T}}=0.1125\frac{8.5}{8}`,
+      r`U_{k,T2}=\frac{8.5\cdot15}{100\cdot\sqrt3}\approx0.73612\,kV`),
+    step("מחלקים בזרם הנקוב",
+      "בחישוב שומרים את הערכים המלאים של מתח המופע והזרם. בהצבה הם מוצגים בעיגול.",
+      r`X_{T2}=\frac{U_{k,T2}}{I_{n,T}}`,
+      r`X_{T2}\approx\frac{0.73612}{6.15840}`,
       r`X_{T2}=0.11953125\,\Omega`));
 
   add(3, [
     r`X=\frac{u_k\%}{100}\cdot\frac{U_L/\sqrt3}{S_n/(\sqrt3 U_L)}`
-  ], book + "6 ו־12 · פיתוח הנוסחה המקוצרת",
+  ], book + "6 ו־12 · פיתוח נוסחת ההיגב מעמ׳ 12",
     step("מתחילים בחוק אוהם",
       "מפל המתח הוא אחוז ממתח מופע. מחלקים בזרם הנקוב ומציבים במקומו את הביטוי מההספק המדומה.",
       r`X=\frac{u_k\%}{100}\frac{U_L/\sqrt3}{I_n}`,
@@ -388,51 +394,73 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`\frac{U_L}{\sqrt3}\cdot\frac{\sqrt3 U_L}{S_n}=\frac{U_L^2}{S_n}`));
 
   add(3, [
-    r`X_{G}=\frac{\textcolor{#1d4e89}{u_k\%}}{100}\cdot\frac{\textcolor{#087066}{U}^2}{\textcolor{#733b94}{S_n}}`,
-    r`X_{G}=\frac{\textcolor{#1d4e89}{8}}{100}\cdot\frac{\textcolor{#087066}{15}^2}{\textcolor{#733b94}{100}}`,
+    r`X_G=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}`,
+    r`X_{G}=\frac{\textcolor{#1d4e89}{8}\cdot\textcolor{#087066}{15}^2}{100\cdot\textcolor{#733b94}{100}}`,
     r`X_{G}=0.18\ \Omega`
-  ], book + "6 ו־12 · היגב הגנרטור מיוחס לצד 15 ק״ו",
-    step("מחשבים את עכבת הבסיס",
-      "מחלקים מתח מופע בזרם הנקוב של הגנרטור. הצבת נוסחת הזרם נותנת את הביטוי עם ריבוע מתח הקו.",
-      r`Z_b=\frac{15/\sqrt3}{100/(\sqrt3\cdot15)}=\frac{15^2}{100}`),
-    step("לוקחים את החלק הנתון",
-      "בהזנחת התנגדות, ההיגב הוא שמונה אחוזים מעכבת הבסיס. שני הגנרטורים זהים.",
-      r`X_G=0.08\cdot2.25=0.18\,\Omega`));
+  ], book + "12 · היגב של גנרטור אחד בצד של 15 ק״ו",
+    step("מה מציבים בנוסחת הגנרטור?",
+      "באיור מתח הקצר הוא 8%. בהזנחת ההתנגדות כל האחוז שייך להיגב. מציבים 8 במונה ו־100 במכנה.",
+      r`X_G=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}`),
+    step("למה יש פעמיים 100 במכנה?",
+      "הגורם הראשון שייך לאחוזים. השני הוא ההספק המדומה של גנרטור אחד במגה־וולט־אמפר. המתח בקילו־וולט והתוצאה באוהם.",
+      r`S_G=\frac{\textcolor{#1d4e89}{80}}{\textcolor{#087066}{0.8}}`,
+      r`S_G=100\ \mathrm{MVA}`,
+      r`X_{G}=\frac{\textcolor{#1d4e89}{8}\cdot\textcolor{#087066}{15}^2}{100\cdot\textcolor{#733b94}{100}}`,
+      r`X_{G}=0.18\ \Omega`));
 
   add(3, [
-    r`X_{T1}=\frac{\textcolor{#1d4e89}{u_k\%}}{100}\cdot\frac{\textcolor{#087066}{U}^2}{\textcolor{#733b94}{S_n}}`,
-    r`X_{T1}=\frac{\textcolor{#1d4e89}{8}}{100}\cdot\frac{\textcolor{#087066}{15}^2}{\textcolor{#733b94}{160}}`,
+    r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`
+  ], book + "12 · גודל עכבת שנאי אחד",
+    step("מחפשים את השורה עם מתח הקצר הכולל",
+      "מציבים את מתח הקצר באחוזים, את מתח הקו בצד החישוב ואת ההספק הנקוב של אותו שנאי.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`),
+    step("איך עוברים מעכבה להיגב?",
+      "בנוסחה הזאת מדובר בגודל העכבה. בשאלה מזניחים את ההתנגדות, ולכן ההיגב שווה לגודל הזה.",
+      r`X_{TR}=Z_{TR}`));
+
+  add(3, [
+    r`X_{T1}=\frac{\textcolor{#1d4e89}{8}\cdot\textcolor{#087066}{15}^2}{100\cdot\textcolor{#733b94}{160}}`,
     r`X_{T1}=0.1125\ \Omega`
-  ], book + "6 ו־12 · היגב השנאי הראשון בצד 15 ק״ו",
-    step("מחלקים מתח מופע בזרם נקוב",
-      "מכיוון שהזרם הנקוב הוא ההספק חלקי שורש שלוש ומתח הקו, גורמי השורש מצטמצמים. ההספק של השנאי הוא 160 מגה־וולט־אמפר.",
-      r`Z_{b,T}=\frac{15/\sqrt3}{160/(\sqrt3\cdot15)}=1.40625\,\Omega`),
-    step("מיישמים את אחוז מתח הקצר",
-      "לוקחים שמונה אחוזים מהתוצאה לפי נתוני השנאי התחתון באיור.",
-      r`X_{T1}=0.08\cdot1.40625=0.1125\,\Omega`));
+  ], book + "12 · היגב השנאי T1 בצד של 15 ק״ו",
+    step("קוראים את הנתונים ליד השנאי",
+      "לשנאי T1 מתח קצר של 8% והספק של 160 מגה־וולט־אמפר. מציבים את מתח הקו בצד של A.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`),
+    step("מציבים את האחוז פעם אחת",
+      "במונה מציבים 8. במכנה משאירים 100 וכופלים אותו בהספק הנקוב של השנאי. בהזנחת ההתנגדות גודל העכבה שווה להיגב.",
+      r`X_{T1}=\frac{\textcolor{#1d4e89}{8}\cdot\textcolor{#087066}{15}^2}{100\cdot\textcolor{#733b94}{160}}`,
+      r`X_{T1}=0.1125\ \Omega`));
 
   add(3, [
-    r`X_{T2}=\frac{\textcolor{#1d4e89}{u_k\%}}{100}\cdot\frac{\textcolor{#087066}{U}^2}{\textcolor{#733b94}{S_n}}`,
-    r`X_{T2}=\frac{\textcolor{#1d4e89}{8.5}}{100}\cdot\frac{\textcolor{#087066}{15}^2}{\textcolor{#733b94}{160}}`,
+    r`X_{T2}=\frac{\textcolor{#1d4e89}{8.5}\cdot\textcolor{#087066}{15}^2}{100\cdot\textcolor{#733b94}{160}}`,
     r`X_{T2}=0.11953125\ \Omega`
-  ], book + "12 · היגב השנאי השני בצד 15 ק״ו",
-    step("משתמשים באותו בסיס לשני השנאים",
-      "מכיוון שהמתח וההספק הנקובים שווים, מתח מופע חלקי זרם נקוב נותן שוב אותו בסיס.",
-      r`Z_{b,T}=15^2/160=1.40625\,\Omega`),
-    step("קוראים את האחוז ליד השנאי העליון",
-      "מחלקים 8.5 במאה וכופלים בבסיס. התוצאה מעט גדולה משל השנאי הראשון.",
-      r`X_{T2}=0.085\cdot1.40625`,
-      r`=0.11953125\,\Omega`));
+  ], book + "12 · היגב השנאי T2 בצד של 15 ק״ו",
+    step("קוראים את הנתונים ליד השנאי",
+      "לשנאי T2 מתח קצר של 8.5% והספק של 160 מגה־וולט־אמפר. מציבים את מתח הקו בצד של A.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`),
+    step("מציבים את האחוז פעם אחת",
+      "במונה מציבים 8.5. במכנה משאירים 100 וכופלים אותו בהספק הנקוב של השנאי. בהזנחת ההתנגדות גודל העכבה שווה להיגב.",
+      r`X_{T2}=\frac{\textcolor{#1d4e89}{8.5}\cdot\textcolor{#087066}{15}^2}{100\cdot\textcolor{#733b94}{160}}`,
+      r`X_{T2}=0.11953125\ \Omega`));
 
   add(3, [
+    r`I_{2A}=\frac{15}{\sqrt3\cdot0.18}`,
+    r`I_{2A}\approx48.11252\,\mathrm{kA}`,
+    r`X_1=X_{G1}+X_{T1}+X_{T2}`,
+    r`X_1=0.18\,{+}\,0.1125\,{+}\,0.11953125`,
+    r`X_1=0.41203125\,\Omega`,
+    r`I_{1A}=\frac{15}{\sqrt3\cdot0.41203125}`,
+    r`I_{1A}\approx21.01844\,\mathrm{kA}`,
+    r`I_A=I_{2A}+I_{1A}`,
+    r`I_A\approx48.11252+21.01844`,
+    r`I_A\approx69.13096\,\mathrm{kA}`,
     r`\begin{aligned}I_A&=\textcolor{#1d4e89}{\frac{U_A}{\sqrt3(X_{G1}+X_{T1}+X_{T2})}}\\[4pt]&+\textcolor{#087066}{\frac{U_A}{\sqrt3 X_{G2}}}\end{aligned}`,
-    r`\begin{aligned}I_A&=\textcolor{#1d4e89}{\frac{15}{\sqrt3(0.18+0.1125+0.11953125)}}\\[4pt]&+\textcolor{#087066}{\frac{15}{\sqrt3\cdot0.18}}\end{aligned}`
+    r`\begin{aligned}I_A&=\textcolor{#1d4e89}{\frac{15}{\sqrt3\cdot0.41203125}}\\[4pt]&+\textcolor{#087066}{\frac{15}{\sqrt3\cdot0.18}}\end{aligned}`
   ], book + "11–13 · תרומות לקצר בנקודה A, מקשר פתוח באיור 3",
     step("עוקבים מכל גנרטור עד לקצר",
       "הגנרטור העליון מחובר ישירות לפס התקול. מהגנרטור התחתון צריך לעבור בשני השנאים דרך הצד הגבוה. כל ההיגבים כבר מיוחסים ל־15 ק״ו.<svg role=\"img\" aria-label=\"המקשר פתוח. מהגנרטור השני מגיעים ישירות לקצר בנקודה A. מהראשון עוברים בשני השנאים\" viewBox=\"0 0 300 132\" direction=\"ltr\" style=\"display:block;width:100%;max-width:330px;height:auto;background:white;margin:.65em auto\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M32 32H263V96\" fill=\"none\" stroke=\"#007465\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M32 96H263\" fill=\"none\" stroke=\"#213d59\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M112 81v30h20V81ZM191 81v30h20V81Z\" fill=\"none\" stroke=\"#a04613\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"4\" fill=\"#19334f\"/><circle cx=\"32\" cy=\"96\" r=\"4\" fill=\"#19334f\"/><circle cx=\"263\" cy=\"32\" r=\"4\" fill=\"#19334f\"/><text x=\"31\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">G₂</text><text x=\"31\" y=\"84\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">G₁</text><text x=\"263\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">A</text><text x=\"122\" y=\"72\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">T₁</text><text x=\"201\" y=\"72\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">T₂</text><text x=\"161\" y=\"125\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">400 kV</text><text x=\"145\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">15 kV</text></svg>"),
     step("מפעילים חוק אוהם בכל מסלול",
       "מחברים בטור רק את ההיגבים שעל אותו מסלול. מתח המופע בק״ו חלקי אוהם נותן קילו־אמפר.",
-      r`X_1=0.18+0.1125+0.11953125`,
+      r`X_1=0.18\,{+}\,0.1125\,{+}\,0.11953125`,
       r`I_{1A}=\frac{15/\sqrt3}{X_1}\approx21.02\,kA`,
       r`I_{2A}=\frac{15/\sqrt3}{0.18}\approx48.11\,kA`),
     step("למה אפשר לחבר גדלים?",
@@ -462,8 +490,7 @@ export function springA23Proofs({key, book, rules, card, step}) {
 
   add(3, [
     r`X_{G,B}=0.18\left(\frac{400}{15}\right)^2=128\,\Omega`,
-    r`X_{G,B}=\frac{\textcolor{#1d4e89}{u_k\%}}{100}\cdot\frac{\textcolor{#087066}{U}^2}{\textcolor{#733b94}{S_n}}`,
-    r`X_{G,B}=\frac{\textcolor{#1d4e89}{8}}{100}\cdot\frac{\textcolor{#087066}{400}^2}{\textcolor{#733b94}{100}}`,
+    r`X_{G,B}=\frac{\textcolor{#1d4e89}{8}\cdot\textcolor{#087066}{400}^2}{100\cdot\textcolor{#733b94}{100}}`,
     r`X_{G,B}=128\ \Omega`
   ], book + "12–13 · היגב הגנרטור כפי שנראה מצד 400 ק״ו",
     step("משקפים את ההיגב שמצאנו",
@@ -471,12 +498,11 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`X_{G,B}=0.18(400/15)^2=128\,\Omega`),
     step("בודקים ישירות לפי ההספק",
       "אפשר להתחיל ממתח הצד הגבוה ומאותו דירוג של 100 מגה־וולט־אמפר. ההצבה כבר כוללת את השיקוף ולכן מסיימים כאן.",
-      r`0.08\frac{400^2}{100}=128\,\Omega`));
+      r`\frac{8\cdot400^2}{100\cdot100}=128\,\Omega`));
 
   add(3, [
     r`X_{T1,B}=0.1125\left(\frac{400}{15}\right)^2=80\,\Omega`,
-    r`X_{T1,B}=\frac{\textcolor{#1d4e89}{u_k\%}}{100}\cdot\frac{\textcolor{#087066}{U}^2}{\textcolor{#733b94}{S_n}}`,
-    r`X_{T1,B}=\frac{\textcolor{#1d4e89}{8}}{100}\cdot\frac{\textcolor{#087066}{400}^2}{\textcolor{#733b94}{160}}`,
+    r`X_{T1,B}=\frac{\textcolor{#1d4e89}{8}\cdot\textcolor{#087066}{400}^2}{100\cdot\textcolor{#733b94}{160}}`,
     r`X_{T1,B}=80\ \Omega`
   ], book + "12–13 · היגב השנאי הראשון מצד 400 ק״ו",
     step("מעבירים לצד שבו נמצא הקצר",
@@ -485,12 +511,11 @@ export function springA23Proofs({key, book, rules, card, step}) {
     step("בודקים בעזרת אחוז מתח הקצר",
       "עכבת הבסיס בצד הגבוה היא מתח הקו בריבוע חלקי הספק השנאי. לוקחים ממנה שמונה אחוזים.",
       r`Z_b=400^2/160=1000\,\Omega`,
-      r`0.08\cdot1000=80\,\Omega`));
+      r`X_{T1,B}=\frac{8\cdot400^2}{100\cdot160}=80\,\Omega`));
 
   add(3, [
     r`X_{T2,B}=0.11953125\left(\frac{400}{15}\right)^2=85\,\Omega`,
-    r`X_{T2,B}=\frac{\textcolor{#1d4e89}{u_k\%}}{100}\cdot\frac{\textcolor{#087066}{U}^2}{\textcolor{#733b94}{S_n}}`,
-    r`X_{T2,B}=\frac{\textcolor{#1d4e89}{8.5}}{100}\cdot\frac{\textcolor{#087066}{400}^2}{\textcolor{#733b94}{160}}`,
+    r`X_{T2,B}=\frac{\textcolor{#1d4e89}{8.5}\cdot\textcolor{#087066}{400}^2}{100\cdot\textcolor{#733b94}{160}}`,
     r`X_{T2,B}=85\ \Omega`
   ], book + "12–13 · היגב השנאי השני מצד 400 ק״ו",
     step("משקפים באותו יחס",
@@ -499,7 +524,7 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`=85\,\Omega`),
     step("בודקים בעזרת אחוז מתח הקצר",
       "הבסיס נשאר אלף אוהם כי לשנאים אותו דירוג. הפעם לוקחים 8.5 אחוזים.",
-      r`0.085\frac{400^2}{160}=85\,\Omega`));
+      r`\frac{8.5\cdot400^2}{100\cdot160}=85\,\Omega`));
 
   add(3, [
     r`\begin{aligned}I_B&=\textcolor{#1d4e89}{\frac{U_B}{\sqrt3(X_{G1}+X_{T1})}}\\[4pt]&+\textcolor{#087066}{\frac{U_B}{\sqrt3(X_{G2}+X_{T2})}}\end{aligned}`,
@@ -539,30 +564,34 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`\approx215.1\,kA`));
 
   add(3, [
-    r`p_1=\frac{\textcolor{#087066}{u_{k2}}}{\textcolor{#1d4e89}{u_{k1}}+\textcolor{#087066}{u_{k2}}}\cdot100`,
-    r`p_1=\frac{\textcolor{#087066}{8.5}}{\textcolor{#1d4e89}{8}+\textcolor{#087066}{8.5}}\cdot100`,
+    r`S_1=\frac{S_T}{\dfrac{S_{1n}}{U_{K1\%}}+\dfrac{S_{2n}}{U_{K2\%}}}\cdot\frac{S_{1n}}{U_{K1\%}}`,
+    r`S_1=\frac{S_T}{\dfrac{160}{8}+\dfrac{160}{8.5}}\cdot\frac{160}{8}`,
+    r`S_1\approx0.5151515\ldots\, S_T`,
+    r`p_1=\frac{S_1}{S_T}\cdot100`,
     r`p_1\simeq51.52\%`
-  ], book + "21 · חלוקת העומס במקביל אחרי סגירת המקשר",
-    step("לשני הענפים אותו מפל מתח",
-      "בהנחת אותו יחס השנאה ואותה קבוצת חיבורים, ובמודל השראי, הזרמים מתחלקים ביחס הפוך להיגבים. מציבים את סכום הזרמים כדי לבודד את חלקו של השנאי הראשון.",
-      r`I_1X_1=I_2X_2,\quad I_2=I-I_1`,
-      r`I_1(X_1+X_2)=IX_2`),
-    step("למה האחוז של השנאי השני במונה?",
-      "מחלקים בסכום ההיגבים. לשנאים אותו בסיס ולכן אפשר להשתמש ישירות באחוזי מתח הקצר. הראשון בעל ההיגב הקטן מקבל יותר מחצי.",
-      r`p_1=100\frac{X_2}{X_1+X_2}`,
-      r`=100\frac{8.5}{8+8.5}\approx51.52\%`));
+  ], book + "21 · שנאים במקביל בעלי מתחי קצר שונים",
+    step("מזהים את השנאי המבוקש",
+      "מחשבים את החלק של T1. מחוץ לשבר הגדול כופלים בהספק הנקוב של T1 חלקי מתח הקצר שלו באחוזים.",
+      r`S_1=\frac{S_T}{\dfrac{S_{1n}}{U_{K1\%}}+\dfrac{S_{2n}}{U_{K2\%}}}\cdot\frac{S_{1n}}{U_{K1\%}}`),
+    step("משאירים את העומס הכולל באותיות",
+      "העומס הכולל אינו נתון. כשמחלקים בו את ההספק של T1 נשאר החלק היחסי של השנאי. כופלים ב־100 לקבלת אחוזים.",
+      r`S_1=\frac{S_T}{\dfrac{160}{8}+\dfrac{160}{8.5}}\cdot\frac{160}{8}`,
+      r`S_1\approx0.5151515\ldots\, S_T`,
+      r`p_1=\frac{S_1}{S_T}\cdot100`,
+      r`p_1\simeq51.52\%`));
 
   add(3, [
-    r`p_2=\frac{\textcolor{#1d4e89}{u_{k1}}}{\textcolor{#1d4e89}{u_{k1}}+\textcolor{#087066}{u_{k2}}}\cdot100`,
-    r`p_2=\frac{\textcolor{#1d4e89}{8}}{\textcolor{#1d4e89}{8}+\textcolor{#087066}{8.5}}\cdot100`,
+    r`p_2=100\%-p_1`,
+    r`p_2\approx100\%-51.52\%`,
     r`p_2\simeq48.48\%`
-  ], book + "21 · חלקו של השנאי השני",
-    step("מחליפים בין הענפים",
-      "מפל משותף נותן זרם קטן יותר בענף בעל ההיגב הגדול. כמו במחלק זרם, חלקו של הענף השני נקבע עם היגב הראשון במונה.",
-      r`\frac{I_2}{I_1+I_2}=\frac{X_1}{X_1+X_2}`),
-    step("בודקים שהתקבל כל העומס",
-      "אותם דירוגי מתח והספק מאפשרים להציב את אחוזי מתח הקצר. האחוזים שחישבנו הם חלקים מהעומס הכולל.",
-      r`p_2=100\frac{8}{8+8.5}\approx48.48\%`,
+  ], book + "21 · יתרת העומס לשנאי השני",
+    step("שני השנאים נושאים יחד את כל העומס",
+      "אחרי שמוצאים את חלקו של T1 לפי נוסחת החלוקה בעמ׳ 21, מחסרים אותו ממאה אחוזים.",
+      r`p_2=100\%-p_1`,
+      r`p_2\approx100\%-51.52\%`,
+      r`p_2\simeq48.48\%`),
+    step("בודקים את הסכום",
+      "לשנאי הראשון מתח קצר קטן יותר באותו הספק נקוב, ולכן חלקו עולה מעט על חצי.",
       r`51.52\%+48.48\%=100\%`));
 
   add(4, [

@@ -1,6 +1,6 @@
-import { labTask, attachScans, playLab } from './fault-lab.mjs?v=10';
-import { readWork, readIndependent } from './fault-work.mjs?v=5';
-import { readChapter } from './fault-chapters.mjs?v=7';
+import { labTask, attachScans, playLab } from './fault-lab.mjs?v=11';
+import { readWork, readIndependent } from './fault-work.mjs?v=6';
+import { readChapter } from './fault-chapters.mjs?v=8';
 
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
 const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;
@@ -336,8 +336,8 @@ const chapters = [
   {name:'קיץ 2018', title:'קצר בנקודה K', items:['solo'], source:'network', start:'לנסות לבד · קיץ 2018'},
   {name:'קיץ 2018', title:'מ־K ל־L ולזרם ההלם ב־M', items:['lines','reflect','atM','shock'],
     source:'network', start:'ממשיכים לנקודה L'},
-  {name:'אביב 2023', title:'עמידות דינמית של BB2', items:['paths','dynamic'],
-    source:'station', start:'לעמידות דינמית · אביב 2023'}
+  {name:'אביב 2023', title:'מהיגב הגנרטור לעמידות של BB2', items:['generators','transformers','paths','dynamic'],
+    source:'station', start:'שני גנרטורים ושני שנאים · אביב 2023'}
 ];
 const steps = chapters.flatMap(({items},chapter) => {
   const count = list => list.filter(item => item.lab !== 'xt').length;

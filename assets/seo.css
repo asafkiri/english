@@ -59,6 +59,11 @@
   .seo-page .bank-content { padding: .5rem; }
   .seo-control { flex-basis: 100%; }
 }
+@media screen and (max-width: 350px) {
+  /* Leave room for the formula help button on narrow exam pages. */
+  .seo-page .bank-exercise .worked-body > .formula-row { margin-inline: -.375rem; }
+  .seo-page .bank-exercise .worked-body > .formula-row .formula-trigger .katex { font-size: .94em; }
+}
 @media print {
   .seo-header, .seo-open, .seo-footer, .seo-skip, .seo-control-hint { display: none; }
   .seo-page main { max-width: none; padding: 0; }

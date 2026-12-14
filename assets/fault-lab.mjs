@@ -1,4 +1,4 @@
-import { chapterTask } from "./fault-chapters.mjs?v=7";
+import { chapterTask } from "./fault-chapters.mjs?v=8";
 // Geometry belongs to the teaching overlay. The underlying scans, worked numbers
 // and full answers are the exam cards already in the lesson.
 const raw = String.raw;
@@ -271,7 +271,6 @@ export function labTask(key, v, tex, pageLink) {
   const ohms = value => Number((Number(value)/1000).toPrecision(9));
   const u = chip('U_n',v.u+' V'), sn = chip('S_n',Number(v.sn)/1000+' kVA');
   const loss = chip(raw`\Delta P_{cu}`,v.p+' W');
-  const milli = value => `${ohms(value)} Ω = ${value} mΩ`;
   const helpUnits = 'הצבה בוולט ובוולט־אמפר נותנת אוהם. הכפל באלף מציג את התוצאה במיליאוהם.';
   const givens = {
     xs: () => ({
@@ -280,8 +279,10 @@ export function labTask(key, v, tex, pageLink) {
         film(excerpt('grid','הספק הקצר של רשת ההזנה')+data(chip('S_k',v.sk+' MVA'),u),[
           ['מאתרים את הספק הקצר',raw`X_s=\frac{U_n^2}{S_k}`],
           ['מציבים את מתח הלוח',raw`X_s=\frac{${v.u}^2}{S_k}`],
-          ['מציבים את ההספק בוולט־אמפר',raw`X_s=\frac{${v.u}^2}{${v.sk}\cdot10^6}`]
-        ],'כופלים באלף כדי לקבל מיליאוהם',milli(v.xs)),
+          ['מציבים את ההספק בוולט־אמפר',raw`X_s=\frac{${v.u}^2}{${v.sk}\cdot10^6}`],
+          ['תוצאת החישוב באוהם',raw`X_s=${ohms(v.xs)}\ \Omega`],
+          ['ממירים למיליאוהם: כופלים את הערך באלף',raw`X_s=${ohms(v.xs)}\cdot1000`]
+        ],'היגב הרשת במיליאוהם',`${v.xs} mΩ`),
       guideHtml: guide('בראש העמוד, תחת ״הזנה״.',raw`X_s=\frac{U_n^2}{S_k}`,
         `${helpUnits} במעגל התמורה רושמים ${math('j'+v.xs)} מיליאוהם.`),
       more:clue(voltage,'הספק הקצר מופיע בתחילת השאלה. מתח הלוח מופיע בשורה שלפני טבלת העומסים.')
@@ -293,33 +294,37 @@ export function labTask(key, v, tex, pageLink) {
           data(sn,chip('U_{k\\%}',v.uk+'%'),u),[
           ['מאתרים את הספק השנאי',raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`],
           ['מציבים את אחוז מתח הקצר ומשאירים 100 במכנה',raw`Z_{TR}=\frac{${v.uk}\cdot U_n^2}{100\cdot S_n}`],
-          ['מציבים את המתח ואת ההספק',raw`Z_{TR}=\frac{${v.uk}\cdot ${v.u}^2}{100\cdot ${v.sn}}`]
-        ],'זה גודל עכבת השנאי',milli(v.zt)),
+          ['מציבים את המתח ואת ההספק',raw`Z_{TR}=\frac{${v.uk}\cdot ${v.u}^2}{100\cdot ${v.sn}}`],
+          ['תוצאת החישוב באוהם',raw`Z_{TR}=${ohms(v.zt)}\ \Omega`],
+          ['ממירים למיליאוהם: כופלים את הערך באלף',raw`Z_{TR}=${ohms(v.zt)}\cdot1000`]
+        ],'גודל עכבת השנאי במיליאוהם',`${v.zt} mΩ`),
       guideHtml: guide('תחת ״שנאי״, בשורה עם אחוז מתח הקצר הכולל.',raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
-        `בפתרון ${math('|Z_T|')} הוא גודל עכבת השנאי. ${helpUnits}`)
+        `בשורה זו ${math('Z_{TR}')} מציין את גודל העכבה. ${helpUnits}`)
     }),
     rt: () => ({
       title: `איך מוצאים את התנגדות השנאי ${tr('R')}?`,
       body: `<p>להתנגדות דרושים הפסדי הנחושת בעומס נקוב. הפסדי הריקם שייכים לחישוב אחר.</p>` +
         film(excerpt('copper','הפסדי הנחושת הנקובים')+data(loss,sn,u),[
           ['מאתרים את הפסדי הנחושת',raw`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`],
-          ['מעלים את ההספק בריבוע',raw`R_{TR}=\frac{${v.p}\cdot U_n^2}{${v.sn}^2}`],
-          ['גם את המתח מעלים בריבוע',raw`R_{TR}=\frac{${v.p}\cdot${v.u}^2}{${v.sn}^2}`]
-        ],'זאת התנגדות השנאי',milli(v.rt)),
+          ['מעלים את ההספק בריבוע',raw`R_{TR}=\frac{${v.p}\cdot U_n^2}{(${v.sn})^2}`],
+          ['גם את המתח מעלים בריבוע',raw`R_{TR}=\frac{${v.p}\cdot${v.u}^2}{(${v.sn})^2}`],
+          ['תוצאת החישוב באוהם',raw`R_{TR}=${ohms(v.rt)}\ \Omega`],
+          ['ממירים למיליאוהם: כופלים את הערך באלף',raw`R_{TR}=${ohms(v.rt)}\cdot1000`]
+        ],'התנגדות השנאי במיליאוהם',`${v.rt} mΩ`),
       guideHtml:guide('תחת ״שנאי״, בשורה עם הפסדי הנחושת.',raw`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`,
-        `הסימון ${math('P_{cu}')} בפתרון מציין את אותם הפסדי נחושת. ${helpUnits}`),
+        `את הפסדי הנחושת מציבים בוואט. ${helpUnits}`),
       more:clue(excerpt('power','ההספק הנקוב'),'במכנה משתמשים בהספק הנקוב של השנאי.')
     }),
     xt: () => ({
       title: `מה היגב השנאי ${tr('X')}?`,
       body: `<p>כבר מצאנו את גודל העכבה ואת ההתנגדות. להשלמת עכבת השנאי חסר ההיגב.</p>` +
         film(triangle(v),[
-          ['נוסחת היגב השנאי מעמ׳ 12',raw`X_{TR}=\sqrt{|Z_{TR}|^2-R_{TR}^2}`],
+          ['נוסחת היגב השנאי מעמ׳ 12',raw`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`],
           ['מציבים במיליאוהם',raw`X_{TR}=\sqrt{${v.zt}^2-${v.rt}^2}`],
           ['היגב השנאי',raw`X_{TR}\approx ${v.xt}\ \mathrm{m\Omega}`]
         ],'עכבת השנאי לשלב הבא',math(raw`Z_{TR}\approx ${v.rt}+j${v.xt}`)+' mΩ'),
       guideHtml:guide('תחת ״שנאי״, בשורה האחרונה של הנוסחאות.',raw`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,
-        'כאן משתמשים בגודל העכבה. בפתרון האות T מציינת את השנאי שמסומן בנוסחאון באותיות TR.')
+        'בשורה הזאת מציבים את גודל העכבה ואת ההתנגדות באותן יחידות.')
     }),
     zk: () => ({
       title: `מה גודל עכבת הקצר ${math('|Z_k|')}?`,
