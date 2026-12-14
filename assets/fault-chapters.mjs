@@ -166,8 +166,25 @@ export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
   if (key === 'thermal') {
     const current = result.match(/([\d.]+)\s*kA/)?.[1];
     const heat = find('I_k^2')?.split('\\approx');
-    const seconds = heat?.[1]?.match(/cdot\s*(\d+)/)?.[1];
-    if (!current || !seconds || !heat[2]) return null;
+    const seconds = heat?.[1]?.match(/\\cdot\s*(\d+(?:\.\d+)?)\s*$/)?.[1];
+    const rounded = heat?.[2]?.match(/^\s*(\d+)\b/)?.[1];
+    const comparison = find('I_{\\mathrm{cw}');
+    // Only equal one-second intervals allow this direct comparison.
+    if (!current || seconds !== '1' || !rounded || !comparison) return null;
+    const section = raw`A=\sqrt{\frac{\boxed{I_K^2\cdot t}}{k^2}}`;
+    const unit = raw`(\mathrm{kA})^2\!\cdot\!\mathrm{s}`;
+    const amps = Number(current)*1000;
+    const grouped = n => n.toLocaleString('en-US',{maximumFractionDigits:6}).replaceAll(',',raw`\,`);
+    const beforeRounding = grouped(Number(current)**2);
+    const units = `<details class="fi-units"><summary>למה קילו ולא מגה?</summary>
+      <div class="fi-reference"><p>נחשב פעמיים עם הזרם המעוגל מסעיף א׳ ועם אותו זמן של שנייה אחת.</p>
+      <strong>בקילו־אמפר</strong>
+      <div class="fi-equation" dir="ltr">${math(raw`${current}^2\cdot1=${beforeRounding}`)}</div>
+      <strong>באמפר</strong>
+      <div class="fi-equation" dir="ltr">${math(raw`${grouped(amps)}^2\cdot1=${grouped(amps**2)}`)}</div>
+      <p>בשורה השנייה הכפלנו את המספר באלף לפני שהעלינו בריבוע. לכן קיבלנו מספר גדול פי מיליון.</p>
+      <p>כשכותבים ${math(raw`\mathrm{kA}^2`)} מתכוונים ל־${math(raw`(\mathrm{kA})^2`)}. המיליון כבר כלול ביחידה. אילו כתבנו ${math(raw`(\mathrm{MA})^2`)}, היינו מעלים את המיליון עצמו בריבוע.</p></div>
+    </details>`;
     const bus = art(143,'פס צבירה מחבר את המפסק הראשי לארבעה לוחות. הקצר נמצא על הפס. פס הזמן מציג את משך הקצר עד הניתוק.',
       `<path d="M22 39H55m38 0H298M55 39l38 -19"/>
        <path stroke-width="9" d="M111 39H298"/>
@@ -179,21 +196,26 @@ export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
        <path d="M22 108H298" stroke="var(--border)" stroke-width="6"/>
        ${trace(1,'M22 108H298','var(--amber)',6)}
        ${label(23,135,'0')}${label(291,135,seconds+' s')}`);
-    return screen('האם פסי הצבירה יעמדו בחום?',
-      'פס צבירה הוא מוליך משותף שמחלק חשמל לכמה יציאות בלוח. בזמן קצר הזרם מחמם אותו עד שהמפסק מנתק. בסעיף ד׳ בודקים כמה חום הפס צריך לשאת.',
-      bus,[['חוזרים לזרם הקצר מסעיף א׳, לפני בחירת המפסק',raw`I_{k,\max}\approx ${current}\ \mathrm{kA}`],
-       ['מהשאלה לוקחים את משך הקצר המרבי',raw`t=${seconds}\ \mathrm{s}`],
-       ['ההשפעה התרמית גדלה עם ריבוע הזרם והזמן',heat[0]+'\\approx'+heat[1]],
-       ['זה הערך שמשווים ליכולת הפס באותן יחידות','I_k^2t\\approx'+heat[2]],
-       ['כאן גם דירוג הפס וגם משך הקצר הם לשנייה אחת',find('I_{\\mathrm{cw}')]],
-      'הדירוג התרמי המינימלי לשנייה אחת',math(raw`I_{\mathrm{cw},1s}\ge ${current}\ \mathrm{kA}`),
-      guide('בעמ׳ 14, בפרק פסי צבירה, מופיע הביטוי התרמי בתוך נוסחת שטח החתך.',
-        raw`A=\frac{\sqrt{I_k^2t}}{k}`,
-        'השאלה מבקשת דירוג זרם למשך זמן. מהקשר התרמי מקבלים את תנאי ההשוואה שלמטה. Icw הוא זרם העמידה לזמן קצר של הציוד.'+
-        '<br>'+math(raw`I_{\mathrm{cw}}^2t_{\mathrm{rated}}\ge I_k^2t_{\mathrm{fault}}`)+
-        '<br>אפשר להשוות ישירות בין הזרמים רק כששני הזמנים שווים.',[14]),
-      clue(factory('612 1409 1080 117','עמידות תרמית של פסי הצבירה, קצר למשך שנייה לכל היותר'),
-        'המילים ״עמידות תרמית״ והזמן בסוגריים מפנות לחימום. כושר הניתוק שנבחר למפסק הוא דירוג אחר.'));
+    return screen('באיזה זרם צריכים פסי הצבירה לעמוד?',
+      `זרם הקצר מחמם את הפס עד שהמפסק מנתק. בסעיף ד׳ מחפשים את זרם העמידה ${math(raw`I_{\mathrm{cw}}`)} של הפס למשך שנייה אחת.`,
+      bus,[
+        ['זרם הקצר שחישבנו בסעיף א׳',raw`I_{k,\max}\approx ${current}\ \mathrm{kA}`],
+        ['משך הקצר המרבי בסוף סעיף ד׳',raw`t=${seconds}\ \mathrm{s}`],
+        ['עמ׳ 14 בנוסחאון · בנוסחת שטח החתך לוקחים רק את החלק המסומן',section],
+        ['מדד החימום הוא ריבוע הזרם כפול הזמן',raw`\begin{aligned}I_k^2t&\approx ${heat[1]}\\&=${beforeRounding}\\&\approx ${rounded}\,${unit}\end{aligned}`],
+        ['גם האלף של קילו־אמפר עולה בריבוע',raw`(1\,\mathrm{kA})^2=(10^3\,\mathrm A)^2=10^6\,\mathrm A^2`],
+        ['אותו מדד חימום בשתי יחידות',raw`${rounded}\,${unit}=${rounded}\cdot10^6\,\mathrm A^2\!\cdot\!\mathrm s`],
+        [`כדי לחזור לזרם מחלקים בזמן ומוציאים שורש. משתמשים בערך לפני העיגול ל־${rounded}`,raw`\sqrt{\frac{${beforeRounding}}{${seconds}}}=${current}\,\mathrm{kA}`],
+        ['שני הזמנים שווים. זרם העמידה של הפס צריך להיות לפחות בגודל זרם הקצר',comparison]
+      ],'תשובה לסעיף ד׳ · זרם העמידה הנדרש לשנייה אחת',math(raw`I_{\mathrm{cw},1s}\ge ${current}\ \mathrm{kA}`),
+      guide('בעמ׳ 14, בפרק <strong>״פסי צבירה״</strong>, חפשו מתחת לציורים את הכותרת <strong>״עמידות בהלם טרמי״</strong>. זו הנוסחה הראשונה.',
+        section,
+        `במונה שבתוך השורש מופיע ${math('I_K^2 t')}. הזרם ${math('I_K')} הוא זרם הקצר, ו־${math('t')} הוא הזמן עד הניתוק. אילו ביקשו שטח חתך ${math('A')}, היינו משתמשים בנוסחה כולה ומציבים זרם באמפר.</p>
+        <p><strong>איך עוברים להשוואה שלמדנו בכיתה?</strong> יכולת הפס צריכה להיות לפחות כמו דרישת הקצר. זרם העמידה שסומן על הלוח ${math('I_{th}')} מסומן כאן ${math(raw`I_{\mathrm{cw}}`)}.</p>
+        <div class="fi-equation" dir="ltr">${math(raw`I_{\mathrm{cw}}^2\cdot t_{\mathrm{rated}}\ge I_k^2\cdot t_{\mathrm{fault}}`)}</div>
+        <p>מציבים שנייה אחת בשני האגפים ומוציאים שורש. אם הזמנים שונים, משווים את המכפלות המלאות.`,[14]),
+      units+clue(factory('612 1409 1080 117','עמידות תרמית של פסי הצבירה, קצר למשך שנייה לכל היותר'),
+        'השורה בסוגריים קובעת את משך הקצר. את הזרם לוקחים מחישוב הקצר בסעיף א׳, לפני בחירת המפסק.'));
   }
   const transformers = (overlay='') => factory('346 1645 568 122','ההספק הנקוב ומתח הקצר של שני השנאים בסעיף ה׳',overlay);
   if (key === 'backup') {

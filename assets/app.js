@@ -476,20 +476,22 @@
     root.querySelector('.lesson-actions').append(studyShare.page('שיתוף השיעור',
       `${topic.title} · שיעור ${lesson.n} · ${lesson.title}`, lessonHref(topic, lesson)));
     const intro = root.querySelector('.fault-launch');
-    if (intro) {
-      root.querySelector('.lesson-head').after(intro);
-      intro.addEventListener('click', async () => {
-        if (intro.disabled) return;
+    if (intro) root.querySelector('.lesson-head').after(intro);
+    for (const launch of root.querySelectorAll('.fault-launch, [data-fault-step]')) {
+      launch.addEventListener('click', async () => {
+        if (launch.disabled) return;
         const startingHash = location.hash;
-        intro.disabled = true;
+        launch.disabled = true;
         try {
-          const { openFaultIntro } = await import('./fault-intro.mjs?v=11');
-          if (root.isConnected && location.hash === startingHash) openFaultIntro(root, intro, tex, questionLoads);
+          const { openFaultIntro } = await import('./fault-intro.mjs?v=12');
+          if (root.isConnected && location.hash === startingHash && !root.querySelector('.fault-intro[open]')) {
+            openFaultIntro(root, launch, tex, questionLoads);
+          }
         } catch (error) {
           console.warn('Fault exercise unavailable', error);
-          intro.textContent = 'השיעור הפרטי לא נטען. לחצו כדי לנסות שוב';
+          launch.textContent = 'השיעור הפרטי לא נטען. לחצו כדי לנסות שוב';
         } finally {
-          intro.disabled = false;
+          launch.disabled = false;
         }
       });
     }
@@ -790,7 +792,7 @@
   function goToPlace(place) {
     const el = place && document.getElementById(place);
     if (!el || place === 'lesson-top') { window.scrollTo(0, 0); return; }
-    if (el.matches('.fault-launch')) { el.click(); return; }
+    if (el.matches('.fault-launch, [data-fault-step]')) { el.click(); return; }
     for (let p = el.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
     if (el.tagName === 'DETAILS') el.open = true;
     el.scrollIntoView({ block: 'start' });

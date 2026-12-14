@@ -455,7 +455,7 @@ html:has(.fault-intro[open]) { overflow: hidden; }
   .fi-step .fi-next:hover, .fi-step .fi-watch:hover { background: #07524c; }
 }
 @media print {
-  .fault-launch, .fault-intro, .fault-intro::backdrop { display: none !important; }
+  .fault-launch, [data-fault-step], .fault-intro, .fault-intro::backdrop { display: none !important; }
   html:has(.fault-intro[open]) { overflow: visible; }
 }
 

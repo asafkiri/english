@@ -89,6 +89,28 @@ test('summer 2023 B–F follow the bank table, the compensated load and the orig
   assert.equal(labTask('thermal',{chapter:true,lines:[],result:''},tex,String),null);
 });
 
+test('part D highlights the printed numerator, squares kA as a unit and answers in current for one second',()=>{
+  const data = readChapter('thermal',summer);
+  const {body,guideHtml,more} = labTask('thermal',data,tex,n=>'#page='+n);
+  const current = readChapter('paths',summer).result.match(/([\d.]+)\s*kA/)[1];
+  const heat = Math.round(Number(current)**2);
+  const expression = String.raw`A=\sqrt{\frac{\boxed{I_K^2\cdot t}}{k^2}}`;
+  for (const html of [body,guideHtml]) assert.ok(html.includes(expression));
+  assert.match(guideHtml,/עמידות בהלם טרמי/);
+  assert.match(guideHtml,/#page=14/);
+  const [steps,answer] = body.split('data-final');
+  assert.ok(steps.includes(String.raw`${heat}\,(\mathrm{kA})^2\!\cdot\!\mathrm{s}=${heat}\cdot10^6`));
+  assert.ok(steps.indexOf(expression)<steps.indexOf(String.raw`${current}^2\cdot1`));
+  assert.ok(steps.includes(String.raw`\sqrt{\frac{${(Number(current)**2).toFixed(6)}}{1}}=${current}`));
+  assert.ok(answer.includes(current) && answer.includes('kA') && !answer.includes(String(heat)));
+  assert.match(more,/למה קילו ולא מגה/);
+  assert.ok(more.replaceAll(String.raw`\,`,"").includes(String(Math.round((Number(current)*1000)**2))));
+  for (const seconds of ['2','1.5']) {
+    const changed = data.lines.map(s=>s.replace('cdot1','cdot'+seconds));
+    assert.equal(labTask('thermal',{...data,lines:changed},tex,String),null);
+  }
+});
+
 test('2018 follows the parallel lines through M and spring 2023 uses the two paths to BB2',()=>{
   const base = 1.1/Math.sqrt(3);
   const l = 0.1*161**2/25+0.08*161**2/10+1.75;

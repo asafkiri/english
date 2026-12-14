@@ -1,6 +1,6 @@
-import { labTask, attachScans, playLab } from './fault-lab.mjs?v=5';
+import { labTask, attachScans, playLab } from './fault-lab.mjs?v=6';
 import { readWork, readIndependent } from './fault-work.mjs?v=4';
-import { readChapter } from './fault-chapters.mjs?v=2';
+import { readChapter } from './fault-chapters.mjs?v=3';
 
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
 const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;
@@ -594,5 +594,6 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
   }, {once: true});
   root.append(dialog);
   dialog.showModal();
-  show(0);
+  const target = launch.dataset.faultStep;
+  show(target ? Math.max(0,steps.findIndex(s => s.spec.lab === target)) : 0);
 }

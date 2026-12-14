@@ -15,6 +15,8 @@ test('lesson 8 intro links to the interactive route and uses the shared exam dat
   const bank = await lessonQuestion('2023-summer-a-1');
   assert.match(raw, /id="first-steps"[^>]+aria-haspopup="dialog"/);
   assert.match(reading, /id="first-steps" href="\.\.\/\.\.\/#\/power-systems\/8\/first-steps"/);
+  assert.match(raw, /data-fault-step="thermal" id="thermal-demo"/);
+  assert.match(reading, /id="thermal-demo" href="\.\.\/\.\.\/#\/power-systems\/8\/thermal-demo"/);
   assert.match(intro, /data-exam-question="2023-summer-a-1"/);
   assert.doesNotMatch(intro, /27\.585|\/originals\/|worked-example/);
   assert.match(bank, /q1-p2\.webp"[^>]+width="1702" height="1914"/);
