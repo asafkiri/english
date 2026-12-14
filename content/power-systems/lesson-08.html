@@ -52,7 +52,10 @@
     <tbody>
       <tr><td><span class="tex">I_n</span></td><td>הזרם הנקוב של המפסק</td><td>A</td></tr>
       <tr><td><span class="tex">I_k</span></td><td>זרם הקצר הצפוי בנקודה שנבחרה</td><td>A או kA</td></tr>
-      <tr><td><span class="tex">I_{cu}</span></td><td>כושר ההפסקה המרבי של המפסק במתח נתון</td><td>kA</td></tr>
+      <tr><td><span class="tex">I_{kmax}</span></td><td>זרם הקצר המרבי הצפוי בנקודה. בנוסחאון הוא נקרא ״זרם קצר מקסימלי״</td><td>A או kA</td></tr>
+      <tr><td><span class="tex">I_{cu}</span></td><td>כושר הניתוק המרבי במתח נתון, לפי מפרט המפסק</td><td>kA</td></tr>
+      <tr><td><span class="tex">I_b</span></td><td>זרם העבודה הממושך של העומס</td><td>A</td></tr>
+      <tr><td><span class="tex">U_n</span></td><td>המתח הנקוב בין הפאזות בנקודת הקצר</td><td>V</td></tr>
       <tr><td><span class="tex">Z_k</span></td><td>העכבה השקולה של מסלול הקצר</td><td>Ω</td></tr>
     </tbody>
   </table></div>
@@ -79,7 +82,7 @@
   <h3>מה מציבים בחוק אוהם?</h3>
   <p>בקצר תלת־מופעי סימטרי מחשבים מופע אחד. <span class="tex">U_n</span> הוא המתח השלוב בנקודת הקצר. מחלקים אותו ב־<span class="tex">\sqrt{3}</span> כדי לקבל את מתח המופע, ואז מחלקים בגודל העכבה למופע.</p>
   <div class="tex-block">I_{k,3\phi}=\frac{U_n}{\sqrt{3}\,|Z_k|}</div>
-  <p id="voltage-factor"><strong>לחישוב הזרם המרבי</strong> מציבים בנוסחת הקורס מתח גבוה ב־10%. זה מקור המקדם 1.1.</p>
+  <p id="voltage-factor"><strong>לחישוב הזרם המרבי</strong> מציבים בנוסחת הקורס מתח גבוה ב־10%. זה מקור המקדם 1.1. בנוסחאון מסמנים את זרם הקצר המרבי <span class="tex">I_{kmax}</span> ובפתרון <span class="tex">I_{k,\max}</span>. שני הסימונים מתארים את אותו זרם.</p>
   <div class="tex-block">I_{k,\max}=\frac{1.1\,U_n}{\sqrt{3}\,|Z_k|}</div>
   <p class="note"><strong>דגש מהכיתה.</strong> כשמבקשים זרם קצר תלת־מופעי בלי הנחיה נוספת, פותרים בקורס עם מקדם 1.1. כשמוגדר מתח מסוים, מציבים אותו בהתאם לשאלה. באביב 2023 מופיעות בפתרון שתי התוצאות זו ליד זו. גורם המתח נכנס לחישוב פעם אחת.</p>
   <p class="source">נוסחאון מה״ט, פברואר 2026, עמ׳ 11, תחת ״זרם קצר תמידי״, שורות קצר תלת־מופעי וזרם קצר מקסימלי.</p>

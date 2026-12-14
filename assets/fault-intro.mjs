@@ -1,3 +1,34 @@
+// Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
+const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;
+const ik = symbol('I', 'K'), max = symbol('I', 'kmax'), cu = symbol('I', 'cu'), ib = symbol('I', 'b');
+const un = symbol('U', 'n'), zk = symbol('Z', 'k'), xs = symbol('X', 's'), ztr = symbol('Z', 'TR');
+
+const booklet = 'https://www.guyai.co.il/formulas/mahat/nusachon-mahat-maarachot-hespek-97162-97164.pdf';
+const pageLink = page => `<a href="${booklet}#page=${page}" target="_blank" rel="noopener noreferrer">עמ׳ ${page} ↗</a>`;
+
+function formulaGuide(item, tex) {
+  const voltage = item.guide === 'voltage';
+  const final = item.compare === 'bank';
+  const pages = voltage || final ? '11–12' : '11';
+  const focus = voltage ? 'U_n' : 'I_{kmax}';
+  const formula = 'I_{kmax}=\\frac{1.1\\cdot U_n}{\\sqrt{3}\\cdot Z_k}';
+  const highlighted = formula.replace(focus, '\\boxed{' + focus + '}');
+  return `<details class="fi-guide">
+    <summary><span>${final ? 'איך חישבו את הזרם?' : 'איפה בנוסחאון?'}</span> <small>עמ׳ <bdi dir="ltr">${pages}</bdi></small></summary>
+    <div class="fi-reference">
+      <p>בתחתית עמ׳ 11, תחת ״זרם קצר תמידי״, חפשו את השורה <strong>״זרם קצר מקסימלי״</strong>.</p>
+      <div class="fi-equation" dir="ltr">${tex(highlighted, true)}</div>
+      ${item.guide === 'start' ? `<p>${ik} הוא זרם הקצר התמידי. התוספת <bdi>max</bdi> מציינת שמחפשים את הערך המרבי.</p>` : ''}
+      ${voltage || final ? `<p>${un} הוא המתח בין הפאזות בנקודת הקצר. ${zk} הוא גודל העכבה של מסלול הקצר.</p>
+        <p>בעמ׳ 12 מוצאים את היגב הרשת ${xs} תחת ״הזנה״ ואת עכבת השנאי ${ztr} תחת ״שנאי״.</p>` :
+        `<p>את זרם הקצר המרבי ${max} מחשבים. את כושר הניתוק ${cu} קוראים במפרט המפסק לפי מתח העבודה.</p>`}
+      ${item.guide === 'exam' ? `<p>${ib} הוא זרם העבודה הממושך. הסימון מופיע בספר חוק ותקנות החשמל, תקנות העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך, תקנה 6(א), עמ׳ 372–373.</p>` : ''}
+      ${final ? `<p>בפתרון ${symbol('I', 'k,max')} הוא אותו זרם. הסימן <bdi dir="ltr">|${zk}|</bdi> מציין שמציבים את גודל העכבה.</p><div class="tex-block" data-substitution></div>` : ''}
+      <footer>נוסחאון מה״ט · פברואר 2026 · PDF<br>${pageLink(11)}${pages === '11' ? '' : ' · ' + pageLink(12)}</footer>
+    </div>
+  </details>`;
+}
+
 // The first two questions use the class example. The last three refer to
 // the scan and the worked answer already loaded in this lesson.
 const circuit = `
@@ -37,8 +68,8 @@ const circuit = `
         <path d="M69 41h14m-14 5h14" stroke="#9ee1d7"/>
       </g>
     </svg>
-    <div>בקצר צפויים<strong><bdi>20.5 kA</bdi></strong></div>
-    <div>המפסק מנתק עד<strong><bdi>15 kA</bdi></strong></div>
+    <div>זרם קצר מרבי<strong><bdi dir="ltr">${max} = 20.5 kA</bdi></strong></div>
+    <div>כושר ניתוק<strong><bdi dir="ltr">${cu} = 15 kA</bdi></strong></div>
   </div>`;
 
 // A single slow-motion sequence. Keep the final comparison visible until replay.
@@ -185,7 +216,7 @@ const law = `
     <p>בספר חוק ותקנות החשמל, עמ׳ 375, תקנות העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך, פרק ד׳, תקנה 9(ב).</p>
     <blockquote>״כושר ההפסקה של מבטח, יהיה <strong>גדול</strong> מזרם הקצר המרבי הצפוי לעבור דרכו״</blockquote>
     <p>״כושר הפסקה״ הוא כושר הניתוק של המפסק. בתרגיל אין הגנת גיבוי, לכן משווים כך</p>
-    <p dir="ltr"><strong>I<sub>cu</sub> &gt; I<sub>k,max</sub></strong></p>
+    <p dir="ltr"><strong>${cu} &gt; ${max}</strong></p>
     <p>בהמשך התקנה מפורטים התנאים לחריג כשיש מבטח נוסף במעלה המעגל.</p>
     <a href="https://www.gov.il/BlobFolder/legalinfo/flammability_regulations/he/FlammabilityRegulations.pdf#page=6" target="_blank" rel="noopener noreferrer">לתקנה בפרסום הרשמי ↗</a>
   </details>`;
@@ -193,22 +224,23 @@ const law = `
 const questions = [
   {
     title: 'האם המפסק יכול לנתק את הקצר?',
+    guide: 'start',
     body: '<p>כששני חוטים במתחים שונים נוגעים זה בזה, נוצר קצר. הזרם מזנק והמפסק צריך לעצור אותו.</p>' + circuit,
     options: ['כן', 'לא'],
     correct: 1,
     hint: 'איזה מספר גדול יותר, מה שצפוי לעבור במפסק או מה שהוא מסוגל לנתק?',
     responses: [
       'המפסק מיועד לנתק עד <bdi>15 kA</bdi>. כאן הזרם עלול להגיע ל־<bdi>20.5 kA</bdi>. ננסה שוב?',
-      'נכון. הזרם הצפוי גדול ממה שהמפסק מסוגל לנתק. ליכולת הזאת קוראים <strong>כושר ניתוק</strong>.'
+      `נכון. זרם הקצר המרבי ${max} גדול מכושר הניתוק ${cu} של המפסק.`
     ],
     more: `<details><summary>למה זה חשוב?</summary>
       <p>כשהמגעים במפסק נפרדים, הזרם עוד יכול לעבור באוויר ביניהם בקשת חשמלית. המפסק צריך לכבות את הקשת. אם הזרם גדול מכושר הניתוק שלו, הוא עלול להינזק והזרם עלול להמשיך לזרום.</p></details>`
   },
   {
-    title: 'מהו כושר הניתוק הקטן ביותר שמתאים?',
+    title: `מהו כושר הניתוק ${cu} הקטן ביותר שמתאים?`,
     compare: 20.5,
     nextLabel: 'נעבור לשאלת מה״ט',
-    body: `<p>כל המפסקים כאן מיועדים לאותו מתח. זרם הקצר המרבי הצפוי הוא <strong><bdi>20.5 kA</bdi></strong>.</p>`,
+    body: `<p>כל המפסקים מיועדים לאותו מתח. זרם הקצר המרבי הוא <strong><bdi dir="ltr">${max} = 20.5 kA</bdi></strong>.</p>`,
     options: ['15 kA', '25 kA', '36 kA'],
     correct: 1,
     hint: 'מתחילים בערך הקטן ומחפשים את הראשון שגדול מ־20.5.',
@@ -221,6 +253,7 @@ const questions = [
   },
   {
     title: 'איזה זרם נצטרך לחשב?',
+    guide: 'exam',
     body: `<p>מה״ט קיץ 2023, מועד א׳ · שאלה 1, סעיף א׳</p>
       <div class="fi-scan" hidden>
         <svg viewBox="774 1164 790 68" role="img" aria-label="סעיף א׳ מבקש את כושר הניתוק של המפסק הראשי במתקן">
@@ -234,16 +267,17 @@ const questions = [
         </svg>
       </div>
       <p class="fi-fallback">בסעיף א׳ מבקשים את כושר הניתוק של המפסק הראשי.</p>`,
-    options: ['זרם הקצר המרבי בלוח', 'זרם העבודה הרגיל של המפעל'],
+    options: [`זרם הקצר המרבי בלוח ${max}`, `זרם העבודה הממושך ${ib}`],
     correct: 0,
     hint: 'שימו לב למילים ״כושר הניתוק״. מתי המפסק צריך לעצור את הזרם הגדול ביותר?',
     responses: [
-      'נכון. המילים ״כושר הניתוק״ מכוונות לזרם הקצר המרבי שיעבור דרך המפסק.',
-      'טבלת העומסים מתארת עבודה רגילה. כאן שואלים מה המפסק יוכל להפסיק בזמן תקלה.'
+      `נכון. כדי לבחור את כושר הניתוק ${cu} מחשבים את זרם הקצר המרבי ${max}.`,
+      `טבלת העומסים עוזרת למצוא את זרם העבודה ${ib}. כאן שואלים מה המפסק יוכל להפסיק בזמן תקלה.`
     ]
   },
   {
-    title: 'באיזה מתח נחשב את הקצר בלוח?',
+    title: `איזה מתח ${un} נציב בנוסחה?`,
+    guide: 'voltage',
     body: `<p>השנאי מחבר בין שתי רמות מתח. המפסק הראשי נמצא בלוח של המפעל.</p>
       ${supply}`,
     options: ['33 kV', '400 V'],
@@ -251,13 +285,13 @@ const questions = [
     hint: 'מאתרים את המפסק ובוחרים את המתח בצד שלו בשנאי.',
     responses: [
       'זה מתח הרשת לפני השנאי. בדקו מה המתח בצד שמזין את לוח המפעל.',
-      'נכון. הקצר בלוח של 400 וולט, ולכן גם את עכבות הרשת והשנאי מחשבים ביחס לצד הזה.'
+      `נכון. הקצר בלוח המפעל, ולכן <bdi dir="ltr">${un} = 400 V</bdi>. גם את עכבות הרשת והשנאי מחשבים בצד הזה.`
     ]
   },
   {
-    title: 'איזה כושר ניתוק מתאים ללוח?',
-    body: `<p>לפי הפתרון לסעיף א׳, זה זרם הקצר המרבי בלוח של <bdi>400 V</bdi>.</p>
-      <div class="fi-number"><bdi data-current></bdi></div>`,
+    title: `איזה כושר ניתוק ${cu} מתאים ללוח?`,
+    body: `<p>בלוח המפעל <bdi dir="ltr">${un} = 400 V</bdi>. בסעיף א׳ קיבלנו את זרם הקצר המרבי</p>
+      <div class="fi-number" dir="ltr">${max} = <bdi data-current></bdi></div>`,
     compare: 'bank',
     options: ['36 kA', '25 kA'],
     correct: 0,
@@ -270,7 +304,7 @@ const questions = [
   }
 ];
 
-export function openFaultIntro(root, launch) {
+export function openFaultIntro(root, launch, tex) {
   const exam = root.querySelector('[data-exam-question="2023-summer-a-1"]');
   const dialog = document.createElement('dialog');
   dialog.className = 'fault-intro';
@@ -301,6 +335,7 @@ export function openFaultIntro(root, launch) {
       <div class="fi-options">${item.options.map(label => `<button type="button"><bdi>${label}</bdi></button>`).join('')}</div>
       <button type="button" class="fi-hint" aria-expanded="false">רמז קטן</button>
       <div class="fi-note" role="status"></div>
+      ${formulaGuide(item, tex)}
       ${item.more || ''}
       <div class="fi-actions" hidden>
         <button type="button" class="btn fi-next">${last ? 'לשאלה המלאה במה״ט' : item.nextLabel || 'הבנתי, ממשיכים'}</button>
@@ -332,7 +367,7 @@ export function openFaultIntro(root, launch) {
       const result = part?.querySelector('.worked-result .worked-answer-text bdi');
       const kiloamps = Number(result?.textContent.match(/^([\d.]+)\s*kA$/)?.[1]);
       if (!(kiloamps > 25 && kiloamps < 36)) {
-        step.innerHTML = '<h2 id="fi-title">נמשיך בשאלה המקורית</h2><p>בסעיף א׳ חפשו את זרם הקצר המרבי והשוו אותו לכושר הניתוק.</p>';
+        step.innerHTML = `<h2 id="fi-title">נמשיך בשאלה המקורית</h2><p>בסעיף א׳ חפשו את זרם הקצר המרבי ${max} והשוו אותו לכושר הניתוק ${cu}.</p>`;
         step.append(examLink());
         return;
       }
@@ -342,14 +377,9 @@ export function openFaultIntro(root, launch) {
       const equation = [...part.querySelectorAll('.tex-block')]
         .find(el => el.querySelector('annotation')?.textContent.includes('I_{k,\\max}&='))
         ?.querySelector('.katex-display');
-      if (equation) {
-        const calculation = document.createElement('details');
-        calculation.innerHTML = '<summary>איך חישבו את הזרם?</summary>' +
-          '<p>הרשת והשנאי מגבילים את הזרם. מחשבים את העכבה הכוללת שלהם בצד של הלוח ומציבים אותה במכנה. המקדם 1.1 מתאים לחישוב הזרם המרבי בתרגיל.</p>' +
-          '<div class="tex-block"></div><p class="small muted">נוסחאון מה״ט, פברואר 2026 · עמ׳ 12 לעכבות ועמ׳ 11 לזרם הקצר המרבי.</p>';
-        calculation.querySelector('.tex-block').append(equation.cloneNode(true));
-        step.querySelector('.fi-actions').before(calculation);
-      }
+      const substitution = step.querySelector('[data-substitution]');
+      if (equation) substitution.append(equation.cloneNode(true));
+      else substitution.remove();
     }
 
     for (const more of step.querySelectorAll('details')) {
