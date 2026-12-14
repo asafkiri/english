@@ -69,7 +69,7 @@ const peak = raw`I_{shok}=\sqrt2\,I_{K\Sigma}\,K_{shok}`;
 
 // Keep each caption beside its line. The same player implements pause,
 // full solution, replay, reading order and reduced motion for all sections.
-export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
+export function chapterTask(key,v,{math,eq,guide,film,clue,number,art,label}) {
   const {lines,result} = v;
   const find = prefix => lines.find(s => s.startsWith(prefix));
   function screen(title,intro,visual,steps,conclusion,answer,guideHtml,more='',nextLabel) {
@@ -164,58 +164,80 @@ export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
         'לוקחים את ההספק הנקוב מתחילת השאלה. החלופה של שני שנאים מופיעה רק בסעיף ה׳.'));
   }
   if (key === 'thermal') {
+    const rule = find(raw`I_{th}^2\cdot t_{ref}`);
+    const substitution = find(raw`I_{th}^2\cdot1\ge`);
     const current = result.match(/([\d.]+)\s*kA/)?.[1];
-    const heat = find('I_k^2')?.split('\\approx');
-    const seconds = heat?.[1]?.match(/\\cdot\s*(\d+(?:\.\d+)?)\s*$/)?.[1];
-    const rounded = heat?.[2]?.match(/^\s*(\d+)\b/)?.[1];
-    const comparison = find('I_{\\mathrm{cw}');
-    // Only equal one-second intervals allow this direct comparison.
-    if (!current || seconds !== '1' || !rounded || !comparison) return null;
+    // This shortcut belongs to the two equal one-second intervals in part D.
+    if (!rule || !current || substitution !== raw`I_{th}^2\cdot1\ge${current}^2\cdot1`) return null;
     const section = raw`A=\sqrt{\frac{\boxed{I_K^2\cdot t}}{k^2}}`;
-    const unit = raw`(\mathrm{kA})^2\!\cdot\!\mathrm{s}`;
+    const squared = Number(current)**2;
+    const rounded = Math.round(squared);
+    const precise = squared.toFixed(6);
     const amps = Number(current)*1000;
     const grouped = n => n.toLocaleString('en-US',{maximumFractionDigits:6}).replaceAll(',',raw`\,`);
-    const beforeRounding = grouped(Number(current)**2);
-    const units = `<details class="fi-units"><summary>למה קילו ולא מגה?</summary>
-      <div class="fi-reference"><p>נחשב פעמיים עם הזרם המעוגל מסעיף א׳ ועם אותו זמן של שנייה אחת.</p>
-      <strong>בקילו־אמפר</strong>
-      <div class="fi-equation" dir="ltr">${math(raw`${current}^2\cdot1=${beforeRounding}`)}</div>
-      <strong>באמפר</strong>
-      <div class="fi-equation" dir="ltr">${math(raw`${grouped(amps)}^2\cdot1=${grouped(amps**2)}`)}</div>
-      <p>בשורה השנייה הכפלנו את המספר באלף לפני שהעלינו בריבוע. לכן קיבלנו מספר גדול פי מיליון.</p>
-      <p>כשכותבים ${math(raw`\mathrm{kA}^2`)} מתכוונים ל־${math(raw`(\mathrm{kA})^2`)}. המיליון כבר כלול ביחידה. אילו כתבנו ${math(raw`(\mathrm{MA})^2`)}, היינו מעלים את המיליון עצמו בריבוע.</p></div>
-    </details>`;
-    const bus = art(143,'פס צבירה מחבר את המפסק הראשי לארבעה לוחות. הקצר נמצא על הפס. פס הזמן מציג את משך הקצר עד הניתוק.',
+    const units = `<details class="fi-units"><summary>דרך נוספת · חישוב לפי <bdi dir="ltr">I²t</bdi></summary>
+      <div class="fi-reference">
+        <p>אפשר לחשב קודם את מדד החימום ${math('I_k^2t')}. זו דרך ארוכה יותר שמובילה לאותו זרם עמידה.</p>
+        ${eq(raw`${current}^2\cdot1=${precise}`)}
+        ${eq(raw`I_k^2t\approx ${rounded}\,(\mathrm{kA})^2\cdot\mathrm{s}`)}
+        <p>כדי לחזור לזרם מחלקים בזמן הייחוס של הפס ומוציאים שורש. משתמשים בערך שלפני העיגול ל־${rounded}.</p>
+        ${eq(raw`I_{th}\ge\sqrt{\frac{${precise}}{1}}`)}
+        ${eq(raw`I_{th}\ge ${current}\,\mathrm{kA}`)}
+        <strong>למה קילו ולא מגה?</strong>
+        <p>גם האלף שבקילו־אמפר עולה בריבוע. לכן המיליון כבר כלול ביחידה.</p>
+        ${eq(raw`(1\,\mathrm{kA})^2=10^6\,\mathrm A^2`)}
+        <p>אותו חישוב באמפר נותן מספר גדול פי מיליון.</p>
+        ${eq(raw`${grouped(amps)}^2\cdot1=${grouped(amps**2)}`)}
+        ${eq(raw`${rounded}\,(\mathrm{kA})^2\!\cdot\!\mathrm{s}=${rounded}\cdot10^6\,\mathrm A^2\!\cdot\!\mathrm s`)}
+      </div></details>`;
+    // The bars have the same origin and scale. Only the fault time changes in the example.
+    const times = (cut,phase) => `
+      <path d="M55 18H201M55 51H201" stroke="var(--border)" stroke-width="7"/>
+      ${trace(phase,`M55 18H${55+146*cut}`,'var(--amber)',7)}
+      ${trace(phase+1,'M55 51H201','var(--teal)',7)}
+      ${label(25,23,cut+' s','var(--amber)')}${label(263,23,'משך הקצר','var(--amber)')}
+      ${label(25,56,'1 s','var(--teal)')}${label(263,56,'זמן הייחוס','var(--teal)')}`;
+    const bus = art(165,'הקצר מחמם את פס הצבירה עד שהמפסק מנתק. משך הקצר המרבי וזמן הייחוס של הפס שווים כאן לשנייה אחת.',
       `<path d="M22 39H55m38 0H298M55 39l38 -19"/>
        <path stroke-width="9" d="M111 39H298"/>
        ${[126,170,215,256].map((x,i) => `<path d="M${x} 39V68"/>${label(x,88,i+1)}`).join('')}
-       ${label(78,64,'CB')}${label(196,21,'פס צבירה')}
-       ${[0,1].map(i => `<g data-phase="${i}"><path stroke-width="6" stroke="var(--bg)" d="M55 39l38 -19"/>
-       <path stroke="var(--amber)" stroke-width="5" d="M22 39H290"/></g>`).join('')}
-       <path d="M304 10l-18 25h15l-14 32 26-37h-15Z" stroke="var(--amber)" fill="var(--amber)"/>
-       <path d="M22 108H298" stroke="var(--border)" stroke-width="6"/>
-       ${trace(1,'M22 108H298','var(--amber)',6)}
-       ${label(23,135,'0')}${label(291,135,seconds+' s')}`);
+       ${label(66,66,'מפסק')}${label(196,21,'פס צבירה')}
+       ${[0,1,2].map(i => `<g data-phase="${i}"><path stroke-width="6" stroke="var(--bg)" d="M55 39l38 -19"/>
+       <path stroke="var(--amber)" stroke-width="5" d="M22 39H290"/>
+       <path d="M304 10l-18 25h15l-14 32 26-37h-14Z" stroke="var(--amber)" fill="var(--amber)"/></g>`).join('')}
+       <g transform="translate(0 98)">${times(1,2)}</g>`);
+    const half = 0.5;
+    const example = `<details class="fi-different"><summary>מה קורה אם הזמנים שונים?</summary>
+      <p><strong>דוגמה בלבד.</strong> נניח שאותו זרם קצר עובר רק חצי שנייה. עדיין מחפשים דירוג של הפס לשנייה שלמה.</p>
+      ${film(art(70,'משך הקצר חצי שנייה. זמן הייחוס שנייה שלמה.',times(half,0)),[
+        ['שינינו רק את משך הקצר',raw`t_{cut}=${half}\,\mathrm{s}`],
+        ['זמן הייחוס של הפס נשאר שנייה',raw`t_{ref}=1\,\mathrm{s}`],
+        ['הזמנים שונים ולכן משאירים את שניהם',raw`I_{th}^2\cdot1\ge ${current}^2\cdot${half}`],
+        ['מחלקים בזמן הייחוס ומוציאים שורש',raw`I_{th}\ge ${current}\sqrt{\frac{${half}}{1}}`]
+      ],'בדוגמה הקצר נמשך פחות זמן, ולכן נדרש דירוג תרמי נמוך יותר לשנייה אחת',
+      math(raw`I_{th,\min}\approx ${(Number(current)*Math.sqrt(half)).toFixed(2)}\,\mathrm{kA}`))}
+      </details>`;
     return screen('באיזה זרם צריכים פסי הצבירה לעמוד?',
-      `זרם הקצר מחמם את הפס עד שהמפסק מנתק. בסעיף ד׳ מחפשים את זרם העמידה ${math(raw`I_{\mathrm{cw}}`)} של הפס למשך שנייה אחת.`,
+      'פס צבירה הוא מוליך שמחלק חשמל לכמה יציאות בלוח. זרם הקצר מחמם את הפס עד שהמפסק מנתק. חימום יתר עלול לפגוע בחיבורים.',
       bus,[
-        ['זרם הקצר שחישבנו בסעיף א׳',raw`I_{k,\max}\approx ${current}\ \mathrm{kA}`],
-        ['משך הקצר המרבי בסוף סעיף ד׳',raw`t=${seconds}\ \mathrm{s}`],
-        ['עמ׳ 14 בנוסחאון · בנוסחת שטח החתך לוקחים רק את החלק המסומן',section],
-        ['מדד החימום הוא ריבוע הזרם כפול הזמן',raw`\begin{aligned}I_k^2t&\approx ${heat[1]}\\&=${beforeRounding}\\&\approx ${rounded}\,${unit}\end{aligned}`],
-        ['גם האלף של קילו־אמפר עולה בריבוע',raw`(1\,\mathrm{kA})^2=(10^3\,\mathrm A)^2=10^6\,\mathrm A^2`],
-        ['אותו מדד חימום בשתי יחידות',raw`${rounded}\,${unit}=${rounded}\cdot10^6\,\mathrm A^2\!\cdot\!\mathrm s`],
-        [`כדי לחזור לזרם מחלקים בזמן ומוציאים שורש. משתמשים בערך לפני העיגול ל־${rounded}`,raw`\sqrt{\frac{${beforeRounding}}{${seconds}}}=${current}\,\mathrm{kA}`],
-        ['שני הזמנים שווים. זרם העמידה של הפס צריך להיות לפחות בגודל זרם הקצר',comparison]
-      ],'תשובה לסעיף ד׳ · זרם העמידה הנדרש לשנייה אחת',math(raw`I_{\mathrm{cw},1s}\ge ${current}\ \mathrm{kA}`),
+        ['זרם הקצר שיעבור בפס לפי סעיף א׳',raw`I_k=I_{k,\max}\approx ${current}\,\mathrm{kA}`],
+        ['איזה זרם הפס צריך לשאת? זה זרם העמידה שמחפשים','I_{th}=?'],
+        ['כמה זמן הקצר עלול להימשך? בסוגריים בסעיף ד׳ כתוב עד שנייה אחת',raw`t_{cut}=1\,\mathrm{s}`],
+        ['לכמה זמן מדרגים את הפס? השאלה לא מציינת. לפי הנחיית הכיתה בוחרים כאן זמן ייחוס של שנייה אחת',raw`t_{ref}=1\,\mathrm{s}`],
+        ['משמאל כמה חימום הפס יכול לשאת. מימין כמה חימום יגרום הקצר',rule],
+        ['מציבים את זמן הדירוג משמאל ואת משך הקצר מימין',substitution],
+        ['שני הזמנים שווים, ולכן אפשר לצמצם אותם',raw`I_{th}^2\ge ${current}^2`]
+      ],'מוציאים שורש ומקבלים את זרם העמידה הנדרש לשנייה אחת',
+      math(raw`I_{th}\ge ${current}\,\mathrm{kA}`),
       guide('בעמ׳ 14, בפרק <strong>״פסי צבירה״</strong>, חפשו מתחת לציורים את הכותרת <strong>״עמידות בהלם טרמי״</strong>. זו הנוסחה הראשונה.',
         section,
-        `במונה שבתוך השורש מופיע ${math('I_K^2 t')}. הזרם ${math('I_K')} הוא זרם הקצר, ו־${math('t')} הוא הזמן עד הניתוק. אילו ביקשו שטח חתך ${math('A')}, היינו משתמשים בנוסחה כולה ומציבים זרם באמפר.</p>
-        <p><strong>איך עוברים להשוואה שלמדנו בכיתה?</strong> יכולת הפס צריכה להיות לפחות כמו דרישת הקצר. זרם העמידה שסומן על הלוח ${math('I_{th}')} מסומן כאן ${math(raw`I_{\mathrm{cw}}`)}.</p>
-        <div class="fi-equation" dir="ltr">${math(raw`I_{\mathrm{cw}}^2\cdot t_{\mathrm{rated}}\ge I_k^2\cdot t_{\mathrm{fault}}`)}</div>
-        <p>מציבים שנייה אחת בשני האגפים ומוציאים שורש. אם הזמנים שונים, משווים את המכפלות המלאות.`,[14]),
-      units+clue(factory('612 1409 1080 117','עמידות תרמית של פסי הצבירה, קצר למשך שנייה לכל היותר'),
-        'השורה בסוגריים קובעת את משך הקצר. את הזרם לוקחים מחישוב הקצר בסעיף א׳, לפני בחירת המפסק.'));
+        `במונה שבתוך השורש מסומן ריבוע זרם הקצר כפול הזמן. משתמשים בנוסחה כולה כשמבקשים שטח חתך, ואז מציבים זרם באמפר.</p>
+        <p><strong>מה הוספנו בכיתה?</strong> משווים את מדד החימום שהפס יכול לשאת למדד החימום בזמן הקצר.</p>
+        ${eq(rule)}
+        <p>על הלוח שני הזמנים סומנו באות ${math('t')}. כאן ${math('t_{ref}')} שייך לדירוג הפס ו־${math('t_{cut}')} הוא משך התקלה עד הניתוק. רק אם הם שווים אפשר לצמצם אותם.`,[14]),
+      clue(factory('612 1409 1080 117','עמידות תרמית של פסי הצבירה, קצר למשך שנייה לכל היותר'),
+        'בסוגריים נתון רק משך הקצר המרבי. את זרם הקצר לוקחים מסעיף א׳. דירוג הפס הוא מה שהתבקשנו למצוא.')
+        + example + units);
   }
   const transformers = (overlay='') => factory('346 1645 568 122','ההספק הנקוב ומתח הקצר של שני השנאים בסעיף ה׳',overlay);
   if (key === 'backup') {

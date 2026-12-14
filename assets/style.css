@@ -371,6 +371,7 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 .fi-note:not(:empty) { margin-block: .6rem; padding: .75rem; background: var(--amber-bg); border-radius: 12px; }
 .fi-solved .fi-note { background: var(--ok-bg); }
 .fi-step details { text-align: start; margin: .25rem auto; font-size: 1rem; }
+.fi-different .fi-lab { text-align: center; }
 .fi-step .tex-block .katex { font-size: clamp(.94rem, 4.4vw, 1.12rem); }
 .fi-step summary { cursor: pointer; min-height: 44px; font-weight: 550; color: var(--blue); padding-block: .6rem; }
 /* The names and printed subscripts stay together, even inside an RTL sentence. */

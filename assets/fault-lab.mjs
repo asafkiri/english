@@ -1,4 +1,4 @@
-import { chapterTask } from "./fault-chapters.mjs?v=3";
+import { chapterTask } from "./fault-chapters.mjs?v=4";
 // Geometry belongs to the teaching overlay. The underlying scans, worked numbers
 // and full answers are the exam cards already in the lesson.
 const raw = String.raw;
@@ -110,7 +110,7 @@ export function playLab(panel, animate) {
   let active = -1;
   const draw = (path, progress) => path.setAttribute('stroke-dashoffset',1-clamp(progress));
   const duration = (frames.length ? phases.length - 1 : phases.length) * stepTime;
-  animate(panel, duration, (time, caption) => {
+  return animate(panel, duration, (time, caption) => {
     const t = time / stepTime;
     const phase = Math.min(phases.length - 1, Math.floor(t));
     if (phase !== active) {
@@ -119,7 +119,8 @@ export function playLab(panel, animate) {
       // Follow normal playback only while the learner is reading the latest line.
       // Skipping to the full solution leaves the first lines in place for reading.
       let follow = false;
-      if (dialog && active >= 0 && phase === active + 1 && !dialog.querySelector('details[open]')) {
+      if (dialog && active >= 0 && phase === active + 1 &&
+          (panel.closest('details[open]') || !dialog.querySelector('details[open]'))) {
         const bottom = frames[active].getBoundingClientRect().bottom;
         follow = bottom > one('.fi-playback').getBoundingClientRect().bottom &&
           (bottom <= dialog.getBoundingClientRect().bottom + 1 || (active === 0 && !dialog.scrollTop));
@@ -228,7 +229,7 @@ export function labTask(key, v, tex, pageLink) {
           <strong dir="ltr">${result}</strong></li>
       </ol>`);
   };
-  if (v.chapter) return chapterTask(key,v,{math,guide,film,clue,number,art,label});
+  if (v.chapter) return chapterTask(key,v,{math,eq,guide,film,clue,number,art,label});
   const tr = name => math(name+'_{TR}');
   const series = 'Z_k=Z_{TR}+jX_s';
   const book = 'בתחתית עמ׳ 11, תחת ״זרם קצר תמידי״, בשורה ״זרם קצר מקסימלי״.';
