@@ -1,4 +1,4 @@
-// The first three questions use the class example. The last three refer to
+// The first two questions use the class example. The last three refer to
 // the scan and the worked answer already loaded in this lesson.
 const circuit = `
   <div class="fi-circuit">
@@ -21,8 +21,8 @@ const circuit = `
       <path d="m252 21-25 37h15l-5 28 28-41h-17z" fill="#ffc245" stroke="#99510c" stroke-width="2"/>
       <path d="m269 31 7-7m-7 47 9 6m-54-51-6-7m59 32h11" stroke="var(--amber)" stroke-width="2.5"/>
     </svg>
-    <div>בקצר צפויים<strong>20,500 אמפר</strong></div>
-    <div>המפסק מנתק עד<strong>15,000 אמפר</strong></div>
+    <div>בקצר צפויים<strong><bdi>20.5 kA</bdi></strong></div>
+    <div>המפסק מנתק עד<strong><bdi>15 kA</bdi></strong></div>
   </div>`;
 
 const law = `
@@ -44,27 +44,15 @@ const questions = [
     correct: 1,
     hint: 'איזה מספר גדול יותר, מה שצפוי לעבור במפסק או מה שהוא מסוגל לנתק?',
     responses: [
-      'המפסק מיועד לנתק עד 15,000 אמפר. כאן הזרם עלול להגיע ל־20,500 אמפר. ננסה שוב?',
+      'המפסק מיועד לנתק עד <bdi>15 kA</bdi>. כאן הזרם עלול להגיע ל־<bdi>20.5 kA</bdi>. ננסה שוב?',
       'נכון. הזרם הצפוי גדול ממה שהמפסק מסוגל לנתק. ליכולת הזאת קוראים <strong>כושר ניתוק</strong>.'
     ],
     more: `<details><summary>למה זה חשוב?</summary>
       <p>כשהמגעים במפסק נפרדים, הזרם עוד יכול לעבור באוויר ביניהם בקשת חשמלית. המפסק צריך לכבות את הקשת. אם הזרם גדול מכושר הניתוק שלו, הוא עלול להינזק והזרם עלול להמשיך לזרום.</p></details>`
   },
   {
-    title: 'כמה זה בקילו־אמפר?',
-    body: `<p>על מפסקים כותבים בדרך כלל <bdi>kA</bdi>. כל קילו־אמפר הוא 1,000 אמפר.</p>
-      <div class="fi-number"><bdi>20,500 A = ? kA</bdi></div>`,
-    options: ['2.05 kA', '20.5 kA', '205 kA'],
-    correct: 1,
-    hint: 'מחלקים ב־1,000. במחשבון מקלידים <bdi>20500 ÷ 1000 =</bdi>.',
-    responses: [
-      'פירוש הבחירה הוא 2,050 אמפר בלבד. נסו להזיז את הנקודה שלושה מקומות שמאלה מהמספר 20,500.',
-      'בדיוק. <bdi>20,500 ÷ 1,000 = 20.5</bdi>. זה אותו זרם בשתי יחידות שונות.',
-      'חלוקה ב־100 נותנת 205. כדי להגיע לקילו־אמפר מחלקים ב־1,000.'
-    ]
-  },
-  {
     title: 'מהו כושר הניתוק הקטן ביותר שמתאים?',
+    nextLabel: 'נעבור לשאלת מה״ט',
     body: `<p>כל המפסקים כאן מיועדים לאותו מתח. זרם הקצר המרבי הצפוי הוא <strong><bdi>20.5 kA</bdi></strong>.</p>`,
     options: ['15 kA', '25 kA', '36 kA'],
     correct: 1,
@@ -159,7 +147,7 @@ export function openFaultIntro(root, launch) {
       <div class="fi-note" role="status"></div>
       ${item.more || ''}
       <div class="fi-actions" hidden>
-        <button type="button" class="btn fi-next">${last ? 'לשאלה המלאה במה״ט' : index === 2 ? 'נעבור לשאלת מה״ט' : 'הבנתי, ממשיכים'}</button>
+        <button type="button" class="btn fi-next">${last ? 'לשאלה המלאה במה״ט' : item.nextLabel || 'הבנתי, ממשיכים'}</button>
         ${last ? '<button type="button" data-reset>לתרגל שוב</button>' : ''}
       </div>`;
 
