@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import katex from '../assets/katex/katex.min.js';
-import {labTask} from '../assets/fault-lab.mjs';
+import {labTask, playLab} from '../assets/fault-lab.mjs';
 import {workedValues, independentCurrent, independentSteps} from '../assets/fault-work.mjs';
 
 function partA(year) {
@@ -17,6 +17,32 @@ const result = year => text(partA(year).split('class="worked-result">')[1]);
 const v = workedValues(lines, polar, result(2023));
 const render = (name, values=v) => labTask(name,values,
   (src,displayMode) => katex.renderToString(src,{displayMode,throwOnError:true}),page=>'#page='+page);
+
+function checkPlayback(html) {
+  const story = html.match(/data-story="([^"]+)"/)[1];
+  const captions = [...html.matchAll(/data-frame hidden><span>([^<]+)<\/span>/g)].map(m => m[1]);
+  assert.deepEqual(captions,story.split('|').slice(0,-1));
+  const frames = captions.map(() => ({
+    hidden:true,
+    setAttribute(key,value) { this[key] = value; },
+    removeAttribute(key) { delete this[key]; }
+  }));
+  const result = {hidden:true};
+  const panel = {
+    dataset:{story}, closest:() => null,
+    querySelectorAll:s => s === '[data-frame]' ? frames : [],
+    querySelector:s => s === '[data-final]' ? result : null
+  };
+  playLab(panel, (_,duration,draw) => {
+    // Include replay, skip to end and starting directly at the completed solution.
+    for (const phase of [frames.length,...frames.keys(),frames.length,0,frames.length]) {
+      draw(duration*phase/frames.length,() => {});
+      assert.deepEqual(frames.map(f => !f.hidden),frames.map((_,i) => i <= phase));
+      assert.deepEqual(frames.map(f => f['aria-current'] === 'step'),frames.map((_,i) => i === phase));
+      assert.equal(result.hidden,phase < frames.length);
+    }
+  });
+}
 
 test('the six films use the original figures and worked answers from summer 2023 part A', () => {
   assert.ok(v);
@@ -35,6 +61,7 @@ test('the six films use the original figures and worked answers from summer 2023
     assert.ok(frames.length >= 3,name);
     assert.equal(task.body.match(/data-story="([^"]+)"/)[1].split('|').length, frames.length+1);
     assert.match(task.body,/data-skip/);
+    checkPlayback(task.body);
     const outcome = text(task.body.split('data-final')[1]);
     assert.ok(outcome.includes(v[name]+(name==='ik'?' kA':' mΩ')),name);
     assert.match(task.guideHtml,name==='ik'?/#page=11/:/#page=12/);
@@ -68,6 +95,7 @@ test('the optional 2018 film follows the shared solution and the hints do not sp
   assert.equal(task.hints.length,4);
   assert.ok(![task.body,...task.hints].join('').includes(solo));
   assert.equal(task.solution.match(/data-frame /g).length,steps.length);
+  checkPlayback(task.solution);
   assert.match(task.solution,/data-at-k/);
   assert.ok(task.solution.includes(solo+' A'));
   assert.doesNotMatch(task.body+task.solution,/<(?:input|textarea|form)\b|undefined/);

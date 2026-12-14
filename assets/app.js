@@ -483,7 +483,7 @@
         const startingHash = location.hash;
         intro.disabled = true;
         try {
-          const { openFaultIntro } = await import('./fault-intro.mjs?v=7');
+          const { openFaultIntro } = await import('./fault-intro.mjs?v=8');
           if (root.isConnected && location.hash === startingHash) openFaultIntro(root, intro, tex);
         } catch (error) {
           console.warn('Fault exercise unavailable', error);

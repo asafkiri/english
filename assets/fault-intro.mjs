@@ -1,4 +1,4 @@
-import { labTask, attachScans, playLab } from './fault-lab.mjs?v=2';
+import { labTask, attachScans, playLab } from './fault-lab.mjs?v=3';
 import { readWork, readIndependent } from './fault-work.mjs?v=2';
 
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
@@ -132,11 +132,14 @@ function animatePanel(panel, duration, render) {
   }
   button.onclick = () => frame ? pause() : play();
   const skip = panel.querySelector('[data-skip]');
-  if (skip) skip.onclick = () => {
-    elapsed = duration;
-    pause();
-    render(elapsed,caption);
-  };
+  if (skip) {
+    scene.before(skip);
+    skip.onclick = () => {
+      elapsed = duration;
+      pause();
+      render(elapsed,caption);
+    };
+  }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     elapsed = duration;
     render(elapsed, caption);
@@ -505,7 +508,7 @@ export function openFaultIntro(root, launch, tex) {
           playLab(film,animatePanel);
           film.querySelector('[data-play]').focus({preventScroll:true});
         }
-        (film || actions).scrollIntoView({block:'nearest'});
+        (film || actions).scrollIntoView({block:film ? 'start' : 'nearest'});
       };
     }
 
