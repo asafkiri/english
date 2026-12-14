@@ -483,9 +483,11 @@
         const startingHash = location.hash;
         launch.disabled = true;
         try {
-          const { openFaultIntro } = await import('./fault-intro.mjs?v=18');
+          const openIntro = intro?.hasAttribute('data-neutral-intro')
+            ? (await import('./neutral-intro.mjs')).openNeutralIntro
+            : (await import('./fault-intro.mjs?v=18')).openFaultIntro;
           if (root.isConnected && location.hash === startingHash && !root.querySelector('.fault-intro[open]')) {
-            openFaultIntro(root, launch, tex, questionLoads);
+            openIntro(root, launch, tex, questionLoads);
           }
         } catch (error) {
           console.warn('Fault exercise unavailable', error);

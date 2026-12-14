@@ -1,0 +1,275 @@
+import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs';
+import { scanView, phasorView } from './neutral-scans.mjs';
+
+// Predictions are optional. The learner can always advance without answering.
+const checks = {
+  '1a':['מה קובע את שיטת ההגנה?', 'החיבורים באיור', 'ערך ההתנגדות', 0, 'חפשו גשר מתכתי בין האפס להארקת המתקן. ההתנגדות תשמש לבדיקת התנאי אחר כך.'],
+  '1b':['באיזה מתח מתחילים?', 'מתח בין פאזות', 'מתח פאזה', 1, 'כל עומס מחובר בין פאזה לאפס. הנתון הראשי בשאלה מתייחס למתח בין שתי פאזות.'],
+  '1c':['מה מצמידים בחישוב הספק?', 'את הזרם', 'את המתח', 0, 'בעמ׳ 4 הכוכבית מופיעה על הזרם בכל אחד משלושת האיברים.'],
+  '1d':['אחרי הנתק ב־A, האפס שלם?', 'כן', 'לא', 0, 'A על הפאזה הראשונה. אפשר לעקוב מהקצה התחתון של Z₂ עד לשנאי בלי לעבור ב־A.'],
+  '1e':['האם נתק לבדו מעיד על זליגה?', 'כן', 'לא', 1, 'גם בלי אפס זרם יכול לחזור דרך מופע אחר שעובר באותה טבעת.'],
+  '2a':['מה נותנת החלוקה של S המרוכב במתח?', 'זרם', 'צמוד הזרם', 1, 'בחילוק של שני האגפים במתח נשארת הכוכבית על הזרם.'],
+  '2b':['מה צריך להופיע במונה של מילמן?', 'הסכום מלפני הנתק', 'אפס', 0, 'כל איבר במונה הוא מתח המקור חלקי עכבה. אלה בדיוק זרמי המצב התקין.'],
+  '2c':['בסעיף ג׳ האפס עדיין פתוח?', 'כן', 'לא', 1, 'הנתק שייך לסעיף ב׳ בלבד. מתכננים את הפיצוי למצב העבודה הרגיל.'],
+  '2d':['מה נשאר קבוע?', 'המתח על הקבל', 'הקיבול', 1, 'אלו אותם קבלים. במעבר למשולש כל אחד מהם מקבל מתח בין שתי פאזות.'],
+  '2e':['מה מעיד על פיצוי יתר?', 'סימן Q', 'גודל הקוסינוס', 0, 'קוסינוס של זווית ושל הזווית הנגדית זהה. סימן Q הוא שמבחין ביניהן.'],
+  '3a':['מה כדאי לשמור?', 'גודל בלבד', 'גודל וזווית', 1, 'הערך ייכנס בהמשך לחילוק מרוכב. צריך לשמור גם את הכיוון.'],
+  '3b':['מקדם הספק קרוב ל־1 מוכיח איזון?', 'כן', 'לא', 1, 'הקיזוז של ההספקים התגובתיים שונה מביטול של וקטורי הזרם.'],
+  '3c':['איפה רואים הארקת שיטה?', 'במקור משמאל', 'בפס מימין', 0, 'הארקת שיטה קשורה לנקודה פעילה במקור. הארקת הגופים היא עניין נפרד.'],
+  '3d':['איזו נקודה נמצאת לפני הפחת?', 'B', 'A', 1, 'עקבו מהשנאי ימינה לאורך האפס. מגיעים ל־A לפני שעוברים בטבעת.'],
+  '3e':['אחרי נתק ב־B, האם כוכב העומסים מגיע ל־C?', 'כן', 'לא', 1, 'מתחילים מצד העומסים. הנתק קוטע את הדרך ל־A ולכן גם אל C.']
+};
+const resume = new WeakMap();
+
+export function openNeutralIntro(root, launch, tex, loads) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'fault-intro nt-player';
+  dialog.setAttribute('aria-labelledby','nt-title');
+  dialog.innerHTML = `
+    <div class="fi-top">
+      <button type="button" data-back>חזרה</button>
+      <label class="fi-jump"><span class="fi-count"></span> ▾
+        <select aria-label="מעבר בין תרגילים וסעיפים">${exercises.map((ex,i)=>`
+          <optgroup label="תרגיל ${i+1} · ${ex.name}">${chapters.filter(c=>c.id===ex.id).map(c=>
+            `<option value="${c.key}">${c.letter}׳ · ${c.title}</option>`).join('')}</optgroup>`).join('')}
+        </select>
+      </label>
+      <button type="button" data-close aria-label="סגירת השיעור הפרטי">×</button>
+    </div>
+    <progress aria-label="התקדמות בסעיף"></progress>
+    <div class="fi-step">
+      <div class="nt-caption small muted"></div>
+      <h2 tabindex="-1" id="nt-title"></h2>
+      <p class="nt-goal"></p>
+      <div class="nt-tools">
+        <button type="button" data-page>שאלת המקור</button>
+        <button type="button" data-zoom aria-pressed="false">הגדלה</button>
+        <button type="button" data-answer>פתרון מלא</button>
+      </div>
+      <div class="nt-rows" aria-live="polite" aria-relevant="additions"></div>
+      <p class="nt-ref small muted"></p>
+    </div>
+    <div class="nt-dock">
+      <div class="nt-playing">
+        <button type="button" data-play>הפעלה</button>
+        <span class="nt-index"></span>
+        <button type="button" data-replay>מהתחלה ↻</button>
+      </div>
+      <button type="button" class="btn fi-next"></button>
+    </div>`;
+  const get = selector=>dialog.querySelector(selector);
+  const jump=get('select'), back=get('[data-back]'), next=get('.fi-next'), play=get('[data-play]');
+  const area=get('.nt-rows'), ref=get('.nt-ref'), zoom=get('[data-zoom]');
+  const scan=document.createElement('div');
+  scan.className='nt-scan';
+  let index, position, rows, host, part, image, timer, token=0;
+  function pause() {
+    clearTimeout(timer);
+    timer=null;
+    play.textContent='הפעלה';
+  }
+  function schedule() {
+    pause();
+    if (position>=rows.length-1) return;
+    play.textContent='עצירה';
+    const row=rows[position];
+    const delay=Math.max(9500, row.note.length*85 + 3800*row.math.length);
+    timer=setTimeout(()=> {
+      if (!dialog.open || document.hidden) return pause();
+      advance();
+      schedule();
+    }, delay);
+  }
+  function check(key) {
+    const [question,a,b,correct,note]=checks[key];
+    const panel=document.createElement('div');
+    panel.className='nt-check';
+    panel.innerHTML=`<strong>${question}</strong><div class="fi-options">
+      <button type="button">${a}</button><button type="button">${b}</button></div>
+      <div class="fi-note" role="status"></div>`;
+    const buttons=[...panel.querySelectorAll('button')];
+    buttons.forEach((btn,i)=>btn.onclick=()=>{
+      pause();
+      buttons.forEach((b,k)=>{b.disabled=true;b.classList.toggle('fi-selected',k===correct);});
+      panel.classList.toggle('fi-solved',i===correct);
+      panel.querySelector('.fi-note').textContent=(i===correct?'נכון. ':'')+note;
+      reveal(panel);
+    });
+    return panel;
+  }
+  function reveal(el) {
+    const box=el.getBoundingClientRect();
+    const bottom=get('.nt-dock').getBoundingClientRect().top;
+    const top=get('.fi-top').getBoundingClientRect().bottom + get('.nt-tools').offsetHeight;
+    if (box.bottom>bottom || box.top<top) dialog.scrollTop+=Math.min(box.top-top-8,box.bottom-bottom+12);
+  }
+  function draw() {
+    const current=chapters[index];
+    const last=position===rows.length-1;
+    const end=index===chapters.length-1;
+    const item=area.children[position];
+    const progress=get('progress');
+    progress.max=rows.length;
+    progress.value=position+1;
+    get('.nt-index').textContent=`שלב ${position+1} מתוך ${rows.length}`;
+    back.disabled=!position && !index;
+    play.disabled=last;
+    play.textContent=last?'סוף הסעיף':timer?'עצירה':'הפעלה';
+    next.textContent=!last?'לשלב הבא':end?'לסיום השיעור':chapters[index+1].number!==current.number?
+      'לתרגיל '+(current.number+1)+' · סעיף א׳':'לסעיף '+chapters[index+1].letter+'׳ · '+chapters[index+1].title;
+    for (const card of area.children) card.classList.toggle('nt-active',card===item);
+    if (rows[position].vector) {
+      scan.remove();
+    } else if (image) {
+      scan.innerHTML=scanView(image,current.key,position);
+      item.prepend(scan);
+    }
+    if (position===0) dialog.scrollTop=0;
+    else reveal(item);
+    resume.set(root,{index,position});
+  }
+  function append(i) {
+    const {label,note,math}=rows[i];
+    const card=document.createElement('div');
+    card.className='nt-row';
+    card.innerHTML=`<strong class="nt-label">${label}</strong><p>${note}</p>${math.map(eq=>
+      `<div class="nt-equation" dir="ltr">${tex(eq,true)}</div>`).join('')}`;
+    if (rows[i].vector) {
+      const figure=phasorView(rows[i].vector);
+      figure.addEventListener('click',pause);
+      card.prepend(figure);
+    }
+    if (i===0 && rows.length>1) card.append(check(chapters[index].key));
+    if (i===rows.length-1 && part.answer) {
+      const result=document.createElement('div');
+      result.className='nt-result';
+      result.innerHTML='<strong>תשובה לסעיף '+chapters[index].letter+'׳</strong>';
+      const value=part.answer.cloneNode(true);
+      // Number-source buttons contain the actual digits. Keep their text
+      // without copying interactive controls out of the shared answer.
+      value.querySelectorAll('.origin-number').forEach(n=>n.replaceWith(n.textContent));
+      value.querySelectorAll('button,details,.concept-card,.number-source').forEach(n=>n.remove());
+      result.append(value);
+      card.append(result);
+      if (chapters[index].key==='3e') {
+        const more=document.createElement('a');
+        more.href='#/power-systems/7/neutral-cut-demo';
+        more.textContent='להשוואה בין נתק ב־B לנתק ב־X';
+        more.onclick=()=>dialog.close();
+        const supplement=document.createElement('details');
+        supplement.innerHTML='<summary>השלמה מעבר לשאלה · מה משתנה בנתק לפני האיפוס?</summary><p>בנקודה X שנוספה להמחשה עדיין אפשר להגיע מהכוכב דרך A אל C. רק בתרחיש הזה יש במכנה גם ענף דרך האדמה. התשובה למבחן נקבעת לפי B.</p>';
+        supplement.append(more);
+        card.append(supplement);
+      }
+    }
+    area.append(card);
+  }
+  function advance() {
+    if (position+1>=rows.length) return;
+    append(++position);
+    draw();
+  }
+  async function show(i,at=0) {
+    pause();
+    const version=++token;
+    index=i;
+    const chapter=chapters[i];
+    jump.value=chapter.key;
+    get('.fi-count').textContent=`תרגיל ${chapter.number} · סעיף ${chapter.letter}׳`;
+    get('#nt-title').textContent=chapter.title;
+    get('.nt-caption').textContent=chapter.name;
+    get('.nt-goal').textContent=chapter.letter==='א'?chapter.goal:'';
+    area.textContent='טוען את השאלה והפתרון…';
+    ref.textContent='';
+    get('.nt-dock').hidden=true;
+    for (const b of [get('[data-page]'),get('[data-answer]'),back]) b.disabled=true;
+    dialog.scrollTop=0;
+    host=root.querySelector(`[data-exam-question="${chapter.id}"]`);
+    await loads.get(host);
+    if (!dialog.open || version!==token) return;
+    const parts=readParts(host);
+    part=parts[chapter.letter];
+    image=host.querySelector('.bank-page img');
+    get('[data-page]').disabled=!image;
+    get('[data-answer]').disabled=!part;
+    if (!part) {
+      area.innerHTML='<p>השאלה לא נטענה. אפשר לנסות שוב או לעבור לסעיף אחר בתפריט.</p><button type="button">לנסות שוב</button>';
+      area.querySelector('button').onclick=async()=>{
+        const retry=host.querySelector('.error + button');
+        if (retry) await retry.onclick();
+        if (version===token && dialog.open) show(i,at);
+      };
+      return;
+    }
+    try {
+      const guide=lessonRows(chapter,parts);
+      rows=guide.rows;
+      ref.textContent=guide.reference;
+    } catch (error) {
+      console.warn('Changed worked answer',chapter.key,error);
+      rows=[{label:chapter.title, note:'מבנה הפתרון השתנה. לחצו על ״פתרון מלא״ כדי לראות את דרך החישוב העדכנית.',math:[]}];
+    }
+    area.replaceChildren();
+    position=Math.min(at,rows.length-1);
+    for (let j=0;j<=position;j++) append(j);
+    get('.nt-dock').hidden=false;
+    get('#nt-title').focus({preventScroll:true});
+    draw();
+    if (!at && !matchMedia('(prefers-reduced-motion: reduce)').matches) schedule();
+  }
+  back.onclick=()=>{
+    pause();
+    if (!position) {if(index) show(index-1,Infinity); return;}
+    area.lastElementChild.remove();
+    position--;
+    draw();
+  };
+  jump.onchange=()=>show(chapters.findIndex(c=>c.key===jump.value));
+  get('[data-replay]').onclick=()=>show(index);
+  play.onclick=()=>timer?pause():schedule();
+  next.onclick=()=>{
+    pause();
+    if (position<rows.length-1) advance();
+    else if (index<chapters.length-1) show(index+1);
+    else {resume.delete(root);dialog.close();}
+  };
+  get('[data-page]').onclick=()=>{pause();host.querySelector('.bank-page').click();};
+  zoom.onclick=()=>{
+    pause();
+    const large=dialog.classList.toggle('nt-large');
+    zoom.setAttribute('aria-pressed',String(large));
+    zoom.textContent=large?'הקטנה':'הגדלה';
+    reveal(area.lastElementChild);
+  };
+  get('[data-answer]').onclick=()=>{
+    const answer=host.querySelector('.bank-answer');
+    dialog.close();
+    answer.open=part.node.open=true;
+    root.querySelector('[data-neutral-return]')?.remove();
+    const link=document.createElement('button');
+    link.type='button';
+    link.className='btn';
+    link.dataset.neutralReturn='';
+    link.textContent='חזרה לשיעור הפרטי';
+    const returnIndex=index, returnPosition=position;
+    link.onclick=()=>{resume.set(root,{index:returnIndex,position:returnPosition});root.querySelector('.fault-launch').click();};
+    part.node.before(link);
+    link.scrollIntoView({block:'start'});
+    link.focus({preventScroll:true});
+  };
+  get('[data-close]').onclick=()=>dialog.close();
+  const close=()=>dialog.close();
+  dialog.addEventListener('close',()=>{
+    pause();
+    window.removeEventListener('hashchange',close);
+    document.removeEventListener('visibilitychange',pause);
+    dialog.remove();
+  },{once:true});
+  window.addEventListener('hashchange',close);
+  document.addEventListener('visibilitychange',pause);
+  root.append(dialog);
+  dialog.showModal();
+  const saved=resume.get(root);
+  const key=launch.dataset.faultStep;
+  show(key?chapters.findIndex(c=>c.key===key):saved?.index??0,key?0:saved?.position??0);
+}

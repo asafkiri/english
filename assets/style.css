@@ -2304,19 +2304,19 @@ body:has(#p9-circles) li a[data-apartment-player][href*="?exercise="] {
   body:has(.ws-figure) .quiz {break-before:page}
 }
 
-/* Fault-current lesson: keep the selected diagram and the reader's open solutions on paper. */
+/* Lessons with embedded exam questions: keep the selected diagram and the reader's open solutions on paper. */
 @media print {
-  body:has(#fault-start) :is(.site-header,.site-contact,.lesson-nav,.lesson-actions,.nav-fab,.sheet-wrap,.read-progress,.study-controls,.quiz-count,.quiz-bar,.quiz-intro,.q-actions,.quiz-summary,.to-list,.lesson-exam-links,#lesson-concepts:not([open]),.bank-page-tools,.bank-answer:not([open])) { display: none !important; }
-  body:has(#fault-start) :is(.lesson-body,.lesson-concepts,.quiz) { font-size: 11pt; line-height: 1.45; }
-  body:has(#fault-start) :is(h2,h3,.bank-exercise > .source) { break-after: avoid; }
-  body:has(#fault-start) :is(.figure,.tex-block,.table-wrap,.bank-page,.concept-rows li,.q) { break-inside: avoid; }
-  body:has(#fault-start) .lesson-body > section:has([data-exam-question]) { break-before: page; margin-top: 0; }
-  body:has(#fault-start) :is(.bank-original,.bank-answer) { box-shadow: none; }
-  body:has(#fault-start) .bank-original img { max-height: 182mm; max-width: 100%; width: auto; margin-inline: auto; }
-  body:has(#fault-start) .bank-original { break-inside: avoid; }
-  body:has(#fault-start) .q { margin-block: 5pt; padding: 6pt; }
-  body:has(#fault-start) .figure .dia { max-height: 75mm; }
-  body:has(#fault-start) .lesson-body > section { margin-top: 16pt; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) :is(.site-header,.site-contact,.lesson-nav,.lesson-actions,.nav-fab,.sheet-wrap,.read-progress,.study-controls,.quiz-count,.quiz-bar,.quiz-intro,.q-actions,.quiz-summary,.to-list,.lesson-exam-links,#lesson-concepts:not([open]),.bank-page-tools,.bank-answer:not([open])) { display: none !important; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) :is(.lesson-body,.lesson-concepts,.quiz) { font-size: 11pt; line-height: 1.45; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) :is(h2,h3,.bank-exercise > .source) { break-after: avoid; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) :is(.figure,.tex-block,.table-wrap,.bank-page,.concept-rows li,.q) { break-inside: avoid; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) .lesson-body > section:has([data-exam-question]) { break-before: page; margin-top: 0; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) :is(.bank-original,.bank-answer) { box-shadow: none; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) .bank-original img { max-height: 182mm; max-width: 100%; width: auto; margin-inline: auto; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) .bank-original { break-inside: avoid; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) .q { margin-block: 5pt; padding: 6pt; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) .figure .dia { max-height: 75mm; }
+  body:is(:has(#fault-start),:has([data-neutral-intro])) .lesson-body > section { margin-top: 16pt; }
 }
 
 /* Guided lesson audio. Keep the native player when the enhancement is unavailable. */
@@ -2410,4 +2410,56 @@ body:has(.ls-mini:not([hidden])) .fab-text { clip-path: inset(50%); position: ab
 }
 @media print {
   .listen, .ls-section, .ls-mini { display: none !important; }
+}
+
+/* Neutral and earthing walkthrough. Keep the current line and controls together. */
+.nt-player { width: min(34rem,calc(100% - 16px)); scroll-padding-bottom: 7.5rem; }
+.nt-player .fi-step { padding: .55rem clamp(.65rem,3vw,1.25rem); }
+.nt-player .fi-step h2 { margin: .16rem 0 0; line-height: 1.25; }
+.nt-player .nt-goal { font-size: .97rem; margin: .4rem auto; max-width: 42ch; }
+.nt-goal:empty { display:none; }
+.nt-tools, .nt-playing { display:flex; justify-content: space-between; align-items:center; gap:.2rem; }
+.nt-player .nt-tools { position:sticky; top:55px; z-index:1; background:var(--surface); }
+.nt-player .nt-tools button { flex:1 1 auto; font-size:.91rem; padding:.35rem .15rem; color:var(--blue); }
+.nt-player .nt-tools button[aria-pressed="true"] { background:var(--teal-bg); }
+.nt-player .nt-row { border-block-start:1px solid var(--border); padding:.8rem .45rem; }
+.nt-player .nt-row p { margin:.3rem 0; }
+.nt-player .nt-active { background:var(--surface-2); border:1px solid var(--border); border-radius:15px; padding:.55rem; }
+.nt-player .nt-label { display:block; color:var(--teal); font-size:1.06rem; }
+.nt-scan { background:white; border-radius:10px; overflow:auto; margin-bottom:.65rem; direction:ltr; }
+.nt-scan svg { display:block; width:100%; max-height: min(28dvh, 230px); isolation:isolate; }
+.nt-row:not(.nt-active) .nt-check { display:none; }
+.nt-check { padding-top:.6rem; margin-top:.65rem; border-top:1px solid var(--border); font-size:.97rem; }
+.nt-player .fi-options { margin:.4rem 0 .1rem; }
+.nt-player .fi-options button { font-size:1rem; background:var(--surface); }
+.nt-player .fi-options .fi-selected { background:var(--ok-bg); }
+.nt-player .nt-result { display:grid; gap:.2rem; padding:.7rem; margin-top:.7rem; background:var(--teal-bg); color:var(--teal); border-radius:12px; }
+.nt-player .nt-result > :last-child { color:var(--text); font-size:1.2rem; font-weight:650; }
+.nt-player .nt-result bdi { unicode-bidi:isolate; }
+.nt-player .nt-equation { overflow-x:auto; padding:.12rem; }
+.nt-player .nt-equation .katex-display { margin:.28em 0; width:max-content; min-width:100%; }
+.nt-player .nt-equation .katex { font-size:clamp(.97rem,4.2vw,1.18rem); }
+.nt-player.nt-large .nt-scan svg { width:175%; max-height:none; }
+.nt-player.nt-large .nt-equation .katex { font-size:1.45rem; }
+.nt-phasor { margin-bottom:.55rem; padding:.4rem; background:var(--surface); border-radius:12px; }
+.nt-phasor svg { display:block; width:100%; height:144px; }
+.nt-large .nt-phasor svg { height:210px; }
+.nt-phasor bdi { font-weight:650; color:var(--teal); }
+.nt-phasor button[aria-pressed="true"] { background:var(--teal-bg); }
+.nt-phasor > div { display:flex; justify-content:center; margin-top:.3rem; }
+@media (prefers-reduced-motion:no-preference) { .nt-arrow { transition:transform .65s ease; } }
+@media (max-width:359px) { .nt-player .nt-equation .katex { font-size:.89rem; } }
+.nt-player .nt-ref { font-size:.83rem; }
+.nt-dock { position:sticky; bottom:0; background:var(--surface); padding:.15rem .85rem .8rem; border-top:1px solid var(--border); z-index:1; }
+.nt-player .nt-playing button { font-size:.94rem; padding:.3rem; }
+.nt-player .nt-playing button:disabled { color:var(--muted); }
+.nt-player .nt-index { color:var(--muted); font-size:.87rem; }
+.nt-player .fi-next { background:#096860; color:#fff; width:100%; min-height:48px; font-size:1.04rem; }
+[data-neutral-return] { scroll-margin-top:6rem; margin-block:.7rem; }
+@media (max-height:550px) {
+  .nt-player .fi-top, .nt-player .nt-tools, .nt-player .nt-dock { position:static; }
+}
+@media print {
+  .nt-player, [data-neutral-return], .lesson:has([data-neutral-intro]) [data-fault-step] { display:none !important; }
+  html:has(.nt-player[open]) { overflow:visible; }
 }

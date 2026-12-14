@@ -1,0 +1,286 @@
+import { workedLines } from './fault-work.mjs?v=6';
+
+// One row per step. Branch data, numerical substitutions and final answers
+// come from the worked parts of the same exam card as the original scan.
+export const exercises = [
+  {id:'2025-spring-a-5', name:'אביב 2025 · מועד א׳ · שאלה 5', goal:'נתחיל בקריאת האיור ונראה איך מקום הנתק משפיע על המתח ועל הפחת.',
+    titles:['איך מזהים את שיטת ההגנה?', 'לאן זורם זרם האפס?', 'מה עושים עם הכוכבית?', 'נתק ב־A · מה נשאר על Z₂?', 'נתק ב־B · האם הפחת ינתק?']},
+  {id:'2026-summer-a-1', name:'קיץ 2026 · מועד א׳ · שאלה 1', goal:'הפעם מתחילים מהספקים. נשמור את הזרמים לחישוב מתח הכוכב ונבדוק מה משתנה בחיבור הקבלים.',
+    titles:['איך מוצאים זרם כשנתון הספק?', 'מה המתח של N₂ ביחס לאדמה?', 'כמה קיבול צריך לכל קבל?', 'אותם קבלים במשולש · מה משתנה?', 'מה מקדם ההספק החדש?']},
+  {id:'2025-summer-a-2', name:'קיץ 2025 · מועד א׳ · שאלה 2', goal:'ננסה לזהות לבד את מסלול החזרה. הפעם נמשיך ממתח הכוכב אל המתח על עומס אחד.',
+    titles:['זרם האפס · מה שומרים לסעיף ה׳?', 'מקדם הספק גבוה · האם העומסים מאוזנים?', 'מתי אסורה הארקת שיטה?', 'איפה מגשר האיפוס באיור?', 'נתק ב־B · מהו המתח על Z₁?']}
+];
+export const chapters = exercises.flatMap((ex,i) => ex.titles.map((title,j) => ({
+  ...ex, title, number:i+1, letter:'אבגדה'[j], key:(i+1)+'abcde'[j]
+})));
+
+const t = String.raw;
+const row = (label, note, ...math) => ({label,note,math});
+const page = n => 'נוסחאון מה״ט · פברואר 2026 · עמ׳ ' + n;
+const ph = (r,a) => t`${r}\angle ${a}^\circ`;
+const sub = n => '₀₁₂₃'[n];
+const compact = value => value.replaceAll('−','-').replace(/\s/g,'');
+const clean = line => line.replace(/\\textcolor\{#\w+\}\{([^{}]*)\}/g,'$1');
+const polar = str => {
+  const [,r,a] = compact(str).match(/^([\d.]+)∠(-?[\d.]+)°/);
+  return {r,a,tex:ph(r,a)};
+};
+// Only a change of presentation, from the bank's rectangular form to polar.
+function asPolar(str) {
+  const [,r,x] = compact(str).match(/^(-?[\d.]+)([-+][\d.]+)i/);
+  return polar(Math.hypot(+r,+x).toFixed(2)+'∠'+(Math.atan2(+x,+r)*180/Math.PI).toFixed(2)+'°');
+}
+function rect(str) {
+  const [,r,sign,x] = compact(str).match(/^(-?[\d.]+)([-+])([\d.]+)i/);
+  return r+sign+'j'+x;
+}
+export function readParts(host) {
+  const parts = {};
+  for (const node of host.querySelectorAll('.worked-part')) {
+    const letter = node.querySelector('summary').textContent.trim()[0];
+    const calc = [...node.querySelectorAll('.worked-calc .calc-conversion')].map(el =>
+      [...el.querySelectorAll(':scope > bdi')].map(b => b.textContent.trim()));
+    const answer = node.querySelector('.worked-result');
+    parts[letter] = { node, calc, lines:workedLines(node).map(clean),
+      answer:answer?.lastElementChild, ref:node.querySelector('.worked-ref')?.textContent };
+  }
+  return parts;
+}
+
+function branches(source, power) {
+  const voltage = source.lines.find(s => /^U_(f|\{ph\})=/.test(s));
+  const [,line] = voltage.match(/(?:=|\\frac\{)(\d+)(?:\}\{|\/)\\sqrt3/);
+  const data = [1,2,3].map((i,k) => {
+    const eq = source.lines.find(s => s.startsWith((power ? '' : '\\underline ')+'I_'+i));
+    const [entry,value] = source.calc[k];
+    const angle = eq.match(/\\quad (-?\d+)\^/)?.[1] || '0';
+    const branch = {i, n:sub(i), u:ph((+line/Math.sqrt(3)).toFixed(2),angle)};
+    if (!power) return {...branch, z:eq.match(/\{([\d.]+[+-]j[\d.]+)\}$/)[1], current:asPolar(value)};
+    const [,s,theta,pf] = eq.match(/\\frac\{(\d+)\}.*\\angle\((-?\d+)\^.*\}([\d.]+)\)$/);
+    return {...branch, s, pf, u:ph((+line/Math.sqrt(3)).toFixed(2),theta), current:polar(entry)};
+  });
+  return {line, data, total:polar(source.calc[3][1])};
+}
+const sum = (symbol,values) => t`\begin{aligned}${symbol}&\approx ${values.join(t`\\&+`)}\end{aligned}`;
+const millman = t`\overline U_N=\frac{\frac{\overline U_{phA}}{Z_A}+\frac{\overline U_{phB}}{Z_B}+\frac{\overline U_{phC}}{Z_C}}{\frac1{Z_A}+\frac1{Z_B}+\frac1{Z_C}}`;
+const mode = 'עובדים במצב מרוכבים ובמעלות. שומרים את הערכים המלאים במחשבון. המספרים על המסך מעוגלים.';
+const shift = 'לגודל וזווית בדגם fx-991ES PLUS אפשר להשתמש ב־<bdi dir="ltr">SHIFT → 2 → 3 → =</bdi>.';
+const angleNote = 'בחרנו את L₁ כייחוס ובסדר פאזות חיובי. לכל פאזה זווית משלה. שומרים על סדר הפאזות הזה בכל החישובים.';
+const phase = line => [
+  t`U_{line}=\sqrt3\cdot U_{ph}`,
+  t`U_{ph}=\frac{${line}}{\sqrt3}\approx ${(+line/Math.sqrt(3)).toFixed(2)}\,\mathrm V`
+];
+function currents(b, power, last) {
+  const {data,line}=b;
+  return [
+    row('נתון · המתח בין הפאזות', 'האפס שלם. כל עומס בכוכב נמצא בין פאזה לאפס ולכן צריך את מתח הפאזה. '+mode, ...phase(line)),
+    row('בוחרים זווית לכל מתח',angleNote, ...data.map(d=>t`U_${d.i}\approx ${d.u}\,\mathrm V`)),
+    ...(power ? [
+      row('מהטבלה · הספק לכל ענף', 'המספר בעמודת ההספק הוא גודל. בעמודה הימנית מופיע מקדם ההספק, כלומר קוסינוס הזווית. העומסים השראיים ולכן זווית ההספק חיובית.',
+        t`\varphi_k=\cos^{-1}(\mathrm{pf}_k)`),
+      row('המרת יחידות', 'ממירים מ־kVA ל־VA בכפל באלף, כדי לחלק בוולטים ולקבל אמפר. כל שורה היא עומס יחיד.',
+        ...data.map(d=>t`${d.s/1000}\,\cdot 1000=${d.s}\,\mathrm{VA}`)),
+      row('נעלם · הזרם בכל ענף', 'בנוסחה מופיע הצמוד של הזרם. חלוקה במתח נותנת את הצמוד. כדי לקבל את הזרם עצמו הופכים את סימן הזווית של כל המנה.',
+        t`S_k=U_k I_k^*`,t`I_k=\left(\frac{S_k}{U_k}\right)^*`)
+    ] : [row('נעלם · זרם בכל ענף', 'בנוסחאון A, B, C מסמנות את הפאזות 1, 2, 3. מציבים בכל שורה את המתח שלה ואת כל העכבה בסוגריים. הסימון j הוא i במחשבון. אין צורך לפרק את העכבה ידנית.',
+      t`\overline I_{phA}=\frac{U_{phA}\angle0^\circ}{Z_A\angle\varphi_A}`)]),
+    ...data.map(({i,n,u,z,current,s,pf}) => {
+      if (!power) return row('ענף '+n+' · מחלקים בעכבה', [
+        'מתח הפאזה הראשונה בזווית אפס. הזרם מפגר כי ההיגב חיובי.',
+        'במונה זווית של מינוס 120°. שימו לב לסימן שלה גם כשהמכנה מרוכב.',
+        'כאן ההיגב שלילי. הזרם מקדים את מתח הפאזה השלישית.'
+      ][i-1], t`I_${i}\approx\frac{${u}}{${z}}`,t`I_${i}\approx ${current.tex}\,\mathrm A`);
+      const phi=(Math.acos(+pf)*180/Math.PI).toFixed(3);
+      return row('ענף '+n+' · מההספק לזרם', [
+        'מתח הייחוס בזווית אפס. הזווית של הזרם תהיה שלילית.',
+        'מחלקים במתח שזוויתו שלילית. בחילוק מחסרים אותה, ורק בסוף לוקחים צמוד.',
+        'גם בפאזה השלישית הזרם מפגר אחרי המתח שלו. הזווית ביחס לייחוס עדיין חיובית.'
+      ][i-1], t`\varphi_${i}=\cos^{-1}(${pf})\approx ${phi}^\circ`,
+      t`I_${i}\approx\left(\frac{${ph(s,phi)}}{${u}}\right)^*`,t`I_${i}\approx ${current.tex}\,\mathrm A`);
+    }),
+    row('חיבור וקטורי · חזרה למקור', 'שלושת הזרמים נכנסים לצומת. החץ של זרם האפס יוצא ממנו לכיוון המקור'+(power?' מ־N₂ ל־N₁':'')+'. מחברים במחשבון עם הזוויות. '+shift,
+      t`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,
+      sum('I_N',data.map(d=>d.current.tex))),
+    row('בדיקה · מה יקרה אם נהפוך את החץ?', 'הגודל נשמר. כפל במינוס אחת מסובב את הווקטור ב־180°. '+(last?'שמרו את הסכום בכיוון המקורי למונה של מילמן בסעיף ה׳.':power?'שמרו את הסכום המקורי לסעיף ב׳.':'להספק נשתמש בכל זרם בנפרד.'),
+      t`I_N\approx ${b.total.tex}\,\mathrm A`,
+      t`-I_N\approx ${ph(b.total.r,(+b.total.a+180).toFixed(2))}\,\mathrm A`)
+  ];
+}
+function factor(b,part,last) {
+  const [total,converted]=part.calc[3], a=polar(converted);
+  const terms=b.data.map((d,k)=>rect(part.calc[k][1]));
+  return [
+    row('תוצאה קודמת · זרם של כל פאזה','לכל מתח מצמידים את הזרם של אותו עומס. הכוכבית הופכת את סימן הזווית של הזרם בלבד. המתח נשאר בזווית המקורית.',
+      t`S=U_{phA}I_{phA}^*+U_{phB}I_{phB}^*+U_{phC}I_{phC}^*`,
+      t`I_1\approx ${b.data[0].current.tex}\,\mathrm A`, t`I_1^*\approx ${ph(b.data[0].current.r,-b.data[0].current.a)}\,\mathrm A`),
+    row('יחידות · מוולט לקילו־וולט','מחלקים את גודל המתח באלף. כך מכפלה באמפר נותנת קילו־וולט־אמפר. הזווית נשמרת.',
+      t`\frac{${b.line}/\sqrt3}{1000}\approx ${(+b.line/Math.sqrt(3)/1000).toFixed(6)}\,\mathrm{kV}`),
+    ...b.data.map(({i,n,u,current},k)=>row('הספק בענף '+n,[
+      'זווית הזרם התהפכה. החלק הממשי הוא P והמקדם של j הוא Q.',
+      'המינוס במתח שייך לפאזה השנייה. הופכים רק את הזווית של הזרם.',
+      'הענף קיבולי. בדקו שהתקבל Q שלילי.'
+    ][k], t`\begin{aligned}S_${i}&\approx\frac{${u}}{1000}\\&\quad\cdot ${ph(current.r,-current.a)}\end{aligned}`,t`S_${i}\approx(${terms[k]})\,\mathrm{kVA}`)),
+    row('מחברים את שלושת ההספקים','מבקשים מהמחשבון גודל וזווית של הסכום. נשמר הדיוק של כל ענף.',
+      sum('S_\\Sigma',terms.map(v=>'('+v+')')), t`S_\Sigma\approx(${rect(total)})\,\mathrm{kVA}`,t`S_\Sigma\approx ${a.tex}\,\mathrm{kVA}`),
+    row('תשובה · קוסינוס הזווית הכוללת', last?'ההספק התגובתי כמעט מתאפס. הזרם באפס מסעיף א׳ עדיין גדול, כי איזון זרמים הוא בדיקה נפרדת.':'נשאר Q חיובי, ולכן המקדם השראי. ממוצע של שלושה מקדמי הספק לא מביא בחשבון את גודל העומסים.',
+      t`\cos\varphi_\Sigma=\cos(${a.a}^\circ)`)
+  ];
+}
+
+function floating(b,part,last) {
+  const {lines,calc}=part;
+  const rows=[
+    row('בודקים את מסלול החזרה',last?
+      'מתחילים בקצוות התחתונים של העומסים ועוקבים שמאלה. ב־B המסלול נגמר לפני A. גם עם מגשר האיפוס, אין דרך מהכוכב אל C.':
+      'הנתק ב־A משאיר את N₁ מחוברת לאדמה ואת N₂ צפה. מחפשים את המתח של N₂ ביחס ל־N₁.',
+      'I_{N}=0'),
+    row('הנחת החישוב · עכבות קבועות',last?
+      'בטבלה כבר נתונות העכבות. נשתמש בשלושתן כמו שהן. התנגדויות ההארקה אינן מחוברות לכוכב מעבר לנתק.':
+      'העומסים נתונים בהספקים. מוצאים את העכבות לפי המתח והזרם לפני הנתק ושומרים אותן גם אחריו.',
+      ...(last?b.data.map(d=>t`Z_${d.i}=${d.z}\,\Omega`):['Z_k=U_k/I_k']))
+  ];
+  if (!last) for (const {i,n} of b.data) {
+    const j=lines.findIndex(s=>s.startsWith('Z_'+i+'='));
+    rows.push(row('עכבת ענף '+n,[
+      'מחלקים בשני מספרים מרוכבים. המתח במונה והזרם מסעיף א׳ במכנה.',
+      'גם למתח וגם לזרם זווית שלילית. חלקו עם הזוויות כפי שהן.',
+      'את שלוש התוצאות שומרים למכנה של מילמן. ההיגב חיובי בכל העומסים ההשראיים.'
+    ][i-1], lines[j].replace('=',t`\approx`),lines[j+1].replace('=',t`\approx`)));
+  }
+  rows.push(row('מילמן · מתח הכוכב','בעמ׳ 4 האותיות A, B, C באינדקסים מציינות פאזות 1, 2, 3. הנקודות המסומנות באיור השאלה הן סימון נפרד. הקו מעל אות מציין גודל מרוכב.',millman),
+    row('המונה · תוצאה קודמת','כל מנה במונה היא זרם מהמצב שבו האפס היה שלם. לכן אפשר להציב את הסכום ששמרנו בסעיף א׳, אף שבמוליך הפתוח עכשיו הזרם אפס.',
+      t`\frac{U_1}{Z_1}+\frac{U_2}{Z_2}+\frac{U_3}{Z_3}`,t`\approx ${b.total.tex}\,\mathrm A`));
+  if (!last) {
+    const z=b.data.map(d=>lines[lines.findIndex(s=>s.startsWith('Z_'+d.i+'='))+1].match(/^=([\d.]+\+j[\d.]+)/)[1]);
+    rows.push(row('המכנה · סכום המוליכויות','מוליכות מרוכבת היא אחת חלקי העכבה. היחידה S כאן היא סימנס. מחברים את שלוש המנות יחד.',
+      t`Y_\Sigma=\frac1{Z_1}+\frac1{Z_2}+\frac1{Z_3}`,
+      sum('Y_\\Sigma',z.map(v=>t`\frac1{${v}}`)),lines.find(s=>s.endsWith(t`\,S`)).replace('=',t`\approx`)),
+    row('מחלקים ועוצרים ב־N₂','בפתרון המלא V הוא אותו מתח שמסומן בנוסחאון U עם אינדקס N. מחלקים אמפר בסימנס ומקבלים וולט. זו כבר התשובה כי N₁ מוארקת.',
+      t`U_N\approx\frac{${b.total.tex}}{${lines.find(s=>s.endsWith(t`\,S`)).slice(1).split('\\')[0]}}`,t`U_N\approx ${polar(calc[0][1]).tex}\,\mathrm V`));
+    return rows;
+  }
+  const un=asPolar(calc[0][1]);
+  rows.push(row('המכנה · שלושת העומסים בלבד','מציבים את הסכום ששמרנו מעל סכום שלוש המוליכויות. שימו סוגריים סביב כל עכבה וסביב המכנה כולו.',
+    t`U_N\approx\frac{${b.total.tex}}{${b.data.map(d=>t`\frac1{${d.z}}`).join('+')}}`,
+    t`U_N\approx ${un.tex}\,\mathrm V`),
+    row('איזה מתח ביקשו?', 'הקצה העליון של Z₁ מחובר לפאזה הראשונה. הקצה התחתון נמצא במתח הכוכב שחישבנו. מתח העומס הוא הפוטנציאל העליון פחות התחתון. בנוסחאון רואים את ההפרש במונה של זרם הפאזה.',
+      t`\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}`,
+      t`U_{Z_1}=U_1-U_N`),
+    row('מחסרים עם הזוויות','משאירים את מתח הכוכב בסוגריים. הזווית בינו לבין מתח הפאזה גדולה מ־90°, ולכן גודל ההפרש יכול להיות גדול ממתח הפאזה עצמו.',
+      t`U_{Z_1}\approx ${b.data[0].u}-\left(${un.tex}\right)`,t`U_{Z_1}\approx ${polar(calc[1][1]).tex}\,\mathrm V`));
+  return rows;
+}
+
+function capacitors(b,parts,letter) {
+  const c=parts['ג'],d=parts['ד'],e=parts['ה'];
+  const find=prefix=>c.lines.find(s=>s.startsWith(prefix));
+  const target=find('Q_t=').match(/\\tan\(\\cos\^\{-1\}([\d.]+)/)[1];
+  const p=find('P=').split('=').at(-1);
+  const [,freq]=find('C=').match(/\\pi\\cdot(\d+)\\cdot/);
+  const [,qc]=d.lines.find(s=>s.startsWith('Q_{C')).match(/\\cdot([\d.]+)/);
+  const net=e.lines.find(s=>s.startsWith('Q_{net}='));
+  const preciseQ=c.lines.find(s=>s.endsWith(t`\,kvar`)).split('=')[1].split('-')[0];
+  const targetQ=c.lines.find(s=>s.startsWith('=') && s.includes('tan(')).split('=').at(-1);
+  const farads=c.lines.find(s=>s.endsWith(t`\,F`)).slice(1).split('\\')[0];
+  const remaining=net.split('=')[2].split('\\')[0];
+  const oldAngle=(Math.atan2(+preciseQ,+p)*180/Math.PI).toFixed(4);
+  const newAngle=(Math.atan2(+remaining,+p)*180/Math.PI).toFixed(2);
+  if (letter==='ד') return [
+    row('תוצאה קודמת · קבלים בכוכב','אותם קבלים, אותו תדר ואותו קיבול. נניח לצורך השאלה שהקבלים מתאימים למתח שבמשולש.',
+      t`Q_{C,Y}\approx ${qc}\,\mathrm{kvar}`),
+    row('משווים מתח על קבל אחד','בכוכב הקבל בין פאזה לנקודת הכוכב. במשולש הוא בין שתי פאזות.',
+      t`U_{ph,Y}=\frac{${b.line}}{\sqrt3}\,\mathrm V`,t`U_{ph,\Delta}=${b.line}\,\mathrm V`),
+    row('מה גדל פי שלושה?', 'בנוסחה של עמ׳ 16 המתח בריבוע. כשמחלקים את ההספקים, הגורמים הקבועים מצטמצמים.',
+      t`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`, ...d.lines.slice(0,2)),
+    row('מה קורה למקדם ההספק?', 'הסוללה מספקת יותר Q מהעומסים. נשאר Q שלילי שגודלו קטן יותר ממה שנשאר בכוכב. לכן במקרה הזה המקדם גדל והופך למקדים. בסעיף ה׳ נחשב אותו.',
+      t`Q_Y\approx ${preciseQ}-${qc}\approx ${targetQ}\,\mathrm{kvar}`,net)
+  ];
+  if (letter==='ה') return [
+    row('ממה מחסרים את הסוללה?', 'חוזרים להספק התגובתי המקורי של העומסים. הסוללה במשולש מחליפה את הסוללה בכוכב. אין כאן שתי סוללות.',
+      t`Q_{\mathrm{grid}}=Q_\Sigma-Q_{C,\Delta}`,net),
+    row('מרכיבים הספק מרוכב','ההספק הפעיל של העומסים נשאר קבוע. Q שלילי מעיד על אופי קיבולי. מעבירים את ההספק להצגה פולארית במחשבון.',
+      t`S_{\mathrm{grid}}\approx(${p}-j${Math.abs(+remaining)})\,\mathrm{kVA}`,
+      t`\varphi_{\mathrm{grid}}\approx ${newAngle}^\circ`),
+    row('קוסינוס לזווית שקיבלנו','הקוסינוס נותן את גודל המקדם. כדי לציין אם הוא מקדים או מפגר חוזרים לסימן של Q.',
+      t`\cos\varphi_{\mathrm{grid}}\approx\cos(${newAngle}^\circ)`)
+  ];
+  return [
+    row('חוזרים למצב התקין', 'האפס שוב מחובר. נתון יעד למקדם ההספק. נחפש קודם את ההספק התגובתי של הסוללה כולה, ואז את הקיבול של קבל אחד.',
+      t`\cos\varphi_2=${target}\qquad f=${freq}\,\mathrm{Hz}`),
+    ...c.calc.slice(0,3).map(([source,value],k)=>row('הספק ענף '+sub(k+1),[
+      'נשתמש בהספק מסעיף א׳ בקילו־וולט־אמפר. ממירים להצגה מלבנית כדי לקרוא את P ואת Q.',
+      'שוב משתמשים בזווית שבין המתח והזרם של אותו עומס, בלי להוסיף את זווית הפאזה.',
+      'גם העומס השלישי השראי, ולכן שלושת ערכי Q חיוביים.'
+    ][k],t`S_${k+1}=${b.data[k].s/1000}\angle\cos^{-1}(${b.data[k].pf})`,
+      t`\approx ${polar(source).tex}\approx(${rect(value)})\,\mathrm{kVA}`)),
+    row('מחברים למציאת המצב הקיים','מחברים את שלושת ההספקים המרוכבים. הזווית של הסכום היא הזווית הקיימת. משתמשים בזיכרון כדי לשמור את מלוא הדיוק.',
+      find('P=')+t`\,\mathrm{kW}`,find('Q=')+t`\,\mathrm{kvar}`,
+      t`S_\Sigma\approx(${p}+j${preciseQ})\,\mathrm{kVA}`, t`\varphi_1=\arg S_\Sigma\approx ${oldAngle}^\circ`),
+    row('נוסחת השיפור · עמ׳ 16','הזווית הראשונה שייכת למצב הקיים והשנייה ליעד. P קבוע. ההפרש נותן את ה־Q שהקבלים צריכים לספק.',
+      t`Q_C=P\cdot(\tan\varphi_1-\tan\varphi_2)`,
+      t`\varphi_2=\cos^{-1}(${target})`,
+      t`\begin{aligned}Q_C&\approx ${p}\big[\tan(${oldAngle}^\circ)\\&\qquad-\tan(\cos^{-1}${target})\big]\end{aligned}`,
+      t`Q_C\approx ${qc}\,\mathrm{kvar}`),
+    row('ממירים לוואר','במכנה נציב וולט והרץ, לכן לפני הצבת הקיבול ממירים את כל הסוללה לוואר.',
+      t`${qc}\cdot1000=${(+qc*1000).toFixed(1)}\,\mathrm{var}`),
+    row('קבל אחד בכוכב · עמ׳ 16','הגורם 3 במכנה כבר מביא בחשבון שלושה קבלים. בנוסחאון מופיע קירוב של 230 וולט. כאן נשמור את המתח מהנתון המדויק.',
+      t`C=\frac{Q_C}{3\cdot 2\pi\cdot f\cdot U_{ph}^2}`,
+      t`C\approx\frac{${(+qc*1000).toFixed(1)}}{3\cdot2\pi\cdot ${freq}\cdot (${b.line}/\sqrt3)^2}`,
+      t`C\approx ${farads}\,\mathrm F`),
+    row('מפאראד למיקרופאראד','מכפילים במיליון. זה הקיבול של כל אחד משלושת הקבלים. נשמור אותו קבוע בסעיף הבא.',
+      t`1\,\mathrm{F}=10^6\,\mu\mathrm{F}`,t`${farads}\cdot10^6=${+farads*1e6}\,\mu\mathrm{F}`)
+  ];
+}
+
+
+function words(key,part) {
+  switch(key) {
+    case '1a': return [
+      row('קודם מוצאים את האפס','מצד שמאל, נקודת הכוכב של השנאי יורדת להארקת השיטה. עקבו אחר הקו N ימינה דרך B. הוא מגיע לקצה התחתון של שלושת העומסים.'),
+      row('עכשיו מוצאים את הארקת המתקן','מימין יש אלקטרודה מקומית. אין גשר מתכתי בינה לבין האפס במתקן. זו הארקת הגנה TT. שתי ההתנגדויות באיור שייכות לאלקטרודות שונות.'),
+      row('נתון מול גבול מותר','השאלה מבקשת את הגבול לאלקטרודה המקומית. בתקנה 49(1) מחפשים את הגבול ומשווים אליו את הנתון הימני בלבד.', ...part.lines),
+      row('בדיקת היגיון','תנאי האלקטרודה מתקיים. תקנה 49(2) מפנה גם לתקנה 42 בעניין לולאת התקלה. בלי נתוני הלולאה והמבטח אי אפשר לאשר את התנאי הזה.')
+    ];
+    case '1d': return [
+      row('נתק יחיד · A','עקבו אחרי הפאזה הראשונה. הנתק מפסיק את הזרם ב־Z₁. עכשיו חפשו את שני הקצוות של Z₂.'),
+      row('שני הקצוות של Z₂','הקצה העליון מחובר ל־L₂ והתחתון עדיין מגיע דרך B לאפס של השנאי. הכוכב נשאר מקובע למקור.'),
+      row('מבקשים גודל בלבד','מזניחים מפלי מתח במוליכים. המתח נשאר מתח פאזה. אין צורך במילמן כשמוליך האפס שלם.', ...part.lines)
+    ];
+    case '1e': return [
+      row('מחזירים את A ופותחים רק את B','מזהים טבעת סביב שלוש הפאזות והאפס. הסימון IΔn הוא הרגישות הנקובה של מפסק המגן, המכונה פחת.'),
+      row('מה הפחת מודד?', 'הוא בודק את סכום הזרמים העוברים בטבעת. האפס פתוח. בהנחה שאין זליגה, הזרם שנכנס דרך פאזה אחת חוזר דרך הפאזות האחרות.', ...part.lines),
+      row('הזרמים השתנו','הסכום של הזרמים החדשים מתאפס. כל זרם בנפרד יכול להיות שונה מאפס. אין לפחת סיבה לנתק בגלל הנתק לבדו, גם אם על אחד העומסים מתפתח מתח יתר.')
+    ];
+    case '3c': return [
+      row('מה בדיוק מאריקים?', 'חפשו משמאל את הקו שיורד מכוכב השנאי לאדמה. זו הארקת שיטה. החיבור מימין מהפס לאדמה שייך להגנת הגופים.'),
+      row('עוברים לשאלה העקרונית','השאלה מבקשת את רשימת השיטות בתקנה 6. האיור רק עוזר להבחין בין הארקת השיטה להארקת גופים.'),
+      row('איך זוכרים את הרשימה?', 'בזינה צפה המקור מבודד מהאדמה. בהפרד מגן שומרים על ההפרדה בצד המוגן. גם במתח נמוך מאוד המשמש כשיטת הגנה אין להאריק נקודה פעילה במעגל המוגן.')
+    ];
+    case '3d': return [
+      row('קוראים את האותיות', 'השאלה מבקשת לזהות באיור את החיבור של TN-C-S. לפני ההפרדה יש מוליך PEN משותף לתפקידי האפס וההגנה. אחריה הם נפרדים.'),
+      row('מאתרים את הפס ואת צד המקור','C נמצאת על פס השוואת הפוטנציאלים. A נמצאת על המוליך מצד המקור לפני הפחת. B נמצאת בצד העומסים.'),
+      row('בודקים את הבחירה','הגשר באיור הפתרון הוא בין A ל־C. חיבור בין B ל־C היה יוצר מסלול חזרה מחוץ לטבעת. A ו־B לבדן נמצאות על אותו קו ואינן מחברות לפס.'),
+      row('החלק השני של השאלה · הצבע', 'בתקנה 40(א) מתוארים בנפרד צבע הבידוד לכל האורך וסימון הקצוות. תקנה 40(ג) אוסרת חיבור נוסף בין האפס להארקה במבנה. הצבעים בהדגשה על הסריקה נועדו למעקב בלבד.')
+    ];
+  }
+}
+
+export function lessonRows(chapter,parts) {
+  const {key,number,letter}=chapter;
+  const part=parts[letter];
+  const reference = ({'2d':page('16'),'2e':page('6, 16')})[key] || part.ref;
+  if (['1a','1d','1e','3c','3d'].includes(key)) return {rows:words(key,part),reference};
+  const b=branches(parts[number===1?'ב':'א'],number===2);
+  if (['1b','2a','3a'].includes(key)) {
+    const rows=currents(b,number===2,number===3);
+    rows.at(-1).vector=b.total;
+    return {rows,reference:page(number===2?'3, 4, 6':'3')};
+  }
+  if (['1c','3b'].includes(key)) {
+    const rows=factor(b,part,number===3);
+    rows[0].vector={...b.data[0].current,conjugate:true};
+    return {rows,reference:page('4, 6')};
+  }
+  if (['2b','3e'].includes(key)) return {rows:floating(b,part,number===3),reference};
+  return {rows:capacitors(b,parts,letter),reference};
+}
