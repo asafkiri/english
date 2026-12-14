@@ -6,6 +6,17 @@
   כל הפניה לספר או לנוסחאון שבסיכום נשמרת כאן.
 -->
 
+<button type="button" class="fault-launch" id="first-steps" data-neutral-intro data-title="שיעור פרטי · להבין את ההגנות" data-keywords="שיעור פרטי 7 · שיעור פרטי שיעור 7 · זרם האפס · כיוון הזרם · זווית · צמוד מרוכב · נתק באפס · מילמן · מתח נקודת הכוכב · פחת · איפוס · שיפור מקדם הספק · פיצוי יתר" aria-haspopup="dialog">
+  <svg class="fault-play" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M6 4.6c0-1.3 1.4-2.1 2.5-1.4l12 7.4a1.65 1.65 0 0 1 0 2.8l-12 7.4C7.4 21.5 6 20.7 6 19.4Z"/>
+  </svg>
+  <span class="fault-invite">
+    <strong>שיעור פרטי</strong>
+    <span>שלושת תרגילי הכיתה · מהזרם באפס עד למתח על העומס</span>
+  </span>
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+</button>
+
 <section id="return-path" data-title="הזרם צריך דרך חזרה">
   <h2>הזרם צריך דרך חזרה</h2>
   <p class="callout" id="return-question"><strong>השאלה בכל מעגל:</strong> מאיפה הזרם יוצא, ובאיזו דרך הוא חוזר למקור?</p>
@@ -710,84 +721,18 @@
   <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 4 — חיבור כוכב ללא מוליך אפס. החיסור הוא של מספרים מרוכבים, לא של הגדלים בלבד.</p>
 </section>
 
-<section id="ex1" data-title="תרגיל 1: השאלה">
-  <h2>תרגיל 1 | שיטת ההגנה, זרם האפס ונתק</h2>
-  <p class="source">שאלון 90624, אביב תשפ״ה (2025), מועד א׳, שאלה 5</p>
-  <div class="exam" id="ex1-question">
-    <div class="exam-label">השאלה</div>
-    <p>באיור לשאלה מוצגים עומסים חד־מופעיים המחוברים לרשת החשמל. המתח הנקוב של הרשת הוא 400V. העכבות נתונות בטבלה (לפי נתונים נקובים):</p>
-    <div class="table-wrap narrow-table">
-      <table class="data">
-        <thead><tr><th></th><th>עכבת הצרכן [Ω]</th></tr></thead>
-        <tbody>
-          <tr><td>Z1</td><td><span class="tex">2.5 + j3.5</span></td></tr>
-          <tr><td>Z2</td><td><span class="tex">0.75 + j1.6</span></td></tr>
-          <tr><td>Z3</td><td><span class="tex">5.5 - j6.3</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <figure class="figure" id="ex1-figure">
-      <svg class="dia" viewBox="0 0 380 262" role="img" aria-label="האיור לשאלה 5: שנאי 22/0.4 קילו־וולט עם הארקת שיטה של 0.5 אוהם, ומתקן חשמלי שבו שלושה עומסים חד־מופעיים Z1, Z2 ו־Z3 בין הפאזות L1, L2, L3 לבין האפס. לפני העומסים יש רכיב שמקיף את ארבעת המוליכים ומסומן IΔn. נקודה A על הפאזה L1 ונקודה B על האפס, בכניסה למתקן. המתקן מחובר להארקת יסוד של 0.5 אוהם">
-      <rect class="frame" x="10" y="40" width="112" height="150" rx="3"/>
-      <text class="lbl" x="66" y="14" text-anchor="middle">שנאי</text>
-      <text class="lbl" x="66" y="31" text-anchor="middle">22/0.4 kV</text>
-      <rect class="wbar" x="80" y="66" width="26" height="8" rx="1"/>
-      <path class="wire-t" d="M72 70 H80"/>
-      <rect class="wbar" x="80" y="88" width="26" height="8" rx="1"/>
-      <path class="wire-t" d="M72 92 H80"/>
-      <rect class="wbar" x="80" y="110" width="26" height="8" rx="1"/>
-      <path class="wire-t" d="M72 114 H80"/>
-      <path class="wire-t" d="M72 70 V160"/>
-      <path class="wl" d="M106 70 H340 V122 M106 92 H306 V122 M106 114 H272 V122"/>
-      <text class="lbl brown small-l" x="126" y="66" text-anchor="start">L1</text>
-      <text class="lbl brown small-l" x="126" y="88" text-anchor="start">L2</text>
-      <text class="lbl brown small-l" x="126" y="110" text-anchor="start">L3</text>
-      <path class="wn" d="M72 160 H340 V148 M306 160 V148 M272 160 V148"/>
-      <text class="lbl blue small-l" x="126" y="156" text-anchor="start">N</text>
-      <circle class="node" cx="72" cy="160" r="3"/>
-      <path class="wpe" d="M72 160 V200 M72 224 V230"/>
-      <rect class="res-e" x="65" y="200" width="14" height="24" rx="1.5"/>
-      <path class="earth" d="M60 230 H84 M64 235 H80 M68 240 H76"/>
-      <text class="lbl" x="88" y="212" text-anchor="start">הארקת שיטה</text>
-      <text class="dim-text" x="88" y="228" text-anchor="start">0.5 Ω</text>
-      <rect class="frame" x="170" y="40" width="200" height="164" rx="3"/>
-      <text class="lbl" x="270" y="30" text-anchor="middle">מתקן חשמלי</text>
-      <rect class="load-box" x="265" y="122" width="14" height="26" rx="2"/>
-      <text class="dim-text small-d" x="281" y="140" text-anchor="start">Z3</text>
-      <rect class="load-box" x="299" y="122" width="14" height="26" rx="2"/>
-      <text class="dim-text small-d" x="315" y="140" text-anchor="start">Z2</text>
-      <rect class="load-box" x="333" y="122" width="14" height="26" rx="2"/>
-      <text class="dim-text small-d" x="349" y="140" text-anchor="start">Z1</text>
-      <ellipse class="ring-thin" cx="236" cy="115" rx="9" ry="56"/>
-      <rect class="dev" x="196" y="48" width="34" height="14" rx="2"/>
-      <text class="dev-t" x="213" y="59" text-anchor="middle">IΔn</text>
-      <path class="line-dash" d="M213 62 V166 M230 55 H246 V60"/>
-      <path class="contact" d="M207 65 L219 75"/>
-      <path class="contact" d="M207 87 L219 97"/>
-      <path class="contact" d="M207 109 L219 119"/>
-      <path class="contact" d="M207 155 L219 165"/>
-      <circle class="pt" cx="150" cy="70" r="4"/>
-      <text class="lbl" x="150" y="62" text-anchor="middle">A</text>
-      <circle class="pt" cx="150" cy="160" r="4"/>
-      <text class="lbl" x="150" y="178" text-anchor="middle">B</text>
-      <path class="wpe" d="M356 204 V216 M356 240 V246"/>
-      <rect class="res-e" x="349" y="216" width="14" height="24" rx="1.5"/>
-      <path class="earth" d="M344 246 H368 M348 251 H364 M352 256 H360"/>
-      <text class="lbl" x="342" y="228" text-anchor="end">הארקת יסוד</text>
-      <text class="dim-text" x="342" y="244" text-anchor="end">0.5 Ω</text>
-    </svg>
-      <figcaption class="small muted">האיור לשאלה 5: הארקת שיטה 0.5Ω והארקת יסוד 0.5Ω. A על הפאזה L1 ו־B על האפס, בכניסה למתקן.</figcaption>
-    </figure>
-    <ol class="parts">
-      <li><span class="part-letter">א.</span> קבעו מהי שיטת ההגנה בפני חשמול של המתקן. מהו הערך המרבי הנדרש עבור התנגדות אלקטרודת הארקה ביחס למסת האדמה, בהתאם לדרישות תקנות החשמל? <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ב.</span> חשבו את הזרם במוליך האפס. <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ג.</span> חשבו את מקדם ההספק של המתקן החשמלי. <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ד.</span> חשבו מהו גודל המתח עבור עומס Z2 בניתוק של פאזה L1 (בנקודה A). <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ה.</span> ציינו מהו הרכיב החשמלי הקיים במתקן החשמלי (בהתאם לאיור). הסבירו ונמקו האם תתבצע הפסקה כאשר יהיה ניתוק במוליך ה־N (בנקודה B). <span class="pts">4 נק׳</span></li>
-    </ol>
+<section id="ex1" data-title="תרגיל 1 · הארקת הגנה, זרם האפס ופחת">
+  <h2>תרגיל 1 | הארקת הגנה, זרם האפס ופחת</h2>
+  <p id="ex1-question">אביב 2025, מועד א׳, שאלה 5. עוקבים אחרי מוליך האפס ומגלים מדוע נתק בפאזה ונתק באפס משפיעים אחרת על העומסים.</p>
+  <button class="btn" type="button" data-fault-step="1a" id="guided-1" data-title="שיעור פרטי · תרגיל 1" aria-haspopup="dialog">שיעור פרטי · תרגיל 1</button>
+  <div id="ex1-figure">
+    <div class="bank-exercise" data-exam-question="2025-spring-a-5"></div>
   </div>
-  <p class="small muted">מקור: מה״ט, אביב תשפ״ה (2025), מועד א׳, שאלון 90624, שאלה 5, עמ׳ 6 מתוך 10.</p>
-  <p class="callout" id="ex1-goal"><strong>מה מחפשים?</strong> שיטת הגנה, זרם באפס, מקדם הספק, והשפעת נתק בפאזה או באפס.</p>
+</section>
+
+<section id="ex1-solution" data-title="תרגיל 1 · איך קוראים את האיור">
+  <h2>תרגיל 1 | מה נשאר מחובר?</h2>
+  <p id="ex1-goal">בסעיפים א׳–ג׳ כל המוליכים שלמים. בסעיפים ד׳ וה׳ חוזרים בכל פעם לאיור המקורי ופותחים נקודה אחת בלבד.</p>
   <ol class="path" id="ex1-order">
     <li>זיהוי החיבורים</li>
     <li><span class="tex">I = U/Z</span></li>
@@ -795,124 +740,36 @@
     <li><span class="tex">S = UI^*</span></li>
     <li>בדיקה מה נשאר מחובר לאחר הנתק</li>
   </ol>
-</section>
-
-<section id="ex1-solution" data-title="תרגיל 1: הפתרון">
-  <h2>תרגיל 1 | הפתרון</h2>
-  <h3 id="ex1-a">א. שיטת ההגנה</h3>
-  <p><strong>TT — הארקת הגנה.</strong> אין חיבור אפס–הארקה במתקן. האלקטרודה המקומית עד 5 Ω, ובנוסף נדרשת לולאה מתאימה; הנתון 0.5 Ω עומד בתנאי האלקטרודה. ההסבר: <a href="#tt-conditions">שני התנאים של TT</a>.</p>
-  <h3 id="ex1-b">ב. זרמי הפאזות וזרם האפס</h3>
-  <div class="tex-block">I_1 = \frac{230.94\angle 0^\circ}{2.5 + j3.5} = 53.69\angle{-54.46^\circ}\,\text{A}</div>
-  <div class="tex-block">I_2 = \frac{230.94\angle{-120^\circ}}{0.75 + j1.6} = 130.69\angle 175.11^\circ\,\text{A}</div>
-  <div class="tex-block">I_3 = \frac{230.94\angle 120^\circ}{5.5 - j6.3} = 27.61\angle 168.88^\circ\,\text{A}</div>
-  <div class="result" id="ex1-in"><div class="tex-block">\begin{aligned} I_N &amp;= I_1 + I_2 + I_3 \\ &amp;= 129.01\angle{-167.81^\circ}\,\text{A} \end{aligned}</div></div>
-  <h3 id="ex1-c">ג. מקדם ההספק</h3>
-  <div class="tex-block">\begin{aligned} S_\Sigma &amp;= U_1 I_1^* + U_2 I_2^* + U_3 I_3^* \\ &amp;= 24.21 + j32.61\,\text{kVA} \end{aligned}</div>
-  <div class="result" id="ex1-pf"><div class="tex-block">\cos\varphi_\Sigma = \cos(\arg S_\Sigma) = 0.596</div></div>
-  <p>המקדם <strong>השראי</strong>, כי <span class="tex">Q_\Sigma &gt; 0</span>. בצמוד הופכים רק את סימן זווית הזרם.</p>
-  <h3 id="ex1-de">ד–ה. מה נחתך?</h3>
-  <p><strong>ד — פאזה L1 ב־A:</strong> האפס שלם; המתח על Z₂ נשאר <strong>230.94 V</strong>.</p>
-  <p id="ex1-e"><strong>ה — האפס ב־B:</strong> הרכיב הוא <strong>פחת</strong>. ללא זליגה, נתק האפס לבדו אינו גורם לו לנתק. מתחי העומסים יכולים להשתנות; <strong>סכום הזרמים החדשים אפס, לא כל זרם בנפרד.</strong></p>
+  <h3 id="ex1-a">שיטת ההגנה</h3>
+  <p>עקבו בנפרד אחרי האפס ואחרי הארקת היסוד. השוו בין <a href="#tt-conditions">שני התנאים של TT</a> לבין <a href="#tn-c-s">איפוס</a>.</p>
+  <h3 id="ex1-b">שלושת זרמי הפאזות</h3>
+  <p id="ex1-in">סמנו חץ מהעומסים לשנאי. בכיוון הזה מחברים את <a href="#neutral-sum">שלושת הזרמים עם הזוויות</a>. היפוך החץ מסובב את התוצאה ב־180° ושומר על הגודל.</p>
+  <h3 id="ex1-c">מקדם ההספק</h3>
+  <p id="ex1-pf">בהספק של כל ענף מכפילים את המתח <a href="#conjugate">בצמוד של הזרם</a>. כאן הופכים את סימן הזווית של הזרם. זה שונה מהיפוך החץ.</p>
+  <h3 id="ex1-de">נתק בפאזה או באפס</h3>
+  <p id="ex1-e">ב־A בדקו את שני הקצוות של Z₂. ב־B בדקו אם יש דרך חזרה מחוץ לטבעת של <a href="#rcd">מפסק המגן</a>. בפתרון המלא בסעיף ד׳ אפשר לעבור בין שני המצבים.</p>
   <p class="note" id="ex1-extra"><strong>חישוב נוסף, שאינו בסיכום:</strong> בנתק ב־B כוכב העומסים צף. במילמן, בלי ענף אדמה, יוצא <span class="tex">V_n = 169.39\angle{-114.40^\circ}\,\text{V}</span>, והמתחים על העומסים הם כ־338.2 V על Z₁, כ־64.5 V על Z₂ וכ־357.2 V על Z₃. הפחת לא ינתק, אבל עומסים יכולים לקבל מתח יתר.</p>
   <p class="small muted">ספר חוק ותקנות החשמל, תקנות ההארקות: TT — תקנה 49, עמ׳ 141; לולאת התקלה — תקנה 42, עמ׳ 137–138.</p>
 </section>
 
-<section id="ex2" data-title="תרגיל 2: השאלה">
-  <h2>תרגיל 2 | עומסים בכוכב, נתק באפס וקבלים</h2>
-  <p class="source">שאלונים 90624 ו־97162, קיץ תשפ״ו (2026), מועד א׳, שאלה 1</p>
-  <div class="exam" id="ex2-question">
-    <div class="exam-label">השאלה</div>
-    <p>באיור לשאלה נתונים שלושה עומסים המחוברים בכוכב ללוח הראשי של מתקן חשמלי. המתח הנקוב של הרשת <bdi>400V/50Hz</bdi>. עכבת הרשת ניתנת להזנחה. כל העומסים בעלי אופי השראי.</p>
-    <div class="table-wrap">
-      <table class="data">
-        <thead><tr><th></th><th class="num">הספק מדומה S (kVA)</th><th class="num">מקדם הספק cosφ</th></tr></thead>
-        <tbody>
-          <tr><td>L1</td><td class="num">55</td><td class="num">0.8</td></tr>
-          <tr><td>L2</td><td class="num">80</td><td class="num">0.84</td></tr>
-          <tr><td>L3</td><td class="num">35</td><td class="num">0.75</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <figure class="figure" id="ex2-figure">
-      <svg class="dia" viewBox="0 0 360 190" role="img" aria-label="האיור לשאלה 1: שלושה עומסים S1, S2 ו־S3 מחוברים בכוכב. נקודת הכוכב של המקור N1 מוארקת, ונקודת הכוכב של העומסים היא N2. מוליך האפס מחבר ביניהן, ועליו נקודה A">
-      <path class="wn" d="M40 24 V150"/>
-      <text class="lbl blue" x="30" y="92" text-anchor="end">N1</text>
-      <path class="wpe" d="M40 150 V166"/>
-      <path class="earth" d="M28 166 H52 M32 171 H48 M36 176 H44"/>
-      <path class="wn" d="M40 150 H322 V24"/>
-      <text class="lbl blue" x="332" y="92" text-anchor="start">N2</text>
-      <path class="brk-mark" d="M174 158 L182 142 M182 158 L190 142"/>
-      <text class="lbl" x="182" y="176" text-anchor="middle">A</text>
-      <path class="wire-t" d="M40 30 H74 M106 30 H250 M296 30 H322"/>
-      <circle class="node" cx="40" cy="30" r="2.5"/>
-      <circle class="node" cx="322" cy="30" r="2.5"/>
-      <circle class="src" cx="90" cy="30" r="15"/>
-      <path class="src-wave" d="M80.2 30 q4.9 -9 9.8 0 t9.8 0"/>
-      <text class="lbl brown small-l" x="130" y="24" text-anchor="start">L1</text>
-      <rect class="load-box" x="250" y="19" width="46" height="22" rx="3"/>
-      <text class="lbl small-l" x="273" y="35" text-anchor="middle">S1</text>
-      <path class="wire-t" d="M40 74 H74 M106 74 H250 M296 74 H322"/>
-      <circle class="node" cx="40" cy="74" r="2.5"/>
-      <circle class="node" cx="322" cy="74" r="2.5"/>
-      <circle class="src" cx="90" cy="74" r="15"/>
-      <path class="src-wave" d="M80.2 74 q4.9 -9 9.8 0 t9.8 0"/>
-      <text class="lbl brown small-l" x="130" y="68" text-anchor="start">L2</text>
-      <rect class="load-box" x="250" y="63" width="46" height="22" rx="3"/>
-      <text class="lbl small-l" x="273" y="79" text-anchor="middle">S2</text>
-      <path class="wire-t" d="M40 118 H74 M106 118 H250 M296 118 H322"/>
-      <circle class="node" cx="40" cy="118" r="2.5"/>
-      <circle class="node" cx="322" cy="118" r="2.5"/>
-      <circle class="src" cx="90" cy="118" r="15"/>
-      <path class="src-wave" d="M80.2 118 q4.9 -9 9.8 0 t9.8 0"/>
-      <text class="lbl brown small-l" x="130" y="112" text-anchor="start">L3</text>
-      <rect class="load-box" x="250" y="107" width="46" height="22" rx="3"/>
-      <text class="lbl small-l" x="273" y="123" text-anchor="middle">S3</text>
-    </svg>
-      <figcaption class="small muted">האיור לשאלה 1: N1 נקודת הכוכב של המקור, מוארקת; N2 נקודת הכוכב של העומסים; A נקודה על מוליך האפס.</figcaption>
-    </figure>
-    <ol class="parts">
-      <li><span class="part-letter">א.</span> חשבו את הזרם במוליך האפס (גודל וזווית). <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ב.</span> חשבו את המתח בין נקודת N2 לאדמה, בהנחה שיש נתק במוליך האפס בנקודה A. <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ג.</span> חשבו את גודל סוללת הקבלים הנדרשת על מנת לשפר את מקדם ההספק ל־0.93. הניחו שהקבלים מחוברים בכוכב, וחשבו את הספק הקבלים ואת הקיבוליות. <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ד.</span> לאחר התקנת הקבלים, הוחלט לשנות את חיבור הקבלים לחיבור משולש. איך משפיע השינוי על ערך מקדם ההספק ברשת? <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ה.</span> חשבו את מקדם ההספק החדש, לאחר שינוי חיבור הקבלים למשולש. <span class="pts">4 נק׳</span></li>
-    </ol>
+<section id="ex2" data-title="תרגיל 2 · מהספק לזרם, נתק באפס וקבלים">
+  <h2>תרגיל 2 | מהספק לזרם, נתק באפס וקבלים</h2>
+  <p id="ex2-question">קיץ 2026, מועד א׳, שאלה 1. הפעם נתונים הספקים. נשתמש בזרמים פעמיים, תחילה לחישוב זרם האפס ואחר כך למציאת מתח הכוכב הצף.</p>
+  <button class="btn" type="button" data-fault-step="2a" id="guided-2" data-title="שיעור פרטי · תרגיל 2" aria-haspopup="dialog">שיעור פרטי · תרגיל 2</button>
+  <div id="ex2-figure">
+    <div class="bank-exercise" data-exam-question="2026-summer-a-1"></div>
   </div>
-  <p class="small muted">מקור: מה״ט, קיץ תשפ״ו (2026), מועד א׳, שאלונים 90624 ו־97162, שאלה 1.</p>
-  <p class="callout" id="ex2-order"><strong>הסדר:</strong> מההספקים לזרם האפס; נתק באפס; שיפור מקדם ההספק בקבלים.</p>
 </section>
 
-<section id="ex2-a" data-title="תרגיל 2: זרם אפס ומתח כוכב">
-  <h2>תרגיל 2 | זרם אפס ומתח כוכב</h2>
-  <h3 id="ex2-a-power">א. מהספק לזרם</h3>
-  <p>מוצאים <span class="tex">\varphi = \cos^{-1}(\cos\varphi)</span>. העומסים השראיים, לכן זווית ההספק חיובית. ממירים kVA ל־VA בכפל ב־1000.</p>
-  <div class="table-wrap" id="ex2-s-table">
-    <table class="data">
-      <thead><tr><th>פאזה</th><th>S ב־VA</th><th>I ב־A</th></tr></thead>
-      <tbody>
-        <tr><td>L1</td><td><span class="tex">55{,}000\angle 36.87^\circ</span></td><td><span class="tex">238.16\angle{-36.87^\circ}</span></td></tr>
-        <tr><td>L2</td><td><span class="tex">80{,}000\angle 32.86^\circ</span></td><td><span class="tex">346.41\angle{-152.86^\circ}</span></td></tr>
-        <tr><td>L3</td><td><span class="tex">35{,}000\angle 41.41^\circ</span></td><td><span class="tex">151.55\angle 78.59^\circ</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="formula big"><div class="tex-block">I_k = \left(\frac{S_k}{U_k}\right)^*</div></div>
-  <p>מחלקים במתח הפאזה <strong>כולל הזווית שלו</strong>, ואז הופכים את סימן זווית התוצאה.</p>
-  <div class="result" id="ex2-in"><div class="tex-block">I_N = 175.83\angle{-119.94^\circ}\,\text{A}</div></div>
-  <h3 id="ex2-b">ב. נתק ב־A — מתח N₂ לאדמה</h3>
-  <p>N₁ נשאר מוארק, ו־N₂ צף. מוצאים תחילה עכבות מן המצב התקין: <span class="tex">Z_k = U_k/I_k</span>.</p>
-  <div class="table-wrap narrow-table">
-    <table class="data">
-      <thead><tr><th>עומס</th><th>עכבה באוהם</th></tr></thead>
-      <tbody>
-        <tr><td>Z1</td><td><span class="tex">0.77576 + j0.58182</span></td></tr>
-        <tr><td>Z2</td><td><span class="tex">0.56000 + j0.36172</span></td></tr>
-        <tr><td>Z3</td><td><span class="tex">1.14286 + j1.00791</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="result" id="ex2-vn"><div class="tex-block">\begin{aligned} V_n &amp;= \frac{I_1 + I_2 + I_3}{1/Z_1 + 1/Z_2 + 1/Z_3} \\ &amp;= 55.25\angle{-84.03^\circ}\,\text{V} \end{aligned}</div></div>
-  <p><strong>מתח N₂ לאדמה: 55.25 וולט.</strong> במונה נשאר סכום הזרמים שלפני הנתק. מחשבים עם ערכי הזיכרון, בלי לעגל באמצע.</p>
+<section id="ex2-a" data-title="תרגיל 2 · זרם מול מתח כוכב">
+  <h2>תרגיל 2 | מה שומרים מסעיף א׳?</h2>
+  <p id="ex2-order">סמנו את N₁ ליד המקור ואת N₂ ליד העומסים. כשהאפס שלם הן באותו פוטנציאל.</p>
+  <h3 id="ex2-a-power">מההספק לזרם</h3>
+  <p id="ex2-s-table">כל שורה בטבלה שייכת לפאזה אחת. ממירים את ההספק מ־kVA ל־VA, מחלקים במתח של אותה פאזה עם הזווית שלו ואז לוקחים <a href="#from-power">צמוד של כל המנה</a>.</p>
+  <p id="ex2-in">שומרים את שלושת הזרמים בזיכרון ללא עיגול. שומרים גם את הסכום בכיוון מ־N₂ ל־N₁.</p>
+  <h3 id="ex2-b">מה משתנה בנתק ב־A?</h3>
+  <p id="ex2-vn">הזרם במוליך הפתוח הוא אפס. במונה של <a href="#millman">מילמן</a> מופיע הסכום ששמרנו מהמצב התקין. כאן מבקשים את מתח N₂ ביחס לאדמה, ולכן עוצרים במתח הכוכב.</p>
+  <button class="btn" type="button" data-fault-step="2b" id="guided-star" data-title="מילמן · איך מוצאים את המתח של N₂?" aria-haspopup="dialog">מילמן · איך מוצאים את המתח של N₂?</button>
   <p class="note" id="ex2-extra"><strong>חישוב נוסף, שאינו בסיכום:</strong> אחרי הנתק המתחים על העומסים יוצאים כ־231.8 V על העומס של L1, כ־189.0 V על העומס של L2 וכ־282.3 V על העומס של L3.</p>
   <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 4. מודל הנתק מניח עכבות קבועות.</p>
 </section>
@@ -920,128 +777,35 @@
 <section id="ex2-c" data-title="תרגיל 2: הקבלים">
   <h2>תרגיל 2 | הקבלים</h2>
   <p class="callout" id="ex2-c-lead"><strong>בסעיפים ג–ה חוזרים למצב התקין.</strong> הקבלים מקטינים את Q שהרשת מספקת; P נשאר ללא שינוי.</p>
-  <h3 id="ex2-c-calc">ג. שיפור מקדם ההספק ל־0.93</h3>
-  <p>מחברים את שלושת ההספקים המרוכבים <a href="#ex2-s-table">מהטבלה בסעיף א</a>:</p>
-  <div class="tex-block">P_\Sigma = 137.45\,\text{kW} \qquad Q_\Sigma = 99.56\,\text{kvar}</div>
-  <p class="small">מקדם ההספק לפני השיפור: <span class="tex">137.45/169.72 = 0.810</span>.</p>
-  <div class="tex-block">\begin{aligned} Q_{new} &amp;= 137.45 \tan(\cos^{-1} 0.93) \\ &amp;= 54.32\,\text{kvar} \end{aligned}</div>
-  <div class="result" id="ex2-qc"><div class="tex-block">Q_C = Q_\Sigma - Q_{new} \approx 45.23\,\text{kvar}</div></div>
-  <p>בכוכב כל קבל מקבל <span class="tex">400/\sqrt{3}\,\text{V}</span>. הקיבול של <strong>קבל אחד</strong> בתדר 50 Hz:</p>
-  <div class="tex-block">C = \frac{Q_C}{3 \cdot 2\pi f U_{ph}^2} = \frac{45{,}233.52}{2\pi \cdot 50 \cdot 400^2}</div>
-  <div class="result" id="ex2-cap"><div class="tex-block">C = 0.0008999\,\text{F} \approx 900\,\mu\text{F}</div></div>
-  <p class="small">במכנה <span class="tex">3U_{ph}^2 = 400^2</span>, ולכן אפשר להציב בו את המתח השלוב.</p>
-  <h3 id="ex2-delta">ד. אותם קבלים מחוברים למשולש</h3>
-  <p>המתח על כל קבל עולה מ־230.94 ל־400 V. ההספק תלוי בריבוע המתח, ולכן גדל פי 3:</p>
-  <div class="result"><div class="tex-block">Q_{C,\Delta} = 3\,Q_{C,Y} = 135.70\,\text{kvar}</div></div>
-  <h3 id="ex2-e">ה. מקדם ההספק החדש</h3>
-  <div class="tex-block">Q_{grid} = 99.56 - 135.70 = -36.14\,\text{kvar}</div>
-  <div class="result" id="ex2-pf"><div class="tex-block">\begin{aligned} \cos\varphi_{new} &amp;= \frac{137.45}{\sqrt{137.45^2 + 36.14^2}} \\ &amp;= 0.9671 \end{aligned}</div></div>
-  <p>המקדם <strong>קיבולי</strong>: הקבלים מספקים יותר מדי Q. זה פיצוי יתר, גם אם גודל המקדם במקרה הזה עלה. ראו גם <a href="#/power-systems/5/overcompensation">פיצוי יתר בשיעור 5</a>.</p>
+  <h3 id="ex2-c-calc">סוללה בכוכב</h3>
+  <p id="ex2-qc">מחברים את ההספקים המרוכבים מהטבלה בסעיף א׳. ההפרש בין ההספק התגובתי הקיים לרצוי הוא הספק <strong>כל הסוללה</strong>.</p>
+  <p id="ex2-cap">בנוסחת הקיבול מציבים בוואר את ההספק של כל הסוללה. הגורם 3 כבר מופיע במכנה, והתוצאה היא הקיבול של <strong>קבל אחד</strong>.</p>
+  <h3 id="ex2-delta">אותם קבלים במשולש</h3>
+  <p>הקיבול קבוע. השוו את המתח על כל קבל <a href="#/power-systems/5/star-delta-table">בכוכב ובמשולש</a> לפני שמחשבים את יחס ההספקים.</p>
+  <h3 id="ex2-e">איך מזהים פיצוי יתר?</h3>
+  <p id="ex2-pf">בודקים את הסימן של Q שנשאר לרשת. הקוסינוס לבדו לא מגלה אם הזרם מקדים או מפגר. ראו <a href="#/power-systems/5/overcompensation">פיצוי יתר בשיעור 5</a>.</p>
+  <button class="btn" type="button" data-fault-step="2c" id="guided-capacitors" data-title="מהספק הסוללה לקיבול של קבל אחד" aria-haspopup="dialog">מהספק הסוללה לקיבול של קבל אחד</button>
   <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 16 — שיפור מקדם הספק וקיבול קבלים.</p>
 </section>
 
-<section id="ex3" data-title="תרגיל 3: השאלה">
+<section id="ex3" data-title="תרגיל 3 · איפוס ונתק באפס">
   <h2>תרגיל 3 | איפוס ונתק באפס</h2>
-  <p class="source">שאלונים 90624 ו־97162, קיץ תשפ״ה (2025), מועד א׳, שאלה 2</p>
-  <div class="exam" id="ex3-question">
-    <div class="exam-label">השאלה</div>
-    <p>באיור לשאלה מוצגים עומסים חד־מופעיים המחוברים לרשת החשמל. המתח הנקוב של הרשת הוא 400V. העכבות נתונות בטבלה (לפי נתונים נקובים):</p>
-    <div class="table-wrap narrow-table">
-      <table class="data">
-        <thead><tr><th></th><th>עכבת הצרכן [Ω]</th></tr></thead>
-        <tbody>
-          <tr><td>Z1</td><td><span class="tex">4 + j5</span></td></tr>
-          <tr><td>Z2</td><td><span class="tex">6 + j2</span></td></tr>
-          <tr><td>Z3</td><td><span class="tex">3 - j4</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <figure class="figure" id="ex3-figure">
-      <svg class="dia" viewBox="0 0 380 286" role="img" aria-label="האיור לשאלה 2: שנאי 22/0.4 קילו־וולט עם הארקת שיטה של 0.2 אוהם, ומתקן חשמלי עם שלושה עומסים חד־מופעיים Z1, Z2 ו־Z3. על האפס נקודה A לפני הרכיב המסומן IΔn ונקודה B אחריו. מתחת למתקן פס, ועליו נקודה C, מחובר להארקת יסוד של 1.5 אוהם">
-      <rect class="frame" x="10" y="40" width="112" height="150" rx="3"/>
-      <text class="lbl" x="66" y="14" text-anchor="middle">שנאי</text>
-      <text class="lbl" x="66" y="31" text-anchor="middle">22/0.4 kV</text>
-      <rect class="wbar" x="80" y="66" width="26" height="8" rx="1"/>
-      <path class="wire-t" d="M72 70 H80"/>
-      <rect class="wbar" x="80" y="88" width="26" height="8" rx="1"/>
-      <path class="wire-t" d="M72 92 H80"/>
-      <rect class="wbar" x="80" y="110" width="26" height="8" rx="1"/>
-      <path class="wire-t" d="M72 114 H80"/>
-      <path class="wire-t" d="M72 70 V160"/>
-      <path class="wl" d="M106 70 H340 V122 M106 92 H306 V122 M106 114 H272 V122"/>
-      <text class="lbl brown small-l" x="126" y="66" text-anchor="start">L1</text>
-      <text class="lbl brown small-l" x="126" y="88" text-anchor="start">L2</text>
-      <text class="lbl brown small-l" x="126" y="110" text-anchor="start">L3</text>
-      <path class="wn" d="M72 160 H340 V148 M306 160 V148 M272 160 V148"/>
-      <text class="lbl blue small-l" x="126" y="156" text-anchor="start">N</text>
-      <circle class="node" cx="72" cy="160" r="3"/>
-      <path class="wpe" d="M72 160 V200 M72 224 V230"/>
-      <rect class="res-e" x="65" y="200" width="14" height="24" rx="1.5"/>
-      <path class="earth" d="M60 230 H84 M64 235 H80 M68 240 H76"/>
-      <text class="lbl" x="88" y="212" text-anchor="start">הארקת שיטה</text>
-      <text class="dim-text" x="88" y="228" text-anchor="start">0.2 Ω</text>
-      <rect class="frame" x="170" y="40" width="200" height="164" rx="3"/>
-      <text class="lbl" x="270" y="30" text-anchor="middle">מתקן חשמלי</text>
-      <rect class="load-box" x="265" y="122" width="14" height="26" rx="2"/>
-      <text class="dim-text small-d" x="281" y="140" text-anchor="start">Z3</text>
-      <rect class="load-box" x="299" y="122" width="14" height="26" rx="2"/>
-      <text class="dim-text small-d" x="315" y="140" text-anchor="start">Z2</text>
-      <rect class="load-box" x="333" y="122" width="14" height="26" rx="2"/>
-      <text class="dim-text small-d" x="349" y="140" text-anchor="start">Z1</text>
-      <ellipse class="ring-thin" cx="236" cy="115" rx="9" ry="56"/>
-      <rect class="dev" x="196" y="48" width="34" height="14" rx="2"/>
-      <text class="dev-t" x="213" y="59" text-anchor="middle">IΔn</text>
-      <path class="line-dash" d="M213 62 V166 M230 55 H246 V60"/>
-      <path class="contact" d="M207 65 L219 75"/>
-      <path class="contact" d="M207 87 L219 97"/>
-      <path class="contact" d="M207 109 L219 119"/>
-      <path class="contact" d="M207 155 L219 165"/>
-      <circle class="pt" cx="190" cy="160" r="4"/>
-      <text class="lbl" x="190" y="178" text-anchor="middle">A</text>
-      <circle class="pt" cx="258" cy="160" r="4"/>
-      <text class="lbl" x="258" y="178" text-anchor="middle">B</text>
-      <rect class="bar-flat" x="196" y="214" width="166" height="16" rx="2"/>
-      <circle class="pt" cx="346" cy="222" r="4"/>
-      <text class="lbl" x="346" y="246" text-anchor="middle">C</text>
-      <path class="wpe" d="M280 230 V240 M280 264 V270"/>
-      <rect class="res-e" x="273" y="240" width="14" height="24" rx="1.5"/>
-      <path class="earth" d="M268 270 H292 M272 275 H288 M276 280 H284"/>
-      <text class="lbl" x="266" y="252" text-anchor="end">הארקת יסוד</text>
-      <text class="dim-text" x="266" y="268" text-anchor="end">1.5 Ω</text>
-    </svg>
-      <figcaption class="small muted">האיור לשאלה 2: הארקת שיטה 0.2Ω. A על האפס לפני הרכיב ו־B אחריו; C על הפס שמחובר להארקת היסוד, 1.5Ω.</figcaption>
-    </figure>
-    <ol class="parts">
-      <li><span class="part-letter">א.</span> חשבו את הזרם במוליך האפס. <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ב.</span> חשבו את מקדם ההספק של המתקן החשמלי. <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ג.</span> ציינו באילו שיטות הגנה בפני חשמול אסור לבצע הארקת שיטה. <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ד.</span> נדרש ששיטת ההגנה בפני חשמול שתיושם במתקן היא TN-C-S. בין אילו שתי אותיות נדרש לבצע חיבור על מנת ליישם את השיטה (<bdi>A-B / A-C / B-C</bdi>)? מה יהיה צבעו של המוליך? <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ה.</span> ציינו מה יהיה מתח עומס Z1 במקרה של נתק בנקודה B. <span class="pts">4 נק׳</span></li>
-    </ol>
+  <p id="ex3-question">קיץ 2025, מועד א׳, שאלה 2. נבחין בין מקדם הספק לאיזון עומסים ונלמד מתי ממשיכים ממתח הכוכב לחישוב המתח על Z₁.</p>
+  <button class="btn" type="button" data-fault-step="3a" id="guided-3" data-title="שיעור פרטי · תרגיל 3" aria-haspopup="dialog">שיעור פרטי · תרגיל 3</button>
+  <div id="ex3-figure">
+    <div class="bank-exercise" data-exam-question="2025-summer-a-2"></div>
   </div>
-  <p class="small muted">מקור: מה״ט, קיץ תשפ״ה (2025), מועד א׳, שאלונים 90624 ו־97162, שאלה 2.</p>
-  <p class="callout" id="ex3-points"><strong>שימו לב:</strong> A לפני הפחת, B אחריו, C בפס השוואת הפוטנציאלים. זה המפתח לסעיפים ד–ה.</p>
 </section>
 
-<section id="ex3-ad" data-title="תרגיל 3: סעיפים א–ד">
-  <h2>תרגיל 3 | סעיפים א–ד</h2>
-  <h3 id="ex3-a">א. זרם האפס: <span class="tex">I = U/Z</span> לכל פאזה</h3>
-  <div class="table-wrap">
-    <table class="data">
-      <thead><tr><th>עומס</th><th>Z באוהם</th><th>I באמפר</th></tr></thead>
-      <tbody>
-        <tr><td>Z1</td><td><span class="tex">4 + j5</span></td><td><span class="tex">36.07\angle{-51.34^\circ}</span></td></tr>
-        <tr><td>Z2</td><td><span class="tex">6 + j2</span></td><td><span class="tex">36.51\angle{-138.43^\circ}</span></td></tr>
-        <tr><td>Z3</td><td><span class="tex">3 - j4</span></td><td><span class="tex">46.19\angle 173.13^\circ</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="result" id="ex3-in"><div class="tex-block">\begin{aligned} I_N &amp;= I_1 + I_2 + I_3 \\ &amp;= 69.00\angle{-137.22^\circ}\,\text{A} \end{aligned}</div></div>
-  <h3 id="ex3-b-pf">ב. מקדם ההספק</h3>
-  <div class="tex-block">\begin{aligned} S_\Sigma &amp;= \sum U_k I_k^* = 19.603 + j0.637\,\text{kVA} \\ \cos\varphi_\Sigma &amp;= 0.9995 \end{aligned}</div>
-  <p>המקדם השראי במידה קטנה. Q כמעט מתקזז, אבל <strong>העומסים אינם מאוזנים</strong>, ולכן יש זרם באפס.</p>
+<section id="ex3-ad" data-title="תרגיל 3 · נקודות A, B ו־C">
+  <h2>תרגיל 3 | מה לומדים ממיקום הנקודות?</h2>
+  <h3 id="ex3-a">זרם האפס</h3>
+  <p id="ex3-in">מחשבים לפי העכבות כמו בתרגיל 1. שומרים את הסכום המרוכב לסעיף ה׳.</p>
+  <h3 id="ex3-b-pf">מקדם ההספק</h3>
+  <p>השוו בין ההספק התגובתי של העומס השלישי לזה של שני הראשונים. אפילו כשההספקים התגובתיים כמעט מתקזזים, <a href="#pf-not-balance">זרמי הפאזות יכולים להיות שונים</a>.</p>
   <h3 id="ex3-c">ג. איסור הארקת שיטה</h3>
   <p><strong>זינה צפה, הפרד מגן ומתח נמוך מאוד.</strong> האיסור הוא במעגל המוגן של השיטה. ההסברים: <a href="#it">זינה צפה</a>, <a href="#separation">הפרד מגן</a>, <a href="#elv">מתח נמוך מאוד</a>.</p>
+  <p class="callout" id="ex3-points"><strong>שימו לב:</strong> A לפני הפחת, B אחריו, C בפס השוואת הפוטנציאלים. זה המפתח לסעיפים ד–ה.</p>
   <h3 id="ex3-d">ד. איפוס — מחברים A–C לפני הפחת</h3>
   <figure class="figure">
     <svg class="dia" viewBox="0 0 380 254" role="img" aria-label="מצב תקין בתרגיל 3: האפס מחבר את נקודת הכוכב של הצרכנים N2 דרך B, הפחת ו־A אל N1. בנקודה A, לפני הפחת, החיבור לפס C ולהארקה RA, ומשם מוליך PE למעטפת. זרם האפס חוזר במוליך">
@@ -1187,10 +951,10 @@
   </figure>
   <p>מתחילים ב־N₂ והולכים על האפס שמאלה: מגיעים לחתך B ונעצרים. אי אפשר להגיע ל־A ול־C. גוף המתכת נשאר מוארק, אבל הוא <strong>אינו כוכב העומסים</strong>.</p>
   <h3 id="ex3-millman"><span class="step">1</span> מילמן — בלי ענף אדמה במכנה</h3>
-  <div class="tex-block">\begin{aligned} V_n &amp;= \frac{69.00\angle{-137.22^\circ}}{\frac{1}{4+j5} + \frac{1}{6+j2} + \frac{1}{3-j4}} \\ &amp;= 187.63\angle{-135.36^\circ}\,\text{V} \end{aligned}</div>
+  <p>היעזרו בסכום הזרמים ששמרתם בסעיף א׳. במכנה מופיעים שלושת העומסים בלבד.</p>
   <h3 id="ex3-subtract"><span class="step">2</span> מחסרים ממתח הפאזה</h3>
-  <div class="result" id="ex3-uz1"><div class="tex-block">\begin{aligned} U_{Z1} &amp;= 230.94\angle 0^\circ - V_n \\ &amp;= 387.56\angle 19.89^\circ\,\text{V} \end{aligned}</div></div>
-  <p><strong>המתח על Z₁: 387.56 וולט.</strong> מחסרים מספרים מרוכבים, לא גדלים. התוצאה קרובה למתח בין פאזות — נתק באפס יכול לגרום למתח יתר על עומס.</p>
+  <p id="ex3-uz1">המתח על Z₁ נמדד בין הפאזה הראשונה לכוכב העומסים. מחסרים את מתח הכוכב כווקטור שלם. כאן מתקבל מתח יתר.</p>
+  <button class="btn" type="button" data-fault-step="3e" id="guided-cut" data-title="נתק ב־B · מה מחסרים ממתח הפאזה?" aria-haspopup="dialog">נתק ב־B · מה מחסרים ממתח הפאזה?</button>
   <p class="small">חישוב נוסף, שאינו בסיכום: באותו נתק המתח על Z₂ הוא כ־70.5 V, ועל Z₃ כ־332.3 V.</p>
   <p class="small muted">לפי נקודה B <a href="#ex3-figure">באיור השאלה</a>. נוסחאון מה״ט, פברואר 2026, עמ׳ 4. ערכי ההצבה מעוגלים לתצוגה; החישוב שומר דיוק ביניים.</p>
 </section>
