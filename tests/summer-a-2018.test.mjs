@@ -39,7 +39,7 @@ test('90624 summer 2018 A uses the official pages in both reading modes',()=>{
       }
     }
     const expressions=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
-    assert.equal(expressions.length,({1:36,2:35,5:43,6:46,7:37,8:8})[n]);
+    assert.equal(expressions.length,({1:45,2:35,5:43,6:46,7:37,8:8})[n]);
     for(const [i,[,tex]] of expressions.entries()){
       const source=n===6 && i<5?/הגדרת נצילות והספקי הצרכנים/:
         n===8 && i>=4?/עמ׳ 10, סעיף ב׳ · בדיקת יחסי המדידה/:/פברואר 2026/;
@@ -66,9 +66,16 @@ test('number explanations keep units, repeated values, and original crops distin
   assert.equal(q1.resolve('10',0,{math:true,text:'X_G'}),'generator');
   assert.equal(q1.resolve('10',0,{math:true,text:'161^2/10'}),'one');
   assert.equal(q1.resolve('10',1),'lines');
-  assert.equal(q1.resolve('6',2,{math:true,text:'X_{45}'}),'twins');
+  assert.equal(q1.resolve('6',2,{math:true,text:'X_{T4}'}),'twins');
+  assert.equal(q1.resolve('6',2,{math:true,text:'Z_{L4}'}),'last');
+  assert.equal(q1.resolve('8',0,{math:true,text:'X_{T1}'}),'one');
+  assert.equal(q1.resolve('100',2,{math:true,text:'X_{T4}'}),'percent');
+  assert.equal(q1.resolve('2',2,{math:true,text:'X_{T4}=22^2'}),undefined);
+  assert.equal(q1.resolve('2',2,{math:true,text:'X_{45}='}),'parallel');
+  assert.equal(q1.resolve('5.64666',2,{math:true}),'single');
+  assert.equal(q1.resolve('2.82333',2,{math:true}),'x45');
   assert.equal(q1.resolve('6',2,{after:' מגה־וולט־אמפר'}),'twins');
-  assert.equal(q1.resolve('6',2,{after:' ק״מ'}),'last');
+  assert.equal(q1.resolve('6',2,{text:'שנאים T4 ו־T5 וקו באורך 6 ק״מ',after:' ק״מ'}),'last');
   assert.equal(q2.resolve('3',1,{root:true}),'root');
   assert.equal(q2.resolve('3',1,{math:true}),'x');
   assert.equal(q2.resolve('10',0,{math:true,text:'10^3'}),null);

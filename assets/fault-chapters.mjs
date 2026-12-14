@@ -1,4 +1,4 @@
-import { workedLines } from './fault-work.mjs?v=4';
+import { workedLines } from './fault-work.mjs?v=5';
 
 const raw = String.raw;
 const clean = line => line.replace(/\\textcolor\{#[\da-fA-F]+\}\{([^{}]+)\}/g,'$1');
@@ -323,9 +323,9 @@ export function chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,l
   const current = raw`I_{kmax}=\frac{1.1\,U_n}{\sqrt3\,|Z_k|}`;
   const atL = () => crop('network','525 968 624 289','שני הקווים המקבילים בין K ל־L',
     examPath(0,'M604 1135V1057H1075V1135')+examPath(1,'M604 1135V1214H1075V1135'));
-  const atM = () => crop('network','975 924 609 335','מנקודה L דרך השנאים T4 ו־T5 במקביל והקו L4 עד M',
-    examPath(0,'M1075 1135V1057H1310V1135')+examPath(1,'M1075 1135V1214H1310V1135')+
-    examPath(2,'M1310 1135H1526'));
+  const atM = (t4=0,t5=1,line=2) => crop('network','975 924 609 335','מנקודה L דרך השנאים T4 ו־T5 במקביל והקו L4 עד M',
+    examPath(t4,'M1075 1135V1057H1310V1135')+examPath(t5,'M1075 1135V1214H1310V1135')+
+    examPath(line,'M1310 1135H1526'));
   if (key === 'lines') {
     const cable = complexOhms(find('Z_{12}='));
     const total = complexOhms(lines.find(line => /^Z_L=.*Omega/.test(line)));
@@ -346,22 +346,35 @@ export function chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,l
         'בין K ל־L נשארים באותה רמת מתח. מקדם המתח 1.1 משמש בשיטת הקורס לחישוב המרבי.',[11,13]),
       clue(crop('network','747 319 854 58','סעיף ב׳ מבקש את זרם הקצר ב־L'),'שני הקווים מגיעים לאותו פס. אין צורך לעבור בשנאים שמימין ל־L.'),'לצד של נקודה M');
   }
-  if (key === 'reflect') return relay('למה עוברים למתח של M?',
-    'קיץ 2018, שאלה 1 ג׳. ב־L המתח הוא 161 קילו־וולט וב־M הוא 22. לפני החיבור מעבירים את העכבה שכבר חישבנו לצד של הקצר.',
-    atM(),[
-      ['משקפים את עכבת L. המתח הרצוי למעלה',/^Z'_L=.*left/],
-      ['היחס בריבוע מכפיל גם את R וגם את X',/^Z'_L\\approx/],
-      ['לשני השנאים הזהים במקביל לוקחים חצי היגב',/^X_\{45\}/],
-      ['מוסיפים את קו L4 לפי אורכו',/^Z_\{L4\}/]
-    ],'כל העכבות באותו צד. כעת מחברים בטור',/^Z_M=/,
-    guide('בעמ׳ 13, תחת שיקוף עכבות, מציבים מתח רצוי חלקי מתח מצוי. בעמ׳ 12 נמצאת עכבת השנאי.',
-      raw`Z'_k=Z_k\left(\frac{U_k}{U'}\right)^2`,
-      'בשנאים נתון רק מתח הקצר. לפי קירוב התרגיל מתייחסים לעכבה שלהם כהיגב. בחישוב בקילו־וולט ובמגה־וולט־אמפר מתקבלים אוהם.',[12,13]),
-    '', 'לחישוב הזרם ב־M');
+  if (key === 'reflect') {
+    const transformer = find('Z_{TR}=');
+    if (!transformer) return null;
+    return relay('למה עוברים למתח של M?',
+      'קיץ 2018, שאלה 1 ג׳. ב־L המתח הוא 161 קילו־וולט וב־M הוא 22. לפני החיבור מעבירים את העכבה שכבר חישבנו לצד של הקצר.',
+      atM(2,4,8),[
+        ['משקפים את עכבת L. המתח הרצוי למעלה',/^Z'_L=.*left/],
+        ['היחס בריבוע מכפיל גם את R וגם את X',/^Z'_L\\approx/],
+        ['שנאי אחד · הנוסחה מעמ׳ 12 בנוסחאון',transformer],
+        ['לשנאי T4 יש רק היגב. מציבים 7 עבור 7% ומשאירים 100 במכנה',/^X_\{T4\}=\\frac/],
+        ['לשנאי T5 אותם נתונים. זה ההיגב של כל אחד מהם',/^X_\{T4\}=X/],
+        ['שני שנאים זהים במקביל. מחלקים את ההיגב של אחד מהם ב־2',/^X_\{45\}=\\frac\{X/],
+        ['מציבים את ההיגב של שנאי אחד',/^X_\{45\}=\\frac\{\d/],
+        ['זה ההיגב השקול של שני השנאים יחד',/^X_\{45\}\\approx/],
+        ['כופלים את עכבת הקו לקילומטר באורך הקו L4',/^Z_\{L4\}=\(/],
+        ['זו עכבת הקו עד נקודה M',/^Z_\{L4\}=\d/]
+      ],'כל העכבות באותו צד. כעת מחברים בטור',/^Z_M=/,
+      guide('בעמ׳ 13, תחת שיקוף עכבות, מציבים מתח רצוי חלקי מתח מצוי.',
+        raw`Z'_k=Z_k\left(\frac{U_k}{U'}\right)^2`,
+        `בעמ׳ 12, תחת ״שנאי״, מחפשים את השורה עם מתח הקצר הכולל באחוזים.</p>
+        ${eq(transformer)}
+        <p>לכל שנאי מציבים ${number('7%')} כ־7 במונה ומשאירים את 100 במכנה. המתח בצד M הוא ${number('22 kV')} וההספק של כל שנאי הוא ${number('6 MVA')}. ביחידות האלה מתקבלת תוצאה באוהם.</p>
+        <p>לפי השאלה יש לשנאים היגב בלבד, ולכן ${math('X_{TR}=|Z_{TR}|')}. החלוקה ב־2 שייכת לשלב הבא, כשמחברים שני שנאים זהים במקביל.`,[12,13]),
+      '', 'לחישוב הזרם ב־M');
+  }
   if (key === 'atM') {
     const reflected = complexOhms(find(raw`Z'_L\approx`));
-    const pairX = find('X_{45}=')?.match(/approx([\d.]+)/)?.[1];
-    const cable = complexOhms(find('Z_{L4}='));
+    const pairX = find(raw`X_{45}\approx`)?.match(/approx([\d.]+)/)?.[1];
+    const cable = complexOhms(lines.find(s => /^Z_\{L4\}=\d/.test(s)));
     const ratio = lines.find(s => /^R_M\/X_M\\approx[\d.]+\//.test(s))?.match(/approx([\d.]+)\/([\d.]+)/);
     const magnitude = find(raw`|Z_M|\approx`)?.match(/approx([\d.]+)/)?.[1];
     if (!reflected || !pairX || !cable || !ratio || !magnitude) return null;

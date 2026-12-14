@@ -47,8 +47,8 @@ export function independentCurrent(result) {
 export function independentSteps(lines) {
   const plain = lines.map(line => line.replace(/\\textcolor\{#[\da-fA-F]+\}\{([^{}]+)\}/g,'$1'));
   const expressions = [
-    /^X_G=.*\\Omega$/, /^X'_G=.*\\left/, /^X'_G=.*\\Omega$/,
-    /^X_\{T1\}=/, /^Z_K=j\(/, /^Z_K=j[\d.]+/, /^I_k\(K\)=/
+    /^X_G=.*U_/, /^X_G=.*\\Omega$/, /^X'_G=.*\\left/, /^X'_G=.*\\Omega$/,
+    /^Z_\{TR\}=/, /^X_\{T1\}=\\frac/, /^X_\{T1\}=\d/, /^Z_K=j\(/, /^Z_K=j[\d.]+/, /^I_k\(K\)=/
   ].map(pattern => plain.find(line => pattern.test(line)));
   return expressions.every(Boolean) ? expressions : [];
 }
