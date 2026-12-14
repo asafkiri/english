@@ -275,35 +275,38 @@ export function chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,l
       clue(transformers(),'בודקים מה ההספק הנקוב של כל שנאי בנפרד.'));
   }
   if (key === 'weights' || key === 'share') {
-    const weights = rows(find('\\begin{aligned}w_1') || '');
-    const first = rows(find('\\begin{aligned}S_1') || '');
-    const second = lines.find(s => /^\d/.test(s) && s.includes('kVA'));
+    // Both screens and the booklet note use the same formula as the shared exam solution.
+    const ratios = rows(find(raw`\begin{aligned}\frac{S_{1n}}`) || '');
+    const formula = find(raw`S_1=\frac{S_T}`);
+    const substitution = lines.find(s => /^S_1=\\frac\{\d/.test(s));
+    const first = find(raw`S_1\approx`);
+    const second = find(raw`\begin{aligned}S_2`);
     const split = [...result.matchAll(/([\d.]+)\s*kVA/g)].map(m => m[1]);
-    if (!second || weights.length !== 2 || first.length !== 3 || split.length !== 2) return null;
-    const parallel = guide('בעמ׳ 21, תחת שנאים במקביל, מסתכלים על החלק היחסי של כל שנאי בהספק הכולל.',
-      raw`S_1=S_T\frac{w_1}{w_1+w_2}`,
-      'כדי לקרוא את הנוסחה הארוכה בקלות, כאן מסמנים ב־w את המנה של ההספק הנקוב במתח הקצר באחוזים. בשני השנאים משתמשים באותה צורת כתיבה.',[21]);
+    if (!formula || !substitution || !first || !second || ratios.length !== 2 || split.length !== 2) return null;
+    const parallel = guide('בתחתית עמ׳ 21, תחת <strong>״שנאים במקביל״</strong>, חפשו את הנוסחה האחרונה לחלוקת עומסים בין שני שנאים בעלי מתחי קצר שונים.',
+      formula,
+      `${math('S_T')} הוא העומס הכולל אחרי הקיזוז. במכנה מחברים את השברים של שני השנאים. כדי למצוא את ${math('S_1')} כופלים מחוץ לשבר הגדול בשבר של שנאי 1.`,[21]);
     if (key === 'weights') {
-      const w = weights.map(s => s.match(/(?:=|\\approx)([\d.]+)$/)?.[1]);
-      if (!w.every(Boolean)) return null;
-      return screen('שני שנאים שווים בהספק. מי יישא יותר?',
-        'בסעיף ו׳ שניהם עובדים במקביל. יחס המתחים וקבוצת החיבורים זהים. ההבדל הוא במתח הקצר באחוזים, ולכן העומס לא מתחלק בדיוק לחצי.',
+      return screen('שני שנאים באותו הספק נקוב. מי יישא יותר?',
+        'שני השנאים עובדים במקביל. לכל אחד מהם מחלקים את ההספק הנקוב במתח הקצר שלו באחוזים. השבר הגדול יותר שייך לשנאי שיישא יותר עומס.',
         transformers(mark(1,371,1653,442,46)+mark(2,352,1710,442,46)),
-        [['מקצרים את הנוסחה בעזרת משקל לכל שנאי',raw`w_i=\frac{S_{ni}}{u_{ki}\%}`],
-         ['שנאי ראשון',weights[0]],['שנאי שני',weights[1]]],
-        'לשנאי השני מתח קצר קטן יותר, ולכן חלקו גדול יותר',math(`w_2>w_1`),parallel,'','כמה מקבל כל שנאי?');
+        [['מאתרים את שני השברים במכנה של הנוסחה מעמ׳ 21',formula],
+         ['שנאי 1 · מציבים 5 עבור מתח קצר של 5%',ratios[0]],
+         ['שנאי 2 · מציבים 4.7 עבור מתח קצר של 4.7%',ratios[1]]],
+        'המונים שווים. לשנאי 2 מכנה קטן יותר ולכן חלקו גדול יותר',math('S_2>S_1'),parallel,'','כמה מקבל כל שנאי?');
     }
     const x = 20 + 280*Number(split[0])/(Number(split[0])+Number(split[1]));
     return screen('איך מחלקים את העומס בפועל?',
-      'לוקחים את ההספק שאחרי הקיזוז מסעיף ג׳ ושומרים עוד ספרות עד הסוף. מכפילים בחלק היחסי של השנאי הראשון. השאר עובר לשני.',
+      `במקום ${math('S_T')} מציבים את העומס הכולל אחרי הקיזוז מסעיף ג׳. משתמשים בערך ששמרנו במחשבון לפני העיגול.`,
       art(65,'חלקו של השנאי השני מעט גדול יותר ממחצית העומס.',
         `<path d="M20 40H300" stroke="var(--border)" stroke-width="13"/>
         ${trace(1,`M20 40H${x-6}`,'var(--teal)',13)}
         ${trace(3,`M${x+9} 40H300`,'var(--blue)',13)}
         ${label(89,22,'T1')}${label(230,22,'T2')}<path d="M160 27V55" stroke="var(--muted)"/>`),
-      [['החלק של השנאי הראשון',first[0]],['מציבים את שני המשקלים',first[1]],
-       ['הספק השנאי הראשון','S_1'+first[2]],['לשנאי השני נשאר ההפרש',find('S_2=')],
-       ['מחסרים לפני העיגול הסופי',second]],
+      [['הנוסחה לשנאי 1 מעמ׳ 21',formula],
+       ['במכנה מחברים את שני השברים. בחוץ כופלים שוב בשבר של שנאי 1',substitution],
+       ['ההספק של שנאי 1',first],['לשנאי 2 נשאר ההפרש',find('S_2=')],
+       ['שומרים את מלוא הדיוק במחשבון ומעגלים בסוף',second]],
       'בדיקה · הסכום חוזר לעומס הכולל עד כדי עיגול',
       number(`S₁ ≈ ${split[0]} kVA`)+'<br>'+number(`S₂ ≈ ${split[1]} kVA`),parallel,
       clue(transformers()+factory('848 1821 840 70','סעיף ו׳ מבקש את חלוקת העומס'),

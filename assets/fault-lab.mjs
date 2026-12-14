@@ -1,4 +1,4 @@
-import { chapterTask } from "./fault-chapters.mjs?v=5";
+import { chapterTask } from "./fault-chapters.mjs?v=6";
 // Geometry belongs to the teaching overlay. The underlying scans, worked numbers
 // and full answers are the exam cards already in the lesson.
 const raw = String.raw;

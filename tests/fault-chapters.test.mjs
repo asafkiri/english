@@ -82,11 +82,29 @@ test('summer 2023 B–F follow the bank table, the compensated load and the orig
   const fault = readChapter('paths',summer).result.match(/([\d.]+)\s*kA/)[1];
   film('thermal',summer,fault,14);
   assert.ok(film('backup',summer,'הפסדי ריקם',21).includes((100*load/630).toFixed(2)));
-  film('weights',summer,'w_2',21);
+  film('weights',summer,'S_2&gt;S_1',21);
   const first = load*(630/5)/(630/5+630/4.7);
   assert.ok(film('share',summer,first.toFixed(2),21).includes((load-first).toFixed(2)));
   assert.equal(readChapter('sum',null),null);
   assert.equal(labTask('thermal',{chapter:true,lines:[],result:''},tex,String),null);
+});
+
+test('both transformer screens use the printed page 21 order, including the repeated first fraction',()=>{
+  const rule = String.raw`S_1=\frac{S_T}{\dfrac{S_{1n}}{U_{K1\%}}+\dfrac{S_{2n}}{U_{K2\%}}}\cdot\frac{S_{1n}}{U_{K1\%}}`;
+  const applied = String.raw`S_1=\frac{600.106}{\dfrac{630}{5}+\dfrac{630}{4.7}}\cdot\frac{630}{5}`;
+  for (const key of ['weights','share']) {
+    const data = readChapter(key,summer);
+    const {body,guideHtml} = labTask(key,data,tex,n=>'#page='+n);
+    assert.ok(data.lines.includes(rule) && data.lines.includes(applied));
+    assert.ok(body.includes(rule) && guideHtml.includes(rule));
+    assert.match(guideHtml,/#page=21/);
+    assert.doesNotMatch(body+guideHtml+data.lines.join(' '),/w_[{12i]|w[₁₂]|משקל|134\.043/);
+    if (key==='share') {
+      assert.ok(body.indexOf(applied)>body.indexOf(rule));
+      assert.ok(body.indexOf('S_2=S_T-S_1')>body.indexOf(applied));
+    }
+    assert.equal(labTask(key,{...data,lines:data.lines.filter(l=>l!==rule)},tex,String),null);
+  }
 });
 
 test('part D separates the given time from the class assumption and cancels only equal times',()=>{
