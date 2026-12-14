@@ -24,12 +24,16 @@ export function workedValues(lines, polar, result) {
   return values;
 }
 
+function workedLines(part) {
+  return [...part.querySelectorAll('.tex-block')]
+    .filter(el => !el.closest('.formula-proof,.concept-card,.formula-source,.number-source'))
+    .map(el => el.querySelector('annotation')?.textContent ?? el.textContent);
+}
+
 export function readWork(exam) {
   const part = exam?.querySelector('.worked-part');
   if (!part) return null;
-  const lines = [...part.querySelectorAll('.tex-block')]
-    .filter(el => !el.closest('.formula-proof,.concept-card,.formula-source,.number-source'))
-    .map(el => el.querySelector('annotation')?.textContent ?? el.textContent);
+  const lines = workedLines(part);
   return workedValues(lines, part.querySelector('.calc-conversion .phasor')?.textContent,
     part.querySelector('.worked-result')?.textContent);
 }
@@ -38,16 +42,19 @@ export function independentCurrent(result) {
   return result?.match(/([\d.]+)\s*A\b/)?.[1];
 }
 
-// Accept decimal commas and calculators that use the Arabic decimal point.
-// Check the requested unit separately so a correct calculation in Ω or A gets a useful hint.
-export function checkNumber(input, answer, tolerance) {
-  const value = input.trim().replace(/[،,٫]/g, '.').replace(/^[.]/, '0.');
-  if (!/^\d+(?:\.\d+)?$/.test(value)) return 'invalid';
-  const close = n => Math.abs(n - Number(answer)) <= tolerance + 1e-9;
-  const rounded = decimals => +Number(answer).toFixed(decimals);
-  if (Number(value) === rounded(2) || (Number(answer) >= 100 && Number(value) === rounded(0))) return 'ok';
-  if (close(Number(value))) return 'ok';
-  if (close(Number(value) * 1000)) return 'small';
-  if (close(Number(value) / 1000)) return 'large';
-  return 'retry';
+// Use the same substitutions as the original worked answer, in a smaller player.
+export function independentSteps(lines) {
+  const plain = lines.map(line => line.replace(/\\textcolor\{#[\da-fA-F]+\}\{([^{}]+)\}/g,'$1'));
+  const expressions = [
+    /^X_G=.*\\Omega$/, /^X'_G=.*\\left/, /^X'_G=.*\\Omega$/,
+    /^X_\{T1\}=/, /^Z_K=j\(/, /^Z_K=j[\d.]+/, /^I_k\(K\)=/
+  ].map(pattern => plain.find(line => pattern.test(line)));
+  return expressions.every(Boolean) ? expressions : [];
+}
+
+export function readIndependent(exam) {
+  const part = exam?.querySelector('.worked-part');
+  if (!part) return null;
+  const solo = independentCurrent(part.querySelector('.worked-result')?.textContent);
+  return solo ? {solo, steps:independentSteps(workedLines(part))} : null;
 }

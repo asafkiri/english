@@ -1,5 +1,5 @@
-import { labTask, attachScans, playLab } from './fault-lab.mjs';
-import { readWork, independentCurrent, checkNumber } from './fault-work.mjs';
+import { labTask, attachScans, playLab } from './fault-lab.mjs?v=2';
+import { readWork, readIndependent } from './fault-work.mjs?v=2';
 
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
 const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;
@@ -32,7 +32,7 @@ function formulaGuide(item, tex) {
   </details>`;
 }
 
-// The first two questions use the class example. The last three refer to
+// The first two questions use the class example. The later steps refer to
 // the scan and the worked answer already loaded in this lesson.
 const circuit = `
   <div class="fi-circuit">
@@ -131,6 +131,12 @@ function animatePanel(panel, duration, render) {
     frame = requestAnimationFrame(tick);
   }
   button.onclick = () => frame ? pause() : play();
+  const skip = panel.querySelector('[data-skip]');
+  if (skip) skip.onclick = () => {
+    elapsed = duration;
+    pause();
+    render(elapsed,caption);
+  };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     elapsed = duration;
     render(elapsed, caption);
@@ -187,7 +193,7 @@ function playSupply(panel) {
 }
 
 // The fixed line is the prospective current. The bars are ratings at the same voltage.
-function showRatings(note, item, current) {
+function showRatings(options, item, current) {
   const ratings = item.options.map(label => parseFloat(label)).sort((a, b) => a - b);
   const panel = document.createElement('div');
   panel.className = 'fi-ratings';
@@ -198,7 +204,7 @@ function showRatings(note, item, current) {
       <bdi>${value} kA</bdi><span><i></i></span>
     </div>`).join('')}
   </div>`;
-  note.before(panel);
+  options.before(panel);
   const bars = [...panel.querySelectorAll('i')];
   const chosen = parseFloat(item.options[item.correct]);
   animatePanel(panel, 6100, (time, caption) => {
@@ -233,7 +239,7 @@ const questions = [
     correct: 1,
     hint: 'איזה מספר גדול יותר, מה שצפוי לעבור במפסק או מה שהוא מסוגל לנתק?',
     responses: [
-      'המפסק מיועד לנתק עד <bdi>15 kA</bdi>. כאן הזרם עלול להגיע ל־<bdi>20.5 kA</bdi>. ננסה שוב?',
+      'המפסק מיועד לנתק עד <bdi>15 kA</bdi>. כאן הזרם עלול להגיע ל־<bdi>20.5 kA</bdi>. כושר הניתוק שלו נמוך מדי.',
       `נכון. זרם הקצר המרבי ${max} גדול מכושר הניתוק ${cu} של המפסק.`
     ],
     more: `<details><summary>למה זה חשוב?</summary>
@@ -248,9 +254,9 @@ const questions = [
     correct: 1,
     hint: 'מתחילים בערך הקטן ומחפשים את הראשון שגדול מ־20.5.',
     responses: [
-      '15 קטן מ־20.5. חפשו דירוג גבוה מזרם הקצר.',
+      '15 קטן מ־20.5. הדירוג הראשון שעובר את קו זרם הקצר הוא 25.',
       'נכון. גם <bdi>36 kA</bdi> מתאים, אבל <bdi>25 kA</bdi> הוא הדירוג הקטן ביותר שמספיק.',
-      'גם 36 מספיק. יש ברשימה דירוג קטן יותר שעדיין גדול מ־20.5. איזה?'
+      'גם 36 מספיק, אבל 25 הוא הדירוג הקטן ביותר שגדול מ־20.5.'
     ],
     more: law
   },
@@ -288,11 +294,11 @@ const questions = [
     more: '<details class="fi-clue"><summary>איפה זה בשאלה?</summary><div><svg class="fi-excerpt fi-volts" role="img" aria-label="מתח המפעל בשאלה" viewBox="1386 381 296 65"><image width="1702" height="1914"/><rect x="1505" y="392" width="99" height="44" fill="#ffcf50" style="mix-blend-mode:multiply"/></svg></div></details>',
     hint: 'מאתרים את המפסק ובוחרים את המתח בצד שלו בשנאי.',
     responses: [
-      'זה מתח הרשת לפני השנאי. בדקו מה המתח בצד שמזין את לוח המפעל.',
+      'מתח הרשת הוא <bdi>33 kV</bdi> לפני השנאי. הקצר בלוח המפעל, בצד המתח הנמוך.',
       `נכון. הקצר בלוח המפעל, ולכן <bdi dir="ltr">${un} = 400 V</bdi>. גם את עכבות הרשת והשנאי מחשבים בצד הזה.`
     ]
   },
-  // Resistance and reactance are two short inputs within the same triangle step.
+  // Resistance and reactance are two short animations within the same triangle step.
   ...['path','model','xs','zt','rt','xt','zk','ik'].map(lab => ({lab})),
   {
     title: `איזה כושר ניתוק ${cu} מתאים ללוח?`,
@@ -304,7 +310,7 @@ const questions = [
     hint: 'השוו כל דירוג לזרם שקיבלתם בסעיף א׳. כושר הניתוק צריך להיות גדול ממנו.',
     responses: [
       'נכון. <bdi>36 kA</bdi> גדול מזרם הקצר המרבי. נסו עכשיו למצוא זרם קצר בשאלה אחרת, מהתחלה.',
-      '25 התאים לדוגמה בכיתה. במפעל הזה זרם הקצר גבוה יותר. נסו שוב לפי הנתון שמעל הכפתורים.'
+      'כאן זרם הקצר גדול מ־<bdi>25 kA</bdi>. רק הדירוג הגבוה מבין השניים עובר את הקו.'
     ],
     more: law
   },
@@ -343,10 +349,10 @@ export function openFaultIntro(root, launch, tex) {
     back.disabled = !index;
     dialog.querySelector('.fi-count').textContent = solo ? 'תרגול עצמאי' : `זרמי קצר · ${n}${phase} מתוך ${total}`;
     dialog.querySelector('progress').value = n;
-    step.classList.remove('fi-solved','fi-shown');
-    const work = solo ? { solo:independentCurrent(source?.querySelector('.worked-part .worked-result')?.textContent) } :
+    step.classList.remove('fi-solved');
+    const work = solo ? readIndependent(source) :
       (key || last) && readWork(exam);
-    if ((solo && !work.solo) || ((key || last) && !work)) {
+    if ((key || last) && !work) {
       step.innerHTML = '<h2 id="fi-title" tabindex="-1">נתוני השאלה עדיין לא זמינים</h2><p>אפשר לנסות שוב או להמשיך בשאלה המקורית.</p><button type="button" data-retry>ניסיון נוסף</button>';
       step.querySelector('[data-retry]').onclick = () => show(index);
       step.append(examLink(source));
@@ -355,23 +361,24 @@ export function openFaultIntro(root, launch, tex) {
     const item = key ? labTask(key,work,tex,pageLink) : spec;
     const nextText = solo ? 'לשאלה ולפתרון המלא' : last ? 'לנסות לבד · קיץ 2018' :
       key === 'rt' ? 'להיגב השנאי' : item.nextLabel || 'הבנתי, ממשיכים';
+    const controls = item.options ? `
+      <div class="fi-options">${item.options.map(label => `<button type="button"><bdi>${label}</bdi></button>`).join('')}</div>
+      <div class="fi-note" role="status"></div>
+      <button type="button" class="fi-hint" aria-expanded="false">רמז קטן</button>` :
+      solo ? `<div class="fi-tips" aria-live="polite"></div>
+        <button type="button" class="fi-hint">רמז קטן</button>
+        <button type="button" class="btn fi-watch" data-watch>צפייה בפתרון</button>` : '';
     step.innerHTML = `
       <h2 id="fi-title" tabindex="-1">${item.title}</h2>
       ${item.body}
-      ${item.numeric ? `<form class="fi-entry" novalidate>
-        <label dir="ltr"><span>${tex(item.symbol)} =</span>
-          <input inputmode="decimal" dir="ltr" autocomplete="off" aria-label="תוצאה ב־${item.unit}" aria-describedby="fi-feedback" placeholder="?" maxlength="24">
-          <span>${item.unit}</span></label><button type="submit">בדיקה</button>
-        </form>` : `<div class="fi-options">${item.options.map(label => `<button type="button"><bdi>${label}</bdi></button>`).join('')}</div>`}
-      <div id="fi-feedback" class="fi-note" role="status"></div>
-      <div class="fi-tips" aria-live="polite"></div>
-      <button type="button" class="fi-hint" aria-expanded="false">רמז קטן</button>
+      ${controls}
       ${item.guideHtml || formulaGuide(item, tex)}
       ${item.more || ''}
-      <div class="fi-actions" hidden>
+      <div class="fi-actions" ${item.options || solo ? 'hidden' : ''}>
         <button type="button" class="btn fi-next">${nextText}</button>
         ${last || solo ? '<button type="button" data-reset>לתרגל שוב</button>' : ''}
       </div>`;
+
     attachScans(step,source);
     const lab = step.querySelector('.fi-lab');
     if (lab) playLab(lab, animatePanel);
@@ -441,108 +448,67 @@ export function openFaultIntro(root, launch, tex) {
         if (more.open) more.scrollIntoView({block: 'nearest'});
       };
     }
-    const choices = [...step.querySelectorAll('.fi-options button')];
-    const hint = step.querySelector('.fi-hint');
-    const note = step.querySelector('.fi-note');
     const actions = step.querySelector('.fi-actions');
-    if (!item.numeric) hint.onclick = () => {
-      const reveal = hint.getAttribute('aria-expanded') !== 'true';
-      hint.setAttribute('aria-expanded', String(reveal));
-      hint.textContent = reveal ? 'סגירת הרמז' : 'רמז קטן';
-      note.innerHTML = reveal ? item.hint : '';
-      if (reveal) note.scrollIntoView({block: 'nearest'});
-    };
-    function answer(choice) {
-      const success = choice === item.correct;
-      choices.forEach((button, i) => {
-        button.classList.toggle('fi-selected', i === choice);
-        button.disabled = success;
-      });
-      hint.hidden = success;
-      hint.textContent = 'רמז קטן';
-      hint.setAttribute('aria-expanded', 'false');
-      note.innerHTML = item.responses[choice];
-      step.classList.toggle('fi-solved', success);
-      actions.hidden = !success;
-      if (success) {
-        solved.set(index,choice);
-        if (compare) showRatings(note, item, compare);
-      }
-    }
-    choices.forEach((button, i) => {
-      button.onclick = () => {
-        answer(i);
-        const target = step.querySelector('.fi-ratings') || (actions.hidden ? note : actions);
-        target.scrollIntoView({ block: 'nearest' });
+    const hint = step.querySelector('.fi-hint');
+    if (item.options) {
+      const options = step.querySelector('.fi-options');
+      if (compare) showRatings(options, item, compare);
+      const choices = [...options.querySelectorAll('button')];
+      const note = step.querySelector('.fi-note');
+      hint.onclick = () => {
+        const reveal = hint.getAttribute('aria-expanded') !== 'true';
+        hint.setAttribute('aria-expanded', String(reveal));
+        hint.textContent = reveal ? 'סגירת הרמז' : 'רמז קטן';
+        note.innerHTML = reveal ? item.hint : '';
+        if (reveal) note.scrollIntoView({block:'nearest'});
       };
-    });
-    if (item.numeric) {
-      const form = step.querySelector('form');
-      const input = form.querySelector('input');
-      const tips = step.querySelector('.fi-tips');
-      let count = 0;
-      function finish(revealed) {
-        solved.set(index,{revealed});
-        input.value = item.value;
-        input.readOnly = true;
-        input.removeAttribute('aria-invalid');
-        form.querySelector('button').hidden = true;
+      function answer(choice) {
+        const success = choice === item.correct;
+        solved.set(index,choice);
+        choices.forEach((button,i) => {
+          button.classList.toggle('fi-selected',i === item.correct);
+          button.disabled = true;
+        });
         hint.hidden = true;
-        tips.hidden = true;
-        if (!revealed) step.classList.add('fi-solved');
-        else step.classList.add('fi-shown');
-        const result = `<bdi dir="ltr">${tex(item.symbol)} ≈ ${item.value} ${item.unit}</bdi>`;
-        const calculation = revealed && !solo ? item.hints.at(-1) : '';
-        note.innerHTML = `${calculation}<strong>${revealed ? 'התוצאה' : 'נכון'} · ${result}</strong><p>${item.finish}</p>`;
+        const correct = `<strong>התשובה היא <bdi>${item.options[item.correct]}</bdi>.</strong> `;
+        note.innerHTML = (success ? '' : correct) + item.responses[choice];
+        step.classList.toggle('fi-solved',success);
         actions.hidden = false;
       }
-      form.onsubmit = event => {
-        event.preventDefault();
-        if (solved.has(index)) return;
-        const verdict = checkNumber(input.value, item.value, item.tolerance);
-        if (verdict === 'ok') {
-          input.blur();
-          finish(false);
+      choices.forEach((button,i) => {
+        button.onclick = () => {
+          answer(i);
           actions.scrollIntoView({block:'nearest'});
-          return;
-        }
-        const wrongUnits = item.unit === 'mΩ' ? 'כאן התשובה במיליאוהם.' : 'שימו לב ליחידות המבוקשות.';
-        const feedback = {
-          invalid:'הקלידו מספר בלבד. אפשר להשתמש בנקודה או בפסיק עשרוני.',
-          small: wrongUnits+' נסו להכפיל את המספר באלף.',
-          large: wrongUnits+' נסו לחלק את המספר באלף.',
-          retry:item.retry
         };
-        const guess = Number(input.value.trim().replace(',', '.'));
-        if (key === 'zk' && Math.abs(guess-(+work.zt + +work.xs)) < .00051) {
-          note.textContent = 'חיברתם את גודל עכבת השנאי להיגב הרשת. חברו רק את שני ההיגבים, ואז חשבו את היתר.';
-        } else if (key === 'rt' && guess > 0 && guess < work.rt / 2 && verdict === 'retry') {
-          note.textContent = 'בדקו שלקחתם את הפסדי הנחושת, ' + work.p + ' ואט, ושחילקתם בריבוע ההספק הנקוב.';
-        } else {
-          note.textContent = feedback[verdict];
-        }
-        input.setAttribute('aria-invalid','true');
-        note.scrollIntoView({block:'nearest'});
-      };
-      input.oninput = () => {
-        input.removeAttribute('aria-invalid');
-        note.textContent = '';
-      };
+      });
+      if (solved.has(index)) answer(solved.get(index));
+    } else if (solo) {
+      const tips = step.querySelector('.fi-tips');
+      const watch = step.querySelector('[data-watch]');
+      let count = 0;
       hint.onclick = () => {
-        input.removeAttribute('aria-invalid');
-        note.textContent = '';
-        if (count === item.hints.length) {
-          finish(true);
-          actions.scrollIntoView({block:'nearest'});
-          return;
-        }
         tips.insertAdjacentHTML('beforeend',`<div>${item.hints[count++]}</div>`);
-        hint.setAttribute('aria-expanded','true');
-        hint.textContent = count === item.hints.length ? 'הצגת התוצאה' : solo ? 'עוד רמז' : 'איך מציבים?';
-        hint.scrollIntoView({block:'nearest'});
+        hint.hidden = count === item.hints.length;
+        hint.textContent = 'עוד רמז';
+        watch.scrollIntoView({block:'nearest'});
       };
-      if (solved.has(index)) finish(solved.get(index).revealed);
-    } else if (solved.has(index)) answer(item.correct);
+      watch.onclick = () => {
+        tips.remove();
+        hint.remove();
+        watch.insertAdjacentHTML('afterend',item.solution);
+        watch.remove();
+        actions.hidden = false;
+        const film = step.querySelector('.fi-lab');
+        if (film) {
+          step.querySelector('.fi-original .fi-newDiagram')?.remove();
+          attachScans(film,source);
+          playLab(film,animatePanel);
+          film.querySelector('[data-play]').focus({preventScroll:true});
+        }
+        (film || actions).scrollIntoView({block:'nearest'});
+      };
+    }
+
     const next = step.querySelector('.fi-next');
     if (solo) next.replaceWith(examLink(transfer,nextText));
     else next.onclick = () => show(index+1);
