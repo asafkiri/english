@@ -1,6 +1,6 @@
-import { labTask, attachScans, playLab } from './fault-lab.mjs?v=6';
+import { labTask, attachScans, playLab } from './fault-lab.mjs?v=7';
 import { readWork, readIndependent } from './fault-work.mjs?v=4';
-import { readChapter } from './fault-chapters.mjs?v=3';
+import { readChapter } from './fault-chapters.mjs?v=4';
 
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
 const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;
@@ -147,6 +147,7 @@ function animatePanel(panel, duration, render) {
     pause();
     button.textContent = 'הפעלה';
   } else play();
+  return () => { if (frame) pause(); };
 }
 
 const fraction = value => Math.min(1, Math.max(0, value));
@@ -439,7 +440,7 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
 
     attachScans(step,source);
     const lab = step.querySelector('.fi-lab');
-    if (lab) playLab(lab, animatePanel);
+    const pauseLab = lab && playLab(lab, animatePanel);
     const full = step.querySelector('[data-full-scan]');
     if (full) {
       const page = source.querySelector('.bank-page img');
@@ -494,8 +495,13 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
     }
 
     for (const more of step.querySelectorAll('details')) {
+      const example = more.querySelector('.fi-lab');
+      let pauseExample;
       more.ontoggle = () => {
-        if (more.open) more.scrollIntoView({block: 'nearest'});
+        if (!more.open) { pauseExample?.(); return; }
+        if (key === 'thermal') pauseLab?.();
+        if (example && !pauseExample) pauseExample = playLab(example, animatePanel);
+        more.scrollIntoView({block: 'nearest'});
       };
     }
     const actions = step.querySelector('.fi-actions');

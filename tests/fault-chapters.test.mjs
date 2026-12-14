@@ -80,7 +80,7 @@ test('summer 2023 B–F follow the bank table, the compensated load and the orig
   film('rating',summer,(qc*(480/400)**2).toFixed(2),16);
   film('loading',summer,(100*load/1250).toFixed(2),6);
   const fault = readChapter('paths',summer).result.match(/([\d.]+)\s*kA/)[1];
-  assert.ok(film('thermal',summer,fault,14).includes(String(Math.round(fault**2))));
+  film('thermal',summer,fault,14);
   assert.ok(film('backup',summer,'הפסדי ריקם',21).includes((100*load/630).toFixed(2)));
   film('weights',summer,'w_2',21);
   const first = load*(630/5)/(630/5+630/4.7);
@@ -89,26 +89,51 @@ test('summer 2023 B–F follow the bank table, the compensated load and the orig
   assert.equal(labTask('thermal',{chapter:true,lines:[],result:''},tex,String),null);
 });
 
-test('part D highlights the printed numerator, squares kA as a unit and answers in current for one second',()=>{
+test('part D separates the given time from the class assumption and cancels only equal times',()=>{
   const data = readChapter('thermal',summer);
   const {body,guideHtml,more} = labTask('thermal',data,tex,n=>'#page='+n);
   const current = readChapter('paths',summer).result.match(/([\d.]+)\s*kA/)[1];
   const heat = Math.round(Number(current)**2);
-  const expression = String.raw`A=\sqrt{\frac{\boxed{I_K^2\cdot t}}{k^2}}`;
-  for (const html of [body,guideHtml]) assert.ok(html.includes(expression));
+  const raw = String.raw;
+  const [steps,answer] = body.split('data-final');
+  assert.doesNotMatch(body,/761|Icw|mathrm\{cw\}|קילו ולא מגה|760\.93|NaN/);
+  const order = ['I_{th}=?','בסוגריים בסעיף ד׳','t_{cut}=1','לפי הנחיית הכיתה','t_{ref}=1',
+    raw`I_{th}^2\cdot t_{ref}\ge I_k^2\cdot t_{cut}`,
+    raw`I_{th}^2\cdot1\ge${current}^2\cdot1`,
+    raw`I_{th}^2\ge ${current}^2`];
+  let prev = -1;
+  for (const line of order) {
+    const pos = steps.indexOf(line,prev+1);
+    assert.ok(pos>prev,line);
+    prev=pos;
+  }
+  assert.ok(answer.includes(raw`I_{th}\ge ${current}`) && answer.includes('kA') && answer.includes('לשנייה אחת'));
+  assert.ok(guideHtml.includes(raw`A=\sqrt{\frac{\boxed{I_K^2\cdot t}}{k^2}}`));
   assert.match(guideHtml,/עמידות בהלם טרמי/);
   assert.match(guideHtml,/#page=14/);
-  const [steps,answer] = body.split('data-final');
-  assert.ok(steps.includes(String.raw`${heat}\,(\mathrm{kA})^2\!\cdot\!\mathrm{s}=${heat}\cdot10^6`));
-  assert.ok(steps.indexOf(expression)<steps.indexOf(String.raw`${current}^2\cdot1`));
-  assert.ok(steps.includes(String.raw`\sqrt{\frac{${(Number(current)**2).toFixed(6)}}{1}}=${current}`));
-  assert.ok(answer.includes(current) && answer.includes('kA') && !answer.includes(String(heat)));
-  assert.match(more,/למה קילו ולא מגה/);
-  assert.ok(more.replaceAll(String.raw`\,`,"").includes(String(Math.round((Number(current)*1000)**2))));
+  assert.match(more,/נתון רק משך הקצר/);
+  assert.doesNotMatch(more,/<details[^>]* open|undefined|NaN|katex-error|<input/);
+  const extra = more.split('class="fi-units">')[1];
+  assert.ok(extra.includes(raw`${heat}\,(\mathrm{kA})^2\!\cdot\!\mathrm{s}=${heat}\cdot10^6`));
+  assert.ok(extra.includes(raw`\sqrt{\frac{${(Number(current)**2).toFixed(6)}}{1}}`));
+  assert.match(extra,/למה קילו ולא מגה/);
+  assert.ok(extra.replaceAll(raw`\,`,"").includes(String(Math.round((Number(current)*1000)**2))));
   for (const seconds of ['2','1.5']) {
     const changed = data.lines.map(s=>s.replace('cdot1','cdot'+seconds));
     assert.equal(labTask('thermal',{...data,lines:changed},tex,String),null);
   }
+});
+
+test('the optional half-second film changes only fault duration, keeping the one-second reference',()=>{
+  const current = readChapter('paths',summer).result.match(/([\d.]+)\s*kA/)[1];
+  const {more} = labTask('thermal',readChapter('thermal',summer),tex,String);
+  const example = more.split('class="fi-different">')[1].split('</details>')[0];
+  assert.match(example,/מה קורה אם הזמנים שונים/);
+  assert.match(example,/דוגמה בלבד/);
+  assert.match(example,/data-skip/);
+  assert.ok(example.includes(String.raw`I_{th}^2\cdot1\ge ${current}^2\cdot0.5`));
+  assert.ok(example.split('data-final')[1].includes((Number(current)/Math.sqrt(2)).toFixed(2)));
+  assert.ok(example.includes('M55 18H128') && example.includes('M55 51H201'));
 });
 
 test('2018 follows the parallel lines through M and spring 2023 uses the two paths to BB2',()=>{
