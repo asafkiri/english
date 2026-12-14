@@ -1,4 +1,4 @@
-import { chapterTask } from "./fault-chapters.mjs?v=4";
+import { chapterTask } from "./fault-chapters.mjs?v=5";
 // Geometry belongs to the teaching overlay. The underlying scans, worked numbers
 // and full answers are the exam cards already in the lesson.
 const raw = String.raw;
@@ -229,7 +229,7 @@ export function labTask(key, v, tex, pageLink) {
           <strong dir="ltr">${result}</strong></li>
       </ol>`);
   };
-  if (v.chapter) return chapterTask(key,v,{math,eq,guide,film,clue,number,art,label});
+  if (v.chapter) return chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,label});
   const tr = name => math(name+'_{TR}');
   const series = 'Z_k=Z_{TR}+jX_s';
   const book = 'בתחתית עמ׳ 11, תחת ״זרם קצר תמידי״, בשורה ״זרם קצר מקסימלי״.';

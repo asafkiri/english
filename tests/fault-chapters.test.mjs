@@ -124,6 +124,23 @@ test('part D separates the given time from the class assumption and cancels only
   }
 });
 
+test('the alternative I²t note shows the printed source before the calculation and distinguishes the classroom rule',()=>{
+  const {more} = labTask('thermal',readChapter('thermal',summer),tex,n=>'#page='+n);
+  const note = more.split('class="fi-units">')[1].split('</details>')[0];
+  const current = readChapter('paths',summer).result.match(/([\d.]+)\s*kA/)[1];
+  const raw = String.raw;
+  let pos = -1;
+  for (const step of ['פברואר 2026', '#page=14', 'פסי צבירה', 'עמידות בהלם טרמי',
+    raw`A=\sqrt{\frac{\boxed{I_K^2\cdot t}}{k^2}}`,
+    raw`I_k^2\cdot t_{cut}=${current}^2\cdot1`, (Number(current)**2).toFixed(6),
+    'בכיתה', raw`I_{th}^2\cdot t_{ref}\ge I_k^2\cdot t_{cut}`,
+    raw`I_{th}\ge\sqrt{\frac{I_k^2\cdot t_{cut}}{t_{ref}}}`,
+    raw`I_{th}\ge ${current}\,\mathrm{kA}`]) {
+    pos = note.indexOf(step,pos+1);
+    assert.notEqual(pos,-1,step);
+  }
+});
+
 test('the optional half-second film changes only fault duration, keeping the one-second reference',()=>{
   const current = readChapter('paths',summer).result.match(/([\d.]+)\s*kA/)[1];
   const {more} = labTask('thermal',readChapter('thermal',summer),tex,String);

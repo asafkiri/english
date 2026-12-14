@@ -483,7 +483,7 @@
         const startingHash = location.hash;
         launch.disabled = true;
         try {
-          const { openFaultIntro } = await import('./fault-intro.mjs?v=13');
+          const { openFaultIntro } = await import('./fault-intro.mjs?v=14');
           if (root.isConnected && location.hash === startingHash && !root.querySelector('.fault-intro[open]')) {
             openFaultIntro(root, launch, tex, questionLoads);
           }
