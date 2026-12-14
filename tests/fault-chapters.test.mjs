@@ -171,6 +171,23 @@ test('the optional half-second film changes only fault duration, keeping the one
   assert.ok(example.includes('M55 18H128') && example.includes('M55 51H201'));
 });
 
+test('summer 2018 shows the handbook rule and one transformer before combining T4 and T5',()=>{
+  const values = readChapter('reflect',network);
+  const {body,guideHtml} = labTask('reflect',values,tex,n=>'#page='+n);
+  const rule = String.raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`;
+  const frames = [...body.matchAll(/<annotation encoding="application\/x-tex">([^<]+)</g)].map(m=>m[1]);
+  assert.deepEqual(frames.slice(2,8),[
+    rule, String.raw`X_{T4}=\frac{7\cdot22^2}{100\cdot6}`,
+    String.raw`X_{T4}=X_{T5}=5.64666\ldots\,\Omega`,
+    String.raw`X_{45}=\frac{X_{T4}}{2}`,
+    String.raw`X_{45}=\frac{5.64666\ldots}{2}`,
+    String.raw`X_{45}\approx2.82333\,\Omega`
+  ]);
+  assert.ok(guideHtml.includes(rule) && guideHtml.includes('#page=12'));
+  assert.doesNotMatch(frames.join(' '),/0\.07|2\\cdot6/);
+  assert.equal(labTask('reflect',{...values,lines:values.lines.filter(l=>l!==rule)},tex,String),null);
+});
+
 test('2018 follows the parallel lines through M and spring 2023 uses the two paths to BB2',()=>{
   const base = 1.1/Math.sqrt(3);
   const l = 0.1*161**2/25+0.08*161**2/10+1.75;

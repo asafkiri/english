@@ -94,7 +94,10 @@ test('the optional 2018 film follows the shared solution and the hints do not sp
   const solo = independentCurrent(result(2018));
   const source = [...partA(2018).matchAll(/class="tex-block">([^<]+)</g)].map(m => text(m[1]));
   const steps = independentSteps(source);
-  assert.equal(steps.length,7);
+  assert.equal(steps.length,10);
+  assert.ok(steps[1].includes(String.raw`\frac{10\cdot16^2}{100\cdot25}`));
+  assert.ok(steps[5].includes(String.raw`\frac{8\cdot161^2}{100\cdot10}`));
+  assert.doesNotMatch(steps.join(' '),/0\.08/);
   assert.deepEqual(independentSteps(source.toReversed()),steps);
   assert.deepEqual(independentSteps([]),[]);
   const task = render('solo',{solo,steps});

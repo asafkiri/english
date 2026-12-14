@@ -1,4 +1,4 @@
-import { chapterTask } from "./fault-chapters.mjs?v=6";
+import { chapterTask } from "./fault-chapters.mjs?v=7";
 // Geometry belongs to the teaching overlay. The underlying scans, worked numbers
 // and full answers are the exam cards already in the lesson.
 const raw = String.raw;
@@ -163,8 +163,8 @@ export function playLab(panel, animate) {
     }
     if (fromGenerator) {
       draw(fromGenerator, t);
-      draw(throughTransformer, t-3);
-      atK.setAttribute('opacity',clamp((t-3.8)*4));
+      draw(throughTransformer, t-4);
+      atK.setAttribute('opacity',clamp((t-4.8)*4));
     }
     if (leg) draw(leg,t*1.3);
     marks.forEach((mark,i) => mark.setAttribute('opacity',clamp((t-i-.1)*2)));
@@ -243,8 +243,9 @@ export function labTask(key, v, tex, pageLink) {
         <circle data-at-k cx="604" cy="1135" r="17" stroke="#c45f00" stroke-width="6"/>
       </g>`);
     const captions = [
-      'מחשבים את היגב המחולל', 'משקפים לצד הקצר', 'זה היגב המחולל בצד הגבוה',
-      'מחשבים את היגב השנאי', 'מחברים את שני ההיגבים', 'זו עכבת הקצר בנקודה K', 'מציבים את גודל העכבה בנוסחת הזרם'
+      'גנרטור · הנוסחה מעמ׳ 12 בנוסחאון', 'מציבים 10 עבור 10% ומשאירים 100 במכנה', 'משקפים לצד הקצר', 'זה היגב המחולל בצד הגבוה',
+      'שנאי · הנוסחה מעמ׳ 12 בנוסחאון', 'לשנאי T1 יש רק היגב. מציבים 8 עבור 8% ומשאירים 100 במכנה',
+      'זה ההיגב של השנאי', 'מחברים את שני ההיגבים', 'זו עכבת הקצר בנקודה K', 'מציבים את גודל העכבה בנוסחת הזרם'
     ];
     const result = `${math('I_k(K)')} ≈ ${v.solo} A`;
     return {
@@ -290,9 +291,9 @@ export function labTask(key, v, tex, pageLink) {
       body: `<p>עכשיו משתמשים בהספק הנקוב של השנאי ${math('S_n')} ובמתח הקצר שלו באחוזים.</p>` +
         film(excerpt('power','ההספק הנקוב של השנאי')+excerpt('percent','אחוז מתח הקצר')+
           data(sn,chip('U_{k\\%}',v.uk+'%'),u),[
-          ['מאתרים את הספק השנאי',raw`|Z_{TR}|=\frac{U_{k\%}}{100}\cdot\frac{U_n^2}{S_n}`],
-          ['מחלקים את האחוז ב־100',raw`|Z_{TR}|=\frac{${v.uk}}{100}\cdot\frac{U_n^2}{S_n}`],
-          ['מציבים את המתח ואת ההספק',raw`|Z_{TR}|=\frac{${v.uk}}{100}\cdot\frac{${v.u}^2}{${v.sn}}`]
+          ['מאתרים את הספק השנאי',raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`],
+          ['מציבים את אחוז מתח הקצר ומשאירים 100 במכנה',raw`Z_{TR}=\frac{${v.uk}\cdot U_n^2}{100\cdot S_n}`],
+          ['מציבים את המתח ואת ההספק',raw`Z_{TR}=\frac{${v.uk}\cdot ${v.u}^2}{100\cdot ${v.sn}}`]
         ],'זה גודל עכבת השנאי',milli(v.zt)),
       guideHtml: guide('תחת ״שנאי״, בשורה עם אחוז מתח הקצר הכולל.',raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
         `בפתרון ${math('|Z_T|')} הוא גודל עכבת השנאי. ${helpUnits}`)
