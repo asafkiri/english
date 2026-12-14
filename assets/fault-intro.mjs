@@ -2,10 +2,33 @@
 // the scan and the worked answer already loaded in this lesson.
 const circuit = `
   <div class="fi-circuit">
-    <svg viewBox="0 0 320 99" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 39H245M8 74H245" stroke="var(--blue)" stroke-width="4"/>
-      <path d="M119 39h92" stroke="var(--teal)" stroke-width="5"/>
-      <path d="m183 34 7 5-7 5m-24-10 7 5-7 5" stroke="var(--surface)" stroke-width="2.4"/>
+    <div class="fi-playback">
+      <span data-scene></span>
+      <button type="button" data-play></button>
+    </div>
+    <svg viewBox="0 0 320 106" role="img" aria-label="תחילה הזרם עובר דרך הנורה. כשהמוליכים נוגעים, נוצר מסלול שעוקף את הנורה וזרם הקצר מזנק." fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 30H273V81H9" stroke="var(--muted)" stroke-width="4" opacity=".42"/>
+      <g data-load>
+        <path d="M9 30H273V81H9" stroke="var(--teal)" stroke-width="4"/>
+        <path data-normal d="M9 30H273V81H9" stroke="#a6fff1" stroke-width="3" stroke-dasharray="3 19"/>
+        <circle cx="273" cy="55" r="37" fill="#ffbc24" opacity=".18"/>
+        <path d="M243 55h-7m74 0h-7m-52-21-6-6m50 48 6 6m-50-6-6 6m50-48 6-6" stroke="#e49812" stroke-width="3"/>
+      </g>
+      <g data-lamp stroke-width="2.6">
+        <circle cx="273" cy="55" r="23"/>
+        <path d="m257 39 32 32m0-32-32 32"/>
+      </g>
+      <g data-lead>
+        <path d="M185 30V73" stroke="var(--blue)" stroke-width="5"/>
+        <circle cx="185" cy="73" r="4" fill="#e6994a" stroke="#7d4715" stroke-width="1.5"/>
+      </g>
+      <circle cx="185" cy="81" r="4" fill="#e6994a" stroke="#7d4715" stroke-width="1.5"/>
+      <g data-fault>
+        <path d="M9 30H185V81H9" stroke="#bd5410" stroke-width="8"/>
+        <path data-surge d="M9 30H185V81H9" stroke="#ffdb78" stroke-width="4" stroke-dasharray="5 10"/>
+        <path d="m215 35-18 25h12l-5 18 24-30h-15z" fill="#ffd05b" stroke="#a3520c" stroke-width="1.8"/>
+        <circle cx="185" cy="81" r="6" fill="#ffe08a" stroke="#bd5410" stroke-width="3"/>
+      </g>
       <g stroke="#365372" stroke-width="2">
         <rect x="55" y="8" width="55" height="83" rx="7" fill="#b4c7db"/>
         <rect x="49" y="8" width="54" height="83" rx="7" fill="#fff"/>
@@ -17,13 +40,64 @@ const circuit = `
         <rect x="62" y="36" width="28" height="18" rx="3" fill="#20a898"/>
         <path d="M69 41h14m-14 5h14" stroke="#9ee1d7"/>
       </g>
-      <circle cx="245" cy="54" r="34" fill="#ffc451" opacity=".2"/>
-      <path d="m252 21-25 37h15l-5 28 28-41h-17z" fill="#ffc245" stroke="#99510c" stroke-width="2"/>
-      <path d="m269 31 7-7m-7 47 9 6m-54-51-6-7m59 32h11" stroke="var(--amber)" stroke-width="2.5"/>
     </svg>
     <div>בקצר צפויים<strong><bdi>20.5 kA</bdi></strong></div>
     <div>המפסק מנתק עד<strong><bdi>15 kA</bdi></strong></div>
   </div>`;
+
+// A single slow-motion sequence. Keep the final comparison visible until replay.
+function playCircuit(panel) {
+  const get = name => panel.querySelector('[data-' + name + ']');
+  const scene = get('scene'), button = get('play'), load = get('load'), lamp = get('lamp');
+  const normal = get('normal'), lead = get('lead');
+  const fault = get('fault'), surge = get('surge');
+  const duration = 7200;
+  let elapsed = 0, frame = 0, start = 0, phase = -1;
+
+  function draw() {
+    const stage = elapsed < 2200 ? 0 : elapsed < 3500 ? 1 : elapsed < 5000 ? 2 : 3;
+    const shorted = stage >= 2;
+    if (phase !== stage) {
+      phase = stage;
+      scene.textContent = ['הזרם עובר דרך הנורה', 'החוטים מתקרבים', 'נוצר קצר שעוקף את הנורה', 'זרם הקצר מזנק'][stage];
+      load.setAttribute('opacity', shorted ? 0 : 1);
+      lamp.setAttribute('fill', shorted ? 'var(--surface)' : '#ffe89c');
+      lamp.setAttribute('stroke', shorted ? 'var(--muted)' : '#98500c');
+      fault.setAttribute('opacity', shorted ? 1 : 0);
+    }
+    const swing = Math.min(1, Math.max(0, (elapsed - 2200) / 1300));
+    lead.setAttribute('transform', 'rotate(' + (62 * (1 - swing ** 2)) + ' 185 30)');
+    // Pulsing tracers indicate the path, not a fixed direction of AC.
+    const trace = shorted ? surge : normal;
+    trace.setAttribute('stroke-dashoffset', Math.sin(elapsed / 430) * (shorted ? 48 : 16));
+  }
+  function tick(now) {
+    if (!panel.isConnected) return;
+    elapsed = Math.min(duration, now - start);
+    draw();
+    if (elapsed < duration) frame = requestAnimationFrame(tick);
+    else pause();
+  }
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    button.textContent = elapsed === duration ? 'שוב ↻' : 'המשך';
+  }
+  function play() {
+    if (elapsed === duration) elapsed = 0;
+    start = performance.now() - elapsed;
+    button.textContent = 'עצירה';
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+  button.onclick = () => frame ? pause() : play();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    elapsed = duration;
+    draw();
+    pause();
+    button.textContent = 'הפעלה';
+  } else play();
+}
 
 const law = `
   <details>
@@ -151,6 +225,8 @@ export function openFaultIntro(root, launch) {
         ${last ? '<button type="button" data-reset>לתרגל שוב</button>' : ''}
       </div>`;
 
+    const panel = step.querySelector('.fi-circuit');
+    if (panel) playCircuit(panel);
     const scan = step.querySelector('.fi-scan');
     if (scan) {
       // Frame only part A on the original page. Keep the full scan in the bank.
