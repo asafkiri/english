@@ -302,26 +302,37 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 .fi-step { padding: clamp(1rem, 5vw, 1.75rem); text-wrap: pretty; }
 .fi-step h2 { font-size: clamp(1.32rem, 5.9vw, 1.55rem); text-wrap: balance; outline: none; }
 .fi-step p { margin-block: .6rem; text-wrap: balance; }
-.fi-circuit, .fi-voltage, .fi-number {
+.fi-circuit, .fi-supply, .fi-number {
   background: var(--bg); border-radius: 16px; margin-block: 1rem; padding: .8rem .25rem;
   font-variant-numeric: tabular-nums;
 }
 .fi-number { color: var(--blue); font-size: 1.45rem; font-weight: 650; padding: 1.25rem .4rem; }
 .fi-circuit { display: grid; grid-template-columns: repeat(2, 1fr); font-size: .92rem; }
-.fi-circuit .fi-playback {
+.fi-playback {
+  font-size: .92rem;
   grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between;
   text-align: start; padding-inline: .55rem .25rem; gap: .25rem; margin-top: -.55rem; font-weight: 550;
 }
 .fi-playback button { background: var(--surface); min-width: 4.5rem; font-size: .94rem; }
 .fi-circuit svg { grid-column: 1/-1; width: 100%; margin-bottom: .4rem; }
-.fi-circuit strong, .fi-voltage strong { display: block; font-size: clamp(1.02rem, 4.6vw, 1.24rem); }
+.fi-circuit strong, .fi-sides strong { display: block; font-size: clamp(1.02rem, 4.6vw, 1.24rem); }
 .fi-circuit div:nth-last-child(2) strong { color: var(--amber); }
 .fi-circuit div:last-of-type strong { color: var(--teal); }
-.fi-voltage { display: grid; grid-template-columns: 1fr .9fr 1fr; direction: ltr; align-items: center; }
-.fi-voltage div { direction: rtl; font-size: .95rem; }
-.fi-voltage svg { width: 100%; color: var(--blue); }
-.fi-scan { background: white; border: 1px solid var(--border); border-radius: .7rem; padding: 1rem .4rem; margin-block: 1rem; }
-.fi-scan svg { display: block; width: 100%; }
+.fi-supply svg { display: block; width: 100%; }
+.fi-sides { display: grid; grid-template-columns: 1fr 1.6fr 1fr; direction: ltr; font-size: .92rem; }
+.fi-sides span { direction: rtl; }
+.fi-sides strong { color: var(--blue); }
+.fi-scan { background: white; border: 1px solid var(--border); border-radius: .7rem; padding: .5rem .4rem 1rem; margin-block: 1rem; color: #173656; }
+.fi-scan .fi-playback { margin: 0 0 .65rem; }
+.fi-scan svg { display: block; width: 100%; isolation: isolate; }
+.fi-ratings { margin: .7rem 0; padding: .8rem .5rem; border-radius: 14px; background: var(--bg); }
+.fi-chart { position: relative; margin: .2rem .4rem 0 4.2rem; padding-top: 1.6rem; font-size: .91rem; font-weight: 550; }
+.fi-limit { position: absolute; inset-block: 0; width: 0; z-index: 1; border-left: 2px dashed var(--amber); }
+.fi-limit bdi { position: absolute; left: -1px; transform: translateX(-50%); background: var(--bg); color: var(--amber); white-space: nowrap; }
+.fi-row { display: flex; align-items: center; margin-left: -4.2rem; min-height: 1.75rem; }
+.fi-row bdi { width: 4.2rem; text-align: left; }
+.fi-row span { flex: 1; background: var(--border); height: .64rem; border-radius: 6px; }
+.fi-row i { display: block; height: 100%; border-radius: inherit; }
 .fi-options { display: flex; gap: .55rem; flex-wrap: wrap; margin: 1.15rem 0 .4rem; }
 .fi-options button {
   flex: 1 0 auto; padding-inline: .45rem; border: 1.5px solid var(--blue);
