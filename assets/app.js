@@ -483,11 +483,11 @@
         const startingHash = location.hash;
         intro.disabled = true;
         try {
-          const { openFaultIntro } = await import('./fault-intro.mjs?v=9');
-          if (root.isConnected && location.hash === startingHash) openFaultIntro(root, intro, tex);
+          const { openFaultIntro } = await import('./fault-intro.mjs?v=10');
+          if (root.isConnected && location.hash === startingHash) openFaultIntro(root, intro, tex, questionLoads);
         } catch (error) {
           console.warn('Fault exercise unavailable', error);
-          intro.textContent = 'התרגול לא נטען. לחצו כדי לנסות שוב';
+          intro.textContent = 'השיעור הפרטי לא נטען. לחצו כדי לנסות שוב';
         } finally {
           intro.disabled = false;
         }
@@ -543,10 +543,13 @@
         }).catch(error => console.warn('Native audio controls in use', error));
     } else if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
     followReader(topic, lesson);
-    const slots = [...root.querySelectorAll('[data-exam-question]')];
-    if (slots.length || listeningReady) {
+    const questionLoads = new Map();
+    for (const host of root.querySelectorAll('[data-exam-question]')) {
+      questionLoads.set(host, loadLessonQuestion(host));
+    }
+    if (questionLoads.size || listeningReady) {
       const hash = location.hash;
-      const pending = Promise.all([listeningReady, ...slots.map(loadLessonQuestion)]);
+      const pending = Promise.all([listeningReady, ...questionLoads.values()]);
       // The player sits above the exams and already has native controls.
       // Other anchors need the scans and player to occupy their final space.
       if (place && place !== intro?.id && !(listeningReady && place === 'podcast')) await pending;
@@ -801,7 +804,7 @@
 
   function navHtml(topic, lesson, data, hasConcepts) {
     const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
-    if (data.places['first-steps']) items.push({ id: 'first-steps', mark: icon('bolt'), title: 'נלמד מההתחלה' });
+    if (data.places['first-steps']) items.push({ id: 'first-steps', mark: icon('bolt'), title: 'שיעור פרטי' });
     if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : 'פודקאסט השיעור' });
     data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
@@ -1192,8 +1195,8 @@
           // keep words from neighbouring boxes apart ("הספק חשמלי" + "כמה…")
           doc.querySelectorAll('p, li, h2, h3, h4, div, figcaption, strong, b, span').forEach(n => n.after(' '));
           for (const s of doc.querySelectorAll('section[id][data-title], button[id][data-title][aria-haspopup="dialog"]')) {
-            const title = s.tagName === 'BUTTON' ? s.dataset.title + ' · ' : '';
-            const raw = title + s.textContent.replace(/\s+/g, ' ').trim();
+            const text = s.textContent.replace(/\s+/g, ' ').trim();
+            const raw = s.tagName === 'BUTTON' ? [text, s.dataset.keywords || s.dataset.title].join(' · ') : text;
             entries.push({ topic: item.t, lesson: item.l, id: s.id, title: s.dataset.title, raw, n: normalize(raw) });
           }
         }

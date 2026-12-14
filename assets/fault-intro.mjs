@@ -346,7 +346,7 @@ const steps = chapters.flatMap(({items},chapter) => {
   }));
 });
 
-export function openFaultIntro(root, launch, tex) {
+export function openFaultIntro(root, launch, tex, questionLoads) {
   const exam = root.querySelector('[data-exam-question="2023-summer-a-1"]');
   const sources = {
     factory:exam,
@@ -400,6 +400,16 @@ export function openFaultIntro(root, launch, tex) {
       (key || last) && readWork(exam);
     const item = key ? work && labTask(key,work,tex,pageLink) : spec;
     if (!item || (last && !work)) {
+      // A direct link can open the player before the shared exam has loaded.
+      // Only resume if the student is still waiting on this particular step.
+      if (questionLoads?.has(source) && source.querySelector(':scope > [role="status"]')) {
+        step.innerHTML = '<h2 id="fi-title" role="status">טוענים את נתוני השאלה…</h2>';
+        const loading = step.firstElementChild;
+        questionLoads.get(source).then(() => {
+          if (dialog.open && loading.isConnected) show(index);
+        });
+        return;
+      }
       step.innerHTML = '<h2 id="fi-title" tabindex="-1">נתוני השאלה עדיין לא זמינים</h2><p>אפשר לנסות שוב או להמשיך בשאלה המקורית.</p><button type="button" data-retry>ניסיון נוסף</button>';
       step.querySelector('[data-retry]').onclick = () => show(index);
       if (source) step.append(examLink(source));
