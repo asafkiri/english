@@ -2,10 +2,6 @@
 // the scan and the worked answer already loaded in this lesson.
 const circuit = `
   <div class="fi-circuit">
-    <div class="fi-playback">
-      <span data-scene></span>
-      <button type="button" data-play></button>
-    </div>
     <svg viewBox="0 0 320 106" role="img" aria-label="תחילה הזרם עובר דרך הנורה. כשהמוליכים נוגעים, נוצר מסלול שעוקף את הנורה וזרם הקצר מזנק." fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path d="M9 30H273V81H9" stroke="var(--muted)" stroke-width="4" opacity=".42"/>
       <g data-load>
@@ -48,18 +44,16 @@ const circuit = `
 // A single slow-motion sequence. Keep the final comparison visible until replay.
 function playCircuit(panel) {
   const get = name => panel.querySelector('[data-' + name + ']');
-  const scene = get('scene'), button = get('play'), load = get('load'), lamp = get('lamp');
+  const load = get('load'), lamp = get('lamp');
   const normal = get('normal'), lead = get('lead');
   const fault = get('fault'), surge = get('surge');
-  const duration = 7200;
-  let elapsed = 0, frame = 0, start = 0, phase = -1;
-
-  function draw() {
+  let phase = -1;
+  animatePanel(panel, 7200, (elapsed, caption) => {
     const stage = elapsed < 2200 ? 0 : elapsed < 3500 ? 1 : elapsed < 5000 ? 2 : 3;
     const shorted = stage >= 2;
     if (phase !== stage) {
       phase = stage;
-      scene.textContent = ['הזרם עובר דרך הנורה', 'החוטים מתקרבים', 'נוצר קצר שעוקף את הנורה', 'זרם הקצר מזנק'][stage];
+      caption(['הזרם עובר דרך הנורה', 'החוטים מתקרבים', 'נוצר קצר שעוקף את הנורה', 'זרם הקצר מזנק'][stage]);
       load.setAttribute('opacity', shorted ? 0 : 1);
       lamp.setAttribute('fill', shorted ? 'var(--surface)' : '#ffe89c');
       lamp.setAttribute('stroke', shorted ? 'var(--muted)' : '#98500c');
@@ -70,11 +64,23 @@ function playCircuit(panel) {
     // Pulsing tracers indicate the path, not a fixed direction of AC.
     const trace = shorted ? surge : normal;
     trace.setAttribute('stroke-dashoffset', Math.sin(elapsed / 430) * (shorted ? 48 : 16));
+  });
+}
+
+function animatePanel(panel, duration, render) {
+  panel.insertAdjacentHTML('afterbegin', `<div class="fi-playback">
+      <span data-scene></span>
+      <button type="button" data-play></button>
+    </div>`);
+  const scene = panel.querySelector('[data-scene]'), button = panel.querySelector('[data-play]');
+  let elapsed = 0, frame = 0, start = 0;
+  function caption(text) {
+    if (scene.textContent !== text) scene.textContent = text;
   }
   function tick(now) {
     if (!panel.isConnected) return;
     elapsed = Math.min(duration, now - start);
-    draw();
+    render(elapsed, caption);
     if (elapsed < duration) frame = requestAnimationFrame(tick);
     else pause();
   }
@@ -87,16 +93,90 @@ function playCircuit(panel) {
     if (elapsed === duration) elapsed = 0;
     start = performance.now() - elapsed;
     button.textContent = 'עצירה';
-    draw();
+    render(elapsed, caption);
     frame = requestAnimationFrame(tick);
   }
   button.onclick = () => frame ? pause() : play();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     elapsed = duration;
-    draw();
+    render(elapsed, caption);
     pause();
     button.textContent = 'הפעלה';
   } else play();
+}
+
+const fraction = value => Math.min(1, Math.max(0, value));
+
+// Highlight the two phrases on the original scan, in Hebrew reading order.
+function playScan(scan) {
+  const marks = scan.querySelectorAll('rect');
+  animatePanel(scan, 6300, (time, caption) => {
+    const phase = time < 2400 ? 0 : time < 4550 ? 1 : 2;
+    caption(['מה מבקשים?', 'על איזה מפסק שואלים?', 'מחפשים כושר ניתוק למפסק הראשי'][phase]);
+    marks.forEach((mark, i) => {
+      const ratio = fraction((time - 350 - 2250 * i) / 1050);
+      mark.setAttribute('transform', 'scale(' + ratio + ' 1)');
+    });
+  });
+}
+
+const supply = `
+  <div class="fi-supply">
+    <svg viewBox="0 0 320 82" fill="none" stroke-width="2.5" stroke="var(--blue)" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="הרשת מזינה שנאי שמוריד את המתח. הקצר בלוח המפעל אחרי השנאי.">
+      <path d="M53 40H124M186 40H258" stroke="var(--border)" stroke-width="5"/>
+      <path data-in d="M53 40H124" pathLength="1" stroke="var(--teal)" stroke-width="5" stroke-dasharray="1"/>
+      <path data-out d="M186 40H258" pathLength="1" stroke="var(--teal)" stroke-width="5" stroke-dasharray="1"/>
+      <g><path d="M21 68 39 10 57 68M26 50l25 16M52 50 28 66M22 24h34M14 40h50M33 25l14 15M45 25 31 40"/><path d="M15 68h48"/></g>
+      <g data-coils>
+        <circle cx="145" cy="40" r="21"/><circle cx="165" cy="40" r="21"/>
+      </g>
+      <rect x="258" y="12" width="45" height="57" rx="6" fill="var(--surface)"/>
+      <path d="M267 22h27m-27 6h27m-27 30h27" stroke="var(--muted)"/>
+      <g data-bolt>
+        <circle cx="280" cy="42" r="27" fill="#ffcc57" opacity=".27" stroke="none"/>
+        <path d="M285 20 265 46h13l-5 19 22-29h-14z" fill="#ffca47" stroke="#98500c"/>
+      </g>
+    </svg>
+    <div class="fi-sides"><span>רשת<strong><bdi>33 kV</bdi></strong></span><span>שנאי</span><span>לוח המפעל<strong><bdi>400 V</bdi></strong></span></div>
+  </div>`;
+
+function playSupply(panel) {
+  const input = panel.querySelector('[data-in]'), output = panel.querySelector('[data-out]');
+  const coils = panel.querySelector('[data-coils]'), bolt = panel.querySelector('[data-bolt]');
+  animatePanel(panel, 6700, (time, caption) => {
+    caption(time < 1700 ? 'עוקבים מהמקור' : time < 3900 ? 'השנאי מוריד את המתח' : 'איפה התרחש הקצר?');
+    input.setAttribute('stroke-dashoffset', 1 - fraction(time / 1550));
+    coils.setAttribute('stroke', time >= 1600 ? 'var(--teal)' : 'var(--blue)');
+    output.setAttribute('stroke-dashoffset', 1 - fraction((time - 2350) / 1450));
+    bolt.setAttribute('opacity', fraction((time - 3900) / 420));
+  });
+}
+
+// The fixed line is the prospective current. The bars are ratings at the same voltage.
+function showRatings(note, item, current) {
+  const ratings = item.options.map(label => parseFloat(label)).sort((a, b) => a - b);
+  const panel = document.createElement('div');
+  panel.className = 'fi-ratings';
+  const limit = ratings.at(-1) * 1.05;
+  panel.innerHTML = `<div class="fi-chart" dir="ltr">
+    <span class="fi-limit" style="left:${100 * current / limit}%"><bdi>${current} kA</bdi></span>
+    ${ratings.map(value => `<div class="fi-row">
+      <bdi>${value} kA</bdi><span><i></i></span>
+    </div>`).join('')}
+  </div>`;
+  note.before(panel);
+  const bars = [...panel.querySelectorAll('i')];
+  const chosen = parseFloat(item.options[item.correct]);
+  animatePanel(panel, 6100, (time, caption) => {
+    caption(time < 1700 ? 'הקו מסמן את זרם הקצר' : time < 3700 ? 'איזה דירוג עובר את הקו?' :
+      ratings.length === 3 ? 'הדירוג הראשון שעובר את הקו' : 'הפעם 25 לא מספיק');
+    bars.forEach((bar, i) => {
+      const value = ratings[i];
+      const progress = fraction((time - 700 - i * 950) / 1150);
+      bar.style.width = 100 * value * progress / limit + '%';
+      bar.style.background = value * progress <= current ? 'var(--muted)' : value === chosen ? 'var(--teal)' : 'var(--blue)';
+    });
+  });
 }
 
 const law = `
@@ -126,6 +206,7 @@ const questions = [
   },
   {
     title: 'מהו כושר הניתוק הקטן ביותר שמתאים?',
+    compare: 20.5,
     nextLabel: 'נעבור לשאלת מה״ט',
     body: `<p>כל המפסקים כאן מיועדים לאותו מתח. זרם הקצר המרבי הצפוי הוא <strong><bdi>20.5 kA</bdi></strong>.</p>`,
     options: ['15 kA', '25 kA', '36 kA'],
@@ -133,7 +214,7 @@ const questions = [
     hint: 'מתחילים בערך הקטן ומחפשים את הראשון שגדול מ־20.5.',
     responses: [
       '15 קטן מ־20.5. חפשו דירוג גבוה מזרם הקצר.',
-      'נכון. נבחר כושר ניתוק של <bdi>25 kA</bdi> כי זה הדירוג הקטן ביותר ברשימה שגדול מזרם הקצר.<br><bdi>25 kA &gt; 20.5 kA</bdi>',
+      'נכון. גם <bdi>36 kA</bdi> מתאים, אבל <bdi>25 kA</bdi> הוא הדירוג הקטן ביותר שמספיק.',
       'גם 36 מספיק. יש ברשימה דירוג קטן יותר שעדיין גדול מ־20.5. איזה?'
     ],
     more: law
@@ -144,6 +225,12 @@ const questions = [
       <div class="fi-scan" hidden>
         <svg viewBox="774 1164 790 68" role="img" aria-label="סעיף א׳ מבקש את כושר הניתוק של המפסק הראשי במתקן">
           <image width="1702" height="1914"/>
+          <g transform="translate(1452 0)" style="mix-blend-mode:multiply">
+            <rect x="-200" y="1176" width="200" height="45" rx="7" fill="#ffe173"/>
+          </g>
+          <g transform="translate(1198 0)" style="mix-blend-mode:multiply">
+            <rect x="-232" y="1176" width="232" height="45" rx="7" fill="#9ee8df"/>
+          </g>
         </svg>
       </div>
       <p class="fi-fallback">בסעיף א׳ מבקשים את כושר הניתוק של המפסק הראשי.</p>`,
@@ -158,13 +245,7 @@ const questions = [
   {
     title: 'באיזה מתח נחשב את הקצר בלוח?',
     body: `<p>השנאי מחבר בין שתי רמות מתח. המפסק הראשי נמצא בלוח של המפעל.</p>
-      <div class="fi-voltage">
-        <div>רשת<strong><bdi>33 kV</bdi></strong></div>
-        <svg viewBox="0 0 112 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M0 25h28m56 0h28"/><circle cx="45" cy="25" r="17"/><circle cx="67" cy="25" r="17"/>
-        </svg>
-        <div>לוח המפעל<strong><bdi>400 V</bdi></strong></div>
-      </div>`,
+      ${supply}`,
     options: ['33 kV', '400 V'],
     correct: 1,
     hint: 'מאתרים את המפסק ובוחרים את המתח בצד שלו בשנאי.',
@@ -177,6 +258,7 @@ const questions = [
     title: 'איזה כושר ניתוק מתאים ללוח?',
     body: `<p>לפי הפתרון לסעיף א׳, זה זרם הקצר המרבי בלוח של <bdi>400 V</bdi>.</p>
       <div class="fi-number"><bdi data-current></bdi></div>`,
+    compare: 'bank',
     options: ['36 kA', '25 kA'],
     correct: 0,
     hint: 'השוו כל דירוג לזרם שקיבלתם בסעיף א׳. כושר הניתוק צריך להיות גדול ממנו.',
@@ -227,6 +309,9 @@ export function openFaultIntro(root, launch) {
 
     const panel = step.querySelector('.fi-circuit');
     if (panel) playCircuit(panel);
+    const network = step.querySelector('.fi-supply');
+    if (network) playSupply(network);
+    let compare = item.compare;
     const scan = step.querySelector('.fi-scan');
     if (scan) {
       // Frame only part A on the original page. Keep the full scan in the bank.
@@ -234,6 +319,8 @@ export function openFaultIntro(root, launch) {
       if (page?.getAttribute('width') === '1702' && page.getAttribute('height') === '1914') {
         const image = scan.querySelector('image');
         image.onload = () => {
+          if (!scan.isConnected || !scan.hidden) return;
+          playScan(scan);
           scan.hidden = false;
           scan.nextElementSibling.hidden = true;
         };
@@ -249,6 +336,7 @@ export function openFaultIntro(root, launch) {
         step.append(examLink());
         return;
       }
+      if (compare === 'bank') compare = kiloamps;
       step.querySelector('[data-current]').textContent = result.textContent;
       // Reuse the bank's live substitution without leaving this question.
       const equation = [...part.querySelectorAll('.tex-block')]
@@ -292,12 +380,15 @@ export function openFaultIntro(root, launch) {
       note.innerHTML = item.responses[choice];
       step.classList.toggle('fi-solved', success);
       actions.hidden = !success;
-      if (success) solved.add(index);
+      if (success) {
+        solved.add(index);
+        if (compare) showRatings(note, item, compare);
+      }
     }
     choices.forEach((button, i) => {
       button.onclick = () => {
         answer(i);
-        const target = actions.hidden ? note : actions;
+        const target = step.querySelector('.fi-ratings') || (actions.hidden ? note : actions);
         target.scrollIntoView({ block: 'nearest' });
       };
     });
