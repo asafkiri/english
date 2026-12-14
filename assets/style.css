@@ -265,13 +265,28 @@ a.card:active { transform: scale(.985); }
 
 /* Guided introduction to short circuits in lesson 8 */
 .fault-launch {
-  display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 56px;
-  margin: 0 0 14px; border: 1px solid var(--teal); border-radius: var(--radius);
-  padding: .7rem 1.1rem; background: var(--teal-bg); color: var(--teal);
-  font: 700 1.08rem/1.4 var(--font); cursor: pointer; text-align: start;
+  display: flex; align-items: center; gap: clamp(.75rem, 3.6vw, 1.25rem);
+  width: 100%; min-height: 6.5rem; margin: 0 0 1.15rem;
+  padding: 1.1rem clamp(1rem, 4.8vw, 1.8rem); border: 1px solid #078678;
+  border-radius: 20px; color: white; background: linear-gradient(110deg, #087c70, #035a55);
+  box-shadow: 0 5px 14px rgb(3 91 82 / .18);
+  font: 500 1rem/1.4 var(--font); cursor: pointer; text-align: start;
 }
-.fault-launch .ico { width: 23px; height: 23px; }
-.fault-launch .ico:last-of-type { margin-inline-start: auto; }
+a.fault-launch { text-decoration: none; }
+.fault-launch .seo-control-hint { display: none; }
+.fault-play {
+  flex: none; width: clamp(3rem, 13vw, 3.75rem); aspect-ratio: 1; padding: .8rem;
+  border-radius: 50%; background: #fff; fill: #04675e;
+  box-shadow: 0 0 0 6px rgb(255 255 255 / .13);
+}
+.fault-invite { display: grid; gap: .22rem; text-wrap: balance; }
+.fault-invite strong { font-size: clamp(1.55rem, 6.9vw, 1.9rem); font-weight: 750; line-height: 1.2; }
+.fault-invite > span { font-size: clamp(.9rem, 3.8vw, 1.05rem); color: #e4fffa; }
+.fault-launch .ico { width: 1.6rem; height: 1.6rem; margin-inline-start: auto; }
+@media (hover: hover) {
+  .fault-launch:hover { background: #055f59; box-shadow: var(--shadow-lift); }
+}
+.fault-launch:active { background: #044e49; }
 .fault-intro {
   width: min(31rem, calc(100% - 24px)); padding: 0; margin: auto; color: var(--text);
   max-width: none; max-height: 94vh; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain;
