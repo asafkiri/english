@@ -362,6 +362,54 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 .fi-equation .katex-display { margin: .35em 0; font-size: 1.08rem; }
 .fi-reference footer { font-size: .91rem; color: var(--muted); text-align: center; }
 .fi-reference a { display: inline-block; padding: .65rem; color: var(--blue); min-height: 44px; font-weight: 550; }
+.fi-lab, .fi-original {
+  background: var(--bg); border-radius: 1rem; margin: .85rem 0; padding: .85rem .65rem .6rem;
+}
+.fi-lab svg, .fi-original svg, .fi-clue svg { display: block; width: 100%; color: var(--blue); }
+.fi-lab svg text { font: 550 15px var(--font); direction: ltr; }
+.fi-lab .fi-playback { padding: 0; margin-bottom: .35rem; }
+.fi-lab .fi-playback button { min-width: 3.8rem; padding: .35rem; }
+.fi-excerpt { background: white; border-radius: .45rem; isolation: isolate; margin-bottom: .35rem; }
+.fi-excerpt.fi-percent, .fi-excerpt.fi-volts { max-width: 9rem; margin-inline: auto; }
+.fi-clue > div { padding: .5rem; background: var(--bg); border-radius: .7rem; }
+.fi-givens {
+  display: flex; justify-content: center; align-items: center; gap: .25rem .7rem;
+  flex-wrap: wrap; padding: .45rem 0 .7rem; font-weight: 550; font-size: .95rem; color: var(--teal);
+}
+.fi-givens span[data-reveal] { white-space: nowrap; border-radius: .35rem; padding: .18rem; }
+.fi-lab .fi-equation { padding-block: .18rem; }
+.fi-entry { display: flex; align-items: stretch; gap: .55rem; margin-top: .85rem; }
+.fi-entry label {
+  display: flex; align-items: center; gap: .35rem; min-width: 0; padding-inline: .6rem; flex: 1;
+  border-radius: .75rem; border: 1.5px solid var(--blue); background: var(--surface);
+  color: var(--blue); min-height: 52px;
+}
+.fi-entry label:focus-within { outline: 3px solid var(--teal); outline-offset: 2px; }
+.fi-entry input {
+  min-width: 0; width: 100%; padding: .5rem 0; color: var(--text); background: transparent;
+  font: 600 1.12rem var(--font); text-align: center; border: none; outline: none;
+}
+.fi-entry label span { white-space: nowrap; font-size: 1rem; }
+.fi-entry button { background: var(--teal); color: var(--surface); padding-inline: 1.1rem; }
+.fi-entry label:has(input[aria-invalid]) { border-color: var(--amber); }
+.fi-solved .fi-entry, .fi-shown .fi-entry, .fi-entry [hidden] { display: none; }
+.fi-shown .fi-note { background: var(--bg); }
+.fi-note p:last-child { margin-bottom: 0; }
+.fi-tips:not(:empty) { margin: .65rem auto; padding: .7rem; background: var(--bg); border-radius: .85rem; }
+.fi-tips > div + div { margin-top: .5rem; }
+.fi-tips .fi-equation, .fi-note .fi-equation { margin-block: .3rem; }
+.fi-tips, .fi-note, .fi-step .fi-reference { font-size: 1rem; }
+.fi-whole [data-full-scan] { direction: ltr; max-height: 55vh; overflow: auto; }
+.fi-whole img { display: block; width: 100%; max-width: none; }
+.fi-whole .fi-zoom img { width: 68rem; }
+.fi-other { display: inline-block; padding: .7rem; font-size: .99rem; color: var(--blue); }
+@media (max-width: 380px) {
+  .fi-entry { gap: .3rem; }
+  .fi-entry label { padding-inline: .35rem; gap: .2rem; }
+  .fi-entry button { padding-inline: .65rem; }
+  .fi-entry .katex, .fi-equation .katex-display { font-size: 1rem; }
+  .fi-lab .fi-playback { font-size: .84rem; }
+}
 .fi-step blockquote { margin: .6rem 0; padding: .2rem .8rem; border-inline-start: 3px solid var(--teal); }
 .fi-step .fi-next { width: 100%; min-height: 50px; margin-top: .75rem; color: white; background: #096860; font-size: 1.08rem; }
 .fi-step [data-reset] { margin-top: .3rem; }

@@ -1,3 +1,6 @@
+import { labTask, attachScans, playLab } from './fault-lab.mjs';
+import { readWork, independentCurrent, checkNumber } from './fault-work.mjs';
+
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
 const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;
 const ik = symbol('I', 'K'), max = symbol('I', 'kmax'), cu = symbol('I', 'cu'), ib = symbol('I', 'b');
@@ -282,12 +285,15 @@ const questions = [
       ${supply}`,
     options: ['33 kV', '400 V'],
     correct: 1,
+    more: '<details class="fi-clue"><summary>איפה זה בשאלה?</summary><div><svg class="fi-excerpt fi-volts" role="img" aria-label="מתח המפעל בשאלה" viewBox="1386 381 296 65"><image width="1702" height="1914"/><rect x="1505" y="392" width="99" height="44" fill="#ffcf50" style="mix-blend-mode:multiply"/></svg></div></details>',
     hint: 'מאתרים את המפסק ובוחרים את המתח בצד שלו בשנאי.',
     responses: [
       'זה מתח הרשת לפני השנאי. בדקו מה המתח בצד שמזין את לוח המפעל.',
       `נכון. הקצר בלוח המפעל, ולכן <bdi dir="ltr">${un} = 400 V</bdi>. גם את עכבות הרשת והשנאי מחשבים בצד הזה.`
     ]
   },
+  // Resistance and reactance are two short inputs within the same triangle step.
+  ...['path','model','xs','zt','rt','xt','zk','ik'].map(lab => ({lab})),
   {
     title: `איזה כושר ניתוק ${cu} מתאים ללוח?`,
     body: `<p>בלוח המפעל <bdi dir="ltr">${un} = 400 V</bdi>. בסעיף א׳ קיבלנו את זרם הקצר המרבי</p>
@@ -297,15 +303,18 @@ const questions = [
     correct: 0,
     hint: 'השוו כל דירוג לזרם שקיבלתם בסעיף א׳. כושר הניתוק צריך להיות גדול ממנו.',
     responses: [
-      'נכון. <bdi>36 kA</bdi> גדול מזרם הקצר המרבי. עכשיו נסו לפתור את סעיף א׳ מהתחלה. הפתרון המלא מחכה מתחת לשאלה.',
+      'נכון. <bdi>36 kA</bdi> גדול מזרם הקצר המרבי. נסו עכשיו למצוא זרם קצר בשאלה אחרת, מהתחלה.',
       '25 התאים לדוגמה בכיתה. במפעל הזה זרם הקצר גבוה יותר. נסו שוב לפי הנתון שמעל הכפתורים.'
     ],
     more: law
-  }
+  },
+  {lab: 'solo'}
 ];
 
 export function openFaultIntro(root, launch, tex) {
   const exam = root.querySelector('[data-exam-question="2023-summer-a-1"]');
+  const transfer = root.querySelector('[data-exam-question="2018-summer-a-1"]');
+  const total = questions.filter(q => !['xt','solo'].includes(q.lab)).length;
   const dialog = document.createElement('dialog');
   dialog.className = 'fault-intro';
   dialog.setAttribute('aria-labelledby', 'fi-title');
@@ -315,32 +324,84 @@ export function openFaultIntro(root, launch, tex) {
       <span class="fi-count"></span>
       <button type="button" data-close aria-label="סגירת התרגול">×</button>
     </div>
-    <progress aria-label="התקדמות בתרגול" max="${questions.length}"></progress>
+    <progress aria-label="התקדמות בתרגול" max="${total}"></progress>
     <div class="fi-step"></div>`;
   const step = dialog.querySelector('.fi-step');
   const back = dialog.querySelector('[data-back]');
-  const solved = new Set();
+  const solved = new Map();
   let current = 0;
 
   function show(index) {
     current = index;
-    const item = questions[index];
-    const last = index === questions.length - 1;
+    const spec = questions[index];
+    const key = spec.lab;
+    const solo = key === 'solo';
+    const last = spec.compare === 'bank';
+    const source = solo ? transfer : exam;
+    const n = questions.slice(0,index+1).filter(q => !['xt','solo'].includes(q.lab)).length;
+    const phase = key === 'rt' ? 'א׳' : key === 'xt' ? 'ב׳' : '';
     back.disabled = !index;
-    dialog.querySelector('.fi-count').textContent = `זרמי קצר · ${index + 1} מתוך ${questions.length}`;
-    dialog.querySelector('progress').value = index + 1;
+    dialog.querySelector('.fi-count').textContent = solo ? 'תרגול עצמאי' : `זרמי קצר · ${n}${phase} מתוך ${total}`;
+    dialog.querySelector('progress').value = n;
+    step.classList.remove('fi-solved','fi-shown');
+    const work = solo ? { solo:independentCurrent(source?.querySelector('.worked-part .worked-result')?.textContent) } :
+      (key || last) && readWork(exam);
+    if ((solo && !work.solo) || ((key || last) && !work)) {
+      step.innerHTML = '<h2 id="fi-title" tabindex="-1">נתוני השאלה עדיין לא זמינים</h2><p>אפשר לנסות שוב או להמשיך בשאלה המקורית.</p><button type="button" data-retry>ניסיון נוסף</button>';
+      step.querySelector('[data-retry]').onclick = () => show(index);
+      step.append(examLink(source));
+      return;
+    }
+    const item = key ? labTask(key,work,tex,pageLink) : spec;
+    const nextText = solo ? 'לשאלה ולפתרון המלא' : last ? 'לנסות לבד · קיץ 2018' :
+      key === 'rt' ? 'להיגב השנאי' : item.nextLabel || 'הבנתי, ממשיכים';
     step.innerHTML = `
       <h2 id="fi-title" tabindex="-1">${item.title}</h2>
       ${item.body}
-      <div class="fi-options">${item.options.map(label => `<button type="button"><bdi>${label}</bdi></button>`).join('')}</div>
+      ${item.numeric ? `<form class="fi-entry" novalidate>
+        <label dir="ltr"><span>${tex(item.symbol)} =</span>
+          <input inputmode="decimal" dir="ltr" autocomplete="off" aria-label="תוצאה ב־${item.unit}" aria-describedby="fi-feedback" placeholder="?" maxlength="24">
+          <span>${item.unit}</span></label><button type="submit">בדיקה</button>
+        </form>` : `<div class="fi-options">${item.options.map(label => `<button type="button"><bdi>${label}</bdi></button>`).join('')}</div>`}
+      <div id="fi-feedback" class="fi-note" role="status"></div>
+      <div class="fi-tips" aria-live="polite"></div>
       <button type="button" class="fi-hint" aria-expanded="false">רמז קטן</button>
-      <div class="fi-note" role="status"></div>
-      ${formulaGuide(item, tex)}
+      ${item.guideHtml || formulaGuide(item, tex)}
       ${item.more || ''}
       <div class="fi-actions" hidden>
-        <button type="button" class="btn fi-next">${last ? 'לשאלה המלאה במה״ט' : item.nextLabel || 'הבנתי, ממשיכים'}</button>
-        ${last ? '<button type="button" data-reset>לתרגל שוב</button>' : ''}
+        <button type="button" class="btn fi-next">${nextText}</button>
+        ${last || solo ? '<button type="button" data-reset>לתרגל שוב</button>' : ''}
       </div>`;
+    attachScans(step,source);
+    const lab = step.querySelector('.fi-lab');
+    if (lab) playLab(lab, animatePanel);
+    if (key === 'zk') {
+      const keys = source.querySelector('.worked-part .calc-press');
+      const place = step.querySelector('[data-calc]');
+      if (keys) {
+        place.innerHTML = '<p>במחשבון Casio fx-991ES PLUS במצב CMPLX ו־DEG, מקלידים את העכבה ומעבירים להצגה קוטבית. לוקחים את המספר שלפני הזווית.</p>';
+        place.append(keys.cloneNode(true));
+      } else place.closest('details').remove();
+    }
+    if (solo) {
+      const page = source.querySelector('.bank-page img');
+      const full = step.querySelector('[data-full-scan]');
+      if (page) {
+        const scan = new Image();
+        scan.src = page.src;
+        scan.alt = 'מה״ט קיץ 2018, מועד א׳, שאלה 1';
+        const zoom = document.createElement('button');
+        zoom.type = 'button';
+        zoom.textContent = 'הגדלה';
+        zoom.onclick = () => {
+          const large = full.classList.toggle('fi-zoom');
+          zoom.textContent = large ? 'הקטנה' : 'הגדלה';
+          full.scrollLeft = 0;
+        };
+        full.append(scan);
+        full.before(zoom);
+      } else full.closest('details').remove();
+    }
 
     const panel = step.querySelector('.fi-circuit');
     if (panel) playCircuit(panel);
@@ -364,15 +425,8 @@ export function openFaultIntro(root, launch, tex) {
     }
     if (last) {
       const part = exam.querySelector('.worked-part');
-      const result = part?.querySelector('.worked-result .worked-answer-text bdi');
-      const kiloamps = Number(result?.textContent.match(/^([\d.]+)\s*kA$/)?.[1]);
-      if (!(kiloamps > 25 && kiloamps < 36)) {
-        step.innerHTML = `<h2 id="fi-title">נמשיך בשאלה המקורית</h2><p>בסעיף א׳ חפשו את זרם הקצר המרבי ${max} והשוו אותו לכושר הניתוק ${cu}.</p>`;
-        step.append(examLink());
-        return;
-      }
-      if (compare === 'bank') compare = kiloamps;
-      step.querySelector('[data-current]').textContent = result.textContent;
+      compare = Number(work.ik);
+      step.querySelector('[data-current]').textContent = work.ik + ' kA';
       // Reuse the bank's live substitution without leaving this question.
       const equation = [...part.querySelectorAll('.tex-block')]
         .find(el => el.querySelector('annotation')?.textContent.includes('I_{k,\\max}&='))
@@ -391,7 +445,7 @@ export function openFaultIntro(root, launch, tex) {
     const hint = step.querySelector('.fi-hint');
     const note = step.querySelector('.fi-note');
     const actions = step.querySelector('.fi-actions');
-    hint.onclick = () => {
+    if (!item.numeric) hint.onclick = () => {
       const reveal = hint.getAttribute('aria-expanded') !== 'true';
       hint.setAttribute('aria-expanded', String(reveal));
       hint.textContent = reveal ? 'סגירת הרמז' : 'רמז קטן';
@@ -411,7 +465,7 @@ export function openFaultIntro(root, launch, tex) {
       step.classList.toggle('fi-solved', success);
       actions.hidden = !success;
       if (success) {
-        solved.add(index);
+        solved.set(index,choice);
         if (compare) showRatings(note, item, compare);
       }
     }
@@ -422,25 +476,93 @@ export function openFaultIntro(root, launch, tex) {
         target.scrollIntoView({ block: 'nearest' });
       };
     });
-    step.classList.remove('fi-solved');
-    if (solved.has(index)) answer(item.correct);
+    if (item.numeric) {
+      const form = step.querySelector('form');
+      const input = form.querySelector('input');
+      const tips = step.querySelector('.fi-tips');
+      let count = 0;
+      function finish(revealed) {
+        solved.set(index,{revealed});
+        input.value = item.value;
+        input.readOnly = true;
+        input.removeAttribute('aria-invalid');
+        form.querySelector('button').hidden = true;
+        hint.hidden = true;
+        tips.hidden = true;
+        if (!revealed) step.classList.add('fi-solved');
+        else step.classList.add('fi-shown');
+        const result = `<bdi dir="ltr">${tex(item.symbol)} ≈ ${item.value} ${item.unit}</bdi>`;
+        const calculation = revealed && !solo ? item.hints.at(-1) : '';
+        note.innerHTML = `${calculation}<strong>${revealed ? 'התוצאה' : 'נכון'} · ${result}</strong><p>${item.finish}</p>`;
+        actions.hidden = false;
+      }
+      form.onsubmit = event => {
+        event.preventDefault();
+        if (solved.has(index)) return;
+        const verdict = checkNumber(input.value, item.value, item.tolerance);
+        if (verdict === 'ok') {
+          input.blur();
+          finish(false);
+          actions.scrollIntoView({block:'nearest'});
+          return;
+        }
+        const wrongUnits = item.unit === 'mΩ' ? 'כאן התשובה במיליאוהם.' : 'שימו לב ליחידות המבוקשות.';
+        const feedback = {
+          invalid:'הקלידו מספר בלבד. אפשר להשתמש בנקודה או בפסיק עשרוני.',
+          small: wrongUnits+' נסו להכפיל את המספר באלף.',
+          large: wrongUnits+' נסו לחלק את המספר באלף.',
+          retry:item.retry
+        };
+        const guess = Number(input.value.trim().replace(',', '.'));
+        if (key === 'zk' && Math.abs(guess-(+work.zt + +work.xs)) < .00051) {
+          note.textContent = 'חיברתם את גודל עכבת השנאי להיגב הרשת. חברו רק את שני ההיגבים, ואז חשבו את היתר.';
+        } else if (key === 'rt' && guess > 0 && guess < work.rt / 2 && verdict === 'retry') {
+          note.textContent = 'בדקו שלקחתם את הפסדי הנחושת, ' + work.p + ' ואט, ושחילקתם בריבוע ההספק הנקוב.';
+        } else {
+          note.textContent = feedback[verdict];
+        }
+        input.setAttribute('aria-invalid','true');
+        note.scrollIntoView({block:'nearest'});
+      };
+      input.oninput = () => {
+        input.removeAttribute('aria-invalid');
+        note.textContent = '';
+      };
+      hint.onclick = () => {
+        input.removeAttribute('aria-invalid');
+        note.textContent = '';
+        if (count === item.hints.length) {
+          finish(true);
+          actions.scrollIntoView({block:'nearest'});
+          return;
+        }
+        tips.insertAdjacentHTML('beforeend',`<div>${item.hints[count++]}</div>`);
+        hint.setAttribute('aria-expanded','true');
+        hint.textContent = count === item.hints.length ? 'הצגת התוצאה' : solo ? 'עוד רמז' : 'איך מציבים?';
+        hint.scrollIntoView({block:'nearest'});
+      };
+      if (solved.has(index)) finish(solved.get(index).revealed);
+    } else if (solved.has(index)) answer(item.correct);
     const next = step.querySelector('.fi-next');
-    if (last) {
-      next.replaceWith(examLink());
-      step.querySelector('[data-reset]').onclick = () => {
+    if (solo) next.replaceWith(examLink(transfer,nextText));
+    else next.onclick = () => show(index+1);
+    if (last || solo) {
+      const reset = step.querySelector('[data-reset]');
+      if (last) reset.before(examLink(exam,'לשאלה המלאה של 2023','fi-other'));
+      reset.onclick = () => {
         solved.clear();
         show(0);
       };
-    } else next.onclick = () => show(index + 1);
+    }
     dialog.scrollTop = 0;
     step.querySelector('h2').focus({preventScroll:true});
   }
 
-  function examLink() {
+  function examLink(host, text='לשאלה המלאה במה״ט', style='btn fi-next') {
     const link = document.createElement('a');
-    link.className = 'btn fi-next';
-    link.href = '#/power-systems/8/' + exam.closest('section').id;
-    link.textContent = 'לשאלה המלאה במה״ט';
+    link.className = style;
+    link.href = '#/power-systems/8/' + host.closest('section').id;
+    link.textContent = text;
     link.onclick = () => dialog.close();
     return link;
   }
