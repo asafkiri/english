@@ -1,5 +1,6 @@
-import { labTask, attachScans, playLab } from './fault-lab.mjs?v=3';
-import { readWork, readIndependent } from './fault-work.mjs?v=2';
+import { labTask, attachScans, playLab } from './fault-lab.mjs?v=4';
+import { readWork, readIndependent } from './fault-work.mjs?v=3';
+import { readChapter } from './fault-chapters.mjs?v=1';
 
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
 const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;
@@ -312,57 +313,100 @@ const questions = [
     correct: 0,
     hint: 'השוו כל דירוג לזרם שקיבלתם בסעיף א׳. כושר הניתוק צריך להיות גדול ממנו.',
     responses: [
-      'נכון. <bdi>36 kA</bdi> גדול מזרם הקצר המרבי. נסו עכשיו למצוא זרם קצר בשאלה אחרת, מהתחלה.',
+      'נכון. <bdi>36 kA</bdi> גדול מזרם הקצר המרבי. בסעיף ד׳ נחזור לזרם הקצר כדי לבדוק את פסי הצבירה.',
       'כאן זרם הקצר גדול מ־<bdi>25 kA</bdi>. רק הדירוג הגבוה מבין השניים עובר את הקו.'
     ],
     more: law
   },
-  {lab: 'solo'}
 ];
+
+// Each section has its own small progress indicator. A jump never depends
+// on an answer from an earlier screen, including the optional practice.
+const summer = [
+  ['סעיף א׳','כושר ניתוק',questions],
+  ['סעיף ב׳','סוללת קבלים',['row','sum','compensate','rating']],
+  ['סעיף ג׳','העמסת השנאי',['loading']],
+  ['סעיף ד׳','פסי צבירה ועמידות תרמית',['thermal']],
+  ['סעיף ה׳','למה שני שנאים?',['backup']],
+  ['סעיף ו׳','חלוקת העומס',['weights','share']]
+].map(([name,title,items]) => ({name,title,items,source:'factory',start:`המשך ל${name} · ${title}`}));
+const chapters = [
+  ...summer,
+  {name:'קיץ 2018', title:'קצר בנקודה K', items:['solo'], source:'network', start:'לנסות לבד · קיץ 2018'},
+  {name:'קיץ 2018', title:'מ־K ל־L ולזרם ההלם ב־M', items:['lines','reflect','atM','shock'],
+    source:'network', start:'ממשיכים לנקודה L'},
+  {name:'אביב 2023', title:'עמידות דינמית של BB2', items:['paths','dynamic'],
+    source:'station', start:'לעמידות דינמית · אביב 2023'}
+];
+const steps = chapters.flatMap(({items},chapter) => {
+  const count = list => list.filter(item => item.lab !== 'xt').length;
+  return items.map((item,i) => ({
+    chapter, n:count(items.slice(0,i+1)), total:count(items),
+    spec: typeof item === 'string' ? {lab:item} : item
+  }));
+});
 
 export function openFaultIntro(root, launch, tex) {
   const exam = root.querySelector('[data-exam-question="2023-summer-a-1"]');
-  const transfer = root.querySelector('[data-exam-question="2018-summer-a-1"]');
-  const total = questions.filter(q => !['xt','solo'].includes(q.lab)).length;
+  const sources = {
+    factory:exam,
+    network:root.querySelector('[data-exam-question="2018-summer-a-1"]'),
+    station:root.querySelector('[data-exam-question="2023-spring-a-3"]')
+  };
   const dialog = document.createElement('dialog');
   dialog.className = 'fault-intro';
   dialog.setAttribute('aria-labelledby', 'fi-title');
   dialog.innerHTML = `
     <div class="fi-top">
       <button type="button" data-back>חזרה</button>
-      <span class="fi-count"></span>
+      <label class="fi-jump"><span class="fi-count"></span> ▾
+        <select aria-label="מעבר בין סעיפים">
+          <optgroup label="קיץ 2023 · שאלה 1">
+          ${chapters.map(({name,title},i) =>
+            `${i===summer.length?'</optgroup><optgroup label="תרגול נוסף">':''}
+             <option value="${i}">${name} · ${title}</option>`).join('')}
+          </optgroup>
+        </select>
+      </label>
       <button type="button" data-close aria-label="סגירת התרגול">×</button>
     </div>
-    <progress aria-label="התקדמות בתרגול" max="${total}"></progress>
+    <progress aria-label="התקדמות בסעיף"></progress>
     <div class="fi-step"></div>`;
   const step = dialog.querySelector('.fi-step');
   const back = dialog.querySelector('[data-back]');
+  const jump = dialog.querySelector('select');
+  jump.onchange = () => show(steps.findIndex(s => s.chapter === Number(jump.value)));
   const solved = new Map();
   let current = 0;
 
   function show(index) {
     current = index;
-    const spec = questions[index];
+    const {chapter,n,total,spec} = steps[index];
     const key = spec.lab;
     const solo = key === 'solo';
     const last = spec.compare === 'bank';
-    const source = solo ? transfer : exam;
-    const n = questions.slice(0,index+1).filter(q => !['xt','solo'].includes(q.lab)).length;
+    const source = sources[chapters[chapter].source];
+    const end = index === steps.length - 1;
+    const newSection = !end && steps[index + 1].chapter !== chapter;
     const phase = key === 'rt' ? 'א׳' : key === 'xt' ? 'ב׳' : '';
     back.disabled = !index;
-    dialog.querySelector('.fi-count').textContent = solo ? 'תרגול עצמאי' : `זרמי קצר · ${n}${phase} מתוך ${total}`;
+    jump.value = String(chapter);
+    dialog.querySelector('.fi-count').textContent = chapters[chapter].name +
+      (total > 1 ? ` · ${n}${phase} מתוך ${total}` : ' · מעבר');
+    dialog.querySelector('progress').max = total;
     dialog.querySelector('progress').value = n;
     step.classList.remove('fi-solved');
-    const work = solo ? readIndependent(source) :
+    const work = solo ? readIndependent(source) : chapter ? readChapter(key,source) :
       (key || last) && readWork(exam);
-    if ((key || last) && !work) {
+    const item = key ? work && labTask(key,work,tex,pageLink) : spec;
+    if (!item || (last && !work)) {
       step.innerHTML = '<h2 id="fi-title" tabindex="-1">נתוני השאלה עדיין לא זמינים</h2><p>אפשר לנסות שוב או להמשיך בשאלה המקורית.</p><button type="button" data-retry>ניסיון נוסף</button>';
       step.querySelector('[data-retry]').onclick = () => show(index);
-      step.append(examLink(source));
+      if (source) step.append(examLink(source));
       return;
     }
-    const item = key ? labTask(key,work,tex,pageLink) : spec;
-    const nextText = solo ? 'לשאלה ולפתרון המלא' : last ? 'לנסות לבד · קיץ 2018' :
+    const nextText = end ? 'לשאלה ולפתרון המלא' :
+      newSection ? chapters[chapter+1].start :
       key === 'rt' ? 'להיגב השנאי' : item.nextLabel || 'הבנתי, ממשיכים';
     const controls = item.options ? `
       <div class="fi-options">${item.options.map(label => `<button type="button"><bdi>${label}</bdi></button>`).join('')}</div>
@@ -377,9 +421,10 @@ export function openFaultIntro(root, launch, tex) {
       ${controls}
       ${item.guideHtml || formulaGuide(item, tex)}
       ${item.more || ''}
+      ${work?.chapter && !item.more ? '<details class="fi-whole"><summary>לכל נתוני השאלה</summary><div data-full-scan></div></details>' : ''}
       <div class="fi-actions" ${item.options || solo ? 'hidden' : ''}>
         <button type="button" class="btn fi-next">${nextText}</button>
-        ${last || solo ? '<button type="button" data-reset>לתרגל שוב</button>' : ''}
+        ${end ? '<button type="button" data-reset>לתרגל שוב</button>' : ''}
       </div>`;
 
     attachScans(step,source);
@@ -393,13 +438,13 @@ export function openFaultIntro(root, launch, tex) {
         place.append(keys.cloneNode(true));
       } else place.closest('details').remove();
     }
-    if (solo) {
+    const full = step.querySelector('[data-full-scan]');
+    if (full) {
       const page = source.querySelector('.bank-page img');
-      const full = step.querySelector('[data-full-scan]');
       if (page) {
         const scan = new Image();
         scan.src = page.src;
-        scan.alt = 'מה״ט קיץ 2018, מועד א׳, שאלה 1';
+        scan.alt = source.closest('section').querySelector('h2').textContent;
         const zoom = document.createElement('button');
         zoom.type = 'button';
         zoom.textContent = 'הגדלה';
@@ -513,15 +558,15 @@ export function openFaultIntro(root, launch, tex) {
     }
 
     const next = step.querySelector('.fi-next');
-    if (solo) next.replaceWith(examLink(transfer,nextText));
-    else next.onclick = () => show(index+1);
-    if (last || solo) {
-      const reset = step.querySelector('[data-reset]');
-      if (last) reset.before(examLink(exam,'לשאלה המלאה של 2023','fi-other'));
-      reset.onclick = () => {
+    if (end) {
+      next.replaceWith(examLink(source,nextText));
+      step.querySelector('[data-reset]').onclick = () => {
         solved.clear();
         show(0);
       };
+    } else {
+      next.onclick = () => show(index+1);
+      if (chapter || newSection) next.after(examLink(source,'לשאלה ולפתרון המלא','fi-other'));
     }
     dialog.scrollTop = 0;
     step.querySelector('h2').focus({preventScroll:true});

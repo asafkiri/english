@@ -1,5 +1,6 @@
+import { chapterTask } from "./fault-chapters.mjs?v=1";
 // Geometry belongs to the teaching overlay. The underlying scans, worked numbers
-// and full answers are the two exam cards already in the lesson.
+// and full answers are the exam cards already in the lesson.
 const raw = String.raw;
 const clamp = x => Math.min(1, Math.max(0, x));
 const number = text => `<bdi dir="ltr">${text}</bdi>`;
@@ -90,6 +91,7 @@ export function playLab(panel, animate) {
   const all = s => [...panel.querySelectorAll(s)], one = s => panel.querySelector(s);
   const phases = panel.dataset.story.split('|');
   const marks = all('[data-mark]'), nodes = all('[data-reveal]');
+  const traces = all('[data-trace]'), highlights = all('[data-phase]');
   const route = one('[data-path]'), models = all('[data-model]'), machines = all('[data-machine]');
   const leg = one('[data-leg]'), extra = one('[data-extra]'), hyp = one('[data-hyp]');
   const fromGenerator = one('[data-generator]'), throughTransformer = one('[data-transformer]');
@@ -121,6 +123,9 @@ export function playLab(panel, animate) {
         else frame.removeAttribute('aria-current');
       });
       if (result) result.hidden = !done;
+      for (const highlight of highlights) {
+        highlight.setAttribute('opacity', Number(highlight.dataset.phase) === phase ? '1' : '0');
+      }
       const skip = one('[data-skip]');
       if (skip) {
         if (done && skip === document.activeElement) one('[data-play]').focus({preventScroll:true});
@@ -138,6 +143,7 @@ export function playLab(panel, animate) {
       active = phase;
     }
     if (bar) bar.style.transform = 'scaleX(' + clamp(t/(phases.length-1)) + ')';
+    for (const path of traces) draw(path, t - Number(path.dataset.trace));
     if (route) {
       draw(route,models.length ? (t-1.7)*1.3 : t/1.7);
       one('[data-flash]').setAttribute('opacity',clamp((t-1.65)*4));
@@ -217,6 +223,7 @@ export function labTask(key, v, tex, pageLink) {
           <strong dir="ltr">${result}</strong></li>
       </ol>`);
   };
+  if (v.chapter) return chapterTask(key,v,{math,guide,film,clue,number,art,label});
   const tr = name => math(name+'_{TR}');
   const series = 'Z_k=R_{TR}+j(X_{TR}+X_s)';
   const book = 'בתחתית עמ׳ 11, תחת ״זרם קצר תמידי״, בשורה ״זרם קצר מקסימלי״.';

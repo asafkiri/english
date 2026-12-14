@@ -1,0 +1,359 @@
+import { workedLines } from './fault-work.mjs?v=3';
+
+const raw = String.raw;
+const clean = line => line.replace(/\\textcolor\{#[\da-fA-F]+\}\{([^{}]+)\}/g,'$1');
+const rows = line => line.replace('\\begin{aligned}','').replace('\\end{aligned}','')
+  .replaceAll('&','').split(/\\\\\[\d+pt\]/);
+const decimal = /^\d+(?:\.\d+)?$/;
+
+// Read only the relevant parts. Their results, substitutions, worked table
+// and original scans live on the lesson's shared exam cards.
+export function readChapter(key, host) {
+  const parts = [...host?.querySelectorAll('.worked-part') || []];
+  const part = letter => parts.find(el => el.querySelector('summary')?.textContent.trim().startsWith(letter+'׳'));
+  const read = letter => {
+    const p = part(letter);
+    if (!p) return null;
+    const lines = workedLines(p).map(clean);
+    const result = p.querySelector('.worked-result')?.textContent || '';
+    const answer = p.querySelector('.worked-result .worked-answer-text')?.textContent;
+    return {lines,result,answer};
+  };
+  const chapter = {chapter:true};
+  if (['row','sum','compensate','rating'].includes(key)) {
+    const b = part('ב');
+    const table = b?.querySelector('table.data');
+    if (!table) return null;
+    const boards = [...table.querySelectorAll('tbody tr')].map(tr => {
+      const [,polar,p,q] = [...tr.cells].map(c => c.textContent.trim());
+      const [,s,pf] = polar?.match(/([\d.]+)\s*∠.*\(([\d.]+)\)/) || [];
+      return {s,pf,p,q};
+    });
+    const [,p,q] = [...table.querySelectorAll('tfoot th')].map(c => c.textContent.trim());
+    const angle = b.querySelector('.angle-step')?.textContent.match(/([\d.]+)°/)?.[1];
+    if (boards.length !== 4 || ![p,q,angle,...boards.flatMap(Object.values)].every(x => decimal.test(x))) return null;
+    return {...chapter,boards,p,q,angle,...read('ב')};
+  }
+  const letters = {loading:'ג',thermal:'ד',backup:'ה',weights:'ו',share:'ו',
+    lines:'ב',reflect:'ג',atM:'ג',shock:'ג',paths:'א',dynamic:'ג'};
+  const source = read(letters[key]);
+  return source && {...chapter,...source};
+}
+
+const sizes = {factory:[1702,1914], network:[1740,1710], station:[1702,1842]};
+function crop(page,box,alt,overlay='') {
+  const [w,h] = sizes[page];
+  return `<svg class="fi-excerpt" viewBox="${box}" role="img" aria-label="${alt}">
+    <image width="${w}" height="${h}"/>${overlay}</svg>`;
+}
+const mark = (phase,x,y,width,height) =>
+  `<rect data-phase="${phase}" x="${x}" y="${y}" width="${width}" height="${height}" rx="6"
+    fill="#ffda63" style="mix-blend-mode:multiply"/>`;
+const trace = (phase,d,color='var(--teal)',width=5) =>
+  `<path data-trace="${phase}" d="${d}" pathLength="1" stroke-dasharray="1" fill="none"
+    stroke="${color}" stroke-width="${width}" stroke-linecap="round" opacity=".83"/>`;
+const examPath = (phase,d) => trace(phase,d,'#009486',11);
+const factory = (box,alt,overlay) => crop('factory',box,alt,overlay);
+const peak = raw`I_{shok}=\sqrt2\,I_{K\Sigma}\,K_{shok}`;
+
+// Keep each caption beside its line. The same player implements pause,
+// full solution, replay, reading order and reduced motion for all sections.
+export function chapterTask(key,v,{math,guide,film,clue,number,art,label}) {
+  const {lines,result} = v;
+  const find = prefix => lines.find(s => s.startsWith(prefix));
+  function screen(title,intro,visual,steps,conclusion,answer,guideHtml,more='',nextLabel) {
+    if (!answer || steps.some(([,s]) => !s)) return null;
+    return {title,body:`<p>${intro}</p>`+film(visual,steps,conclusion,answer),guideHtml,more,nextLabel};
+  }
+  const loadGuide = () => guide('בעמ׳ 6, תחת הספקים, מבודדים את שני הרכיבים של ההספק המדומה.',
+    raw`P=S\cos\varphi,\quad Q=S\sin\varphi`,
+    'במחשבון במצב מעלות (DEG) מוצאים את הזווית בעזרת SHIFT ו־cos. אפשר גם להמיר מצורה קוטבית למלבנית. המספר שליד j הוא Q.',[6]);
+  if (key === 'row' || key === 'sum') {
+    const {boards,p,q,angle} = v;
+    const board = boards[0];
+    const first = key === 'row';
+    const table = factory('724 558 810 '+(first?'214':'518'),'טבלת העומסים בשאלה, מימין מספר הלוח, ההספק המדומה ומקדם ההספק',
+      first ? mark(0,746,679,226,65)+mark(1,988,679,325,65)+mark(2,746,679,567,65) :
+        boards.map((_,i) => mark(i,745,676+96*i,760,79)).join(''));
+    if (first) return screen('מה עושים עם השורה הראשונה?',
+      'בסעיף ב׳ רוצים לפצות על ההספק התגובתי של כל המפעל. מתחילים בלוח אחד ומפרידים בין ההספק הפעיל P לתגובתי Q.',
+      table,[
+        ['מקדם ההספק הוא הקוסינוס של הזווית',raw`\varphi=\cos^{-1}(${board.pf})\approx ${angle}^\circ`],
+        ['ההספק הפעיל בקילוואט',raw`P_1=${board.s}\cdot ${board.pf}=${board.p}`],
+        ['ההספק התגובתי בקילו־ואר',raw`Q_1=${board.s}\sin\varphi\approx ${board.q}`]
+      ],'שומרים כל רכיב בנפרד',number(`${board.p} kW · ${board.q} kvar`),loadGuide(),'','לכל ארבעת הלוחות');
+    return screen('מה מחברים בטבלה?',
+      'לכל לוח זווית שונה. מחברים את כל ערכי P לחוד ואת כל ערכי Q לחוד. בכל שורה P משמאל ו־Q ליד j.',
+      table,boards.map(({p,q,s,pf},i) => [
+        `לוח ${i+1} · הספק \u2066${s} kVA\u2069 ומקדם ${pf}`,raw`P_{${i+1}}+jQ_{${i+1}}\approx ${p}+j${q}`
+      ]),'סכום ארבעת הלוחות לפני הקיזוז',number(`${p} kW · ${q} kvar`),loadGuide(),'','כמה צריך לקזז?');
+  }
+  if (key === 'compensate' || key === 'rating') {
+    const diff = rows(find(raw`\begin{aligned}Q_{C,`) || '');
+    const target = find('Q_2=')?.match(/cos\^\{-1\}([\d.]+)/)?.[1];
+    const residual = diff[1]?.match(/-([\d.]+)/)?.[1];
+    const factor = find('Q_{C,')?.match(/frac\{(\d+)\}\{(\d+)\}/);
+    const last = lines.find(s => /^\d/.test(s) && s.includes('kvar'));
+    if (diff.length !== 3 || !target || !residual || !factor || !last) return null;
+    const [,rated,actual] = factor;
+    const text = clue(factory('84 1227 1600 127','בסעיף ב׳ נתונים מקדם ההספק הרצוי ומתח הסוללה'),
+      `המתח בפועל הוא ${number(actual+' V')}. מתח הסוללה הנקוב הוא ${number(rated+' V')}. היעד הוא מקדם הספק ${target}.`);
+    if (key === 'compensate') {
+      const x = 20 + 280*Number(residual)/Number(v.q);
+      return screen('כמה מההספק התגובתי נחסוך?',
+        `העומסים עדיין צורכים ${number(v.p+' kW')}. רוצים שמקדם ההספק יעלה ל־${target}. הקבלים יספקו חלק מההספק התגובתי במקום הרשת.`,
+        art(88,'אורך הפס העליון הוא Q לפני הקיזוז. למטה מפרידים את מה שנשאר לרשת מהחלק שהקבלים יספקו.',
+          `<path d="M20 26H300" stroke="var(--muted)" stroke-width="9"/>
+          ${label(160,15,`Q₁ = ${v.q} kvar`)}
+          ${trace(0,`M20 53H${x}`,'var(--teal)',9)}
+          ${trace(3,`M${x+9} 53H300`,'var(--amber)',9)}
+          ${label((x+20)/2,79,'Q₂','var(--teal)')}${label((x+300)/2,79,'Q꜀','var(--amber)')}`),
+        [['מוצאים מה יישאר לרשת לפי היעד',find('Q_2=')],
+         ['מציבים את סך ההספק הפעיל',raw`Q_2=${v.p}\tan(\cos^{-1}${target})`],
+         ['זה ההספק התגובתי שהרשת תספק אחרי הקיזוז',raw`Q_2\approx ${residual}\ \mathrm{kvar}`],
+         ['הקבלים משלימים את ההפרש',diff[0]],
+         ['מחסרים את מה שנשאר ממה שהיה',diff[1]]],
+        'זה מה שצריך לקבל מהסוללה במתח המפעל',math('Q_{C,'+actual+'}'+diff[2]),
+        guide('בעמ׳ 16, בשיפור מקדם ההספק, כל מכפלה של P בטנגנס היא ערך של Q.',
+          raw`Q_C=P(\tan\varphi_1-\tan\varphi_2)`,'כאן כבר מצאנו את Q הראשון בטבלה. לכן מחשבים רק את השני ומחסרים.',[16]),text,'מה צריך להיות רשום על הסוללה?');
+    }
+    return screen('איזה הספק צריך להופיע על הסוללה?',
+      `במפעל יש ${number(actual+' V')}, אבל היצרן מדרג את הסוללה ב־${number(rated+' V')}. במתח נמוך יותר היא מספקת פחות, לכן מחפשים דירוג גדול יותר.`,
+      factory('358 1285 698 64','מתח נקוב של סוללת הקבלים',mark(1,369,1292,107,50)),
+      [['זה ההספק הדרוש בפועל מהשלב הקודם','Q_{C,'+actual+'}'+diff[2]],
+       ['מבודדים את הדירוג במתח הנקוב',find('Q_{C,')],
+       ['מציבים. היחס גדול מאחת',last.split('\\approx')[0]]],
+      'תשובת סעיף ב׳ · ההספק הנקוב הנדרש',math('Q_{C,'+rated+'}\\approx'+last.split('\\approx')[1]),
+      guide('בעמ׳ 16, מתחת לנוסחת הקיזוז, מופיע הקשר בין מתח להספק של קבל.',
+        raw`Q'_C=Q_C\left(\frac{U'}{U_n}\right)^2`,
+        'בנוסחאון מתח העבודה מסומן בגרש. כאן נתון מה נדרש בפועל ומחפשים את הערך הנקוב, לכן הופכים את יחס המתחים.',[16]),text);
+  }
+  if (key === 'loading') {
+    const power = find('S=')?.split('=');
+    const load = find('\\beta=')?.split('=');
+    const percent = result.match(/([\d.]+)%/)?.[1];
+    if (!power?.[2] || !load?.[2] || !percent) return null;
+    return screen('כמה מהשנאי מנוצל?',
+      'בסעיף ג׳ חוזרים לשנאי המקורי. הקיזוז שינה את מקדם ההספק. מחשבים מחדש את ההספק המדומה ומשווים להספק הנקוב של השנאי.',
+      art(66,'העמסת השנאי ביחס להספק הנקוב. הקו האמצעי מסמן חצי מההספק.',
+        `<path d="M20 23H300" stroke="var(--border)" stroke-width="14"/>
+        ${trace(2,`M20 23H${20+2.8*percent}`,'var(--teal)',14)}
+        <path d="M160 10V36" stroke="var(--muted)"/>
+        ${label(20,55,'0')}${label(160,55,'50%')}${label(290,55,'100%')}`),
+      [['משתמשים במקדם ההספק החדש','S='+power[1]],
+       ['מציבים את P מסעיף ב׳','S='+power[2]],
+       ['מחלקים בהספק הנקוב של השנאי','\\beta='+load[1]],
+       ['שני ההספקים באותן יחידות','\\beta='+load[2]]],
+      'כופלים במאה. השנאי עובד בקצת פחות מחצי מעומסו',number(`β ≈ ${percent}%`),
+      guide('בעמ׳ 6 מופיע הקשר בין הספק פעיל למדומה. את מקדם ההעמסה מקבלים מהגדרתו.',
+        raw`S=\frac{P}{\cos\varphi},\qquad\beta=\frac{S}{S_n}`,
+        'במונה ההספק שהשנאי מספק כרגע. במכנה ההספק הנקוב שעל לוחית השנאי.',[6]),
+      clue(factory('708 139 645 69','ההספק הנקוב של השנאי המקורי')+factory('859 1353 830 60','סעיף ג׳ מבקש את מקדם ההעמסה לאחר הקיזוז'),
+        'לוקחים את ההספק הנקוב מתחילת השאלה. החלופה של שני שנאים מופיעה רק בסעיף ה׳.'));
+  }
+  if (key === 'thermal') {
+    const current = result.match(/([\d.]+)\s*kA/)?.[1];
+    const heat = find('I_k^2')?.split('\\approx');
+    const seconds = heat?.[1]?.match(/cdot\s*(\d+)/)?.[1];
+    if (!current || !seconds || !heat[2]) return null;
+    const bus = art(143,'פס צבירה מחבר את המפסק הראשי לארבעה לוחות. הקצר נמצא על הפס. פס הזמן מציג את משך הקצר עד הניתוק.',
+      `<path d="M22 39H55m38 0H298M55 39l38 -19"/>
+       <path stroke-width="9" d="M111 39H298"/>
+       ${[126,170,215,256].map((x,i) => `<path d="M${x} 39V68"/>${label(x,88,i+1)}`).join('')}
+       ${label(78,64,'CB')}${label(196,21,'פס צבירה')}
+       ${[0,1].map(i => `<g data-phase="${i}"><path stroke-width="6" stroke="var(--bg)" d="M55 39l38 -19"/>
+       <path stroke="var(--amber)" stroke-width="5" d="M22 39H290"/></g>`).join('')}
+       <path d="M304 10l-18 25h15l-14 32 26-37h-15Z" stroke="var(--amber)" fill="var(--amber)"/>
+       <path d="M22 108H298" stroke="var(--border)" stroke-width="6"/>
+       ${trace(1,'M22 108H298','var(--amber)',6)}
+       ${label(23,135,'0')}${label(291,135,seconds+' s')}`);
+    return screen('האם פסי הצבירה יעמדו בחום?',
+      'פס צבירה הוא מוליך משותף שמחלק חשמל לכמה יציאות בלוח. בזמן קצר הזרם מחמם אותו עד שהמפסק מנתק. בסעיף ד׳ בודקים כמה חום הפס צריך לשאת.',
+      bus,[['חוזרים לזרם הקצר מסעיף א׳, לפני בחירת המפסק',raw`I_{k,\max}\approx ${current}\ \mathrm{kA}`],
+       ['מהשאלה לוקחים את משך הקצר המרבי',raw`t=${seconds}\ \mathrm{s}`],
+       ['ההשפעה התרמית גדלה עם ריבוע הזרם והזמן',heat[0]+'\\approx'+heat[1]],
+       ['זה הערך שמשווים ליכולת הפס באותן יחידות','I_k^2t\\approx'+heat[2]],
+       ['כאן גם דירוג הפס וגם משך הקצר הם לשנייה אחת',find('I_{\\mathrm{cw}')]],
+      'הדירוג התרמי המינימלי לשנייה אחת',math(raw`I_{\mathrm{cw},1s}\ge ${current}\ \mathrm{kA}`),
+      guide('בעמ׳ 14, בפרק פסי צבירה, מופיע הביטוי התרמי בתוך נוסחת שטח החתך.',
+        raw`A=\frac{\sqrt{I_k^2t}}{k}`,
+        'השאלה מבקשת דירוג זרם למשך זמן. מהקשר התרמי מקבלים את תנאי ההשוואה שלמטה. Icw הוא זרם העמידה לזמן קצר של הציוד.'+
+        '<br>'+math(raw`I_{\mathrm{cw}}^2t_{\mathrm{rated}}\ge I_k^2t_{\mathrm{fault}}`)+
+        '<br>אפשר להשוות ישירות בין הזרמים רק כששני הזמנים שווים.',[14]),
+      clue(factory('612 1409 1080 117','עמידות תרמית של פסי הצבירה, קצר למשך שנייה לכל היותר'),
+        'המילים ״עמידות תרמית״ והזמן בסוגריים מפנות לחימום. כושר הניתוק שנבחר למפסק הוא דירוג אחר.'));
+  }
+  const transformers = (overlay='') => factory('346 1645 568 122','ההספק הנקוב ומתח הקצר של שני השנאים בסעיף ה׳',overlay);
+  if (key === 'backup') {
+    const expression = find('\\frac{');
+    const values = expression?.match(/frac\{([\d.]+)\}\{([\d.]+)\}/);
+    const percentage = expression?.match(/approx\s*([\d.]+)/)?.[1];
+    if (!values || !percentage || !v.answer) return null;
+    const [,s,sn] = values;
+    return screen('מה קורה אם שנאי אחד יוצא משירות?',
+      'בסעיף ה׳ מציעים שני שנאים קטנים במקביל. כדי לבדוק אם אפשר להמשיך להזין את המפעל, מעבירים את כל העומס שאחרי הקיזוז לשנאי אחד.',
+      art(100,'שני שנאים מזינים פס משותף. לאחר ניתוק שנאי אחד השנאי השני ממשיך להזין את המפעל.',
+        `<path d="M243 22V78M243 50H292" stroke-width="5"/>
+        ${[22,78].map((y,i) => `<path d="M47 ${y}H81m58 0h32m28 0h44"/>
+         <circle cx="100" cy="${y}" r="19"/><circle cx="120" cy="${y}" r="19"/>
+         ${label(24,y+5,'T'+(i+1))}`).join('')}
+         <path d="M171 22H199M171 78l26 -18"/>
+         <g data-phase="0"><path d="M171 78l26 -18" stroke="var(--bg)" stroke-width="5"/>
+         <path d="M171 78H199"/>${trace(0,'M47 78H243V50H292')}</g>
+         ${trace(0,'M47 22H243V50H292')}`),
+      [['מסעיף ג׳ לוקחים את ההספק לאחר הקיזוז',raw`S\approx ${s}\ \mathrm{kVA}`],
+       ['משווים לשנאי יחיד מההצעה החדשה',raw`${s}<${sn}\ \mathrm{kVA}`],
+       ['מחשבים את אחוז ההעמסה שלו',expression]],
+      'שנאי אחד מספיק. מה שני היתרונות?',
+      `<span dir="rtl">${v.answer.replaceAll('&','&amp;').replaceAll('<','&lt;')}</span>`,
+      guide('זו בדיקת העמסה כמו בסעיף ג׳. בעמ׳ 21 מופיעה חלוקת העומס כששני השנאים עובדים במקביל.',
+        raw`\beta=\frac{S}{S_n}`,'כאן יש רק שנאי פעיל אחד. שני היתרונות המבוקשים נובעים מהיכולת לנתק את השני.',[21]),
+      clue(transformers(),'בודקים מה ההספק הנקוב של כל שנאי בנפרד.'));
+  }
+  if (key === 'weights' || key === 'share') {
+    const weights = rows(find('\\begin{aligned}w_1') || '');
+    const first = rows(find('\\begin{aligned}S_1') || '');
+    const second = lines.find(s => /^\d/.test(s) && s.includes('kVA'));
+    const split = [...result.matchAll(/([\d.]+)\s*kVA/g)].map(m => m[1]);
+    if (!second || weights.length !== 2 || first.length !== 3 || split.length !== 2) return null;
+    const parallel = guide('בעמ׳ 21, תחת שנאים במקביל, מסתכלים על החלק היחסי של כל שנאי בהספק הכולל.',
+      raw`S_1=S_T\frac{w_1}{w_1+w_2}`,
+      'כדי לקרוא את הנוסחה הארוכה בקלות, כאן מסמנים ב־w את המנה של ההספק הנקוב במתח הקצר באחוזים. בשני השנאים משתמשים באותה צורת כתיבה.',[21]);
+    if (key === 'weights') {
+      const w = weights.map(s => s.match(/(?:=|\\approx)([\d.]+)$/)?.[1]);
+      if (!w.every(Boolean)) return null;
+      return screen('שני שנאים שווים בהספק. מי יישא יותר?',
+        'בסעיף ו׳ שניהם עובדים במקביל. יחס המתחים וקבוצת החיבורים זהים. ההבדל הוא במתח הקצר באחוזים, ולכן העומס לא מתחלק בדיוק לחצי.',
+        transformers(mark(1,371,1653,442,46)+mark(2,352,1710,442,46)),
+        [['מקצרים את הנוסחה בעזרת משקל לכל שנאי',raw`w_i=\frac{S_{ni}}{u_{ki}\%}`],
+         ['שנאי ראשון',weights[0]],['שנאי שני',weights[1]]],
+        'לשנאי השני מתח קצר קטן יותר, ולכן חלקו גדול יותר',math(`w_2>w_1`),parallel,'','כמה מקבל כל שנאי?');
+    }
+    const x = 20 + 280*Number(split[0])/(Number(split[0])+Number(split[1]));
+    return screen('איך מחלקים את העומס בפועל?',
+      'לוקחים את ההספק שאחרי הקיזוז מסעיף ג׳ ושומרים עוד ספרות עד הסוף. מכפילים בחלק היחסי של השנאי הראשון. השאר עובר לשני.',
+      art(65,'חלקו של השנאי השני מעט גדול יותר ממחצית העומס.',
+        `<path d="M20 40H300" stroke="var(--border)" stroke-width="13"/>
+        ${trace(1,`M20 40H${x-6}`,'var(--teal)',13)}
+        ${trace(3,`M${x+9} 40H300`,'var(--blue)',13)}
+        ${label(89,22,'T1')}${label(230,22,'T2')}<path d="M160 27V55" stroke="var(--muted)"/>`),
+      [['החלק של השנאי הראשון',first[0]],['מציבים את שני המשקלים',first[1]],
+       ['הספק השנאי הראשון','S_1'+first[2]],['לשנאי השני נשאר ההפרש',find('S_2=')],
+       ['מחסרים לפני העיגול הסופי',second]],
+      'בדיקה · הסכום חוזר לעומס הכולל עד כדי עיגול',
+      number(`S₁ ≈ ${split[0]} kVA`)+'<br>'+number(`S₂ ≈ ${split[1]} kVA`),parallel,
+      clue(transformers()+factory('848 1821 840 70','סעיף ו׳ מבקש את חלוקת העומס'),
+        'הנתונים הם של שני השנאים שבהצעה, והם עובדים יחד.'));
+  }
+  const relay = (title,short,visual,pairs,caption,answer,ref,more,next) => {
+    // Each row is selected by its mathematical content, without copying
+    // the worked answer into the animation or relying on the position of a row.
+    const select = pattern => lines.find(s => pattern.test(s));
+    const outcome = select(answer);
+    if (!outcome) return null;
+    return screen(title,short,visual,pairs.map(([c,p]) => [c,select(p)]),caption,math(outcome),ref,more,next);
+  };
+  const current = raw`I_{kmax}=\frac{1.1\,U_n}{\sqrt3\,|Z_k|}`;
+  const atL = () => crop('network','525 968 624 289','שני הקווים המקבילים בין K ל־L',
+    examPath(0,'M604 1135V1057H1075V1135')+examPath(1,'M604 1135V1214H1075V1135'));
+  const atM = () => crop('network','975 924 609 335','מנקודה L דרך השנאים T4 ו־T5 במקביל והקו L4 עד M',
+    examPath(0,'M1075 1135V1057H1310V1135')+examPath(1,'M1075 1135V1214H1310V1135')+
+    examPath(2,'M1310 1135H1526'));
+  if (key === 'lines') return relay('איך ממשיכים מ־K ל־L?',
+    'קיץ 2018, שאלה 1 ב׳. מתחילים מהעכבה שמצאנו ב־K בסעיף א׳. שני קווים זהים מחברים את אותן נקודות, כך שהעכבה המשותפת היא חצי מעכבת קו אחד.',
+    atL(),[
+      ['כופלים את נתוני הקו לקילומטר באורך הקו',/^Z_\{L1\}=Z/],
+      ['זו העכבה של כל אחד מהקווים',/^Z_\{L1\}=\d/],
+      ['מחלקים בשתיים בגלל החיבור במקביל',/^Z_\{12\}=/],
+      ['מוסיפים בטור את ההיגב שמצאנו ב־K',/^Z_L=.*j\(/],
+      ['מחברים את ההיגבים',/^Z_L=.*\\Omega/],
+      ['מחשבים את הגודל בעזרת פיתגורס',/^\|Z_L\|=/],
+      ['זאת העכבה במכנה של נוסחת הזרם',/^\|Z_L\|\\approx/],
+      ['מציבים את המתח בנקודה L בוולט',/^I_k\(L\).*frac/]
+    ],'סעיף ב׳ · זרם הקצר ב־L',/^I_k\(L\).*mathrm/,
+    guide('בעמ׳ 13, תחת קו הולכה, מחשבים התנגדות והיגב לפי האורך. בעמ׳ 11 עוברים מעכבה לזרם.',current,
+      'בין K ל־L נשארים באותה רמת מתח. מקדם המתח 1.1 משמש בשיטת הקורס לחישוב המרבי.',[11,13]),
+    clue(crop('network','747 319 854 58','סעיף ב׳ מבקש את זרם הקצר ב־L'),'שני הקווים מגיעים לאותו פס. אין צורך לעבור בשנאים שמימין ל־L.'),'לצד של נקודה M');
+  if (key === 'reflect') return relay('למה עוברים למתח של M?',
+    'קיץ 2018, שאלה 1 ג׳. ב־L המתח הוא 161 קילו־וולט וב־M הוא 22. לפני החיבור מעבירים את העכבה שכבר חישבנו לצד של הקצר.',
+    atM(),[
+      ['משקפים את עכבת L. המתח הרצוי למעלה',/^Z'_L=.*left/],
+      ['היחס בריבוע מכפיל גם את R וגם את X',/^Z'_L\\approx/],
+      ['לשני השנאים הזהים במקביל לוקחים חצי היגב',/^X_\{45\}/],
+      ['מוסיפים את קו L4 לפי אורכו',/^Z_\{L4\}/]
+    ],'כל העכבות באותו צד. כעת מחברים בטור',/^Z_M=/,
+    guide('בעמ׳ 13, תחת שיקוף עכבות, מציבים מתח רצוי חלקי מתח מצוי. בעמ׳ 12 נמצאת עכבת השנאי.',
+      raw`Z'_k=Z_k\left(\frac{U_k}{U'}\right)^2`,
+      'בשנאים נתון רק מתח הקצר. לפי קירוב התרגיל מתייחסים לעכבה שלהם כהיגב. בחישוב בקילו־וולט ובמגה־וולט־אמפר מתקבלים אוהם.',[12,13]),
+    '', 'לחישוב הזרם ב־M');
+  if (key === 'atM') return relay('מהו הזרם היעיל ב־M?',
+    'ביקשו את זרם השיא. כדי להגיע אליו צריך קודם את הזרם היעיל ואת היחס בין ההתנגדות להיגב. לכן שומרים את שני הרכיבים בנפרד.',
+    atM(),[
+      ['מחברים את ההתנגדויות של הרשת המשוקפת ושל הקו',/^R_M/],
+      ['להיגב מצטרפים גם השנאים',/^X_M.*\+/],
+      ['סך ההיגב',/^X_M.*Omega/],
+      ['מחשבים את גודל העכבה',/^\|Z_M\|=/],
+      ['זה גודל עכבת הקצר באוהם',/^\|Z_M\|\\approx/],
+      ['מציבים את המתח של M בוולט',/^I_k\(M\).*frac/]
+    ],'זה הזרם היעיל. נשאר למצוא את השיא',/^I_k\(M\).*mathrm/,
+    guide('בעמ׳ 11 בוחרים בזרם קצר מקסימלי לפי שיטת הקורס.',current,
+      'כבר הכנסנו את מקדם המתח. בשלב הבא יופיע מקדם הלם, שתפקידו אחר.',[11]),'','מהזרם היעיל לזרם ההלם');
+  if (key === 'shock') {
+    const table = crop('network','381 642 478 164','מתוך הטבלה בשאלה, בעמודת היחס 0.4 מופיע מקדם הלם 1.30',
+      mark(1,577,654,87,63)+mark(2,577,725,87,65)+mark(3,577,654,87,135)+mark(4,577,654,87,135));
+    return relay('איך קוראים את טבלת מקדם ההלם?',
+      'בשורה העליונה מחפשים את היחס R חלקי X. לפי שיטת הפתרון בוחרים את העמודה הקרובה ויורדים באותה עמודה למקדם ההלם. זרם השיא מסומן כאן '+math('i_p')+'.',
+      table,[
+        ['מציבים את שני הרכיבים שמצאנו ב־M',/^R_M\/X_M.*\d\//],
+        ['היחס קרוב ל־0.4 בשורה העליונה',/^R_M\/X_M\\approx[\d.]+$/],
+        ['קוראים מתחתיו את מקדם ההלם',/^i_p=.*sh/],
+        ['כופלים את הזרם היעיל במקדם ובשורש שתיים',/^i_p\\approx.*sqrt/]
+      ],'סעיף ג׳ · שיא הזרם ב־M',/^i_p\\approx.*mathrm\{kA\}/,
+      guide('בעמ׳ 13, תחת זרם הלם, זהו אותו זרם שיא שהשאלה מבקשת.',peak,
+        'בשאלה הזו מצורפת טבלה משלה. מקדם ההלם נלקח ממנה לפי היחס שחישבנו, ומקדם המתח כבר נכלל בזרם היעיל.',[13]),
+      clue(crop('network','32 640 1582 170','הטבלה המלאה מתוך שאלה 1 קיץ 2018'),
+        'בשורה העליונה מופיע היחס בין ההתנגדות להיגב ובשורה התחתונה המקדם המתאים.'));
+  }
+  if (key === 'paths') {
+    const nominal = find('I_{A,\\max}=1')?.match(/cdot\s*([\d.]+)/)?.[1];
+    const max = [...result.matchAll(/([\d.]+)\s*kA/g)].at(-1)?.[1];
+    if (!nominal || !max) return null;
+    return screen('אילו מקורות מזינים את הפס BB2?',
+      'אביב 2023, שאלה 3 ג׳. לפי סעיף א׳ הקצר בנקודה A והמקשר CB1 פתוח. עקבו אחרי כל גנרטור. גם לגנרטור התחתון יש דרך אל הקצר דרך שני השנאים.',
+      crop('station','422 387 822 886','מסלול ישיר מ־G2 ל־A ומסלול מ־G1 דרך שני השנאים, כשהמקשר פתוח',
+        examPath(0,'M736 615H826')+examPath(1,'M736 1117H1166V615H826')),
+      [['המסלול הישיר עובר רק בגנרטור העליון',raw`X_{\rm direct}=X_{G2}`],
+       ['במסלול השני מחברים שלושה היגבים בטור',raw`X_{\rm via}=X_{G1}+X_{T1}+X_{T2}`],
+       ['לוקחים מסעיף א׳ את סכום הזרמים במתח נקוב',raw`I_A\approx ${nominal}\ \mathrm{kA}`],
+       ['עוברים לערך המרבי לפי שיטת הקורס',find('I_{A,\\max}=1')]],
+      'עד כאן קיבלנו זרם יעיל מרבי',math(raw`I_{A,\max}\approx ${max}\ \mathrm{kA}`),
+      guide('בעמ׳ 11 מחשבים זרם קצר לפי עכבה. בעמ׳ 12 מופיעים היגבי הגנרטור והשנאים.',
+        raw`I_A=I_{G2}+I_{G1}`,
+        'כאן מזניחים התנגדות. לשני זרמי הקצר אותה זווית, ולכן מחברים את הגדלים. פירוט חישוב ההיגבים נמצא בסעיף א׳ בפתרון המלא.',[11,12]),
+      clue(crop('station','390 1689 1296 69','סעיף ג׳ מבקש עמידות דינמית של פס הצבירה BB2'),
+        'המקשר נסגר רק בסעיף ד׳. בוחרים את A כי היא על הפס המבוקש.'),'לבדיקת העמידות הדינמית');
+  }
+  if (key === 'dynamic') {
+    const peakValue = result.match(/([\d.]+)\s*kA/)?.[1];
+    const sub = lines.find(s => s.includes('sqrt') && !s.includes('K_'));
+    const [,factor,eff] = sub?.match(/cdot\s*([\d.]+)\\cdot\s*([\d.]+)/) || [];
+    if (!factor || !eff || !peakValue) return null;
+    return screen('האם הפס יעמוד בכוח של שיא הזרם?',
+      'עמידות דינמית היא היכולת של הפס והתומכים לעמוד בכוח המכני בזמן הקצר. כאן מחפשים את השיא הרגעי. בעמידות תרמית בדקנו חימום לאורך זמן.',
+      art(94,'שני פסים מקבילים וכוחות הדחייה בזרמים מנוגדים. זו המחשה של הכוח בלבד.',
+        `<path d="M32 34H288M32 60H288" stroke-width="10"/>
+          <path d="M120 34h80l-8 -4m8 4 -8 4M200 60H120l8 -4m-8 4 8 4" stroke="var(--surface)"/>
+          ${[65,255].map(x => trace(1,`M${x} 29V6m-6 6 6 -6 6 6`,'var(--amber)',3)+
+            trace(1,`M${x} 65V88m-6 -6 6 6 6 -6`,'var(--amber)',3)).join('')}`),
+      [['ממשיכים עם הזרם המרבי מסעיף א׳, בלי להכפיל שוב ב־1.1',raw`I_{A,\max}\approx ${eff}\ \mathrm{kA}`],
+       ['במודל השאלה מזניחים התנגדות. זה הקצה השמאלי של הגרף',raw`R/X\approx 0 \ \Rightarrow\ K_{sh}\approx ${factor}`],
+       ['עוברים מזרם יעיל לשיא',lines.find(s => s.includes('K_'))],
+       ['מציבים בקילו־אמפר',sub]],
+      'תשובת סעיף ג׳ · הפס צריך לעמוד לפחות בשיא הזה',number(`${peakValue} kA`),
+      guide('בעמ׳ 13 מחשבים זרם הלם. בעמ׳ 14 רואים שהכוח בין הפסים תלוי בריבוע זרם ההלם.',peak,
+        'בסעיף הזה נתבקשנו לתת זרם שיא. לחישוב כוח ממשי היה נדרש גם מידע על אורך הפסים והמרחק ביניהם.',[13,14]),
+      clue(crop('station','390 1689 1296 69','הדרישה לעמידות דינמית של פס BB2'),
+        'המילה ״דינמית״ מפנה לזרם השיא. הסימון בפתרון הוא '+math('i_{\\rm peak}')+'.'));
+  }
+  return null;
+}

@@ -24,7 +24,7 @@ export function workedValues(lines, polar, result) {
   return values;
 }
 
-function workedLines(part) {
+export function workedLines(part) {
   return [...part.querySelectorAll('.tex-block')]
     .filter(el => !el.closest('.formula-proof,.concept-card,.formula-source,.number-source'))
     .map(el => el.querySelector('annotation')?.textContent ?? el.textContent);
