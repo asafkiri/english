@@ -321,9 +321,10 @@ ${practiceLinks}</article>`;
     for (let at=0;at<paper.questions.length;at++) {
       const q=paper.questions[at], path=paper.path+q.number+'/', route=`exams/${paper.year}/${paper.id}/${q.number}`;
       const other=[paper.questions[at-1],paper.questions[at+1]].filter(Boolean);
+      const lesson = catalog.examLessons?.find(item => item.id === questionId(paper,q));
       add({path,title:`${q.title} — שאלה ${q.number}, ${paperLabel(paper)}`,description:`${examCatalog.topics[q.topic]} במבחן מה״ט במערכות הספק ומתקני חשמל. ${codes}, ${paperLabel(paper)}, שאלה ${q.number}. השאלה המקורית ופתרון לימודי.`,route,kind:'question',crumbs:[{path:'exams/',title:'מבחני מה״ט'},{path:paper.path,title:paperLabel(paper)}],body:
         `<article class="bank-exercise"><p class="muted">${esc(codes)} · שאלה ${q.number}</p>
-${readingQuestion(paper, q, path, route)}
+${lesson ? `<a class="fault-launch" href="${appHref(path,route)}?lesson=1"><span class="fault-invite"><strong>▶ שיעור פרטי</strong><span>${esc(lesson.summary)}</span></span></a>` : ''}${readingQuestion(paper, q, path, route)}
 <nav class="bank-topics" aria-label="נושאי השאלה">${[q.topic,...q.also.map(t=>t.topic)].map(id=>link(path,'exams/#topic-'+id,esc(examCatalog.topics[id]))).join(' ')}</nav>
 <nav class="seo-nearby" aria-label="שאלות סמוכות">${other.map(item=>link(path,paper.path+item.number+'/',`שאלה ${item.number} — ${esc(item.title)}`,'btn ghost')).join('')}</nav></article>`});
     }

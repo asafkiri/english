@@ -136,7 +136,8 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     get('.nt-index').textContent=`שלב ${position+1} מתוך ${rows.length}`;
     back.disabled=!position && !index;
     next.textContent=!last?'לשלב הבא':end?'לסיום השיעור':chapters[index+1].number!==current.number?
-      'לתרגיל '+(current.number+1)+' · '+prefix(chapters[index+1]):'ל'+prefix(chapters[index+1])+' · '+chapters[index+1].title;
+      'לתרגיל '+(current.number+1)+' · '+prefix(chapters[index+1]):
+      chapters[index+1].nextLabel || 'ל'+prefix(chapters[index+1])+' · '+chapters[index+1].title;
     for (const card of area.children) card.classList.toggle('nt-active',card===item);
     source.remove();
     if (renderVisual) {
@@ -256,7 +257,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     get('.nt-dock').hidden=true;
     for (const b of [get('[data-page]'),get('[data-answer]'),back]) b.disabled=true;
     dialog.scrollTop=0;
-    host=root.querySelector(`[data-exam-question="${chapter.id}"]`);
+    host=root.dataset.examQuestion===chapter.id ? root : root.querySelector(`[data-exam-question="${chapter.id}"]`);
     await loads.get(host);
     if (!dialog.open || version!==token) return;
     parts=readParts(host);
