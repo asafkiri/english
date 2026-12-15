@@ -484,10 +484,10 @@
         launch.disabled = true;
         try {
           const openIntro = intro?.hasAttribute('data-neutral-intro')
-            ? (await import('./neutral-intro.mjs')).openNeutralIntro
+            ? (await import('./neutral-intro.mjs?v=2')).openNeutralIntro
             : (await import('./fault-intro.mjs?v=18')).openFaultIntro;
           if (root.isConnected && location.hash === startingHash && !root.querySelector('.fault-intro[open]')) {
-            openIntro(root, launch, tex, questionLoads);
+            openIntro(root, launch, tex, questionLoads, setupDiagramViews);
           }
         } catch (error) {
           console.warn('Fault exercise unavailable', error);

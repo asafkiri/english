@@ -16,6 +16,8 @@ export const chapters = exercises.flatMap((ex,i) => ex.titles.map((title,j) => (
 
 const t = String.raw;
 const row = (label, note, ...math) => ({label,note,math});
+const scene = (entry,type,stage,data) => ({...entry,scene:{type,stage,data}});
+const numericPhasor = ({r,a}) => ({r:Number(r),a:Number(a)});
 const page = n => 'נוסחאון מה״ט · פברואר 2026 · עמ׳ ' + n;
 const ph = (r,a) => t`${r}\angle ${a}^\circ`;
 const sub = n => '₀₁₂₃'[n];
@@ -54,10 +56,12 @@ function branches(source, power) {
     const eq = source.lines.find(s => s.startsWith((power ? '' : '\\underline ')+'I_'+i));
     const [entry,value] = source.calc[k];
     const angle = eq.match(/\\quad (-?\d+)\^/)?.[1] || '0';
-    const branch = {i, n:sub(i), u:ph((+line/Math.sqrt(3)).toFixed(2),angle)};
+    const branch = {i, n:sub(i), u:ph((+line/Math.sqrt(3)).toFixed(2),angle),
+      voltage:{r:+line/Math.sqrt(3),a:+angle}};
     if (!power) return {...branch, z:eq.match(/\{([\d.]+[+-]j[\d.]+)\}$/)[1], current:asPolar(value)};
     const [,s,theta,pf] = eq.match(/\\frac\{(\d+)\}.*\\angle\((-?\d+)\^.*\}([\d.]+)\)$/);
-    return {...branch, s, pf, u:ph((+line/Math.sqrt(3)).toFixed(2),theta), current:polar(entry)};
+    return {...branch, s, pf, u:ph((+line/Math.sqrt(3)).toFixed(2),theta),
+      voltage:{r:+line/Math.sqrt(3),a:+theta}, current:polar(entry)};
   });
   return {line, data, total:polar(source.calc[3][1])};
 }
@@ -72,7 +76,8 @@ const phase = line => [
 ];
 function currents(b, power, last) {
   const {data,line}=b;
-  return [
+  const visual={currents:data.map(d=>numericPhasor(d.current)),total:numericPhasor(b.total)};
+  const rows = [
     row('נתון · המתח בין הפאזות', 'האפס שלם. כל עומס בכוכב נמצא בין פאזה לאפס ולכן צריך את מתח הפאזה. '+mode, ...phase(line)),
     row('בוחרים זווית לכל מתח',angleNote, ...data.map(d=>t`U_${d.i}\approx ${d.u}\,\mathrm V`)),
     ...(power ? [
@@ -98,13 +103,20 @@ function currents(b, power, last) {
       ][i-1], t`\varphi_${i}=\cos^{-1}(${pf})\approx ${phi}^\circ`,
       t`I_${i}\approx\left(\frac{${ph(s,phi)}}{${u}}\right)^*`,t`I_${i}\approx ${current.tex}\,\mathrm A`);
     }),
-    row('חיבור וקטורי · חזרה למקור', 'שלושת הזרמים נכנסים לצומת. החץ של זרם האפס יוצא ממנו לכיוון המקור'+(power?' מ־N₂ ל־N₁':'')+'. מחברים במחשבון עם הזוויות. '+shift,
+    row('חיבור וקטורי · חזרה למקור', 'שלושת הזרמים נכנסים לצומת. החץ של זרם האפס יוצא ממנו לכיוון המקור'+(power?' מ־N₂ ל־N₁':'')+'. בהמחשה מחברים ראש לזנב; החץ מההתחלה לסוף הוא הסכום. מחברים במחשבון עם הזוויות. '+shift,
       t`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,
       sum('I_N',data.map(d=>d.current.tex))),
     row('בדיקה · מה יקרה אם נהפוך את החץ?', 'הגודל נשמר. כפל במינוס אחת מסובב את הווקטור ב־180°. '+(last?'שמרו את הסכום בכיוון המקורי למונה של מילמן בסעיף ה׳.':power?'שמרו את הסכום המקורי לסעיף ב׳.':'להספק נשתמש בכל זרם בנפרד.'),
       t`I_N\approx ${b.total.tex}\,\mathrm A`,
       t`-I_N\approx ${ph(b.total.r,(+b.total.a+180).toFixed(2))}\,\mathrm A`)
   ];
+  rows[0].scene={type:'neutral',stage:'connected',data:{
+    phases:data.map(d=>d.voltage),neutral:{r:0,a:0}}};
+  // The drawing grows with the three already-calculated branch currents.
+  for (let i=0;i<3;i++) rows[(power?5:3)+i].scene={type:'currents',stage:'sum'+(i+1),data:visual};
+  rows.at(-2).scene={type:'currents',stage:'result',data:visual};
+  rows.at(-1).scene={type:'currents',stage:'reverse',data:visual};
+  return rows;
 }
 function factor(b,part,last) {
   const [total,converted]=part.calc[3], a=polar(converted);
@@ -129,16 +141,22 @@ function factor(b,part,last) {
 
 function floating(b,part,last) {
   const {lines,calc}=part;
+  const neutral=last?asPolar(calc[0][1]):polar(calc[0][1]);
+  const visual={phases:b.data.map(d=>d.voltage),neutral:numericPhasor(neutral),
+    ...(last?{loadVoltage:numericPhasor(polar(calc[1][1])),loadIndex:0}:{})};
   const rows=[
-    row('בודקים את מסלול החזרה',last?
+    scene(row('בודקים את מסלול החזרה',last?
       'מתחילים בקצוות התחתונים של העומסים ועוקבים שמאלה. ב־B המסלול נגמר לפני A. גם עם מגשר האיפוס, אין דרך מהכוכב אל C.':
       'הנתק ב־A משאיר את N₁ מחוברת לאדמה ואת N₂ צפה. מחפשים את המתח של N₂ ביחס ל־N₁.',
-      'I_{N}=0'),
+      'I_{N}=0'),'neutral','cut',visual),
     row('הנחת החישוב · עכבות קבועות',last?
       'בטבלה כבר נתונות העכבות. נשתמש בשלושתן כמו שהן. התנגדויות ההארקה אינן מחוברות לכוכב מעבר לנתק.':
       'העומסים נתונים בהספקים. מוצאים את העכבות לפי המתח והזרם לפני הנתק ושומרים אותן גם אחריו.',
       ...(last?b.data.map(d=>t`Z_${d.i}=${d.z}\,\Omega`):['Z_k=U_k/I_k']))
   ];
+  // In the TN-C-S question the original positions of A, B and C are essential.
+  // Keep its first cut step on the source scan, before the voltage diagram.
+  if (last) delete rows[0].scene;
   if (!last) for (const {i,n} of b.data) {
     const j=lines.findIndex(s=>s.startsWith('Z_'+i+'='));
     rows.push(row('עכבת ענף '+n,[
@@ -155,19 +173,20 @@ function floating(b,part,last) {
     rows.push(row('המכנה · סכום המוליכויות','מוליכות מרוכבת היא אחת חלקי העכבה. היחידה S כאן היא סימנס. מחברים את שלוש המנות יחד.',
       t`Y_\Sigma=\frac1{Z_1}+\frac1{Z_2}+\frac1{Z_3}`,
       sum('Y_\\Sigma',z.map(v=>t`\frac1{${v}}`)),lines.find(s=>s.endsWith(t`\,S`)).replace('=',t`\approx`)),
-    row('מחלקים ועוצרים ב־N₂','בפתרון המלא V הוא אותו מתח שמסומן בנוסחאון U עם אינדקס N. מחלקים אמפר בסימנס ומקבלים וולט. זו כבר התשובה כי N₁ מוארקת.',
-      t`U_N\approx\frac{${b.total.tex}}{${lines.find(s=>s.endsWith(t`\,S`)).slice(1).split('\\')[0]}}`,t`U_N\approx ${polar(calc[0][1]).tex}\,\mathrm V`));
+    scene(row('מחלקים ועוצרים ב־N₂','בפתרון המלא V הוא אותו מתח שמסומן בנוסחאון U עם אינדקס N. מחלקים אמפר בסימנס ומקבלים וולט. זו כבר התשובה כי N₁ מוארקת. בהמחשה נקודת הכוכב משנה פוטנציאל; המוליכים אינם זזים.',
+      t`U_N\approx\frac{${b.total.tex}}{${lines.find(s=>s.endsWith(t`\,S`)).slice(1).split('\\')[0]}}`,t`U_N\approx ${neutral.tex}\,\mathrm V`),'neutral','floating',visual));
     return rows;
   }
-  const un=asPolar(calc[0][1]);
-  rows.push(row('המכנה · שלושת העומסים בלבד','מציבים את הסכום ששמרנו מעל סכום שלוש המוליכויות. שימו סוגריים סביב כל עכבה וסביב המכנה כולו.',
+  const un=neutral;
+  const loadMeaning={phases:visual.phases,neutral:visual.neutral,loadIndex:visual.loadIndex};
+  rows.push(scene(row('המכנה · שלושת העומסים בלבד','מציבים את הסכום ששמרנו מעל סכום שלוש המוליכויות. שימו סוגריים סביב כל עכבה וסביב המכנה כולו.',
     t`U_N\approx\frac{${b.total.tex}}{${b.data.map(d=>t`\frac1{${d.z}}`).join('+')}}`,
-    t`U_N\approx ${un.tex}\,\mathrm V`),
-    row('איזה מתח ביקשו?', 'הקצה העליון של Z₁ מחובר לפאזה הראשונה. הקצה התחתון נמצא במתח הכוכב שחישבנו. מתח העומס הוא הפוטנציאל העליון פחות התחתון. בנוסחאון רואים את ההפרש במונה של זרם הפאזה.',
+    t`U_N\approx ${un.tex}\,\mathrm V`),'neutral','floating',visual),
+    scene(row('איזה מתח ביקשו?', 'הקצה העליון של Z₁ מחובר לפאזה הראשונה. הקצה התחתון נמצא במתח הכוכב שחישבנו. מתח העומס הוא הפוטנציאל העליון פחות התחתון. בנוסחאון רואים את ההפרש במונה של זרם הפאזה.',
       t`\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}`,
-      t`U_{Z_1}=U_1-U_N`),
-    row('מחסרים עם הזוויות','משאירים את מתח הכוכב בסוגריים. הזווית בינו לבין מתח הפאזה גדולה מ־90°, ולכן גודל ההפרש יכול להיות גדול ממתח הפאזה עצמו.',
-      t`U_{Z_1}\approx ${b.data[0].u}-\left(${un.tex}\right)`,t`U_{Z_1}\approx ${polar(calc[1][1]).tex}\,\mathrm V`));
+      t`U_{Z_1}=U_1-U_N`),'neutral','load',loadMeaning),
+    scene(row('מחסרים עם הזוויות','משאירים את מתח הכוכב בסוגריים. הזווית בינו לבין מתח הפאזה גדולה מ־90°, ולכן גודל ההפרש יכול להיות גדול ממתח הפאזה עצמו.',
+      t`U_{Z_1}\approx ${b.data[0].u}-\left(${un.tex}\right)`,t`U_{Z_1}\approx ${polar(calc[1][1]).tex}\,\mathrm V`),'neutral','load',visual));
   return rows;
 }
 
@@ -185,48 +204,46 @@ function capacitors(b,parts,letter) {
   const remaining=net.split('=')[2].split('\\')[0];
   const oldAngle=(Math.atan2(+preciseQ,+p)*180/Math.PI).toFixed(4);
   const newAngle=(Math.atan2(+remaining,+p)*180/Math.PI).toFixed(2);
+  const visual={lineVoltage:+b.line,p:+p,qLoad:+preciseQ,qStar:+qc,
+    qDelta:parseFloat(d.lines.find(s=>s.startsWith('Q_{C')).split('=').at(-1))};
   if (letter==='ד') return [
-    row('תוצאה קודמת · קבלים בכוכב','אותם קבלים, אותו תדר ואותו קיבול. נניח לצורך השאלה שהקבלים מתאימים למתח שבמשולש.',
-      t`Q_{C,Y}\approx ${qc}\,\mathrm{kvar}`),
-    row('משווים מתח על קבל אחד','בכוכב הקבל בין פאזה לנקודת הכוכב. במשולש הוא בין שתי פאזות.',
-      t`U_{ph,Y}=\frac{${b.line}}{\sqrt3}\,\mathrm V`,t`U_{ph,\Delta}=${b.line}\,\mathrm V`),
-    row('מה גדל פי שלושה?', 'בנוסחה של עמ׳ 16 המתח בריבוע. כשמחלקים את ההספקים, הגורמים הקבועים מצטמצמים.',
-      t`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`, ...d.lines.slice(0,2)),
-    row('מה קורה למקדם ההספק?', 'הסוללה מספקת יותר Q מהעומסים. נשאר Q שלילי שגודלו קטן יותר ממה שנשאר בכוכב. לכן במקרה הזה המקדם גדל והופך למקדים. בסעיף ה׳ נחשב אותו.',
-      t`Q_Y\approx ${preciseQ}-${qc}\approx ${targetQ}\,\mathrm{kvar}`,net)
+    scene(row('תוצאה קודמת · קבלים בכוכב','אותם קבלים, אותו תדר ואותו קיבול. נניח לצורך השאלה שהקבלים מתאימים למתח שבמשולש.',
+      t`Q_{C,Y}\approx ${qc}\,\mathrm{kvar}`),'capacitors','star',visual),
+    scene(row('משווים מתח על קבל אחד','בכוכב הקבל בין פאזה לנקודת הכוכב. במשולש הוא בין שתי פאזות. עקבו בהמחשה אחרי שני קצותיו של אותו קבל.',
+      t`U_{ph,Y}=\frac{${b.line}}{\sqrt3}\,\mathrm V`,t`U_{ph,\Delta}=${b.line}\,\mathrm V`),'capacitors','voltage',visual),
+    scene(row('מה גדל פי שלושה?', 'בנוסחה של עמ׳ 16 המתח בריבוע. כשמחלקים את ההספקים, הגורמים הקבועים מצטמצמים.',
+      t`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`, ...d.lines.slice(0,2)),'capacitors','delta',visual),
+    scene(row('מה קורה למקדם ההספק?', 'הסוללה מספקת יותר Q מהעומסים. בהמחשה Q חוצה את האפס ונשאר שלילי. גודלו קטן יותר ממה שנשאר בכוכב, לכן במקרה הזה המקדם גדל והופך למקדים. בסעיף ה׳ נחשב אותו.',
+      t`Q_Y\approx ${preciseQ}-${qc}\approx ${targetQ}\,\mathrm{kvar}`,net),'capacitors','over',visual)
   ];
   if (letter==='ה') return [
-    row('ממה מחסרים את הסוללה?', 'חוזרים להספק התגובתי המקורי של העומסים. הסוללה במשולש מחליפה את הסוללה בכוכב. אין כאן שתי סוללות.',
-      t`Q_{\mathrm{grid}}=Q_\Sigma-Q_{C,\Delta}`,net),
-    row('מרכיבים הספק מרוכב','ההספק הפעיל של העומסים נשאר קבוע. Q שלילי מעיד על אופי קיבולי. מעבירים את ההספק להצגה פולארית במחשבון.',
+    scene(row('ממה מחסרים את הסוללה?', 'חוזרים להספק התגובתי המקורי של העומסים. הסוללה במשולש מחליפה את הסוללה בכוכב. אין כאן שתי סוללות.',
+      t`Q_{\mathrm{grid}}=Q_\Sigma-Q_{C,\Delta}`,net),'capacitors','over',visual),
+    scene(row('מרכיבים הספק מרוכב','ההספק הפעיל של העומסים נשאר קבוע. Q שלילי מעיד על אופי קיבולי. מעבירים את ההספק להצגה פולארית במחשבון.',
       t`S_{\mathrm{grid}}\approx(${p}-j${Math.abs(+remaining)})\,\mathrm{kVA}`,
-      t`\varphi_{\mathrm{grid}}\approx ${newAngle}^\circ`),
+      t`\varphi_{\mathrm{grid}}\approx ${newAngle}^\circ`),'capacitors','over',visual),
     row('קוסינוס לזווית שקיבלנו','הקוסינוס נותן את גודל המקדם. כדי לציין אם הוא מקדים או מפגר חוזרים לסימן של Q.',
       t`\cos\varphi_{\mathrm{grid}}\approx\cos(${newAngle}^\circ)`)
   ];
   return [
     row('חוזרים למצב התקין', 'האפס שוב מחובר. נתון יעד למקדם ההספק. נחפש קודם את ההספק התגובתי של הסוללה כולה, ואז את הקיבול של קבל אחד.',
       t`\cos\varphi_2=${target}\qquad f=${freq}\,\mathrm{Hz}`),
-    ...c.calc.slice(0,3).map(([source,value],k)=>row('הספק ענף '+sub(k+1),[
-      'נשתמש בהספק מסעיף א׳ בקילו־וולט־אמפר. ממירים להצגה מלבנית כדי לקרוא את P ואת Q.',
-      'שוב משתמשים בזווית שבין המתח והזרם של אותו עומס, בלי להוסיף את זווית הפאזה.',
-      'גם העומס השלישי השראי, ולכן שלושת ערכי Q חיוביים.'
-    ][k],t`S_${k+1}=${b.data[k].s/1000}\angle\cos^{-1}(${b.data[k].pf})`,
-      t`\approx ${polar(source).tex}\approx(${rect(value)})\,\mathrm{kVA}`)),
-    row('מחברים למציאת המצב הקיים','מחברים את שלושת ההספקים המרוכבים. הזווית של הסכום היא הזווית הקיימת. משתמשים בזיכרון כדי לשמור את מלוא הדיוק.',
-      find('P=')+t`\,\mathrm{kW}`,find('Q=')+t`\,\mathrm{kvar}`,
-      t`S_\Sigma\approx(${p}+j${preciseQ})\,\mathrm{kVA}`, t`\varphi_1=\arg S_\Sigma\approx ${oldAngle}^\circ`),
-    row('נוסחת השיפור · עמ׳ 16','הזווית הראשונה שייכת למצב הקיים והשנייה ליעד. P קבוע. ההפרש נותן את ה־Q שהקבלים צריכים לספק.',
+    scene(row('חיבור וקטורי · ההספק הכולל','מחברים ישירות את שלושת ההספקים בקילו־וולט־אמפר, כל אחד עם זווית מקדם ההספק שלו. החלק הממשי הוא P, המקדם של j הוא Q, והזווית היא הזווית הקיימת. שומרים במחשבון את מלוא הדיוק.',
+      sum('S_\\Sigma',b.data.map(d=>t`${d.s/1000}\angle\cos^{-1}(${d.pf})`)),
+      t`S_\Sigma\approx(${p}+j${preciseQ})\,\mathrm{kVA}`,
+      t`P=${p}\,\mathrm{kW}\qquad Q\approx${preciseQ}\,\mathrm{kvar}`,
+      t`\varphi_1=\arg S_\Sigma\approx ${oldAngle}^\circ`),'capacitors','before',visual),
+    scene(row('נוסחת השיפור · עמ׳ 16','הזווית הראשונה שייכת למצב הקיים והשנייה ליעד. P קבוע. ההפרש נותן את ה־Q שהקבלים צריכים לספק.',
       t`Q_C=P\cdot(\tan\varphi_1-\tan\varphi_2)`,
       t`\varphi_2=\cos^{-1}(${target})`,
       t`\begin{aligned}Q_C&\approx ${p}\big[\tan(${oldAngle}^\circ)\\&\qquad-\tan(\cos^{-1}${target})\big]\end{aligned}`,
-      t`Q_C\approx ${qc}\,\mathrm{kvar}`),
+      t`Q_C\approx ${qc}\,\mathrm{kvar}`),'capacitors','star',visual),
     row('ממירים לוואר','במכנה נציב וולט והרץ, לכן לפני הצבת הקיבול ממירים את כל הסוללה לוואר.',
       t`${qc}\cdot1000=${(+qc*1000).toFixed(1)}\,\mathrm{var}`),
-    row('קבל אחד בכוכב · עמ׳ 16','הגורם 3 במכנה כבר מביא בחשבון שלושה קבלים. בנוסחאון מופיע קירוב של 230 וולט. כאן נשמור את המתח מהנתון המדויק.',
+    scene(row('קבל אחד בכוכב · עמ׳ 16','הגורם 3 במכנה כבר מביא בחשבון שלושה קבלים. בנוסחאון מופיע קירוב של 230 וולט. כאן נשמור את המתח מהנתון המדויק.',
       t`C=\frac{Q_C}{3\cdot 2\pi\cdot f\cdot U_{ph}^2}`,
       t`C\approx\frac{${(+qc*1000).toFixed(1)}}{3\cdot2\pi\cdot ${freq}\cdot (${b.line}/\sqrt3)^2}`,
-      t`C\approx ${farads}\,\mathrm F`),
+      t`C\approx ${farads}\,\mathrm F`),'capacitors','star',visual),
     row('מפאראד למיקרופאראד','מכפילים במיליון. זה הקיבול של כל אחד משלושת הקבלים. נשמור אותו קבוע בסעיף הבא.',
       t`1\,\mathrm{F}=10^6\,\mu\mathrm{F}`,t`${farads}\cdot10^6=${+farads*1e6}\,\mu\mathrm{F}`)
   ];
@@ -273,7 +290,6 @@ export function lessonRows(chapter,parts) {
   const b=branches(parts[number===1?'ב':'א'],number===2);
   if (['1b','2a','3a'].includes(key)) {
     const rows=currents(b,number===2,number===3);
-    rows.at(-1).vector=b.total;
     return {rows,reference:page(number===2?'3, 4, 6':'3')};
   }
   if (['1c','3b'].includes(key)) {

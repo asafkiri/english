@@ -2,8 +2,8 @@
 // strokes trace existing conductors. A dashed bridge is an answer overlay.
 const box = (x,y,width,height,fill='#ffdb62') =>
   `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="4" fill="${fill}" opacity=".75"/>`;
-const line = (d,stroke='#16bcb1',dash='') =>
-  `<path d="${d}" stroke="${stroke}" stroke-width="7" fill="none" opacity=".66" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${dash}"/>`;
+const line = (d,stroke='#16bcb1',dash='',motion=false) =>
+  `<path ${motion?'class="nt-scan-route" pathLength="1" ':''}d="${d}" stroke="${stroke}" stroke-width="7" fill="none" opacity=".66" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${dash}"/>`;
 const cut = (x,y) => `<path d="M${x-8} ${y-9}l16 18m0 -18l-16 18" stroke="#c22b29" stroke-width="4" fill="none"/>`;
 const ground = box(245,493,142,73)+box(579,489,140,75,'#85ecde');
 const rcd = box(458,316,74,158);
@@ -17,7 +17,8 @@ function crop(key,step) {
   const n=Number(key[0]);
   if (['1b','1c','2a','2c','3a','3b'].includes(key) || (key==='3e' && step===1)) {
     const [x,y,w,h,first,gap]=tables[n-1];
-    const start=({'1b':3,'1c':2,'2a':5,'2c':1,'3a':3,'3b':2})[key];
+    // The power sum in 2c uses all three table rows in one complex sum.
+    const start=({'1b':3,'1c':2,'2a':5,'3a':3,'3b':2})[key];
     const i=step-start;
     const hi=i>=0 && i<3 ? box(x+12,first+i*gap,w-22,gap) : box(x+12,first,w-22,gap*3,'#a9ede8');
     return [[x,y,w,h],hi,i>=0 && i<3?'נתוני הענף המסומן בטבלת המקור':'טבלת נתוני העומסים בשאלה'];
@@ -28,7 +29,8 @@ function crop(key,step) {
   if (key==='1d') return [[229,318,453,166],cut(412,360)+(step===0?
     line('M253 361H397','#efae24'):line('M253 384H613V458H253')), 'נתק בפאזה הראשונה ב־A. הקצה התחתון של העומס השני מחובר לאפס.'];
   if (key==='1e') return [[320,302,361,181],rcd+cut(417,458)+(step>0?
-    line('M343 361H649V458H613V384H343')+line('M343 408H576V458H613','#efae24'):''),
+    line('M343 361H649V458H613V384H343','#16bcb1','',true):'')+(step>1?
+    line('M343 408H576V458H613','#efae24','',true):''),
     'מוליך האפס פתוח ב־B. הפאזות עדיין עוברות בטבעת של מפסק המגן.'];
   if (key==='2b') return [[79,539,719,312],box(89,607,37,37)+box(749,615,36,36)+cut(391,728)+
     line('M750 586V728H408')+line('M126 811V728H374','#e6a323'), 'נתק באפס ב־A מפריד בין נקודת המקור המוארקת N₁ לכוכב העומסים N₂.'];
