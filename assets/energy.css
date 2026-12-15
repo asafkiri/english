@@ -45,4 +45,12 @@
   .energy .nt-playing button,.energy .nt-index { font-size:.78rem; }
   .energy .fi-step { padding-inline:.4rem; }
 }
-@media print { .lesson:has([data-energy-intro]) [data-fault-step]{ display:none!important; } }
+@media print {
+  body:has([data-energy-intro]) :is([data-fault-step],.lesson-actions,.nav-fab,.sheet-wrap,.bank-page-tools,.bank-answer:not([open]),.lesson-exam-links,.q-actions,.site-contact) { display:none!important; }
+  body:has([data-energy-intro]) :is(.lesson-body,.quiz) { font-size:11pt; line-height:1.45; }
+  body:has([data-energy-intro]) :is(h2,h3,.bank-exercise > .source) { break-after:avoid; }
+  body:has([data-energy-intro]) :is(.bank-original,.bank-page,.figure,.tex-block,.table-wrap,.q) { break-inside:avoid; }
+  body:has([data-energy-intro]) #q2 .bank-original > .bank-page img { max-height:157mm; width:auto; max-width:100%; margin:auto; }
+  body:has([data-energy-intro]) .figure .dia { max-height:94mm; }
+  body:has([data-energy-intro]) #touch { break-before:page; }
+}
