@@ -14,6 +14,10 @@ export function springA23Proofs({key, book, rules, card, step}) {
   }
 
   add(1, [
+    r`\varphi_2=\cos^{-1}(0.92)\approx23.073918^\circ`,
+    r`S_2=\frac{Q_2}{\sin\varphi_2}`,
+    r`S_2\approx\frac{106}{\sin(23.073918^\circ)}`,
+    r`\approx270.464492\,\mathrm{kVA}`,
     r`S_2=\frac{\textcolor{#1d4e89}{Q_2}}{\sin(\cos^{-1}(\textcolor{#087066}{PF_2}))}`,
     r`S_2=\frac{\textcolor{#1d4e89}{106}}{\sin(\cos^{-1}(\textcolor{#087066}{0.92}))}`
   ], book + "6 · משולש ההספקים אחרי חיבור הקבלים",
@@ -26,6 +30,13 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`S_2=\frac{106}{\sin(\cos^{-1}0.92)}\approx270.46\,\mathrm{kVA}`));
 
   add(1, [
+    r`Q_1=Q_2+Q_C`,
+    r`Q_1=106+75=181\,\mathrm{kvar}`,
+    r`P=S_2\cos\varphi_2`,
+    r`P\approx270.464492\cdot0.92`,
+    r`\approx248.827333\,\mathrm{kW}`,
+    r`\underline S_2=P+jQ_2`,
+    r`\approx(248.827333+j106)\,\mathrm{kVA}`,
     r`\underline S_1=P+iQ_1`,
     r`\begin{aligned}\underline S_1&=\textcolor{#1d4e89}{S_2}\cdot \textcolor{#087066}{PF_2}\\&\quad{}+(\textcolor{#733b94}{Q_2}+\textcolor{#994910}{Q_C})i\end{aligned}`,
     r`\begin{aligned}\underline S_1&=\textcolor{#1d4e89}{270.464492}\cdot \textcolor{#087066}{0.92}\\&\quad{}+(\textcolor{#733b94}{106}+\textcolor{#994910}{75})i\end{aligned}`
@@ -42,6 +53,11 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`\underline S_1\approx(248.82733+181i)\,\mathrm{kVA}`));
 
   add(1, [
+    r`\varphi_1=\tan^{-1}\left(\frac{Q_1}{P}\right)`,
+    r`\varphi_1\approx\tan^{-1}\left(\frac{181}{248.827333}\right)`,
+    r`\approx36.032594^\circ`,
+    r`\cos\varphi_1\approx\cos(36.032594^\circ)`,
+    r`\approx0.808682488`,
     r`PF_1=\cos(\textcolor{#1d4e89}{\varphi_1})`,
     r`PF_1=\cos(\textcolor{#1d4e89}{36.032594^\circ})`
   ], book + "6 · מקדם ההספק לפני הקיזוז",
@@ -66,6 +82,11 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`\approx307.69\,\mathrm{kVA}`));
 
   add(1, [
+    r`Q'_C=Q_C\left(\frac{U'}{U_n}\right)^2`,
+    r`75=Q_C\left(\frac{400}{480}\right)^2`,
+    r`Q_C=\frac{75}{(400/480)^2}`,
+    r`=75\left(\frac{480}{400}\right)^2=108\,\mathrm{kvar}`,
+    r`Q'_C=108\left(\frac{400}{480}\right)^2=75\,\mathrm{kvar}`,
     r`Q_n=\textcolor{#1d4e89}{Q_C}\left(\frac{\textcolor{#087066}{U_n}}{\textcolor{#733b94}{U}}\right)^2`,
     r`Q_n=\textcolor{#1d4e89}{75}\left(\frac{\textcolor{#087066}{480}}{\textcolor{#733b94}{400}}\right)^2`
   ], book + "16 · השפעת מתח העבודה על הספק הסוללה",
@@ -79,6 +100,12 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`108(400/480)^2=75\,\mathrm{kvar}`));
 
   add(1, [
+    r`S_2\approx270.464492\cdot1000\,\mathrm{VA}`,
+    r`\approx270464.492\,\mathrm{VA}`,
+    r`I_2=\frac{S_2}{\sqrt3\cdot U}`,
+    r`I_2\approx\frac{270464.492}{\sqrt3\cdot400}`,
+    r`\approx390.38\,\mathrm{A}`,
+    r`250<390.38\le400\,\mathrm A`,
     r`I_2=\frac{1000\cdot \textcolor{#1d4e89}{S_2}}{\sqrt3\cdot \textcolor{#087066}{U_L}}`,
     r`I_2=\frac{1000\cdot \textcolor{#1d4e89}{270.464492}}{\sqrt3\cdot \textcolor{#087066}{400}}`
   ], book + "3 ו־6 · זרם הקו אחרי הקיזוז",
@@ -90,6 +117,12 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`I_2=\frac{270464.492}{\sqrt3\cdot400}\approx390.38\,A`));
 
   add(1, [
+    r`S_1\approx307.694722\cdot1000\,\mathrm{VA}`,
+    r`\approx307694.722\,\mathrm{VA}`,
+    r`I_1=\frac{S_1}{\sqrt3\cdot U}`,
+    r`I_1\approx\frac{307694.722}{\sqrt3\cdot400}`,
+    r`\approx444.12\,\mathrm{A}`,
+    r`400<444.12\le500\,\mathrm A`,
     r`I_1=\frac{1000\cdot \textcolor{#1d4e89}{S_1}}{\sqrt3\cdot \textcolor{#087066}{U_L}}`,
     r`I_1=\frac{1000\cdot \textcolor{#1d4e89}{307.694722}}{\sqrt3\cdot \textcolor{#087066}{400}}`
   ], book + "3 ו־6 · השוואה לזרם שלפני חיבור הסוללה",
@@ -99,6 +132,16 @@ export function springA23Proofs({key, book, rules, card, step}) {
     step("משווים לדרגות שבשאלון",
       "לפני השיפור נדרשו לפחות 500 אמפר לפי הרשימה. אחריו זרם העבודה קטן, ולכן מפסק שהתאים קודם מבחינת הזרם אינו דורש הגדלה מסיבה זו.",
       r`390.38<400<444.12<500`));
+
+  add(1, [
+    r`S_1=\frac{P}{\cos\varphi_1}`,
+    r`S_1\approx\frac{248.827333}{0.808682488}`,
+    r`\approx307.694722\,\mathrm{kVA}`
+  ], book + '6 · דרך הכיתה לשחזור היתר',
+    step('מתחילים במצב שאחרי החיבור','המפעל עדיין מבצע אותה עבודה. כופלים את ההספק המדומה החדש במקדם החדש כדי למצוא את הבסיס המשותף.',
+      r`P=S_2\cos\varphi_2\approx248.827333\,\mathrm{kW}`),
+    step('חוזרים לזווית המקורית','מחלקים את אותו בסיס במקדם הישן. הקוסינוס הישן קטן יותר ולכן היתר הישן ארוך יותר.',
+      r`S_1=P/\cos\varphi_1\approx307.69\,\mathrm{kVA}`));
 
   add(2, [
     r`P_{\rm off}=(\textcolor{#1d4e89}{n_A P_A}+\textcolor{#087066}{n_B P_B})\cdot \textcolor{#733b94}{k}`,

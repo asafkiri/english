@@ -194,7 +194,7 @@ function visual(view,d,parts) {
 
 // Borrow diagrams from the current worked part or classroom figure, preserving
 // their own controls. Do not duplicate document IDs inside the dialog.
-function borrow(el,src,state,setup,animate){
+export function borrow(el,src,state,setup,animate){
   const fig=src.cloneNode(true);
   fig.removeAttribute('id');
   fig.querySelectorAll('[id]').forEach(child=>child.removeAttribute('id'));

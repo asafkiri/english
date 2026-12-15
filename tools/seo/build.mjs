@@ -189,12 +189,12 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
   }
   const paperLabel = paper => paper.name + ' · ' + paper.year;
   const paperCodes = paper => 'שאלון ' + (paper.codes || [90624]).join(' / ');
-  const sourceLink = (paper, page, title = 'השאלון המקורי של מה״ט') => `<a href="${esc(paper.source + (page ? '#page=' + page : ''))}" target="_blank" rel="noopener noreferrer">${esc(title)}${page ? ' · עמ׳ ' + page : ''} ↗</a>`;
+  const sourceLink = (paper, page, title = 'השאלון המקורי של מה״ט') => `<a href="${esc(paper.source + (page ? '#page=' + page : ''))}" target="_blank" rel="noopener noreferrer">${paper.scanOnly ? 'צילום השאלה המקורית' : esc(title)}${page ? ' · עמ׳ ' + page : ''} ↗</a>`;
 
   function readingQuestion(paper, q, path, route) {
     const originals=(q.original || []).map((scan,i)=>{
-      const src=`content/exams/${paper.year}/originals/${paper.id}/q${q.number}-p${scan.page}.webp`;
-      const label=`${scan.caption || 'שאלה '+q.number} · עמ׳ ${scan.page} · ${paperLabel(paper)}`;
+      const src=paper.scanOnly ? `content/exams/${paper.year}/originals/${paper.id}/q${q.number}-original.webp` : `content/exams/${paper.year}/originals/${paper.id}/q${q.number}-p${scan.page}.webp`;
+      const label=`${scan.caption || 'שאלה '+q.number}${paper.scanOnly?'':` · עמ׳ ${scan.page}`} · ${paperLabel(paper)}`;
       return `<figure class="seo-original"><a href="${esc(localHref(path,src))}" target="_blank" rel="noopener noreferrer"><img src="${esc(localHref(path,src))}" alt="${esc(label)}" width="${scan.width}" height="${scan.height}" loading="${i?'lazy':'eager'}"></a><figcaption>${sourceLink(paper,scan.page,'השאלה במקור')} · לפתיחת התמונה בגודל מלא, לחצו עליה.</figcaption></figure>`;
     }).join('');
     const rawPath=`content/exams/${paper.year}/${paper.id}.json`;

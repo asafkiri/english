@@ -1,6 +1,6 @@
 import { withConcepts } from './exam-concepts.mjs?v=station23';
 import { enableConceptWindows } from './concept-window.mjs?v=visual4';
-import { attachFormulaSources } from './formula-sources.mjs?v=station23';
+import { attachFormulaSources } from './formula-sources.mjs?v=pf5';
 
 const root = '#/exams';
 const files = new Map();
@@ -78,6 +78,7 @@ function heading(title, caption) {
 }
 
 function sourceLink(paper, page, continuation = false) {
+  if (paper.scanOnly) return `<a class="bank-source" href="${paper.source}" target="_blank" rel="noopener noreferrer">צילום השאלה המקורית ↗</a>`;
   const href = paper.source + (page ? '#page=' + page : '');
   return `<a class="bank-source" href="${href}" target="_blank" rel="noopener noreferrer">${page ? (continuation ? 'המשך · עמ׳ ' : 'השאלה במקור · עמ׳ ') + page : 'פתיחת השאלון המקורי'} ↗</a>`;
 }
@@ -109,7 +110,7 @@ function paperList(catalog, search = '') {
   return years.map(year => `<section><h2 class="list-title">${year}</h2>
     <div class="bank-grid${search ? '' : ' bank-sittings'}">${catalog.papers.filter(p => p.year === year).map(p =>
       `<a class="card bank-choice${search ? ' bank-paper-result' : ''}" href="${root}/${paperPath(p)}${searchSuffix(search)}">${sittingLabel(p.name)}
-      ${search ? `<span class="muted small">${paperCodes(p)}</span><span class="small muted">מספר מלא: <bdi>${escapeHTML(paperNumber(p))}</bdi></span>` : ''}</a>`).join('')}</div></section>`).join('');
+      ${search ? `<span class="muted small">${paperCodes(p)}</span>${paperNumber(p) ? `<span class="small muted">מספר מלא: <bdi>${escapeHTML(paperNumber(p))}</bdi></span>` : ''}` : ''}</a>`).join('')}</div></section>`).join('');
 }
 
 function paperSearchResults(catalog, value) {
@@ -221,10 +222,10 @@ function topicLinks(q, labels) {
 
 function originalPages(paper, q) {
   return q.original.map(({page, width, height, caption}, i) => {
-    const src = `content/exams/${paper.year}/originals/${paper.id}/q${q.number}-p${page}.webp`;
-    const label = `${caption || 'שאלה ' + q.number} · עמ׳ ${page} בשאלון`;
+    const src = paper.scanOnly ? `content/exams/${paper.year}/originals/${paper.id}/q${q.number}-original.webp` : `content/exams/${paper.year}/originals/${paper.id}/q${q.number}-p${page}.webp`;
+    const label = paper.scanOnly ? `צילום שאלה ${q.number}` : `${caption || 'שאלה ' + q.number} · עמ׳ ${page} בשאלון`;
     return `<a class="bank-page" href="${src}" aria-label="הגדלת ${label}">
-      <span class="bank-page-tools"><span>${caption ? caption + ' · ' : ''}עמ׳ ${page} בשאלון מה״ט</span><span>הגדלה</span></span>
+      <span class="bank-page-tools"><span>${paper.scanOnly ? label : `${caption ? caption + ' · ' : ''}עמ׳ ${page} בשאלון מה״ט`}</span><span>הגדלה</span></span>
       <img src="${src}" width="${width}" height="${height}" alt="${label} · ${paperLabel(paper)}" loading="${i ? 'lazy' : 'eager'}"></a>`;
   }).join('');
 }

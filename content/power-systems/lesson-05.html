@@ -6,6 +6,17 @@
   כל הפניה לספר או לנוסחאון שבסיכום נשמרת כאן. 1 = לפני הפיצוי, 2 = אחרי הפיצוי.
 -->
 
+<button type="button" class="fault-launch" id="first-steps" data-power-factor-intro data-title="שיעור פרטי · שיפור מקדם הספק" data-keywords="שיעור פרטי 5 · שיפור מקדם הספק · קיזוז · קיבול · פריקת קבל · מפעל סוללות · קיץ 2019 שאלה 6 · אביב 2023 שאלה 1" aria-haspopup="dialog">
+  <svg class="fault-play" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M6 4.6c0-1.3 1.4-2.1 2.5-1.4l12 7.4a1.65 1.65 0 0 1 0 2.8l-12 7.4C7.4 21.5 6 20.7 6 19.4Z"/>
+  </svg>
+  <span class="fault-invite">
+    <strong>שיעור פרטי</strong>
+    <span>שני תרגילי הכיתה · מפריקת קבל ועד בחירת המפסק הראשי</span>
+  </span>
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+</button>
+
 <section id="idea" data-title="אותה עבודה, פחות זרם: P, Q ו־S">
   <h2>שיפור מקדם הספק: אותה עבודה, פחות זרם</h2>
   <p class="lead">אותה עבודה במתקן, פחות זרם מהרשת: זה הרעיון בשיפור מקדם ההספק.</p>
@@ -529,163 +540,50 @@
   <p class="small muted">הרחבה לפי ABB <a class="ref" href="#sources">[מ4]</a>; הסיכון שבפיצוי יתר לפי Schneider <a class="ref" href="#sources">[מ2–מ3]</a>. זה הסבר משלים וגרף איכותי, ולא תמלול של הלוח או עקומת יצרן.</p>
 </section>
 
-<section id="ex1" data-title="דוגמה 1: השאלה ודרך הפתרון">
-  <h2>דוגמה 1 | השאלה ודרך הפתרון</h2>
-  <p class="source">שאלון 90624, קיץ 2019 (תשע״ט), מועד א׳, שאלה 6</p>
-  <div class="exam" id="ex1-question">
-    <div class="exam-label">השאלה</div>
-    <p>מקדם ההספק בקו הזינה של לוח ראשי הוא <span class="tex">\cos\varphi_1 = 0.78</span>. מחברים סוללת קבלים תלת־מופעית ללוח הראשי כדי להבטיח שמקדם ההספק בקו הזינה יהיה <span class="tex">\cos\varphi_2 = 0.92</span>.</p>
-    <p>שלושת הקבלים המופעיים של הסוללה מחוברים בחיבור ״משולש״. סוללת הקבלים מצוידת בנגדי פריקה מופעיים בעלי התנגדות <span class="tex">R = 62.5\,\text{k}\Omega</span>. הנגדים גורמים לירידת המתח בהדקים של הקבלים ל־50V תוך חמש דקות מרגע ניתוק הסוללה ממקור הזינה. מתח הזינה של הלוח הוא <span class="tex">U = 400\,\text{V}</span>, ותדר הרשת <span class="tex">f = 50\,\text{Hz}</span>.</p>
-    <p>ידוע ש־<span class="tex">U_0 = 566\,\text{V}</span> הוא המתח בתחילת הפריקה, ו־<span class="tex">U_C = 50\,\text{V}</span> הוא המתח על הקבל כעבור 5 דקות.</p>
-    <ol class="parts">
-      <li><span class="part-letter">א.</span> אילו שיטות קיזוז מוכרות? הסבירו בקצרה כל אחת מהן. <span class="pts">8 נק׳</span></li>
-      <li><span class="part-letter">ב.</span> חשבו את ההספק של סוללת הקבלים. <span class="pts">7 נק׳</span></li>
-      <li><span class="part-letter">ג.</span> חשבו את ההספק הפעיל שמועבר בקו הזינה אל הלוח. <span class="pts">3 נק׳</span></li>
-      <li><span class="part-letter">ד.</span> ידוע שעודף הספק קיבולי גורם לעליית המתח במתקן. כיצד עליית המתח משפיעה על מנועי ההשראה במתקן? <span class="pts">2 נק׳</span></li>
-    </ol>
+<section id="ex1" data-title="תרגיל 1 · קיץ 2019 א׳ · שאלה 6">
+  <h2>תרגיל 1 · מפריקת קבל להספק המתקן</h2>
+  <p id="ex1-question" class="lead">קיץ 2019 מועד א׳ · שאלה 6 · כל ארבעת הסעיפים נפתרו בכיתה. באיזה נתון אפשר להתחיל כשגם הספק הקבלים וגם ההספק הפעיל חסרים?</p>
+  <div class="bank-exercise" data-exam-question="2019-summer-a-6"></div>
+  <p id="ex1-a">בסעיף א׳ החליטו <a href="#placement">איפה מחובר הקבל</a>. בסעיף ב׳ בררו <a href="#star-delta">מה המתח על כל ענף</a>.</p>
+  <div id="ex1-b">
+    <p id="ex1-plan">רמז לסעיף ב׳ · חפשו בנוסחאון, עמ׳ 16, קשר שכולל את זמן הפריקה ואת הנגד.</p>
+    <p id="ex1-capacitance"><span id="ex1-voltage">כשעוברים מפריקה להספק משתנה משמעות המתח.</span> <a id="ex1-qc" href="#five-minutes">זמן הפריקה בשאלה ובספר</a></p>
+    <button type="button" class="btn" data-fault-step="1b" id="pf-discharge" data-title="שיעור פרטי · מפריקה לקיבול" aria-haspopup="dialog">תרגול מודרך · מפריקה לקיבול</button>
   </div>
-  <p class="small muted">בשאלה כתוב ״ירידת מתח של 50(V)״; לפי הנתונים <span class="tex">U_0</span> ו־<span class="tex">U_C</span>, המתח יורד מ־566V <strong>ל־</strong>50V.</p>
-  <div class="part" id="ex1-a">
-    <h3><span class="step">א</span> שלוש שיטות קיזוז</h3>
-    <p><strong>יחידנית:</strong> קבל לצרכן מסוים. <strong>קבוצתית:</strong> סוללה בלוח משנה לקבוצת עומסים. <strong>מרכזית:</strong> סוללה בלוח הראשי; זו השיטה שבשאלה. הפירוט <a href="#placement">בפרק על מיקום הקבלים</a>.</p>
-  </div>
-  <p class="callout" id="ex1-plan"><strong>איך מתחילים?</strong> ההספק הפעיל אינו נתון. לכן הולכים בשרשרת:</p>
-  <div class="chip-flow"><span>נתוני הפריקה</span><span class="arr">←</span><span>קיבול של קבל יחיד</span><span class="arr">←</span><span>הספק הסוללה</span><span class="arr">←</span><span>ההספק הפעיל</span></div>
-</section>
-
-<section id="ex1-b" data-title="דוגמה 1, סעיף ב׳: מפריקה להספק הסוללה">
-  <h2>דוגמה 1, סעיף ב׳ | מפריקה להספק הסוללה</h2>
-  <p class="lead">מוצאים תחילה את הקיבול של קבל אחד, ואז את ההספק של שלושתם.</p>
-  <p><strong>נתונים לחישוב:</strong> <span class="tex">R = 62.5\,\text{k}\Omega = 62{,}500\,\Omega</span>; <span class="tex">t = 5\,\text{min} = 300\,\text{s}</span>; <span class="tex">U_0 = 566\,\text{V}</span>; <span class="tex">U_c = 50\,\text{V}</span>.</p>
-  <h3 id="ex1-capacitance"><span class="step">1</span> הקיבול של קבל יחיד</h3>
-  <p>נוסחת הפריקה קושרת בין הנתונים לבין הקיבול המבוקש. מבודדים את C:</p>
-  <div class="tex-block">\begin{aligned} R &amp;= -\frac{t}{C \ln(U_c/U_0)} \\ \Longrightarrow\; C &amp;= -\frac{t}{R \ln(U_c/U_0)} \end{aligned}</div>
-  <div class="tex-block">C = -\frac{300}{62{,}500 \ln(50/566)} = 0.00197810\,\text{F}</div>
-  <div class="result"><div class="tex-block">C = 1.97810\,\text{mF} = 1978.10\,\mu\text{F}</div></div>
-  <p><strong>זה הקיבול של כל קבל.</strong> במחשבון: <bdi dir="ltr">(-300) ÷ (62500 × ln(50 ÷ 566))</bdi>. משתמשים ב־ln, ומקיפים את כל המכנה בסוגריים. הלוגריתם שלילי, ולכן המינוס שלפני השבר נותן קיבול חיובי.</p>
-  <h3 id="ex1-qc"><span class="step">2</span> ההספק של שלושת הקבלים</h3>
-  <p>החיבור הוא <strong>משולש</strong>: כל קבל מקבל 400V יעיל. התדר 50Hz, ולכן:</p>
-  <div class="tex-block">Q_C = 3\omega C U_{ph}^2 = 3 \cdot 2\pi f \cdot C \cdot U_{ph}^2</div>
-  <div class="tex-block">\begin{aligned} Q_C &amp;= 3 \cdot 2\pi \cdot 50 \cdot 0.0019780999 \cdot 400^2 \end{aligned}</div>
-  <div class="result"><div class="tex-block">Q_C = 298{,}290.44\,\text{VAr} = 298.290\,\text{kVAr}</div></div>
-  <p class="callout" id="ex1-voltage"><strong>איזה מתח מציבים?</strong> בפריקה: 566V, מתח ההתחלה הנתון. בהספק הסוללה: 400V יעיל, המתח על כל קבל במשולש.</p>
-  <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 16: ״נגדי פריקה״; ״הספק וקיבול של סוללת קבלים״. נוסחת הקיבול מתקבלת מבידוד אלגברי.</p>
-</section>
-
-<section id="ex1-cd" data-title="דוגמה 1, סעיפים ג׳–ד׳: ההספק הפעיל והשפעת המתח">
-  <h2>דוגמה 1, סעיפים ג׳–ד׳ | ההספק הפעיל והשפעת המתח</h2>
-  <p class="lead">עכשיו ידוע הספק הפיצוי, ואפשר למצוא את ההספק הפעיל.</p>
-  <div class="part" id="ex1-c">
-    <h3><span class="step">ג</span> ההספק הפעיל של המתקן</h3>
-    <p><strong>נמצא:</strong> <span class="tex">Q_C = 298.290\,\text{kVAr}</span>. <strong>נתון:</strong> מקדמי ההספק 0.78 לפני ו־0.92 אחרי. בפיצוי האידיאלי, ההספק הפעיל P נשאר קבוע.</p>
-    <div class="tex-block">\begin{aligned} Q_C &amp;= P(\tan\varphi_1 - \tan\varphi_2) \\ \Longrightarrow\; P &amp;= \frac{Q_C}{\tan\varphi_1 - \tan\varphi_2} \end{aligned}</div>
-    <div class="tex-block">\begin{gathered} \varphi_1 = \cos^{-1}(0.78) = 38.7394^\circ \\ \varphi_2 = \cos^{-1}(0.92) = 23.0739^\circ \end{gathered}</div>
-    <div class="result"><div class="tex-block">\begin{aligned} P &amp;= \frac{298.2904377}{0.8022814281 - 0.4259982161} \\ &amp;= 792.73\,\text{kW} \end{aligned}</div></div>
-    <p class="note" id="ex1-calc"><strong>במחשבון:</strong> מצב DEG, ואז SHIFT ואחריו cos, כדי למצוא את הזוויות. אין להציב 0.78 או 0.92 ישירות בתוך tan: אלה ערכי קוסינוס, לא זוויות. משאירים את מלוא הדיוק עד התוצאה הסופית.</p>
-    <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 16: ״שיפור מקדם הספק, הספק הקבל״. בידוד P מתוך נוסחת הפיצוי.</p>
-    <p class="callout"><strong>לעומת הרישום בלוח:</strong> עיגול הקיבול ל־1.978mF נותן 298.275kVAr. בלוח נרשם <span class="tex">P = 792.48\,\text{kW}</span>; חישוב בלי עיגול ביניים נותן 792.73kW. יש אי־התאמה מספרית קטנה ברישום, והשיטה זהה.</p>
-  </div>
-  <div class="part" id="ex1-d">
-    <h3><span class="step">ד</span> כיצד עליית המתח משפיעה על מנוע השראה?</h3>
-    <p><strong>תשובת המרצה, כפי שתועדה:</strong> עודף פיצוי קיבולי עלול להעלות את מתח המתקן. מתח גבוה מהנקוב על מנועי ההשראה עלול לגרום להתחממות הסלילים.</p>
-    <p><strong>הסבר משלים:</strong> בתדר קבוע, מתח גבוה מדי עלול להגדיל את השטף ואת זרם המגנוט, לקרב את הליבה לרוויה ולהגדיל הפסדים וחימום. לכן אין להסיק כאן אוטומטית ש״המתח עולה ולכן הזרם יורד״. ההרחבה והמקור <a href="#motor-overvoltage">בפרק על המנועים</a>.</p>
+  <div id="ex1-cd">
+    <p id="ex1-c"><span id="ex1-calc">בסעיף ג׳ שומרים את הקיבול במחשבון עד סוף החישוב.</span> בפתרון המלא מופיעה השוואה לרישום בלוח.</p>
+    <p id="ex1-d">להעמקה בסעיף ד׳ · <a href="#motor-overvoltage">עליית המתח במנוע והתחממות הסלילים</a></p>
   </div>
 </section>
 
-<section id="ex2" data-title="דוגמה 2: השאלה">
-  <h2>דוגמה 2 | השאלה</h2>
-  <p class="source">שאלון 90624, אביב 2023 (תשפ״ג), מועד א׳, שאלה 1</p>
-  <div class="exam" id="ex2-question">
-    <div class="exam-label">השאלה</div>
-    <p>מפעל לייצור סוללות שנמצא באשדוד מקבל הזנה תלת־מופעית במתח 400V. כדי לשפר את מקדם ההספק של המפעל ל־0.92 מפגר (בעבודה מקסימלית של המפעל), חוברה סוללת קבלים תלת־מופעית במתח 400V ובהספק נקוב של 75kVAr. אחרי חיבור הסוללה ידוע שההספק הראקטיבי של המפעל הוא כ־106kVAr.</p>
-    <ol class="parts">
-      <li><span class="part-letter">א.</span> מה יהיה ההספק המדומה המקסימלי של המפעל אחרי חיבור סוללת הקבלים? <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ב.</span> מה היה גורם ההספק של המפעל לפני שחוברה סוללת הקבלים החדשה (במשטר עבודה מקסימלי)? <span class="pts">5 נק׳</span></li>
-      <li><span class="part-letter">ג.</span> מה היה ההספק המדומה המקסימלי של המפעל לפני חיבור סוללת הקבלים? <span class="pts">2 נק׳</span></li>
-      <li><span class="part-letter">ד.</span> מה יהיה ההספק של סוללת הקבלים שנדרשת כדי לשפר את מקדם ההספק של המפעל ל־0.92 מפגר (בעבודה מקסימלית של המפעל), אם קיימות סוללות קבלים במתח של 480V בלבד? <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ה.</span> למפעל יש מפסק זרם ראשי עם הגנות תרמו־מגנטיות. מה הגודל המינימלי של המפסק הראשי אחרי התקנת סוללת הקבלים? האם היה צורך להגדיל את המפסק הראשי של המתקן אחרי חיבור הסוללה? נמקו. <span class="pts">5 נק׳</span></li>
-    </ol>
-    <p class="small muted">ערכים נקובים של מפסקים אוטומטיים בשאלה: 2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 400, 500, 630, 800, 1000 ו־1250 אמפר.</p>
+<section id="ex2" data-title="תרגיל 2 · אביב 2023 א׳ · שאלה 1">
+  <h2>תרגיל 2 · מה השתנה במפעל הסוללות?</h2>
+  <p class="lead" id="ex2-question">אביב 2023 מועד א׳ · שאלה 1 · כל חמשת הסעיפים נפתרו בכיתה. הפעם נתוני המפעל מתארים את המצב שאחרי החיבור.</p>
+  <div class="bank-exercise" data-exam-question="2023-spring-a-1"></div>
+  <div id="ex2-ab">
+    <p id="ex2-key"><span id="ex2-a">סמנו 1 לפני החיבור ו־2 אחריו.</span> <span id="ex2-b">הבסיס המשותף לשני משולשי ההספקים הוא ההספק הפעיל.</span></p>
+    <p id="ex2-q1">בחזרה למצב הקודם מחזירים לגובה את החלק שקיזזו הקבלים. <span id="ex2-complex">בכתיבה מרוכבת הבסיס הוא החלק הממשי והגובה הוא החלק המדומה.</span></p>
+    <button type="button" class="btn" data-fault-step="2b" id="pf-before" data-title="שיעור פרטי · שחזור מקדם ההספק" aria-haspopup="dialog">תרגול מודרך · חזרה למצב שלפני הפיצוי</button>
   </div>
-  <p class="callout" id="ex2-key"><strong>המפתח לפתרון:</strong> 106kVAr הוא ההספק ההיגבי שנותר <strong>אחרי</strong> הפיצוי. את המצב שלפני משחזרים ממנו, תוך שמירה על אותו הספק פעיל.</p>
-</section>
-
-<section id="ex2-ab" data-title="דוגמה 2, סעיפים א׳–ב׳: מהמצב שאחרי למצב שלפני">
-  <h2>דוגמה 2, סעיפים א׳–ב׳ | מהמצב שאחרי למצב שלפני</h2>
-  <p class="lead">הקבלים מקטינים את ההספק ההיגבי נטו; במודל, ההספק הפעיל נשאר קבוע.</p>
-  <p><strong>נתונים:</strong> <span class="tex">U = 400\,\text{V}</span>; <span class="tex">\cos\varphi_2 = 0.92</span> מפגר; <span class="tex">Q_2 = 106\,\text{kVAr}</span> אחרי הפיצוי; <span class="tex">Q_C = 75\,\text{kVAr}</span> של הסוללה, ב־400V.</p>
-  <div class="part" id="ex2-a">
-    <h3><span class="step">א</span> ההספק המדומה אחרי חיבור הסוללה</h3>
-    <p>ידועים <span class="tex">Q_2</span> והזווית. בוחרים בסינוס, שמקשר בין הניצב שמול הזווית, Q, לבין היתר S:</p>
-    <div class="tex-block">\varphi_2 = \cos^{-1}(0.92) = 23.073918^\circ</div>
-    <div class="result"><div class="tex-block">\begin{aligned} S_2 &amp;= \frac{Q_2}{\sin\varphi_2} = \frac{106}{\sin(23.073918^\circ)} \\ &amp;= 270.464\,\text{kVA} \end{aligned}</div></div>
-    <p class="small muted">במחשבון, במצב DEG: <bdi dir="ltr">106 ÷ sin(cos⁻¹(0.92))</bdi>. אין צורך לעגל את הזווית באמצע.</p>
-  </div>
-  <div class="part" id="ex2-b">
-    <h3><span class="step">ב</span> מקדם ההספק לפני חיבור הסוללה</h3>
-    <p id="ex2-q1"><strong>משחזרים את ההספק ההיגבי:</strong> אם נשארו 106 אחרי שקוזזו 75, קודם היו:</p>
-    <div class="tex-block">Q_1 = Q_2 + Q_C = 106 + 75 = 181\,\text{kVAr}</div>
-    <p><strong>מוצאים את P מהמצב שאחרי:</strong> זה גם ההספק הפעיל במצב שלפני, כי הפיצוי האידיאלי אינו משנה אותו.</p>
-    <div class="tex-block">\begin{aligned} P &amp;= S_2 \cos\varphi_2 = 270.464492 \cdot 0.92 \\ &amp;= 248.827333\,\text{kW} \end{aligned}</div>
-    <p id="ex2-complex"><strong>הכתיבה המרוכבת של המרצה:</strong> <span class="tex">\underline{S}_2 = P + jQ_2 \approx (248.827 + j106)\,\text{kVA}</span>. האות j מציינת רכיב מאונך. זו אינה הוראה לחבר 106 + 248.827 כדי לקבל את גודל ההספק המדומה.</p>
-    <p>ידועים שני הניצבים במשולש הישן. טנגנס הפוך (SHIFT ואחריו tan) נותן זווית, וקוסינוס מחזיר את מקדם ההספק:</p>
-    <div class="tex-block">\begin{aligned} \varphi_1 &amp;= \tan^{-1}\left(\frac{Q_1}{P}\right) = \tan^{-1}\left(\frac{181}{248.827333}\right) \\ &amp;= 36.032594^\circ \end{aligned}</div>
-    <div class="result"><div class="tex-block">\begin{aligned} \cos\varphi_1 &amp;= \cos(36.032594^\circ) \\ &amp;= 0.808682 \approx 0.809 \end{aligned}</div></div>
-    <p><strong>תשובה:</strong> מקדם ההספק המקורי הוא 0.809 בקירוב, מפגר. הוא נמוך מ־0.92 שאחרי השיפור, וזה הכיוון ההגיוני.</p>
-    <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 6: קשרי ההספקים ומשולש ההספקים; עמ׳ 16: מאזן הפיצוי <span class="tex">Q_C = Q_1 - Q_2</span>.</p>
+  <div id="ex2-cd">
+    <p id="ex2-c"><span id="ex2-s1">הסוללה מקזזת את הרכיב האנכי. אורך היתר משתנה בהתאם לזווית החדשה.</span> <a id="ex2-d" href="#rated-voltage">איך קוראים את מתח הלוחית בסעיף ד׳?</a></p>
   </div>
 </section>
 
-<section id="ex2-cd" data-title="דוגמה 2, סעיפים ג׳–ד׳: ההספק המקורי ודירוג הסוללה">
-  <h2>דוגמה 2, סעיפים ג׳–ד׳ | ההספק המקורי ודירוג הסוללה</h2>
-  <p class="lead">מחשבים את המצב שלפני הפיצוי, ובוחרים דירוג שמתאים למתח העבודה.</p>
-  <div class="part" id="ex2-c">
-    <h3><span class="step">ג</span> ההספק המדומה לפני חיבור הסוללה</h3>
-    <p><strong>נמצא:</strong> <span class="tex">P = 248.827333\,\text{kW}</span> ומקדם הספק 0.808682488. לפי דרך המרצה:</p>
-    <div class="result" id="ex2-s1"><div class="tex-block">\begin{aligned} S_1 &amp;= \frac{P}{\cos\varphi_1} = \frac{248.827333}{0.808682488} \\ &amp;= 307.695\,\text{kVA} \end{aligned}</div></div>
-    <p>בדיקת פיתגורס נותנת אותו ערך: <span class="tex">S_1 = \sqrt{P^2 + Q_1^2}</span>. <strong>לא מחסרים 75 ישירות מ־S:</strong> הקבלים מקזזים את Q, ואז מחשבים את היתר מחדש.</p>
-    <figure class="figure narrow">
-      <figcaption>אותו בסיס. גובה קטן יותר. יתר קצר יותר.</figcaption>
-      <svg class="dia" viewBox="0 0 340 212" role="img" aria-label="שני משולשי הספקים עם אותו בסיס P של 248.83 קילוואט: לפני הפיצוי Q1 של 181 קילוואר ו־S1 של כ־307.69 קילוולט־אמפר; אחרי הפיצוי של 75 קילוואר נשארים Q2 של 106 ו־S2 של כ־270.46">
-      <line class="vec-s" x1="30" y1="182" x2="229.1" y2="37.2"/>
-      <line class="s2-line" x1="30" y1="182" x2="229.1" y2="97.2"/>
-      <line class="vec-p" x1="30" y1="182" x2="229.1" y2="182"/>
-      <line class="vec-q" x1="229.1" y1="182" x2="229.1" y2="97.2"/>
-      <line class="qc-seg" x1="229.1" y1="97.2" x2="229.1" y2="37.2"/>
-      <path class="right" d="M217.1 182 V170 H229.1"/>
-      <text class="vec-p-text" x="129.5" y="204" text-anchor="middle">P = 248.83 kW</text>
-      <text class="vec-q-text" x="239.1" y="144.6">Q₂ = 106 kVAr</text>
-      <text class="qc-text" x="239.1" y="72.2">Q<tspan baseline-shift="sub" font-size="10">C</tspan> = 75 kVAr</text>
-      <text class="vec-s-text" x="72" y="92" text-anchor="middle">S₁ ≈ 307.69 kVA</text>
-      <text class="s2-text" x="142" y="168" text-anchor="middle">S₂ ≈ 270.46 kVA</text>
-    </svg>
-      <figcaption class="small muted">לפני הפיצוי הגובה המלא הוא <span class="tex">Q_1 = Q_2 + Q_C = 181\,\text{kVAr}</span>.</figcaption>
-    </figure>
-    <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 6: קשרי הספקים. בדיקת השורש היא פיתגורס.</p>
-  </div>
-  <div class="part" id="ex2-d">
-    <h3><span class="step">ד</span> איזו סוללה מדורגת ל־480V דרושה?</h3>
-    <p>נדרשים 75kVAr בפועל ברשת של 400V, אבל הדירוג של הסוללות הזמינות ניתן ב־480V.</p>
-    <div class="tex-block">Q_{400} = Q_{480}\left(\frac{400}{480}\right)^2</div>
-    <p>מבודדים את הדירוג המבוקש <span class="tex">Q_{480}</span>: מחלקים ביחס בריבוע, או כופלים ביחס ההפוך:</p>
-    <div class="result"><div class="tex-block">Q_{480} = 75\left(\frac{480}{400}\right)^2 = 108\,\text{kVAr}</div></div>
-    <p class="callout"><strong>בחירה:</strong> סוללה בדירוג 108kVAr ב־480V (באותו חיבור ותדר). <strong>בדיקה:</strong> <span class="tex">108 \times (400/480)^2 = 75\,\text{kVAr}</span>.</p>
-    <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 16: ״חיבור קבל למתח השונה מהמתח הנקוב״. ההסבר <a href="#rated-voltage">בפרק על המתח הנקוב</a>.</p>
-  </div>
-</section>
-
-<section id="ex2-e" data-title="דוגמה 2, סעיף ה׳: המפסק הראשי ומבטח הקבלים">
-  <h2>דוגמה 2, סעיף ה׳ | המפסק הראשי ומבטח הקבלים</h2>
-  <p class="lead">שני מעגלים שונים, ולכן שני זרמים ושתי בחירות.</p>
-  <h3 id="ex2-breaker">בחירת המפסק הראשי לפי רשימת השאלה</h3>
-  <p>במערכת תלת־פאזית מאוזנת משתמשים ב־<span class="tex">I = S/(\sqrt{3}\,U)</span>. מציבים מתח <strong>שלוב</strong>, וממירים kVA ל־VA:</p>
-  <div class="tex-block">\begin{aligned} I_1 &amp;= \frac{307.694722 \cdot 1000}{\sqrt{3} \cdot 400} = 444.12\,\text{A} &amp;&amp;\Longrightarrow\; 500\,\text{A} \\ I_2 &amp;= \frac{270.464492 \cdot 1000}{\sqrt{3} \cdot 400} = 390.38\,\text{A} &amp;&amp;\Longrightarrow\; 400\,\text{A} \end{aligned}</div>
-  <div class="result"><p>תשובת סעיף ה׳: לפני הפיצוי נבחר 500A; אחריו, המינימום לפי רשימת השאלה הוא 400A, בהנחה ששאר תנאי ההגנה מתקיימים. אין צורך להגדיל את המפסק הקיים, ואין מכאן הוראה אוטומטית להחליף אותו במפסק קטן יותר.</p></div>
-  <p class="small muted">קשר הזרם נובע מהספק תלת־פאזי מאוזן ומהקשרים בין מתחי המופע והקו: נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־6. הבחירה היא מתוך הרשימה שבשאלה.</p>
+<section id="ex2-e" data-title="הרחבה · מפסק ראשי ומבטח קבלים">
+  <h2>איזה זרם עובר בכל מפסק?</h2>
+  <p class="lead" id="ex2-breaker">סעיף ה׳ עוסק בזרם שמגיע מהרשת למפעל כולו. אם המפסק הקיים מתאים לזרם שלפני הפיצוי, ירידת הזרם אינה מחייבת להקטין אותו.</p>
   <h3 id="ex2-fuse">הרחבה: מבטח למעגל הזינה של הקבלים</h3>
   <p>זה חישוב נפרד מסעיף ה׳, עבור <strong>הסוללה המקורית בשאלה</strong>: 75kVAr בדירוג 400V. מתחילים מהזרם הנקוב של הסוללה; החישוב אינו מתייחס לסוללה החלופית בדירוג 108kVAr / 480V מסעיף ד׳.</p>
-  <div class="tex-block">I_C = \frac{Q_C}{\sqrt{3}\,U} = \frac{75{,}000}{\sqrt{3} \cdot 400} = 108.25\,\text{A}</div>
-  <div class="result"><div class="tex-block">1.43\,I_C = 154.80\,\text{A} \;\Longrightarrow\; 160\,\text{A}</div></div>
+  <div data-pf-eq="branchVar"><div class="tex-block">Q_C=75\cdot1000=75000\,\mathrm{var}</div></div>
+  <div data-pf-eq="branchI">
+    <div class="tex-block">I_C=\frac{Q_C}{\sqrt{3}\cdot U}</div>
+    <div class="tex-block">I_C=\frac{75000}{\sqrt{3}\cdot400}\approx108.25\,\mathrm A</div>
+  </div>
+  <div class="result" data-pf-eq="fuse">
+    <div class="tex-block">1.43 I_C\approx1.43\cdot108.2532</div>
+    <div class="tex-block">\approx154.80\,\mathrm A\quad\Rightarrow160\,\mathrm A</div>
+  </div>
   <p><strong>המקדם 1.43 חל כאן על בחירת המבטח של מעגל הקבל.</strong> אין להכפיל בו אוטומטית את הזרם של המפסק הראשי.</p>
   <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 16: ״זרם בקבל״. ספר חוק ותקנות החשמל, עמ׳ 193: תקנות החשמל (מעגלים סופיים הניזונים במתח עד 1000 וולט), התשמ״ה–1984, פרק ה׳, תקנה 46(א).</p>
   <p class="callout"><strong>בדיקת היגיון מעשית:</strong> אם הפיצוי מתנתק והעומס המלא נשאר, הזרם הראשי עשוי לחזור לכ־444A. לכן החלפת מפסק קיים מחייבת בדיקה של מצבי העבודה, הכבלים וההגנות, ולא רק הסתכלות על הזרם אחרי הפיצוי.</p>
@@ -879,7 +777,7 @@
   {
     "q": "בדוגמה 2, האם ההספק המדומה לפני הפיצוי הוא 270.46 + 75 kVA?",
     "a": false,
-    "explain": "לא. הקבלים מקזזים את Q, לא את S. מחשבים את היתר מחדש: \\(S_1 = \\sqrt{P^2 + Q_1^2} \\approx 307.69\\,\\text{kVA}\\).",
+    "explain": "הפיצוי משנה את גובה המשולש. את ההספק המדומה המקורי מוצאים מחלוקת ההספק הפעיל במקדם ההספק המקורי, או מהגודל בהצגה הקוטבית.",
     "ref": "ex2-s1"
   },
   {
