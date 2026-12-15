@@ -280,12 +280,12 @@ function capacitorScene(m) {
   // The second row shows a signed vector subtraction, not a stack of
   // positive magnitudes. Crossing the zero line therefore means leading Q.
   const left=Math.min(0,m.qLoad-m.qDelta),right=Math.max(m.qLoad,0);
-  const map=x=>43+272*(x-left)/(right-left||1);
+  const map=x=>43+190*(x-left)/(right-left||1);
   const zero=map(0),load=map(m.qLoad),net=map(m.qNet);
   drawing+=`<path class="ns-q-axis" d="M${zero} 187V266"/>
     ${text(zero,282,'0','ns-small')}
-    ${text(340,189,'עומסים','ns-small','end','rtl')}
-    ${text(340,234,'אחרי הפיצוי','ns-small','end','rtl')}`;
+    ${text(340,208,'עומסים','ns-small','end','rtl')}
+    ${text(340,255,'אחרי הפיצוי','ns-small','end','rtl')}`;
   drawing+=arrow(point(zero,204),point(load,204),'ns-q-load');
   drawing+=text((zero+load)/2,198,`${fixed(m.qLoad)} kvar`,'ns-q-load ns-small');
   drawing+=arrow(point(load,225),point(net,225),'ns-q-cap',true);
