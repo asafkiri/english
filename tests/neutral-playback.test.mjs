@@ -212,9 +212,28 @@ test('the private question shows only original scans in order and leaves scroll,
   assert.equal(popup(),null);
 });
 
+test('Back and Next share the bottom row and move one step across section boundaries',async()=>{
+  const h=await player(), nav=h.get('.nt-dock .fi-step-nav');
+  const back=h.get('[data-back]'), next=h.get('.fi-next');
+  assert.equal(nav.children.length,2);
+  assert.equal(nav.children[0],back);
+  assert.equal(nav.children[1],next);
+  assert.equal(back.disabled,true);
+  await next.click();
+  assert.equal(back.disabled,false);
+  await back.click();
+  assert.equal(back.disabled,true);
+  await h.get('select').change('1b');
+  await back.click();
+  assert.deepEqual(h.state(),{part:'1a',step:3,rows:3});
+  await next.click();
+  assert.deepEqual(h.state(),{part:'1b',step:1,rows:1});
+});
+
 test('the question button supplies its single-row layout even in a tab with the older three-column stylesheet',async()=>{
   const h=await player();
-  assert.equal(h.get('.fi-top').children.length,4);
+  assert.equal(h.get('.fi-top').children.length,3);
+  assert.equal(h.get('.fi-top [data-back]'),null);
   const css=h.head.querySelector('style').textContent;
   assert.match(css,/\.fault-intro \.fi-top\s*\{[^}]*display:\s*flex;[^}]*flex-wrap:\s*nowrap/);
   assert.match(css,/\.fi-top \.fi-count\s*\{[^}]*white-space:\s*nowrap/);

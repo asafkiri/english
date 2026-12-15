@@ -1,4 +1,4 @@
-import { questionButton, openQuestion } from './private-question.mjs?v=2';
+import { questionButton, openQuestion, stepNavigation } from './private-question.mjs?v=3';
 import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=2';
 import { scanView, phasorView } from './neutral-scans.mjs?v=2';
 import { createNeutralScene, updateNeutralScene, finishNeutralScene } from './neutral-scenes.mjs?v=2';
@@ -38,7 +38,6 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
   dialog.innerHTML = `
     <div class="fi-top">
       ${questionButton}
-      <button type="button" data-back>חזרה</button>
       <label class="fi-jump"><span class="fi-count"></span> ▾
         <select aria-label="מעבר בין תרגילים וסעיפים">${exercises.map((ex,i)=>`
           <optgroup label="תרגיל ${i+1} · ${ex.name}">${chapters.filter(c=>c.id===ex.id).map(c=>
@@ -65,7 +64,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
         ${renderVisual?'<button type="button" data-motion>עצירת המחשה</button>':''}
         <button type="button" data-replay>מהתחלה ↻</button>
       </div>
-      <button type="button" class="btn fi-next"></button>
+      ${stepNavigation}
     </div>`;
   const get = selector=>dialog.querySelector(selector);
   const jump=get('select'), back=get('[data-back]'), next=get('.fi-next');
