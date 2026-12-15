@@ -88,6 +88,7 @@ class Element {
 async function player(){
   const document=new Element(),window=new Element(),root=new Element();
   document.createElement=tag=>new Element(tag);document.hidden=false;
+  document.head=new Element('head');
   const chapters=[
     {key:'1a',id:'question-1',letter:'א',number:1,title:'First part'},
     {key:'1b',id:'question-1',letter:'ב',number:1,title:'Second part'},
@@ -125,7 +126,7 @@ async function player(){
   const get=selector=>root.querySelector('.nt-player')?.querySelector(selector);
   const state=()=>({part:get('select').value,step:get('progress').value,rows:get('.nt-rows').children.length});
   await launch.click();
-  return {root,get,state,launch,
+  return {root,get,state,launch,head:document.head,
     async wait(ms=60*60*1000){
       const until=now+ms;
       for(let n=0;n<100;n++){
@@ -209,4 +210,15 @@ test('the private question shows only original scans in order and leaves scroll,
   assert.deepEqual(scans(),['question-2.svg']);
   await h.get('[data-close]').click();
   assert.equal(popup(),null);
+});
+
+test('the question button supplies its single-row layout even in a tab with the older three-column stylesheet',async()=>{
+  const h=await player();
+  assert.equal(h.get('.fi-top').children.length,4);
+  const css=h.head.querySelector('style').textContent;
+  assert.match(css,/\.fault-intro \.fi-top\s*\{[^}]*display:\s*flex;[^}]*flex-wrap:\s*nowrap/);
+  assert.match(css,/\.fi-top \.fi-count\s*\{[^}]*white-space:\s*nowrap/);
+  await h.get('[data-close]').click();
+  await h.launch.click();
+  assert.equal(h.head.querySelectorAll('style').length,1);
 });

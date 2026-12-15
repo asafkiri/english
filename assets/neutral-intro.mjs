@@ -1,4 +1,4 @@
-import { questionButton, openQuestion } from './private-question.mjs?v=1';
+import { questionButton, openQuestion } from './private-question.mjs?v=2';
 import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=2';
 import { scanView, phasorView } from './neutral-scans.mjs?v=2';
 import { createNeutralScene, updateNeutralScene, finishNeutralScene } from './neutral-scenes.mjs?v=2';

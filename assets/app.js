@@ -484,10 +484,10 @@
         launch.disabled = true;
         try {
           const openIntro = intro?.hasAttribute('data-energy-intro')
-            ? (await import('./energy-intro.mjs?v=2')).openEnergyIntro
+            ? (await import('./energy-intro.mjs?v=3')).openEnergyIntro
             : intro?.hasAttribute('data-neutral-intro')
-            ? (await import('./neutral-intro.mjs?v=6')).openNeutralIntro
-            : (await import('./fault-intro.mjs?v=19')).openFaultIntro;
+            ? (await import('./neutral-intro.mjs?v=7')).openNeutralIntro
+            : (await import('./fault-intro.mjs?v=20')).openFaultIntro;
           if (root.isConnected && location.hash === startingHash && !root.querySelector('.fault-intro[open]')) {
             openIntro(root, launch, tex, questionLoads, setupDiagramViews, setupFaultLoop);
           }

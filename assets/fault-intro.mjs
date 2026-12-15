@@ -1,4 +1,4 @@
-import { questionButton, openQuestion } from './private-question.mjs?v=1';
+import { questionButton, openQuestion } from './private-question.mjs?v=2';
 import { labTask, attachScans, playLab } from './fault-lab.mjs?v=12';
 import { readWork, readIndependent } from './fault-work.mjs?v=6';
 import { readChapter } from './fault-chapters.mjs?v=9';
