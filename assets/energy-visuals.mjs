@@ -42,8 +42,8 @@ const energyCuts={
   reactance:['553 785 286 45',mark(580,791,106,29)],
   before:['489 859 325 45',mark(571,866,46,28)],
   three:['310 927 513 41',mark(446,934,89,29)],
-  oneTrip:['343 632 268 34',mark(471,638,43,26)],
-  allFeed:['609 632 333 34',mark(814,638,49,26)],
+  oneTrip:['366 632 250 34',mark(471,638,43,26)],
+  allFeed:['623 632 317 34',mark(814,638,49,26)],
   board:['8 960 942 79',mark(288,969,251,29)]
 };
 for(let i=0;i<3;i++)energyCuts['group'+i]=['68 271 810 215',mark(81,336+i*47,780,43)];
@@ -237,9 +237,9 @@ export function renderVisual(el,{view,data:d},{chapter,root,image,parts,setupDia
   else if(view==='intact'||view==='openLoop')bank('ג',view==='intact'?'v0':'v1');
   else if(view==='try'){
     el.innerHTML='<div class="en-choice" role="group" aria-label="התנגדות האלקטרודה המקומית"><button type="button">1 Ω</button><button type="button">2 Ω</button></div><div role="status"></div>';
-    const buttons=el.querySelectorAll('button');
+    const buttons=el.querySelectorAll('button'),chart=el.querySelector('[role=status]');
     for(const [i,b] of buttons.entries())b.onclick=()=>{
-      el.lastElementChild.innerHTML=divider(view,parts,i+1);
+      chart.innerHTML=divider(view,parts,i+1);
       buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
     };
     buttons[0].click();

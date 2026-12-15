@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {exercises,chapters,lessonRows,checks} from '../assets/energy-chapters.mjs';
-import {scan} from '../assets/energy-visuals.mjs';
+import {scan,renderVisual} from '../assets/energy-visuals.mjs';
 import '../assets/search.js';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
@@ -92,6 +92,19 @@ for(const id of ids){
       }
       if(key==='1v')assert.match(rows.at(-1).math[0],/\\cdot100/);
       if(key==='2b')assert.equal((rows.map(r=>r.more).join('').match(/<li>/g)||[]).length,9);
+      if(key==='2c'){
+        const chart={},buttons=[0,1].map(()=>({click(){this.onclick()},setAttribute(){}}));
+        const panel={dataset:{},classList:{toggle(){}},children:[{},chart],
+          querySelector:()=>chart,querySelectorAll:()=>buttons,
+          insertAdjacentHTML(where,html){this.lastElementChild={innerHTML:html}}};
+        renderVisual(panel,{view:'try'},{chapter,parts,image:{src:'card.webp',getAttribute:a=>q.original[0][a]}});
+        assert.match(chart.innerHTML,/38\.50 V/);
+        buttons[1].click();
+        assert.match(chart.innerHTML,/66\.00 V/);
+        buttons[0].click();
+        assert.match(chart.innerHTML,/38\.50 V/);
+        assert.match(panel.lastElementChild.innerHTML,/card\.webp/);
+      }
       if(key==='2d')assert.match(rows[2].math.join(' '),/115\.5/);
     }
   });
