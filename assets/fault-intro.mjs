@@ -1,4 +1,4 @@
-import { questionButton, openQuestion } from './private-question.mjs?v=2';
+import { questionButton, openQuestion, stepNavigation } from './private-question.mjs?v=3';
 import { labTask, attachScans, playLab } from './fault-lab.mjs?v=12';
 import { readWork, readIndependent } from './fault-work.mjs?v=6';
 import { readChapter } from './fault-chapters.mjs?v=9';
@@ -370,7 +370,6 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
   dialog.innerHTML = `
     <div class="fi-top">
       ${questionButton}
-      <button type="button" data-back>חזרה</button>
       <label class="fi-jump"><span class="fi-count"></span> ▾
         <select aria-label="מעבר בין סעיפים">
           <optgroup label="קיץ 2023 · שאלה 1">
@@ -383,9 +382,12 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
       <button type="button" data-close aria-label="סגירת התרגול">×</button>
     </div>
     <progress aria-label="התקדמות בסעיף"></progress>
-    <div class="fi-step"></div>`;
+    <div class="fi-step"></div>
+    <div class="nt-dock fi-practice-nav">${stepNavigation}</div>`;
   const step = dialog.querySelector('.fi-step');
-  const back = dialog.querySelector('[data-back]');
+  const nav = dialog.querySelector('.fi-step-nav');
+  const back = nav.querySelector('[data-back]');
+  const next = nav.querySelector('.fi-next');
   const question = dialog.querySelector('[data-page]');
   const jump = dialog.querySelector('select');
   jump.onchange = () => show(steps.findIndex(s => s.chapter === Number(jump.value)));
@@ -417,6 +419,11 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
     const newSection = !end && steps[index + 1].chapter !== chapter;
     const phase = key === 'rt' ? 'א׳' : key === 'xt' ? 'ב׳' : '';
     back.disabled = !index;
+    // The final step uses an actual link in the forward slot. Restore the
+    // button before a jump, retry or return, even while the data are loading.
+    if (nav.lastElementChild !== next) nav.lastElementChild.replaceWith(next);
+    next.disabled = true;
+    next.textContent = 'לשלב הבא';
     jump.value = String(chapter);
     dialog.querySelector('.fi-count').textContent = chapters[chapter].name +
       (total > 1 ? ` · ${n}${phase} מתוך ${total}` : ' · מעבר');
@@ -460,7 +467,6 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
       ${item.more || ''}
       ${work?.chapter && !item.more ? '<details class="fi-whole"><summary>לכל נתוני השאלה</summary><div data-full-scan></div></details>' : ''}
       <div class="fi-actions" ${item.options || solo ? 'hidden' : ''}>
-        <button type="button" class="btn fi-next">${nextText}</button>
         ${end ? '<button type="button" data-reset>לתרגל שוב</button>' : ''}
       </div>`;
 
@@ -531,6 +537,8 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
       };
     }
     const actions = step.querySelector('.fi-actions');
+    next.textContent = nextText;
+    next.disabled = actions.hidden;
     const hint = step.querySelector('.fi-hint');
     if (item.options) {
       const options = step.querySelector('.fi-options');
@@ -556,11 +564,12 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
         note.innerHTML = (success ? '' : correct) + item.responses[choice];
         step.classList.toggle('fi-solved',success);
         actions.hidden = false;
+        next.disabled = false;
       }
       choices.forEach((button,i) => {
         button.onclick = () => {
           answer(i);
-          actions.scrollIntoView({block:'nearest'});
+          note.scrollIntoView({block:'nearest'});
         };
       });
       if (solved.has(index)) answer(solved.get(index));
@@ -580,6 +589,7 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
         watch.insertAdjacentHTML('afterend',item.solution);
         watch.remove();
         actions.hidden = false;
+        next.disabled = false;
         const film = step.querySelector('.fi-lab');
         if (film) {
           step.querySelector('.fi-original .fi-newDiagram')?.remove();
@@ -591,7 +601,6 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
       };
     }
 
-    const next = step.querySelector('.fi-next');
     if (end) {
       next.replaceWith(examLink(source,nextText));
       step.querySelector('[data-reset]').onclick = () => {
@@ -600,7 +609,7 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
       };
     } else {
       next.onclick = () => show(index+1);
-      if (chapter || newSection) next.after(examLink(source,'לשאלה ולפתרון המלא','fi-other'));
+      if (chapter || newSection) actions.append(examLink(source,'לשאלה ולפתרון המלא','fi-other'));
     }
     dialog.scrollTop = 0;
     step.querySelector('h2').focus({preventScroll:true});

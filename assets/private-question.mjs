@@ -1,6 +1,6 @@
 // An already-open lesson can import this module with the old three-column
-// stylesheet still in memory. Install the four-control layout synchronously
-// with the button, before either player opens its dialog.
+// stylesheet still in memory. Install the controls and their layout together
+// before either player opens its dialog.
 const questionStyle = document.createElement('style');
 questionStyle.textContent = `
 .fault-intro .fi-top { display:flex; flex-wrap:nowrap; position:sticky; z-index:4; }
@@ -11,19 +11,38 @@ questionStyle.textContent = `
 }
 .fi-top .fi-question:active { background:#044e49; }
 .fi-top .fi-question:disabled { visibility:visible; opacity:.45; cursor:wait; }
-.fi-top [data-back], .fi-top [data-close] { flex:none; }
+.fi-top [data-close] { flex:none; }
 .fi-top .fi-jump { margin-inline:auto; min-width:0; max-width:100%; }
 .fi-top .fi-count { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
 @media (max-width:430px) {
   .fi-top .fi-question .fi-long { display:none; }
   .fi-top .fi-question { padding-inline:.55rem; }
-  .fi-top [data-back] { padding-inline:.45rem; font-size:.9rem; }
   .fi-top .fi-jump { padding-inline:.35rem; font-size:.86rem; }
 }
 @media (max-width:357px) {
   .fi-top .fi-question svg { display:none; }
   .fi-top .fi-jump { font-size:.79rem; gap:.15rem; }
-  .fi-top .fi-question, .fi-top [data-back] { padding-inline:.32rem; }
+  .fi-top .fi-question { padding-inline:.32rem; }
+}
+/* Keep both targets in the same position at the start and at section boundaries. */
+.fi-step-nav {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; direction:rtl;
+}
+.fault-intro .fi-step-nav > * {
+  display:flex; justify-content:center; align-items:center; margin:0; min-width:0;
+  min-height:48px; padding:.45rem .35rem; border:1px solid transparent; border-radius:12px;
+  font:600 1.04rem/1.3 var(--font); white-space:normal; text-wrap:balance; overflow-wrap:anywhere;
+}
+.fi-step-nav [data-back] { background:var(--teal-bg); border-color:var(--teal); color:var(--teal); }
+.fi-step-nav .fi-next { background:#096860; color:white; }
+.fault-intro .fi-step-nav > :disabled {
+  color:var(--muted); background:var(--surface-2); border-color:var(--border); cursor:default;
+}
+.fi-step-nav > :enabled:active, .fi-step-nav a:active { filter:brightness(.91); }
+.fi-practice-nav { padding-top:.65rem; padding-bottom:max(.7rem,env(safe-area-inset-bottom)); }
+.fault-intro:has(.fi-practice-nav) { scroll-padding-bottom:5rem; }
+@media (max-width:357px) {
+  .fault-intro .fi-step-nav > * { font-size:.96rem; }
 }
 .fi-paper.bank-viewer {
   width:min(54rem,calc(100% - 14px)); height:fit-content; max-height:94vh; max-height:94dvh;
@@ -49,6 +68,11 @@ export const questionButton = `<button type="button" class="fi-question" data-pa
   </svg>
   <span>השאלה<span class="fi-long"> המלאה</span></span>
 </button>`;
+
+export const stepNavigation = `<div class="fi-step-nav" role="group" aria-label="מעבר בין שלבים">
+  <button type="button" data-back>חזרה</button>
+  <button type="button" class="btn fi-next">לשלב הבא</button>
+</div>`;
 
 export function openQuestion(player, host) {
   const originals = host.querySelectorAll('.bank-original .bank-page img');
