@@ -136,13 +136,20 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
     for (const q of questions) {
       const label = path.join('/') + '/' + q.number;
       assert.ok(q.title && (q.prompt || q.original?.length) && q.solution, label);
-      assert.ok(Number.isInteger(q.page) && q.page >= 2, label);
+      if (p.scanOnly) {
+        assert.equal(q.page,undefined);
+        assert.deepEqual(q.original.map(s=>s.page),[undefined]);
+        assert.equal(p.source,`https://asafkiri.github.io/english/content/exams/${p.year}/originals/${p.id}/q${q.number}-original.webp`);
+      } else assert.ok(Number.isInteger(q.page) && q.page >= 2, label);
       assert.ok(q.also.every(extra => typeof extra.parts === 'string' && extra.parts.trim()), label);
       const topics = [q.topic, ...q.also.map(extra => extra.topic)];
       assert.equal(new Set(topics).size, topics.length, label);
       assert.ok(listing.html.includes(`href="#/exams/${label}"`));
       const direct = await examPage([...path, String(q.number)]);
-      assert.ok(direct.html.includes(`#page=${q.page}`), label);
+      if (p.scanOnly) {
+        assert.ok(direct.html.includes(p.source));
+        assert.doesNotMatch(direct.html,/undefined|#page=/);
+      } else assert.ok(direct.html.includes(`#page=${q.page}`), label);
       assert.match(direct.html, /<details class="card bank-answer">/);
       if (q.original) {
         const beforeAnswer = direct.html.split('<details class="card bank-answer">')[0];
@@ -151,10 +158,10 @@ test('all questions are reachable by exam, primary topic and secondary subpart',
           assert.ok(!beforeAnswer.includes(q.prompt) && direct.html.includes(q.prompt), label);
         }
         assert.equal(q.original[0].page, q.page, label);
-        assert.ok(q.original.every((scan, i) => Number.isInteger(scan.page) && (i === 0 || scan.page > q.original[i - 1].page)), label);
+        if (!p.scanOnly) assert.ok(q.original.every((scan, i) => Number.isInteger(scan.page) && (i === 0 || scan.page > q.original[i - 1].page)), label);
         if (p.continuations) assert.deepEqual(q.original.slice(1).map(scan => scan.page), p.continuations[q.number] || [], label);
         const renderedSources = Array.from(beforeAnswer.matchAll(/<img src="([^"]+)"/g), match => match[1]);
-        const expected = q.original.map(scan => `content/exams/${p.year}/originals/${p.id}/q${q.number}-p${scan.page}.webp`);
+        const expected = p.scanOnly ? [p.source.split('/english/')[1]] : q.original.map(scan => `content/exams/${p.year}/originals/${p.id}/q${q.number}-p${scan.page}.webp`);
         assert.deepEqual(renderedSources, expected, label);
         for (const [i, path] of expected.entries()) {
           const bytes = readFileSync(new URL(path, root));

@@ -208,9 +208,9 @@ test('every exam page preserves original pages, official links and solution form
       const images = attrsOf(html).filter(({ tag, attribute }) => tag === 'img' && attribute === 'src')
         .map(({ value }) => localFile(new URL(value, fileUrl(path))))
         .filter(value => value?.startsWith('content/exams/'));
-      assert.deepEqual(images, (question.original || []).map(scan =>
+      assert.deepEqual(images, (question.original || []).map(scan => paper.scanOnly ? localFile(new URL(paper.source)) :
         `content/exams/${paper.year}/originals/${paper.id}/q${question.number}-p${scan.page}.webp`), `${path}: original pages in order`);
-      assert.ok(refs.some(url => url.href === paper.source + '#page=' + question.page), `${path}: original source link`);
+      assert.ok(refs.some(url => url.href === paper.source + (paper.scanOnly ? '' : '#page=' + question.page)), `${path}: original source link`);
       if (paper.solutionSource && question.keyPage) {
         assert.ok(refs.some(url => url.href === paper.solutionSource + '#page=' + question.keyPage), `${path}: published solution link`);
       }

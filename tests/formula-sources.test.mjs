@@ -51,7 +51,7 @@ for (const [year, paperName, counts, examples] of [
     ['החזקה השלישית','במרחק הנגדי','שיקוף עכבה',null,'חוצה הזווית','נגד הפריקה','מקדם הקיבוץ','מחלק מתח']],
   [2022,'summer-b',[44,35,65,70,24,46,28,7],
     ['מחצית','היפוך כיוון','חוק אוהם','המרחק הנגדי','אינטרפולציה','היגב שקול','מקדם הקיבוץ','זרם הגוף']],
-  [2023,'spring-a',[15,30,65,38,37,19,9,16],
+  [2023,'spring-a',[51,30,65,38,37,19,9,16],
     ['הבסיס המשותף','טבלה 70.4','שיקוף עכבה','משפט מילמן','במרחק הנגדי','חוצה הזווית','הולם החום','החזקה השלישית']],
   [2023,'spring-b',[25,29,32,36,20,27,7,19],
     ['טבלה 90.6','מאמץ כפיפה','עכבת השנאי','צמוד הזרם','במרחק הנגדי','הזרם הקיבולי','גבול החימום','החזקה השלישית']],
@@ -820,7 +820,7 @@ test('Spring B 2023 checks cable limits, thermal area, ring, neutral current, lo
 
 const spring23A=JSON.parse(readFileSync(new URL('../content/exams/2023/spring-a.json',import.meta.url)));
 test('each 2023 equation has a derivation in its own question, including repeated substitutions',()=>{
-  for (const [name,total,distinct] of [['summer-b',258,114],['summer-a',293,133],['spring-b',195,91],['spring-a',229,107]]) {
+  for (const [name,total,distinct] of [['summer-b',258,114],['summer-a',293,133],['spring-b',195,91],['spring-a',265,108]]) {
     const questions=JSON.parse(readFileSync(new URL('../content/exams/2023/'+name+'.json',import.meta.url)));
     const proofs=new Set();
     let count=0;

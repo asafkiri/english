@@ -54,3 +54,16 @@
   body:has([data-energy-intro]) .figure .dia { max-height:94mm; }
   body:has([data-energy-intro]) #touch { break-before:page; }
 }
+
+@media print {
+  body:has([data-power-factor-intro]) :is(.fault-launch,[data-fault-step],.bank-page-tools,.bank-answer:not([open]),.lesson-actions,.nav-fab) { display:none!important; }
+  body:has([data-power-factor-intro]) :is(.bank-page,.figure,.tex-block,.table-wrap,.q) { break-inside:avoid; }
+  body:has([data-power-factor-intro]) :is(h2,h3,.bank-exercise > .source) { break-after:avoid; }
+  body:has([data-power-factor-intro]) .bank-page img { max-height:150mm; max-width:100%; width:auto; margin:auto; }
+}
+.pf .pf-display { text-align:center; padding:.6rem .2rem; border:1px solid var(--border); border-radius:8px; font-variant-numeric:tabular-nums; line-height:1.9; }
+.pf .pf-display strong { padding:.18rem; color:var(--teal); background:var(--teal-bg); border-radius:4px; }
+.pf .en-choice button { padding:.36rem .75rem; min-height:44px; }
+.pf .nt-scan svg { min-height:30px; }
+.pf .en-visual[data-view$="Scan"] .nt-scan svg { min-width:100%; }
+.pf .en-visual .nt-source summary { min-height:40px; }

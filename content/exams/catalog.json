@@ -286,6 +286,17 @@
       "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה"
     },
     {
+      "year": 2019,
+      "id": "summer-a",
+      "name": "קיץ מועד א׳ · שאלה 6 בלבד",
+      "codes": [
+        90624
+      ],
+      "scanOnly": true,
+      "source": "https://asafkiri.github.io/english/content/exams/2019/originals/summer-a/q6-original.webp",
+      "instructions": "במאגר מופיעה שאלה 6 במלואה מתוך צילום הכיתה. מספר העמוד בשאלון אינו מופיע בצילום."
+    },
+    {
       "year": 2018,
       "id": "summer-a",
       "name": "קיץ מועד א׳",
