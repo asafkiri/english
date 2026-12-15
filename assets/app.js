@@ -415,9 +415,11 @@
       if (launch.disabled || article.querySelector('.fault-intro[open]')) return;
       launch.disabled = true;
       try {
-        const {openLineLesson} = await import('./pi-line-intro.mjs?v=1');
+        const openLesson = guide.id === '2026-summer-b-2'
+          ? (await import('./hall-lighting-intro.mjs?v=1')).openHallLesson
+          : (await import('./pi-line-intro.mjs?v=1')).openLineLesson;
         if (article.isConnected && location.hash === hash) {
-          await openLineLesson(article, launch, tex, setupDiagramViews);
+          await openLesson(article, launch, tex, setupDiagramViews);
         }
       } catch (error) {
         console.warn('Exam lesson unavailable', error);

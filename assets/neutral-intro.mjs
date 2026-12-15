@@ -40,7 +40,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
       ${questionButton}
       <label class="fi-jump"><span class="fi-count"></span> ▾
         <select aria-label="מעבר בין תרגילים וסעיפים">${exercises.map((ex,i)=>`
-          <optgroup label="תרגיל ${i+1} · ${ex.name}">${chapters.filter(c=>c.id===ex.id).map(c=>
+          <optgroup label="תרגיל ${ex.number ?? i+1} · ${ex.name}">${chapters.filter(c=>c.id===ex.id).map(c=>
             `<option value="${c.key}">${prefix(c)} · ${c.title}</option>`).join('')}</optgroup>`).join('')}
         </select>
       </label>
