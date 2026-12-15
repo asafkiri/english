@@ -402,6 +402,12 @@
     }
   }
 
+  const examLessonLoaders = {
+    '2026-summer-b-1': async () => (await import('./pi-line-intro.mjs?v=1')).openLineLesson,
+    '2026-summer-b-2': async () => (await import('./hall-lighting-intro.mjs?v=1')).openHallLesson,
+    '2026-summer-b-3': async () => (await import('./ring-intro.mjs?v=1')).openRingLesson
+  };
+
   function mountExamLesson(article, guide, hash) {
     article.dataset.examQuestion = guide.id;
     const launch = document.createElement('button');
@@ -415,9 +421,7 @@
       if (launch.disabled || article.querySelector('.fault-intro[open]')) return;
       launch.disabled = true;
       try {
-        const openLesson = guide.id === '2026-summer-b-2'
-          ? (await import('./hall-lighting-intro.mjs?v=1')).openHallLesson
-          : (await import('./pi-line-intro.mjs?v=1')).openLineLesson;
+        const openLesson = await examLessonLoaders[guide.id]();
         if (article.isConnected && location.hash === hash) {
           await openLesson(article, launch, tex, setupDiagramViews);
         }
@@ -434,7 +438,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=lighting2');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=ring3');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -1283,7 +1287,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=lighting2').then(m => m.examCatalog())
+    return import('./exams.mjs?v=ring3').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1450,7 +1454,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=lighting2').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=ring3').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;
