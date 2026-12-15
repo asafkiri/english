@@ -1126,6 +1126,21 @@ export function summerB22Proofs({key, book, rules, card, step}) {
       r`PF_G=P_G/S_G\approx0.979`));
 
   add(5, [
+    r`n=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}\cdot\phi_0}`,
+    r`\phi_0=\frac{E\cdot a\cdot b\cdot100}{n\cdot k\cdot\eta_{\%}}`,
+    r`=\frac{600\cdot25\cdot40\cdot100}{45\cdot0.8\cdot63}`
+  ], book + "18 · תאורת פנים, מספר גופי תאורה",
+    step("מה כבר ידוע?",
+      "נתונים 45 גופים. כופלים את שני האגפים במכנה, כדי להוציא ממנו את השטף המבוקש.",
+      r`n=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}\cdot\phi_0}`,
+      r`n\cdot k\cdot\eta_{\%}\cdot\phi_0=E\cdot a\cdot b\cdot100`),
+    step("משאירים את השטף של נורה אחת לבדו",
+      "מחלקים את שני האגפים במספר הנורות ובשני המקדמים. מאחר שהנצילות הוצבה באחוזים, ה־100 נשאר במונה.",
+      r`\phi_0=\frac{E\cdot a\cdot b\cdot100}{n\cdot k\cdot\eta_{\%}}`,
+      r`\phi_0=\frac{600\cdot25\cdot40\cdot100}{45\cdot0.8\cdot63}`,
+      r`\phi_0\approx26455.03\,\mathrm{lm}`));
+
+  add(5, [
     r`h'=7-0.20-0.80=6\,m`
   ], book + "18 · הגובה שבין מקור האור למשטח העבודה",
     step("מוצאים את גובה הנורה מהרצפה",

@@ -405,7 +405,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=demand3');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=lighting2');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -483,7 +483,9 @@
         const startingHash = location.hash;
         launch.disabled = true;
         try {
-          const openIntro = intro?.hasAttribute('data-demand-intro')
+          const openIntro = intro?.hasAttribute('data-lighting-intro')
+            ? (await import('./lighting-intro.mjs?v=1')).openLightingIntro
+            : intro?.hasAttribute('data-demand-intro')
             ? (await import('./demand-intro.mjs?v=1')).openDemandIntro
             : intro?.hasAttribute('data-load-intro')
             ? (await import('./load-intro.mjs?v=1')).openLoadIntro
@@ -1250,7 +1252,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=demand3').then(m => m.examCatalog())
+    return import('./exams.mjs?v=lighting2').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1417,7 +1419,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=demand3').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=lighting2').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;
