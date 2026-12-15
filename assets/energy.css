@@ -74,8 +74,8 @@
 .loads .en-grid u { text-underline-offset:3px; }
 .loads .nt-shared-figure svg { direction:ltr; }
 @media print {
-  body:has([data-load-intro]) :is(.bank-page-tools,.bank-answer:not([open]),.lesson-actions,.nav-fab) { display:none!important; }
-  body:has([data-load-intro]) :is(.bank-page,.figure,.tex-block,.table-wrap,.q) { break-inside:avoid; }
-  body:has([data-load-intro]) :is(h2,h3,.bank-exercise > .source) { break-after:avoid; }
-  body:has([data-load-intro]) .bank-page img { max-height:158mm; max-width:100%; width:auto; margin:auto; }
+  body:has([data-load-intro],[data-demand-intro]) :is(.bank-page-tools,.bank-answer:not([open]),.lesson-actions,.nav-fab) { display:none!important; }
+  body:has([data-load-intro],[data-demand-intro]) :is(.bank-page,.figure,.tex-block,.table-wrap,.q) { break-inside:avoid; }
+  body:has([data-load-intro],[data-demand-intro]) :is(h2,h3,.bank-exercise > .source) { break-after:avoid; }
+  body:has([data-load-intro],[data-demand-intro]) .bank-page img { max-height:158mm; max-width:100%; width:auto; margin:auto; }
 }

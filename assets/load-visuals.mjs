@@ -292,3 +292,6 @@ export function renderVisual(el,row,{chapter,root,image,parts,setupDiagramViews,
     }
   }
 }
+
+// Shared drawing primitives for the two lessons on loads and protection.
+export {ink,grey,blue,green,red,gold,violet,seq,svg,t,p,l,dot,rect,tag,meter,table};

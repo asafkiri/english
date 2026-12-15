@@ -109,6 +109,134 @@ export function summerA24Proofs({key, book, rules, card, step}) {
       r`R_{\rm alarm}=300(480/\sqrt3)`,
       r`\simeq83138\,\Omega=83.14\,k\Omega`));
 
+  // Additional substitutions for the classroom method in lesson 3.
+
+  add(1, [
+    r`P_{\rm inst}=n\cdot P_{\rm unit}`,
+    r`P_{\rm inst}=6\cdot 3=18\ \mathrm{kW}`,
+    r`P=n\cdot P_{\rm unit}\cdot K`,
+    r`P_{1}=6\cdot 3\cdot 0.7=12.6\ \mathrm{kW}`,
+    r`P_{2}=10\cdot 5\cdot 1=50\ \mathrm{kW}`,
+    r`P_{3}=1\cdot 5\cdot 1=5\ \mathrm{kW}`,
+    r`P_{4}=1\cdot 80\cdot 1=80\ \mathrm{kW}`,
+    r`P_{5}=2\cdot 33\cdot 1=66\ \mathrm{kW}`,
+    r`P_{6}=3\cdot 8\cdot 0.85=20.4\ \mathrm{kW}`,
+    r`P_{7}=100\cdot 3.6\cdot 0.2=72\ \mathrm{kW}`
+  ], book + "6 · הספק פעיל ומקדם ההספק",
+    step("כמה יחידות יש?",
+      "ההספק החשמלי בטבלה הוא ליחידה. מכפילים בכמות לקבלת ההספק המותקן, ללא תיקון נצילות נוסף.",
+      r`P_{\rm inst}=n\cdot P_{\rm unit}`),
+    step("כמה מהן פועלות יחד?",
+      "מקדם הבו־זמניות חל על הקבוצה. לדוגמה בשורה הראשונה מקבלים",
+      r`P=6\cdot3\cdot0.7=12.6\ \mathrm{kW}`));
+
+  add(1, [
+    r`\varphi=\cos^{-1}(\cos\varphi)`,
+    r`\varphi_1=\cos^{-1}(0.95)\approx18.19^\circ`,
+    r`\underline S=\frac{P}{\cos\varphi}\angle\varphi`,
+    r`\underline S_{1}=\frac{12.6}{0.95}\angle\cos^{-1}(0.95)`,
+    r`\underline S_{1}\approx 13.26\angle 18.19^\circ\ \mathrm{kVA}`,
+    r`\underline S_{2}=\frac{50}{0.95}\angle\cos^{-1}(0.95)`,
+    r`\underline S_{2}\approx 52.63\angle 18.19^\circ\ \mathrm{kVA}`,
+    r`\underline S_{3}=\frac{5}{1}\angle\cos^{-1}(1)`,
+    r`\underline S_{3}\approx 5.00\angle 0.00^\circ\ \mathrm{kVA}`,
+    r`\underline S_{4}=\frac{80}{0.87}\angle\cos^{-1}(0.87)`,
+    r`\underline S_{4}\approx 91.95\angle 29.54^\circ\ \mathrm{kVA}`,
+    r`\underline S_{5}=\frac{66}{0.9}\angle\cos^{-1}(0.9)`,
+    r`\underline S_{5}\approx 73.33\angle 25.84^\circ\ \mathrm{kVA}`,
+    r`\underline S_{6}=\frac{20.4}{0.85}\angle\cos^{-1}(0.85)`,
+    r`\underline S_{6}\approx 24.00\angle 31.79^\circ\ \mathrm{kVA}`,
+    r`\underline S_{7}=\frac{72}{0.95}\angle\cos^{-1}(0.95)`,
+    r`\underline S_{7}\approx 75.79\angle 18.19^\circ\ \mathrm{kVA}`
+  ], book + "6 · הספק פעיל ומקדם ההספק",
+    step("מה קובע את הכיוון?",
+      "מקדם ההספק הוא קוסינוס הזווית. במצב מעלות מפעילים קוסינוס הפוך. בהנחת אופי השראי הזווית חיובית.",
+      r`\varphi=\cos^{-1}(\mathrm{pf})`),
+    step("מה קובע את הגודל?",
+      "ההספק הפעיל הוא ההיטל האופקי. מחלקים בקוסינוס כדי לשחזר את אורך הווקטור ורושמים לצדו את הזווית.",
+      r`P=|S|\cos\varphi \Rightarrow \underline S=\frac P{\cos\varphi}\angle\varphi`));
+
+  add(1, [
+    r`\underline S_\Sigma=\sum_{i=1}^{7}\underline S_i`,
+    r`\begin{aligned}\underline S_\Sigma={}&\underline S_1+\underline S_2+\underline S_3+\underline S_4\\&+\underline S_5+\underline S_6+\underline S_7\end{aligned}`,
+    r`\underline S_\Sigma\approx 334.12895\angle 23.68^\circ\ \mathrm{kVA}`
+  ], book + "6 · הספק פעיל ומקדם ההספק",
+    step("למה מחברים בזוויות?",
+      "כל קבוצה מוסיפה הספק פעיל והספק היגבי בכיוון שלה. חיבור מרוכב שומר את שני הרכיבים.",
+      r`\underline S_\Sigma=\sum_{i=1}^7\underline S_i`),
+    step("מה משמש לבחירת המפסק?",
+      "לוקחים את גודל התוצאה אחרי החיבור, ורק בסוף מעגלים לתצוגה.",
+      r`|\underline S_\Sigma|\approx334.13\,\mathrm{kVA}`));
+
+  add(1, [
+    r`1\ \mathrm{kVA}=1000\ \mathrm{VA}`,
+    r`S_G\approx167.06447\cdot1000`,
+    r`\approx167\,064.47\ \mathrm{VA}`
+  ], book + "3, 6 · מתח שלוב והספק בהזנה מאוזנת",
+    step("מה מסמלת התחילית קילו?",
+      "בכל קילו־וולט־אמפר יש אלף וולט־אמפר. ממירים את המונה לפני הצבת המתח בוולט.",
+      r`1\,\mathrm{kVA}=10^3\,\mathrm{VA}`),
+    step("בודקים יחידות",
+      "אחרי חלוקה במתח נותרת יחידת זרם. שורש שלוש הוא מספר חסר יחידות.",
+      r`\frac{\mathrm{VA}}{\mathrm V}=\mathrm A`));
+
+  add(1, [
+    r`S=3\cdot U_{\rm ph}\cdot I_b`,
+    r`U_{\rm ph}=\frac{U_L}{\sqrt3}`,
+    r`S=\sqrt3\cdot U_L\cdot I_b`,
+    r`I_b=\frac{S}{\sqrt3\cdot U_L}`,
+    r`I_b\approx\frac{167\,064.47}{\sqrt3\cdot480}`,
+    r`I_b\approx200.947\ \mathrm{A}`
+  ], book + "3, 6 · מתח שלוב והספק בהזנה מאוזנת",
+    step("מתחילים ממופע יחיד",
+      "בכוכב שקול מאוזן הזרם בכל מופע שווה לזרם הקו. כופלים בשלושה מופעים שווים.",
+      r`S=3 U_{\rm ph}I_b`),
+    step("עוברים למתח השלוב",
+      "מחלקים מתח שלוב בשורש שלוש כדי לקבל מתח מופעי. מבודדים את הזרם על ידי חלוקה בגורם הכופל אותו.",
+      r`S=3\frac{U_L}{\sqrt3}I_b\Rightarrow I_b=\frac S{\sqrt3 U_L}`));
+
+  add(1, [
+    r`I_b\le I_n`,
+    r`200<200.947<250\ \mathrm{A}`
+  ], rules,
+    step("מהו תנאי הסף?",
+      "המבטח נדרש לאפשר לזרם העבודה לעבור. אין לעגל את הזרם כלפי מטה כדי להתאים לדירוג.",
+      r`I_b\le I_n`),
+    step("משווים לרשימה בשאלון",
+      "בוחרים את הדירוג הראשון שאינו קטן מהזרם המחושב. הגנה על המוליכים מחייבת גם בדיקת גבול עליון.",
+      r`200<200.947<250\,\mathrm A`));
+
+  add(1, [
+    r`S_G=\frac{|S_\Sigma|}{2}`,
+    r`S_G\approx\frac{334.12894897}{2}\approx167.06447\ \mathrm{kVA}`,
+    r`\beta=\frac{S_G}{S_n}`,
+    r`\beta\approx\frac{167.06447}{250}\approx0.66826`,
+    r`\beta_{\%}=\beta\cdot100`,
+    r`\beta_{\%}\approx0.66826\cdot100\approx66.83\%`
+  ], "שאלון 90624 · קיץ 2024 מועד א׳ · עמ׳ 2",
+    step("על מה חל הדירוג?",
+      "הגנרטורים נושאים בחלקים שווים את ההספק הכולל. הדירוג הנקוב הוא לכל אחד בנפרד.",
+      r`S_G=\frac{|S_\Sigma|}{2}`),
+    step("מיחס לאחוזים",
+      "משווים שני הספקים באותן יחידות. יחס של אחת הוא ניצול מלא, כלומר מאה אחוז.",
+      r`\beta=\frac{S_G}{S_n},\qquad\beta_{\%}=\beta\cdot100`));
+
+  add(1, [
+    r`U_{\rm ph}=\frac{480}{\sqrt3}\approx277.128\ \mathrm V`,
+    r`R_{\rm alarm}=k\cdot U_{\rm ph}`,
+    r`R_{\rm alarm}\approx300\cdot277.128`,
+    r`\approx83\,138.44\ \Omega`,
+    r`1\ \mathrm{k\Omega}=1000\ \Omega`,
+    r`R_{\rm alarm}\approx\frac{83\,138.44}{1000}\ \mathrm{k\Omega}`,
+    r`\approx83.14\ \mathrm{k\Omega}`
+  ], "שאלון 90624 · קיץ 2024 מועד א׳ · עמ׳ 2" + " · תקנות הארקות ואמצעי הגנה בפני חישמול, תקנה 51 עמ׳ 141 · נוסחאון מה״ט פברואר 2026 עמ׳ 3",
+    step("איזה מתח מתאים?",
+      "בשאלה נתון מתח שלוב. בתקנה משתמשים במתח המופעי.",
+      r`U_{\rm ph}=480/\sqrt3`),
+    step("אילו יחידות נשארות?",
+      "המקדם בשאלה הוא באוהם לוולט. כופלים במתח ומחלקים באלף להצגה בקילו־אוהם.",
+      r`300\frac{\Omega}{\mathrm V}\cdot\frac{480}{\sqrt3}\mathrm V\approx83.14\,\mathrm{k\Omega}`));
+
   add(2, [
     r`I'_{z,\Sigma}=\textcolor{#1d4e89}{n}\cdot \textcolor{#087066}{I_z}\cdot \textcolor{#733b94}{C_2}\cdot \textcolor{#994910}{C_3\cdot C_5}`,
     r`I'_{z,\Sigma}=\textcolor{#1d4e89}{4}\cdot \textcolor{#087066}{252}\cdot \textcolor{#733b94}{0.91}\cdot \textcolor{#994910}{1\cdot0.60}`,
