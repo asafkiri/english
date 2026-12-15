@@ -74,8 +74,16 @@
 .loads .en-grid u { text-underline-offset:3px; }
 .loads .nt-shared-figure svg { direction:ltr; }
 @media print {
-  body:has([data-load-intro],[data-demand-intro]) :is(.bank-page-tools,.bank-answer:not([open]),.lesson-actions,.nav-fab) { display:none!important; }
-  body:has([data-load-intro],[data-demand-intro]) :is(.bank-page,.figure,.tex-block,.table-wrap,.q) { break-inside:avoid; }
-  body:has([data-load-intro],[data-demand-intro]) :is(h2,h3,.bank-exercise > .source) { break-after:avoid; }
-  body:has([data-load-intro],[data-demand-intro]) .bank-page img { max-height:158mm; max-width:100%; width:auto; margin:auto; }
+  body:has([data-load-intro],[data-demand-intro],[data-lighting-intro]) :is(.bank-page-tools,.bank-answer:not([open]),.lesson-actions,.nav-fab) { display:none!important; }
+  body:has([data-load-intro],[data-demand-intro],[data-lighting-intro]) :is(.bank-page,.figure,.tex-block,.table-wrap,.q) { break-inside:avoid; }
+  body:has([data-load-intro],[data-demand-intro],[data-lighting-intro]) :is(h2,h3,.bank-exercise > .source) { break-after:avoid; }
+  body:has([data-load-intro],[data-demand-intro],[data-lighting-intro]) .bank-page img { max-height:158mm; max-width:100%; width:auto; margin:auto; }
+}
+
+.lighting .nt-shared-figure .dia { min-width:0; width:100%; max-width:480px; margin:auto; }
+.lighting.nt-large .nt-shared-figure .dia { min-width:530px; }
+.lighting .nt-shared-figure { overflow-x:auto; }
+.lighting .nt-equation .katex { font-variant-numeric:tabular-nums; }
+@media print {
+  body:has([data-lighting-intro]) :is(.fault-launch,#podcast,[data-neutral-return],.bank-reading,[data-fault-step],.sheet-wrap,.lesson-exam-links,.q-actions,.site-contact) { display:none!important; }
 }

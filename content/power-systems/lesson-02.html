@@ -4,6 +4,17 @@
   קישורים פנימיים ב־href="#id", והשאלות בסוף ב־quiz-data.
 -->
 
+<button type="button" class="fault-launch" id="first-steps" data-lighting-intro data-title="שיעור פרטי · תאורת פנים" data-keywords="שיעור פרטי 2 · תאורת פנים · בית מלאכה · אולם תעשייתי · עמדת צילום · אינטרפולציה · השאלה המלאה" aria-haspopup="dialog">
+  <svg class="fault-play" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M6 4.6c0-1.3 1.4-2.1 2.5-1.4l12 7.4a1.65 1.65 0 0 1 0 2.8l-12 7.4C7.4 21.5 6 20.7 6 19.4Z"/>
+  </svg>
+  <span class="fault-invite">
+    <strong>שיעור פרטי</strong>
+    <span>פורסים גופי תאורה, קוראים טבלאות ומגלים איפה להציב מנורה כדי להכפיל את ההארה בשולחן.</span>
+  </span>
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+</button>
+
 <section id="big-question" data-title="השאלה שמלווה את השיעור">
   <h2>השאלה שמלווה את השיעור</h2>
   <p class="lead">כמה גופי תאורה צריך, היכן ממקמים אותם, וכמה אור מגיע למשטח העבודה?</p>
@@ -111,12 +122,12 @@
     <div class="card tint-blue">
       <h3>תאורה ישירה</h3>
       <div class="tex-block">R_k = \frac{2a + b}{6h'}</div>
-      <p class="small">זו הנוסחה שהשתמשנו בה בתרגילי הכיתה.</p>
+      <p class="small">בנוסחאון מה״ט, פברואר 2026, עמ׳ 18, בתוך המסגרת מודפס h. באיור ובמקרא של תאורה ישירה המרחק מהגוף למשטח מסומן בגרש. כך סימנו אותו גם בכיתה.</p>
     </div>
     <div class="card">
       <h3>תאורה בלתי ישירה</h3>
       <div class="tex-block">R_k = \frac{2a + b}{4h}</div>
-      <p class="small">המרצה הציג אותה בתחילת השיעור; לא נפתר בעזרתה תרגיל.</p>
+      <p class="small">כאן מודדים מהתקרה עד משטח העבודה. הנוסחה הוצגה בכיתה בלי תרגיל מספרי.</p>
     </div>
   </div>
   <div class="table-wrap">
@@ -340,115 +351,25 @@
   <p class="callout" id="spacing-check"><strong>בדיקת היגיון:</strong> לאורך יש 9 גופים, כלומר 8 מרווחים של 5 מטר בין הגופים ושני מרווחי קצה של 2.5 מטר: <span class="tex">2.5 + 8 \cdot 5 + 2.5 = 45</span>. לרוחב: <span class="tex">2.5 + 4 \cdot 5 + 2.5 = 25</span>.</p>
 </section>
 
-<section id="example-1" data-title="דוגמה 1: בית מלאכה">
-  <h2>דוגמה 1 | בית מלאכה</h2>
-  <p class="source">שאלון 90624, אביב 2026 (תשפ״ו), מועד ב׳, שאלה 6 · בכיתה נפתרו סעיפים א׳ וב׳</p>
-  <div class="exam" id="ex1-question">
-    <div class="exam-label">השאלה</div>
-    <p>בבית מלאכה באורך 45 מטר, ברוחב 25 מטר ובגובה 6.5 מטר מותקנים 45 גופי תאורה ישירה עם נורות לד. הנצילות האורית של גוף התאורה 122 לומן לוואט, ורמת התאורה הנמדדת בשולחן העבודה 500 לוקס. גובה שולחן העבודה 85 ס״מ, וגובה התלייה של גופי התאורה 35 ס״מ. צבע הקירות והתקרה בהיר: מקדם ההחזר של הקירות 30% ושל התקרה 50%. מקדם ההפחתה 0.65.</p>
-    <ol class="parts">
-      <li><span class="part-letter">א.</span> שרטטו תרשים עקרוני של האולם, קבעו את מיקום גופי התאורה לקבלת פיזור אור אחיד בקירוב, וציינו את המרחקים בין מרכזי גופי התאורה ובין גופי התאורה לקירות. <span class="pts">4 נק׳</span></li>
-      <li><span class="part-letter">ב.</span> בהנחה שעקומת התפלגות האור של הנורה היא חצי עיגול, חשבו את עוצמת האור של הנורה. <span class="pts">8 נק׳</span></li>
-      <li><span class="part-letter">ג.</span> חשבו את ההספק הנצרך על ידי מתקן התאורה באולם, ותכננו ושרטטו לוח תאורה לאולם (מבטח ראשי, מספר מעגלים, תכנון מעגל סופי). מקדם ההספק של כל נורה 0.96, המתקן מוזן מרשת תלת־מופעית, המעגלים הסופיים חד־מופעיים, המוליכים מנחושת, ושיטת ההתקנה 90.3. <span class="pts">8 נק׳</span></li>
-    </ol>
-    <p class="small muted">הערה בשאלה: הספקי נורות הלד שעומדים לרשות האולם הם 15, 25, 50, 100, 150, 200, 250 ו־300 ואט.</p>
-  </div>
-
-  <div class="part" id="ex1-a">
-    <h3><span class="step">א</span> מיקום 45 הגופים</h3>
-    <div class="table-wrap">
-      <table class="data">
-        <thead><tr><th>פרט</th><th>ערך</th></tr></thead>
-        <tbody>
-          <tr><td>מידות</td><td>אורך 45 מ׳, רוחב 25 מ׳, גובה 6.5 מ׳</td></tr>
-          <tr><td>גופים</td><td>45</td></tr>
-          <tr><td>גובה העבודה</td><td>0.85 מ׳</td></tr>
-          <tr><td>תלייה מהתקרה</td><td>0.35 מ׳</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p><strong>בוחרים 9 לאורך ו־5 לרוחב:</strong> <span class="tex">9 \times 5 = 45</span>. היחס מתאים למידות האולם, <span class="tex">25/45 = 5/9</span>, ולכן המרווחים יוצאים שווים בשני הכיוונים. התרשים והחישוב בפרק <a href="#spacing">איך מפזרים מנורות</a>.</p>
-    <div class="result">
-      <p>התשובה לסעיף א׳: 9 גופים לאורך ו־5 לרוחב, 5 מטר בין הגופים ו־2.5 מטר מהקירות.</p>
-    </div>
-  </div>
-
-  <div class="part" id="ex1-b">
-    <h3><span class="step">ב</span> שטף ועוצמת האור</h3>
-    <h4>שלב 1: הגובה ומקדם האולם</h4>
-    <div class="tex-block">h' = 6.5 - 0.35 - 0.85 = 5.3\,\text{m}</div>
-    <div class="tex-block">R_k = \frac{2 \cdot 25 + 45}{6 \cdot 5.3} \approx 2.99 \approx 3</div>
-    <p>מהטבלה: החזר תקרה 50%, החזר קירות 30% ו־<span class="tex">R_k \approx 3</span>, ולכן <strong><span class="tex">\eta = 63\%</span></strong> (<a href="#eta-table">מסומן בטבלה</a>). נתון גם <span class="tex">K = 0.65</span>.</p>
-    <h4>שלב 2: שטף האור של גוף אחד</h4>
-    <div class="tex-block">\Phi_0 = \frac{500 \cdot 25 \cdot 45 \cdot 100}{45 \cdot 63 \cdot 0.65} \approx 30{,}525\,\text{lm}</div>
-    <h4>שלב 3: עוצמת האור</h4>
-    <p>הפיזור נתון כחצי מרחב, ולכן <span class="tex">\omega = 2\pi</span>.</p>
-    <div class="result"><div class="tex-block">I = \Phi_0/\omega = 30{,}525/(2\pi) \approx 4{,}858\,\text{cd}</div></div>
-  </div>
-
-  <div class="part" id="ex1-c">
-    <h3><span class="step">ג</span> מה נותר להמשך?</h3>
-    <div class="grid-2">
-      <div class="card tint-blue">
-        <h4>חישוב ההספק</h4>
-        <p class="small">המרצה ביקש לעשות לבד. בדיקת תשובה:</p>
-        <div class="tex-block">P = 30{,}525/122 \approx 250.2\,\text{W}</div>
-      </div>
-      <div class="card tint-amber">
-        <h4>לוח התאורה, חלוקת מעגלים וחתכי מוליכים</h4>
-        <p class="small">לא נלמדו בשיעור הזה, ולכן אינם מוצגים כפתרון המרצה. הפתרון של המרצה לסעיף ג׳ נמצא <a href="#/power-systems/4/q6-c">בשיעור 4</a>.</p>
-      </div>
-    </div>
-  </div>
+<section id="example-1" data-title="תרגיל 1 · בית מלאכה">
+  <h2>תרגיל 1 | בית מלאכה</h2>
+  <p class="source">שאלון 90624 · אביב 2026 מועד ב׳ · שאלה 6 · עמ׳ 6</p>
+  <p>בשיעור 2 פתרנו את סעיפים א׳ וב׳. חישוב ההספק ניתן לעבודה עצמית. תכנון הלוח בסעיף ג׳ הושלם בשיעור 4.</p>
+  <div id="ex1-question"><div class="bank-exercise" data-exam-question="2026-spring-b-6"></div></div>
+  <div id="ex1-a"><button type="button" class="btn" data-fault-step="1a" id="workshop-start" data-title="שיעור פרטי · משרטוט האולם לעוצמת האור" aria-haspopup="dialog">תרגול מודרך · משרטוט האולם לעוצמת האור</button></div>
+  <p id="ex1-b">בסעיף ב׳ פתחו את ״דרך הכיתה״. בחרנו את שורת 3 כי מקדם האולם קרוב מאוד אליה. ההפרש הקטן מול התשובה הראשית במאגר נובע מאינטרפולציה.</p>
+  <p id="ex1-c">בסעיף ג׳ המרצה חילק את הגופים לשלושה מעגלים. בפתרון שבמאגר מופיעה גם חלוקה לתשעה מעגלים. <a href="#/power-systems/4/q6-sld">לשרטוט המרצה בשיעור 4</a></p>
 </section>
 
-<section id="example-2" data-title="דוגמה 2: אולם תעשייתי">
-  <h2>דוגמה 2 | אולם תעשייתי</h2>
-  <p class="source">שאלון 90624, קיץ 2022 (תשפ״ב), מועד ב׳, שאלה 5 · בשיעור תועד פתרון המרצה לסעיפים א׳ וב׳</p>
-  <div class="exam" id="ex2-question">
-    <div class="exam-label">השאלה</div>
-    <p>באולם תעשייתי מותקנים 45 גופי תאורה ישירה. בכל גוף תאורה יש נורת כספית שהנצילות האורית שלה 106 לומן לוואט. רמת התאורה הנמדדת בשולחן העבודה היא 600 לוקס. מידות האולם: אורך 40 מטר, רוחב 25 מטר וגובה 7 מטר. גובה שולחן העבודה 80 ס״מ, וגובה התלייה של גוף התאורה 20 ס״מ. מקדם ההחזרה של הקירות 50% ושל התקרה 50%. מצב האבק מועט.</p>
-    <ol class="parts">
-      <li><span class="part-letter">א.</span> חשבו את ההספק החשמלי של כל נורה. <span class="pts">6 נק׳</span></li>
-      <li><span class="part-letter">ב.</span> בהנחה שעקומת התפלגות האור של גוף התאורה היא עיגול שלם (עוצמת האור שווה בכל הכיוונים), קבעו את עוצמת האור בקנדלה. <span class="pts">2 נק׳</span></li>
-      <li><span class="part-letter">ג.</span> חשבו את ההספק שצורך מתקן התאורה באולם ואת הזרם בקו ההזנה (מקדם ההספק של המתקן 0.92, הנורות מוזנות מרשת תלת־מופעית). <span class="pts">6 נק׳</span></li>
-      <li><span class="part-letter">ד.</span> שרטטו את לוח ההזנה של מתקן התאורה, וקבעו את שטח החתך של המוליכים ואת המבטחים המתאימים (שיטת התקנה י״ג). <span class="pts">6 נק׳</span></li>
-    </ol>
-  </div>
-
-  <div class="part" id="ex2-a">
-    <h3><span class="step">א</span> מוצאים נצילות מהטבלאות, ואז שטף והספק</h3>
-    <div class="table-wrap">
-      <table class="data">
-        <thead><tr><th>פרט</th><th>ערך</th></tr></thead>
-        <tbody>
-          <tr><td>גופים ומידות</td><td>45 גופים; אורך 40 מ׳, רוחב 25 מ׳, גובה 7 מ׳</td></tr>
-          <tr><td>הארה רצויה</td><td><span class="tex">E = 600\,\text{lux}</span></td></tr>
-          <tr><td>גובה המשטח, תלייה</td><td>0.80 מ׳, 0.20 מ׳</td></tr>
-          <tr><td>החזרים</td><td>תקרה 50%, קירות 50%</td></tr>
-          <tr><td>אבק וסוג גוף</td><td>אבק מועט; תאורה כספית ישירה</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h4 id="ex2-stage-1">שלב 1: גובה ומקדם אולם</h4>
-    <div class="tex-block">h' = 7 - 0.8 - 0.2 = 6\,\text{m}</div>
-    <div class="tex-block">R_k = \frac{2 \cdot 25 + 40}{6 \cdot 6} = 2.5</div>
-    <h4>שלב 2: נצילות באמצעות אינטרפולציה</h4>
-    <p>בוחרים בטבלת הנצילות את העמודה של החזר תקרה 50% והחזר קירות 50%. מקדם האולם 2.5 נמצא בדיוק באמצע בין השורות של 2 ו־3 (<a href="#interpolation-2022">ראו את הציר</a>):</p>
-    <div class="formula"><div class="tex-block">\eta = 60 + \frac{66 - 60}{2} = 63\%</div></div>
-    <h4>שלב 3: מקדם ההפחתה מהטבלה</h4>
-    <p class="callout"><strong>סוג הגוף:</strong> תאורה כספית ישירה. <strong>מצב האבק:</strong> מועט. נקודת המפגש <a href="#k-table">בטבלה</a> נותנת <strong><span class="tex">K = 0.8</span></strong>. לא מערבבים בינו לבין <span class="tex">\eta = 63\%</span>: אלה שני מקדמים שונים.</p>
-    <h4>שלב 4: שטף האור של גוף אחד</h4>
-    <div class="tex-block">\begin{aligned} \Phi_0 &amp;= \frac{E \cdot a \cdot b \cdot 100}{n \cdot \eta\% \cdot K} \\ &amp;= \frac{600 \cdot 25 \cdot 40 \cdot 100}{45 \cdot 63 \cdot 0.8} \approx 26{,}455\,\text{lm} \end{aligned}</div>
-    <h4>שלב 5: הופכים לומן לוואט</h4>
-    <p>הנורה מפיקה 106 לומן עבור כל ואט, ולכן מחלקים את כמות הלומן ב־106.</p>
-    <div class="tex-block">P = \Phi_0/\eta_e = 26{,}455/106 \approx 249.6\,\text{W}</div>
-    <div class="result"><p>התשובה לסעיף א׳, וגם התוצאה שנרשמה בפתרון המרצה:</p><div class="tex-block">P \approx 250\,\text{W}</div></div>
-  </div>
-
+<section id="example-2" data-title="תרגיל 2 · אולם תעשייתי">
+  <h2>תרגיל 2 | אולם תעשייתי</h2>
+  <p class="source">שאלון 90624 · קיץ 2022 מועד ב׳ · שאלה 5 · עמ׳ 7</p>
+  <p>בשיעור תועדו סעיפים א׳ וב׳. חישוב זרם הקו ותכנון הלוח בסעיפים ג׳ וד׳ הם השלמה מהמאגר.</p>
+  <div id="ex2-question"><div class="bank-exercise" data-exam-question="2022-summer-b-5"></div></div>
+  <div id="ex2-a"><button type="button" class="btn" data-fault-step="2a" id="ex2-stage-1" data-title="שיעור פרטי · מהגובה לטבלאות הנצילות וההפחתה" aria-haspopup="dialog">תרגול מודרך · מהגובה לטבלאות הנצילות וההפחתה</button></div>
   <div class="part" id="ex2-b">
-    <h3><span class="step">ב</span> מלומן לקנדלה</h3>
-    <p>בדוגמה 1 התפלגות האור הייתה חצי מרחב. בשאלה הזו כתוב במפורש שהאור מתפזר באופן אחיד <strong>לכל הכיוונים</strong>, ולכן הנוסחה משתנה.</p>
+    <h3>איך יודעים באיזו זווית מרחבית להשתמש?</h3>
+    <p>בודקים אילו כיוונים מוזכרים בסעיף ב׳. באולם התעשייתי נתון פיזור אחיד לכל הכיוונים. בבית המלאכה ובעמדת הצילום פירשנו את חצי העיגול כפיזור אחיד לחצי המרחב.</p>
     <div class="grid-2" id="full-sphere">
       <figure class="figure">
         <figcaption>חצי מרחב: <span class="tex">2\pi</span> סטרדיאן</figcaption>
@@ -467,137 +388,28 @@
         <p class="small muted">כמו בדוגמה הזו.</p>
       </figure>
     </div>
-    <p>נוסחת המרצה היא <span class="tex">I = \Phi/\omega</span>. מהסעיף הקודם <span class="tex">\Phi_0 \approx 26{,}455\,\text{lm}</span>, ובמרחב שלם <span class="tex">\omega = 4\pi</span>.</p>
-    <div class="result"><div class="tex-block">I = 26{,}455/(4\pi) \approx 2{,}105\,\text{cd}</div></div>
-    <div class="grid-2">
-      <div class="card">
-        <h4>לומן (lm)</h4>
-        <p class="small">סך האור שהנורה מפיקה. במקרה שלנו: כ־26,455 לומן לגוף.</p>
-      </div>
-      <div class="card">
-        <h4>קנדלה (cd)</h4>
-        <p class="small">עוצמת האור בכיוון מסוים. בפיזור אחיד לכל הכיוונים: כ־2,105 קנדלה.</p>
-      </div>
-    </div>
-    <p class="note" id="steradian-mistake"><strong>טעות נפוצה:</strong> <span class="tex">2\pi</span> ו־<span class="tex">4\pi</span> אינם שטחים במטרים רבועים. אלה זוויות מרחביות, ביחידת סטרדיאן, שמתארות לאילו כיוונים האור מתפזר.</p>
-    <p class="callout">סעיפים ג׳–ד׳ לא נפתרו בצילומים שהתקבלו.</p>
+    <p class="note" id="steradian-mistake">היחידה של זווית מרחבית היא סטרדיאן. בחלוקה של לומן בסטרדיאן מקבלים קנדלה. נוסחאון מה״ט, פברואר 2026, עמ׳ 19.</p>
   </div>
 </section>
 
-<section id="example-3" data-title="דוגמה 3: עמדת צילום">
-  <h2>דוגמה 3 | עמדת צילום</h2>
-  <p class="source">שאלון 90624, קיץ 2024 (תשפ״ד), מועד א׳, שאלה 9 · כל הסעיפים נפתרו על הלוח</p>
-  <div class="exam" id="ex3-question">
-    <div class="exam-label">השאלה</div>
-    <p>לצילומים של השקת מוצר תוכננה עמדת צילום ייעודית. בחדר הצילום, בגודל 21 על 15 מטר, יש 4 גופי תאורה קבועים שמותקנים בתקרה, ושולחן תצוגה במרכז החדר. לאורך החדר יש 7 מטר בין הגופים, ולרוחבו 5 מטר. פיזור שטף האור מכל גוף מתואר כחצי עיגול, בעוצמת אור של 4500 קנדלה. הצלם רוצה להגדיל את ההארה בנקודה A, שבמרכז שולחן התצוגה, בעזרת גוף תאורה נייד שהנצילות האורית שלו 175 לומן לוואט. גובה התקרה 4.8 מטר, וגובה שולחן התצוגה 1 מטר.</p>
-    <ol class="parts">
-      <li><span class="part-letter">א.</span> חשבו את רמת ההארה בנקודה A לפני הפעלת גוף התאורה הנייד. <span class="pts">6 נק׳</span></li>
-      <li><span class="part-letter">ב.</span> חשבו את הספק הנורות, בהמשך לסעיף א׳. <span class="pts">6 נק׳</span></li>
-      <li><span class="part-letter">ג.</span> הצלם רוצה להגדיל את ההארה בנקודה A פי שניים, בעזרת גוף תאורה נייד (זהה לנורות של ההתקנה הקבועה) בנוסף לתאורה הקבועה. בהתאם להצבתו בגובה 3.5 מטר, מה יהיה המרחק L הנדרש של גוף התאורה הנייד? <span class="pts">6 נק׳</span></li>
-      <li><span class="part-letter">ד.</span> הסבירו מה ההבדל בין עוצמת האור לעוצמת התאורה. <span class="pts">2 נק׳</span></li>
-    </ol>
+<section id="example-3" data-title="תרגיל 3 · עמדת צילום">
+  <h2>תרגיל 3 | עמדת צילום</h2>
+  <p class="source">שאלון 90624 · קיץ 2024 מועד א׳ · שאלה 9 · עמ׳ 10</p>
+  <p>כל ארבעת הסעיפים נפתרו בכיתה. הפעם מחפשים הארה בנקודה אחת ובודקים מה משתנה כשמוסיפים לה מקור אור.</p>
+  <div id="ex3-question"><div class="bank-exercise" data-exam-question="2024-summer-a-9"></div></div>
+  <div id="ex3-a"><button type="button" class="btn" data-fault-step="3a" id="photo-start" data-title="שיעור פרטי · ממבט על למבט מהצד" aria-haspopup="dialog">תרגול מודרך · ממבט על למבט מהצד</button></div>
+  <ol class="steps">
+    <li id="ex3-ground">במבט על מודדים את המרחק האופקי מההיטל של גוף אחד למרכז השולחן.</li>
+    <li id="ex3-angle">במבט מהצד אותו מרחק הופך לבסיס המשולש. הזווית נמדדת מהאנך היורד מהגוף.</li>
+    <li id="ex3-sum">מחשבים תרומה של גוף אחד. בזכות הסימטריה כל ארבע התרומות בנקודה A שוות.</li>
+  </ol>
+  <p class="note" id="ex3-rounding">בכיתה נרשמו 362.65 לוקס. אם מעגלים את הזווית ל־<bdi>48.5°</bdi> מתקבלים כ־362.66 לוקס. בשמירת הדיוק במחשבון מתקבלים כ־361.8 לוקס. בפתרון ממשיכים עם הערך המדויק.</p>
+  <div id="ex3-b">
+    <p id="ex3-b-efficacy">נתון הנצילות האורית בסעיף ב׳ נלקח מתיאור הגוף הנייד. בסעיף ג׳ נאמר שהוא זהה לקבועים, ולכן אפשר להשתמש באותו נתון גם עבורם.</p>
+    <p id="efficacy-vs-utilization">נצילות אורית נמדדת בלומן לוואט ומשמשת לחישוב ההספק. נצילות התאורה שבטבלה נמדדת באחוזים ומשמשת בחישוב ההארה הממוצעת.</p>
   </div>
-  <figure class="figure">
-    <svg class="dia" viewBox="0 0 340 250" role="img" aria-label="תוכנית החדר: 21 על 15 מטר, ארבעה גופים קבועים במרחק 7 מטר זה מזה לאורך ו־5 מטר לרוחב, ונקודה A באמצע ביניהם">
-      <rect class="room" x="23" y="22" width="294" height="210" rx="3"/>
-      <rect class="field" x="150" y="113" width="40" height="28" rx="3"/>
-      <line class="dash" x1="121" y1="92" x2="170" y2="127"/>
-      <line class="dash" x1="219" y1="92" x2="170" y2="127"/>
-      <line class="dash" x1="121" y1="162" x2="170" y2="127"/>
-      <line class="dash" x1="219" y1="162" x2="170" y2="127"/>
-      <path class="dim-accent" d="M170 127 H219 V162"/>
-      <text class="dim-accent-text" x="194.5" y="121" text-anchor="middle">3.5 m</text>
-      <text class="dim-accent-text" x="224" y="148">2.5 m</text>
-      <g class="chip"><circle cx="121" cy="92" r="11"/><text x="121" y="97">1</text></g>
-      <g class="chip"><circle cx="219" cy="92" r="11"/><text x="219" y="97">2</text></g>
-      <g class="chip"><circle cx="121" cy="162" r="11"/><text x="121" y="167">3</text></g>
-      <g class="chip"><circle cx="219" cy="162" r="11"/><text x="219" y="167">4</text></g>
-      <circle class="pt-a" cx="170" cy="127" r="6"/>
-      <text class="pt-label" x="164" y="152" text-anchor="end">A</text>
-      <path class="dim" d="M132 74 H208 M132 70 V78 M208 70 V78"/>
-      <text class="dim-text" x="170" y="68" text-anchor="middle">7 m</text>
-      <path class="dim" d="M100 103 V151 M96 103 H104 M96 151 H104"/>
-      <text class="dim-text" x="94" y="131" text-anchor="end">5 m</text>
-      <text class="dim-text" x="170" y="15" text-anchor="middle">21 m</text>
-      <text class="dim-text" x="12" y="131" text-anchor="middle" transform="rotate(-90 12 127)">15 m</text>
-    </svg>
-    <figcaption class="small muted">המרחק מכל גוף אל A על הקרקע: <span class="tex">l = \sqrt{3.5^2 + 2.5^2}</span>. איור להמחשה.</figcaption>
-  </figure>
-
-  <div class="part" id="ex3-a">
-    <h3><span class="step">א</span> כמה אור מגיע ל־A?</h3>
-    <p>לכל אחד מארבעת הגופים הקבועים עוצמה של 4,500 קנדלה, והם מסודרים באופן סימטרי סביב A.</p>
-    <h4 id="ex3-ground">שלב 1: גובה ומשולש על הקרקע</h4>
-    <div class="tex-block">h' = 4.8 - 1 = 3.8\,\text{m}</div>
-    <div class="tex-block">l = \sqrt{3.5^2 + 2.5^2} \approx 4.301\,\text{m}</div>
-    <h4 id="ex3-angle">שלב 2: הזווית ממקור האור אל A</h4>
-    <div class="tex-block">\alpha = \tan^{-1}(l/h') = \tan^{-1}(4.301/3.8) \approx 48.54^\circ</div>
-    <h4 id="ex3-sum">שלב 3: ההארה מארבעת הגופים</h4>
-    <div class="tex-block">E_A = \frac{4 \cdot 4{,}500 \cdot \cos^3\alpha}{3.8^2}</div>
-    <div class="result"><div class="tex-block">E_A \approx 361.8\,\text{lux}</div><p>חישוב מדויק</p></div>
-    <p class="note" id="ex3-rounding"><strong>תוצאת המרצה: 362.65 לוקס.</strong> המספר הזה מתקבל בקירוב כשמחשבים לפי הזווית המעוגלת <bdi>48.5°</bdi>, ולא לפי <bdi>48.54°</bdi>. בסיכום נרשמות שתי התוצאות. בבחינה חשוב לשמור את הדיוק במחשבון עד שלב הסיום.</p>
-  </div>
-
-  <div class="part" id="ex3-b">
-    <h3><span class="step">ב</span> כמה חשמל צורכות הנורות?</h3>
-    <h4>שלב 1: שטף האור של נורה אחת</h4>
-    <p>לנורה הקבועה עוצמת אור של 4,500 קנדלה, בפיזור אחיד לחצי מרחב:</p>
-    <div class="tex-block">\Phi_0 = I \cdot \omega = 4{,}500 \cdot 2\pi \approx 28{,}274\,\text{lm}</div>
-    <h4>שלב 2: מאיפה מגיעה הנצילות 175 לומן לוואט?</h4>
-    <p class="callout" id="ex3-b-efficacy"><strong>הבחנה חשובה:</strong> הנצילות האורית 175 לומן לוואט מצוינת במפורש בשאלה עבור <strong>גוף התאורה הנייד</strong>, ולא ישירות עבור ארבעת הגופים הקבועים. אבל בהמשך השאלה כתוב שהגוף הנייד <strong>זהה לנורות הקבועות</strong>. לכן <strong>מסיקים</strong> שהנצילות האורית מתאימה גם לחישוב ההספק של הנורות הקבועות. זו מסקנה מהניסוח, ולא נתון שנמסר עבורן במפורש.</p>
-    <h4>שלב 3: הספק לגוף ולארבעת הגופים</h4>
-    <div class="tex-block">P_{one} = \Phi_0/\eta_e = 28{,}274/175 \approx 161.6\,\text{W}</div>
-    <div class="result"><div class="tex-block">P_{total} = 4 \cdot 161.6 \approx 646\,\text{W}</div></div>
-    <p class="note" id="efficacy-vs-utilization">ה־175 לומן לוואט הוא <strong>נצילות אורית</strong>: כמות האור לכל ואט. אין לבלבל אותה עם <strong>נצילות התאורה</strong> <span class="tex">\eta\%</span>, שנקראת מטבלאות התאורה הישירה בתרגילים הקודמים.</p>
-  </div>
-
-  <div class="part" id="ex3-c">
-    <h3><span class="step">ג</span> מיקום גוף התאורה הנייד</h3>
-    <p>המטרה היא להכפיל את ההארה ב־A. ארבע הנורות הקבועות ממשיכות לפעול, ולכן הגוף הנייד צריך להוסיף <strong>בדיוק את כמות ההארה שהייתה קודם</strong>.</p>
-    <div class="tex-block">E_{mobile} = E_A \approx 362.65\,\text{lux}</div>
-    <p class="small muted">כמו שהמרצה הציב.</p>
-    <h4>הגובה של הגוף הנייד מעל השולחן</h4>
-    <div class="tex-block">h' = 3.5 - 1 = 2.5\,\text{m}</div>
-    <h4>מבודדים את הזווית מנוסחת ההארה</h4>
-    <div class="tex-block">362.65 = \frac{4{,}500 \cdot \cos^3\alpha}{2.5^2}</div>
-    <div class="tex-block">\cos^3\alpha = \frac{362.65 \cdot 2.5^2}{4{,}500} \;\Rightarrow\; \alpha \approx 37.28^\circ</div>
-    <h4>המרחק האופקי עד A, ואחריו L מהקיר</h4>
-    <div class="tex-block">l = h' \cdot \tan\alpha = 2.5 \cdot \tan 37.28^\circ \approx 1.90\,\text{m}</div>
-    <div class="result"><div class="tex-block">L = 21/2 - l = 10.5 - 1.90 \approx 8.6\,\text{m}</div></div>
-    <div class="grid-2 middle">
-      <figure class="figure">
-        <figcaption>מבט מלמעלה</figcaption>
-        <svg class="dia" viewBox="0 0 340 158" role="img" aria-label="מבט מלמעלה: הגוף הנייד על הקו האמצעי של החדר, 8.6 מטר מהקיר השמאלי ו־1.9 מטר מנקודה A">
-          <rect class="room" x="23" y="20" width="294" height="100" rx="3"/>
-          <line class="center-line" x1="23" y1="70" x2="317" y2="70"/>
-          <circle class="pt-a" cx="170" cy="70" r="6"/>
-          <text class="pt-label" x="178" y="64">A</text>
-          <circle class="mobile" cx="143.4" cy="70" r="8"/>
-          <text class="pt-label b" x="143.4" y="95" text-anchor="middle">נייד</text>
-          <path class="dim-accent" d="M143.4 44 H170 M143.4 40 V48 M170 40 V48"/>
-          <text class="dim-accent-text" x="156.7" y="35" text-anchor="middle">l ≈ 1.9 m</text>
-          <path class="dim" d="M23 136 H143.4 M23 131 V141 M143.4 131 V141"/>
-          <text class="dim-text" x="83" y="153" text-anchor="middle">L ≈ 8.6 m</text>
-        </svg>
-      </figure>
-      <figure class="figure">
-        <figcaption>המשולש האנכי</figcaption>
-        <svg class="dia" viewBox="0 0 240 170" role="img" aria-label="המשולש של הגוף הנייד: גובה 2.5 מטר מעל השולחן, מרחק 1.90 מטר על הקרקע עד A, והזווית α בראש">
-          <line class="ray" x1="60" y1="25" x2="147.4" y2="140"/>
-          <line class="ground" x1="60" y1="140" x2="147.4" y2="140"/>
-          <line class="pole" x1="60" y1="140" x2="60" y2="25"/>
-          <path class="right" d="M60 128 H72 V140"/>
-          <path class="angle" d="M60 51 A26 26 0 0 0 75.7 45.7"/>
-          <text class="sym alpha" x="72" y="68" text-anchor="middle">α</text>
-          <circle class="mobile" cx="60" cy="25" r="7"/>
-          <circle class="pt-a" cx="147.4" cy="140" r="6"/>
-          <text class="pt-label" x="157" y="145">A</text>
-          <text class="dim-text" x="50" y="88" text-anchor="end">2.5 m</text>
-          <text class="dim-text" x="104" y="160" text-anchor="middle">l ≈ 1.90 m</text>
-        </svg>
-      </figure>
-    </div>
-    <p class="callout" id="ex3-l-vs-L"><strong>שימו לב:</strong> <span class="tex">l</span> הוא המרחק בין הגוף הנייד ל־A; <span class="tex">L</span> הוא המרחק מהקיר השמאלי עד הגוף הנייד. אלה <strong>שני מרחקים שונים</strong>.</p>
+  <div id="ex3-c"><button type="button" class="btn" data-fault-step="3c" id="photo-mobile" data-title="שיעור פרטי · פי שניים אור בנקודה A" aria-haspopup="dialog">תרגול מודרך · פי שניים אור בנקודה A</button>
+    <p id="ex3-l-vs-L">הנייד מוסיף את ההארה שכבר הגיעה מארבעת הגופים. המרחק האופקי ממנו עד A מסומן בכיתה <span class="tex">\ell</span> ובמאגר <span class="tex">d</span>. המרחק המבוקש <span class="tex">L</span> נמדד מהקיר השמאלי עד להיטל הגוף הנייד.</p>
   </div>
 
   <div class="part" id="ex3-d">
@@ -682,7 +494,7 @@
     <li>לחשב שוב את ההספק בסעיף ג׳ של אביב 2026, בלי להסתכל בפתרון: כ־250 ואט לגוף.</li>
     <li>לפתור שוב את שאלה 9 של קיץ 2024, במיוחד את משולש המרחקים ואת הקשר בין <span class="tex">l</span> לבין <span class="tex">L</span>.</li>
   </ol>
-  <p class="callout"><strong>נקודת העצירה:</strong> תכנון לוח תאורה, חלוקת מעגלים, מבטחים וחתכי מוליכים עדיין לא נלמדו בשיעור. לא נוספו להם פתרונות שלא הופיעו בחומר של המרצה.</p>
+  <p class="callout"><strong>נקודת העצירה:</strong> בשיעור 2 טרם נלמד תכנון לוח התאורה. בשיעור הפרטי מסומנים בנפרד המשך הכיתה משיעור 4 והשלמת המאגר. בחירות הלוחות הן דוגמאות לימודיות בהנחות שצוינו בכל תרגיל.</p>
 </section>
 
 <footer class="lesson-sources" id="sources">
@@ -690,7 +502,8 @@
   <ul>
     <li>צילומי הלוח והשאלות המקוריות שנשלחו לאורך השיעור ב־25.10.2026.</li>
     <li>נוסחאון מערכות הספק ומתקני חשמל, מהדורת פברואר 2026, פרק 6 ״תאורה״ (עמ׳ 18–19).</li>
-    <li>טבלאות הנצילות ומקדמי ההפחתה: מתוך שאלוני מה״ט 90624.</li>
+    <li>שאלוני מה״ט 90624 ומאגר הפתרונות המשותף. טבלאות התאורה מצורפות לצילומי המקור בתרגילים 1 ו־2.</li>
+    <li>להשלמות בלבד, נוסחאון פברואר 2026 עמ׳ 3 ו־20, וספר חוק ותקנות החשמל, תקנות מעגלים סופיים עמ׳ 180 ו־182 ותקנות העמסה והגנה עמ׳ 372–373, 380, 382, 392–393 ו־398.</li>
   </ul>
   <p>האיורים החדשים הם המחשות, ואינם בקנה מידה. כשתוצאות המרצה שונות במעט מתוצאה ללא עיגול, מוצגות שתי התוצאות.</p>
 </footer>
