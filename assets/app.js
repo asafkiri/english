@@ -483,7 +483,9 @@
         const startingHash = location.hash;
         launch.disabled = true;
         try {
-          const openIntro = intro?.hasAttribute('data-lighting-intro')
+          const openIntro = intro?.dataset.lightingIntro === 'outdoor'
+            ? (await import('./outdoor-intro.mjs?v=1')).openOutdoorIntro
+            : intro?.hasAttribute('data-lighting-intro')
             ? (await import('./lighting-intro.mjs?v=1')).openLightingIntro
             : intro?.hasAttribute('data-demand-intro')
             ? (await import('./demand-intro.mjs?v=1')).openDemandIntro

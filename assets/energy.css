@@ -86,4 +86,5 @@
 .lighting .nt-equation .katex { font-variant-numeric:tabular-nums; }
 @media print {
   body:has([data-lighting-intro]) :is(.fault-launch,#podcast,[data-neutral-return],.bank-reading,[data-fault-step],.sheet-wrap,.lesson-exam-links,.q-actions,.site-contact) { display:none!important; }
+  body:has([data-lighting-intro="outdoor"]) .to-list { display:none!important; }
 }
