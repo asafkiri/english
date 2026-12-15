@@ -1,0 +1,44 @@
+.nt-scene {
+  margin:0 0 .7rem; padding:.55rem .45rem .4rem; overflow:hidden;
+  border:1px solid var(--border); border-radius:14px; background:var(--surface);
+  color:var(--text); direction:rtl;
+  --ns-i1:var(--blue); --ns-i2:#b25727; --ns-i3:#8861bd;
+}
+.nt-scene .ns-heading { text-align:center; font-weight:650; font-size:.98rem; }
+.nt-scene .ns-canvas { display:block; width:100%; max-width:420px; height:auto; max-height:none; margin-inline:auto; direction:ltr; }
+.nt-scene svg text { font-family:inherit; font-size:15px; fill:currentColor; stroke:none; }
+.nt-scene svg text.ns-small { font-size:13px; }
+.nt-scene :is(.ns-i1,.ns-q-load) { color:var(--ns-i1); }
+.nt-scene .ns-i2 { color:var(--ns-i2); }
+.nt-scene .ns-i3 { color:var(--ns-i3); }
+.nt-scene :is(.ns-result,.ns-neutral-link,.ns-q-net) { color:var(--teal); }
+.nt-scene :is(.ns-star,.ns-reverse,.ns-leading) { color:var(--amber); }
+.nt-scene :is(.ns-load-voltage,.ns-cap-voltage,.ns-selected-cap) { color:var(--teal); }
+.nt-scene .ns-q-cap { color:var(--amber); }
+.nt-scene .ns-cut { color:var(--bad); stroke-width:3; }
+.nt-scene :is(.ns-axes,.ns-separator,.ns-reference-triangle,.ns-q-axis) { stroke:var(--muted); fill:none; opacity:.35; stroke-width:1; }
+.nt-scene .ns-reference-triangle { stroke-dasharray:4 5; }
+.nt-scene .ns-vector path { stroke:currentColor; stroke-width:3; stroke-linecap:round; fill:none; }
+.nt-scene .ns-vector .ns-head { stroke:none; fill:currentColor; }
+.nt-scene .ns-vector.ns-ghost { opacity:.45; }
+.nt-scene .ns-vector.ns-ghost > path:first-child { stroke-dasharray:4 5; }
+.nt-scene .ns-quiet { opacity:.52; }
+.nt-scene .ns-point circle { fill:currentColor; stroke:var(--surface); stroke-width:1.2; }
+.nt-scene .ns-vector-label { paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round; font-weight:650; }
+.nt-scene :is(.ns-circuit,.ns-capacitor) { stroke:currentColor; stroke-width:2.2; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+.nt-scene .ns-circuit circle { fill:currentColor; stroke:none; }
+.nt-scene .ns-circuit .ns-emphasis { stroke-width:3.5; }
+.nt-scene .ns-unknown rect { fill:var(--surface-2); stroke:var(--border); }
+.nt-scene .ns-selected-cap { stroke-width:3.5; }
+.nt-scene .ns-value { font-weight:650; color:var(--teal); font-size:1rem; text-align:center; line-height:1.45; }
+.nt-scene figcaption p { margin:.2rem .2rem 0; font-size:.91rem; line-height:1.45; text-align:center; }
+.nt-player.nt-large .nt-scene .ns-canvas { max-width:none; min-width:360px; }
+.nt-player.nt-large .nt-scene { overflow:auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .nt-scene.ns-enter [data-ns-new] { stroke-dasharray:1; animation:ns-draw .72s ease-out both; }
+}
+@keyframes ns-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@media (max-width:359px) {
+  .nt-scene { padding-inline:.2rem; }
+  .nt-scene figcaption p { font-size:.87rem; }
+}

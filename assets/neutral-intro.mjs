@@ -1,5 +1,6 @@
-import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs';
-import { scanView, phasorView } from './neutral-scans.mjs';
+import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=2';
+import { scanView, phasorView } from './neutral-scans.mjs?v=2';
+import { createNeutralScene, updateNeutralScene, finishNeutralScene } from './neutral-scenes.mjs?v=1';
 
 // Predictions are optional. The learner can always advance without answering.
 const checks = {
@@ -21,7 +22,7 @@ const checks = {
 };
 const resume = new WeakMap();
 
-export function openNeutralIntro(root, launch, tex, loads) {
+export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
   const dialog = document.createElement('dialog');
   dialog.className = 'fault-intro nt-player';
   dialog.setAttribute('aria-labelledby','nt-title');
@@ -62,14 +63,22 @@ export function openNeutralIntro(root, launch, tex, loads) {
   const area=get('.nt-rows'), ref=get('.nt-ref'), zoom=get('[data-zoom]');
   const scan=document.createElement('div');
   scan.className='nt-scan';
+  const scene=createNeutralScene();
+  const source=document.createElement('details');
+  source.className='nt-source';
+  source.innerHTML='<summary>הנתונים בשאלת המקור</summary>';
+  source.addEventListener('toggle',()=>{if(source.open) pause();});
   let index, position, rows, host, part, image, timer, token=0;
   function pause() {
     clearTimeout(timer);
     timer=null;
     play.textContent='הפעלה';
+    finishNeutralScene(scene);
+    scan.getAnimations({subtree:true}).forEach(animation=>animation.finish());
   }
   function schedule() {
-    pause();
+    clearTimeout(timer);
+    timer=null;
     if (position>=rows.length-1) return;
     play.textContent='עצירה';
     const row=rows[position];
@@ -103,7 +112,7 @@ export function openNeutralIntro(root, launch, tex, loads) {
     const top=get('.fi-top').getBoundingClientRect().bottom + get('.nt-tools').offsetHeight;
     if (box.bottom>bottom || box.top<top) dialog.scrollTop+=Math.min(box.top-top-8,box.bottom-bottom+12);
   }
-  function draw() {
+  function draw(animate=false) {
     const current=chapters[index];
     const last=position===rows.length-1;
     const end=index===chapters.length-1;
@@ -118,15 +127,48 @@ export function openNeutralIntro(root, launch, tex, loads) {
     next.textContent=!last?'לשלב הבא':end?'לסיום השיעור':chapters[index+1].number!==current.number?
       'לתרגיל '+(current.number+1)+' · סעיף א׳':'לסעיף '+chapters[index+1].letter+'׳ · '+chapters[index+1].title;
     for (const card of area.children) card.classList.toggle('nt-active',card===item);
+    source.remove();
+    if (rows[position].scene) {
+      item.prepend(scene);
+      updateNeutralScene(scene,rows[position].scene,{animate});
+    } else {
+      scene.remove();
+    }
     if (rows[position].vector) {
       scan.remove();
     } else if (image) {
       scan.innerHTML=scanView(image,current.key,position);
-      item.prepend(scan);
+      scan.dataset.animate=String(animate);
+      if (rows[position].scene || item.querySelector('.nt-shared-figure')) {
+        source.append(scan);
+        item.append(source);
+      } else item.prepend(scan);
     }
     if (position===0) dialog.scrollTop=0;
     else reveal(item);
     resume.set(root,{index,position});
+  }
+  function sharedDiagram(card,key) {
+    if (!['2b','2e'].includes(key) || !setupDiagramViews) return;
+    const original=part.node.querySelector('figure[data-study-view]');
+    if (!original) return;
+    // Reuse the shared answer's graphic and controls, not a second copy of
+    // its numerical content. Selecting a view also stops automatic reading.
+    const figure=original.cloneNode(true);
+    figure.classList.add('nt-shared-figure');
+    figure.classList.remove('study-started');
+    figure.dataset.studyView=key==='2b'?'v1':'v2';
+    setupDiagramViews(figure);
+    figure.addEventListener('click',pause);
+    if (key==='2e') card.prepend(figure);
+    else {
+      const more=document.createElement('details');
+      more.className='nt-supplement';
+      more.innerHTML='<summary>השלמה · איך משתנים מתחי שלושת העומסים?</summary><p>סעיף ב׳ מסתיים במתח הכוכב. כאן אפשר לראות את השפעתו על כל ענף.</p>';
+      more.append(figure);
+      more.addEventListener('toggle',()=>{if(more.open) pause();});
+      card.append(more);
+    }
   }
   function append(i) {
     const {label,note,math}=rows[i];
@@ -162,12 +204,13 @@ export function openNeutralIntro(root, launch, tex, loads) {
         card.append(supplement);
       }
     }
+    if (i===rows.length-1) sharedDiagram(card,chapters[index].key);
     area.append(card);
   }
   function advance() {
     if (position+1>=rows.length) return;
     append(++position);
-    draw();
+    draw(true);
   }
   async function show(i,at=0) {
     pause();

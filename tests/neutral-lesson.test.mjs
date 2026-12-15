@@ -68,7 +68,9 @@ for (const [i,id] of ids.entries()) {
       });
       const formulas=rows.flatMap(r=>r.math).join(' ');
       if (['1b','2a','3a'].includes(chapter.key)) {
-        const {r,a}=rows.at(-1).vector;
+        const {type,stage,data:{total:{r,a}}}=rows.at(-1).scene;
+        assert.equal(type,'currents');
+        assert.equal(stage,'reverse');
         assert.ok(Number(r)>0 && Number(a)<0);
         assert.ok(formulas.includes((Number(a)+180).toFixed(2)));
       }
