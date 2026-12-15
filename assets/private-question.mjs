@@ -1,3 +1,45 @@
+// An already-open lesson can import this module with the old three-column
+// stylesheet still in memory. Install the four-control layout synchronously
+// with the button, before either player opens its dialog.
+const questionStyle = document.createElement('style');
+questionStyle.textContent = `
+.fault-intro .fi-top { display:flex; flex-wrap:nowrap; position:sticky; z-index:4; }
+.fi-top .fi-question {
+  display:inline-flex; flex:none; align-items:center; justify-content:center; gap:.36rem;
+  padding:.4rem .64rem; background:#095f58; color:#fff; font-size:.91rem;
+  white-space:nowrap; border-radius:12px;
+}
+.fi-top .fi-question:active { background:#044e49; }
+.fi-top .fi-question:disabled { visibility:visible; opacity:.45; cursor:wait; }
+.fi-top [data-back], .fi-top [data-close] { flex:none; }
+.fi-top .fi-jump { margin-inline:auto; min-width:0; max-width:100%; }
+.fi-top .fi-count { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+@media (max-width:430px) {
+  .fi-top .fi-question .fi-long { display:none; }
+  .fi-top .fi-question { padding-inline:.55rem; }
+  .fi-top [data-back] { padding-inline:.45rem; font-size:.9rem; }
+  .fi-top .fi-jump { padding-inline:.35rem; font-size:.86rem; }
+}
+@media (max-width:357px) {
+  .fi-top .fi-question svg { display:none; }
+  .fi-top .fi-jump { font-size:.79rem; gap:.15rem; }
+  .fi-top .fi-question, .fi-top [data-back] { padding-inline:.32rem; }
+}
+.fi-paper.bank-viewer {
+  width:min(54rem,calc(100% - 14px)); height:fit-content; max-height:94vh; max-height:94dvh;
+  border-radius:18px; background:white; overflow:hidden; box-shadow:var(--shadow-float);
+}
+.fi-paper::backdrop { background:rgb(9 23 42 / .81); backdrop-filter:blur(5px); }
+.fi-paper .bank-viewer-tools { flex:none; flex-wrap:nowrap; padding:.32rem .55rem; background:var(--surface); }
+.fi-paper [data-close] { color:var(--text); font:1.85rem/1 Arial,sans-serif; background:var(--surface-2); }
+.fi-paper .bank-viewer-scroll { flex:0 1 auto; max-height:calc(94dvh - 56px); }
+.fi-paper .fi-pages { cursor:zoom-in; }
+.fi-paper .fi-pages.enlarged { cursor:zoom-out; }
+.fi-paper img + img { border-top:3px solid #e1e7ed; }
+@media print { .fi-paper[open], .fi-paper::backdrop { display:none!important; } }
+`;
+document.head.append(questionStyle);
+
 // The two players share the same pinned control. Only exam scans belong here:
 // the bank's text version lives inside the answer and can include teaching aids.
 export const questionButton = `<button type="button" class="fi-question" data-page

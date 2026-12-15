@@ -302,20 +302,24 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 }
 .fi-top {
   position: sticky; top: 0; z-index: 2; background: var(--surface);
-  display: grid; grid-template-columns: 4rem 1fr 4rem; align-items: center; padding: .35rem .55rem;
+  display: flex; flex-wrap: nowrap; align-items: center; padding: .35rem .55rem;
 }
 .fault-intro { scroll-padding-top: 3.5rem; }
+/* Keep the toolbar usable even while another version of the player is cached. */
+.fi-top button { white-space:nowrap; }
+.fi-top .fi-question { display:inline-flex; align-items:center; gap:.3rem; }
+.fi-top .fi-count { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (max-width:430px) { .fi-top .fi-long { display:none; } }
 .fi-top button:disabled { visibility: hidden; }
-.fi-top [data-close] { justify-self: end; font: 1.65rem/1 Arial,sans-serif; color: var(--muted); width: 44px; }
+.fi-top [data-close] { flex: none; font: 1.65rem/1 Arial,sans-serif; color: var(--muted); width: 44px; }
 .fi-jump {
-  position: relative; justify-self: center; min-height: 44px; display: flex; gap: .35rem;
+  position: relative; margin-inline: auto; min-width:0; min-height: 44px; display: flex; gap: .35rem;
   align-items: center; color: var(--teal); padding-inline: .6rem; font-size: .94rem;
   font-weight: 600; background: var(--teal-bg); border-radius: 12px;
 }
 .fi-jump select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; }
 .fi-jump:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
 @media (max-width: 360px) {
-  .fi-top { grid-template-columns: 3.5rem 1fr 3.5rem; }
   .fi-jump { padding-inline: .3rem; font-size: .85rem; }
 }
 .fault-intro progress {
@@ -2477,38 +2481,3 @@ body:has(.ls-mini:not([hidden])) .fab-text { clip-path: inset(50%); position: ab
   .nt-player, [data-neutral-return], .lesson:has([data-neutral-intro]) [data-fault-step] { display:none !important; }
   html:has(.nt-player[open]) { overflow:visible; }
 }
-
-/* All private lessons keep the current question at the right edge while scrolling. */
-.fault-intro .fi-top { grid-template-columns:auto auto minmax(0,1fr) 44px; position:sticky; z-index:4; }
-.fi-top .fi-question {
-  display:inline-flex; align-items:center; justify-content:center; gap:.36rem;
-  padding:.4rem .64rem; background:#095f58; color:#fff; font-size:.91rem;
-  white-space:nowrap; border-radius:12px;
-}
-.fi-top .fi-question:active { background:#044e49; }
-.fi-top .fi-question:disabled { visibility:visible; opacity:.45; cursor:wait; }
-.fi-top .fi-jump { min-width:0; max-width:100%; }
-.fi-top .fi-count { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
-@media (max-width:430px) {
-  .fi-top .fi-question .fi-long { display:none; }
-  .fi-top .fi-question { padding-inline:.55rem; }
-  .fi-top [data-back] { padding-inline:.45rem; font-size:.9rem; }
-  .fi-top .fi-jump { padding-inline:.35rem; font-size:.86rem; }
-}
-@media (max-width:357px) {
-  .fi-top .fi-question svg { display:none; }
-  .fi-top .fi-jump { font-size:.79rem; gap:.15rem; }
-  .fi-top .fi-question, .fi-top [data-back] { padding-inline:.32rem; }
-}
-.fi-paper.bank-viewer {
-  width:min(54rem,calc(100% - 14px)); height:fit-content; max-height:94vh; max-height:94dvh;
-  border-radius:18px; background:white; overflow:hidden; box-shadow:var(--shadow-float);
-}
-.fi-paper::backdrop { background:rgb(9 23 42 / .81); backdrop-filter:blur(5px); }
-.fi-paper .bank-viewer-tools { flex:none; flex-wrap:nowrap; padding:.32rem .55rem; background:var(--surface); }
-.fi-paper [data-close] { color:var(--text); font:1.85rem/1 Arial,sans-serif; background:var(--surface-2); }
-.fi-paper .bank-viewer-scroll { flex:0 1 auto; max-height:calc(94dvh - 56px); }
-.fi-paper .fi-pages { cursor:zoom-in; }
-.fi-paper .fi-pages.enlarged { cursor:zoom-out; }
-.fi-paper img + img { border-top:3px solid #e1e7ed; }
-@media print { .fi-paper[open], .fi-paper::backdrop { display:none!important; } }
