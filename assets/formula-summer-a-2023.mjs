@@ -1208,6 +1208,168 @@ export function summerA23Proofs({key, book, rules, card, step}) {
       r`I'_{z,\Sigma}=3\cdot224\cdot0.95\cdot0.79`,
       r`\simeq504.34\,A>500\,A`));
 
+  // Additional substitutions for the classroom method in lesson 3.
+
+  add(6, [
+    r`P_{\rm inst}=n\cdot P_{\rm unit}`,
+    r`P_{\rm inst}=8\cdot 3=24\ \mathrm{kW}`,
+    r`P=n\cdot P_{\rm unit}\cdot K`,
+    r`P_{1}=8\cdot 3\cdot 0.5=12\ \mathrm{kW}`,
+    r`P_{2}=10\cdot 5\cdot 1=50\ \mathrm{kW}`,
+    r`P_{3}=1\cdot 5\cdot 1=5\ \mathrm{kW}`,
+    r`P_{4}=1\cdot 80\cdot 1=80\ \mathrm{kW}`,
+    r`P_{5}=2\cdot 33\cdot 1=66\ \mathrm{kW}`,
+    r`P_{6}=4\cdot 8\cdot 0.85=27.2\ \mathrm{kW}`,
+    r`P_{7}=100\cdot 3.6\cdot 0.1=36\ \mathrm{kW}`
+  ], book + "6 · הספק פעיל ומקדם ההספק",
+    step("כמה יחידות יש?",
+      "ההספק החשמלי בטבלה הוא ליחידה. מכפילים בכמות לקבלת ההספק המותקן, ללא תיקון נצילות נוסף.",
+      r`P_{\rm inst}=n\cdot P_{\rm unit}`),
+    step("כמה מהן פועלות יחד?",
+      "מקדם הבו־זמניות חל על הקבוצה. לדוגמה בשורה הראשונה מקבלים",
+      r`P=8\cdot3\cdot0.5=12\ \mathrm{kW}`));
+
+  add(6, [
+    r`\varphi=\cos^{-1}(\cos\varphi)`,
+    r`\varphi_1=\cos^{-1}(0.95)\approx18.19^\circ`,
+    r`\underline S=\frac{P}{\cos\varphi}\angle\varphi`,
+    r`\underline S_{1}=\frac{12}{0.95}\angle\cos^{-1}(0.95)`,
+    r`\underline S_{1}\approx 12.63\angle 18.19^\circ\ \mathrm{kVA}`,
+    r`\underline S_{2}=\frac{50}{0.95}\angle\cos^{-1}(0.95)`,
+    r`\underline S_{2}\approx 52.63\angle 18.19^\circ\ \mathrm{kVA}`,
+    r`\underline S_{3}=\frac{5}{1}\angle\cos^{-1}(1)`,
+    r`\underline S_{3}\approx 5.00\angle 0.00^\circ\ \mathrm{kVA}`,
+    r`\underline S_{4}=\frac{80}{0.87}\angle\cos^{-1}(0.87)`,
+    r`\underline S_{4}\approx 91.95\angle 29.54^\circ\ \mathrm{kVA}`,
+    r`\underline S_{5}=\frac{66}{0.9}\angle\cos^{-1}(0.9)`,
+    r`\underline S_{5}\approx 73.33\angle 25.84^\circ\ \mathrm{kVA}`,
+    r`\underline S_{6}=\frac{27.2}{0.85}\angle\cos^{-1}(0.85)`,
+    r`\underline S_{6}\approx 32.00\angle 31.79^\circ\ \mathrm{kVA}`,
+    r`\underline S_{7}=\frac{36}{0.95}\angle\cos^{-1}(0.95)`,
+    r`\underline S_{7}\approx 37.89\angle 18.19^\circ\ \mathrm{kVA}`
+  ], book + "6 · הספק פעיל ומקדם ההספק",
+    step("מה קובע את הכיוון?",
+      "מקדם ההספק הוא קוסינוס הזווית. במצב מעלות מפעילים קוסינוס הפוך. בהנחת אופי השראי הזווית חיובית.",
+      r`\varphi=\cos^{-1}(\mathrm{pf})`),
+    step("מה קובע את הגודל?",
+      "ההספק הפעיל הוא ההיטל האופקי. מחלקים בקוסינוס כדי לשחזר את אורך הווקטור ורושמים לצדו את הזווית.",
+      r`P=|S|\cos\varphi \Rightarrow \underline S=\frac P{\cos\varphi}\angle\varphi`));
+
+  add(6, [
+    r`\underline S_\Sigma=\sum_{i=1}^{7}\underline S_i`,
+    r`\begin{aligned}\underline S_\Sigma={}&\underline S_1+\underline S_2+\underline S_3+\underline S_4\\&+\underline S_5+\underline S_6+\underline S_7\end{aligned}`,
+    r`\underline S_\Sigma\approx 303.73702\angle 24.59^\circ\ \mathrm{kVA}`
+  ], book + "6 · הספק פעיל ומקדם ההספק",
+    step("למה מחברים בזוויות?",
+      "כל קבוצה מוסיפה הספק פעיל והספק היגבי בכיוון שלה. חיבור מרוכב שומר את שני הרכיבים.",
+      r`\underline S_\Sigma=\sum_{i=1}^7\underline S_i`),
+    step("מה משמש לבחירת המפסק?",
+      "לוקחים את גודל התוצאה אחרי החיבור, ורק בסוף מעגלים לתצוגה.",
+      r`|\underline S_\Sigma|\approx303.74\,\mathrm{kVA}`));
+
+  add(6, [
+    r`1\ \mathrm{kVA}=1000\ \mathrm{VA}`,
+    r`|S_\Sigma|\approx303.73702\cdot1000`,
+    r`\approx303\,737.02\ \mathrm{VA}`
+  ], book + "3, 6 · מתח שלוב והספק בהזנה מאוזנת",
+    step("מה מסמלת התחילית קילו?",
+      "בכל קילו־וולט־אמפר יש אלף וולט־אמפר. ממירים את המונה לפני הצבת המתח בוולט.",
+      r`1\,\mathrm{kVA}=10^3\,\mathrm{VA}`),
+    step("בודקים יחידות",
+      "אחרי חלוקה במתח נותרת יחידת זרם. שורש שלוש הוא מספר חסר יחידות.",
+      r`\frac{\mathrm{VA}}{\mathrm V}=\mathrm A`));
+
+  add(6, [
+    r`S=3\cdot U_{\rm ph}\cdot I_b`,
+    r`U_{\rm ph}=\frac{U_L}{\sqrt3}`,
+    r`S=\sqrt3\cdot U_L\cdot I_b`,
+    r`I_b=\frac{S}{\sqrt3\cdot U_L}`,
+    r`I_b\approx\frac{303\,737.02}{\sqrt3\cdot400}`,
+    r`I_b\approx438.407\ \mathrm{A}`
+  ], book + "3, 6 · מתח שלוב והספק בהזנה מאוזנת",
+    step("מתחילים ממופע יחיד",
+      "בכוכב שקול מאוזן הזרם בכל מופע שווה לזרם הקו. כופלים בשלושה מופעים שווים.",
+      r`S=3 U_{\rm ph}I_b`),
+    step("עוברים למתח השלוב",
+      "מחלקים מתח שלוב בשורש שלוש כדי לקבל מתח מופעי. מבודדים את הזרם על ידי חלוקה בגורם הכופל אותו.",
+      r`S=3\frac{U_L}{\sqrt3}I_b\Rightarrow I_b=\frac S{\sqrt3 U_L}`));
+
+  add(6, [
+    r`I_b\le I_n`,
+    r`400<438.407<500\ \mathrm{A}`
+  ], rules,
+    step("מהו תנאי הסף?",
+      "המבטח נדרש לאפשר לזרם העבודה לעבור. אין לעגל את הזרם כלפי מטה כדי להתאים לדירוג.",
+      r`I_b\le I_n`),
+    step("משווים לרשימה בשאלון",
+      "בוחרים את הדירוג הראשון שאינו קטן מהזרם המחושב. הגנה על המוליכים מחייבת גם בדיקת גבול עליון.",
+      r`400<438.407<500\,\mathrm A`));
+
+  add(6, [
+    r`I_b\le I_n\le I^\prime_{z,\Sigma}`,
+    r`I^\prime_{z,\Sigma}=N\cdot C_T\cdot I_z`,
+    r`C_1=0.95`,
+    r`C_4(3)=0.79`,
+    r`C_T=C_1\cdot C_4`,
+    r`C_T=0.95\cdot0.79=0.7505`,
+    r`I^\prime_{z,\Sigma}=3\cdot0.7505\cdot257`,
+    r`=578.6355\ \mathrm{A}`
+  ], rules + " · טבלאות 1, 4, 90.4 בעמ׳ 380, 382, 392",
+    step("אילו תנאים משנים את זרם הטבלה?",
+      "באוויר של 40 מעלות ובבידוד ל־90 מעלות מקדם הטמפרטורה הוא 0.95. בשכבה אחת לפי שורה 2 מקדם הקיבוץ לשלושה כבלים הוא 0.79.",
+      r`C_T=0.95\cdot0.79=0.7505`),
+    step("מה מספקים הכבלים יחד?",
+      "כופלים בזרם הטבלה של כבל אחד ובמספר הכבלים הזהים בהנחת חלוקה שווה. בודקים שהמבטח נמצא בין העומס ליכולת הכוללת.",
+      r`I_b\le I_n\le N C_T I_z`));
+
+  add(6, [
+    r`I_z\ge\frac{I_n}{N\cdot C_T}`,
+    r`I_{z,\min}=\frac{500}{3\cdot0.7505}`,
+    r`186<222.07<224\ \mathrm{A}`,
+    r`A_{\rm ph}=95\ \mathrm{mm^2}`,
+    r`I^\prime_{z,\Sigma}=3\cdot0.7505\cdot224`,
+    r`=504.336\ \mathrm{A}`,
+    r`438.41\le500\le504.336\ \mathrm{A}`,
+    r`I_{b,1}=\frac{I_b}{N}\approx\frac{438.407}{3}`,
+    r`\approx146.14\ \mathrm{A}`,
+    r`I^\prime_{z,1}=0.7505\cdot224=168.112\ \mathrm{A}`
+  ], rules + " · טבלאות 1, 4, 90.4 בעמ׳ 380, 382, 392" + " · תקנה 8 עמ׳ 374–375",
+    step("מהו הזרם הדרוש לפני התיקון?",
+      "מחלקים את דירוג המבטח במספר הכבלים ובמקדם המשולב. השורה הראשונה המתאימה נותנת 224 אמפר בחתך 95 ממ״ר.",
+      r`I_{z,\min}=\frac{500}{3\cdot0.7505}\simeq222.07\,\mathrm A`),
+    step("מחזירים את התיקון",
+      "לכבל אחד יש יכולת של 168.112 אמפר. שלושה כאלה נושאים את הזרם הכולל רק בהתקנה המתאימה לחלוקה שווה.",
+      r`I^\prime_{z,\Sigma}=3\cdot224\cdot0.7505=504.336\,\mathrm A`));
+
+  add(6, [
+    r`C_4(2)=0.85`,
+    r`I^\prime_{z,\Sigma}=2\cdot0.95\cdot0.85\cdot257`,
+    r`=415.055\ \mathrm{A}<500\ \mathrm{A}`,
+    r`C_T=0.95\cdot0.70=0.665`,
+    r`I^\prime_{z,\Sigma}=3\cdot0.665\cdot224`,
+    r`=446.88\ \mathrm{A}<500\ \mathrm A`
+  ], rules + " · טבלאות 1, 4, 90.4 בעמ׳ 380, 382, 392",
+    step("מה קורה אם משנים את הכמות?",
+      "לשני כבלים בשכבה אחת נבחרת עמודה 2 בשורה 2. אפילו חתך 120 ממ״ר אינו מכסה את המפסק.",
+      r`2\cdot257\cdot0.95\cdot0.85=415.055\,\mathrm A`),
+    step("ומה אם משנים רק את הסידור?",
+      "לשלושה כבלים מקובצים בתעלה סגורה עוברים לשורה 1, עמודה 3. המפסק גדול מיכולת שלושת כבלי ה־95.",
+      r`3\cdot224\cdot0.95\cdot0.70=446.88\,\mathrm A`));
+
+  add(6, [
+    r`I_2=1.3\cdot I_n`,
+    r`I_2=1.3\cdot500=650\ \mathrm{A}`,
+    r`I_2\le1.45\cdot I^\prime_{z,\Sigma}`,
+    r`650\le1.45\cdot504.336`,
+    r`650\le731.2872\ \mathrm{A}`
+  ], rules,
+    step("מהו זרם הבדיקה?",
+      "למפסק מתכוונן בהנחת כוונון ל־500 אמפר קוראים בטבלה את המקדם 1.3.",
+      r`I_2=1.3\cdot500=650\,\mathrm A`),
+    step("מול מה משווים אותו?",
+      "משווים ל־1.45 כפול יכולת הכבלים המתוקנת. מקדם זה אינו מגדיל את הזרם הרציף המותר.",
+      r`1.45\cdot504.336=731.2872\,\mathrm A`));
+
   add(7, [
     r`X_T\approx\frac{\textcolor{#1d4e89}{u_{k\%}}}{100}\cdot\frac{\textcolor{#087066}{U_A}^2}{\textcolor{#733b94}{S_n}}`,
     r`X_T\approx\frac{\textcolor{#1d4e89}{14}}{100}\cdot\frac{\textcolor{#087066}{22}^2}{\textcolor{#733b94}{30}}`,

@@ -55,7 +55,7 @@ for (const [year, paperName, counts, examples] of [
     ['הבסיס המשותף','טבלה 70.4','שיקוף עכבה','משפט מילמן','במרחק הנגדי','חוצה הזווית','הולם החום','החזקה השלישית']],
   [2023,'spring-b',[25,29,32,36,20,27,7,19],
     ['טבלה 90.6','מאמץ כפיפה','עכבת השנאי','צמוד הזרם','במרחק הנגדי','הזרם הקיבולי','גבול החימום','החזקה השלישית']],
-  [2023,'summer-a',[30,22,56,33,36,31,49,36],
+  [2023,'summer-a',[30,22,56,33,36,99,49,36],
     ['ניסוי קצר','רוחב המשולש','צפיפות זרם אחידה','משפט מילמן','חוצה הזווית','טבלה 90.4','שיקוף עכבה','שורש שלישי']],
   [2023,'summer-b',[45,46,38,22,18,28,38,23],
     ['זרם נקוב','שעות הטעינה','המרחק הנגדי','צמוד הזרם','שיקוף','טבלה 5','חצי מחזור','הקוסינוס הרביעי']],
@@ -63,7 +63,7 @@ for (const [year, paperName, counts, examples] of [
     ['זרם נקוב','יחס ליפופים','הכפלת מתח','צפיפות זרם','משוואת הצומת','סליל הכיבוי','טבלה 90.6','שיקוף עכבה','הזווית נמדדת']],
   [2024,'spring-b',[23,20,18,27,18,19,22,39,21],
     ['מרכז עומסים','זמן החזר','זרם השוואה','מינימום חומר','הסטת נקודת הכוכב','מתח המופע','בדיקת תהודה','שיקוף עכבה','משושה משוכלל']],
-  [2024,'summer-a',[42,19,18,26,34,36,25,17,26],
+  [2024,'summer-a',[97,19,18,26,34,36,25,17,26],
     ['גנרטור','רשת ההארקה','הספק הממיר','החזר השקעה','הפסדי הנחושת','מינימום חומר','מתח תבנין','סליל הכיבוי','הזווית ביחס לאנך']],
   [2024,'summer-a-reform',[21,20,15,36,13,33,35,23,21],
     ['מתח שלוב','תקנה 8','זרם הצרכן','משולש ההספקים','סכום ההספקים','מינימום חומר','קבוע הזמן','סליל פטרסן','החזקה השלישית']],
@@ -701,9 +701,17 @@ test('Summer A 2023 derives neutral displacement and checks compensation and gro
   assert.match(summer23AHelp(4,24),/צמוד/);
   const c=(40*.008+65*.2)*1e-6, leq=1/(3*(100*Math.PI)**2*c);
   assert.ok(summer23AHelp(5,25).includes((1/(1/leq-1/.5)).toFixed(5)));
-  assert.equal(summer23AHelp(6,16),summer23AHelp(6,27));
-  for(const [row,k] of [[17,.70],[29,.79]])
-    assert.ok(summer23AHelp(6,row).includes((500/(3*.95*k)).toFixed(2)));
+  // The two layouts belong to separate named blocks. Keep testing the
+  // derivations even if the preceding load table gets more teaching steps.
+  const row=(group,offset=0)=>{
+    const answer=summer23A[5].solution;
+    const pos=answer.indexOf('data-demand-eq="'+group+'"');
+    assert.ok(pos>=0);
+    return summer23AHelp(6,(answer.slice(0,pos).match(/<div class="tex-block">/g)||[]).length+offset);
+  };
+  assert.equal(row('closedMin'),row('minBase'));
+  for(const [group,k] of [['closedMin',.70],['min',.79]])
+    assert.ok(row(group,1).includes((500/(3*.95*k)).toFixed(2)));
 });
 
 test('Summer A 2023 distinguishes pole voltage from line magnitude difference and checks street geometry',()=>{
@@ -727,7 +735,7 @@ test('Summer A 2023 links every displayed row and keeps the derivations specific
       explanations.add(help);
     }
   }
-  assert.equal(explanations.size,133);
+  assert.equal(explanations.size,143);
 });
 
 test('Summer A 2023 checks transformer fault current, capacitor rating and feeder losses before rounding',()=>{
@@ -820,7 +828,7 @@ test('Spring B 2023 checks cable limits, thermal area, ring, neutral current, lo
 
 const spring23A=JSON.parse(readFileSync(new URL('../content/exams/2023/spring-a.json',import.meta.url)));
 test('each 2023 equation has a derivation in its own question, including repeated substitutions',()=>{
-  for (const [name,total,distinct] of [['summer-b',258,114],['summer-a',293,133],['spring-b',195,91],['spring-a',265,108]]) {
+  for (const [name,total,distinct] of [['summer-b',258,114],['summer-a',361,143],['spring-b',195,91],['spring-a',265,108]]) {
     const questions=JSON.parse(readFileSync(new URL('../content/exams/2023/'+name+'.json',import.meta.url)));
     const proofs=new Set();
     let count=0;
