@@ -39,7 +39,8 @@ function rect(str) {
 export function readParts(host) {
   const parts = {};
   for (const node of host.querySelectorAll('.worked-part')) {
-    const letter = node.querySelector('summary').textContent.trim()[0];
+    const title = node.querySelector('summary').textContent.trim();
+    const letter = title.match(/^\d+\.\d+/)?.[0] ?? title[0];
     const calc = [...node.querySelectorAll('.worked-calc .calc-conversion')].map(el =>
       [...el.querySelectorAll(':scope > bdi')].map(b => b.textContent.trim()));
     const answer = node.querySelector('.worked-result');

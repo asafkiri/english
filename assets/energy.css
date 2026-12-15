@@ -87,6 +87,10 @@
 @media print {
   /* Keep the topic-navigation counter off a separate printed sheet. */
   .bank-exercise[data-exam-question] > .bank-position { display:none; }
+  /* A multi-page question should not print a fourth sheet for a closed answer. */
+  .bank-exercise[data-exam-question]:has(.bank-page + .bank-page) .bank-answer:not([open]),
+  .bank-exercise[data-exam-question]:has(.bank-page + .bank-page) .bank-page-tools span:last-child { display:none; }
+  .bank-exercise[data-exam-question]:has(.bank-page + .bank-page) .bank-page { break-inside:avoid; }
   body:has([data-lighting-intro]) :is(.fault-launch,#podcast,[data-neutral-return],.bank-reading,[data-fault-step],.sheet-wrap,.lesson-exam-links,.q-actions,.site-contact) { display:none!important; }
   body:has([data-lighting-intro="outdoor"]) .to-list { display:none!important; }
 }

@@ -409,7 +409,8 @@
     '2026-summer-b-4': async () => (await import('./short-circuit-intro.mjs?v=1')).openShortCircuitLesson,
     '2026-summer-b-5': async () => (await import('./payback-intro.mjs?v=1')).openPaybackLesson,
     '2026-summer-b-6': async () => (await import('./board-feeders-intro.mjs?v=1')).openBoardLesson,
-    '2026-summer-b-7': async () => (await import('./earthing-intro.mjs?v=1')).openEarthingLesson
+    '2026-summer-b-7': async () => (await import('./earthing-intro.mjs?v=1')).openEarthingLesson,
+    '2026-summer-b-8': async () => (await import('./mixed-intro.mjs?v=1')).openMixedLesson
   };
 
   function mountExamLesson(article, guide, hash) {

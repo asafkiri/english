@@ -1,5 +1,5 @@
 import { questionButton, openQuestion, stepNavigation } from './private-question.mjs?v=3';
-import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=2';
+import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=parts8';
 import { scanView, phasorView } from './neutral-scans.mjs?v=2';
 import { createNeutralScene, updateNeutralScene, finishNeutralScene } from './neutral-scenes.mjs?v=2';
 
@@ -215,7 +215,8 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     } else if (i===rows.length-1 && part.answer && !chapters[index].theory) {
       const result=document.createElement('div');
       result.className='nt-result';
-      result.innerHTML='<strong>תשובה לסעיף '+chapters[index].letter+'׳</strong>';
+      const key=chapters[index].letter;
+      result.innerHTML='<strong>תשובה לסעיף '+key+(/^\d/.test(key)?'':'׳')+'</strong>';
       const value=part.answer.cloneNode(true);
       // Number-source buttons contain the actual digits. Keep their text
       // without copying interactive controls out of the shared answer.
@@ -262,7 +263,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     if (!dialog.open || version!==token) return;
     parts=readParts(host);
     part=chapter.theory?{node:root.querySelector(chapter.theory)}:parts[chapter.letter];
-    image=host.querySelector('.bank-page img');
+    image=chapter.pageIndex==null?host.querySelector('.bank-page img'):host.querySelectorAll('.bank-page img')[chapter.pageIndex];
     get('[data-page]').disabled=!image;
     if(renderVisual) get('[data-answer]').textContent=chapter.theory?'לסיכום המלא':'פתרון מלא';
     get('[data-answer]').disabled=!part;
