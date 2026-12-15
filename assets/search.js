@@ -93,8 +93,8 @@ globalThis.studySearch = (() => {
         if (narrated && !l.listening) continue;
         const linked = c.id === 'power-systems' ? lessonExamTopics[l.n] || [] : [];
         const namesForLesson = [l.title, l.topicsLine, ...(l.listening ? ['הסבר קולי'] : []), ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
-        if (!podcast && terms.includes('פרטי') && c.id === 'power-systems' && [6,7,8].includes(l.n)
-            && matches(terms, ['פרטי', ...namesForLesson])) {
+        if (!podcast && l.privateLesson && (terms.includes('פרטי') || terms.includes('השאלה') && terms.includes('המלאה'))
+            && matches(terms, ['פרטי', 'השאלה המלאה', ...namesForLesson])) {
           add('#/' + c.id + '/' + l.n + '/first-steps', 'שיעור פרטי · שיעור ' + l.n + ' · ' + l.title, c.title);
           continue;
         }

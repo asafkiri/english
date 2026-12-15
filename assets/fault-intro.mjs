@@ -1,3 +1,4 @@
+import { questionButton, openQuestion } from './private-question.mjs?v=1';
 import { labTask, attachScans, playLab } from './fault-lab.mjs?v=12';
 import { readWork, readIndependent } from './fault-work.mjs?v=6';
 import { readChapter } from './fault-chapters.mjs?v=9';
@@ -102,6 +103,8 @@ function playCircuit(panel) {
   });
 }
 
+// Only a running animation should resume after reading the question.
+const panelPlayback = new WeakMap();
 function animatePanel(panel, duration, render) {
   panel.insertAdjacentHTML('afterbegin', `<div class="fi-playback">
       <span data-scene></span>
@@ -132,6 +135,11 @@ function animatePanel(panel, duration, render) {
     frame = requestAnimationFrame(tick);
   }
   button.onclick = () => frame ? pause() : play();
+  panelPlayback.set(button, () => {
+    if (!frame) return;
+    pause();
+    return play;
+  });
   const skip = panel.querySelector('[data-skip]');
   if (skip) {
     scene.before(skip);
@@ -361,6 +369,7 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
   dialog.setAttribute('aria-labelledby', 'fi-title');
   dialog.innerHTML = `
     <div class="fi-top">
+      ${questionButton}
       <button type="button" data-back>חזרה</button>
       <label class="fi-jump"><span class="fi-count"></span> ▾
         <select aria-label="מעבר בין סעיפים">
@@ -377,6 +386,7 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
     <div class="fi-step"></div>`;
   const step = dialog.querySelector('.fi-step');
   const back = dialog.querySelector('[data-back]');
+  const question = dialog.querySelector('[data-page]');
   const jump = dialog.querySelector('select');
   jump.onchange = () => show(steps.findIndex(s => s.chapter === Number(jump.value)));
   const solved = new Map();
@@ -389,6 +399,20 @@ export function openFaultIntro(root, launch, tex, questionLoads) {
     const solo = key === 'solo';
     const last = spec.compare === 'bank';
     const source = sources[chapters[chapter].source];
+    question.onclick = () => {
+      const viewer = openQuestion(dialog, source);
+      if (!viewer) return;
+      const resume = [...step.querySelectorAll('[data-play]')].map(b => panelPlayback.get(b)?.()).filter(Boolean);
+      viewer.addEventListener('close', () => {
+        if (dialog.open && current === index) resume.forEach(play => play());
+      }, {once:true});
+    };
+    question.disabled = !source?.querySelector('.bank-page img');
+    if (question.disabled && questionLoads?.has(source)) {
+      questionLoads.get(source).then(() => {
+        if (dialog.open && current === index) question.disabled = !source.querySelector('.bank-page img');
+      });
+    }
     const end = index === steps.length - 1;
     const newSection = !end && steps[index + 1].chapter !== chapter;
     const phase = key === 'rt' ? 'א׳' : key === 'xt' ? 'ב׳' : '';

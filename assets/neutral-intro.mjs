@@ -1,3 +1,4 @@
+import { questionButton, openQuestion } from './private-question.mjs?v=1';
 import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=2';
 import { scanView, phasorView } from './neutral-scans.mjs?v=2';
 import { createNeutralScene, updateNeutralScene, finishNeutralScene } from './neutral-scenes.mjs?v=2';
@@ -36,6 +37,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
   dialog.setAttribute('aria-labelledby','nt-title');
   dialog.innerHTML = `
     <div class="fi-top">
+      ${questionButton}
       <button type="button" data-back>חזרה</button>
       <label class="fi-jump"><span class="fi-count"></span> ▾
         <select aria-label="מעבר בין תרגילים וסעיפים">${exercises.map((ex,i)=>`
@@ -51,7 +53,6 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
       <h2 tabindex="-1" id="nt-title"></h2>
       <p class="nt-goal"></p>
       <div class="nt-tools">
-        <button type="button" data-page>שאלת המקור</button>
         <button type="button" data-zoom aria-pressed="false">הגדלה</button>
         <button type="button" data-answer>פתרון מלא</button>
       </div>
@@ -306,7 +307,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     else if (index<chapters.length-1) show(index+1);
     else {resume.delete(root);dialog.close();}
   };
-  get('[data-page]').onclick=()=>{pause();host.querySelector('.bank-page').click();};
+  get('[data-page]').onclick=()=>openQuestion(dialog,host);
   zoom.onclick=()=>{
     pause();
     const large=dialog.classList.toggle('nt-large');
