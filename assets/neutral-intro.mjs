@@ -52,14 +52,13 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
     </div>
     <div class="nt-dock">
       <div class="nt-playing">
-        <button type="button" data-play>הפעלה</button>
         <span class="nt-index"></span>
         <button type="button" data-replay>מהתחלה ↻</button>
       </div>
       <button type="button" class="btn fi-next"></button>
     </div>`;
   const get = selector=>dialog.querySelector(selector);
-  const jump=get('select'), back=get('[data-back]'), next=get('.fi-next'), play=get('[data-play]');
+  const jump=get('select'), back=get('[data-back]'), next=get('.fi-next');
   const area=get('.nt-rows'), ref=get('.nt-ref'), zoom=get('[data-zoom]');
   const scan=document.createElement('div');
   scan.className='nt-scan';
@@ -68,26 +67,10 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
   source.className='nt-source';
   source.innerHTML='<summary>הנתונים בשאלת המקור</summary>';
   source.addEventListener('toggle',()=>{if(source.open) pause();});
-  let index, position, rows, host, part, image, timer, token=0;
+  let index, position, rows, host, part, image, token=0;
   function pause() {
-    clearTimeout(timer);
-    timer=null;
-    play.textContent='הפעלה';
     finishNeutralScene(scene);
     scan.getAnimations({subtree:true}).forEach(animation=>animation.finish());
-  }
-  function schedule() {
-    clearTimeout(timer);
-    timer=null;
-    if (position>=rows.length-1) return;
-    play.textContent='עצירה';
-    const row=rows[position];
-    const delay=Math.max(9500, row.note.length*85 + 3800*row.math.length);
-    timer=setTimeout(()=> {
-      if (!dialog.open || document.hidden) return pause();
-      advance();
-      schedule();
-    }, delay);
   }
   function check(key) {
     const [question,a,b,correct,note]=checks[key];
@@ -122,8 +105,6 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
     progress.value=position+1;
     get('.nt-index').textContent=`שלב ${position+1} מתוך ${rows.length}`;
     back.disabled=!position && !index;
-    play.disabled=last;
-    play.textContent=last?'סוף הסעיף':timer?'עצירה':'הפעלה';
     next.textContent=!last?'לשלב הבא':end?'לסיום השיעור':chapters[index+1].number!==current.number?
       'לתרגיל '+(current.number+1)+' · סעיף א׳':'לסעיף '+chapters[index+1].letter+'׳ · '+chapters[index+1].title;
     for (const card of area.children) card.classList.toggle('nt-active',card===item);
@@ -153,7 +134,7 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
     const original=part.node.querySelector('figure[data-study-view]');
     if (!original) return;
     // Reuse the shared answer's graphic and controls, not a second copy of
-    // its numerical content. Selecting a view also stops automatic reading.
+    // its numerical content. Selecting a view settles the current animation.
     const figure=original.cloneNode(true);
     figure.classList.add('nt-shared-figure');
     figure.classList.remove('study-started');
@@ -257,8 +238,9 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
     for (let j=0;j<=position;j++) append(j);
     get('.nt-dock').hidden=false;
     get('#nt-title').focus({preventScroll:true});
-    draw();
-    if (!at && !matchMedia('(prefers-reduced-motion: reduce)').matches) schedule();
+    // Reading and answering have no time limit. Animate only this visual;
+    // the next explanatory step always requires the learner's Next click.
+    draw(!at);
   }
   back.onclick=()=>{
     pause();
@@ -269,7 +251,6 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
   };
   jump.onchange=()=>show(chapters.findIndex(c=>c.key===jump.value));
   get('[data-replay]').onclick=()=>show(index);
-  play.onclick=()=>timer?pause():schedule();
   next.onclick=()=>{
     pause();
     if (position<rows.length-1) advance();
