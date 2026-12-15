@@ -1,4 +1,4 @@
-import {openGuidedLesson} from './neutral-intro.mjs?v=5';
+import {openGuidedLesson} from './neutral-intro.mjs?v=6';
 import {chapters, exercises, checks, lessonRows} from './energy-chapters.mjs?v=1';
 import {renderVisual} from './energy-visuals.mjs?v=1';
 

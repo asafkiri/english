@@ -12,7 +12,7 @@ const dataName=name=>name.slice(5).replace(/-([a-z])/g,(_,letter)=>letter.toUppe
 // are controlled so waiting never requires a wall-clock delay or a browser.
 class Element {
   constructor(tag='div'){
-    this.tagName=tag;this.children=[];this.parentNode=null;this.attributes={};
+    this.tagName=tag;this.style={};this.children=[];this.parentNode=null;this.attributes={};
     this.dataset={};this.listeners=new Map();this.disabled=false;this.open=false;
     this.hidden=false;this.scrollTop=0;this.offsetHeight=30;this._text='';
     this.classList={
@@ -30,6 +30,8 @@ class Element {
   set className(value){this.attributes.class=value;}
   setAttribute(name,value){this.attributes[name]=String(value);if(name.startsWith('data-'))this.dataset[dataName(name)]=String(value);}
   getAttribute(name){return name.startsWith('data-')?this.dataset[dataName(name)]??null:this.attributes[name]??null;}
+  removeAttribute(name){delete this.attributes[name];}
+  get isConnected(){return !!this.parentNode;}
   get textContent(){return this._text+this.children.map(child=>child.textContent).join('');}
   set textContent(value){this.replaceChildren();this._text=String(value);}
   set innerHTML(html){
@@ -95,7 +97,9 @@ async function player(){
   const loads=new Map(),parts=new Map();
   for(const {id} of exercises){
     const host=new Element();host.setAttribute('data-exam-question',id);
-    host.innerHTML='<div class="bank-page"><img src="question.svg"></div><details class="bank-answer"></details>';
+    host.innerHTML='<section class="bank-original"><div class="bank-page"><img src="'+id+'.svg"></div>'+
+      (id==='question-1'?'<div class="bank-page"><img src="continued.svg"></div>':'')+
+      '</section><details class="bank-answer"><img src="answer.svg"></details>';
     const answer=host.querySelector('.bank-answer'),record={};
     for(const chapter of chapters.filter(c=>c.id===id)){
       const node=new Element('details'),value=new Element();value.textContent='The shared answer';answer.append(node);
@@ -114,6 +118,8 @@ async function player(){
     setTimeout:(callback,delay=0)=>{const id=++nextTimer;timers.set(id,{callback,at:now+delay});return id;},
     clearTimeout:id=>timers.delete(id)
   });
+  const questionSource=readFileSync(new URL('../assets/private-question.mjs',import.meta.url),'utf8');
+  vm.runInContext(questionSource.replace(/^export /gm,''),context,{filename:'private-question.mjs'});
   vm.runInContext(source.replace(/^import .*;\n/gm,'').replace(/^export /gm,''),context,{filename:'neutral-intro.mjs'});
   launch.onclick=()=>context.openNeutralIntro(root,launch,formula=>formula,loads);
   const get=selector=>root.querySelector('.nt-player')?.querySelector(selector);
@@ -174,4 +180,33 @@ test('returning from the shared answer or reopening preserves the step and waits
   assert.deepEqual(h.state(),before);
   await h.get('[data-close]').click();await h.launch.click();await h.wait();
   assert.deepEqual(h.state(),before);
+});
+
+test('the private question shows only original scans in order and leaves scroll, feedback and navigation intact', async()=>{
+  const h=await player();
+  const playerElement=h.root.querySelector('.nt-player');
+  const popup=()=>h.root.querySelector('.fi-paper');
+  const scans=()=>popup().querySelectorAll('img').map(img=>img.getAttribute('src'));
+  await h.get('.nt-check button').click();
+  await h.get('.fi-next').click();
+  const before=h.state(), note=h.get('.fi-note').textContent;
+  playerElement.scrollTop=330;
+  await h.get('[data-page]').click();
+  assert.equal(popup().open,true);
+  assert.deepEqual(scans(),['question-1.svg','continued.svg']);
+  assert.equal(popup().querySelector('details,.fi-note,.worked-part,a'),null);
+  playerElement.scrollTop=0;
+  await h.wait();
+  await popup().querySelector('[data-close]').click();
+  assert.equal(popup(),null);
+  assert.equal(playerElement.open,true);
+  assert.equal(playerElement.scrollTop,330);
+  assert.deepEqual(h.state(),before);
+  assert.equal(h.get('.fi-note').textContent,note);
+  assert.equal(h.root.querySelector('.bank-answer').open,false);
+  await h.get('select').change('2a');
+  await h.get('[data-page]').click();
+  assert.deepEqual(scans(),['question-2.svg']);
+  await h.get('[data-close]').click();
+  assert.equal(popup(),null);
 });
