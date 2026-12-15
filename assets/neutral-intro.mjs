@@ -23,8 +23,16 @@ const checks = {
 const resume = new WeakMap();
 
 export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
+  return openGuidedLesson(root, launch, tex, loads, setupDiagramViews, {chapters, exercises, checks, lessonRows});
+}
+
+// Both lessons use the same explicit navigation and recovery after opening a solution.
+// The optional visual renderer owns only the current illustration, never navigation.
+export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, guide) {
+  const { chapters, exercises, checks, lessonRows, renderVisual } = guide;
+  const prefix = c => c.prefix ?? ('סעיף '+c.letter+'׳');
   const dialog = document.createElement('dialog');
-  dialog.className = 'fault-intro nt-player';
+  dialog.className = 'fault-intro nt-player'+(guide.className?' '+guide.className:'');
   dialog.setAttribute('aria-labelledby','nt-title');
   dialog.innerHTML = `
     <div class="fi-top">
@@ -32,7 +40,7 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
       <label class="fi-jump"><span class="fi-count"></span> ▾
         <select aria-label="מעבר בין תרגילים וסעיפים">${exercises.map((ex,i)=>`
           <optgroup label="תרגיל ${i+1} · ${ex.name}">${chapters.filter(c=>c.id===ex.id).map(c=>
-            `<option value="${c.key}">${c.letter}׳ · ${c.title}</option>`).join('')}</optgroup>`).join('')}
+            `<option value="${c.key}">${prefix(c)} · ${c.title}</option>`).join('')}</optgroup>`).join('')}
         </select>
       </label>
       <button type="button" data-close aria-label="סגירת השיעור הפרטי">×</button>
@@ -53,6 +61,7 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
     <div class="nt-dock">
       <div class="nt-playing">
         <span class="nt-index"></span>
+        ${renderVisual?'<button type="button" data-motion>עצירת המחשה</button>':''}
         <button type="button" data-replay>מהתחלה ↻</button>
       </div>
       <button type="button" class="btn fi-next"></button>
@@ -62,14 +71,31 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
   const area=get('.nt-rows'), ref=get('.nt-ref'), zoom=get('[data-zoom]');
   const scan=document.createElement('div');
   scan.className='nt-scan';
-  const scene=createNeutralScene();
+  const scene=renderVisual?document.createElement('div'):createNeutralScene();
+  const motion=get('[data-motion]');
+  let stopped=false;
+  if(motion) {
+    scene.className='en-visual';
+    motion.onclick=()=>{
+      stopped=!stopped;
+      dialog.classList.toggle('en-stopped',stopped);
+      motion.textContent=stopped?'הפעלת המחשה':'עצירת המחשה';
+      motion.setAttribute('aria-pressed',String(stopped));
+      if(!stopped) draw(true);
+    };
+  }
   const source=document.createElement('details');
   source.className='nt-source';
   source.innerHTML='<summary>הנתונים בשאלת המקור</summary>';
   source.addEventListener('toggle',()=>{if(source.open) pause();});
-  let index, position, rows, host, part, image, token=0;
+  let index, position, rows, host, part, parts, image, token=0;
   function pause() {
-    finishNeutralScene(scene);
+    if(renderVisual) {
+      for(const animation of scene.getAnimations({subtree:true})) {
+        if(Number.isFinite(animation.effect?.getTiming().iterations)) animation.finish();
+        else animation.pause();
+      }
+    } else finishNeutralScene(scene);
     scan.getAnimations({subtree:true}).forEach(animation=>animation.finish());
   }
   function check(key) {
@@ -93,6 +119,10 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
     const box=el.getBoundingClientRect();
     const bottom=get('.nt-dock').getBoundingClientRect().top;
     const top=get('.fi-top').getBoundingClientRect().bottom + get('.nt-tools').offsetHeight;
+    if (renderVisual && (box.height>bottom-top-16 || box.top<top)) {
+      dialog.scrollTop+=box.top-top-6;
+      return;
+    }
     if (box.bottom>bottom || box.top<top) dialog.scrollTop+=Math.min(box.top-top-8,box.bottom-bottom+12);
   }
   function draw(animate=false) {
@@ -106,16 +136,22 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
     get('.nt-index').textContent=`שלב ${position+1} מתוך ${rows.length}`;
     back.disabled=!position && !index;
     next.textContent=!last?'לשלב הבא':end?'לסיום השיעור':chapters[index+1].number!==current.number?
-      'לתרגיל '+(current.number+1)+' · סעיף א׳':'לסעיף '+chapters[index+1].letter+'׳ · '+chapters[index+1].title;
+      'לתרגיל '+(current.number+1)+' · '+prefix(chapters[index+1]):'ל'+prefix(chapters[index+1])+' · '+chapters[index+1].title;
     for (const card of area.children) card.classList.toggle('nt-active',card===item);
     source.remove();
-    if (rows[position].scene) {
+    if (renderVisual) {
+      scene.replaceChildren();
+      item.querySelector('.nt-label').after(scene);
+      if (rows[position].view) renderVisual(scene,rows[position],{image,parts,chapter:current,animate:animate&&!stopped,root,setupDiagramViews});
+      // Keep the reading prompt in sight when a tall source figure fills a phone.
+      if (scene.querySelector('.nt-shared-figure')) item.querySelector(':scope > p').after(scene);
+    } else if (rows[position].scene) {
       item.prepend(scene);
       updateNeutralScene(scene,rows[position].scene,{animate});
     } else {
       scene.remove();
     }
-    if (rows[position].vector) {
+    if (renderVisual || rows[position].vector) {
       scan.remove();
     } else if (image) {
       scan.innerHTML=scanView(image,current.key,position);
@@ -162,8 +198,20 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
       figure.addEventListener('click',pause);
       card.prepend(figure);
     }
-    if (i===0 && rows.length>1) card.append(check(chapters[index].key));
-    if (i===rows.length-1 && part.answer) {
+    if(rows[i].more) card.insertAdjacentHTML('beforeend',rows[i].more);
+    if(rows[i].source) {
+      const citation=document.createElement('small');
+      citation.className='en-ref';
+      citation.textContent=rows[i].source;
+      card.append(citation);
+    }
+    if (i===0 && rows.length>1 && checks[chapters[index].key]) card.append(check(chapters[index].key));
+    if (i===rows.length-1 && rows[i].result) {
+      const result=document.createElement('div');
+      result.className='nt-result';
+      result.innerHTML='<strong>'+rows[i].result+'</strong>';
+      card.append(result);
+    } else if (i===rows.length-1 && part.answer && !chapters[index].theory) {
       const result=document.createElement('div');
       result.className='nt-result';
       result.innerHTML='<strong>תשובה לסעיף '+chapters[index].letter+'׳</strong>';
@@ -185,7 +233,7 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
         card.append(supplement);
       }
     }
-    if (i===rows.length-1) sharedDiagram(card,chapters[index].key);
+    if (!renderVisual && i===rows.length-1) sharedDiagram(card,chapters[index].key);
     area.append(card);
   }
   function advance() {
@@ -199,10 +247,10 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
     index=i;
     const chapter=chapters[i];
     jump.value=chapter.key;
-    get('.fi-count').textContent=`תרגיל ${chapter.number} · סעיף ${chapter.letter}׳`;
+    get('.fi-count').textContent=`תרגיל ${chapter.number} · ${prefix(chapter)}`;
     get('#nt-title').textContent=chapter.title;
-    get('.nt-caption').textContent=chapter.name;
-    get('.nt-goal').textContent=chapter.letter==='א'?chapter.goal:'';
+    get('.nt-caption').textContent=chapter.theory?'מהכיתה · הכנה לתרגיל ההשלמה':chapter.name;
+    get('.nt-goal').textContent=chapter.letter==='א'&&!chapter.theory?chapter.goal:'';
     area.textContent='טוען את השאלה והפתרון…';
     ref.textContent='';
     get('.nt-dock').hidden=true;
@@ -211,10 +259,11 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
     host=root.querySelector(`[data-exam-question="${chapter.id}"]`);
     await loads.get(host);
     if (!dialog.open || version!==token) return;
-    const parts=readParts(host);
-    part=parts[chapter.letter];
+    parts=readParts(host);
+    part=chapter.theory?{node:root.querySelector(chapter.theory)}:parts[chapter.letter];
     image=host.querySelector('.bank-page img');
     get('[data-page]').disabled=!image;
+    if(renderVisual) get('[data-answer]').textContent=chapter.theory?'לסיכום המלא':'פתרון מלא';
     get('[data-answer]').disabled=!part;
     if (!part) {
       area.innerHTML='<p>השאלה לא נטענה. אפשר לנסות שוב או לעבור לסעיף אחר בתפריט.</p><button type="button">לנסות שוב</button>';
@@ -226,7 +275,7 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
       return;
     }
     try {
-      const guide=lessonRows(chapter,parts);
+      const guide=lessonRows(chapter,parts,host,root);
       rows=guide.rows;
       ref.textContent=guide.reference;
     } catch (error) {
@@ -268,7 +317,7 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
   get('[data-answer]').onclick=()=>{
     const answer=host.querySelector('.bank-answer');
     dialog.close();
-    answer.open=part.node.open=true;
+    if(!chapters[index].theory) answer.open=part.node.open=true;
     root.querySelector('[data-neutral-return]')?.remove();
     const link=document.createElement('button');
     link.type='button';
