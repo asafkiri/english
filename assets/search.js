@@ -22,7 +22,7 @@ globalThis.studySearch = (() => {
   const norm = s => normalize(s).text.trim();
   const lessonExamTopics = [
     [], [['lighting', 'תאורה']], [['lighting', 'תאורה']], [['cables', 'כבלים'], ['protection', 'הגנות']],
-    [['protection', 'הגנות'], ['fault', 'קצר ולולאת תקלה']], [['power-factor', 'שיפור מקדם הספק']],
+    [['protection', 'הגנות'], ['fault', 'קצר ולולאת תקלה'], ['transformers', 'שנאים'], ['cables', 'כבלים'], ['lighting', 'תאורה'], ['earthing', 'הארקות']], [['power-factor', 'שיפור מקדם הספק']],
     [['cables', 'כבלים'], ['voltage', 'מפל מתח'], ['power-factor', 'שיפור מקדם הספק'], ['earthing', 'הארקות']],
     [['earthing', 'הגנה בפני חישמול'], ['neutral', 'נתק באפס'], ['power-factor', 'שיפור מקדם הספק']],
     [['fault', 'זרמי קצר'], ['transformers', 'שנאים'], ['generators', 'גנרטורים'], ['busbars', 'פסי צבירה'], ['power-factor', 'שיפור מקדם הספק']]
