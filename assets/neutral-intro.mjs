@@ -1,6 +1,6 @@
 import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=2';
 import { scanView, phasorView } from './neutral-scans.mjs?v=2';
-import { createNeutralScene, updateNeutralScene, finishNeutralScene } from './neutral-scenes.mjs?v=1';
+import { createNeutralScene, updateNeutralScene, finishNeutralScene } from './neutral-scenes.mjs?v=2';
 
 // Predictions are optional. The learner can always advance without answering.
 const checks = {
