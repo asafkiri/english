@@ -51,7 +51,7 @@ globalThis.studySearch = (() => {
       || (t.length >= 4 && /^[בלוה]/.test(t) && n.startsWith(t.slice(1)))));
   };
 
-  function destinations(raw, courses, bank) {
+  function destinations(raw, courses, bank, examLessons = []) {
     const query = norm(raw).replace(/(שיעור|שעור)(\d)/g, '$1 $2');
     if (query.length < 2) return [];
     const tokens = query.split(' ');
@@ -74,6 +74,15 @@ globalThis.studySearch = (() => {
     };
     if (/^\d{5,}$/.test(terms.join('')) && !number) {
       add('#/exams/search/' + terms.join(''), 'חיפוש לפי מספר שאלון ' + terms.join(''));
+    }
+    // A sitting or subject distinguishes an exam walkthrough from a numbered class.
+    if (!podcast && terms.some(t => !['פרטי','שאלה','תרגיל','מועד'].includes(t))) {
+      for (const guide of examLessons) {
+        const [, year, paper, n] = guide.id.match(/^(\d{4})-(.+)-(\d+)$/);
+        if (matches([...terms, number].filter(Boolean), ['פרטי', guide.title, guide.summary, guide.definition, ...guide.keywords])) {
+          add(`#/exams/${year}/${paper}/${n}?lesson=1`, 'שיעור פרטי · ' + guide.title, guide.definition);
+        }
+      }
     }
     if (wantsExam) practice();
     for (const c of courses) {

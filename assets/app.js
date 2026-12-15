@@ -402,6 +402,33 @@
     }
   }
 
+  function mountExamLesson(article, guide, hash) {
+    article.dataset.examQuestion = guide.id;
+    const launch = document.createElement('button');
+    launch.type = 'button';
+    launch.className = 'fault-launch';
+    launch.setAttribute('aria-haspopup', 'dialog');
+    launch.innerHTML = `<svg class="fault-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 L20 12 L6 20 Z"/></svg>
+      <span class="fault-invite"><strong>שיעור פרטי</strong><span>${esc(guide.summary)}</span></span>`;
+    article.querySelector('.bank-original').before(launch);
+    launch.onclick = async () => {
+      if (launch.disabled || article.querySelector('.fault-intro[open]')) return;
+      launch.disabled = true;
+      try {
+        const {openLineLesson} = await import('./pi-line-intro.mjs?v=1');
+        if (article.isConnected && location.hash === hash) {
+          await openLineLesson(article, launch, tex, setupDiagramViews);
+        }
+      } catch (error) {
+        console.warn('Exam lesson unavailable', error);
+        launch.querySelector('strong').textContent = 'לא נטען · נסו שוב';
+      } finally {
+        launch.disabled = false;
+      }
+    };
+    if (new URLSearchParams(hash.split('?')[1]).get('lesson') === '1') launch.click();
+  }
+
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
@@ -1263,7 +1290,7 @@
     if (!catalog || !raw.trim()) { closeSearch(); return; }
     const numbered = /^(?:שיעור|שעור) *(?:מספר |מס )?\d+$/.test(norm(raw));
     const found = numbered ? [] : searchConcepts(raw);
-    const quick = () => destinations(raw, catalog.topics, examData);
+    const quick = () => destinations(raw, catalog.topics, examData, catalog.examLessons);
     renderResults(raw, quick(), found, numbered ? [] : null);
     if (numbered) return;
     const entries = ensureTextIndex();
@@ -1437,6 +1464,10 @@
           row.append(paper, studyShare.page('שיתוף השאלה', page.share.title, page.share.href));
         }
         formatExam(app, prepareExamContent);
+        const question = app.querySelector('.bank-exercise');
+        const id = question?.querySelector('[data-study-flags]')?.dataset.studyFlags;
+        const guide = catalog.examLessons?.find(item => item.id === id);
+        if (guide) mountExamLesson(question, guide, hash);
         const target = page.target && document.getElementById(page.target);
         if (target) {
           target.focus({ preventScroll: true });
