@@ -483,11 +483,13 @@
         const startingHash = location.hash;
         launch.disabled = true;
         try {
-          const openIntro = intro?.hasAttribute('data-neutral-intro')
+          const openIntro = intro?.hasAttribute('data-energy-intro')
+            ? (await import('./energy-intro.mjs?v=1')).openEnergyIntro
+            : intro?.hasAttribute('data-neutral-intro')
             ? (await import('./neutral-intro.mjs?v=4')).openNeutralIntro
             : (await import('./fault-intro.mjs?v=18')).openFaultIntro;
           if (root.isConnected && location.hash === startingHash && !root.querySelector('.fault-intro[open]')) {
-            openIntro(root, launch, tex, questionLoads, setupDiagramViews);
+            openIntro(root, launch, tex, questionLoads, setupDiagramViews, setupFaultLoop);
           }
         } catch (error) {
           console.warn('Fault exercise unavailable', error);

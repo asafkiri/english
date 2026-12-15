@@ -23,7 +23,7 @@ globalThis.studySearch = (() => {
   const lessonExamTopics = [
     [], [['lighting', 'תאורה']], [['lighting', 'תאורה']], [['cables', 'כבלים'], ['protection', 'הגנות']],
     [['protection', 'הגנות'], ['fault', 'קצר ולולאת תקלה']], [['power-factor', 'שיפור מקדם הספק']],
-    [['voltage', 'מפל מתח'], ['power-factor', 'שיפור מקדם הספק'], ['earthing', 'הארקות']],
+    [['cables', 'כבלים'], ['voltage', 'מפל מתח'], ['power-factor', 'שיפור מקדם הספק'], ['earthing', 'הארקות']],
     [['earthing', 'הגנה בפני חישמול'], ['neutral', 'נתק באפס'], ['power-factor', 'שיפור מקדם הספק']],
     [['fault', 'זרמי קצר'], ['transformers', 'שנאים'], ['generators', 'גנרטורים'], ['busbars', 'פסי צבירה'], ['power-factor', 'שיפור מקדם הספק']]
   ];
@@ -93,7 +93,7 @@ globalThis.studySearch = (() => {
         if (narrated && !l.listening) continue;
         const linked = c.id === 'power-systems' ? lessonExamTopics[l.n] || [] : [];
         const namesForLesson = [l.title, l.topicsLine, ...(l.listening ? ['הסבר קולי'] : []), ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
-        if (!podcast && terms.includes('פרטי') && c.id === 'power-systems' && [7,8].includes(l.n)
+        if (!podcast && terms.includes('פרטי') && c.id === 'power-systems' && [6,7,8].includes(l.n)
             && matches(terms, ['פרטי', ...namesForLesson])) {
           add('#/' + c.id + '/' + l.n + '/first-steps', 'שיעור פרטי · שיעור ' + l.n + ' · ' + l.title, c.title);
           continue;
