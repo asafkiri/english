@@ -13,7 +13,7 @@ const find = text => destinations(text, courses, bank).map(row => row.href);
 globalThis.fetch = async path => ({ok: true, json: () => read(path)});
 
 test('common Hebrew queries lead straight to the lesson, audio or exam topic', () => {
-  assert.deepEqual(find('תאורה'), ['#/power-systems/1', '#/power-systems/2', '#/exams/topic/lighting']);
+  assert.deepEqual(find('תאורה'), ['#/power-systems/1', '#/power-systems/2', '#/power-systems/4', '#/exams/topic/lighting']);
   assert.equal(find('תאורת פנים')[0], '#/power-systems/2');
   assert.equal(find('מבחנים')[0], '#/exams');
   assert.equal(find('שאלות מה"ט בתאורה')[0], '#/exams/topic/lighting');

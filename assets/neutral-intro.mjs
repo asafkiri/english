@@ -249,7 +249,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     jump.value=chapter.key;
     get('.fi-count').textContent=`תרגיל ${chapter.number} · ${prefix(chapter)}`;
     get('#nt-title').textContent=chapter.title;
-    get('.nt-caption').textContent=chapter.theory?'מהכיתה · הכנה לתרגיל ההשלמה':chapter.name;
+    get('.nt-caption').textContent=chapter.caption || (chapter.theory?'מהכיתה · הכנה לתרגיל ההשלמה':chapter.name);
     get('.nt-goal').textContent=chapter.letter==='א'&&!chapter.theory?chapter.goal:'';
     area.textContent='טוען את השאלה והפתרון…';
     ref.textContent='';
@@ -326,7 +326,11 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     link.textContent='חזרה לשיעור הפרטי';
     const returnIndex=index, returnPosition=position;
     link.onclick=()=>{resume.set(root,{index:returnIndex,position:returnPosition});root.querySelector('.fault-launch').click();};
-    part.node.before(link);
+    // A class may teach a specific alternative inside the same worked answer.
+    const method=chapters[index].method;
+    const target=method && part.node.querySelector('[data-class-work="'+method+'"]');
+    if (target) target.open=true;
+    (target || part.node).before(link);
     link.scrollIntoView({block:'start'});
     link.focus({preventScroll:true});
   };
