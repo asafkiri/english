@@ -80,7 +80,10 @@ globalThis.studySearch = (() => {
       // Prefer a complete keyword such as "טבלה 90.6" over matches in
       // unrelated fields (e.g. table 90.5 and the number of question 6).
       const exact = [], related = [];
+      // A digit in a table number (e.g. 90.8) is not a question number.
+      const question=query.match(/(?:^| )(?:שאלה|תרגיל) (?:מספר |מס )?(\d{1,2})(?: |$)/)?.[1];
       for (const guide of examLessons) {
+        if (question && !guide.id.endsWith('-'+question)) continue;
         if (matches([...terms, number].filter(Boolean), ['פרטי', guide.title, guide.summary, guide.definition, ...guide.keywords])) {
           const list = guide.keywords.some(keyword => norm(keyword) === query) ? exact : related;
           list.push(guide);

@@ -11,6 +11,25 @@
 .road-light-lesson .road-alt > svg { display:block; width:100%; max-width:420px; margin:auto; }
 .road-light-lesson.nt-large .road-alt > svg { min-width:495px; }
 .road-light-lesson .nt-supplement { overflow-x:auto; }
+.protection-lesson .en-drawing { background:white; border-radius:10px; }
+.protection-lesson .en-drawing text { font-size:17px; }
+.protection-lesson [data-view^="bank"] .en-drawing text { font-size:15px; }
+.protection-lesson .nt-shared-figure svg { direction:ltr; }
+.protection-lesson .nt-bank-check .fi-options { display:grid; grid-template-columns:minmax(0,1fr); gap:.4rem; }
+.protection-lesson .nt-bank-check .fi-options button {
+  display:flex; gap:.6rem; align-items:center; justify-content:start; text-align:start;
+  padding:.5rem; min-height:46px; line-height:1.4; white-space:normal;
+}
+.protection-lesson .nt-bank-check .fi-options span {
+  display:grid; place-items:center; border:1px solid currentColor; border-radius:50%;
+  width:1.65rem; height:1.65rem; flex-shrink:0; font-weight:700;
+}
+.protection-lesson .nt-bank-check .fi-options bdi { white-space:normal; }
+.protection-lesson .nt-bank-check .fi-selected::before { content:none; }
+.protection-lesson .nt-bank-check .fi-selected span { background:var(--ok); color:var(--surface); }
+.protection-lesson .nt-bank-check .fi-options .nt-missed { background:var(--amber-bg); color:var(--text); }
+.protection-lesson .nt-bank-check .fi-note { line-height:1.5; }
+.protection-lesson .nt-supplement { overflow-x:auto; }
 .energy .nt-scan { margin:0; }
 .energy .nt-scan svg { max-height:none; }
 .energy .nt-scan + svg { margin-top:.45rem; }
@@ -56,6 +75,15 @@
   .energy .fi-step { padding-inline:.4rem; }
 }
 @media print {
+  .bank-exercise[data-exam-question="2026-summer-a-8"] .worked-part { break-inside:avoid; }
+  .bank-exercise[data-exam-question="2026-summer-a-8"] .worked-part .worked-body { line-height:1.4; font-size:.97rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-8"] .worked-body :is(.katex-display,.tex-block,h4,figure,p,.worked-result) { margin-block:.25rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-8"] .worked-part .dia { max-height:47mm; }
+  .bank-exercise[data-exam-question="2026-summer-a-8"] :is(.worked-part>summary,.study-controls .btn,.worked-result,figure) { min-height:0; padding-block:.28rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-8"] .worked-part:nth-of-type(4) .worked-body figure { float:right; width:40%; margin-inline-end:2%; }
+  .bank-exercise[data-exam-question="2026-summer-a-8"] .worked-part:nth-of-type(4) .table-wrap { width:58%; margin-block:.3rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-8"] .worked-part:nth-of-type(4) .worked-result { clear:both; }
+  .bank-exercise[data-exam-question="2026-summer-a-8"] .worked-part:nth-of-type(4) td { padding:.25rem; }
   /* Station fault paths and their controls share one printed figure. */
   .station-fault-paths { break-inside:avoid; }
   /* Keep the dual-feed chart and the final result together on A4. */
