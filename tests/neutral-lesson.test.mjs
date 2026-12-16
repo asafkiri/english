@@ -31,6 +31,19 @@ test('lesson 7 uses the original three shared questions, in class order, on both
   assert.equal(find('פודקאסט 7')[0],'#/power-systems/7/podcast');
 });
 
+test('summer A opens question 1 from search and the reading page without replacing class 1 or summer B',()=>{
+  const {topics,examLessons}=JSON.parse(read('content/catalog.json'));
+  const route='#/exams/2026/summer-a/1?lesson=1';
+  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons)[0]?.href;
+  assert.equal(examLessons.filter(x=>x.id===ids[1]).length,1);
+  for(const q of ['קייץ מועד א 2026 שאלה 1','שיעור פרטי קיץ 2026 מועד א שאלה 1','כוכב צף','מילמן','צמוד מרוכב','פיצוי יתר'])
+    assert.equal(find(q),route,q);
+  assert.equal(find('שיעור פרטי 1'),'#/power-systems/1/first-steps');
+  assert.equal(find('קיץ מועד ב 2026 שאלה 1'),'#/exams/2026/summer-b/1?lesson=1');
+  assert.match(read('assets/app.js'),/'2026-summer-a-1':.*openNeutralQuestion/);
+  assert.ok(read('exams/2026/summer-a/1/index.html').includes(route+'"'));
+});
+
 // Read the real bank records, including the calculator's conversions.
 // Changes to a worked expression or the scanned image must be reviewed.
 const sizes = [[1679,1658],[1734,2368],[1607,1672]];
@@ -62,11 +75,31 @@ for (const [i,id] of ids.entries()) {
           assert.doesNotMatch(formula,/undefined|NaN|Infinity/);
           katex.renderToString(formula,{displayMode:true,throwOnError:true});
         }
-        const scan=scanView({src:'card.webp',getAttribute:attr=>q.original[0][attr]},chapter.key,j);
+        const scan=scanView({src:'card.webp',getAttribute:attr=>q.original[0][attr]},chapter.key,j,rows[j].focus);
         assert.match(scan,/<image href="card.webp"/);
         assert.doesNotMatch(scan,/undefined|NaN/);
+        if(id===ids[1]){
+          assert.match(rows[j].source,/עמ׳/);
+          if(rows[j].focus==='return') assert.match(scan,/מ־N₂ מימין אל N₁/);
+          if(rows[j].focus==='cut') assert.match(scan,/נתק באפס ב־A/);
+          if(rows[j].focus==='target') assert.match(scan,/הדרישה לחיבור כוכב/);
+        }
       });
       const formulas=rows.flatMap(r=>r.math).join(' ');
+      if(chapter.key==='2a'){
+        assert.deepEqual(rows.filter(r=>r.focus).map(r=>r.focus),['return','line','branch1','branch2','branch3']);
+        assert.ok(rows.some(r=>r.vector?.conjugate));
+        assert.ok(rows.some(r=>r.check));
+      }
+      if(chapter.key==='2b'){
+        assert.deepEqual(rows.filter(r=>r.focus?.startsWith('impedance')).map(r=>r.focus),['impedance1','impedance2','impedance3']);
+        assert.ok(rows.some(r=>r.check));
+      }
+      if(chapter.key==='2c'){
+        assert.match(rows[0].note,/מניחים/);
+        assert.deepEqual(rows.slice(1,4).map(r=>r.focus),['branch1','branch2','branch3']);
+        assert.ok(formulas.includes('Q_{C,1}'));
+      }
       if (['1b','2a','3a'].includes(chapter.key)) {
         const {type,stage,data:{total:{r,a}}}=rows.at(-1).scene;
         assert.equal(type,'currents');
