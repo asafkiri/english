@@ -1,4 +1,4 @@
-import { chapterTask } from "./fault-chapters.mjs?v=10";
+import { chapterTask } from "./fault-chapters.mjs?v=11";
 // Geometry belongs to the teaching overlay. The underlying scans, worked numbers
 // and full answers are the exam cards already in the lesson.
 const raw = String.raw;
@@ -81,6 +81,19 @@ function excerpt(name, description, overlay='') {
 
 export function attachScans(step, exam) {
   const page = exam?.querySelector('.bank-page img');
+  // The lesson and the bank can be on different faults. Isolate the requested
+  // layer so opening the lesson never changes the bank's selected view.
+  for (const slot of step.querySelectorAll('[data-station-side]')) {
+    const original = exam?.querySelector('.station-fault-paths svg.dia');
+    const layer = original?.querySelector('[data-layer="short'+slot.dataset.stationSide+'"]');
+    if (!layer) continue;
+    const svg = original.cloneNode(false);
+    const route = layer.cloneNode(true);
+    route.removeAttribute('hidden');
+    svg.setAttribute('aria-label',slot.textContent);
+    svg.append(route);
+    slot.replaceChildren(svg);
+  }
   for (const image of step.querySelectorAll('.fi-excerpt image')) {
     const crop = image.closest('svg');
     if (!page || ['width','height'].some(attr => image.getAttribute(attr) !== page.getAttribute(attr))) {
@@ -231,7 +244,7 @@ export function labTask(key, v, tex, pageLink) {
           <strong dir="ltr">${result}</strong></li>
       </ol>`);
   };
-  if (v.chapter) return chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,label});
+  if (v.chapter) return chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,label,story});
   const tr = name => math(name+'_{TR}');
   const series = 'Z_k=Z_{TR}+jX_s';
   const book = 'בתחתית עמ׳ 11, תחת ״זרם קצר תמידי״, בשורה ״זרם קצר מקסימלי״.';
@@ -245,8 +258,8 @@ export function labTask(key, v, tex, pageLink) {
         <circle data-at-k cx="604" cy="1135" r="17" stroke="#c45f00" stroke-width="6"/>
       </g>`);
     const captions = [
-      'גנרטור · הנוסחה מעמ׳ 12 בנוסחאון', 'מציבים 10 עבור 10% ומשאירים 100 במכנה', 'משקפים לצד הקצר', 'זה היגב המחולל בצד הגבוה',
-      'שנאי · הנוסחה מעמ׳ 12 בנוסחאון', 'לשנאי T1 יש רק היגב. מציבים 8 עבור 8% ומשאירים 100 במכנה',
+      'גנרטור · הנוסחה מעמ׳ 12 בנוסחאון', 'מציבים 10 עבור 10% ומשאירים 100 במכנה', 'חישבנו לפי 16 ק״ו. הקצר ב־161 ק״ו, לכן משקפים', 'זה היגב המחולל בצד הגבוה',
+      'שנאי · הנוסחה מעמ׳ 12 בנוסחאון', 'מציבים 8 עבור 8% ומשאירים 100 במכנה. בוחרים מראש 161 ק״ו ולכן אין שיקוף נוסף',
       'זה ההיגב של השנאי', 'מחברים את שני ההיגבים', 'זו עכבת הקצר בנקודה K', 'מציבים את גודל העכבה בנוסחת הזרם'
     ];
     const result = `${math('I_k(K)')} ≈ ${v.solo} A`;
@@ -263,8 +276,8 @@ export function labTask(key, v, tex, pageLink) {
         `בעמ׳ 12 חפשו ״גנרטור״ ו״שנאי״. את היגב המחולל מהצד של ${number('16 kV')} משקפים לפי עמ׳ 13.${eq(raw`X'_G=X_G\left(\frac{161}{16}\right)^2`)}`,
         `חברו את ההיגבים בטור. לפי שיטת הקורס משתמשים כאן במקדם 1.1 מעמ׳ 11. התוצאה באמפר.${eq(raw`I_{kmax}=\frac{1.1\cdot161000}{\sqrt{3}\,(X'_G+X_{T1})}`)}`
       ],
-      guideHtml:guide('תחילה מחשבים את ההיגבים בעמ׳ 12. אם צריך להעביר עכבה לצד הקצר, משתמשים בשיקוף מעמ׳ 13.',
-        raw`Z'_k=Z_k\left(\frac{U_k}{U'}\right)^2`,
+      guideHtml:guide('תחילה מחשבים את ההיגבים בעמ׳ 12. בעמ׳ 13 משקפים רק היגב שמיוחס למתח שונה מהמתח הנקוב בנקודת הקצר.',
+        raw`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`,
         `כאן ${math('U_k')} הוא המתח בנקודת הקצר ו־${math("U'")} המתח בצד המקורי. את הזרם המרבי מוצאים בעמ׳ 11 תחת ״זרם קצר תמידי״. חישוב עם kV ו־MVA נותן עכבה באוהם.`,[11,12,13]),
       solution: v.steps?.length ? film(diagram,v.steps.map((line,i) => [captions[i],line]),'זרם הקצר בנקודה K',result) :
         `<div class="fi-number" dir="ltr">${result}</div>`
@@ -277,7 +290,7 @@ export function labTask(key, v, tex, pageLink) {
   const givens = {
     xs: () => ({
       title: `איך מוצאים את היגב הרשת ${math('X_s')}?`,
-      body: `<p>את הספק הקצר לוקחים מהשורה הראשונה. את המתח לוקחים מהלוח שבו קרה הקצר.</p>` +
+      body: `<p>את הספק הקצר לוקחים מהשורה הראשונה. מציבים את מתח הלוח ${number(v.u+' V')} בריבוע. כך מקבלים את היגב הרשת ישר בצד הקצר, גם כשהרשת מעבר לשנאי.</p>` +
         film(excerpt('grid','הספק הקצר של רשת ההזנה')+data(chip('S_k',v.sk+' MVA'),u),[
           ['מאתרים את הספק הקצר',raw`X_s=\frac{U_n^2}{S_k}`],
           ['מציבים את מתח הלוח',raw`X_s=\frac{${v.u}^2}{S_k}`],
@@ -330,7 +343,7 @@ export function labTask(key, v, tex, pageLink) {
     }),
     zk: () => ({
       title: `מה גודל עכבת הקצר ${math('|Z_k|')}?`,
-      body: `<p>השנאי והרשת בטור. מחברים את העכבות ישירות ולוקחים את הגודל שלפני סימן הזווית.</p>` +
+      body: `<p>גם לרשת וגם לשנאי הצבנו ${number(v.u+' V')}. שתי העכבות כבר בצד הקצר, ולכן מחברים אותן בטור בלי שיקוף נוסף. לוקחים את הגודל שלפני סימן הזווית.</p>` +
         film(seriesPath(v),[
           ['מחברים את עכבת השנאי ואת עכבת הרשת',series],
           ['מציבים במיליאוהם',raw`Z_k\approx ${v.rt}+j${v.xt}+j${v.xs}`],

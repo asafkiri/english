@@ -237,6 +237,39 @@ test('2018 follows the parallel lines through M and spring 2023 uses the two pat
   film('dynamic',spring,(Math.SQRT2*2*a).toFixed(1),14);
 });
 
+test('spring 2023 chooses the fault side before adding impedances and converts A to B exactly once',()=>{
+  const task = key => labTask(key,readChapter(key,spring),tex,n=>'#page='+n);
+  for (const [key,answer] of [['sideA','15 kV'],['checkA','לא'],['sideB','(400/15)²'],['convertB','לא']]) {
+    const item = task(key);
+    assert.equal(item.options[item.correct],answer,key);
+    assert.equal(item.responses.length,item.options.length);
+    assert.match(item.guideHtml,/#page=13/);
+    assert.ok(item.guideHtml.replaceAll('&#x27;',"'").includes(String.raw`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`));
+    assert.doesNotMatch(item.body+item.guideHtml+item.responses.join(''),/undefined|NaN|katex-error|<input/);
+  }
+  const atA = task('checkA').body;
+  assert.match(atA,/data-station-side="A"/);
+  assert.match(task('sideB').body,/data-station-side="B"/);
+  const scaled = task('convertB');
+  const ratio = (400/15)**2;
+  const [g,t1,t2] = [.18,.1125,.11953125].map(x => {
+    assert.ok(atA.includes(x+String.raw`\ \Omega`));
+    const value = Math.round(x*ratio);
+    assert.ok(scaled.body.includes(x+String.raw`\left(\frac{400}{15}\right)^2=`+value+String.raw`\,\Omega`));
+    return value;
+  });
+  for (const note of scaled.responses) {
+    assert.ok(note.includes(String.raw`X_{T1,B}=\frac{8\cdot400^2}{100\cdot160}`));
+    assert.ok(note.includes('X_{T1,B}='+t1+String.raw`\ \Omega`));
+  }
+  const b = task('pathsB');
+  assert.match(b.guideHtml,/#page=11/);
+  for (const x of [t1,t2]) assert.ok(b.body.includes(String.raw`\frac{1.1\cdot400}{\sqrt3(`+g+'+'+x+')}'));
+  const total = 1.1*400/Math.sqrt(3)*(1/(g+t1)+1/(g+t2));
+  assert.ok(b.body.includes(total.toFixed(3)+String.raw`\,\mathrm{kA}`));
+  assert.equal(labTask('pathsB',{...readChapter('pathsB',spring),maxRule:null},tex,String),null);
+});
+
 test('2018 part D reuses the shared qualitative comparison without calculating fault currents',()=>{
   const values = readChapter('compareNK',network);
   assert.ok(values);
@@ -263,7 +296,7 @@ test('2018 part D reuses the shared qualitative comparison without calculating f
 });
 
 test('the lesson is found through both parts of the exam without duplicate links',()=>{
-  for (const term of ['פסי צבירה','קבלים','שנאים','חיבור וקטורי']) {
+  for (const term of ['פסי צבירה','קבלים','שנאים','חיבור וקטורי','שיקוף עכבות']) {
     const found = globalThis.studySearch.destinations(term,read('catalog').topics,read('exams/catalog'));
     assert.equal(found.filter(x=>x.href==='#/power-systems/8').length,1,term);
   }
