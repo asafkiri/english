@@ -12,6 +12,17 @@ export const dualFeedPrecision={
   toC:[1.5063248,0.0433949]
 };
 
+// Extra significant digits shared by Q4's formula cards and phasor drawings.
+// Store magnitudes here. The signs come from the worked expressions.
+export const tLinePrecision={
+  r:1.8382353,rh:0.91911765,y:0.0011780972,vr:12701.70592,
+  ir:[262.43194,176.35534],dr:[704.13859,526.79254],vm:[13405.84451,526.79254],
+  ic:[0.620613,15.793388],is:[261.811328,160.561948],
+  ds:[662.110524,539.679416],vs:[14067.95503,1066.47196],
+  urDrop:[1.21960,0.91243],usDrop:[1.14681,0.93475],us:[24.36641,1.84718],
+  s:[10.535746,7.613978]
+};
+
 export function addSummerA26Networks({add, book, card, step, phase}) {
   const r = String.raw;
   const {open,right,closedDE,toC,density}=dualFeedPrecision;
@@ -506,6 +517,7 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
         r`U_C\approx400-1.549720=398.450280\,\mathrm V`,
         r`\sum_k\Delta U_k\approx0`)));
 
+  const digits=tLinePrecision;
   add([
     [4, r`R=\frac{l}{\gamma F}=\frac{15000}{34\cdot240}=1.838\,\Omega`],
     [4, r`X=15\cdot0.35=5.25\,\Omega`],
@@ -515,7 +527,7 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
       'בהתנגדות נתונה מוליכות במטר לאוהם ולממ״ר, ולכן מציבים 15,000 מטר. ההתנגדות הסגולית היא ההופכי של המוליכות.',
       r`\rho=\frac1\gamma`,
       r`R=\frac{\rho l}{F}=\frac{l}{\gamma F}`,
-      r`R=\frac{15000}{34\cdot240}\approx1.8382353\,\Omega`) +
+      r`R=\frac{15000}{34\cdot240}\approx${digits.r}\,\Omega`) +
     step('מכפילים כל נתון ליחידת אורך באורך הקו',
       'ההיגב והקיבול נתונים לכל קילומטר, ולכן כאן מציבים 15. אלה נתונים למופע אחד; אין להכפיל בשלוש בתוך מעגל התמורה למופע.',
       r`X=x_0l_{\rm km}=0.35\cdot15=5.25\,\Omega`,
@@ -529,9 +541,9 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
         r`\underline Z_h=\frac{\underline Z}{2}=\frac R2+j\frac X2`) +
       step('מחלקים את שני הרכיבים באותו גורם',
         'האות h מסמנת חצי קו. הקיבול נשאר שלם באמצע; הוא אינו מתחלק בשתיים במודל T.',
-        r`R_h=\frac{1.8382353}{2}\approx0.91911765\,\Omega`,
+        r`R_h=\frac{${digits.r}}{2}\approx${digits.rh}\,\Omega`,
         r`X_h=\frac{5.25}{2}=2.625\,\Omega`,
-        r`\underline Z_h\approx0.91911765+j2.625\,\Omega`)));
+        r`\underline Z_h\approx${digits.rh}+j2.625\,\Omega`)));
 
   add([[4, r`\textcolor{#087066}{Y}=j2\pi f C`]],
     card(book + '22–23 · קיבול קו ומוליכות מרוכבת של ענף הקבל',
@@ -545,7 +557,7 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
         r`\omega=2\pi f`,
         r`C=3.75\cdot10^{-6}\,\mathrm F`,
         r`\underline Y=j\,2\pi\cdot50\cdot3.75\cdot10^{-6}`,
-        r`\underline Y\approx j0.0011780972\,\mathrm S`)));
+        r`\underline Y\approx j${digits.y}\,\mathrm S`)));
 
   add([[4, r`V_r=\frac{22000}{\sqrt3}\mathopen{\angle}\underline{\quad 0^\circ\,}=12701.71\,V`]],
     card(book + '3 ו־23 · מעבר למתח מופעי לצורך מודל T',
@@ -571,7 +583,7 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
       'במסלול הראשי הונח עומס השראתי כי אופי המקדם אינו מפורש בשאלה. הזרם מפגר אחרי מתח המופע שנבחר כאפס. קוסינוס הפוך נותן את זווית ההספק.',
       r`\varphi_r=\arccos0.83\approx33.901262^\circ`,
       r`\underline I_r=316.1831\angle(-33.901262^\circ)\,\mathrm A`,
-      r`\underline I_r\approx262.43194-j176.35534\,\mathrm A`)));
+      r`\underline I_r\approx${digits.ir[0]}-j${digits.ir[1]}\,\mathrm A`)));
 
   add([
     [4, r`V_m=V_r+\textcolor{#1d4e89}{Z_h} I_r`],
@@ -586,11 +598,11 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
       'כאן מפעילים חוק אוהם ולכן כופלים בזרם עצמו. פותחים סוגריים ומשתמשים בכך ש־j בריבוע הוא מינוס אחד. אין לזרוק את הרכיב המדומה של המפל.',
       r`j^2=-1`,
       r`\begin{aligned}(R+jX)(a+jb)={}&(Ra-Xb)\\&+j(Rb+Xa)\end{aligned}`,
-      r`\underline Z_h\underline I_r\approx704.13859+j526.79254\,\mathrm V`) +
+      r`\underline Z_h\underline I_r\approx${digits.dr[0]}+j${digits.dr[1]}\,\mathrm V`) +
     step('מחברים למתח העומס',
       'מתח העומס ממשי בייחוס שנבחר. לכן מחברים אותו לחלק הממשי בלבד, ומשאירים את החלק המדומה של המפל.',
-      r`\underline V_m\approx12701.70592+704.13859+j526.79254`,
-      r`\underline V_m\approx13405.84451+j526.79254\,\mathrm V`)));
+      r`\underline V_m\approx${digits.vr}+${digits.dr[0]}+j${digits.dr[1]}`,
+      r`\underline V_m\approx${digits.vm[0]}+j${digits.vm[1]}\,\mathrm V`)));
 
   add([[4, r`I_c=\textcolor{#087066}{Y}V_m`]],
     card(book + '22–23 · זרם הקיבול בנקודת האמצע של מודל T',
@@ -602,8 +614,8 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
       step('כפל ב־j מסובב את הזרם',
         'נכתוב את מתח האמצע כממשי ועוד מדומה. הכפל ב־j הופך את החלק המדומה של המתח לחלק ממשי שלילי בזרם. הזרם עדיין מקדים את המתח על הקבל בתשעים מעלות.',
         r`jB(a+jb)=-Bb+jBa`,
-        r`B=0.0011780972\,\mathrm S`,
-        r`\underline I_c\approx-0.620613+j15.793388\,\mathrm A`)));
+        r`B=${digits.y}\,\mathrm S`,
+        r`\underline I_c\approx-${digits.ic[0]}+j${digits.ic[1]}\,\mathrm A`)));
 
   add([[4, r`I_s=I_r+I_c`]],
     card(book + '23 · חוק הזרמים בצומת המרכזית של מודל T',
@@ -613,9 +625,9 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
         r`\underline I_s=\underline I_r+\underline I_c`) +
       step('מחברים רכיבים עם הסימנים שלהם',
         'החלק המדומה החיובי של הקבל מקזז חלק מהחלק המדומה השלילי של העומס ההשראתי. גם החלק הממשי הקטן של זרם הקבל נכלל בסכום.',
-        r`\operatorname{Re}(I_s)\approx262.431941-0.620613`,
-        r`\operatorname{Im}(I_s)\approx-176.355336+15.793388`,
-        r`\underline I_s\approx261.811328-j160.561948\,\mathrm A`,
+        r`\operatorname{Re}(I_s)\approx262.431941-${digits.ic[0]}`,
+        r`\operatorname{Im}(I_s)\approx-176.355336+${digits.ic[1]}`,
+        r`\underline I_s\approx${digits.is[0]}-j${digits.is[1]}\,\mathrm A`,
         r`\underline I_s\approx307.12426\angle(-31.51969^\circ)\,\mathrm A`)));
 
   add([
@@ -626,12 +638,12 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
     step('בחצי הזה זורם זרם המקור',
       'שני חצאי העכבה שווים, אבל הזרמים בהם שונים בגלל ענף הקבל שבאמצע. כדי לחשב את החצי השמאלי משתמשים בזרם המקור שמצאנו עכשיו.',
       r`\Delta\underline V_s=\underline Z_h\underline I_s`,
-      r`\Delta\underline V_s\approx662.110524+j539.679416\,\mathrm V`) +
+      r`\Delta\underline V_s\approx${digits.ds[0]}+j${digits.ds[1]}\,\mathrm V`) +
     step('מוסיפים את המפל למתח האמצע',
       'מתקדמים נגד כיוון הזרם מן האמצע אל המקור, ולכן מוסיפים. כל המתחים בחלק הזה מופעיים ובאותו ייחוס זוויות.',
       r`\underline V_s-\underline V_m=\underline Z_h\underline I_s`,
       r`\underline V_s=\underline V_m+\underline Z_h\underline I_s`,
-      r`\underline V_s\approx14067.95503+j1066.47196\,\mathrm V`,
+      r`\underline V_s\approx${digits.vs[0]}+j${digits.vs[1]}\,\mathrm V`,
       r`\underline V_s\approx14108.32099\angle4.335221^\circ\,\mathrm V`)));
 
   add([[4, r`\lvert U_s\rvert=\sqrt3\cdot14108.32`]],
@@ -699,9 +711,9 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
     step('נותר להגדיל ולשנות יחידות',
       'כל מפל מופעי בוולט מוכפל בשורש שלוש כדי להיות קווי, ומחולק באלף כדי להיות בקילו־וולט. הכפל חל על כל המספר המרוכב.',
       r`\Delta\underline U_r=\frac{\sqrt3}{1000}\Delta\underline V_r`,
-      r`\Delta\underline U_r\approx1.21960+j0.91243\,\mathrm{kV}`,
+      r`\Delta\underline U_r\approx${digits.urDrop[0].toFixed(5)}+j${digits.urDrop[1]}\,\mathrm{kV}`,
       r`\Delta\underline U_s=\frac{\sqrt3}{1000}\Delta\underline V_s`,
-      r`\Delta\underline U_s\approx1.14681+j0.93475\,\mathrm{kV}`)));
+      r`\Delta\underline U_s\approx${digits.usDrop[0]}+j${digits.usDrop[1]}\,\mathrm{kV}`)));
 
   add([[4, r`U_s=U_r+\Delta U_r+\Delta U_s`]],
     card('חיבור וקטורי מתחים לפי מסלול מודל T · שאלה 4; נוסחאון מה״ט, פברואר 2026, עמ׳ 23',
@@ -711,7 +723,7 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
         r`\underline U_s=\underline U_r+\Delta\underline U_r+\Delta\underline U_s`) +
       step('מחברים ממשי ומדומה בנפרד',
         'מתח העומס ממשי בייחוס הזה. הרכיבים המדומים של שני המפלים מצטרפים ונותנים את הסטייה בזווית של מתח המקור.',
-        r`\underline U_s\approx24.36641+j1.84718\,\mathrm{kV}`,
+        r`\underline U_s\approx${digits.us[0]}+j${digits.us[1]}\,\mathrm{kV}`,
         r`\underline U_s\approx24.43633\angle4.335221^\circ\,\mathrm{kV}`)));
 
   add([[4, r`S_s=\sqrt3\lvert U_s\rvert\lvert I_s\rvert`]],
@@ -739,14 +751,14 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
         r`\underline V\underline I^*=|V||I|\angle(\theta_V-\theta_I)`) +
       step('בכתיב מלבני הופכים את סימן החלק המדומה',
         'הרכיב הממשי נשאר כפי שהוא. לפני הכפל הופכים רק את מינוס j שבזרם לפלוס j. מתח המקור נשאר ללא הצמדה.',
-        r`\underline I_s\approx261.811328-j160.561948`,
-        r`\underline I_s^*\approx261.811328+j160.561948`) +
+        r`\underline I_s\approx${digits.is[0]}-j${digits.is[1]}`,
+        r`\underline I_s^*\approx${digits.is[0]}+j${digits.is[1]}`) +
       step('מכפילים בשלושה מופעים',
         'הנוסחה משתמשת במתח מופעי ובזרם של אותו מופע ובאותו ייחוס. לכל שלושת המופעים אותו הספק מורכב, ולכן כופלים בשלוש.',
         r`\underline S_s=3\underline V_s\underline I_s^*`,
-        r`\underline S_s\approx(10.535746+j7.613978)\,\mathrm{MVA}`,
-        r`P_s\approx10.535746\,\mathrm{MW}`,
-        r`Q_s\approx7.613978\,\mathrm{Mvar}`) +
+        r`\underline S_s\approx(${digits.s[0]}+j${digits.s[1]})\,\mathrm{MVA}`,
+        r`P_s\approx${digits.s[0]}\,\mathrm{MW}`,
+        r`Q_s\approx${digits.s[1]}\,\mathrm{Mvar}`) +
       step('בודקים מול הגודל ומקדם ההספק',
         'שני הרכיבים יוצרים משולש הספקים. הגודל חוזר לכ־13 מגה־וולט־אמפר, והיחס בין ההספק הפעיל לגודל מחזיר את המקדם שמצאנו מהזוויות.',
         r`|S_s|=\sqrt{P_s^2+Q_s^2}\approx12.999023\,\mathrm{MVA}`,
@@ -761,11 +773,11 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
       step('מחברים ומוציאים גורם משותף',
         'הגורם שלוש כפול R עם h זהה בשני החצאים. הסימונים I בריבוע בשורת הפתרון מתייחסים לגדלי הזרמים; אין לרבע את המספרים המרוכבים עצמם.',
         r`P_{\rm loss}=3R_h\left(|I_r|^2+|I_s|^2\right)`,
-        r`P_{\rm loss}\approx3\cdot0.91911765`,
+        r`P_{\rm loss}\approx3\cdot${digits.rh}`,
         r`\qquad\cdot(316.183061^2+307.124259^2)`,
         r`P_{\rm loss}\approx535745.51\,\mathrm W`) +
       step('בודקים מאזן הספק פעיל',
         'במודל הקבל אידיאלי ואינו צורך הספק פעיל. לכן ההספק הפעיל במקור שווה להספק העומס ועוד הפסדי שתי ההתנגדויות.',
         r`P_s=P_r+P_{\rm loss}`,
-        r`10.535746\approx10+0.535746\quad(\mathrm{MW})`)));
+        r`${digits.s[0]}\approx10+0.535746\quad(\mathrm{MW})`)));
 }
