@@ -1,5 +1,5 @@
 import {workedLines} from './fault-work.mjs?v=6';
-import {renderVisual} from './load-visuals.mjs?v=1';
+import {renderVisual} from './load-visuals.mjs?v=cold1';
 
 export const exercises=[
   {id:'2026-summer-a-5',number:1,name:'קיץ 2026 א׳ · שאלה 5 · מחסן קירור'},
