@@ -1,4 +1,4 @@
-import {summerA26} from './concepts-summer-a-2026.mjs?v=review26';
+import {summerA26} from './concepts-summer-a-2026.mjs?v=max1';
 import {svg,t,wire,box,dot,arrow,ink,blue,green,red,muted,pale,mint,dash} from './concepts-summer-2026.mjs';
 
 const trace=(d,c=blue,w=3,delay=0)=>wire(d,c,w,'class="en-line" pathLength="1" '+
@@ -104,11 +104,11 @@ function split({total,each}){
     t(180,157,each+' + '+each+' = '+total+' kA');
 }
 
-function compare({name,nominal,maximum,limit,ceiling=maximum}){
+function compare({name,maximum,limit,ceiling=maximum}){
   const scale=165/Math.max(ceiling,maximum,limit),cut=95+scale*limit;
   const pass=maximum<limit;
-  return t(47,23,name,ink)+t(cut,23,limit+' kA',red)+
-    [[nominal,'במתח נקוב',blue,pale],[maximum,'במתח מרבי',pass?green:red,pass?mint:'#fce4de']]
+  return t(47,23,'לוח '+name,ink)+
+    [[limit,'כושר הפסקה',blue,pale],[maximum,'זרם מרבי',pass?green:red,pass?mint:'#fce4de']]
       .map(([value,label,c,fill],i)=>{
         const y=38+43*i;
         return t(47,y+18,label,muted)+box(95,y,scale*value,24,fill,c,2)+t(310,y+18,value+' kA',c);
@@ -131,7 +131,7 @@ function ratio({ratio,lower,upper,left,right,k,stage}){
 }
 function peak({rms,k,peak}){
   const values=[rms,rms*Math.SQRT2,peak];
-  const labels=['יעיל','שיא סינוסי','שיא ההלם'];
+  const labels=['יעיל מרבי','שיא סינוסי','שיא ההלם'];
   const colors=[blue,green,red],width=87;
   // The second rise is small. Keep the same linear scale on all columns.
   return values.map((v,i)=>{

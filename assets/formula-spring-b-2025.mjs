@@ -292,15 +292,15 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`Z_k=\frac{Z_1Z_2}{Z_1+Z_2}`)));
 
   add([
-    ['reform-2', r`I_{k3}=\frac{U}{\sqrt3 Z_k}=\frac{400}{\sqrt3\cdot0.020106}`],
-    ['reform-2', r`I_{k,\max}=1.1I_{k3}\approx12.63\ \mathrm{kA}`],
-    ['reform-3', r`I_{k3,A}=\frac{U_n}{\sqrt3\,Z_A}`],
+    ['reform-2', r`I_{k,\max}=\frac{1.1\cdot U_n}{\sqrt3\,|Z_k|}`],
+    ['reform-2', r`I_{k,\max}\approx\frac{1.1\cdot400}{\sqrt3\cdot0.020106}`],
+    ['reform-3', r`I_{k3,A}=\frac{1.1\cdot U_n}{\sqrt3\,|Z_A|}`],
     ['reform-3', r`I_{k3,\max}=\frac{1.1U_n}{\sqrt3 Z_1}`],
     ['reform-9', r`I_{k,\max}=\frac{1.1U}{\sqrt3\,\lvert Z_\Sigma\rvert}`],
-    ['reform-9', r`I_{k,\max}=\frac{440}{\sqrt3\cdot6.60099}\approx38.48\ \mathrm{kA}`],
-    [2, r`I_{k3}=\frac{U_n}{\sqrt3\,|Z_k|}`],
+    ['reform-9', r`I_{k,\max}=\frac{1.1\cdot400}{\sqrt3\cdot6.60099}\approx38.48\ \mathrm{kA}`],
+    [2, r`I_{k,\max}\approx\frac{1.1\cdot400}{\sqrt3\cdot3.89685}=65.19\ \mathrm{kA}`],
     [2, r`I_{k,\max}=\frac{1.1\,U_n}{\sqrt3\,|Z_k|}`],
-    [3, r`I_{k3,A}=\frac{U_n}{\sqrt3\,|Z_A|}`],
+    [3, r`I_{k3,A}=\frac{1.1\cdot U_n}{\sqrt3\,|Z_A|}`],
     [3, r`I_{k,\max,B}=\frac{1.1\,U_n}{\sqrt3\,|Z_B|}`],
     [9, r`I_{k,\max}=\frac{1.1\cdotU_n}{\sqrt3\cdot|Z_k|}`],
     [9, r`I_{k,\max}=\frac{1.1\cdot400}{\sqrt3\cdot6.601}\approx38.484\ \mathrm{kA}`]
@@ -310,7 +310,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`U_{ph}=\frac{U_n}{\sqrt3}`,
       r`I_{k3}=\frac{U_{ph}}{|Z_k|}=\frac{U_n}{\sqrt3\,|Z_k|}`) +
     step("מתי כופלים ב־1.1?",
-      "בשורת הזרם המרבי בנוסחאון מציבים מתח גדול בעשרה אחוזים. בשורת המתח הנקוב המקדם הוא אחת. בשני המקרים וולט חלקי מילי־אוהם נותן קילו־אמפר אפקטיבי.",
+      "לפי שיטת הקורס, כשאין הוראה אחרת משתמשים בשורת הזרם המרבי בנוסחאון. מכפילים את המתח הנקוב ב־1.1 פעם אחת. ״מתמיד״ מתאר את הזרם לאחר דעיכת הרכיב החולף. רק בחישוב מפורש במתח נקוב מציבים את המתח ללא המקדם.",
       r`I_{k,\max}=\frac{1.1U_n}{\sqrt3\,|Z_k|}`)));
 
   add([

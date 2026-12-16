@@ -14,7 +14,7 @@ const scenes={
     source:'phasor scanSource phasor phasor phasor',
     ab:'scanAB scanMetal scanAB bank00 parallel scanMetal parallel bank01',
     bc:'add scanBC scanBC scanBC add',
-    current:'scanFault add phasor split'
+    current:'scanFault scanSource add phasor split'
   },
   ב:{
     rule:'scanLimit bank10 scanLimit bank11',
@@ -24,7 +24,7 @@ const scenes={
   },
   ג:{
     ratio:'add ratio ratio ratio',
-    peak:'scanBars phasor peak peak',
+    peak:'scanBars phasor peak',
     force:'bank30 bank31 toggleLength force',
     section:'scanBars toggleCross bank21 bank20',
     stress:'scanStress force bank32 stress'
@@ -86,18 +86,22 @@ test('Q3 distinguishes phase and cable currents, local breaker duties, RMS and p
   const math=key=>byKey[key].flatMap(r=>r.math).join(' ');
   assert.ok(math('source').includes('0^\\circ-(-85^\\circ)'));
   assert.deepEqual(byKey.ab.filter(r=>r.view==='parallel').map(r=>r.data.pair),[5.029,2.8]);
-  assert.deepEqual(byKey.current.at(-1).data,{total:10.94,each:5.47});
+  assert.ok(math('source').includes('27.3\\angle -85'));
+  assert.ok(math('current').includes('1.1\\cdot400'));
+  assert.ok(math('boardB').includes('1.1\\cdot400'));
+  assert.doesNotMatch(math('boardC')+math('peak')+math('force')+math('stress'),/1\.1\\cdot|1\.1\^2/);
+  assert.deepEqual(byKey.current.at(-1).data,{total:12.04,each:6.02});
   const boards=all.filter(r=>r.view==='compare').map(row=>row.data);
-  assert.deepEqual(boards.map(b=>[b.name,b.nominal,b.maximum,b.limit]),
-    [['A',27.3,30.03,25],['B',18.298,20.13,25],['C',10.9444,12.04,25]]);
+  assert.deepEqual(boards.map(b=>[b.name,b.maximum,b.limit]),
+    [['A',30.03,25],['B',20.13,25],['C',12.04,25]]);
   for(const b of boards) for(const label of b.places)
     assert.ok(all.find(r=>r.view==='scan'+b.name).note.includes(label.split(',').at(-1).trim()));
   assert.equal(byKey.ratio.at(-1).data.k,1.042);
   assert.equal(byKey.peak[2].data.k,1.05);
-  assert.deepEqual(byKey.peak.slice(2).map(r=>r.data.peak),[16.25,17.88]);
-  assert.ok(math('force').includes(String.raw`\frac{1.76\cdot 16.25^2\cdot 50}{10\cdot 100}`));
+  assert.deepEqual(byKey.peak.at(-1).data,{rms:12.0389,k:1.05,peak:17.8768});
+  assert.ok(math('force').includes(String.raw`\frac{1.76\cdot 17.8768^2\cdot 50}{10\cdot 100}`));
   assert.ok(math('section').includes('1^2\\cdot6'));
-  assert.ok(math('stress').includes('96.8426\\cdot1.1^2'));
+  assert.ok(math('stress').includes('28.1231\\cdot50'));
   assert.deepEqual(byKey.stress.at(-1).data,{actual:117.18,limit:1250});
 });
 

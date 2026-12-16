@@ -45,26 +45,26 @@ export function addSpringA25Faults({add, book, card, step, more}) {
       r`X_{G,eq}=\frac{1.39656}{2}=0.69828\,\Omega`)));
 
   add([
-    [2, r`I_{kA}=\frac{\textcolor{#1d4e89}{U_n}}{\sqrt3\cdot\textcolor{#087066}{|Z_k|}}`],
-    [2, r`I_{kA}=\frac{\textcolor{#1d4e89}{6.9}}{\sqrt3\cdot\textcolor{#087066}{0.69828}}\approx5.705\ \mathrm{kA}`]
-  ], card(book + '11 · זרם קצר תלת־מופעי סימטרי במתח הנקוב',
+    [2, r`I_{kA}=\frac{1.1\cdot\textcolor{#1d4e89}{U_n}}{\sqrt3\cdot\textcolor{#087066}{|Z_k|}}`],
+    [2, r`I_{kA}=\frac{1.1\cdot\textcolor{#1d4e89}{6.9}}{\sqrt3\cdot\textcolor{#087066}{0.69828}}\approx6.27555\ \mathrm{kA}`]
+  ], card(book + '11 · זרם קצר תלת־מופעי מרבי לפי שיטת הקורס',
     step('מפעילים את חוק אוהם על מופע אחד',
-      'במודל סימטרי אפשר לחשב מופע אחד. המתח הנתון הוא בין מופעים, ולכן מחלקים בשורש שלוש לקבלת מתח המופע המזין את עכבת הקצר.',
-      r`U_{ph}=\frac{U_n}{\sqrt3}`,
-      r`I_{kA}=\frac{U_{ph}}{|Z_k|}=\frac{U_n}{\sqrt3|Z_k|}`) +
+      'במודל סימטרי אפשר לחשב מופע אחד. כשאין הוראה אחרת, בשיטת הקורס מכפילים את המתח הנקוב ב־1.1 ומחלקים בשורש שלוש לקבלת מתח המופע לחישוב הקצר.',
+      r`U_{ph}=\frac{1.1U_n}{\sqrt3}`,
+      r`I_{kA}=\frac{U_{ph}}{|Z_k|}=\frac{1.1U_n}{\sqrt3|Z_k|}`) +
     step('מציבים את עכבת שני המקורות יחד',
-      'בהזנחת ההתנגדות, גודל העכבה שווה להיגב השקול. קילו־וולט חלקי אוהם נותן קילו־אמפר. זוהי התוצאה היעילה במתח הנקוב, לפני מעבר לשיא.',
-      r`I_{kA}=\frac{6.9}{\sqrt3\cdot0.69828}`,
-      r`I_{kA}\approx5.705042186\,\mathrm{kA}`)));
+      'בהזנחת ההתנגדות, גודל העכבה שווה להיגב השקול. קילו־וולט חלקי אוהם נותן קילו־אמפר. זוהי התוצאה היעילה במתח המרבי, לפני מעבר לשיא.',
+      r`I_{kA}=\frac{1.1\cdot6.9}{\sqrt3\cdot0.69828}`,
+      r`I_{kA}\approx6.275546404\,\mathrm{kA}`)));
 
   add([
     [2, r`i_p=\sqrt2\cdot\textcolor{#1d4e89}{K_{sh}}\cdot\textcolor{#087066}{I_{kA}}`],
-    [2, r`i_p\approx\sqrt2\cdot\textcolor{#1d4e89}{2}\cdot\textcolor{#087066}{5.705}\approx16.14\ \mathrm{kA}`]
+    [2, r`i_p\approx\sqrt2\cdot\textcolor{#1d4e89}{2}\cdot\textcolor{#087066}{6.27555}\approx17.75\ \mathrm{kA}`]
   ], card(book + '11 ו־13 · רכיב מחזורי, רכיב א־מחזורי וזרם הלם',
     step('מעבירים זרם יעיל למשרעת הסינוס',
       'ערך השיא של סינוס הוא שורש שתיים כפול הערך היעיל. זהו השיא של הרכיב המחזורי לבדו, לפני תוספת הרכיב הנוצר בתחילת הקצר.',
       r`\widehat I_{\mathrm{ac}}=\sqrt2 I_{kA}`,
-      r`\widehat I_{\mathrm{ac}}\approx\sqrt2\cdot5.705042186\approx8.068148033\,\mathrm{kA}`) +
+      r`\widehat I_{\mathrm{ac}}\approx\sqrt2\cdot6.275546404\approx8.874962836\,\mathrm{kA}`) +
     step('מסבירים את הגבול של מקדם ההלם',
       'כאשר R מתקרב לאפס, זווית העכבה מתקרבת ל־90 מעלות וקבוע הזמן גדל ללא גבול במודל האידיאלי. בהזנחת הזרם לפני התקלה, ובזווית הופעת הקצר המחמירה, הרכיב הא־מחזורי מוסיף עד משרעת נוספת. לכן הגבול הוא פעמיים משרעת הסינוס; אין צורך לבחור שורת R/X שאינה קיימת בטבלה.',
       r`R\to0,\quad\varphi_k\to90^\circ,\quad\tau=L/R\to\infty`,
@@ -73,10 +73,10 @@ export function addSpringA25Faults({add, book, card, step, more}) {
     step('מציבים ושומרים על משמעות הסימון',
       'בשורת הפתרון iₚ מסמן את השיא. בנוסחאון iₚ מסמן דווקא את הרכיב המחזורי, ולכן כאן נסמן את התוצאה במפורש כזרם שיא. השיא בפועל תלוי בזווית ההתחלה ובהתנגדות שלא נמסרה.',
       r`i_{\mathrm{peak}}=\sqrt2 K_{sh}I_{kA}`,
-      r`i_{\mathrm{peak,max}}\approx\sqrt2\cdot2\cdot5.705042186`,
-      r`i_{\mathrm{peak,max}}\approx16.13629607\,\mathrm{kA}`),
-    more('מה משתנה אם בודקים גם מתח מרבי?',
-      '<p>הגבול שלעיל חושב במתח הנקוב, כפי שנעשה בסעיף א׳. עם מקדם המתח 1.1 שבעמ׳ 11, ובעכבה קבועה, גם הזרם היעיל וגם גבול השיא גדלים פי 1.1: כ־17.7499 קילו־אמפר בשיא. מקדם המתח ומקדם ההלם מתארים שני דברים שונים.</p>')));
+      r`i_{\mathrm{peak,max}}\approx\sqrt2\cdot2\cdot6.275546404`,
+      r`i_{\mathrm{peak,max}}\approx17.74992567\,\mathrm{kA}`),
+    more('למה אין מכפלה נוספת ב־1.1?',
+      '<p>המקדם 1.1 כבר נכלל בחישוב הזרם היעיל. המעבר לשיא דורש כפל בשורש שתיים ובמקדם ההלם בלבד.</p>')));
 
   add([
     [2, r`X'_G=\textcolor{#1d4e89}{X_{G,eq}}\left(\frac{\textcolor{#087066}{U_2}}{\textcolor{#733b94}{U_1}}\right)^2`],
@@ -167,15 +167,15 @@ export function addSpringA25Faults({add, book, card, step, more}) {
       r`\underline Z_B\approx0.3004081633+j5.991450448\,\mathrm{m\Omega}`)));
 
   add([
-    [2, r`I_{kB}=\frac{\textcolor{#1d4e89}{U_n}}{\sqrt3\cdot\textcolor{#087066}{|Z_B|}}`],
-    [2, r`I_{kB}\approx\frac{\textcolor{#1d4e89}{400}}{\sqrt3\cdot\textcolor{#087066}{5.99898}}\approx38.50\ \mathrm{kA}`]
+    [2, r`I_{kB}=\frac{1.1\cdot\textcolor{#1d4e89}{U_n}}{\sqrt3\cdot\textcolor{#087066}{|Z_B|}}`],
+    [2, r`I_{kB}\approx\frac{1.1\cdot\textcolor{#1d4e89}{400}}{\sqrt3\cdot\textcolor{#087066}{5.99898}}\approx42.35\ \mathrm{kA}`]
   ], card(book + '11 · קצר תלת־מופעי; גודל מספר מרוכב והמרת יחידות',
     step('לוקחים את הגודל של כל עכבת המסלול',
       'הזרם היעיל המבוקש הוא גודל. לכן מחלקים את מתח המופע בגודל העכבה המרוכבת, ולא בהיגב לבדו.',
       r`|Z_B|=\sqrt{R_T^2+X_B^2}`, r`|Z_B|\approx5.998976874\,\mathrm{m\Omega}`) +
     step('מציבים מתח שלוב ושורש שלוש',
-      '400 וולט הם מתח בין מופעים. וולט חלקי מילי־אוהם נותן קילו־אמפר; אין להכפיל או לחלק באלף שוב בתוצאה הזאת.',
-      r`I_{kB}=\frac{U_n}{\sqrt3|Z_B|}`, r`I_{kB}\approx\frac{400}{\sqrt3\cdot5.998976874}`, r`I_{kB}\approx38.49658242\,\mathrm{kA}`,
+      'מתח החישוב בין המופעים הוא 1.1 כפול 400 וולט. וולט חלקי מילי־אוהם נותן קילו־אמפר; אין להכפיל או לחלק באלף שוב בתוצאה הזאת.',
+      r`I_{kB}=\frac{1.1\cdot U_n}{\sqrt3|Z_B|}`, r`I_{kB}\approx\frac{1.1\cdot400}{\sqrt3\cdot5.998976874}`, r`I_{kB}\approx42.34624066\,\mathrm{kA}`,
       r`\frac{\mathrm V}{\mathrm{m\Omega}}=10^3\mathrm A=\mathrm{kA}`)));
 
   add([

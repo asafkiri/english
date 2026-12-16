@@ -141,14 +141,21 @@ test('factory: approximate log graph edge and distinct breaker and fuse overload
 test('corrected point A, open coupler comparison and instantaneous current at B',()=>{
   const a=parallel([.2*1.5,.4*1.5+.14*33**2/45],[0,.14*33**2/5]);
   const b=add(scale(a,(.4/33)**2),parallel([0,.008],[0,.007]));
-  const rms=(v,z)=>v/(root3*mag(z));
+  const rms=(v,z)=>1.1*v/(root3*mag(z));
   const half=(v,z,phase)=>{
     const delta=rad(phase)-Math.atan2(z[1],z[0]),tau=z[1]/(omega*z[0]);
     return Math.SQRT2*rms(v,z)*(Math.sin(Math.PI+delta)-Math.sin(delta)*Math.exp(-.01/tau));
   };
   const spread=.74*1.6e6/(400*root3)*.001;
-  assert.ok(spread<10 && half(.44,b,90)<0);
-  contains(7,'עמ׳ 10',fixed(half(33,a,0)),fixed(spread),fixed(rms(.44,b)),fixed(half(.44,b,90)),fixed(2.368*8/15,3));
+  const peak=half(33,a,0);
+  const ac=Math.SQRT2*rms(33,a)*a[1]/mag(a);
+  assert.ok(spread<10 && half(.4,b,90)<0);
+  contains(7,'עמ׳ 10',fixed(rms(33,a),3),fixed(ac),fixed(peak-ac),fixed(peak),fixed(spread),fixed(rms(.4,b)),fixed(half(.4,b,90)),fixed(2.368*8/15,3));
+  const html=solution(7);
+  assert.ok(html.includes('1.1 × 33 ÷ '));
+  assert.ok(html.includes(fixed(rms(33,a),6)+' kA'));
+  assert.ok(html.includes(fixed(peak,4)+' kA ≈ '+fixed(peak)+' kA'));
+  assert.doesNotMatch(html,/5\.387|13\.77|13\.8 kA/);
   const modes=items(7)[0].states.map(s=>[s.art.includes('M125 195H160'),s.art.includes('M307 130V96')]);
   assert.deepEqual(modes,[[false,true],[false,false],[true,true]]);
 });

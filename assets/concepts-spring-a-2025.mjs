@@ -1,7 +1,7 @@
 // Spring A 90624. Only reuse diagrams whose connections and quantities
 // agree with this paper. In particular the motor factor and measured phase differ.
 import {tn,tt,rcd,ring,depth,cap,thermal,reactor,bars,isolated,star,reviewPaper,source,state,
-  svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=review25';
+  svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=max1';
 
 const ref=(n,part)=>source('איפה בשאלה?',
   `שאלון 90624 · אביב 2025 מועד א׳ · שאלה ${n}, סעיף ${part} · עמ׳ ${n+1} בשאלון.`);
@@ -22,12 +22,12 @@ const tape={
     'עמ׳ 231, תקנה 35, סרט אזהרה. בהמשך התקנה מופיעה הדרישה לסרטים נוספים בתעלה שרוחבה עולה על 40 ס״מ. עומק הצינור עצמו מופיע בנפרד בתקנה 34 בעמ׳ 230–231.')
 };
 const limit={
-  check:{question:'למה מופיעים שני זרמי קצר לפני הוספת המשרן?',answer:'בחישוב הראשון משתמשים במתח נקוב. בבדיקת הזרם המרבי מניחים מתח גבוה בעשרה אחוזים. באותה עכבה גם זרם הקצר גדל בעשרה אחוזים.'},
+  check:{question:'למה הזרם קטן אחרי הוספת המשרן?',answer:'שני החישובים נעשים באותו מתח. המשרן מוסיף היגב בטור ולכן גודל העכבה גדל.'},
   at:'משרן אידאלי',title:'איך המשרן מגביל את זרם הקצר?',
   intro:'באיור ב׳ לשאלה 2 המשרן נמצא בטור בין שנאי 1 לנקודה B. מפסק הקישור פתוח. בשני המצבים כאן בודקים מתח של <bdi dir="ltr">1.1 × 400 = 440 V</bdi>.',
   states:[
     state('בלי משרן',reactor(false,'42.35 kA'),
-      'בסעיף ב׳ חישבנו במתח נקוב וקיבלנו כ־<bdi>38.50 kA</bdi>. בסעיף ג׳ בודקים בפתרון גם מתח גבוה פי 1.1. באותה עכבה גם הזרם גדל פי 1.1.'),
+      'בסעיף ב׳ מצאנו שלפני הוספת המשרן הזרם הוא כ־<bdi>42.35 kA</bdi>. הוא כבר כולל את מקדם המתח 1.1.'),
     state('עם משרן',reactor(true),
       'נשארים באותו מתח מוגדל. המשרן מוסיף היגב בטור, העכבה גדלה והזרם קטן. כדי להגביל אותו ל־<bdi>15 kA</bdi> נדרש היגב נוסף של כ־<bdi>10.9415 mΩ</bdi> לכל מופע.')
   ],book:ref(2,'ג׳')

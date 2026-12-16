@@ -1,6 +1,6 @@
 // Spring B, 90624. Keep the original question intact. These sketches explain
 // one decision at a time and use the same point names as the printed figures.
-import {reviewPaper,source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=review25';
+import {reviewPaper,source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=max1';
 
 const red='#a53620', pale='#e3f4ee', grey='#f1f4f7';
 const b=s=>'<bdi dir="ltr">'+s+'</bdi>';

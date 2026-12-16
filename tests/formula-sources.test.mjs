@@ -71,7 +71,7 @@ for (const [year, paperName, counts, examples] of [
     ['האלקטרודה','תקנה 8(א)','צמוד הזרם','המקשר','זמן ניצול השיא','השורש השלילי','מתח תבנין','חוצה הזווית','החזקה השלישית']],
   [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
-  [2025,'spring-a-reform',[9,47,38,35,37,65,29,28,27],
+  [2025,'spring-a-reform',[9,44,38,35,37,65,29,28,27],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מילמן','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
   [2025,'spring-a',[12,49,33,35,20,30,17,22,21],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
@@ -79,7 +79,7 @@ for (const [year, paperName, counts, examples] of [
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
   [2026,'summer-a',[26,34,18,30,24,31,31,5],
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
-  [2026,'spring-b',[27,20,31,18,29,19,32,6],
+  [2026,'spring-b',[27,20,31,18,30,19,32,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[31,46,28,28,19,27,13,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
@@ -142,7 +142,7 @@ test('summer 2024 B reform keeps the loop tester magnitude reading distinct from
   assert.ok(indicated<phasorLoop);
 });
 
-test('summer 2024 B reform separates nominal RMS, shock peak and the specified instantaneous current',()=>{
+test('summer 2024 B reform uses maximum RMS once for both shock peak and instantaneous current',()=>{
   const questions=JSON.parse(readFileSync(new URL('../content/exams/2024/summer-b-reform.json',import.meta.url)));
   const q=questions[3], id='2024-summer-b-reform-4';
   const formula=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)]
@@ -156,15 +156,17 @@ test('summer 2024 B reform separates nominal RMS, shock peak and the specified i
   const reflect=1000*(.4/22)**2;
   const r=rhv*reflect+.5632+.07*230;
   const x=xhv*reflect+Math.sqrt(4.48**2-.5632**2)+w*.33*.23;
-  const ik=400/(Math.sqrt(3)*Math.hypot(r,x)),tau=x/(w*r);
+  const ik=1.1*400/(Math.sqrt(3)*Math.hypot(r,x)),tau=x/(w*r);
   const delta=35*Math.PI/180-Math.atan2(x,r);
   const periodic=t=>Math.SQRT2*ik*Math.sin(w*t+delta);
   const decaying=t=>-Math.SQRT2*ik*Math.sin(delta)*Math.exp(-t/tau);
-  assert.equal(ik.toFixed(8),'6.69324750');
-  assert.equal((Math.SQRT2*1.2*ik).toFixed(8),'11.35881767');
+  assert.equal(ik.toFixed(8),'7.36257225');
+  assert.equal((Math.SQRT2*1.2*ik).toFixed(8),'12.49469944');
   assert.ok(Math.abs(periodic(0)+decaying(0))<1e-12);
-  assert.equal((periodic(.01)+decaying(.01)).toFixed(8),'4.72848841');
+  assert.equal((periodic(.01)+decaying(.01)).toFixed(8),'5.20133725');
+  assert.ok(explanation.includes((periodic(.01)+decaying(.01)).toFixed(9)));
   const peak=formulaHelp(raw`i_{\rm peak}=\sqrt2\cdot K_{sh}\cdot\lvert I_{k,B}\rvert`,id);
+  assert.ok(peak.includes((Math.SQRT2*1.2*ik).toFixed(9)));
   assert.match(peak,/תרומת המנוע/);
   assert.equal(formulaHelp(formula,'2024-summer-b-4'),'');
 });
@@ -255,17 +257,21 @@ test('summer 2026 B preserves the fault initial condition and distinguishes netw
   assert.ok(transient.includes(raw`C=-\sqrt2 I_k\sin\delta`));
   assert.match(transient,/זרם זניח לפני הקצר/);
   const r=2.1,x=.3456*(13.2/6)**2+3.4848+3.15;
-  const ik=13200/(Math.sqrt(3)*Math.hypot(r,x));
+  const ik=1.1*13200/(Math.sqrt(3)*Math.hypot(r,x));
+  const open=formulaHelp(raw`I_k=\frac{1.1\cdot13200}{\sqrt3\cdot8.5688}=978.33\ \mathrm A`,id);
+  assert.ok(open.includes(ik.toFixed(6)));
   const delta=Math.PI/4-Math.atan2(x,r),tau=x/(2*Math.PI*50*r);
   const periodic=t=>Math.SQRT2*ik*Math.sin(2*Math.PI*50*t+delta);
   const decaying=t=>-Math.SQRT2*ik*Math.sin(delta)*Math.exp(-t/tau);
   assert.ok(Math.abs(periodic(0)+decaying(0))<1e-12);
-  assert.equal(periodic(.015).toFixed(1),'-1080.2');
-  assert.equal((periodic(.015)+decaying(.015)).toFixed(1),'-884.5');
+  assert.equal(periodic(.015).toFixed(1),'-1188.3');
+  assert.equal((periodic(.015)+decaying(.015)).toFixed(1),'-972.9');
+  assert.ok(transient.includes((periodic(.015)+decaying(.015)).toFixed(6)));
   const closed=formulaHelp(raw`Z_{eq}=Z_{path}/2=1.5+j4.82875\ \Omega`,id);
   assert.match(closed,/אין לחלק את עכבת המצב הקודם בשתיים/);
-  const ic=13200/(Math.sqrt(3)*Math.hypot(1.5,(x-3.15+4.5)/2));
-  assert.equal(ic.toFixed(2),'1507.21');
+  const ic=1.1*13200/(Math.sqrt(3)*Math.hypot(1.5,(x-3.15+4.5)/2));
+  assert.equal(ic.toFixed(2),'1657.93');
+  assert.ok(open.includes(ic.toFixed(2)));
   assert.ok(ic>ik && ic<2*ik);
   assert.equal(formulaHelp(raw`i_a=-\sqrt2 I_k\sin(\delta)e^{-t/\tau}`,'2026-summer-a-4'),'');
 });
@@ -367,14 +373,34 @@ test('spring 2026 B derives a source impedance through current and keeps peak an
   const xt=Math.sqrt(7.68**2-1.28**2);
   const r=1.28+(.3*(.4+xt+3)-1.28)/2;
   const x=.4+xt+1.5;
-  const ik=400/(Math.sqrt(3)*Math.hypot(r,x));
+  const ik=1.1*400/(Math.sqrt(3)*Math.hypot(r,x));
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-b.json',import.meta.url)))[4];
+  const currents=[...solution.matchAll(/<div class="tex-block">(I_k=\\frac[^<]+)<\/div>/g)];
+  assert.equal(currents.length,2);
+  for(const [,tex] of currents) {
+    assert.ok(tex.includes(raw`\frac{1.1\cdot400}`));
+    assert.ok(formulaHelp(tex,id).includes('1.1'));
+  }
+  assert.ok(solution.includes(ik.toFixed(4)));
+  assert.ok(solution.includes((ik/2).toFixed(3)));
+  const open=1.1*400/(Math.sqrt(3)*Math.hypot(.3,1)*(.4+xt+3));
+  assert.ok(solution.includes(open.toFixed(2)+' kA'));
   const phi=Math.atan2(x,r), tau=x/(2*Math.PI*50*r);
   const periodic=t=>Math.SQRT2*ik*Math.sin(2*Math.PI*50*t-phi);
   const decaying=t=>Math.SQRT2*ik*Math.sin(phi)*Math.exp(-t/tau);
   assert.ok(Math.abs(periodic(0)+decaying(0))<1e-12);
-  assert.equal((periodic(.007)+decaying(.007)).toFixed(2),'44.68');
+  const total=t=>periodic(t)+decaying(t);
+  for(const fn of [periodic,decaying,total]){
+    const y=(129-2*fn(.007)).toFixed(2);
+    assert.ok(solution.includes('L112.0 '+y+'L'));
+    assert.ok(solution.includes('cx="112" cy="'+y+'"'));
+  }
+  assert.equal(total(.007).toFixed(2),'49.14');
   const k=1.5+(r/x-.2)/(.3-.2)*(1.4-1.5);
-  assert.equal((Math.SQRT2*k*ik).toFixed(2),'48.89');
+  const peak=Math.SQRT2*k*ik;
+  assert.equal(peak.toFixed(2),'53.78');
+  const answers=solution.split('<h3>דרך הפתרון')[0];
+  for(const value of [total(.007),peak])assert.ok(answers.includes(value.toFixed(2)));
 });
 
 test('spring 2026 B explains the limiting thermal time and the first transformer tap that meets the terminal voltage',()=>{
@@ -402,24 +428,27 @@ test('spring 2026 B explains the limiting thermal time and the first transformer
 
 test('summer 2026 A separates fault RMS current from the squared mechanical peak effect',()=>{
   const id='2026-summer-a-3';
-  const equation=raw`I_{max}=1.1\lvert I_k\rvert`;
+  const equation=raw`I_{kA,\max}=1.1\lvert I_{kA}\rvert`;
   const breaking=formulaHelp(equation,id);
   assert.match(breaking,/תקנה 9\(ב\)/);
   assert.match(breaking,/ערך יעיל/);
-  const mechanical=formulaHelp(raw`96.8426\cdot1.1^2\approx117.18<1250`,id);
-  assert.ok(mechanical.includes(raw`\sigma'=1.1^2\sigma`));
-  assert.equal(formulaHelp(raw`96.8426\cdot1.1^2\approx117.18<1250`,'2026-summer-b-3'),'');
+  const eqC=raw`I_{kC}=\frac{1.1\cdot400}{\sqrt3\cdot(16.111+j13.627)}`;
+  const currents=formulaHelp(eqC,id);
+  assert.equal(formulaHelp(eqC,'2026-summer-b-3'),'');
+  const mechanical=formulaHelp(raw`\sigma=\frac{Fl}{12W}=\frac{28.1231\cdot50}{12\cdot1}`,id);
+  assert.match(mechanical,/תנאי תמיכה אחרים/);
   const uf=400/Math.sqrt(3),za=uf/27300;
   const r=za*Math.cos(85*Math.PI/180)+70/(58*2*120)+30/(58*50);
   const x=za*Math.sin(85*Math.PI/180)+.08*.07/2+.08*.03;
-  const ik=uf/Math.hypot(r,x)/1000;
+  const ik=1.1*uf/Math.hypot(r,x)/1000;
   const peak=Math.sqrt(2)*1.05*ik;
   const stress=current=>1.76*current**2*50/(100*10)*50/12;
-  assert.equal(ik.toFixed(4),'10.9444');
-  assert.equal(stress(peak).toFixed(4),'96.8426');
-  assert.equal(stress(1.1*peak).toFixed(2),'117.18');
-  assert.ok(Math.abs(stress(1.1*peak)/stress(peak)-1.21)<1e-12);
-  assert.match(formulaHelp(raw`\sigma=\frac{Fl}{12W}=\frac{23.24\cdot50}{12\cdot1}`,id),/תנאי תמיכה אחרים/);
+  assert.ok(currents.includes(ik.toFixed(6)));
+  assert.ok(currents.includes((ik/2).toFixed(6)));
+  assert.equal(ik.toFixed(4),'12.0389');
+  assert.ok(mechanical.includes(stress(peak).toFixed(6)));
+  assert.equal(stress(peak).toFixed(2),'117.18');
+  assert.ok(Math.abs(stress(peak)/stress(peak/1.1)-1.21)<1e-12);
 });
 
 test('summer 2026 A sizes parallel cables for the chosen transformer and flags the conflicting loop measurement',()=>{
@@ -994,13 +1023,13 @@ test('Summer B 2022 adds branch phasors and distinguishes transformer line and d
   const ig=800/(Math.sqrt(3)*160),xg=(160/Math.sqrt(3))/ig*(400/160000)**2;
   has22(3,ig,5);
   const xt=.06*400**2/2.5e6, rp=2.4/90**2,xp=8/90**2+.11*400**2/55e6;
-  const io=v/Math.hypot(rp,xg+xp+xt);
+  const io=1.1*v/Math.hypot(rp,xg+xp+xt);
   has22(3,io/90,1);
   has22(3,io/(90*Math.sqrt(3)),1);
   const im=150*746/(Math.sqrt(3)*400*.93*.88);
   const current=(r,x)=>[v*r/(r*r+x*x),-v*x/(r*r+x*x)];
   const [a,b]=current(rp/2,xg+xp/2+xt),[d,e]=current(80/(57*70),v/(6.5*im));
-  has22(3,Math.hypot(a+d,b+e)/1000,3);
+  has22(3,Math.hypot(1.1*a+d,1.1*b+e)/1000,5);
   assert.ok(im>.65*250);
 });
 
@@ -1108,7 +1137,7 @@ test('Summer A 2022 derives source and transformer by Ohm’s law before the com
   const xs=(24/Math.sqrt(3))/(400/(Math.sqrt(3)*24));
   const ratio=1000*(.4/22)**2;
   const r=1.6*ratio+rt/2+25000/(57*150),x=(xs+2.4)*ratio+Math.sqrt(z*z-rt*rt)/2+2.5;
-  const peak=Math.SQRT2*u/Math.hypot(r,x),theta=Math.PI/2-Math.atan2(x,r);
+  const peak=Math.SQRT2*1.1*u/Math.hypot(r,x),theta=Math.PI/2-Math.atan2(x,r);
   const tau=x/(100*Math.PI*r),shock=peak*(1.7-r/x);
   has22A(3,r,5);
   has22A(3,Math.abs(peak*Math.sin(1.5*Math.PI+theta)),2);
@@ -1174,6 +1203,7 @@ test('Spring B 2022 distinguishes fault loops, nominal load, fuse limits and cab
   const wave=Math.SQRT2*430*Math.sin(Math.PI-phi);
   const decay=Math.SQRT2*430*Math.sin(phi)*Math.exp(-.01/tau);
   inSpring22B(1,6.98*2/Math.sqrt(3),2);
+  inSpring22B(1,1.1*400/(Math.sqrt(3)*28.5),2);
   inSpring22B(1,tau*1000,3);
   inSpring22B(1,wave+decay,1);
   const apt=.51*(28*8+28*9+4*10),p=apt+110;
@@ -1196,8 +1226,8 @@ test('Spring B 2022 reflects each source to the faulted bus and tunes at 189 Hz 
   const g=reactance(11500,92e6,.14);
   const fault=(u,s,uk)=>u/root/(g*(u/11500)**2+reactance(u,s,uk));
   const b=fault(720,5e6,.11);
-  inSpring22B(3,fault(161000,92e6,.20),2);
-  inSpring22B(3,b/1000,3);
+  inSpring22B(3,1.1*fault(161000,92e6,.20),2);
+  inSpring22B(3,1.1*b/1000,3);
   inSpring22B(3,b*root/155,2);
   inSpring22B(3,1.1*b*root/155,2);
   const diff=Math.tan(Math.acos(.68))-Math.tan(Math.acos(.92));
@@ -1373,8 +1403,7 @@ test('Spring A 2022 keeps the common transformer in series and checks the solar 
     const z=(a,b,l)=>160*a/30+(160*b/.63+1000*l*(.4/22)**2)/paths;
     const r=z(.02,.015,4),x=z(.14,.04,8);
     const i=u/Math.hypot(r,x),k=1.4-(r/x-.3);
-    inSpring22A(7,i,3);
-    inSpring22A(7,Math.SQRT2*k*i,2);
+    inSpring22A(7,1.1*i,3);
     inSpring22A(7,1.1*Math.SQRT2*k*i,2);
   }
   const p=870000/8760,q=550000/8760,k=Math.tan(Math.acos(.92));

@@ -1101,15 +1101,15 @@ export function summerB23Proofs({key, book, rules, card, step}) {
       r`\approx3.53657\angle86.19649^\circ\,\Omega`));
 
   add(7, [
-    r`I_k=\frac{\textcolor{#1d4e89}{U}}{\sqrt3\cdot \textcolor{#087066}{\lvert Z_A\rvert}}`,
-    r`I_k=\frac{\textcolor{#1d4e89}{33}}{\sqrt3\cdot \textcolor{#087066}{3.536574}}`
-  ], book + "11 · זרם קצר יעיל ב־A",
+    r`I_{k,\max}=\frac{1.1\cdot \textcolor{#1d4e89}{U_n}}{\sqrt3\cdot \textcolor{#087066}{\lvert Z_A\rvert}}`,
+    r`I_{k,\max}=\frac{1.1\cdot \textcolor{#1d4e89}{33}}{\sqrt3\cdot \textcolor{#087066}{3.536574}}`
+  ], book + "11 · זרם קצר מקסימלי ב־A",
     step("מתח למופע אחד",
-      "בקצר תלת־מופעי סימטרי מחשבים מופע אחד. בסעיף א׳ הפתרון משתמש במתח נקוב.",
-      r`U_{ph}=33/\sqrt3\,\mathrm{kV}`),
+      "בקצר תלת־מופעי סימטרי מחשבים מופע אחד. לפי שיטת הקורס מציבים מקדם מתח 1.1 כשאין הנחיה אחרת.",
+      r`U_{ph,\max}=\frac{1.1\cdot33}{\sqrt3}\,\mathrm{kV}`),
     step("חוק אוהם",
       "מחלקים בגודל העכבה השקולה של שני הענפים. מתקבל הזרם היעיל של הרכיב המחזורי. את הפסגה מחשבים בהמשך.",
-      r`I_k=\frac{33/\sqrt3}{3.536574}\approx5.3873\,\mathrm{kA}`));
+      r`I_{k,\max}=\frac{1.1\cdot33}{\sqrt3\cdot3.536574}\approx5.926\,\mathrm{kA}`));
 
   add(7, [
     r`\tau_A=\frac{\textcolor{#1d4e89}{X_A}}{2\pi\cdot \textcolor{#087066}{f}\cdot \textcolor{#733b94}{R_A}}`,
@@ -1124,20 +1124,20 @@ export function summerB23Proofs({key, book, rules, card, step}) {
       r`\approx0.04788\,\mathrm s`));
 
   add(7, [
-    r`\begin{aligned}i_{\rm peak}&\approx \sqrt2\cdot \textcolor{#1d4e89}{I_k}\sin(\textcolor{#087066}{\varphi_A})\\&\quad{}\cdot\left(1+e^{-\textcolor{#733b94}{t}/\textcolor{#994910}{\tau_A}}\right)\end{aligned}`,
-    r`\begin{aligned}i_{\rm peak}&\approx \sqrt2\cdot \textcolor{#1d4e89}{5.387293}\sin(\textcolor{#087066}{86.19649^\circ})\\&\quad{}\cdot\left(1+e^{-\textcolor{#733b94}{0.01}/\textcolor{#994910}{0.0478795}}\right)\end{aligned}`
+    r`\begin{aligned}i_{\rm peak}&\approx \sqrt2\cdot \textcolor{#1d4e89}{I_{k,\max}}\sin(\textcolor{#087066}{\varphi_A})\\&\quad{}\cdot\left(1+e^{-\textcolor{#733b94}{t}/\textcolor{#994910}{\tau_A}}\right)\end{aligned}`,
+    r`\begin{aligned}i_{\rm peak}&\approx \sqrt2\cdot \textcolor{#1d4e89}{5.926022}\sin(\textcolor{#087066}{86.19649^\circ})\\&\quad{}\cdot\left(1+e^{-\textcolor{#733b94}{0.01}/\textcolor{#994910}{0.0478795}}\right)\end{aligned}`
   ], book + "11, 13 · קירוב הפסגה בחצי מחזור",
     step("מה מציבים בסינוס?",
       "לאומדן הפסגה מניחים שהקצר מתחיל במעבר המתח באפס. בחצי מחזור הזווית מתקדמת ב־180 מעלות. בתדר 50 הרץ זה קורה אחרי 0.01 שנייה.",
       r`\sin(180^\circ-\varphi_A)=\sin\varphi_A`),
     step("למה הרכיב הדועך מתווסף?",
       "בתחילת הקצר הרכיב הדועך מבטל את הסינוס ההתחלתי השלילי. אחרי חצי מחזור שני הרכיבים חיוביים. מסמנים את הגורם המשותף באות K.",
-      r`K=\sqrt2 I_k\sin\varphi_A`,
+      r`K=\sqrt2 I_{k,\max}\sin\varphi_A`,
       r`i_s=K,\quad i_a=K e^{-0.01/\tau_A}`),
     step("מוציאים גורם משותף",
-      "זה אומדן באמצעות עכבה שקולה ברגע קרוב לפסגה. מועד השיא המדויק יכול להיות מעט שונה.",
+      "מקדם המתח 1.1 כבר כלול בזרם היעיל. בחישוב בעכבה השקולה מקבלים אומדן לפסגה אחרי חצי מחזור.",
       r`i_s+i_a=K(1+e^{-0.01/\tau_A})`,
-      r`\approx13.77\,\mathrm{kA}`));
+      r`\approx15.15\,\mathrm{kA}`));
 
   add(7, [
     r`X_1=\frac{\textcolor{#1d4e89}{u_{k1}\%}}{100}\cdot\frac{\textcolor{#087066}{U}^2}{\textcolor{#733b94}{S_n}}`,

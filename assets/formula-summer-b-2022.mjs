@@ -555,7 +555,7 @@ export function summerB22Proofs({key, book, rules, card, step}) {
 
   add(3, [
     r`Z_{cl}=jX_g^{\prime}+\frac{\textcolor{#1d4e89}{Z_p}}{2}+jX_{T4}`,
-    r`=j0.2+\frac{\textcolor{#1d4e89}{0.296296+j1.307654}}{2}+j3.84`,
+    r`\begin{aligned}&=j0.2+\frac{\textcolor{#1d4e89}{0.296296+j1.307654}}{2}\\&\quad{}+j3.84\end{aligned}`,
     r`=0.148148+j4.693827\ \mathrm{m\Omega}`
   ], "שאלה 3, איור א׳ בעמ׳ 4 · טור ומקביל לאחר שיקוף לפי נוסחאון מה״ט, פברואר 2026, עמ׳ 13",
     step("מה באמת מחובר במקביל?",
@@ -567,16 +567,16 @@ export function summerB22Proofs({key, book, rules, card, step}) {
       r`\approx(0.148148+j4.693827)\,\mathrm{m\Omega}`));
 
   add(3, [
-    r`I_{k,G}=\frac{400/\sqrt3}{0.148148+j4.693827}`,
-    r`=1.5513-j49.1518\ \mathrm{kA}`
+    r`I_{k,G}=\frac{1.1\cdot400}{\sqrt3\,(0.148148+j4.693827)}`,
+    r`=1.7065-j54.0670\ \mathrm{kA}`
   ], book + "11 · זרם קצר תלת־מופעי מהרשת",
     step("חוק אוהם במעגל של מופע אחד",
-      "בקצר מאוזן מחשבים כל מופע בנפרד. כאן מבוקש הזרם הסימטרי לפי המתח הנקוב. מתח המופע הוא המתח השלוב חלקי שורש שלוש.",
-      r`I_{k,G}=\frac{400/\sqrt3}{Z_{cl}}`),
+      "בקצר מאוזן מחשבים כל מופע בנפרד. לפי שיטת הקורס מכפילים את המתח השלוב ב־1.1 לחישוב המרבי ומחלקים בשורש שלוש למעבר למופע.",
+      r`I_{k,G}=\frac{1.1\cdot400/\sqrt3}{Z_{cl}}`),
     step("וולט חלקי מיליאוהם נותן קילו־אמפר",
       "שומרים את התוצאה המרוכבת כדי לחבר את תרומת המנוע בזווית הנכונה.",
-      r`I_{k,G}\approx\frac{230.94}{0.148148+j4.693827}`,
-      r`\approx(1.5513-j49.1518)\,\mathrm{kA}`));
+      r`I_{k,G}\approx\frac{254.03}{0.148148+j4.693827}`,
+      r`\approx(1.7065-j54.0670)\,\mathrm{kA}`));
 
   add(3, [
     r`P_{out}=150\cdot746=111900\ \mathrm W`,
@@ -627,9 +627,9 @@ export function summerB22Proofs({key, book, rules, card, step}) {
 
   add(3, [
     r`I_k=\textcolor{#1d4e89}{I_{k,G}}+\textcolor{#087066}{I_{k,M}}`,
-    r`=\textcolor{#1d4e89}{(1.5513-j49.1518)}`,
+    r`=\textcolor{#1d4e89}{(1.7065-j54.0670)}`,
     r`\qquad+\textcolor{#087066}{(0.1411-j1.2671)}`,
-    r`\approx1.6925-j50.4189\ \mathrm{kA}`
+    r`\approx1.8476-j55.3341\ \mathrm{kA}`
   ], book + "13 · תרומת המנוע וזרם הקצר בפס",
     step("מאחדים יחידות לפני החיבור",
       "הרשת והמנוע מזינים את אותה נקודת קצר משני כיוונים. מגדירים את שני הזרמים כחיוביים לכיוון התקלה. מחלקים את זרם המנוע באלף.",
@@ -637,8 +637,8 @@ export function summerB22Proofs({key, book, rules, card, step}) {
     step("מחברים לפי חוק הזרמים",
       "מחברים רכיבים תואמים ורק בסוף עוברים לגודל. משתמשים בערכים השמורים לפני עיגול.",
       r`I_k=I_{k,G}+I_{k,M}`,
-      r`\approx(1.6925-j50.4189)\,\mathrm{kA}`,
-      r`\lvert I_k\rvert\approx50.45\,\mathrm{kA}`));
+      r`\approx(1.8476-j55.3341)\,\mathrm{kA}`,
+      r`\lvert I_k\rvert\approx55.36\,\mathrm{kA}`));
 
   add(3, [
     r`Z_{op}=j0.2+\textcolor{#1d4e89}{Z_p}+j3.84`,
@@ -658,7 +658,7 @@ export function summerB22Proofs({key, book, rules, card, step}) {
   add(3, [
     r`\lvert Z_{op}\rvert=\sqrt{0.296296^2+5.347654^2}`,
     r`=5.35586\ \mathrm{m\Omega}`,
-    r`I_{LV}=\frac{400}{\sqrt3\cdot5.35586}=43.119\ \mathrm{kA}`
+    r`I_{LV}=\frac{1.1\cdot400}{\sqrt3\cdot5.35586}=47.431\ \mathrm{kA}`
   ], book + "11 · גודל זרם הקצר בצד הנמוך של השנאי הרביעי",
     step("מחשבים גודל בפיתגורס",
       "כאן דרוש גודל הזרם בסליל בלבד. אפשר להשתמש בגודל העכבה ישירות.",
@@ -666,12 +666,12 @@ export function summerB22Proofs({key, book, rules, card, step}) {
       r`\approx\sqrt{0.296296^2+5.347654^2}`,
       r`\approx5.35586\,\mathrm{m\Omega}`),
     step("מחלקים מתח מופע בגודל העכבה",
-      "וולט חלקי מיליאוהם נותן קילו־אמפר. זה עדיין הזרם בצד הנמוך.",
-      r`I_{LV}=\frac{400/\sqrt3}{5.35586}\approx43.119\,\mathrm{kA}`));
+      "מציבים מקדם מתח 1.1 גם במסלול הפתוח. וולט חלקי מיליאוהם נותן קילו־אמפר. את התוצאה מעבירים לצד הגבוה ללא תוספת מקדם.",
+      r`I_{LV}=\frac{1.1\cdot400/\sqrt3}{5.35586}\approx47.431\,\mathrm{kA}`));
 
   add(3, [
     r`k=\frac{36000}{400}=90`,
-    r`I_{HV,line}=\frac{43119}{90}=479.1\ \mathrm A`
+    r`I_{HV,line}=\frac{47431}{90}=527.0\ \mathrm A`
   ], book + "20–21 · מעבר בין זרמי הקו בשני צדי השנאי",
     step("משווים הספק מדומה בשני הצדדים",
       "בקירוב שנאי אידאלי ההספק עובר לצד השני. שורש שלוש מופיע בשני האגפים ומצטמצם.",
@@ -679,10 +679,10 @@ export function summerB22Proofs({key, book, rules, card, step}) {
       r`\frac{I_L}{I_H}=\frac{U_H}{U_L}=\frac{36000}{400}=90`),
     step("בצד המתח הגבוה הזרם קטן יותר",
       "היחס חושב ממתחים שלובים ולכן נותן יחס בין זרמי קו. ממירים קילו־אמפר לאמפר לפני ההצבה.",
-      r`I_{H,line}=43119/90\approx479.1\,\mathrm A`));
+      r`I_{H,line}=47431/90\approx527.0\,\mathrm A`));
 
   add(3, [
-    r`I_{HV,coil}=\frac{479.1}{\sqrt3}=276.6\ \mathrm A`
+    r`I_{HV,coil}=\frac{527.0}{\sqrt3}=304.3\ \mathrm A`
   ], book + "5 · ההבדל בין זרם קו לזרם סליל במשולש",
     step("בודקים את חיבור הראשוני",
       "האות D בקבוצת החיבורים מסמנת משולש בצד הגבוה. זרם הקו הוא הפרש שני זרמי סליל שווים בהפרש זווית של 120 מעלות.",
@@ -690,7 +690,7 @@ export function summerB22Proofs({key, book, rules, card, step}) {
       r`I_{line}^2=3I_{coil}^2`),
     step("מבודדים את הזרם שנשאל",
       "מוציאים שורש חיובי ומחלקים בשורש שלוש פעם אחת, אחרי המעבר לצד הגבוה.",
-      r`I_{coil}=\frac{479.1}{\sqrt3}\approx276.6\,\mathrm A`));
+      r`I_{coil}=\frac{527.0}{\sqrt3}\approx304.3\,\mathrm A`));
 
   add(3, [
     r`I_r=\textcolor{#1d4e89}{0.65}I_n=\textcolor{#1d4e89}{0.65}\cdot250=162.5\ \mathrm A`,

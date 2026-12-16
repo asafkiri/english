@@ -105,16 +105,28 @@ test('two-ended line balances both sources and reaches its minimum at C',()=>{
 
 test('short circuit at B and D, transient cancellation, support spacing and resonance',()=>{
   const b=[8*.2,24**2/400+8*.3];
-  close(24/root3/mag(b),3.33,.005);
+  close(1.1*24/root3/mag(b),3.664,.0005);
   const [r,x]=sum([scale(b,1000*(.4/22)**2),[2.4,Math.sqrt(17.6**2-4.8**2)/2],[500*50/(57*150),2.5]]);
-  const ik=400/root3/Math.hypot(r,x),phi=Math.atan2(x,r),peak=Math.SQRT2*ik;
+  const ik=1.1*400/root3/Math.hypot(r,x),phi=Math.atan2(x,r),peak=Math.SQRT2*ik;
   const ac=t=>peak*Math.cos(omega*t-phi),dc=t=>-ac(0)*Math.exp(-omega*r*t/x);
-  close(ac(0)+dc(0),0);close(ac(.015),-21.72,.005);close(dc(.015),-1.09,.005);
+  close(ac(0)+dc(0),0);close(ac(.015),-23.89,.005);close(dc(.015),-1.20,.005);
+  const graph=paper[2].solution;
+  const layers=[...graph.matchAll(/<g data-layer="ms(\d+)"[^>]*>(.*?)<\/g>/g)];
+  assert.deepEqual(layers.map(m=>+m[1]),[0,5,10,15,20]);
+  for(const [,ms,layer] of layers){
+    const values=[ac(ms/1000),dc(ms/1000)];
+    const markers=[...layer.matchAll(/cy="([\d.]+)"/g)];
+    assert.equal(markers.length,2);
+    for (const [index,value] of values.entries()){
+      assert.ok(layer.includes((value<0?'−':'+')+Math.abs(value).toFixed(2)+' kA'));
+      close(+markers[index][1],142-100*value/30,.005);
+    }
+  }
   const shock=peak*(1.3-(r/x-.4)),span=Math.sqrt(1300*12*(8/6)*15*100/(1.76*shock**2));
-  close(shock,29.416,.001);close(span,143.1,.05);close(span*22/24,131.2,.05);
+  close(shock,32.358,.001);close(span,130.1,.05);close(span*1.1*22/24,131.2,.05);
   const hz=l=>112/l**2*Math.sqrt(1.15e6*(8/12)/(.0089*8));
-  close(hz(143),18,.05);close(hz(86),49.7,.05);
-  contains(3,'143.1','131.2','49.7','29.416','436.36');
+  close(hz(130),21.75,.05);close(hz(86),49.7,.05);
+  contains(3,'130.1','131.2','49.7','32.358','436.36');
 });
 
 test('bus selection preserves the insulated crossing and opens the opposite branch',()=>{

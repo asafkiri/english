@@ -39,7 +39,7 @@ test('time, frequency and phase give distinct signed instantaneous currents',()=
  for(const [p,n,f,ms,beta,tau,rms] of [
   ['spring-a',8,60,15,-38.46944,5.313159,6.21899],
   ['spring-b',8,50,12,-166.0744,5.76009,6.27285],
-  ['summer-b-reform',4,50,10,-25.341,5.58987,6.69325]]){
+  ['summer-b-reform',4,50,10,-25.341,5.58987,7.36257]]){
   const art=panel(p,n,n===8?'מאלפיות שנייה':'אחרי חצי מחזור');
   const degrees=360*f*ms/1000;
   const sin=a=>Math.sin(a*Math.PI/180);

@@ -95,11 +95,21 @@ test('meter subtracts magnitudes and its shunt remains connected in both states'
 test('grid fault paths stop at A, CB2 and B respectively. Peak and sample differ',()=>{
   const a=sum([[0,484/350],scale([.015,.12],484/45),scale([.18,omega*.0013],6)]);
   const cb=add(scale(a,1000/55**2),[.5632,Math.sqrt(4.48**2-.5632**2)]);
-  const b=add(cb,[230*.07,omega*.33*.23]),i=400/root3/mag(b);
+  const b=add(cb,[230*.07,omega*.33*.23]),i=1.1*400/root3/mag(b);
   const delta=rad(35)-Math.atan2(b[1],b[0]),tau=b[1]/(omega*b[0]);
   const instantaneous=Math.SQRT2*i*(Math.sin(Math.PI+delta)-Math.sin(delta)*Math.exp(-.01/tau));
-  contains(4,(22/root3/mag(a)).toFixed(2),(440/root3/mag(cb)).toFixed(2),
+  contains(4,(1.1*22/root3/mag(a)).toFixed(2),(1.1*400/root3/mag(cb)).toFixed(2),
     (Math.SQRT2*1.2*i).toFixed(2),instantaneous.toFixed(2),'אין די נתוני מנוע','עכבת הקו דומיננטית');
+  assert.equal(solution(4).split('1.1 × 400 ÷ (√3').length-1,2);
+  assert.equal(solution(4).split('1.1 × 22 ÷ (√3').length-1,1);
+  const periodic=Math.SQRT2*i*Math.sin(Math.PI+delta);
+  for(const [layer,value] of [['total',instantaneous],['ac',periodic],['dc',instantaneous-periodic]]){
+    const graph=solution(4).split('data-layer="'+layer+'"')[1].split('</g>')[0];
+    const y=(146-9.4*value).toFixed(2);
+    assert.ok(graph.includes('L189.00 '+y));
+    assert.ok(graph.includes('cy="'+y+'"'));
+    assert.ok(graph.includes('+'+value.toFixed(2)+' kA'));
+  }
 });
 test('daily energy weighting and constant compensation move the peak to the morning',()=>{
   const p=[400,1560,1200,560],pf=[.75,.93,.7,.8],h=[6,8,4,6];

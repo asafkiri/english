@@ -61,10 +61,11 @@ test('each question has a monochrome exercise and the two reading modes share th
 test('fault loop, inception angles and half cycle sample',()=>{
   const x=Math.sqrt(.53**2-.3**2),phi=Math.atan2(x,.3),tau=x/(omega*.3);
   close(2*6.98/root3,8.06,.005);
+  close(1.1*400/root3/(57/2),8.91,.005);
   close(phi*180/Math.PI-90,-34.47,.005);
   const i=t=>Math.SQRT2*430*(Math.sin(omega*t-phi)+Math.sin(phi)*Math.exp(-t/tau));
   close(i(0),0);close(i(.01),559.3,.1);
-  contains(1,'8.06','−34.47','145.53','559.3');
+  contains(1,'8.91','8.06','−34.47','145.53','559.3');
 });
 test('diversity applies to flats only and cable grouping changes the count',()=>{
   const p=.51*(28*8+28*9+4*10),s=Math.hypot(p+110,p*tanPhi(.95)+110*tanPhi(.9));
@@ -74,12 +75,12 @@ test('diversity applies to flats only and cable grouping changes the count',()=>
   contains(2,'575.15','580.92','0.82','0.77','1163');
 });
 test('refer the generator separately to each bus before adding the local transformer',()=>{
-  const fault=(v,s,x)=>v/root3/(v*v*(.14/92+x/s));
-  close(fault(161,92,.2)*1000,970.34,.01);
+  const fault=(v,s,x)=>1.1*v/root3/(v*v*(.14/92+x/s));
+  close(fault(161,92,.2)*1000,1067.37,.01);
   const b=fault(.72,5,.11)*1000;
-  close(b,34090.82,.02);close(b*root3/155,380.95,.01);
+  close(b,37499.90,.02);close(b*root3/155,419.04,.01);
   assert.ok(3590<5000/.72/root3 && 5000/.72/root3<4310);
-  contains(3,'970.34','34091','380.95','4310');
+  contains(3,'1067.37','37500','419.04','4310');
 });
 test('star bank at rated frequency and series resonance at 189 Hz',()=>{
   const p=60/(tanPhi(.68)-tanPhi(.92)),c=20000/(omega*400**2),l=1/((2*Math.PI*189)**2*c);

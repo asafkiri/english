@@ -1045,8 +1045,8 @@ export function spring26Proofs({key, book, rules, card, step, phase, more, volta
 
   add([
     [6, r`I_{k,\max}=\frac{1.1U}{\sqrt3 Z_B}`],
-    [6, r`I_{kC}=\frac{400}{\sqrt3\cdot7.8578}=29.39\,\mathrm{kA}`],
-    [6, r`I_{kC,\max}=1.1\cdot29.39=32.33\,\mathrm{kA}`]
+    [6, r`I_{kC,\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot |Z_C|}`],
+    [6, r`I_{kC,\max}=\frac{1.1\cdot400}{\sqrt3\cdot7.8578}\approx32.33\,\mathrm{kA}`]
   ], card(book + "11 · קצר תלת־מופעי מרבי. לבדיקת כושר הפסקה ראו תקנות העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך, תקנה 9(ב) עמ׳ 375",
     step("למה מחלקים בשורש שלוש?",
       "בקצר תלת־מופעי סימטרי מחשבים מסלול של מופע אחד. מתח המקור למופע הוא המתח השלוב חלקי שורש שלוש. מחלקים אותו בגודל העכבה עד מקום הקצר.",
@@ -1056,8 +1056,8 @@ export function spring26Proofs({key, book, rules, card, step, phase, more, volta
       r`I_{k3,\max}=\frac{1.1U}{\sqrt3|Z_k|}=1.1I_{k3}`) +
     step("בודקים מה השתנה בין הלוחות",
       "אחרי הכבלים העכבה גדולה יותר ולכן הזרם קטן. בתרגיל בוחרים לכל נקודה כושר הפסקה מתאים למתח העבודה ולזרם המרבי, בהנחה שאין הסתמכות על גיבוי במעלה המעגל.",
-      r`I_{B,\max}\approx\frac{440}{\sqrt3\cdot6.3954}\approx39.72\,\mathrm{kA}`,
-      r`I_{C,\max}\approx\frac{440}{\sqrt3\cdot7.8578}\approx32.33\,\mathrm{kA}`)));
+      r`I_{B,\max}\approx\frac{1.1\cdot400}{\sqrt3\cdot6.3954}\approx39.72\,\mathrm{kA}`,
+      r`I_{C,\max}\approx\frac{1.1\cdot400}{\sqrt3\cdot7.8578}\approx32.33\,\mathrm{kA}`)));
 
   add([
     [6, r`R_c=\frac{\rho L}{6A}=\frac{85}{57\cdot6\cdot150}\,\Omega`],
