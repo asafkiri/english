@@ -405,6 +405,7 @@
   const examLessonLoaders = {
     '2026-summer-a-1': async () => (await import('./neutral-intro.mjs?v=star1')).openNeutralQuestion,
     '2026-summer-a-2': async () => (await import('./dual-feed-intro.mjs?v=1')).openDualFeedLesson,
+    '2026-summer-a-3': async () => (await import('./fault-chain-intro.mjs?v=1')).openFaultChainLesson,
     '2026-summer-b-1': async () => (await import('./pi-line-intro.mjs?v=1')).openLineLesson,
     '2026-summer-b-2': async () => (await import('./hall-lighting-intro.mjs?v=1')).openHallLesson,
     '2026-summer-b-3': async () => (await import('./ring-intro.mjs?v=1')).openRingLesson,
