@@ -541,7 +541,7 @@
             ? (await import('./energy-intro.mjs?v=4')).openEnergyIntro
             : intro?.hasAttribute('data-neutral-intro')
             ? (await import('./neutral-intro.mjs?v=star1')).openNeutralIntro
-            : (await import('./fault-intro.mjs?v=22')).openFaultIntro;
+            : (await import('./fault-intro.mjs?v=23')).openFaultIntro;
           if (root.isConnected && location.hash === startingHash && !root.querySelector('.fault-intro[open]')) {
             openIntro(root, launch, tex, questionLoads, setupDiagramViews, setupFaultLoop);
           }

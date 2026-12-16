@@ -452,6 +452,7 @@ html:has(.fault-intro[open]) { overflow: hidden; }
 .fi-other { display: inline-block; padding: .7rem; font-size: .99rem; color: var(--blue); }
 @media (max-width: 380px) {
   .fi-reference .fi-equation .katex-display { font-size: 1rem; }
+  .fi-original .fi-equation .katex-display { font-size: clamp(.85rem, 4.3vw, 1.05rem); }
   .fi-frames .katex-display { font-size: clamp(.85rem, 4.25vw, 1rem); }
   .fi-lab .fi-playback { font-size: .84rem; }
 }

@@ -55,8 +55,19 @@ export function readChapter(key, host) {
     return {...chapter,boards,p,q,angle,...read('ב')};
   }
   const letters = {loading:'ג',thermal:'ד',backup:'ה',weights:'ו',share:'ו',
-    lines:'ב',reflect:'ג',atM:'ג',shock:'ג',generators:'א',transformers:'א',paths:'א',dynamic:'ג'};
+    lines:'ב',reflect:'ג',atM:'ג',shock:'ג',sideA:'א',generators:'א',transformers:'א',checkA:'א',
+    paths:'א',sideB:'ב',convertB:'ב',pathsB:'ב',dynamic:'ג'};
   const source = read(letters[key]);
+  if (source && ['sideA','checkA','sideB','convertB','pathsB'].includes(key)) {
+    // Read both rated voltages from the bank's change of reference, never
+    // from the 1.1 × U in the maximum-current calculation.
+    const b = letters[key] === 'ב' ? source : read('ב');
+    const rule = b?.lines.find(s => s.startsWith('X_B=X_A'));
+    const [,high,low] = rule?.match(/\\frac\{(\d+)\}\{(\d+)\}/) || [];
+    if (!low || !high) return null;
+    source.sides = {low, high, rule};
+    if (key === 'pathsB') source.maxRule = read('א')?.lines.find(s => s.startsWith('I_{kmax}='));
+  }
   if (key === 'lines' && source) {
     source.zk = read('א')?.lines.find(s => /^Z_K=j\d/.test(s))?.match(/=j([\d.]+)/)?.[1];
   }
@@ -78,10 +89,28 @@ const trace = (phase,d,color='var(--teal)',width=5) =>
 const examPath = (phase,d) => trace(phase,d,'#009486',11);
 const factory = (box,alt,overlay) => crop('factory',box,alt,overlay);
 const peak = raw`I_{shok}=\sqrt2\,I_{K\Sigma}\,K_{shok}`;
+const reflectRule = raw`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`;
+
+// The two faults are separate scenarios on the same original, with CB1 open.
+// A and B are always visible on the scan. Ring just the active one.
+function stationScan(atB) {
+  const box = atB ? '420 465 900 730' : '420 478 750 400';
+  const routes = atB
+    ? trace(0,'M736 1117H1166','#2166ad',12)+examPath(1,'M736 615H1166V1117')
+    : examPath(0,'M736 615H826')+mark(0,565,787,120,51)+mark(1,925,747,165,48);
+  const alt = atB ? 'מ־G1 דרך T1 ל־B ומ־G2 דרך T2 לפס הימני עד B' :
+    'A נמצאת בין הגנרטור העליון לשנאי T2. מתח הגנרטור ויחס המתחים של השנאי מסומנים באיור.';
+  return crop('station',box,alt,`<circle cx="${atB?1166:826}" cy="${atB?1117:615}" r="24"
+    stroke="#b85300" stroke-width="8" fill="none"/>${routes}`);
+}
+
+const stationView = side => `<div class="fi-original" data-station-side="${side}">${side==='A' ?
+  'המקשר פתוח. G2 מגיע ישירות ל־A. מ־G1 עוברים דרך T1 וחוזרים דרך T2 אל A.' :
+  'המקשר פתוח. G1 מזין את B דרך T1 ו־G2 מזין אותה דרך T2.'}</div>`;
 
 // Keep each caption beside its line. The same player implements pause,
 // full solution, replay, reading order and reduced motion for all sections.
-export function chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,label}) {
+export function chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,label,story}) {
   const {lines,result} = v;
   const find = prefix => lines.find(s => s.startsWith(prefix));
   function screen(title,intro,visual,steps,conclusion,answer,guideHtml,more='',nextLabel) {
@@ -362,21 +391,21 @@ export function chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,l
     const transformer = find('Z_{TR}=');
     if (!transformer) return null;
     return relay('למה עוברים למתח של M?',
-      'קיץ 2018, שאלה 1 ג׳. ב־L המתח הוא 161 קילו־וולט וב־M הוא 22. לפני החיבור מעבירים את העכבה שכבר חישבנו לצד של הקצר.',
+      'קיץ 2018, שאלה 1 ג׳. העכבה שמצאנו ב־L שייכת ל־161 ק״ו. הקצר ב־M, בצד 22 ק״ו. רק את עכבת L צריך לשקף.',
       atM(2,4,8),[
         ['משקפים את עכבת L. המתח הרצוי למעלה',/^Z'_L=.*left/],
         ['היחס בריבוע מכפיל גם את R וגם את X',/^Z'_L\\approx/],
         ['שנאי אחד · הנוסחה מעמ׳ 12 בנוסחאון',transformer],
-        ['לשנאי T4 יש רק היגב. מציבים 7 עבור 7% ומשאירים 100 במכנה',/^X_\{T4\}=\\frac/],
+        ['מציבים 7 עבור 7% ומשאירים 100 במכנה. בחרנו 22 ק״ו ולכן ההיגב כבר בצד של M',/^X_\{T4\}=\\frac/],
         ['לשנאי T5 אותם נתונים. זה ההיגב של כל אחד מהם',/^X_\{T4\}=X/],
         ['שני שנאים זהים במקביל. מחלקים את ההיגב של אחד מהם ב־2',/^X_\{45\}=\\frac\{X/],
         ['מציבים את ההיגב של שנאי אחד',/^X_\{45\}=\\frac\{\d/],
         ['זה ההיגב השקול של שני השנאים יחד',/^X_\{45\}\\approx/],
-        ['כופלים את עכבת הקו לקילומטר באורך הקו L4',/^Z_\{L4\}=\(/],
+        ['בקו בודקים את השרטוט. L4 נמצא בצד של M, לכן מספיק להכפיל באורך',/^Z_\{L4\}=\(/],
         ['זו עכבת הקו עד נקודה M',/^Z_\{L4\}=\d/]
       ],'כל העכבות באותו צד. כעת מחברים בטור',/^Z_M=/,
       guide('בעמ׳ 13, תחת שיקוף עכבות, מציבים מתח רצוי חלקי מתח מצוי.',
-        raw`Z'_k=Z_k\left(\frac{U_k}{U'}\right)^2`,
+        reflectRule,
         `בעמ׳ 12, תחת ״שנאי״, מחפשים את השורה עם מתח הקצר הכולל באחוזים.</p>
         ${eq(transformer)}
         <p>לכל שנאי מציבים ${number('7%')} כ־7 במונה ומשאירים את 100 במכנה. המתח בצד M הוא ${number('22 kV')} וההספק של כל שנאי הוא ${number('6 MVA')}. ביחידות האלה מתקבלת תוצאה באוהם.</p>
@@ -443,6 +472,96 @@ export function chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,l
         'עוקבים מהמחולל רק עד K או עד N. הקווים שמימין לנקודות האלה נמצאים אחרי הקצר ואינם חלק ממסלול ההזנה אליו.')+
       '<details class="fi-whole"><summary>לכל השאלה והאיור בהגדלה</summary><div data-full-scan></div></details>');
   }
+  if (v.sides) {
+    const {low,high,rule} = v.sides;
+    const a = number(low+' kV'), b = number(high+' kV');
+    const reference = () => guide('בעמ׳ 13 חפשו ״שיקוף עכבות״. כותבים את שני המתחים באותן יחידות.',
+      reflectRule,
+      `למעלה מציבים את המתח הנקוב בצד הקצר ${math('U_k')}. למטה מציבים את המתח ${math("U'")} שאליו שייכת העכבה שבידינו. אם הם שווים, היחס הוא 1 והעכבה נשארת כפי שהיא.</p>
+      <p>בעמ׳ 12, בחישוב ההיגב לפי אחוזים, בדקו איזה מתח הצבתם ב־${math('U_n^2')}. אחוז מתח הקצר של השנאי ${math(raw`U_{k\%}`)} אינו אחד המתחים ביחס.`,[12,13]);
+    if (key === 'sideA') return {
+      title:'שיקוף עכבות · איך מחליטים?',
+      body:`<p>קודם מסמנים את הקצר. ליד כל עכבה באוהם כותבים לאיזה מתח היא שייכת. <strong>משקפים רק אם המתח שונה מהמתח הנקוב בצד הקצר.</strong></p>
+        ${story('מ־G2 עד נקודה A|בודקים את שני צדי T2',stationScan(false))}
+        <p>אביב 2023 מועד א׳ · שאלה 3 א׳</p>
+        <strong>באיזה מתח נחשב את העכבות לקצר ב־A?</strong>`,
+      options:[low+' kV',high+' kV'],correct:0,
+      hint:'התחילו ב־A ולכו שמאלה עד G2. האם עוברים בשנאי בדרך?',
+      responses:[
+        `נכון. A מחוברת ישירות ל־G2 בצד ${a}. זה מתח הייחוס שלנו לכל העכבות בסעיף א׳.`,
+        `הצד של ${b} נמצא מימין ל־T2. הנקודה A משמאלו, על אותו פס של ${a} כמו G2.`
+      ],guideHtml:reference(),nextLabel:'להיגב הגנרטור'
+    };
+    if (key === 'checkA') {
+      const values = ['G','T1','T2'].map(name =>
+        lines.find(s => s.startsWith('X_{'+name+'}=') && s.endsWith(raw`\ \Omega`)));
+      if (!values.every(Boolean)) return null;
+      return {
+        title:'מ־G1 ל־A דרך שני שנאים',
+        body:`<p>עקבו אחרי המסלול הכחול. המקשר פתוח, לכן עוברים דרך T1 ואחריו דרך T2.</p>
+          ${stationView('A')}
+          <p>בשלוש ההצבות השתמשנו ב־${math(low+'^2')}. כתבו ליד כל תוצאה את מתח הייחוס שלה.</p>
+          <div class="fi-givens" dir="ltr">${values.map(s=>`<span>${math(s)} · ${a}</span>`).join('')}</div>
+          <strong>האם צריך לשקף את ההיגבים לפני החיבור ב־A?</strong>`,
+        options:['כן','לא'],correct:1,
+        hint:`המסלול עולה מ־${a} ל־${b} וחוזר ל־${a}. השוו את המתח שכתבתם ליד כל תוצאה למתח של A.`,
+        responses:[
+          `שני השנאים משתתפים בחיבור בטור, אבל ההיגבים כבר חושבו לצד ${a}. שיקוף ל־${b} היה מעביר אותם לצד אחר.`,
+          `נכון. הדרך מ־G1 מתחילה ב־${a}, עוברת דרך הצד של ${b} וחוזרת ל־${a}. גם שני היגבי השנאים חושבו לפי ${a}, ולכן מחברים את שלושת ההיגבים כמו שהם.`
+        ],guideHtml:reference(),nextLabel:'לזרם ב־A'
+      };
+    }
+    if (key === 'sideB') return {
+      title:'סעיף ב׳ · מה משתנה כשהקצר ב־B?',
+      body:`<p>זו תקלה חדשה. הקצר בפס הימני, וההיגבים ששמרנו מסעיף א׳ עדיין שייכים ל־${a}.</p>
+        ${stationView('B')}
+        <strong>במה נכפיל כל היגב כדי להעביר אותו לצד של B?</strong>`,
+      options:[`(${low}/${high})²`,`(${high}/${low})²`],correct:1,
+      hint:'רצוי למעלה, מצוי למטה. כשעוברים לצד מתח גבוה יותר, גם ההיגב באוהם צריך לגדול.',
+      responses:[
+        `היחס שבחרתם מחזיר מ־B ל־A. כאן רוצים להגיע ל־${b}, לכן ${high} במונה ו־${low} במכנה.`,
+        `נכון. עוברים מ־${a} ל־${b}. המתח גדל והזרם קטן באותו יחס, ולכן ההיגב, שהוא מתח חלקי זרם, גדל בריבוע היחס.`
+      ],guideHtml:reference(),nextLabel:'לשיקוף ההיגבים'
+    };
+    if (key === 'convertB') {
+      const reflected = ['G','T1','T2'].map(name =>
+        lines.find(s => s.startsWith('X_{'+name+',B}=') && s.includes(raw`\left(`)));
+      const direct = find(raw`X_{T1,B}=\frac`);
+      const value = lines.find(s => s.startsWith('X_{T1,B}=') && s.endsWith(raw`\ \Omega`));
+      if (!reflected.every(Boolean) || !direct || !value) return null;
+      const sameValue = eq(direct)+eq(value);
+      return {
+        title:'מעבירים כל היגב פעם אחת',
+        body:`<p>לפי עמ׳ 13 בנוסחאון מה״ט מפברואר 2026, משקפים את העכבה. בשאלה הזאת יש רק היגב, לכן אותה נוסחה חלה על ${math('X')}.</p>
+          ${eq(reflectRule)}${eq(rule)}
+          <div class="fi-original"><strong>מ־${a} ל־${b}</strong>
+          <p>כל אחד משני הגנרטורים</p>${eq(reflected[0])}
+          <p>כל שנאי בנפרד</p>${eq(reflected[1])}${eq(reflected[2])}</div>
+          <strong>ואם חישבנו את T1 מראש עם ${math(high+'^2')} בנוסחת השנאי, צריך לשקף אותו ל־B?</strong>`,
+        options:['לא','כן'],correct:0,
+        hint:'בדקו מהו המתח שהצבתם בריבוע ומהו המתח בצד של B.',
+        responses:[
+          `נכון. כשמציבים ישירות ${b} בנוסחת השנאי מעמ׳ 12 מקבלים בדיוק אותו היגב כמו בשיקוף.${sameValue}`,
+          `כשהצבנו ${b} בנוסחת השנאי מעמ׳ 12 קיבלנו את ההיגב בצד של B. שיקוף נוסף יעביר אותו פעמיים.${sameValue}`
+        ],guideHtml:reference(),nextLabel:'לזרם ב־B'
+      };
+    }
+    const lower = find('I_{1B}='), upper = find('I_{2B}='), sum = find(raw`I_{B,\max}\approx`);
+    const total = result.match(/([\d.]+)\s*kA/)?.[1];
+    if (!lower || !upper || !sum || !total || !v.maxRule) return null;
+    return {
+      title:'איך מחברים את התרומות ב־B?',
+      body:`<p>כל ההיגבים עכשיו בצד ${b}. מכל גנרטור עוברים דרך שנאי אחד. את 1.1 מציבים רק בחישוב הזרם המרבי.</p>
+        ${story('מ־G1 דרך T1|מ־G2 דרך T2',stationScan(true))}
+        ${eq(v.maxRule)}
+        <p>המסלול התחתון · G1 ו־T1</p>${eq(lower)}
+        <p>המסלול העליון · G2 ו־T2</p>${eq(upper)}
+        <p>שני הזרמים באותה זווית. מחברים את התרומות לקצר ב־B בלבד.</p>
+        ${eq(sum)}<div class="fi-number" dir="ltr">${math(raw`I_{B,\max}\approx ${total}\,\mathrm{kA}`)}</div>`,
+      guideHtml:guide('בעמ׳ 11, תחת ״זרם קצר תמידי״, בוחרים בשורה ״זרם קצר מקסימלי״.',v.maxRule,
+        'בכל מסלול מציבים במכנה את סכום ההיגבים שמשתתפים בו. קילו־וולט חלקי אוהם נותן קילו־אמפר.',[11])
+    };
+  }
   if (key === 'generators') {
     const rule = find(raw`X_G=\frac`);
     if (!rule) return null;
@@ -476,7 +595,7 @@ export function chapterTask(key,v,{math,eq,guide,pageLink,film,clue,number,art,l
       ],'לשנאי T2 מתח קצר גדול יותר ולכן גם ההיגב שלו גדול יותר',/^X_\{T2\}=\d/,
       guide('בעמ׳ 12, תחת ״שנאי״, מציבים את מתח הקצר הכולל באחוזים.',rule,
         'בהזנחת התנגדות לוקחים את גודל העכבה כהיגב. לכל שנאי מציבים את ההספק הנקוב שלו ואת המתח בצד הקצר.',[12]),
-      '', 'לחישוב הזרם מכל מסלול');
+      '', 'לבדיקת השיקוף');
   }
   if (key === 'paths') {
     const rule = find('I_{kmax}=');

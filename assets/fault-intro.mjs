@@ -1,7 +1,7 @@
 import { questionButton, openQuestion, stepNavigation } from './private-question.mjs?v=3';
-import { labTask, attachScans, playLab } from './fault-lab.mjs?v=13';
+import { labTask, attachScans, playLab } from './fault-lab.mjs?v=14';
 import { readWork, readIndependent } from './fault-work.mjs?v=6';
-import { readChapter } from './fault-chapters.mjs?v=10';
+import { readChapter } from './fault-chapters.mjs?v=11';
 
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
 const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;
@@ -346,8 +346,12 @@ const chapters = [
     source:'network', start:'ממשיכים לנקודה L'},
   {name:'קיץ 2018', title:'סעיף ד׳ · השוואת N ו־K ללא חישוב', items:['compareNK'],
     source:'network', start:'לסעיף ד׳ · השוואת N ו־K'},
-  {name:'אביב 2023', title:'מהיגב הגנרטור לעמידות של BB2', items:['generators','transformers','paths','dynamic'],
-    source:'station', start:'שני גנרטורים ושני שנאים · אביב 2023'}
+  {name:'אביב 2023', title:'סעיף א׳ · קצר ב־A · מתי צריך שיקוף?', items:['sideA','generators','transformers','checkA','paths'],
+    source:'station', start:'שיקוף עכבות · אביב 2023'},
+  {name:'אביב 2023', title:'סעיף ב׳ · קצר ב־B · שיקוף לצד הגבוה', items:['sideB','convertB','pathsB'],
+    source:'station', start:'סעיף ב׳ · קצר ב־B'},
+  {name:'אביב 2023', title:'סעיף ג׳ · עמידות דינמית של BB2', items:['dynamic'],
+    source:'station', start:'סעיף ג׳ · חזרה ל־A'}
 ];
 const steps = chapters.flatMap(({items},chapter) => {
   const count = list => list.filter(item => item.lab !== 'xt').length;
