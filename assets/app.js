@@ -403,6 +403,7 @@
   }
 
   const examLessonLoaders = {
+    '2026-summer-a-1': async () => (await import('./neutral-intro.mjs?v=star1')).openNeutralQuestion,
     '2026-summer-b-1': async () => (await import('./pi-line-intro.mjs?v=1')).openLineLesson,
     '2026-summer-b-2': async () => (await import('./hall-lighting-intro.mjs?v=1')).openHallLesson,
     '2026-summer-b-3': async () => (await import('./ring-intro.mjs?v=1')).openRingLesson,
@@ -534,7 +535,7 @@
             : intro?.hasAttribute('data-energy-intro')
             ? (await import('./energy-intro.mjs?v=4')).openEnergyIntro
             : intro?.hasAttribute('data-neutral-intro')
-            ? (await import('./neutral-intro.mjs?v=8')).openNeutralIntro
+            ? (await import('./neutral-intro.mjs?v=star1')).openNeutralIntro
             : (await import('./fault-intro.mjs?v=21')).openFaultIntro;
           if (root.isConnected && location.hash === startingHash && !root.querySelector('.fault-intro[open]')) {
             openIntro(root, launch, tex, questionLoads, setupDiagramViews, setupFaultLoop);

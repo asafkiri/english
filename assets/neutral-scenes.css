@@ -34,6 +34,19 @@
 .nt-scene figcaption p { margin:.2rem .2rem 0; font-size:.91rem; line-height:1.45; text-align:center; }
 .nt-player.nt-large .nt-scene .ns-canvas { max-width:none; min-width:360px; }
 .nt-player.nt-large .nt-scene { overflow:auto; }
+.neutral-guide.en-stopped :is(.nt-scene,.nt-scan,.nt-shared-figure) * { animation-play-state:paused !important; }
+.neutral-guide.en-stopped .nt-arrow { transition:none; }
+.neutral-guide .nt-playing [aria-pressed="true"] { color:var(--teal); background:var(--teal-bg); }
+.neutral-guide .nt-dock { padding-bottom:max(.6rem,env(safe-area-inset-bottom)); }
+.neutral-guide .nt-playing { min-height:44px; }
+.nt-player.neutral-guide .nt-playing :is(button,.nt-index) { font-size:clamp(.77rem,3.4vw,.9rem); padding-inline:.1rem; }
+.neutral-guide .en-ref { display:block; margin-top:.45rem; color:var(--muted); font-size:.83rem; }
+.neutral-guide .nt-row:not(.nt-active) .en-ref { display:none; }
+.neutral-guide.nt-large .nt-row p { font-size:1.2rem; }
+.neutral-guide .nt-rows .nt-equation .katex-display>.katex { text-align:left; }
+.neutral-guide .nt-scan svg { max-height:none; }
+.neutral-guide .nt-source summary { min-height:40px; }
+.neutral-guide .nt-row p { text-wrap:pretty; }
 @media (prefers-reduced-motion:no-preference) {
   .nt-scene.ns-enter [data-ns-new] { stroke-dasharray:1; animation:ns-draw .72s ease-out both; }
 }

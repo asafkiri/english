@@ -13,13 +13,26 @@ const tables = [
   [260,103,269,133,159,22]
 ];
 // Expose one original row at a time while the branch is being evaluated.
-function crop(key,step) {
+function crop(key,step,focus) {
   const n=Number(key[0]);
+  if (focus==='line') return [[323,152,381,51],box(550,165,103,28),'מתח הרשת והתדר בפתיח השאלה'];
+  if (focus==='target') return [[111,979,699,66],box(114,986,64,27)+box(413,1017,96,26,'#85ecde'),'יעד מקדם ההספק והדרישה לחיבור כוכב בסעיף ג׳'];
+  if (focus==='return' || focus==='cut' || focus?.startsWith('impedance')) {
+    const view=[81,547,718,302];
+    const nodes=box(90,608,34,36)+box(750,619,34,30);
+    if(focus==='return') return [view,nodes+line('M750 635V728H126V635','#138874','',true)+
+      '<path d="M510 713L480 728L510 743Z" fill="#086356"/>',
+      'לפני הנתק בוחרים את כיוון זרם האפס מ־N₂ מימין אל N₁ משמאל דרך A'];
+    if(focus==='cut') return [view,nodes+cut(391,728)+line('M750 586V728H408')+
+      line('M126 814V728H374','#d59011'),'נתק באפס ב־A מפריד בין נקודת המקור המוארקת N₁ לכוכב העומסים N₂.'];
+    const i=Number(focus.at(-1)),y=[587,634,681][i-1];
+    return [view,box(627,y-13,104,26)+line('M248 '+y+'H629','#138874','',true)+line('M728 '+y+'H750'),
+      'מוצאים את עכבת העומס בענף '+i+' בעזרת המתח והזרם לפני הנתק'];
+  }
   if (['1b','1c','2a','2c','3a','3b'].includes(key) || (key==='3e' && step===1)) {
     const [x,y,w,h,first,gap]=tables[n-1];
-    // The power sum in 2c uses all three table rows in one complex sum.
-    const start=({'1b':3,'1c':2,'2a':5,'3a':3,'3b':2})[key];
-    const i=step-start;
+    const start=({'1b':3,'1c':2,'3a':3,'3b':2})[key];
+    const i=focus?.startsWith('branch')?Number(focus.at(-1))-1:step-start;
     const hi=i>=0 && i<3 ? box(x+12,first+i*gap,w-22,gap) : box(x+12,first,w-22,gap*3,'#a9ede8');
     return [[x,y,w,h],hi,i>=0 && i<3?'נתוני הענף המסומן בטבלת המקור':'טבלת נתוני העומסים בשאלה'];
   }
@@ -32,10 +45,9 @@ function crop(key,step) {
     line('M343 361H649V458H613V384H343','#16bcb1','',true):'')+(step>1?
     line('M343 408H576V458H613','#efae24','',true):''),
     'מוליך האפס פתוח ב־B. הפאזות עדיין עוברות בטבעת של מפסק המגן.'];
-  if (key==='2b') return [[79,539,719,312],box(89,607,37,37)+box(749,615,36,36)+cut(391,728)+
-    line('M750 586V728H408')+line('M126 811V728H374','#e6a323'), 'נתק באפס ב־A מפריד בין נקודת המקור המוארקת N₁ לכוכב העומסים N₂.'];
-  if (key==='2d' || key==='2e') return [[7,1038,803,102],
-    key==='2d'?box(291,1044,251,32):box(208,1106,295,32), 'הקטע בשאלה המתאר את שינוי החיבור של אותם קבלים למשולש.'];
+  if (key==='2b') return crop(key,step,'cut');
+  if (key==='2d') return [[7,1043,803,63],box(177,1048,300,27),'שינוי חיבור הקבלים למשולש בסעיף ד׳'];
+  if (key==='2e') return [[194,1102,614,40],box(203,1107,323,30),'חישוב המקדם החדש לאחר המעבר למשולש בסעיף ה׳'];
   if (key==='3c') return [[146,289,448,320],line('M189 340V552')+box(196,485,140,60)+
     (step>0?line('M497 506V590','#efae24'):''),'הארקת השיטה בצד השנאי לעומת הארקת הפס במתקן.'];
   const bridge=line('M366 446V505H551','#2864e5','10 8');
@@ -46,8 +58,8 @@ function crop(key,step) {
     'אחרי נתק ב־B הדרך מכוכב העומסים אל A נקטעת. הגשר בצד המקור בלבד.'];
 }
 
-export function scanView(image,key,step) {
-  const [view,mark,label]=crop(key,step);
+export function scanView(image,key,step,focus) {
+  const [view,mark,label]=crop(key,step,focus);
   const height=840*Number(image.getAttribute('height'))/Number(image.getAttribute('width'));
   return `<svg role="img" aria-label="${label}" viewBox="${view.join(' ')}">
     <image href="${image.src}" x="0" y="0" width="840" height="${height}"/>

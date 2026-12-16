@@ -1,7 +1,7 @@
 import { questionButton, openQuestion, stepNavigation } from './private-question.mjs?v=3';
-import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=parts8';
-import { scanView, phasorView } from './neutral-scans.mjs?v=2';
-import { createNeutralScene, updateNeutralScene, finishNeutralScene } from './neutral-scenes.mjs?v=2';
+import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=star1';
+import { scanView, phasorView } from './neutral-scans.mjs?v=star1';
+import { createNeutralScene, updateNeutralScene, finishNeutralScene } from './neutral-scenes.mjs?v=star1';
 
 // Predictions are optional. The learner can always advance without answering.
 const checks = {
@@ -10,9 +10,9 @@ const checks = {
   '1c':['מה מצמידים בחישוב הספק?', 'את הזרם', 'את המתח', 0, 'בעמ׳ 4 הכוכבית מופיעה על הזרם בכל אחד משלושת האיברים.'],
   '1d':['אחרי הנתק ב־A, האפס שלם?', 'כן', 'לא', 0, 'A על הפאזה הראשונה. אפשר לעקוב מהקצה התחתון של Z₂ עד לשנאי בלי לעבור ב־A.'],
   '1e':['האם נתק לבדו מעיד על זליגה?', 'כן', 'לא', 1, 'גם בלי אפס זרם יכול לחזור דרך מופע אחר שעובר באותה טבעת.'],
-  '2a':['מה נותנת החלוקה של S המרוכב במתח?', 'זרם', 'צמוד הזרם', 1, 'בחילוק של שני האגפים במתח נשארת הכוכבית על הזרם.'],
-  '2b':['מה צריך להופיע במונה של מילמן?', 'הסכום מלפני הנתק', 'אפס', 0, 'כל איבר במונה הוא מתח המקור חלקי עכבה. אלה בדיוק זרמי המצב התקין.'],
-  '2c':['בסעיף ג׳ האפס עדיין פתוח?', 'כן', 'לא', 1, 'הנתק שייך לסעיף ב׳ בלבד. מתכננים את הפיצוי למצב העבודה הרגיל.'],
+  '2a':['כשהאפס מחובר, איזה מתח מקבל עומס אחד?', 'מתח בין פאזות', 'מתח פאזה', 1, 'ראו את S₁ מימין. צד אחד מחובר ל־L₁ והשני ל־N₂ שבאותו פוטנציאל כמו N₁.'],
+  '2b':['מה בוודאות מתאפס כשיש נתק ב־A?', 'הזרם באפס', 'המתח על הנתק', 0, 'בנתק אין מסלול לזרם. הפרש הפוטנציאלים בין הקצוות יכול להיות שונה מאפס.'],
+  '2c':['מה מתאר היעד בסעיף ג׳?', 'את הרשת כולה', 'רק את העומס הראשון', 0, 'מחשבים את מקדם ההספק לפי סך ההספקים של שלושת העומסים.'],
   '2d':['מה נשאר קבוע?', 'המתח על הקבל', 'הקיבול', 1, 'אלו אותם קבלים. במעבר למשולש כל אחד מהם מקבל מתח בין שתי פאזות.'],
   '2e':['מה מעיד על פיצוי יתר?', 'סימן Q', 'גודל הקוסינוס', 0, 'קוסינוס של זווית ושל הזווית הנגדית זהה. סימן Q הוא שמבחין ביניהן.'],
   '3a':['מה כדאי לשמור?', 'גודל בלבד', 'גודל וזווית', 1, 'הערך ייכנס בהמשך לחילוק מרוכב. צריך לשמור גם את הכיוון.'],
@@ -24,7 +24,19 @@ const checks = {
 const resume = new WeakMap();
 
 export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
-  return openGuidedLesson(root, launch, tex, loads, setupDiagramViews, {chapters, exercises, checks, lessonRows});
+  return openGuidedLesson(root, launch, tex, loads, setupDiagramViews, {chapters, exercises, checks, lessonRows, className:'neutral-guide'});
+}
+
+// Keep the classroom keys for the scans, maths and diagrams. The question
+// number printed on the exam is independent of its place in lesson 7.
+export function openNeutralQuestion(article, launch, tex, setupDiagramViews) {
+  const id=article.dataset.examQuestion;
+  const exercise=exercises.find(ex=>ex.id===id);
+  if (!article.isConnected || !exercise) return;
+  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
+    exercises:[exercise], chapters:chapters.filter(c=>c.id===id).map(c=>({...c,nextLabel:'לסעיף '+c.letter+'׳'})),
+    questionNumber:id.split('-').at(-1), checks, lessonRows, className:'neutral-guide'
+  });
 }
 
 // Both lessons use the same explicit navigation and recovery after opening a solution.
@@ -40,7 +52,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
       ${questionButton}
       <label class="fi-jump"><span class="fi-count"></span> ▾
         <select aria-label="מעבר בין תרגילים וסעיפים">${exercises.map((ex,i)=>`
-          <optgroup label="תרגיל ${ex.number ?? i+1} · ${ex.name}">${chapters.filter(c=>c.id===ex.id).map(c=>
+          <optgroup label="${guide.questionNumber ? ex.name : 'תרגיל '+(ex.number ?? i+1)+' · '+ex.name}">${chapters.filter(c=>c.id===ex.id).map(c=>
             `<option value="${c.key}">${prefix(c)} · ${c.title}</option>`).join('')}</optgroup>`).join('')}
         </select>
       </label>
@@ -61,7 +73,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     <div class="nt-dock">
       <div class="nt-playing">
         <span class="nt-index"></span>
-        ${renderVisual?'<button type="button" data-motion>עצירת המחשה</button>':''}
+        <button type="button" data-motion aria-pressed="false">עצירת המחשה</button>
         <button type="button" data-replay>מהתחלה ↻</button>
       </div>
       ${stepNavigation}
@@ -75,13 +87,13 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
   const motion=get('[data-motion]');
   let stopped=false;
   if(motion) {
-    scene.className='en-visual';
+    if (renderVisual) scene.className='en-visual';
     motion.onclick=()=>{
       stopped=!stopped;
       dialog.classList.toggle('en-stopped',stopped);
       motion.textContent=stopped?'הפעלת המחשה':'עצירת המחשה';
       motion.setAttribute('aria-pressed',String(stopped));
-      if(!stopped) draw(true);
+      if(renderVisual && !stopped) draw(true);
     };
   }
   const source=document.createElement('details');
@@ -98,8 +110,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     } else finishNeutralScene(scene);
     scan.getAnimations({subtree:true}).forEach(animation=>animation.finish());
   }
-  function check(key) {
-    const [question,a,b,correct,note]=checks[key];
+  function check([question,a,b,correct,note]) {
     const panel=document.createElement('div');
     panel.className='nt-check';
     panel.innerHTML=`<strong>${question}</strong><div class="fi-options">
@@ -148,15 +159,15 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
       if (scene.querySelector('.nt-shared-figure')) item.querySelector(':scope > p').after(scene);
     } else if (rows[position].scene) {
       item.prepend(scene);
-      updateNeutralScene(scene,rows[position].scene,{animate});
+      updateNeutralScene(scene,rows[position].scene,{animate:animate&&!stopped});
     } else {
       scene.remove();
     }
     if (renderVisual || rows[position].vector) {
       scan.remove();
     } else if (image) {
-      scan.innerHTML=scanView(image,current.key,position);
-      scan.dataset.animate=String(animate);
+      scan.innerHTML=scanView(image,current.key,position,rows[position].focus);
+      scan.dataset.animate=String(animate&&!stopped);
       if (rows[position].scene || item.querySelector('.nt-shared-figure')) {
         source.append(scan);
         item.append(source);
@@ -206,7 +217,8 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
       citation.textContent=rows[i].source;
       card.append(citation);
     }
-    if (i===0 && rows.length>1 && checks[chapters[index].key]) card.append(check(chapters[index].key));
+    const prompt=rows[i].check || (i===0 && rows.length>1 && checks[chapters[index].key]);
+    if (prompt) card.append(check(prompt));
     if (i===rows.length-1 && rows[i].result) {
       const result=document.createElement('div');
       result.className='nt-result';
@@ -249,9 +261,10 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     index=i;
     const chapter=chapters[i];
     jump.value=chapter.key;
-    get('.fi-count').textContent=`תרגיל ${chapter.number} · ${prefix(chapter)}`;
+    const title=guide.questionNumber?'שאלה '+guide.questionNumber:'תרגיל '+chapter.number;
+    get('.fi-count').textContent=title+' · '+prefix(chapter);
     get('#nt-title').textContent=chapter.title;
-    get('.nt-caption').textContent=chapter.caption || (chapter.theory?'מהכיתה · הכנה לתרגיל ההשלמה':chapter.name);
+    get('.nt-caption').textContent=chapter.caption || (chapter.theory?'מהכיתה · הכנה לתרגיל ההשלמה':chapter.name+(guide.questionNumber?' · שאלון 90624':''));
     get('.nt-goal').textContent=chapter.letter==='א'&&!chapter.theory?chapter.goal:'';
     area.textContent='טוען את השאלה והפתרון…';
     ref.textContent='';
@@ -279,7 +292,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     try {
       const guide=lessonRows(chapter,parts,host,root);
       rows=guide.rows;
-      ref.textContent=guide.reference;
+      if (renderVisual || !rows.every(row=>row.source)) ref.textContent=guide.reference;
     } catch (error) {
       console.warn('Changed worked answer',chapter.key,error);
       rows=[{label:chapter.title, note:'מבנה הפתרון השתנה. לחצו על ״פתרון מלא״ כדי לראות את דרך החישוב העדכנית.',math:[]}];

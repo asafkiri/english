@@ -154,7 +154,7 @@ function neutralCircuit(m) {
   const y=71,xs=[157,235,313],neutralX=124;
   let s=`<g class="ns-circuit"><path d="M43 48V71H84M102 71H327"/>
     <circle cx="43" cy="44" r="4"/>
-    <path d="M43 75V85m-12 0h24m-8 5H35m4 5h8"/>
+    <path d="M43 71V85m-12 0h24m-8 5H35m4 5h8"/>
     ${text(43,34,'N₁')}${text(43,112,'0 V','ns-small')}
     ${text(neutralX,92,'N₂')}`;
   for (let i=0;i<3;i++) {
@@ -203,7 +203,7 @@ function neutralScene(m) {
   };
   const comments={
     connected:'האפס מחבר את שתי נקודות הכוכב. במפת המתחים שתיהן באפס.',
-    cut:'הדרך במוליך האפס נקטעה. מתח N₂ עדיין לא ידוע; מתחי המקור נשארים קבועים.',
+    cut:'הדרך במוליך האפס נקטעה. מתח N₂ עדיין לא ידוע. מתחי המקור נשארים קבועים.',
     floating:'מילמן נותן את המתח של N₂ ביחס ל־N₁. המיקום במפה מייצג מתח, לא תנועה של מוליך.',
     load:'מתח העומס הוא ההפרש בין קצותיו: החץ מתחיל ב־N₂ ומסתיים במתח הפאזה.'
   };
@@ -216,7 +216,8 @@ function capacitor(from,to,index,active=false,muted=false) {
   const along=d=>point(middle.x+d*ux,middle.y+d*uy);
   const plate=(center,side)=>point(center.x-side*uy,center.y+side*ux);
   const left=along(-4),right=along(4);
-  const labelPoint=point(middle.x-uy*19,middle.y+ux*19);
+  const labelOffset=active?25:20;
+  const labelPoint=point(middle.x-uy*labelOffset,middle.y+ux*labelOffset);
   return `<g class="ns-capacitor ${active?'ns-selected-cap':''}${muted?' ns-quiet':''}" data-capacitor="${index+1}">
     <path d="M${xy(from)}L${xy(left)}M${xy(right)}L${xy(to)}"/>
     <path class="ns-plates" d="M${xy(plate(left,-10))}L${xy(plate(left,10))}M${xy(plate(right,-10))}L${xy(plate(right,10))}"/>
@@ -241,28 +242,26 @@ function capacitorScene(m) {
       text(221,207,`${fixed(m.qLoad)} kvar`,'ns-q-load');
     return heading('לפני חיבור הקבלים')+frame(218,explain,drawing)+caption(number(`Q = ${fixed(m.qLoad)} kvar`),explain);
   }
-  const nodes=[point(63,32),point(296,32),point(179,150)],star=point(179,82);
+  const nodes=[point(63,43),point(296,43),point(179,150)],star=point(179,85);
   let drawing='';
   for(let i=0;i<3;i++) {
     const next=(i+1)%3;
     drawing+=capacitor(nodes[i],m.connection==='Y'?star:nodes[next],i,i===0,m.stage==='before');
   }
-  for(let i=0;i<3;i++) drawing+=dot(nodes[i],phaseNames[i],`ns-i${i+1}`,i===2?15:0,i===2?5:-13,i===2?'start':'middle');
+  for(let i=0;i<3;i++) drawing+=dot(nodes[i],phaseNames[i],`ns-i${i+1}`,i===2?15:0,i===2?5:-27,i===2?'start':'middle');
   if(m.connection==='Y') drawing+=dot(star,'N','',12,13,'start');
-  if(m.stage!=='before') {
-    const to=m.connection==='Y'?star:nodes[1];
-    const from=nodes[0],offset=m.connection==='Y'?point(8,-12):point(0,-11);
-    drawing+=arrow(plus(from,offset),plus(to,offset),'ns-cap-voltage',true);
-  }
+  const to=m.connection==='Y'?star:nodes[1];
+  const offset=m.connection==='Y'?point(7,-17):point(0,-18);
+  drawing+=arrow(plus(nodes[0],offset),plus(to,offset),'ns-cap-voltage',true);
   const connection=m.connection==='Y'?'כוכב Y':'משולש Δ';
   drawing+=text(336,77,connection,'ns-small','end','rtl');
   drawing+=text(336,96,'אותם 3 קבלים','ns-small','end','rtl');
   if(m.stage==='voltage') {
-    drawing+=text(180,184,'U꜀,Y = Uline / √3','ns-small');
-    drawing+=text(180,207,'U꜀,Δ = Uline','ns-cap-voltage');
+    drawing+=text(180,184,'U(C₁, Y) = Uline / √3','ns-small');
+    drawing+=text(180,207,'U(C₁, Δ) = Uline','ns-cap-voltage');
     const explain='אותו קבל ואותו קיבול. בחיבור משולש הוא נמצא בין שתי פאזות ומקבל מתח בין פאזות.';
     return heading('מכוכב למשולש — המתח על קבל אחד')+
-      frame(223,explain,drawing)+caption(number(`U꜀ = ${fixed(m.capacitorVoltage)} V`),explain);
+      frame(223,explain,drawing)+caption(number(`U(C₁) = ${fixed(m.capacitorVoltage)} V`),explain);
   }
   drawing+=`<path class="ns-separator" d="M18 173H342"/>`;
   if(m.stage==='delta') {
@@ -275,7 +274,7 @@ function capacitorScene(m) {
       text(139,239,`${fixed(m.qDelta)} kvar`,'ns-q-cap ns-small');
     const explain='אותו קיבול ואותו תדר. המתח על כל קבל גדל פי √3, ולכן הסוללה מספקת פי 3 הספק תגובתי.';
     return heading('אותם קבלים — פי שלושה הספק תגובתי')+
-      frame(266,explain,drawing)+caption(number(`Q꜀,Δ = 3 · Q꜀,Y ≈ ${fixed(m.qDelta)} kvar`),explain);
+      frame(266,explain,drawing)+caption(number(`Q(C, Δ) = 3 · Q(C, Y) ≈ ${fixed(m.qDelta)} kvar`),explain);
   }
   // The second row shows a signed vector subtraction, not a stack of
   // positive magnitudes. Crossing the zero line therefore means leading Q.
@@ -290,7 +289,7 @@ function capacitorScene(m) {
   drawing+=text((zero+load)/2,198,`${fixed(m.qLoad)} kvar`,'ns-q-load ns-small');
   drawing+=arrow(point(load,225),point(net,225),'ns-q-cap',true);
   drawing+=arrow(point(zero,251),point(net,251),`ns-q-net${m.qNet<0?' ns-leading':''}`,true);
-  drawing+=text((load+net)/2,219,`−Q꜀ = −${fixed(m.qCap)} kvar`,'ns-q-cap ns-small');
+  drawing+=text((load+net)/2,219,`−${fixed(m.qCap)} kvar`,'ns-q-cap ns-small');
   drawing+=text(net,266,`${fixed(m.qNet)} kvar`,m.qNet<0?'ns-leading ns-small':'ns-q-net ns-small');
   const descriptions={
     star:'בכוכב כל קבל מקבל מתח פאזה. Q של הקבלים מקטין את Q שהרשת מספקת.',
@@ -298,7 +297,7 @@ function capacitorScene(m) {
   };
   const sign=m.qNet<0?' < 0':m.qNet>0?' > 0':' = 0';
   const value=m.stage==='over'?number(`Q = ${fixed(m.qNet)} kvar${sign}`):
-    number(`U꜀ = ${m.connection==='Y'?fixed(m.lineVoltage)+' / √3':fixed(m.lineVoltage)} = ${fixed(m.capacitorVoltage)} V`);
+    number(`U(C₁) = ${m.connection==='Y'?fixed(m.lineVoltage)+' / √3':fixed(m.lineVoltage)} = ${fixed(m.capacitorVoltage)} V`);
   return heading('אותם קבלים — חיבור אחר')+frame(288,descriptions[m.stage],drawing)+caption(value,escape(descriptions[m.stage]));
 }
 

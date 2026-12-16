@@ -85,7 +85,7 @@ class Element {
   scrollIntoView(){}
 }
 
-async function player(){
+async function player(exam=false){
   const document=new Element(),window=new Element(),root=new Element();
   document.createElement=tag=>new Element(tag);document.hidden=false;
   document.head=new Element('head');
@@ -108,7 +108,8 @@ async function player(){
     }
     parts.set(host,record);root.append(host);loads.set(host,Promise.resolve());
   }
-  const launch=new Element('button');launch.className='fault-launch';root.append(launch);
+  const article=exam?root.querySelector('[data-exam-question="question-1"]'):root;
+  const launch=new Element('button');launch.className='fault-launch';article.append(launch);
   let now=0,nextTimer=0;const timers=new Map();
   const context=vm.createContext({document,window,console,chapters,exercises,
     readParts:host=>parts.get(host),
@@ -122,7 +123,8 @@ async function player(){
   const questionSource=readFileSync(new URL('../assets/private-question.mjs',import.meta.url),'utf8');
   vm.runInContext(questionSource.replace(/^export /gm,''),context,{filename:'private-question.mjs'});
   vm.runInContext(source.replace(/^import .*;\n/gm,'').replace(/^export /gm,''),context,{filename:'neutral-intro.mjs'});
-  launch.onclick=()=>context.openNeutralIntro(root,launch,formula=>formula,loads);
+  launch.onclick=()=>exam?context.openNeutralQuestion(article,launch,formula=>formula):
+    context.openNeutralIntro(root,launch,formula=>formula,loads);
   const get=selector=>root.querySelector('.nt-player')?.querySelector(selector);
   const state=()=>({part:get('select').value,step:get('progress').value,rows:get('.nt-rows').children.length});
   await launch.click();
@@ -138,6 +140,31 @@ async function player(){
     }
   };
 }
+
+test('exam entry keeps the shared controls and finishes without continuing to another class exercise',async()=>{
+  const h=await player(true);
+  assert.equal(h.get('.fi-count').textContent,'שאלה 1 · סעיף א׳');
+  assert.deepEqual(h.get('select').querySelectorAll('option').map(o=>o.getAttribute('value')),['1a','1b']);
+  await h.wait();
+  await h.get('.nt-check button').click();
+  await h.wait();
+  assert.deepEqual(h.state(),{part:'1a',step:1,rows:1});
+  await h.get('[data-motion]').click();
+  assert.equal(h.get('[data-motion]').getAttribute('aria-pressed'),'true');
+  await h.get('select').change('1b');
+  await h.get('.fi-next').click();
+  await h.get('[data-answer]').click();
+  await h.root.querySelector('[data-neutral-return]').click();
+  await h.wait();
+  assert.deepEqual(h.state(),{part:'1b',step:2,rows:2});
+  await h.get('.fi-next').click();
+  await h.wait();
+  assert.equal(h.get('.fi-next').textContent,'לסיום השיעור');
+  await h.get('.fi-next').click();
+  assert.equal(h.root.querySelector('.nt-player'),null);
+  await h.launch.click();
+  assert.deepEqual(h.state(),{part:'1a',step:1,rows:1});
+});
 
 test('the private lesson waits indefinitely for Next, including an unanswered question',async()=>{
   const h=await player(),start=h.state();
