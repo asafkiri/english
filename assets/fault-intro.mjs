@@ -1,7 +1,7 @@
 import { questionButton, openQuestion, stepNavigation } from './private-question.mjs?v=3';
-import { labTask, attachScans, playLab } from './fault-lab.mjs?v=12';
+import { labTask, attachScans, playLab } from './fault-lab.mjs?v=13';
 import { readWork, readIndependent } from './fault-work.mjs?v=6';
-import { readChapter } from './fault-chapters.mjs?v=9';
+import { readChapter } from './fault-chapters.mjs?v=10';
 
 // Match the printed February 2026 booklet. The breaker rating comes from its datasheet.
 const symbol = (letter, sub) => `<bdi class="fi-symbol" dir="ltr">${letter}<sub>${sub}</sub></bdi>`;

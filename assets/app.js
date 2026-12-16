@@ -448,7 +448,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=ring3');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=station11');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -540,7 +540,7 @@
             ? (await import('./energy-intro.mjs?v=4')).openEnergyIntro
             : intro?.hasAttribute('data-neutral-intro')
             ? (await import('./neutral-intro.mjs?v=star1')).openNeutralIntro
-            : (await import('./fault-intro.mjs?v=21')).openFaultIntro;
+            : (await import('./fault-intro.mjs?v=22')).openFaultIntro;
           if (root.isConnected && location.hash === startingHash && !root.querySelector('.fault-intro[open]')) {
             openIntro(root, launch, tex, questionLoads, setupDiagramViews, setupFaultLoop);
           }
@@ -1297,7 +1297,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=ring3').then(m => m.examCatalog())
+    return import('./exams.mjs?v=station11').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1464,7 +1464,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=ring3').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=station11').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;

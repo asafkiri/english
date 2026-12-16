@@ -199,7 +199,15 @@ test('Spring 2023 shows the generator, each transformer and both currents before
   assert.ok(g.includes(String.raw`\frac{8\cdot15^2}{100\cdot100}`));
   for (const pct of ['8','8.5']) assert.ok(tr.includes(String.raw`\frac{${pct}\cdot15^2}{100\cdot160}`));
   const frames = [...currents.matchAll(/<annotation encoding="application\/x-tex">([^<]+)</g)].map(m=>m[1]);
-  assert.match(frames.join(' ').replaceAll(String.raw`\,{+}\,`,'+'),/48\.11252.*0\.18\+0\.1125\+0\.11953125.*21\.01844.*48\.11252\+21\.01844.*69\.13096.*1\.1.*76\.04/);
+  assert.equal(frames[0],String.raw`I_{2A}=\frac{1.1\cdot15}{\sqrt3\cdot0.18}`);
+  assert.ok(frames.includes(String.raw`I_{1A}=\frac{1.1\cdot15}{\sqrt3\cdot0.41203125}`));
+  assert.equal(frames.filter(line=>line.includes('1.1')).length,2);
+  const voltage=1.1*15/Math.sqrt(3), direct=voltage/.18, lower=voltage/(.18+.1125+.11953125);
+  const addition=direct.toFixed(6)+'+'+lower.toFixed(6);
+  assert.match(frames.join(' ').replaceAll(String.raw`\,{+}\,`,'+'),/52\.923775.*0\.18\+0\.1125\+0\.11953125.*23\.120284/);
+  assert.ok(frames.at(-2).includes(addition));
+  assert.ok(frames.at(-1).includes((direct+lower).toFixed(5)));
+  assert.ok(labTask('paths',readChapter('paths',spring),tex,String).guideHtml.includes(String.raw`\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`));
   assert.equal(labTask('generators',{...readChapter('generators',spring),lines:[]},tex,String),null);
 });
 

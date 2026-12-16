@@ -46,6 +46,8 @@
   .energy .fi-step { padding-inline:.4rem; }
 }
 @media print {
+  /* Station fault paths and their controls share one printed figure. */
+  .station-fault-paths { break-inside:avoid; }
   /* Keep the dual-feed chart and the final result together on A4. */
   .bank-exercise[data-exam-question="2026-summer-a-2"] .worked-substitution > .tex-block { margin-block:.3rem; }
   .bank-exercise[data-exam-question="2026-summer-a-2"] .worked-body > p { margin-block:.45em; }
