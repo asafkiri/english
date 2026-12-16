@@ -77,11 +77,18 @@ globalThis.studySearch = (() => {
     }
     // A sitting or subject distinguishes an exam walkthrough from a numbered class.
     if (!podcast && terms.some(t => !['פרטי','שאלה','תרגיל','מועד'].includes(t))) {
+      // Prefer a complete keyword such as "טבלה 90.6" over matches in
+      // unrelated fields (e.g. table 90.5 and the number of question 6).
+      const exact = [], related = [];
       for (const guide of examLessons) {
-        const [, year, paper, n] = guide.id.match(/^(\d{4})-(.+)-(\d+)$/);
         if (matches([...terms, number].filter(Boolean), ['פרטי', guide.title, guide.summary, guide.definition, ...guide.keywords])) {
-          add(`#/exams/${year}/${paper}/${n}?lesson=1`, 'שיעור פרטי · ' + guide.title, guide.definition);
+          const list = guide.keywords.some(keyword => norm(keyword) === query) ? exact : related;
+          list.push(guide);
         }
+      }
+      for (const guide of [...exact, ...related]) {
+        const [, year, paper, n] = guide.id.match(/^(\d{4})-(.+)-(\d+)$/);
+        add(`#/exams/${year}/${paper}/${n}?lesson=1`, 'שיעור פרטי · ' + guide.title, guide.definition);
       }
     }
     if (wantsExam) practice();
