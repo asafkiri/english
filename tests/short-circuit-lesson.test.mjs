@@ -73,15 +73,15 @@ test('four worked parts, original switch and waveform, every concept drawing and
   assert.equal((question.solution.match(/data-study-view="v0"/g)||[]).length,2);
   assert.match(question.solution,/data-view="v2"/);
   const updated=structuredClone(parts);
-  updated.ב.lines=updated.ב.lines.map(line=>line.replace('644.30','644.301'));
-  assert.ok(lessonRows(chapters.find(ch=>ch.key==='decay'),updated).rows.at(-1).math[1].includes('644.301'));
+  updated.ב.lines=updated.ב.lines.map(line=>line.replace('708.731','708.7311'));
+  assert.ok(lessonRows(chapters.find(ch=>ch.key==='decay'),updated).rows.at(-1).math[1].includes('708.7311'));
 });
 
 test('fault paths, peak interpolation, time response, reflection and symmetrical branches before rounding',()=>{
   const root=Math.sqrt(3),u=13200;
   const g=.12*6000**2/(10e6/.8),xg=g*(u/6000)**2,xt=.1*u**2/5e6,xs=xg+xt;
   const km=1/(1/15+1/(20+15)),r=.2*km,x=xs+.3*km;
-  const ik=u/(root*Math.hypot(r,x)),k=1.5+(r/x-.2)/(.3-.2)*(1.4-1.5);
+  const ik=1.1*u/(root*Math.hypot(r,x)),k=1.5+(r/x-.2)/(.3-.2)*(1.4-1.5);
   const peak=Math.SQRT2*k*ik;
   const phi=Math.atan2(x,r),delta=Math.PI/4-phi,tau=x/(100*Math.PI*r);
   const p=t=>Math.SQRT2*ik*Math.sin(100*Math.PI*t+delta);
@@ -89,14 +89,23 @@ test('fault paths, peak interpolation, time response, reflection and symmetrical
   assert.equal(p(0)+a(0),0);
   assert.ok(p(.015)<0 && a(.015)>0);
   const instant=p(.015)+a(.015);
-  const x3=.08*u**2/2.5e6,zd=Math.hypot(r,x+x3),hv=u/(root*zd),lv=hv*u/400;
-  const branch=Math.hypot(.2*15,xs+.3*15),total=u/(root*(branch/2));
+  const x3=.08*u**2/2.5e6,zd=Math.hypot(r,x+x3),hv=1.1*u/(root*zd),lv=hv*u/400;
+  const branch=Math.hypot(.2*15,xs+.3*15),total=1.1*u/(root*(branch/2));
   const all=chapters.flatMap(rows);
   const math=all.flatMap(s=>s.math).join(' ');
-  const aside=all.map(s=>s.more||'').join(' ').replaceAll('−','-');
+  const lessonStep=view=>all.find(s=>s.view===view).math.join(' ');
+  for(const view of ['current','high','both']){
+    assert.match(lessonStep(view),/\\frac\{1\.1\\cdot13200\}/);
+  }
+  for(const view of ['bank10','bank12','low','maximum','bank31']){
+    assert.doesNotMatch(lessonStep(view),/1\.1\\cdot/);
+  }
+  assert.equal(question.solution.split(String.raw`\frac{1.1\cdot13200}`).length-1,3);
+  assert.ok(question.solution.includes('i ≈ '+(p(.005)+a(.005)).toFixed(1)+' A'));
+  assert.ok(question.solution.includes('i ≈ '+instant.toFixed(1)+' A'));
   for(const [v,n] of [[g,4],[xg,4],[xt,4],[xs,4],[km,1],[x,4],[ik,2],[r/x,4],[k,4],[peak,0],
     [phi*180/Math.PI,2],[tau,6],[p(.015),4],[a(.015),4],[instant,1],[x3,5],[zd,4],[hv,2],[lv,0],
-    [lv*1.1/1000,2],[branch/2,5],[total,2],[total/2,1]]){
+    [lv/1000,2],[branch/2,5],[total,2],[total/2,1]]){
     assert.ok(math.includes(v.toFixed(n)),String(v));
   }
   assert.ok(math.includes(String.raw`\frac{12\cdot6000^2}{100\cdot12.5\cdot10^6}`));
@@ -105,6 +114,6 @@ test('fault paths, peak interpolation, time response, reflection and symmetrical
   assert.ok(math.includes(String.raw`\frac{1.1\cdot U_n}`));
   assert.ok(all.find(s=>s.view==='rating').source.includes('9(ב) · עמ׳ 375'));
   for(const [v,n] of [[ik,2],[peak/1000,3],[instant,1],[total/1000,3]]){
-    assert.ok(aside.includes((1.1*v).toFixed(n)));
+    assert.ok(math.includes(v.toFixed(n)));
   }
 });

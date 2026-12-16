@@ -369,16 +369,16 @@ export function springB23Proofs({key, book, rules, card, step}) {
       r`\approx(0.29240+j0.40000)\,m\Omega`));
 
   add(3, [
-    r`I_A=\frac{\textcolor{#1d4e89}{U_L}}{\sqrt3\left(\begin{gathered}\textcolor{#087066}{Z'_H}\\{}+\textcolor{#733b94}{Z_T}\\{}+\textcolor{#994910}{Z_L}\end{gathered}\right)}`,
-    r`I_A=\frac{\textcolor{#1d4e89}{400}}{\sqrt3\left(\begin{gathered}\textcolor{#087066}{(0.00526+0.00314j)}\\{}+\textcolor{#733b94}{(1.92+7.68j)}\\{}+\textcolor{#994910}{(0.29240+0.40000j)}\end{gathered}\right)}`
+    r`I_{A,\max}=\frac{1.1\cdot\textcolor{#1d4e89}{U_L}}{\sqrt3\left(\begin{gathered}\textcolor{#087066}{Z'_H}\\{}+\textcolor{#733b94}{Z_T}\\{}+\textcolor{#994910}{Z_L}\end{gathered}\right)}`,
+    r`I_{A,\max}=\frac{1.1\cdot\textcolor{#1d4e89}{400}}{\sqrt3\left(\begin{gathered}\textcolor{#087066}{(0.00526+0.00314j)}\\{}+\textcolor{#733b94}{(1.92+7.68j)}\\{}+\textcolor{#994910}{(0.29240+0.40000j)}\end{gathered}\right)}`
   ], book + "11–13 · קצר תלת־מופעי בנקודה A",
     step("עוצרים במקום הקצר",
       "לפי איור 3 מחברים בטור את הקו המשוקף, השנאי והכבלים עד הנקודה. הקטע שאחריה מחוץ למסלול. מזניחים את עכבת הרשת שלא נמסרה.",
       r`Z_A=Z'_H+Z_T+Z_L`,
       r`\approx(2.21765+j8.08314)\,m\Omega`),
     step("מפעילים חוק אוהם",
-      "בקצר מאוזן די לחשב מופע אחד. מציבים מתח מופע נקוב ושומרים את שני רכיבי העכבה במכנה. גודל המנה בוולט למילי־אוהם מתקבל בקילו־אמפר.",
-      r`\lvert I_A\rvert=\frac{400/\sqrt3}{\lvert Z_A\rvert}\approx27.55\,kA`));
+      "לפי שיטת הקורס, כשאין הוראה אחרת מחשבים זרם קצר מרבי. כופלים את המתח השלוב ב־1.1 ומחלקים בשורש שלוש לקבלת מתח המופע לחישוב הקצר. וולט חלקי מילי־אוהם נותן קילו־אמפר.",
+      r`\lvert I_{A,\max}\rvert=\frac{1.1\cdot400}{\sqrt3\cdot\lvert Z_A\rvert}\approx30.31\,kA`));
 
   add(3, [
     r`Z_{AB}=\textcolor{#1d4e89}{L}\left(\frac{1000}{\textcolor{#087066}{\gamma A}}+j\textcolor{#733b94}{x}\right)`,
@@ -393,16 +393,16 @@ export function springB23Proofs({key, book, rules, card, step}) {
       r`Z_{AB}=R_{AB}+jX_{AB}`));
 
   add(3, [
-    r`I_B=\frac{\textcolor{#1d4e89}{U_L}}{\sqrt3\left(\begin{gathered}\textcolor{#087066}{Z_A}\\{}+\textcolor{#733b94}{Z_{AB}}\end{gathered}\right)}`,
-    r`I_B=\frac{\textcolor{#1d4e89}{400}}{\sqrt3\left(\begin{gathered}\textcolor{#087066}{(2.21765+8.08314j)}\\{}+\textcolor{#733b94}{(11.17647+4.56j)}\end{gathered}\right)}`
+    r`I_{B,\max}=\frac{1.1\cdot\textcolor{#1d4e89}{U_L}}{\sqrt3\left(\begin{gathered}\textcolor{#087066}{Z_A}\\{}+\textcolor{#733b94}{Z_{AB}}\end{gathered}\right)}`,
+    r`I_{B,\max}=\frac{1.1\cdot\textcolor{#1d4e89}{400}}{\sqrt3\left(\begin{gathered}\textcolor{#087066}{(2.21765+8.08314j)}\\{}+\textcolor{#733b94}{(11.17647+4.56j)}\end{gathered}\right)}`
   ], book + "11–13 · קצר תלת־מופעי בנקודה B",
     step("מאריכים את המסלול",
       "הזרם עובר גם בקטע האחרון. מוסיפים התנגדות להתנגדות והיגב להיגב לפני שלוקחים גודל.",
       r`Z_B=Z_A+Z_{AB}`,
       r`\approx(13.39412+j12.64314)\,m\Omega`),
     step("מחלקים שוב מתח מופע בעכבה",
-      "העכבה גדלה ולכן צפוי זרם קטן יותר מהזרם בלוח הראשון. שומרים את העכבה המרוכבת לשלב הבא.",
-      r`\lvert I_B\rvert=\frac{400/\sqrt3}{\lvert Z_B\rvert}\approx12.5383\,kA`));
+      "במונה נשאר אותו מתח מוגדל. העכבה גדלה ולכן הזרם קטן ביחס ללוח הראשון. שומרים את הזרם והעכבה לשלב הבא.",
+      r`\lvert I_{B,\max}\rvert=\frac{1.1\cdot400}{\sqrt3\cdot\lvert Z_B\rvert}\approx13.7921\,kA`));
 
   add(3, [
     r`r=\frac{\textcolor{#1d4e89}{R_B}}{\textcolor{#087066}{X_B}}`,
@@ -429,16 +429,16 @@ export function springB23Proofs({key, book, rules, card, step}) {
       r`K_{sh}\approx1.05406`));
 
   add(3, [
-    r`I_{p,\max}=\textcolor{#1d4e89}{c_{\max}}\sqrt2\cdot \textcolor{#087066}{K_{\rm sh}}\cdot \textcolor{#733b94}{I_B}`,
-    r`I_{p,\max}=\textcolor{#1d4e89}{1.1}\sqrt2\cdot \textcolor{#087066}{1.05406}\cdot \textcolor{#733b94}{12.5383}`
+    r`I_{p,\max}=\sqrt2\cdot \textcolor{#1d4e89}{I_{B,\max}}\cdot \textcolor{#087066}{K_{\rm sh}}`,
+    r`I_{p,\max}=\sqrt2\cdot \textcolor{#1d4e89}{13.7921}\cdot \textcolor{#087066}{1.05406}`
   ], book + "11 ו־13 · זרם הלם מרבי",
-    step("מפרידים בין שלושה גורמים",
-      "הזרם בסעיף ב׳ הוא ערך יעיל במתח נקוב. שורש שתיים מעביר לשיא סינוסי. מקדם ההלם מתחשב ברכיב החולף.",
-      r`I_{p,n}=\sqrt2 K_{sh}\lvert I_B\rvert`,
-      r`\approx18.69\,kA`),
-    step("מתחשבים במתח המרבי פעם אחת",
-      "לבדיקת שיא במתח מוגדל מכפילים גם ב־1.1. אילו התחלנו מזרם קצר מרבי, מקדם זה כבר היה כלול.",
-      r`I_{p,\max}=1.1 I_{p,n}\approx20.56\,kA`));
+    step("לוקחים את הזרם היעיל המרבי מסעיף ב׳",
+      "מקדם המתח 1.1 כבר כלול בזרם. כופלים בשורש שתיים כדי למצוא את שיא הרכיב הסינוסי.",
+      r`\sqrt2\cdot I_{B,\max}=\sqrt2\cdot13.7921`,
+      r`\approx19.505\,kA`),
+    step("עוברים לזרם ההלם",
+      "מקדם ההלם מתחשב ברכיב החולף. כופלים במקדם שמצאנו מטבלה בעמ׳ 13.",
+      r`I_{p,\max}\approx19.505\cdot1.05406\approx20.56\,kA`));
 
   add(3, [
     r`S_{\rm PV}=\frac{\textcolor{#1d4e89}{P_{\rm PV}}}{\textcolor{#087066}{\cos\varphi}}`,

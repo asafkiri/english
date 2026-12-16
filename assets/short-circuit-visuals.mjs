@@ -1,4 +1,4 @@
-import {summerB26} from './concepts-summer-b-2026.mjs?v=ring3';
+import {summerB26} from './concepts-summer-b-2026.mjs?v=max1';
 import {svg,wire,box,t,dot,ink,muted,green,blue,red,mint,pale,dash,tag,vec,arrow,bars} from './concepts-summer-2026.mjs';
 
 // All crops use original page 5 coordinates (1021 × 1366).
@@ -103,7 +103,7 @@ const pathOf=(fn,x,y)=>Array.from({length:161},(_,n)=>
 
 function timeCursor(scene,part){
   const {p,a}=components(part);
-  const x=m=>23+15.7*m, y=i=>136-.051*i;
+  const x=m=>23+15.7*m, y=i=>136-.047*i;
   const curves=[[p,blue,'מחזורי'],[a,green,'דועך'],[m=>p(m)+a(m),red,'סכום']];
   const plot=wire('M23 39V209M18 136H342',muted,1.3)+[0,5,10,15,20].map(m=>
     wire('M'+x(m)+' 132v8',muted,1.3)+t(x(m),230,m)).join('')+
@@ -137,9 +137,9 @@ function waveform(view,label,b){
   const {p,a,tau}=components(b);
   const isP=['periodic','readP'].includes(view),fn=isP?p:a,col=isP?blue:green;
   const ms=view==='tau'?tau*1000:view.startsWith('read')?15:0;
-  const x=m=>41+14.55*m,y=i=>118-.059*i;
+  const x=m=>41+14.55*m,y=i=>118-.053*i;
   const path=pathOf(fn,x,y);
-  const value=ms===15?(isP?'−1080.2 A':'+195.8 A'):ms?'+237 A':(isP?'−644.3 A':'+644.3 A');
+  const value=(fn(ms)<0?'−':'+')+Math.abs(fn(ms)).toFixed(1)+' A';
   const marker=wire(`M${x(ms)} 39V197`,red,1.6,dash)+dot(x(ms),y(fn(ms)),red);
   const ticks=[0,5,10,15,20].map(m=>t(x(m),221,m,m===ms?red:ink)+wire(`M${x(m)} 114v8`,muted,1.5)).join('');
   return svg(242,label,t(60,22,isP?'iₚ (A)':'iₐ (A)',col)+t(270,22,value,red)+
@@ -170,7 +170,7 @@ function diagram(view,label,parts){
     case 'firstX':return strip(label,'T1','Uk = 10%','13.2 kV','5 MVA','j3.4848 Ω','6 kV  →  13.2 kV');
     case 'series':case 'addThird':return series(view,label);
     case 'lineZ':case 'totalZ':case 'polar':return impedance(view,label);
-    case 'current':return strip(label,'U','Z = 8.5688 Ω','I','13,200 V','889.39 A','U ÷ √3 ÷ |Z|');
+    case 'current':return strip(label,'1.1 × Uₙ','|Z| = 8.5688 Ω','Iₖ,max','14,520 V','978.33 A','1.1 × 13,200 ÷ √3 ÷ |Z|');
     case 'table':case 'locate':case 'fraction':case 'interpolate':return lookup(view,label);
     case 'phase':case 'rotation':return phase(view,label);
     case 'time':return svg(145,label,t(180,25,'20 ms',ink)+wire('M28 39v9H332v-9')+
@@ -178,14 +178,14 @@ function diagram(view,label,parts){
       trace('M28 101H256',red,4)+t(142,129,'15 ms',red)+t(294,129,'5 ms',muted));
     case 'periodic':case 'tau':case 'transient':case 'readP':case 'readA':return waveform(view,label,parts.ב);
     case 'thirdX':return strip(label,'T3','Uk = 8%','13.2 kV','2.5 MVA','j5.57568 Ω','13.2 kV  →  0.4 kV');
-    case 'high':return svg(146,label,bars([['C',889.39,'889.39 A'],['D′',542.76,'542.76 A']],900)+center(136,'13.2 kV'));
+    case 'high':return svg(146,label,bars([['C',978.33,'978.33 A'],['D′',597.04,'597.04 A']],1000)+center(136,'13.2 kV'));
     case 'ratioD':return strip(label,'C','13,200 ÷ 400','D','13.2 kV','0.4 kV','K = 33');
-    case 'low':return strip(label,'13.2 kV','I × 33','400 V','542.76 A','17,911 A','542.76 × 33 ≈ 17,911');
-    case 'maximum':return svg(158,label,bars([['Uₙ',17.911,'17.91 kA'],['1.1 Uₙ',19.702,'19.70 kA']],21)+center(142,'D  ·  400 V'));
+    case 'low':return strip(label,'13.2 kV','I × 33','400 V','597.04 A','19,702 A','597.04 × 33 ≈ 19,702');
+    case 'maximum':return strip(label,'A','D  ·  400 V','kA','19,702 A','19.70 kA','19,702 ÷ 1,000 ≈ 19.70');
     case 'rating':return svg(160,label,bars([['צפוי',19.702,'19.70 kA'],['דירוג',25,'25 kA']],25,19.702)+center(139,'400 V  ·  25 kA > 19.70 kA'));
     case 'single':case 'twins':case 'product':return twins(view,label);
     case 'half':return svg(152,label,bars([['|Z₁|',10.11273,'10.113 Ω'],['|Zeq|',5.05637,'5.056 Ω']],10.2)+center(137,'Zeq = Z₁ ÷ 2'));
-    case 'both':return svg(158,label,bars([['פתוח',889.39,'889.39 A'],['סגור',1507.21,'1507.21 A']],1510)+center(139,'C  ·  13.2 kV'));
+    case 'both':return svg(158,label,bars([['פתוח',978.33,'978.33 A'],['סגור',1657.93,'1657.93 A']],1660)+center(139,'C  ·  13.2 kV'));
     default:throw Error('Missing short-circuit view '+view);
   }
 }

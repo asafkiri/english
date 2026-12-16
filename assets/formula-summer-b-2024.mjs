@@ -317,14 +317,14 @@ export function summerB24Proofs({key, book, rules, card, step}) {
         r`Z_A=i\frac{22^2}{500}+Z_T\approx0.284706+3.103294i\,\Omega`)));
 
   add(4, [
-    r`\underline I_{k,A}=\frac{U}{\sqrt3\cdot(Z_A)}`,
-    r`\underline I_{k,A}=\frac{22}{\sqrt3\cdot(0.284706+3.103294i)}`
-  ], card(book + '11 · קצר תלת־מופעי סימטרי',
-    step('עוברים למופע אחד', 'עכבת המסלול מחושבת למופע. מחלקים את המתח הקווי בשורש שלוש. בשאלה משתמשים במתח הנקוב, עם מקדם מתח 1.',
-        r`U_{ph}=22/\sqrt3\,\mathrm{kV}`) +
+    r`\underline I_{k,A}=\frac{1.1\cdot U}{\sqrt3\cdot(Z_A)}`,
+    r`\underline I_{k,A}=\frac{1.1\cdot 22}{\sqrt3\cdot(0.284706+3.103294i)}`
+  ], card(book + '11 · זרם קצר תלת־מופעי מרבי',
+    step('עוברים למופע אחד', 'לפי שיטת הקורס, כשאין הוראה אחרת משתמשים במקדם מתח 1.1. מכפילים את המתח השלוב ב־1.1 ומחלקים בשורש שלוש. את העכבות מחשבים במתח נקוב.',
+        r`U_{ph,\max}=\frac{1.1\cdot22}{\sqrt3}\,\mathrm{kV}`) +
     step('מפעילים חוק אוהם', 'מחלקים בעכבה המרוכבת עד פס A. ק״ו חלקי אוהם נותן קילו־אמפר.',
-        r`I_{k,A}=\frac{22/\sqrt3}{0.284706+3.103294i}`,
-        r`\lvert I_{k,A}\rvert\approx4.076\,\mathrm{kA}`)));
+        r`I_{k,A}=\frac{1.1\cdot22}{\sqrt3(0.284706+3.103294i)}`,
+        r`\lvert I_{k,A}\rvert\approx4.483\,\mathrm{kA}`)));
 
   add(4, [
     r`k=1000\left(\frac{U_B}{U_A}\right)^2`,
@@ -367,20 +367,20 @@ export function summerB24Proofs({key, book, rules, card, step}) {
         r`Z_1=Z_L+(0.8+4.96i)`)));
 
   add(4, [
-    r`\underline I_{k,B}=\frac{U}{\sqrt3\cdot(Z_0+Z_1)}`,
-    r`\underline I_{k,B}=\frac{400}{\sqrt3\cdot\left(\begin{aligned}&0.094118+1.025882i\\&{}+0.998347+5.026116i\end{aligned}\right)}`,
-    r`\underline I_{k,B}=\frac{U}{\sqrt3\cdot(Z_0+Z_{12})}`,
-    r`\underline I_{k,B}=\frac{400}{\sqrt3\cdot\left(\begin{aligned}&0.094118+1.025882i\\&{}+0.502739+2.296534i\end{aligned}\right)}`,
-    r`\underline I_{k,B}=\frac{U}{\sqrt3\cdot(Z_0+Z_p)}`,
-    r`\underline I_{k,B}=\frac{400}{\sqrt3\cdot\left(\begin{aligned}&0.094118+1.025882i\\&{}+0.356697+1.708566i\end{aligned}\right)}`
+    r`\underline I_{k,B}=\frac{1.1\cdot U}{\sqrt3\cdot(Z_0+Z_1)}`,
+    r`\underline I_{k,B}=\frac{1.1\cdot 400}{\sqrt3\cdot\left(\begin{aligned}&0.094118+1.025882i\\&{}+0.998347+5.026116i\end{aligned}\right)}`,
+    r`\underline I_{k,B}=\frac{1.1\cdot U}{\sqrt3\cdot(Z_0+Z_{12})}`,
+    r`\underline I_{k,B}=\frac{1.1\cdot 400}{\sqrt3\cdot\left(\begin{aligned}&0.094118+1.025882i\\&{}+0.502739+2.296534i\end{aligned}\right)}`,
+    r`\underline I_{k,B}=\frac{1.1\cdot U}{\sqrt3\cdot(Z_0+Z_p)}`,
+    r`\underline I_{k,B}=\frac{1.1\cdot 400}{\sqrt3\cdot\left(\begin{aligned}&0.094118+1.025882i\\&{}+0.356697+1.708566i\end{aligned}\right)}`
   ], card(book + '11–13 · חוק אוהם לקצר בפס B',
     step('מה משותף לכל המסלולים?', 'כל הזרם עובר בעכבת המקור והשנאי הראשי. מוסיפים אותה פעם אחת בטור לשקול הענפים שמזינים את הקצר במצב הנתון.',
         r`Z_{tot}=Z_0+Z_{branches}`) +
     step('בוחרים את השקול לפי מצב המפסקים', 'בסעיף ב׳ פועל ענף 1. בג׳ מחברים את 1 ו־2 במקביל. בד׳ כל שלושת הענפים במקביל.',
         r`Z_{branches}=Z_1,\quad Z_{12},\quad Z_p`) +
-    step('מחלקים מתח מופע בעכבה', 'משתמשים במתח נקוב. וולט חלקי מיליאוהם נותן קילו־אמפר. הזרמים לפי סדר המצבים עולים כי הוספנו מסלולים.',
-        r`I_{k,B}=\frac{400/\sqrt3}{Z_{tot}}`,
-        r`\lvert I_{k,B}\rvert\approx37.55,\ 68.41,\ 83.33\,\mathrm{kA}`)));
+    step('מחלקים מתח מופע בעכבה', 'בכל מצב כופלים את המתח הנקוב ב־1.1 פעם אחת. וולט חלקי מיליאוהם נותן קילו־אמפר. הזרמים לפי סדר המצבים עולים כי הוספנו מסלולים.',
+        r`I_{k,B}=\frac{1.1\cdot400}{\sqrt3\cdot Z_{tot}}`,
+        r`\lvert I_{k,B}\rvert\approx41.31,\ 75.26,\ 91.66\,\mathrm{kA}`)));
 
   add(4, [
     r`Z_{12}=\frac{1}{\begin{aligned}&\frac{1}{Z_1}\\[5pt]&{}+\frac{1}{Z_2}\end{aligned}}`,
@@ -411,13 +411,13 @@ export function summerB24Proofs({key, book, rules, card, step}) {
 
   add(4, [
     r`\lvert I_{Q12}\rvert=\lvert I_k\rvert\cdot\left|\frac{Z_p}{Z_{23}}\right|`,
-    r`\lvert I_{Q12}\rvert=83.3309\cdot\left|\frac{0.356697+1.708566i}{0.553951+2.588292i}\right|`
+    r`\lvert I_{Q12}\rvert=91.6640\cdot\left|\frac{0.356697+1.708566i}{0.553951+2.588292i}\right|`
   ], card('שאלון 90624 · איור שאלה 4ד׳ · חלוקת זרם והשוואה לגבול התרמי',
     step('איזה זרם חוצה את המקשר?', 'בדרך לקצר ב־B, ענפים 2 ו־3 עוברים דרך המקשר. ענף 1 מגיע ישירות. המתח על קבוצת הענפים שווה לזרם הכולל כפול העכבה המקבילה.',
         r`V_p=I_k Z_p`) +
-    step('מחלקים בעכבת ענפים 2 ו־3', 'מציבים את המתח שמצאנו בחוק אוהם ורק אז לוקחים גודל.',
+    step('מחלקים בעכבת ענפים 2 ו־3', 'מציבים את המתח שמצאנו בחוק אוהם ורק אז לוקחים גודל. הזרם הכולל כבר כולל את מקדם המתח 1.1.',
         r`I_{Q12}=\frac{V_p}{Z_{23}}=I_k\frac{Z_p}{Z_{23}}`,
-        r`\lvert I_{Q12}\rvert\approx54.95\,\mathrm{kA}>35.36\,\mathrm{kA}`)));
+        r`\lvert I_{Q12}\rvert\approx60.44\,\mathrm{kA}>35.36\,\mathrm{kA}`)));
 
 
   // Daily load curve

@@ -64,19 +64,19 @@ export function springB22Proofs({key, book, rules, card, step}) {
       r`Z_{ph}=57/2=28.5\,\mathrm{m\Omega}`));
 
   add(1, [
-    r`I_{k2}=\frac{U_L}{2Z_{ph}},\quad I_{k3}=\frac{U_L}{\sqrt3 Z_{ph}}`
-  ], book + "11 · השוואת קצר דו־מופעי לקצר תלת־מופעי",
-    step("קצר בין שני מופעים",
-      "מתח שלוב דוחף זרם דרך שתי עכבות מופע בטור. לפי חוק אוהם מחלקים את המתח בסכומן.",
-      r`I_{k2}=U_L/(2Z_{ph})`),
+    r`I_{k,max}=\frac{1.1\cdot400}{\sqrt3\cdot28.5}\approx8.91\,kA`
+  ], book + "11 · זרם קצר מרבי לפי עכבת המופע שנמדדה",
+    step("מהו מתח המקור לחישוב המרבי?",
+      "לפי שיטת הקורס מכפילים את המתח הנקוב המשוער של 400 וולט ב־1.1. מחלקים בשורש שלוש למעבר למתח מופע.",
+      r`U_{ph,max}=1.1\cdot400/\sqrt3`),
     step("קצר מאוזן בשלושת המופעים",
-      "אפשר לחשב כל מופע לחוד. על עכבה אחת פועל מתח מופע, שמקבלים בחלוקה בשורש שלוש.",
-      r`I_{k3}=\frac{U_L/\sqrt3}{Z_{ph}}`));
+      "מחלקים בעכבת מופע יחיד. וולט חלקי מיליאוהם נותן קילו־אמפר.",
+      r`I_{k,max}=\frac{1.1\cdot400}{\sqrt3\cdot28.5}\approx8.91\,\mathrm{kA}`));
 
   add(1, [
     r`I_{k3}=\frac{2}{\sqrt3}\textcolor{#1d4e89}{I_{k2}}`,
     r`=\frac{2}{\sqrt3}\cdot\textcolor{#1d4e89}{6.98}=8.06\,kA`
-  ], book + "11 · מעבר בין שני זרמי קצר",
+  ], book + "11 · מעבר בין שני זרמי קצר בתנאי המדידה",
     step("מחלקים את הביטויים",
       "משתמשים באותו מתח שלוב ובאותה עכבת מופע. כפל בהופכי מבטל את שני הגדלים המשותפים.",
       r`\frac{I_{k3}}{I_{k2}}=\frac{U_L}{\sqrt3 Z_{ph}}\frac{2Z_{ph}}{U_L}`),
@@ -518,16 +518,16 @@ export function springB22Proofs({key, book, rules, card, step}) {
       r`=56.35\,\Omega`));
 
   add(3, [
-    r`I_{kA}=\frac{U_{ph,A}}{\textcolor{#1d4e89}{X'_{G,A}}+\textcolor{#087066}{X_1}}`,
-    r`=\frac{92953.39}{\textcolor{#1d4e89}{39.445}+\textcolor{#087066}{56.35}}=970.34\,A`
+    r`I_{kA}=\frac{1.1\cdot U_{ph,A}}{\textcolor{#1d4e89}{X'_{G,A}}+\textcolor{#087066}{X_1}}`,
+    r`=\frac{1.1\cdot92953.39}{\textcolor{#1d4e89}{39.445}+\textcolor{#087066}{56.35}}=1067.37\,A`
   ], book + "11–13 · מסלול הקצר לפס A",
     step("מי מזין את הקצר?",
       "לפי האיור הגנרטור הוא המקור היחיד. הדרך לפס A עוברת דרך השנאי הראשון. השנאי השני מוביל לפס אחר ואין מאחוריו מקור נוסף במודל.<svg role=\"img\" aria-label=\"הקצר בכל פס מוזן דרך הגנרטור ורק דרך השנאי המחובר לאותו פס\" viewBox=\"0 0 300 130\" direction=\"ltr\" style=\"display:block;width:100%;max-width:330px;height:auto;background:white;margin:.65em auto\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16 65H47M109 65H142V28H176M142 65V101H176M230 28H262M230 101H262\" fill=\"none\" stroke=\"#213d59\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M47 48H109V82H47ZM176 11H230V45H176Z\" fill=\"none\" stroke=\"#007465\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M176 84H230V118H176Z\" fill=\"none\" stroke=\"#a04613\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"142\" cy=\"65\" r=\"4\" fill=\"#19334f\"/><circle cx=\"262\" cy=\"28\" r=\"4\" fill=\"#19334f\"/><circle cx=\"262\" cy=\"101\" r=\"4\" fill=\"#19334f\"/><text x=\"77\" y=\"70\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">G</text><text x=\"203\" y=\"33\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">T1</text><text x=\"203\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">T2</text><text x=\"278\" y=\"33\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">A</text><text x=\"278\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">B</text></svg>",
       r`X_A=X'_{G,A}+X_1`),
     step("מחלקים מתח מופע בהיגב הכולל",
-      "שתי העכבות כבר בצד 161 קילו־וולט ושתיהן היגביות. מחברים בטור ומחשבים את גודל זרם הקצר המתמיד.",
-      r`I_{kA}=\frac{92953.39}{39.445+56.35}`,
-      r`\approx970.34\,\mathrm A`));
+      "שתי העכבות כבר בצד 161 קילו־וולט ושתיהן היגביות. מחברים בטור. בחישוב המרבי לפי שיטת הקורס כופלים את מתח המופע ב־1.1.",
+      r`I_{kA}=\frac{1.1\cdot92953.39}{39.445+56.35}`,
+      r`\approx1067.37\,\mathrm A`));
 
   add(3, [
     r`X'_{G,B}=0.20125(720/11500)^2`,
@@ -566,16 +566,16 @@ export function springB22Proofs({key, book, rules, card, step}) {
       r`X_2=0.0114048\,\Omega=11.4048\,\mathrm{m\Omega}`));
 
   add(3, [
-    r`I_{kB}=\frac{415.692}{\textcolor{#1d4e89}{0.78887}+\textcolor{#087066}{11.4048}}`,
-    r`=34.091\,kA`
+    r`I_{kB}=\frac{1.1\cdot415.692}{\textcolor{#1d4e89}{0.78887}+\textcolor{#087066}{11.4048}}`,
+    r`=37.500\,kA`
   ], book + "11–13 · מסלול הקצר לפס B",
     step("מחברים רק את הרכיבים בדרך",
       "מהגנרטור לקצר ב־B עוברים דרך השנאי השני. שני ההיגבים מבוטאים בצד 720 וולט ובמילי־אוהם.<svg role=\"img\" aria-label=\"הקצר בכל פס מוזן דרך הגנרטור ורק דרך השנאי המחובר לאותו פס\" viewBox=\"0 0 300 130\" direction=\"ltr\" style=\"display:block;width:100%;max-width:330px;height:auto;background:white;margin:.65em auto\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16 65H47M109 65H142V28H176M142 65V101H176M230 28H262M230 101H262\" fill=\"none\" stroke=\"#213d59\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M47 48H109V82H47ZM176 11H230V45H176Z\" fill=\"none\" stroke=\"#007465\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M176 84H230V118H176Z\" fill=\"none\" stroke=\"#a04613\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"142\" cy=\"65\" r=\"4\" fill=\"#19334f\"/><circle cx=\"262\" cy=\"28\" r=\"4\" fill=\"#19334f\"/><circle cx=\"262\" cy=\"101\" r=\"4\" fill=\"#19334f\"/><text x=\"77\" y=\"70\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">G</text><text x=\"203\" y=\"33\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">T1</text><text x=\"203\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">T2</text><text x=\"278\" y=\"33\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">A</text><text x=\"278\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">B</text></svg>",
       r`X_B=X'_{G,B}+X_2`,
       r`\approx12.19367\,\mathrm{m\Omega}`),
     step("למה התוצאה בקילו־אמפר?",
-      "וולט חלקי מילי־אוהם נותן אלפי אמפר. שומרים את הזרם הזה לבדיקת החימום בזמן קצר.",
-      r`I_{kB}=\frac{415.692}{12.19367}\approx34.091\,\mathrm{kA}`));
+      "וולט חלקי מילי־אוהם נותן אלפי אמפר. את זרם הקצר שכבר כולל 1.1 מעבירים ישירות לבדיקת החימום.",
+      r`I_{kB}=\frac{1.1\cdot415.692}{12.19367}\approx37.500\,\mathrm{kA}`));
 
   add(3, [
     r`A_2=2\cdot200\cdot10=4000\,mm^2`,
@@ -599,8 +599,8 @@ export function springB22Proofs({key, book, rules, card, step}) {
       r`3590<4009.38<4310`));
 
   add(3, [
-    r`A_{th}=\frac{\textcolor{#1d4e89}{I_k}\sqrt{\textcolor{#087066}{t}}}{k}=\frac{\textcolor{#1d4e89}{34091}\sqrt{\textcolor{#087066}{3}}}{155}`,
-    r`=380.95\,mm^2<4000\,mm^2`
+    r`A_{th}=\frac{\textcolor{#1d4e89}{I_k}\sqrt{\textcolor{#087066}{t}}}{k}=\frac{\textcolor{#1d4e89}{37500}\sqrt{\textcolor{#087066}{3}}}{155}`,
+    r`\approx419.04\,mm^2<4000\,mm^2`
   ], book + "14 · עמידות תרמית של הפסים",
     step("למה הזמן בתוך שורש?",
       "במודל החימום הקצר בודקים זרם בריבוע כפול זמן מול יכולת החתך. בגבול מוציאים שורש משני האגפים ומחלקים במקדם החומר.",
@@ -608,31 +608,31 @@ export function springB22Proofs({key, book, rules, card, step}) {
       r`A_{\rm th}=I_k\sqrt t/k`),
     step("מציבים את זרם התקלה באמפר",
       "שלוש שניות והמקדם 155 נתונים בשאלה. בהנחת חלוקה שווה משווים את הדרישה הכוללת לשטח שני הפסים במופע.",
-      r`A_{\rm th}\approx380.95\,\mathrm{mm^2}`,
-      r`380.95<4000`));
+      r`A_{\rm th}\approx419.04\,\mathrm{mm^2}`,
+      r`419.04<4000`));
 
   add(3, [
-    r`I_{k,max}=1.1\cdot34090.82\approx37500\,A`
-  ], book + "11 · בדיקה נוספת במתח מרבי",
+    r`I_{kB,n}=\frac{720/\sqrt3}{0.01219367}\approx34090.82\,A`
+  ], book + "11 · השוואה למתח נקוב בלבד",
     step("מה משתנה בבדיקה הנוספת?",
-      "במסלול הקצר משאירים את אותה עכבה ומגדילים את המתח לפי מקדם 1.1. מחוק אוהם הזרם גדל בדיוק באותו יחס.",
-      r`I'=\frac{1.1U_{ph}}{Z}=1.1I`),
+      "בשורת ההשוואה נשארים באותה עכבה ומציבים מתח נקוב. הערך המרבי שבסעיף ב׳ גדול ממנו פי 1.1.",
+      r`I_{kB,n}=\frac{U_{ph}}{Z}`),
     step("מיישמים על הקצר ב־B",
-      "זה תרחיש נוסף לבדיקת החימום. חישוב הזרם המתמיד בסעיף ב׳ נעשה במתח נקוב.",
-      r`I'_{kB}\approx1.1\cdot34090.82`,
-      r`\approx37500\,\mathrm A`));
+      "לשם השוואה משתמשים במתח מופע של 415.692 וולט ובעכבה באוהם.",
+      r`I_{kB,n}\approx(720/\sqrt3)/0.01219367`,
+      r`\approx34090.82\,\mathrm A`));
 
   add(3, [
-    r`A_{th,max}=\frac{1.1\cdot34090.82\sqrt3}{155}`,
-    r`\approx419.04\,mm^2<4000\,mm^2`
-  ], book + "11 ו־14 · חתך תרמי במתח מרבי",
+    r`A_{th,n}=\frac{34090.82\sqrt3}{155}`,
+    r`\approx380.95\,mm^2<4000\,mm^2`
+  ], book + "11 ו־14 · חתך תרמי במתח נקוב להשוואה",
     step("מה נשאר קבוע?",
-      "אותן שלוש שניות ואותו מקדם חומר. לכן הדרישה לשטח גדלה ביחס ישר לזרם, כלומר בעשרה אחוזים.",
-      r`A'_{\rm th}=\frac{1.1I_k\sqrt3}{155}`),
+      "אותן שלוש שניות ואותו מקדם חומר. הדרישה לשטח משתנה ביחס ישר לזרם. במתח נקוב היא קטנה יותר.",
+      r`A_{th,n}=\frac{I_{kB,n}\sqrt3}{155}`),
     step("משווים לשטח שנבחר",
       "גם בתרחיש הזה החתך הזמין גדול מהנדרש מבחינה תרמית. שומרים את זרם הקצר לפני עיגול עד סוף החישוב.",
-      r`A'_{\rm th}\approx419.04\,\mathrm{mm^2}`,
-      r`419.04<4000`));
+      r`A_{th,n}\approx380.95\,\mathrm{mm^2}`,
+      r`380.95<4000`));
 
   add(4, [
     r`Q_C=2\cdot20+2\cdot10=60\,kvar`

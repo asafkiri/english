@@ -115,16 +115,25 @@ test('short-circuit coupler carries the sum of remote branches with one shared s
   const za=[22**2/34*.02,22**2/500+22**2/34*.15];
   const k=1000*(.4/22)**2,z0=scale(za,k),line=scale([.6,.2],k);
   const branches=[[2,6.2],[2,5.2],[1.6,6.6]].map(([sn,ux])=>add(line,scale([1,ux],1000*.4**2/sn/100)));
-  const fault=zs=>div([400/Math.sqrt(3),0],add(z0,parallel(zs)));
+  const fault=zs=>div([1.1*400/Math.sqrt(3),0],add(z0,parallel(zs)));
   const one=fault([branches[0]]),two=fault(branches.slice(0,2)),all=fault(branches);
   const zp=parallel(branches),coupler=div(mul(all,zp),parallel(branches.slice(1)));
-  close(22/Math.sqrt(3)/mag(za),4.075858319339248);
-  close(mag(one),37.55239883075726);
-  close(mag(two),68.41449016599928);
-  close(mag(all),83.33094163774219);
-  close(mag(coupler),54.94943587325009);
+  const atA=1.1*22/Math.sqrt(3)/mag(za);
+  close(atA,4.483444151273174);
+  close(mag(one),41.30763871383299);
+  close(mag(two),75.2559391825992);
+  close(mag(all),91.6640358015164);
+  close(mag(coupler),60.444379460575085);
   assert.ok(mag(coupler)<mag(all) && mag(coupler)>25*Math.sqrt(3/1.5));
-  for(const v of [mag(one),mag(two),mag(coupler)])hasFinal(4,v);
+  hasFinal(4,atA,3);
+  for(const v of [mag(one),mag(two),mag(all),mag(coupler)]){
+    hasFinal(4,v);
+    assert.ok(teaching(4).includes(v.toFixed(4)));
+  }
+  assert.ok(teaching(4).includes((mag(coupler)**2*1.5).toFixed(2)));
+  assert.ok(teaching(4).includes(mag(sub(all,coupler)).toFixed(4)));
+  assert.equal(solution(4).split('1.1 × 400 ÷ (√3').length-1,3);
+  assert.equal(solution(4).split('1.1 × 22 ÷ (√3').length-1,1);
   assert.match(teaching(4),/Q12/);
   assert.match(teaching(4),/Q23/);
   assert.match(solution(4),/Q1 נשאר סגור/);

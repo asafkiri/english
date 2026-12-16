@@ -1,6 +1,6 @@
 // Spring B 97162. Match point names, assumptions and page references to this paper.
-import {reviewPaper,source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=review25';
-import {b,frame,dash,delta,side,selectivity,feedStates,floating,itReference,neutralHelp,banks,losses} from './concepts-spring-b-2025.mjs?v=review25';
+import {reviewPaper,source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=max1';
+import {b,frame,dash,delta,side,selectivity,feedStates,floating,itReference,neutralHelp,banks,losses} from './concepts-spring-b-2025.mjs?v=max1';
 
 const ref=(n,part,...lines)=>source('איפה בשאלה?',
   'שאלון 97162 · אביב 2025 מועד ב׳ · שאלה '+n+' · '+part+' · עמ׳ '+(n+1)+' בשאלון.',...lines);

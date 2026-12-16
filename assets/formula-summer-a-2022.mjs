@@ -263,17 +263,17 @@ export function summerA22Proofs({key, book, rules, card, step}) {
       r`X_s=\frac{24^2}{400}=1.44\,\Omega`));
 
   add(3, [
-    r`I_{kB}=\frac{\textcolor{#1d4e89}{U_A}}{\sqrt3\left(j\textcolor{#087066}{X_s}+\textcolor{#733b94}{L_1}\cdot \textcolor{#994910}{(r_0+jx_0)}\right)}`,
-    r`I_{kB}=\frac{\textcolor{#1d4e89}{24}}{\sqrt3\left(j\textcolor{#087066}{1.44}+\textcolor{#733b94}{8}\cdot \textcolor{#994910}{(0.2+0.3i)}\right)}`
+    r`I_{kB}=\frac{1.1\cdot\textcolor{#1d4e89}{U_A}}{\sqrt3\left(j\textcolor{#087066}{X_s}+\textcolor{#733b94}{L_1}\cdot \textcolor{#994910}{(r_0+jx_0)}\right)}`,
+    r`I_{kB}=\frac{1.1\cdot\textcolor{#1d4e89}{24}}{\sqrt3\left(j\textcolor{#087066}{1.44}+\textcolor{#733b94}{8}\cdot \textcolor{#994910}{(0.2+0.3i)}\right)}`
   ], book + "11–13 · קצר תלת־מופעי ב־B",
     step("אילו עכבות בדרך לקצר?",
       "מהמקור עד B עוברים גם שמונה קילומטר של קו. כופלים באורך ומחברים בטור לעכבת המקור.",
       r`Z_B=j1.44+8(0.2+j0.3)`,
       r`Z_B=1.6+j3.84\,\Omega`),
     step("חוק אוהם למופע",
-      "מחלקים את מתח המופע בעכבה כולה. הסוגריים במכנה חשובים במחשבון. לזרם היעיל המבוקש לוקחים גודל.",
-      r`I_{kB}=\frac{24/\sqrt3}{1.6+j3.84}`,
-      r`\lvert I_{kB}\rvert\approx3.33\,\mathrm{kA}`));
+      "בשיטת הקורס מניחים ש־24 ק״ו הוא מתח הבסיס לחישוב ב־B. כופלים ב־1.1 ומחלקים בשורש שלוש ובעכבה כולה. לזרם היעיל המבוקש לוקחים גודל.",
+      r`I_{kB}=\frac{1.1\cdot24/\sqrt3}{1.6+j3.84}`,
+      r`\lvert I_{kB}\rvert\approx3.664\,\mathrm{kA}`));
 
   add(3, [
     r`Z'_B=1000\cdot \textcolor{#1d4e89}{Z_B}\left(\frac{\textcolor{#087066}{U_2}}{\textcolor{#733b94}{U_1}}\right)^2`,
@@ -297,7 +297,7 @@ export function summerA22Proofs({key, book, rules, card, step}) {
       "אם יחס הליפופים נשאר כפי שנקוב על השנאי, גם מתח הריקם המשני משתנה ביחס ישר למתח הראשוני. בריקם מזניחים את מפלי המתח.",
       r`U_{D,0}/U_A=0.4/22`),
     step("למה מתקבל יותר מ־400 וולט?",
-      "מזינים ב־24 קילו־וולט במקום הערך הנקוב 22. זו החלופה המוצגת בנפרד. בחישוב הראשי נלקח המתח הנקוב ב־D.",
+      "מזינים ב־24 קילו־וולט במקום הערך הנקוב 22. זו החלופה המוצגת בנפרד. בחישוב הראשי ב־D משתמשים במקדם 1.1 על 400 וולט נקובים, כלומר ב־440 וולט.",
       r`U_{D,0}=400\frac{24}{22}\approx436.36\,\mathrm V`));
 
   add(3, [
@@ -337,7 +337,7 @@ export function summerA22Proofs({key, book, rules, card, step}) {
 
   add(3, [
     r`Z_T=\frac{\textcolor{#1d4e89}{U_2}^2}{100\cdot \textcolor{#087066}{S_n}}\left(\textcolor{#733b94}{u_r}+j\sqrt{\textcolor{#994910}{u_k}^2-\textcolor{#733b94}{u_r}^2}\right)`,
-    r`Z_T=\frac{\textcolor{#1d4e89}{400}^2}{100\cdot \textcolor{#087066}{400}}\left(\textcolor{#733b94}{1.2}+j\sqrt{\textcolor{#994910}{4.4}^2-\textcolor{#733b94}{1.2}^2}\right)`
+    r`\begin{aligned}Z_T&=\frac{\textcolor{#1d4e89}{400}^2}{100\cdot \textcolor{#087066}{400}}\\&{}\cdot\left(\textcolor{#733b94}{1.2}+j\sqrt{\textcolor{#994910}{4.4}^2-\textcolor{#733b94}{1.2}^2}\right)\end{aligned}`
   ], book + "12 · חיבור רכיבי עכבת שנאי אחד",
     step("מתח וזרם לפי חוק אוהם",
       "מחלקים את מתח הקצר למופע בזרם הנקוב. בהצבת הזרם מצטמצמים שני גורמי שורש שלוש.",
@@ -373,23 +373,23 @@ export function summerA22Proofs({key, book, rules, card, step}) {
       r`Z_D=Z'_B+Z_{\parallel}`));
 
   add(3, [
-    r`I_{kD}=\frac{\textcolor{#1d4e89}{U_D}}{\sqrt3\cdot \textcolor{#087066}{Z_D}}`,
-    r`I_{kD}=\frac{\textcolor{#1d4e89}{400}}{\sqrt3\cdot \textcolor{#087066}{(5.85290+12.23583i)}}`
+    r`I_{kD}=\frac{1.1\cdot\textcolor{#1d4e89}{U_D}}{\sqrt3\cdot \textcolor{#087066}{Z_D}}`,
+    r`I_{kD}=\frac{1.1\cdot\textcolor{#1d4e89}{400}}{\sqrt3\cdot \textcolor{#087066}{(5.85290+12.23583i)}}`
   ], book + "11 · קצר בנקודה D",
     step("מחלקים בעכבה השקולה",
-      "בדרך הראשית מניחים מתח שלוב נקוב של 400 וולט. מעבירים למתח מופע. חלוקה במילי־אוהם נותנת ישירות קילו־אמפר.",
-      r`I_{kD}=\frac{400/\sqrt3}{5.85290+j12.23583}`),
+      "מכפילים 400 וולט במקדם המתח המרבי 1.1 ומעבירים למתח מופע. חלוקה במילי־אוהם נותנת ישירות קילו־אמפר.",
+      r`I_{kD}=\frac{1.1\cdot400/\sqrt3}{5.85290+j12.23583}`),
     step("מה אומרת הזווית?",
       "העכבה השראית, ולכן בחלוקה בה מתקבלת זווית זרם שלילית. בנוסחת הזמן מחסרים את זווית העכבה החיובית פעם אחת.",
-      r`I_{kD}\approx17.0264\angle(-64.436^\circ)`));
+      r`I_{kD}\approx18.7291\angle(-64.436^\circ)`));
 
   add(3, [
     r`i_{\rm AC}=\textcolor{#1d4e89}{\sqrt2 I_k}\sin(\textcolor{#087066}{360ft}+\textcolor{#733b94}{\alpha}-\textcolor{#994910}{\varphi_k})`,
-    r`i_{\rm AC}(t)\approx24.079\sin((18t+25.564)^\circ)`
+    r`i_{\rm AC}(t)\approx26.487\sin((18t+25.564)^\circ)`
   ], book + "11 · מהערך היעיל לזרם רגעי",
     step("מה קובע את גובה הגל?",
       "מכפילים את הגודל היעיל בשורש שתיים לקבלת השיא. זווית ההתחלה של הזרם מתקבלת מזווית המתח פחות זווית העכבה.",
-      r`\hat I=\sqrt2 I_k\approx24.079\,\mathrm{kA}`,
+      r`\hat I=\sqrt2 I_k\approx26.487\,\mathrm{kA}`,
       r`\theta_0=90^\circ-64.436^\circ`),
     step("מדוע פעם 360 ופעם 18?",
       "מחזור שלם הוא 360 מעלות. בתדר 50 הרץ עוברים 18,000 מעלות בשנייה, כלומר 18 במילישנייה. בביטוי עם 18 מציבים זמן במילישניות.",
@@ -397,7 +397,7 @@ export function summerA22Proofs({key, book, rules, card, step}) {
       r`\theta=18t_{\rm ms}+25.564^\circ`));
 
   add(3, [
-    r`i_{\rm AC}=\textcolor{#1d4e89}{\sqrt2\cdot17.0264}\sin(\textcolor{#087066}{270^\circ}+\textcolor{#733b94}{90^\circ}-\textcolor{#994910}{64.436^\circ})`
+    r`\begin{aligned}i_{\rm AC}&=\textcolor{#1d4e89}{\sqrt2\cdot18.7291}\\&{}\cdot\sin(\textcolor{#087066}{270^\circ}+\textcolor{#733b94}{90^\circ}-\textcolor{#994910}{64.436^\circ})\end{aligned}`
   ], book + "11 · הצבה אחרי 15 מילישניות",
     step("כמה התקדם הגל?",
       "מחזור נמשך 20 מילישניות. עברו שלושה רבעים ממנו. מכוונים את המחשבון למעלות.",
@@ -405,7 +405,7 @@ export function summerA22Proofs({key, book, rules, card, step}) {
     step("מוסיפים את הזווית ההתחלתית",
       "מקבלים זווית ברביע הרביעי, ולכן הגיוני שהזרם הרגעי שלילי אף שגודל הזרם היעיל חיובי.",
       r`\theta=270^\circ+90^\circ-64.436^\circ`,
-      r`i=24.079\sin\theta\approx-21.72\,\mathrm{kA}`));
+      r`i=26.487\sin\theta\approx-23.89\,\mathrm{kA}`));
 
   add(3, [
     r`\tau=\frac{\textcolor{#1d4e89}{X}}{2\pi\cdot \textcolor{#087066}{f}\cdot \textcolor{#733b94}{R}}`,
@@ -422,26 +422,26 @@ export function summerA22Proofs({key, book, rules, card, step}) {
 
   add(3, [
     r`i_{\rm DC}=-\sqrt2\cdot \textcolor{#1d4e89}{I_k}\sin(\textcolor{#087066}{\alpha}-\textcolor{#733b94}{\varphi_k})\,e^{-\textcolor{#994910}{\dfrac{t}{\tau}}}`,
-    r`i_{\rm DC}(t)\approx-10.390\,e^{-t/6.65445}`
+    r`i_{\rm DC}(t)\approx-11.429\,e^{-t/6.65445}`
   ], book + "11 · תנאי ההתחלה של הרכיב הדועך",
     step("מדוע יש מינוס?",
       "במודל מזניחים את הזרם שקדם לקצר. זרם בסליל רציף, ולכן ברגע הראשון הרכיב הדועך חייב לבטל את הרכיב המחזורי.",
       r`i_{DC}(0)=-i_{AC}(0)`,
-      r`=-24.079\sin25.564^\circ`),
+      r`=-26.487\sin25.564^\circ`),
     step("איך הזרם משתנה?",
       "מכפילים את הערך ההתחלתי בגורם דעיכה. ברגע אפס הגורם שווה לאחת, ואחר כך הוא הולך וקטן.",
       r`i_{DC}(t)=i_{DC}(0)e^{-t/\tau}`));
 
   add(3, [
-    r`i_{\rm DC}=-\sqrt2\cdot \textcolor{#1d4e89}{17.0264}\sin(\textcolor{#087066}{90^\circ}-\textcolor{#733b94}{64.436^\circ})\,e^{-\textcolor{#994910}{\dfrac{15}{6.65445}}}`
+    r`\begin{aligned}i_{\rm DC}&=-\sqrt2\cdot \textcolor{#1d4e89}{18.7291}\\&{}\cdot\sin(\textcolor{#087066}{90^\circ}-\textcolor{#733b94}{64.436^\circ})\\&{}\cdot e^{-\textcolor{#994910}{\dfrac{15}{6.65445}}}\end{aligned}`
   ], book + "11 · הרכיב הדועך לאחר 15 מילישניות",
     step("שומרים על יחידות זמן זהות",
       "המעריך הוא יחס בין זמנים. שני הערכים במילישניות ולכן אפשר לחלק ישירות.",
       r`e^{-15/6.65445}\approx0.105`),
     step("מה נותר מהזרם?",
       "נשארים כעשרה אחוזים מהערך ההתחלתי. הסימן נשמר כי הפונקציה המעריכית חיובית.",
-      r`i_{DC}\approx-10.390\cdot0.105`,
-      r`\approx-1.09\,\mathrm{kA}`));
+      r`i_{DC}\approx-11.429\cdot0.105`,
+      r`\approx-1.20\,\mathrm{kA}`));
 
   add(3, [
     r`W=\frac{\textcolor{#1d4e89}{b}^2\cdot \textcolor{#087066}{h}}{6}`,
@@ -482,20 +482,20 @@ export function summerA22Proofs({key, book, rules, card, step}) {
 
   add(3, [
     r`I_{\rm shock}=\sqrt2\cdot \textcolor{#1d4e89}{K}\cdot \textcolor{#087066}{I_k}`,
-    r`I_{\rm shock}=\sqrt2\cdot \textcolor{#1d4e89}{1.22166}\cdot \textcolor{#087066}{17.0264}`,
-    r`I_{\rm shock}\approx29.416\ \mathrm{kA}`
+    r`I_{\rm shock}=\sqrt2\cdot \textcolor{#1d4e89}{1.22166}\cdot \textcolor{#087066}{18.7291}`,
+    r`I_{\rm shock}\approx32.358\ \mathrm{kA}`
   ], book + "13 · זרם הלם",
     step("מה נותן שורש שתיים?",
       "הזרם שחושב ב־D הוא ערך יעיל. שורש שתיים מעביר לשיא של הרכיב המחזורי.",
-      r`\hat I=\sqrt2\cdot17.0264`),
+      r`\hat I=\sqrt2\cdot18.7291`),
     step("מה מוסיף מקדם ההלם?",
       "המקדם מהטבלה מביא בחשבון את השיא המוגדל בגלל הרכיב הדועך. זה הערך לחישוב הכוח המרבי על הפסים.",
       r`I_{\rm shock}=1.22166\hat I`,
-      r`\approx29.416\,\mathrm{kA}`));
+      r`\approx32.358\,\mathrm{kA}`));
 
   add(3, [
     r`\ell_{\max}=\sqrt{\frac{12\cdot \textcolor{#1d4e89}{\sigma}\cdot \textcolor{#087066}{W}\cdot \textcolor{#733b94}{d}\cdot100}{1.76\cdot \textcolor{#994910}{I_{\rm shock}}^2}}`,
-    r`\ell_{\max}=\sqrt{\frac{12\cdot \textcolor{#1d4e89}{1300}\cdot \textcolor{#087066}{\tfrac86}\cdot \textcolor{#733b94}{15}\cdot100}{1.76\cdot \textcolor{#994910}{29.416}^2}}`
+    r`\ell_{\max}=\sqrt{\frac{12\cdot \textcolor{#1d4e89}{1300}\cdot \textcolor{#087066}{\tfrac86}\cdot \textcolor{#733b94}{15}\cdot100}{1.76\cdot \textcolor{#994910}{32.358}^2}}`
   ], book + "14 · מרחק מרבי לפי מאמץ כפיפה",
     step("מבדילים בין המרחקים",
       "המרחק בין פסים סמוכים הוא 15 ס״מ. המפתח בין מבודדים לאורך הפס הוא הנעלם. בנוסחת הנוסחאון מציבים זרם שיא בקילו־אמפר ואורכים בס״מ.",
@@ -506,7 +506,7 @@ export function summerA22Proofs({key, book, rules, card, step}) {
       r`\ell^2=\frac{12W\sigma\cdot100d}{1.76 I_{\rm shock}^2}`),
     step("בוחרים את השורש החיובי",
       "מציבים מאמץ 1300 ומודול חתך שמונה חלקי שש. אם בוחרים סנטימטרים שלמים מעגלים כלפי מטה ובודקים גם תהודה.",
-      r`\ell_{\max}\approx143.13\,\mathrm{cm}`));
+      r`\ell_{\max}\approx130.12\,\mathrm{cm}`));
 
   add(3, [
     r`J=\frac{\textcolor{#1d4e89}{b}^3\cdot \textcolor{#087066}{h}}{12}`,
@@ -535,14 +535,14 @@ export function summerA22Proofs({key, book, rules, card, step}) {
 
   add(3, [
     r`f_0=\frac{112}{\textcolor{#1d4e89}{\ell}^2}\sqrt{\frac{\textcolor{#087066}{E}\cdot \textcolor{#733b94}{J}}{\textcolor{#994910}{G}}}`,
-    r`f_0=\frac{112}{\textcolor{#1d4e89}{143}^2}\sqrt{\frac{\textcolor{#087066}{1.15\cdot10^6}\cdot \textcolor{#733b94}{\tfrac{8}{12}}}{\textcolor{#994910}{0.0712}}}`
+    r`f_0=\frac{112}{\textcolor{#1d4e89}{130}^2}\sqrt{\frac{\textcolor{#087066}{1.15\cdot10^6}\cdot \textcolor{#733b94}{\tfrac{8}{12}}}{\textcolor{#994910}{0.0712}}}`
   ], book + "15 · בדיקת תהודה",
     step("מה קובע את התדר העצמי?",
       "משתמשים בנוסחת התנודות שבנוסחאון. פס קשיח יותר רוטט מהר יותר. הגדלת המסה או המפתח מורידה את התדר. המקדם 112 מתאים למודל וליחידות הרשומות שם.",
       r`f_0=\frac{112}{\ell^2}\sqrt{\frac{EJ}{G}}`),
     step("בודקים את המפתח שנבחר",
-      "מציבים 143 ס״מ ואת מודול האלסטיות הנתון בשאלה. משווים לתחומים סביב 50 ו־100 הרץ, עשרה אחוזים לכל צד. התוצאה מחוץ לשניהם.",
-      r`f_0\approx17.97\,\mathrm{Hz}`));
+      "מציבים 130 ס״מ ואת מודול האלסטיות הנתון בשאלה. משווים לתחומים סביב 50 ו־100 הרץ, עשרה אחוזים לכל צד. התוצאה מחוץ לשניהם.",
+      r`f_0\approx21.75\,\mathrm{Hz}`));
 
   add(5, [
     r`\ell=60/5=12\,\mathrm{km}`,

@@ -117,7 +117,7 @@ test('only the two feeder branches are halved by the coupler',()=>{
   const branch=add(scale([4,8],1000*(.4/22)**2),scale([.015,.04],400**2/630));
   const z=add(common,branch),open=400/root3/mag(z),closed=400/root3/mag(add(common,scale(branch,.5)));
   const peak=Math.SQRT2*(1.7-z[0]/z[1])*open;
-  contains(7,...[open,1.1*open,closed,1.1*closed,peak,1.1*peak,(closed/open)**2].map(v=>fixed(v)));
+  contains(7,...[open,1.1*open,1.1*closed,1.1*peak,(closed/open)**2].map(v=>fixed(v)));
 });
 test('solar reduces grid import but raises average correction for unity inverter PF',()=>{
   const p=870000/8760,q=550000/8760,k=tanPhi(.92);

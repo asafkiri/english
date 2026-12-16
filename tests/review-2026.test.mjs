@@ -63,8 +63,8 @@ test('both readings of the far lamp propagate through the same illuminance calcu
 });
 
 test('the decaying component initially cancels the sinusoid and retains its sign at 15 ms',()=>{
-  const R=2.1,X=8.3075,w=100*Math.PI,delta=Math.PI/4-Math.atan2(X,R);
-  const peak=Math.SQRT2*13200/Math.sqrt(3)/Math.hypot(R,X);
+  const R=2.1,X=8.307504,w=100*Math.PI,delta=Math.PI/4-Math.atan2(X,R);
+  const peak=Math.SQRT2*1.1*13200/Math.sqrt(3)/Math.hypot(R,X);
   const i=t=>peak*(Math.sin(w*t+delta)-Math.sin(delta)*Math.exp(-t*w*R/X));
   assert.equal(i(0),0);
   assert.ok(content('summer-b',4).includes(i(.015).toFixed(1).replace('-','−')+' A'));

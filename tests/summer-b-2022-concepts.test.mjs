@@ -110,14 +110,14 @@ test('opening only the 3–2 branch leaves L1 unchanged and the four signed curr
 test('only the upstream paths parallel, motor bypasses T4 and the pickup exceeds starting current',()=>{
   const common=[0,400**2/800e6+.06*400**2/2.5e6];
   const path=add([0,.11*400**2/55e6],scale([2.4,8],1/90**2));
-  const grid=scale(inv(add(common,scale(path,.5))),phase);
+  const grid=scale(inv(add(common,scale(path,.5))),1.1*phase);
   const run=150*746/(root3*400*.93*.88),start=6.5*run;
   const motor=scale(inv([80/(57*70),phase/start]),phase);
-  close(mag(grid)/1000,49.18,.01);
-  close(mag(add(grid,motor))/1000,50.45,.01);
-  close(phase/mag(add(common,path))/90/root3,276.6,.05);
+  close(mag(grid)/1000,54.09,.01);
+  close(mag(add(grid,motor))/1000,55.36,.01);
+  close(1.1*phase/mag(add(common,path))/90/root3,304.3,.05);
   assert.ok(.65*250<run && start<10*.65*250);
-  contains(3,'49.18','50.45','276.6','162.5','1,283');
+  contains(3,'54.09','55.36','304.3','162.5','1,283');
 });
 
 test('the ring closes, C governs the section, and both ends contribute to losses',()=>{

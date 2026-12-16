@@ -88,8 +88,14 @@ test('the last aluminium segment contributes only to B and the tap ratio reduces
   const tr=scale([.015,.06],400**2/1250);
   const a=sum([mv,tr,scale([1000/(57*300),.08],20/4)]);
   const b=add(a,scale([1000/(34*150),.08],57));
-  const i=z=>400/root3/mag(z),k=1.06-(b[0]/b[1]-1)*.02/.2;
-  contains(3,fixed(i(a)),fixed(i(b)),fixed(k,5),fixed(1.1*Math.SQRT2*k*i(b)),fixed(150/.95),fixed(400*1.023*22/22.55));
+  const i=z=>1.1*400/root3/mag(z),k=1.06-(b[0]/b[1]-1)*.02/.2;
+  const peak=Math.SQRT2*k*i(b);
+  contains(3,fixed(i(a)),fixed(i(b)),fixed(k,5),fixed(peak),fixed(150/.95),fixed(400*1.023*22/22.55));
+  const html=solution(3);
+  for(const value of [i(a),i(b),peak]) assert.ok(html.includes(fixed(value)+' kA'));
+  assert.equal(html.split(String.raw`=\frac{1.1\cdot\textcolor{#1d4e89}{400}}`).length-1,2);
+  assert.ok(html.includes('√2 × '+fixed(i(b),4)+' × '+fixed(k,5)));
+  assert.doesNotMatch(html,/1\.1 × √2|27\.55|12\.538|12\.54 kA/);
   const [A,B]=items(3)[2].states;
   assert.ok(A.art.includes('cx="225" cy="89" r="4" fill="#aa3320"'));
   assert.ok(B.art.includes('cx="329" cy="89" r="4" fill="#aa3320"'));

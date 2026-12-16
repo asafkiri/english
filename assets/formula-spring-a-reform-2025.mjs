@@ -1,6 +1,6 @@
 import { addSpringA25ReformNetworks } from './formula-spring-a-reform-2025-networks.mjs';
 import { addSpringA25ReformLightingEconomics } from './formula-spring-a-reform-2025-lighting-economics.mjs';
-import { addSpringA25ReformFaults } from './formula-spring-a-reform-2025-faults.mjs';
+import { addSpringA25ReformFaults } from './formula-spring-a-reform-2025-faults.mjs?v=max1';
 
 // Questionnaire 97162: reviewed against the reform paper, not the regular 90624 version.
 export function springA25ReformProofs(helpers) {

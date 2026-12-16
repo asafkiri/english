@@ -44,15 +44,58 @@ test('every 2025 explanation opens at one anchor in the correct paper and is ava
   assert.ok(lessons>=138 && steps>=315);
 });
 
-test('spring versions preserve the plan shape and distinguish nominal and maximum voltage',()=>{
-  for(const [name,shape,v] of [['spring-a','רדיוס',440],['spring-a-reform','חצי אלכסון',400]]){
+test('spring versions preserve the plan shape and size the reactor at maximum voltage',()=>{
+  for(const [name,shape] of [['spring-a','רדיוס'],['spring-a-reform','חצי אלכסון']]){
     assert.ok(last(name,8).states[0].note.includes(shape));
+    const v=1.1*400;
     const added=Math.sqrt((v/(Math.sqrt(3)*15))**2-0.30041**2)-5.99145;
     assert.ok(last(name,2).states[1].art.includes(added.toFixed(2)));
     const fault=2*23.5117*Math.cos(Math.PI/6);
     const states=last(name,7).states;
     assert.ok(states[1].art.includes(fault.toFixed(2)));
     assert.match(states[2].art,/CTΣ ≈ 0 A/);
+  }
+});
+
+test('spring 2025 uses the course voltage factor once, including peak, reactor and ring calculations',()=>{
+  const v=1.1*400, phase=v/Math.sqrt(3);
+  const xg=0.11*6.9**2/(3/0.8)/2;
+  const ia=1.1*6.9/(Math.sqrt(3)*xg);
+  const rt=23*400**2/3500**2;
+  const xt=Math.sqrt((.08*400**2/3500)**2-rt**2);
+  const xb=xt+xg*(400/6900)**2*1000;
+  const ib=phase/Math.hypot(rt,xb);
+  const targetX=Math.sqrt((phase/15)**2-rt**2);
+  const tau=(targetX/(2*Math.PI*50*rt))*1000;
+  const x1=xt+targetX-xb, x2=xt, shared=xb-xt;
+  // Both branch currents have the denominator Z1 Z2 + j Xg (Z1 + Z2).
+  const denominator=Math.hypot(rt**2-x1*x2-shared*(x1+x2),rt*(x1+x2+2*shared));
+  for(const edition of ['', '-reform']){
+    const name='spring-a'+edition, b='spring-b'+edition;
+    const {solution}=questions(name)[1], answer=solution.split('<h3>דרך הפתרון')[0];
+    const guide=guideFor('2025-'+name+'-2');
+    for(const [value,source] of [[ia.toFixed(5),'ia'],[(ia*Math.SQRT2*2).toFixed(2),'peak'],
+      [ib.toFixed(2),'ib'],[(targetX-xb).toFixed(5),'coil440'],
+      [(phase*Math.hypot(rt,x1)/denominator).toFixed(2),'split'],
+      [(phase*Math.hypot(rt,x2)/denominator).toFixed(2),'split']]){
+      assert.ok(solution.includes(value),name+' '+value);
+      assert.equal(guide.resolve(value,1),source);
+    }
+    assert.ok(answer.includes(ib.toFixed(2)));
+    assert.ok(answer.includes((ia*Math.SQRT2*2).toFixed(2)));
+    if(edition){
+      assert.ok(answer.includes(tau.toFixed(1)));
+      assert.ok(solution.includes(Math.round(100*Math.exp(-100/tau))+'%</text>'));
+      assert.ok(solution.includes('L140 '+(155-120*Math.exp(-100/tau)).toFixed(2)));
+    }
+    const [,ring,transformer]=questions(b);
+    const zRing=(edition?56:15*645/660)*Math.hypot(1000/58/(edition?50:70),0.1);
+    const za=edition?Math.hypot(2.652,Math.sqrt(12**2-2.352**2)+160/350+1.2):Math.hypot(3.81572,11.00420);
+    for(const [q,z] of [[ring,zRing],[transformer,za]]){
+      const result=(phase/z).toFixed(2);
+      assert.ok(q.solution.split('<h3>דרך הפתרון')[0].includes(result),b+' '+result);
+      assert.equal(guideFor('2025-'+b+'-'+q.number).resolve(result,1),'ik');
+    }
   }
 });
 
