@@ -4,6 +4,13 @@
 .buried-cable-lesson .en-drawing text { font-size:17px; }
 .buried-cable-lesson [data-view^="bank"] .en-drawing text { font-size:15px; }
 .buried-cable-lesson .nt-shared-figure svg { direction:ltr; }
+.road-light-lesson .en-drawing,.road-light-lesson .road-alt svg { background:white; border-radius:10px; }
+.road-light-lesson .en-drawing text { font-size:16px; }
+.road-light-lesson [data-view^="bank"] .en-drawing text { font-size:15px; }
+.road-light-lesson .road-alt { overflow-x:auto; margin-block:.6rem; }
+.road-light-lesson .road-alt > svg { display:block; width:100%; max-width:420px; margin:auto; }
+.road-light-lesson.nt-large .road-alt > svg { min-width:495px; }
+.road-light-lesson .nt-supplement { overflow-x:auto; }
 .energy .nt-scan { margin:0; }
 .energy .nt-scan svg { max-height:none; }
 .energy .nt-scan + svg { margin-top:.45rem; }
@@ -60,16 +67,31 @@
   .bank-exercise[data-exam-question="2026-summer-a-3"] .worked-substitution > .tex-block { margin-block:.3rem; }
   .bank-exercise[data-exam-question="2026-summer-a-3"] .worked-body > p { margin-block:.45em; }
   /* Keep the T circuit, voltage diagram and cable capacity chart together on A4. */
-  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"],[data-exam-question="2026-summer-a-6"]) :is(figure[data-study-view],.worked-substitution,.worked-calc,.worked-result) { break-inside:avoid; }
-  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"],[data-exam-question="2026-summer-a-6"]) :is(h3,.worked-body > h4) { break-after:avoid; }
-  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"],[data-exam-question="2026-summer-a-6"]) .worked-body > h4 { margin-block:.4em; }
-  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"],[data-exam-question="2026-summer-a-6"]) .worked-body > p { margin-block:.25em; }
-  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"],[data-exam-question="2026-summer-a-6"]) .worked-substitution > .tex-block { margin-block:.1rem; }
+  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"],[data-exam-question="2026-summer-a-6"],[data-exam-question="2026-summer-a-7"]) :is(figure[data-study-view],.worked-substitution,.worked-calc,.worked-result) { break-inside:avoid; }
+  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"],[data-exam-question="2026-summer-a-6"],[data-exam-question="2026-summer-a-7"]) :is(h3,.worked-body > h4) { break-after:avoid; }
+  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"],[data-exam-question="2026-summer-a-6"],[data-exam-question="2026-summer-a-7"]) .worked-body > h4 { margin-block:.4em; }
+  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"],[data-exam-question="2026-summer-a-6"],[data-exam-question="2026-summer-a-7"]) .worked-body > p { margin-block:.25em; }
+  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"],[data-exam-question="2026-summer-a-6"],[data-exam-question="2026-summer-a-7"]) .worked-substitution > .tex-block { margin-block:.1rem; }
   .bank-exercise[data-exam-question="2026-summer-a-6"] :is(table,.worked-part:not(:last-child)) { break-inside:avoid; }
   .bank-exercise[data-exam-question="2026-summer-a-6"] .worked-body .katex-display { margin-block:.1rem; }
   .bank-exercise[data-exam-question="2026-summer-a-6"] .worked-part > summary { break-after:avoid; }
   .bank-exercise[data-exam-question="2026-summer-a-6"] .worked-example { line-height:1.5; }
   .bank-exercise[data-exam-question="2026-summer-a-6"] .worked-body .katex { font-size:1.17rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-example { font-size:.96rem; line-height:1.4; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-body .katex { font-size:1.12rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .study-controls .btn { min-height:0; padding:0 .5rem; font-size:.84rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-body figure { margin-block:.3em; padding:.4rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-body .dia { max-height:60mm; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-body .katex-display { margin-block:.1rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] table { break-inside:avoid; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-part > summary { break-after:avoid; padding-block:.5rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-body > p { font-size:.96rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] :is(.worked-body figure figcaption,.worked-body .study-status) { font-size:.94rem; margin-block:.2rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-body .worked-result { margin-block:.2rem; padding:.36rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-part:last-child { break-before:page; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .study-controls { margin-block:.1rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-body .worked-entry { margin-block:.1em; }
+  .bank-exercise[data-exam-question="2026-summer-a-7"] .worked-body { padding-block-end:.15rem; }
   body:has([data-energy-intro]) :is([data-fault-step],.lesson-actions,.nav-fab,.sheet-wrap,.bank-page-tools,.bank-answer:not([open]),.lesson-exam-links,.q-actions,.site-contact) { display:none!important; }
   body:has([data-energy-intro]) :is(.lesson-body,.quiz) { font-size:11pt; line-height:1.45; }
   body:has([data-energy-intro]) :is(h2,h3,.bank-exercise > .source) { break-after:avoid; }
