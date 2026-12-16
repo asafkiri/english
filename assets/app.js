@@ -410,6 +410,7 @@
     '2026-summer-a-5': async () => (await import('./cold-store-intro.mjs?v=1')).openColdStoreLesson,
     '2026-summer-a-6': async () => (await import('./buried-cable-intro.mjs?v=1')).openBuriedCableLesson,
     '2026-summer-a-7': async () => (await import('./road-light-intro.mjs?v=1')).openRoadLightLesson,
+    '2026-summer-a-8': async () => (await import('./protection-intro.mjs?v=1')).openProtectionLesson,
     '2026-summer-b-1': async () => (await import('./pi-line-intro.mjs?v=1')).openLineLesson,
     '2026-summer-b-2': async () => (await import('./hall-lighting-intro.mjs?v=1')).openHallLesson,
     '2026-summer-b-3': async () => (await import('./ring-intro.mjs?v=1')).openRingLesson,
@@ -450,7 +451,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=buried1');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=protection1');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -1299,7 +1300,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=buried1').then(m => m.examCatalog())
+    return import('./exams.mjs?v=protection1').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1466,7 +1467,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=buried1').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=protection1').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;

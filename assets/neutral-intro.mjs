@@ -110,19 +110,36 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     } else finishNeutralScene(scene);
     scan.getAnimations({subtree:true}).forEach(animation=>animation.finish());
   }
-  function check([question,a,b,correct,note]) {
+  function check(prompt) {
+    // Regular checkpoints use two short choices. A bank question can also
+    // supply its own list of answers and feedback for each one.
+    const full=!Array.isArray(prompt);
+    const {question,options,correct,feedback}=full?prompt:{
+      question:prompt[0],options:prompt.slice(1,3),correct:prompt[3],feedback:[prompt[4],prompt[4]]
+    };
     const panel=document.createElement('div');
     panel.className='nt-check';
     panel.innerHTML=`<strong>${question}</strong><div class="fi-options">
-      <button type="button">${a}</button><button type="button">${b}</button></div>
+      ${options.map(()=>'<button type="button"></button>').join('')}</div>
       <div class="fi-note" role="status"></div>`;
     const buttons=[...panel.querySelectorAll('button')];
+    if(full)panel.classList.add('nt-bank-check');
+    buttons.forEach((btn,i)=>{
+      if(full) {
+        const n=document.createElement('span'),label=document.createElement('bdi');
+        n.textContent=i+1;
+        label.textContent=options[i];
+        btn.append(n,label);
+      } else btn.innerHTML=options[i];
+    });
     buttons.forEach((btn,i)=>btn.onclick=()=>{
       pause();
       buttons.forEach((b,k)=>{b.disabled=true;b.classList.toggle('fi-selected',k===correct);});
       panel.classList.toggle('fi-solved',i===correct);
-      panel.querySelector('.fi-note').textContent=(i===correct?'נכון. ':'')+note;
-      reveal(panel);
+      const note=panel.querySelector('.fi-note');
+      if(full&&i!==correct)btn.classList.add('nt-missed');
+      note.textContent=(i===correct?'נכון. ':full?'התשובה המתאימה היא '+(correct+1)+'. ':'')+feedback[i];
+      reveal(full?note:panel);
     });
     return panel;
   }
