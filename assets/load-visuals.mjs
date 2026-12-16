@@ -13,26 +13,76 @@ const tag=(x,y,w,s,c=blue)=>rect(x,y,w,30,c,.12)+t(x+w/2,y+21,s,c);
 const meter=(x,y,w,ratio,c)=>rect(x,y,w,11,grey,.14)+rect(x,y,w*ratio,11,c);
 const table=(head,rows,i,j)=>'<table class="en-grid"><thead><tr>'+head.map((v,k)=>'<th class="'+(k===j?'en-hit':'')+'">'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,a)=>'<tr>'+row.map((v,b)=>'<td class="'+(a===i&&(b===0||j===b)?'en-hit':'')+'">'+(a===i&&b===j?'<strong><u>'+v+'</u></strong>':v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 
-// Rectangles are measured in the two original exam scans scaled to 900 px wide.
+// Q5 uses the original 1773 × 1929 pixel grid. Crop at word boundaries and
+// keep the relevant column headers with the data even on a small screen.
+const loadRows={loads:0,compressors:0,angle:0,reactive:0,pump:1,fan:2,light:3};
+const measurements={measure:[704,1066],units:[704,1066],ratio:[704,1066],
+  neutral:[1066],earth:[704],lineUnits:[340],lineFault:[340]};
+const voltage=[670,106,478,56,[674,111,88,44]];
+const temperature=[188,1064,588,51];
+const degree=[1405,1125,106,50,[1416,1129,88,41]];
+const section=[642,1184,586,57,[653,1190,138,43],[1025,1190,120,43]];
+const proposal=[[768,1310,405,55,[769,1314,101,43]],[1261,1371,248,53,[1270,1377,234,41]]];
+const phase=[[106,1183,534,56,[109,1189,191,44]],[1417,1251,100,50,[1420,1255,92,40]]];
+const excerpts={
+  grow:[[26,815,506,57],[1374,875,139,54,[1377,880,73,42]]],
+  choose:[[167,875,474,59,[486,882,145,40]],[1170,937,345,55]],
+  rating:[[344,1000,456,57,[357,1008,381,39]]],
+  va:[voltage],transformer:[voltage],
+  tray:[[1023,1062,484,55,[1026,1068,353,41]],[777,1062,246,55,[792,1068,229,41]],degree],
+  base:[section],temp:[temperature,degree],pair:phase,two:phase,trio:phase,three:phase,split:phase,
+  proposal,pvcBase:[proposal[0],section],pvcTemp:[proposal[0],temperature,degree],pvc:proposal
+};
+function coldStoreScan(img,chapter,view){
+  const source=`<image href="${img.src}" width="${img.getAttribute('width')}" height="${img.getAttribute('height')}"/>`;
+  // Each nested viewport clips a piece of the same scan. Its size stays in
+  // image units when the outer SVG is enlarged by the player's zoom control.
+  const tile=(left,top,[x,y,w,h,...marks],scale=1)=>
+    `<svg x="${left}" y="${top}" width="${w*scale}" height="${h*scale}" viewBox="${x} ${y} ${w} ${h}" overflow="hidden">${source}`+
+    marks.map(a=>rect(...a,'#ffcc00',.4)).join('')+'</svg>';
+  const frame=(w,h,body)=>`<div class="nt-scan" style="max-width:350px;margin-inline:auto"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="סימון בשאלה · ${chapter.title}">${body}</svg></div>`;
+  const index=loadRows[view];
+  if(index!==undefined){
+    const rules=[392,475,556,637,720],y=rules[index],bottom=rules[index+1];
+    const focus=view==='angle'||view==='reactive';
+    const factors=focus?[230,y+2,258,45]:[index?230:493,y+2,index?509:246,45];
+    // Drop the blank space under the numbers but retain the original rule.
+    const pair=(x,w,top,mark)=>tile((550-w)/2,top,[x,302,w,91])+
+      tile((550-w)/2,top+89,[x,y-1,w,50,mark])+
+      tile((550-w)/2,top+139,[x,bottom-1,w,3]);
+    // Row name, quantity and power, then simultaneous-use and power factors.
+    const nameWidth=[137,145,129,235][index];
+    return frame(550,focus?200:348,
+      tile(275-nameWidth*.6,1,[1534-nameWidth,y+5,nameWidth,42],1.2)+
+      (focus?'':pair(741,539,52,[744,y+2,529,45]))+
+      pair(226,517,focus?52:200,factors));
+  }
+  const centers=measurements[view];
+  if(centers){
+    // Omit the wide blank margins around each reading, retaining both units
+    // from the original right-hand column next to the selected measurement.
+    const span=centers.length*133;
+    return frame(span+380,318,centers.map((x,i)=>
+      tile(7+133*i,6,[x-66,1551,133,306,[x-62,1555,124,297]])).join('')+
+      tile(7+span,6,[1247,1551,366,306]));
+  }
+  if(['sumP','sumQ','vector'].includes(view)){
+    return frame(1336,444,tile(9,12,[225,302,1317,421,[228,394,1047,324]]));
+  }
+  const lines=excerpts[view];
+  const w=Math.max(...lines.map(a=>a[2]))+8;
+  let top=4;
+  const body=lines.map(a=>{
+    const piece=tile(w-4-a[2],top,a);
+    top+=a[3];
+    return piece;
+  }).join('');
+  return frame(w,top+4,body);
+}
+
+// The lighting exercise uses a 900 px reference width.
 // The zoomable full-question dialog always receives the unmarked bank card.
 const zones={
-  loads:[105,146,688,103,[[249,199,400,41]]],
-  compressors:[238,146,549,102,[[249,199,400,41]]],
-  angle:[107,148,273,98,[[117,200,130,39]]],
-  pump:[109,234,679,56,[[116,242,663,39]]],
-  fan:[109,276,679,54,[[116,283,663,39]]],
-  light:[109,317,679,54,[[116,324,662,39]]],
-  grow:[459,441,315,38,[[691,444,51,30]]],
-  choose:[77,439,342,42,[[244,446,84,26]]],
-  rating:[152,500,485,42,[[187,506,184,30]]],
-  va:[325,46,360,49,[[341,54,61,28]]],
-  tray:[293,535,488,60,[[399,538,293,28],[712,570,53,23]]],
-  base:[270,600,378,36,[[325,601,79,28],[517,602,62,26]]],
-  proposal:[337,662,450,69,[[389,665,55,28],[670,698,98,26]]],
-  measure:[257,780,570,167,[[265,789,367,151]]],
-  neutral:[438,777,215,172,[[450,789,182,150]]],
-  earth:[251,777,216,172,[[266,789,182,150]]],
-  lineUnits:[67,778,237,170,[[82,789,181,152]]],
   room:[295,53,431,47,[[493,58,114,30],[390,63,32,31]]],
   heightScan:[263,135,469,48,[[382,141,64,28],[652,141,74,29]]],
   ceiling:[12,690,713,74,[[115,699,144,31]]],
@@ -49,8 +99,9 @@ const zones={
   all:[31,425,330,36,[[48,429,135,26]]],
   boardTop:[254,362,427,60,[[283,365,199,26],[602,394,68,25]]]
 };
-const fallback={'1a':'loads','1b':'tray','1c':'proposal','1d':'measure','2a':'room','2b':'heightScan','2flux':'lux','2c':'efficacy','2branch':'single','2main':'all','2board':'boardTop'};
+const fallback={'2a':'room','2b':'heightScan','2flux':'lux','2c':'efficacy','2branch':'single','2main':'all','2board':'boardTop'};
 export function scan(img,chapter,view){
+  if(chapter.id==='2026-summer-a-5'||chapter.number===1)return coldStoreScan(img,chapter,view);
   const [x,y,w,h,marks]=zones[view]||zones[fallback[chapter.key]];
   const height=900*img.getAttribute('height')/img.getAttribute('width');
   return `<div class="nt-scan"><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="סימון בשאלה · ${chapter.title}"><image href="${img.src}" width="900" height="${height}"/>${marks.map(a=>rect(...a,'#ffcc00',.45)).join('')}</svg></div>`;
@@ -286,7 +337,7 @@ export function renderVisual(el,row,{chapter,root,image,parts,setupDiagramViews,
   }else{
     el.innerHTML=art(row,chapter);
     if(!chapter.theory){
-      if(zones[v]&&['lamp','branchI','single','tray','base','va','pump','fan','light','angle','choose','grow'].includes(v))
+      if(['lamp','branchI','single','tray','base','va','pump','fan','light','angle','choose','grow'].includes(v))
         el.insertAdjacentHTML('afterbegin',scan(image,chapter,v));
       else el.insertAdjacentHTML('beforeend','<details class="nt-source"><summary>הנתון בשאלה</summary>'+scan(image,chapter,v)+'</details>');
     }

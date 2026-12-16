@@ -54,12 +54,12 @@
   .bank-exercise[data-exam-question="2026-summer-a-3"] :is(figure[data-study-view],.worked-substitution) { break-inside:avoid; }
   .bank-exercise[data-exam-question="2026-summer-a-3"] .worked-substitution > .tex-block { margin-block:.3rem; }
   .bank-exercise[data-exam-question="2026-summer-a-3"] .worked-body > p { margin-block:.45em; }
-  /* Keep the complete T circuit and voltage diagram together on A4. */
-  .bank-exercise[data-exam-question="2026-summer-a-4"] :is(figure[data-study-view],.worked-substitution,.worked-calc,.worked-result) { break-inside:avoid; }
-  .bank-exercise[data-exam-question="2026-summer-a-4"] :is(h3,.worked-body > h4) { break-after:avoid; }
-  .bank-exercise[data-exam-question="2026-summer-a-4"] .worked-body > h4 { margin-block:.4em; }
-  .bank-exercise[data-exam-question="2026-summer-a-4"] .worked-body > p { margin-block:.25em; }
-  .bank-exercise[data-exam-question="2026-summer-a-4"] .worked-substitution > .tex-block { margin-block:.1rem; }
+  /* Keep the T circuit, voltage diagram and cable capacity chart together on A4. */
+  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"]) :is(figure[data-study-view],.worked-substitution,.worked-calc,.worked-result) { break-inside:avoid; }
+  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"]) :is(h3,.worked-body > h4) { break-after:avoid; }
+  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"]) .worked-body > h4 { margin-block:.4em; }
+  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"]) .worked-body > p { margin-block:.25em; }
+  .bank-exercise:is([data-exam-question="2026-summer-a-4"],[data-exam-question="2026-summer-a-5"]) .worked-substitution > .tex-block { margin-block:.1rem; }
   body:has([data-energy-intro]) :is([data-fault-step],.lesson-actions,.nav-fab,.sheet-wrap,.bank-page-tools,.bank-answer:not([open]),.lesson-exam-links,.q-actions,.site-contact) { display:none!important; }
   body:has([data-energy-intro]) :is(.lesson-body,.quiz) { font-size:11pt; line-height:1.45; }
   body:has([data-energy-intro]) :is(h2,h3,.bank-exercise > .source) { break-after:avoid; }
@@ -87,6 +87,8 @@
 .loads .en-grid { font-size:clamp(.85rem,3.9vw,1rem); }
 .loads .en-grid u { text-underline-offset:3px; }
 .loads .nt-shared-figure svg { direction:ltr; }
+.cold-store-lesson .cold-concept { display:block; width:100%; max-width:460px; margin-inline:auto; background:white; border-radius:10px; }
+.cold-store-lesson.nt-large .cold-concept { min-width:495px; }
 @media print {
   body:has([data-load-intro],[data-demand-intro],[data-lighting-intro]) :is(.bank-page-tools,.bank-answer:not([open]),.lesson-actions,.nav-fab) { display:none!important; }
   body:has([data-load-intro],[data-demand-intro],[data-lighting-intro]) :is(.bank-page,.figure,.tex-block,.table-wrap,.q) { break-inside:avoid; }
