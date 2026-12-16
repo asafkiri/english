@@ -170,3 +170,36 @@
   body:has([data-lighting-intro]) :is(.fault-launch,#podcast,[data-neutral-return],.bank-reading,[data-fault-step],.sheet-wrap,.lesson-exam-links,.q-actions,.site-contact) { display:none!important; }
   body:has([data-lighting-intro="outdoor"]) .to-list { display:none!important; }
 }
+
+/* The two lines of the instantaneous current formula, summer B 2026, Q4. */
+.short-circuit .nt-row[data-component] { --component:var(--teal); }
+.short-circuit .nt-row[data-component="periodic"] { --component:var(--blue); }
+.short-circuit .nt-row[data-component="instant"] { --component:var(--bad); }
+.short-circuit .nt-row[data-component].nt-active { border-inline-start:3px solid var(--component); }
+.short-circuit .nt-active[data-component] .nt-label { color:var(--component); }
+.short-circuit .sc-caption {
+  display:block; margin-block:.48rem .06rem; font-size:.85rem; font-weight:600;
+  color:var(--component); text-align:start;
+}
+.short-circuit [data-component] .nt-equation { padding:.08rem .25rem; border-radius:7px; background:var(--surface); }
+.short-circuit [data-component] .nt-equation .katex-display { margin:.19em 0; }
+.short-circuit [data-component] .nt-supplement { overflow:auto; margin-top:.35rem; }
+.short-circuit [data-component] .nt-supplement summary { padding-block:.45rem; color:var(--blue); font-size:.91rem; }
+.short-circuit [data-component] .nt-supplement .en-drawing { background:white; border-radius:10px; }
+.short-circuit [data-component] .en-visual { margin:.35rem 0; padding:.25rem; }
+.short-circuit [data-component] .en-drawing { max-width:350px; }
+.short-circuit [data-component] .en-drawing text { font-size:16px; }
+.short-circuit [data-step="scanB"] .en-visual { padding:0; }
+.short-circuit [data-component] .nt-result { padding:.44rem; margin-top:.4rem; }
+.short-circuit [data-component] .nt-result > :last-child { font-size:1.03rem; }
+.short-circuit [data-component] .nt-check { padding-top:.3rem; margin-top:.4rem; }
+.short-circuit [data-step="phase"] .en-drawing { max-width:290px; }
+.short-circuit [data-step="joined"] .en-drawing { max-width:312px; }
+.short-circuit [data-step="cursor"] .en-drawing { max-width:322px; }
+.short-circuit [data-component] .nt-equation + .nt-equation { border-start-start-radius:0; border-start-end-radius:0; }
+.short-circuit [data-component] .nt-equation:has(+ .nt-equation) { border-end-start-radius:0; border-end-end-radius:0; }
+@media (max-width:410px) {
+  .short-circuit:has([data-component]) .fi-step h2 { font-size:1.21rem; }
+  .short-circuit [data-component] p { line-height:1.42; }
+  .short-circuit [data-component] .en-ref { font-size:.79rem; line-height:1.35; }
+}

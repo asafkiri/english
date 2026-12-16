@@ -4,7 +4,9 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import '../assets/search.js';
 import {chapters,exercises,lessonRows} from '../assets/short-circuit-intro.mjs';
-import {summerB26} from '../assets/concepts-summer-b-2026.mjs?v=ring3';
+import {summerB26} from '../assets/concepts-summer-b-2026.mjs?v=q4steps2';
+
+import {components} from '../assets/short-circuit-visuals.mjs?v=steps2';
 
 const katex=createRequire(import.meta.url)('../assets/katex/katex.min.js');
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
@@ -27,8 +29,10 @@ const scenes={
     rms:'lineZ totalZ polar current',shock:'table locate fraction interpolate bank10'
   },
   ב:{
-    angle:'scanB phase time bank11 rotation',decay:'wave0 periodic bank40 tau transient wave1',
-    instant:'bank41 readP readA cursor bank42 bank12 wave2'
+    angle:'scanB splitB savedB phase',
+    periodic:'periodic time pExpression bank11 rotation readP',
+    decay:'transient bank40 tau aExpression readA',
+    instant:'joined bank12 cursor'
   },
   ג:{third:'scanD bank20 scanT3 thirdX addThird',ratio:'high ratioD low',rating:'maximum bank21 rating'},
   ד:{symmetry:'scanClosed toggle1 bank30 twins',parallel:'single product half both bank31'}
@@ -40,7 +44,7 @@ test('question 4 uses the correct paper and search distinguishes the correspondi
   assert.deepEqual(question.original,[{page:5,width:1021,height:1366}]);
   assert.equal(question.topic,'fault');
   const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons).map(r=>r.href);
-  for(const q of ['זרם הלם','רכיב דועך','תרגיל 4 קייץ מועד ב 2026','שיעור פרטי שאלה 4 קיץ 2026 ב']){
+  for(const q of ['זרם הלם','רכיב דועך','רכיב זרם ישר זמני','תרגיל 4 קייץ מועד ב 2026','שיעור פרטי שאלה 4 קיץ 2026 ב']){
     assert.equal(find(q)[0],route);
   }
   assert.equal(find('שיעור פרטי 4')[0],'#/power-systems/4/first-steps');
@@ -68,13 +72,16 @@ test('four worked parts, original switch and waveform, every concept drawing and
   assert.equal(steps.length,65);
   figures.forEach((g,i)=>g.states.forEach((s,j)=>{
     assert.ok(s.art.includes('<svg'));
-    assert.ok(steps.some(row=>row.view==='bank'+i+j));
+    assert.ok(steps.some(row=>[row.view,row.extra].includes('bank'+i+j)));
   }));
   assert.equal((question.solution.match(/data-study-view="v0"/g)||[]).length,2);
   assert.match(question.solution,/data-view="v2"/);
   const updated=structuredClone(parts);
   updated.ב.lines=updated.ב.lines.map(line=>line.replace('708.731','708.7311'));
-  assert.ok(lessonRows(chapters.find(ch=>ch.key==='decay'),updated).rows.at(-1).math[1].includes('708.7311'));
+  for(const [key,view] of [['decay','aExpression'],['instant','joined']]){
+    const changed=lessonRows(chapters.find(ch=>ch.key===key),updated).rows;
+    assert.ok(changed.find(row=>row.view===view).math.join(' ').includes('708.7311'));
+  }
 });
 
 test('fault paths, peak interpolation, time response, reflection and symmetrical branches before rounding',()=>{
@@ -91,6 +98,13 @@ test('fault paths, peak interpolation, time response, reflection and symmetrical
   const instant=p(.015)+a(.015);
   const x3=.08*u**2/2.5e6,zd=Math.hypot(r,x+x3),hv=1.1*u/(root*zd),lv=hv*u/400;
   const branch=Math.hypot(.2*15,xs+.3*15),total=1.1*u/(root*(branch/2));
+  // The plotted coefficients come from the rounded i(t) in the common solution.
+  const plot=components(parts.ב);
+  assert.equal(plot.p(0)+plot.a(0),0);
+  for(const ms of [0,5,15,20]){
+    assert.ok(Math.abs(plot.p(ms)-p(ms/1000))<.01);
+    assert.ok(Math.abs(plot.a(ms)-a(ms/1000))<.01);
+  }
   const all=chapters.flatMap(rows);
   const math=all.flatMap(s=>s.math).join(' ');
   const lessonStep=view=>all.find(s=>s.view===view).math.join(' ');
@@ -104,7 +118,7 @@ test('fault paths, peak interpolation, time response, reflection and symmetrical
   assert.ok(question.solution.includes('i ≈ '+(p(.005)+a(.005)).toFixed(1)+' A'));
   assert.ok(question.solution.includes('i ≈ '+instant.toFixed(1)+' A'));
   for(const [v,n] of [[g,4],[xg,4],[xt,4],[xs,4],[km,1],[x,4],[ik,2],[r/x,4],[k,4],[peak,0],
-    [phi*180/Math.PI,2],[tau,6],[p(.015),4],[a(.015),4],[instant,1],[x3,5],[zd,4],[hv,2],[lv,0],
+    [phi*180/Math.PI,3],[tau,6],[p(.015),2],[a(.015),2],[instant,1],[x3,5],[zd,4],[hv,2],[lv,0],
     [lv/1000,2],[branch/2,5],[total,2],[total/2,1]]){
     assert.ok(math.includes(v.toFixed(n)),String(v));
   }
@@ -116,4 +130,26 @@ test('fault paths, peak interpolation, time response, reflection and symmetrical
   for(const [v,n] of [[ik,2],[peak/1000,3],[instant,1],[total/1000,3]]){
     assert.ok(math.includes(v.toFixed(n)));
   }
+});
+
+test('part B follows the two lines on p. 11 in order, then adds at a single instant',()=>{
+  const group=key=>rows(chapters.find(ch=>ch.key===key));
+  const b=chapters.filter(ch=>ch.letter==='ב').flatMap(rows);
+  const equations=view=>b.find(row=>row.view===view).math.join(' ');
+  for(const row of b){
+    if(row.captions)assert.equal(row.captions.length,row.math.length);
+    if(row.view!=='scanB')assert.ok(row.source.includes('פברואר 2026 · עמ׳ 11'));
+    assert.doesNotMatch(row.math.join(' '),/\\delta|\\theta|1\.1\\cdot/);
+  }
+  assert.match(equations('savedB'),/I_K.*978\.33/);
+  assert.equal(equations('splitB'),String.raw`i_k=i_p+i_a`);
+  assert.ok(equations('periodic').includes(String.raw`\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K`));
+  assert.match(equations('rotation'),/270.*-30\.814.*239\.186/);
+  assert.ok(equations('transient').includes(String.raw`\sin(\alpha-\varphi_K)`));
+  assert.ok(equations('tau').includes(String.raw`\frac{X_K}{\omega R_K}`));
+  assert.doesNotMatch(group('periodic').flatMap(row=>row.math).join(' '),/i_a|\\tau/);
+  assert.doesNotMatch(group('decay').flatMap(row=>row.math).join(' '),/i_p|270|239\.18/);
+  assert.match(equations('joined'),/i_k\(t\).*1383\.567.*708\.731/);
+  assert.match(equations('bank12'),/-1188\.26.*215\.35.*-972\.9/);
+  assert.ok(group('instant').at(-1).view==='cursor');
 });

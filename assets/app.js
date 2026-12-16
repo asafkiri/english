@@ -414,7 +414,7 @@
     '2026-summer-b-1': async () => (await import('./pi-line-intro.mjs?v=1')).openLineLesson,
     '2026-summer-b-2': async () => (await import('./hall-lighting-intro.mjs?v=1')).openHallLesson,
     '2026-summer-b-3': async () => (await import('./ring-intro.mjs?v=1')).openRingLesson,
-    '2026-summer-b-4': async () => (await import('./short-circuit-intro.mjs?v=max1')).openShortCircuitLesson,
+    '2026-summer-b-4': async () => (await import('./short-circuit-intro.mjs?v=steps2')).openShortCircuitLesson,
     '2026-summer-b-5': async () => (await import('./payback-intro.mjs?v=1')).openPaybackLesson,
     '2026-summer-b-6': async () => (await import('./board-feeders-intro.mjs?v=1')).openBoardLesson,
     '2026-summer-b-7': async () => (await import('./earthing-intro.mjs?v=1')).openEarthingLesson,

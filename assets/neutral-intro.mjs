@@ -265,6 +265,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
       }
     }
     if (!renderVisual && i===rows.length-1) sharedDiagram(card,chapters[index].key);
+    guide.prepareRow?.(card,rows[i],chapters[index],parts,setupDiagramViews);
     area.append(card);
   }
   function advance() {
@@ -379,6 +380,6 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
   root.append(dialog);
   dialog.showModal();
   const saved=resume.get(root);
-  const key=launch.dataset.faultStep;
+  const key=launch.dataset.faultStep || (!saved && guide.startKey);
   show(key?chapters.findIndex(c=>c.key===key):saved?.index??0,key?0:saved?.position??0);
 }
