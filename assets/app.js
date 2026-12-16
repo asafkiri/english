@@ -409,6 +409,7 @@
     '2026-summer-a-4': async () => (await import('./t-line-intro.mjs?v=1')).openTLineLesson,
     '2026-summer-a-5': async () => (await import('./cold-store-intro.mjs?v=1')).openColdStoreLesson,
     '2026-summer-a-6': async () => (await import('./buried-cable-intro.mjs?v=1')).openBuriedCableLesson,
+    '2026-summer-a-7': async () => (await import('./road-light-intro.mjs?v=1')).openRoadLightLesson,
     '2026-summer-b-1': async () => (await import('./pi-line-intro.mjs?v=1')).openLineLesson,
     '2026-summer-b-2': async () => (await import('./hall-lighting-intro.mjs?v=1')).openHallLesson,
     '2026-summer-b-3': async () => (await import('./ring-intro.mjs?v=1')).openRingLesson,
