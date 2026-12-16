@@ -486,40 +486,39 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`X_{T2}=0.11953125\ \Omega`));
 
   add(3, [
-    r`I_{2A}=\frac{15}{\sqrt3\cdot0.18}`,
-    r`I_{2A}\approx48.11252\,\mathrm{kA}`,
+    r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`
+  ], book + "11 · זרם קצר תמידי, שורת זרם קצר מקסימלי",
+    step("איזה מתח מציבים?",
+      "לפי שיטת הקורס מחשבים את הזרם המרבי. מקדם המתח מגדיל את מתח הקו בעשרה אחוזים. החלוקה בשורש שלוש נותנת את מתח המופע לחישוב הקצר.",
+      r`U_{ph,\max}=\frac{1.1\cdot U_n}{\sqrt3}`),
+    step("מה מציבים במכנה?",
+      "בכל מסלול מציבים את גודל העכבה שלו באותו צד של השנאים. בהזנחת ההתנגדויות זהו סכום ההיגבים. המקדם כבר כלול במתח של כל מסלול.",
+      r`I_{kmax}=\frac{U_{ph,\max}}{Z_k}`));
+
+  add(3, [
+    r`I_{2A}=\frac{1.1\cdot15}{\sqrt3\cdot0.18}`,
+    r`I_{2A}\approx52.923775\,\mathrm{kA}`,
     r`X_1=X_{G1}+X_{T1}+X_{T2}`,
     r`X_1=0.18\,{+}\,0.1125\,{+}\,0.11953125`,
     r`X_1=0.41203125\,\Omega`,
-    r`I_{1A}=\frac{15}{\sqrt3\cdot0.41203125}`,
-    r`I_{1A}\approx21.01844\,\mathrm{kA}`,
-    r`I_A=I_{2A}+I_{1A}`,
-    r`I_A\approx48.11252+21.01844`,
-    r`I_A\approx69.13096\,\mathrm{kA}`,
-    r`\begin{aligned}I_A&=\textcolor{#1d4e89}{\frac{U_A}{\sqrt3(X_{G1}+X_{T1}+X_{T2})}}\\[4pt]&+\textcolor{#087066}{\frac{U_A}{\sqrt3 X_{G2}}}\end{aligned}`,
-    r`\begin{aligned}I_A&=\textcolor{#1d4e89}{\frac{15}{\sqrt3\cdot0.41203125}}\\[4pt]&+\textcolor{#087066}{\frac{15}{\sqrt3\cdot0.18}}\end{aligned}`
+    r`I_{1A}=\frac{1.1\cdot15}{\sqrt3\cdot0.41203125}`,
+    r`I_{1A}\approx23.120284\,\mathrm{kA}`,
+    r`I_{A,\max}=I_{2A}+I_{1A}`,
+    r`I_{A,\max}\approx52.923775+23.120284`,
+    r`I_{A,\max}\approx76.04406\,\mathrm{kA}`,
+    r`\begin{aligned}I_{A,\max}&=\textcolor{#1d4e89}{\frac{1.1\cdot U_A}{\sqrt3(X_{G1}+X_{T1}+X_{T2})}}\\[4pt]&+\textcolor{#087066}{\frac{1.1\cdot U_A}{\sqrt3 X_{G2}}}\end{aligned}`,
+    r`\begin{aligned}I_{A,\max}&=\textcolor{#1d4e89}{\frac{1.1\cdot 15}{\sqrt3\cdot0.41203125}}\\[4pt]&+\textcolor{#087066}{\frac{1.1\cdot 15}{\sqrt3\cdot0.18}}\end{aligned}`
   ], book + "11–13 · תרומות לקצר בנקודה A, מקשר פתוח באיור 3",
     step("עוקבים מכל גנרטור עד לקצר",
       "הגנרטור העליון מחובר ישירות לפס התקול. מהגנרטור התחתון צריך לעבור בשני השנאים דרך הצד הגבוה. כל ההיגבים כבר מיוחסים ל־15 ק״ו.<svg role=\"img\" aria-label=\"המקשר פתוח. מהגנרטור השני מגיעים ישירות לקצר בנקודה A. מהראשון עוברים בשני השנאים\" viewBox=\"0 0 300 132\" direction=\"ltr\" style=\"display:block;width:100%;max-width:330px;height:auto;background:white;margin:.65em auto\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M32 32H263V96\" fill=\"none\" stroke=\"#007465\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M32 96H263\" fill=\"none\" stroke=\"#213d59\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M112 81v30h20V81ZM191 81v30h20V81Z\" fill=\"none\" stroke=\"#a04613\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"4\" fill=\"#19334f\"/><circle cx=\"32\" cy=\"96\" r=\"4\" fill=\"#19334f\"/><circle cx=\"263\" cy=\"32\" r=\"4\" fill=\"#19334f\"/><text x=\"31\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">G₂</text><text x=\"31\" y=\"84\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">G₁</text><text x=\"263\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">A</text><text x=\"122\" y=\"72\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">T₁</text><text x=\"201\" y=\"72\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">T₂</text><text x=\"161\" y=\"125\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">400 kV</text><text x=\"145\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">15 kV</text></svg>"),
     step("מפעילים חוק אוהם בכל מסלול",
-      "מחברים בטור רק את ההיגבים שעל אותו מסלול. מתח המופע בק״ו חלקי אוהם נותן קילו־אמפר.",
+      "מחברים בטור רק את ההיגבים שעל אותו מסלול. בשני המסלולים מציבים במונה את מתח הקו של צד A כפול 1.1. קילו־וולט חלקי אוהם נותן קילו־אמפר.",
       r`X_1=0.18\,{+}\,0.1125\,{+}\,0.11953125`,
-      r`I_{1A}=\frac{15/\sqrt3}{X_1}\approx21.02\,kA`,
-      r`I_{2A}=\frac{15/\sqrt3}{0.18}\approx48.11\,kA`),
+      r`I_{1A}=\frac{1.1\cdot15}{\sqrt3\cdot0.41203125}\approx23.12\,kA`,
+      r`I_{2A}=\frac{1.1\cdot15}{\sqrt3\cdot0.18}\approx52.92\,kA`),
     step("למה אפשר לחבר גדלים?",
       "מניחים מקורות מסונכרנים, שנאים בעלי אותה קבוצת חיבורים ומסלולים השראיים ללא התנגדות. לכן התרומות באותה זווית. מסכמים לפני עיגול.",
-      r`I_A\approx69.13096\,kA`));
-
-  add(3, [
-    r`I_{A,\max}=\textcolor{#1d4e89}{c}\cdot \textcolor{#087066}{I_{A}}`,
-    r`I_{A,\max}=\textcolor{#1d4e89}{1.1}\cdot \textcolor{#087066}{69.13096}`
-  ], book + "11 · זרם קצר מרבי בנקודה A",
-    step("מה השתנה?",
-      "הזרם הקודם חושב במתח נקוב. לחישוב המרבי בנוסחאון מציבים מתח גדול פי 1.1 באותם מסלולים.",
-      r`I=\frac{U_{ph}}{X},\quad I_{\max}=\frac{1.1U_{ph}}{X}`),
-    step("מכפילים את שתי התרומות יחד",
-      "שני הזרמים גדלים באותו יחס. התוצאה היא עדיין ערך יעיל. בסעיף ג׳ נעבור לשיא.",
-      r`I_{A,\max}=1.1I_A\approx76.04406\,kA`));
+      r`I_{A,\max}\approx76.04406\,kA`));
 
   add(3, [
     r`X_B=X_A\left(\frac{400}{15}\right)^2`
@@ -570,29 +569,31 @@ export function springA23Proofs({key, book, rules, card, step}) {
       r`\frac{8.5\cdot400^2}{100\cdot160}=85\,\Omega`));
 
   add(3, [
-    r`\begin{aligned}I_B&=\textcolor{#1d4e89}{\frac{U_B}{\sqrt3(X_{G1}+X_{T1})}}\\[4pt]&+\textcolor{#087066}{\frac{U_B}{\sqrt3(X_{G2}+X_{T2})}}\end{aligned}`,
-    r`\begin{aligned}I_B&=\textcolor{#1d4e89}{\frac{400}{\sqrt3(128+80)}}\\[4pt]&+\textcolor{#087066}{\frac{400}{\sqrt3(128+85)}}\end{aligned}`
+    r`\begin{aligned}I_{B,\max}&=\textcolor{#1d4e89}{\frac{1.1\cdot U_B}{\sqrt3(X_{G1}+X_{T1})}}\\[4pt]&+\textcolor{#087066}{\frac{1.1\cdot U_B}{\sqrt3(X_{G2}+X_{T2})}}\end{aligned}`,
+    r`\begin{aligned}I_{B,\max}&=\textcolor{#1d4e89}{\frac{1.1\cdot 400}{\sqrt3(128+80)}}\\[4pt]&+\textcolor{#087066}{\frac{1.1\cdot 400}{\sqrt3(128+85)}}\end{aligned}`
   ], book + "11–13 · תרומות לקצר בנקודה B, איור 3",
     step("סופרים את השנאים עד מקום הקצר",
       "כעת הקצר בצד 400 ק״ו והמקשר עדיין פתוח. כל גנרטור מגיע לנקודה דרך השנאי שלו בלבד. בכל דרך מחברים את שני ההיגבים בטור.<svg role=\"img\" aria-label=\"המקשר פתוח. כל גנרטור מזין את נקודה B דרך שנאי אחד משלו\" viewBox=\"0 0 300 126\" direction=\"ltr\" style=\"display:block;width:100%;max-width:330px;height:auto;background:white;margin:.65em auto\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M29 36H259V66\" fill=\"none\" stroke=\"#007465\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M29 96H259V66\" fill=\"none\" stroke=\"#213d59\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M127 26v20h22V26ZM127 86v20h22V86Z\" fill=\"none\" stroke=\"#a04613\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"29\" cy=\"36\" r=\"4\" fill=\"#19334f\"/><circle cx=\"29\" cy=\"96\" r=\"4\" fill=\"#19334f\"/><circle cx=\"259\" cy=\"66\" r=\"4\" fill=\"#19334f\"/><text x=\"29\" y=\"25\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">G₂</text><text x=\"29\" y=\"84\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">G₁</text><text x=\"276\" y=\"70\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">B</text><text x=\"138\" y=\"19\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">T₂</text><text x=\"138\" y=\"79\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">T₁</text><text x=\"211\" y=\"71\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">400 kV</text></svg>",
       r`X_1=128+80=208\,\Omega`,
       r`X_2=128+85=213\,\Omega`),
     step("מחשבים שני זרמים ומחברים",
-      "משתמשים במתח מופע של הצד הגבוה. בהנחות השאלה לשתי התרומות אותה זווית. המסלול עם ההיגב הקטן תורם מעט יותר.",
-      r`I_{1B}=\frac{400/\sqrt3}{208}\approx1.11029\,kA`,
-      r`I_{2B}=\frac{400/\sqrt3}{213}\approx1.08423\,kA`,
-      r`I_B\approx2.194515\,kA`));
+      "בשני השברים מציבים את המתח השלוב בצד הגבוה כפול 1.1. המסלול בעל ההיגב הקטן יותר תורם מעט יותר זרם.",
+      r`I_{1B}=\frac{1.1\cdot400}{\sqrt3\cdot208}\approx1.221318\,kA`,
+      r`I_{2B}=\frac{1.1\cdot400}{\sqrt3\cdot213}\approx1.192648\,kA`,
+      r`I_{B,\max}\approx2.413966\,kA`));
 
   add(3, [
-    r`I_{B,\max}=\textcolor{#1d4e89}{c}\cdot \textcolor{#087066}{I_{B}}`,
-    r`I_{B,\max}=\textcolor{#1d4e89}{1.1}\cdot \textcolor{#087066}{2.194515}`
-  ], book + "11 · זרם קצר מרבי בנקודה B",
-    step("עוברים ממתח נקוב למתח מרבי",
-      "בכל מסלול ההיגב קבוע במודל. אם כופלים את מתח המופע ב־1.1 גם הזרם גדל פי 1.1.",
-      r`I_{B,\max}=1.1I_{1B}+1.1I_{2B}`),
-    step("מוציאים גורם משותף",
-      "הסכום בסוגריים הוא התוצאה שחושבה בנקודה B במתח נקוב. משתמשים בתוצאה לפני עיגול.",
-      r`I_{B,\max}=1.1(2.194515)\approx2.414\,kA`));
+    r`I_{1B}=\frac{1.1\cdot400}{\sqrt3(128+80)}`,
+    r`I_{2B}=\frac{1.1\cdot400}{\sqrt3(128+85)}`,
+    r`I_{B,\max}\approx1.221318+1.192648`
+  ], book + "11–13 · זרם קצר מרבי בנקודה B",
+    step("למה המונה זהה?",
+      "שני הגנרטורים מזינים את אותו פס. כל ההיגבים כבר משוקפים לצד 400 ק״ו. בשיטת הקורס מתח המופע לחישוב הזרם המרבי הוא המתח השלוב כפול 1.1 חלקי שורש שלוש.",
+      r`U_{ph,\max}=\frac{1.1\cdot400}{\sqrt3}\,\mathrm{kV}`),
+    step("מחברים את התרומות",
+      "שתי התרומות באותה זווית ושתיהן כבר כוללות את מקדם המתח. לכן מחברים אותן ישירות.",
+      r`I_{B,\max}=I_{1B}+I_{2B}`,
+      r`I_{B,\max}\approx2.413966\,kA`));
 
   add(3, [
     r`i_{\rm peak}=\sqrt2\cdot \textcolor{#1d4e89}{K_{\rm sh}}\cdot \textcolor{#087066}{I_{A,\max}}`,

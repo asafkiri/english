@@ -874,7 +874,31 @@ test('Spring A 2023 distinguishes both transformer sides and preserves the phase
   const g=x(.08,100), t1=x(.08,160), t2=x(.085,160);
   const ia=phase*(1/g+1/(g+t1+t2));
   const ib=phase*(15/400)*(1/(g+t1)+1/(g+t2));
-  for (const v of [ia.toFixed(5),ib.toFixed(6),(1.1*2*Math.SQRT2*ia).toFixed(3)]) assert.ok(s.includes(v),v);
+  for (const v of [(1.1*ia).toFixed(5),(1.1*ib).toFixed(6),(1.1*2*Math.SQRT2*ia).toFixed(3)]) assert.ok(s.includes(v),v);
+  for (const v of [ia.toFixed(5),ib.toFixed(6)]) assert.ok(!s.includes(v),v);
+});
+
+test('Spring A 2023 Q3 applies the voltage factor in each path, including substitutions and help',()=>{
+  const solution=spring23A[2].solution;
+  const id='2023-spring-a-3';
+  const [final,a,b,peak]=solution.split('class="worked-part"');
+  assert.match(final,/76\.04\s*kA.*2\.414\s*kA.*215\.1\s*kA/);
+  for(const [part,volts,ohms] of [[a,15,[.18,.41203125]],[b,400,[208,213]]]){
+    const lines=[...part.matchAll(/class="tex-block">([^<]+)/g)].map(m=>m[1].replaceAll('&amp;','&'));
+    const branches=lines.filter(line=>/^I_\{[12][AB]\}=/.test(line));
+    assert.equal(branches.length,2);
+    for(const [i,line] of branches.entries()){
+      assert.ok(line.includes(String.raw`\frac{1.1\cdot`+volts+'}'),line);
+      assert.ok(formulaHelp(line,id).includes('1.1'),line);
+      assert.ok(part.includes((1.1*volts/Math.sqrt(3)/ohms[i]).toFixed(6)));
+    }
+    const combined=lines.filter(line=>line.startsWith(String.raw`\begin{aligned}I_`));
+    assert.equal(combined.length,2);
+    for(const line of combined)assert.equal(line.split('1.1').length-1,2,line);
+    assert.equal(part.split('1.1 × '+volts+' ÷').length-1,volts===15?2:4);
+  }
+  assert.doesNotMatch(peak,/1\.1\s*(?:×|\\cdot)/);
+  assert.match(peak,/76\.04406.*215\.085/);
 });
 
 test('Spring A 2023 separates the requested pre-break approximation from recalculated star displacement',()=>{

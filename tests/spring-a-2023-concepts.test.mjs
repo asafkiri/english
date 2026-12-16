@@ -79,7 +79,10 @@ test('CB1 stays open for faults and closes for parallel load sharing',()=>{
   const open=items(3)[0].states[0].art;
   assert.ok(open.includes('M115 133L97 107') && !open.includes('M115 101V133'));
   const a=15/root3*(1/.18+1/(.18+.1125+.11953125)),b=400/root3*(1/208+1/213);
-  contains(3,'M115 101V133',a.toFixed(2),(1.1*a).toFixed(2),(2*Math.SQRT2*1.1*a).toFixed(2),b.toFixed(3),(850/16.5).toFixed(2));
+  contains(3,'M115 101V133',(1.1*a).toFixed(2),(2*Math.SQRT2*1.1*a).toFixed(2),(1.1*b).toFixed(3),(850/16.5).toFixed(2));
+  for(const x of [.18,.18+.1125+.11953125])contains(3,(1.1*15/root3/x).toFixed(2));
+  for(const x of [208,213])contains(3,(1.1*400/root3/x).toFixed(4));
+  for(const value of [a.toFixed(2),b.toFixed(3)])assert.ok(!teaching(3).includes(value));
 });
 test('PEN opens upstream of the local bond. Both neutral displacement models are distinct',()=>{
   const [intact,cut]=items(4).find(x=>x.title.includes('מפסק המגן עלול')).states;
