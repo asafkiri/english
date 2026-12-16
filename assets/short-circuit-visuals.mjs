@@ -1,4 +1,4 @@
-import {summerB26} from './concepts-summer-b-2026.mjs?v=max1';
+import {summerB26} from './concepts-summer-b-2026.mjs?v=q4steps2';
 import {svg,wire,box,t,dot,ink,muted,green,blue,red,mint,pale,dash,tag,vec,arrow,bars} from './concepts-summer-2026.mjs';
 
 // All crops use original page 5 coordinates (1021 × 1366).
@@ -14,7 +14,7 @@ const crops={
   scanT3:[[data,[279,414,639,53]]],
   scanLine:[[[13,113,278,126]],[[13,462,278,67],[24,467,255,51]]],
   scanPaths:[[network,k1,sw]],
-  scanB:[[[287,1106,693,83],[351,1111,67,39],[487,1148,171,35]]],
+  scanB:[[[286,1106,694,118],[356,1110,41,32],[436,1148,128,35]]],
   scanD:[[[292,690,339,240],[487,855,98,49]]],
   scanClosed:[[[678,1260,334,54],[807,1264,197,42]],[network,sw,k1]]
 };
@@ -56,7 +56,7 @@ function impedance(view,label){
   const first=vec(ax,ay,bx,by,blue)+t(228,126,'2.1 + j3.15 Ω',blue);
   const extra=vec(bx,by,bx,cy,green)+t(227,73,'+ j5.1575 Ω',green);
   const sum=trace(`M${ax} ${ay}L${bx} ${cy}`,ink,4)+dot(bx,cy)+wire(`M88 ${cy}H${bx}V175`,muted,1,dash)+
-    t(208,38,'8.5688 Ω')+wire('M134 175A46 46 0 0 0 99.3 130.4',red,3)+t(187,151,'75.81°',red);
+    t(208,38,'8.5688 Ω')+wire('M134 175A46 46 0 0 0 99.3 130.4',red,3)+t(187,151,'75.814°',red);
   return svg(210,label,axes+(polar?sum:first+(view==='lineZ'?wire('M88 121.45H123.7V175',muted,1.5,dash):extra)));
 }
 
@@ -75,28 +75,30 @@ function lookup(view,label){
   return svg(view==='fraction'?225:244,label,base+axis+(view==='fraction'?span:slope));
 }
 
-function phase(view,label){
-  const end=view==='phase'?-30.813753:239.186247;
+function phase(view,label,part){
+  const {start}=components(part);
+  const end=view==='phase'?-start:270-start;
   const rad=Math.PI/180;
   const point=(a,len)=>[146+len*Math.cos(a*rad),107-len*Math.sin(a*rad)];
-  const [u,v]=point(45,98),[x,y]=point(end,97),[x0,y0]=point(-30.813753,97);
+  const [u,v]=point(45,94),[x,y]=point(end,91),[x0,y0]=point(-start,91);
   const axes=wire('M20 107H332M146 12V207',muted,1.5)+dot(146,107);
   if(view==='phase')return svg(215,label,axes+vec(146,107,u,v,green)+vec(146,107,x,y,blue)+
     wire('M178 75A45 45 0 0 1 185 130',red,2.5)+t(270,39,'U  45°',green)+
-    t(271,98,'φ = 75.81°',red)+t(274,177,'I  −30.81°',blue));
-  const [a,b]=point(-30.813753,59),[c,d]=point(end,59);
+    t(271,98,'φₖ = '+(45+start).toFixed(3)+'°',red)+t(274,177,'iₚ  −'+start+'°',blue));
+  const [a,b]=point(-start,59),[c,d]=point(end,59);
   return svg(217,label,axes+wire(`M146 107L${x0} ${y0}`,muted,2,dash)+
     trace(`M${a} ${b}A59 59 0 1 0 ${c} ${d}`,green,3)+arrow(c,d,270-end,green)+
-    vec(146,107,x,y,blue)+t(60,206,'239.19°',blue)+t(274,176,'−30.81°',muted)+t(272,57,'+270°',green));
+    vec(146,107,x,y,blue)+t(52,205,end.toFixed(3)+'°',blue)+t(274,176,'−'+start+'°',muted)+t(272,57,'+270°',green));
 }
 
 // Use the same two terms for the individual plots and the time cursor.
-function components(part){
+export function components(part){
   const formula=part.lines.findIndex(s=>s.startsWith('i(t)'));
   const [amp,speed,start,dc,tau]=part.lines.slice(formula,formula+2).join('').match(/\d+(?:\.\d+)?/g).map(Number);
-  const p=ms=>amp*Math.sin((speed*ms/1000-start)*Math.PI/180);
+  // The bank rounds the two coefficients independently. At inception they cancel.
+  const p=ms=>ms===0?-dc:amp*Math.sin((speed*ms/1000-start)*Math.PI/180);
   const a=ms=>dc*Math.exp(-ms/1000/tau);
-  return {p,a,tau};
+  return {p,a,tau,amp,speed,start,dc};
 }
 const pathOf=(fn,x,y)=>Array.from({length:161},(_,n)=>
   (n?'L':'M')+x(n/8).toFixed(2)+' '+y(fn(n/8)).toFixed(2)).join('');
@@ -114,7 +116,7 @@ function timeCursor(scene,part){
       aria-label="זמן מתחילת הקצר באלפיות השנייה" style="display:block;width:90%;height:42px;margin:auto;accent-color:${blue}">
     <output dir="ltr" style="display:block;text-align:center;font-variant-numeric:tabular-nums"></output></div>`;
   const slider=scene.querySelector('input');
-  const format=n=>(Math.abs(n)<.05?0:n).toFixed(1).replace('-','−')+' A';
+  const format=n=>(Math.abs(n)<.005?0:n).toFixed(2).replace('-','−')+' A';
   function show(){
     const ms=slider.valueAsNumber;
     const marks=wire(`M${x(ms)} 46V207`,ink,1.6,dash)+curves.map(([fn,c],i)=>
@@ -131,20 +133,24 @@ function timeCursor(scene,part){
 }
 
 
-// Same axes and time origin across the component plots. Amplitudes and the
-// time constant come from the common solution's i(t), in amperes and seconds.
+// Keep the time axis fixed. The decaying component stays above zero,
+// so only the periodic component needs a negative half-axis.
 function waveform(view,label,b){
-  const {p,a,tau}=components(b);
-  const isP=['periodic','readP'].includes(view),fn=isP?p:a,col=isP?blue:green;
-  const ms=view==='tau'?tau*1000:view.startsWith('read')?15:0;
-  const x=m=>41+14.55*m,y=i=>118-.053*i;
-  const path=pathOf(fn,x,y);
-  const value=(fn(ms)<0?'−':'+')+Math.abs(fn(ms)).toFixed(1)+' A';
-  const marker=wire(`M${x(ms)} 39V197`,red,1.6,dash)+dot(x(ms),y(fn(ms)),red);
-  const ticks=[0,5,10,15,20].map(m=>t(x(m),221,m,m===ms?red:ink)+wire(`M${x(m)} 114v8`,muted,1.5)).join('');
-  return svg(242,label,t(60,22,isP?'iₚ (A)':'iₐ (A)',col)+t(270,22,value,red)+
-    wire('M41 36V198M26 118H340',muted,1.6)+t(19,110,'0',muted)+ticks+
-    trace(path,col,3.5)+marker+(view==='tau'?t(169,182,'τ ≈ 12.59 ms',red):'')+center(239,'t (ms)',muted));
+  const {p,a,tau,amp}=components(b);
+  const isP=['periodic','pExpression','readP'].includes(view),fn=isP?p:a,col=isP?blue:green;
+  const reading=view.startsWith('read');
+  const ms=view==='tau'?tau*1000:reading||view==='aExpression'?15:0;
+  const zero=isP?85:101;
+  const x=m=>35+14.8*m,y=i=>zero-(isP ? .034 : .094)*i;
+  const value=reading?(fn(ms)<0?'−':'+')+Math.abs(fn(ms)).toFixed(2)+' A':isP?'מחזורי':'דועך';
+  const marker=wire(`M${x(ms)} 29V139`,red,1.6,dash)+dot(x(ms),y(fn(ms)),red);
+  const ticks=[0,5,10,15,20].map(m=>t(x(m),157,m,m===ms&&reading?red:ink)+wire(`M${x(m)} ${zero-4}v8`,muted,1.5)).join('');
+  const hint=view==='pExpression'?wire('M35 38H331',blue,1.5,dash)+t(255,58,'+'+amp+' A',blue):
+    view==='aExpression'?t(169,128,'≈ 30%',green):
+    view==='tau'?t(139,128,'τ ≈ '+(tau*1000).toFixed(3)+' ms',red):'';
+  return svg(165,label,t(49,19,isP?'iₚ (A)':'iₐ (A)',col)+t(175,19,'t (ms)',muted)+t(290,19,value,reading?red:col)+
+    wire(`M35 27V138M24 ${zero}H343`,muted,1.6)+t(15,zero-6,'0',muted)+ticks+
+    trace(pathOf(fn,x,y),col,3.5)+(reading||view==='tau'||view==='aExpression'?marker:'')+hint);
 }
 
 function twins(view,label){
@@ -155,6 +161,57 @@ function twins(view,label){
     branch(92,prod?'Z₁':'G1 + T1',blue)+branch(268,prod?'Z₂':'G2 + T2',green);
   return svg(212,label,feed+dot(180,170,red)+center(198,'C · K1',red));
 }
+// Show the two components on the same time and current scales as the sum.
+function waveSum(view,label,part){
+  const {p,a}=components(part);
+  const lines=[[p,blue,'iₚ','מחזורי'],[a,green,'iₐ','דועך'],[ms=>p(ms)+a(ms),red,'iₖ','סכום']];
+  return svg(133,label,lines.map(([fn,c,id,name],i)=>{
+    const x=ms=>10+124*i+4.6*ms, y=amps=>65-.020*amps;
+    const mark=view==='joined'?wire(`M${x(15)} 28V99`,muted,1.4,dash)+dot(x(15),y(fn(15)),c):'';
+    return t(x(10),19,id,c)+wire(`M${x(0)} 65H${x(20)}`,muted,1.2)+
+      trace(pathOf(fn,x,y),c,3)+mark+t(x(10),124,name,c);
+  }).join('')+t(118,70,'+')+t(242,70,'='));
+}
+
+// Decorate all accumulated steps, including those restored after a jump.
+export function prepareRow(card,row,chapter,parts,setupDiagramViews){
+  if(chapter.letter!=='ב')return;
+  card.dataset.step=row.view;
+  card.dataset.component=chapter.key;
+  const equations=card.querySelectorAll('.nt-equation');
+  row.captions?.forEach((label,i)=>{
+    if(!label)return;
+    const caption=document.createElement('small');
+    caption.className='sc-caption';
+    caption.textContent=label;
+    equations[i].before(caption);
+  });
+  function supplement(title,content){
+    const more=document.createElement('details');
+    more.className='nt-supplement';
+    const summary=document.createElement('summary');
+    summary.textContent=title;
+    more.append(summary,content);
+    card.querySelector('.en-ref').before(more);
+  }
+  if(row.extra){
+    const view=row.extra;
+    const title=view==='bank41'?'בדיקת ההצבה במחשבון':'השוואת שני הרכיבים לסכום';
+    const drawing=document.createElement('div');
+    drawing.innerHTML=summerB26.get(chapter.id)[view[4]].states[view[5]].art;
+    drawing.querySelector('svg').classList.add('en-drawing');
+    supplement(title,drawing);
+  }
+  if(row.view==='cursor'){
+    const figure=parts.ב.node.querySelector('figure[data-study-view]').cloneNode(true);
+    figure.classList.add('nt-shared-figure');
+    figure.classList.remove('study-started');
+    figure.dataset.studyView='v2';
+    setupDiagramViews(figure);
+    supplement('הגרף מהפתרון המלא · שלושה רגעים',figure);
+  }
+}
+
 function diagram(view,label,parts){
   switch(view){
     case 'power':return svg(214,label,
@@ -172,11 +229,20 @@ function diagram(view,label,parts){
     case 'lineZ':case 'totalZ':case 'polar':return impedance(view,label);
     case 'current':return strip(label,'1.1 × Uₙ','|Z| = 8.5688 Ω','Iₖ,max','14,520 V','978.33 A','1.1 × 13,200 ÷ √3 ÷ |Z|');
     case 'table':case 'locate':case 'fraction':case 'interpolate':return lookup(view,label);
-    case 'phase':case 'rotation':return phase(view,label);
+    case 'splitB':case 'joined':return waveSum(view,label,parts.ב);
+    case 'savedB':{
+      const rms=parts.א.lines.find(line=>line.startsWith('I_k=')).split('=').at(-1).match(/[\d.]+/)[0];
+      const shock=parts.א.lines.findIndex(line=>line.startsWith('i_{shock}'));
+      const peak=parts.א.lines[shock+1].split('approx').at(-1).match(/[\d.]+/)[0];
+      return svg(128,label,tag(9,11,151,'Iₖ = '+rms+' A',blue)+tag(199,11,151,'≈ '+peak+' A',muted)+
+        t(84,69,'זרם יעיל',blue)+t(274,69,'שיא ההלם',muted)+
+        vec(85,78,85,94,blue)+t(85,118,'לשני הרכיבים',blue)+t(274,118,'לסעיף א׳',muted));
+    }
+    case 'phase':case 'rotation':return phase(view,label,parts.ב);
     case 'time':return svg(145,label,t(180,25,'20 ms',ink)+wire('M28 39v9H332v-9')+
       Array.from({length:4},(_,i)=>box(28+76*i,61,76,32,i<3?pale:'white',blue,1)).join('')+
       trace('M28 101H256',red,4)+t(142,129,'15 ms',red)+t(294,129,'5 ms',muted));
-    case 'periodic':case 'tau':case 'transient':case 'readP':case 'readA':return waveform(view,label,parts.ב);
+    case 'periodic':case 'pExpression':case 'tau':case 'transient':case 'aExpression':case 'readP':case 'readA':return waveform(view,label,parts.ב);
     case 'thirdX':return strip(label,'T3','Uk = 8%','13.2 kV','2.5 MVA','j5.57568 Ω','13.2 kV  →  0.4 kV');
     case 'high':return svg(146,label,bars([['C',978.33,'978.33 A'],['D′',597.04,'597.04 A']],1000)+center(136,'13.2 kV'));
     case 'ratioD':return strip(label,'C','13,200 ÷ 400','D','13.2 kV','0.4 kV','K = 33');
@@ -195,13 +261,13 @@ export function renderVisual(scene,row,{parts,image,animate,chapter,setupDiagram
   scene.dataset.view=view;
   scene.classList.toggle('en-run',animate);
   if(view==='cursor')return timeCursor(scene,parts.ב);
-  const shared=/^(toggle|wave)(\d)$/.exec(view);
+  const shared=/^toggle(\d)$/.exec(view);
   if(shared){
-    const part=parts[shared[1]==='toggle'?'א':'ב'];
+    const part=parts.א;
     const figure=part.node.querySelector('figure[data-study-view]').cloneNode(true);
     figure.classList.add('nt-shared-figure');
     figure.classList.remove('study-started');
-    figure.dataset.studyView='v'+shared[2];
+    figure.dataset.studyView='v'+shared[1];
     setupDiagramViews(figure);
     scene.append(figure);
     return;
