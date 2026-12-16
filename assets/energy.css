@@ -46,6 +46,9 @@
   .energy .fi-step { padding-inline:.4rem; }
 }
 @media print {
+  /* Keep the dual-feed chart and the final result together on A4. */
+  .bank-exercise[data-exam-question="2026-summer-a-2"] .worked-substitution > .tex-block { margin-block:.3rem; }
+  .bank-exercise[data-exam-question="2026-summer-a-2"] .worked-body > p { margin-block:.45em; }
   body:has([data-energy-intro]) :is([data-fault-step],.lesson-actions,.nav-fab,.sheet-wrap,.bank-page-tools,.bank-answer:not([open]),.lesson-exam-links,.q-actions,.site-contact) { display:none!important; }
   body:has([data-energy-intro]) :is(.lesson-body,.quiz) { font-size:11pt; line-height:1.45; }
   body:has([data-energy-intro]) :is(h2,h3,.bank-exercise > .source) { break-after:avoid; }

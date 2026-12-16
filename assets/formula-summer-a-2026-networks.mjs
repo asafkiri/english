@@ -1,6 +1,20 @@
 // Reviewed derivations, matched by equation within Summer 2026 A questions 1, 2, 4.
+// Keep the precision of Q2's worked examples available to the step-by-step
+// player. Subtracting the two-decimal values in the summary can change a digit.
+export const dualFeedPrecision={
+  open:{
+    AB:[116.895839,-31.960552],BC:[76.895839,-1.960552],
+    CD:[66.070521,-16.394308],DE:[50.915077,-31.554331]
+  },
+  right:[74.861450,-23.958064],
+  closedDE:[-23.94637,-7.59627],
+  density:2.442914,
+  toC:[1.5063248,0.0433949]
+};
+
 export function addSummerA26Networks({add, book, card, step, phase}) {
   const r = String.raw;
+  const {open,right,closedDE,toC,density}=dualFeedPrecision;
   const floating = '<svg role="img" aria-label="שלוש עכבות מחברות שלושה מתחי מקור לנקודת הכוכב N2. מוליך האפס פתוח ולכן אין מסלול זרם רביעי מהצומת." viewBox="0 0 320 166" style="display:block;width:100%;max-width:21rem;margin:.7rem auto" fill="currentColor" text-anchor="middle" font-size="16">' +
     '<path d="M42 30H87M127 30H245V135H127M87 135H42M42 82H87M127 82H245" fill="none" stroke="currentColor" stroke-width="2"/>' +
     '<path d="M87 20H127V40H87ZM87 72H127V92H87ZM87 125H127V145H87Z" fill="none" stroke="var(--teal)" stroke-width="2"/>' +
@@ -275,8 +289,8 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
       r`\underline I_{AB}=\underline I_B+\underline I_C+\underline I_D+\underline I_E`) +
     step('גם ההספקים הקיבוליים משפיעים על הסכום',
       'הרכיבים המדומים של זרמי העומסים הקיבוליים חיוביים, ושל ההשראתיים שליליים. לכן הם מתקזזים חלקית. מחשבים גודל רק אחרי שסוכמו שני הרכיבים.',
-      r`\underline I_{CD}\approx66.0705-j16.3943\,\mathrm A`,
-      r`|I_{CD}|=\sqrt{66.0705^2+(-16.3943)^2}`,
+      r`\underline I_{CD}\approx${open.CD[0].toFixed(4)}-j${(-open.CD[1]).toFixed(4)}\,\mathrm A`,
+      r`|I_{CD}|=\sqrt{${open.CD[0].toFixed(4)}^2+(${open.CD[1].toFixed(4)})^2}`,
       r`|I_{CD}|\approx68.0741\,\mathrm A`)));
 
   add([[2, r`\Delta U=\sqrt3\sum(Ra-Xb)`]],
@@ -354,7 +368,7 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
       'הסכום המשוקלל מתקבל מכל ארבעת הקטעים והוא כ־155.0875 מטר. מחלקים בו וביתר הגורמים. הצפיפות מתקבלת באמפר לממ״ר.',
       r`J=\frac{\Delta U_R}{\sqrt3\,\rho\sum_kl_k a_k/|I_k|}`,
       r`J=\frac{11.3140399}{\sqrt3(1/58)\cdot155.0875119}`,
-      r`J\approx2.442914\,\mathrm{A/mm^2}`) +
+      r`J\approx${density}\,\mathrm{A/mm^2}`) +
     step('חוזרים לחתך של כל קטע',
       'לדוגמה, מחלקים את גודל זרם AB בצפיפות האחידה. זו תוצאה מחושבת; בחירת חתך תקני ובדיקת המפל נעשות אחר כך.',
       r`F_{AB}=\frac{|I_{AB}|}{J}\approx49.6073\,\mathrm{mm^2}`)));
@@ -375,7 +389,7 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
     card(book + '7 · סכום המפלים האקטיביים אחרי עיגול החתכים',
       step('לכל קטע מחשבים התנגדות כפול זרם פעיל',
         'המספרים בתוך הסוגריים הם מפלי מתח למופע, R כפול הרכיב הממשי a. לדוגמה, ב־AB משתמשים בחתך 50 ממ״ר ובזרם הממשי של כל הצרכנים יחד.',
-        r`R_{AB}a_{AB}=\frac{60}{58\cdot50}\cdot116.895839`,
+        r`R_{AB}a_{AB}=\frac{60}{58\cdot50}\cdot${open.AB[0]}`,
         r`R_{AB}a_{AB}\approx2.4185346\,\mathrm V`) +
       step('מחברים ומעבירים למתח קווי',
         'מחברים את ארבעת הקטעים ואז כופלים בשורש שלוש. החלק ההיגבי נוסף רק לאחר הסכום הזה.',
@@ -443,7 +457,7 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
       'מעבירים את האיבר של H ומחלקים בסכום ההתנגדויות. משקללים לפי התנגדויות בפועל; אי אפשר להחליף אותן באורכים בלבד כששטחי החתך שונים.',
       r`\underline H=\frac{\sum_kR_k\underline I_{{\rm open},k}}{\sum_kR_k}`,
       r`\underline H\approx\frac{6.0847977-j1.9473303}{0.081280788}`,
-      r`\underline H\approx74.86145-j23.95806\,\mathrm A`)));
+      r`\underline H\approx${right[0].toFixed(5)}-j${(-right[1]).toFixed(5)}\,\mathrm A`)));
 
   add([[2, r`I_{AB}=(116.90-j31.96)`]],
     card('חיסור זרמים מרוכבים לאחר חיבור המקור הימני · שאלה 2',
@@ -452,8 +466,8 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
         r`\underline I_{AB,\rm new}=\underline I_{AB,\rm open}-\underline H`) +
       step('סימן המינוס חל גם על הרכיב המדומה',
         'בחיסור מספר מרוכב עם חלק מדומה שלילי מתקבלת תוספת חיובית לחלק המדומה. שומרים את הערכים המלאים לפני עיגול.',
-        r`\operatorname{Re}(I_{AB})\approx116.895839-74.861450`,
-        r`\operatorname{Im}(I_{AB})\approx-31.960552-(-23.958064)`,
+        r`\operatorname{Re}(I_{AB})\approx${open.AB[0]}-${right[0].toFixed(6)}`,
+        r`\operatorname{Im}(I_{AB})\approx${open.AB[1]}-(${right[1]})`,
         r`\underline I_{AB}\approx42.03439-j8.00249\,\mathrm A`)));
 
   add([[2, r`H+I_{DE}=50.92-j31.55\,A`]],
@@ -463,9 +477,9 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
         r`\underline H+\underline I_{DE}=\underline I_E`) +
       step('מציבים מספרים חתומים',
         'הרכיב הממשי של DE שלילי כי חלק מההספק זורם בפועל מ־E שמאלה. זה אינו סותר את המאזן: הסימן כבר מתאר את היפוך הכיוון.',
-        r`\underline H\approx74.86145-j23.95806`,
-        r`\underline I_{DE}\approx-23.94637-j7.59627`,
-        r`\underline H+\underline I_{DE}\approx50.91508-j31.55433\,\mathrm A`)));
+        r`\underline H\approx${right[0].toFixed(5)}-j${(-right[1]).toFixed(5)}`,
+        r`\underline I_{DE}\approx${closedDE[0]}-j${-closedDE[1]}`,
+        r`\underline H+\underline I_{DE}\approx${open.DE[0].toFixed(5)}-j${(-open.DE[1]).toFixed(5)}\,\mathrm A`)));
 
   add([[2, r`\Delta U_k=\sqrt3 R_k\,\Re(I_k)`]],
     card(book + '7 · מפל אקטיבי; היגב מוזנח בסעיפים ג׳–ד׳ של שאלה 2',
@@ -484,7 +498,7 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
       step('מחפשים את הסכום המצטבר הגדול ביותר',
         'עד B המפל חיובי, וגם ב־BC הוא עדיין חיובי. החל מ־CD התרומה שלילית והמתח מתחיל לעלות. לכן נקודת המתח הנמוך ביותר היא C.',
         r`\Delta U_{AC}=\Delta U_{AB}+\Delta U_{BC}`,
-        r`\Delta U_{AC}\approx1.5063248+0.0433949`,
+        r`\Delta U_{AC}\approx${toC[0]}+${toC[1]}`,
         r`\Delta U_{AC}\approx1.549720\,\mathrm V`) +
       step('מחסרים ממתח המקור',
         'המקור ב־A הוא 400 וולט. זהו גם המתח שאליו חוזרים בקצה E, ובדיקה של סכום כל ארבעת המפלים נותנת אפס.',
