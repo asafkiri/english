@@ -97,12 +97,12 @@ def diagram():
         rect(c,bx,by,bw,bh,'#f8f4ec','#b7bdc4',7)
         rect(c,bx+bw-21,by,bw*.026,bh,'#243e55')
         rect(c,bx+1,by+1,8,bh-2,'#e7ded0')
-        # Pairs read from right to left on each row.
-        positions = {'left': (183, 230), 'right': (562, 230), 'bottom': (562, 885)}
+        # Stack each column from the top of the cover.
+        positions = {'left': (183, 185), 'right': (562, 185)}
         for card in data['cover']:
             slot = card['position']
             x, y = positions[slot]
-            positions[slot] = (x - 379, y) if slot == 'bottom' else (x, y + 110)
+            positions[slot] = (x, y + 110)
             rect(c,x+3,y+4,350,90,'#d8d5ce',radius=2)
             pair(c,x,y,350,90,card)
         label(c,bx+bw/2,562,'חוק ותקנות בנושא',37,660,color='#334e63')
