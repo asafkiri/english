@@ -72,3 +72,26 @@ test('spring B numerics distinguish active motors, commercial sizes and conditio
   answer(8,((90*u+32.5*50)/total).toFixed(2));
   answer(8,((70*u+14*50)/total).toFixed(2));
 });
+
+test('Q4 separates starting current, two-phase motor contribution, bus limit and breaker duty', async ()=>{
+  const rated=100*746/(Math.sqrt(3)*400*0.88*0.87);
+  const start=6*rated, motor=400/(2*(400/Math.sqrt(3)/start));
+  const network=400/(2*Math.hypot(0.06+4.5/55**2,0.14+9/55**2+0.016));
+  for(const val of [rated,start,motor,network+motor,1.1*start,Math.SQRT2*motor]) answer(4,val.toFixed(2));
+  answer(4,'הגבול העליון');
+  answer(4,'הנחת חישוב');
+  assert.ok(!/מרצה|מתרגל|שיטת הקורס|בכיתה/.test(paper[3].solution));
+  const id='2021-spring-b-4', {resolve}=guideFor(id);
+  assert.equal(resolve('6',0,{math:true,text:'I_{st}=6'}),'factor');
+  assert.equal(resolve('6',0,{math:true,text:'X_2=6'}),'second');
+  assert.equal(resolve('6',0,{after:' kA'}),'rating');
+  assert.equal(resolve('730.80',0,{math:true}),'motor2');
+  const path=springB21.get(id).find(item=>item.at.includes('SW1'));
+  assert.deepEqual(path.states.map(s=>s.label),['מפסק פתוח','מנוע פועל','קצר אחרי המפסק']);
+  for(const [i,flow] of ['אין זרם','תרומת המנוע','תרומת הרשת'].entries()) assert.ok(path.states[i].art.includes(flow));
+  await import('../assets/search.js');
+  const m=JSON.parse(read('content/catalog.json')), catalog=JSON.parse(read('content/exams/catalog.json'));
+  for(const q of ['תרומת המנוע','זרם חוזר מהמנוע']) {
+    assert.equal(globalThis.studySearch.destinations(q,m.topics,catalog,m.examLessons,m.examResources)[0]?.href,'#/exams/2021/spring-b/4');
+  }
+});
