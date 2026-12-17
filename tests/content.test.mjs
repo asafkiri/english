@@ -52,11 +52,9 @@ test('catalog: topics and lessons are complete', () => {
       if (l.date !== null) assert.match(l.date, /^\d{4}-\d{2}-\d{2}$/, `${t.id}/${l.n}: date`);
       assert.ok(existsSync(new URL(l.file, root)), `${l.file} exists`);
       // a podcast is one file, or a list of parts: each a file or {"title", "file"}
-      if (l.videoPreview) {
-        assert.ok(l.videoPreview.title && l.videoPreview.description);
-        assert.match(l.videoPreview.file, /^video\/.*\.mp4$/);
-        assert.ok(existsSync(new URL(l.videoPreview.file, root)));
-        assert.ok(existsSync(new URL(l.videoPreview.poster, root)));
+      if (l.illustrations) {
+        assert.equal(l.illustrations.length, l.audio.length);
+        for (const name of l.illustrations) assert.ok(existsSync(new URL(`assets/podcast/${name}.mjs`, root)));
       }
       const parts = [].concat(l.audio || []);
       if (Array.isArray(l.audio)) assert.ok(parts.length > 0, `${t.id}/${l.n}: audio list is empty`);

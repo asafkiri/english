@@ -44,6 +44,7 @@ globalThis.studySearch = (() => {
   const exams = words('מבחן מבחני מבחנים בחינה בחינות שאלות שאלוני מהט למהט תרגול תרגילים פתרונות');
   const audio = words('פודקאסט פודקאסטים פודקסט פודקסטים שמע האזנה להאזנה קריינות קולי קולית audio podcast podcasts');
   const filler = words('של את על לפי בנושא בנושאי מאגר קודמות קודמים עם איפה יש אפשר למצוא מחפש רוצה ללמוד לשמוע מספר מס');
+  const illustrations = words('סרטון סרטונים וידאו המחשה המחשות אנימציה אנימציות');
   const lessons = words('שיעור שיעורים שעור שיעורי סיכום סיכומים');
   const matches = (tokens, labels) => {
     const names = norm(labels.filter(Boolean).join(' ')).split(' ');
@@ -59,7 +60,8 @@ globalThis.studySearch = (() => {
     const podcast = tokens.some(t => audio.has(t));
     const narrated = tokens.some(t => ['קולי','קולית','קריינות'].includes(t));
     const lesson = tokens.some(t => lessons.has(t));
-    const number = lesson || podcast ? tokens.find(t => /^\d+$/.test(t)) : null;
+    const illustrated = tokens.some(t => illustrations.has(t));
+    const number = lesson || podcast || illustrated ? tokens.find(t => /^\d+$/.test(t)) : null;
     const terms = tokens.filter(t => !(podcast && t === 'הסבר') && !filler.has(t) && !exams.has(t) && !audio.has(t) && !lessons.has(t) && t !== number);
     const result = [];
     const add = (href, title, detail) => result.push({href, title, detail});
@@ -111,15 +113,15 @@ globalThis.studySearch = (() => {
         if (podcast && ![].concat(l.audio || []).length) continue;
         if (narrated && !l.listening) continue;
         const linked = c.id === 'power-systems' ? lessonExamTopics[l.n] || [] : [];
-        const namesForLesson = [l.title, l.topicsLine, ...(l.videoPreview ? [l.videoPreview.title, "וידאו סרטון"] : []), ...(l.listening ? ['הסבר קולי'] : []), ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
+        const namesForLesson = [l.title, l.topicsLine, ...(l.illustrations ? [...illustrations, ...l.audio.map(p => p.title)] : []), ...(l.listening ? ['הסבר קולי'] : []), ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
         if (!podcast && l.privateLesson && (terms.includes('פרטי') || terms.includes('השאלה') && terms.includes('המלאה'))
             && matches(terms, ['פרטי', 'השאלה המלאה', ...namesForLesson])) {
           add('#/' + c.id + '/' + l.n + '/first-steps', 'שיעור פרטי · שיעור ' + l.n + ' · ' + l.title, c.title);
           continue;
         }
         if (!matches(terms, namesForLesson)) continue;
-        if (l.videoPreview && !podcast && terms.some(t => ['סרטון', 'וידאו', 'ניסיון'].includes(t))) {
-          add('#/' + c.id + '/' + l.n + '/video-preview', l.videoPreview.title + ' · שיעור ' + l.n, c.title);
+        if (l.illustrations && illustrated) {
+          add('#/' + c.id + '/' + l.n + '/illustrations', 'פודקאסט עם המחשות · שיעור ' + l.n, c.title);
           continue;
         }
         add('#/' + c.id + '/' + l.n + (podcast ? '/podcast' : ''),

@@ -501,7 +501,6 @@
           <div class="chips head-chips">${chips.join('')}</div>
           <div class="lesson-actions"><button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button></div>
         </header>
-        ${lesson.videoPreview ? `<section id="video-preview" class="card podcast" aria-label="סרטון ניסיון"><h2>▶ ${esc(lesson.videoPreview.title)}</h2><p class="small muted">${esc(lesson.videoPreview.description)}</p><video controls playsinline poster="${esc(lesson.videoPreview.poster)}" preload="none" width="864" height="1080" style="display:block;width:100%;max-width:432px;height:auto;aspect-ratio:4/5;margin:12px auto;background:#091827;border-radius:12px" src="${esc(lesson.videoPreview.file)}"></video><a class="btn ghost" href="${esc(lesson.videoPreview.file)}" target="_blank" rel="noopener">פתיחה בנגן נפרד</a></section>` : ''}
         ${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(lesson.listening)}">
           <h2>הסבר קולי ותרגול</h2>
           <audio controls preload="metadata" src="${esc(lesson.audio)}"></audio>
@@ -520,12 +519,6 @@
       ${navHtml(topic, lesson, data, here.length > 0)}`;
 
     const root = document.getElementById('lesson-root');
-    const preview = root.querySelector('#video-preview video');
-    const podcast = root.querySelector('#podcast audio');
-    if (preview && podcast) {
-      preview.addEventListener('play', () => podcast.pause());
-      podcast.addEventListener('play', () => preview.pause());
-    }
     root.querySelector('.lesson-actions').append(studyShare.page('שיתוף השיעור',
       `${topic.title} · שיעור ${lesson.n} · ${lesson.title}`, lessonHref(topic, lesson)));
     const intro = root.querySelector('.fault-launch');
@@ -610,7 +603,7 @@
           if (root.isConnected) stopListening = dispose;
           else dispose?.();
         }).catch(error => console.warn('Native audio controls in use', error));
-    } else if (parts.length) setupPodcast(root.querySelector('.podcast'), key, parts);
+    } else if (parts.length) stopListening = setupPodcast(root.querySelector('#podcast'), key, parts);
     followReader(topic, lesson);
     const questionLoads = new Map();
     for (const host of root.querySelectorAll('[data-exam-question]')) {
@@ -621,7 +614,7 @@
       const pending = Promise.all([listeningReady, ...questionLoads.values()]);
       // The player sits above the exams and already has native controls.
       // Other anchors need the scans and player to occupy their final space.
-      if (place && place !== intro?.id && !(listeningReady && place === 'podcast')) await pending;
+      if (place && place !== intro?.id && !['podcast', 'illustrations', 'video-preview'].includes(place)) await pending;
       if (!root.isConnected || hash !== location.hash) return;
     }
     goToPlace(place);
@@ -857,6 +850,10 @@
   }
 
   function goToPlace(place) {
+    if (place === 'illustrations' || place === 'video-preview') {
+      document.querySelector('#podcast [data-mode="draw"][aria-pressed="false"]')?.click();
+      place = 'podcast';
+    }
     const el = place && document.getElementById(place);
     if (!el || place === 'lesson-top') { window.scrollTo(0, 0); return; }
     if (el.matches('.fault-launch, [data-fault-step]')) { el.click(); return; }
@@ -874,8 +871,7 @@
   function navHtml(topic, lesson, data, hasConcepts) {
     const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
     if (data.places['first-steps']) items.push({ id: 'first-steps', mark: icon('bolt'), title: 'שיעור פרטי' });
-    if (lesson.videoPreview) items.push({ id: 'video-preview', mark: '▶', title: 'סרטון ניסיון' });
-    if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : 'פודקאסט השיעור' });
+    if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : lesson.illustrations ? 'פודקאסט והמחשות' : 'פודקאסט השיעור' });
     data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
     if (data.quiz.length) items.push({ id: 'quiz', mark: icon('question'), title: 'שאלות הבנה' });
@@ -1137,7 +1133,7 @@
     // is shown in full under them for the part that is on
     return [].concat(lesson.audio).map((p, i) => typeof p === 'string'
       ? { label: `חלק ${i + 1}`, title: '', file: p }
-      : { label: `חלק ${i + 1}`, title: p.title || '', file: p.file });
+      : { label: `חלק ${i + 1}`, title: p.title || '', file: p.file, art: lesson.illustrations?.[i] });
   }
   function podcastHtml(parts) {
     return `<section class="card podcast" id="podcast" aria-label="פודקאסט השיעור">
@@ -1145,9 +1141,16 @@
       ${parts.length > 1 ? `<div class="pod-parts" role="group" aria-label="חלקי הפודקאסט">${parts.map((p, i) =>
         `<button type="button" class="pod-part" data-part="${i}" aria-pressed="false"${p.title ? ` title="${esc(p.title)}"` : ''}>${esc(p.label)}</button>`).join('')}</div>` : ''}
       ${parts.some(p => p.title) ? '<p class="pod-now" aria-live="polite"></p>' : ''}
+      ${parts[0].art ? `<div class="pod-modes" role="group" aria-label="תצוגת הפודקאסט">
+        <button type="button" data-mode="listen" aria-pressed="true">האזנה בלבד</button>
+        <button type="button" data-mode="draw" aria-pressed="false">עם המחשות</button>
+      </div>` : ''}
+      <div class="pod-stage">
+      ${parts[0].art ? '<div class="pod-art" hidden></div>' : ''}
       <audio controls preload="metadata" src="${esc(parts[0].file)}"></audio>
       <div class="speeds" role="group" aria-label="מהירות השמעה"><span class="speeds-label">מהירות:</span>
         ${SPEEDS.map(s => `<button type="button" class="speed" data-speed="${s}">${s}×</button>`).join('')}
+      </div>
       </div>
     </section>`;
   }
@@ -1163,9 +1166,39 @@
 
     // each part remembers where the last listen stopped; a lesson with parts also remembers which part
     const posKey = i => parts.length > 1 ? `pos.${key}.${i}` : `pos.${key}`;
-    let part = 0, saved = 0;
+    let part = 0, saved = 0, ready = false;
+    const panel = el.querySelector('.pod-art');
+    let drawing, revision = 0;
+    async function showArt(on) {
+      const request = ++revision;
+      const stayWide = panel.parentElement.classList.contains('pod-wide');
+      drawing?.dispose();
+      drawing = null;
+      el.querySelectorAll('[data-mode]').forEach(b =>
+        b.setAttribute('aria-pressed', String((b.dataset.mode === 'draw') === on)));
+      panel.hidden = !on;
+      panel.textContent = on ? 'טוען את ההמחשה…' : '';
+      if (!on) return;
+      try {
+        const { mount, timeline } = await import('./podcast/player.mjs?v=1');
+        if (revision !== request) return;
+        const track = await timeline(parts[part].art);
+        if (revision !== request || !el.isConnected) return;
+        drawing = mount(panel, audio, track, parts[part].label, stayWide);
+      } catch (e) {
+        if (revision !== request) return;
+        panel.innerHTML = 'ההמחשה לא נטענה. אפשר להמשיך להאזין. <button type="button" data-retry>ניסיון נוסף</button>';
+      }
+    }
+    function remember() {
+      if (ready && !audio.ended) {
+        saved = audio.currentTime;
+        save(posKey(part), saved);
+      }
+    }
     function choose(i, play) {
       part = i;
+      ready = false;
       saved = 0;
       if (parts.length > 1) save('part.' + key, i);
       el.querySelectorAll('.pod-part').forEach(b => {
@@ -1179,32 +1212,49 @@
           ? `<span class="pod-now-n">${esc(parts[i].label)}</span> ${esc(parts[i].title)}` : '';
       }
       if (audio.getAttribute('src') !== parts[i].file) audio.setAttribute('src', parts[i].file);
+      if (panel && !panel.hidden) showArt(true);
       if (play) audio.play().catch(() => { /* the browser may ask for a tap first */ });
     }
     el.addEventListener('click', e => {
+      const mode = e.target.closest('[data-mode]');
+      if (mode && mode.getAttribute('aria-pressed') !== 'true') showArt(mode.dataset.mode === 'draw');
+      if (e.target.closest('[data-retry]')) showArt(true);
       const b = e.target.closest('.speed');
       if (b) { const s = Number(b.dataset.speed); setSpeed(s); save('speed', s); }
       const p = e.target.closest('.pod-part');
       if (p && Number(p.dataset.part) !== part) {
         const playing = !audio.paused;
-        save(posKey(part), audio.currentTime);
+        remember();
         choose(Number(p.dataset.part), playing);
       }
     });
     audio.addEventListener('loadedmetadata', () => {
-      const t = load(posKey(part));
-      if (t > 5 && t < audio.duration - 5) audio.currentTime = t;
+      if (!audio.readyState) return;
+      const t = Number(load(posKey(part)));
+      if (t > 0 && t < audio.duration - 0.25) audio.currentTime = saved = t;
+      ready = true;
     });
     audio.addEventListener('timeupdate', () => {
-      if (Math.abs(audio.currentTime - saved) >= 5) { saved = audio.currentTime; save(posKey(part), saved); }
+      if (Math.abs(audio.currentTime - saved) >= 5) remember();
     });
-    audio.addEventListener('pause', () => { if (!audio.ended) save(posKey(part), audio.currentTime); });
+    audio.addEventListener('pause', remember);
+    audio.addEventListener('seeked', remember);
+    window.addEventListener('pagehide', remember);
     audio.addEventListener('ended', () => {
+      saved = 0;
       save(posKey(part), 0);
       if (part < parts.length - 1) choose(part + 1, true); // on to the next part
     });
     const last = Number(load('part.' + key)) || 0;
-    choose(parts.length > 1 && last < parts.length ? last : 0, false);
+    choose(Number.isInteger(last) && last >= 0 && last < parts.length ? last : 0, false);
+    return () => {
+      remember();
+      ready = false;
+      ++revision;
+      drawing?.dispose();
+      audio.pause();
+      window.removeEventListener('pagehide', remember);
+    };
   }
 
   /* ---------- search */

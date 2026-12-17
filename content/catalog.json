@@ -203,7 +203,7 @@
           "summary": "שיעור פרטי עם פתרון מודרך לכל סעיפי שאלה 1 מקיץ 2023, מכושר ניתוק ועד חלוקת העומס בין שנאים. חיבור וקטורי של עכבות והספקים וזמן ניתוק. בקיץ 2018 מחברים שני שנאים זהים במקביל, מוצאים את זרם ההלם ומשווים בין N ל־K ללא חישוב. באביב 2023 שאלה 3 משווים בין קצר ב־A לקצר ב־B כדי להבין מתי עושים שיקוף עכבות ומתי לא. מציבים את מקדם המתח 1.1 בכל מסלול, מחברים את התרומות של שני הגנרטורים ובודקים את העמידות הדינמית של פס הצבירה BB2.",
           "privateLesson": true,
           "file": "content/power-systems/lesson-08.html",
-          "videoPreview": {"title": "סרטון ניסיון – פודקאסט חלק 1", "file": "video/power-systems/lesson-08-preview.mp4", "poster": "video/power-systems/lesson-08-preview.jpg", "description": "שתי הדקות הראשונות עם אנימציות והקריינות המקורית."},
+          "illustrations": ["origin", "design", "physics"],
           "audio": [{"title": "למה קצר חלש מסוכן יותר מפיצוץ?", "file": "audio/power-systems/lesson-08-1.m4a"}, {"title": "חישוב זרם קצר ועמידות במערכות הספק", "file": "audio/power-systems/lesson-08-2.m4a"}, {"title": "הפיזיקה מאחורי זרמי קצר במערכות הספק", "file": "audio/power-systems/lesson-08-3.m4a"}]
         }
       ]
