@@ -139,7 +139,8 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   const page = await examPage(['book-organization']);
   assert.match(page.title, /ספר תקנות החשמל/);
   assert.match(page.html, /book-layout\.png/);
-  assert.match(page.html, /bookmarks-a4\.pdf/);
+  assert.doesNotMatch(page.html, /bookmarks-a4\.pdf|הדפסה|הדפסת|להדפסה|לגזירה/);
+  assert.match(page.html, /סימניות דביקות מוכנות/);
   assert.equal(await examPage(['book-organization', 'invalid']), null);
   const layout = read('content/exams/book-organization/layout.json');
   assert.equal(layout.top.length, 7);
@@ -151,7 +152,7 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   assert.deepEqual(layout.cover.map(card=>card.position), ['left','left','right','right','bottom','bottom','bottom']);
   await import('../assets/search.js');
   const metadata = read('content/catalog.json');
-  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'הדפסה וגזירה']) {
+  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות']) {
     assert.equal(globalThis.studySearch.destinations(query, metadata.topics, catalog, metadata.examLessons, metadata.examResources)[0]?.href, '#/exams/book-organization');
   }
 });
