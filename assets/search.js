@@ -96,6 +96,18 @@ globalThis.studySearch = (() => {
         add(`#/exams/${year}/${paper}/${n}?lesson=1`, 'שיעור פרטי · ' + guide.title, guide.definition);
       }
     }
+    // In a narrated exam title, 3 is the question number and 2023 the
+    // sitting. Neither should be interpreted as a lesson number.
+    if (narrated || tokens.includes(norm('נוסחאון')) || tokens.includes('מקורות') || (tokens.includes('שאלה') && tokens.some(t => /^20\d{2}$/.test(t)))) {
+      for (const c of courses) for (const l of c.lessons) {
+        const guide = l.narrated;
+        if (!guide?.title) continue;
+        const subject = tokens.filter(t => !filler.has(t) && !audio.has(t) && !lessons.has(t) && !exams.has(t));
+        if (matches(subject, [guide.title, l.title, 'פרטי', 'המחשות', String(l.n), ...(guide.keywords || [])])) {
+          add('#/' + c.id + '/' + l.n + '/station-audio', 'שיעור פרטי עם קריינות · ' + guide.title, 'נוסחאות, עמודים בנוסחאון ומקור הנתונים');
+        }
+      }
+    }
     if (wantsExam) practice();
     for (const c of courses) {
       const names = [c.title, c.lecturer, ...(courseNames[c.id] || [])];

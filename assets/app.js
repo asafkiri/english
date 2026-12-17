@@ -502,8 +502,8 @@
           <div class="lesson-actions"><button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button></div>
         </header>
         ${lesson.narrated ? `<details class="card" id="station-audio" style="margin-bottom:14px">
-          <summary style="cursor:pointer;font-weight:750;color:var(--teal)">▶ שיעור פרטי עם קריינות · אביב 2023 מועד א׳ · שאלה 3</summary>
-          <p>אפשר להאזין ברצף או לבחור סעיף בתפריט ההמחשה.</p>
+          <summary style="cursor:pointer;font-weight:750;color:var(--teal)">▶ שיעור פרטי עם קריינות · ${esc(lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')}</summary>
+          <p>ליד כל נוסחה מופיע המקור שלה. לחיצה על מספר העמוד או על איור 3 עוצרת את הקריינות ופותחת את המקור.</p>
           <button class="btn ghost" type="button" data-page disabled>השאלה המלאה</button>
         </details>` : ''}
         ${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(lesson.listening)}">
@@ -640,7 +640,7 @@
         button.disabled = !card.querySelector('.bank-original img');
         button.onclick = async () => {
           player.querySelector('audio').pause();
-          const {openQuestion} = await import('./private-question.mjs');
+          const {openQuestion} = await import('./private-question.mjs?v=4');
           openQuestion(box, card);
         };
       });
@@ -911,7 +911,7 @@
   function navHtml(topic, lesson, data, hasConcepts) {
     const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
     if (data.places['first-steps']) items.push({ id: 'first-steps', mark: icon('bolt'), title: 'שיעור פרטי' });
-    if (lesson.narrated) items.push({id:'station-audio', mark:icon('headphones'), title:'שיעור פרטי עם קריינות · אביב 2023 א׳ שאלה 3'});
+    if (lesson.narrated) items.push({id:'station-audio', mark:icon('headphones'), title:'שיעור פרטי עם קריינות · ' + (lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')});
     if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : lesson.illustrations ? 'פודקאסט והמחשות' : 'פודקאסט השיעור' });
     data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
@@ -1213,7 +1213,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline } = await import('./podcast/player.mjs?v=6');
+        const { mount, timeline } = await import('./podcast/player.mjs?v=7');
         if (revision !== request) return;
         const track = await timeline(parts[part].art);
         if (revision !== request || !el.isConnected) return;
