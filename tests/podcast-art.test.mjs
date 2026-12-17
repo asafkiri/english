@@ -11,7 +11,7 @@ const katex = createRequire(import.meta.url)('../assets/katex/katex.min.js');
 const courses = JSON.parse(read('content/catalog.json')).topics;
 const findLesson = num => courses.find(t=>t.id==='power-systems').lessons.find(l=>l.n===num);
 
-test('lesson 8 keeps audio-only, adds visual search destinations and retires the preview', () => {
+test('lesson 8 opens with illustrations, adds visual search destinations and retires the preview', () => {
   for (const text of ['שיעור 8 עם המחשות','פודקאסט עם אנימציות 8','וידאו שיעור 8']) {
     assert.equal(globalThis.studySearch.destinations(text,courses)[0].href,'#/power-systems/8/illustrations');
   }
@@ -33,7 +33,7 @@ test('lesson 2 adds synchronized visuals to the original single audio file', () 
   assert.equal(globalThis.studySearch.destinations('פודקאסט 2',courses)[0].href,'#/power-systems/2/podcast');
   const html = read('power-systems/2/index.html');
   assert.ok(html.includes('#/power-systems/2/illustrations'));
-  assert.equal(html.split('audio/power-systems/lesson-02.m4a').length-1,1);
+  assert.ok(html.includes('/podcast-1'));
   assert.doesNotMatch(html, /<video\b/);
 });
 
@@ -47,7 +47,7 @@ test('lesson 3 adds synchronized visuals to the original single audio file', () 
   assert.equal(globalThis.studySearch.destinations('פודקאסט 3',courses)[0].href,'#/power-systems/3/podcast');
   const html = read('power-systems/3/index.html');
   assert.ok(html.includes('#/power-systems/3/illustrations'));
-  assert.equal(html.split('audio/power-systems/lesson-03.m4a').length-1,1);
+  assert.ok(html.includes('/podcast-1'));
   assert.doesNotMatch(html, /<video\b/);
 });
 
@@ -64,10 +64,10 @@ test('lesson 5 keeps the recordings and offers distinct audio and illustration l
   const html = read('power-systems/5/index.html');
   assert.match(html, /#\/power-systems\/5\/illustrations/);
   assert.doesNotMatch(html, /<video\b/);
-  for (const part of lesson.audio) assert.ok(html.includes(part.file));
+  for (const [i] of lesson.audio.entries()) assert.ok(html.includes('/podcast-'+(i+1)));
 });
 
-test('lesson 7 opens the chosen mode with all four original recordings', () => {
+test('lesson 7 opens with illustrations with all four original recordings', () => {
   const lesson = findLesson(7);
   for (const q of ['הדמיות שיעור 7','שיעור 7 עם המחשות','פודקאסט עם אנימציות 7']) {
     assert.equal(globalThis.studySearch.destinations(q,courses)[0].href,'#/power-systems/7/illustrations');

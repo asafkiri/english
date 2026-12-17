@@ -637,7 +637,6 @@
         box.insertAdjacentHTML('beforeend', podcastHtml(tracks, 'station-player', 'פתרון מודרך'));
         const player = box.querySelector('#station-player');
         stopGuide = setupPodcast(player, key + '.station', tracks);
-        player.querySelector('[data-mode="draw"]').click();
         button.disabled = !card.querySelector('.bank-original img');
         button.onclick = async () => {
           player.querySelector('audio').pause();
@@ -887,8 +886,12 @@
   }
 
   function goToPlace(place) {
+    const episode = /^podcast-(\d+)$/.exec(place);
+    if (episode) {
+      document.querySelectorAll('#podcast .pod-part')[Number(episode[1])-1]?.click();
+      place = 'podcast';
+    }
     if (place === 'illustrations' || place === 'video-preview') {
-      document.querySelector('#podcast [data-mode="draw"][aria-pressed="false"]')?.click();
       place = 'podcast';
     }
     const el = place && document.getElementById(place);
@@ -1179,12 +1182,8 @@
       ${parts.length > 1 ? `<div class="pod-parts" role="group" aria-label="חלקי הפודקאסט">${parts.map((p, i) =>
         `<button type="button" class="pod-part" data-part="${i}" aria-pressed="false"${p.title ? ` title="${esc(p.title)}"` : ''}>${esc(p.label)}</button>`).join('')}</div>` : ''}
       ${parts.length > 1 && parts.some(p => p.title) ? '<p class="pod-now" aria-live="polite"></p>' : ''}
-      ${parts[0].art ? `<div class="pod-modes" role="group" aria-label="תצוגת הפודקאסט">
-        <button type="button" data-mode="listen" aria-pressed="true">האזנה בלבד</button>
-        <button type="button" data-mode="draw" aria-pressed="false">עם המחשות</button>
-      </div>` : ''}
       <div class="pod-stage">
-      ${parts[0].art ? '<div class="pod-art" hidden></div>' : ''}
+      ${parts[0].art ? '<div class="pod-art"></div>' : ''}
       <audio controls preload="metadata" src="${esc(parts[0].file)}"></audio>
       <div class="speeds" role="group" aria-label="מהירות השמעה"><span class="speeds-label">מהירות:</span>
         ${SPEEDS.map(s => `<button type="button" class="speed" data-speed="${s}">${s}×</button>`).join('')}
@@ -1207,16 +1206,12 @@
     let part = 0, saved = 0, ready = false;
     const panel = el.querySelector('.pod-art');
     let drawing, revision = 0;
-    async function showArt(on) {
+    async function showArt() {
       const request = ++revision;
       const stayWide = panel.parentElement.classList.contains('pod-wide');
       drawing?.dispose();
       drawing = null;
-      el.querySelectorAll('[data-mode]').forEach(b =>
-        b.setAttribute('aria-pressed', String((b.dataset.mode === 'draw') === on)));
-      panel.hidden = !on;
-      panel.textContent = on ? 'טוען את ההמחשה…' : '';
-      if (!on) return;
+      panel.textContent = 'טוען את ההמחשה…';
       try {
         const { mount, timeline } = await import('./podcast/player.mjs?v=6');
         if (revision !== request) return;
@@ -1250,13 +1245,11 @@
           ? `<span class="pod-now-n">${esc(parts[i].label)}</span> ${esc(parts[i].title)}` : '';
       }
       if (audio.getAttribute('src') !== parts[i].file) audio.setAttribute('src', parts[i].file);
-      if (panel && !panel.hidden) showArt(true);
+      if (panel) showArt();
       if (play) audio.play().catch(() => { /* the browser may ask for a tap first */ });
     }
     el.addEventListener('click', e => {
-      const mode = e.target.closest('[data-mode]');
-      if (mode && mode.getAttribute('aria-pressed') !== 'true') showArt(mode.dataset.mode === 'draw');
-      if (e.target.closest('[data-retry]')) showArt(true);
+      if (e.target.closest('[data-retry]')) showArt();
       const b = e.target.closest('.speed');
       if (b) { const s = Number(b.dataset.speed); setSpeed(s); save('speed', s); }
       const p = e.target.closest('.pod-part');

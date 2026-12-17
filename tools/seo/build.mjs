@@ -301,7 +301,7 @@ ${lesson.narrated ? `<a class="btn" href="${appHref(lessonPath,route+'/station-a
 ` : ''}${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(localHref(lessonPath,lesson.listening))}">
           <h2>הסבר קולי ותרגול</h2>
           <audio controls preload="metadata" src="${esc(localHref(lessonPath,lesson.audio))}"></audio>
-        </section><script type="module" src="${localHref(lessonPath,'assets/guided-audio.mjs')}?v=1"></script>` : audio.length ? `<section id="podcast"><h2>האזנה לשיעור</h2>${audio.map(part=>`<figure><figcaption>${esc(part.title)}</figcaption><audio controls preload="none" src="${esc(localHref(lessonPath,part.file))}"></audio></figure>`).join('')}</section>` : ''}
+        </section><script type="module" src="${localHref(lessonPath,'assets/guided-audio.mjs')}?v=1"></script>` : audio.length ? `<section id="podcast"><h2>פודקאסט עם המחשות</h2>${audio.map((part,i)=>`<p><a class="btn" href="${appHref(lessonPath,route+'/podcast-'+(i+1))}">▶ ${esc(part.title || 'חלק '+(i+1))}</a></p>`).join('')}</section>` : ''}
 <div class="lesson-body">${lessonContent(raw,lessonPath,lesson.file,route)}</div>
 ${concepts.length?`<details id="lesson-concepts"><summary>מושגים בשיעור</summary><dl>${concepts.map(c=>`<dt>${esc(c.term)}</dt><dd>${rich(c.def)}</dd>`).join('')}</dl></details>`:''}
 ${quiz.length?`<section id="quiz"><h2>שאלות הבנה</h2><ol class="seo-quiz">${quiz.map(q=>`<li><p>${rich(q.q)}</p><details><summary>תשובה והסבר</summary><p><strong>${q.a?'נכון':'לא נכון'}.</strong> ${rich(q.explain)}</p><a href="#${esc(q.ref)}">לקריאה בסיכום</a></details></li>`).join('')}</ol></section>`:''}

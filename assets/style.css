@@ -2484,9 +2484,6 @@ body:has(.ls-mini:not([hidden])) .fab-text { clip-path: inset(50%); position: ab
 }
 
 /* The podcast uses the same native audio controls in both display modes. */
-.pod-modes { display:flex; background:var(--surface-2); border-radius:13px; padding:4px; margin:0 0 12px }
-.pod-modes button { flex:1; border:0; border-radius:10px; font:inherit; font-weight:600; color:var(--muted); background:none; cursor:pointer; min-height:40px }
-.pod-modes [aria-pressed=true] { background:var(--teal); color:var(--surface); box-shadow:var(--shadow) }
 .pod-art { margin-bottom:10px; background:#091827; color:#f3fafc; padding:10px; border-radius:16px; text-align:center }
 .pod-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; color:#b7dae3 }
 .pod-size, .pod-jump, .pod-art [data-retry] { height:40px; background:#112a3f; color:inherit; border:1px solid #284358; border-radius:10px; font:inherit; font-size:.94rem; cursor:pointer }
@@ -2510,7 +2507,7 @@ html.pod-open, .pod-open body { overflow:hidden }
 .pod-wide .speeds { justify-content:center; gap:5px }
 .pod-wide .speeds-label { color:#b7dae3 }
 @media (max-width:540px) {
-  .podcast:has(.pod-modes) { padding:12px }
+  .podcast:has(.pod-art) { padding:12px }
   .pod-art { margin-inline:-6px; padding:7px }
   .pod-art .pod-tools { margin-bottom:8px }
   .pod-wide .speeds-label { display:none }
@@ -2526,7 +2523,7 @@ html.pod-open, .pod-open body { overflow:hidden }
   .pod-wide .pod-tools { margin-bottom:4px }
   .pod-wide .speeds { margin-top:4px }
 }
-@media print { .pod-modes, .pod-art, .pod-wide { display:none !important } }
+@media print { .pod-art, .pod-wide { display:none !important } }
 /* Keep the media controls in reach while data and formulas build up. */
 .pod-explain { min-height:8.35rem }
 .pod-art .pod-idea { min-height:1.45em }

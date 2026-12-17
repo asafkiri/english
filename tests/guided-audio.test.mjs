@@ -17,8 +17,8 @@ test('lesson 8 uses the regular multipart podcast player and keeps its three sha
   const page = String(read('power-systems/8/index.html'));
   assert.match(page, /id="podcast"/);
   assert.doesNotMatch(page, /data-listening=|lesson-08\.m4a/);
-  assert.deepEqual([...page.matchAll(/<audio\b[^>]*src="\.\.\/\.\.\/([^"]+)"/g)].map(m => m[1]),
-    lesson.audio.map(part => part.file));
+  assert.doesNotMatch(page, /<audio\b/);
+  for (const [i] of lesson.audio.entries()) assert.ok(page.includes('#/power-systems/8/podcast-'+(i+1)));
 });
 
 test('guided audio follows the current cue and counts down only during thinking time', () => {
