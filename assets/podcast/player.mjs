@@ -1,5 +1,9 @@
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
+  powerfactor: () => import('./powerfactor.mjs'),
+  compensation: () => import('./compensation.mjs'),
+  banks: () => import('./banks.mjs'),
+  factorreview: () => import('./factorreview.mjs'),
   ground: () => import('./ground.mjs'),
   isolated: () => import('./isolated.mjs'),
   insulation: () => import('./insulation.mjs'),
@@ -7,6 +11,17 @@ const tracks = {
   origin: () => import('./origin.mjs'),
   design: () => import('./design.mjs'),
   physics: () => import('./physics.mjs')
+};
+
+// Shared diagrams are loaded by cue type, never by importing the other episodes.
+const drawings = {
+  triangle: () => import('./phasors.mjs'),
+  connections: () => import('./connections.mjs'),
+  decay: () => import('./decay.mjs'),
+  magnetism: () => import('./magnetism.mjs'),
+  appliance: () => import('./appliance.mjs'),
+  earth: () => import('./earthing.mjs'),
+  rcd: () => import('./rcd.mjs')
 };
 
 // Resolve only the drawings used by this recording. Listening requires none of them.
@@ -17,20 +32,21 @@ export async function timeline(name) {
     ]);
     return { ...track, ...scenes, network: map?.network };
   }
-  const track = await tracks[name]();
-  const used = new Set(track.cues.map(row => row[1]));
-  const [wiring, machine, sensor] = await Promise.all([
-    used.has('earth') && import('./earthing.mjs'),
-    used.has('appliance') && import('./appliance.mjs'),
-    used.has('rcd') && import('./rcd.mjs')
+  const [track, solutions] = await Promise.all([
+    tracks[name](), name === 'factorreview' && import('./solutions.mjs')
   ]);
+  const used = new Set(track.cues.map(row => row[1]));
+  const shared = new Map();
+  await Promise.all([...used].filter(kind => Object.hasOwn(drawings, kind)).map(async kind => {
+    const module = await drawings[kind]();
+    shared.set(kind, module[kind]);
+  }));
   function commonScene(kind, phase, t) {
     // R_A in the lesson's TT drawings, R_E in the formula from regulation 70.
-    if (kind === 'earth') return wiring.earth(phase, t, name === 'insulation' ? 'E' : 'A');
-    if (kind === 'appliance') return machine.appliance(phase, t);
-    if (kind === 'rcd') return sensor.rcd(phase, t);
+    if (kind === 'earth') return shared.get(kind)(phase, t, name === 'insulation' ? 'E' : 'A');
+    return shared.get(kind)?.(phase, t);
   }
-  return { ...track, commonScene };
+  return { ...track, commonScene, lessonFormula: solutions?.lessonFormula };
 }
 
 export function locate(rows, time) {
@@ -51,7 +67,8 @@ export function frame(track, kind, phase, seconds) {
 const timestamp = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
 export function mount(panel, audio, track, label, initiallyWide = false) {
   const stage = panel.parentElement;
-  const { chapters, cues } = track;
+  const { chapters, cues, lessonFormula } = track;
+  const lesson = panel.closest('#lesson-root');
   panel.innerHTML = `
     <div class="pod-tools">
       <select class="pod-jump" aria-label="מעבר לנושא בהקלטה"></select>
@@ -87,7 +104,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
   function sync() {
     const time = audio.currentTime || 0;
     const i = locate(cues, time), j = locate(chapters, time);
-    const [, kind, phase, heading, description, formula] = cues[i];
+    const [, kind, phase, heading, description, source] = cues[i];
     if (chapter !== j) menu.selectedIndex = chapter = j;
     if (cue !== i) {
       cue = i;
@@ -98,6 +115,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       title.textContent = heading;
       caption.textContent = description;
       svg.setAttribute('aria-label', heading + (/[?!]$/.test(heading) ? ' ' : '. ') + description);
+      const formula = lessonFormula ? lessonFormula(source, lesson) : source;
       math.hidden = !formula;
       if (formula) {
         if (globalThis.katex) math.innerHTML = katex.renderToString(formula, { displayMode: true, throwOnError: false });
@@ -166,6 +184,18 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
     refresh();
   });
   observer.observe(panel);
+  // A saved position can land on an equation before the exercise card is ready.
+  // The audio and illustration can start immediately, even on a slow connection.
+  let cards;
+  if (lessonFormula && lesson) {
+    cards = new MutationObserver(() => {
+      if (cues[cue]?.[5]?.startsWith('bank:')) {
+        cue = -1;
+        refresh();
+      }
+    });
+    lesson.querySelectorAll('[data-exam-question]').forEach(el => cards.observe(el, {childList:true}));
+  }
   if (initiallyWide) expand(true);
   sync();
   refresh();
@@ -174,6 +204,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
     cancelAnimationFrame(raf);
     observer.disconnect();
     resize.disconnect();
+    cards?.disconnect();
     if (stage.classList.contains('pod-wide')) expand(false);
   }};
 }

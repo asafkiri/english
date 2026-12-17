@@ -173,7 +173,8 @@
           "summary": "שיעור פרטי בשני תרגילי הכיתה. בקיץ 2019 מוצאים קיבול מזמן הפריקה, מחשבים את הספק הסוללה ובודקים כיצד מתח יתר משפיע על מנוע. באביב 2023 משחזרים את משולש ההספקים לפני הפיצוי, מתאימים דירוג למתח העבודה ובוחרים מפסק ראשי. בשיעור גם מיקום הקבלים, כוכב ומשולש, בקר מקדם הספק ותקנות 44–47.",
           "privateLesson": true,
           "file": "content/power-systems/lesson-05.html",
-          "audio": ["audio/power-systems/lesson-05-1.m4a", "audio/power-systems/lesson-05-2.m4a", "audio/power-systems/lesson-05-3.m4a", "audio/power-systems/lesson-05-4.m4a"]
+          "illustrations": ["powerfactor", "compensation", "banks", "factorreview"],
+          "audio": [{"title": "משולש ההספקים ומקדם ההספק", "file": "audio/power-systems/lesson-05-1.m4a"}, {"title": "איפה מחברים את הקבלים ואיך מחשבים את הפיצוי?", "file": "audio/power-systems/lesson-05-2.m4a"}, {"title": "פריקת קבלים, פיצוי יתר והגנה על מנועים", "file": "audio/power-systems/lesson-05-3.m4a"}, {"title": "איך משחזרים את הנתונים בשתי שאלות מה״ט?", "file": "audio/power-systems/lesson-05-4.m4a"}]
         },
         {
           "n": 6,

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import '../assets/search.js';
+import { equation } from '../assets/podcast/solutions.mjs';
 import { frame, locate, timeline } from '../assets/podcast/player.mjs';
 
 const read = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
@@ -22,6 +23,22 @@ test('lesson 8 keeps audio-only, adds visual search destinations and retires the
   assert.doesNotMatch(read('index.html'), /assets\/podcast\//);
 });
 
+test('lesson 5 keeps the recordings and offers distinct audio and illustration links', () => {
+  const lesson = findLesson(5);
+  assert.deepEqual(lesson.illustrations, ['powerfactor','compensation','banks','factorreview']);
+  assert.equal(lesson.audio.length, lesson.illustrations.length);
+  assert.ok(lesson.audio.every(p => p.title.trim()));
+  assert.equal(new Set(lesson.audio.map(p => p.title)).size, 4);
+  for (const q of ['הדמיות שיעור 5','שיעור 5 עם המחשות','אנימציות מקדם הספק 5']) {
+    assert.equal(globalThis.studySearch.destinations(q,courses)[0].href,'#/power-systems/5/illustrations',q);
+  }
+  assert.equal(globalThis.studySearch.destinations('פודקאסט 5',courses)[0].href,'#/power-systems/5/podcast');
+  const html = read('power-systems/5/index.html');
+  assert.match(html, /#\/power-systems\/5\/illustrations/);
+  assert.doesNotMatch(html, /<video\b/);
+  for (const part of lesson.audio) assert.ok(html.includes(part.file));
+});
+
 test('lesson 7 opens the chosen mode with all four original recordings', () => {
   const lesson = findLesson(7);
   for (const q of ['הדמיות שיעור 7','שיעור 7 עם המחשות','פודקאסט עם אנימציות 7']) {
@@ -35,8 +52,26 @@ test('lesson 7 opens the chosen mode with all four original recordings', () => {
   assert.doesNotMatch(html, /<video\b/);
 });
 
+// Resolve the same equation groups as the live lesson, without a DOM.
+function examLines(id,key) {
+  const [year,season,date,number] = id.split('-');
+  const paper = JSON.parse(read(`content/exams/${year}/${season}-${date}.json`));
+  const { solution } = paper.find(q => q.number === Number(number));
+  const blocks = [...solution.matchAll(/data-pf-eq="([^"]+)">((?:\s*<div class="tex-block">[^<]+<\/div>)+)/g)];
+  const block = blocks.find(m => m[1] === key);
+  return block && [...block[2].matchAll(/class="tex-block">([^<]+)</g)].map(m=>m[1].replaceAll('&lt;','<'));
+}
+
+test('a single displayed line keeps its quantity and follows the bank solution', () => {
+  assert.match(equation('bank:2023:active',examLines), /^P\\approx248\.827/);
+  assert.match(equation('bank:2019:power',examLines), /^P\\approx792\.728/);
+  assert.equal(equation('bank:2023:active',()=>['P=S','\\approx17']), 'P\\approx17');
+  assert.equal(equation('bank:2019:power',()=>null), undefined);
+});
+
 // Duration of each original m4a measured in seconds.
 for (const [num,duration] of [
+  [5,[844.254,1200.007,1026.484,1432.996]],
   [7,[1274.241,1273.8,1071.159,958.241]],
   [8,[784.091,811.723,1219.001]]
 ]) {
@@ -45,7 +80,7 @@ for (const [num,duration] of [
     test('lesson '+num+' timed illustrations follow the full recording and support arbitrary seeks, part '+(i+1), async () => {
       const track = await timeline(name);
       assert.equal(lesson.audio[i].file, 'audio/power-systems/lesson-0'+num+'-'+(i+1)+'.m4a');
-      if (num === 7) {
+      if (num === 5 || num === 7) {
         for (const [s,title] of track.chapters) {
           assert.ok(title && track.cues.some(row => row[0] === s), 'chapter without a matching cue at '+s);
         }
@@ -63,7 +98,11 @@ for (const [num,duration] of [
         const end = track.cues[j+1]?.[0] ?? duration[i];
         assert.ok(heading && caption);
         assert.ok(end-s<45, 'check long hold at '+s);
-        if(formula) katex.renderToString(formula,{throwOnError:true});
+        if (formula) {
+          const tex = equation(formula, examLines);
+          assert.ok(tex && !tex.includes('bank:'), 'missing '+formula+' at '+s);
+          katex.renderToString(tex,{throwOnError:true});
+        }
         for (const elapsed of [0,(end-s)/2,end-s,60]) {
           const svg=frame(track,k,p,elapsed);
           assert.match(svg, /<(?:path|g|rect|circle|defs)\b/,k+' '+p);
