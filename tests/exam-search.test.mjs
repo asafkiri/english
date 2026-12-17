@@ -145,16 +145,19 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   const layout = read('content/exams/book-organization/layout.json');
   assert.equal(layout.top.length, 6);
   assert.deepEqual(layout.top.find(row => row[0] === 380), [380, "מקדמי", "תיקון", "yellow"]);
-  assert.equal(layout.side.length, 7);
+  assert.deepEqual(layout.top[0], [138, 'מבטחים', 'ולולאת תקלה', 'pink']);
+  assert.deepEqual(layout.top.at(-1), [390, 'בידוד', '90°C', 'yellow']);
+  assert.equal(layout.side.length, 6);
+  assert.match(page.html, /6 סימניות למעלה, 6 משמאל/);
   assert.equal(layout.cover.length, 7);
   const pages = [...layout.top, ...layout.side, ...layout.cover.flatMap(card => card.rows)].map(row => row[0]);
-  assert.equal(pages.length, 27);
-  assert.ok(!pages.includes(382));
-  assert.equal(new Set(pages).size, 27);
+  assert.equal(pages.length, 26);
+  assert.ok([137, 382, 394].every(n => !pages.includes(n)));
+  assert.equal(new Set(pages).size, 26);
   assert.deepEqual(layout.cover.map(card=>card.position), ['left','left','right','right','bottom','bottom','bottom']);
   await import('../assets/search.js');
   const metadata = read('content/catalog.json');
-  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות', 'סימניית מקדמי תיקון']) {
+  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות', 'סימניית מקדמי תיקון', 'סימניית מבטחים ולולאת תקלה', 'סימניית בידוד 90°C']) {
     assert.equal(globalThis.studySearch.destinations(query, metadata.topics, catalog, metadata.examLessons, metadata.examResources)[0]?.href, '#/exams/book-organization');
   }
 });

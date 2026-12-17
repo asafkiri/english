@@ -84,12 +84,16 @@ def diagram():
         # Neutral original cover, page edges and binding. Tabs sit behind the cover.
         rect(c,bx+12,by+15,bw,bh,'#c4ced4',radius=8)
         rect(c,bx+5,by+6,bw,bh,'#e7dfc9','#b5bac0',5)
-        for i,t in enumerate(data['top']):
-            step=(bw-36-100)/(len(data['top'])-1)
-            x=bx+bw-18-100-step*i
-            tab(c,x,by-98,100,101,t)
+        # Leave more space for the combined breaker and fault-loop label.
+        widths = [164 if row[0] == 138 else 108 for row in data['top']]
+        gap = (bw - 36 - sum(widths)) / (len(widths) - 1)
+        right = bx + bw - 18
+        for t, width in zip(data['top'], widths):
+            tab(c, right - width, by - 98, width, 101, t)
+            right -= width + gap
+        side_step = (bh - 250) / (len(data['side']) - 1)
         for i,t in enumerate(data['side']):
-            tab(c,bx-116,by+60+i*150,119,105,t)
+            tab(c,bx-116,by+60+i*side_step,119,105,t)
         rect(c,bx,by,bw,bh,'#f8f4ec','#b7bdc4',7)
         rect(c,bx+bw-21,by,bw*.026,bh,'#243e55')
         rect(c,bx+1,by+1,8,bh-2,'#e7ded0')
@@ -108,7 +112,7 @@ def diagram():
 
 def main():
     pages=[row[0] for row in data['top']+data['side']]+[n for card in data['cover'] for n,_ in card['rows']]
-    assert len(pages)==len(set(pages))==27
+    assert len(pages)==len(set(pages))==26
     diagram()
 
 if __name__=='__main__':
