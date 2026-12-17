@@ -143,16 +143,18 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   assert.match(page.html, /סימניות דביקות מוכנות/);
   assert.equal(await examPage(['book-organization', 'invalid']), null);
   const layout = read('content/exams/book-organization/layout.json');
-  assert.equal(layout.top.length, 7);
+  assert.equal(layout.top.length, 6);
+  assert.deepEqual(layout.top.find(row => row[0] === 380), [380, "מקדמי", "תיקון", "yellow"]);
   assert.equal(layout.side.length, 7);
   assert.equal(layout.cover.length, 7);
   const pages = [...layout.top, ...layout.side, ...layout.cover.flatMap(card => card.rows)].map(row => row[0]);
-  assert.equal(pages.length, 28);
-  assert.equal(new Set(pages).size, 28);
+  assert.equal(pages.length, 27);
+  assert.ok(!pages.includes(382));
+  assert.equal(new Set(pages).size, 27);
   assert.deepEqual(layout.cover.map(card=>card.position), ['left','left','right','right','bottom','bottom','bottom']);
   await import('../assets/search.js');
   const metadata = read('content/catalog.json');
-  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות']) {
+  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות', 'סימניית מקדמי תיקון']) {
     assert.equal(globalThis.studySearch.destinations(query, metadata.topics, catalog, metadata.examLessons, metadata.examResources)[0]?.href, '#/exams/book-organization');
   }
 });

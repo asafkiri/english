@@ -85,7 +85,8 @@ def diagram():
         rect(c,bx+12,by+15,bw,bh,'#c4ced4',radius=8)
         rect(c,bx+5,by+6,bw,bh,'#e7dfc9','#b5bac0',5)
         for i,t in enumerate(data['top']):
-            x=bx+bw-18-100-109*i
+            step=(bw-36-100)/(len(data['top'])-1)
+            x=bx+bw-18-100-step*i
             tab(c,x,by-98,100,101,t)
         for i,t in enumerate(data['side']):
             tab(c,bx-116,by+60+i*150,119,105,t)
@@ -107,7 +108,7 @@ def diagram():
 
 def main():
     pages=[row[0] for row in data['top']+data['side']]+[n for card in data['cover'] for n,_ in card['rows']]
-    assert len(pages)==len(set(pages))==28
+    assert len(pages)==len(set(pages))==27
     diagram()
 
 if __name__=='__main__':
