@@ -7,17 +7,17 @@ export const bookOrganization = {
 const folder = 'content/exams/book-organization/';
 
 export function bookOrganizationContent(prefix = '') {
-  const image = prefix + folder + 'book-layout.png';
+  const image = prefix + folder + 'book-layout.png?v=blue214';
   return `<section class="card book-organization">
     <div class="book-organization-actions">
       <a class="btn" href="${image}" target="_blank" rel="noopener" download>שמירת ההדמיה (PNG)</a>
     </div>
-    <a class="book-organization-image" href="${image}" target="_blank" rel="noopener" aria-label="פתיחת ההדמיה בגודל מלא"><img src="${image}" width="1500" height="1988" alt="הדמיית ספר תקנות החשמל עם 6 סימניות למעלה, 6 משמאל ו-4 פתקים כפולים על הכריכה. למעלה שתי כחולות מימין וארבע ירוקות משמאל. על הכריכה שני פתקים כחולים מימין וירוק מעל ורוד משמאל."></a>
+    <a class="book-organization-image" href="${image}" target="_blank" rel="noopener" aria-label="פתיחת ההדמיה בגודל מלא"><img src="${image}" width="1500" height="1988" alt="הדמיית ספר תקנות החשמל עם 7 סימניות למעלה, 5 משמאל ו-4 פתקים כפולים על הכריכה. למעלה שלוש כחולות מימין וארבע ירוקות משמאל. על הכריכה שני פתקים כחולים מימין וירוק מעל ורוד משמאל."></a>
     <p class="small muted">לחצו על התמונה לפתיחה בגודל מלא.</p>
     <h2>איך מסדרים?</h2>
     <ul>
-      <li><strong>למעלה</strong> התחילו מימין בשתי הסימניות הכחולות (174, 199) והמשיכו שמאלה עם ארבע הירוקות (112, 128, 135, 154).</li>
-      <li><strong>משמאל</strong> שימו 6 סימניות מלמעלה למטה, ממובלים ותיול (214) עד שיטות התקנה (397).</li>
+      <li><strong>למעלה</strong> התחילו מימין בשלוש הסימניות הכחולות (174, 199, 214) והמשיכו שמאלה עם ארבע הירוקות (112, 128, 135, 154).</li>
+      <li><strong>משמאל</strong> שימו 5 סימניות מלמעלה למטה, ממבטחים ועומס יתר (372) עד שיטות התקנה (397).</li>
       <li><strong>על הכריכה</strong> הדביקו למעלה את שני הפתקים הכחולים זה מתחת לזה מימין, ואת הירוק מעל הוורוד משמאל.</li>
     </ul>
     <details>

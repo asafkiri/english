@@ -144,16 +144,16 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   assert.equal(await examPage(['book-organization', 'invalid']), null);
   const layout = read('content/exams/book-organization/layout.json');
   // Use the opening page of each chapter or appendix in the printed edition.
-  assert.deepEqual(layout.top.map(row => row[0]), [174, 199, 112, 128, 135, 154]);
-  assert.deepEqual(layout.top.map(row => row[3]), ['blue', 'blue', 'green', 'green', 'green', 'green']);
-  assert.deepEqual(layout.side.map(row => row[3]), ['blue', 'pink', 'pink', 'yellow', 'yellow', 'yellow']);
-  assert.deepEqual(layout.side[3], [380, 'מקדמי', 'תיקון', 'yellow']);
-  assert.deepEqual(layout.side[4], [384, 'טבלאות', 'העמסה Iz', 'yellow']);
-  assert.deepEqual(layout.side.map(row => row[0]), [214, 372, 375, 380, 384, 397]);
+  assert.deepEqual(layout.top.map(row => row[0]), [174, 199, 214, 112, 128, 135, 154]);
+  assert.deepEqual(layout.top.map(row => row[3]), ['blue', 'blue', 'blue', 'green', 'green', 'green', 'green']);
+  assert.deepEqual(layout.side.map(row => row[3]), ['pink', 'pink', 'yellow', 'yellow', 'yellow']);
+  assert.deepEqual(layout.side[2], [380, 'מקדמי', 'תיקון', 'yellow']);
+  assert.deepEqual(layout.side[3], [384, 'טבלאות', 'העמסה Iz', 'yellow']);
+  assert.deepEqual(layout.side.map(row => row[0]), [372, 375, 380, 384, 397]);
   assert.deepEqual(layout.cover.map(card => card.rows.map(row => row[0])), [[300, 319], [241, 271], [401, 410], [471, 484]]);
   assert.deepEqual(layout.cover.map(card => card.position), ['left', 'left', 'right', 'right']);
   assert.deepEqual(layout.cover.map(card => card.color), ['green', 'pink', 'blue', 'blue']);
-  assert.match(page.html, /6 סימניות למעלה, 6 משמאל ו-4 פתקים כפולים/);
+  assert.match(page.html, /7 סימניות למעלה, 5 משמאל ו-4 פתקים כפולים/);
   assert.match(page.html, /הגנה בפני חישמול · 135[^]*לולאת תקלה[^]*גדלי המבטחים/);
   assert.match(page.html, /מעגלים סופיים · 174[^]*מנועים וקבלים/);
   assert.match(page.html, /טבלאות העמסה[^]*384[^]*70°C[^]*90°C/);
