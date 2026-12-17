@@ -1,3 +1,4 @@
+import { springB21Guide } from './number-sources/spring-b-2021.mjs?v=1';
 import { summerA18Guide } from './number-sources/summer-a-2018.mjs?v=tx18';
 import { summerAGuide } from './number-sources/summer-a-2025.mjs?v=review25';
 import { springBGuide } from './number-sources/spring-b-2025.mjs?v=max1';
@@ -265,6 +266,11 @@ function exposeButtons(node) {
 }
 
 export function guideFor(qid) {
+  const spring21 = /^2021-spring-b-([1-8])$/.exec(qid);
+  if (spring21) {
+    const number = Number(spring21[1]);
+    return {...springB21Guide(number), number, reform:false};
+  }
   const summer18 = /^2018-summer-a-([1-8])$/.exec(qid);
   if (summer18) {
     const number = Number(summer18[1]);

@@ -3575,6 +3575,160 @@
       ]
     }
   ],
+  "2021/spring-b": [
+    {
+      "number": 1,
+      "title": "תאורת בית מלאכה · הארה בתקרה וברצפה, אורך המתלה ומעגלי מאור",
+      "topic": "lighting",
+      "also": [
+        {
+          "topic": "regulations",
+          "parts": "ד"
+        },
+        {
+          "topic": "energy",
+          "parts": "ד"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "שיפור מקדם הספק · מנוע סינכרוני בעירור יתר, סוללות קבלים ונגדי פריקה",
+      "topic": "power-factor",
+      "also": [
+        {
+          "topic": "motors",
+          "parts": "א–ב"
+        },
+        {
+          "topic": "protection",
+          "parts": "ד"
+        },
+        {
+          "topic": "regulations",
+          "parts": "ג–ד"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "רשת מסועפת · מיקום סוללת קבלים, צפיפות זרם אחידה ואיבודי הספק",
+      "topic": "networks",
+      "also": [
+        {
+          "topic": "power-factor",
+          "parts": "א"
+        },
+        {
+          "topic": "cables",
+          "parts": "ב"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב"
+        },
+        {
+          "topic": "energy",
+          "parts": "ג"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "קצר דו־מופעי בפסי E · כושר ניתוק SW1, זרמי סלילי TR1 וזרם הלם",
+      "topic": "fault",
+      "also": [
+        {
+          "topic": "transformers",
+          "parts": "א–ב"
+        },
+        {
+          "topic": "protection",
+          "parts": "א"
+        },
+        {
+          "topic": "busbars",
+          "parts": "ג"
+        },
+        {
+          "topic": "switching",
+          "parts": "א"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "כבלי NA2XY בצינורות באדמה · מבטח ראשי, הפסדים ומפל מתח במבנה משרדים",
+      "topic": "cables",
+      "also": [
+        {
+          "topic": "protection",
+          "parts": "א"
+        },
+        {
+          "topic": "regulations",
+          "parts": "א"
+        },
+        {
+          "topic": "energy",
+          "parts": "ב"
+        },
+        {
+          "topic": "voltage",
+          "parts": "ב"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "הגנה על מכולה בחצר מפעל · הארקת הגנה, לוח מסוג II ולולאת תקלה",
+      "topic": "earthing",
+      "also": [
+        {
+          "topic": "fault",
+          "parts": "ב–ג"
+        },
+        {
+          "topic": "protection",
+          "parts": "ב–ג"
+        },
+        {
+          "topic": "regulations",
+          "parts": "א–ג"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "מחליף דרגות בשנאי · ויסות מתח בקצה קו עם עשרה כבלים במקביל",
+      "topic": "transformers",
+      "also": [
+        {
+          "topic": "voltage",
+          "parts": "א–ב"
+        },
+        {
+          "topic": "networks",
+          "parts": "א–ב"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "שבעה מנועים במפעל · זרם כולל ומרכז הכובד החשמלי למיקום הלוח הראשי",
+      "topic": "motors",
+      "also": [
+        {
+          "topic": "networks",
+          "parts": "ב"
+        },
+        {
+          "topic": "energy",
+          "parts": "א"
+        }
+      ]
+    }
+  ],
   "2019/summer-a": [
     {
       "number": 6,

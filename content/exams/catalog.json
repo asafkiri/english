@@ -286,6 +286,16 @@
       "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה"
     },
     {
+      "year": 2021,
+      "id": "spring-b",
+      "name": "אביב מועד ב׳",
+      "codes": [
+        90624
+      ],
+      "source": "https://data.labor.gov.il/Mahat/mahat_tests_search.aspx?examName=90624912021&examFileExt=pdf",
+      "instructions": "4 שעות · בוחרים 5 מתוך 8 שאלות · 20 נקודות לשאלה"
+    },
+    {
       "year": 2019,
       "id": "summer-a",
       "name": "קיץ מועד א׳ · שאלה 6 בלבד",
