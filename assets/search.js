@@ -111,13 +111,17 @@ globalThis.studySearch = (() => {
         if (podcast && ![].concat(l.audio || []).length) continue;
         if (narrated && !l.listening) continue;
         const linked = c.id === 'power-systems' ? lessonExamTopics[l.n] || [] : [];
-        const namesForLesson = [l.title, l.topicsLine, ...(l.listening ? ['הסבר קולי'] : []), ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
+        const namesForLesson = [l.title, l.topicsLine, ...(l.videoPreview ? [l.videoPreview.title, "וידאו סרטון"] : []), ...(l.listening ? ['הסבר קולי'] : []), ...names, ...linked.flatMap(([id, name]) => [name, bank?.topics[id], ...(aliases[id] || [])])];
         if (!podcast && l.privateLesson && (terms.includes('פרטי') || terms.includes('השאלה') && terms.includes('המלאה'))
             && matches(terms, ['פרטי', 'השאלה המלאה', ...namesForLesson])) {
           add('#/' + c.id + '/' + l.n + '/first-steps', 'שיעור פרטי · שיעור ' + l.n + ' · ' + l.title, c.title);
           continue;
         }
         if (!matches(terms, namesForLesson)) continue;
+        if (l.videoPreview && !podcast && terms.some(t => ['סרטון', 'וידאו', 'ניסיון'].includes(t))) {
+          add('#/' + c.id + '/' + l.n + '/video-preview', l.videoPreview.title + ' · שיעור ' + l.n, c.title);
+          continue;
+        }
         add('#/' + c.id + '/' + l.n + (podcast ? '/podcast' : ''),
           (podcast ? (l.listening ? 'הסבר קולי · ' : 'פודקאסט · ') : '') + 'שיעור ' + l.n + ' · ' + l.title, c.title);
       }

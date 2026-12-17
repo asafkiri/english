@@ -297,7 +297,8 @@ ${body}
       const body = `<article class="lesson" id="lesson-root">
 <p class="small muted">${esc(topic.title)} · שיעור ${lesson.n}${lesson.date ? ' · '+esc(lesson.date.split('-').reverse().join('.')) : ''}</p>
 <details class="seo-contents"><summary>תוכן השיעור</summary><ol>${sections.map(s=>`<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol></details>
-${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(localHref(lessonPath,lesson.listening))}">
+${lesson.videoPreview ? `<section id="video-preview" class="card podcast"><h2>▶ ${esc(lesson.videoPreview.title)}</h2><p class="small muted">${esc(lesson.videoPreview.description)}</p><video controls playsinline poster="${esc(localHref(lessonPath,lesson.videoPreview.poster))}" preload="none" width="864" height="1080" style="display:block;width:100%;max-width:432px;height:auto;aspect-ratio:4/5;margin:12px auto;background:#091827;border-radius:12px" src="${esc(localHref(lessonPath,lesson.videoPreview.file))}"></video><a class="btn ghost" href="${esc(localHref(lessonPath,lesson.videoPreview.file))}" target="_blank" rel="noopener">פתיחה בנגן נפרד</a></section>
+` : ''}${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(localHref(lessonPath,lesson.listening))}">
           <h2>הסבר קולי ותרגול</h2>
           <audio controls preload="metadata" src="${esc(localHref(lessonPath,lesson.audio))}"></audio>
         </section><script type="module" src="${localHref(lessonPath,'assets/guided-audio.mjs')}?v=1"></script>` : audio.length ? `<section id="podcast"><h2>האזנה לשיעור</h2>${audio.map(part=>`<figure><figcaption>${esc(part.title)}</figcaption><audio controls preload="none" src="${esc(localHref(lessonPath,part.file))}"></audio></figure>`).join('')}</section>` : ''}

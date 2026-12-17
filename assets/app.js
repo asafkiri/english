@@ -501,6 +501,7 @@
           <div class="chips head-chips">${chips.join('')}</div>
           <div class="lesson-actions"><button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button></div>
         </header>
+        ${lesson.videoPreview ? `<section id="video-preview" class="card podcast" aria-label="סרטון ניסיון"><h2>▶ ${esc(lesson.videoPreview.title)}</h2><p class="small muted">${esc(lesson.videoPreview.description)}</p><video controls playsinline poster="${esc(lesson.videoPreview.poster)}" preload="none" width="864" height="1080" style="display:block;width:100%;max-width:432px;height:auto;aspect-ratio:4/5;margin:12px auto;background:#091827;border-radius:12px" src="${esc(lesson.videoPreview.file)}"></video><a class="btn ghost" href="${esc(lesson.videoPreview.file)}" target="_blank" rel="noopener">פתיחה בנגן נפרד</a></section>` : ''}
         ${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(lesson.listening)}">
           <h2>הסבר קולי ותרגול</h2>
           <audio controls preload="metadata" src="${esc(lesson.audio)}"></audio>
@@ -519,6 +520,12 @@
       ${navHtml(topic, lesson, data, here.length > 0)}`;
 
     const root = document.getElementById('lesson-root');
+    const preview = root.querySelector('#video-preview video');
+    const podcast = root.querySelector('#podcast audio');
+    if (preview && podcast) {
+      preview.addEventListener('play', () => podcast.pause());
+      podcast.addEventListener('play', () => preview.pause());
+    }
     root.querySelector('.lesson-actions').append(studyShare.page('שיתוף השיעור',
       `${topic.title} · שיעור ${lesson.n} · ${lesson.title}`, lessonHref(topic, lesson)));
     const intro = root.querySelector('.fault-launch');
@@ -867,6 +874,7 @@
   function navHtml(topic, lesson, data, hasConcepts) {
     const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
     if (data.places['first-steps']) items.push({ id: 'first-steps', mark: icon('bolt'), title: 'שיעור פרטי' });
+    if (lesson.videoPreview) items.push({ id: 'video-preview', mark: '▶', title: 'סרטון ניסיון' });
     if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : 'פודקאסט השיעור' });
     data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
