@@ -44,7 +44,7 @@ globalThis.studySearch = (() => {
   const exams = words('מבחן מבחני מבחנים בחינה בחינות שאלות שאלוני מהט למהט תרגול תרגילים פתרונות');
   const audio = words('פודקאסט פודקאסטים פודקסט פודקסטים שמע האזנה להאזנה קריינות קולי קולית audio podcast podcasts');
   const filler = words('של את על לפי בנושא בנושאי מאגר קודמות קודמים עם איפה יש אפשר למצוא מחפש רוצה ללמוד לשמוע מספר מס');
-  const illustrations = words('סרטון סרטונים וידאו המחשה המחשות אנימציה אנימציות');
+  const illustrations = words('סרטון סרטונים וידאו המחשה המחשות אנימציה אנימציות הדמיה הדמיות הנפשה הנפשות');
   const lessons = words('שיעור שיעורים שעור שיעורי סיכום סיכומים');
   const matches = (tokens, labels) => {
     const names = norm(labels.filter(Boolean).join(' ')).split(' ');

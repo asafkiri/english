@@ -1180,7 +1180,7 @@
       panel.textContent = on ? 'טוען את ההמחשה…' : '';
       if (!on) return;
       try {
-        const { mount, timeline } = await import('./podcast/player.mjs?v=1');
+        const { mount, timeline } = await import('./podcast/player.mjs?v=2');
         if (revision !== request) return;
         const track = await timeline(parts[part].art);
         if (revision !== request || !el.isConnected) return;

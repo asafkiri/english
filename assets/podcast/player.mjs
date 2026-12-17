@@ -1,15 +1,36 @@
 // One media clock, including on seek, playback-rate changes and tab restoration.
-import { commonScene, updatePlant } from './scenes.mjs';
-
 const tracks = {
+  ground: () => import('./ground.mjs'),
+  isolated: () => import('./isolated.mjs'),
+  insulation: () => import('./insulation.mjs'),
+  earthreview: () => import('./earthreview.mjs'),
   origin: () => import('./origin.mjs'),
   design: () => import('./design.mjs'),
   physics: () => import('./physics.mjs')
 };
 
+// Resolve only the drawings used by this recording. Listening requires none of them.
 export async function timeline(name) {
-  const [track, map] = await Promise.all([tracks[name](), name !== 'origin' && import('./network.mjs')]);
-  return { ...track, network: map?.network };
+  if (['origin', 'design', 'physics'].includes(name)) {
+    const [track, scenes, map] = await Promise.all([
+      tracks[name](), import('./scenes.mjs'), name !== 'origin' && import('./network.mjs')
+    ]);
+    return { ...track, ...scenes, network: map?.network };
+  }
+  const track = await tracks[name]();
+  const used = new Set(track.cues.map(row => row[1]));
+  const [wiring, machine, sensor] = await Promise.all([
+    used.has('earth') && import('./earthing.mjs'),
+    used.has('appliance') && import('./appliance.mjs'),
+    used.has('rcd') && import('./rcd.mjs')
+  ]);
+  function commonScene(kind, phase, t) {
+    // R_A in the lesson's TT drawings, R_E in the formula from regulation 70.
+    if (kind === 'earth') return wiring.earth(phase, t, name === 'insulation' ? 'E' : 'A');
+    if (kind === 'appliance') return machine.appliance(phase, t);
+    if (kind === 'rcd') return sensor.rcd(phase, t);
+  }
+  return { ...track, commonScene };
 }
 
 export function locate(rows, time) {
@@ -24,7 +45,7 @@ export function locate(rows, time) {
 
 export function frame(track, kind, phase, seconds) {
   if (kind === 'route' || kind === 'gears') return track.network(kind, phase, seconds);
-  return commonScene(kind, phase, seconds) ?? track.extra(kind, phase, seconds);
+  return track.commonScene(kind, phase, seconds) ?? track.extra(kind, phase, seconds);
 }
 
 const timestamp = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
@@ -76,7 +97,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       sceneStart = cues[first][0];
       title.textContent = heading;
       caption.textContent = description;
-      svg.setAttribute('aria-label', heading + '. ' + description);
+      svg.setAttribute('aria-label', heading + (/[?!]$/.test(heading) ? ' ' : '. ') + description);
       math.hidden = !formula;
       if (formula) {
         if (globalThis.katex) math.innerHTML = katex.renderToString(formula, { displayMode: true, throwOnError: false });
@@ -95,7 +116,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       svg.innerHTML = content;
       lastFrame = content;
     }
-    if (kind === 'plant') updatePlant(svg, phase, seconds);
+    if (kind === 'plant') track.updatePlant(svg, phase, seconds);
   }
   function refresh() {
     cancelAnimationFrame(raf);
