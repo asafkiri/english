@@ -143,18 +143,24 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   assert.match(page.html, /סימניות דביקות מוכנות/);
   assert.equal(await examPage(['book-organization', 'invalid']), null);
   const layout = read('content/exams/book-organization/layout.json');
-  assert.equal(layout.top.length, 6);
-  assert.deepEqual(layout.top.find(row => row[0] === 380), [380, "מקדמי", "תיקון", "yellow"]);
-  assert.equal(layout.side.length, 7);
-  assert.equal(layout.cover.length, 7);
+  // Use the opening page of each chapter or appendix in the printed edition.
+  assert.deepEqual(layout.top.map(row => row[0]), [135, 372, 375, 380, 384, 397]);
+  assert.deepEqual(layout.top[3], [380, 'מקדמי', 'תיקון', 'yellow']);
+  assert.deepEqual(layout.top[4], [384, 'טבלאות', 'העמסה Iz', 'yellow']);
+  assert.deepEqual(layout.side.map(row => row[0]), [112, 128, 154, 174, 199, 214]);
+  assert.deepEqual(layout.cover.map(card => card.rows.map(row => row[0])), [[300, 319], [241, 271], [401, 410], [471, 484]]);
+  assert.deepEqual(layout.cover.map(card => card.position), ['left', 'right', 'bottom', 'bottom']);
+  assert.match(page.html, /6 סימניות למעלה, 6 משמאל ו-4 פתקים כפולים/);
+  assert.match(page.html, /הגנה בפני חישמול · 135[^]*לולאת תקלה[^]*גדלי המבטחים/);
+  assert.match(page.html, /מעגלים סופיים · 174[^]*מנועים וקבלים/);
+  assert.match(page.html, /טבלאות העמסה[^]*384[^]*70°C[^]*90°C/);
+  assert.doesNotMatch(page.html, /(?:^|\D)(?:137|138|180|193|204|230|248|267|278|306|382|390|394)\b|90\.6|70\.6/);
   const pages = [...layout.top, ...layout.side, ...layout.cover.flatMap(card => card.rows)].map(row => row[0]);
-  assert.equal(pages.length, 27);
-  assert.ok(!pages.includes(382));
-  assert.equal(new Set(pages).size, 27);
-  assert.deepEqual(layout.cover.map(card=>card.position), ['left','left','right','right','bottom','bottom','bottom']);
+  assert.equal(pages.length, 20);
+  assert.equal(new Set(pages).size, pages.length);
   await import('../assets/search.js');
   const metadata = read('content/catalog.json');
-  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות', 'סימניית מקדמי תיקון']) {
+  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות', 'סימניית מקדמי תיקון', 'סימניית טבלאות העמסה', 'סימניית שיטות התקנה', 'סימניית לולאת תקלה', 'סימניית גדלי מבטחים', 'סימניית מעגלים סופיים', 'סימניית גנרטורים']) {
     assert.equal(globalThis.studySearch.destinations(query, metadata.topics, catalog, metadata.examLessons, metadata.examResources)[0]?.href, '#/exams/book-organization');
   }
 });

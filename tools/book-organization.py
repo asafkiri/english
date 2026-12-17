@@ -84,31 +84,37 @@ def diagram():
         # Neutral original cover, page edges and binding. Tabs sit behind the cover.
         rect(c,bx+12,by+15,bw,bh,'#c4ced4',radius=8)
         rect(c,bx+5,by+6,bw,bh,'#e7dfc9','#b5bac0',5)
-        for i,t in enumerate(data['top']):
-            step=(bw-36-100)/(len(data['top'])-1)
-            x=bx+bw-18-100-step*i
-            tab(c,x,by-98,100,101,t)
+        # Keep the top tabs in reading order, starting on the right.
+        gap = 10
+        width = (bw - 36 - gap * (len(data['top']) - 1)) / len(data['top'])
+        right = bx + bw - 18
+        for t in data['top']:
+            tab(c, right - width, by - 98, width, 101, t)
+            right -= width + gap
+        side_step = (bh - 250) / (len(data['side']) - 1)
         for i,t in enumerate(data['side']):
-            tab(c,bx-116,by+60+i*150,119,105,t)
+            tab(c,bx-116,by+60+i*side_step,119,105,t)
         rect(c,bx,by,bw,bh,'#f8f4ec','#b7bdc4',7)
         rect(c,bx+bw-21,by,bw*.026,bh,'#243e55')
         rect(c,bx+1,by+1,8,bh-2,'#e7ded0')
-        # Green on the left near earthing tabs; pink below the top breaker tabs.
-        positions=[(183,178),(183,288),(562,178),(562,288),
-                   (183,775),(183,885),(183,995)]
-        for card,(x,y) in zip(data['cover'],positions):
+        # Pairs read from right to left on each row.
+        positions = {'left': (183, 230), 'right': (562, 230), 'bottom': (562, 885)}
+        for card in data['cover']:
+            slot = card['position']
+            x, y = positions[slot]
+            positions[slot] = (x - 379, y) if slot == 'bottom' else (x, y + 110)
             rect(c,x+3,y+4,350,90,'#d8d5ce',radius=2)
             pair(c,x,y,350,90,card)
-        label(c,bx+bw/2,515,'חוק ותקנות בנושא',37,660,color='#334e63')
-        label(c,bx+bw/2,619,'חשמל',105,680,color='#203e57')
-        line(c,bx+170,655,bx+bw-170,655,'#aab9c0',2)
+        label(c,bx+bw/2,562,'חוק ותקנות בנושא',37,660,color='#334e63')
+        label(c,bx+bw/2,666,'חשמל',105,680,color='#203e57')
+        line(c,bx+170,702,bx+bw-170,702,'#aab9c0',2)
         c.save()
         with fitz.open(source) as doc:
             doc[0].get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False).save(DIR/'book-layout.png')
 
 def main():
     pages=[row[0] for row in data['top']+data['side']]+[n for card in data['cover'] for n,_ in card['rows']]
-    assert len(pages)==len(set(pages))==27
+    assert len(pages)==len(set(pages))==20
     diagram()
 
 if __name__=='__main__':
