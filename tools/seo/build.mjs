@@ -297,7 +297,7 @@ ${body}
       const body = `<article class="lesson" id="lesson-root">
 <p class="small muted">${esc(topic.title)} · שיעור ${lesson.n}${lesson.date ? ' · '+esc(lesson.date.split('-').reverse().join('.')) : ''}</p>
 <details class="seo-contents"><summary>תוכן השיעור</summary><ol>${sections.map(s=>`<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol></details>
-${lesson.illustrations ? `<a class="btn" href="${appHref(lessonPath,route+'/illustrations')}">האזנה עם המחשות מסונכרנות</a>
+${lesson.narrated ? `<a class="btn" href="${appHref(lessonPath,route+'/station-audio')}">שיעור פרטי עם קריינות · אביב 2023 א׳ שאלה 3</a>` : ''}${lesson.illustrations ? `<a class="btn" href="${appHref(lessonPath,route+'/illustrations')}">האזנה עם המחשות מסונכרנות</a>
 ` : ''}${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(localHref(lessonPath,lesson.listening))}">
           <h2>הסבר קולי ותרגול</h2>
           <audio controls preload="metadata" src="${esc(localHref(lessonPath,lesson.audio))}"></audio>

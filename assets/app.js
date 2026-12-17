@@ -501,6 +501,11 @@
           <div class="chips head-chips">${chips.join('')}</div>
           <div class="lesson-actions"><button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button></div>
         </header>
+        ${lesson.narrated ? `<details class="card" id="station-audio" style="margin-bottom:14px">
+          <summary style="cursor:pointer;font-weight:750;color:var(--teal)">▶ שיעור פרטי עם קריינות · אביב 2023 מועד א׳ · שאלה 3</summary>
+          <p>אפשר להאזין ברצף או לבחור סעיף בתפריט ההמחשה.</p>
+          <button class="btn ghost" type="button" data-page disabled>השאלה המלאה</button>
+        </details>` : ''}
         ${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(lesson.listening)}">
           <h2>הסבר קולי ותרגול</h2>
           <audio controls preload="metadata" src="${esc(lesson.audio)}"></audio>
@@ -608,6 +613,38 @@
     const questionLoads = new Map();
     for (const host of root.querySelectorAll('[data-exam-question]')) {
       questionLoads.set(host, loadLessonQuestion(host));
+    }
+    if (lesson.narrated) {
+      const box = root.querySelector('#station-audio');
+      const card = root.querySelector('[data-exam-question="2023-spring-a-3"]');
+      const button = box.querySelector('[data-page]');
+      root.querySelector('#station-demo')?.insertAdjacentHTML('beforebegin',
+        '<a class="btn ghost" href="#/power-systems/8/station-audio">פתרון עם קריינות והמחשות</a> ');
+      const stopPodcast = stopListening;
+      let stopGuide;
+      stopListening = () => { stopGuide?.(); stopPodcast?.(); };
+      root.addEventListener('play', event => {
+        if (event.target.matches('audio')) root.querySelectorAll('audio').forEach(other => {
+          if (other !== event.target) other.pause();
+        });
+      }, true);
+      box.addEventListener('toggle', async () => {
+        if (!box.open) { box.querySelector('audio')?.pause(); return; }
+        if (stopGuide) return;
+        await questionLoads.get(card);
+        if (!root.isConnected || !box.open || stopGuide) return;
+        const tracks = audioParts(lesson.narrated);
+        box.insertAdjacentHTML('beforeend', podcastHtml(tracks, 'station-player', 'פתרון מודרך'));
+        const player = box.querySelector('#station-player');
+        stopGuide = setupPodcast(player, key + '.station', tracks);
+        player.querySelector('[data-mode="draw"]').click();
+        button.disabled = !card.querySelector('.bank-original img');
+        button.onclick = async () => {
+          player.querySelector('audio').pause();
+          const {openQuestion} = await import('./private-question.mjs');
+          openQuestion(box, card);
+        };
+      });
     }
     if (questionLoads.size || listeningReady) {
       const hash = location.hash;
@@ -871,6 +908,7 @@
   function navHtml(topic, lesson, data, hasConcepts) {
     const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
     if (data.places['first-steps']) items.push({ id: 'first-steps', mark: icon('bolt'), title: 'שיעור פרטי' });
+    if (lesson.narrated) items.push({id:'station-audio', mark:icon('headphones'), title:'שיעור פרטי עם קריינות · אביב 2023 א׳ שאלה 3'});
     if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : lesson.illustrations ? 'פודקאסט והמחשות' : 'פודקאסט השיעור' });
     data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
@@ -1135,9 +1173,9 @@
       ? { label: `חלק ${i + 1}`, title: '', file: p }
       : { label: `חלק ${i + 1}`, title: p.title || '', file: p.file, art: lesson.illustrations?.[i] });
   }
-  function podcastHtml(parts) {
-    return `<section class="card podcast" id="podcast" aria-label="פודקאסט השיעור">
-      <h2><span class="pod-ico">${icon('headphones')}</span>פודקאסט השיעור${parts.length > 1 ? ` <span class="pod-count">${parts.length} חלקים</span>` : ''}</h2>
+  function podcastHtml(parts, id = "podcast", title = "פודקאסט השיעור") {
+    return `<section class="card podcast" id="${id}" aria-label="${title}">
+      <h2><span class="pod-ico">${icon('headphones')}</span>${title}${parts.length > 1 ? ` <span class="pod-count">${parts.length} חלקים</span>` : ''}</h2>
       ${parts.length > 1 ? `<div class="pod-parts" role="group" aria-label="חלקי הפודקאסט">${parts.map((p, i) =>
         `<button type="button" class="pod-part" data-part="${i}" aria-pressed="false"${p.title ? ` title="${esc(p.title)}"` : ''}>${esc(p.label)}</button>`).join('')}</div>` : ''}
       ${parts.length > 1 && parts.some(p => p.title) ? '<p class="pod-now" aria-live="polite"></p>' : ''}
@@ -1180,7 +1218,7 @@
       panel.textContent = on ? 'טוען את ההמחשה…' : '';
       if (!on) return;
       try {
-        const { mount, timeline } = await import('./podcast/player.mjs?v=5');
+        const { mount, timeline } = await import('./podcast/player.mjs?v=6');
         if (revision !== request) return;
         const track = await timeline(parts[part].art);
         if (revision !== request || !el.isConnected) return;

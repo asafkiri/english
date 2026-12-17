@@ -1,5 +1,7 @@
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
+  stationA: () => import('./station.mjs').then(m => m.station(0)),
+  stationB: () => import('./station.mjs').then(m => m.station(1)),
   lighting: () => import('./lighting.mjs'),
   protection: () => import('./protection.mjs'),
   powerfactor: () => import('./powerfactor.mjs'),
@@ -48,7 +50,7 @@ export async function timeline(name) {
     if (kind === 'earth') return shared.get(kind)(phase, t, name === 'insulation' ? 'E' : 'A');
     return shared.get(kind)?.(phase, t);
   }
-  return { ...track, commonScene, lessonFormula: solutions?.lessonFormula };
+  return { ...track, commonScene, lessonFormula: track.lessonFormula ?? solutions?.lessonFormula };
 }
 
 export function locate(rows, time) {
@@ -71,6 +73,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
   const stage = panel.parentElement;
   const { chapters, cues, lessonFormula } = track;
   const lesson = panel.closest('#lesson-root');
+  track.bindLesson?.(lesson);
   panel.innerHTML = `
     <div class="pod-tools">
       <select class="pod-jump" aria-label="מעבר לנושא בהקלטה"></select>
