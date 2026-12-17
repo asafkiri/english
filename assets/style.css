@@ -2565,3 +2565,13 @@ html.pod-open, .pod-open body { overflow:hidden }
   .pod-source { grid-row:1; grid-column:1; padding-inline:6px }
   .pod-explain:has(.pod-source:not([hidden])) .pod-caption { grid-column:1/-1 }
 }
+
+/* Optional book-organization resource in the exam bank. */
+.book-organization-link { margin: 0 0 20px; }
+.book-organization-link > span:first-child { display: grid; gap: 5px; }
+.book-organization-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.book-organization-actions > a { flex: 1 1 auto; text-align: center; }
+.book-organization-image { display: block; width: min(100%, 700px); margin-inline: auto; }
+.book-organization-image img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.book-organization h2 { margin-top: 22px; }
+.book-organization li { margin-block: 5px; }

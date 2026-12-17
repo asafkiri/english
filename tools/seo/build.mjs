@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import '../../assets/search.js';
 import { withConcepts } from '../../assets/exam-concepts.mjs';
 import { readingFormulas } from '../../assets/formula-sources.mjs';
+import { bookOrganization, bookOrganizationContent } from '../../assets/book-organization.mjs';
 import { sittingLabel, questionId } from '../../assets/exams.mjs';
 
 export const SITE_URL = 'https://asafkiri.github.io/english/';
@@ -92,7 +93,7 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
   });
   const questions = papers.flatMap(paper => paper.questions.map(q => ({ paper, q })));
   const lessons = topics.flatMap(topic => topic.lessons.map(lesson => ({topic, lesson})));
-  const paths = new Set(['study/', 'exams/', 'autocad/']);
+  const paths = new Set(['study/', 'exams/', 'autocad/', 'exams/book-organization/']);
   for (const topic of topics) {
     validateId(topic.id); paths.add(topic.id + '/');
     for (const lesson of topic.lessons) paths.add(`${topic.id}/${validateNumber(lesson.n)}/`);
@@ -313,8 +314,10 @@ ${practiceLinks}</article>`;
   const byTopic = Object.entries(examCatalog.topics).map(([id,title])=>({id,title,entries:questions.filter(({q})=>q.topic===id || q.also.some(other=>other.topic===id))})).filter(topic=>topic.entries.length);
   add({path:'exams/',title:'מבחני מה״ט — מערכות הספק ומתקני חשמל',description:`מאגר של ${questions.length} שאלות מבחינות מה״ט להנדסאי חשמל, עם שאלונים מקוריים ופתרונות לימודיים. תרגול לפי שנה ומועד או לפי נושא.`,route:'exams',kind:'exams',body:
     `<nav class="bank-tabs" aria-label="בחירת מבחנים"><a href="#papers">לפי שנה ומועד</a><a href="#topics">לפי נושא</a></nav>
+<p>${link('exams/','exams/book-organization/',bookOrganization.title,'card bank-choice')}</p>
 <section id="papers"><h2>מבחנים לפי שנה ומועד</h2>${[...new Set(papers.map(p=>p.year))].sort((a,b)=>b-a).map(year=>`<section id="year-${year}"><h3>${year}</h3><div class="bank-grid bank-sittings">${papers.filter(p=>p.year===year).map(p=>link('exams/',p.path,sittingLabel(p.name),'card bank-choice')).join('')}</div></section>`).join('')}</section>
 <section id="topics"><h2>תרגול לפי נושא</h2>${byTopic.map(topic=>`<details class="card seo-topic" id="topic-${topic.id}"><summary>${esc(topic.title)} <span class="muted">· ${topic.entries.length} שאלות</span></summary>${questionList('exams/',topic.entries)}</details>`).join('')}</section>`});
+  add({path:'exams/book-organization/',title:bookOrganization.title,description:bookOrganization.description,route:'exams/book-organization',kind:'exams',crumbs:[{path:'exams/',title:'מבחני מה״ט'}],body:bookOrganizationContent('../../')});
   for (const paper of papers) {
     const codes = paperCodes(paper);
     add({path:paper.path,title:`מבחן מה״ט — ${paperLabel(paper)} — ${codes}`,description:`מערכות הספק ומתקני חשמל, ${paperLabel(paper)}. ${codes}. שאלות מקוריות ופתרונות לימודיים מפורטים.`,route:`exams/${paper.year}/${paper.id}`,kind:'paper',crumbs:[{path:'exams/',title:'מבחני מה״ט'}],body:

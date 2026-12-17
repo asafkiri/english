@@ -43,7 +43,7 @@ const attrsOf = html => [...html.matchAll(/<([a-z][\w:-]*)\b[^>]*>/gi)].flatMap(
     const value = attr(tag, attribute);
     return value === null ? [] : [{ tag: name.toLowerCase(), attribute, value }];
   }));
-const expectedPaths = new Set(['', 'study/', 'exams/', 'autocad/']);
+const expectedPaths = new Set(['', 'study/', 'exams/', 'autocad/', 'exams/book-organization/']);
 for (const topic of catalog.topics) {
   expectedPaths.add(`${topic.id}/`);
   for (const lesson of topic.lessons) expectedPaths.add(`${topic.id}/${lesson.n}/`);
