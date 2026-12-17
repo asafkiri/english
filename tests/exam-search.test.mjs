@@ -12,10 +12,11 @@ const paperLinks = html => [...html.matchAll(/href="(#\/exams\/\d{4}\/[^"/]+)"/g
 
 test('questionnaire lookup preserves all sittings, shared codes and separate reform papers', () => {
   const standard = searchPapers(catalog, '90624');
-  assert.equal(standard.length, 22);
-  assert.equal(new Set(ids(standard)).size, 22);
+  assert.equal(standard.length, 23);
+  assert.equal(new Set(ids(standard)).size, 23);
   assert.deepEqual(ids(standard.filter(p=>p.scanOnly)), ['2019/summer-a']);
   assert.deepEqual(ids(searchPapers(catalog, '90624312018')), ['2018/summer-a']);
+  assert.deepEqual(ids(searchPapers(catalog, '90624912021')), ['2021/spring-b']);
   assert.deepEqual(ids(standard).filter(id => id.startsWith('2026/')).sort(), [
     '2026/spring-a', '2026/spring-b', '2026/summer-a', '2026/summer-b',
   ]);
