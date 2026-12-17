@@ -1,4 +1,4 @@
-"""Regenerate the original schematic and title-free A4 cutting sheet.
+"""Regenerate the original book-organization illustration.
 Requires ReportLab, PyMuPDF, Noto Sans Hebrew, Liberation Sans, and FriBidi.
 All artwork is geometric; no book photograph is used.
 """
@@ -10,8 +10,6 @@ import tempfile
 import fitz
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.units import mm
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase import pdfmetrics
 
@@ -75,29 +73,6 @@ def pair(c, x, y, w, h, card, edge=None):
         label(c, x+w*.12, y+h*(.37+i*.48), n, h*.32, w*.21)
         label(c, x+w*.96, y+h*(.365+i*.48), s, h*.29, w*.68, 'r')
 
-def sheet():
-    c = canvas.Canvas(str(DIR/'bookmarks-a4.pdf'), pagesize=A4, invariant=1)
-    c.setTitle('סימניות לספר תקנות החשמל')
-    c.translate(0, A4[1])
-    c.scale(mm, mm)
-    c.setLineWidth(.18)
-    border = '#78838f'
-    # Seven top tabs. White tails attach to pages.
-    for i,t in enumerate(data['top']):
-        x, y, w, h = 168-21*i, 26, 17.5, 18
-        rect(c, x, y, w, h+14, '#FFFFFF', border)
-        tab(c, x, y, w, h, t, border)
-    # Seven side tabs, with horizontal white tails on the right.
-    for i,t in enumerate(data['side']):
-        x,y,w,h = 147-42*(i%4), 76+25*(i//4), 19, 18
-        rect(c,x,y,w+15,h,'#FFFFFF',border)
-        tab(c,x,y,w,h,t,border)
-    # Seven flat notes, in the same color groups as the mockup.
-    positions = [(23,149),(23,174),(117,149),(117,174),(23,209),(23,234),(23,259)]
-    for card,(x,y) in zip(data['cover'],positions):
-        pair(c,x,y,70,18,card,border)
-    c.save()
-
 def diagram():
     W,H=1000,1325
     with tempfile.TemporaryDirectory() as td:
@@ -133,7 +108,6 @@ def diagram():
 def main():
     pages=[row[0] for row in data['top']+data['side']]+[n for card in data['cover'] for n,_ in card['rows']]
     assert len(pages)==len(set(pages))==28
-    sheet()
     diagram()
 
 if __name__=='__main__':
