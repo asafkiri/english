@@ -1,3 +1,4 @@
+import { bookOrganization, bookOrganizationContent } from './book-organization.mjs';
 import { withConcepts } from './exam-concepts.mjs?v=max1';
 import { enableConceptWindows } from './concept-window.mjs?v=visual4';
 import { attachFormulaSources } from './formula-sources.mjs?v=max1';
@@ -445,13 +446,19 @@ export async function examPage(parts) {
   const title = 'מאגר שאלות מה״ט';
   const back = linkBack('#/', 'חזרה לדף הבית');
   const intro = `<h1 class="bank-title" tabindex="-1">${title}</h1>`;
+  if (parts[0] === bookOrganization.id) {
+    if (parts.length !== 1) return null;
+    return { title: bookOrganization.title, back: linkBack(root, 'חזרה למאגר מה״ט'),
+      html: heading(bookOrganization.title, bookOrganization.description) + bookOrganizationContent() };
+  }
+  const organizationCard = `<a class="card bank-choice book-organization-link" href="${root}/${bookOrganization.id}"><span><strong>${bookOrganization.title}</strong><span class="small muted">${bookOrganization.description}</span></span><span aria-hidden="true">‹</span></a>`;
   if (parts[0] === 'search') {
     if (parts.length > 2) return null;
     return { title: 'חיפוש לפי מספר שאלון', back,
       html: intro + tabs('search') + paperSearch(catalog, parts[1] || '') };
   }
   if (!parts.length || (parts.length === 1 && parts[0] === 'papers')) {
-    return { title, back, html: intro + tabs('papers') + paperList(catalog) };
+    return { title, back, html: intro + tabs('papers') + organizationCard + paperList(catalog) };
   }
   if (parts[0] === 'recommended' || parts[0] === 'personal') {
     const recommended = parts[0] === 'recommended';
@@ -471,7 +478,7 @@ export async function examPage(parts) {
   if (isTopic && (!Object.hasOwn(labels, topic) || parts.length < 2)) return null;
   if ((parts.length === 1 && parts[0] === 'topics') || (isTopic && parts.length === 2)) {
     const items = await questionIndex(catalog);
-    if (!topic) return { title, back, html: intro + tabs('topics') + topicList(items, labels) };
+    if (!topic) return { title, back, html: intro + tabs('topics') + organizationCard + topicList(items, labels) };
     return { title: labels[topic], back: linkBack(topicsPath, 'חזרה לנושאי התרגול'),
       html: heading(labels[topic], 'תרגול מבחינות מה״ט') + topicSections(items, topic, labels) };
   }

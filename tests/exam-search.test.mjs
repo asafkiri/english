@@ -130,3 +130,28 @@ test('the bank opens by year with two primary choices and smaller personal short
     assert.match(nav, /bank-shortcuts[^]*מומלצות[^]*השאלות שלי[^]*bank-tabs[^]*לפי שנה ומועד[^]*לפי נושא/);
   }
 });
+
+test('book organization is a dedicated resource in both bank indexes', async () => {
+  for (const parts of [[], ['topics']]) {
+    const page = await examPage(parts);
+    assert.match(page.html, /href="#\/exams\/book-organization"/);
+  }
+  const page = await examPage(['book-organization']);
+  assert.match(page.title, /ספר תקנות החשמל/);
+  assert.match(page.html, /book-layout\.png/);
+  assert.match(page.html, /bookmarks-a4\.pdf/);
+  assert.equal(await examPage(['book-organization', 'invalid']), null);
+  const layout = read('content/exams/book-organization/layout.json');
+  assert.equal(layout.top.length, 7);
+  assert.equal(layout.side.length, 7);
+  assert.equal(layout.cover.length, 7);
+  const pages = [...layout.top, ...layout.side, ...layout.cover.flatMap(card => card.rows)].map(row => row[0]);
+  assert.equal(pages.length, 28);
+  assert.equal(new Set(pages).size, 28);
+  assert.deepEqual(layout.cover.map(card=>card.position), ['left','left','right','right','bottom','bottom','bottom']);
+  await import('../assets/search.js');
+  const metadata = read('content/catalog.json');
+  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'הדפסה וגזירה']) {
+    assert.equal(globalThis.studySearch.destinations(query, metadata.topics, catalog, metadata.examLessons, metadata.examResources)[0]?.href, '#/exams/book-organization');
+  }
+});

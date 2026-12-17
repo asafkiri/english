@@ -52,7 +52,7 @@ globalThis.studySearch = (() => {
       || (t.length >= 4 && /^[בלוה]/.test(t) && n.startsWith(t.slice(1)))));
   };
 
-  function destinations(raw, courses, bank, examLessons = []) {
+  function destinations(raw, courses, bank, examLessons = [], examResources = []) {
     const query = norm(raw).replace(/(שיעור|שעור)(\d)/g, '$1 $2');
     if (query.length < 2) return [];
     const tokens = query.split(' ');
@@ -65,6 +65,12 @@ globalThis.studySearch = (() => {
     const terms = tokens.filter(t => !(podcast && t === 'הסבר') && !filler.has(t) && !exams.has(t) && !audio.has(t) && !lessons.has(t) && t !== number);
     const result = [];
     const add = (href, title, detail) => result.push({href, title, detail});
+    const resourceTerms = tokens.filter(t => !filler.has(t) && !exams.has(t));
+    for (const resource of examResources) {
+      if (resourceTerms.length && matches(resourceTerms, [resource.title, resource.summary, ...resource.keywords])) {
+        add('#/exams/' + resource.id, resource.title, resource.summary);
+      }
+    }
     const topicMatches = Object.entries(bank?.topics || {}).filter(([id, name]) =>
       terms.length && matches(terms, [name, ...(aliases[id] || [])]));
     const practice = () => {
