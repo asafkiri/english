@@ -12,13 +12,13 @@ export function bookOrganizationContent(prefix = '') {
     <div class="book-organization-actions">
       <a class="btn" href="${image}" target="_blank" rel="noopener" download>שמירת ההדמיה (PNG)</a>
     </div>
-    <a class="book-organization-image" href="${image}" target="_blank" rel="noopener" aria-label="פתיחת ההדמיה בגודל מלא"><img src="${image}" width="1500" height="1988" alt="הדמיית ספר תקנות החשמל עם 6 סימניות למעלה, 6 משמאל ו-4 פתקים כפולים על הכריכה. עמודים 112–199 למעלה מימין לשמאל, ועמודים 214–397 משמאל מלמעלה למטה."></a>
+    <a class="book-organization-image" href="${image}" target="_blank" rel="noopener" aria-label="פתיחת ההדמיה בגודל מלא"><img src="${image}" width="1500" height="1988" alt="הדמיית ספר תקנות החשמל עם 6 סימניות למעלה, 6 משמאל ו-4 פתקים כפולים על הכריכה. למעלה שתי כחולות מימין וארבע ירוקות משמאל. על הכריכה שני פתקים כחולים מימין וירוק מעל ורוד משמאל."></a>
     <p class="small muted">לחצו על התמונה לפתיחה בגודל מלא.</p>
     <h2>איך מסדרים?</h2>
     <ul>
-      <li><strong>למעלה</strong> שימו 6 סימניות מימין לשמאל, מהארקות והגנות (112) עד לוחות חשמל (199).</li>
+      <li><strong>למעלה</strong> התחילו מימין בשתי הסימניות הכחולות (174, 199) והמשיכו שמאלה עם ארבע הירוקות (112, 128, 135, 154).</li>
       <li><strong>משמאל</strong> שימו 6 סימניות מלמעלה למטה, ממובלים ותיול (214) עד שיטות התקנה (397).</li>
-      <li><strong>על הכריכה</strong> הדביקו 4 פתקים עם שני נושאים בכל פתק.</li>
+      <li><strong>על הכריכה</strong> הדביקו למעלה את שני הפתקים הכחולים זה מתחת לזה מימין, ואת הירוק מעל הוורוד משמאל.</li>
     </ul>
     <details>
       <summary>איפה מוצאים את הטבלאות ואת שאר הנושאים שאוחדו?</summary>
