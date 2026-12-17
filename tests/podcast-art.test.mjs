@@ -23,6 +23,20 @@ test('lesson 8 keeps audio-only, adds visual search destinations and retires the
   assert.doesNotMatch(read('index.html'), /assets\/podcast\//);
 });
 
+test('lesson 2 adds synchronized visuals to the original single audio file', () => {
+  const lesson = findLesson(2);
+  assert.deepEqual(lesson.illustrations,['lighting']);
+  assert.equal(lesson.audio.length,1);
+  for (const q of ['הדמיה שיעור 2','פודקאסט 2 עם המחשות','אינטרפולציה שיעור 2 עם הדמיות']) {
+    assert.equal(globalThis.studySearch.destinations(q,courses)[0].href,'#/power-systems/2/illustrations',q);
+  }
+  assert.equal(globalThis.studySearch.destinations('פודקאסט 2',courses)[0].href,'#/power-systems/2/podcast');
+  const html = read('power-systems/2/index.html');
+  assert.ok(html.includes('#/power-systems/2/illustrations'));
+  assert.equal(html.split('audio/power-systems/lesson-02.m4a').length-1,1);
+  assert.doesNotMatch(html, /<video\b/);
+});
+
 test('lesson 3 adds synchronized visuals to the original single audio file', () => {
   const lesson = findLesson(3);
   assert.deepEqual(lesson.illustrations,['protection']);
@@ -71,7 +85,11 @@ function examLines(id,key) {
   const [year,season,date,number] = id.split('-');
   const paper = JSON.parse(read(`content/exams/${year}/${season}-${date}.json`));
   const { solution } = paper.find(q => q.number === Number(number));
-  const blocks = [...solution.matchAll(/data-(?:pf|demand)-eq="([^"]+)">((?:\s*<div class="tex-block">[^<]+<\/div>)+)/g)];
+  if (key.startsWith('value-')) {
+    const hit = solution.match(new RegExp('data-light-value="'+key.slice(6)+'">([^<]+)'));
+    return hit && [hit[1]];
+  }
+  const blocks = [...solution.matchAll(/data-(?:pf|demand|light|load)-eq="([^"]+)">((?:\s*<div class="tex-block">[^<]+<\/div>)+)/g)];
   const block = blocks.find(m => m[1] === key);
   return block && [...block[2].matchAll(/class="tex-block">([^<]+)</g)].map(m=>m[1].replaceAll('&lt;','<'));
 }
@@ -86,8 +104,31 @@ test('a single displayed line keeps its quantity and follows the bank solution',
   assert.equal(equation('bank:2019:power',()=>null), undefined);
 });
 
+test('lighting distinguishes a single lamp from total flux and keeps the studio precision', async () => {
+  const track = await timeline('lighting');
+  const mathAt = t => equation(track.cues[locate(track.cues,t)][5],examLines);
+  assert.match(mathAt(280), /5\.30/);
+  assert.match(mathAt(310), /2\.9874/);
+  assert.match(mathAt(614), /^\\phi_0\\approx30\{,\}525\.03/);
+  assert.match(mathAt(636), /4858\.21/);
+  assert.match(mathAt(645), /66-60/);
+  assert.match(mathAt(672), /2105/);
+  assert.match(mathAt(889), /361\.80/);
+  assert.match(mathAt(953), /361\.8\+361\.8=723\.6/);
+  assert.match(mathAt(982), /1\.91/);
+  assert.match(mathAt(1014), /37\.3427/);
+  assert.match(mathAt(1020), /8\.5926/);
+  assert.equal(equation('bank:photo:value-sum',()=>null),undefined);
+  assert.doesNotMatch(mathAt(884), /textcolor/);
+  assert.match(frame(track,'interpolate','fifth',6), />62\.4%</);
+  assert.match(frame(track,'interpolate','hall',6), />63%</);
+  const plan = frame(track,'lightplan','layout',6);
+  assert.equal([...plan.matchAll(/<circle [^>]+ r="10"/g)].length,45);
+});
+
 // Duration of each original m4a measured in seconds.
 for (const [num,duration] of [
+  [2,[1140.401]],
   [3,[974.518]],
   [5,[844.254,1200.007,1026.484,1432.996]],
   [7,[1274.241,1273.8,1071.159,958.241]],
@@ -99,7 +140,7 @@ for (const [num,duration] of [
       const track = await timeline(name);
       const suffix = duration.length === 1 ? '' : '-'+(i+1);
       assert.equal(lesson.audio[i].file, 'audio/power-systems/lesson-0'+num+suffix+'.m4a');
-      if ([3,5,7].includes(num)) {
+      if ([2,3,5,7].includes(num)) {
         for (const [s,title] of track.chapters) {
           assert.ok(title && track.cues.some(row => row[0] === s), 'chapter without a matching cue at '+s);
         }
