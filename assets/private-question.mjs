@@ -74,10 +74,11 @@ export const stepNavigation = `<div class="fi-step-nav" role="group" aria-label=
   <button type="button" class="btn fi-next">לשלב הבא</button>
 </div>`;
 
-export function openQuestion(player, host) {
+export function openQuestion(player, host, trigger = player.querySelector('[data-page]')) {
   const originals = host.querySelectorAll('.bank-original .bank-page img');
-  if (!originals.length || !player.open) return;
-  const trigger = player.querySelector('[data-page]');
+  // A podcast stage is an ordinary element. The step player and the
+  // collapsible narration also have an explicit open/closed state.
+  if (!originals.length || player.open === false) return;
   const top = player.scrollTop, left = player.scrollLeft;
   const viewer = document.createElement('dialog');
   viewer.className = 'bank-viewer fi-paper';
@@ -139,7 +140,7 @@ export function openQuestion(player, host) {
   viewer.addEventListener('close', () => {
     player.removeEventListener('close', close);
     viewer.remove();
-    if (!player.open || !player.isConnected) return;
+    if (player.open === false || !player.isConnected) return;
     trigger.focus({preventScroll:true});
     player.scrollTop = top;
     player.scrollLeft = left;

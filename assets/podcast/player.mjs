@@ -1,7 +1,7 @@
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
-  stationA: () => import('./station.mjs').then(m => m.station(0)),
-  stationB: () => import('./station.mjs').then(m => m.station(1)),
+  stationA: () => import('./station.mjs?v=2').then(m => m.station(0)),
+  stationB: () => import('./station.mjs?v=2').then(m => m.station(1)),
   lighting: () => import('./lighting.mjs'),
   protection: () => import('./protection.mjs'),
   powerfactor: () => import('./powerfactor.mjs'),
@@ -12,9 +12,9 @@ const tracks = {
   isolated: () => import('./isolated.mjs'),
   insulation: () => import('./insulation.mjs'),
   earthreview: () => import('./earthreview.mjs'),
-  origin: () => import('./origin.mjs'),
-  design: () => import('./design.mjs'),
-  physics: () => import('./physics.mjs')
+  origin: () => import('./origin.mjs?v=2'),
+  design: () => import('./design.mjs?v=2'),
+  physics: () => import('./physics.mjs?v=2')
 };
 
 // Shared diagrams are loaded by cue type, never by importing the other episodes.
@@ -68,6 +68,45 @@ export function frame(track, kind, phase, seconds) {
   return track.commonScene(kind, phase, seconds) ?? track.extra(kind, phase, seconds);
 }
 
+const booklet = 'https://www.guyai.co.il/formulas/mahat/nusachon-mahat-maarachot-hespek-97162-97164.pdf';
+function showSource(box, ref) {
+  box.replaceChildren();
+  box.hidden = !ref;
+  if (!ref) return;
+  const {page, topic, detail, paper} = ref;
+  function pageLink(n, label) {
+    const link = document.createElement('a');
+    link.href = booklet + '#page=' + n;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    link.setAttribute('aria-label', 'נוסחאון מה״ט פברואר 2026, עמוד ' + n + ', פתיחה בלשונית חדשה');
+    return link;
+  }
+  if (page) box.append(pageLink(page, 'נוסחאון מה״ט · פברואר 2026 · עמ׳ ' + page + ' ↗'));
+  const line = document.createElement('div');
+  const title = document.createElement('strong');
+  title.textContent = topic;
+  line.append(title, ' · ');
+  if (paper) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = paper.label;
+    button.dataset.paper = paper.id;
+    button.setAttribute('aria-label', 'פתיחת ' + paper.label + ' · ' + paper.title);
+    button.setAttribute('aria-haspopup', 'dialog');
+    line.append(button, ' · ');
+  }
+  // A substitution may also cite an earlier calculation, e.g. the
+  // generator on p.12 in the current formula on p.11. Exclude legal pages.
+  const earlier = page && detail.match(/עמ׳ (\d{1,2})\b/);
+  if (earlier) {
+    line.append(detail.slice(0,earlier.index), pageLink(earlier[1], earlier[0]),
+      detail.slice(earlier.index+earlier[0].length));
+  } else line.append(detail);
+  box.append(line);
+}
+
 const timestamp = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
 export function mount(panel, audio, track, label, initiallyWide = false) {
   const stage = panel.parentElement;
@@ -86,12 +125,13 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       <svg class="pod-drawing" role="img" viewBox="0 0 720 430" direction="ltr"></svg>
       <div class="pod-explain">
         <div class="pod-math" dir="ltr" hidden></div>
+        <div class="pod-source" dir="rtl" hidden></div>
         <div class="pod-caption"></div>
       </div>
     </div>`;
   const get = name => panel.querySelector('.pod-' + name);
   const menu = get('jump'), size = get('size'), svg = get('drawing'), math = get('math');
-  const title = get('idea'), caption = get('caption');
+  const title = get('idea'), caption = get('caption'), reference = get('source');
   chapters.forEach(([start, topic]) => menu.add(new Option(timestamp(start) + ' · ' + topic, start)));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController();
@@ -109,7 +149,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
   function sync() {
     const time = audio.currentTime || 0;
     const i = locate(cues, time), j = locate(chapters, time);
-    const [, kind, phase, heading, description, source] = cues[i];
+    const [, kind, phase, heading, description, source, ref] = cues[i];
     if (chapter !== j) menu.selectedIndex = chapter = j;
     if (cue !== i) {
       cue = i;
@@ -122,6 +162,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       svg.setAttribute('aria-label', heading + (/[?!]$/.test(heading) ? ' ' : '. ') + description);
       const formula = lessonFormula ? lessonFormula(source, lesson) : source;
       math.hidden = !formula;
+      showSource(reference, source && !formula ? null : ref);
       if (formula) {
         if (globalThis.katex) math.innerHTML = katex.renderToString(formula, { displayMode: true, throwOnError: false });
         else math.textContent = formula;
@@ -165,9 +206,18 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
     fit();
     refresh();
   }
+  on(reference, 'click', async event => {
+    const target = event.target.closest('a,button');
+    if (!target) return;
+    audio.pause();
+    if (!target.dataset.paper) return;
+    const card = lesson.querySelector('[data-exam-question="' + target.dataset.paper + '"]');
+    const {openQuestion} = await import('../private-question.mjs?v=4');
+    if (card && target.isConnected) openQuestion(stage, card, target);
+  });
   on(size, 'click', () => expand(!stage.classList.contains('pod-wide')));
   on(document, 'keydown', e => {
-    if (!stage.classList.contains('pod-wide')) return;
+    if (!stage.classList.contains('pod-wide') || e.target.closest?.('.fi-paper')) return;
     if (e.key === 'Escape') { expand(false); size.focus(); }
     if (e.key === 'Tab') {
       const last = Array.from(stage.querySelectorAll('button')).at(-1);

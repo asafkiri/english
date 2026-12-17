@@ -2541,3 +2541,27 @@ html.pod-open, .pod-open body { overflow:hidden }
   .pod-wide .pod-drawing { max-height:calc(100dvh - 172px) }
   .pod-wide .pod-explain { min-height:0 }
 }
+
+/* Place the source beside the equation wherever both fit. Phone layouts
+   give the formula the full width and keep its reference directly below. */
+.pod-board:has(.pod-source:not([hidden])) { container-type:inline-size }
+.pod-source { font-size:.94rem; line-height:1.4; color:#d3e5f0; text-wrap:pretty }
+.pod-source strong { color:#f7fafc; font-weight:600 }
+.pod-source a, .pod-source button {
+  color:#82efdf; background:none; border:0; font:inherit; font-weight:600;
+  cursor:pointer; text-decoration:underline; text-underline-offset:3px;
+  padding:3px 0; display:inline-block; line-height:1.35;
+}
+.pod-source > a { display:block; width:fit-content; margin:auto }
+.pod-source :is(a,button):focus-visible { outline:2px solid #ffce77; outline-offset:2px }
+.pod-explain:has(.pod-source:not([hidden])) { grid-template-columns:minmax(0,1fr) }
+@media (orientation:landscape) and (max-height:620px) {
+  .pod-wide .pod-board:has(.pod-source:not([hidden])) { container-type:normal }
+}
+@container (min-width:650px) {
+  .pod-explain:has(.pod-source:not([hidden])):has(.pod-math:not([hidden])) {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center;
+  }
+  .pod-source { grid-row:1; grid-column:1; padding-inline:6px }
+  .pod-explain:has(.pod-source:not([hidden])) .pod-caption { grid-column:1/-1 }
+}
