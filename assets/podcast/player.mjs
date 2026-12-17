@@ -1,5 +1,6 @@
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
+  protection: () => import('./protection.mjs'),
   powerfactor: () => import('./powerfactor.mjs'),
   compensation: () => import('./compensation.mjs'),
   banks: () => import('./banks.mjs'),
@@ -33,7 +34,7 @@ export async function timeline(name) {
     return { ...track, ...scenes, network: map?.network };
   }
   const [track, solutions] = await Promise.all([
-    tracks[name](), name === 'factorreview' && import('./solutions.mjs')
+    tracks[name](), (name === 'factorreview' || name === 'protection') && import('./solutions.mjs?v=2')
   ]);
   const used = new Set(track.cues.map(row => row[1]));
   const shared = new Map();

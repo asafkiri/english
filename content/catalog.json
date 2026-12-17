@@ -153,7 +153,8 @@
           "summary": "שיעור פרטי על עומסים והגנות. באונייה מחברים הספקים בזוויות ובוחרים מפסק לכל גנרטור. באיכילוב קוראים את טבלאות ההעמסה ומשווים בין שכבה אחת לכבלים מקובצים. גם אופייני B/C/D, זינה צפה ומשגוח בידוד.",
           "privateLesson": true,
           "file": "content/power-systems/lesson-03.html",
-          "audio": "audio/power-systems/lesson-03.m4a"
+          "illustrations": ["protection"],
+          "audio": [{"file": "audio/power-systems/lesson-03.m4a", "title": "עומסים והגנות · זרם התנעה, אופייני מפסקים, מקדם קיבוץ וכבלים במקביל"}]
         },
         {
           "n": 4,

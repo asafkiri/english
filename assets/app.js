@@ -1140,7 +1140,7 @@
       <h2><span class="pod-ico">${icon('headphones')}</span>פודקאסט השיעור${parts.length > 1 ? ` <span class="pod-count">${parts.length} חלקים</span>` : ''}</h2>
       ${parts.length > 1 ? `<div class="pod-parts" role="group" aria-label="חלקי הפודקאסט">${parts.map((p, i) =>
         `<button type="button" class="pod-part" data-part="${i}" aria-pressed="false"${p.title ? ` title="${esc(p.title)}"` : ''}>${esc(p.label)}</button>`).join('')}</div>` : ''}
-      ${parts.some(p => p.title) ? '<p class="pod-now" aria-live="polite"></p>' : ''}
+      ${parts.length > 1 && parts.some(p => p.title) ? '<p class="pod-now" aria-live="polite"></p>' : ''}
       ${parts[0].art ? `<div class="pod-modes" role="group" aria-label="תצוגת הפודקאסט">
         <button type="button" data-mode="listen" aria-pressed="true">האזנה בלבד</button>
         <button type="button" data-mode="draw" aria-pressed="false">עם המחשות</button>
@@ -1180,11 +1180,11 @@
       panel.textContent = on ? 'טוען את ההמחשה…' : '';
       if (!on) return;
       try {
-        const { mount, timeline } = await import('./podcast/player.mjs?v=3');
+        const { mount, timeline } = await import('./podcast/player.mjs?v=4');
         if (revision !== request) return;
         const track = await timeline(parts[part].art);
         if (revision !== request || !el.isConnected) return;
-        drawing = mount(panel, audio, track, parts[part].label, stayWide);
+        drawing = mount(panel, audio, track, parts.length === 1 ? parts[0].title : parts[part].label, stayWide);
       } catch (e) {
         if (revision !== request) return;
         panel.innerHTML = 'ההמחשה לא נטענה. אפשר להמשיך להאזין. <button type="button" data-retry>ניסיון נוסף</button>';

@@ -23,6 +23,20 @@ test('lesson 8 keeps audio-only, adds visual search destinations and retires the
   assert.doesNotMatch(read('index.html'), /assets\/podcast\//);
 });
 
+test('lesson 3 adds synchronized visuals to the original single audio file', () => {
+  const lesson = findLesson(3);
+  assert.deepEqual(lesson.illustrations,['protection']);
+  assert.equal(lesson.audio.length,1);
+  for (const q of ['הדמיה שיעור 3','פודקאסט 3 עם המחשות','אנימציות זרם התנעה 3']) {
+    assert.equal(globalThis.studySearch.destinations(q,courses)[0].href,'#/power-systems/3/illustrations',q);
+  }
+  assert.equal(globalThis.studySearch.destinations('פודקאסט 3',courses)[0].href,'#/power-systems/3/podcast');
+  const html = read('power-systems/3/index.html');
+  assert.ok(html.includes('#/power-systems/3/illustrations'));
+  assert.equal(html.split('audio/power-systems/lesson-03.m4a').length-1,1);
+  assert.doesNotMatch(html, /<video\b/);
+});
+
 test('lesson 5 keeps the recordings and offers distinct audio and illustration links', () => {
   const lesson = findLesson(5);
   assert.deepEqual(lesson.illustrations, ['powerfactor','compensation','banks','factorreview']);
@@ -57,12 +71,15 @@ function examLines(id,key) {
   const [year,season,date,number] = id.split('-');
   const paper = JSON.parse(read(`content/exams/${year}/${season}-${date}.json`));
   const { solution } = paper.find(q => q.number === Number(number));
-  const blocks = [...solution.matchAll(/data-pf-eq="([^"]+)">((?:\s*<div class="tex-block">[^<]+<\/div>)+)/g)];
+  const blocks = [...solution.matchAll(/data-(?:pf|demand)-eq="([^"]+)">((?:\s*<div class="tex-block">[^<]+<\/div>)+)/g)];
   const block = blocks.find(m => m[1] === key);
   return block && [...block[2].matchAll(/class="tex-block">([^<]+)</g)].map(m=>m[1].replaceAll('&lt;','<'));
 }
 
 test('a single displayed line keeps its quantity and follows the bank solution', () => {
+  assert.ok(equation('bank:ship:current',examLines).includes('200.947'));
+  assert.ok(equation('bank:ward:current',examLines).includes('438.407'));
+  assert.ok(equation('bank:ward:two:0',examLines).includes('0.85'));
   assert.match(equation('bank:2023:active',examLines), /^P\\approx248\.827/);
   assert.match(equation('bank:2019:power',examLines), /^P\\approx792\.728/);
   assert.equal(equation('bank:2023:active',()=>['P=S','\\approx17']), 'P\\approx17');
@@ -71,6 +88,7 @@ test('a single displayed line keeps its quantity and follows the bank solution',
 
 // Duration of each original m4a measured in seconds.
 for (const [num,duration] of [
+  [3,[974.518]],
   [5,[844.254,1200.007,1026.484,1432.996]],
   [7,[1274.241,1273.8,1071.159,958.241]],
   [8,[784.091,811.723,1219.001]]
@@ -79,8 +97,9 @@ for (const [num,duration] of [
   for (const [i,name] of lesson.illustrations.entries()) {
     test('lesson '+num+' timed illustrations follow the full recording and support arbitrary seeks, part '+(i+1), async () => {
       const track = await timeline(name);
-      assert.equal(lesson.audio[i].file, 'audio/power-systems/lesson-0'+num+'-'+(i+1)+'.m4a');
-      if (num === 5 || num === 7) {
+      const suffix = duration.length === 1 ? '' : '-'+(i+1);
+      assert.equal(lesson.audio[i].file, 'audio/power-systems/lesson-0'+num+suffix+'.m4a');
+      if ([3,5,7].includes(num)) {
         for (const [s,title] of track.chapters) {
           assert.ok(title && track.cues.some(row => row[0] === s), 'chapter without a matching cue at '+s);
         }
