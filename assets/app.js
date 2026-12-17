@@ -501,15 +501,15 @@
           <div class="chips head-chips">${chips.join('')}</div>
           <div class="lesson-actions"><button type="button" class="head-toc" data-open-nav>${icon('list')}<span>תוכן השיעור</span></button></div>
         </header>
+        ${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(lesson.listening)}">
+          <h2>הסבר קולי ותרגול</h2>
+          <audio controls preload="metadata" src="${esc(lesson.audio)}"></audio>
+        </section>` : parts.length ? podcastHtml(parts) : ''}
         ${lesson.narrated ? `<details class="card" id="station-audio" style="margin-bottom:14px">
           <summary style="cursor:pointer;font-weight:750;color:var(--teal)">▶ שיעור פרטי עם קריינות · ${esc(lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')}</summary>
           <p>ליד כל נוסחה מופיע המקור שלה. לחיצה על מספר העמוד או על איור 3 עוצרת את הקריינות ופותחת את המקור.</p>
           <button class="btn ghost" type="button" data-page disabled>השאלה המלאה</button>
         </details>` : ''}
-        ${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(lesson.listening)}">
-          <h2>הסבר קולי ותרגול</h2>
-          <audio controls preload="metadata" src="${esc(lesson.audio)}"></audio>
-        </section>` : parts.length ? podcastHtml(parts) : ''}
         <div class="lesson-body">${data.body}</div>
         ${here.length ? conceptsHtml(here, data) : ''}
         ${data.quiz.length ? quizHtml(data.quiz) : ''}
@@ -911,8 +911,8 @@
   function navHtml(topic, lesson, data, hasConcepts) {
     const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
     if (data.places['first-steps']) items.push({ id: 'first-steps', mark: icon('bolt'), title: 'שיעור פרטי' });
-    if (lesson.narrated) items.push({id:'station-audio', mark:icon('headphones'), title:'שיעור פרטי עם קריינות · ' + (lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')});
     if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : lesson.illustrations ? 'פודקאסט והמחשות' : 'פודקאסט השיעור' });
+    if (lesson.narrated) items.push({id:'station-audio', mark:icon('headphones'), title:'שיעור פרטי עם קריינות · ' + (lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')});
     data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
     if (data.quiz.length) items.push({ id: 'quiz', mark: icon('question'), title: 'שאלות הבנה' });
