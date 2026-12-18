@@ -108,13 +108,23 @@ def diagram():
         label(c,bx+bw/2,562,'חוק ותקנות בנושא',37,660,color='#334e63')
         label(c,bx+bw/2,666,'חשמל',105,680,color='#203e57')
         line(c,bx+170,702,bx+bw-170,702,'#aab9c0',2)
+        shortcut = data['shortcut']
+        assert shortcut['position'] == 'bottom'
+        n, title = shortcut['row']
+        x, y = bx + (bw - 350)/2, by + bh - 155
+        rect(c,x+3,y+4,350,76,'#d8d5ce',radius=2)
+        rect(c,x,y,350,76,colors[shortcut['color']])
+        line(c,x+90,y+10,x+90,y+66,'#99546b',1)
+        label(c,x+45,y+50,n,36,78)
+        label(c,x+335,y+49,title,31,230,'r')
         c.save()
         with fitz.open(source) as doc:
             doc[0].get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False).save(DIR/'book-layout.png')
 
 def main():
     pages=[row[0] for row in data['top']+data['side']]+[n for card in data['cover'] for n,_ in card['rows']]
-    assert len(pages)==len(set(pages))==20
+    pages.append(data['shortcut']['row'][0])
+    assert len(pages)==len(set(pages))==21
     diagram()
 
 if __name__=='__main__':
