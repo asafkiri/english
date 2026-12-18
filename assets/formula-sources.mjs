@@ -1,4 +1,4 @@
-import { springB21Proofs } from './formula-spring-b-2021.mjs?v=peak21';
+import { springB21Proofs } from './formula-spring-b-2021.mjs?v=shok21';
 import { summerA18Proofs } from './formula-summer-a-2018.mjs?v=hp736';
 import { springA22Proofs } from './formula-spring-a-2022.mjs?v=max1';
 import { springB22Proofs } from './formula-spring-b-2022.mjs?v=max1';

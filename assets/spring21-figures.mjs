@@ -42,11 +42,11 @@ function motor(mode){
   if(normal)s+=flow('M17 39H227V109',blue,0,2.4);
   else{
     s+=flow(below?'M17 39H227V73':'M17 39H213',blue,0,1.7);
-    if(!open)s+=flow(below?'M227 113V94':'M227 110V50',green,below?2:.5,1.3);
+    if(!open && !below)s+=flow('M227 110V50',green,.5,1.3);
     s+=bolt(227,y);
     if(open)s+=line('M204 46L218 60M218 46L204 60',orange,2.5);
   }
-  if(!open){
+  if(!open && !below){
     s+=`<g data-runner="${normal?'down':'up'}" data-low="${below?1:0}">${circle(0,0,3.3,'white',normal?blue:green)}</g>`;
   }
   return s;
@@ -81,10 +81,10 @@ function graph(){
   // Use the exam scan itself, in the coordinate system of its 780 px wide preview.
   return `<svg viewBox="145 457 455 245" width="360" height="158">
     <image href="content/exams/2021/originals/spring-b/q4-p4.webp" width="780" height="733.6"/>
-    ${line('M261 672V622',blue,4,'data-flow="5" data-time="1.6" pathLength="100" stroke-dasharray="100 101"')}
-    ${line('M261 622H198',orange,4,'data-flow="6.6" data-time="1.2" pathLength="100" stroke-dasharray="100 101"')}
-    <g data-at="6.6">${circle(261,622,5,orange,orange)}</g>
-    <g data-at="7.8"><rect x="338" y="525" width="165" height="62" rx="8" fill="#fff1dd"/>${label(420,550,'0.3868',blue,20)+label(420,576,'K ≈ 1.31',orange,22)}</g>
+    ${line('M261 672V622',blue,4,'data-flow="3.5" data-time="1.5" pathLength="100" stroke-dasharray="100 101"')}
+    ${line('M261 622H198',orange,4,'data-flow="5" data-time="1.2" pathLength="100" stroke-dasharray="100 101"')}
+    <g data-at="5">${circle(261,622,5,orange,orange)}</g>
+    <g data-at="6.3"><rect x="338" y="525" width="165" height="62" rx="8" fill="#fff1dd"/>${label(420,550,'0.3868',blue,20)+label(420,576,'K ≈ 1.31',orange,22)}</g>
   </svg>`;
 }
 export function diagram(mode){
@@ -94,8 +94,9 @@ export function diagram(mode){
     case 'normal':case 'open':case 'below':case 'feed':s=motor(mode);break;
     case 'delta':case 'a':case 'b':case 'c':case 'all':s=delta(mode);break;
     case 'loop':s=label(41,84,'400 V')+line('M71 40H310V120H71',grey,3)+label(175,26,'Zₖ',blue,18)+label(175,145,'Zₖ',green,18)+flow('M71 40H310V70',blue,3.7,1.8)+flow('M310 90V120H71',green,5.5,1.8)+bolt(310,80);break;
-    case 'sum':s=bars([['G',1173.35,blue],['M',721,green],['E',1894.35,orange]],1894.35);break;
-    case 'breaker':s=bars([['G → SW1',1490.36,blue],['M → SW1',915.8,green]],1490.36)+label(180,137,'max(1490.36, 915.80)',ink,16);break;
+    case 'sum':s=bars([['Iₖ',1173.35,blue],['Iₛₜ',832.54,green],['IₖΣ',2005.89,orange]],2005.89);break;
+    case 'start':s=bars([['Iₙ',138.76,blue],['Iₛₜ',832.54,green]],832.54)+label(180,139,'m = 6',orange,16);break;
+    case 'breaker':s=bars([['Iₖ₂',1173.35,blue],['Iₖ max',1490.36,green]],1490.36)+label(180,137,'Icu > 1.49036 kA',ink,16);break;
     case 'coil':s=bars([['A',.972,blue],['B',1.943,orange],['C',.972,blue]],1.943);break;
     case 'ratio1':case 'ratio2':{
       const one=mode==='ratio1';
