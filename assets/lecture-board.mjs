@@ -92,7 +92,7 @@ function factory({i,j,u,progress:p,result},t){
   return s+chart(i>=9?'פיצוי בקבלים':'משולש הספקים',i>=9?'P = 250.5 kW':'S = P + jQ',path('M28 169h111',B,3)+line(139,169,139,169-h,O,3)+arrow(28,169,139,169-h,V)+txt(73,164,'P',B)+txt(152,161-h*.5,'Q',O)+txt(69,151-h*.42,'S',V)+(i>=9?arrow(164,105,164,169-h,G):''));
  }
  if(i===4||i===5)return s+table('מקדמי תיקון · שורת החישוב',['40°C','2 K·m/W','4 × Al'],['0.91','1.05','0.60'],j===0?0:2,p);
- if(i===6)return s+bars('בדיקת העמסה · אמפר',[['150 mm²',447.17,R],['185 mm²',502.21,G]],clamp(p*2),550,500);
+ if(i===6)return s+bars('בדיקת העמסה · אמפר',[['150 mm²',447.174,R],['185 mm²',502.21,G]],clamp(p*2),550,500);
  if(i===7||i===8)return s+chart('ארבעה במקביל','115 m',path('M28 110V167M165 110V167')+list(4,k=>flow(`M28 ${111+18*k}H165`,t,k===j?O:B)));
  if(i===12||i===13){
   const y=x=>164-57*Math.exp(-x/60);
@@ -180,7 +180,7 @@ function taps({i,j,progress:p,result},t){
  if(i===4||i===5)return s+chart('הצד המשני','ΔU ≈ QX / U',tr(91,132,O)+txt(46,164,'161 kV')+txt(146,164,'22 kV')+flow('M24 132H74M108 132H163',t));
  if(i>=8){
   const k=i===8?Math.min(3,Math.floor(p*4)):j===0?3:4;
-  return s+chart('צעדים בראשוני',k+' × −2.5%',list(5,m=>box(25+m*32,160-10*m,23,10*m+7,k===m?O:D)+txt(36+m*32,172,m))+line(14,128,185,128,V,1));
+  return s+chart('צעדים בראשוני',k+' × −2.5%',list(5,m=>box(25+m*32,157-10*m,23,10*m+5,k===m?O:D)+txt(36+m*32,175,m,N,10))+line(14,128,185,128,V,1));
  }
  return s+chart('מפל לאורך ההזנה','C → D',path('M17 114H68L148 161H175',D)+dot(68+p*80,114+p*47,4,O)+txt(47,131,'C')+txt(161,151,'D'));
 }
@@ -258,20 +258,20 @@ export function diagram(n,z,t){
  let art=[null,road,factory,dual,earthFault,taps,faultStudy,kelvin,quiz][n](z,t);
  // The map retains the last confirmed result at its physical location.
  const {i,result}=z;
- const tag=(x,y,label)=>box(x-label.length*3.25-3,y-10,label.length*6.5+6,14,'#e0f6eb',4)+txt(x,y,label,G,10);
+ const tag=(x,y,label)=>box(x-label.length*3-2,y-10,label.length*6+4,14,'#e0f6eb',4)+txt(x,y,label,G,10);
  if(n===1&&i<6){
   if(i>4||i===4&&result)art+=tag(119,78,'48.36 lx');
   if(i===5&&result)art+=tag(43,64,'6.33 lx')+tag(308,68,'6.33 lx');
  }
- if(n===2&&i>3)art+=tag(44,12,'500 A');
+ if(n===2&&i>3)art+=tag(101,17,'500 A');
  if(n===3&&i>=10){
   if(i>10||result)art+=tag(96,25,'398.12 V');
   if(i>11||i===11&&result)art+=tag(178,25,'398.09 V');
  }
  if(n===5&&i>2)art+=tag(269,60,'1.523 kV');
  if(n===6){
-  if(i>3||i===3&&result)art+=tag(214,77,'150 mm²');
-  if(i>10||i===10&&result)art+=tag(137,72,'39.72 kA');
+  if(i>3||i===3&&result)art+=tag(230,70,'150 mm²');
+  if(i>10||i===10&&result)art+=tag(95,69,'39.72 kA');
   if(i>13||i===13&&result)art+=tag(307,91,'32.33 kA');
  }
  return `<svg viewBox="0 0 360 182" xmlns="http://www.w3.org/2000/svg" direction="ltr" role="img" aria-label="המחשה לשאלה ${n}, שלב ${z.i+1}" font-family="Arial,sans-serif">${art}</svg>`;

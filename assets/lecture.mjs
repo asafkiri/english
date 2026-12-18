@@ -1,6 +1,6 @@
 import { formulaHelp } from './formula-sources.mjs?v=shok21';
 import { bridge } from './lecture-equations.mjs?v=sa26';
-import { diagram, original } from './lecture-board.mjs?v=sa26';
+import { diagram, original } from './lecture-board.mjs?v=sa26b';
 const clip=x=>Math.max(0,Math.min(1,x));
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
