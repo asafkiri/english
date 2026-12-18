@@ -1583,7 +1583,7 @@
         const recording = id && catalog.examResources?.find(x => x.recording === id);
         if (recording) {
           const math = Array.from(question.querySelectorAll('.bank-answer .tex-block'), el => el.textContent.trim());
-          import('./lecture.mjs?v=sa26b').then(({ mount }) => {
+          import('./lecture.mjs?v=continuous26').then(({ mount }) => {
             if (question.isConnected && location.hash === hash) stopListening = mount(question, recording, math, tex);
           }).catch(error => console.warn('Narration unavailable', error));
         }

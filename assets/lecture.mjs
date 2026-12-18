@@ -202,8 +202,14 @@ export function mount(article,record,bank,tex){
  on('[data-next]',next);on('[data-prev]',()=>go(rows[Math.max(0,current-1)].at));
  on('[data-back]',()=>go(time()-10));on('[data-replay]',repeat);on('[data-reset]',()=>go(0));
  on('[data-toggle]',()=>{if(a.error)a.load();if(a.paused)start();else a.pause()});
- manual.checked=get('lecture-manual',true);
- manual.onchange=()=>{save('lecture-manual',manual.checked);manualEnd=stateAt(rows,time(),duration).end};
+ // Previous releases stopped by default. Only an explicit new opt-in should pause.
+ const pausePreference='lecture-pause-at-step-v2';
+ manual.checked=get(pausePreference,false)===true;
+ manual.onchange=()=>{
+  save(pausePreference,manual.checked);
+  manualEnd=stateAt(rows,time(),duration).end;
+  if(!manual.checked&&boundary!==null)start();
+ };
  speed.value=get('lecture-speed','1×');
  speed.onchange=()=>{a.playbackRate=parseFloat(speed.value);save('lecture-speed',speed.value)};
  bar.oninput=()=>go(+bar.value);jump.onchange=()=>go(rows[+jump.value].at);
@@ -261,7 +267,7 @@ export function mount(article,record,bank,tex){
   if(!loaded){
    const prior=get(pref,{}),t=prior.time>duration-.1?0:prior.time||0;
    a.src='audio/exams/'+key+'.m4a';a.playbackRate=parseFloat(speed.value);
-   if(prior.boundary&&t)boundary=t;
+   if(manual.checked&&prior.boundary&&t)boundary=t;
    manualEnd=stateAt(rows,t,duration).end;
    a.onloadedmetadata=()=>{if(!loaded){loaded=true;if(t)a.currentTime=t;speed.onchange();draw(true)}};
   }
