@@ -80,6 +80,11 @@ test('Q4 separates starting current, two-phase motor contribution, bus limit and
   const network=400/(2*Math.hypot(0.06+4.5/55**2,0.14+9/55**2+0.016));
   for(const val of [rated,start,motor,network+motor,1.1*start,Math.SQRT2*motor]) answer(4,val.toFixed(2));
   const sum=network+start, peak=Math.SQRT2*1.31*sum;
+  const [,partA,,partC]=paper[3].solution.split('class="worked-part"');
+  const combined=network+motor, estimate=Math.SQRT2*1.31*combined;
+  for(const v of ['קירכהוף','נוסחה 98',combined.toFixed(2),sum.toFixed(2)]) assert.ok(partA.includes(v),v);
+  for(const v of [combined.toFixed(4),estimate.toFixed(0),(estimate/1000).toFixed(2)]) assert.ok(partC.includes(v),v);
+  assert.ok(!partC.includes('1173.35+832.54'));
   for(const value of [sum.toFixed(2),peak.toFixed(0),(peak/1000).toFixed(2)]) answer(4,value);
   answer(4,String.raw`I_{K\Sigma}=I_K+I_{st}`);
   answer(4,'השורה שמתחת לטבלת מקדם ההלם');
