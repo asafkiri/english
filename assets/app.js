@@ -1571,9 +1571,16 @@
           paper.before(row);
           row.append(paper, studyShare.page('שיתוף השאלה', page.share.title, page.share.href));
         }
-        formatExam(app, prepareExamContent);
         const question = app.querySelector('.bank-exercise');
         const id = question?.querySelector('[data-study-flags]')?.dataset.studyFlags;
+        // Capture the original formulas before the source popovers add copies.
+        if (id === '2021-spring-b-4' && catalog.examResources?.some(r => r.id === '2021/spring-b/4' && r.narrated)) {
+          const math = Array.from(question.querySelectorAll('.bank-answer .tex-block'), el => el.textContent.trim());
+          import('./spring21-player.mjs').then(({ mount }) => {
+            if (question.isConnected && location.hash === hash) stopListening = mount(question, math, tex);
+          }).catch(error => console.warn('Narration unavailable', error));
+        }
+        formatExam(app, prepareExamContent);
         const guide = catalog.examLessons?.find(item => item.id === id);
         if (guide) mountExamLesson(question, guide, hash);
         const target = page.target && document.getElementById(page.target);
