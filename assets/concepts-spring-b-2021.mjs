@@ -61,8 +61,8 @@ add(4,'מחברים בטור ומחשבים קצר בין שתי פאזות','א
 
 // One-line diagram of the last branch of figure 4. Moving the fault across
 // the breaker changes which source feeds it through the contacts.
-function motorPath(closed,downstream) {
-  const branch=closed?(downstream?blue:green):muted;
+function motorPath(closed,downstream,normal=false) {
+  const branch=normal?blue:closed?(downstream?blue:green):muted;
   const fault=(x,y)=>wire('M'+(x-8)+' '+(y-8)+'l16 16m0 -16l-16 16',red,4);
   return box(9,35,96,56,pale,blue)+t(57,57,'רשת',blue)+t(57,78,'ושנאים',blue)+
     wire('M105 63H210',blue,3)+vec(120,63,173,63,blue)+t(154,49,'L2',blue)+
@@ -72,15 +72,23 @@ function motorPath(closed,downstream) {
     t(315,131,'SW1',ink,15)+
     '<circle cx="279" cy="209" r="20" fill="white" stroke="'+(closed?green:muted)+'" stroke-width="2.5"/>'+
     t(279,215,'M',closed?green:muted,18)+
-    (downstream
+    (normal ? vec(224,81,263,81,blue)+vec(279,149,279,180,blue) : downstream
       ? vec(217,81,257,81,blue)+vec(279,115,279,138,blue)+
         wire('M279 189V165',green,3)+vec(279,185,279,179,green)+fault(279,163)+t(316,169,'קצר',red)
       : fault(210,63)+t(244,61,'קצר',red)+
         (closed?vec(279,174,279,149,green)+vec(260,81,224,81,green):''))+
     box(15,129,187,75,'white',branch)+t(108,155,'דרך המפסק',ink,15)+
-    t(108,185,!closed?'אין זרם':downstream?'תרומת הרשת':'תרומת המנוע',branch,17);
+    t(108,185,normal?'מהרשת למנוע':!closed?'אין זרם':downstream?'תרומת הרשת':'תרומת המנוע',branch,17);
 }
-add(4,'איזה זרם עובר דרך SW1 בקצר בפסי E?','איפה עובר הזרם שחוזר מהמנוע?',
+add(4,'איזה זרם עובר דרך SW1 בקצר בפסי E?','כיוון הזרם לפני הקצר, בזמן הקצר ואחרי הניתוק',
+  'החצים מראים מי מזין את מי. הצלב האדום מסמן קצר בפסי E. נניח שהרשת ממשיכה להזין את הקצר גם לאחר פתיחת מפסק המנוע.',[
+    step('לפני הקצר',237,motorPath(true,false,true),'עקבו אחר החצים הכחולים מהרשת דרך פסי E והמפסק הסגור עד למנוע.'),
+    step('קצר בפסי E לפני הניתוק',237,motorPath(true,false),'החצים הירוקים פונים עכשיו מהמנוע אל הקצר. גם הרשת מזינה את הקצר משמאל. שתי התרומות נפגשות ב־E.'),
+    step('לאחר פתיחת SW1',237,motorPath(false,false),'המרווח בין המגעים מנתק את המנוע. החץ הכחול נשאר כי המפסק נמצא רק בענף המנוע.')],
+  'האם פתיחת המפסק גורמת למנוע להזרים זרם בחזרה?',
+  'תרומת המנוע מתחילה כשהמתח צונח והמנוע עדיין מחובר. פתיחת המעגל מפסיקה את התרומה.',
+  'שאלון 90624, עמ׳ 4, איור 4 · IEC 60909-0:2016, סעיף 13, טבלה 4.');
+add(4,'בודקים את כושר הניתוק של SW1','איך מיקום הקצר משפיע על הזרם במפסק?',
   'הצלב מסמן את מקום הקצר. החצים מראים איזה מקור מזין אותו. ענפי העומסים הנוספים הושמטו בהנחה שאינם מקורות.',[
     step('מפסק פתוח',237,motorPath(false,false),'הקצר בפסי E. זרם הרשת מגיע מ־L2. הענף למנוע מנותק.'),
     step('מנוע פועל',237,motorPath(true,false),'הקצר נשאר ב־E. המנוע מזין אותו דרך SW1 מלמטה. הרשת מזינה אותו משמאל, בלי לעבור במפסק.'),
