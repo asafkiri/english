@@ -155,16 +155,18 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   assert.deepEqual(layout.cover.map(card => card.position), ['left', 'left', 'right', 'right']);
   assert.deepEqual(layout.cover.map(card => card.color), ['green', 'pink', 'blue', 'blue']);
   assert.match(page.html, /7 סימניות למעלה, 5 משמאל ו-4 פתקים כפולים/);
-  assert.match(page.html, /הגנה בפני חישמול · 135[^]*לולאת תקלה[^]*גדלי המבטחים/);
+  assert.match(page.html, /הגנה בפני חישמול · 135[^]*לולאת תקלה/);
+  assert.deepEqual(layout.shortcut, {position: 'bottom', color: 'pink', row: [138, 'גדלי מפסקים']});
+  assert.match(page.html, /בתחתית הכריכה[^]*גדלי מפסקים 138[^]*אופיין L בלבד/);
   assert.match(page.html, /מעגלים סופיים · 174[^]*מנועים וקבלים/);
   assert.match(page.html, /טבלאות העמסה[^]*384[^]*70°C[^]*90°C/);
-  assert.doesNotMatch(page.html, /(?:^|\D)(?:137|138|180|193|204|230|248|267|278|306|382|390|394)\b|90\.6|70\.6/);
-  const pages = [...layout.top, ...layout.side, ...layout.cover.flatMap(card => card.rows)].map(row => row[0]);
-  assert.equal(pages.length, 20);
+  assert.doesNotMatch(page.html, /(?:^|\D)(?:137|180|193|204|230|248|267|278|306|382|390|394)\b|90\.6|70\.6/);
+  const pages = [...layout.top, ...layout.side, ...layout.cover.flatMap(card => card.rows), layout.shortcut.row].map(row => row[0]);
+  assert.equal(pages.length, 21);
   assert.equal(new Set(pages).size, pages.length);
   await import('../assets/search.js');
   const metadata = read('content/catalog.json');
-  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות', 'סימניית מקדמי תיקון', 'סימניית טבלאות העמסה', 'סימניית שיטות התקנה', 'סימניית לולאת תקלה', 'סימניית גדלי מבטחים', 'סימניית מעגלים סופיים', 'סימניית גנרטורים', 'סידור סימניות לפי צבעים']) {
+  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות', 'סימניית מקדמי תיקון', 'סימניית טבלאות העמסה', 'סימניית שיטות התקנה', 'סימניית לולאת תקלה', 'סימניית גדלי מבטחים', 'סימניית גדלי מפסקים', 'סימניית מעגלים סופיים', 'סימניית גנרטורים', 'סידור סימניות לפי צבעים']) {
     assert.equal(globalThis.studySearch.destinations(query, metadata.topics, catalog, metadata.examLessons, metadata.examResources)[0]?.href, '#/exams/book-organization');
   }
 });
