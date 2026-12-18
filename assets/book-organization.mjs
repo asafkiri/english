@@ -7,19 +7,19 @@ export const bookOrganization = {
 const folder = 'content/exams/book-organization/';
 
 export function bookOrganizationContent(prefix = '') {
-  const image = prefix + folder + 'book-layout.png?v=bottom138';
+  const image = prefix + folder + 'book-layout.png?v=blue300';
   return `<section class="card book-organization">
     <div class="book-organization-actions">
       <a class="btn" href="${image}" target="_blank" rel="noopener" download>שמירת ההדמיה (PNG)</a>
     </div>
-    <a class="book-organization-image" href="${image}" target="_blank" rel="noopener" aria-label="פתיחת ההדמיה בגודל מלא"><img src="${image}" width="1500" height="1988" alt="הדמיית ספר תקנות החשמל עם 7 סימניות למעלה, 5 משמאל ו-4 פתקים כפולים על הכריכה. בתחתית הכריכה פתק ורוד גדלי מפסקים 138. למעלה שלוש כחולות מימין וארבע ירוקות משמאל. על הכריכה שני פתקים כחולים מימין וירוק מעל ורוד משמאל."></a>
+    <a class="book-organization-image" href="${image}" target="_blank" rel="noopener" aria-label="פתיחת ההדמיה בגודל מלא"><img src="${image}" width="1500" height="1988" alt="הדמיית ספר תקנות החשמל עם 7 סימניות למעלה, 5 משמאל ו-4 פתקים כפולים על הכריכה. בפינה השמאלית העליונה של הכריכה פתק ורוד גדלי מפסקים 138. למעלה שלוש כחולות מימין וארבע ירוקות משמאל. שלושה פתקים כחולים מימין, מהם אחד מתחת לכותרת, ושני ורודים משמאל."></a>
     <p class="small muted">לחצו על התמונה לפתיחה בגודל מלא.</p>
     <h2>איך מסדרים?</h2>
     <ul>
       <li><strong>למעלה</strong> התחילו מימין בשלוש הסימניות הכחולות (174, 199, 214) והמשיכו שמאלה עם ארבע הירוקות (112, 128, 135, 154).</li>
       <li><strong>משמאל</strong> שימו 5 סימניות מלמעלה למטה, ממבטחים ועומס יתר (372) עד שיטות התקנה (397).</li>
-      <li><strong>על הכריכה</strong> הדביקו למעלה את שני הפתקים הכחולים זה מתחת לזה מימין, ואת הירוק מעל הוורוד משמאל.</li>
-      <li><strong>בתחתית הכריכה</strong> הדביקו במרכז פתק ורוד אחד עם הכיתוב ״גדלי מפסקים 138״.</li>
+      <li><strong>על הכריכה</strong> הדביקו למעלה משמאל את ״גדלי מפסקים 138״ ומיד מתחתיו את הפתק הוורוד של המוליכים והכבלים.</li>
+      <li><strong>מימין על הכריכה</strong> הדביקו את שני הפתקים הכחולים העליונים זה מתחת לזה. מתחת לכותרת ״חשמל״ הדביקו את הפתק הכחול של גנרטורים (300) ואתר בנייה (319).</li>
     </ul>
     <details>
       <summary>איפה מוצאים את הטבלאות ואת שאר הנושאים שאוחדו?</summary>
