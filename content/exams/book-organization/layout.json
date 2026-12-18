@@ -8,9 +8,9 @@
     [372, "מבטחים", "ועומס יתר", "pink"], [375, "הגנה בפני", "קצר", "pink"],
     [380, "מקדמי", "תיקון", "yellow"], [384, "טבלאות", "העמסה Iz", "yellow"], [397, "שיטות", "התקנה", "yellow"]
   ],
-  "shortcut": {"position": "bottom", "color": "pink", "row": [138, "גדלי מפסקים"]},
+  "shortcut": {"position": "top-left", "color": "pink", "row": [138, "גדלי מפסקים"]},
   "cover": [
-    {"position": "left", "color": "green", "rows": [[300, "גנרטורים"], [319, "אתר בנייה"]]},
+    {"position": "below-title", "color": "blue", "rows": [[300, "גנרטורים"], [319, "אתר בנייה"]]},
     {"position": "left", "color": "pink", "rows": [[241, "התקנת מוליכים"], [271, "כבלים במתח נמוך"]]},
     {"position": "right", "color": "blue", "rows": [[401, "חצרים חקלאיים"], [410, "אתרים רפואיים"]]},
     {"position": "right", "color": "blue", "rows": [[471, "בריכות שחייה"], [484, "בניין רב־קומות"]]}

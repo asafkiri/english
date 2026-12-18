@@ -152,12 +152,12 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   assert.deepEqual(layout.side[3], [384, 'טבלאות', 'העמסה Iz', 'yellow']);
   assert.deepEqual(layout.side.map(row => row[0]), [372, 375, 380, 384, 397]);
   assert.deepEqual(layout.cover.map(card => card.rows.map(row => row[0])), [[300, 319], [241, 271], [401, 410], [471, 484]]);
-  assert.deepEqual(layout.cover.map(card => card.position), ['left', 'left', 'right', 'right']);
-  assert.deepEqual(layout.cover.map(card => card.color), ['green', 'pink', 'blue', 'blue']);
+  assert.deepEqual(layout.cover.map(card => card.position), ['below-title', 'left', 'right', 'right']);
+  assert.deepEqual(layout.cover.map(card => card.color), ['blue', 'pink', 'blue', 'blue']);
   assert.match(page.html, /7 סימניות למעלה, 5 משמאל ו-4 פתקים כפולים/);
   assert.match(page.html, /הגנה בפני חישמול · 135[^]*לולאת תקלה/);
-  assert.deepEqual(layout.shortcut, {position: 'bottom', color: 'pink', row: [138, 'גדלי מפסקים']});
-  assert.match(page.html, /בתחתית הכריכה[^]*גדלי מפסקים 138[^]*אופיין L בלבד/);
+  assert.deepEqual(layout.shortcut, {position: 'top-left', color: 'pink', row: [138, 'גדלי מפסקים']});
+  assert.match(page.html, /למעלה משמאל[^]*גדלי מפסקים 138[^]*הפתק הכחול של גנרטורים[^]*אופיין L בלבד/);
   assert.match(page.html, /מעגלים סופיים · 174[^]*מנועים וקבלים/);
   assert.match(page.html, /טבלאות העמסה[^]*384[^]*70°C[^]*90°C/);
   assert.doesNotMatch(page.html, /(?:^|\D)(?:137|180|193|204|230|248|267|278|306|382|390|394)\b|90\.6|70\.6/);

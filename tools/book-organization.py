@@ -97,8 +97,8 @@ def diagram():
         rect(c,bx,by,bw,bh,'#f8f4ec','#b7bdc4',7)
         rect(c,bx+bw-21,by,bw*.026,bh,'#243e55')
         rect(c,bx+1,by+1,8,bh-2,'#e7ded0')
-        # Stack each column from the top of the cover.
-        positions = {'left': (183, 185), 'right': (562, 185)}
+        # Reserve the top-left slot for the single breaker shortcut.
+        positions = {'top-left': (183, 192), 'left': (183, 295), 'right': (562, 185), 'below-title': (562, 755)}
         for card in data['cover']:
             slot = card['position']
             x, y = positions[slot]
@@ -109,9 +109,8 @@ def diagram():
         label(c,bx+bw/2,666,'חשמל',105,680,color='#203e57')
         line(c,bx+170,702,bx+bw-170,702,'#aab9c0',2)
         shortcut = data['shortcut']
-        assert shortcut['position'] == 'bottom'
         n, title = shortcut['row']
-        x, y = bx + (bw - 350)/2, by + bh - 155
+        x, y = positions[shortcut['position']]
         rect(c,x+3,y+4,350,76,'#d8d5ce',radius=2)
         rect(c,x,y,350,76,colors[shortcut['color']])
         line(c,x+90,y+10,x+90,y+66,'#99546b',1)
