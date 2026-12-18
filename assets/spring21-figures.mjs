@@ -1,0 +1,110 @@
+// Geometry in a 360 x 158 board. Moving marks follow the audio clock, including seeks.
+const ink='#112f49', blue='#1265c4', green='#007868', orange='#bd4a12', grey='#91a6b5';
+const line=(d,c=ink,w=2.2,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+const label=(x,y,s,c=ink,size=14)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${c}">${s}</text>`;
+const circle=(x,y,r,c,fill='none')=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" stroke-width="2" fill="${fill}"/>`;
+const flow=(path,c,delay=0,duration=1.2)=>line(path,c,3.6,`data-flow="${delay}" data-time="${duration}" pathLength="100" stroke-dasharray="100 101" marker-end="url(#${c===blue?'q-blue':'q-green'})"`);
+const bolt=(x,y)=>`<path transform="translate(${x} ${y})" fill="#ef762d" stroke="#ab3800" d="M0 -16 L-10 1 H-2 L-5 16 L10 -4 H2 L6 -16Z"/>`;
+const arrows=[blue,green].map((c,i)=>`<marker id="q-${i?'green':'blue'}" viewBox="0 0 10 10" markerWidth="3" markerHeight="3" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker>`).join('');
+function supply(mode){
+  const focus=['tr1','l1','tr2','l2'].indexOf(mode==='reflect'?'l1':mode);
+  let s=line('M16 72H341',grey);
+  [16,91,181,255,341].forEach((x,i)=>{
+    const c=i===4?orange:ink;
+    s+=line(`M${x} 49V95`,c,3)+label(x,37,'ABCDE'[i],c);
+  });
+  for(const [i,x] of [53,136,218,298].entries()){
+    const c=i===focus||focus===-1?blue:grey;
+    s+=label(x,16,['TR1','L1','TR2','L2'][i],c,13);
+    if(i%2===0)s+=circle(x-9,72,16,c,'white')+circle(x+9,72,16,c);
+    else s+=line(`M${x-36} 72h72`,c,3);
+    s+=label(x,114,['10%','15 km','6%','400 m'][i],c,13);
+  }
+  s+=label(36,142,'161 kV')+label(136,142,'22 kV')+label(299,142,'400 V',orange);
+  if(mode==='fault'){
+    s+=`<g data-at="4.3">${flow('M17 45H325',blue,4.3,2)}</g>
+      <g data-at="7">${line('M341 89V126',ink)+circle(341,137,11,green,'white')+label(341,141,'M',green,12)+label(306,99,'SW1',ink,11)}</g>`;
+  }
+  if(mode==='route')s+=flow('M16 46H330',blue,1.8,5.9);
+  if(mode==='back')s+=flow('M337 47H28',blue,3,4);
+  if(mode==='base'||focus===0||mode==='reflect')s+=flow(`M${focus===1?136:53} 92Q190 101 332 91`,green,.5,3);
+  if(mode==='fault'||mode==='route'||mode==='back')s+=bolt(341,72);
+  return s;
+}
+function motor(mode){
+  const normal=mode==='normal', open=mode==='open', below=mode==='below';
+  const y=below?84:39;
+  let s=line('M14 39H325 M227 15V49 M227 69V112',grey,3)+line('M214 39H240',ink,5)
+    +label(226,13,'E',orange)+label(45,23,'400 V',blue)+label(282,78,'SW1')
+    +circle(227,49,2.6,ink,'white')+circle(227,69,2.6,ink,'white')+line(open?'M227 69L210 50':'M227 69V49',ink,3)
+    +circle(227,133,20,green,'white')+label(227,139,'M',green,18)+label(136,138,'100 HP',green)
+    +label(310,26,'···',grey);
+  if(normal)s+=flow('M17 39H227V109',blue,0,2.4);
+  else{
+    s+=flow(below?'M17 39H227V73':'M17 39H213',blue,0,1.7);
+    if(!open)s+=flow(below?'M227 113V94':'M227 110V50',green,below?2:.5,1.3);
+    s+=bolt(227,y);
+    if(open)s+=line('M204 46L218 60M218 46L204 60',orange,2.5);
+  }
+  if(!open){
+    s+=`<g data-runner="${normal?'down':'up'}" data-low="${below?1:0}">${circle(0,0,3.3,'white',normal?blue:green)}</g>`;
+  }
+  return s;
+}
+function length(mode){
+  let s=label(180,22,'L2   ·   400 m',ink,16);
+  for(let i=0;i<4;i++)s+=`<g data-at="${i*.75}"><rect x="${15+83*i}" y="52" width="80" height="42" rx="6" fill="${mode==='r'?'#d7eaff':'#c2f2e1'}"/>${label(55+83*i,78,'100 m',mode==='r'?blue:green)}</g>`;
+  return s+line('M15 105v9h329v-9')+label(180,140,mode==='r'?'400 / 1000 = 0.4 km':'400 / 100 = 4',mode==='r'?blue:green,17);
+}
+function delta(mode){
+  const focus=['a','b','c'].indexOf(mode);
+  let s=line('M90 122L180 28L270 122Z',grey,3);
+  s+=flow('M96 116L172 36',blue,0,1.2)+flow('M264 116L188 36',green,.6,1.2);
+  s+=label(111,64,'+i',blue,17)+label(250,64,'−i',green,17)+label(180,142,'0',ink,16);
+  for(const [i,[x,y]] of [[90,122],[180,28],[270,122]].entries()){
+    s+=circle(x,y,5,ink,focus===i?orange:'white');
+    if(focus===i || mode==='all'){
+      s+=line(['M85 122H30','M180 22V4','M275 122H330'][i],orange,3);
+      s+=label([49,212,310][i],[111,19,111][i],['i','−2i','i'][i],orange,17);
+    }
+    s+=label([74,154,287][i],[144,22,144][i],'ABC'[i]);
+  }
+  return s;
+}
+function bars(rows,max){
+  return rows.map(([name,v,c],i)=>{
+    const y=17+i*48;
+    return label(45,y+14,name,c,13)+line(`M90 ${y+9}h${v/max*178}`,c,14,`pathLength="100" stroke-dasharray="100 101" data-flow="${i*.65}" data-time="1.3"`)+label(312,y+14,v+' A',c,13);
+  }).join('');
+}
+function graph(){
+  // Use the exam scan itself, in the coordinate system of its 780 px wide preview.
+  return `<svg viewBox="145 457 455 245" width="360" height="158">
+    <image href="content/exams/2021/originals/spring-b/q4-p4.webp" width="780" height="733.6"/>
+    ${line('M261 672V622',blue,4,'data-flow="5" data-time="1.6" pathLength="100" stroke-dasharray="100 101"')}
+    ${line('M261 622H198',orange,4,'data-flow="6.6" data-time="1.2" pathLength="100" stroke-dasharray="100 101"')}
+    <g data-at="6.6">${circle(261,622,5,orange,orange)}</g>
+    <g data-at="7.8"><rect x="338" y="525" width="165" height="62" rx="8" fill="#fff1dd"/>${label(420,550,'0.3868',blue,20)+label(420,576,'K ≈ 1.31',orange,22)}</g>
+  </svg>`;
+}
+export function diagram(mode){
+  let s;
+  switch(mode){
+    case 'r':case 'x':s=length(mode);break;
+    case 'normal':case 'open':case 'below':case 'feed':s=motor(mode);break;
+    case 'delta':case 'a':case 'b':case 'c':case 'all':s=delta(mode);break;
+    case 'loop':s=label(41,84,'400 V')+line('M71 40H310V120H71',grey,3)+label(175,26,'Zₖ',blue,18)+label(175,145,'Zₖ',green,18)+flow('M71 40H310V70',blue,3.7,1.8)+flow('M310 90V120H71',green,5.5,1.8)+bolt(310,80);break;
+    case 'sum':s=bars([['G',1173.35,blue],['M',721,green],['E',1894.35,orange]],1894.35);break;
+    case 'breaker':s=bars([['G → SW1',1490.36,blue],['M → SW1',915.8,green]],1490.36)+label(180,137,'max(1490.36, 915.80)',ink,16);break;
+    case 'coil':s=bars([['A',.972,blue],['B',1.943,orange],['C',.972,blue]],1.943);break;
+    case 'ratio1':case 'ratio2':{
+      const one=mode==='ratio1';
+      s=label(180,20,one?'TR1':'TR2')+line('M45 106L79 44L113 106Z',blue,3)+line('M280 85V43 M246 107L280 85L314 107',green,3)+label(79,137,one?'161000 V':'22000 V',blue,16)+label(280,137,one?'22000 / √3 V':'400 / √3 V',green,16)+flow('M221 77H139',blue,1,2);break;
+    }
+    case 'z':s=line('M42 12V137H323',grey)+flow('M42 137H84',blue,0)+flow('M84 137V29',green,1.4)+line('M42 137L84 29',orange,3,'data-flow="3" data-time="1.2" pathLength="100" stroke-dasharray="100 101"')+label(61,154,'R',blue)+label(109,78,'jX',green)+label(43,72,'|Z|',orange)+label(235,58,'R = 0.06148760 Ω',blue,16)+label(235,101,'X = 0.15897521 Ω',green,16);break;
+    case 'graph':s=graph();break;
+    case 'peak':s=line('M20 86H342M20 10V151',grey)+line('M20 86Q58 -47 97 86T174 86T251 86T328 86',blue,3,'data-flow="0" data-time="4" pathLength="100" stroke-dasharray="100 101"')+line('M58 20H317',orange,2,'stroke-dasharray="4 3"')+label(192,15,'iₚ',orange,16)+circle(58,20,4,orange,orange);break;
+    default:s=supply(mode);
+  }
+  return `<svg viewBox="0 0 360 158" dir="ltr" direction="ltr" aria-hidden="true"><defs>${arrows}</defs>${s}</svg>`;
+}

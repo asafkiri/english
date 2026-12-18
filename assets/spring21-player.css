@@ -1,0 +1,92 @@
+html:has(.qfilm[open]){overflow:hidden}
+.qfilm{width:min(960px,96vw);max-width:100%;max-height:none;margin:auto;padding:0;color:#122f46;background:#f3f7fa;border:none;border-radius:22px;direction:rtl;box-shadow:0 24px 96px #061d3470}
+.qfilm::backdrop{background:#071d35cb}
+.qframe{display:flex;flex-direction:column;height:min(800px,94dvh);font:500 16px/1.4 var(--font);text-align:right}
+.qfilm button,.qfilm select{border:1px solid #d8e4eb;border-radius:12px;min-height:42px;color:#102f47;background:white;cursor:pointer;font:inherit;padding:5px 12px}
+.qfilm button:disabled{opacity:.42;cursor:default}
+.qfilm :focus-visible{outline:3px solid #eda529;outline-offset:1px}
+.qfilm header,.qtransport,.qopts,.qscrub,.qfilm nav{display:flex;align-items:center;gap:10px}
+.qfilm header{position:static;justify-content:space-between;padding:10px 18px;background:#102d45;color:white}
+.qfilm header :is(button,select){background:#ffffff12;color:white;border-color:#ffffff50}
+.qfilm option{color:#102d45;background:white}
+.qfilm nav{justify-content:center;padding:10px 8px 0;gap:6px}
+.qfilm nav button{flex:auto;font-size:15px;padding:4px 2px}
+.qfilm [aria-current=true]{background:#d4f5ea;color:#025348;border-color:#158a76}
+.qbody{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;padding:12px 20px 18px}
+.qtitle{text-align:center;padding:4px 0 14px}
+.qtitle span{font-size:.88em;color:#006958}
+.qfilm h2{color:#102d45;font:700 clamp(21px,3vw,31px)/1.15 var(--font);margin:4px 0 0}
+.qboard{flex:1;display:grid;grid-template-columns:1.08fr 1fr;direction:ltr;align-items:center;background:white;border:1px solid #d7e4eb;border-radius:18px;min-height:min-content}
+.qpic{padding:12px;align-self:stretch;display:grid;align-items:center;background:radial-gradient(circle,#b4c7d666 .8px,transparent 1px) center/17px 17px}
+.qpic svg{width:100%;max-height:32dvh;font-family:Arial,sans-serif}
+.qwork{direction:rtl;text-align:center;min-width:0;padding:18px;font-size:18px}
+.qwork p{margin:0;line-height:1.48;text-wrap:balance}
+.qwork small{display:block;color:#52697d;margin-top:12px;font-size:13px}
+.qmath{color:#0c3968;font-size:19px;display:grid;gap:10px;margin:14px auto 0;grid-template-columns:minmax(0,1fr)}
+.qmath:empty{display:none}
+.qmath .katex-display{margin:0;padding:0;overflow:visible}
+.qmath .katex-html{display:inline-block;width:max-content}
+.qmath>div:last-child{background:#e2f6ef;border-radius:10px;padding:8px 0;color:#00584c}
+.qfilm footer{position:static;padding:5px 24px 8px;background:white;border-top:1px solid #dbe6ec}
+.qscrub{font-size:14px;font-variant-numeric:tabular-nums}
+.qscrub input{cursor:pointer;flex:1;min-width:0;height:31px;accent-color:#007767}
+.qtransport{justify-content:center;gap:8px}
+.qtransport button{min-width:80px}
+.qfilm [data-again]{min-width:44px;font:24px/1 Arial}
+.qfilm [data-play]{background:#006f60;color:white;min-width:126px;min-height:48px;font-weight:700}
+.qopts{justify-content:center;font-size:14px;margin-top:6px}
+.qopts label{white-space:nowrap;display:flex;align-items:center;gap:6px;cursor:pointer}
+.qopts input{width:18px;height:18px;accent-color:#007767;margin:0}
+.qopts select{max-width:50%;font-size:14px;min-height:36px;text-overflow:ellipsis}
+.qcredit{font-size:11px;color:#576d7e;text-align:center;margin-top:5px}
+.qfilm [data-error]{font-size:.9em;color:#84310b;text-align:center}
+@media(max-width:700px) and (orientation:portrait){
+  .qfilm{width:100%;border-radius:0}
+  .qframe{height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);font-size:15px}
+  .qfilm header{padding:6px 10px}
+  .qfilm nav{gap:3px;padding:7px 5px 0}
+  .qfilm nav button{font-size:clamp(11px,3.25vw,15px);min-height:39px;white-space:nowrap}
+  .qbody{padding:7px 8px 10px}
+  .qtitle{padding:0 0 8px}
+  .qboard{display:flex;flex-direction:column;justify-content:space-evenly}
+  .qpic{padding:3px 7px;align-self:stretch}
+  .qpic svg{max-height:21dvh}
+  .qwork{width:100%;font-size:16px;padding:6px 10px 10px}
+  .qwork p{line-height:1.35}
+  .qwork small{margin-top:7px;font-size:12px}
+  .qmath{font-size:16px;gap:7px;margin-top:8px}
+  .qfilm footer{padding:0 10px 5px}
+  .qtransport{gap:5px}
+  .qtransport button{padding:5px 7px;min-width:18%}
+  .qfilm [data-play]{min-width:30%}
+  .qopts{font-size:13px;gap:6px;justify-content:space-evenly}
+  .qopts select{font-size:13px}
+}
+@media(max-height:600px) and (orientation:landscape){
+  .qfilm{width:100%;border-radius:0}
+  .qframe{height:100dvh;font-size:14px}
+  .qfilm header{padding:1px 10px}
+  .qfilm button,.qfilm select,.qfilm [data-play]{min-height:34px;padding:2px 8px}
+  .qfilm nav,.qcredit,.qtitle span{display:none}
+  .qbody,.qwork,.qtitle{padding:4px}
+  .qtitle h2{font-size:18px}
+  .qwork,.qmath{font-size:14px;gap:4px;margin:0}
+  .qwork small{font-size:11px;margin:3px}
+  .qfilm footer{padding:0 10px 3px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .qscrub{grid-column:1/-1}
+  .qopts{margin:0}
+  .qtransport button{min-width:0}
+  .qfilm [data-play]{min-width:70px}
+}
+@media print{.qfilm,.bank-exercise>.fault-launch:not(a){display:none!important}}
+.qmath .katex-display>.katex{text-align:center}
+.qmath .katex-display>.katex>.katex-html{margin-inline:auto}
+@media(max-height:742px) and (orientation:portrait){
+  .qpic svg{max-height:17dvh}
+  .qtitle{padding-bottom:4px}
+  .qwork{font-size:15px;padding:4px 9px}
+  .qmath{font-size:15.5px;gap:4px;margin-top:5px}
+  .qwork small{margin-top:4px}
+  .qtransport button,.qfilm [data-play]{min-height:40px}
+  .qopts{margin-top:3px}
+}
