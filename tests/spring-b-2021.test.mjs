@@ -98,7 +98,13 @@ test('Q4 separates starting current, two-phase motor contribution, bus limit and
   assert.equal(resolve('721.00',0,{math:true}),'motor2');
   assert.equal(resolve(sum.toFixed(4),2,{math:true}),'sumStart');
   assert.equal(resolve((peak/1000).toFixed(2),2,{math:true}),'peakApprox');
-  const path=springB21.get(id).find(item=>item.at.includes('SW1'));
+  const flow=springB21.get(id).find(item=>item.at.startsWith('איזה זרם')).states;
+  assert.deepEqual(flow.map(s=>s.label),['לפני הקצר','קצר בפסי E לפני הניתוק','לאחר פתיחת SW1']);
+  assert.match(flow[0].art,/M279 149L279 180/);
+  assert.match(flow[1].art,/M279 174L279 149/);
+  assert.match(flow[2].art,/אין זרם/);
+  assert.doesNotMatch(flow[2].art,/M279 (149L279 180|174L279 149)/);
+  const path=springB21.get(id).find(item=>item.at.startsWith('בודקים את כושר'));
   assert.deepEqual(path.states.map(s=>s.label),['מפסק פתוח','מנוע פועל','קצר אחרי המפסק']);
   for(const [i,flow] of ['אין זרם','תרומת המנוע','תרומת הרשת'].entries()) assert.ok(path.states[i].art.includes(flow));
   await import('../assets/search.js');
