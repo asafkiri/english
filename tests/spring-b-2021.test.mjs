@@ -47,7 +47,7 @@ test('fault in E uses two phase impedances and a separate maximum for the breake
   const r=0.15*0.4+15*0.3*(400/22000)**2;
   const x=4*0.035+15*0.6*(400/22000)**2+400**2*(0.1/2500000+0.06/1000000);
   const z=Math.hypot(r,x), i=400/(2*z);
-  for(const val of [i,440/(Math.sqrt(3)*z),Math.SQRT2*1.31*i/1000]) answer(4,val.toFixed(2));
+  for(const val of [i,440/(Math.sqrt(3)*z)]) answer(4,val.toFixed(2));
   for(const k of [1,2]) answer(4,(k*i*400/(3*161000)).toFixed(3));
   assert.equal(guideFor('2021-spring-b-4').resolve('400',0,{math:true,text:'X_{L2}=0.035 · 400/100'}),'line2');
 });
@@ -74,28 +74,25 @@ test('spring B numerics distinguish active motors, commercial sizes and conditio
   answer(8,((70*u+14*50)/total).toFixed(2));
 });
 
-test('Q4 separates starting current, two-phase motor contribution, bus limit and breaker duty', async ()=>{
+test('Q4 adds starting current once, only for peak current in part C', async ()=>{
   const rated=100*736/(Math.sqrt(3)*400*0.88*0.87);
-  const start=6*rated, motor=400/(2*(400/Math.sqrt(3)/start));
+  const start=6*rated;
   const network=400/(2*Math.hypot(0.06+4.5/55**2,0.14+9/55**2+0.016));
-  for(const val of [rated,start,motor,network+motor,1.1*start,Math.SQRT2*motor]) answer(4,val.toFixed(2));
   const sum=network+start, peak=Math.SQRT2*1.31*sum;
-  const [,partA,,partC]=paper[3].solution.split('class="worked-part"');
-  const combined=network+motor, estimate=Math.SQRT2*1.31*combined;
-  for(const v of ['קירכהוף','נוסחה 98',combined.toFixed(2),sum.toFixed(2)]) assert.ok(partA.includes(v),v);
-  for(const v of [combined.toFixed(4),estimate.toFixed(0),(estimate/1000).toFixed(2)]) assert.ok(partC.includes(v),v);
-  assert.ok(!partC.includes('1173.35+832.54'));
-  for(const value of [sum.toFixed(2),peak.toFixed(0),(peak/1000).toFixed(2)]) answer(4,value);
-  answer(4,String.raw`I_{K\Sigma}=I_K+I_{st}`);
-  answer(4,'השורה שמתחת לטבלת מקדם ההלם');
-  answer(4,'הגבול העליון');
-  answer(4,'הנחת חישוב');
+  const [,partA,partB,partC]=paper[3].solution.split('class="worked-part"');
+  for(const v of [network.toFixed(2),'1490.36','I_{cu}']) assert.ok(partA.includes(v),v);
+  assert.doesNotMatch(partA+partB,/I_\{st\}|721\.00|832\.54|1894\.35|915\.80/);
+  assert.doesNotMatch(paper[3].solution,/1894\.35|3\.51\b/);
+  for(const v of [rated.toFixed(2),start.toFixed(2),sum.toFixed(2),peak.toFixed(0),(peak/1000).toFixed(2),'הנחת חישוב','בהדקי המנוע','השורה שמתחת לטבלת מקדם ההלם'])
+    assert.ok(partC.includes(v),v);
+  assert.equal(count(partC,'1173.35+832.54'),1);
+  assert.equal(count(partC,String.raw`I_{K\Sigma}=I_K+I_{st}`),1);
   assert.ok(!/מרצה|מתרגל|שיטת הקורס|בכיתה/.test(paper[3].solution));
   const id='2021-spring-b-4', {resolve}=guideFor(id);
   assert.equal(resolve('6',0,{math:true,text:'I_{st}=6'}),'factor');
   assert.equal(resolve('6',0,{math:true,text:'X_2=6'}),'second');
   assert.equal(resolve('6',0,{after:' kA'}),'rating');
-  assert.equal(resolve('721.00',0,{math:true}),'motor2');
+
   assert.equal(resolve(sum.toFixed(4),2,{math:true}),'sumStart');
   assert.equal(resolve((peak/1000).toFixed(2),2,{math:true}),'peakApprox');
   const flow=springB21.get(id).find(item=>item.at.startsWith('איזה זרם')).states;
@@ -105,8 +102,8 @@ test('Q4 separates starting current, two-phase motor contribution, bus limit and
   assert.match(flow[2].art,/אין זרם/);
   assert.doesNotMatch(flow[2].art,/M279 (149L279 180|174L279 149)/);
   const path=springB21.get(id).find(item=>item.at.startsWith('בודקים את כושר'));
-  assert.deepEqual(path.states.map(s=>s.label),['מפסק פתוח','מנוע פועל','קצר אחרי המפסק']);
-  for(const [i,flow] of ['אין זרם','תרומת המנוע','תרומת הרשת'].entries()) assert.ok(path.states[i].art.includes(flow));
+  assert.deepEqual(path.states.map(s=>s.label),['קצר בפסים','קצר אחרי המפסק']);
+  for(const [i,flow] of ['אין זרם','תרומת הרשת'].entries()) assert.ok(path.states[i].art.includes(flow));
   await import('../assets/search.js');
   const m=JSON.parse(read('content/catalog.json')), catalog=JSON.parse(read('content/exams/catalog.json'));
   for(const q of ['תרומת המנוע','זרם חוזר מהמנוע']) {

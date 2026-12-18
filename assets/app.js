@@ -396,7 +396,7 @@
     const article = host.matches('.bank-exercise') ? host : host.querySelector('.bank-exercise');
     const qid = host.dataset.examQuestion || article?.querySelector('[data-study-flags]')?.dataset.studyFlags;
     if (/^2021-spring-b-[1-8]$/.test(qid) || /^2018-summer-a-[1-8]$/.test(qid) || /^2025-(?:spring-[ab](?:-reform)?-[1-9]|summer-a-[1-8])$/.test(qid)) {
-      import('./number-sources.mjs?v=peak21').then(({ attachNumberSources }) => {
+      import('./number-sources.mjs?v=shok21').then(({ attachNumberSources }) => {
         if (article.isConnected) attachNumberSources(article, qid);
       }).catch(error => console.warn('Number explanations unavailable', error));
     }
@@ -451,7 +451,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=flow21');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=shok21');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -1389,7 +1389,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=flow21').then(m => m.examCatalog())
+    return import('./exams.mjs?v=shok21').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1556,7 +1556,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=flow21').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=shok21').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;
@@ -1576,7 +1576,7 @@
         // Capture the original formulas before the source popovers add copies.
         if (id === '2021-spring-b-4' && catalog.examResources?.some(r => r.id === '2021/spring-b/4' && r.narrated)) {
           const math = Array.from(question.querySelectorAll('.bank-answer .tex-block'), el => el.textContent.trim());
-          import('./spring21-player.mjs').then(({ mount }) => {
+          import('./spring21-player.mjs?v=shok21').then(({ mount }) => {
             if (question.isConnected && location.hash === hash) stopListening = mount(question, math, tex);
           }).catch(error => console.warn('Narration unavailable', error));
         }
