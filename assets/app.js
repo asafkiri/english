@@ -1576,7 +1576,7 @@
         // Capture the original formulas before the source popovers add copies.
         if (id === '2021-spring-b-4' && catalog.examResources?.some(r => r.id === '2021/spring-b/4' && r.narrated)) {
           const math = Array.from(question.querySelectorAll('.bank-answer .tex-block'), el => el.textContent.trim());
-          import('./spring21-player.mjs?v=shok21').then(({ mount }) => {
+          import('./spring21-player.mjs?v=map21').then(({ mount }) => {
             if (question.isConnected && location.hash === hash) stopListening = mount(question, math, tex);
           }).catch(error => console.warn('Narration unavailable', error));
         }

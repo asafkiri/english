@@ -47,3 +47,17 @@ test('the motor contribution appears only in the peak calculation',()=>{
   }
   assert.match(diagram('sum'),/2005\.89/);
 });
+
+test('the entire feeder stays visible through the calculation, rule and selection',()=>{
+  for(const [,part,,mode] of scenes){
+    const svg=diagram(mode,part);
+    const map=svg.slice(0,svg.indexOf('</svg>'));
+    for(const name of ['A','B','C','D','E','TR1','TR2','L1','L2','SW1','M'])assert.ok(map.includes('>'+name+'<'));
+    assert.match(map,/qnetwork/);
+    assert.equal(svg.match(/id="q-blue"/g).length,1);
+  }
+  const a=scenes.filter(row=>row[1]==='א');
+  assert.deepEqual(a.slice(-4).map(row=>row[3]),['breaker','rule','rule','choice']);
+  for(const row of a.slice(-3))assert.match(row[5],/375.*9\(ב\)/);
+  assert.equal(a.at(-1).at(-1)[1],27);
+});

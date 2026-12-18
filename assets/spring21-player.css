@@ -90,3 +90,25 @@ html:has(.qfilm[open]){overflow:hidden}
   .qtransport button,.qfilm [data-play]{min-height:40px}
   .qopts{margin-top:3px}
 }
+
+.qfilm .qpic{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+.qfilm .qnetwork{max-height:24dvh}
+.qfilm .qdetail{max-height:24dvh;border-top:1px solid #dae7ed;padding-top:5px}
+@media (max-width:700px) and (orientation:portrait){
+  .qfilm .qpic{gap:3px}
+  .qfilm .qnetwork{max-height:16dvh}
+  .qfilm .qdetail{max-height:15dvh}
+  .qfilm .qboard:has(.qdetail) .qwork{padding:3px 8px}
+}
+@media (max-height:742px) and (orientation:portrait){
+  .qfilm .qdetail{max-height:12dvh}
+  .qfilm .qnetwork{max-height:15dvh}
+  .qfilm .qwork p{line-height:1.22}
+  .qfilm .qtitle{padding:0}
+  .qfilm .qbody{padding-block:2px}
+  .qfilm .qwork small{line-height:1.15;font-size:11px}
+}
+@media (max-height:600px) and (orientation:landscape){
+  .qfilm .qpic{gap:2px;padding:3px}
+  .qfilm .qdetail{max-height:20dvh}
+}
