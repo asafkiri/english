@@ -192,7 +192,7 @@ test('fault paths, switching and motor leads retain the electrical distinctions'
     for(const y of [58,119,180])assert.ok(s.art.includes('M156 '+(y+(i?14:-14))+'L206 '+y+'H269'));
   }
   const motor=springB.get('2025-spring-b-6')[0];
-  assert.equal(motor.states[0].art.match(/91.49 A/g).length,3);
+  assert.equal(motor.states[0].art.match(/90\.26 A/g).length,3);
   assert.equal(motor.states[1].art.match(/H258c18.*?H87/g).length,3);
 });
 

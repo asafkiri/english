@@ -217,36 +217,30 @@ test('summer 2018 A checks signed line currents and voltage minimum with actual 
 test('summer 2018 A checks the two compensation alternatives, delta capacitance and discharge',()=>{
   const u=400, target=.92, peak=u*Math.SQRT2;
   const q=(p,c)=>Math.sqrt((p/c)**2-p**2);
-  for(const hp of [.746,.736]){
-    const p=[20*15/.82,15*16*hp/.88,10*12.5],pf=[.8,.82,1];
-    const amps=p.map((x,i)=>1000*x/(pf[i]*Math.sqrt(3)*u));
-    const local=p.map((x,i)=>Math.max(0,q(x,pf[i])-q(x,target)));
-    const total=p.reduce((s,x)=>s+x),before=p.reduce((s,x,i)=>s+q(x,pf[i]),0);
-    const central=before-q(total,target);
-    assert.ok(Math.abs(total/Math.hypot(total,before-central)-target)<1e-10);
-    assert.ok(Math.abs(local[0]+local[1]-central-q(p[2],target))<1e-10);
-    const cap=central*1000/(3*u*u*2*Math.PI*50);
-    const limit=60/(cap*Math.log(peak/(.06*u)));
-    const residual=peak*Math.exp(-60/(22000*cap));
-    assert.ok(residual<.06*u);
-    if(hp===.746){
-      for(const [i,sub] of ['₁','₂','₃'].entries()){
-        answer(6,'I'+sub+' ≈ '+amps[i].toFixed(2)+' A');
-        answer(6,'Qc'+sub+(i===2?' = 0':' ≈ '+local[i].toFixed(2))+' kvar');
-      }
-      answer(6,'<bdi dir="ltr">Qc ≈ '+central.toFixed(2)+' kvar</bdi>');
-      answer(6,'Rₘₐₓ ≈ '+(limit/1000).toFixed(3)+' kΩ');
-      answer(6,'U(60 s) ≈ '+residual.toFixed(2)+' V');
-      assert.ok(solution(6).includes((cap*1e6).toFixed(2)));
-    }else{
-      for(const [v,unit] of [[amps[1],'A'],[local[1],'kvar'],[central,'kvar'],[cap*1e6,'μF'],[limit/1000,'kΩ']])
-        assert.ok(solution(6).includes(v.toFixed(unit==='kΩ'?3:2)+' '+unit));
-    }
+  const hp=.736;
+  const p=[20*15/.82,15*16*hp/.88,10*12.5],pf=[.8,.82,1];
+  const amps=p.map((x,i)=>1000*x/(pf[i]*Math.sqrt(3)*u));
+  const local=p.map((x,i)=>Math.max(0,q(x,pf[i])-q(x,target)));
+  const total=p.reduce((s,x)=>s+x),before=p.reduce((s,x,i)=>s+q(x,pf[i]),0);
+  const central=before-q(total,target);
+  assert.ok(Math.abs(total/Math.hypot(total,before-central)-target)<1e-10);
+  assert.ok(Math.abs(local[0]+local[1]-central-q(p[2],target))<1e-10);
+  const cap=central*1000/(3*u*u*2*Math.PI*50);
+  const limit=60/(cap*Math.log(peak/(.06*u)));
+  const residual=peak*Math.exp(-60/(22000*cap));
+  assert.ok(residual<.06*u);
+  for(const [i,sub] of ['₁','₂','₃'].entries()){
+    answer(6,'I'+sub+' ≈ '+amps[i].toFixed(2)+' A');
+    answer(6,'Qc'+sub+(i===2?' = 0':' ≈ '+local[i].toFixed(2))+' kvar');
   }
+  answer(6,'<bdi dir="ltr">Qc ≈ '+central.toFixed(2)+' kvar</bdi>');
+  answer(6,'Rₘₐₓ ≈ '+(limit/1000).toFixed(3)+' kΩ');
+  answer(6,'U(60 s) ≈ '+residual.toFixed(2)+' V');
+  assert.ok(solution(6).includes((cap*1e6).toFixed(2)));
   const {resolve}=guideFor(id(6));
   assert.equal(resolve('0.82',0,{math:true,text:'P_1='}),'m1');
   assert.equal(resolve('0.82',0,{math:true,text:'I_2'}),'m2');
-  assert.equal(resolve('15',0,{math:true,text:'15 × 16 × 0.746'}),'m2');
+  assert.equal(resolve('15',0,{math:true,text:'15 × 16 × 0.736'}),'m2');
 });
 
 test('summer 2018 A has the full original sequence including the continuation of Q3',()=>{

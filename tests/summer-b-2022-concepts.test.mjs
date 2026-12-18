@@ -111,13 +111,13 @@ test('only the upstream paths parallel, motor bypasses T4 and the pickup exceeds
   const common=[0,400**2/800e6+.06*400**2/2.5e6];
   const path=add([0,.11*400**2/55e6],scale([2.4,8],1/90**2));
   const grid=scale(inv(add(common,scale(path,.5))),1.1*phase);
-  const run=150*746/(root3*400*.93*.88),start=6.5*run;
+  const run=150*736/(root3*400*.93*.88),start=6.5*run;
   const motor=scale(inv([80/(57*70),phase/start]),phase);
   close(mag(grid)/1000,54.09,.01);
-  close(mag(add(grid,motor))/1000,55.36,.01);
+  close(mag(add(grid,motor))/1000,55.35,.01);
   close(1.1*phase/mag(add(common,path))/90/root3,304.3,.05);
   assert.ok(.65*250<run && start<10*.65*250);
-  contains(3,'54.09','55.36','304.3','162.5','1,283');
+  contains(3,'54.09','55.35','304.3','162.5','1,266');
 });
 
 test('the ring closes, C governs the section, and both ends contribute to losses',()=>{

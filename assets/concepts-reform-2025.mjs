@@ -1,4 +1,4 @@
-import {extend} from './review-2025.mjs?v=max1';
+import {extend} from './review-2025.mjs?v=hp736';
 // Original teaching diagrams for paper 97162. The coordinates follow the exam
 // (source on the left). Keep SVG labels independent of the surrounding RTL page.
 const ink='#17334f', blue='#205ca3', green='#00735d', red='#bd3721', muted='#526981';

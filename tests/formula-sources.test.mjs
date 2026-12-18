@@ -1026,7 +1026,7 @@ test('Summer B 2022 adds branch phasors and distinguishes transformer line and d
   const io=1.1*v/Math.hypot(rp,xg+xp+xt);
   has22(3,io/90,1);
   has22(3,io/(90*Math.sqrt(3)),1);
-  const im=150*746/(Math.sqrt(3)*400*.93*.88);
+  const im=150*736/(Math.sqrt(3)*400*.93*.88);
   const current=(r,x)=>[v*r/(r*r+x*x),-v*x/(r*r+x*x)];
   const [a,b]=current(rp/2,xg+xp/2+xt),[d,e]=current(80/(57*70),v/(6.5*im));
   has22(3,Math.hypot(1.1*a+d,1.1*b+e)/1000,5);

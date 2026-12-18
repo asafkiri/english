@@ -392,16 +392,16 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`U_C\approx393.20\,\mathrm V`
     ]);
 
-  add(6, "הגדרת נצילות והספקי הצרכנים · שאלון 90624, עמ׳ 8",
+  add(6, "הגדרת נצילות והספקי הצרכנים · שאלון 90624, עמ׳ 8 · נוסחאון מה״ט במכונות חשמל והינע, מרץ 2025, עמ׳ 20, סעיף 2.2",
     "מספר הצרכנים כפול ההספק של כל אחד נותן את הספק היציאה הכולל. הפסדי המנוע מגדילים את ההספק הנדרש מהרשת.", [
       String.raw`\eta=P_{\rm out}/P_{\rm in}`,
       String.raw`P_{\rm in}=\frac{nP_{\rm shaft}}{\eta}`
     ],
-    "למנועי הלוח הראשון נתונה נצילות 82%. בלוח השני הנצילות 88% ואילו 0.82 הוא מקדם ההספק שלו.", [
+    "ממירים לפי 736 ואט לכוח סוס, כלומר 0.736 קילוואט. למנועי הלוח הראשון נתונה נצילות 82%. בלוח השני הנצילות 88% ואילו 0.82 הוא מקדם ההספק שלו.", [
       String.raw`P_1=\frac{\textcolor{#1d4e89}{20}\cdot\textcolor{#087066}{15}}{0.82}\approx365.854\,\mathrm{kW}`,
-      String.raw`P_{2,\rm out}=15\cdot16\cdot0.746`,
-      String.raw`P_{2,\rm out}=179.04\,\mathrm{kW}`,
-      String.raw`P_2=\frac{179.04}{0.88}\approx203.455\,\mathrm{kW}`,
+      String.raw`P_{2,\rm out}=15\cdot16\cdot0.736`,
+      String.raw`P_{2,\rm out}=176.64\,\mathrm{kW}`,
+      String.raw`P_2=\frac{176.64}{0.88}\approx200.727\,\mathrm{kW}`,
       String.raw`P_3=10\cdot12.5=125\,\mathrm{kW}`
     ]);
 
@@ -415,8 +415,8 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`I=\frac{\textcolor{#1d4e89}{P_{\rm in}}}{\sqrt3\,U\,\textcolor{#087066}{\cos\varphi}}`,
       String.raw`I_1\approx\frac{365.854\cdot1000}{\sqrt3\cdot400\cdot0.80}`,
       String.raw`I_1\approx660.08\,\mathrm A`,
-      String.raw`I_2\approx\frac{203.455\cdot1000}{\sqrt3\cdot400\cdot0.82}`,
-      String.raw`I_2\approx358.12\,\mathrm A`,
+      String.raw`I_2\approx\frac{200.727\cdot1000}{\sqrt3\cdot400\cdot0.82}`,
+      String.raw`I_2\approx353.32\,\mathrm A`,
       String.raw`I_3=\frac{125000}{\sqrt3\cdot400\cdot1}`,
       String.raw`I_3\approx180.42\,\mathrm A`
     ]);
@@ -443,8 +443,8 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`Q_C=P(\textcolor{#1d4e89}{t}-\textcolor{#087066}{t_*})`,
       String.raw`Q_{C1}\approx365.854(0.75-0.425998)`,
       String.raw`Q_{C1}\approx118.54\,\mathrm{kvar}`,
-      String.raw`Q_{C2}\approx203.455(0.6980-0.4260)`,
-      String.raw`Q_{C2}\approx55.34\,\mathrm{kvar}`,
+      String.raw`Q_{C2}\approx200.727(0.6980-0.4260)`,
+      String.raw`Q_{C2}\approx54.60\,\mathrm{kvar}`,
       String.raw`Q_{C3}=0\,\mathrm{kvar}`
     ]);
 
@@ -454,13 +454,13 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`Q_\Sigma=\sum_i P_i\tan\varphi_i`
     ],
     "סוכמים לפני עיגול הספקי הלוחות. לשני סוגי המנועים אופי השראתי ולכן התרומות העיוורות מצטרפות.", [
-      String.raw`P_\Sigma=\frac{300}{0.82}+\frac{179.04}{0.88}+125`,
-      String.raw`P_\Sigma\approx694.3082\,\mathrm{kW}`,
+      String.raw`P_\Sigma=\frac{300}{0.82}+\frac{176.64}{0.88}+125`,
+      String.raw`P_\Sigma\approx691.5809\,\mathrm{kW}`,
       String.raw`Q_1=\frac{300}{0.82}\cdot0.75\approx274.3902\,\mathrm{kvar}`,
-      String.raw`Q_2\approx\frac{179.04}{0.88}\cdot0.698004`,
-      String.raw`Q_2\approx142.0121\,\mathrm{kvar}`,
+      String.raw`Q_2\approx\frac{176.64}{0.88}\cdot0.698004`,
+      String.raw`Q_2\approx140.1085\,\mathrm{kvar}`,
       String.raw`Q_\Sigma=Q_1+Q_2+0`,
-      String.raw`Q_\Sigma\approx416.4024\,\mathrm{kvar}`
+      String.raw`Q_\Sigma\approx414.4987\,\mathrm{kvar}`
     ]);
 
   add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · פיצוי מרכזי",
@@ -469,10 +469,10 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`Q_{C,\Sigma}=Q_\Sigma-Q_*`
     ],
     "ההפרש הוא גודל הסוללה המרכזית. הסוללות המקומיות אינן מחוברות בחלופה הזו.", [
-      String.raw`Q_*\approx694.3082\cdot0.425998`,
-      String.raw`Q_*\approx295.7741\,\mathrm{kvar}`,
-      String.raw`Q_{C,\Sigma}\approx416.4024-295.7741`,
-      String.raw`Q_{C,\Sigma}\approx120.63\,\mathrm{kvar}`
+      String.raw`Q_*\approx691.5809\cdot0.425998`,
+      String.raw`Q_*\approx294.6122\,\mathrm{kvar}`,
+      String.raw`Q_{C,\Sigma}\approx414.4987-294.6122`,
+      String.raw`Q_{C,\Sigma}\approx119.89\,\mathrm{kvar}`
     ]);
 
   add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · קיבול לצלע בחיבור משולש",
@@ -483,9 +483,9 @@ export function summerA18Proofs({key, card, step}) {
     ],
     "ממירים מקילו־ואר לוואר לפני ההצבה. הקיבול המתקבל הוא של צלע אחת. לא מחלקים אותו שוב בשלוש.", [
       String.raw`C_\Delta=\frac{\textcolor{#1d4e89}{Q_{C,\Sigma}}}{3\cdot2\pi f\,\textcolor{#087066}{U^2}}`,
-      String.raw`C_\Delta\approx\frac{120628.33}{3\cdot2\pi\cdot50\cdot400^2}`,
-      String.raw`C_\Delta\approx0.0007999415\,\mathrm F`,
-      String.raw`C_\Delta\approx799.94\,\mu\mathrm F`
+      String.raw`C_\Delta\approx\frac{119886.50}{3\cdot2\pi\cdot50\cdot400^2}`,
+      String.raw`C_\Delta\approx0.0007950220\,\mathrm F`,
+      String.raw`C_\Delta\approx795.02\,\mu\mathrm F`
     ]);
 
   add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · מתח התחלתי ומתח סופי",
@@ -506,9 +506,9 @@ export function summerA18Proofs({key, card, step}) {
     ],
     "הלוגריתם של היחס הקטן מאחד שלילי. סימן המינוס בנוסחה משאיר התנגדות חיובית. מחשבים עם הקיבול בפאראד.", [
       String.raw`R_{\max}=\frac{-t}{C_\Delta\ln(U_f/U_0)}`,
-      String.raw`R_{\max}\approx\frac{-60}{0.0007999415\ln\left(\tfrac{24}{565.685}\right)}`,
-      String.raw`R_{\max}\approx23736.03\,\Omega`,
-      String.raw`R_{\max}\approx23.736\,\mathrm{k}\Omega`
+      String.raw`R_{\max}\approx\frac{-60}{0.0007950220\ln\left(\tfrac{24}{565.685}\right)}`,
+      String.raw`R_{\max}\approx23882.91\,\Omega`,
+      String.raw`R_{\max}\approx23.883\,\mathrm{k}\Omega`
     ]);
 
   add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · בדיקה באמצעות משוואת הפריקה",
@@ -517,10 +517,10 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`U(t)=U_0e^{-t/\tau}`
     ],
     "הערך 22 קילו־אוהם הוא דוגמה לחישוב. השאלה מבקשת את ערך הנגדים לפי זמן הפריקה.", [
-      String.raw`\tau\approx22000\cdot0.0007999415`,
-      String.raw`\tau\approx17.599\,\mathrm s`,
-      String.raw`U(60)\approx565.685\,e^{-60/17.599}`,
-      String.raw`U(60)\approx18.70\,\mathrm V<24\,\mathrm V`
+      String.raw`\tau\approx22000\cdot0.0007950220`,
+      String.raw`\tau\approx17.490\,\mathrm s`,
+      String.raw`U(60)\approx565.685\,e^{-60/17.490}`,
+      String.raw`U(60)\approx18.31\,\mathrm V<24\,\mathrm V`
     ]);
 
   add(7, "נוסחאון מה״ט, פברואר 2026, עמ׳ 20 · זרם הקו מההספק הפעיל",

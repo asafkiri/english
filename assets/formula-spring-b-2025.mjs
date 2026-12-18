@@ -623,20 +623,20 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`\Delta P=I^2R+I^2R+I^2R=3I^2R`)));
 
   add([
-    [6, r`P_2=65\cdot746=48490\ \mathrm W`],
-    [6, r`P_1=\frac{P_2}{\eta}=\frac{48490}{0.90}\approx53877.78\ \mathrm W`]
-  ], card("הגדרת נצילות מנוע · נתוני שאלה 6 · המרת כוח סוס מכני לפי <a href='https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf#page=62' target='_blank' rel='noopener noreferrer'>NIST SP 811, נספח B, שורת horsepower</a>",
+    [6, r`P_2=65\cdot736=47840\ \mathrm W`],
+    [6, r`P_1=\frac{P_2}{\eta}=\frac{47840}{0.90}\approx53155.56\ \mathrm W`]
+  ], card("הגדרת נצילות מנוע · נתוני שאלה 6 · <a href='https://www.matidavid.com/files/elec_machine_files/elec_mach_formla%202025.pdf#page=20' target='_blank' rel='noopener noreferrer'>נוסחאון מה״ט במכונות חשמל והינע, מרץ 2025, עמ׳ 20, סעיף 2.2 ↗</a>",
     step("מה כתוב על ציר המנוע?",
-      "ההספק הנתון הוא ההספק המכני ביציאה. כוח סוס מכני אחד הוא כ־745.7 ואט. לפי העיגול ל־746 בתרגיל מתקבל",
-      r`P_2\approx65\cdot746=48490\,W`) +
+      "ההספק הנתון הוא ההספק המכני ביציאה. לפי נוסחאון מה״ט ממירים כוח סוס אחד ל־736 ואט.",
+      r`P_2\approx65\cdot736=47840\,W`) +
     step("למה מחלקים בנצילות?",
-      "הנצילות אומרת איזה חלק מהכניסה מגיע לציר. כופלים בהספק הכניסה ומחלקים בנצילות. כיוון שיש הפסדים, התוצאה בכניסה צריכה להיות גדולה מההספק בציר.",
+      "הנצילות אומרת איזה חלק מהכניסה מגיע לציר. כדי למצוא את הספק הכניסה מחלקים את הספק הציר בנצילות. כיוון שיש הפסדים, התוצאה בכניסה צריכה להיות גדולה מההספק בציר.",
       r`\eta=\frac{P_2}{P_1}\quad\Rightarrow\quad\eta P_1=P_2`,
-      r`P_1=\frac{P_2}{\eta}\approx\frac{48490}{0.90}\approx53878\,W`)));
+      r`P_1=\frac{P_2}{\eta}\approx\frac{47840}{0.90}\approx53156\,W`)));
 
   add([
-    [6, r`I_{\rm direct}=6.5\,I_n\approx6.5\cdot91.49=594.7\ \mathrm A`],
-    [6, r`I_{\rm start,Y}\approx\frac{594.7}{3}=198.2\ \mathrm A`]
+    [6, r`I_{\rm direct}=6.5\,I_n\approx6.5\cdot90.26=586.7\ \mathrm A`],
+    [6, r`I_{\rm start,Y}\approx\frac{586.7}{3}=195.6\ \mathrm A`]
   ], card("נתון מכפיל ההתנעה בשאלה 6 · פיתוח לפי נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־5",
     step("מפרשים את המכפיל",
       "בחישוב הזה מניחים ש־6.5 הוא היחס בין זרם התנעה ישירה במשולש לזרם הנקוב. אם הוא כבר מתייחס לזרם הקו בהתנעת כוכב, אין להפחית שוב.",
@@ -647,7 +647,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
     step("מאיפה מגיעה החלוקה בשלוש?",
       "בכוכב זרם הקו שווה לזרם הליפוף. במשולש הוא גדול ממנו פי שורש שלוש. שני הגורמים יחד נותנים שלוש.",
       r`\frac{I_{L,Y}}{I_{L,\Delta}}=\frac{I_{ph,\Delta}/\sqrt3}{\sqrt3 I_{ph,\Delta}}=\frac13`,
-      r`I_{\rm start,Y}\approx594.7/3\approx198.2\,A`)));
+      r`I_{\rm start,Y}\approx586.7/3\approx195.6\,A`)));
 
   add([
     [6, r`I_{z,\min}=\frac{I_{\rm breaker}}{C_1\cdotC_4}`],
@@ -671,7 +671,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
     step("בודקים את כיוון המפסק",
       "בפתרון בחרנו מפסק מתכוונן. הכיוון שלו צריך להספיק לזרם העבודה ולהיות לכל היותר הזרם שהכבל יכול לשאת אחרי תיקון.",
       r`I_B\le I_{\rm breaker}\le I'_z`,
-      r`91.49\le100\le126.13`) +
+      r`90.26\le100\le126.13`) +
     step("למה יש שני מכפילים שונים?",
       "בשורת מפסק אוטומטי הניתן לכוונון בעמ׳ 373 קוראים 1.3 לחישוב זרם הבדיקה. את הגבול לכבל מחשבים לפי 1.45 בתקנה 6(א)(2) בעמ׳ 372.",
       r`I_2=1.3I_{\rm breaker}\qquad I_2\le1.45I'_z`,

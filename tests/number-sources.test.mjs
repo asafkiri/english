@@ -179,9 +179,9 @@ for (const reform of [false,true]) {
     const I = 200*36/(2*Math.cos(angle(6))**3+4*Math.cos(angle(Math.hypot(6,7)))**3);
     const E = 2*I*Math.cos(angle(Math.hypot(6,1.5)))**3/36;
     assert.equal(b(8).resolve(E.toFixed(2),2),'edge');
-    const q6 = reform?8.7988*(480/400)**2:65*746/(.9*Math.sqrt(3)*400*.85);
+    const q6 = reform?8.7988*(480/400)**2:65*736/(.9*Math.sqrt(3)*400*.85);
     assert.equal(b(6).resolve(q6.toFixed(2),reform?4:1),reform?'rated':'ib');
-    assert.equal(b(6).resolve(reform?'91.49':'12.67',0),undefined);
+    assert.equal(b(6).resolve(reform?'90.26':'12.67',0),undefined);
   });
 
   const paper = reform ? 'spring-a-reform' : 'spring-a';
@@ -308,4 +308,46 @@ test('Summer A sports fields use four lamps per pole and three distinct paths to
   assert.equal(summer(8).resolve(atA.toFixed(2),1),'A');
   assert.equal(summer(8).resolve(atB.toFixed(2),2),'B');
   assert.deepEqual(summer(8).cards.B.links,['B1','B2','B3']);
+});
+
+test('horsepower conversions across the exam bank follow the cited machines formula sheet', () => {
+  const read = file => JSON.parse(readFileSync(new URL('../content/exams/'+file+'.json',import.meta.url)));
+  const expected = new Map([
+    ['2018/summer-a/6',15*16*736/1000],
+    ['2021/spring-b/2',25*736],
+    ['2021/spring-b/4',100*736],
+    ['2021/spring-b/6',3*736],
+    ['2021/spring-b/8',20*736],
+    ['2022/summer-b/3',150*736],
+    ['2025/spring-b/6',65*736]
+  ]);
+  for (const {year,id} of read('catalog').papers) {
+    for (const {number,solution} of read(year+'/'+id)) {
+      const path = [year,id,number].join('/');
+      // Ignore SVG coordinates and unrelated decimals such as 0.7467 Ω.
+      const text = solution.replace(/<svg\b[^>]*>.*?<\/svg>/gs,'').replace(/<[^>]*>/g,' ');
+      if (/(?:\bHP\b|כ[״"]ס|כו?ח סוס)/i.test(text))
+        assert.doesNotMatch(text,/(?:\\cdot|[×·=≈])\s*(?:0\.)?746(?!\d)|\b746\s*(?:W|ואט)/i,path);
+      if (!expected.has(path)) continue;
+      assert.ok(solution.includes('מכונות חשמל והינע, מרץ 2025, עמ׳ 20, סעיף 2.2'),path);
+      assert.ok(solution.includes('#page=20'),path);
+      assert.match(solution,/\\cdot(?:0\.)?736(?!\d)/,path);
+      assert.ok(solution.includes('='+expected.get(path)+'\\'),path);
+      const guide=guideFor([year,id,number].join('-'));
+      if (guide) {
+        const key=guide.resolve(year===2018?'0.736':'736',0,{math:true});
+        assert.match(guide.cards[key].source,/עמ׳ 20, סעיף 2\.2/,path);
+      }
+      expected.delete(path);
+    }
+  }
+  assert.deepEqual([...expected.keys()],[]);
+});
+
+test('65 HP star-delta feeder keeps the terminal fault multiple and starting currents in sync', () => {
+  const {cards}=guideFor('2025-spring-b-6');
+  const amps=65*736/(.90*Math.sqrt(3)*400*.85);
+  assert.ok(cards.curve.lines[0].includes((2000/amps).toFixed(2)));
+  assert.ok(cards.winding.label.includes((amps/Math.sqrt(3)).toFixed(2)));
+  for (const a of [6.5*amps,6.5*amps/3]) assert.ok(cards.start.label.includes(a.toFixed(1)));
 });
