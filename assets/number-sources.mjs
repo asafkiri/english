@@ -1,7 +1,7 @@
-import { springB21Guide } from './number-sources/spring-b-2021.mjs?v=motor2';
-import { summerA18Guide } from './number-sources/summer-a-2018.mjs?v=tx18';
+import { springB21Guide } from './number-sources/spring-b-2021.mjs?v=hp736';
+import { summerA18Guide } from './number-sources/summer-a-2018.mjs?v=hp736';
 import { summerAGuide } from './number-sources/summer-a-2025.mjs?v=review25';
-import { springBGuide } from './number-sources/spring-b-2025.mjs?v=max1';
+import { springBGuide } from './number-sources/spring-b-2025.mjs?v=hp736';
 import { springGuide } from './number-sources/spring-2025.mjs?v=max1';
 
 // Both versions use the same circuit. Keep each edition's displayed precision

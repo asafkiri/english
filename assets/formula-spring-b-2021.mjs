@@ -75,16 +75,16 @@ export function springB21Proofs({key, card, step}) {
       String.raw`I=\frac{125}{230\cdot0.95}\approx0.572\,\mathrm A`
     ]);
 
-  add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־6 · הספק ונצילות, נתוני המנוע בעמ׳ 3 בשאלון",
-    "משתמשים בהמרה <bdi dir=\"ltr\">1 HP = 746 W</bdi>. הנצילות ומקדם ההספק שווים כאן במקרה. בנצילות מחלקים כדי לעבור מהציר לכניסה. מקדם ההספק קובע את הזווית.", [
+  add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־6 · הספק ונצילות, נתוני המנוע בעמ׳ 3 בשאלון · נוסחאון מה״ט במכונות חשמל והינע, מרץ 2025, עמ׳ 20, סעיף 2.2",
+    "משתמשים בהמרה <bdi dir=\"ltr\">1 HP = 736 W</bdi>. הנצילות ומקדם ההספק שווים כאן במקרה. בנצילות מחלקים כדי לעבור מהציר לכניסה. מקדם ההספק קובע את הזווית.", [
       String.raw`P_1=\frac{P_{\rm shaft}}{\eta}`,
       String.raw`|Q_1|=P_1\tan(\arccos(\cos\varphi))`
     ],
     "מציבים את נתוני השלב ביחידות המתאימות. ממשיכים עם הערכים המלאים במחשבון ומעגלים רק בתצוגה.", [
-      String.raw`P_{\rm shaft}=25\cdot746=18650\,\mathrm W`,
-      String.raw`P_1=\frac{18.65}{0.87}\approx21.4368\,\mathrm{kW}`,
+      String.raw`P_{\rm shaft}=25\cdot736=18400\,\mathrm W`,
+      String.raw`P_1=\frac{18.40}{0.87}\approx21.1494\,\mathrm{kW}`,
       String.raw`|Q_1|=P_1\tan(\arccos0.87)`,
-      String.raw`|Q_1|\approx12.1488\,\mathrm{kVAr}`
+      String.raw`|Q_1|\approx11.9859\,\mathrm{kVAr}`
     ]);
 
   add(2, "שאלון 90624, אביב 2021 ב׳, עמ׳ 3 · שאלה 2 · משטר עבודה וסימן ההספק התגובתי",
@@ -92,8 +92,8 @@ export function springB21Proofs({key, card, step}) {
       String.raw`P=\sum P_i,\quad Q=\sum Q_i`
     ],
     "מציבים את נתוני השלב ביחידות המתאימות. ממשיכים עם הערכים המלאים במחשבון ומעגלים רק בתצוגה.", [
-      String.raw`P=(8+1)P_1\approx192.9310\,\mathrm{kW}`,
-      String.raw`Q=(8-1)|Q_1|\approx85.0415\,\mathrm{kVAr}`
+      String.raw`P=(8+1)P_1\approx190.3448\,\mathrm{kW}`,
+      String.raw`Q=(8-1)|Q_1|\approx83.9015\,\mathrm{kVAr}`
     ]);
 
   add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · הספק הקבל",
@@ -102,11 +102,11 @@ export function springB21Proofs({key, card, step}) {
       String.raw`Q_c=Q-P\tan\varphi_2`
     ],
     "בוחרים את ההספק הקטן ביותר ברשימה שמספיק לכל סוללה. חלוקה בשש הייתה משאירה רק חצי מהקיזוז הנדרש בזמן העבודה.", [
-      String.raw`Q_{\rm target}=192.9310\tan(\arccos0.96)`,
-      String.raw`Q_{\rm target}\approx56.2716\,\mathrm{kVAr}`,
-      String.raw`Q_c\approx85.0415-56.2716`,
-      String.raw`Q_c\approx28.770\,\mathrm{kVAr}`,
-      String.raw`Q_{\rm bank}=\frac{Q_c}{3}\approx9.590\,\mathrm{kVAr}`
+      String.raw`Q_{\rm target}=190.3448\tan(\arccos0.96)`,
+      String.raw`Q_{\rm target}\approx55.5172\,\mathrm{kVAr}`,
+      String.raw`Q_c\approx83.9015-55.5172`,
+      String.raw`Q_c\approx28.384\,\mathrm{kVAr}`,
+      String.raw`Q_{\rm bank}=\frac{Q_c}{3}\approx9.461\,\mathrm{kVAr}`
     ]);
 
   add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 3, 6 ו־16 · משולש הספקים וזרם קו",
@@ -115,11 +115,11 @@ export function springB21Proofs({key, card, step}) {
       String.raw`I=\frac{S^\prime}{\sqrt3 U}`
     ],
     "מציבים את נתוני השלב ביחידות המתאימות. ממשיכים עם הערכים המלאים במחשבון ומעגלים רק בתצוגה.", [
-      String.raw`Q^\prime=85.0415-3\cdot10\approx55.0415\,\mathrm{kVAr}`,
-      String.raw`S^\prime=|192.9310+j55.0415|`,
-      String.raw`S^\prime\approx200.6289\,\mathrm{kVA}`,
-      String.raw`I=\frac{200.6289}{\sqrt3\cdot0.4}\approx289.58\,\mathrm A`,
-      String.raw`\cos\varphi^\prime=\frac{192.9310}{200.6289}\approx0.9616`
+      String.raw`Q^\prime=83.9015-3\cdot10\approx53.9015\,\mathrm{kVAr}`,
+      String.raw`S^\prime=|190.3448+j53.9015|`,
+      String.raw`S^\prime\approx197.8295\,\mathrm{kVA}`,
+      String.raw`I=\frac{197.8295}{\sqrt3\cdot0.4}\approx285.54\,\mathrm A`,
+      String.raw`\cos\varphi^\prime=\frac{190.3448}{197.8295}\approx0.9622`
     ]);
 
   add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 16 · קיבול סוללת קבלים במשולש",
@@ -326,16 +326,16 @@ export function springB21Proofs({key, card, step}) {
       String.raw`I_{K2ph}=\frac{400}{2\cdot0.17045187}\approx1173.35\,\mathrm A`
     ]);
 
-  add(4, "איור 4 בעמ׳ 4 בשאלון · נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־6, הספק במערכת מאוזנת · הגדרת הנצילות",
-    "ההספק בכוחות סוס הוא ההספק המכני בציר. בהמרה המקובלת כאן כוח סוס מכני אחד הוא כ־746 ואט. הנצילות היא ההספק בציר חלקי הספק הכניסה. בהספק תלת־מופעי מאוזן משתמשים במתח השלוב ובזרם הקו.", [
+  add(4, "איור 4 בעמ׳ 4 בשאלון · נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־6, הספק במערכת מאוזנת · הגדרת הנצילות · נוסחאון מה״ט במכונות חשמל והינע, מרץ 2025, עמ׳ 20, סעיף 2.2",
+    "ההספק בכוחות סוס הוא ההספק המכני בציר. לפי נוסחאון מה״ט ממירים כוח סוס אחד ל־736 ואט. הנצילות היא ההספק בציר חלקי הספק הכניסה. בהספק תלת־מופעי מאוזן משתמשים במתח השלוב ובזרם הקו.", [
       String.raw`P_{\rm in}=\frac{P_{\rm out}}{\eta}=\sqrt3\,U_n I_n\cos\varphi`,
       String.raw`I_n=\frac{P_{\rm out}}{\sqrt3\,U_n\eta\cos\varphi}`
     ],
     "מחלקים בשורש שלוש, במתח, בנצילות ובמקדם ההספק. מקדם ההספק 0.87 מתאר עבודה נקובה. ממנו אי אפשר ללמוד את זווית הזרם בזמן קצר.", [
-      String.raw`P_{\rm out}=100\cdot746=74600\,\mathrm W`,
+      String.raw`P_{\rm out}=100\cdot736=73600\,\mathrm W`,
       String.raw`\eta=\frac{88}{100}=0.88`,
-      String.raw`I_n=\frac{74600}{\sqrt3\cdot400\cdot0.88\cdot0.87}`,
-      String.raw`I_n\approx140.64\,\mathrm A`
+      String.raw`I_n=\frac{73600}{\sqrt3\cdot400\cdot0.88\cdot0.87}`,
+      String.raw`I_n\approx138.76\,\mathrm A`
     ]);
 
   add(4, "יחס ההתנעה כהנחת חישוב · ABB, מדריך טכני מס׳ 2, סעיף 2.3, עמ׳ 15 · IEC 60909-0:2016, סעיף 6.10, נוסחה 30",
@@ -344,8 +344,8 @@ export function springB21Proofs({key, card, step}) {
       String.raw`|Z_M|=\frac{U_n}{\sqrt3\,I_{st}}`
     ],
     "המתח למופע הוא המתח השלוב חלקי שורש שלוש. מחלקים אותו בזרם ההתנעה וכך מקבלים את גודל עכבת המנוע השקולה למופע. משתמשים בזרם המלא לפני עיגול.", [
-      String.raw`I_{st}=6\cdot140.6424\approx843.85\,\mathrm A`,
-      String.raw`|Z_M|\approx\frac{400}{\sqrt3\cdot843.8544}\approx0.27367\,\Omega`
+      String.raw`I_{st}=6\cdot138.7571\approx832.54\,\mathrm A`,
+      String.raw`|Z_M|\approx\frac{400}{\sqrt3\cdot832.5427}\approx0.27739\,\Omega`
     ]);
 
   add(4, "פיתוח לפי עמ׳ 11 בנוסחאון מה״ט, פברואר 2026 · IEC 60909-0:2016, סעיף 13, טבלה 4, נוסחאות 97–98",
@@ -354,8 +354,8 @@ export function springB21Proofs({key, card, step}) {
       String.raw`=\frac{U_n}{2\cdot\frac{U_n}{\sqrt3\,I_{st}}}=\frac{\sqrt3}{2}I_{st}`
     ],
     "בקצר בין שתי פאזות המתח השלוב פועל על שתי עכבות. כך מתקבל הגורם שורש שלוש חלקי שתיים. זהו חישוב במתח הנקוב של סעיף א׳. מקדם 1.1 שייך כאן לבדיקה התלת־מופעית המרבית הנפרדת.", [
-      String.raw`I''_{K2,M}\approx\frac{\sqrt3}{2}\cdot843.8544`,
-      String.raw`I''_{K2,M}\approx730.80\,\mathrm A`
+      String.raw`I''_{K2,M}\approx\frac{\sqrt3}{2}\cdot832.5427`,
+      String.raw`I''_{K2,M}\approx721.00\,\mathrm A`
     ]);
 
   add(4, "חוק הזרמים בנקודה E באיור 4 · חיבור וקטורי של תרומות הקצר באותו מופע",
@@ -364,7 +364,7 @@ export function springB21Proofs({key, card, step}) {
     ],
     "במקרה המיוחד שבו שתי זוויות הזרם שוות מתקבל סכום הגדלים. אם הזוויות שונות התוצאה קטנה יותר. החסם תקף רק להנחות החישוב ולשני המקורות האלה.", [
       String.raw`I''_{K2,E}\le I_{K2,G}+I''_{K2,M}`,
-      String.raw`1173.35+730.80\approx1904.15\,\mathrm A`
+      String.raw`1173.35+721.00\approx1894.35\,\mathrm A`
     ]);
 
   add(4, "נוסחאון מה״ט, פברואר 2026, עמ׳ 11 · שורת זרם קצר מקסימלי. תקנות החשמל (העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך) · תקנה 9(ב), עמ׳ דפוס 375",
@@ -382,8 +382,8 @@ export function springB21Proofs({key, card, step}) {
       String.raw`I''_{K3,M,\max}=\frac{1.1\,U_n}{\sqrt3\,|Z_M|}`
     ],
     "עכבת המנוע חושבה במתח נקוב. בהצבתה מתקבל 1.1 כפול זרם ההתנעה המשוער. תוצאה זו משמשת להשוואה לזרם בכיוון האחר.", [
-      String.raw`I''_{K3,M,\max}\approx1.1\cdot843.8544`,
-      String.raw`I''_{K3,M,\max}\approx928.24\,\mathrm A`
+      String.raw`I''_{K3,M,\max}\approx1.1\cdot832.5427`,
+      String.raw`I''_{K3,M,\max}\approx915.80\,\mathrm A`
     ]);
 
   add(4, "נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־5 · מתחי כוכב ומשולש. פיתוח לפי יחסי הליפופים באיור 4",
@@ -421,15 +421,25 @@ export function springB21Proofs({key, card, step}) {
       String.raw`i_{p,2}\approx2174\,\mathrm A\approx2.17\,\mathrm{kA}`
     ]);
 
+  add(4, "נוסחאון מה״ט במערכות הספק ומתקני חשמל, פברואר 2026, עמ׳ 13 · השורה שמתחת לטבלת מקדם ההלם",
+    "הנוסחה מתייחסת לקצר בהדקי המנוע. לצורך האומדן נניח שהמנוע פעל לפני הקצר, ש־SW1 סגור ושעכבת החיבור לפסי E זניחה. מתחילים מזרם הרשת בלבד. אם כבר כללנו את תרומת המנוע בחישוב הדו־מופעי, הוספת זרם ההתנעה אליו תספור את המנוע פעמיים.", [
+      String.raw`I_{K\Sigma}=I_K+I_{st}`
+    ],
+    "נשתמש בזרם הרשת הדו־מופעי מסעיף א׳ ובזרם ההתנעה המשוער, פי 6 מהזרם הנקוב. נניח גם שמקדם ההלם של הרשת מתאים לשתי התרומות. שתי ההנחות האחרונות אינן נתונות בשאלה.", [
+      String.raw`I_{K\Sigma}\approx1173.35+832.54`,
+      String.raw`I_{K\Sigma}\approx2005.89\,\mathrm A`,
+      String.raw`I_{\rm shok}\approx\sqrt2\cdot2005.8944\cdot1.31`,
+      String.raw`I_{\rm shok}\approx3716\,\mathrm A\approx3.72\,\mathrm{kA}`
+    ]);
   add(4, "זרם הלם · נוסחאון מה״ט, פברואר 2026, עמ׳ 13 · הרחבה לפי IEC 60909-0:2016, סעיפים 8.1.1, 8.2 ו־13, טבלה 4",
     "במודל של שני ענפים נפרדים המזינים את הקצר, אומדים את השיא מכל ענף לפי הזרם ההתחלתי ומקדם ההלם שלו. הסימון G מייצג את הרשת, M את המנוע ו־E את נקודת הקצר.", [
       String.raw`i_{p,2,M}=\sqrt2\,K_M I''_{K2,M}`,
       String.raw`i_{p,2,E}\approx i_{p,2,G}+i_{p,2,M}`
     ],
     "המקדם של ענף המנוע תלוי ביחס ההתנגדות להיגב שלו. פי 6 נותן אומדן לגודל העכבה בלבד. לחישוב בקילו־אמפר מחלקים את הערכים באמפר באלף.", [
-      String.raw`i_{p,2,M}\approx\sqrt2\cdot730.80\cdot K_M\quad[\mathrm A]`,
-      String.raw`i_{p,2,E}\approx (2173.77+1033.51\,K_M)\,\mathrm A`,
-      String.raw`i_{p,2,E}\approx (2.174+1.034\,K_M)\,\mathrm{kA}`
+      String.raw`i_{p,2,M}\approx\sqrt2\cdot721.00\cdot K_M\quad[\mathrm A]`,
+      String.raw`i_{p,2,E}\approx (2173.77+1019.65\,K_M)\,\mathrm A`,
+      String.raw`i_{p,2,E}\approx (2.174+1.020\,K_M)\,\mathrm{kA}`
     ]);
 
   add(5, "נוסחאון מה״ט, פברואר 2026, עמ׳ 3 · הספק מדומה תלת־מופעי",
@@ -494,13 +504,13 @@ export function springB21Proofs({key, card, step}) {
       String.raw`\Delta U_{\%}=\frac{2.87990}{400}\cdot100\approx0.720\%`
     ]);
 
-  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־6 · אומדן זרם חד־מופעי, לפי נתוני המזגן בעמ׳ 5",
+  add(6, "נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־6 · אומדן זרם חד־מופעי, לפי נתוני המזגן בעמ׳ 5 · נוסחאון מה״ט במכונות חשמל והינע, מרץ 2025, עמ׳ 20, סעיף 2.2",
     "לצורך האומדן בלבד מניחים ש־3 כ״ס הם הספק הכניסה ושמתח המופע 230 וולט. אם מדובר בהספק ציר נדרשת גם נצילות. דירוג המבטח בפועל תלוי בציוד, בהתנעה ובמוליכים.", [
       String.raw`I_b=\frac{P_{\rm in}}{U_{ph}\cos\varphi}`
     ],
     "מציבים את נתוני השלב ביחידות המתאימות. ממשיכים עם הערכים המלאים במחשבון ומעגלים רק בתצוגה.", [
-      String.raw`P_{\rm in}=3\cdot746=2238\,\mathrm W`,
-      String.raw`I_b=\frac{2238}{230\cdot0.87}\approx11.18\,\mathrm A`
+      String.raw`P_{\rm in}=3\cdot736=2208\,\mathrm W`,
+      String.raw`I_b=\frac{2208}{230\cdot0.87}\approx11.03\,\mathrm A`
     ]);
 
   add(6, "תקנות החשמל (הארקות ואמצעי הגנה בפני חישמול במתח עד 1000 וולט) · תקנה 42(א)(2), עמ׳ דפוס 137–138",
@@ -618,16 +628,16 @@ export function springB21Proofs({key, card, step}) {
       String.raw`U_b(15)\approx406.38\,\mathrm V`
     ]);
 
-  add(8, "נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־6 · הספק חשמלי ומקדם הספק",
-    "נסמן מנוע מהשורה העליונה ב־u ומנוע מהשורה התחתונה ב־d. ממירים לפי <bdi dir=\"ltr\">1 HP = 746 W</bdi> ומחלקים בנצילות רק בקבוצה הראשונה.", [
+  add(8, "נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־6 · הספק חשמלי ומקדם הספק · נוסחאון מה״ט במכונות חשמל והינע, מרץ 2025, עמ׳ 20, סעיף 2.2",
+    "נסמן מנוע מהשורה העליונה ב־u ומנוע מהשורה התחתונה ב־d. ממירים לפי <bdi dir=\"ltr\">1 HP = 736 W</bdi> ומחלקים בנצילות רק בקבוצה הראשונה.", [
       String.raw`P_{\rm in}=\frac{P_{\rm shaft}}{\eta}`,
       String.raw`Q=P\tan(\arccos(\cos\varphi))`
     ],
     "מציבים את נתוני השלב ביחידות המתאימות. ממשיכים עם הערכים המלאים במחשבון ומעגלים רק בתצוגה.", [
-      String.raw`P_{\rm shaft}=20\cdot746=14920\,\mathrm W`,
-      String.raw`P_u=\frac{14.92}{0.90}\approx16.57778\,\mathrm{kW}`,
-      String.raw`Q_u=16.57778\tan(\arccos0.88)`,
-      String.raw`Q_u\approx8.94774\,\mathrm{kVAr}`,
+      String.raw`P_{\rm shaft}=20\cdot736=14720\,\mathrm W`,
+      String.raw`P_u=\frac{14.72}{0.90}\approx16.35556\,\mathrm{kW}`,
+      String.raw`Q_u=16.35556\tan(\arccos0.88)`,
+      String.raw`Q_u\approx8.82779\,\mathrm{kVAr}`,
       String.raw`P_d=50\,\mathrm{kW}`,
       String.raw`Q_d=50\tan(\arccos0.87)`,
       String.raw`Q_d\approx28.33631\,\mathrm{kVAr}`
@@ -639,13 +649,13 @@ export function springB21Proofs({key, card, step}) {
       String.raw`I=\frac{|S_\Sigma|}{\sqrt3 U}`
     ],
     "מציבים את נתוני השלב ביחידות המתאימות. ממשיכים עם הערכים המלאים במחשבון ומעגלים רק בתצוגה.", [
-      String.raw`P_\Sigma=5\cdot16.57778+2\cdot50`,
-      String.raw`P_\Sigma\approx182.88889\,\mathrm{kW}`,
-      String.raw`Q_\Sigma=5\cdot8.94774+2\cdot28.33631`,
-      String.raw`Q_\Sigma\approx101.41129\,\mathrm{kVAr}`,
-      String.raw`|S_\Sigma|=|182.88889+j101.41129|`,
-      String.raw`|S_\Sigma|\approx209.1234\,\mathrm{kVA}`,
-      String.raw`I=\frac{209.1234}{\sqrt3\cdot0.4}\approx301.84\,\mathrm A`
+      String.raw`P_\Sigma=5\cdot16.35556+2\cdot50`,
+      String.raw`P_\Sigma\approx181.77778\,\mathrm{kW}`,
+      String.raw`Q_\Sigma=5\cdot8.82779+2\cdot28.33631`,
+      String.raw`Q_\Sigma\approx100.81158\,\mathrm{kVAr}`,
+      String.raw`|S_\Sigma|=|181.77778+j100.81158|`,
+      String.raw`|S_\Sigma|\approx207.8609\,\mathrm{kVA}`,
+      String.raw`I=\frac{207.8609}{\sqrt3\cdot0.4}\approx300.02\,\mathrm A`
     ]);
 
   add(8, "שאלון 90624, אביב 2021 ב׳, עמ׳ 6 · שאלה 8 · פיתוח מהגדרת מרכז הכובד החשמלי, עם הספקי סעיף א׳",
@@ -657,12 +667,12 @@ export function springB21Proofs({key, card, step}) {
     "מחברים את המיקומים בתוך כל קבוצה ורק אז מכפילים בהספק של מנוע אחד באותה קבוצה. המכנה הוא הספק הכניסה הכולל שחושב בסעיף א׳.", [
       String.raw`\sum x_u=8+13+18+23+28=90`,
       String.raw`\sum x_d=7.5+25=32.5`,
-      String.raw`x_c=\frac{16.57778\cdot90+50\cdot32.5}{182.88889}`,
-      String.raw`x_c\approx17.0431\,\mathrm m`,
+      String.raw`x_c=\frac{16.35556\cdot90+50\cdot32.5}{181.77778}`,
+      String.raw`x_c\approx17.0373\,\mathrm m`,
       String.raw`\sum y_u=5\cdot14=70`,
       String.raw`\sum y_d=2\cdot7=14`,
-      String.raw`y_c=\frac{16.57778\cdot70+50\cdot14}{182.88889}`,
-      String.raw`y_c\approx10.1725\,\mathrm m`
+      String.raw`y_c=\frac{16.35556\cdot70+50\cdot14}{181.77778}`,
+      String.raw`y_c\approx10.1491\,\mathrm m`
     ]);
   return papers;
 }

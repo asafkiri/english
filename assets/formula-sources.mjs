@@ -1,9 +1,9 @@
-import { springB21Proofs } from './formula-spring-b-2021.mjs?v=motor2';
-import { summerA18Proofs } from './formula-summer-a-2018.mjs?v=tx18';
+import { springB21Proofs } from './formula-spring-b-2021.mjs?v=hp736';
+import { summerA18Proofs } from './formula-summer-a-2018.mjs?v=hp736';
 import { springA22Proofs } from './formula-spring-a-2022.mjs?v=max1';
 import { springB22Proofs } from './formula-spring-b-2022.mjs?v=max1';
 import { summerA22Proofs } from './formula-summer-a-2022.mjs?v=max1';
-import { summerB22Proofs } from './formula-summer-b-2022.mjs?v=max1';
+import { summerB22Proofs } from './formula-summer-b-2022.mjs?v=hp736';
 import { springA23Proofs } from './formula-spring-a-2023.mjs?v=station11';
 import { springB23Proofs } from './formula-spring-b-2023.mjs?v=max1';
 import { summerA23Proofs } from './formula-summer-a-2023.mjs?v=demand3';
@@ -22,7 +22,7 @@ import { springB26Proofs } from './formula-spring-b-2026.mjs?v=max1';
 import { spring26Proofs } from './formula-spring-a-2026.mjs?v=max1';
 import { summerBProofs } from './formula-summer-b-2025.mjs?v=max1';
 import { summerAProofs } from "./formula-summer-a-2025.mjs?v=review25";
-import { springBProofs } from './formula-spring-b-2025.mjs?v=max1';
+import { springBProofs } from './formula-spring-b-2025.mjs?v=hp736';
 import { enableFormulaWindows } from './formula-window.mjs';
 
 // Reviewed derivations only. The same steps serve the app and the no-JS reading pages.

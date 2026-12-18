@@ -77,7 +77,7 @@ test('only one feeder at a time. Both cable choices pass current, only one passe
 test('examples retain the requested voltage order, winding current, CT ratio and light geometry',()=>{
   assert.match(art(2,0,1),/645 m/);
   assert.match(art(5,0,3),/UOB = 115.47 V/);
-  assert.match(art(6,0,1),/52.82 A/);
+  assert.match(art(6,0,1),/52\.11 A/);
   assert.match(art(7,1,1),/100 A.*3.33 A/);
   for(const [i,d,j] of [[0,Math.hypot(6,7),2],[1,Math.hypot(6,1.5),1]]){
     assert.ok(art(8,i,j).includes((Math.atan(d/6)*180/Math.PI).toFixed(2)+'°'));
