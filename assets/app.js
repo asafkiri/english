@@ -1580,6 +1580,13 @@
             if (question.isConnected && location.hash === hash) stopListening = mount(question, math, tex);
           }).catch(error => console.warn('Narration unavailable', error));
         }
+        const recording = id && catalog.examResources?.find(x => x.recording === id);
+        if (recording) {
+          const math = Array.from(question.querySelectorAll('.bank-answer .tex-block'), el => el.textContent.trim());
+          import('./lecture.mjs?v=sa26').then(({ mount }) => {
+            if (question.isConnected && location.hash === hash) stopListening = mount(question, recording, math, tex);
+          }).catch(error => console.warn('Narration unavailable', error));
+        }
         formatExam(app, prepareExamContent);
         const guide = catalog.examLessons?.find(item => item.id === id);
         if (guide) mountExamLesson(question, guide, hash);
