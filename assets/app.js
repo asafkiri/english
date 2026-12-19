@@ -410,7 +410,7 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const season = id.split('-')[2];
-    const track = season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=4')).guide(article,n,season);
+    const track = season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=5')).guide(article,n,season);
     if (!article.isConnected) return;
     const parts = [{file:'audio/exams/'+id+'.m4a', title:'אביב 2026 '+(season==='a'?'א׳':'ב׳')+' · שאלה '+n, art:true, track}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
@@ -430,6 +430,8 @@
     '2026-spring-a-4': async () => narratedNetwork,
     '2026-spring-a-5': async () => narratedNetwork,
     '2026-spring-a-6': async () => narratedNetwork,
+    '2026-spring-a-7': async () => narratedNetwork,
+    '2026-spring-a-8': async () => narratedNetwork,
     '2026-spring-b-1': async () => narratedNetwork,
     '2026-spring-b-2': async () => narratedNetwork,
     '2026-spring-b-3': async () => narratedNetwork,

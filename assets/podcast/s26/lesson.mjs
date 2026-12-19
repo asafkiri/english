@@ -30,7 +30,7 @@ function overlay(viewer,marks,sizes){
  viewer.querySelector('[data-close]').before(button);
 }
 export async function guide(card,n,season='b'){
- const name=season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a'})[n]:modules[n];
+ const name=season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a',7:'kelvin-a',8:'regulations-a'})[n]:modules[n];
  const content=await import('./'+name+'.mjs');
  const {rows,draw,sections,marks,sizes}=content;
  const images=[...card.querySelectorAll('.bank-original .bank-page img')].map(img=>img.src);

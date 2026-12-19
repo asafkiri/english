@@ -5,7 +5,7 @@ import katex from '../assets/katex/katex.min.js';
 const file=p=>new URL('../'+p,import.meta.url);
 const bank=JSON.parse(readFileSync(file('content/exams/2026/spring-a.json')));
 const catalog=JSON.parse(readFileSync(file('content/catalog.json')));
-for(const [n,name,end] of [[1,'road-a',1629.275],[2,'energy-a',1054.06],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',1667.843],[6,'short-a',1110.657]]){
+for(const [n,name,end] of [[1,'road-a',1629.275],[2,'energy-a',1054.06],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',1667.843],[6,'short-a',1110.657],[7,'kelvin-a',1560.636],[8,'regulations-a',1178.296]]){
  test('Spring A 2026 · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-spring-a-'+n).length,1);
@@ -56,4 +56,20 @@ test('Spring A questions 3–6 · independent numeric checkpoints',()=>{
  const Rt=15000*400**2/1600000**2*1000,Xt=Math.sqrt(6**2-Rt**2),Xb=.4+Xt,Rc=Rt+85/(57*6*150)*1000,Xc=Xb+.077*.085/6*1000;
  const Ib=1.1*400/(Math.sqrt(3)*Math.hypot(Rt,Xb)),Ic=1.1*400/(Math.sqrt(3)*Math.hypot(Rc,Xc)),Ish=Math.sqrt(2)*1.35*Ic;
  assert.equal(Ib.toFixed(2),'39.72');assert.equal(Ic.toFixed(2),'32.33');assert.equal(Ish.toFixed(2),'61.72');assert.equal(Math.round(1.76*Ish**2/15),447);
+});
+
+test('Spring A questions 7–8 · independent numeric checkpoints',()=>{
+ const hours=[6*312,9*312,9*312,24*52],S=[3,10,1.5,.5],I=10000/(Math.sqrt(3)*24);
+ assert.equal(hours.reduce((a,b)=>a+b),8736);
+ const T=hours.reduce((v,h,i)=>v+h*(S[i]/10)**2,0),W=hours.reduce((v,h,i)=>v+h*S[i],0);
+ assert.equal(T.toFixed(2),'3042.78');
+ const A=Math.sqrt(3*I**2*T*.64/(34*.13*1050));
+ assert.equal(A.toFixed(1),'269.9');
+ assert.equal((I/A).toFixed(3),'0.891');
+ assert.equal(W,38532);assert.equal(W*1000*.64,24660480);assert.equal(W/10,3853.2);
+ assert.equal(15*1050*(300-240),945000);
+ const min=5000*Math.sqrt(3)/76;
+ assert.equal(min.toFixed(2),'113.95');
+ assert.equal((76*95/5000)**2<3,true);assert.equal((76*120/5000)**2>=3,true);
+ assert.equal(Math.max(25,70,35,25),70);
 });
