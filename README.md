@@ -249,6 +249,8 @@ node --test
 
 [בית המלאכה](https://asafkiri.github.io/english/#/exams/2025/summer-a/1?lesson=1), [נתק באפס](https://asafkiri.github.io/english/#/exams/2025/summer-a/2?lesson=1), [עמדת טעינה](https://asafkiri.github.io/english/#/exams/2025/summer-a/3?lesson=1) ו[שנאים](https://asafkiri.github.io/english/#/exams/2025/summer-a/4?lesson=1) משתמשים בסריקות ובפתרונות המשותפים לשאלונים 90624 ו־97162. בלוח השיעור מוצגים תנאי החישוב ותיקונים לקריינות בנקודות המתאימות. בהשוואת הפסדי השנאים נבדקים בנפרד גיבוי מנותק וגיבוי מחושמל.
 
+[שאלה 5 · מפסק מקשר](https://asafkiri.github.io/english/#/exams/2025/summer-a/5?lesson=1) משווה שלושה מצבי הזנה. [שאלה 6 · מנועים ופסי צבירה](https://asafkiri.github.io/english/#/exams/2025/summer-a/6?lesson=1) מציגה את מסלול הקצר עד BB2, את שיא הזרם בכל מסלול ואת שתי בדיקות הפס. ההקלטות המקוריות מלוות בהבהרות מתוזמנות. שאלה 6 קודדה במונו ב־56 קילוביט לשנייה בשל אורכה.
+
 התזמונים והאיורים הייחודיים נמצאים ב־`assets/podcast/s25a/`. שני מועדי קיץ 2025 חולקים את מנגנון ההגדלה והסימון ב־`assets/podcast/exam-board.mjs`. נוסחאות המקור בנגן מקושרות למזהה השלב ב־`booklet-steps.mjs`. לאחר שינוי סדר החישובים בפתרון המשותף יש לוודא התאמה של טווחי השורות בנגן ולהריץ `node --test tests/summer25a-guides.test.mjs`.
 
 ### בדיקת נוסחאות בשיעורי הבחינות המוקלטים

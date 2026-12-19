@@ -155,3 +155,44 @@ link(a25+4,'open parallel',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'ההיגב של הרשת
 link(a25+4,'ik1 ik2',11,max25,'מציבים את גודל העכבה הכוללת של התרחיש הנבדק.');
 link(a25+4,'thermal size six single',14,thermal25,'הקשר בפרק פסי צבירה. כאן מציבים זרם באמפר לכל נתיב. למוליך נחושת עם בידוד 70°C לוקחים 115 מתקנה 10, עמ׳ 375–376.');
 link(a25+4,'formula two loss2 three loss3 hot plus quiz',24,losses25,'הנוסחה לשנאי אחד. הפסדי ברזל מתקיימים בכל שנאי מחושמל, גם כשההעמסה שלו אפס.');
+
+// Summer A · the unloaded nodes A and D are retained in the scan.
+const vector25=r`\begin{gathered}\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r\\I_a=I\cos\varphi^\circ,\quad I_r=I\sin\varphi^\circ\end{gathered}`;
+const lengths25=r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B(l_{BC}+l_{CU2})+\overline I_C l_{CU2}\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0`;
+const heating25=r`\Delta P=3I^2R=3I^2\frac{\rho\,l}{A}`;
+const lineLoss25=r`\Delta P=\frac{3\rho}{A}\sum_{i=1}^{n} I_i^2\,l_i`;
+link(a25+5,'angle one polar add total vectorC',6,vector25,'בעומס השראתי בוחרים בסימן מינוס. במחשבון i מייצג את j.');
+link(a25+5,'two loadC',20,current,'בעמ׳ 20 כתוב הקשר המלא לזרם תלת־מופעי. כאן מציבים את נתוני הצרכן המסוים במקום ערכי המרב.');
+link(a25+5,'a question drop sub answerA newDrop answerC',6,drop,'לפי השאלה היגב המוליכים זניח. רק אחרי הצבת אפס בהיגב נשארת המכפלה של ההתנגדות ברכיב הפעיל ובשורש שלוש.');
+link(a25+5,'resistance bothR',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`,'סוכמים רק את האורכים של הנתיב הנבדק. התנגדות הנחושת הסגולית נתונה כאן בשאלה.');
+link(a25+5,'heat magnitude formula',9,heating25,'הזרם בנוסחה הוא הגודל האפקטיבי באמפר. ההתנגדות באוהם למופע וההפסד בוואט לשלושת המופעים.');
+link(a25+5,'subLoss watts three loss lossTotal answerD summary',9,lineLoss25,'בשורה תלת־מופעית, זרמי קטעים, בוחרים את עמודת הוואטים. לכל קטע אורך וזרם משלו.');
+link(a25+5,'weights length fromB fromC calcL newL',8,lengths25,'בנקודה A אין עומס. מאחדים את שני הקטעים מ־C דרך D לקצה הימני. מתחי הקצוות שווים ולכן זרם ההשוואה אפס.');
+link(a25+5,'equal',8,r`\begin{gathered}I_0=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\cdot(Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2})}\\{}=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\cdot Z_\Sigma}\end{gathered}`,'מציבים את אותו מתח בשני קצוות הקו. זהו זרם ההשוואה בלבד.');
+link(a25+5,'single combine full',8,r`I_{U1}+I_{U2}=I_A+I_B+I_C`,'בצד ימין המפסק פתוח ובנקודה A אין צרכן. מחברים את הזרמים המרוכבים בנקודות B ו־C.');
+link(a25+5,'e density limit answerE',10,r`A_i=\frac{I_i}{j}`,'מכפילים בצפיפות כדי לקבל את הזרם, או מחלקים את הזרם בחתך כדי לקבל צפיפות. j כאן הוא צפיפות זרם.');
+
+
+link(a25+6,'star',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים בשורש שלוש. בחיבור כוכב המתח על סליל הוא מתח המופע.');
+link(a25+6,'effective max subMax gridRms',11,max25,'זהו זרם הקצר התלת־מופעי המרבי מהרשת. המכנה כולל את גודל העכבה עד נקודה A על הפס השני.');
+link(a25+6,'grid',12,r`X_s=\frac{U_n^2}{S_k}`,'מציבים את המתח בצד נקודת הקצר ואת הספק הקצר של הרשת. עוברים מאוהם למיליאוהם.');
+link(a25+6,'transformer',12,r`\begin{gathered}`+zt+r`\\X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}\end{gathered}`,'הקירוב מגיע אחרי שתי הנוסחאות. כשמזניחים את התנגדות השנאי נשאר ההיגב בגודל העכבה.');
+link(a25+6,'materials copper',6,r`\rho_{Al}=\frac{1}{34},\quad\rho_{Cu}=\frac{1}{57}\quad\left[\frac{\Omega\,\mathrm{mm^2}}{\mathrm m}\right]`,'הערכים כאן הם לכבלי השאלה הזאת. בשאלה 5 נתון במפורש ערך אחר לנחושת.');
+link(a25+6,'reflect ratio highR highX',13,r`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`,'מתח הקצר בנקודה הנבדקת חלקי מתח הרשת בחלק שבו נמצא הרכיב. אותו מקדם מכפיל כל אחד משני הרכיבים.');
+link(a25+6,'split rx cables divide firstR firstX lastCable equivalent sumR sumX complex length',13,r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\end{gathered}`,'למוליך יחיד ההתנגדות ליחידת אורך היא ההתנגדות הסגולית חלקי החתך. מתאימים את יחידות האורך ומחלקים במספר הענפים הזהים שבמקביל.');
+link(a25+6,'quotient columns fraction interp factor',13,r`\begin{array}{c|cc}R_k/X_k&0.4&0.5\\K_{sh}&1.3&1.2\end{array}`,'שתי עמודות מתוך טבלת מקדם ההלם בתחתית העמוד. עבור ערך ביניים מבצעים קירוב ליניארי בין העמודות.');
+link(a25+6,'k gridPeak answerC',13,shock,'השיא מסומן בפתרון באות קטנה. לקטע המזין מחשבים עם תרומת הרשת. בנקודת הקצר מוסיפים קודם את התרומה האפקטיבית של המנועים.');
+link(a25+6,'peakPlan starting bothRms',13,r`I_{k\Sigma}=I_k+I_{st}`,'למנועים הקרובים לנקודת הקצר משתמשים בזרמי ההתנעה כאומדן. מחברים באותן יחידות ומחשבים שיא בנפרד.');
+link(a25+6,'rated in1 in2',20,current,'משתמשים בקשר בין הספק חשמלי לזרם עבור העומס הנקוב. להספק החשמלי מציבים את הספק הציר הנקוב חלקי הנצילות.');
+const force25=r`F_{3ph}=\frac{1.76\cdot I_{sh}^{2}\cdot l}{d\cdot100}`;
+const stress25=r`\sigma=\frac{F\cdot l}{12\cdot W}`;
+link(a25+6,'section w',14,r`W=\frac{b^2\cdot h}{6}`,'בשורה של פס במצב מאונך הרוחב בכיוון הכוח מועלה בריבוע. מציבים מידות בסנטימטרים.');
+link(a25+6,'round forceCalc',14,force25,'מציבים זרם הלם בקילו־אמפר, מרחק בין מבודדים ומרחק בין מרכזי פסים בסנטימטרים. הכוח בקילוגרם־כוח.');
+link(a25+6,'stress sigma stressResult gridFails',14,stress25,'משווים את המאמץ שהתקבל לערך המותר שבטבלת השאלה. את המפתח כופלים בכוח גם אם כבר הופיע בחישוב הכוח.');
+link(a25+6,'common',14,r`\begin{gathered}`+force25+r`\\`+stress25+r`\end{gathered}`,'זהו תרחיש נוסף בתנאי שכל זרם השיא עובר בקטע שבודקים.');
+link(a25+6,'bands clear',15,r`\begin{gathered}100\,\mathrm{Hz}\pm10\%\\50\,\mathrm{Hz}\pm10\%\end{gathered}`,'מחשבים עשרה אחוזים מתדר המרכז בכל שורה ומחסרים ומוסיפים אותם. התדר העצמי צריך להימצא מחוץ לשני התחומים.');
+link(a25+6,'moment j',15,r`J=\frac{b^3\cdot h}{12}`,'לפס מאונך משתמשים ברוחב בשלישית ובגובה בחזקה ראשונה. התוצאה בסנטימטר ברביעית.');
+link(a25+6,'weight',15,r`G=g_0\cdot h\cdot b`,'הצפיפות המסומנת בפתרון באות רו מסומנת כאן באות g עם אינדקס אפס.');
+link(a25+6,'natural frequency',15,r`f_0=\frac{112}{l^2}\cdot\sqrt{\frac{E\cdot J}{G}}`,'מציבים את המפתח בסנטימטרים ואת תכונות הנחושת מנתוני השאלה, ביחידות המופיעות ליד הנוסחה.');
+link(a25+6,'foam reactive phi angles q1 q2 sumQ',6,angle25,'משווים את שתי הצורות של גודל ההספק המדומה. מכפילים בסינוס הזווית. סינוס חלקי קוסינוס הוא טנגנס.');
+link(a25+6,'local target compensate remain qc answerE',16,compensation,'ההספק הפעיל הכולל כמעט אינו משתנה. מציבים במקום המכפלה הראשונה את סכום ההספקים התגובתיים של שני המנועים לפני הפיצוי.');

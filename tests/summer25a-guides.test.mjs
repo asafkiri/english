@@ -9,8 +9,8 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const bank=JSON.parse(read('content/exams/2025/summer-a.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
-const modules=['workshop','star','charging','transformers'];
-const durations=[1016.477,882.614,820.965,1128.002];
+const modules=['workshop','star','charging','transformers','tie','motors'];
+const durations=[1016.477,882.614,820.965,1128.002,681.018,1626.929];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-a-'+n;
  const track=await import('../assets/podcast/s25a/'+name+'.mjs');
@@ -111,4 +111,58 @@ test('Summer A · recalculate from raw data before rounding',async()=>{
   const ik=1.1*400/(root*Math.hypot(r/count,x/count+400**2/125000));
   assert.ok(t.notes[2].includes(ik.toFixed(2)));
  }
+});
+
+test('Summer A · simultaneous paths and conductor losses use complex currents before rounding',async()=>{
+ const tie=await import('../assets/podcast/s25a/tie.mjs');
+ const root=Math.sqrt(3);
+ const polar=(i,pf)=>[i*pf,-i*Math.sqrt(1-pf**2)];
+ const add=(u,v)=>u.map((x,i)=>x+v[i]);
+ const b=add(polar(100,.9),polar(77000/(400*root*.83),.83));
+ const c=polar(120000/(400*root),.94);
+ const left=b.map((x,i)=>(127*x+60*c[i])/182);
+ const bridge=left.map((x,i)=>x-b[i]);
+ const right=c.map((x,i)=>x-bridge[i]);
+ const watts=(i,m)=>3*Math.hypot(...i)**2*m/(58*120);
+ const voltage=i=>400-root*i[0]*55/(58*120);
+ const open=watts(b,55)+watts(c,60);
+ const closed=watts(left,55)+watts(right,60)+watts(bridge,67);
+ assert.ok(tie.notes[0].includes(voltage(b).toFixed(2)));
+ assert.ok(tie.notes[2].includes(voltage(left).toFixed(2)));
+ assert.ok(tie.notes[3].includes((open-closed).toFixed(2)));
+ assert.ok(tie.notes[4].includes(Math.hypot(...add(b,c)).toFixed(2)));
+ assert.ok(tie.rows.find(r=>r[1]==='wrong')[2].includes('129'));
+ assert.equal(bookletStep('2025-summer-a-5','calcL').page,8);
+ assert.match(bookletStep('2025-summer-a-5','newDrop').tex,/sqrt3.*cos.*sin/);
+});
+
+test('Summer A · BB2 fault includes 40 m and nearby motors, then checks bending, resonance and compensation',async()=>{
+ const {rows,notes}=await import('../assets/podcast/s25a/motors.mjs');
+ const at=sec=>rows.filter(r=>r[0]<=sec).at(-1);
+ assert.match(at(605)[2],/תיקון.*BB2/);
+ assert.match(at(767)[2],/תיקון.*40 מטר/);
+ const ref=key=>bookletStep('2025-summer-a-6',key);
+ assert.match(ref('max').tex,/1\.1.*sqrt3/);
+ assert.match(ref('answerC').tex,/sqrt2.*Sigma.*shok/);
+ assert.match(ref('sigma').tex,/F.*l.*12.*W/);
+ assert.match(ref('bands').tex,/100.*10.*50.*10/);
+ const ratio=(.4/33)**2;
+ const r=1e5*ratio/(34*185)+5e4/(57*7*300)+4e4/(57*150);
+ const x=400**2/500000+.07*400**2/1600+.095*100*ratio+.08*(50/7+40);
+ const k=1.3-(r/x-.4)*(.1/(.5-.4)),network=1.1*400/(Math.sqrt(3)*Math.hypot(r,x));
+ const motors=[[45,.87,.83,.75],[34,.81,.78,1]];
+ let start=0,p=0,q=0;
+ for(const [pn,eta,pf,load] of motors){
+  start+=8*pn/(Math.sqrt(3)*400*eta*pf);
+  p+=pn*load/eta;
+  q+=pn*load/eta*Math.tan(Math.acos(pf));
+ }
+ const peak=amps=>Math.sqrt(2)*amps*k;
+ const stress=i=>1.76*i**2*33/(5*100)*33/(12*(.5**2*4/6));
+ for(const value of [(start+network).toFixed(3),peak(network).toFixed(2),peak(network+start).toFixed(2)])assert.ok(notes[2].includes(value));
+ assert.match(at(1135)[3].replaceAll(',',''),new RegExp(stress(peak(network)).toFixed()));
+ assert.ok(at(1162)[4].includes(stress(peak(network+start)).toFixed()));
+ const hz=112/33**2*Math.sqrt(1.1e6*(.5**3*4/12)/(.0089*4*.5));
+ assert.ok(notes[3].includes(hz.toFixed()));
+ assert.ok(notes[4].includes((q-p*Math.tan(Math.acos(.93))).toFixed(2)));
 });
