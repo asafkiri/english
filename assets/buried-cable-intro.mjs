@@ -1,4 +1,3 @@
-import {renderVisual} from './buried-cable-visuals.mjs?v=1';
 
 export const exercises=[{id:'2026-summer-a-6',number:6,name:'קיץ 2026 · מועד א׳ · שאלה 6'}];
 const outline=[
@@ -328,12 +327,4 @@ export function lessonRows(chapter,parts){
   // At the end of each part the player clones the original worked answer.
   if(chapter.summary)rows.at(-1).result=chapter.summary;
   return {rows,reference:''};
-}
-export async function openBuriedCableLesson(article,launch,tex,setupDiagramViews){
-  if(!article.isConnected||article.dataset.examQuestion!==exercises[0].id)return;
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=loads4');
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    exercises,chapters,checks,lessonRows,renderVisual,questionNumber:exercises[0].number,
-    className:'energy loads buried-cable-lesson'
-  });
 }

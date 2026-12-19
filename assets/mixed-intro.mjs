@@ -1,4 +1,3 @@
-import {renderVisual} from './mixed-visuals.mjs?v=1';
 
 export const exercises=[{id:'2026-summer-b-8',number:8,name:'קיץ 2026 · מועד ב׳ · שאלה 8'}];
 const sections=[
@@ -181,12 +180,4 @@ export function lessonRows(chapter,parts){
     ]);
     default:throw Error('Unknown mixed lesson section '+chapter.key);
   }
-}
-
-export async function openMixedLesson(article,launch,tex,setupDiagramViews){
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=parts8');
-  if(!article.isConnected || article.dataset.examQuestion!==exercises[0].id)return;
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    chapters,exercises,checks,lessonRows,renderVisual,className:'energy lighting mixed'
-  });
 }

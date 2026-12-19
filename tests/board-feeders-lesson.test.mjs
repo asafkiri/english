@@ -9,10 +9,10 @@ import {summerB26} from '../assets/concepts-summer-b-2026.mjs?v=ring3';
 
 const katex=createRequire(import.meta.url)('../assets/katex/katex.min.js');
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
-const {topics,examLessons}=JSON.parse(read('content/catalog.json'));
+const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
 const [,,,,,question]=JSON.parse(read('content/exams/2026/summer-b.json'));
 const id='2026-summer-b-6';
-const route='#/exams/2026/summer-b/6?lesson=1';
+const route='#/exams/2026/summer-b/6';
 // Match the input of the player after the shared parser has read each worked part.
 const parts=Object.fromEntries(question.solution.split('class="worked-part">').slice(1).map(part=>{
   const letter=part.match(/<summary>(.)/)[1];
@@ -55,18 +55,18 @@ const scenes={
     cable:'wireCurrent bank40 group5 bank41 final'
   }
 };
-test('board feeder lesson points to summer B 2026 page 7 and keeps class 6 distinct',()=>{
+test('Summer B Q6 links to the written solution without a private player',()=>{
   assert.deepEqual(exercises.map(e=>e.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,1);
+  assert.equal(examLessons.filter(x=>x.id===id).length,0);
   assert.deepEqual(question.original,[{page:7,width:1088,height:1562}]);
   assert.equal(question.topic,'cables');
-  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons).map(r=>r.href);
-  for(const q of ['תרגיל 6 קייץ מועד ב 2026','שיעור פרטי שאלה 6 קיץ 2026 ב','הזנת לוחות משנה וקיזוז מרכזי','מקדם קיבוץ']){
+  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources).map(r=>r.href);
+  for(const q of ['תרגיל 6 קייץ מועד ב 2026','שאלה 6 קיץ 2026 ב','הזנת לוחות משנה וקיזוז מרכזי','מקדם קיבוץ']){
     assert.equal(find(q)[0],route,q);
   }
   assert.equal(find('שיעור פרטי 6')[0],'#/power-systems/6/first-steps');
   assert.ok(!find('קיץ 2026 מועד א שאלה 6').includes(route));
-  assert.ok(read('exams/2026/summer-b/6/index.html').includes(route));
+  assert.ok(read('exams/2026/summer-b/6/index.html').includes(route+'"'));
   for(const n of [1,2,3,4,5,7])assert.ok(!read('exams/2026/summer-b/'+n+'/index.html').includes(route));
 });
 

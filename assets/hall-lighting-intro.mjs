@@ -1,4 +1,3 @@
-import {renderVisual} from './hall-lighting-visuals.mjs?v=1';
 
 export const exercises=[{id:'2026-summer-b-2',number:2,name:'קיץ 2026 · מועד ב׳ · שאלה 2'}];
 const sections=[
@@ -195,12 +194,4 @@ export function lessonRows(chapter,parts){
     ]);
     default:throw Error('Unknown lighting chapter');
   }
-}
-
-export async function openHallLesson(article,launch,tex,setupDiagramViews){
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=hall1');
-  if(!article.isConnected || article.dataset.examQuestion!==exercises[0].id) return;
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    chapters,exercises,checks,lessonRows,renderVisual,className:'energy lighting hall-lighting'
-  });
 }

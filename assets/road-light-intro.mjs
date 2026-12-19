@@ -410,11 +410,3 @@ function renderVisual(scene,row,{root,parts,chapter,animate,setupDiagramViews}){
     ray?.classList.add('en-line');
   }
 }
-export async function openRoadLightLesson(article,launch,tex,setupDiagramViews){
-  if(!article.isConnected||article.dataset.examQuestion!==exercises[0].id)return;
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=loads4');
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    exercises,chapters,checks,lessonRows:(chapter,parts)=>lessonRows(chapter,parts,tex),
-    renderVisual,questionNumber:exercises[0].number,className:'energy loads road-light-lesson'
-  });
-}

@@ -1,4 +1,3 @@
-import {renderVisual} from './fault-chain-visuals.mjs?v=max1';
 
 export const exercises=[{id:'2026-summer-a-3',number:3,name:'קיץ 2026 · מועד א׳ · שאלה 3'}];
 const outline=[
@@ -266,13 +265,4 @@ export function lessonRows(chapter,parts){
     ]);
     default:throw Error('Unknown fault chain chapter');
   }
-}
-
-export async function openFaultChainLesson(article,launch,tex,setupDiagramViews){
-  if(!article.isConnected||article.dataset.examQuestion!==exercises[0].id)return;
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=star1');
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    exercises,chapters,checks,lessonRows,renderVisual,questionNumber:exercises[0].number,
-    className:'energy lighting fault-chain-lesson'
-  });
 }

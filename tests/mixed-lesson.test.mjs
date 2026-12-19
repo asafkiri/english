@@ -9,10 +9,10 @@ import {summerB26} from '../assets/concepts-summer-b-2026.mjs?v=ring3';
 
 const katex=createRequire(import.meta.url)('../assets/katex/katex.min.js');
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
-const {topics,examLessons}=JSON.parse(read('content/catalog.json'));
+const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
 const [,,,,,,,question]=JSON.parse(read('content/exams/2026/summer-b.json'));
 const id='2026-summer-b-8';
-const route='#/exams/2026/summer-b/8?lesson=1';
+const route='#/exams/2026/summer-b/8';
 import {readParts} from '../assets/neutral-chapters.mjs';
 
 // Give the production parser the same heading, equation and table data as
@@ -59,17 +59,17 @@ const scenes={
   }
 };
 
-test('question 8 is distinct from class 8 and is reachable by subject, sitting, and question number',()=>{
+test('Summer B Q8 links to the written solution without a private player',()=>{
   assert.deepEqual(exercises.map(e=>e.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,1);
+  assert.equal(examLessons.filter(x=>x.id===id).length,0);
   assert.equal(question.topic,'protection');
-  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons).map(r=>r.href);
-  for(const q of ['תרגיל 8 קייץ מועד ב 2026','שיעור פרטי שאלה 8 קיץ 2026 ב','נגד פריקה','הגנת המשאבות','חניון משותף']){
+  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources).map(r=>r.href);
+  for(const q of ['תרגיל 8 קייץ מועד ב 2026','שאלה 8 קיץ 2026 ב','נגד פריקה','הגנת המשאבות','חניון משותף']){
     assert.equal(find(q)[0],route,q);
   }
   assert.equal(find('שיעור פרטי 8')[0],'#/power-systems/8/first-steps');
   assert.ok(!find('קיץ 2026 מועד א שאלה 8').includes(route));
-  assert.ok(read('exams/2026/summer-b/8/index.html').includes(route));
+  assert.ok(read('exams/2026/summer-b/8/index.html').includes(route+'"'));
   for(const n of [1,2,3,4,5,6,7])assert.ok(!read('exams/2026/summer-b/'+n+'/index.html').includes(route));
 });
 

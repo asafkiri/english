@@ -27,18 +27,6 @@ export function openNeutralIntro(root, launch, tex, loads, setupDiagramViews) {
   return openGuidedLesson(root, launch, tex, loads, setupDiagramViews, {chapters, exercises, checks, lessonRows, className:'neutral-guide'});
 }
 
-// Keep the classroom keys for the scans, maths and diagrams. The question
-// number printed on the exam is independent of its place in lesson 7.
-export function openNeutralQuestion(article, launch, tex, setupDiagramViews) {
-  const id=article.dataset.examQuestion;
-  const exercise=exercises.find(ex=>ex.id===id);
-  if (!article.isConnected || !exercise) return;
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    exercises:[exercise], chapters:chapters.filter(c=>c.id===id).map(c=>({...c,nextLabel:'לסעיף '+c.letter+'׳'})),
-    questionNumber:id.split('-').at(-1), checks, lessonRows, className:'neutral-guide'
-  });
-}
-
 // Both lessons use the same explicit navigation and recovery after opening a solution.
 // The optional visual renderer owns only the current illustration, never navigation.
 export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, guide) {
@@ -52,7 +40,7 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
       ${questionButton}
       <label class="fi-jump"><span class="fi-count"></span> ▾
         <select aria-label="מעבר בין תרגילים וסעיפים">${exercises.map((ex,i)=>`
-          <optgroup label="${guide.questionNumber ? ex.name : 'תרגיל '+(ex.number ?? i+1)+' · '+ex.name}">${chapters.filter(c=>c.id===ex.id).map(c=>
+          <optgroup label="${'תרגיל '+(ex.number ?? i+1)+' · '+ex.name}">${chapters.filter(c=>c.id===ex.id).map(c=>
             `<option value="${c.key}">${prefix(c)} · ${c.title}</option>`).join('')}</optgroup>`).join('')}
         </select>
       </label>
@@ -279,10 +267,10 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
     index=i;
     const chapter=chapters[i];
     jump.value=chapter.key;
-    const title=guide.questionNumber?'שאלה '+guide.questionNumber:'תרגיל '+chapter.number;
+    const title='תרגיל '+chapter.number;
     get('.fi-count').textContent=title+' · '+prefix(chapter);
     get('#nt-title').textContent=chapter.title;
-    get('.nt-caption').textContent=chapter.caption || (chapter.theory?'מהכיתה · הכנה לתרגיל ההשלמה':chapter.name+(guide.questionNumber?' · שאלון 90624':''));
+    get('.nt-caption').textContent=chapter.caption || (chapter.theory?'מהכיתה · הכנה לתרגיל ההשלמה':chapter.name);
     get('.nt-goal').textContent=chapter.letter==='א'&&!chapter.theory?chapter.goal:'';
     area.textContent='טוען את השאלה והפתרון…';
     ref.textContent='';
@@ -380,6 +368,6 @@ export function openGuidedLesson(root, launch, tex, loads, setupDiagramViews, gu
   root.append(dialog);
   dialog.showModal();
   const saved=resume.get(root);
-  const key=launch.dataset.faultStep || (!saved && guide.startKey);
+  const key=launch.dataset.faultStep;
   show(key?chapters.findIndex(c=>c.key===key):saved?.index??0,key?0:saved?.position??0);
 }

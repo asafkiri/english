@@ -147,12 +147,3 @@ export function renderVisual(scene,row,context){
   const svg=scene.querySelector('svg');
   if(svg)svg.classList.add('cold-concept');
 }
-
-export async function openColdStoreLesson(article,launch,tex,setupDiagramViews){
-  if(!article.isConnected||article.dataset.examQuestion!==exercise.id)return;
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=loads4');
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    exercises,chapters,checks,lessonRows,renderVisual,questionNumber:exercises[0].number,
-    className:'energy loads cold-store-lesson'
-  });
-}

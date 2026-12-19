@@ -8,10 +8,10 @@ import {summerB26} from '../assets/concepts-summer-b-2026.mjs?v=review26';
 
 const katex=createRequire(import.meta.url)('../assets/katex/katex.min.js');
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
-const {topics,examLessons}=JSON.parse(read('content/catalog.json'));
+const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
 const [,question]=JSON.parse(read('content/exams/2026/summer-b.json'));
 const id='2026-summer-b-2';
-const route='#/exams/2026/summer-b/2?lesson=1';
+const route='#/exams/2026/summer-b/2';
 // Match the input of the player after the shared parser has read each worked part.
 const parts=Object.fromEntries(question.solution.split('class="worked-part">').slice(1).map(part=>{
   const letter=part.match(/<summary>(.)/)[1];
@@ -28,18 +28,18 @@ const scenes={
   ד:{circuits:'scanPanel loads bank40 bank41',switching:'branch paired field',current:'phase nine eighteen rating'}
 };
 
-test('sports hall opens only on the right question, including from search and reading',()=>{
+test('Summer B Q2 links to the written solution without a private player',()=>{
   assert.deepEqual(exercises.map(e=>e.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,1);
+  assert.equal(examLessons.filter(x=>x.id===id).length,0);
   assert.deepEqual(question.original,[{page:3,width:1093,height:1546}]);
   assert.equal(question.topic,'lighting');
-  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons).map(r=>r.href);
-  for(const q of ['אולם ספורט','עקומת האור','תרגיל 2 קייץ מועד ב 2026','שיעור פרטי שאלה 2 קיץ 2026 ב']){
+  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources).map(r=>r.href);
+  for(const q of ['אולם ספורט','עקומת האור','תרגיל 2 קייץ מועד ב 2026','שאלה 2 קיץ 2026 ב']){
     assert.equal(find(q)[0],route);
   }
   assert.equal(find('שיעור פרטי 2')[0],'#/power-systems/2/first-steps');
   assert.ok(!find('קיץ 2026 מועד א שאלה 2').includes(route));
-  assert.ok(read('exams/2026/summer-b/2/index.html').includes(route));
+  assert.ok(read('exams/2026/summer-b/2/index.html').includes(route+'"'));
   for(const other of [1,3]) assert.ok(!read('exams/2026/summer-b/'+other+'/index.html').includes(route));
 });
 

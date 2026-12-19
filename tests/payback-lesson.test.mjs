@@ -9,10 +9,10 @@ import {summerB26} from '../assets/concepts-summer-b-2026.mjs?v=ring3';
 
 const katex=createRequire(import.meta.url)('../assets/katex/katex.min.js');
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
-const {topics,examLessons}=JSON.parse(read('content/catalog.json'));
+const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
 const [,,,,question]=JSON.parse(read('content/exams/2026/summer-b.json'));
 const id='2026-summer-b-5';
-const route='#/exams/2026/summer-b/5?lesson=1';
+const route='#/exams/2026/summer-b/5';
 // Match the input of the player after the shared parser has read each worked part.
 const parts=Object.fromEntries(question.solution.split('class="worked-part">').slice(1).map(part=>{
   const letter=part.match(/<summary>(.)/)[1];
@@ -36,18 +36,18 @@ const scenes={
     current:'scanCap scaled equation multiply divide root',check:'bank22 tryCurrent net'},
   ד:{active:'supply active bank30 cancel',factor:'limit isolate bank31',modes:'fixed profiles bank32'}
 };
-test('capacitor payback lookup opens the original question 5 and leaves class 5 and other sittings independent',()=>{
+test('Summer B Q5 links to the written solution without a private player',()=>{
   assert.deepEqual(exercises.map(e=>e.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,1);
+  assert.equal(examLessons.filter(x=>x.id===id).length,0);
   assert.deepEqual(question.original,[{page:6,width:1071,height:1279}]);
   assert.equal(question.topic,'economics');
-  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons).map(r=>r.href);
-  for(const q of ['החזר השקעה בקבלים','זמן הפסדים מקסימלי','תרגיל 5 קייץ מועד ב 2026','שיעור פרטי שאלה 5 קיץ 2026 ב']){
+  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources).map(r=>r.href);
+  for(const q of ['החזר השקעה בקבלים','זמן הפסדים מקסימלי','תרגיל 5 קייץ מועד ב 2026','שאלה 5 קיץ 2026 ב']){
     assert.equal(find(q)[0],route,q);
   }
   assert.equal(find('שיעור פרטי 5')[0],'#/power-systems/5/first-steps');
   assert.ok(!find('קיץ 2026 מועד א שאלה 5').includes(route));
-  assert.ok(read('exams/2026/summer-b/5/index.html').includes(route));
+  assert.ok(read('exams/2026/summer-b/5/index.html').includes(route+'"'));
   for(const n of [1,2,3,4,6])assert.ok(!read('exams/2026/summer-b/'+n+'/index.html').includes(route));
 });
 test('all four worked answers use their own chapter, shared diagrams, manual checks and a collapsed fixed-bank alternative',()=>{

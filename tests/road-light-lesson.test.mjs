@@ -7,7 +7,7 @@ import {chapters,exercises,checks,lessonRows,visualMarkup,figures} from '../asse
 import {summerA26} from '../assets/concepts-summer-a-2026.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
-const id='2026-summer-a-7',route='#/exams/2026/summer-a/7?lesson=1';
+const id='2026-summer-a-7',route='#/exams/2026/summer-a/7';
 const q=JSON.parse(read('content/exams/2026/summer-a.json')).find(q=>q.number===7);
 const images=q.original.map(({page})=>({getAttribute:()=> 'content/exams/2026/originals/summer-a/q7-p'+page+'.webp'}));
 
@@ -26,16 +26,15 @@ const groups=chapters.map(ch=>lessonRows(ch,parts).rows);
 const rows=groups.flat(),byView=Object.fromEntries(rows.map(step=>[step.view,step]));
 const art=view=>visualMarkup(byView[view],images,chapters[groups.findIndex(g=>g.includes(byView[view]))]);
 
-test('Q7 search distinguishes the exam tutor from class 7 and the other sitting',()=>{
-  const {topics,examLessons}=JSON.parse(read('content/catalog.json'));
+test('Summer A Q7 links to the written solution without a private player',()=>{
+  const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
   assert.deepEqual(exercises.map(x=>x.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,1);
-  assert.match(read('assets/app.js'),/'2026-summer-a-7':.*openRoadLightLesson/);
+  assert.equal(examLessons.filter(x=>x.id===id).length,0);
   assert.ok(read('exams/2026/summer-a/7/index.html').includes(route+'"'));
-  const find=s=>globalThis.studySearch.destinations(s,topics,null,examLessons)[0]?.href;
-  for(const term of ['קייץ מועד א 2026 שאלה 7','שיעור פרטי שאלה 7 קיץ 2026 א','תאורת כביש','עקום פוטומטרי','מרכזיית תאורה'])
+  const find=s=>globalThis.studySearch.destinations(s,topics,null,examLessons,examResources)[0]?.href;
+  for(const term of ['קייץ מועד א 2026 שאלה 7','שאלה 7 קיץ 2026 א','תאורת כביש','עקום פוטומטרי','מרכזיית תאורה'])
     assert.equal(find(term),route,term);
-  assert.equal(find('קיץ 2026 מועד ב שאלה 7'),'#/exams/2026/summer-b/7?lesson=1');
+  assert.equal(find('קיץ 2026 מועד ב שאלה 7'),'#/exams/2026/summer-b/7');
   assert.equal(find('שיעור פרטי 7'),'#/power-systems/7/first-steps');
 });
 

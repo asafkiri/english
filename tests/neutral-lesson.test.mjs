@@ -31,16 +31,15 @@ test('lesson 7 uses the original three shared questions, in class order, on both
   assert.equal(find('פודקאסט 7')[0],'#/power-systems/7/podcast');
 });
 
-test('summer A opens question 1 from search and the reading page without replacing class 1 or summer B',()=>{
-  const {topics,examLessons}=JSON.parse(read('content/catalog.json'));
-  const route='#/exams/2026/summer-a/1?lesson=1';
-  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons)[0]?.href;
-  assert.equal(examLessons.filter(x=>x.id===ids[1]).length,1);
-  for(const q of ['קייץ מועד א 2026 שאלה 1','שיעור פרטי קיץ 2026 מועד א שאלה 1','כוכב צף','מילמן','צמוד מרוכב','פיצוי יתר'])
+test('Summer A Q1 links to the written solution without a private player',()=>{
+  const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
+  const route='#/exams/2026/summer-a/1';
+  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources)[0]?.href;
+  assert.equal(examLessons.filter(x=>x.id===ids[1]).length,0);
+  for(const q of ['קייץ מועד א 2026 שאלה 1','קיץ 2026 מועד א שאלה 1','כוכב צף','מילמן','צמוד מרוכב','פיצוי יתר'])
     assert.equal(find(q),route,q);
   assert.equal(find('שיעור פרטי 1'),'#/power-systems/1/first-steps');
-  assert.equal(find('קיץ מועד ב 2026 שאלה 1'),'#/exams/2026/summer-b/1?lesson=1');
-  assert.match(read('assets/app.js'),/'2026-summer-a-1':.*openNeutralQuestion/);
+  assert.equal(find('קיץ מועד ב 2026 שאלה 1'),'#/exams/2026/summer-b/1');
   assert.ok(read('exams/2026/summer-a/1/index.html').includes(route+'"'));
 });
 

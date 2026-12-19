@@ -1,4 +1,3 @@
-import {renderVisual} from './protection-visuals.mjs?v=1';
 
 export const exercises=[{id:'2026-summer-a-8',number:8,name:'קיץ 2026 · מועד א׳ · שאלה 8'}];
 const outline=[
@@ -233,11 +232,4 @@ export function lessonRows(chapter,parts,host){
   const rows=build[letter](key,part,host,data);
   if(summary)rows.at(-1).result=summary;
   return {rows:rows.map(r=>({...r,data})),reference:''};
-}
-export async function openProtectionLesson(article,launch,tex,setupDiagramViews){
-  if(!article.isConnected||article.dataset.examQuestion!==exercises[0].id)return;
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=protection1');
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    exercises,chapters,checks,lessonRows,renderVisual,questionNumber:exercises[0].number,className:'energy loads protection-lesson'
-  });
 }

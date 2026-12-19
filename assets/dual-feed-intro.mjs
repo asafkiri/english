@@ -1,5 +1,4 @@
 import {dualFeedPrecision as digits} from './formula-summer-a-2026-networks.mjs?v=dual1';
-import {renderVisual} from './dual-feed-visuals.mjs?v=1';
 
 export const exercises=[{id:'2026-summer-a-2',number:2,name:'קיץ 2026 · מועד א׳ · שאלה 2'}];
 const outline=[
@@ -356,13 +355,4 @@ export function lessonRows(chapter,parts){
     ]);
     default:throw Error('Unknown dual-feed chapter');
   }
-}
-
-export async function openDualFeedLesson(article,launch,tex,setupDiagramViews){
-  if(!article.isConnected||article.dataset.examQuestion!==exercises[0].id)return;
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=star1');
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    exercises,chapters,checks,lessonRows,renderVisual,questionNumber:exercises[0].number,
-    className:'energy lighting dual-feed-lesson'
-  });
 }

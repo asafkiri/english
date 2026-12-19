@@ -1,5 +1,4 @@
 import {tLinePrecision as digits} from './formula-summer-a-2026-networks.mjs?v=tline1';
-import {renderVisual} from './t-line-visuals.mjs?v=1';
 
 export const exercises=[{id:'2026-summer-a-4',number:4,name:'קיץ 2026 · מועד א׳ · שאלה 4'}];
 const outline=[
@@ -278,13 +277,4 @@ export function lessonRows(chapter,parts){
     ]);
     default:throw Error('Unknown T line chapter');
   }
-}
-
-export async function openTLineLesson(article,launch,tex,setupDiagramViews){
-  if(!article.isConnected||article.dataset.examQuestion!==exercises[0].id)return;
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=star1');
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    exercises,chapters,checks,lessonRows,renderVisual,questionNumber:exercises[0].number,
-    className:'energy lighting t-line-lesson'
-  });
 }

@@ -32,18 +32,19 @@ const scenes={
 };
 const byKey=Object.fromEntries(chapters.map(ch=>[ch.key,lessonRows(ch,parts).rows]));
 const all=Object.values(byKey).flat();
-test('Summer A Q3 has one exam entry, with stable links for the summer B paper and class 3',()=>{
-  const {topics,examLessons}=JSON.parse(read('content/catalog.json'));
-  assert.equal(examLessons.filter(x=>x.id===id).length,1);
+test('Summer A Q3 links to the written solution without a private player',()=>{
+  const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
+  assert.equal(examLessons.filter(x=>x.id===id).length,0);
   assert.deepEqual(exercises.map(e=>e.id),[id]);
   assert.deepEqual(question.original,[{page:4,width:1738,height:1740}]);
   assert.equal(question.topic,'fault');
-  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons)[0]?.href;
-  for(const q of ['קייץ מועד א 2026 שאלה 3','שיעור פרטי שאלה 3 קיץ 2026 א','קצר בפסי C','מאמץ כפיפה','תקנה 9(ב)'])
+  const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources)[0]?.href;
+  for(const q of ['קייץ מועד א 2026 שאלה 3','שאלה 3 קיץ 2026 א','קצר בפסי C','מאמץ כפיפה','תקנה 9(ב) קיץ 2026'])
     assert.equal(find(q),route,q);
+  const shared=globalThis.studySearch.destinations('תקנה 9(ב)',topics,null,examLessons,examResources).map(r=>r.href);
+  assert.ok(shared.includes(route) && shared.includes('#/exams/2021/spring-b/4'));
   assert.equal(find('שיעור פרטי 3'),'#/power-systems/3/first-steps');
-  assert.equal(find('קיץ 2026 מועד ב שאלה 3'),'#/exams/2026/summer-b/3?lesson=1');
-  assert.match(read('assets/app.js'),/'2026-summer-a-3':.*openFaultChainLesson/);
+  assert.equal(find('קיץ 2026 מועד ב שאלה 3'),'#/exams/2026/summer-b/3');
   assert.ok(read('exams/2026/summer-a/3/index.html').includes(route+'"'));
 });
 test('the 3 exam parts are taught in order and only their final chapters expose the shared answers',()=>{

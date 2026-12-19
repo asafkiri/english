@@ -1,4 +1,4 @@
-import {renderVisual,components,prepareRow} from './short-circuit-visuals.mjs?v=steps2';
+import {components} from './short-circuit-visuals.mjs?v=steps2';
 
 export const exercises=[{id:'2026-summer-b-4',number:4,name:'קיץ 2026 · מועד ב׳ · שאלה 4'}];
 const sections=[
@@ -246,14 +246,4 @@ export function lessonRows(chapter,parts){
     ]);
     default:throw Error('Unknown short-circuit chapter');
   }
-}
-
-export async function openShortCircuitLesson(article,launch,tex,setupDiagramViews){
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=q4steps2');
-  if(!article.isConnected || article.dataset.examQuestion!==exercises[0].id)return;
-  const part=new URLSearchParams(location.hash.split('?')[1]).get('part');
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    chapters,exercises,checks,lessonRows,renderVisual,prepareRow,questionNumber:4,
-    startKey:part==='b'?'angle':undefined,className:'energy lighting short-circuit'
-  });
 }

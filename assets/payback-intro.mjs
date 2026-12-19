@@ -1,4 +1,4 @@
-import {renderVisual,extraDiagram} from './payback-visuals.mjs?v=1';
+import {extraDiagram} from './payback-visuals.mjs?v=1';
 
 export const exercises=[{id:'2026-summer-b-5',number:5,name:'קיץ 2026 · מועד ב׳ · שאלה 5'}];
 const sections=[
@@ -238,12 +238,4 @@ export function fixedSteps(d){
       t`\underline I_{2,peak}=160-j(120-${x})`,t`|\underline I_{2,peak}|${block(d,'I_{2,peak}',2)[1]}`,one(d,'PF_{peak}')
     ],pf)
   ];
-}
-export async function openPaybackLesson(article,launch,tex,setupDiagramViews){
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=hall1');
-  if(!article.isConnected || article.dataset.examQuestion!==exercises[0].id)return;
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    chapters,exercises,checks,lessonRows:(chapter,parts)=>lessonRows(chapter,parts,tex),
-    renderVisual,className:'energy lighting payback'
-  });
 }

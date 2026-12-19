@@ -1,4 +1,3 @@
-import {renderVisual} from './board-feeders-visuals.mjs?v=1';
 
 export const exercises=[{id:'2026-summer-b-6',number:6,name:'קיץ 2026 · מועד ב׳ · שאלה 6'}];
 const sections=[
@@ -279,12 +278,4 @@ export function lessonRows(chapter,parts){
       step('final','מצרפים את תנאי ההתקנה לתשובה','בכל אפשרות רשמו היכן עוברים הכבלים. אם מוסיפים אותם למגש הלוחות יש לעדכן גם את הקיבוץ של A, B ו־C. זהו חישוב לימודי. לביצוע דרושות גם בדיקות קצר, מיתוג, הרמוניות ונתוני יצרן.',[],load('בדיקות קצר · תקנות 9–10 · עמ׳ 375–376'))
     ]);
   }
-}
-
-export async function openBoardLesson(article,launch,tex,setupDiagramViews){
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=hall1');
-  if(!article.isConnected || article.dataset.examQuestion!==exercises[0].id)return;
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    chapters,exercises,checks,lessonRows,renderVisual,className:'energy lighting board-feeders'
-  });
 }

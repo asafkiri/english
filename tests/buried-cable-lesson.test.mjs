@@ -8,7 +8,7 @@ import {visualMarkup} from '../assets/buried-cable-visuals.mjs';
 import {summerA26} from '../assets/concepts-summer-a-2026.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
-const id='2026-summer-a-6',route='#/exams/2026/summer-a/6?lesson=1';
+const id='2026-summer-a-6',route='#/exams/2026/summer-a/6';
 const q=JSON.parse(read('content/exams/2026/summer-a.json')).find(q=>q.number===6);
 const image={getAttribute:()=> 'content/exams/2026/originals/summer-a/q6-p7.webp'};
 
@@ -31,17 +31,16 @@ const groups=chapters.map(ch=>lessonRows(ch,parts).rows);
 const rows=groups.flat(),byView=Object.fromEntries(rows.map(step=>[step.view,step]));
 const art=view=>visualMarkup(byView[view],image,chapters[0]);
 
-test('Q6 opens from the right exam, topic and reading page without changing class 6 or summer B',()=>{
-  const {topics,examLessons}=JSON.parse(read('content/catalog.json'));
+test('Summer A Q6 links to the written solution without a private player',()=>{
+  const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
   assert.deepEqual(exercises.map(x=>x.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,1);
-  assert.match(read('assets/app.js'),/'2026-summer-a-6':.*openBuriedCableLesson/);
+  assert.equal(examLessons.filter(x=>x.id===id).length,0);
   assert.ok(read('exams/2026/summer-a/6/index.html').includes(route+'"'));
-  const find=s=>globalThis.studySearch.destinations(s,topics,null,examLessons)[0]?.href;
-  for(const term of ['קייץ מועד א 2026 שאלה 6','שיעור פרטי קיץ 2026 א שאלה 6','כבלים טמונים באדמה','טבלה 90.6','שיטה ל״א','ריבית ופחת'])
+  const find=s=>globalThis.studySearch.destinations(s,topics,null,examLessons,examResources)[0]?.href;
+  for(const term of ['קייץ מועד א 2026 שאלה 6','קיץ 2026 א שאלה 6','כבלים טמונים באדמה','טבלה 90.6','שיטה ל״א','ריבית ופחת'])
     assert.equal(find(term),route,term);
-  assert.equal(find('טבלה 90.5'),'#/exams/2026/summer-b/6?lesson=1');
-  assert.equal(find('קיץ 2026 מועד ב שאלה 6'),'#/exams/2026/summer-b/6?lesson=1');
+  assert.equal(find('טבלה 90.5'),'#/exams/2026/summer-b/6');
+  assert.equal(find('קיץ 2026 מועד ב שאלה 6'),'#/exams/2026/summer-b/6');
   assert.equal(find('שיעור פרטי 6'),'#/power-systems/6/first-steps');
 });
 

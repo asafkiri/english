@@ -1,4 +1,3 @@
-import {renderVisual} from './ring-visuals.mjs?v=1';
 
 export const exercises=[{id:'2026-summer-b-3',number:3,name:'קיץ 2026 · מועד ב׳ · שאלה 3'}];
 const sections=[
@@ -273,11 +272,4 @@ export function lessonRows(chapter,parts){
     ]);
     default:throw Error('Unknown ring chapter');
   }
-}
-export async function openRingLesson(article,launch,tex,setupDiagramViews){
-  const {openGuidedLesson}=await import('./neutral-intro.mjs?v=hall1');
-  if(!article.isConnected || article.dataset.examQuestion!==exercises[0].id)return;
-  return openGuidedLesson(article,launch,tex,new Map(),setupDiagramViews,{
-    chapters,exercises,checks,lessonRows,renderVisual,className:'energy lighting ring-lesson'
-  });
 }

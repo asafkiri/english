@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 
 export const read=name=>readFileSync(new URL('../../'+name,import.meta.url),'utf8');
 export const id='2026-summer-a-3';
-export const route='#/exams/2026/summer-a/3?lesson=1';
+export const route='#/exams/2026/summer-a/3';
 export const question=JSON.parse(read('content/exams/2026/summer-a.json')).find(q=>q.number===3);
 
 // Same worked expressions and text cells exposed by readParts in the browser.

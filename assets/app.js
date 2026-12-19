@@ -437,23 +437,7 @@
     '2026-spring-b-5': async () => narratedNetwork,
     '2026-spring-b-6': async () => narratedNetwork,
     '2026-spring-b-7': async () => narratedNetwork,
-    '2026-spring-b-8': async () => narratedNetwork,
-    '2026-summer-a-1': async () => (await import('./neutral-intro.mjs?v=star1')).openNeutralQuestion,
-    '2026-summer-a-2': async () => (await import('./dual-feed-intro.mjs?v=1')).openDualFeedLesson,
-    '2026-summer-a-3': async () => (await import('./fault-chain-intro.mjs?v=max1')).openFaultChainLesson,
-    '2026-summer-a-4': async () => (await import('./t-line-intro.mjs?v=1')).openTLineLesson,
-    '2026-summer-a-5': async () => (await import('./cold-store-intro.mjs?v=1')).openColdStoreLesson,
-    '2026-summer-a-6': async () => (await import('./buried-cable-intro.mjs?v=1')).openBuriedCableLesson,
-    '2026-summer-a-7': async () => (await import('./road-light-intro.mjs?v=1')).openRoadLightLesson,
-    '2026-summer-a-8': async () => (await import('./protection-intro.mjs?v=1')).openProtectionLesson,
-    '2026-summer-b-1': async () => (await import('./pi-line-intro.mjs?v=1')).openLineLesson,
-    '2026-summer-b-2': async () => (await import('./hall-lighting-intro.mjs?v=1')).openHallLesson,
-    '2026-summer-b-3': async () => (await import('./ring-intro.mjs?v=1')).openRingLesson,
-    '2026-summer-b-4': async () => (await import('./short-circuit-intro.mjs?v=steps2')).openShortCircuitLesson,
-    '2026-summer-b-5': async () => (await import('./payback-intro.mjs?v=1')).openPaybackLesson,
-    '2026-summer-b-6': async () => (await import('./board-feeders-intro.mjs?v=1')).openBoardLesson,
-    '2026-summer-b-7': async () => (await import('./earthing-intro.mjs?v=1')).openEarthingLesson,
-    '2026-summer-b-8': async () => (await import('./mixed-intro.mjs?v=1')).openMixedLesson
+    '2026-spring-b-8': async () => narratedNetwork
   };
 
   function mountExamLesson(article, guide, hash) {
@@ -461,17 +445,16 @@
     const launch = document.createElement('button');
     launch.type = 'button';
     launch.className = 'fault-launch';
-    if (!/^2026-spring-(?:a-[1-6]|b-[1-8])$/.test(guide.id)) launch.setAttribute('aria-haspopup', 'dialog');
     launch.innerHTML = `<svg class="fault-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 L20 12 L6 20 Z"/></svg>
       <span class="fault-invite"><strong>שיעור פרטי</strong><span>${esc(guide.summary)}</span></span>`;
     article.querySelector('.bank-original').before(launch);
     launch.onclick = async () => {
-      if (launch.disabled || article.querySelector('.fault-intro[open]')) return;
+      if (launch.disabled) return;
       launch.disabled = true;
       try {
         const openLesson = await examLessonLoaders[guide.id]();
         if (article.isConnected && location.hash === hash) {
-          await openLesson(article, launch, tex, setupDiagramViews);
+          await openLesson(article, launch);
         }
       } catch (error) {
         console.warn('Exam lesson unavailable', error);
@@ -1629,7 +1612,7 @@
         const id = question?.querySelector('[data-study-flags]')?.dataset.studyFlags;
         formatExam(app, prepareExamContent);
         const guide = catalog.examLessons?.find(item => item.id === id);
-        if (guide) mountExamLesson(question, guide, hash);
+        if (guide && examLessonLoaders[id]) mountExamLesson(question, guide, hash);
         const target = page.target && document.getElementById(page.target);
         if (target) {
           target.focus({ preventScroll: true });

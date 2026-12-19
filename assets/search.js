@@ -66,10 +66,17 @@ globalThis.studySearch = (() => {
     const result = [];
     const add = (href, title, detail) => result.push({href, title, detail});
     const resourceTerms = tokens.filter(t => !filler.has(t) && !exams.has(t));
-    for (const resource of examResources) {
-      if (resourceTerms.length && matches(resourceTerms, [resource.title, resource.summary, ...resource.keywords])) {
-        add('#/exams/' + resource.id, resource.title, resource.summary);
-      }
+    const question = query.match(/(?:^| )(?:שאלה|תרגיל) (?:מספר |מס )?(\d{1,2})(?: |$)/)?.[1];
+    // A written solution has a regular question URL, even when its old lesson is gone.
+    const resources = examResources.filter(resource => {
+      if (question && !resource.id.endsWith('/' + question)) return false;
+      return resourceTerms.length && matches(resourceTerms,
+        [resource.title, resource.summary, resource.definition, ...resource.keywords]);
+    });
+    const exactKeyword = entry => entry.keywords.some(keyword => norm(keyword) === query);
+    resources.sort((a, b) => Number(exactKeyword(b)) - Number(exactKeyword(a)));
+    for (const resource of resources) {
+      add('#/exams/' + resource.id, resource.title, resource.definition || resource.summary);
     }
     const topicMatches = Object.entries(bank?.topics || {}).filter(([id, name]) =>
       terms.length && matches(terms, [name, ...(aliases[id] || [])]));
@@ -89,11 +96,10 @@ globalThis.studySearch = (() => {
       // unrelated fields (e.g. table 90.5 and the number of question 6).
       const exact = [], related = [];
       // A digit in a table number (e.g. 90.8) is not a question number.
-      const question=query.match(/(?:^| )(?:שאלה|תרגיל) (?:מספר |מס )?(\d{1,2})(?: |$)/)?.[1];
       for (const guide of examLessons) {
         if (question && !guide.id.endsWith('-'+question)) continue;
         if (matches([...terms, number].filter(Boolean), ['פרטי', guide.title, guide.summary, guide.definition, ...guide.keywords])) {
-          const list = guide.keywords.some(keyword => norm(keyword) === query) ? exact : related;
+          const list = exactKeyword(guide) ? exact : related;
           list.push(guide);
         }
       }

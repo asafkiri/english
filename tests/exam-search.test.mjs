@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { examPage, searchPapers } from '../assets/exams.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -168,5 +168,30 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   const metadata = read('content/catalog.json');
   for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות', 'סימניית מקדמי תיקון', 'סימניית טבלאות העמסה', 'סימניית שיטות התקנה', 'סימניית לולאת תקלה', 'סימניית גדלי מבטחים', 'סימניית גדלי מפסקים', 'סימניית מעגלים סופיים', 'סימניית גנרטורים', 'סידור סימניות לפי צבעים']) {
     assert.equal(globalThis.studySearch.destinations(query, metadata.topics, catalog, metadata.examLessons, metadata.examResources)[0]?.href, '#/exams/book-organization');
+  }
+});
+
+test('2026 exam pages and search only offer private players on recorded questions', async () => {
+  await import('../assets/search.js');
+  const { topics, examLessons, examResources } = read('content/catalog.json');
+  const app = readFileSync(new URL('assets/app.js', root), 'utf8');
+  for (const term of ['spring', 'summer']) for (const sitting of ['a', 'b']) {
+    const paper = term + '-' + sitting;
+    const label = (term === 'spring' ? 'אביב' : 'קיץ') + ' 2026 מועד ' + (sitting === 'a' ? 'א' : 'ב');
+    for (const { number } of read('content/exams/2026/' + paper + '.json')) {
+      const id = '2026-' + paper + '-' + number;
+      const route = 'exams/2026/' + paper + '/' + number;
+      const href = '#/' + route + '?lesson=1';
+      const recorded = existsSync(new URL('audio/exams/' + id + '.m4a', root));
+      const html = readFileSync(new URL(route + '/index.html', root), 'utf8');
+      assert.ok(html.includes('bank-original') && html.includes('bank-answer'), id);
+      assert.equal(html.includes('class="fault-launch"'), recorded, id);
+      assert.equal(html.includes(href), recorded, id);
+      assert.equal(app.includes("'" + id + "': async () => narratedNetwork"), recorded, id);
+      assert.equal(examLessons.some(lesson => lesson.id === id), recorded, id);
+      const query = 'שיעור פרטי ' + label + ' שאלה ' + number;
+      const results = globalThis.studySearch.destinations(query, topics, catalog, examLessons, examResources);
+      assert.equal(results.some(link => link.href === href), recorded, query);
+    }
   }
 });
