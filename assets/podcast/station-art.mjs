@@ -17,6 +17,7 @@ const bolt=(x,y,t)=>`<g transform="translate(${x} ${y})">${fade(.16+.12*pulse(t)
 
 const plate = {plateG:[484,496,288,440,540,744,170,143],plate1:[880,982,248,429,896,1206,210,143],plate2:[880,480,248,429,896,705,210,143]};
 const questions = {askA:1607,askB:1666,askC:1725,askD:1783};
+const leftEdge = {askA:330,askB:330,askC:480,askD:420};
 function crop(src,view,x,y,w,h,mark='') {
   if(!src)return '';
   return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${view}" overflow="hidden" preserveAspectRatio="xMidYMid meet"><image href="${src}" width="1702" height="1842"/>${mark}</svg>`;
@@ -112,7 +113,7 @@ function schematic(p,t,layers){
 // Keep the printed text at its original aspect ratio and underline the exact
 // requirement. The clean, zoomable full question stays available above it.
 function request(p,t,src,layers) {
-  const row=questions[p], width=p==='askD'?1360:1280;
+  const row=questions[p], width=1680-leftEdge[p];
   const area=[1680-width,row-27,width,54].join(' ');
   const height=684*54/width;
   return `<g transform="translate(87 1) scale(.76)">${schematic(p,t,layers)}</g>`+
@@ -382,4 +383,54 @@ export function stationArt(){
     return schematic(p,t,layers);
   }
   return {bind,render};
+}
+
+// Coordinates belong to the one bank scan (90624, p. 4). Keep the original
+// unmodified. The overlay scales with the image at every zoom level.
+export function paperFocus(section, phase) {
+  const part = section === 5 ? ({both:1,highTable:2,bb2:3,split:4}[phase] || 0) : section;
+  const question = ['', 'askA', 'askB', 'askC', 'askD'][part];
+  if (!question) return '';
+  const rim = (x,y,w,h,c='#007968') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${c}" fill-opacity=".09" stroke="${c}" stroke-width="9"/>`;
+  const target = part===1 ? rim(768,555,113,113,'#b9470a') :
+    part===2 ? rim(1132,1020,149,137,'#b9470a') :
+    part===3 ? rim(788,380,97,431,'#b9470a') : rim(714,799,139,100,'#b9470a');
+  let focus = '';
+  if (['open','blocked'].includes(phase)) focus = rim(714,799,139,100);
+  else if (/^(power|plateG|gen|ruleG|oneG|twoG|highG|fraction|hundreds)/.test(phase))
+    focus = rim(531,737,178,203)+rim(531,1242,178,203);
+  else if (/^(plate1|t1|high1|weight1)/.test(phase)) focus = rim(891,1199,226,201);
+  else if (/^(plate2|t2|high2|check2)/.test(phase)) focus = rim(891,691,226,201);
+  else if (part===4 && phase!=='close' && phase!=='askD')
+    focus = rim(891,691,226,201)+rim(891,1199,226,201);
+  else if (part===1 || part===2) {
+    const paths = part===1
+      ? ['M734 615H825', 'M734 1117H1166V615H829']
+      : ['M734 615H1166V1117','M734 1117H1166'];
+    const upper = /^(direct|amps2|B2|addB2|ampsB2)$/.test(phase);
+    const lower = /^(start1|rise|bus|return|chain|roundTrip|long|series|seriesDone|amps1|B1|addB1|denB1|ampsB1)$/.test(phase);
+    focus = fade(.60,(lower?'':line(paths[0],'#008c76',17))+(upper?'':line(paths[1],'#1668c0',17)));
+  }
+  const left=leftEdge[question];
+  return highlight(left,questions[question]-25,1680-left,50,1)+focus+target;
+}
+
+export function markPaper(viewer, section, phase) {
+  const pages=viewer.querySelector('.fi-pages');
+  const marks=paperFocus(section,phase);
+  const image=pages?.querySelector('img');
+  if (!marks || image?.getAttribute('width')!=='1702' || image.getAttribute('height')!=='1842') return;
+  pages.style.position='relative';
+  pages.insertAdjacentHTML('beforeend',`<svg aria-hidden="true" viewBox="0 0 1702 1842" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${marks}</svg>`);
+  const overlay=pages.lastElementChild;
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.style.fontSize='.88rem';
+  function show(on) {
+    overlay.style.display=on?'':'none';
+    toggle.textContent=on?'הסתר סימון':'הצג סימון';
+  }
+  show(true);
+  toggle.onclick=()=>show(overlay.style.display==='none');
+  viewer.querySelector('[data-close]').before(toggle);
 }

@@ -1,6 +1,6 @@
 import {ref, stationPaper, stationRefs, reflection, peakA, share} from './fault-sources.mjs';
 import {workedLines} from '../fault-work.mjs?v=6';
-import {stationArt} from './station-art.mjs';
+import {stationArt, markPaper} from './station-art.mjs?v=2';
 
 const paper = (detail, topic='שאלון 90624 · עמ׳ 4') => ref(null,topic,detail,stationPaper);
 const drawing = paper('אפשר להגדיל את האיור המקורי.');
@@ -163,6 +163,7 @@ export function station() {
   const art = stationArt();
   let lines = [];
   return {
+    markPaper,
     sections:sections.map(([s,h])=>[at(s),h]),
     chapters:script.filter(([s])=>jumps.includes(s)).map(([s,,h])=>[at(s),h]),
     cues:script.map(([s,p,h,d,f,r])=>[at(s),'station',p,h,d,typeof f==='number'?'bank:'+f:f,r??stationRefs[f]]),
