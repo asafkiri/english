@@ -24,3 +24,49 @@ test('Current cancellation, branch losses and larger cross section',()=>{
  assert.equal((396.457-(1.973+3.173)*6/16).toFixed(2),'394.53');
  assert.equal(JSON.parse(read('content/catalog.json')).examLessons.filter(l=>l.id==='2026-spring-b-1').length,1);
 });
+
+test('All recorded exam lessons use continuous playback with three navigation controls',()=>{
+ const app=read('assets/app.js');
+ const loaders=[...app.matchAll(/'([\d-]+spring-[ab]-\d+)': async \(\) => narratedNetwork/g)].map(m=>m[1]);
+ const audioFiles=JSON.parse(read('content/catalog.json')).examLessons.filter(l=>/^2026-spring-[ab]-\d+$/.test(l.id)).map(l=>l.id);
+ assert.deepEqual(loaders.sort(),audioFiles.sort());
+ const listeners={};
+ const node=()=>({children:[],style:{},append(...children){this.children.push(...children)},setAttribute(){}});
+ const parent=node();
+ const audio={currentTime:0,paused:false,parentElement:parent,pause(){this.paused=true},addEventListener(type,fn){(listeners[type]??=[]).push(fn)}};
+ const cues=[[0,'exam26','first'],[10,'exam26','second'],[20,'exam26','third']];
+ let markArgs,reviewed=false;
+ const viewer={};
+ const controls=runInNewContext(source.slice(source.indexOf('export function controls')).replace('export function','function')+';controls',{
+  document:{createElement:node},
+  locate:(rows,time)=>rows.reduce((last,r,i)=>r[0]<=time?i:last,0),
+  openQuestion:()=>viewer
+ });
+ const track={cues,markPaper:(v,id)=>markArgs=[v,id],review:()=>{reviewed=true}};
+ controls({querySelector:()=>audio},{},track);
+ assert.equal(reviewed,true);
+ const buttons=parent.children[0].children;
+ assert.deepEqual(buttons.map(b=>b.textContent),['חזרה','המשך','השאלה המלאה']);
+ // Continuous across both cue boundaries, regardless of speed.
+ for(const time of [9.99,10.01,19.99,20.01,23]){
+  audio.currentTime=time;
+  for(const handler of listeners.timeupdate??[])handler();
+  assert.equal(audio.paused,false);
+  assert.equal(audio.currentTime,time);
+ }
+ audio.currentTime=1;
+ buttons[1].onclick();
+ assert.equal(audio.currentTime,10);
+ assert.equal(audio.paused,false);
+ buttons[0].onclick();
+ assert.equal(audio.currentTime,0);
+ assert.equal(audio.paused,false);
+ audio.paused=true;
+ buttons[1].onclick();
+ assert.equal(audio.currentTime,10);
+ assert.equal(audio.paused,true);
+ audio.paused=false;
+ buttons[2].onclick();
+ assert.equal(audio.paused,true);
+ assert.deepEqual(markArgs,[viewer,'second']);
+});

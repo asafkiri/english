@@ -208,41 +208,21 @@ export function networkLesson(card){
 export function controls(box,article,track){
  const audio=box.querySelector('audio'),stage=audio.parentElement;
  const row=document.createElement('div');
- row.className='station-head';
+ row.className='station-head exam-narration-controls';
+ row.setAttribute('role','group');
+ row.setAttribute('aria-label','ניווט בשיעור המוקלט');
  row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;justify-content:center';
  stage.append(row);
  const button=(name,action)=>{
   const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.cssText='padding:7px 11px;font-size:.93rem;background:#eff7ff;color:#13324d';b.textContent=name;b.onclick=action;row.append(b);return b;
  };
  const index=()=>locate(track.cues,audio.currentTime);
- const jump=i=>{audio.pause();waiting=0;audio.currentTime=track.cues[Math.max(0,Math.min(track.cues.length-1,i))][0]};
+ // Seeking preserves the audio element's play/pause state. Cue boundaries
+ // update the illustration only; they never interrupt continuous narration.
+ const jump=i=>{audio.currentTime=track.cues[Math.max(0,Math.min(track.cues.length-1,i))][0]};
  button('חזרה',()=>jump(index()-1));
- const next=button('המשך',()=>{if(waiting){audio.currentTime=waiting;waiting=0;next.textContent='המשך';audio.play()}else jump(index()+1)});
+ const next=button('המשך',()=>jump(index()+1));
  next.style.cssText='padding:7px 18px;background:#067564;color:white';
- button('מהתחלה',()=>jump(0));
  const paper=button('השאלה המלאה',()=>{audio.pause();(track.markPaper ?? mark)(openQuestion(stage,article,paper),track.cues[index()][2])});
- button('פתרון מלא',()=>{audio.pause();if(stage.classList.contains('pod-wide'))stage.querySelector('.pod-size').click();const answer=article.querySelector('.bank-answer');answer.open=true;answer.scrollIntoView({block:'start'})});
- let waiting=0,stop=Infinity;
- const manual=button('עצירה בין שלבים ✓',()=>{manual.setAttribute('aria-pressed',String(!enabled()));manual.textContent=enabled()?'עצירה בין שלבים ✓':'נגינה רציפה';arm()});
- const enabled=()=>manual.getAttribute('aria-pressed')==='true';
- manual.setAttribute('aria-pressed','true');
  track.review?.(stage,audio,track,index);
- function arm(){waiting=0;next.textContent='המשך';stop=enabled()?track.cues[index()+1]?.[0]??Infinity:Infinity}
- let raf;
- function watch(){
-  if(audio.paused||!audio.isConnected)return;
-  hold();
-  if(!audio.paused&&enabled())raf=requestAnimationFrame(watch);
- }
- audio.addEventListener('play',()=>{
-  if(waiting)audio.currentTime=waiting;
-  arm();cancelAnimationFrame(raf);watch();
- });
- audio.addEventListener('seeked',()=>{if(!waiting||Math.abs(audio.currentTime-waiting)>.1)arm()});
- function hold(){
-  if(!audio.paused&&!audio.seeking&&audio.currentTime>=stop-.025){
-   audio.pause();waiting=stop;audio.currentTime=stop-.055;next.textContent='▶ המשך';stop=Infinity;
-  }
- }
- audio.addEventListener('timeupdate',hold);
 }
