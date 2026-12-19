@@ -128,3 +128,22 @@ test('Short-circuit angle shows the origin and inverse tangent throughout the sp
  assert.equal(at(462.8)[4],'24:25');
  assert.equal(at(492.1)[6],'periodic');
 });
+
+test('Summer B Q4 uses the page 11 periodic current before simplification and keeps later cues aligned',()=>{
+ const lines=[...bank[3].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
+ const shown=t=>{
+  const [, , , ,range,page]=short.rows.findLast(row=>row[0]<=t);
+  const [lo,hi=lo]=range.split(':').map(Number);
+  return {math:lines.slice(lo,hi+1).join('\n'),page};
+ };
+ const {math,page}=shown(501);
+ assert.equal(page,'11');
+ assert.ok(math.startsWith(String.raw`i_p=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`));
+ assert.ok(math.includes(String.raw`2\pi ft\cdot\frac{360}{2\pi}=360^\circ ft`));
+ assert.match(math,/50.*0\.015.*270.*\n.*45.*75\.81.*30\.81.*\n.*978\.33.*270.*30\.81.*\n.*-1188\.3/);
+ assert.doesNotMatch(math,/\\theta|\\delta|i_a/);
+ assert.match(shown(507.4).math,/^i_a=.*\n.*\n.*215\.3/);
+ assert.match(shown(520.5).math,/^i=i_p\+i_a.*-972\.9/);
+ assert.match(shown(573.2).math,/X_\{?T3/);
+ assert.match(shown(737).math,/1657\.93/);
+});

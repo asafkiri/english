@@ -69,7 +69,6 @@ const value=line=>line.split('=').at(-1).match(/^-?[\d.]+/)[0];
 const rms=t`I_{k,\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot |Z_k|}`;
 const tr=t`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`;
 const sweep=t`\omega t\cdot\frac{360}{2\pi}`;
-const sine=t`i_p=I_K\cdot\sqrt2\cdot\sin\!\left(${sweep}+\alpha-\varphi_K\right)`;
 const decay=t`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{\displaystyle-\frac{t}{\tau}}`;
 const sum=t`i_k=i_p+i_a`;
 function aside(row,title,body){
@@ -87,8 +86,8 @@ function instantRows(key,b,ik,r,x,phi){
   const ip=expression[0].replace('i(t)','i_p(t)');
   const ia=expression[1].replace(t`\qquad+`,t`i_a(t)\approx`);
   const phase=value(one(b,t`\delta=`).split('=')[2]);
-  const rotation=one(b,t`\theta=`);
-  const [,frequency,seconds]=rotation.split('=')[2].match(/[\d.]+/g);
+  const rotation=one(b,t`360^\circ ft=`);
+  const [,frequency,seconds]=rotation.split('=')[1].match(/[\d.]+/g);
   const turn=value(rotation);
   const ms=+seconds*1000;
   const w=2*frequency;
@@ -109,7 +108,7 @@ function instantRows(key,b,ik,r,x,phi){
       ],moment+' · הגדרות הזוויות'),'מהשאלה ומסעיף א׳','זווית ההתחלה של הגל','')
     ],`בשתי השורות נתחיל ב־<bdi>−${start}°</bdi>.`);
     case 'periodic':return finish([
-      formula(step('periodic','מוצאים את השורה ״רכיב זרם קצר מחזורי״','בסינוס מוסיפים לזווית ההתחלה את הסיבוב שעבר בזמן <bdi>t</bdi>. בחרו <bdi>DEG</bdi> במחשבון.',[sine],periodic),'בנוסחאון'),
+      formula(step('periodic','מוצאים את השורה ״רכיב זרם קצר מחזורי״','בסינוס מוסיפים לזווית ההתחלה את הסיבוב שעבר בזמן <bdi>t</bdi>. בחרו <bdi>DEG</bdi> במחשבון.',[one(b,'i_p=')],periodic),'בנוסחאון'),
       formula(step('time','מה מציבים במקום ω?','התדר חסר בשאלה, לכן נניח <bdi>50 Hz</bdi>. בכל שנייה הגל משלים 50 סיבובים. הגורם בנוסחאון ממיר מרדיאנים למעלות.',[
         t`\omega=2\pi f=2\pi\cdot${frequency}=${w}\pi\ \mathrm{rad/s}`,
         t`${sweep}=${w}\pi t\cdot\frac{360}{2\pi}`,t`=${speed}^\circ t`

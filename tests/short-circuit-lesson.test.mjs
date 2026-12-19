@@ -44,7 +44,7 @@ test('Summer B Q4 links to the written solution and recorded private player',()=
   assert.deepEqual(question.original,[{page:5,width:1021,height:1366}]);
   assert.equal(question.topic,'fault');
   const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources).map(r=>r.href);
-  for(const q of ['זרם הלם','רכיב דועך','רכיב זרם ישר זמני','תרגיל 4 קייץ מועד ב 2026','שאלה 4 קיץ 2026 ב']){
+  for(const q of ['זרם הלם','רכיב דועך','רכיב מחזורי','רכיב זרם ישר זמני','תרגיל 4 קייץ מועד ב 2026','שאלה 4 קיץ 2026 ב']){
     assert.equal(find(q)[0],route);
   }
   assert.equal(find('שיעור פרטי 4')[0],'#/power-systems/4/first-steps');

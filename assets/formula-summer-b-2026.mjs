@@ -178,27 +178,35 @@ export function summerB26Proofs(helpers) {
         r`e^{-\tau/\tau}=e^{-1}\approx0.367879`)));
 
   add([
-    [4, r`\delta=\alpha-\varphi=45^\circ-75.81^\circ=-30.81^\circ`],
-    [4, r`\theta=360^\circ ft=360^\circ\cdot50\cdot0.015=270^\circ`]
+    [4, r`\delta=\alpha-\varphi_K=45^\circ-75.81^\circ=-30.81^\circ`],
+    [4, r`\omega t\cdot\frac{360}{2\pi}=2\pi ft\cdot\frac{360}{2\pi}=360^\circ ft`]
   ], card(book + '11 · זווית התחלת הקצר והזרם המחזורי',
     step('מוצאים את זווית ההתחלה של הזרם',
       'המתח מתחיל בזווית אלפא השווה ל־45 מעלות. הזרם המחזורי מפגר אחריו בזווית העכבה. מחסרים את זווית הפיגור פעם אחת ומסמנים את התוצאה בדלתא.',
-      r`\delta=\alpha-\varphi=45^\circ-75.813753^\circ=-30.813753^\circ`) +
+      r`\delta=\alpha-\varphi_K=45^\circ-75.813753^\circ=-30.813753^\circ`) +
     step('מוסיפים את הזווית שנצברה בזמן',
-      'תדר הוא מספר מחזורים בשנייה וכל מחזור הוא 360 מעלות. תחילה ממירים 15 מילישניות ל־0.015 שנייה. 270 מעלות הן שלושה רבעים של מחזור בתדר 50 הרץ.',
+      'הזמן הנתון הוא 0.015 שנייה. מציבים את התדירות הזוויתית ומצמצמים את הגורם המשותף במונה ובמכנה. 270 מעלות הן שלושה רבעים של מחזור בתדר 50 הרץ.',
       r`t=15\cdot10^{-3}=0.015\,\mathrm s`,
-      r`\theta=360^\circ ft=360^\circ\cdot50\cdot0.015=270^\circ`,
-      r`\theta+\delta\approx239.186247^\circ`)));
+      r`\omega=2\pi f`,
+      r`\omega t\cdot\frac{360}{2\pi}=2\pi ft\cdot\frac{360}{2\pi}=360^\circ ft`,
+      r`360^\circ ft=360^\circ\cdot50\cdot0.015=270^\circ`,
+      r`270^\circ+\delta\approx239.186247^\circ`)));
 
   add([
-    [4, r`i_p=\sqrt2 I_k\sin(\theta+\delta)`],
+    [4, r`i_p=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`],
     [4, r`i_a=-\sqrt2 I_k\sin(\delta)e^{-t/\tau}`],
     [4, r`i=i_p+i_a\approx-972.9\ \mathrm A`],
     [4, r`i(t)\approx1383.567\sin(18000^\circ t-30.814^\circ)`]
   ], card(book + '11 · רכיב מחזורי וא־מחזורי; עמ׳ 13 · קבוע הזמן',
     step('כותבים את החלק הסינוסי',
-      'כאן המתח מוגדר כסינוס, הזוויות במעלות והזמן בשניות. מכפילים את הזרם היעיל בשורש שתיים לקבלת משרעת. זווית העכבה מופחתת מזווית המתח.',
-      r`i_p(t)=\sqrt2 I_k\sin(360^\circ ft+\alpha-\varphi)=\sqrt2 I_k\sin(360^\circ ft+\delta)`) +
+      'כאן המתח מוגדר כסינוס, הזוויות במעלות והזמן בשניות. מכפילים את הזרם היעיל בשורש שתיים לקבלת משרעת. מציבים את התדירות הזוויתית ומצמצמים את הגורם 2π. לזווית שהצטברה מוסיפים את הפרש הזוויות, המסומן בהמשך בדלתא.',
+      r`i_p=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`,
+      r`\omega=2\pi f,\qquad t=0.015\,\mathrm s`,
+      r`\omega t\cdot\frac{360}{2\pi}=2\pi ft\cdot\frac{360}{2\pi}=360^\circ ft`,
+      r`360^\circ ft=360^\circ\cdot50\cdot0.015=270^\circ`,
+      r`\alpha-\varphi_K\approx45^\circ-75.81^\circ=-30.81^\circ`,
+      r`i_p\approx978.33\cdot\sqrt2\sin(270^\circ-30.81^\circ)`,
+      r`i_p\approx-1188.3\,\mathrm A`) +
     step('מקיימים את תנאי ההתחלה',
       'הפתרון מניח זרם זניח לפני הקצר. זרם בהשראות אינו קופץ, ולכן ברגע אפס הסכום צריך להיות אפס. לרכיב הדועך יש מקדם C שיבטל בדיוק את ערך הסינוס ההתחלתי; מכאן סימן המינוס.',
       r`i_a(t)=Ce^{-t/\tau}`,
