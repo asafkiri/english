@@ -402,7 +402,24 @@
     }
   }
 
+  async function narratedNetwork(article, launch) {
+    const existing = article.querySelector('#network-listening');
+    if (existing) { existing.scrollIntoView({block:'start'}); return; }
+    const {networkLesson, controls} = await import('./podcast/spring26-network.mjs?v=1');
+    if (!article.isConnected) return;
+    const parts = [{file:'audio/exams/2026-spring-b-1.m4a', title:'אביב 2026 ב׳ · שאלה 1', art:true, track:networkLesson(article)}];
+    launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
+    const box = launch.nextElementSibling;
+    stopListening = setupPodcast(box, '2026-spring-b-1', parts);
+    controls(box, article, parts[0].track);
+    box.style.scrollMarginTop = 'calc(var(--header-h) + 6px)';
+    launch.hidden = true;
+    launch.style.display = 'none';
+    box.scrollIntoView({block:'start'});
+  }
+
   const examLessonLoaders = {
+    '2026-spring-b-1': async () => narratedNetwork,
     '2026-summer-a-1': async () => (await import('./neutral-intro.mjs?v=star1')).openNeutralQuestion,
     '2026-summer-a-2': async () => (await import('./dual-feed-intro.mjs?v=1')).openDualFeedLesson,
     '2026-summer-a-3': async () => (await import('./fault-chain-intro.mjs?v=max1')).openFaultChainLesson,
@@ -426,7 +443,7 @@
     const launch = document.createElement('button');
     launch.type = 'button';
     launch.className = 'fault-launch';
-    launch.setAttribute('aria-haspopup', 'dialog');
+    if (guide.id !== '2026-spring-b-1') launch.setAttribute('aria-haspopup', 'dialog');
     launch.innerHTML = `<svg class="fault-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 L20 12 L6 20 Z"/></svg>
       <span class="fault-invite"><strong>שיעור פרטי</strong><span>${esc(guide.summary)}</span></span>`;
     article.querySelector('.bank-original').before(launch);
@@ -1234,7 +1251,7 @@
       try {
         const { mount, timeline } = await import('./podcast/player.mjs?v=9');
         if (revision !== request) return;
-        const track = await timeline(parts[part].art);
+        const track = parts[part].track ?? await timeline(parts[part].art);
         if (revision !== request || !el.isConnected) return;
         drawing = mount(panel, audio, track, parts.length === 1 ? parts[0].title : parts[part].label, stayWide);
       } catch (e) {
