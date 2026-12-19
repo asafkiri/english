@@ -30,7 +30,7 @@ function overlay(viewer,marks,sizes){
  viewer.querySelector('[data-close]').before(button);
 }
 export async function guide(card,n,season='b',term='spring'){
- const name=term==='summer'&&season==='a'?({1:'neutral-summer-a',2:'dual-feed-summer-a'})[n]:season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a',7:'kelvin-a',8:'regulations-a'})[n]:modules[n];
+ const name=term==='summer'&&season==='a'?({1:'neutral-summer-a',2:'dual-feed-summer-a',3:'breakers-summer-a',4:'line-t-summer-a',5:'transformer-summer-a',6:'cables-summer-a',7:'road-summer-a',8:'regulations-summer-a'})[n]:season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a',7:'kelvin-a',8:'regulations-a'})[n]:modules[n];
  const content=await import('./'+name+'.mjs');
  const {rows,draw,sections,marks,sizes}=content;
  const model=content.prepare?.(card);

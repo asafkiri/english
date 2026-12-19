@@ -19,7 +19,7 @@ for(const piece of bank[0].solution.split('<details class="worked-part">').slice
  };
 }
 const models=[modelForParts(neutralParts),readNetwork(dualParts)];
-for(const [n,name,end] of [[1,'neutral-summer-a',890.972],[2,'dual-feed-summer-a',1679.499]]){
+for(const [n,name,end] of [[1,'neutral-summer-a',890.972],[2,'dual-feed-summer-a',1679.499],[3,'breakers-summer-a',1134.457],[4,'line-t-summer-a',1212.894],[5,'transformer-summer-a',1088.644],[6,'cables-summer-a',1749.53],[7,'road-summer-a',1052.769],[8,'regulations-summer-a',1414.722]]){
  test('Summer A 2026 narration · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-summer-a-'+n).length,1);

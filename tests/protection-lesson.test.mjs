@@ -29,14 +29,15 @@ const groups=chapters.map(ch=>lessonRows(ch,parts,host).rows);
 const rows=groups.flat(),byView=Object.fromEntries(rows.map(r=>[r.view,r]));
 const art=view=>visualMarkup(byView[view],images);
 
-test('Summer A Q8 links to the written solution without a private player',()=>{
+test('Summer A Q8 links to the written solution and the narrated player',()=>{
   const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
   assert.deepEqual(exercises.map(x=>x.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,0);
+  assert.equal(examLessons.filter(x=>x.id===id).length,1);
+  assert.ok(globalThis.studySearch.destinations('קריינות קיץ 2026 מועד א שאלה '+id.split('-').at(-1),topics,null,examLessons,examResources).some(x=>x.href===route+'?lesson=1'));
   assert.ok(read('exams/2026/summer-a/8/index.html').includes(route+'"'));
   const find=s=>globalThis.studySearch.destinations(s,topics,null,examLessons,examResources).map(x=>x.href);
   for(const term of ['קייץ מועד א 2026 שאלה 8','קיץ 2026 א תרגיל 8','קיץ מועד א 2026 שאלה מספר 8'])
-    assert.deepEqual(find(term),[route],term);
+    assert.equal(find(term)[0],route,term);
   for(const term of ['סליל פטרסן','דרגת שנאי','נתק PEN','התקנה ללא מובל','תקנה 71'])assert.equal(find(term)[0],route,term);
   assert.equal(find('קיץ 2026 מועד ב שאלה 8')[0],'#/exams/2026/summer-b/8');
   assert.equal(find('שיעור פרטי 8')[0],'#/power-systems/8/first-steps');

@@ -22,10 +22,11 @@ const sections={א:'start groups total choose',ב:'rating tables pair trio',ג:'
 const guides=chapters.map(chapter=>lessonRows(chapter,null,host).rows);
 const rows=guides.flat(), byView=Object.fromEntries(rows.map(r=>[r.view,r]));
 
-test('Summer A Q5 links to the written solution without a private player',()=>{
+test('Summer A Q5 links to the written solution and the narrated player',()=>{
   const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
   assert.deepEqual(exercises.map(x=>x.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,0);
+  assert.equal(examLessons.filter(x=>x.id===id).length,1);
+  assert.ok(globalThis.studySearch.destinations('קריינות קיץ 2026 מועד א שאלה '+id.split('-').at(-1),topics,null,examLessons,examResources).some(x=>x.href===route+'?lesson=1'));
   assert.ok(read('exams/2026/summer-a/5/index.html').includes(route+'"'));
   const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources)[0]?.href;
   for(const term of ['קייץ מועד א 2026 שאלה 5','שאלה 5 קיץ 2026 א','מחסן קירור','הצעת הקבלן','שיטה ט״ו'])

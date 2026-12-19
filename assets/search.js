@@ -91,7 +91,7 @@ globalThis.studySearch = (() => {
       add('#/exams/search/' + terms.join(''), 'חיפוש לפי מספר שאלון ' + terms.join(''));
     }
     // A sitting or subject distinguishes an exam walkthrough from a numbered class.
-    if (!podcast && terms.some(t => !['פרטי','שאלה','תרגיל','מועד'].includes(t))) {
+    if ((!podcast || (narrated && question && tokens.some(t => /^20\d{2}$/.test(t)))) && terms.some(t => !['פרטי','שאלה','תרגיל','מועד'].includes(t))) {
       // Prefer a complete keyword such as "טבלה 90.6" over matches in
       // unrelated fields (e.g. table 90.5 and the number of question 6).
       const exact = [], related = [];

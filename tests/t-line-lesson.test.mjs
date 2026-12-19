@@ -33,9 +33,10 @@ const scenes={
 };
 const byKey=Object.fromEntries(chapters.map(ch=>[ch.key,lessonRows(ch,parts).rows]));
 const all=Object.values(byKey).flat();
-test('Summer A Q4 links to the written solution without a private player',()=>{
+test('Summer A Q4 links to the written solution and the narrated player',()=>{
   const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
-  assert.equal(examLessons.filter(x=>x.id===id).length,0);
+  assert.equal(examLessons.filter(x=>x.id===id).length,1);
+  assert.ok(globalThis.studySearch.destinations('קריינות קיץ 2026 מועד א שאלה '+id.split('-').at(-1),topics,null,examLessons,examResources).some(x=>x.href===route+'?lesson=1'));
   assert.deepEqual(exercises.map(e=>e.id),[id]);
   assert.deepEqual(question.original,[{page:5,width:1770,height:1015}]);
   assert.equal(question.topic,'networks');

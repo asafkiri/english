@@ -31,10 +31,11 @@ const groups=chapters.map(ch=>lessonRows(ch,parts).rows);
 const rows=groups.flat(),byView=Object.fromEntries(rows.map(step=>[step.view,step]));
 const art=view=>visualMarkup(byView[view],image,chapters[0]);
 
-test('Summer A Q6 links to the written solution without a private player',()=>{
+test('Summer A Q6 links to the written solution and the narrated player',()=>{
   const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
   assert.deepEqual(exercises.map(x=>x.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,0);
+  assert.equal(examLessons.filter(x=>x.id===id).length,1);
+  assert.ok(globalThis.studySearch.destinations('קריינות קיץ 2026 מועד א שאלה '+id.split('-').at(-1),topics,null,examLessons,examResources).some(x=>x.href===route+'?lesson=1'));
   assert.ok(read('exams/2026/summer-a/6/index.html').includes(route+'"'));
   const find=s=>globalThis.studySearch.destinations(s,topics,null,examLessons,examResources)[0]?.href;
   for(const term of ['קייץ מועד א 2026 שאלה 6','קיץ 2026 א שאלה 6','כבלים טמונים באדמה','טבלה 90.6','שיטה ל״א','ריבית ופחת'])
