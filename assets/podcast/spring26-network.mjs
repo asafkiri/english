@@ -215,17 +215,18 @@ export function controls(box,article,track){
   const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.cssText='padding:7px 11px;font-size:.93rem;background:#eff7ff;color:#13324d';b.textContent=name;b.onclick=action;row.append(b);return b;
  };
  const index=()=>locate(track.cues,audio.currentTime);
- const jump=i=>{audio.pause();waiting=0;audio.currentTime=track.cues[Math.max(0,Math.min(script.length-1,i))][0]};
+ const jump=i=>{audio.pause();waiting=0;audio.currentTime=track.cues[Math.max(0,Math.min(track.cues.length-1,i))][0]};
  button('חזרה',()=>jump(index()-1));
  const next=button('המשך',()=>{if(waiting){audio.currentTime=waiting;waiting=0;next.textContent='המשך';audio.play()}else jump(index()+1)});
  next.style.cssText='padding:7px 18px;background:#067564;color:white';
  button('מהתחלה',()=>jump(0));
- const paper=button('השאלה המלאה',()=>{audio.pause();mark(openQuestion(stage,article,paper),script[index()][0])});
+ const paper=button('השאלה המלאה',()=>{audio.pause();(track.markPaper ?? mark)(openQuestion(stage,article,paper),track.cues[index()][2])});
  button('פתרון מלא',()=>{audio.pause();if(stage.classList.contains('pod-wide'))stage.querySelector('.pod-size').click();const answer=article.querySelector('.bank-answer');answer.open=true;answer.scrollIntoView({block:'start'})});
  let waiting=0,stop=Infinity;
  const manual=button('עצירה בין שלבים ✓',()=>{manual.setAttribute('aria-pressed',String(!enabled()));manual.textContent=enabled()?'עצירה בין שלבים ✓':'נגינה רציפה';arm()});
  const enabled=()=>manual.getAttribute('aria-pressed')==='true';
  manual.setAttribute('aria-pressed','true');
+ track.review?.(stage,audio,track,index);
  function arm(){waiting=0;next.textContent='המשך';stop=enabled()?track.cues[index()+1]?.[0]??Infinity:Infinity}
  let raf;
  function watch(){

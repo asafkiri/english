@@ -405,12 +405,16 @@
   async function narratedNetwork(article, launch) {
     const existing = article.querySelector('#network-listening');
     if (existing) { existing.scrollIntoView({block:'start'}); return; }
-    const {networkLesson, controls} = await import('./podcast/spring26-network.mjs?v=1');
+    const {networkLesson, controls} = await import('./podcast/spring26-network.mjs?v=2');
     if (!article.isConnected) return;
-    const parts = [{file:'audio/exams/2026-spring-b-1.m4a', title:'אביב 2026 ב׳ · שאלה 1', art:true, track:networkLesson(article)}];
+    const id = article.dataset.examQuestion;
+    const n = Number(id.split('-').at(-1));
+    const track = n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs')).guide(article,n);
+    if (!article.isConnected) return;
+    const parts = [{file:'audio/exams/'+id+'.m4a', title:'אביב 2026 ב׳ · שאלה '+n, art:true, track}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
     const box = launch.nextElementSibling;
-    stopListening = setupPodcast(box, '2026-spring-b-1', parts);
+    stopListening = setupPodcast(box, id, parts);
     controls(box, article, parts[0].track);
     box.style.scrollMarginTop = 'calc(var(--header-h) + 6px)';
     launch.hidden = true;
@@ -420,6 +424,10 @@
 
   const examLessonLoaders = {
     '2026-spring-b-1': async () => narratedNetwork,
+    '2026-spring-b-2': async () => narratedNetwork,
+    '2026-spring-b-3': async () => narratedNetwork,
+    '2026-spring-b-4': async () => narratedNetwork,
+    '2026-spring-b-5': async () => narratedNetwork,
     '2026-summer-a-1': async () => (await import('./neutral-intro.mjs?v=star1')).openNeutralQuestion,
     '2026-summer-a-2': async () => (await import('./dual-feed-intro.mjs?v=1')).openDualFeedLesson,
     '2026-summer-a-3': async () => (await import('./fault-chain-intro.mjs?v=max1')).openFaultChainLesson,
@@ -443,7 +451,7 @@
     const launch = document.createElement('button');
     launch.type = 'button';
     launch.className = 'fault-launch';
-    if (guide.id !== '2026-spring-b-1') launch.setAttribute('aria-haspopup', 'dialog');
+    if (!/^2026-spring-b-[1-5]$/.test(guide.id)) launch.setAttribute('aria-haspopup', 'dialog');
     launch.innerHTML = `<svg class="fault-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 L20 12 L6 20 Z"/></svg>
       <span class="fault-invite"><strong>שיעור פרטי</strong><span>${esc(guide.summary)}</span></span>`;
     article.querySelector('.bank-original').before(launch);
