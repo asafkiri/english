@@ -2575,3 +2575,49 @@ html.pod-open, .pod-open body { overflow:hidden }
 .book-organization-image img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .book-organization h2 { margin-top: 22px; }
 .book-organization li { margin-block: 5px; }
+
+/* The narrated exam is a single recording, with a persistent position in the question. */
+#station-audio { padding:12px; scroll-margin-top:calc(var(--header-h,70px) + 8px) }
+#station-audio > summary { list-style:none; padding:5px 2px; line-height:1.45 }
+#station-audio > summary::-webkit-details-marker { display:none }
+#station-audio .station-head { display:flex; gap:6px; align-items:center; justify-content:space-between; font-size:.92rem; color:var(--muted); margin:6px 0 9px }
+#station-audio .station-head .btn { padding:7px 10px; font-size:.95rem; flex:none }
+#station-player { margin:0; padding:0; box-shadow:none; border:none }
+#station-player h2 { display:none }
+#station-player .pod-art { margin-inline:0 }
+#station-player .pod-idea { color:#fff; display:grid; align-content:center; min-height:2.55em; margin:0 }
+#station-player .pod-drawing { margin:0 auto 6px; background:#0e2235; border-radius:12px }
+#station-player .pod-board { container-type:normal }
+#station-player .pod-explain { min-height:9.2rem; grid-template-columns:minmax(0,1fr); gap:4px }
+#station-player .pod-caption { grid-row:1; font-size:1rem; line-height:1.35 }
+#station-player .pod-source { grid-row:auto; font-size:.86rem; line-height:1.28 }
+#station-player .pod-source > a { padding:2px }
+#station-player .pod-source > div { text-wrap:pretty }
+#station-player .pod-source button { padding:2px }
+#station-player .pod-tools { margin-bottom:6px }
+.pod-sections { display:flex; gap:4px; justify-content:center; margin-bottom:4px }
+.pod-sections button { flex:1; padding:6px 2px; font:600 .94rem/1.2 var(--font); background:#152e44; color:#d6e8fa; border:1px solid transparent; border-radius:9px; cursor:pointer; min-height:39px }
+.pod-sections button[aria-pressed=true] { background:#64e6cc; color:#07263a }
+.pod-sections button:focus-visible { outline:2px solid #ffce77 }
+@media (min-width:640px) {
+  #station-player .pod-idea { min-height:1.85em }
+  #station-player .pod-source { font-size:.96rem }
+  #station-player .pod-caption { font-size:1.12rem }
+}
+@media (max-width:480px) {
+  #station-audio { padding:10px 8px }
+  #station-player .speeds { justify-content:center; gap:5px }
+  #station-player .speeds-label { display:none }
+  #station-player .pod-art { padding:6px }
+  #station-player .pod-idea { font-size:1.08rem }
+}
+@media (orientation:landscape) and (max-height:620px) {
+  #station-player .pod-wide .pod-art { display:grid; grid-template-columns:42% 1fr; grid-template-rows:auto 1fr; column-gap:8px; margin-bottom:4px }
+  #station-player .pod-wide .pod-board { grid-column:1/-1 }
+  #station-player .pod-wide .pod-drawing { max-height:calc(100dvh - 170px - env(safe-area-inset-bottom,0px)); margin:0 }
+  #station-player .pod-wide .pod-explain { min-height:0 }
+  #station-player .pod-wide .pod-idea { min-height:0 }
+  #station-player .pod-wide .pod-source { font-size:.83rem }
+  #station-player .pod-wide .pod-caption { font-size:.94rem }
+}
+@media print { #station-audio { display:none !important } }

@@ -507,8 +507,7 @@
         </section>` : parts.length ? podcastHtml(parts) : ''}
         ${lesson.narrated ? `<details class="card" id="station-audio" style="margin-bottom:14px">
           <summary style="cursor:pointer;font-weight:750;color:var(--teal)">▶ שיעור פרטי עם קריינות · ${esc(lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')}</summary>
-          <p>ליד כל נוסחה מופיע המקור שלה. לחיצה על מספר העמוד או על איור 3 עוצרת את הקריינות ופותחת את המקור.</p>
-          <button class="btn ghost" type="button" data-page disabled>השאלה המלאה</button>
+          <div class="station-head"><span>עקבו אחרי החצים או בחרו סעיף</span><button class="btn ghost" type="button" data-page disabled aria-haspopup="dialog">השאלה המלאה</button></div>
         </details>` : ''}
         <div class="lesson-body">${data.body}</div>
         ${here.length ? conceptsHtml(here, data) : ''}
@@ -621,8 +620,25 @@
       root.querySelector('#station-demo')?.insertAdjacentHTML('beforebegin',
         '<a class="btn ghost" href="#/power-systems/8/station-audio">פתרון עם קריינות והמחשות</a> ');
       const stopPodcast = stopListening;
+      // Hide the floating contents button only while it would cover this player.
+      const floating = app.querySelector('.nav-fab');
+      function avoidOverlap() {
+        if (!floating) return;
+        const area = box.getBoundingClientRect(), button = floating.getBoundingClientRect();
+        floating.style.visibility = box.open && area.top < button.bottom && area.bottom > button.top ? 'hidden' : '';
+      }
+      const watchBox = new ResizeObserver(avoidOverlap);
+      watchBox.observe(box);
+      window.addEventListener('scroll', avoidOverlap, {passive:true});
+      window.addEventListener('resize', avoidOverlap);
       let stopGuide;
-      stopListening = () => { stopGuide?.(); stopPodcast?.(); };
+      stopListening = () => {
+        watchBox.disconnect();
+        window.removeEventListener('scroll', avoidOverlap);
+        window.removeEventListener('resize', avoidOverlap);
+        stopGuide?.();
+        stopPodcast?.();
+      };
       root.addEventListener('play', event => {
         if (event.target.matches('audio')) root.querySelectorAll('audio').forEach(other => {
           if (other !== event.target) other.pause();
@@ -636,7 +652,7 @@
         const tracks = audioParts(lesson.narrated);
         box.insertAdjacentHTML('beforeend', podcastHtml(tracks, 'station-player', 'פתרון מודרך'));
         const player = box.querySelector('#station-player');
-        stopGuide = setupPodcast(player, key + '.station', tracks);
+        stopGuide = setupPodcast(player, key + '.station2023', tracks);
         button.disabled = !card.querySelector('.bank-original img');
         button.onclick = async () => {
           player.querySelector('audio').pause();
@@ -1213,7 +1229,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline } = await import('./podcast/player.mjs?v=7');
+        const { mount, timeline } = await import('./podcast/player.mjs?v=8');
         if (revision !== request) return;
         const track = await timeline(parts[part].art);
         if (revision !== request || !el.isConnected) return;
