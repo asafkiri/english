@@ -51,14 +51,14 @@ const scenes={
     rcd:'balanced leak bank40 bank41 review'
   }
 };
-test('Summer B Q7 links to the written solution without a private player',()=>{
+test('Summer B Q7 links to the written solution and recorded player',()=>{
   assert.deepEqual(exercises.map(e=>e.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,0);
+  assert.equal(examLessons.filter(x=>x.id===id).length,1);
   assert.deepEqual(question.original,[{page:8,width:1080,height:1021}]);
   assert.equal(question.topic,'earthing');
   const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources).map(r=>r.href);
   for(const q of ['תרגיל 7 קייץ מועד ב 2026','שאלה 7 קיץ 2026 ב','איפוס ומתח מגע','נתק בחיבור האיפוס']){
-    assert.equal(find(q)[0],route,q);
+    assert.ok([route,route+'?lesson=1'].includes(find(q)[0]),q);
   }
   assert.equal(find('שיעור פרטי 7')[0],'#/power-systems/7/first-steps');
   assert.ok(!find('קיץ 2026 מועד א שאלה 7').includes(route));

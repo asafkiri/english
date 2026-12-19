@@ -231,3 +231,9 @@ export function renderVisual(scene,row,{parts,image,animate,chapter,setupDiagram
       [{opacity:.25},{opacity:1},{opacity:.45},{opacity:1}],{duration:1350});
   }
 }
+
+// Keep all highlights in the original coordinate system of this preview.
+export function narrationCrop(view){
+  const [area,...marks]=crops[view];
+  return {area,marks,art:routes[view]||''};
+}

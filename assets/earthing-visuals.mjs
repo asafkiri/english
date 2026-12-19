@@ -267,3 +267,13 @@ export function renderVisual(scene,row,{parts,image,animate,chapter,setupDiagram
   scene.querySelector('rect[stroke="#bf6500"],:scope > svg rect:last-of-type')?.animate(
     [{opacity:.25},{opacity:1},{opacity:.4},{opacity:1}],{duration:1500});
 }
+
+// Narrated view uses the same original scan coordinates and routes.
+export function narrationCrop(view){
+  if(/^part[1-9]$/.test(view)){
+    const i=+view.at(-1)-1;
+    return {area:partBoxes[i],marks:[anchors[i]],art:partPaths[i]};
+  }
+  const [area,...marks]=crops[view];
+  return {area,marks,art:layers[view]||''};
+}

@@ -59,13 +59,13 @@ const scenes={
   }
 };
 
-test('Summer B Q8 links to the written solution without a private player',()=>{
+test('Summer B Q8 links to the written solution and recorded player',()=>{
   assert.deepEqual(exercises.map(e=>e.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,0);
+  assert.equal(examLessons.filter(x=>x.id===id).length,1);
   assert.equal(question.topic,'protection');
   const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources).map(r=>r.href);
   for(const q of ['תרגיל 8 קייץ מועד ב 2026','שאלה 8 קיץ 2026 ב','נגד פריקה','הגנת המשאבות','חניון משותף']){
-    assert.equal(find(q)[0],route,q);
+    assert.ok([route,route+'?lesson=1'].includes(find(q)[0]),q);
   }
   assert.equal(find('שיעור פרטי 8')[0],'#/power-systems/8/first-steps');
   assert.ok(!find('קיץ 2026 מועד א שאלה 8').includes(route));

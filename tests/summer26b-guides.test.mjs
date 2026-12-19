@@ -9,10 +9,13 @@ import * as short from '../assets/podcast/s26/short-summer-b.mjs';
 import * as payback from '../assets/podcast/s26/payback-summer-b.mjs';
 import * as feeders from '../assets/podcast/s26/feeders-summer-b.mjs';
 
+import * as earthing from '../assets/podcast/s26/earthing-summer-b.mjs';
+import * as mixed from '../assets/podcast/s26/mixed-summer-b.mjs';
+
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
 const lessons=JSON.parse(read('content/catalog.json')).examLessons;
-for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.641],[4,short,816.019],[5,payback,1255.178],[6,feeders,904.254]]){
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.641],[4,short,816.019],[5,payback,1255.178],[6,feeders,904.254],[7,earthing,1099.766],[8,mixed,924.247]]){
  test('Summer B 2026 · recorded walkthrough '+n,()=>{
   const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
   const {original,solution}=bank[n-1];
@@ -25,10 +28,10 @@ for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.64
   assert.ok(Math.abs(mp4.readUInt32BE(header+20)/mp4.readUInt32BE(header+16)-duration)<.08);
   assert.deepEqual(sizes,original.map(p=>[p.width,p.height]));
   assert.equal(rows[0][0],0);
-  assert.equal(notes.length,n===3?3:4);
+  assert.equal(notes.length,n===3?3:n===8?5:4);
   const ids=rows.map(r=>r[1]);
   assert.equal(new Set(ids).size,rows.length);
-  assert.deepEqual(sections.map(s=>s[0]),n===3?['intro','a','b','c','summary']:['intro','a','b','c','d','summary']);
+  assert.deepEqual(sections.map(s=>s[0]),n===3?['intro','a','b','c','summary']:n===8?['intro','a','b','c','d','e','summary']:['intro','a','b','c','d','summary']);
   const starts=sections.map(([id])=>ids.indexOf(id));
   assert.ok(starts.every((k,i)=>k>=0&&(!i||k>starts[i-1])));
   for(const key of Object.keys(quizzes))assert.ok(ids.includes(key));
@@ -52,7 +55,7 @@ for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.64
     const layer=solution.split('<g data-layer="'+view.slice(0,2)+'"')[1].split('</g>')[0];
     assert.ok(layer.match(/<path /g).length>=Number(view[3]));
    }else for(const t of [0,.7,60]){
-    const frame=()=>draw(key,t,['scan.webp'],{parts});
+    const frame=()=>draw(key,t,original.map(()=> 'scan.webp'),{parts});
     assert.doesNotMatch(frame(),/undefined|NaN|Infinity/,key);
     assert.equal(frame(),frame(),key);
    }
@@ -93,4 +96,16 @@ test('Summer B Q5–6 maintain the distinctions emphasized by the recording',()=
  assert.match(feeders.draw('voltage',60,[],{}),/396.60 V/);
  assert.match(feeders.draw('verify',60,[],{}),/0.9361/);
  assert.equal(at(feeders,807)[1],'wireRule');
+});
+
+test('Last Summer B recordings preserve the earthing and capacitor qualifications',()=>{
+  const at=(track,t)=>track.rows.findLast(row=>row[0]<=t);
+  assert.equal(at(earthing,794.1)[4],'8');
+  assert.equal(at(earthing,819.1)[4],'9');
+  assert.match(earthing.rows.find(r=>r[1]==='bound')[3],/השוויון/);
+  assert.match(earthing.rows.find(r=>r[1]==='open')[3],/האפס/);
+  assert.match(mixed.rows.find(r=>r[1]==='rounding')[3],/50.09 V/);
+  assert.match(mixed.rows.find(r=>r[1]==='distance')[3],/אין נתון/);
+  assert.deepEqual(mixed.marks('answerE').map(([p])=>p),[2]);
+  assert.deepEqual(mixed.marks('answerD').map(([p])=>p),[1]);
 });
