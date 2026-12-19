@@ -29,10 +29,11 @@ function overlay(viewer,marks,sizes){
  };
  viewer.querySelector('[data-close]').before(button);
 }
-export async function guide(card,n,season='b',term='spring'){
+export async function guide(card,n,season='b',term='spring',year=2026){
+ const summer25=year===2025&&term==='summer'&&season==='b';
  const summerB=term==='summer'&&season==='b';
  const name=summerB?({1:'pi-summer-b',2:'hall-summer-b',3:'ring-summer-b',4:'short-summer-b',5:'payback-summer-b',6:'feeders-summer-b',7:'earthing-summer-b',8:'mixed-summer-b'})[n]:term==='summer'&&season==='a'?({1:'neutral-summer-a',2:'dual-feed-summer-a',3:'breakers-summer-a',4:'line-t-summer-a',5:'transformer-summer-a',6:'cables-summer-a',7:'road-summer-a',8:'regulations-summer-a'})[n]:season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a',7:'kelvin-a',8:'regulations-a'})[n]:modules[n];
- const content=await import('./'+name+'.mjs');
+ const content=summer25?await import('../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=1'):await import('./'+name+'.mjs');
  const {rows,draw,sections,marks,sizes}=content;
  const model=content.prepare?.(card);
  const images=[...card.querySelectorAll('.bank-original .bank-page img')].map(img=>img.src);
@@ -46,7 +47,7 @@ export async function guide(card,n,season='b',term='spring'){
    if(!f||!/^\d+(:\d+)?$/.test(f))return f;
    const [start,end=start]=f.split(':').map(Number);
    const selected=lines.slice(start,end+1).map((line,i)=>content.layoutLine?.(line,start+i)??line);
-   if((season==='a'||summerB)&&selected.length>1)return '\\begin{gathered}'+selected.join('\\\\')+'\\end{gathered}';
+   if((season==='a'||summerB)&&(selected.length>1||summer25&&selected[0]?.includes('\\\\')))return '\\begin{gathered}'+selected.join('\\\\')+'\\end{gathered}';
    return selected.join('');
   },
   commonScene:(_,id,t)=>draw(id,card.querySelector('#network-listening audio')?.paused?60:t,images,model),

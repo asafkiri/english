@@ -409,10 +409,10 @@
     if (!article.isConnected) return;
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
-    const season = id.split('-')[2], term = id.split('-')[1];
-    const track = term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=11')).guide(article,n,season,term);
+    const [year, term, season] = id.split('-');
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=12')).guide(article,n,season,term,Number(year));
     if (!article.isConnected) return;
-    const parts = [{file:'audio/exams/'+id+'.m4a', title:(term==='summer'?'קיץ':'אביב')+' 2026 '+(season==='a'?'א׳':'ב׳')+' · שאלה '+n, art:true, track}];
+    const parts = [{file:'audio/exams/'+id+'.m4a', title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+' · שאלה '+n, art:true, track}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
     const box = launch.nextElementSibling;
     stopListening = setupPodcast(box, id, parts);
@@ -424,6 +424,15 @@
   }
 
   const examLessonLoaders = {
+    '2025-summer-b-1': async () => narratedNetwork,
+    '2025-summer-b-2': async () => narratedNetwork,
+    '2025-summer-b-3': async () => narratedNetwork,
+    '2025-summer-b-4': async () => narratedNetwork,
+    '2025-summer-b-5': async () => narratedNetwork,
+    '2025-summer-b-6': async () => narratedNetwork,
+    '2025-summer-b-7': async () => narratedNetwork,
+    '2025-summer-b-8': async () => narratedNetwork,
+
     '2026-spring-a-1': async () => narratedNetwork,
     '2026-spring-a-2': async () => narratedNetwork,
     '2026-spring-a-3': async () => narratedNetwork,
