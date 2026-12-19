@@ -23,7 +23,7 @@ export function bars(data,t,max){
   let out='',step=390/data.length;
   data.forEach(([label,value,amount,color],i)=>{
     const y=18+i*step;
-    out+=text(34,y+31,label,color,32,'start')+text(678,y+31,value,pale,32,'end')
+    out+=text(34,y+31,label,color,32,/[א-ת]/.test(label)?'end':'start')+text(678,y+31,value,pale,32,/[א-ת]/.test(value)?'start':'end')
       +box(36,y+54,640,24)+box(36,y+54,640*amount/max*lerp(t,.28*i,1.4),24,color);
   });
   return out;

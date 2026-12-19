@@ -3,6 +3,7 @@ const modules={2:'coil',3:'taps',4:'breakers',5:'short',6:'light',7:'saving',8:'
 const laws={182:'תקנה 13 · מעגלי מאור',193:'תקנה 44 · חיבור קבל',392:'טבלה 90.3 · נחושת',179:'תקנה 7',267:'תקנה 57(א)',118:'תקנה 3',120:'תקנה 6(2)',122:'תקנה 13',123:'תקנה 13(ג)',192:'תקנות מעגלים סופיים · תקנה 39(א)–(ג)',372:'תקנה 6(א) וטבלת זרם הבדיקה · עמ׳ 372–373',375:'תקנה 10 · זמן ניתוק',376:'תקנה 10 · מקדם החומר והבידוד',380:'טבלה 1 · אוויר',382:'טבלה 4 · שורה 4',395:'טבלה 90.7 · נחושת, תלת־מופעי',398:'שיטת התקנה י״ד','375ב':'תקנה 9(ב) · כושר הפסקה'};
 function reference(page,h){
  if(!page)return null;
+ if(typeof page==='object')return page;
  if(!page.startsWith('§'))return {page:Number(page),topic:h,detail:'נוסחאות ונתוני עזר'};
  const key=page.slice(1);
  if(key==='41')return {topic:'ספר אמות המידה · יולי 2024',detail:'אמת מידה 41(ב) · עמ׳ 368–369'};
@@ -28,19 +29,23 @@ function overlay(viewer,marks,sizes){
  };
  viewer.querySelector('[data-close]').before(button);
 }
-export async function guide(card,n){
- const {rows,draw,sections,marks,sizes}=await import('./'+modules[n]+'.mjs');
+export async function guide(card,n,season='b'){
+ const name=season==='a'?({1:'road-a',2:'energy-a'})[n]:modules[n];
+ const content=await import('./'+name+'.mjs');
+ const {rows,draw,sections,marks,sizes}=content;
  const images=[...card.querySelectorAll('.bank-original .bank-page img')].map(img=>img.src);
  const lines=workedLines(card.querySelector('.worked-example')).map(l=>l.replace(/\\textcolor\{#\w+\}/g,''));
  return {
-  review:(stage,audio,track,index)=>review(stage,audio,track,n,index),
+  review:(stage,audio,track,index)=>review(stage,audio,track,n,index,content.quizzes,content.notes),
   sections:sections.map(([id,h])=>[rows.find(r=>r[1]===id)[0],h]),
   chapters:rows.map(([s,,h])=>[s,h]),
   cues:rows.map(([s,id,h,d,f,page])=>[s,'exam26',id,h,d,f,reference(page,h)]),
   lessonFormula(f){
    if(!f||!/^\d+(:\d+)?$/.test(f))return f;
    const [start,end=start]=f.split(':').map(Number);
-   return lines.slice(start,end+1).join('');
+   const selected=lines.slice(start,end+1);
+   if(season==='a'&&selected.length>1)return '\\begin{gathered}'+selected.join('\\\\')+'\\end{gathered}';
+   return selected.join('');
   },
   commonScene:(_,id,t)=>draw(id,card.querySelector('#network-listening audio')?.paused?60:t,images),
   markPaper:(viewer,id)=>overlay(viewer,marks(id),sizes)
@@ -66,7 +71,7 @@ const quizzes={
  4:{324:['מה מכפילים ב־6.5?','זרם המנוע','דירוג המפסק','המכפיל הוא נתון של המנוע.'],504:['איך חוזרים מזרם מתוקן לזרם טבלה?','כופלים','מחלקים','הכפל במקדם מבוצע בדרך מטבלת ההעמסה לתנאי השטח.',1],651:['לאיזה ערך משווים את העומס?','200 A','250 A','משווים לכוונון התרמי בפועל.'],849:['מי צריך לסיים את הניתוק קודם?','הראשי','הענפי','ניתוק בענף משאיר את יתר המדחסים בפעולה.',1]},
  5:{322:['איזו שורה קוראים תחילה?','יחס','מקדם','המקדם נתון ולכן מחפשים את היחס מעליו.',1],434:['האם גם עכבת השנאי נחצית?','לא','כן','השנאי נמצא לפני הפיצול.'],668:['איזה חלק מהזרם עובר במקשר?','כולו','חצי','רק הזרם של הקו העליון עובר במקשר בדרך לקצר.',1],977:['מה עושים בשני הרכיבים באותו רגע?','מחברים עם סימן','כופלים במקדם ההלם','הרכיבים כבר מבטאים את הזרם באותו רגע.']}
 };
-function review(stage,audio,track,n,index){
+function review(stage,audio,track,n,index,questions=quizzes[n],results=notes[n]){
  const wrap=document.createElement('div');
  wrap.style.cssText='width:100%;text-align:center;font-size:.95rem';
  stage.append(wrap);
@@ -75,7 +80,7 @@ function review(stage,audio,track,n,index){
   const i=index();
   if(i===previous)return;
   previous=i;wrap.replaceChildren();
-  const [at,,phase]=track.cues[i],q=quizzes[n][phase];
+  const [at,,phase]=track.cues[i],q=questions[phase];
   if(q){
    const title=document.createElement('strong'),reply=document.createElement('div');
    reply.setAttribute('role','status');title.textContent=q[0];wrap.append(title,document.createElement('br'));
@@ -91,7 +96,7 @@ function review(stage,audio,track,n,index){
   if(done>0){
    const detail=document.createElement('details'),head=document.createElement('summary');
    head.textContent='מה כבר מצאנו?';detail.append(head);
-   notes[n].slice(0,done).forEach((v,j)=>{const line=document.createElement('p');line.textContent=track.sections[j+1][1]+' · '+v;detail.append(line)});
+   results.slice(0,done).forEach((v,j)=>{const line=document.createElement('p');line.textContent=track.sections[j+1][1]+' · '+v;detail.append(line)});
    wrap.append(detail);
   }
  }
