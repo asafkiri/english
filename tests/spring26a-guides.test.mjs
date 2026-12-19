@@ -5,7 +5,7 @@ import katex from '../assets/katex/katex.min.js';
 const file=p=>new URL('../'+p,import.meta.url);
 const bank=JSON.parse(readFileSync(file('content/exams/2026/spring-a.json')));
 const catalog=JSON.parse(readFileSync(file('content/catalog.json')));
-for(const [n,name,end] of [[1,'road-a',1629.275],[2,'energy-a',1054.06]]){
+for(const [n,name,end] of [[1,'road-a',1629.275],[2,'energy-a',1054.06],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',1667.843],[6,'short-a',1110.657]]){
  test('Spring A 2026 · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-spring-a-'+n).length,1);
@@ -37,4 +37,23 @@ test('independent optical and electrical calculations',()=>{
  const C=20000/(3*2*Math.PI*50*400**2);
  assert.equal((C*1e6).toFixed(2),'132.63');
  assert.ok(Math.sqrt(2)*400*Math.exp(-60/(180000*C))<50);
+});
+
+test('Spring A questions 3–6 · independent numeric checkpoints',()=>{
+ const I=[[65*.707,-65*Math.sqrt(1-.707**2)],[55000/(Math.sqrt(3)*400),-55000/(Math.sqrt(3)*400*.84)*Math.sqrt(1-.84**2)],[45000/(Math.sqrt(3)*400)*.82,-45000/(Math.sqrt(3)*400)*Math.sqrt(1-.82**2)]];
+ const A=[0,1].map(k=>I.reduce((s,v,j)=>s+v[k]*[125,95,75][j]/190,0));
+ const i0=(400-405)/Math.sqrt(3)/(190/(57*50));
+ assert.equal(i0.toFixed(2),'-43.30');
+ const seg=[[A[0]+i0,A[1]]];for(const i of I)seg.push(seg.at(-1).map((v,k)=>v-i[k]));
+ const L=[65,30,20,75],u=[400];seg.forEach((i,k)=>u.push(u.at(-1)-Math.sqrt(3)*L[k]*i[0]/(57*50)));
+ assert.equal(u.indexOf(Math.min(...u)),2);assert.equal(u[2].toFixed(2),'398.09');assert.ok(Math.abs(u[4]-405)<.0001);
+ assert.equal((seg.reduce((v,i,k)=>v+3*(i[0]**2+i[1]**2)*L[k]/2850,0)/1000).toFixed(2),'2.33');
+ const C=3*20*.16e-6,w=2*Math.PI*50,U=36000/Math.sqrt(3),Ik=3*w*C*U;
+ assert.equal(Ik.toFixed(2),'188.05');assert.equal((U/(w*(Ik+10))).toFixed(3),'0.334');
+ const drop=(10*2.3+3*3.5)/22,zt=.10*22**2/35,dt=6*zt/22,U0=163*.99*22/161;
+ assert.equal(drop.toFixed(3),'1.523');assert.equal(dt.toFixed(3),'0.377');assert.ok(U0/.925-dt-drop<22);assert.ok(U0/.90-dt-drop>22);
+ assert.equal((.60*1600/Math.sqrt(3)/.4/6).toFixed(2),'230.94');assert.ok(332*.85*.73<230.94&&383*.85*.73>230.94);
+ const Rt=15000*400**2/1600000**2*1000,Xt=Math.sqrt(6**2-Rt**2),Xb=.4+Xt,Rc=Rt+85/(57*6*150)*1000,Xc=Xb+.077*.085/6*1000;
+ const Ib=1.1*400/(Math.sqrt(3)*Math.hypot(Rt,Xb)),Ic=1.1*400/(Math.sqrt(3)*Math.hypot(Rc,Xc)),Ish=Math.sqrt(2)*1.35*Ic;
+ assert.equal(Ib.toFixed(2),'39.72');assert.equal(Ic.toFixed(2),'32.33');assert.equal(Ish.toFixed(2),'61.72');assert.equal(Math.round(1.76*Ish**2/15),447);
 });

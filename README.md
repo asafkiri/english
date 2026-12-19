@@ -253,3 +253,5 @@ node --test
 ### שיעורים מוקלטים — אביב 2026, מועד א׳
 
 [שאלה 1 — תאורת כביש](https://asafkiri.github.io/english/#/exams/2026/spring-a/1?lesson=1) ו[שאלה 2 — מרכז אנרגיה](https://asafkiri.github.io/english/#/exams/2026/spring-a/2?lesson=1) משתמשות בנגן המשותף `assets/podcast/s26/lesson.mjs`. השלבים, הסימונים וההמחשות נמצאים ב־`road-a.mjs` וב־`energy-a.mjs`; הקריינות המקורית נמצאת ב־`audio/exams/`. הנוסחאות נשלפות מהפתרון המשותף; לאחר שינוי סדר נוסחאות, סריקה או הקלטה יש לבדוק את המיפויים והתזמון ב־`tests/spring26a-guides.test.mjs`.
+
+[שאלות 3–6 באביב 2026 א׳](https://asafkiri.github.io/english/#/exams/2026/spring-a) ממשיכות באותו נגן. התזמונים ב־`network-a.mjs`, `earth-coil-a.mjs`, `transformers-a.mjs` ו־`short-a.mjs`, והתרשימים ב־`a-*-visual.mjs`. הסימונים נבדקים מול ארבע סריקות המקור, והנוסחאות נשלפות מהפתרון המשותף. בהרצת `tests/spring26a-guides.test.mjs` נבדקים כל השלבים והחישובים.
