@@ -2,7 +2,7 @@ import {summerA} from '../../concepts-summer-a-2025.mjs?v=review25';
 import {makeTrack as track} from '../exam-board.mjs';
 export {cards,bars,parse} from '../exam-board.mjs';
 export * from '../s26/board.mjs';
-export const dimensions=[[1706,1611],[1607,1672],[1706,1931],[1730,1784],[1699,1883],[1709,2284]];
+export const dimensions=[[1706,1611],[1607,1672],[1706,1931],[1730,1784],[1699,1883],[1709,2284],[1709,2366],[1692,1988]];
 // Measured on 870 px wide previews of the canonical scans. Transform the
 // same rectangles for both the magnifying lens and the full-page overlay.
 const band=(y,h)=>[12,y,842,h];
@@ -24,9 +24,11 @@ const regions=[
  map:[10,266,795,251],source:[12,339,100,92],hv:[80,376,155,113],es:[237,376,110,125],tr:[290,270,109,169],
  first:[378,373,134,118],parallel:[352,448,192,38],last:[500,328,162,94],fault:[635,314,102,156],motors:[646,303,162,147],
  table:[15,593,795,214],sizes:[582,592,227,215],gap:[288,593,100,213],span:[480,593,99,213],limit:[383,593,100,213],metal:[15,593,201,213],
- a:[129,827,666,61],b:[264,885,532,32],c:[249,916,548,31],d:[8,944,788,55],e:[17,1000,779,88],target:[118,998,179,33]}
+ a:[129,827,666,61],b:[264,885,532,32],c:[249,916,548,31],d:[8,944,788,55],e:[17,1000,779,88],target:[118,998,179,33]},
+ {map:[58,516,675,394],data:[11,40,773,94],cap:[10,132,773,76],rx:[11,175,771,73],table:[14,279,768,178],lengths:[300,280,327,176],second:[300,396,478,30],load:[15,280,287,176],voltage:[375,471,408,39],tr:[92,557,152,210],neutral:[72,736,146,171],sum:[215,675,109,66],fault:[330,666,398,108],ct:[364,670,81,67],a:[307,938,478,33],b:[9,970,774,30],c:[328,1000,458,31],d:[187,1031,597,65]},
+ {map:[146,214,570,513],data:band(43,118),pole:band(68,63),light:band(104,61),top:[244,218,466,111],A:[432,472,279,257],B:[427,261,294,256],a:band(791,67),b:band(858,32),c:band(890,31),d:band(920,55),e:band(976,43)}
 ];
-const regionSets=regions.map((set,i)=>Object.fromEntries(Object.entries(set).map(([key,a])=>[key,a.map((v,j)=>v/(j%2?[822,905,985,898,964,1100][i]:(i===5?823:870)))])));
+const regionSets=regions.map((set,i)=>Object.fromEntries(Object.entries(set).map(([key,a])=>[key,a.map((v,j)=>v/(j%2?[822,905,985,898,964,1100,1100,1022][i]:([823,795][i-5]||870)))])));
 export const load=detail=>({topic:'העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך',detail});
 export const earth=detail=>({topic:'הארקות ואמצעי הגנה בפני חישמול עד 1,000 וולט',detail});
 export const refs={
@@ -42,7 +44,8 @@ export function makeTrack(n,...args){
   if(n===4&&i===6)return line.replace('\\approx','\\\\{}\\approx');
   if(n===2&&i===20)return line.replace('}-','}\\\\{}-');
   if(n===2||n===5)line=line.replace(/\\mathopen\{\\angle\}\\underline\{\\quad (.*?)\\,\}/g,'\\angle $1');
-  if(n===6&&(i===28||i===40)){
+  if(n===8&&[7,19,22,25].includes(i))return line.replace('\\approx','\\\\{}\\approx');
+  if((n===6&&(i===28||i===40))||(n===7&&i===14)||(n===8&&[13,27].includes(i))){
    const j=line.lastIndexOf('=');
    return line.slice(0,j)+'\\\\{}'+line.slice(j);
   }

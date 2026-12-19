@@ -196,3 +196,21 @@ link(a25+6,'weight',15,r`G=g_0\cdot h\cdot b`,'הצפיפות המסומנת ב�
 link(a25+6,'natural frequency',15,r`f_0=\frac{112}{l^2}\cdot\sqrt{\frac{E\cdot J}{G}}`,'מציבים את המפתח בסנטימטרים ואת תכונות הנחושת מנתוני השאלה, ביחידות המופיעות ליד הנוסחה.');
 link(a25+6,'foam reactive phi angles q1 q2 sumQ',6,angle25,'משווים את שתי הצורות של גודל ההספק המדומה. מכפילים בסינוס הזווית. סינוס חלקי קוסינוס הוא טנגנס.');
 link(a25+6,'local target compensate remain qc answerE',16,compensation,'ההספק הפעיל הכולל כמעט אינו משתנה. מציבים במקום המכפלה הראשונה את סכום ההספקים התגובתיים של שני המנועים לפני הפיצוי.');
+
+const susceptance=r`B=\frac1{X_C}=\omega\cdot C_0\cdot l`;
+const neutralR=r`R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}`;
+link(a25+7,'polar angle one total answerA abs',6,angle25,'מבודדים את הרכיבים בכפל בקוסינוס ובסינוס. את גודל הסכום מוצאים ממשפט פיתגורס.');
+link(a25+7,'current amps alt',20,current,'משתמשים באגף ההספק המדומה לענף אחד במתח הנתון.');
+link(a25+7,'heat losses lengths watts pa vars',9,heating25,'מחברים את ההפסדים של שלושת הענפים. לרכיב התגובתי מפתחים באותו אופן עם ההיגב במקום ההתנגדות.');
+link(a25+7,'sign ledger qc qa',16,r`Q_C=3U_{ph}^2\cdot\omega C`,'מציבים את B במקום אומגה כפול הקיבול. ההספק הקיבולי מקטין את הדרישה התגובתית מהרשת.');
+link(a25+7,'res react r2',13,r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\end{gathered}`,'כל אורך בקילומטרים מוכפל בנתון המתאים לקילומטר.');
+link(a25+7,'sumC sus',22,susceptance,'סוכמים את מכפלות הקיבול ליחידת אורך באורך מכל סוג לפני הכפל בתדירות הזוויתית.');
+link(a25+7,'phase',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים את המתח השלוב בשורש שלוש.');
+link(a25+7,'zt',12,r`\begin{gathered}`+zt+r`\\X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}\end{gathered}`,'עבור השנאי שבשאלה מניחים התנגדות זניחה.');
+link(a25+7,'z rn ir included',22,neutralR,'היגב השנאי בעמודה המדומה. לתקלה מרוחקת מוסיפים את התנגדות הכבל לרכיב הממשי ומבודדים את הזרם.');
+link(a25+7,'healthy triple ic',22,r`\begin{gathered}I_C=\frac{U_{ph}}{X_C},\quad `+susceptance+r`\\I_{CK}=3\cdot I_C\end{gathered}`,'הזרם המסומן בפתרון כזרם הקיבולי בתקלה הוא הזרם שבשורה התחתונה בנוסחאון.');
+link(a25+7,'max',11,max25,'הנוסחה המודפסת מתייחסת לקצר תלת־מופעי. בחלופה מודגם רק השימוש במקדם המתח בנפרד מחישוב המתח הנקוב.');
+const pointLight=r`E_p=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`;
+link(a25+8,'flux lumens',19,r`\eta_E=\frac{\phi}{P}`,'כופלים בהספק של גוף אחד כדי לקבל שטף בלומן.');
+link(a25+8,'intensity half lamp pole',19,r`I_\alpha=\frac{\phi}{\omega}`,'לפי הנחת הפיזור האחיד בחצי המרחב התחתון מציבים שני פאי סטרדיאן.');
+link(a25+8,'formula cube far near addA first second third addB',19,pointLight,'הזווית נמדדת מהאנך. מחשבים לכל עמוד בנפרד ומחברים את התרומות בלוקס.');
