@@ -410,7 +410,7 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=13')).guide(article,n,season,term,Number(year));
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=14')).guide(article,n,season,term,Number(year));
     if (!article.isConnected) return;
     const parts = [{file:'audio/exams/'+id+'.m4a', title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+' · שאלה '+n, art:true, track}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
@@ -496,7 +496,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=shok21');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=ip1');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -1453,7 +1453,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=shok21').then(m => m.examCatalog())
+    return import('./exams.mjs?v=ip1').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1620,7 +1620,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=shok21').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=ip1').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;
