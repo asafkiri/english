@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {timeline,frame,locate} from '../assets/podcast/player.mjs';
-import {stationArt} from '../assets/podcast/station-art.mjs';
+import {paperFocus,stationArt} from '../assets/podcast/station-art.mjs';
 const bank=JSON.parse(readFileSync(new URL('../content/exams/2023/spring-a.json',import.meta.url)))[2];
 const equations=Array.from(bank.solution.matchAll(/class="tex-block">([^<]+)/g),m=>m[1]);
 test('one recording follows the four clauses and uses the shared solution',async()=>{
@@ -121,4 +121,20 @@ test('search opens the narrated question separately from the podcast and the ste
   assert.equal(first('שיעור פרטי 8'),'#/power-systems/8/first-steps');
   assert.equal(first('המחשות 8'),'#/power-systems/8/illustrations');
   assert.notEqual(first('אביב 2023 מועד א שאלה 4'),'#/power-systems/8/station-audio');
+});
+
+test('paper overlays follow the recorded question and the selected branch at the edited time',async()=>{
+  const track=await timeline('station');
+  const overlay=sec=>paperFocus(locate(track.sections,sec),track.cues[locate(track.cues,sec)][2]);
+  assert.equal(overlay(0),'');
+  assert.match(overlay(99),/M734 615H825/);
+  assert.doesNotMatch(overlay(99),/M734 1117/);
+  assert.match(overlay(132),/M734 1117H1166V615H829/);
+  assert.doesNotMatch(overlay(132),/M734 615/);
+  assert.match(overlay(508),/M734 1117H1166"/);
+  assert.match(overlay(516),/M734 615H1166V1117/);
+  for (const [time,y] of [[27,1582],[495,1641],[755,1700],[843,1758]]) {
+    assert.ok(overlay(time).includes('y="'+y+'"'),time);
+  }
+  assert.equal(overlay(1036),'');
 });

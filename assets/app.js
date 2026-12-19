@@ -655,9 +655,12 @@
         stopGuide = setupPodcast(player, key + '.station2023', tracks);
         button.disabled = !card.querySelector('.bank-original img');
         button.onclick = async () => {
-          player.querySelector('audio').pause();
+          const audio = player.querySelector('audio');
+          audio.pause();
           const {openQuestion} = await import('./private-question.mjs?v=4');
-          openQuestion(box, card);
+          if (!box.isConnected) return;
+          const viewer = openQuestion(box, card);
+          if (viewer) audio.dispatchEvent(new CustomEvent('paperopen', {detail:viewer}));
         };
       });
     }
@@ -1229,7 +1232,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline } = await import('./podcast/player.mjs?v=8');
+        const { mount, timeline } = await import('./podcast/player.mjs?v=9');
         if (revision !== request) return;
         const track = await timeline(parts[part].art);
         if (revision !== request || !el.isConnected) return;

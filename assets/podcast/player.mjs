@@ -1,6 +1,6 @@
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
-  station: () => import('./station.mjs?v=3').then(m => m.station()),
+  station: () => import('./station.mjs?v=4').then(m => m.station()),
   lighting: () => import('./lighting.mjs'),
   protection: () => import('./protection.mjs'),
   powerfactor: () => import('./powerfactor.mjs'),
@@ -227,6 +227,12 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
     fit();
     refresh();
   }
+  function markPaper(viewer) {
+    if (!viewer || !track.markPaper) return;
+    const time = audio.currentTime;
+    track.markPaper(viewer, locate(track.sections, time), cues[locate(cues, time)][2]);
+  }
+  if (track.markPaper) on(audio, 'paperopen', e => markPaper(e.detail));
   on(reference, 'click', async event => {
     const target = event.target.closest('a,button');
     if (!target) return;
@@ -234,7 +240,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
     if (!target.dataset.paper) return;
     const card = lesson.querySelector('[data-exam-question="' + target.dataset.paper + '"]');
     const {openQuestion} = await import('../private-question.mjs?v=4');
-    if (card && target.isConnected) openQuestion(stage, card, target);
+    if (card && target.isConnected) markPaper(openQuestion(stage, card, target));
   });
   on(size, 'click', () => expand(!stage.classList.contains('pod-wide')));
   on(document, 'keydown', e => {
