@@ -409,7 +409,7 @@
     if (!article.isConnected) return;
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
-    const track = n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs')).guide(article,n);
+    const track = n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=2')).guide(article,n);
     if (!article.isConnected) return;
     const parts = [{file:'audio/exams/'+id+'.m4a', title:'אביב 2026 ב׳ · שאלה '+n, art:true, track}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
@@ -428,6 +428,9 @@
     '2026-spring-b-3': async () => narratedNetwork,
     '2026-spring-b-4': async () => narratedNetwork,
     '2026-spring-b-5': async () => narratedNetwork,
+    '2026-spring-b-6': async () => narratedNetwork,
+    '2026-spring-b-7': async () => narratedNetwork,
+    '2026-spring-b-8': async () => narratedNetwork,
     '2026-summer-a-1': async () => (await import('./neutral-intro.mjs?v=star1')).openNeutralQuestion,
     '2026-summer-a-2': async () => (await import('./dual-feed-intro.mjs?v=1')).openDualFeedLesson,
     '2026-summer-a-3': async () => (await import('./fault-chain-intro.mjs?v=max1')).openFaultChainLesson,
@@ -451,7 +454,7 @@
     const launch = document.createElement('button');
     launch.type = 'button';
     launch.className = 'fault-launch';
-    if (!/^2026-spring-b-[1-5]$/.test(guide.id)) launch.setAttribute('aria-haspopup', 'dialog');
+    if (!/^2026-spring-b-[1-8]$/.test(guide.id)) launch.setAttribute('aria-haspopup', 'dialog');
     launch.innerHTML = `<svg class="fault-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 L20 12 L6 20 Z"/></svg>
       <span class="fault-invite"><strong>שיעור פרטי</strong><span>${esc(guide.summary)}</span></span>`;
     article.querySelector('.bank-original').before(launch);
