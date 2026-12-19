@@ -6,11 +6,13 @@ import * as pi from '../assets/podcast/s26/pi-summer-b.mjs';
 import * as hall from '../assets/podcast/s26/hall-summer-b.mjs';
 import * as ring from '../assets/podcast/s26/ring-summer-b.mjs';
 import * as short from '../assets/podcast/s26/short-summer-b.mjs';
+import * as payback from '../assets/podcast/s26/payback-summer-b.mjs';
+import * as feeders from '../assets/podcast/s26/feeders-summer-b.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
 const lessons=JSON.parse(read('content/catalog.json')).examLessons;
-for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.641],[4,short,816.019]]){
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.641],[4,short,816.019],[5,payback,1255.178],[6,feeders,904.254]]){
  test('Summer B 2026 · recorded walkthrough '+n,()=>{
   const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
   const {original,solution}=bank[n-1];
@@ -76,4 +78,19 @@ test('ring reversal and signed instantaneous current remain synced with their na
  assert.match(short.draw('instant',60,[],{}),/−972.9 A/);
  assert.equal(at(short,790)[1],'extresult');
  assert.match(short.draw('extresult',60,[],{}),/26.3 kA/);
+});
+
+test('Summer B Q5–6 maintain the distinctions emphasized by the recording',()=>{
+ const at=(track,t)=>track.rows.findLast(row=>row[0]<=t);
+ assert.equal(at(payback,313)[1],'tvcalc');
+ assert.equal(at(payback,409)[1],'lossTotal');
+ assert.match(payback.draw('lossTotal',60,[],{}),/25%/);
+ assert.equal(at(payback,877)[4],'27');
+ assert.equal(at(payback,1150)[4],'37:39');
+ assert.match(feeders.draw('three',60,[],{}),/0.79/);
+ assert.match(feeders.draw('regroup',60,[],{}),/0.75/);
+ assert.equal(at(feeders,606)[1],'voltage');
+ assert.match(feeders.draw('voltage',60,[],{}),/396.60 V/);
+ assert.match(feeders.draw('verify',60,[],{}),/0.9361/);
+ assert.equal(at(feeders,807)[1],'wireRule');
 });

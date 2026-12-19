@@ -36,9 +36,9 @@ const scenes={
     current:'scanCap scaled equation multiply divide root',check:'bank22 tryCurrent net'},
   ד:{active:'supply active bank30 cancel',factor:'limit isolate bank31',modes:'fixed profiles bank32'}
 };
-test('Summer B Q5 links to the written solution without a private player',()=>{
+test('Summer B Q5 links to the written solution and recorded private player',()=>{
   assert.deepEqual(exercises.map(e=>e.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,0);
+  assert.equal(examLessons.filter(x=>x.id===id).length,1);
   assert.deepEqual(question.original,[{page:6,width:1071,height:1279}]);
   assert.equal(question.topic,'economics');
   const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources).map(r=>r.href);
