@@ -28,15 +28,16 @@ const scenes={
   ד:{circuits:'scanPanel loads bank40 bank41',switching:'branch paired field',current:'phase nine eighteen rating'}
 };
 
-test('Summer B Q2 links to the written solution without a private player',()=>{
+test('Summer B Q2 links both the recording and written solution',()=>{
   assert.deepEqual(exercises.map(e=>e.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,0);
+  assert.equal(examLessons.filter(x=>x.id===id).length,1);
   assert.deepEqual(question.original,[{page:3,width:1093,height:1546}]);
   assert.equal(question.topic,'lighting');
   const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources).map(r=>r.href);
   for(const q of ['אולם ספורט','עקומת האור','תרגיל 2 קייץ מועד ב 2026','שאלה 2 קיץ 2026 ב']){
     assert.equal(find(q)[0],route);
   }
+  assert.equal(find('קריינות קיץ 2026 מועד ב שאלה 2')[0],route+'?lesson=1');
   assert.equal(find('שיעור פרטי 2')[0],'#/power-systems/2/first-steps');
   assert.ok(!find('קיץ 2026 מועד א שאלה 2').includes(route));
   assert.ok(read('exams/2026/summer-b/2/index.html').includes(route+'"'));

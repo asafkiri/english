@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import katex from '../assets/katex/katex.min.js';
+import * as pi from '../assets/podcast/s26/pi-summer-b.mjs';
+import * as hall from '../assets/podcast/s26/hall-summer-b.mjs';
+
+const read=path=>readFileSync(new URL('../'+path,import.meta.url));
+const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
+const lessons=JSON.parse(read('content/catalog.json')).examLessons;
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217]]){
+ test('Summer B 2026 · recorded walkthrough '+n,()=>{
+  const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
+  const {original,solution}=bank[n-1];
+  const id='2026-summer-b-'+n;
+  assert.equal(lessons.filter(l=>l.id===id).length,1);
+  assert.ok(read('assets/app.js').includes("'"+id+"': async () => narratedNetwork"));
+  const mp4=read('audio/exams/'+id+'.m4a');
+  const header=mp4.indexOf('mvhd');
+  assert.ok(header>0 && header<mp4.indexOf('mdat'));
+  assert.ok(Math.abs(mp4.readUInt32BE(header+20)/mp4.readUInt32BE(header+16)-duration)<.08);
+  assert.deepEqual(sizes,original.map(p=>[p.width,p.height]));
+  assert.equal(rows[0][0],0);
+  assert.equal(notes.length,4);
+  const ids=rows.map(r=>r[1]);
+  assert.equal(new Set(ids).size,rows.length);
+  assert.deepEqual(sections.map(s=>s[0]),['intro','a','b','c','d','summary']);
+  const starts=sections.map(([id])=>ids.indexOf(id));
+  assert.ok(starts.every((k,i)=>k>=0&&(!i||k>starts[i-1])));
+  for(const key of Object.keys(quizzes))assert.ok(ids.includes(key));
+  const lines=[...solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replace(/\\textcolor\{#\w+\}/g,''));
+  const clean=s=>s.replace(/<[^>]*>/g,'');
+  const parts=Object.fromEntries(solution.split('class="worked-part">').slice(1).map(s=>[
+   s.match(/<summary>(.)/)[1],{calc:[...s.matchAll(/<span class="calc-conversion"[^>]*><bdi>(.*?)<\/bdi><kbd>.*?<\/kbd><bdi>(.*?)<\/bdi>/g)].map(m=>m.slice(1).map(clean))}]));
+  for(const [i,[at,key,title,caption,f,,view]] of rows.entries()){
+   assert.ok(title&&caption&&at<duration&&(!i||at>rows[i-1][0]),key);
+   if(f){
+    let math=f;
+    if(/^\d+(:\d+)?$/.test(f)){
+     const [lo,hi=lo]=f.split(':').map(Number);
+     assert.ok(lo<=hi&&hi<lines.length,key);
+     math='\\begin{gathered}'+lines.slice(lo,hi+1).join('\\\\')+'\\end{gathered}';
+    }
+    katex.renderToString(math,{throwOnError:true,strict:'ignore'});
+   }
+   assert.ok(marks(key)[0][1].includes('<rect'));
+   if(view.startsWith('v')){
+    const layer=solution.split('<g data-layer="'+view.slice(0,2)+'"')[1].split('</g>')[0];
+    assert.ok(layer.match(/<path /g).length>=Number(view[3]));
+   }else for(const t of [0,.7,60]){
+    const frame=()=>draw(key,t,['scan.webp'],{parts});
+    assert.doesNotMatch(frame(),/undefined|NaN|Infinity/,key);
+    assert.equal(frame(),frame(),key);
+   }
+  }
+ });
+}
+test('Summer B narration keeps the positive shunt and distinguishes the two polar scales',()=>{
+ const at=(track,t)=>track.rows.findLast(row=>row[0]<=t);
+ assert.equal(at(pi,451.6)[1],'icr');
+ assert.ok(bank[0].solution.includes('=j8.434'));
+ assert.equal(at(hall,843)[6],'bank52');
+ assert.equal(at(hall,908)[4],'14');
+ assert.equal(at(hall,999)[4],'18');
+ assert.equal(at(hall,1227)[6],'command');
+});

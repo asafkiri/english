@@ -31,7 +31,7 @@ const series=wire('M20 59H124M236 59H340')+dot(20,59)+dot(340,59);
 const ends=t(51,23,'שידור S',blue)+t(309,23,'קבלה R',green);
 const bracket=wire('M22 89v10H338v-10',muted,1.5);
 
-function diagram(view,label,parts,art) {
+export function diagram(view,label,parts,art) {
   const [ir,vs]=parts.ב.calc;
   const lag=polarAngle(ir[0]), lead=polarAngle(vs[1]), dv=polarAngle(parts.ג.calc[1][1]);
   if (view.startsWith('bank')) return art(+view[4],+view[5]);

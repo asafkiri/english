@@ -44,7 +44,7 @@ const branches=(pair)=>pair?
   command(113,9)+t(38,71,'מהראשי')+wire('M16 90H115M183 90H315')+breaker(48,90)+mech(134,90,false)+
   t(150,122,'מגע כוח',blue)+[217,267,315].map(x=>wire('M'+x+' 90v39')+glow(x,132)).join('')+t(266,165,'גופים במקביל');
 
-function diagram(view,label){
+export function diagram(view,label){
   const frame=(h,body)=>svg(h,label,body);
   switch(view){
     case 'lamp':return frame(139,
