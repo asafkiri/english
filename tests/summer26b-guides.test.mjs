@@ -4,11 +4,13 @@ import {readFileSync} from 'node:fs';
 import katex from '../assets/katex/katex.min.js';
 import * as pi from '../assets/podcast/s26/pi-summer-b.mjs';
 import * as hall from '../assets/podcast/s26/hall-summer-b.mjs';
+import * as ring from '../assets/podcast/s26/ring-summer-b.mjs';
+import * as short from '../assets/podcast/s26/short-summer-b.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
 const lessons=JSON.parse(read('content/catalog.json')).examLessons;
-for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217]]){
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.641],[4,short,816.019]]){
  test('Summer B 2026 · recorded walkthrough '+n,()=>{
   const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
   const {original,solution}=bank[n-1];
@@ -21,10 +23,10 @@ for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217]]){
   assert.ok(Math.abs(mp4.readUInt32BE(header+20)/mp4.readUInt32BE(header+16)-duration)<.08);
   assert.deepEqual(sizes,original.map(p=>[p.width,p.height]));
   assert.equal(rows[0][0],0);
-  assert.equal(notes.length,4);
+  assert.equal(notes.length,n===3?3:4);
   const ids=rows.map(r=>r[1]);
   assert.equal(new Set(ids).size,rows.length);
-  assert.deepEqual(sections.map(s=>s[0]),['intro','a','b','c','d','summary']);
+  assert.deepEqual(sections.map(s=>s[0]),n===3?['intro','a','b','c','summary']:['intro','a','b','c','d','summary']);
   const starts=sections.map(([id])=>ids.indexOf(id));
   assert.ok(starts.every((k,i)=>k>=0&&(!i||k>starts[i-1])));
   for(const key of Object.keys(quizzes))assert.ok(ids.includes(key));
@@ -39,12 +41,12 @@ for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217]]){
     if(/^\d+(:\d+)?$/.test(f)){
      const [lo,hi=lo]=f.split(':').map(Number);
      assert.ok(lo<=hi&&hi<lines.length,key);
-     math='\\begin{gathered}'+lines.slice(lo,hi+1).join('\\\\')+'\\end{gathered}';
+     math='\\begin{gathered}'+lines.slice(lo,hi+1).map((line,i)=>track.layoutLine?.(line,lo+i)??line).join('\\\\')+'\\end{gathered}';
     }
     katex.renderToString(math,{throwOnError:true,strict:'ignore'});
    }
    assert.ok(marks(key)[0][1].includes('<rect'));
-   if(view.startsWith('v')){
+   if(/^v\d-\d$/.test(view)){
     const layer=solution.split('<g data-layer="'+view.slice(0,2)+'"')[1].split('</g>')[0];
     assert.ok(layer.match(/<path /g).length>=Number(view[3]));
    }else for(const t of [0,.7,60]){
@@ -63,4 +65,15 @@ test('Summer B narration keeps the positive shunt and distinguishes the two pola
  assert.equal(at(hall,908)[4],'14');
  assert.equal(at(hall,999)[4],'18');
  assert.equal(at(hall,1227)[6],'command');
+});
+
+test('ring reversal and signed instantaneous current remain synced with their narration',()=>{
+ const at=(track,t)=>track.rows.findLast(row=>row[0]<=t);
+ assert.equal(at(ring,747)[1],'neg');
+ assert.match(ring.draw('neg',60,[],{}),/1.491 A/);
+ assert.match(ring.draw('neg',60,[],{}),/85.727 A/);
+ assert.equal(at(short,530)[1],'instant');
+ assert.match(short.draw('instant',60,[],{}),/−972.9 A/);
+ assert.equal(at(short,790)[1],'extresult');
+ assert.match(short.draw('extresult',60,[],{}),/26.3 kA/);
 });

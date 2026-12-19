@@ -34,9 +34,9 @@ const scenes={
   }
 };
 
-test('Summer B Q3 links to the written solution without a private player',()=>{
+test('Summer B Q3 links to the written solution and recorded private player',()=>{
   assert.deepEqual(exercises.map(e=>e.id),[id]);
-  assert.equal(examLessons.filter(x=>x.id===id).length,0);
+  assert.equal(examLessons.filter(x=>x.id===id).length,1);
   assert.deepEqual(question.original,[{page:4,width:1039,height:1227}]);
   assert.equal(question.topic,'networks');
   const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources).map(r=>r.href);
