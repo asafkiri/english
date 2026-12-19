@@ -2,6 +2,7 @@ import {cue as r,board,cards} from './summer-b-board.mjs';
 import {line,box,path,text,arrow,dot,lerp,sky,pale,mint,gold,pink,dim} from './board.mjs';
 export {sections} from './summer-b-board.mjs';
 export const sizes=[[1021,1366]];
+const shortImpedance={r:2.1,x:8.3075}; // סעיף א׳, שורה 13 בפתרון המשותף
 const areas={intro:[99,65,899,35],table:[22,120,900,401],g:[22,229,898,85],t1:[22,312,898,104],t3:[22,413,898,55],line:[22,468,898,51],diagram:[35,582,900,350],sw:[696,638,100,88],C:[373,711,186,60],D:[371,839,213,58],a:[268,1024,731,80],b:[338,1108,659,112],c:[109,1227,890,33],d:[104,1268,896,81]};
 export const rows=[
  r(0,'intro','קיץ 2026 ב׳ · שאלה 4','מפסק G2 פתוח, אבל הקו A–B עדיין מחובר. נעקוב אחרי מסלולי הקצר.','open','diagram'),
@@ -24,8 +25,8 @@ export const rows=[
  r(377.6,'k','המקדם K מטבלת זרם ההלם','יחס R/X הוא 0.2528; מבצעים אינטרפולציה בין 0.2 לבין 0.3.','interpolate','a','17:19','13'),
  r(404.8,'shock','זרם ההלם','מכפילים את הערך היעיל בשורש שתיים וב־K. תוצאה בקירוב: 2002 אמפר שיא.','rms','a','20:21','13'),
  r(423,'b','ב׳ · זרם רגעי לאחר 15 מילישניות','זווית התחלת הקצר 45°; נדרשת סכימה של שני רכיבי הזרם ברגע הנתון, לא גודל RMS.','scan','b'),
- r(434.5,'time','ממילישניות לשניות','15 ms הם 0.015 s. לחישוב זווית העכבה משתמשים ב־X/R, ולא ב־R/X.','wave','b','22:23','13'),
- r(462.8,'phi','זווית וקבוע זמן','φ≈75.81°. קבוע הזמן τ≈0.01259 s. הפרש הזוויות α−φ≈−30.81°.','wave','b','24:25','13'),
+ r(434.5,'time','מאיפה מגיעה זווית העכבה?','15 ms הם 0.015 s. במשולש העכבה: ההיגב מול הזווית, ההתנגדות לידה. מחלקים X/R, ואז מפעילים טנגנס הפוך.','angle','b','22:23','13'),
+ r(462.8,'phi','זווית וקבוע זמן','הבהרה לקריינות: 8.3075 הוא ההיגב X ו־2.1 היא ההתנגדות R. אחרי חישוב הזווית ממשיכים לקבוע הזמן ולהפרש הזוויות.','angle','b','24:25','13'),
  r(492.1,'periodic','הרכיב המחזורי ברגע המבוקש','בתדר 50 הרץ ובזמן 15 ms מתקבלות 270°. מוסיפים את הפרש הזוויות ומחשבים סינוס.','periodic','b','26:29','11'),
  r(507.4,'aperiodic','הרכיב האפריודי','המעריך כולל את היחס בין הזמן לבין קבוע הזמן. הרכיב ברגע הזה חיובי: כ־215.3 A.','aperiodic','b','30:32','11'),
  r(520.5,'instant','מחברים עם הסימנים','הרכיב המחזורי שלילי; הרכיב הדועך חיובי. מתקבל זרם רגעי של כ־−972.9 A.','sumwave','b','33','11'),
@@ -46,6 +47,13 @@ export const rows=[
  r(787,'extresult','כושר ניתוק נבחן בכל מצבי ההזנה','באותן הנחות חישוב, מתקבל ב־D כ־26.3 kA, ולכן 25 kA לא מספיק למצב זה. זו הרחבה לימודית ולא בחירת ציוד להתקנה.','ratingClosed','D',String.raw`I_{k,D}=33\frac{1.1\cdot13200}{\sqrt3\,|Z_D|}\approx26.3\ \mathrm{kA}`),
  r(799.1,'rules','סוף · מה לזכור?','מעבירים עכבות לצד מתח משותף, בודקים את מסלולי ההזנה ומבחינים בין זרם קצר צפוי (ערך יעיל), זרם רגעי וכושר ניתוק.','rules','diagram')
 ];
+// Break the shared solution's long expressions without changing their terms.
+export function layoutLine(line,index){
+ if(index!==22&&index!==24)return line;
+ const [left,...right]=line.split('=');
+ if(right.length!==2)return line;
+ return '\\begin{aligned}'+left+'&='+right[0]+'\\\\&='+right[1]+'\\end{aligned}';
+}
 export const notes=['א׳ · Iₖ≈978.33 A RMS · iₕ≈2002 A שיא','ב׳ · i(15ms)≈−972.9 A','ג׳ · Iₖ,D≈19.70 kA · SW פתוח','ד׳ · Iₖ,C≈1657.93 A · SW סגור'];
 export const quizzes={parallel:['SW פתוח. האם גם הקו A–B מנותק?','לא','כן','SW מנתק רק את ענף G2.'],shock:['978.33 A מתארים…','ערך יעיל','זרם שיא','זרם ההלם מחושב בנפרד.'],instant:['מדוע הזרם הרגעי שלילי?','כיוון ביחס לייחוס ברגע זה','הזרם אינו קיים','הערך הרגעי משתנה עם הזמן.'],zeroab:['מהו הזרם ב־A–B כאשר המקורות זהים ומסונכרנים?','אפס','כל זרם הקצר','שני קצות הקו באותו פוטנציאל.']};
 function network(mode,t){
@@ -87,7 +95,33 @@ function wave(kind,t){
  const labels=kind==='periodic'?['מחזורי','−1188.3 A',sky]:kind==='aperiodic'?['דועך','+215.3 A',gold]:kind==='sumwave'?['סכום','−972.9 A',mint]:kind==='zerowave'?['בזמן אפס','0 A',mint]:['כחול: מחזורי','זהב: דועך',gold];
  return out+box(110,5,500,37,'#183347')+text(245,31,labels[0],kind==='wave'?sky:pale,24)+text(470,31,labels[1],labels[2],24)+(kind==='wave'?text(360,66,'ירוק: סכום',mint,23):'');
 }
-function stack(t){return box(70,35,580,90,'#183347',sky)+text(360,72,'גנרטור + שנאי (צד 13.2 kV)',pale,27)+text(360,108,'j5.1575 Ω',sky,29)+arrow(360,128,360,169,gold,t)+box(70,170,580,90,'#183347',gold)+text(360,205,'שני הקווים במקביל',pale,27)+text(360,243,'2.1 + j3.15 Ω',gold,29)+arrow(360,263,360,303,mint,t,.5)+box(70,305,580,90,'#183347',mint)+text(360,341,'עכבה כוללת',pale,27)+text(360,379,'2.1 + j8.3075 Ω',mint,30);}
+function stack(t){return box(70,35,580,90,'#183347',sky)+text(360,72,'גנרטור + שנאי (צד 13.2 kV)',pale,27)+text(360,108,'j5.1575 Ω',sky,29)+arrow(360,128,360,169,gold,t)+box(70,170,580,90,'#183347',gold)+text(360,205,'שני הקווים במקביל',pale,27)+text(360,243,'2.1 + j3.15 Ω',gold,29)+arrow(360,263,360,303,mint,t,.5)+box(70,305,580,90,'#183347',mint)+text(360,341,'עכבה כוללת',pale,27)+text(360,379,shortImpedance.r+' + j'+shortImpedance.x+' Ω',mint,30);}
+// A right triangle in the complex plane, in a single scale for R and X.
+function impedanceAngle(t){
+ const {r,x}=shortImpedance,angle=Math.atan2(x,r),degrees=(angle*180/Math.PI).toFixed(2);
+ const ox=65,oy=344,scale=30,rx=ox+r*scale,xy=oy-x*scale;
+ const arcR=48,ax=ox+arcR*Math.cos(angle),ay=oy-arcR*Math.sin(angle);
+ return text(360,37,'זווית העכבה מהציר הממשי',pale,31)
+  +line(ox,oy,319,oy,dim,2)+line(ox,oy,ox,70,dim,2,'stroke-dasharray="5 6"')
+  +line(ox,oy,rx,oy,sky,7)+line(rx,oy,rx,xy,mint,7)
+  +path('M'+(rx-15)+' '+oy+'v-15h15',pale,2)
+  +arrow(ox,oy,rx,xy,gold,t,0,5)
+  +path('M'+(ox+arcR)+' '+oy+' A'+arcR+' '+arcR+' 0 0 0 '+ax+' '+ay,gold,3)
+  +text(ox+26,oy-21,'φ',gold,26)+text(rx+18,xy-13,'Z',gold,29)
+  +text(121,377,'R = '+r+' Ω',sky,26)
+  +text(237,207,'X = '+x+' Ω',mint,26)
+  +text(225,237,'ניצב מול',mint,24)+text(121,405,'ניצב ליד',sky,24)
+  +line(332,62,332,410,dim,2)
+  +text(519,86,'טנגנס = מול / ליד',pale,28)
+  +text(519,130,'tan φ = X / R',gold,34)
+  +text(519,172,'מבודדים את הזווית',pale,25)
+  +text(519,214,'φ = tan⁻¹(X / R)',gold,32)
+  +text(519,260,'φ = tan⁻¹('+x+' / '+r+')',gold,27)
+  +box(354,280,330,57,'#183347',mint)
+  +text(519,320,'φ ≈ '+degrees+'°',mint,36)
+  +text(519,367,'SHIFT → TAN · DEG',pale,27)
+  +text(519,404,'לא הופכים את המונה והמכנה',pale,24);
+}
 function interpolate(t){let x=140+(560-140)*.528;return line(140,340,600,340,dim,2)+line(140,89,560,310,sky,5)+line(x,89+221*.528,x,340,gold,3,'stroke-dasharray="6 5"')+dot(x,89+221*.528,gold,9)+text(140,72,'1.5',sky,28)+text(560,291,'1.4',sky,28)+text(140,375,'0.2',pale,25)+text(560,375,'0.3',pale,25)+text(x,405,'0.2528',gold,25)+text(x+90,153,'K = 1.4472',gold,30);}
 export const {marks,draw}=board(4,rows,sizes,areas,null,{
  open:t=>network('open',t),closed:t=>network('closed',t),down:t=>network('down',t),closedDown:t=>network('closedDown',t),
@@ -95,7 +129,7 @@ export const {marks,draw}=board(4,rows,sizes,areas,null,{
  impGen:(t,id)=>cards(id==='xt1'?[['T1 · מתח קצר','10%'],['צד 13.2 kV','5 MVA'],['היגב','3.4848 Ω']]:[['G1 · מתח קצר','12%'],['צד 6 kV','12.5 MVA'],['היגב','0.3456 Ω']],t),
  reflect:t=>cards([['צד הגנרטור','0.3456 Ω'],['יחס מתחים בריבוע','(13.2 / 6)²'],['צד מתח גבוה','1.6727 Ω']],t),stack,
  rms:t=>cards([['הזרם היעיל','978.33 A'],['מקדם הלם','√2 × 1.4472'],['שיא זרם ההלם','2002 A']],t),
- wave:t=>wave('wave',t),periodic:t=>wave('periodic',t),aperiodic:t=>wave('aperiodic',t),sumwave:t=>wave('sumwave',t),zerowave:t=>wave('zerowave',t),interpolate,
+ angle:impedanceAngle,wave:t=>wave('wave',t),periodic:t=>wave('periodic',t),aperiodic:t=>wave('aperiodic',t),sumwave:t=>wave('sumwave',t),zerowave:t=>wave('zerowave',t),interpolate,
  rating:t=>cards([['זרם קצר חזוי · SW פתוח','19.70 kA'],['דוגמת דירוג לבדיקה','25 kA']],t),
  ratingClosed:t=>cards([['זרם קצר חזוי · SW סגור','26.3 kA'],['דירוג 25 kA','לא מספיק במצב זה']],t),
  summary:t=>cards([['א׳ · יעיל ושיא','978.33 A / 2002 A'],['ב׳ · רגעי','−972.9 A'],['ג׳ · במתח נמוך','19.70 kA'],['ד׳ · שני מקורות','1657.93 A']],t),
