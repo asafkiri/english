@@ -74,7 +74,10 @@ export function summerAProofs({key, book, rules, card, step, current, phase}) {
   ], card(book + "11 · הרכיב המחזורי והרכיב הדועך בזרם הקצר",
     step("מאיפה הגיעו 180 מעלות?",
       "בהנחת תדר של 50 הרץ מחזור נמשך 20 אלפיות שנייה. אחרי 10 אלפיות עובר חצי מחזור. בגלל זווית העכבה הזרם מפגר אחרי המתח ב־77 מעלות. מסמנים את הפרש הזוויות באות אחת.",
-      r`360^\circ ft=360^\circ\cdot50\cdot0.01=180^\circ`,
+      r`i_p=I_K\sqrt2\sin(\omega t\cdot\tfrac{360}{2\pi}+\alpha-\varphi_K)`,
+      r`i_a=-\sqrt2 I_K\sin(\alpha-\varphi_K)e^{-t/\tau}`,
+      r`\omega=2\pi f`,
+      r`\omega t\frac{360}{2\pi}=2\pi\cdot50\cdot0.01\frac{360}{2\pi}=180^\circ`,
       r`\delta=\alpha-\varphi_k=\alpha-77^\circ`) +
     step("למה יש מינוס ברכיב הדועך?",
       "במודל הנוסחאון הזרם בתחילת הקצר אפס. ברגע הראשון הרכיב הדועך מבטל את המחזורי. אחר כך הוא קטן מעריכית. בזמן הבדיקה מתקבלות שתי השורות הבאות.",
@@ -105,7 +108,7 @@ export function summerAProofs({key, book, rules, card, step, current, phase}) {
   ], card(book + "11 · קבוע הזמן של מעגל התנגדות והשראות בטור",
     step("מחליפים השראות בהיגב",
       "קבוע הזמן בשניות הוא ההשראות חלקי ההתנגדות. מחלקים את היגב הסליל בתדירות הזוויתית כדי לקבל את ההשראות.",
-      r`\tau=L/R,\qquad X=2\pi fL`,
+      r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K},\qquad\omega=2\pi f`,
       r`\tau=\frac{X}{2\pi fR}`) +
     step("איך משתמשים בזווית הנתונה?",
       "במשולש העכבה הטנגנס הוא הניצב שמול הזווית חלקי הניצב שלידה. לכן מספיק לדעת את הזווית. במחשבון בוחרים מעלות." + triangle,
@@ -160,7 +163,7 @@ export function summerAProofs({key, book, rules, card, step, current, phase}) {
   add([
     [2, r`\underline I_N=\underline I_1+\underline I_2+\underline I_3`],
     [2, r`\begin{aligned}\underline I_N\approx{}&(22.53074-28.16343i)\\&+(-27.32051-24.22650i)\\&+(-45.85641+5.52479i)\end{aligned}`],
-    [2, r`\underline I_N\approx-50.64618-46.86514i\ \mathrm A`]
+    [2, r`\underline I_N\approx-50.64617-46.86513i\ \mathrm A`]
   ], card(book + "4 · חוק הזרמים בצומת הכוכב",
     step("מגדירים את כיוון החזרה",
       "שלושת זרמי המופעים נכנסים לצומת וזרם האפס מוגדר כיוצא לכיוון המקור. סכום הנכנסים שווה לסכום היוצאים. היפוך חץ האפס היה הופך את הסימן.",
@@ -187,21 +190,21 @@ export function summerAProofs({key, book, rules, card, step, current, phase}) {
   add([
     [2, r`P\approx5.20325+8+6.4=19.60325\ \mathrm{kW}`],
     [2, r`Q\approx6.50407+2.66667-8.53333`],
-    [2, r`\mathrm{PF}=\cos\varphi\approx\cos(1.86235^\circ)\approx0.99947`]
+    [2, r`\mathrm{PF}=\cos\varphi\approx\cos(1.86231^\circ)\approx0.99947`]
   ], card(book + "4, 6 · משולש ההספקים של כלל העומסים",
     step("מחברים לפי רכיבים",
       "מחברים את ההספקים הפעילים בנפרד ואת התגובתיים עם הסימן. הענף הקיבולי מקזז כמעט את כל ההספק התגובתי ההשראתי.",
       r`P=\sum P_k\approx19.60325`,
-      r`Q=\sum Q_k\approx0.63741`) +
+      r`Q=\sum Q_k\approx0.63740`) +
     step("מוצאים את הזווית הכוללת",
       "בהגדרת מקדם ההספק לפי סכום ההספקים המרוכבים בפתרון, הניצב הפעיל חלקי היתר הוא הקוסינוס. כשהניצב התגובתי קטן התוצאה קרובה לאחת.",
-      r`\varphi=\tan^{-1}(Q/P)\approx1.86235^\circ`,
+      r`\varphi=\tan^{-1}(Q/P)\approx1.86231^\circ`,
       r`\mathrm{PF}=\frac{P}{\sqrt{P^2+Q^2}}\approx0.99947`)));
 
   add([
     [2, r`\underline U_N=\frac{\dfrac{E_1}{Z_1}+\dfrac{E_2}{Z_2}+\dfrac{E_3}{Z_3}}{\dfrac{1}{Z_1}+\dfrac{1}{Z_2}+\dfrac{1}{Z_3}}`],
     [2, r`\underline U_N\approx\frac{\dfrac{230.94}{4+5i}+\dfrac{230.94\mathopen{\angle}\underline{\quad -120^\circ\,}}{6+2i}+\dfrac{230.94\mathopen{\angle}\underline{\quad 120^\circ\,}}{3-4i}}{\dfrac{1}{4+5i}+\dfrac{1}{6+2i}+\dfrac{1}{3-4i}}`],
-    [2, r`\underline U_N\approx\frac{-50.64618-46.86514i}{\dfrac1{4+5i}+\dfrac1{6+2i}+\dfrac1{3-4i}}`]
+    [2, r`\underline U_N\approx\frac{-50.64617-46.86513i}{\dfrac1{4+5i}+\dfrac1{6+2i}+\dfrac1{3-4i}}`]
   ], card(book + "4 · כוכב לא מאוזן ללא מוליך אפס, פיתוח ממשוואת הצומת",
     step("מה השתנה כשהאפס נותק?",
       "נקודת הכוכב של העומסים יכולה לקבל מתח ביחס לאפס המקור. נסמן אותו במתח האפס. מכל מתח מקור מחסרים את מתח הנקודה המשותפת ומחלקים בעכבת הענף." + star,
@@ -435,27 +438,28 @@ export function summerAProofs({key, book, rules, card, step, current, phase}) {
       r`I_{PE}=I_f/n,\quad n=6\ \mathrm{or}\ 1`) +
     step("מבודדים את החתך",
       "החימום תלוי בריבוע הזרם ובמשך התקלה. בגבול משווים ליכולת התרמית, מוציאים שורש ומחלקים במקדם החומר.",
-      r`I_{PE}^2t\le k^2 A^2`,
+      r`A=\sqrt{\frac{I_K^2t}{k^2}},\quad I_{PE}^2t\le k^2 A^2`,
       r`A_{\min}=\frac{I_{PE}\sqrt t}{k}`) +
     step("בודקים יחידות",
       "בשורת נחושת ועמודת בידוד 70 מעלות המקדם הוא 115. מציבים אמפר ושניות ומקבלים ממ״ר. התוצאה היא סף תרמי לפי ההנחות בלבד.",
       r`A_{\min}=\frac{(24880/6)\sqrt{0.5}}{115}\approx25.50\,\mathrm{mm^2}`)));
 
   add([
-    [4, r`|S_{tot}|=2\cdot600.106=1200.212\ \mathrm{kVA}`],
+    [4, r`|S_{tot}|=2\cdot(564.1/0.94)\approx1200.213\ \mathrm{kVA}`],
     [4, r`\beta=\frac{|S_{tot}|}{nS_n}`],
     [4, r`\Delta P=n\left(P_0+\beta^2\cdotP_{Cu,n}\right)`],
-    [4, r`\beta_2=\frac{1200.212}{2\cdot1250}\approx0.4801`],
-    [4, r`\beta_3=\frac{1200.212}{3\cdot1250}\approx0.3201`],
+    [4, r`\beta_2=\frac{1200.213}{2\cdot1250}\approx0.4801`],
+    [4, r`\beta_3=\frac{1200.213}{3\cdot1250}\approx0.3201`],
     [4, r`20.98+5.88=26.86\ \mathrm{kW}`],
     [4, r`26.86-23.79=3.07\ \mathrm{kW}`]
   ], card(book + "21, 24 · העמסה והפסדים בשנאים זהים",
     step("מה מתחלק בין השנאים?",
       "שתי קבוצות העומס זהות באותה זווית ולכן אפשר להכפיל את גודל ההספק בשתיים. מחלקים את הסכום שווה בשווה בין השנאים הנושאים עומס ואז בדירוג של אחד.",
-      r`|S_{\rm tot}|=2\cdot600.106`,
+      r`|S_{\rm tot}|=2\cdot(564.1/0.94)`,
       r`\beta=\frac{|S_{\rm tot}|/n}{S_n}`) +
     step("למה ההעמסה בריבוע?",
       "במתח קבוע חלק הזרם שווה לחלק ההעמסה. הפסדי הנחושת תלויים בריבוע הזרם. הפסדי הריקם בקירוב קבועים לכל שנאי שנשאר במתח.",
+      r`\Delta P_T=\Delta P_{Fe}+\beta^2\Delta P_{CU}`,
       r`P_{Cu}=3(\beta I_n)^2R=\beta^2 P_{Cu,n}`,
       r`\Delta P=n(P_0+\beta^2P_{Cu,n})`) +
     step("מה קורה לשנאי השלישי?",

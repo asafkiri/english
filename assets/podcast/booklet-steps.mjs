@@ -114,3 +114,44 @@ link('2025-summer-b-3','loss',9,r`A=\frac{300\,\rho}{\Delta P_{\%}P_\Sigma}\sum 
 link('2025-summer-b-7','loss',23,r`\Delta P_L=3I^2 R_0 L`,'מחברים את ההפסדים בקטעים לפי הזרמים והאורכים שלהם. מחלקים במיליון כדי לעבור מוואט למגה־ואט.');
 link('2026-spring-b-1','785 836 856',9,r`\Delta P=3I^2R=3I^2\frac{\rho\,l}{A}`,'לוקחים את גודל הזרם המרוכב. ההתנגדות הסגולית היא ההופכי של המוליכות.');
 link('2026-summer-a-3','ab ab-equiv bc',13,r`R_l=r_0\,l,\qquad X_l=x_0\,l`,'הערכים ליחידת אורך צריכים להתאים ליחידת האורך. בשני כבלים זהים במקביל שני הרכיבים נחצים.');
+
+// Summer 2025 A. Keep the degree conversion inside the sine, even at 50 Hz.
+const a25='2025-summer-a-';
+const ip25=r`i_p=I_K\sqrt2\,\sin\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`;
+const ia25=r`i_a=-\sqrt2\,I_K\sin(\alpha-\varphi_K)\,e^{-t/\tau}`;
+const max25=r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`;
+link(a25+1,'a heating ib amps',20,current,'בנתוני השאלה הזרם מסומן ב־Ib וגודל ההספק המדומה נתון בקו״א.');
+link(a25+1,'components delta sines alpha sum values result',11,r`\begin{gathered}i_k=i_p+i_a\\${ip25}\\${ia25}\end{gathered}`,'הזוויות במעלות, הזמן וקבוע הזמן בשניות. מציבים בשני הרכיבים את אותה זווית התחלה.');
+link(a25+1,'degrees',11,ip25,'תדירות זוויתית כפול זמן נותנת רדיאנים. השבר המודפס ממיר אותם למעלות.');
+link(a25+1,'rms',11,max25,'נוסחת המקור היא לקצר תלת־מופעי. כאן משתמשים במתח מופע ובעכבת הלולאה שנמדדה, בהנחת אותו מקדם מתח.');
+link(a25+1,'ratio tau time',11,tau,'מציבים טנגנס זווית העכבה במקום היחס בין ההיגב להתנגדות.');
+link(a25+1,'nom',11,r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,'עכבת הלולאה שנמדדה כוללת את נתיב החזרה. מתח המופע הוא מתח הקו חלקי שורש שלוש.');
+link(a25+1,'min',11,r`I_{k\min}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`,'הביטוי המודפס הוא לקצר מופע־אפס. כאן מחילים את מקדם המתח על הלולאה שנמדדה בשאלה.');
+
+const total25=r`S=U_{phA}\cdot I_{phA}^{*}+U_{phB}\cdot I_{phB}^{*}+U_{phC}\cdot I_{phC}^{*}`;
+const angle25=r`\underline S=\frac{P}{\cos\varphi}\angle\varphi=\frac{Q}{\sin\varphi}\angle\varphi`;
+link(a25+2,'phase',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים בשורש שלוש כדי לבודד את מתח המופע.');
+for(const [i,ph,deg] of [[1,'A','0'],[2,'B','-120'],[3,'C','120']]){
+ link(a25+2,'i'+i,3,r`\overline I_{l${i}}=\overline I_{ph${ph}}=\frac{U_{ph${ph}}\angle ${deg}^\circ}{Z_${ph}\angle\varphi_${ph}^\circ}`,'המכנה כבר נתון בצורה מלבנית. מקלידים את העכבה בשלמותה בסוגריים.');
+}
+link(a25+2,'why add rect neutral',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'הסימונים A, B, C בנוסחאון מתארים את המופעים 1, 2, 3 ולא את נקודות החיבור באיור.');
+link(a25+2,'b conjugate s1 s2 s3 active reactive',4,total25,'מהדורת פברואר 2026. הכוכבית מעל כל זרם היא צמוד מרוכב.');
+link(a25+2,'theta pf answer',6,angle25,'מכאן מתקבל היחס בין הספק תגובתי לפעיל. מוצאים את הזווית במעלות לפני חישוב הקוסינוס.');
+link(a25+2,'millman reuse divide shift',4,r`\overline U_N=\frac{\dfrac{U_{phA}}{Z_A}+\dfrac{U_{phB}}{Z_B}+\dfrac{U_{phC}}{Z_C}}{\dfrac1{Z_A}+\dfrac1{Z_B}+\dfrac1{Z_C}}`,'המונה הוא סכום זרמים והמכנה סכום מוליכויות מרוכבות. היחס הוא מתח.');
+link(a25+2,'load sub rectV final',4,r`\overline I_{l1}=\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}`,'ביקשו את המתח על העכבה הראשונה, ולכן לוקחים את כל המונה במשוואת הזרם הראשונה.');
+
+const thermal25=r`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`;
+const losses25=r`\Delta P_T=\Delta P_{Fe}+\beta^2\Delta P_{CU}`;
+link(a25+4,'inductive method first parts second third fourth totals after',6,angle25,'מכפילים את גודל ההספק המדומה בקוסינוס לרכיב הפעיל ובסינוס לרכיב התגובתי.');
+link(a25+4,'goal remain offset',16,compensation,'זווית 1 היא לפני הקיזוז, וזווית 2 היא לאחריו. היעד מתייחס לכל ארבעת הלוחות יחד.');
+link(a25+4,'square wrong solve nameplate',16,r`Q'_C=Q_C\cdot\left(\frac{U'}{U_n}\right)^2`,'הסימון עם גרש מייצג את העבודה בפועל. המתח הנקוב הוא 480 וולט.');
+link(a25+4,'pairs operating nominal',16,r`I_c=\frac{Q}{\sqrt3\cdot U}`,'מצמידים לכל הספק את המתח המתאים לו.');
+link(a25+4,'gridX',12,r`X_s=\frac{U_n^2}{S_k}`,'מייחסים את עכבת הרשת לצד המשני. הספק הקצר מומר לוולט־אמפר.');
+link(a25+4,'ratedI',20,current,'מציבים את ההספק הנקוב של השנאי באגף ההספק המדומה.');
+link(a25+4,'zt uph',12,zt,'מתח הקצר נתון באחוזים. המכנה כולל 100 גם כשמשתמשים בשיטת מתח המופע.');
+link(a25+4,'r rderive',12,rt,'הפסדי הנחושת הם לכל שלושת המופעים. הזרם הנקוב בריבוע שווה להספק הנקוב בריבוע חלקי שלוש פעמים ריבוע המתח.');
+link(a25+4,'x',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'גם ההתנגדות וגם גודל העכבה נמדדים כאן במילי־אוהם.');
+link(a25+4,'open parallel',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'ההיגב של הרשת מתווסף בציר המדומה. השנאים הזהים מתחלקים בזרם רק במצב מקביל.');
+link(a25+4,'ik1 ik2',11,max25,'מציבים את גודל העכבה הכוללת של התרחיש הנבדק.');
+link(a25+4,'thermal size six single',14,thermal25,'הקשר בפרק פסי צבירה. כאן מציבים זרם באמפר לכל נתיב. למוליך נחושת עם בידוד 70°C לוקחים 115 מתקנה 10, עמ׳ 375–376.');
+link(a25+4,'formula two loss2 three loss3 hot plus quiz',24,losses25,'הנוסחה לשנאי אחד. הפסדי ברזל מתקיימים בכל שנאי מחושמל, גם כשההעמסה שלו אפס.');

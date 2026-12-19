@@ -21,7 +21,7 @@ import { summerA26Proofs } from './formula-summer-a-2026.mjs?v=max1';
 import { springB26Proofs } from './formula-spring-b-2026.mjs?v=booklet1';
 import { spring26Proofs } from './formula-spring-a-2026.mjs?v=max1';
 import { summerBProofs } from './formula-summer-b-2025.mjs?v=max1';
-import { summerAProofs } from "./formula-summer-a-2025.mjs?v=review25";
+import { summerAProofs } from "./formula-summer-a-2025.mjs?v=a25";
 import { springBProofs } from './formula-spring-b-2025.mjs?v=hp736';
 import { enableFormulaWindows } from './formula-window.mjs';
 
