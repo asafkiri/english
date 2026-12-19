@@ -1,5 +1,5 @@
 import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,vec,bars,ground,lens,highlight} from './board.mjs';
-import rows from './times2.mjs';
+import rows from './times2.mjs?v=booklet1';
 export {rows};
 export const sections=[[0,'פתיחה'],[184,'א׳'],[390,'ב׳'],[662,'ג׳'],[894,'ד׳'],[999,'סיכום']];
 export const sizes=[[670,494]];

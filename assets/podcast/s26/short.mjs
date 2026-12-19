@@ -1,5 +1,5 @@
 import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,vec,bars,lens,highlight} from './board.mjs';
-import rows from './times5.mjs';
+import rows from './times5.mjs?v=booklet1';
 export {rows};
 export const sections=[[0,'פתיחה'],[173,'א׳'],[407,'ב׳'],[635,'ג׳'],[790,'ד׳'],[1043,'סיכום']];
 export const sizes=[[670,982]];
@@ -34,6 +34,19 @@ function table(s,t){
 function impedance(s,t){
  const [r,x]=s<291?[1.28,7.572582]:s<407?[3.291775,10.972582]:[2.285887,9.472582];
  const u=130+25*r,v=351-25*x;
+ if(s>=851){
+  const a=Math.atan2(x,r),dx=48*Math.cos(a),dy=48*Math.sin(a);
+  return text(360,39,'זווית העכבה במקשר סגור',pale,31)+
+   line(65,351,282,351,dim,3)+line(130,391,130,74,dim,3)+
+   arrow(130,351,u,351,mint,t,0,5)+arrow(u,351,u,v,sky,t,.4,5)+arrow(130,351,u,v,gold,t,.8,5)+
+   path('M178 351 A48 48 0 0 0 '+(130+dx)+' '+(351-dy),gold,3)+path('M'+(u-13)+' 351v-13h13',pale,2)+
+   text(155,330,'φ',gold,22)+text(151,393,'R = '+r.toFixed(3)+' mΩ',mint,26)+
+   text(99,87,'X = '+x.toFixed(3)+' mΩ',sky,22)+text(256,230,'מול',sky,27)+text(245,337,'ליד',mint,26)+
+   line(306,71,306,396,dim,2)+text(516,99,'טנגנס = מול / ליד',pale,29)+
+   text(516,156,'tan φ = X / R',gold,33)+text(516,211,'tan φ ≈ '+(x/r).toFixed(3),pale,30)+
+   text(516,268,'φ = tan⁻¹('+x.toFixed(3)+' / '+r.toFixed(3)+')',gold,27)+
+   text(516,330,'φ ≈ '+(a*180/Math.PI).toFixed(2)+'°',mint,36)+text(516,390,'SHIFT → TAN · DEG',pale,27);
+ }
  return path('M72 351H654M130 392V33',dim,3)+arrow(130,351,u,351,mint,t)+arrow(u,351,u,v,sky,t,.4)+arrow(130,351,u,v,gold,t,.8)+
  text(152,398,'R = '+r.toFixed(3),mint,27)+text(473,110,'X = '+x.toFixed(3)+' mΩ',sky)+text(472,186,'Z = '+Math.hypot(r,x).toFixed(4)+' mΩ',gold)+text(477,271,'φ = '+(Math.atan2(x,r)*180/Math.PI).toFixed(2)+'°',pale)+text(455,332,s<291?'T':s<407?'A open':'A closed',dim,25);
 }

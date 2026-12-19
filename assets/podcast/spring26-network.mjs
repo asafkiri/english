@@ -1,6 +1,7 @@
+import {workedStep,workedHelp} from './worked-step.mjs';
 import {workedLines} from '../fault-work.mjs?v=6';
 import {openQuestion} from '../private-question.mjs?v=4';
-import {locate} from './player.mjs?v=9';
+import {locate} from './player.mjs?v=10';
 
 const sections=[[0,'פתיחה'],[175,'א׳'],[590,'ב׳'],[764,'ג׳'],[902,'סיכום']];
 // Media seconds, heading, explanation, shared calculation or short identity, reference.
@@ -20,9 +21,9 @@ const script=[
 [202,'מתח שלוב ומתח מופע','בחיבור כוכב מחלקים את המתח השלוב בשורש שלוש.','U_{ph}=U/\\sqrt3',3],
 [211,'מהספק מדומה לזרם','מציבים הספק תלת־מופעי בוולט־אמפר ומתח שלוב בוולט.','|I|=S/(\\sqrt3 U)',6],
 [225,'B · נתון הספק פעיל','ממירים קילוואט לוואט. מקדם ההספק דרוש כדי למצוא את ההספק המדומה.','20\\,kW=20000\\,W'],
-[237,'למה מחלקים ב־0.8?','במחשבון בוחרים מעלות ומצב מרוכבים.','S_B=P_B/0.8=25000\\,VA',6],
+[237,'למה מחלקים ב־0.8?','מקדם ההספק הוא היחס בין ההספק הפעיל למדומה. 20 קילוואט הם 80% מההספק המדומה, לכן מחלקים ב־0.8 ומקבלים 25 קו״א.','S_B=P_B/0.8=25000\\,VA',6],
 [251,'כל המכנה בסוגריים','שורש שלוש, המתח ומקדם ההספק נמצאים יחד במכנה.','I_B=',6],
-[266,'הזרם ב־B מפגר','לעומס השראי זווית שלילית. הציר האופקי הוא כיוון מתח המופע.','-\\cos^{-1}(0.8)≈-36.87°'],
+[266,'הזרם ב־B מפגר','קוסינוס הפוך של 0.8 במצב מעלות נותן 36.87°. את מתח המופע קובעים כייחוס של 0°. הזרם מפגר אחריו ולכן זווית הזרם היא מינוס 36.87°.','-\\cos^{-1}(0.8)≈-36.87°'],
 [280,'B · מעבר לרכיבים','במחשבון האות i מייצגת את j. שמרו את המספר המלא בזיכרון.','@B'],
 [291,'D · נתון הספק מדומה','מקדם ההספק קובע את הזווית בלבד.','40\\,kVA=40000\\,VA'],
 [303,'D · גודל הזרם','בעיגול לשתי ספרות מתקבל 57.74 אמפר.','I_D=',6],
@@ -198,10 +199,12 @@ export function networkLesson(card){
  const src=card.querySelector('.bank-page img').src;
  return {sections:sections.map(([s,h])=>[at(s),h]),chapters:script.map(([s,h])=>[at(s),h]),
  cues:script.map(([s,h,d,f,page])=>[at(s),'network26',s,h,d,f,page?{page,topic:page===8?'שני מקורות מתח':page===9?'הפסדי הספק':page===3?'חיבור כוכב':page===7?'מפל מתח':'רשתות חלוקה',detail:page===8?'חתך אחיד בקו הראשי':page===9?'סעיף 2.2':'רשת תלת־מופעית'}:null]),
+ formulaHelp:workedHelp(card,lines,f=>lines.findIndex(line=>line.startsWith(f))),
  lessonFormula(f){
   if(!f)return;
   if(f.startsWith('@'))return 'I_'+f[1]+'='+conversions['BDGH'.indexOf(f[1])];
-  return lines.find(l=>l.startsWith(f))??f;
+  const index=lines.findIndex(l=>l.startsWith(f));
+  return index<0?f:workedStep(lines,index);
  },
  commonScene:(_,s,t)=>diagram(s,card.querySelector('#network-listening audio')?.paused && s>=175?Math.max(4,t):t,answers,volts,losses,src)};
 }

@@ -1,3 +1,4 @@
+import {workedStep,workedHelp} from '../worked-step.mjs';
 import {workedLines} from '../../fault-work.mjs?v=6';
 const modules={2:'coil',3:'taps',4:'breakers',5:'short',6:'light',7:'saving',8:'switching'};
 const laws={182:'תקנה 13 · מעגלי מאור',193:'תקנה 44 · חיבור קבל',392:'טבלה 90.3 · נחושת',179:'תקנה 7',267:'תקנה 57(א)',118:'תקנה 3',120:'תקנה 6(2)',122:'תקנה 13',123:'תקנה 13(ג)',192:'תקנות מעגלים סופיים · תקנה 39(א)–(ג)',372:'תקנה 6(א) וטבלת זרם הבדיקה · עמ׳ 372–373',375:'תקנה 10 · זמן ניתוק',376:'תקנה 10 · מקדם החומר והבידוד',380:'טבלה 1 · אוויר',382:'טבלה 4 · שורה 4',395:'טבלה 90.7 · נחושת, תלת־מופעי',398:'שיטת התקנה י״ד','375ב':'תקנה 9(ב) · כושר הפסקה'};
@@ -33,7 +34,7 @@ export async function guide(card,n,season='b',term='spring',year=2026){
  const summer25=year===2025&&term==='summer'&&season==='b';
  const summerB=term==='summer'&&season==='b';
  const name=summerB?({1:'pi-summer-b',2:'hall-summer-b',3:'ring-summer-b',4:'short-summer-b',5:'payback-summer-b',6:'feeders-summer-b',7:'earthing-summer-b',8:'mixed-summer-b'})[n]:term==='summer'&&season==='a'?({1:'neutral-summer-a',2:'dual-feed-summer-a',3:'breakers-summer-a',4:'line-t-summer-a',5:'transformer-summer-a',6:'cables-summer-a',7:'road-summer-a',8:'regulations-summer-a'})[n]:season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a',7:'kelvin-a',8:'regulations-a'})[n]:modules[n];
- const content=summer25?await import('../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=1'):await import('./'+name+'.mjs'+(name==='short-summer-b'?'?v=ip1':''));
+ const content=summer25?await import('../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=2'):await import('./'+name+'.mjs?v=2');
  const {rows,draw,sections,marks,sizes}=content;
  const model=content.prepare?.(card);
  const images=[...card.querySelectorAll('.bank-original .bank-page img')].map(img=>img.src);
@@ -43,12 +44,11 @@ export async function guide(card,n,season='b',term='spring',year=2026){
   sections:sections.map(([id,h])=>[rows.find(r=>r[1]===id)[0],h]),
   chapters:rows.map(([s,,h])=>[s,h]),
   cues:rows.map(([s,id,h,d,f,page])=>[s,'exam26',id,h,d,f,reference(page,h)]),
+  formulaHelp:workedHelp(card,lines),
   lessonFormula(f){
    if(!f||!/^\d+(:\d+)?$/.test(f))return f;
    const [start,end=start]=f.split(':').map(Number);
-   const selected=lines.slice(start,end+1).map((line,i)=>content.layoutLine?.(line,start+i)??line);
-   if((season==='a'||summerB)&&(selected.length>1||summer25&&selected[0]?.includes('\\\\')))return '\\begin{gathered}'+selected.join('\\\\')+'\\end{gathered}';
-   return selected.join('');
+   return workedStep(lines,start,end,content.layoutLine);
   },
   commonScene:(_,id,t)=>draw(id,card.querySelector('#network-listening audio')?.paused?60:t,images,model),
   markPaper:(viewer,id)=>overlay(viewer,marks(id),sizes)

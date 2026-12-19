@@ -1,3 +1,4 @@
+import {createWindow} from '../formula-window.mjs?v=2';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
   station: () => import('./station.mjs?v=4').then(m => m.station()),
@@ -86,7 +87,7 @@ function showSource(box, ref) {
   const line = document.createElement('div');
   const title = document.createElement('strong');
   title.textContent = topic;
-  line.append(title, ' · ');
+  if (topic) line.append(title, ' · ');
   if (paper) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -123,9 +124,14 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       <div class="pod-idea"></div>
       <svg class="pod-drawing" role="img" viewBox="0 0 720 430" direction="ltr"></svg>
       <div class="pod-explain">
+        <div class="pod-booklet" hidden>
+          <div class="pod-booklet-label"></div>
+          <div class="pod-original" dir="ltr"></div>
+        </div>
         <div class="pod-math" dir="ltr" hidden></div>
         <div class="pod-source" dir="rtl" hidden></div>
         <div class="pod-caption"></div>
+        <button type="button" class="pod-proof" aria-haspopup="dialog" hidden>מאיפה הגיעה הנוסחה?</button>
       </div>
     </div>`;
   const get = name => panel.querySelector('.pod-' + name);
@@ -135,6 +141,14 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController();
   const on = (el, type, call) => el.addEventListener(type, call, { signal: events.signal });
+  const original = get('original'), booklet = get('booklet'), proofButton = get('proof');
+  let proof, showProof;
+  on(proofButton, 'click', () => {
+    if (!proof) return;
+    audio.pause();
+    showProof ??= createWindow(panel);
+    showProof(proofButton, proof.line, proof.proof);
+  });
   const parts = track.sections?.map(([start, name]) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -156,7 +170,10 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
   let cue = -1, chapter = -1, lastFrame, lastTick = -1, raf = 0, inView = true;
   let sceneStart = 0;
   function fit() {
-    if (math.hidden) return;
+    if (!math.hidden) fitLine(math);
+    if (!booklet.hidden) fitLine(original);
+  }
+  function fitLine(math) {
     math.style.fontSize = '';
     const actual = Math.max(math.scrollWidth, math.querySelector('.katex-html')?.getBoundingClientRect().width || 0);
     if (actual > math.clientWidth && math.clientWidth) {
@@ -183,12 +200,21 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       svg.setAttribute('aria-label', heading + (/[?!]$/.test(heading) ? ' ' : '. ') + description);
       const formula = lessonFormula ? lessonFormula(source, lesson) : source;
       math.hidden = !formula;
-      showSource(reference, source && !formula ? null : ref);
+      const origin = track.bookletStep?.(phase);
+      booklet.hidden = !origin;
+      if (origin) {
+        if (globalThis.katex) original.innerHTML = katex.renderToString(origin.tex, { displayMode:true, throwOnError:false });
+        else original.textContent = origin.tex;
+      } else original.replaceChildren();
+      proof = globalThis.HTMLDialogElement?.prototype.showModal && track.formulaHelp?.(source);
+      proofButton.hidden = !proof;
+      showSource(reference, origin ? {page:origin.page, detail:origin.detail} : source && !formula ? null : ref);
+      if (origin) get('booklet-label').replaceChildren(reference.firstElementChild);
       if (formula) {
         if (globalThis.katex) math.innerHTML = katex.renderToString(formula, { displayMode: true, throwOnError: false });
         else math.textContent = formula;
-        fit();
       }
+      fit();
       lastTick = -1;
     }
     // Quantize in media time, never add elapsed wall time to a simulated clock.

@@ -26,7 +26,7 @@ export function cards(items,t){
 }
 export function bars(items,t,max= Math.max(...items.map(x=>x[1])),threshold=null){
  const dy=390/items.length;
- let out=items.map(([label,value,unit,c=sky],i)=>{const y=15+i*dy;return text(32,y+27,label,pale,26,'start')+text(688,y+27,value+' '+unit,c,26,'end')+box(32,y+43,656,22,'#183347')+box(32,y+43,656*value/max*lerp(t,i*.25),22,c)}).join('');
+ let out=items.map(([label,value,unit,c=sky],i)=>{const y=15+i*dy;return text(32,y+27,label,pale,26,/[א-ת]/.test(label)?'end':'start')+text(688,y+27,value+' '+unit,c,26,/[א-ת]/.test(unit)?'start':'end')+box(32,y+43,656,22,'#183347')+box(32,y+43,656*value/max*lerp(t,i*.25),22,c)}).join('');
  if(threshold!==null){const x=32+656*threshold/max;out+=line(x,42,x,397,gold,3,'stroke-dasharray="7 7"')+text(x,425,String(threshold),gold,21)}
  return out;
 }

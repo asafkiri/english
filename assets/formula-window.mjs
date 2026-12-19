@@ -2,7 +2,7 @@
 // Keep the original math in place, including its independent number buttons.
 const title = 'מאיפה הגיעה הנוסחה?';
 
-function createWindow(host) {
+export function createWindow(host) {
   const dialog = document.createElement('dialog');
   dialog.className = 'formula-window';
   dialog.dir = 'rtl';
