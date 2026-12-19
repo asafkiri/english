@@ -31,15 +31,16 @@ const scenes={
 
 const byKey=Object.fromEntries(chapters.map(ch=>[ch.key,lessonRows(ch,parts).rows]));
 const all=Object.values(byKey).flat();
-test('Summer A Q2 links to the written solution without a private player',()=>{
+test('Summer A Q2 keeps the written solution and adds the recording',()=>{
   const {topics,examLessons,examResources}=JSON.parse(read('content/catalog.json'));
-  assert.equal(examLessons.filter(x=>x.id===id).length,0);
+  assert.equal(examLessons.filter(x=>x.id===id).length,1);
   assert.deepEqual(exercises.map(e=>e.id),[id]);
   assert.deepEqual(question.original,[{page:3,width:1734,height:1674}]);
   assert.equal(question.topic,'networks');
   const find=q=>globalThis.studySearch.destinations(q,topics,null,examLessons,examResources)[0]?.href;
   for(const q of ['קייץ מועד א 2026 שאלה 2','שאלה 2 קיץ 2026 א','צפיפות זרם אחידה','הפסדי הספק בקטע AC','CB1'])
     assert.equal(find(q),route,q);
+  assert.equal(find('שיעור פרטי קיץ 2026 מועד א שאלה 2'),route+'?lesson=1');
   assert.equal(find('שיעור פרטי 2'),'#/power-systems/2/first-steps');
   assert.equal(find('קיץ 2026 מועד ב שאלה 2'),'#/exams/2026/summer-b/2');
   assert.ok(read('exams/2026/summer-a/2/index.html').includes(route+'"'));

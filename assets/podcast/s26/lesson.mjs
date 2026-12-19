@@ -29,10 +29,11 @@ function overlay(viewer,marks,sizes){
  };
  viewer.querySelector('[data-close]').before(button);
 }
-export async function guide(card,n,season='b'){
- const name=season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a',7:'kelvin-a',8:'regulations-a'})[n]:modules[n];
+export async function guide(card,n,season='b',term='spring'){
+ const name=term==='summer'&&season==='a'?({1:'neutral-summer-a',2:'dual-feed-summer-a'})[n]:season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a',7:'kelvin-a',8:'regulations-a'})[n]:modules[n];
  const content=await import('./'+name+'.mjs');
  const {rows,draw,sections,marks,sizes}=content;
+ const model=content.prepare?.(card);
  const images=[...card.querySelectorAll('.bank-original .bank-page img')].map(img=>img.src);
  const lines=workedLines(card.querySelector('.worked-example')).map(l=>l.replace(/\\textcolor\{#\w+\}/g,''));
  return {
@@ -47,7 +48,7 @@ export async function guide(card,n,season='b'){
    if(season==='a'&&selected.length>1)return '\\begin{gathered}'+selected.join('\\\\')+'\\end{gathered}';
    return selected.join('');
   },
-  commonScene:(_,id,t)=>draw(id,card.querySelector('#network-listening audio')?.paused?60:t,images),
+  commonScene:(_,id,t)=>draw(id,card.querySelector('#network-listening audio')?.paused?60:t,images,model),
   markPaper:(viewer,id)=>overlay(viewer,marks(id),sizes)
  };
 }
