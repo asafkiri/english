@@ -109,3 +109,22 @@ test('Last Summer B recordings preserve the earthing and capacitor qualification
   assert.deepEqual(mixed.marks('answerE').map(([p])=>p),[2]);
   assert.deepEqual(mixed.marks('answerD').map(([p])=>p),[1]);
 });
+
+test('Short-circuit angle shows the origin and inverse tangent throughout the spoken explanation',()=>{
+ const lines=[...bank[3].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
+ assert.match(lines[13],/2\.1\+j8\.3075/);
+ assert.match(lines[22],/tan\^\{-1\}\(X\/R\)=.*8\.3075\/2\.1/);
+ assert.equal((Math.atan2(8.3075,2.1)*180/Math.PI).toFixed(2),'75.81');
+ const at=t=>short.rows.findLast(row=>row[0]<=t);
+ for(const t of [434.5,450,462.8,480,492]){
+  const row=at(t);
+  assert.equal(row[6],'angle');
+  for(const elapsed of [0,1,60]){
+   const frame=short.draw(row[1],elapsed,[],{});
+   for(const v of ['R = 2.1 Ω','X = 8.3075 Ω','tan φ = X / R','φ = tan⁻¹(8.3075 / 2.1)','φ ≈ 75.81°','SHIFT → TAN · DEG']) assert.ok(frame.includes(v),v);
+  }
+ }
+ assert.equal(at(434.5)[4],'22:23');
+ assert.equal(at(462.8)[4],'24:25');
+ assert.equal(at(492.1)[6],'periodic');
+});
