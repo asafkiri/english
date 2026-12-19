@@ -1,7 +1,6 @@
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
-  stationA: () => import('./station.mjs?v=2').then(m => m.station(0)),
-  stationB: () => import('./station.mjs?v=2').then(m => m.station(1)),
+  station: () => import('./station.mjs?v=3').then(m => m.station()),
   lighting: () => import('./lighting.mjs'),
   protection: () => import('./protection.mjs'),
   powerfactor: () => import('./powerfactor.mjs'),
@@ -136,6 +135,24 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController();
   const on = (el, type, call) => el.addEventListener(type, call, { signal: events.signal });
+  const parts = track.sections?.map(([start, name]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = name;
+    on(button, 'click', () => {
+      audio.currentTime = start;
+      refresh();
+    });
+    return button;
+  });
+  if (parts) {
+    const strip = document.createElement('div');
+    strip.className = 'pod-sections';
+    strip.setAttribute('role','group');
+    strip.setAttribute('aria-label','מעבר לסעיף בשאלה');
+    strip.append(...parts);
+    get('tools').after(strip);
+  }
   let cue = -1, chapter = -1, lastFrame, lastTick = -1, raf = 0, inView = true;
   let sceneStart = 0;
   function fit() {
@@ -153,6 +170,10 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
     if (chapter !== j) menu.selectedIndex = chapter = j;
     if (cue !== i) {
       cue = i;
+      if (parts) {
+        const active = locate(track.sections, time);
+        parts.forEach((b, n) => b.setAttribute('aria-pressed', String(n === active)));
+      }
       let first = i;
       // A new caption on an existing diagram should not restart the animation.
       while (first && cues[first - 1][1] === kind && cues[first - 1][2] === phase) --first;
@@ -225,8 +246,12 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); menu.focus(); }
     }
   });
-  menu.disabled = !audio.readyState;
-  on(audio, 'loadedmetadata', () => { menu.disabled = false; refresh(); });
+  function setReady() {
+    menu.disabled = !audio.readyState;
+    parts?.forEach(b => { b.disabled = menu.disabled; });
+  }
+  setReady();
+  on(audio, 'loadedmetadata', () => { setReady(); refresh(); });
   on(menu, 'change', () => { audio.currentTime = Number(menu.value); refresh(); });
   for (const e of ['play','playing','pause','timeupdate','seeking','seeked','ended','ratechange']) on(audio, e, refresh);
   on(document, 'visibilitychange', refresh);
