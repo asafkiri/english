@@ -125,7 +125,12 @@ test('Short-circuit angle shows the origin and inverse tangent throughout the sp
   }
  }
  assert.equal(at(434.5)[4],'22:23');
- assert.equal(at(462.8)[4],'24:25');
+ for(const t of [462.8,475.1,480,483.5]){
+  assert.equal(at(t)[4],'22:23');
+  assert.ok(short.draw(at(t)[1],60,[],{}).includes('tan φ ≈ 3.956'));
+ }
+ assert.equal(at(483.6)[4],'24:25');
+ assert.equal(at(483.6)[5],'11');
  assert.equal(at(492.1)[6],'periodic');
 });
 

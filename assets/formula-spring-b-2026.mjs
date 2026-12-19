@@ -400,8 +400,12 @@ export function springB26Proofs(helpers) {
         r`\tau\approx\frac{9.472582}{2\pi\cdot50\cdot2.285887}`,
         r`\tau\approx0.01319\,\mathrm s`,r`e^{-\tau/\tau}=e^{-1}\approx0.368`)));
 
-  add([[5, r`\theta=360^\circ ft`]],
+  add([[5, r`\theta=360^\circ ft`], [5, r`\omega t\frac{360}{2\pi}=2\pi ft\frac{360}{2\pi}=360^\circ ft`]],
     card(book + '11 · הזווית החשמלית בנוסחת זרם הקצר הרגעי',
+      step('מאיפה מגיע הכפל ב־360?',
+        'הנוסחאון ממיר רדיאנים למעלות. מציבים את התדירות הזוויתית ומצמצמים את הגורם המשותף במונה ובמכנה.',
+        r`\omega=2\pi f`,
+        r`\omega t\frac{360}{2\pi}=2\pi ft\frac{360}{2\pi}=360^\circ ft`) +
       step('סופרים כמה מחזורים עברו',
         'תדר של 50 הרץ פירושו 50 מחזורים בכל שנייה. שבע אלפיות שנייה הן 0.007 שנייה. המכפלה של תדר בזמן היא מספר המחזורים שעברו.',
         r`t=7\,\mathrm{ms}=0.007\,\mathrm s`,r`ft=50\cdot0.007=0.35`) +
@@ -409,9 +413,14 @@ export function springB26Proofs(helpers) {
         'במחזור מלא יש 360 מעלות. מכפילים את 0.35 ב־360. אפשר לעבוד גם ברדיאנים, אבל אסור לערבב יחידות זווית באותו ביטוי.',
         r`\theta=360^\circ ft=126^\circ`,r`\theta_{rad}=2\pi ft`)));
 
-  add([[5, r`i_p=\sqrt2 I_k\sin(\theta-\varphi)`]],
+  add([[5, r`i_p=\sqrt2 I_k\sin(\theta-\varphi)`], [5, r`i_p=I_K\sqrt2\sin\left(\omega t\frac{360}{2\pi}+\alpha-\varphi_K\right)`]],
     card(book + '11 · הרכיב המחזורי בנוסחת זרם הקצר הרגעי',
-      step('מתחילים מביטוי הסינוס שבנוסחאון',
+      step('קוראים את נוסחת הרכיב המחזורי מעמ׳ 11',
+        'הזווית הראשונה בסוגריים מתארת כמה מעלות עברו מתחילת הקצר. מחליפים את התדירות הזוויתית בשניים כפול פאי כפול התדר ומצמצמים. זווית העכבה מסומנת כאן באות φ.',
+        r`i_p=I_K\sqrt2\sin\left(\omega t\frac{360}{2\pi}+\alpha-\varphi_K\right)`,
+        r`\omega=2\pi f,\quad\varphi_K=\varphi`,
+        r`\omega t\frac{360}{2\pi}=2\pi ft\frac{360}{2\pi}=360^\circ ft`) +
+      step('מציבים את זווית הזמן במעלות',
         'זווית ההתחלה של המתח מסומנת α. הזווית φ היא הפיגור של הזרם אחרי המתח בגלל ההיגב. שורש שתיים ממיר את הזרם היעיל לשיא הסינוס.',
         r`i_p(t)=\sqrt2I_k\sin(360^\circ ft+\alpha-\varphi)`) +
       step('מציבים את רגע תחילת הקצר בשאלה',
@@ -423,11 +432,11 @@ export function springB26Proofs(helpers) {
         r`i_p\approx\sqrt2\cdot26.0695\sin(126^\circ-76.43^\circ)`,
         r`i_p\approx28.063\,\mathrm{kA}`)));
 
-  add([[5, r`i_a=\sqrt2 I_k\sin\varphi\cdot e^{-t/\tau}`]],
+  add([[5, r`i_a=\sqrt2 I_k\sin\varphi\cdot e^{-t/\tau}`], [5, r`i_a=-I_K\sqrt2\sin(\alpha-\varphi_K)\,e^{-t/\tau}`]],
     card(book + '11 · הרכיב הא־מחזורי בנוסחת זרם הקצר הרגעי',
       step('קוראים את הסימן בנוסחה הכללית',
         'בנוסחאון מופיע מינוס לפני הסינוס של זווית ההתחלה פחות זווית העכבה. כאן זווית ההתחלה היא אפס, וסינוס של זווית שלילית הוא מינוס הסינוס של הזווית החיובית.',
-        r`i_a(t)=-\sqrt2I_k\sin(\alpha-\varphi)e^{-t/\tau}`,
+        r`i_a=-I_K\sqrt2\sin(\alpha-\varphi_K)\,e^{-t/\tau}`,
         r`\alpha=0,\qquad\sin(-\varphi)=-\sin\varphi`) +
       step('למה הרכיב כאן חיובי?',
         'שני סימני המינוס מבטלים זה את זה. כך הרכיב הזמני מבטל ברגע תחילת הקצר את הרכיב המחזורי השלילי, כדי שהזרם ההתחלתי יהיה אפס לפי ההנחה.',

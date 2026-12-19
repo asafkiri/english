@@ -1,5 +1,5 @@
 // Extra animations for processes not already illustrated by the common exam bank.
-import {box,text,line,path,arrow,dot,ground,vec,polar,lerp,sky,mint,gold,pink,pale,dim,cards,bars} from './board.mjs';
+import {box,text,line,path,arrow,dot,ground,vec,polar,lerp,sky,mint,gold,pink,pale,dim,cards,bars} from './board.mjs?v=2';
 const label=(x,y,s,c=pale,size=24)=>text(x,y,s,c,size);
 const node=(x,y,s,c=sky)=>dot(x,y,c,22)+label(x,y+8,s,'#142d40',24);
 const panel=(x,y,w,h,s,c=sky)=>box(x,y,w,h,'#183347',c)+label(x+w/2,y+h/2+8,s,c);

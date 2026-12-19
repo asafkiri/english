@@ -1,0 +1,116 @@
+// Printed notation from the February 2026 booklet, followed by the change of
+// variables used in this particular solution. Keys are phase IDs, never times.
+const entries=new Map();
+const r=String.raw;
+function link(paper,phases,page,tex,detail){
+ for(const phase of phases.split(' ')){
+  const key=paper+'/'+phase;
+  if(entries.has(key))throw new Error('Duplicate booklet step '+key);
+  entries.set(key,{page,tex,detail});
+ }
+}
+export const bookletStep=(id,phase)=>entries.get(id+'/'+phase);
+export const bookletKeys=()=>entries.keys();
+
+// Instantaneous current. The angle in the sine is expressed in degrees.
+const ia=r`i_a=-I_K\sqrt2\sin(\alpha-\varphi_K)\,e^{-t/\tau}`;
+const tau=r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`;
+const fault='2026-spring-b-5';
+link(fault,'869',11,tau,'מחליפים את התדירות הזוויתית במכפלה של 2π בתדר.');
+link('2026-summer-b-4','tau',11,tau,'בתדר 50 הרץ התדירות הזוויתית היא 2π כפול 50.');
+link('2026-summer-b-4','aperiodic',11,ia,'הסימון δ מייצג את זווית ההתחלה פחות זווית העכבה. כאן ההפרש הוא מינוס 30.81°.');
+link('2025-summer-b-6','k tau peak2',13,r`\begin{gathered}K_{sh}=\sin\left(0.01\omega\frac{360}{2\pi}-\varphi_K\right)\\{}+\sin(\varphi_K)e^{-0.01/\tau}\end{gathered}`,
+ 'בקירוב של עמ׳ 13 מציבים זווית עכבה של 90° וחצי מחזור של 180°. שני הסינוסים שווים ל־1.');
+const zt=r`Z_{TR}=\frac{U_{k\%}\,U_n^2}{100\,S_n}`;
+const rt=r`R_{TR}=\frac{\Delta P_{\rm Cu}\,U_n^2}{S_n^2}`;
+link('2026-spring-a-6','tx-z',12,zt,'הספק נקוב הוא √3 כפול מתח שלוב וזרם נקוב. 6 חלקי 100 הם 0.06.');
+link('2026-spring-b-3','494',12,zt,'מתח הקצר הוא 6%. מציבים 6 במונה כי 100 במכנה.');
+link(fault,'254',12,zt,'הכפל באלף בסיום ממיר אוהם למילי־אוהם.');
+link(fault,'261',12,r`R_{TR}=\frac{U_{a\%}\,U_n^2}{100\,S_n}`,'כאן נדרש הרכיב הפעיל של מתח הקצר, 1%.');
+for(const [id,cues] of [['2026-spring-a-6','losses rt'],['2026-spring-b-3','479']]){
+ link(id,cues,12,rt,'מציבים את ההספק הנקוב בריבוע כמכפלה של 3, המתח בריבוע והזרם בריבוע. המתח בריבוע מצטמצם.');
+}
+for(const [id,cues] of [['2025-summer-b-6','transformers'],['2026-summer-b-4','xt1 xt3']]){
+ link(id,cues,12,zt,'כאשר מזניחים את התנגדות השנאי, גודל העכבה שווה בקירוב להיגב. ממירים אחוזים בחלוקה ב־100.');
+}
+link('2026-summer-b-4','xg',12,r`X_G=\frac{U_{r\%}\,U_n^2}{100\,S_n}`,'לגנרטור מציבים את ההיגב באחוזים ואת המתח בצד שלו.');
+link('2026-spring-a-8','thermal thermal-sub',14,r`A=\sqrt{\frac{I_K^2\,t}{k^2}}`,'מוציאים את גודל הזרם ואת מקדם החומר מחוץ לשורש. בפתרון שטח החתך מסומן S.');
+const shock=r`I_{\rm shok}=\sqrt2\,I_{K\Sigma}\,K_{\rm shok}`;
+for(const [id,cue] of [['2025-summer-b-6','shock'],['2026-spring-b-5','610'],['2026-summer-a-3','peak'],['2026-summer-b-4','shock']]){
+ link(id,cue,13,shock,'מתחילים בזרם הקצר היעיל הכולל. השורש ומקדם ההלם ממירים אותו לזרם שיא.');
+}
+
+// Transformer ratio and correction of the power factor.
+const tap=r`K_x=\frac{U_1(1\pm\frac{n\,a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`;
+link('2026-spring-a-5','tap-ratio inequality n',21,tap,'מורידים ליפופים בצד הראשוני. כל דרגה היא 2.5 חלקי 100, כלומר 0.025. לפני המפלים דרושים 23.900 ק״ו.');
+link('2026-spring-b-3','546 558 607',21,tap,'מתח הדרגה הוא המונה בצד שמאל. כדי לקבל את המתח המשני לפני המפל, מחלקים את מתח ההזנה ביחס ההשנאה.');
+link('2025-summer-b-5','add primary tap5',21,tap,'תחילה מחשבים את היחס הנדרש מהצד הימני. כפל במתח המשני הנקוב נותן את דרגת הראשוני המבוקשת.');
+link('2026-summer-a-8','ratio selection',21,tap,'במתח הזנה קבוע, הגדלת מתח הדרגה הנקוב בצד הראשוני מקטינה את המתח המשני.');
+link('2026-spring-b-3','515 530',21,r`\Delta U_{TR}=\sqrt3 I(R_{TR}\cos\varphi+X_{TR}\sin\varphi)`,'הסימון a עם אינדקס T מייצג את כל הביטוי שבתוך הסוגריים.');
+link('2026-spring-b-7','981 990',21,r`\beta=\sqrt{\frac{N(N+1)\Delta P_{fe}}{\Delta P_{cun}}}`,'לפני התוספת פועל שנאי אחד. במונה יש מכפלה של 1, 2 והפסדי הברזל.');
+link('2026-spring-b-7','898',24,r`\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{\rm Cu}`,'הפסדי הברזל קבועים במודל. רק הפסדי הנחושת מוכפלים בריבוע מקדם העומס.');
+const discharge=r`R=-\frac{t}{C\ln\left(\frac{U_C}{U_0}\right)}`;
+link('2026-spring-a-2','log resistor',16,discharge,'המתח הסופי הוא 50 וולט. כשמחליפים בין המונה והמכנה בלוגריתם, הסימן מתהפך.');
+link('2026-summer-b-8','formula sub max',16,discharge,'מתח הסיום המסומן בנוסחאון באות C מסומן בפתרון באות f. שניהם מתייחסים ל־50 וולט.');
+link('2025-summer-b-5','rated',16,r`Q'_C=Q_C\left(\frac{U'}{U_n}\right)^2`,'נתון ההספק הדרוש במתח העבודה. מבודדים את ההספק הנקוב ולכן הופכים את היחס בריבוע.');
+link('2026-summer-a-1','ratio over',16,r`Q_C=3U_{ph}^2\,\omega C`,'לאותו קיבול ותדר, היחס בין ההספקים הוא ריבוע היחס בין המתחים על כל קבל.');
+const compensation=r`Q_C=P(\tan\varphi_1-\tan\varphi_2)`;
+for(const [id,cue] of [['2025-summer-b-5','cap'],['2026-spring-a-2','target'],['2026-summer-a-1','target compensation'],['2026-summer-b-6','target']]){
+ link(id,cue,16,compensation,'1 מסמן את המצב הקיים ו־2 את הרצוי. ההספק הפעיל כפול כל טנגנס נותן את ההספק התגובתי המתאים.');
+}
+link('2026-spring-b-8','314',16,r`I_C=\frac Q{\sqrt3\,U}`,'מציבים הספק תגובתי בוַאר ומתח שלוב בוולטים לקבלת זרם באמפר.');
+link('2026-spring-b-2','338',23,r`I_c=\frac{U}{\sqrt3}C_0\,\omega\,10^{-6}\,L`,'מבודדים את אורך הקו. מתח המופע הוא המתח השלוב חלקי √3. קיבול ליחידת אורך נתון במיקרופאראד לקילומטר.');
+link('2026-spring-b-2','507',22,r`L_p=\frac{U_{ph}}{2\pi f I_L}`,'מחליפים בין הזרם להשראות במשוואה. שניהם מופיעים כמכפלה לאחר כפל במכנה.');
+link('2026-spring-a-4','xl l',22,r`X_L=\frac{U_{ph}}{I_L}=\omega L_p=2\pi f L_p`,'מציבים את זרם הסליל הנדרש לאחר הפיצוי. לחישוב ההשראות מחלקים את ההיגב בתדירות הזוויתית.');
+
+// Equivalent hours, costs, and percentages. Do not hide the conversion to a fraction.
+link('2026-spring-a-7','equivalent loss-terms loss-rest loss-total',20,r`T_{\max}=\frac{\sum S_i^2\,t_i}{S_{\max}^2}`,'מחלקים כל הספק בשיא לפני ההעלאה בריבוע. משך הזמן נשאר מחוץ לריבוע.');
+link('2026-spring-a-7','kelvin-calc',20,r`A=\sqrt{\frac{3\,I_{\max}^2\,100\,\rho\,T_{\max}\,M}{K\%\,x}}`,'מציבים 13 באחוזים. היחס 100 חלקי 13 זהה ל־1 חלקי 0.13.');
+link('2026-spring-a-7','tv',20,r`T_V=\frac{W_{ya}}{P_{\max}}`,'האנרגיה במגה־ואט־שעה והספק השיא במגה־ואט. היחס נמדד בשעות.');
+link('2026-summer-b-5','tv tvcalc',20,r`W_{ya}=\sum P_i t_i,\qquad T_V=\frac{W_{ya}}{P_{\max}}`,'במתח ובמקדם הספק קבועים יחס ההספקים שווה ליחס הזרמים.');
+link('2026-summer-b-5','tmax square secondLoss lossTotal',20,r`T_{\max}=\frac{\sum I_i^2\,t_i}{I_{\max}^2}`,'מחלקים כל זרם בזרם השיא 200 אמפר ומעלים את היחס בריבוע. הזמן נשאר מחוץ לריבוע.');
+link('2026-summer-b-5','annualHeat ratio root newCurrent',20,r`\Delta W=3I_{\max}^2\,\rho\,\frac{l}{A}\,T_{\max}`,'התנגדות המוליך מחליפה את מכפלת ההתנגדות הסגולית באורך חלקי שטח החתך. מחלקים ואט־שעה באלף לקבלת קוט״ש.');
+link('2026-summer-b-5','payback',17,r`C_{Qn}=b\,Q_C\left(1+\frac{K\%}{100}n\right)`,'ההשקעה היא 10,000 שקלים. לשנה אחת מציבים 10 חלקי 100 כתוספת.');
+link('2026-summer-b-5','saving',16,r`C_W=\Delta W\cdot M`,'כדי לעבור מחיסכון כספי לאנרגיה מחלקים במחיר לקוט״ש.');
+link('2026-spring-b-7','833',17,r`C_{Wn}=\Delta W\,M\,n,\quad C_{Wn}=C_{Qn}`,'בחישוב ההחזר הפשוט משווים את החיסכון המצטבר להשקעה ומחלקים בחיסכון השנתי.');
+link('2026-summer-a-6','annual annual-hot',20,r`C_W=\Delta W\cdot M`,'מכפילים את אנרגיית ההפסדים במחיר לקוט״ש. כאן מוסיפים גם את עלות ההקמה השנתית.');
+link('2026-summer-b-2','percent decimal calc',18,r`n=\frac{E\,a\,b\,100}{k\,\eta_{\%}\,\phi_0}`,'שטח האולם הוא אורך כפול רוחב. 100 חלקי 66 שווה ל־1 חלקי 0.66.');
+link('2026-spring-b-6','534 542',18,r`\phi_T=\frac{E\,a\,b\,100}{k\,\eta_{\%}}`,'מציבים את מקדם הניצול באחוזים. לכן שומרים את הכפל ב־100.');
+const light=r`E_P=\frac{I_{\alpha}\,(\cos\alpha)^3}{h^2}`;
+link('2025-summer-b-8','alpha',19,light,'כופלים בגובה בריבוע ומחלקים בעוצמת האור. נשאר קוסינוס בשלישית.');
+link('2026-summer-a-7','height',19,light,'מתחת לגוף הזווית היא אפס, ולכן הקוסינוס שווה ל־1. מבודדים את הגובה בריבוע.');
+link('2026-spring-a-1','cos cube',19,light,'הזווית α מהאנך מסומנת כאן γ. הגובה h מסומן H.');
+link('2026-summer-b-2','point single',19,light,'זווית הקרן מהאנך מסומנת כאן θ. העוצמה שייכת לאותה זווית.');
+
+// Line and phase quantities, single runs, parallel cables and voltage drop.
+const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`;
+for(const [id,cues] of [
+ ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],['2025-summer-b-6','loads'],
+ ['2026-spring-a-2','ib'],['2026-spring-a-3','load-c load-d'],['2026-spring-a-6','i-load'],
+ ['2026-spring-b-1','251 303'],['2026-spring-b-4','193 241'],['2026-spring-b-7','668'],
+ ['2026-summer-a-2','ic id ie'],['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
+ ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']
+]){
+ link(id,cues,20,current,'משתמשים בקשר התלת־מופעי לעומס שבשאלה. בהספק פעיל מציבים גם מקדם הספק. בהספק מדומה הוא כבר כלול.');
+}
+link('2025-summer-b-2','sum',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'בתרחיש הזה נשארים שני זרמים. למופע השלישי אין תרומה לסכום.');
+link('2026-summer-a-1','sum',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'האפס עדיין מחובר. מצרפים זרמים עם הזוויות שלהם.');
+link('2026-summer-a-1','millman numerator denominator neutral',4,r`\overline U_N=\frac{\frac{\overline U_{phA}}{Z_A}+\frac{\overline U_{phB}}{Z_B}+\frac{\overline U_{phC}}{Z_C}}{\frac1{Z_A}+\frac1{Z_B}+\frac1{Z_C}}`,'לאחר נתק באפס המונה הוא סכום מתחי המופעים חלקי העכבות המתאימות. המכנה הוא סכום ההופכיים של העכבות.');
+for(const [id,cues] of [['2026-summer-a-1','conjugate'],['2026-summer-a-4','complex-power']]){
+ link(id,cues,4,r`\begin{gathered}\overline S=\overline U_{phA}\overline I_{phA}^{*}+\overline U_{phB}\overline I_{phB}^{*}\\{}+\overline U_{phC}\overline I_{phC}^{*}\end{gathered}`,'מצמידים את הזרם בכל מופע. כאשר שלוש התרומות שוות, מכפילים את ההספק של מופע אחד בשלוש.');
+}
+link('2025-summer-b-7','cap',16,r`Q_C=3\,U_{ph}^2\,\omega C`,'מתח המופע שווה למתח השלוב חלקי √3. כשמעלים בריבוע מתקבל במכנה 3, שמצטמצם עם הגורם 3.');
+link('2026-spring-b-1','497 514',8,r`I_0=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\,Z_\Sigma}`,'המתח הגבוה ב־A. תחילה מחלקים את הפרש המתחים השלובים ב־√3 ואז בעכבה הכוללת.');
+link('2026-spring-a-3','phase-diff balance',8,r`I_0=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\,Z_\Sigma}`,'הנוסחאון נותן גודל מהמתח הגבוה לנמוך. בפתרון נבחר כיוון מ־A אל E והמתח הגבוה ב־E, ולכן התוצאה שלילית.');
+const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
+link('2025-summer-b-1','balanced drop',6,drop,'בדרך הפתרון מזניחים את היגב הקו. נשאר האיבר הכולל את ההתנגדות ואת קוסינוס הזווית.');
+link('2026-summer-b-6','separate dropA dropB dropC',6,drop,'מוציאים את האורך מחוץ לסוגריים. האות g מסמנת את התרומה למטר. כששני כבלים זהים במקביל משתמשים בזרם לכבל אחד.');
+link('2026-spring-a-2','full-pq drop',6,drop,'כופלים ומחלקים במתח השלוב. המכפלות עם קוסינוס וסינוס נותנות את ההספק הפעיל ואת ההספק התגובתי בהתאמה.');
+link('2026-summer-a-2','j',10,r`j=\frac{\Delta U_{a\%}\,U_n}{\sqrt3\,100\,\rho\sum(l_i\cos\varphi_i)}`,'מפל המתח הפעיל באחוזים כפול המתח הנקוב חלקי 100 נותן 11.314 וולט.');
+link('2026-spring-a-1','fmin',7,r`A=\frac{100\,\rho\sum P_i\,l_i}{\Delta U_{a\%}\,U_n^2}`,'שני אחוזים מ־400 וולט הם 8 וולט. לכן במכנה לאחר ההמרה נשארת המכפלה של 400 ב־8.');
+link('2026-summer-a-7','f-drop',7,r`A=\frac{200\,\rho\sum I_{ai}\,l_i}{\Delta U_{a\%}\,U_n}`,'ממירים אחוזים לוולטים. הגורם 200 הוא 2 כפול 100, ואחרי ההמרה נותר 2 עבור הלוך וחזור.');
+link('2026-summer-a-7','f-loss',9,r`\Delta P=\frac{2\,\rho}{A}\sum I_i^2 l_i`,'מבודדים את שטח החתך, המסומן בפתרון באות F. מעלים את הזרם של כל קטע בריבוע לפני הסכימה.');
+link('2025-summer-b-3','loss',9,r`A=\frac{300\,\rho}{\Delta P_{\%}P_\Sigma}\sum I_i^2 l_i`,'ההפסד המותר כבר הומר מאחוזים לוואטים. אחרי החלוקה ב־100 נותר הגורם 3 לשלושת המופעים.');
+link('2025-summer-b-7','loss',23,r`\Delta P_L=3I^2 R_0 L`,'מחברים את ההפסדים בקטעים לפי הזרמים והאורכים שלהם. מחלקים במיליון כדי לעבור מוואט למגה־ואט.');
+link('2026-spring-b-1','785 836 856',9,r`\Delta P=3I^2R=3I^2\frac{\rho\,l}{A}`,'לוקחים את גודל הזרם המרוכב. ההתנגדות הסגולית היא ההופכי של המוליכות.');
+link('2026-summer-a-3','ab ab-equiv bc',13,r`R_l=r_0\,l,\qquad X_l=x_0\,l`,'הערכים ליחידת אורך צריכים להתאים ליחידת האורך. בשני כבלים זהים במקביל שני הרכיבים נחצים.');

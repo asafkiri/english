@@ -1,5 +1,5 @@
-import {parse,makeTrack,cards,bars,sky,mint,gold,pink} from './board.mjs';
-import {coilNet,triangle,insulation} from './visuals.mjs';
+import {parse,makeTrack,cards,bars,sky,mint,gold,pink} from './board.mjs?v=2';
+import {coilNet,triangle,insulation} from './visuals.mjs?v=2';
 export const rows=parse(`
 0|intro|b20|diagram|||קיץ 2025 ב׳ · שאלה 7|5 A בנקודת התקלה אינם בהכרח 5 A במדידה בראש המעגל.
 28.7|network|scan|data|||רשת חלוקה ב־22 kV|שלושה מעגלים: כבלים וקווים עיליים באורכים שונים.
@@ -24,7 +24,7 @@ export const rows=parse(`
 628|other|b11|ct|39:43|22|קריאת שנאי הזרם|מחסרים את תרומת המעגלים הבריאים מזרם הסליל: 35.17 או 25.17 A בגודל.
 657.8|meter|b21|ct|||בדיקה|ההפרש 10 A בין שני מצבי הפיצוי. אלה ערכים מיוחסים לראשוני של CT.
 685.2|e|insulation|e|||ה׳ · התנגדות בידוד לקילומטר|מעגל 2 בריקם; מקדם הספק קיבולי 0.02.
-712.6|leak|triangle|e|44:46|22|רכיב זליגה פעיל|מגדילים את הדיוק ברכיב הזעיר. 0.20115 A לכל 14 ק״מ של פאזה אחת.
+712.6|leak|triangle|e|44:46|22|רכיב זליגה פעיל|קוסינוס הפוך של 0.02 נותן את הזווית. הטנגנס שלה הוא הזרם הקיבולי חלקי זרם הזליגה. לכן מחלקים את הזרם הקיבולי בטנגנס ומקבלים 0.20115 אמפר.
 740.6|parallelLeak|insulation|e|47|22|נתיבי זליגה במקביל|מחלקים את זרם הזליגה ב־14 כדי למצוא זרם לקילומטר.
 765.3|resistance|insulation|e|48:49|22|התנגדות הבידוד|מתח המופע חלקי הזרם לקילומטר: כ־0.884 MΩ לק״מ לפאזה.
 794.3|summary|summary|diagram|||סיכום השאלה|מפרידים בין עבודה רגילה, תקלת אדמה וזרם זליגה בריקם.
