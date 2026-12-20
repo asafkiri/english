@@ -1017,9 +1017,14 @@
   }
 
   function goToPlace(place) {
-    const episode = /^podcast-(\d+)$/.exec(place);
+    const episode = /^podcast-(\d+)(?:-(\d+))?$/.exec(place);
     if (episode) {
-      document.querySelectorAll('#podcast .pod-part')[Number(episode[1])-1]?.click();
+      const podcast = document.getElementById('podcast');
+      const button = podcast?.querySelectorAll('.pod-part')[Number(episode[1])-1];
+      button?.click();
+      if (episode[2] && (button || episode[1] === '1')) {
+        podcast?.dispatchEvent(new CustomEvent('podcast-seek', { detail: Number(episode[2]) }));
+      }
       place = 'podcast';
     }
     if (place === 'illustrations' || place === 'video-preview') {
@@ -1334,7 +1339,7 @@
 
     // each part remembers where the last listen stopped; a lesson with parts also remembers which part
     const posKey = i => parts.length > 1 ? `pos.${key}.${i}` : `pos.${key}`;
-    let part = 0, saved = 0, ready = false;
+    let part = 0, saved = 0, ready = false, requestedTime = null;
     const panel = el.querySelector('.pod-art');
     let drawing, revision = 0;
     async function showArt() {
@@ -1344,7 +1349,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline } = await import('./podcast/player.mjs?v=13');
+        const { mount, timeline } = await import('./podcast/player.mjs?v=14');
         if (revision !== request) return;
         const track = parts[part].track ?? await timeline(parts[part].art);
         if (revision !== request || !el.isConnected) return;
@@ -1362,6 +1367,7 @@
     }
     function choose(i, play) {
       part = i;
+      requestedTime = null;
       ready = false;
       saved = 0;
       if (parts.length > 1) save('part.' + key, i);
@@ -1390,9 +1396,15 @@
         choose(Number(p.dataset.part), playing);
       }
     });
+    // A shared chapter link takes priority over the resume point, even on a cold load.
+    el.addEventListener('podcast-seek', ({ detail: seconds }) => {
+      if (!ready) requestedTime = seconds;
+      else if (seconds < audio.duration) audio.currentTime = seconds;
+    });
     audio.addEventListener('loadedmetadata', () => {
       if (!audio.readyState) return;
-      const t = Number(load(posKey(part)));
+      const t = requestedTime ?? Number(load(posKey(part)));
+      requestedTime = null;
       if (t > 0 && t < audio.duration - 0.25) audio.currentTime = saved = t;
       ready = true;
     });

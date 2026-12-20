@@ -167,7 +167,12 @@ for (const [num,duration] of [
         for (const elapsed of [0,(end-s)/2,end-s,60]) {
           const svg=frame(track,k,p,elapsed);
           assert.match(svg, /<(?:path|g|rect|circle|defs)\b/,k+' '+p);
-          assert.doesNotMatch(svg, /NaN|undefined|Infinity|<script|<image|foreignObject|<animate/i);
+          assert.doesNotMatch(svg, /NaN|undefined|Infinity|<script|foreignObject|<animate/i);
+          if (name === 'bus09' && k === 'ps9ruler' && s >= 780 && s < 810.4) {
+            const images = [...svg.matchAll(/<image\b[^>]*>/gi)];
+            assert.equal(images.length, 1);
+            assert.match(images[0][0], /^<image href="content\/power-systems\/img\/lesson-09\/ruler\.webp" (?:[xy]|width|height)=/);
+          } else assert.doesNotMatch(svg, /<image/i);
           const ids=[...svg.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
           assert.equal(ids.length,new Set(ids).size,k+' '+p);
           for(const [,ref] of svg.matchAll(/(?:url\(#|href="#)([\w-]+)/g)) assert.ok(ids.includes(ref),k+' '+p+' missing '+ref);
@@ -176,6 +181,16 @@ for (const [num,duration] of [
     });
   }
 }
+
+test('the ruler follows both orientations on replay and returns to horizontal force', async () => {
+  const track = await timeline('bus09');
+  assert.match(read('content/power-systems/lesson-09.html'), /src="img\/lesson-09\/ruler.webp"/);
+  for (const [time,phase] of [[780,'both'],[786.4,'lying'],[795,'edge'],[800.2,'both'],[810.4,'vertical'],[790.5,'edge'],[783.4,'lying'],[779.99,'flat']]) {
+    const [,kind,state] = track.cues[locate(track.cues,time)];
+    assert.equal(state,phase);
+    assert.equal(frame(track,kind,state,0).includes('ruler.webp'), time >= 780 && time < 810.4);
+  }
+});
 
 test('busbar podcast opens the matching shared exam and follows both resonance bands', async () => {
   const lesson = findLesson(9);

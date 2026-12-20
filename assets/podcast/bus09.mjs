@@ -79,16 +79,26 @@ function area(p,t){
  if(p==='cu'||p==='given')return h+flag(360,369,620,p==='cu'?'k = 155  ·  Cu':'k = 176  ·  2023',sea,mint,31);
  return h+box(245,329,230,48,copper,4)+box(245,329,230*q,48,'#e4a15f',4)+tx(360,363,'A  [mm²]',ink,29);
 }
+// Same illustration as the written lesson. The two end views show the dimension
+// parallel to the load. Only the highlighted row changes as the speaker turns the ruler.
+function ruler(p){
+ const focus=p==='lying'?0:p==='edge'?1:-1;
+ return '<image href="content/power-systems/img/lesson-09/ruler.webp" x="9" y="9" width="412" height="412"/>'+
+ range(2,i=>{
+  const y=9+209*i, active=focus===i, x=566;
+  const w=i?14:58, h=i?58:14;
+  return box(428,y,276,202,active?mint:'#eef4f7',14)+
+    tx(x,y+42,i?'על הקצה הצר':'שוכב',ink,34)+
+    box(x-w/2,y+90,w,h,sea,3)+arrow(x,y+56,x,y+83,'#ee3c39',6)+
+    tx(x,y+181,i?'מתכופף פחות':'מתכופף יותר',sea,31)+
+    (active?'<rect x="5" y="'+y+'" width="704" height="202" rx="14" fill="none" stroke="'+sea+'" stroke-width="6"/>':'');
+ });
+}
 function geo(p,t){
  if(['long','move','bridge','length','both','across','supports','end'].includes(p)){
   const m=p==='move'||p==='both'||p==='bridge', l=m?60-(p==='move'?5:15)*ease(t/3):60;
   return range(3,i=>{let x=161+i*199;return box(x-15,55,30,85,copper,2)+dot(x,99,5,ink)+tx(x,174,'L'+(i+1),slate,23)})+
   measure(161,50,360,'d')+measure(360,50,559,'d')+line(50,199,670,199,'#d5e3ec',2)+support(t,{l,y:304,mark:'ℓ'})+tx(360,414,'תמיכות לאורך פס יחיד',ink,26);
- }
- const spin=['turn','strong','rotate','jturn','balance'].includes(p),v=spin?ease(t/1.4):0;
- if(['ruler','turn','strong'].includes(p)){
-  let y=205,th=10+43*v,dy=58*(1-.91*v)*ease(t/1.25),d='M95 205 Q360 '+(205+2*dy)+' 625 205';
-  return tx(360,51,'אותו סרגל · עומס כלפי מטה')+ins(95,205+th/2)+ins(625,205+th/2)+path(d,copper,th)+arrow(360,91,360,y+dy-th/2-13,red,7)+tx(360,371,'הכיוון ביחס לכוח משנה את הכפיפה',slate,26);
  }
  const j=p==='jturn'||p==='j'||p==='balance', power=j?'³':'²',den=j?'12':'6';
  return tx(360,47,j?'מומנט אינרציה של שטח החתך':'כפיפה לרוחב לפי שרטוט הנוסחאון')+
@@ -151,7 +161,7 @@ function unit(p,t){
  if(p==='cross')return tx(360,48,'חתך נחושת מאונך')+box(326,98,68,272,copper,2)+measure(326,92,394,'b')+tx(504,237,'h = 4 cm',blue)+tx(204,237,'b = 0.5 cm',blue)+tx(360,414,'40 × 5 mm',ink,25);
  return tx(360,47,'שני גדלים שונים')+box(45,83,630,135,'#e9f2fe')+tx(360,138,'G   [kg/cm]',blue,35)+tx(360,185,'משקל לכל סנטימטר של הפס')+box(45,246,630,135,mint)+tx(360,300,'J   [cm⁴]',sea,35)+tx(360,348,'פיזור שטח החתך ביחס לציר הכפיפה');
 }
-const scenes={house,force,area,heat,geo,wave,limits,swing,resonance,variables,challenge,unit};
+const scenes={house,force,area,heat,geo,ruler,wave,limits,swing,resonance,variables,challenge,unit};
 export function extra(kind,phase,t){
  const fn=scenes[kind.slice(3)];
  return '<g font-family="Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">'+box(0,0,720,430,'#fbfdff',18)+fn(phase,t)+'</g>';
@@ -166,7 +176,7 @@ export const chapters = [
   [477.4, "אמפר וקילו־אמפר"],
   [597.1, "זמן ניתוק ושטח"],
   [675.2, "שני מרחקים"],
-  [780, "כיוון הכוח והחתך"],
+  [780, "ניסוי הסרגל וכיוון הכוח"],
   [866.5, "זרם הלם וכוח"],
   [969.4, "מרווח תמיכות מרבי"],
   [1046.8, "דגש הכיתה על 70 ס״מ"],
@@ -274,11 +284,13 @@ export const cues = [
   [754.7, "ps9geo", "bridge", "דימוי הגשר", "המרחק בין נתיבים נמדד לרוחב הגשר. המרחק בין העמודים נמדד לאורכו.", "", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
   [764.8, "ps9geo", "vertical", "חוזרים למלבנים", "האם אותו פס עמיד באותה מידה כשמסובבים את החתך ברבע סיבוב?", "", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
   [772.1, "ps9geo", "flat", "פס שוכב ופס עומד", "נשווה בין שתי תנוחות ההתקנה תחת אותו כיוון של כוח.", "", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
-  [780, "ps9geo", "ruler", "סרגל גמיש", "בסרגל שבדוגמה הכוח פועל כלפי מטה. בהמשך נבדוק כוח אופקי בין פסים.", "", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
-  [786.5, "ps9geo", "ruler", "כיפוף כלפי מטה", "כשהסרגל שוכב, לחץ כלפי מטה מכופף אותו בקלות.", "", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
-  [791.4, "ps9geo", "turn", "רבע סיבוב", "לאחר סיבוב הסרגל על צדו הצר, הוא מתנגד יותר לאותו כוח אנכי.", "", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
-  [800, "ps9geo", "turn", "אותו שטח, התנגדות שונה", "השינוי בתנוחה משנה את הממד שנמצא בכיוון הכוח.", "", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
-  [810.4, "ps9geo", "vertical", "מומנט ההתנגדות לכפיפה", "הסימון הוא W. מודדים אותו בסנטימטרים מעוקבים בנוסחאות פסי הצבירה.", "", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
+  [780, "ps9ruler", "both", "אותו סרגל, אותה לחיצה", "משמאל רואים את הסרגל בין שתי תמיכות. מימין רואים את החתך שלו מהקצה. בשני המצבים לוחצים כלפי מטה.", "", null],
+  [783.4, "ps9ruler", "lying", "כשהסרגל שוכב", "הסתכלו על הסרגל העליון. הצד הרחב פונה למעלה והעובי הקטן נמצא בכיוון הלחיצה.", "", null],
+  [786.4, "ps9ruler", "lying", "לוחצים באמצע", "הסרגל השוכב מתכופף בקלות בין שתי התמיכות.", "", null],
+  [790.5, "ps9ruler", "edge", "מסובבים את הסרגל ברבע סיבוב", "בסרגל התחתון המידה הארוכה של החתך נמצאת עכשיו בכיוון הלחיצה.", "", null],
+  [795.2, "ps9ruler", "edge", "אותו כוח, פחות כיפוף", "גם סרגל שעומד על הקצה יכול להתכופף. באותה לחיצה כלפי מטה הוא מתכופף הרבה פחות.", "", null],
+  [800.2, "ps9ruler", "both", "מה השתנה בסיבוב?", "שטח החתך והמרווח בין התמיכות נשארו קבועים. סובבנו רק את הסרגל, והחצים עדיין פונים למטה.", "", null],
+  [810.4, "ps9geo", "vertical", "מומנט ההתנגדות לכפיפה", "בפסים החץ פונה הצדה. כעת הפס המאוזן מתנגד יותר לכפיפה. מומנט ההתנגדות מסומן W ונמדד כאן בסמ״ק.", "", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
   [818.4, "ps9geo", "vertical", "קודם בודקים את כיוון הכוח", "בנוסחאון עמ׳ 14 הכוח אופקי בין הפסים. נעלה בריבוע את הממד שבכיוון הכוח.", "", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
   [825.5, "ps9geo", "vertical", "תיקון לקריינות • פס מאונך", "לפי עמ׳ 14, הכוח לרוחב הפס. במצב מאונך מעלים את העובי b בריבוע, כופלים ב־h ומחלקים ב־6.", "W=\\frac{b^2\\cdot h}{6}", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],
   [835, "ps9geo", "vertical", "תיקון לקריינות · בפס מאונך b בריבוע", "הנוסחה הנכונה לכפיפה האופקית היא W = b²h/6. הכוח בנוסחאון ניצב לכוח שבדוגמת הסרגל.", "W=\\frac{b^2\\cdot h}{6}", {"topic": "פסי צבירה", "page": 14, "detail": "עמידות תרמית ומכנית"}],

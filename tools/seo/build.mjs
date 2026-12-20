@@ -136,6 +136,7 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
   function hashLink(page, raw) {
     const route = decode(raw.slice(2)).split('?')[0];
     if (!route) return localHref(page, '');
+    if (/\/podcast-\d+-\d+$/.test(route)) return appHref(page, route);
     if (route === 'exams/topics') return localHref(page, 'exams/#topics');
     if (route === 'exams/papers') return localHref(page, 'exams/#papers');
     if (/^exams\/topic\/[^/]+$/.test(route)) {
