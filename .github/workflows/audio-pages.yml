@@ -1,0 +1,51 @@
+name: Verified audio and Pages
+on:
+  push:
+    branches: [main, migrate-r2-4c2234d]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: study-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/migrate-r2-4c2234d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      AUDIO_ORIGIN: https://english-audio.asafkiri.workers.dev
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node tools/seo/build.mjs --check
+      - run: node --test
+      - run: node tools/audio/build.mjs
+      - run: python3 -m venv "$RUNNER_TEMP/r2" && "$RUNNER_TEMP/r2/bin/pip" install boto3==1.40.70
+      - name: Copy recordings and verify public seeks
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          VERIFY_ALL_AUDIO: ${{ (github.event_name == 'workflow_dispatch' || github.ref != 'refs/heads/main') && '1' || '0' }}
+        run: '"$RUNNER_TEMP/r2/bin/python" tools/audio/sync.py'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
