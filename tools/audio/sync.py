@@ -8,7 +8,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
@@ -25,7 +25,10 @@ def check_range(origin, key, data):
     """Check an actual seek near EOF. Reading only the prefix can mask broken seeking."""
     start = max(0, len(data) - 64)
     end = len(data) - 1
-    request = Request(f"{origin}/{quote(key)}", headers={"Range": f"bytes={start}-{end}"})
+    request = Request(f"{origin}/{quote(key)}", headers={
+        "Range": f"bytes={start}-{end}", "Accept": "audio/mp4",
+        "User-Agent": "EnglishStudyAudioCheck/1.0 (+https://github.com/asafkiri/english)",
+    })
     for attempt in range(4):
         try:
             with urlopen(request, timeout=20) as response:
@@ -35,13 +38,19 @@ def check_range(origin, key, data):
                         or response.read(65) != data[start:]):
                     raise ValueError(f"Invalid public range response for {key}")
                 return
+        except HTTPError as error:
+            if error.code < 500 or attempt == 3:
+                reason = re.search(rb"error code: [0-9]+", error.read(2048))
+                detail = reason.group().decode() if reason else error.reason
+                raise ValueError(f"Public audio {key} returned {error.code} ({detail})") from None
+            time.sleep(2 ** attempt)
         except (URLError, TimeoutError):
             if attempt == 3:
                 raise
             time.sleep(2 ** attempt)
 
 
-def sync(client, path, origin):
+def sync(client, path):
     if path.is_symlink() or not path.resolve().is_relative_to(ROOT / "audio"):
         raise ValueError(f"Not a source recording: {path}")
     data = path.read_bytes()
@@ -76,11 +85,9 @@ def sync(client, path, origin):
                 check.update(chunk)
             if check.hexdigest() != digest:
                 raise ValueError(f"R2 readback mismatch: {key}")
-    if origin:
-        check_range(origin, key, data)
     if created:
         print(f"Uploaded and verified {key}", flush=True)
-    return created
+    return created, key, path
 
 
 def main():
@@ -103,7 +110,15 @@ def main():
         ),
     )
     with ThreadPoolExecutor(max_workers=4) as pool:
-        uploaded = sum(pool.map(lambda path: sync(client, path, origin), sources))
+        records = list(pool.map(lambda path: sync(client, path), sources))
+        uploaded = sum(record[0] for record in records)
+        print(f"Verified {len(records)} R2 copies; checking playback", flush=True)
+        if origin:
+            # Check delivery independently, after every backup is safe in R2.
+            def probe(record):
+                _, key, path = record
+                check_range(origin, key, path.read_bytes())
+            list(pool.map(probe, records))
     print(f"R2 verified: {len(sources)}, new: {uploaded}, public seeks: {len(sources) if origin else 0}")
 
 
