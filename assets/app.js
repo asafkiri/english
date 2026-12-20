@@ -412,7 +412,7 @@
     const [year, term, season] = id.split('-');
     const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=19')).guide(article,n,season,term,Number(year),id);
     if (!article.isConnected) return;
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=5');
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=6');
     if (!article.isConnected) return;
     track.bookletStep = phase => bookletStep(id,phase);
     const parts = [{file:'audio/exams/'+id+'.m4a', title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track}];
@@ -435,6 +435,7 @@
     '2025-spring-b-reform-6': async () => narratedNetwork,
     '2025-spring-b-reform-7': async () => narratedNetwork,
     '2025-spring-b-reform-8': async () => narratedNetwork,
+    '2025-spring-b-reform-9': async () => narratedNetwork,
     '2025-summer-a-1': async () => narratedNetwork,
     '2025-summer-a-2': async () => narratedNetwork,
     '2025-summer-a-3': async () => narratedNetwork,

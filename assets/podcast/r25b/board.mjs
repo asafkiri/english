@@ -4,8 +4,8 @@ export * from '../s26/board.mjs';
 export {cards,bars} from '../exam-board.mjs';
 export const source=(topic,detail)=>({topic,detail});
 export const cable=detail=>source('העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך',detail);
-const dimensions=[[1706,2390],[1624,1975],[1702,2363],[1706,1604],[1702,1812],[1719,1754],[1716,1064],[1689,2162]];
-const previews=[[778,1090],[820,997],[785,1090],[820,771],[820,873],[820,837],[820,508],[820,1050]];
+const dimensions=[[1706,2390],[1624,1975],[1702,2363],[1706,1604],[1702,1812],[1719,1754],[1716,1064],[1689,2162],[1692,1611]];
+const previews=[[778,1090],[820,997],[785,1090],[820,771],[820,873],[820,837],[820,508],[820,1050],[820,781]];
 export function build(n,regions,raw,notes,quizzes,custom={},refs={}){
  const [W,H]=previews[n-1],regionSets=[];
  // A two-number region is a full-width horizontal band on the preview.

@@ -9,8 +9,8 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const bank=JSON.parse(read('content/exams/2025/spring-b-reform.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
-const modules=Array.from({length:8},(_,i)=>"q"+(i+1));
-const durations=[1423.174,909.804,1194.086,1001.848,1044.132,758.178,1015.200,877.598];
+const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
+const durations=[1423.174,909.804,1194.086,1001.848,1044.132,758.178,1015.200,877.598,1244.613];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-b-reform-'+n;
  const track=await import('../assets/podcast/r25b/'+name+'.mjs');
@@ -66,3 +66,48 @@ for(const [i,name] of modules.entries()){
   }
  });
 }
+
+test('Spring 2025 B reform · Q9 checks both grid references and the total load before sharing',async()=>{
+ const track=await import('../assets/podcast/r25b/q9.mjs');
+ const cue=id=>track.rows.find(row=>row[1]===id);
+ const expected=(id,num,digits=2)=>assert.ok(
+  [...cue(id).slice(2,5),track.draw(id,60,['scan.webp'])].join(' ').includes(num.toFixed(digits)),
+  id+' should show '+num.toFixed(digits)
+ );
+ const rt=14000*400**2/(1600000**2)*1000,zt=6*400**2/(100*1600000)*1000;
+ const xt=Math.sqrt(zt**2-rt**2);
+ for(const [ratio,id] of [[400/22000,'highI'],[1,'lowI']]){
+  const z=Math.hypot(rt+.05*ratio**2,xt+.6*ratio**2);
+  expected(id,1.1*400/(Math.sqrt(3)*z));
+  if(ratio===1)expected('correct',z,5);
+ }
+ assert.equal(track.rows.filter(([s])=>s<=485).at(-1)[1],'correct');
+ assert.match(cue('correct')[2],/תיקון לקריינות/);
+ const loads=[[360,.85],[220,.90],[120,.83],[400,.8]];
+ const p=loads.reduce((sum,[s,pf])=>sum+s*pf,0);
+ const q=loads.reduce((sum,[s,pf])=>sum+s*Math.sin(Math.acos(pf)),0);
+ const need=q-p*Math.tan(Math.acos(.92)),units=Math.ceil(need/40);
+ expected('example',p,1);
+ expected('example',q);
+ expected('count',need/40,5);
+ assert.equal(units,5);
+ const ic=40e3/(Math.sqrt(3)*400);
+ expected('current',ic);
+ assert.ok(46<ic&&ic<63);
+ assert.match(cue('conductor')[5].detail,/46\(ב\)/);
+ assert.match(cue('ten')[5].detail,/90\.3.*392/);
+ const after=Math.hypot(p,q-units*40);
+ expected('snew',after);
+ expected('pf',p/after,5);
+ expected('beta',100*after/1600);
+ assert.match(track.draw('newQ',60,[]),/392\.47/);
+ const threshold=800*Math.sqrt(1*2*800/7000);
+ expected('limit',threshold);
+ expected('split',threshold/2);
+ const loss=(s,n)=>n*(.8+7*(s/(800*n))**2);
+ assert.ok(Math.abs(loss(threshold,1)-loss(threshold,2))<1e-10);
+ assert.ok(loss(200,1)<loss(200,2)&&loss(600,1)>loss(600,2));
+ for(const [_,id,,,,ref] of track.rows){
+  if(typeof ref==='string')assert.equal(bookletStep('2025-spring-b-reform-9',id)?.page,+ref,id);
+ }
+});
