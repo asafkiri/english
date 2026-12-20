@@ -17,11 +17,15 @@ export const rows=[
 [299,'week','מגדירים את שנת העבודה','52 שבועות, שישה ימי עבודה ויום מנוחה אחד בכל שבוע.'],
 [313.7,'days','ימי עבודה ומנוחה','312 ימי עבודה ו־52 ימי מנוחה; סך הכול 364 ימים לפי נתוני השאלה.','6\\cdot52=312,\\quad1\\cdot52=52'],
 [339.6,'table','מכינים טבלת שעות','ארבע שורות: תקופה, עומס, שעות ביום ושעות בשנה. אין להוסיף יום 365.'],
-[363.9,'hours1','שעות שנתיות · 00–06','6 כפול 312 = 1,872 שעות.','6\\cdot312=1872\\,h'],
-[378,'hours2','שעות שנתיות · 06–15','9 כפול 312 = 2,808 שעות.','9\\cdot312=2808\\,h'],
-[390.4,'hours3','שעות שנתיות · 15–24','גם כאן 9 כפול 312 = 2,808 שעות.'],
-[406,'hours4','שעות שנתיות · יום מנוחה','24 כפול 52 = 1,248 שעות. לא מכפילים ב־312.','24\\cdot52=1248\\,h'],
-[420.4,'hours-total','בדיקת מאזן השעות','כל ארבע התקופות יחד נותנות 8,736 שעות, בדיוק 52×7×24.','1872+2808+2808+1248=8736'],
+[363.9,'hours1','עומס הלילה · 3 MVA','מחצות עד 06:00 ההספק המדומה הוא 3 מגה־וולט־אמפר. בכל יום עבודה נמשכת המשמרת שש שעות.'],
+[370.5,'annual1','שעות שנתיות · 00–06','כופלים שש שעות ביום ב־312 ימי עבודה.', '6\\cdot312=1872\\,h'],
+[377.7,'hours2','עומס הבוקר · 10 MVA','מ־06:00 עד 15:00 ההספק המדומה הוא 10 מגה־וולט־אמפר. המשמרת נמשכת תשע שעות.'],
+[384.4,'annual2','שעות שנתיות · 06–15','כופלים תשע שעות ביום ב־312 ימי עבודה.','9\\cdot312=2808\\,h'],
+[390.8,'hours3','עומס הערב · 1.5 MVA','מ־15:00 עד חצות ההספק המדומה הוא 1.5 מגה־וולט־אמפר. גם כאן יש תשע שעות.'],
+[398.3,'annual3','שעות שנתיות · 15–24','העומס שונה מזה של הבוקר אך משך המשמרת זהה.','9\\cdot312=2808\\,h'],
+[403.8,'hours4','עומס ביום המנוחה · 0.5 MVA','ההספק המדומה קבוע במשך כל 24 השעות ביום המנוחה.'],
+[413,'annual4','שעות שנתיות · יום מנוחה','יש 52 ימי מנוחה בשנה לפי נתוני השאלה.','24\\cdot52=1248\\,h'],
+[424.5,'hours-total','בדיקת מאזן השעות','כל ארבע התקופות יחד נותנות 8,736 שעות, בדיוק 52×7×24.','1872+2808+2808+1248=8736'],
 [455,'ask-a','א׳ · שטח חתך כלכלי וצפיפות זרם','מחפשים מינימום עלות שנתית, לא רק את החתך הקטן ביותר שניתן להתקין.'],
 [475.1,'section-size','למה לא להגדיל את החתך ללא גבול?','חתך גדול יותר מקטין התנגדות ואת הפסדי החימום, אך מגדיל את ההשקעה.'],
 [500.6,'kelvin-cost','שתי עלויות מנוגדות','ריבית ופחת שנתיים עולים עם החתך. עלות ההפסדים יורדת ביחס הפוך לחתך.'],
@@ -37,19 +41,23 @@ export const rows=[
 [739,'loss-total','זמן הפסדי שיא מתקבל','3,042.78 שעות שקולות.','6'],
 [749.2,'loss-check','בדיקת היגיון','2,808 שעות שיא בפועל, ועוד 234.78 שעות שקולות מהעומסים החלקיים.'],
 [777.3,'rho','התנגדות סגולית של חמרן','לחמרן ρ=1/34 Ω·mm²/m; לנחושת 1/57. בוחרים חמרן כפי שנתון.','\\rho_{Al}=1/34','6'],
-[829.8,'parameters','מסדרים את מקדמי חוק קלווין','x=1050, M=0.64, K%=13. בנוסחה ללא 100 מציבים K=0.13.'],
+[829.8,'parameters','מסדרים את מקדמי חוק קלווין','מציבים את המחיר ליחידת אורך וחתך, 1,050, את תעריף האנרגיה 0.64 ואת שיעור הריבית והפחת 13 באחוזים.'],
+[842,'balance','נקודת האיזון בחוק קלווין','מחפשים חתך שבו סכום העלויות השנתיות מזערי. במודל הזה עלות ההפסדים שווה לרכיב ההשקעה השנתי שתלוי בחתך.','','20'],
 [858.5,'length','למה אורך הקו מצטמצם?','כשמכפילים אורך, מחיר ההקמה וההפסדים מוכפלים באותו גורם. החתך המיטבי נשאר זהה.'],
 [885.9,'kelvin-formula','מציבים בנוסחת קלווין','עם K באחוזים יש 100 במונה, כפי שמופיע בנוסחאון.','A=\\sqrt{\\frac{3 I_{\\max}^2\\cdot100\\rho T_{\\max}M}{K_{\\%}x}}','20'],
 [912.3,'kelvin-calc','מחשבים את החתך','במכנה 34 מגיע מההתנגדות הסגולית של חמרן ו־1,050 הוא מחיר ההקמה ליחידת חתך ואורך.','7:9','20'],
 [938.2,'continuous-area','לא מעגלים לחתך מסחרי','269.9 ממ״ר הוא חתך כלכלי רציף, כפי שהתבקש. בחירת כבל אמיתי מחייבת בדיקות נוספות.'],
 [966,'density','צפיפות זרם בשיא','מחלקים את זרם השיא בשטח החתך הכלכלי. צפיפות כלכלית אינה לבדה בדיקת כושר העמסה.','10','20'],
+[982.5,'load-check','מה מסיקה הבדיקה הכלכלית?','צפיפות הזרם חושבה לחתך הכלכלי. כדי לקבוע אם חתך מתאים מבחינת התחממות צריך לבדוק כושר העמסה לפי תנאי ההתקנה.','10','20'],
 [993.1,'answer-a','תשובה א׳','269.9 ממ״ר ו־0.891 אמפר לממ״ר.'],
 [1009,'ask-b','ב׳ · עלות צריכת האנרגיה הפעילה','חוזרים לגרף. הפעם מחשבים צריכה, לא את הפסדי הקו.'],
 [1045.2,'active','ממדומה לפעיל','מקדם ההספק שווה ל־1, ולכן הערכים המספריים ב־MW זהים לערכים ב־MVA.','P=S\\cos\\varphi','6'],
 [1074.6,'energy-day','שטח שלושת המלבנים','18, 90 ו־13.5 MWh; סכום יום עבודה 121.5 MWh.','11:13','20'],
 [1099.2,'energy-work','אנרגיה שנתית · ימי עבודה','121.5 כפול 312 = 37,908 MWh.','14'],
-[1116,'energy-rest','אנרגיה שנתית · ימי מנוחה','0.5 MW כפול 24 שעות כפול 52 = 624 MWh.','15'],
-[1128.8,'energy-total','צריכה כוללת','37,908 ועוד 624 = 38,532 MWh.'],
+[1116,'rest-day','אנרגיה ליום מנוחה אחד','הספק פעיל של חצי מגה־ואט למשך יממה שלמה.',String.raw`W_{day,rest}=0.5\cdot24=12\,\mathrm{MWh}`],
+[1129,'energy-rest','אנרגיה שנתית · ימי מנוחה','כופלים את הצריכה ליום ב־52 ימי מנוחה. לחלופין, כופלים את ההספק ב־1,248 שעות.','15'],
+[1137.6,'energy-total','צריכה כוללת','מחברים את הצריכה בימי העבודה לצריכה בימי המנוחה.',String.raw`W=(37{,}908+624)\,\mathrm{MWh}`],
+[1144.8,'energy-value','האנרגיה השנתית','בכל השנה מתקבלות 38,532 מגה־ואט־שעה.',String.raw`W=(37{,}908+624)\,\mathrm{MWh}=38{,}532\,\mathrm{MWh}`],
 [1157.9,'convert','המרה לקוט״ש','כל MWh הוא 1,000 kWh; מתקבלים 38,532,000 קוט״ש.','16:17'],
 [1178.3,'bill','מכפילים בתעריף','38,532,000 כפול 0.64 ש״ח לקוט״ש.','18:19'],
 [1198.9,'answer-b','תשובה ב׳','עלות צריכה שנתית: 24,660,480 ש״ח ל־52 שבועות.'],
@@ -80,14 +88,14 @@ export const quizzes={
 'compare-times':['מה גדול יותר בעומסים הנתונים?','Tᵥ','Tₘₐₓ','בצריכה משקל ליניארי, בהפסדים ריבועי.'],
 'build-why':['האם מכפילים עלות הקמה ב־13%?','כן','לא','13% הם ריבית ופחת שנתיים.',1]};
 const periodIds=['axes','periods','period-one','period-two','period-three','peak','loss','loss-square','equivalent','loss-terms','energy-day','active','flatten','flatten-result'];
-const weekIds=['separate-rest','rest','week','days','table','hours1','hours2','hours3','hours4','hours-total','loss-rest','energy-rest'];
+const weekIds=['separate-rest','rest','week','days','table','hours1','hours2','hours3','hours4','annual1','annual2','annual3','annual4','hours-total','loss-rest','rest-day','energy-rest'];
 export function marks(id){
  let r=[10,39,680,121];
  if(periodIds.includes(id)||id==='square-intro')r=id==='period-one'?[205,312,57,68]:id==='period-two'||id==='peak'?[251,235,83,145]:id==='period-three'?[326,339,87,43]:[142,188,403,222];
  else if(weekIds.includes(id))r=[388,87,300,50];
- else if(['cost-km','cost-data','parameters','rho','length','kelvin-cost','kelvin-min','kelvin-formula','kelvin-calc','build','build-slope','build-example','build-why','answer-c'].includes(id))r=id==='cost-km'||id.startsWith('build')?[189,462,492,31]:[188,462,496,138];
- else if(['ask-a','current','current-calc','continuous-area','density','answer-a','loss-check','loss-total'].includes(id))r=[64,626,607,25];
- else if(['ask-b','energy-work','energy-total','convert','bill','answer-b','tv','compare-times'].includes(id))r=[270,652,400,27];
+ else if(['cost-km','cost-data','parameters','rho','length','kelvin-cost','kelvin-min','balance','kelvin-formula','kelvin-calc','build','build-slope','build-example','build-why','answer-c'].includes(id))r=id==='cost-km'||id.startsWith('build')?[189,462,492,31]:[188,462,496,138];
+ else if(['ask-a','current','current-calc','continuous-area','density','load-check','answer-a','loss-check','loss-total'].includes(id))r=[64,626,607,25];
+ else if(['ask-b','energy-work','energy-total','energy-value','convert','bill','answer-b','tv','compare-times'].includes(id))r=[270,652,400,27];
  else if(id==='ask-c')r=[130,677,540,24];
  return [[0,highlight(r)]];
 }
@@ -110,18 +118,26 @@ function weekly(id,t){
  for(let i=0;i<7;i++){let x=25+i*97,col=i===6?gold:sky;out+=box(x,79,87,160,'#173448',col)+text(x+43,110,String(i+1),pale,25);if(i===6)out+=box(x+7,212,73,8,col,'none',0);else out+=path('M'+(x+7)+' 212v-23h18v-63h27v74h28v12',col,4);out+=text(x+43,269,i===6?'מנוחה':'עבודה',col,19);}
  return out+text(360,325,'6 × 52 = 312',sky,36)+text(360,384,'1 × 52 = 52',gold,36);
  }
- let n=id==='hours1'?1:id==='hours2'?2:id==='hours3'?3:id==='table'?0:4;
+ const active=/^(hours|annual)([1-4])$/.exec(id);
+ const current=active?Number(active[2])-1:-1;
+ const completed=active?current+Number(active[1]==='annual'):id==='table'?0:4;
  let out=['תקופה','MVA','שעות ביום','שעות בשנה'].map((s,i)=>text([91,250,407,603][i],53,s,sky,i===3?23:24)).join('');
  const values=[['00–06','3','6','1,872'],['06–15','10','9','2,808'],['15–24','1.5','9','2,808'],['מנוחה','0.5','24','1,248']];
- values.forEach((r,j)=>r.forEach((v,i)=>{const x=[5,183,321,503][i],w=[172,132,176,200][i],c=j===3?gold:mint;out+=box(x,72+69*j,w,60,'#173448',j<n?c:'none')+text(x+w/2,110+69*j,i===3&&j>=n?'?':v,j<n?c:pale,26)}));
- return out+text(360,403,id==='hours-total'?'8,736 h = 52 × 7 × 24':id==='energy-rest'?'0.5 × 1,248 = 624 MWh':id==='loss-rest'?'(0.5 / 10)² × 1,248 = 3.12 h':'312 ימי עבודה · 52 ימי מנוחה',gold,27);
+ values.forEach((r,j)=>r.forEach((v,i)=>{
+  const x=[5,183,321,503][i],w=[172,132,176,200][i],y=72+69*j;
+  const focus=j===current,seen=j<completed,c=focus?gold:seen?mint:pale;
+  const value=i===3&&!seen?'?':focus&&i===1?v+' MVA':v;
+  out+=box(x,y,w,60,focus?'#3b3420':'#173448',focus||seen?c:'none')+text(x+w/2,y+38,value,c,focus&&i===1?23:26);
+  if(focus&&i===(seen?3:1))out+=line(x+10,y+50,x+10+(w-20)*lerp(t),y+50,gold,3);
+ }));
+ return out+text(360,403,id==='hours-total'?'8,736 h = 52 × 7 × 24':id==='rest-day'?'0.5 MW × 24 h = 12 MWh':id==='energy-rest'?'0.5 × 1,248 = 624 MWh':id==='loss-rest'?'(0.5 / 10)² × 1,248 = 3.12 h':'312 ימי עבודה · 52 ימי מנוחה',gold,27);
 }
 function kelvin(id,t){
  const x=80,y=345,w=588,h=260,X=a=>x+(a-.35)*w/2.1,Y=v=>y-v*h/4;
  let out=text(360,36,'עלות שנתית יחסית · חוק קלווין',gold,31)+path('M80 64V345H683',dim,3)+text(670,376,'A',sky,25)+text(77,60,'₪/y',sky,25);
  const curves=[a=>a,a=>1/a,a=>a+1/a], colors=[sky,pink,mint],k=lerp(t,0,3);
  curves.forEach((fn,i)=>{const pts=Array.from({length:80},(_,j)=>{const a=.35+2.1*j/79;return [X(a),Y(fn(a))]}).slice(0,Math.max(2,Math.round(80*k)));out+=path('M'+pts.map(p=>p.join(' ')).join('L'),colors[i],4)});
- if(k>.4)out+=line(X(1),Y(2),X(1),y,gold,2,'stroke-dasharray="6 5"')+dot(X(1),Y(2),gold,8)+text(X(1),377,'269.9',gold,25)+dot(X(1),Y(1),pale,6);
+ if(k>.4)out+=line(X(1),Y(2),X(1),y,gold,2,'stroke-dasharray="6 5"')+dot(X(1),Y(2),gold,8)+text(X(1),377,id==='kelvin-calc'?'269.9':'Aₒₚₜ',gold,25)+dot(X(1),Y(1),pale,6);
  return out+text(130,402,'השקעה שנתית',sky,23)+text(358,402,'הפסדים',pink,23)+text(583,402,'סך הכול',mint,23);
 }
 function cross(id,t){
@@ -133,19 +149,23 @@ function cross(id,t){
 function costLine(id,t){
  const x=70,y=340,w=580;
  let out=text(360,42,'מחיר הקמה (ש״ח)',gold,32)+path('M70 75V340H665',dim,3)+arrow(x,y,650,84,mint,t,0,5);
- [[240,3780000],[300,4725000]].forEach(([a,c],i)=>{const X=x+w*a/330,Y=y-256*a/330;out+=line(X,y,X,Y,dim,2,'stroke-dasharray="6 6"')+dot(X,Y,i?gold:sky,8)+text(X,375,String(a),pale,25)+text(X-23,Y-15,c.toLocaleString('en-US'),i?gold:sky,23);});
+ if(id==='build-example')[[240,3780000],[300,4725000]].forEach(([a,c],i)=>{const X=x+w*a/330,Y=y-256*a/330;out+=line(X,y,X,Y,dim,2,'stroke-dasharray="6 6"')+dot(X,Y,i?gold:sky,8)+text(X,375,String(a),pale,25)+text(X-23,Y-15,c.toLocaleString('en-US'),i?gold:sky,23);});
  return out+text(360,420,id==='build-example'?'ΔC = 945,000 ₪':'C = 15,750 × A',mint,30);
 }
 export function draw(id,t,images){
  if(['intro','given','cost-data','cost-km','prepare','ask-a','ask-b','ask-c'].includes(id))return lens(images[0],...sizes[0],id==='cost-data'||id==='cost-km'?[175,452,516,154]:id.startsWith('ask')?[4,615,692,90]:[6,8,690,157],marks(id)[0][1]);
  if(periodIds.includes(id)||id==='square-intro')return day(id,t);
  if(weekIds.includes(id))return weekly(id,t);
- if(['section-size','rho','density','continuous-area','answer-a'].includes(id))return cross(id,t)+text(360,414,id==='density'||id==='answer-a'?'j = 0.891 A/mm²':id==='continuous-area'?'A = 269.9 mm²':'',mint,28);
- if(['kelvin-cost','kelvin-min','kelvin-formula','kelvin-calc','parameters'].includes(id))return kelvin(id,t);
+ if(['section-size','rho','density','continuous-area','answer-a'].includes(id))return cross(id,t)+text(360,414,id==='density'||id==='load-check'||id==='answer-a'?'j = 0.891 A/mm²':id==='continuous-area'?'A = 269.9 mm²':'',mint,28);
+ if(['kelvin-cost','kelvin-min','balance','kelvin-formula','kelvin-calc','parameters'].includes(id))return kelvin(id,t);
  if(id==='length')return text(360,46,'האורך מכפיל את שתי העלויות',gold,30)+flow('M70 118H340',t,sky)+text(205,96,'15 km',sky,26)+flow('M70 230H650',t,mint)+text(360,207,'30 km',mint,26)+text(360,326,'השקעה × 2  ·  הפסדים × 2',pale,32)+text(360,393,'החתך המיטבי לא משתנה',mint,28);
- if(['current','current-calc'].includes(id))return text(360,42,'שיא · הזנה תלת־מופעית',gold,32)+[0,1,2].map(i=>flow('M90 '+(104+i*63)+'H530',t,[sky,mint,gold][i])).join('')+box(530,75,165,190,'#173448',mint)+text(612,156,'10 MVA',mint,27)+text(612,196,'24 kV',sky,27)+text(360,356,'Imax = 240.56 A',mint,37);
+ if(['current','current-calc'].includes(id))return text(360,42,'שיא · הזנה תלת־מופעית',gold,32)+[0,1,2].map(i=>flow('M90 '+(104+i*63)+'H530',t,[sky,mint,gold][i])).join('')+box(530,75,165,190,'#173448',mint)+text(612,156,'10 MVA',mint,27)+text(612,196,'24 kV',sky,27)+text(360,356,id==='current'?'Imax = ?':'Imax = 240.56 A',mint,37);
  if(['loss-total','loss-check'].includes(id))return bars([['שעות שיא','2808 h',2808,sky],['יתר העומסים','234.78 h',234.78,gold],['שקול הפסדים','3042.78 h',3042.78,mint]],t,3853.2);
- if(['energy-work','energy-total','convert','bill','answer-b'].includes(id))return bars([['ימי עבודה','37,908 MWh',37908,sky],['ימי מנוחה','624 MWh',624,gold],['סך הכול','38,532 MWh',38532,mint]],t,38532);
+ if(['energy-work','energy-total','energy-value','convert','bill','answer-b'].includes(id)){
+  const count=id==='energy-work'?1:id==='energy-total'?2:3;
+  const energy=[['ימי עבודה','37,908 MWh',37908,sky],['ימי מנוחה','624 MWh',624,gold],['סך הכול','38,532 MWh',38532,mint]];
+  return bars(energy.slice(0,count),t,38532)+(count===1?text(360,263,'121.5 MWh × 312',mint,35):'');
+ }
  if(['tv','compare-times'].includes(id))return bars([['ניצול השיא','3853.2 h',3853.2,sky],['הפסדי שיא','3042.78 h',3042.78,mint]],t,8736)+text(360,414,'צריכה ליניארית · הפסדים ריבועיים',gold,27);
  if(id.startsWith('build')||id==='answer-c')return costLine(id,t);
  return text(360,55,'שלוש תוצאות',gold,34)+text(360,137,'א׳  269.9 mm² · 0.891 A/mm²',mint,31)+text(360,244,'ב׳  24,660,480 ₪',mint,37)+text(360,351,'ג׳  15,750 ₪ / mm²',mint,36);

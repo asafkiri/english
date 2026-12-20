@@ -9,17 +9,41 @@ function trench(t,id){
  text(360,140,'XLPE · Cu · 5',gold)+[145,575].map(x=>arrow(360+(x-360)*.5,310,x,215,pink,t)).join('')+text(144,337,'35 °C',pink)+text(569,337,'2.5 K·m/W',sky,25));
 }
 function pay(t,id){
+ if(['equal','balance','expand','fraction'].includes(id)){
+  return text(360,43,'נקודת האיזון',pale,27)+
+   line(107,72,107,359,dim,4)+line(107,359,661,359,dim,4)+
+   line(107,163,658,163,gold,4)+text(242,143,'השקעה ראשונית',gold,25)+
+   arrow(107,359,639,67,mint,t)+text(463,261,'חיסכון מצטבר',mint,26)+
+   line(464,163,464,359,mint,3,'stroke-dasharray="6 6"')+
+   text(463,397,'n = ?',mint,28)+text(629,397,'שנים',pale,24);
+ }
+ if(id==='assume')return keys(t,['12 720 kWh','× 0.60 ₪/kWh'],'7 632 ₪');
  const cost=['literal','minus','never'].includes(id),gain=cost?-2500:5132,k=lerp(t,0,5);
  return text(366,40,'חיסכון מצטבר בשקלים',pale,28)+line(92,55,92,406,dim,4)+line(90,274,685,274,dim,4)+line(92,90,662,90,gold,4)+text(170,80,'50,000',gold,24)
  +arrow(92,274,92+570*k,274-.00368*11*gain*k,cost?pink:mint)
  +text(608,308,'שנים',pale,22)+text(312,246,cost?'−2,500 / yr':'+5,132 / yr',cost?pink:mint,26)
  +(cost?text(340,399,'אין נקודת חיתוך',pink,24):line(597,90,597,274,mint,2,'stroke-dasharray="6 6"')+dot(597,90,mint)+text(598,351,'9.74',mint,29));
 }
-const art={trench,pay,loads:t=>bars([['ראשי',63,'A',sky],['טעינה',20,'A',gold],['בית תקע',16,'A',mint],['תאורה',10,'A',pale]],t),
-choose:t=>bars([['10 mm²',54.72,'A',pink],['Iₙ',63,'A',gold],['16 mm²',70.08,'A',mint]],t,78,63),
+const art={trench,pay,
+ protection:(t,id)=>{
+  const breaker=id!=='i2';
+  return text(360,45,'בדיקת הגנה מעומס יתר',pale,29)+
+   [139,575].map((x,i)=>{
+    const c=i?mint:gold;
+    const value=i?(id==='cableTest'?'1.45 × 70.08':'1.45 × I′z'):(id==='cableTest'?'91.35 A':breaker?'1.45 × 63':'I₂');
+    return text(x,115,i?'גבול הכבל':'זרם הבדיקה',c,26)+
+     box(x-119,151,238,105,'#173449',c)+text(x,215,value,c,30)+
+     arrow(x,273,x,342,c,t,i*.4)+text(x,395,i?'לפי הזרם המתוקן':'לפי סוג המבטח',c,24);
+   }).join('')+text(357,220,'≤',pale,49);
+ },
+ loads:t=>bars([['ראשי',63,'A',sky],['טעינה',20,'A',gold],['בית תקע',16,'A',mint],['תאורה',10,'A',pale]],t),
+choose:(t,id)=>{
+ if(id==='divide'||id==='next')return bars([['סף הזרם הטבלאי',65.625,'A',gold],['16 mm²',73,'A',mint]].slice(0,id==='next'?2:1),t,85,65.625);
+ return bars([['10 mm²',54.72,'A',pink],['Iₙ',63,'A',gold],['16 mm²',70.08,'A',mint]].slice(0,id==='small'?2:3),t,82,63);
+},
 trip:t=>bars([['5 × 20',100,'A',sky],['10 × 20',200,'A',mint]],t,225,200),
-limit:t=>bars([['230 V ÷ 200 A',1.15,'Ω',sky],['207 V ÷ 200 A',1.035,'Ω',gold],['230 V ÷ 400 A',.575,'Ω',mint]],t),
-test:t=>bars([['1.45 × 63',91.35,'A',gold],['1.45 × 70.08',101.616,'A',mint]],t),
+limit:(t,id)=>bars([['230 V ÷ 200 A',1.15,'Ω',sky],['207 V ÷ 200 A',1.035,'Ω',gold],['230 V ÷ 400 A',.575,'Ω',mint]].slice(0,id==='half'?3:['low','double'].includes(id)?2:1),t,1.3),
+test:(t,id)=>bars([['1.45 × 63',91.35,'A',gold],['1.45 × 70.08',101.616,'A',mint]].slice(0,id==='test'?1:2),t,110),
 calc:t=>keys(t,['50 000 ÷ (','12 720 × 0.60 − 2 500',')   ='],'9.74279…  yr')};
 export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(1,regions,String.raw`
 0|intro|loads|main|||בית אחד ושני זרמים חשובים|הראשי מגן על כבל ההזנה. נברר מתי דווקא מעגל הטעינה קובע את התוצאה.
@@ -40,7 +64,7 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(1,r
 181|heat|trench|a|||זרם גורם לחימום|כושר הולכת הזרם תלוי בפינוי החום דרך הבידוד, הצינור והקרקע. תנאי הסביבה נכנסים דרך מקדמי תיקון.
 194|law|trench|a|\begin{gathered}I_b\le I_n\le I'_z\\I_2\le1.45\cdot I'_z\\I'_z=I_z\cdot C\end{gathered}|load|שלוש דרישות ההגנה מעומס יתר|מתחילים מכל שלוש השורות בתקנה. הסימן גרש מציין ערך שתוקן לתנאי השטח.
 208|order|loads|main|I_b\le I_n\le I'_z|load|מה משווים ל־63 אמפר?|זרם העבודה צריך להתאים למבטח. כאן הראשי נתון ונדרוש שכושר הכבל המתוקן יספיק לזרם הנקוב שלו.
-224|i2|test|a|I_2\le1.45\cdot I'_z|load|בדיקה נפרדת לעומס יתר|זרם הבדיקה הגבוה של המבטח מבטיח הפסקה בזמן הבדיקה המוגדר. ערכו תלוי בסוג המבטח.
+224|i2|protection|a|I_2\le1.45\cdot I'_z|load|בדיקה נפרדת לעומס יתר|זרם הבדיקה הגבוה של המבטח מבטיח הפסקה בזמן הבדיקה המוגדר. ערכו תלוי בסוג המבטח.
 235|corr|trench|a|I'_z=I_z\cdot C|load|מטבלת ההעמסה לתנאי השטח|לוקחים את הזרם המתמיד המרבי מהטבלה המתאימה וכופלים במקדם המשוקלל.
 246|method|trench|a|90^\circ\mathrm C\longrightarrow90.6|method|שיטה ל׳ · צינור בתוך האדמה|בידוד XLPE שייך לקבוצת 90 מעלות. בשורת ל׳ עוקבים להפניה לטבלה 90.6.
 260|temp|scan|a|C_2(35^\circ\mathrm C,90^\circ\mathrm C)=0.96|soil|טבלה 2 · טמפרטורת הקרקע|בשורת 35 מעלות ובעמודת בידוד 90 מעלות מופיע 0.96. טבלה 1 מיועדת לאוויר.
@@ -53,8 +77,10 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(1,r
 332|small|choose|a|I'_z=57\cdot0.96\cdot1=54.72\,\mathrm A|cu|למה 10 ממ״ר נפסל?|דיוק בקריינות • בטבלה כתוב 57 אמפר. 54.72 הוא הזרם אחרי התיקון והוא קטן מ־63.
 341|next|choose|a|I_z(16\,\mathrm{mm^2})=73\,\mathrm A|cu|עוברים לשורה הבאה|73 אמפר עוברים את הסף שחישבנו לטבלה. כעת נוודא את התוצאה בשטח.
 350|allowed|choose|a|I'_z=73\cdot0.96\cdot1=70.08\,\mathrm A|load|המבטח קטן מהזרם המתוקן|70.08 אמפר גדולים מ־63 אמפר. נשארה הבדיקה השנייה של תקנה 6.
-363|test|test|a|I_2=1.45\cdot I_n=1.45\cdot63=91.35\,\mathrm A|load|קוראים את שורת המא״ז|הטבלה בעמוד 373 נותנת מקדם 1.45 למא״ז. זהו המקדם לבדיקה התרמית.
-376|thermal|test|a|91.35\le1.45\cdot70.08=101.616\,\mathrm A|load|גם תנאי זרם הבדיקה מתקיים|משווים את זרם הבדיקה של המא״ז לגבול המתאים לכבל.
+363|testSetup|protection|a|I_2=1.45\cdot I_n=1.45\cdot63|load|זרם הבדיקה של המא״ז|בוחרים את מקדם המא״ז ומכפילים בזרם הנקוב שלו.
+371.9|test|test|a|I_2=1.45\cdot I_n=1.45\cdot63=91.35\,\mathrm A|load|קוראים את שורת המא״ז|הטבלה בעמוד 373 נותנת מקדם 1.45 למא״ז. זהו המקדם לבדיקה התרמית.
+375.4|cableTest|protection|a|I_2\le1.45\cdot I'_z=1.45\cdot70.08|load|משווים לגבול הכבל|כעת מכפילים את הזרם המתוקן באותו מקדם.
+380.8|thermal|test|a|91.35\le1.45\cdot70.08=101.616\,\mathrm A|load|גם תנאי זרם הבדיקה מתקיים|משווים את זרם הבדיקה של המא״ז לגבול המתאים לכבל.
 386|result|trench|a|5\times16\,\mathrm{mm^2}|cu|תשובה א׳ · חמישה גידים של 16 ממ״ר|זה החתך המזערי לפי העמסה בתנאי השאלה, בהנחה שזרם העבודה מתאים לראשי.
 395|b|scan|b|||ב׳ · היכן יונח סרט האזהרה?|שימו לב שהכבל עובר בצינור. מחפשים את תקנות התקנת המובלים.
 403|rule|trench|b||pipe|פרק ח׳ · התקנת צינור באדמה|תקנה 35 עוסקת בסרט האזהרה. עומק הצינור עצמו מופיע בנפרד בתקנה 34.
@@ -78,7 +104,7 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(1,r
 606|ground|b01|d||11|קצר חד־מופעי לאדמה|מתח המופע מחולק בסכום עכבות ההלוך והחזרה.
 623|z|b01|d|Z_s=\lvert Z_L+Z_E\rvert|11|מסמנים את גודל עכבת הלולאה|דרך החזרה כוללת את מוליכי ההגנה והאיפוס.
 632|ineq|trip|d|\frac{230}{Z_s}\ge200|11|מציבים מתח מופע של 230 וולט|נדרש זרם שאינו קטן מסף ההפעלה.
-639|isolate|limit|d|230\ge200Z_s\Rightarrow Z_s\le\frac{230}{200}|11|מבודדים את העכבה|כופלים בעכבה החיובית ומחלקים ב־200. העכבה מוגבלת מלמעלה.
+639|isolate|trip|d|230\ge200Z_s\Rightarrow Z_s\le\frac{230}{200}|11|מבודדים את העכבה|כופלים בעכבה החיובית ומחלקים ב־200. העכבה מוגבלת מלמעלה.
 645|bound|limit|d|3|11|גבול במתח הנקוב|בעכבה של 1.15 אוהם בדיוק מתקבלים 200 אמפר.
 650|extra|limit|d|||בדיקת רגישות למתח נמוך|נבדוק בנפרד מה יקרה אם המתח ירד בעשרה אחוזים.
 657|min|b01|d||11|מקדם המתח המזערי|בנוסחאון מופיע מסלול מופע ואפס. כאן מאמצים רק את מקדם המתח ומשאירים את לולאת התקלה דרך PE ו־PEN.

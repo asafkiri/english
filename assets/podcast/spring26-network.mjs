@@ -1,7 +1,7 @@
 import {workedStep,workedHelp} from './worked-step.mjs';
 import {workedLines} from '../fault-work.mjs?v=6';
 import {openQuestion} from '../private-question.mjs?v=4';
-import {locate} from './player.mjs?v=10';
+import {locate} from './player.mjs?v=11';
 
 const sections=[[0,'פתיחה'],[175,'א׳'],[590,'ב׳'],[764,'ג׳'],[902,'סיכום']];
 // Media seconds, heading, explanation, shared calculation or short identity, reference.

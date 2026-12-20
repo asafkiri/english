@@ -5,10 +5,10 @@ const tracks = {
   lighting: () => import('./lighting.mjs'),
   protection: () => import('./protection.mjs'),
   powerfactor: () => import('./powerfactor.mjs'),
-  compensation: () => import('./compensation.mjs'),
+  compensation: () => import('./compensation.mjs?v=2'),
   banks: () => import('./banks.mjs'),
   factorreview: () => import('./factorreview.mjs'),
-  ground: () => import('./ground.mjs'),
+  ground: () => import('./ground.mjs?v=2'),
   isolated: () => import('./isolated.mjs'),
   insulation: () => import('./insulation.mjs'),
   earthreview: () => import('./earthreview.mjs'),
@@ -54,10 +54,13 @@ export async function timeline(name) {
 }
 
 export function locate(rows, time) {
+  // A seek to 1042.6 can read back as 1042.599998. Keep the cue, menu
+  // and section together without advancing a frame even 1 ms early.
+  const boundary = Number(time) + 0.00001;
   let lo = 0, hi = rows.length;
   while (hi - lo > 1) {
     const mid = (lo + hi) >> 1;
-    if (rows[mid][0] <= time) lo = mid;
+    if (rows[mid][0] <= boundary) lo = mid;
     else hi = mid;
   }
   return lo;

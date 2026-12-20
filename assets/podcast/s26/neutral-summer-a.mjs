@@ -13,7 +13,9 @@ export const rows=[
 r(0,'intro','קיץ 2026 א׳ · שאלה 1','נתק במוליך האפס: הזרם בו מתאפס, אבל האם גם מתח N₂ מתאפס?',null,null,'paper:network','cut'),
 r(26.6,'goal','כוכב לא מאוזן','שלושה עומסים השראיים שונים. נבדוק את זרם האפס, ואז את המתח בנקודת הכוכב.',null,null,'circuit','network'),
 r(54.2,'plan','מכינים את הדף','שלושה חלקים: חיבור זרמים, משפט מילמן ומשולש הספקים.',null,null,'overview','intro'),
-r(83.2,'calculator','מצב מחשבון','מרוכבים ומעלות. i במחשבון הוא j בחשמל; בדגם מתאים SHIFT → 2 → 3 לגודל וזווית.',null,null,'axes','intro'),
+r(93.1,'calculator','מצב מחשבון','נבחר מצב מספרים מרוכבים ונגדיר זוויות במעלות.',null,null,'calculator','intro'),
+r(106.5,'imaginary','היחידה המדומה','האות i במחשבון מסמנת את אותה יחידה מדומה שאנחנו מסמנים באות j בחשמל.',null,null,'calculator','intro'),
+r(112.9,'polar-keys','הצגה לפי גודל וזווית','בדגם המתאים בוחרים המרה להצגה קוטבית. סדר המקשים תלוי בדגם המחשבון.',null,null,'calculator','intro'),
 r(122,'data','נתוני הרשת','400 וולט בין פאזות, 50 הרץ. העומסים מחוברים בכוכב והעכבה של הרשת זניחה.',null,null,'paper:data','data'),
 r(142,'table','נתוני שלושת העומסים','55, 80, 35 קו״א; מקדמי הספק 0.8, 0.84, 0.75 בהתאמה. כל העומסים השראיים.',null,null,'paper:table','table'),
 r(160,'nodes','N₁ ו־N₂','N₁ מוארקת במקור. N₂ היא נקודת חיבור העומסים.',null,null,'circuit','network'),
@@ -97,11 +99,27 @@ function power(mode,t,m){const {p,qLoad,qStar,qDelta,lineVoltage}=m.cap,q1=qLoad
  if(mode==='over')o+=line(x,y,u,y-q1*s,sky,4,'stroke-dasharray="7 7"')+text(505,131,q1.toFixed(2)+' kvar',sky,24);
  if(mode!=='power')o+=text(360,402,mode==='over'?'פיצוי יתר · מקדים':'קבלים מקטינים את Q',mode==='over'?pink:mint,28);
  return o;}
+function calculator(id,t){
+ const setup=id==='calculator',polar=id==='polar-keys';
+ let o=box(105,30,510,370,'#183347',dim)+box(133,54,454,137,'#0e2538');
+ for(const [x,key,delay] of [[244,'CMPLX',6.5],[476,'DEG',10.4]]){
+  const c=setup&&t<delay?dim:mint;
+  o+=text(x,99,key,c,31)+line(x-71,113,x-71+142*(setup?lerp(t,delay,.6):1),113,c,4);
+ }
+ o+=text(360,162,setup?'מצב מרוכבים ומעלות':polar?'a + bi  →  r ∠ θ':'i = j',gold,31);
+ if(!polar)return o+text(360,255,setup?'מספרים מרוכבים':'במחשבון',sky,28)+text(360,303,setup?'CMPLX':'a + bi',pale,31)+text(360,364,setup?'מעלות · DEG':'בחשמל  a + bj',mint,27);
+ ['SHIFT','2','3'].forEach((key,i)=>{
+  const x=211+i*149,c=t>=3.7+i*.65?mint:dim;
+  o+=box(x-61,232,122,76,'#0e2538',c)+text(x,281,key,c,29);
+  if(i)o+=arrow(x-86,270,x-64,270,c,t,3+i*.65,3);
+ });
+ return o+text(360,366,'גודל וזווית במעלות',pale,28);
+}
 export function draw(id,t,images,m){
  const row=byId.get(id),s=row?.[6]||'summary';
  if(s.startsWith('paper:'))return paper(s.slice(6),row[7],images);
  if(['circuit','return','cut','extension'].includes(s))return circuit(s,t,m);
- if(s==='axes')return axes()+text(350,68,'מצב מרוכבים · DEG',mint,32);
+ if(s==='calculator')return calculator(id,t);
  if(s==='phases'){let o=axes();m.phases.phases.forEach((v,j)=>{const [x,y]=polar(350,213,155,v.a);o+=vec(350,213,155,v.a,colors[j],t,j*.4)+text(x+(j===0?35:-29),y-12,letters[j],colors[j],26);});return o;}
  if(/^i[0-2]$/.test(s))return current(+s[1],t,m);
  if(s==='sum')return sum(t,m);

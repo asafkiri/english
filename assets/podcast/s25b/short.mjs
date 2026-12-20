@@ -1,4 +1,4 @@
-import {parse,makeTrack,cards,bars,sky,mint,gold,pink} from './board.mjs?v=2';
+import {text,box,line,dot,lerp,pale,parse,makeTrack,cards,bars,sky,mint,gold,pink} from './board.mjs?v=2';
 import {impedance,busForce} from './visuals.mjs?v=2';
 export const rows=parse(`
 0|intro|b00|diagram|||קיץ 2025 ב׳ · שאלה 6|כשהמקשר Q פתוח, איזה שנאי יכול להזין תקלה בנקודה A?
@@ -24,16 +24,32 @@ export const rows=parse(`
 760.1|d|impedance|d|38|12|ד׳ · סגירת המקשר|שני ענפי השנאים מזינים את התקלה, אך הרשת משותפת להם.
 784.7|parallel|impedance|diagram|39|12|מקביל ואז טור|מחברים Z₁ ו־Z₂ במקביל ומוסיפים X_s פעם אחת.
 808.4|closed|impedance|switch|40:41|11|זרם קצר עם Q סגור|24.32 kA יעיל מרבי.
-837.9|e|b20|bars|||ה׳ · עמידות מכנית|ממשיכים עם המצב המחמיר והנתונים של הפס המאונך.
+845.5|e|b20|bars|||ה׳ · עמידות מכנית|ממשיכים עם המצב המחמיר והנתונים של הפס המאונך.
 865.7|peak2|peak2|bars|44:46|13|מקדם הלם חדש|K≈1.68780; זרם שיא 58.06 kA. אין להשתמש במקדם הקודם.
 895.1|geometry|b20|bars|42:43|14|גאומטריית הפס|b=1 ס״מ, h=6 ס״מ. W=1 cm³, J=0.5 cm⁴.
 917.3|force|force|bars|47:48|14|כוח אלקטרודינמי|מרווח בין מבודדים 45 ס״מ; מרחק בין פסים 5 ס״מ. כוח כ־534 kgf.
 945.8|stress|force|bars|49:50|14|מאמץ כפיפה|2,002 kgf/cm² לעומת 2,500 המותר בטבלת השאלה. הפס עומד.
 975.1|approx|stressCompare|bars|||מדוע הדיוק חשוב?|בהנחת K=1.9 המאמצים עולים מעבר למותר. משתמשים במקדם המחושב.
-1002.2|resonance|frequency|bars|52:54|15|תדירות עצמית|177.5 Hz; מחוץ לתחומים סביב 50 ו־100 Hz לפי הנוסחאון.
-1028.3|summary|summary|diagram|||סיכום השאלה|מפל מרוכב, קצר עם מקשר פתוח וסגור, שיא ובדיקות מכניות. לא מערבבים יעיל ושיא.
+996.9|resonance|b20|bars|52:53|15|תדירות עצמית של הפס|מחשבים את מסת הפס ליחידת אורך. מציבים את אורך המפתח בין התמיכות, את מודול האלסטיות ואת מומנט ההתמד.
+1004.7|natural|b20|bars|54|15|התוצאה לפס הנתון|התדירות העצמית של הפס היא כ־177.5 הרץ. מול אילו תדרים נבדוק אותה?
+1010.2|excitation|frequency|bars|54|15|מתדר הזרם לתדר הכוח|תדר הזרם הוא 50 הרץ. הכוח תלוי בריבוע הזרם ולכן יש בו רכיב בתדר כפול של 100 הרץ.
+1028.4|bands|frequencyBands|bars|54|15|תחומי התהודה|מסמנים תחום של עשרה אחוזים לכל צד סביב 50 וסביב 100 הרץ. תדר הפס מחוץ לשני התחומים.
+1047.3|summary|summary|diagram|||סיכום השאלה|מפל מרוכב, קצר עם מקשר פתוח וסגור, שיא ובדיקות מכניות. לא מערבבים יעיל ושיא.
 `);
 export const notes=['10.05 V מרוכב; 7.66 V רכיב אורכי','11.28 kA נקוב; 12.41 kA מרבי','37.24 kA שיא','24.32 kA יעיל מרבי','2,002 < 2,500 kgf/cm²; תדר 177.5 Hz'];
 export const quizzes={diff:['איזו פעולה נותנת את גודל המתח בין הפסים?','חיסור מרוכב ואז ערך מוחלט','חיסור הגדלים בלבד','הכיוונים של שני מפלי המתח שונים.'],parallel:['האם מכניסים את Xs לשני הענפים?','לא','כן','הרשת משותפת ולכן מוסיפים אותה אחרי המקביל.'],peak2:['האם משתמשים במקדם ההלם הישן?','לא','כן','יחס R/X השתנה כשסגרנו את המקשר.'],stress:['איזה ערך משמש בנוסחת הכוח?','זרם שיא','זרם יעיל','כוח אלקטרודינמי תלוי בשיא הזרם.']};
-const custom={impedance:(t,id)=>impedance(t,id==='d'?'closed':id),peakbars:t=>bars([['יעיל',14.333,'kA',sky],['שיא',37.24,'kA',pink]],t,37.24),ratio:t=>bars([['R',1,'mΩ',gold],['X',17.695,'mΩ',sky]],t,17.695),peak2:t=>bars([['יעיל',24.32,'kA',sky],['שיא',58.06,'kA',pink]],t,58.06),force:busForce,stressCompare:t=>bars([['מחושב',2002,'kgf/cm²',mint],['מותר',2500,'kgf/cm²',gold],['קירוב 1.9',Math.round(2002*(1.9/1.6878)**2),'kgf/cm²',pink]],t,2700,2500),frequency:t=>bars([['תדר רשת',50,'Hz',sky],['הרמוניה',100,'Hz',gold],['תדר פס',177.5,'Hz',mint]],t,180),summary:t=>cards([['Q סגור · יעיל','24.32 kA'],['זרם שיא','58.06 kA'],['מאמץ כפיפה','2002 < 2500']],t)};
+function frequencyBands(t){
+ const x=hz=>50+3.1*hz;
+ let out=text(360,72,'תדר הפס לעומת תחומי האיסור',pale,30)+line(x(0),230,x(200),230,sky,3);
+ for(const [i,center] of [50,100].entries()){
+  const low=center*.9,high=center*1.1;
+  out+=box(x(low),194,(x(high)-x(low))*lerp(t,i*.4),72,'#984b59','none',3)
+   +text(x(center),173,low+'–'+Math.round(high),pink,25)
+   +text(x(center),309,String(center),pale,26);
+ }
+ return out+text(x(0),309,'0',pale,25)+text(x(200),309,'200',pale,25)
+  +line(x(177.5),222,x(177.5),139,mint,4)+dot(x(177.5),230,mint,11)
+  +text(x(177.5),121,'177.5 Hz',mint,28)+text(360,387,'תדירות בהרצים',pale,26);
+}
+const custom={frequencyBands,impedance:(t,id)=>impedance(t,id==='d'?'closed':id),peakbars:t=>bars([['יעיל',14.333,'kA',sky],['שיא',37.24,'kA',pink]],t,37.24),ratio:t=>bars([['R',1,'mΩ',gold],['X',17.695,'mΩ',sky]],t,17.695),peak2:t=>bars([['יעיל',24.32,'kA',sky],['שיא',58.06,'kA',pink]],t,58.06),force:busForce,stressCompare:t=>bars([['מחושב',2002,'kgf/cm²',mint],['מותר',2500,'kgf/cm²',gold],['קירוב 1.9',Math.round(2002*(1.9/1.6878)**2),'kgf/cm²',pink]],t,2700,2500),frequency:t=>bars([['תדר רשת',50,'Hz',sky],['תדר הכוח',100,'Hz',gold],['תדר פס',177.5,'Hz',mint]],t,180),summary:t=>cards([['Q סגור · יעיל','24.32 kA'],['זרם שיא','58.06 kA'],['מאמץ כפיפה','2002 < 2500']],t)};
 export const {sections,sizes,marks,draw,layoutLine}=makeTrack(6,rows,notes,quizzes,custom);

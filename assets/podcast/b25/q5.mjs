@@ -1,9 +1,21 @@
 import {build,source,cable,cards,bars,arrow,box,dot,flow,gold,ground,lerp,line,mint,pale,path,pink,sky,text,vec} from './board.mjs';
 const regions={start:[41,100],all:[83,143,608,340],source:[78,158,240,324],delta:[460,181,230,230],cut:[317,143,365,120],a:[539,28],b:[569,29],c:[598,28],d:[628,52],e:[682,54]};
 const art={
- z:t=>{const a=6.283185+lerp(t,1,3)*1.256637;return text(360,38,'משולש העכבה באוהם')+arrow(152,363,345,363,sky,t)+arrow(345,363,345,363-a*39,gold,t,.45)+arrow(152,363,345,363-a*39,mint,t,.75)+text(250,406,'R = 4.6',sky)+text(497,193,'X = '+a.toFixed(3),gold)+text(495,267,'φ = '+(Math.atan2(a,4.6)*180/Math.PI).toFixed(2)+'°',mint)},
+ z:(t,id)=>{
+  const increased=['frequency','new','newpf'].includes(id);
+  const frequency=id==='frequency'?50+10*lerp(t,1,3):increased?60:50;
+  const R=4.6,X=2*Math.PI*frequency*.020,phi=Math.atan2(X,R),x=163+38*R,y=363-38*X;
+  const magnitude=['magResult','phi','new','newpf'].includes(id),angle=['phi','new','newpf'].includes(id);
+  return text(360,40,'משולש העכבה באוהם',pale,28)+text(557,113,frequency.toFixed(0)+' Hz',pale,27)+
+   arrow(163,363,x,363,sky,t)+arrow(x,363,x,y,gold,t,.35)+
+   path('M'+(x-24)+' 363v-24h24',pale,3)+
+   text(250,408,'R = 4.6',sky,28)+text(519,196,'Xₗ = '+X.toFixed(5),gold,29)+
+   (id==='complex'?'':arrow(163,363,x,y,mint,t,.75)+text(152,145,magnitude?'|Z| ≈ '+Math.hypot(R,X).toFixed(5):'|Z|',mint,27))+
+   (angle?path('M221 363a58 58 0 0 0 '+(58*Math.cos(phi)-58)+' '+(-58*Math.sin(phi)),pink,4)+
+    text(253,328,'φ',pink,25)+text(527,284,'φ ≈ '+(phi*180/Math.PI).toFixed(4)+'°',pink,28):'');
+ },
  subtract:t=>text(360,42,'חיסור זרמי הענפים באמפר')+line(64,123,665,123,pale,2)+line(240,66,240,392,pale,2)+vec(240,123,185,-23.7917,sky,t)+vec(409.2,197.6,185,-83.7917,gold,t,.9)+vec(240,123,320.3,-53.7917,mint,t,1.8)+text(386,136,'I₁₂',sky)+text(494,280,'−I₃₁',gold)+text(275,306,'I₁',mint),
- ph:t=>text(360,36,'מתחי שני המופעים ביחס לאפס')+line(119,215,599,215,pale,3)+vec(449,215,178,-120,sky,t)+vec(449,215,178,120,gold,t,.7)+line(360,61,360,369,pale,2,'stroke-dasharray="6 7"')+vec(449,215,89,180,mint,t,1.6)+text(285,80,'U₃',gold)+text(284,362,'U₂',sky)+text(275,199,'B',mint)+text(470,264,'O')+text(360,414,'−115.47 V',mint),
+ ph:(t,id)=>text(360,36,'מתחי שני המופעים ביחס לאפס')+line(119,215,599,215,pale,3)+vec(449,215,178,-120,sky,t)+vec(449,215,178,120,gold,t,.7)+line(360,61,360,369,pale,2,'stroke-dasharray="6 7"')+(id==='ob'?vec(360,215,89,0,mint,t,1.6):vec(449,215,89,180,mint,t,1.6))+text(285,80,'U₃',gold)+text(284,362,'U₂',sky)+text(275,199,'B',mint)+text(470,264,'O')+(['average','vectors'].includes(id)?'':text(360,414,id==='ob'?'UOB = +115.47 V':'VB = −115.47 V',mint)),
  losses:t=>bars([['כוכב',1,'×',sky],['משולש',1,'×',mint]],t,1.2)+text(360,398,'יחס הפסדים באותו עומס',gold,24)
 };
 export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(5,regions,String.raw`
@@ -19,14 +31,15 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(5,r
 173|xl|scan|start||22|קוראים את השורה המלאה|בעמ׳ 22 הסימון מתייחס לסליל כיבוי. הקשר בין השראות, תדר והיגב תקף גם לסליל כאן.
 187|why|b00|delta|\underline U_{12}=\underline U_R+\underline U_{\rm coil}|22|איפה פועלים 400 וולט?|המתח השלוב מופעל על צירוף הנגד והסליל. בחישוב ההיגב משתמשים באגף עם התדר וההשראות.
 205|plug|scan|start|0:1|22|הצבה בתדר 50 הרץ|מקלידים שתיים כפול פאי כפול 50 כפול 0.020. את הערך שומרים בלי לעגל.
-221|complex|b00|delta|2:3||עכבה מלבנית|ההתנגדות היא הרכיב הממשי. היגב סליל מופיע כרכיב מדומה חיובי.
-242|mag|b10|delta|\begin{gathered}\lvert Z\rvert=\sqrt{R^2+X_L^2}\\=\sqrt{4.6^2+6.28319^2}\approx7.78707\ \Omega\end{gathered}||גודל לפי פיתגורס|מעלים כל ניצב בריבוע. משאירים את סכום הריבועים מתחת לשורש.
-265|phi|scan|delta|\begin{gathered}\tan\varphi_Z=\frac{X_L}{R}=\frac{6.28319}{4.6}\\\varphi_Z=\tan^{-1}\left(\frac{6.28319}{4.6}\right)=53.7917^\circ\end{gathered}||מחשבון · מאיפה באה הזווית?|שני הרכיבים חיוביים. במצב DEG לוחצים SHIFT ואז TAN. בתוך הסוגריים מחלקים היגב בהתנגדות. היחס לבדו אינו זווית.
+221|complex|z|delta|2:3||עכבה מלבנית|ההתנגדות היא הרכיב הממשי. היגב סליל מופיע כרכיב מדומה חיובי.
+242|mag|z|delta|\begin{gathered}\lvert Z\rvert=\sqrt{R^2+X_L^2}\\=\sqrt{4.6^2+6.28319^2}\end{gathered}||גודל לפי פיתגורס|מעלים כל ניצב בריבוע. משאירים את סכום הריבועים מתחת לשורש.
+263.8|magResult|z|delta|\begin{gathered}\lvert Z\rvert=\sqrt{R^2+X_L^2}\\=\sqrt{4.6^2+6.28319^2}\approx7.78707\ \Omega\end{gathered}||אורך היתר|מתחת לשורש מחברים את ריבועי הרכיבים. התוצאה היא גודל העכבה באוהם.
+265.9|phi|z|delta|\begin{gathered}\tan\varphi_Z=\frac{X_L}{R}=\frac{6.28319}{4.6}\\\varphi_Z=\tan^{-1}\left(\frac{6.28319}{4.6}\right)=53.7917^\circ\end{gathered}||מחשבון · מאיפה באה הזווית?|שני הרכיבים חיוביים. במצב DEG לוחצים SHIFT ואז TAN. בתוך הסוגריים מחלקים היגב בהתנגדות. היחס לבדו אינו זווית.
 288|law|b00|a|I_{L1}=I_{12}-I_{31}|5|חוק הזרמים בקודקוד הראשון|ענף 12 יוצא מהקודקוד, ענף 31 נכנס אליו. בדף הנוסחאות הם מסומנים באותיות.
 309|fractions|b10|delta|8|5|מחשבים קודם את זרמי הענפים|בחילוק קוטבי מחלקים גדלים ומחסרים זוויות. שני הענפים זהים בעכבתם.
 323|one|b10|delta|\begin{gathered}I_{12}=\frac{400\angle30^\circ}{7.78707\angle53.7917^\circ}\\=\frac{400}{7.78707}\angle(30^\circ-53.7917^\circ)\\=51.3672\angle-23.7917^\circ\ \mathrm A\end{gathered}|5|ענף 12|זווית המתח השלוב הראשון היא 30 מעלות ביחס למתח המופע הראשון. ממנה מחסרים את זווית העכבה.
 344|two|b10|delta|\begin{gathered}I_{31}=\frac{400\angle150^\circ}{7.78707\angle53.7917^\circ}\\=51.3672\angle(150^\circ-53.7917^\circ)\\=51.3672\angle96.2083^\circ\ \mathrm A\end{gathered}|5|ענף 31|הגודל נשאר זהה כי מתחי הענפים שווים בגודלם. הכיוון השתנה.
-361|whyNot|b11|a|I_{L1}=51.3672\angle-23.7917^\circ-51.3672\angle96.2083^\circ|5|למה ההפרש אינו אפס?|שני חצים שווי אורך מצביעים בכיוונים שונים. מחסרים את הרכיבים המתאימים.
+361|whyNot|b10|a|I_{L1}=51.3672\angle-23.7917^\circ-51.3672\angle96.2083^\circ|5|למה ההפרש אינו אפס?|שני חצים שווי אורך מצביעים בכיוונים שונים. מחסרים את הרכיבים המתאימים.
 374|rect|subtract|a|\begin{gathered}I_{12}=51.3672\cos(-23.7917^\circ)\\{}+j51.3672\sin(-23.7917^\circ)\\\approx47.002-j20.722\ \mathrm A\end{gathered}|6|פירוק הזרם הראשון|קוסינוס נותן את הרכיב האופקי, סינוס את האנכי. הזווית השלילית משאירה רכיב אנכי שלילי.
 384|rect2|subtract|a|\begin{gathered}I_{31}=51.3672\cos(96.2083^\circ)\\{}+j51.3672\sin(96.2083^\circ)\\\approx-5.555+j51.066\ \mathrm A\end{gathered}|6|פירוק הזרם השני|הזווית ברביע השני. לכן הרכיב הממשי שלילי והרכיב המדומה חיובי.
 392|minus|subtract|a|\begin{gathered}I_{L1}=(47.002-j20.722)-(-5.555+j51.066)\\=52.557-j71.788\ \mathrm A\end{gathered}|5|המינוס פועל על שני הרכיבים|בחץ הזהוב הפכנו את כיוון הזרם השני. החץ הירוק הוא התוצאה.
@@ -39,8 +52,8 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(5,r
 480|relative|b10|b|\varphi=30^\circ-(-23.7917^\circ)=53.7917^\circ|6|זו זווית יחסית|מודדים מזרם הענף למתח שלו. שינוי ציר הייחוס מסובב את שניהם באותה מידה.
 503|pf|scan|b|10:11|6|מקדם ההספק|מקלידים COS של הזווית במעלות. בדיקה נוספת היא התנגדות חלקי גודל העכבה. מתקבל 0.5907 השראתי.
 523|c|b01|c|I_{L1}=0||ג׳ · פותחים רק את הקו הראשון ב־A|שתי העכבות שמגיעות ל־B נשארות מחוברות למופעים 2 ו־3. הענף הישיר ביניהם מקביל למסלול הזה.
-538|node|b03|cut|\frac{V_B-V_2}{Z_{12}}+\frac{V_B-V_3}{Z_{31}}=0||חוק הזרמים בנקודה B|מגדירים את שני הזרמים כיוצאים. הסכום אפס כי אין זרם דרך הנתק. כל הפוטנציאלים ביחס ל־O.
-555|simplify|b03|delta|\begin{gathered}Z_{12}=Z_{31}=Z\\ V_B-V_2+V_B-V_3=0\\2V_B=V_2+V_3\end{gathered}||כופלים את כל המשוואה באותה עכבה|מקבלים שני איברים זהים של מתח B. מעבירים את שני מתחי המקור לאגף השני.
+538|node|b01|cut|\frac{V_B-V_2}{Z_{12}}+\frac{V_B-V_3}{Z_{31}}=0||חוק הזרמים בנקודה B|מגדירים את שני הזרמים כיוצאים. הסכום אפס כי אין זרם דרך הנתק. כל הפוטנציאלים ביחס ל־O.
+555|simplify|b01|delta|\begin{gathered}Z_{12}=Z_{31}=Z\\ V_B-V_2+V_B-V_3=0\\2V_B=V_2+V_3\end{gathered}||כופלים את כל המשוואה באותה עכבה|מקבלים שני איברים זהים של מתח B. מעבירים את שני מתחי המקור לאגף השני.
 567|average|ph|cut|V_B=\frac{V_2+V_3}{2}||ממוצע של שני פאזורים|החלוקה בשתיים נובעת משתי העכבות השוות. נחשב מספרים מרוכבים ביחס לאפס.
 574|phaseU|scan|source|U_{ph}=\frac{400}{\sqrt3}=230.94\ \mathrm V|3|עוברים ממתח שלוב למופעי|מקור הכוכב נשאר מאוזן. יש לחלק בשורש שלוש.
 585|vectors|ph|source|\begin{gathered}V_2=230.94\angle-120^\circ=-115.47-j200\\V_3=230.94\angle120^\circ=-115.47+j200\end{gathered}|3|מחשבים את הרכיבים בוולט|לכל מתח כופלים את גודלו בקוסינוס הרלוונטי ובסינוס. הרכיבים האנכיים הפוכים.

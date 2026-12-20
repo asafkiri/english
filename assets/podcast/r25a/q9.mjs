@@ -1,5 +1,32 @@
 import {build,triangle,keys,bars,box,text,line,arrow,lerp,sky,gold,mint,dim,pink} from './board.mjs?v=2';
-const art={graph:(t,id)=>{
+// The bank supplies the same reactive power throughout all four load intervals.
+function constantBank(t){
+ const hours=[0,6,16,18,24],x=h=>60+25*h;
+ let s=text(360,45,'סוללת קבלים קבועה לאורך היממה',mint,30);
+ for(const [i,p] of [135,230,230,135].entries()){
+  const left=x(hours[i]),w=x(hours[i+1])-left;
+  s+=box(left,233-p*.55,w,p*.55,'#15334a',sky,0)+text(left+w/2,209,p,sky,21);
+ }
+ s+=text(92,90,'kW',sky,21)+line(60,284,660,284,dim,5)+line(60,284,x(24*lerp(t,0,4)),284,mint,10);
+ for(const h of hours)s+=line(x(h),270,x(h),298,mint,3)+text(x(h),332,h,sky,23);
+ return s+text(360,400,'זמן חיבור רציף של 24 שעות',mint,29);
+}
+function compensate(t,id){
+ const before=2322.9358,after=4380*Math.tan(Math.acos(.92));
+ const a=70,b=649,top=95,bottom=302;
+ const y=bottom-(bottom-top)*after/before,split=lerp(t,0,2);
+ const known=['gap','divide','check'].includes(id);
+ const show=known||id==='targetValue';
+ return text(360,46,'אנרגיה עיוורת ביממה',sky,30)
+  +box(a,top,b-a,bottom-top,'#1e4054',sky,2)
+  +box(a,top,b-a,(y-top)*split,'#785627','none',0)
+  +line(a,top+(y-top)*split,b,top+(y-top)*split,gold,4)
+  +text(360,78,'2,322.94 kvarh',sky,23)
+  +text(360,123,known?'457.07 kvarh':'פיצוי',gold,22)
+  +text(360,225,show?'1,865.87 kvarh':'אחרי הפיצוי',mint,29)
+  +text(360,375,id==='check'?'457.07 / 24 ≈ 19.04 kvar':id==='divide'?'457.07 / 24 = ?':'PF   0.8834 → 0.92',gold,29);
+}
+const art={constantBank,compensate,graph:(t,id)=>{
  let s=line(52,345,673,345,dim)+line(52,345,52,41,dim)+text(95,34,'kW',sky,24);
  const a=[0,6,16,18,24];
  for(let i=0;i<4;i++){
@@ -46,14 +73,17 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(9,{
 601|angle|q|c|\varphi_{AV}=\tan^{-1}(2322.9358/4380)\approx27.939^\circ|20|לוחצים SHIFT TAN של המנה|שומרים את הזווית ולא מעגלים אותה לפני הפעולה הבאה.
 615|daily|graph|c|11|20|עכשיו לוחצים COS רגיל|מקדם ההספק היומי 0.8834 השראתי. הוא נמצא בין 0.82 ל־0.92.
 637|d|scan|d|||ד׳ · שיפור הממוצע ל־0.92|היעד מתייחס לכל היממה. נחשב איזה הספק קבוע יספק את הפיצוי הדרוש.
-660|duration|b10|d|t_C=24\,\mathrm h||הנחת עבודה|סוללת הקבלים מחוברת ברציפות לאורך כל היממה.
+660|duration|constantBank|d|t_C=24\,\mathrm h||הנחת עבודה|סוללת הקבלים מחוברת ברציפות לאורך כל היממה.
 676|mean|graph|g|P_{AV}=\frac{4380}{24}=182.5\,\mathrm{kW}|20|הספק פעיל ממוצע|מחלקים את הצריכה הכוללת בכל שעות היממה.
-693|bank|b10|d||16|גודל סוללת הקבלים|כופלים את ההספק הפעיל הממוצע בהפרש הטנגנסים של שתי הזוויות.
-709|units|b10|d|Q_{AV}=P_{AV}\tan\varphi_{AV}|16|דיוק ביחידות|כל מכפלה כאן היא הספק עיוור ממוצע. כדי לקבל אנרגיה עיוורת מכפילים גם בזמן.
-727|goals|b10|d|\varphi_2=\cos^{-1}(0.92)\approx23.074^\circ|16|הזווית הראשונה כבר חושבה|משתמשים בזווית היומית 27.939 מעלות ובזווית היעד.
-742|sub|b10|d|Q_C\approx182.5(\tan27.939^\circ-\tan23.074^\circ)|16|מציבים את הזוויות השמורות|הזווית הרצויה קטנה יותר ולכן הספק הקיזוז חיובי.
-751|target|q|d|12:14|20|בדיקה באמצעות אנרגיה|המקדם החדש משאיר כ־1,865.87 קילוואר־שעה ביממה.
-768|check|b11|d|15:16|16|מחלקים את הפרש האנרגיות ב־24|התוצאה המדויקת בקירוב היא 19.0443 קילוואר. אם זמן החיבור יתקצר יידרש הספק גדול יותר.
+693|bank|compensate|d||16|גודל סוללת הקבלים|כופלים את ההספק הפעיל הממוצע בהפרש הטנגנסים של שתי הזוויות.
+709|units|compensate|d|Q_{AV}=P_{AV}\tan\varphi_{AV}|16|דיוק ביחידות|כל מכפלה כאן היא הספק עיוור ממוצע. כדי לקבל אנרגיה עיוורת מכפילים גם בזמן.
+727|goals|compensate|d|\varphi_2=\cos^{-1}(0.92)\approx23.074^\circ|16|הזווית הראשונה כבר חושבה|משתמשים בזווית היומית 27.939 מעלות ובזווית היעד.
+742|sub|compensate|d|Q_C\approx182.5(\tan27.939^\circ-\tan23.074^\circ)|16|מציבים את הזוויות השמורות|הזווית הרצויה קטנה יותר ולכן הספק הקיזוז חיובי.
+751|target|compensate|d|12:13|20|בדיקה באמצעות אנרגיה|כופלים את האנרגיה הפעילה ביממה בטנגנס של הזווית הרצויה.
+761|targetValue|compensate|d|12:14|20|אחרי הפיצוי|המקדם החדש משאיר כ־1,865.87 קילוואר־שעה ביממה.
+766|gap|compensate|d|\Delta W_Q=2322.94-1865.87\approx457.07\,\mathrm{kvarh}||הפרש האנרגיות|השטח הצהוב מייצג את האנרגיה העיוורת שתספק סוללת הקבלים ביממה.
+772|divide|compensate|d|15|16|מחלקים בזמן החיבור|הסוללה מחוברת 24 שעות. חילוק האנרגיה בזמן נותן את ההספק הקבוע הדרוש.
+780|check|compensate|d|15:16|16|מחלקים את הפרש האנרגיות ב־24|התוצאה המדויקת בקירוב היא 19.0443 קילוואר. אם זמן החיבור יתקצר יידרש הספק גדול יותר.
 790|round|scan|d|||בחירה לדוגמה|אם היעד הוא לפחות 0.92, מדרגה של 20 קילוואר עוברת את הסף במודל היומי.
 804|e|scan|e|||ה׳ · עוברים לגרף ב׳|מחשבים רק בין 06:00 ל־16:00 ומוציאים את סוללת הקבלים מהחישוב.
 824|produce|scan|pv|P_{PV}=110\,\mathrm{kW},\quad PF_{PV}=1||השטח המקווקו|דיוק ביחידות • גובה הייצור הוא הספק פעיל בקילוואט. מקדם ההספק של הממיר הוא אחד.
