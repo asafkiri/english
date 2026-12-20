@@ -762,3 +762,187 @@ link('2025-spring-a-6','qc law existing wanted subtract degrees tan substitute r
  link(paper,'pointLaw readPoint hSquare questionCube oblique distance spread cube long',19,point,'באיור שבנוסחאון הזווית נמדדת מהאנך. הגובה הוא המרחק האנכי מן הגוף למישור המואר.');
  link(paper,'add expand commonFactor anglesInput noDouble direct inputB answerB ratioCheck reviewAngles conclusion',19,point,'האות P בנוסחאון היא נקודת המדידה. כאן זו A. מחשבים תרומה מכל אחד מארבעת הגופים ומחברים את שתי התרומות בכל זוג.');
 }
+
+// Summer A 90624. Keep both alternatives as printed, even when only S is known.
+{
+ const paper='2024-summer-a-1';
+ link(paper,'three conjugate',4,r`\begin{gathered}S=U_{phA}\cdot I_{phA}^*+U_{phB}\cdot I_{phB}^*\\{}+U_{phC}\cdot I_{phC}^*\end{gathered}`,'הכוכבית מציינת את הצמוד המרוכב של הזרם. מחשבים כל מופע עם המתח שלו.');
+ const polar=r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
+ link(paper,'polar cos sin angle motorQ rows',6,polar,'הזווית נקבעת לפי מקדם ההספק. כפל שני האגפים בסינוס הזווית נותן את הרכיב התגובתי.');
+ link(paper,'cosineLamp',6,polar,'בזווית אפס משתמשים רק בביטוי עם הקוסינוס. הרכיב התגובתי מתאפס.');
+ link(paper,'current active unitsI place keyI answerI',20,current,'לעומס מאוזן מציבים את ההספק של גנרטור אחד ואת המתח בין המופעים. בשבר הימני מקדם ההספק כבר כלול בהספק המדומה.');
+ link(paper,'phase line lineSub phaseValue',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'במערכת סימטרית מתח המופע מתקבל בחלוקת המתח השלוב בשורש שלוש.');
+}
+
+{
+ const paper='2024-summer-a-2';
+ const phase=r`U_{\mathrm{line}}=\sqrt3\cdot U_{ph}`;
+ const apparent=r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`;
+ link(paper,'joule',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'הפסדי הספק בכבל תלת־מופעי מאוזן. כאן השטח הוא חתך מוליך וההתנגדות הסגולית היא של חומר המוליך.');
+ link(paper,'line phase lineEq balancedLine',3,phase,'בחיבור כוכב סימטרי מתח המופע הוא המתח השלוב חלקי שורש שלוש.');
+ link(paper,'complex conjugate sign balanced',4,r`\begin{aligned}S={}&U_{phA}\cdot I_{phA}^{*}+U_{phB}\cdot I_{phB}^{*}\\&{}+U_{phC}\cdot I_{phC}^{*}\end{aligned}`,'מצמידים את הזרם בכל מופע. בהנחת איזון שלוש המכפלות המרוכבות שוות. בשלב הבא נשתמש בגודל הסכום.');
+ link(paper,'directMax multiply smax equation plug sqrt numerator denominator power answerB',20,apparent,'מבודדים את ההספק המדומה באגף הימני ומציבים את גבול זרם העבודה לפי כוונון המפסק. חלוקה באלף ממירה וולט־אמפר לקילו־וולט־אמפר.');
+ link(paper,'checkCable thermalPower',20,apparent,'השוואה בלבד. לחישוב גבול הכבלים ללא מגבלת המפסק מציבים את הזרם המתוקן הכולל.');
+ link(paper,'bound estimate bounding plugF calculatorF answerF',3,phase,'יחס המתחים מופיע בעמ׳ 3. האומדן לזרם מתקבל מחוק אוהם במסלול טורי דרך האדמה ובהזנחת יתר עכבות הלולאה.');
+}
+
+{
+ const paper='2024-summer-a-3';
+ const ratio=r`K=\frac{U_1}{U_2}`;
+ const power=r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
+ const dropTR=r`\begin{gathered}\Delta U_{TR}=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\{}=\sqrt3\cdot I\cdot(R_{TR}\cos\varphi+X_{TR}\sin\varphi)\end{gathered}`;
+ const dropLine=r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{i=1}^{n}P_i\cdot l_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{i=1}^{n}Q_i\cdot l_i\end{gathered}`;
+ link(paper,'baseRatio ideal sameTap fixedIdeal',21,ratio,'דרגה 3 היא הדרגה האמצעית. מציבים את שני המתחים באותן יחידות. בחישוב מהצד הנמוך לצד הגבוה כופלים ביחס.');
+ link(paper,'trApprox',12,r`\begin{gathered}Z_{TR}=R_{TR}+jX_{TR}\\R_{TR}=\frac{\Delta P_{Cu}\cdot U_n^2}{S_n^2}\end{gathered}`,'אין נתון להפסדי נחושת. בהתאם להערה בתחתית העמוד מזניחים את התנגדות השנאי בלבד.');
+ link(paper,'complex balanceStart',4,r`\begin{gathered}S=U_{phA}\cdot I_{phA}^{*}+U_{phB}\cdot I_{phB}^{*}\\{}+U_{phC}\cdot I_{phC}^{*}\end{gathered}`,'הכוכבית מסמנת את הצמוד המרוכב של הזרם בכל מופע. בשאלה נתון כבר ההספק התלת־מופעי הכולל.');
+ link(paper,'components polar imaginary rectangle cosP sinQ rect anglePhase pvSub',6,power,'אורך החץ של הממיר הוא 4.5 מגה־וולט־אמפר. כופלים בקוסינוס כדי לקבל את הרכיב הפעיל ובסינוס כדי לקבל את הרכיב העיוור.');
+ link(paper,'zEq zBase zRated zPercent zSub zEquivalent xAnswer',12,r`\begin{gathered}Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}\\X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}\end{gathered}`,'כאן האות Z מציינת את גודל העכבה. בהזנחת התנגדות השנאי ההיגב שווה בקירוב לגודל העכבה המיוחסת לצד 22 קילו־וולט.');
+ link(paper,'line2 unitLine twoK lineAnswer expandC',13,r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\qquad X_l=x_0\cdot l\end{gathered}`,'ערכי ההתנגדות וההיגב נתונים באוהם לקילומטר. מכפילים באורך הקו הנבחר בקילומטרים.');
+ link(paper,'drops',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cos\varphi+X_L\sin\varphi)`,'נוסחת קאפ למערכת תלת־מופעית. כאשר נתונים ההספקים נעזרים בשורה המתאימה בעמ׳ 7.');
+ link(paper,'fromTable bothLines lineBase gridKeys',7,dropLine,'בטבלה העליונה בוחרים תלת־פאזית והספקי קטעים. בחוברת האורך במטרים. כאן נתונים שני הערכים לקילומטר ולכן מכפילים כל אחד באורך בקילומטרים לקבלת אוהם.');
+ link(paper,'trDrop longitudinal minus divide why factor outside',21,dropTR,'המתח במכנה בנוסחאון הוא מתח הדקי השנאי. בקירוב האורכי משתמשים ב־22 קילו־וולט. כדי להגיע לנקודה B בשאלון מוסיפים למפל השנאי את המפל בקו 2.');
+ link(paper,'loadAngle loadRect difference brackets',6,power,'את זווית העומס מוצאים ממקדם ההספק 0.85. כשמחסרים את תרומת הממיר מקפידים לחסר גם את רכיב ההספק העיוור.');
+ link(paper,'splitP splitQ',6,power,'במקדם הספק קבוע גם זווית ההספק קבועה. כפל גודל ההספק המדומה ב־0.30 מקטין את שני הרכיבים באותו יחס.');
+ link(paper,'tapBook lastFormula choice',21,r`K_x=\frac{U_1\left(1\pm\frac{n\cdot a\%}{100}\right)}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`,'האותיות A ו־B כאן הן הדקי השנאי לפי הנוסחאון. בשאלון ההזנה בצד הנמוך ונתונות דרגות מפורשות. קוראים את יחס המתחים בטבלה ומחסרים את המפלים עד העומס.');
+}
+
+{
+ const paper='2024-summer-a-4';
+ const energy=r`W_{ya}=\sum P_i\cdot t_i`;
+ const power=r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
+ link(paper,'source rectangular',4,r`\begin{gathered}S=U_{phA}\cdot I_{phA}^*+U_{phB}\cdot I_{phB}^*\\{}+U_{phC}\cdot I_{phC}^*\end{gathered}`,'כוכבית מציינת הצמדה של הזרם. את סכום ההספקים המרוכבים נציג באמצעות שני רכיביו.');
+ link(paper,'polar other tan phi reactive prepareQ pumpQ shopQ checkQ',6,power,'משווים את הגדלים שבשני השברים ומכפילים בסינוס כדי לבודד את ההספק התגובתי.');
+ link(paper,'unity',6,power,'בזווית אפס בוחרים בביטוי עם הקוסינוס. השבר עם הסינוס אינו מוגדר.');
+ link(paper,'origin expand daySum example firstTwo sub equiv kwh',20,energy,'בנוסחאון זו אנרגיה פעילה שנתית. כאן מסכמים על פני 24 שעות וכותבים כל הספק כחלק מהספק הייחוס.');
+ link(paper,'imax isolate need subI keysI amps sg sgSub sgResult',20,current,'משתמשים באגף המתאים להספק מדומה. כדי למצוא את קיבולת החיבור מכפילים את הזרם הנקוב במכנה.');
+ link(paper,'cosGrid activeGrid gridPower',6,power,'מהביטוי הראשון מקבלים את מקדם ההספק כיחס בין ההספק הפעיל לגודל ההספק המדומה.');
+ link(paper,'discharge positive morningOut noonOut rushOut sumOut whOut',20,energy,'מציבים בכל פרק את ההספק החסר מעבר לגבול הרשת. שומרים רק הפרשים חיוביים.');
+ link(paper,'inMath fill inResult',20,energy,'כאן ההספק בכל פרק הוא ההספק הפנוי לטעינה במהלך שעות הלילה המותרות.');
+ link(paper,'ceiling',20,energy,'לבדיקת גבול עליון לוקחים יממה שלמה בהספק פעיל קבוע ומניחים מקדם הספק 1.');
+ link(paper,'salesSum salesKwh sold',20,energy,'מסכמים רק את תרומת עמדות הטעינה בכל אחד מששת החלונות.');
+}
+
+{
+ const paper='2024-summer-a-5';
+ link(paper,'grid mva strength gridSub gridX gridHV',12,r`X_s=\frac{U_n^2}{S_k}`,'אותו הספק קצר משמש בשני הצדדים. בוחרים בכל פעם את המתח השלוב בצד החישוב.');
+ link(paper,'tx',12,r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,'הנתון 5.4 הוא אחוז מתח הקצר הכולל. מחלקים במאה כדי להמיר לשבר.');
+ link(paper,'resistance resSub ohmic',12,r`R_{TR}=\frac{\Delta P_{\rm Cu}\cdot U_n^2}{S_n^2}`,'הספק השנאי בריבוע מופיע במכנה. הפסדי הנחושת הם 15.4 קילוואט.');
+ link(paper,'triangle coord react',12,r`\begin{gathered}Z_{TR}=R_{TR}+jX_{TR}\\X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}\end{gathered}`,'בשורה השנייה משתמשים בגודל העכבה. מחברים את היגב הרשת להיגב השנאי מחוץ לשורש.');
+ link(paper,'maximum factor ikSub estimate hvDerive',11,r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\,Z_k}`,'משתמשים בגודל העכבה. בקצר לאדמה ערך הזרם התלת־מופעי משמש כאן לאומדן בלבד.');
+ link(paper,'size areaFormula subArea',14,r`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`,'קשר החימום מעמוד פסי הצבירה. למוליך נחושת בבידוד PVC משתמשים במקדם מטבלת תקנה 10(א), עמ׳ 376.');
+ link(paper,'earth',11,r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,'הזרם החד־מופעי לאדמה דורש גם את עכבת נתיב החזרה. נתון זה חסר.');
+ link(paper,'complex angle1 sum',6,r`\begin{gathered}\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r\\I_a=I\cdot\cos\varphi^\circ\\ I_r=I\cdot\sin\varphi^\circ\end{gathered}`,'כל ארבעת הלוחות השראתיים, לכן בוחרים בסימן המינוס של הרכיב התגובתי.');
+ link(paper,'power conj',4,r`\begin{aligned}S&=U_{phA}\cdot I_{phA}^{*}\\&\quad+U_{phB}\cdot I_{phB}^{*}\\&\quad+U_{phC}\cdot I_{phC}^{*}\end{aligned}`,'לכל מתח מופע מצמידים את הזרם של אותו מופע. במערכת מאוזנת מקבלים שלוש מכפלות זהות.');
+ link(paper,'star',3,r`U_{\rm line}=\sqrt3\cdot U_{ph}`,'בהספק התלת־מופעי המאוזן מחליפים את מתח המופע במתח שלוב חלקי שורש שלוש.');
+ link(paper,'tangent targetC qCalc',16,r`Q_C=P\cdot(\tan\varphi_1-\tan\varphi_2)`,'הזווית הראשונה שייכת לעומס הקיים והשנייה ליעד. המכפלה הראשונה היא ההספק העיוור לפני הפיצוי.');
+ link(paper,'loss final',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'משווים את אותו קו בשני מצבי העבודה. הגודל שמשתנה הוא הזרם.');
+ link(paper,'ratioI',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'משתמשים בקשר התלת־מופעי לכל אחד משני המצבים באותו הספק פעיל ובאותו מתח.');
+}
+
+{
+ const paper='2024-summer-a-6';
+ const components=r`\begin{gathered}\overline{I}=I\angle{\pm\varphi^\circ}=I_a\pm jI_r\\I_a=I\cdot\cos\varphi^\circ,\quad I_r=I\cdot\sin\varphi^\circ\end{gathered}`;
+ const volts=r`\Delta U=\Delta U_a+\Delta U_r`;
+ const reactance=r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cdot\sum_{i=1}^n I_{ri}\cdot l_i`;
+ const active=r`\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\cdot\sum_{i=1}^n I_{ai}\cdot l_i`;
+ const percent=r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`;
+ const ki=r`K_I=\frac{\sqrt3\cdot100\cdot\rho}{\Delta U_{a\%}\cdot U_n}\cdot\sum_{i=1}^{n}\sqrt{I_{ai}}\cdot l_i`;
+ const area=r`A_i=K_I\cdot\sqrt{I_{ai}}`;
+ const segmentLoss=r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`;
+ const losses=r`\Delta P=3\cdot\rho\cdot\sum_{i=1}^n\frac{I_i^2\cdot l_i}{A_i}`;
+ link(paper,'given joule square jouleLaw',9,segmentLoss,'סעיף 2.2 · לכל מוליך התנגדות לפי החומר, האורך והחתך. הכפל בשלוש מתייחס לשלושת המופעים.');
+ link(paper,'current loadD',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'את הקשר התלת־מופעי מפעילים בנפרד על כל עומס מאוזן במתח הנקוב.');
+ link(paper,'parts currentSign consumers',6,components,'הרכיב הפעיל מקביל למתח והרכיב התגובתי ניצב לו. בחישובי המפל משתמשים בצמוד.');
+ link(paper,'conjugate plus',6,r`S=U\cdot I^*`,'הקשר להספק מרוכב מסביר את סימון הצמוד. עבור מתח מופע משתמשים בהספק של מופע אחד.');
+ link(paper,'capArrow capResult',6,components,'מציבים זווית שלילית בצמוד של צרכן קיבולי. ההיפוך הנדרש בהערה בתחתית עמ׳ 7 כבר נכלל בסימן.');
+ link(paper,'ki numerator kDenom weight denominator voltsKi kInput lengthCalc',10,ki,'סעיף 2.3 · רשת תלת־מופעית, שורת זרמי קטעים. השורש חל על הרכיב הפעיל בלבד.');
+ link(paper,'row',10,r`\begin{gathered}`+ki+r`\\`+area+r`\end{gathered}`,'סעיף 2.3 · בעמודה האמצעית מקדם הרשת ובשמאלית שטח חתך של כל קטע.');
+ link(paper,'estimate',10,area,'בכל קטע משתמשים במקדם המשותף ובזרם הפעיל שחושב עבורו.');
+ link(paper,'convert twelve noZero',6,percent,'סעיף 2.1 · אותה המרה חלה גם על הרכיב הפעיל של מפל המתח.');
+ link(paper,'split xFormula xValue',7,reactance,'טבלת מפל מתח בוולטים · רשת תלת־מופעית, זרמי קטעים, עמודת המפל התגובתי. בנוסחת המקור ההיגב לקילומטר.');
+ link(paper,'subtract active',7,volts,'החלק הנותר לבחירת החתכים מתקבל מחיסור המפל התגובתי מהמפל המרבי.');
+ link(paper,'limits',7,r`\begin{gathered}`+volts+r`\\`+active+r`\end{gathered}`,'נוסחת המפל הפעיל בטבלה היא לחתך אחיד. מפעילים אותה לכל קטע בנפרד ומצרפים את המפל ההיגבי פעם אחת.');
+ link(paper,'variable lossFormula expand perArea magnitudes enterLoss roundLoss watt leastLoss moreLoss',10,losses,'ראש עמ׳ 10 · שטחי חתך לא אחידים, רשת תלת־מופעית. מציבים את גודל הזרם בכל קטע באמפר לקבלת הפסד בוואט.');
+
+ link(paper,'pathC prefix',7,volts,'מסכמים את המפל הפעיל ואת המפל התגובתי רק עד נקודת המדידה.');
+ link(paper,'startC enterC addC final',7,r`\begin{gathered}`+active+r`\\`+reactance+r`\end{gathered}`,'טבלת מפל מתח בוולטים, שורת זרמי הקטעים ברשת תלת־מופעית. בשני הקטעים עד C יש חתך אחיד.');
+ const improve=r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`;
+ const capacitor=r`\begin{gathered}Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C\\C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^2}\end{gathered}`;
+ const resistor=r`R=-\frac{t}{C\cdot\ln\!\left(\frac{U_C}{U_0}\right)}`;
+ link(paper,'gapRule formulaQ degrees oneEntry tan1 tan2 checkQ qResult',16,improve,'שיפור מקדם ההספק · זווית 1 מייצגת את המצב הקיים, זווית 2 את המצב הרצוי.');
+ link(paper,'assume voltage fromQ cValue chooseTen tenCap',16,capacitor,'הקיבול הוא של ענף אחד. בהנחת משולש המתח על כל ענף הוא המתח השלוב.');
+ link(paper,'resistor logRatio questionR fraction negative positive applyR press maxR tenInput tenMax',16,resistor,'נגד פריקה · בנוסחאון המתח הסופי במונה שבתוך הלוגריתם. בהצבה הפוכה המינוס מתבטל.');
+ link(paper,'wave',16,r`U_0=\sqrt2\cdot U_{ph}`,'מתח תחילת הפריקה הוא מתח השיא האפשרי בין הדקי הקבל.');
+ link(paper,'checkR plugR reduced',16,resistor,'לבדיקה מבודדים את היחס בין המתחים על ידי הפעלת הפונקציה המעריכית ומכפילים במתח ההתחלתי.');
+}
+
+{
+ const paper='2024-summer-a-7';
+ link(paper,'coeff maximum voltage denominator code subA networkSub',11,r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\,Z_k}`,'לגודל הזרם מחלקים בגודל העכבה. כדי לשמור גם את הזווית ב־B משתמשים בעכבה המרוכבת.');
+ link(paper,'reference base reflect',13,r`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`,'במונה מתח היעד של השיקוף ובמכנה המתח שאליו מיוחסת העכבה המקורית.');
+ link(paper,'supply',12,r`X_s=\frac{U_n^2}{S_k}`,'לרשת נתון הספק קצר של 250 מגה־וולט־אמפר. את המתח מציבים לפי צד החישוב.');
+ link(paper,'impedances res given matrix network',12,r`\begin{gathered}Z_{TR}=R_{TR}+jX_{TR}\\R_{TR}=\frac{U_{a\%}\cdot U_n^2}{100\cdot S_n}\\X_{TR}=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}\end{gathered}`,'לשני השנאים נתונים אחוז מתח קצר פעיל ואחוז מתח קצר היגבי בנפרד. משתמשים ישירות בכל אחד מהם.');
+ link(paper,'pit',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'אפשר להשתמש בשורש כאשר נתונים הגודל הכולל והרכיב הפעיל. כאן ההיגב כבר נתון באחוזים.');
+ link(paper,'lineZ',13,r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\end{gathered}`,'האורך נמדד בקילומטרים ולכן ממירים את 660 המטרים לפני ההכפלה.');
+ link(paper,'nominal',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'משתמשים בקשר התלת־מופעי עבור העבודה הנקובה. במונה ההספק החשמלי אחרי החלוקה בנצילות.');
+ link(paper,'generator j scalar',13,r`I_{k\Sigma}=I_k+I_{st}`,'הנוסחאון מוסיף זרם התנעה בהקשר של קצר בהדקי מנוע וזרם הלם. כאן הזווית נדרשת, לכן מגדירים את הנחת המנוע ומחברים וקטורים.');
+ link(paper,'identity',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'הרכיבים הממשי והמדומה ניצבים. מכאן מתקבל גודל הזרם לפי משפט פיתגורס.');
+ link(paper,'full',11,r`\begin{aligned}i_k&=i_p+i_a\\&=I_K\sqrt2\sin\left(\omega t\frac{360}{2\pi}+\alpha-\varphi_K\right)\\&\quad-\sqrt2\,I_K\sin(\alpha-\varphi_K)e^{-t/\tau}\end{aligned}`,'הרכיב המחזורי והרכיב הישר מסתכמים לזרם הרגעי. השאלה מבקשת את האחרון בלבד.');
+ link(paper,'period',11,r`i_p=I_K\sqrt2\sin\left(\omega t\frac{360}{2\pi}+\alpha-\varphi_K\right)`,'זה הרכיב המחזורי. בעבודה במעלות שומרים את ההמרה מראדיאנים למעלות.');
+ link(paper,'multiplier exponent isolate insert evaluate puzzle',11,r`i_a=-\sqrt2\,I_K\sin(\alpha-\varphi_K)\cdot e^{-t/\tau}`,'משתמשים בזרם הרשת בלבד ובזווית העכבה החיובית שלה. שומרים על המינוס מחוץ לסינוס.');
+ link(paper,'dissipate timeConst tauSub',11,r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`,'מציבים את רכיבי עכבת מסלול הרשת ב־B ואת התדירות הזוויתית, שני פאי כפול 50.');
+}
+
+// 90624, question 8. The incoming phase CT and the outgoing summation
+// transformer use different sets of line lengths, under the same phase voltage.
+{
+ const paper='2024-summer-a-8';
+ const line=r`U_{line}=\sqrt3\cdot U_{ph}`;
+ const phase=r`\begin{gathered}U_{phA}\angle0^\circ\\U_{phB}\angle{-120^\circ}\\U_{phC}\angle120^\circ\end{gathered}`;
+ const normal=r`I_C=\frac{U_{ph}}{X_C}`;
+ const sus=r`B=\frac{1}{X_C}=\omega\cdot C_0\cdot l`;
+ const both=r`\begin{gathered}`+normal+r`\\`+sus+r`\end{gathered}`;
+ const good=r`I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C`;
+ const fault=r`I_{CK}=3\cdot I_C`;
+ const pair=r`\begin{gathered}`+good+r`\\`+fault+r`\end{gathered}`;
+ const tune=r`I_L=I_{CK}`;
+ const reactance=r`X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P`;
+ const coilI=r`L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}`;
+ const coilC=r`L_P=\frac{1}{3\cdot\omega^2\cdot C_0\cdot l}`;
+ link(paper,'line phaseU uSub voltRoot regularV',3,line,'מתח הקו השלוב נתון. לקבלת מתח המופע במערכת סימטרית מחלקים את שני האגפים בשורש שלוש.');
+ link(paper,'shift allThird raiseV',3,r`\begin{gathered}U_{BC}=U_B-U_C\quad(\angle{-90^\circ})\\U_{CA}=U_C-U_A\quad(\angle150^\circ)\end{gathered}`,'מזהים את A, B, C עם המופעים הראשון, השני והשלישי. בקצר ישיר המתח לאדמה נמדד ביחס למופע השלישי. היפוך סדר החיסור שומר על הגודל.');
+ link(paper,'phaseAngles',3,phase,'שלושת מתחי המופע בכוכב סימטרי נבדלים ב־120 מעלות. קצות החצים יוצרים משולש שווה צלעות.');
+ link(paper,'ringVectors',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'משתמשים בכלל החיבור הווקטורי שבנוסחאון. כאן הטבעת מקיפה את שלושת המוליכים של יציאה 1 ומודדת את הסכום. אין צורך במוליך אפס ביציאה.');
+ link(paper,'current collapse',22,normal,'כל קיבול מחובר בין המופע לאדמה. בקצר ישיר המתח על הקיבול של המופע המקוצר שווה לאפס.');
+ link(paper,'normalSum answer',22,r`I_{CR}+I_{CS}+I_{CT}=0\,\mathrm A`,'זה סכום וקטורי במערכת סימטרית תקינה. האותיות R, S, T מציינות את שלושת המופעים.');
+ link(paper,'sus susFactors vary mix capSub capResult checkA',22,sus,'לכל סוג קו מכפילים את הקיבול לקילומטר באורך בקילומטרים. את הסכום לשני הסוגים ממירים לפאראד לפני הכפל בתדירות הזוויתית.');
+ link(paper,'omega',22,reactance,'בשורת ההיגב בעמוד 22 רואים שהתדירות הזוויתית היא שתי פאי כפול התדר. אותו קשר ישמש לחישוב המניחות.');
+ link(paper,'combine onePhase timesOmega subA typeA keyU keyRoot keyPi keyF keyC aI aRound recapA',22,both,'כופלים את מתח המופע במניחות. מציבים מתח שלוב חלקי שורש שלוש, תדירות זוויתית וקיבול מצטבר של מופע אחד בכל ארבע היציאות.');
+ link(paper,'healthy healthyI sixty',22,good,'בכל מופע בריא בזמן מגע ישיר של המופע השלישי באדמה, הזרם הקיבולי גדול פי שורש שלוש מהזרם הרגיל של אותו מופע.');
+ link(paper,'fault choice sumC1 project three',22,pair,'שתי השורות מבחינות בין מופע בריא למופע מקוצר. במעגל 1 מחברים את התרומות של שני המופעים הבריאים עם הפרש הזוויות ביניהם.');
+ link(paper,'fromA ans rounding fValue fRound recapB',22,fault,'כופלים בשלוש את זרם הטעינה מסעיף א׳ לפני עיגול. זה הרכיב הקיבולי בלבד, לפני השפעת הסליל.');
+ link(paper,'formulaC subC totalC',22,sus,'הפעם מכפלת הקיבול באורך מוחלפת בסכום של שתי מכפלות למעגל הראשון בלבד. האורכים הם 5 ו־11 קילומטרים.');
+ link(paper,'absC factor subRing ringU ringF ringNano cI cRound recapC',22,r`\begin{gathered}`+normal+r`\\`+sus+r`\\`+good+r`\end{gathered}`,'לכל מופע בריא במעגל 1 מחשבים לפי קיבול אותו מעגל. חיבור שני החצים בהפרש 60 מעלות נותן פי שלושה מזרם הטעינה הרגיל למופע באותו מעגל.');
+ link(paper,'match reverse ideal',22,tune,'הנוסחה משווה גדלים. במודל האידאלי הכיוונים מנוגדים בנקודת התקלה ולכן הרכיבים התגובתיים מתקזזים.');
+ link(paper,'xl xlFreq back backSub verifyI',22,reactance,'בקצר ישיר המתח בין הכוכב לאדמה שווה בגודלו למתח המופע. מבודדים את הזרם בעזרת ההיגב ההשראי.');
+ link(paper,'fromI',22,coilI,'מחלקים את מתח המופע במכפלת התדירות הזוויתית בזרם הסליל הדרוש. יחידת ההשראות היא הנרי.');
+ link(paper,'sameL',22,r`\begin{gathered}`+tune+r`\\`+coilI+r`\\`+coilC+r`\end{gathered}`,'שתי הדרכים שקולות במקרה של קיזוז מלא. בדרך השנייה הקיבול הוא הקיבול של הרשת כולה למופע.');
+ link(paper,'fromC useC common fraction denom timesC closeL henry roundL recapD',22,coilC,'במקום הקיבול לקילומטר כפול האורך משתמשים בסך קיבול המופע מסעיף א׳. מעלים בריבוע רק את התדירות הזוויתית.');
+}
+
+{
+ const paper='2024-summer-a-9';
+ const point=r`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`;
+ const intensity=r`I_{\alpha0}=\frac{\phi}{\omega}`;
+ const power=r`\eta_E=\frac{\phi}{P}`;
+ link(paper,'pointPage singleLaw readLaw squareH angle singleCheck',19,point,'הארה בנקודה על מישור אופקי מגוף יחיד. h הוא הפרש הגבהים מעל השולחן. את הזווית מודדים מהאנך.');
+ link(paper,'cubeWhy incidence lambert flash inverseSquare slant squareS product cube',19,point,'זו הנוסחה המודפסת בעמ׳ 19. בהסבר הפיזיקלי מסמנים את אורך הקרן באות s כדי לעקוב אחרי גורמי הקוסינוס.');
+ link(paper,'combine sum substitute cubeOnly calcA answerA',19,point,'הנוסחה מתארת את ההארה מגוף אחד. בסעיף א׳ ארבעה גופים שווי עוצמה, באותו גובה ובאותה זווית, תורמים לנקודה A.');
+ link(paper,'backPage intensityLaw phi isolateFlux fluxInput fluxKeys fluxOne',19,intensity,'בפיזור אחיד כופלים את עוצמת האור בזווית המרחבית כדי לקבל את השטף. הסימונים Φ ו־Ω בפתרון מתאימים לאותיות φ ו־ω בנוסחאון.');
+ link(paper,'whole halfSphere',19,r`\omega=4\pi`,'ערך הזווית המרחבית המלאה בסטרדיאנים מופיע בשורת הסימונים של עוצמת האור. בתרגיל מאירים רק בחצי מהמרחב.');
+ link(paper,'efficacy fluxPower solvePower rating sameRating inputPower watts',19,power,'האור הנפלט נמדד בלומן וההספק החשמלי בוואט. בשלב ההצבה בודקים גוף אחד, לכן ההספק שלו מסומן באינדקס 1.');
+ link(paper,'unknownAngle pointC multiply divideI root acos isolated fractionVars order third inputC fraction cubeKey cosKey angleC',19,point,'מחשבים את תרומת הנייד לבדו. מתחילים בקשר המלא מגוף אחד ומבודדים את הזווית. האות E בהצבה מסמנת את ההארה שהנייד מוסיף.');
+ link(paper,'sourceLaw candela definitionCd unitCd',19,intensity,'עוצמת אור היא השטף לכל יחידת זווית מרחבית בכיוון הנבדק. במקרה של פיזור אחיד משתמשים ביחס בין השטף כולו לזווית המתאימה.');
+ link(paper,'illuminance area unitLx',19,r`E_A=\frac{\phi}{A}`,'זהו ממוצע על שטח. A שבמכנה מסמנת שטח במטרים רבועים. בשאלון A הוא גם שם נקודת הבדיקה, שבה ההארה מחושבת לפי נוסחת ההארה בנקודה.');
+ link(paper,'variableE readingLamp',19,point,'בניסוי ההזזה הגובה והעוצמה קבועים. המרחק האופקי משנה את הזווית ומכאן את ההארה הנקודתית.');
+}
