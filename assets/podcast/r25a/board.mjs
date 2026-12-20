@@ -17,7 +17,7 @@ export function build(n,regions,script,notes,quizzes,custom,refs={}){
 }
 function layoutLine(tex){
  const line=tex.replace(/\\mathopen\{\\angle\}\\underline\{\\quad (.*?)\\,\}/g,'\\angle $1');
- if(line.length>48&&line.includes(')+('))return line.replace(')+(',')\\\\{}+(');
+ if(line.length>48&&line.includes(')}+{('))return line.replace(')}+{(',')}\\\\{}+{(');
  if(line.includes('\\begin{'))return line;
  if(line.includes('\\qquad'))return line.replaceAll('\\qquad','\\\\');
  const k=Math.max(line.lastIndexOf('='),line.lastIndexOf('\\approx'));
