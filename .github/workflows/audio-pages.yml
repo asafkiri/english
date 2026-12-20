@@ -1,7 +1,7 @@
 name: Verified audio and Pages
 on:
   push:
-    branches: [main, migrate-r2-4c2234d]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/migrate-r2-4c2234d'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -31,7 +31,7 @@ jobs:
           R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          VERIFY_ALL_AUDIO: ${{ (github.event_name == 'workflow_dispatch' || github.ref != 'refs/heads/main') && '1' || '0' }}
+          VERIFY_ALL_AUDIO: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: '"$RUNNER_TEMP/r2/bin/python" tools/audio/sync.py'
       - uses: actions/upload-pages-artifact@v3
         with:
