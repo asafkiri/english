@@ -148,7 +148,7 @@ const art={...states,pipe,phasor,polar,reflection,parallel,thermal,
   +flow('M432 211H360V324',t,mint)+dot(360,211,pale)+path('M380 297L348 326H379L352 358',pink,7)
   +text(360,400,'לכל מקור תרומה משלו לקצר',pale,27)
 };
-export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(4,regions,String.raw`
+export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine:formatLine}=build(4,regions,String.raw`
 0|intro|normal|fig|||איך מזהים תקלה שאי אפשר לראות בעין?|בשאלה 4 נלמד לקרוא את השרטוט ולחשב איזה זרם קצר צפוי בכל מסלול.
 12|water|pipe|fig|||איך רואים אם יש תקלה בצינור?|אפשר להבחין בעין אם מים זורמים במסלול הרגיל או שיש דליפה.
 16.4|burst|pipe|fig|||שינוי במסלול הזרימה|בדוגמת הצינור רואים איפה המים יוצאים. מה נעשה כשמדובר בזרם חשמלי?
@@ -296,3 +296,11 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(4,r
  enough:['האם פתיחת המתג השני מבטלת גם אפשרות להזנה חוזרת?','כן','לא','דרך כל אחד מהקישורים עלול להגיע מתח מצד המתח הנמוך אל השנאי השני.',1],
  puzzle:['מה משווים לעמידות המתג בקילו־אמפר?','60.44','91.66','משווים את הזרם שעובר במתג עצמו. 91.66 הוא זרם הקצר הכולל.']
 },art,{law:source('תקנות הבטיחות בעבודה (חשמל), התש״ן–1990','תקנה 8(א)–(ו) · עמ׳ 519–520')});
+
+// Keep the complete complex operands in view when the phone font grows.
+export function layoutLine(tex,index){
+ if(index===8||index===33)return tex.replace('\\cdot','\\\\{}\\cdot');
+ if([12,16,25].includes(index))return tex.replace('}+1000','}\\\\{}+1000');
+ if([14,20,31].includes(index))return tex.replace('=','\\!=\\!').replace('\\sqrt3\\cdot','\\sqrt3\\!\\cdot\\!');
+ return formatLine(tex,index);
+}
