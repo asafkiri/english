@@ -761,6 +761,9 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`U_A=115(1-0.04)`,
     r`U_A=110.4\ \mathrm{kV}`
   ], card(book + '6–7 · מפל יחסי וגבול המתח בשאלה 7',
+    step('מתחילים ממפל המתח באחוזים', 'בעמוד 6 מחלקים את ירידת המתח במתח הייחוס. לפי סעיף א׳ מתח הייחוס הוא המתח הנקוב של הרשת.',
+        r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,
+        r`\Delta U=\frac{\Delta U_{\%}\cdot U_n}{100}`) +
     step('מהו המתח הנמוך המותר?', 'הירידה המותרת נמדדת מהמתח הנקוב של 115 ק״ו. ארבעה אחוזים ממנו הם 4.6 ק״ו.',
         r`\Delta U=0.04\cdot115=4.6\,\mathrm{kV}`) +
     step('מחסרים ומוציאים גורם משותף', 'כדי למצוא את העומס המרבי בקירוב המפל מציבים בנקודה את הגבול התחתון.',
@@ -770,7 +773,10 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`r=\frac{1000\cdot \rho}{A}`,
     r`r=\frac{1000\cdot 1/37}{500}`,
     r`r\approx0.054054\ \Omega/\mathrm{km}`
-  ], card(book + '6 · התנגדות מוליך',
+  ], card(book + '6 ו־8 · התנגדות מוליך',
+    step('בוחרים את נתון השאלה', 'ערך העזר הכללי לאלומיניום בעמוד 6 הוא אחד חלקי 34. הנתון המפורש בשאלה 7 הוא אחד חלקי 37, ולכן מציבים אותו בנוסחת ההתנגדות מעמ׳ 8.',
+        r`\rho=\frac{1}{37}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm{m}}`,
+        r`R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i`) +
     step('למה מופיע אלף?', 'ההתנגדות הסגולית נתונה עבור אורך במטרים. מבקשים התנגדות של קילומטר אחד ממוליך המופע.',
         r`R=\rho\ell/A\qquad\ell=1000\,m`) +
     step('מציבים את חתך האלומיניום', 'מקבלים התנגדות לק״מ. את אורך הקו בקילומטרים נכניס בהמשך.',
@@ -780,6 +786,10 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`g=r+x\tan(\cos^{-1} \cos\varphi)`,
     r`g=0.054054+0.1\tan(\cos^{-1} 0.88)`
   ], card(book + '6–7 · קיבוץ איברים במפל מתח',
+    step('מתחילים ממפל המתח בקו תלת־מופעי', 'מציבים את ההתנגדות ואת ההיגב של קו שלם. מוציאים את אורך הקו ואת קוסינוס הזווית מחוץ לסוגריים.',
+        r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,
+        r`R_L=r\ell,\quad X_L=x\ell`,
+        r`\Delta U=\sqrt3 I\ell\cos\varphi\cdot(r+x\tan\varphi)`) +
     step('מפרידים התנגדות והיגב', 'בקירוב הראשי מניחים אותו מקדם הספק בקצה המקבל של כל קו. לכן אפשר לבטא את שני האיברים באמצעות ההספק הפעיל.',
         r`Q=P\tan\varphi`,
         r`rP+xQ=P(r+x\tan\varphi)`) +
@@ -791,6 +801,14 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`P_A\simeq\frac{110.4\left(\dfrac{115.3-110.4}{26}+\dfrac{116.3-110.4}{20}\right)}{0.10802834}`,
     r`\begin{aligned}U_i-U_A&\simeq\frac{\ell_i(rP_i+xQ_i)}{U_A}\\[3pt]P_i&\simeq\frac{U_A}{g}\cdot\frac{U_i-U_A}{\ell_i}\end{aligned}`
   ], card(book + '6–8 · מפל תלת־מופעי והזנה משני קווים',
+    step('קוראים את השורה של הספקי קטעים', 'בעמ׳ 7 בוחרים רשת תלת־מופעית ומפל מתח בוולטים. מחברים את התרומה של ההתנגדות ואת התרומה של ההיגב. בנוסחה המודפסת האורך במטרים וההיגב נתון לקילומטר.',
+        r`\Delta U=\Delta U_a+\Delta U_r`,
+        r`\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{j=1}^{n}P_j\cdot l_j`,
+        r`\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{j=1}^{n}Q_j\cdot l_j`) +
+    step('מתאימים את היחידות ואת מתח הייחוס', 'בכל ענף יש כאן קטע אחד. מכפילים את האורך בקילומטרים באלף לקבלת מטרים. בנוסחאון מופיע המתח הנקוב. בפתרון הזה מחשבים את הזרם מתוך ההספק המתקבל בצומת, ולכן במכנה משתמשים במתח הקבלה שבגבול המותר.',
+        r`l_{i,\mathrm{m}}=1000\ell_{i,\mathrm{km}}`,
+        r`r=\frac{1000\rho}{A},\quad x=X_0`,
+        r`U_n=115\,\mathrm{kV},\quad U_A=110.4\,\mathrm{kV}`) +
     step('מתחילים בקו אחד', 'בקירוב המפל האורכי מציבים את מתח הקבלה. כופלים את ההתנגדות וההיגב לק״מ באורך. מניחים מקדם 0.88 בקצה המקבל של כל קו.',
         r`U_i-U_A\simeq\frac{\ell_i(rP_i+xQ_i)}{U_A}`,
         r`Q_i=P_i\tan\varphi\qquad g=r+x\tan\varphi`) +
@@ -806,6 +824,9 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`Q_A=494.0755\tan(\cos^{-1}0.88)`,
     r`Q_A\approx266.67\ \mathrm{Mvar}`
   ], card(book + '6 · משולש ההספקים בנקודת הצריכה',
+    step('משווים את שני הביטויים להספק', 'הזווית זהה בשני האגפים. מכפילים את הגדלים בסינוס הזווית ומשתמשים ביחס בין סינוס לקוסינוס.',
+        r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
+        r`Q=P\cdot\frac{\sin\varphi}{\cos\varphi}=P\cdot\tan\varphi`) +
     step('מוצאים זווית מהמקדם', 'העומס השראתי. מפעילים קוסינוס הפוך על 0.88.',
         r`\varphi=\cos^{-1}(0.88)`) +
     step('עוברים להספק תגובתי', 'טנגנס הוא היחס בין שני הניצבים. כופלים בהספק הפעיל שמגיע לנקודה משני הקווים יחד.',
@@ -817,6 +838,8 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`S_A=\frac{494.0755}{0.88}`,
     r`S_A\approx561.45\ \mathrm{MVA}`
   ], card(book + '6 · גודל ההספק המדומה',
+    step('קוראים את שורת ההספקים', 'ההספק הפעיל כבר ידוע ולכן נבחר בביטוי השמאלי ונחשב את גודל ההספק המדומה.',
+        r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`) +
     step('מזהים את היתר', 'מקדם ההספק הוא הניצב הפעיל חלקי היתר. כופלים ביתר ומחלקים במקדם.',
         r`P_A=S_A\cos\varphi`,
         r`S_A=P_A/0.88\approx561.45\,\mathrm{MVA}`) +
@@ -834,6 +857,10 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`P_3\simeq\frac{(116-110.4)110.4}{15\cdot 0.10802834}`,
     r`\approx381.53\ \mathrm{MW}`
   ], card(book + '6–8 · התרומה של כל קו למקבל',
+    step('פותחים בנוסחת המפל עבור קו תלת־מופעי', 'לוקחים את זרם הקו מתוך ההספק שמגיע לצומת. מציבים את התנגדות הקו ואת ההיגב שלו במלואם.',
+        r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,
+        r`I_i=\frac{P_i}{\sqrt3\cdot U_A\cdot\cos\varphi}`,
+        r`R_{L,i}=r\ell_i,\quad X_{L,i}=x\ell_i`) +
     step('בודקים כמה מתח יכול ליפול בקו המסוים', 'מחסרים ממתח המקור שלו את גבול הקבלה. בקירוב הראשי משתמשים באותו מקדם הספק בכל הקווים ומזניחים את הרכיב הרוחבי של המפל.',
         r`U_i-U_A\simeq\ell_i P_i(r+x\tan\varphi)/U_A`) +
     step('מבודדים הספק ומציבים את אורך הקו שלו', 'כופלים במתח הקבלה ומחלקים באורך ובמקדם המפל. עם ק״ו ואוהם מתקבלים מגה־ואט.',
@@ -851,6 +878,9 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`I_2=\frac{301.47646}{\sqrt3\cdot 110.4\cdot 0.88}`,
     r`\approx 1.7916\ \mathrm{kA}`
   ], card(book + '6 ו־20 · זרם הקו מתוך ההספק שמגיע לצרכן',
+    step('קוראים את שורת הזרם המרבי', 'בעמ׳ 20 משתמשים במתח נקוב. בחישוב נקודת העבודה כאן ידוע מתח הקבלה בפועל. רכיב הזרם הפעיל מוגדר בעמ׳ 6.',
+        r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,
+        r`I_a=I\cdot\cos\varphi`) +
     step('מתאימים מתח והספק לאותו קצה', 'כאן ידוע ההספק שמגיע לנקודה מכל קו. לכן מציבים את מתח הקבלה ואת מקדם ההספק שהנחנו שם.',
         r`P_i=\sqrt3 U_A I_i\cos\varphi`) +
     step('מחלקים בכל מה שמכפיל את הזרם', 'מגה־ואט חלקי קילו־וולט נותן קילו־אמפר. מחשבים כל קו לחוד לצורך חישוב ההפסדים.',
@@ -865,6 +895,8 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`\Delta P_2=3\cdot 1.7916^2\cdot 0.054054\cdot 20`,
     r`\approx 10.41026\ \mathrm{MW}`
   ], card(book + '9 · הפסדי הספק פעיל בקו מאוזן',
+    step('קוראים את שורת ההפסד ברשת תלת־מופעית', 'ההתנגדות כאן היא של מוליך אחד. האורך במטרים כאשר משתמשים בהתנגדות הסגולית.',
+        r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`) +
     step('מתחילים במוליך אחד', 'מחוק אוהם המתח על ההתנגדות הוא זרם כפול התנגדות. כופלים שוב בזרם לקבלת הפסד החום. מכניסים רק את הרכיב ההתנגדותי.',
         r`P_{loss,ph}=(IR)I=I^2 R\qquad R=r\ell`) +
     step('סופרים שלושה מופעים', 'בכל מופע אותו הפסד. עם קילו־אמפר בריבוע ואוהם מקבלים מגה־ואט. האורכים בהתאמה 26 ו־20 ק״מ.',
@@ -965,6 +997,10 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`C=\frac{\lvert Q_C\rvert}{2\pi\cdot f\cdot U^2}`,
     r`C=\frac{5\cdot10^6}{2\pi\cdot 50\cdot 33000^2}`
   ], card(book + '16 ו־22 · ההספק הקיבולי במצב תקין',
+    step('פותחים בנוסחאות מהעמוד המודפס', 'בעמ׳ 16 הקיבול מתייחס למופע אחד. גודל ההספק העיוור שנמדד שייך לכל שלושת המופעים. את המתח המופעי מציבים בוולטים.',
+        r`Q_C=3\cdot U_{ph}^{2}\cdot\omega\cdot C`,
+        r`C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^{2}}`,
+        r`U_{ph}=\frac{33000}{\sqrt3}\,\mathrm{V}`) +
     step('מתחילים בקיבול של מופע אחד', 'במצב תקין המתח לאדמה הוא מתח הקו חלקי שורש שלוש. בקבל אידיאלי גודל הזרם הוא המתח חלקי ההיגב הקיבולי. כופלים שוב במתח לקבלת גודל ההספק התגובתי.',
         r`X_C=1/(\omega C)\qquad I=U_{ph}/X_C`,
         r`\lvert Q_1\rvert=\omega C U_{ph}^2`) +
@@ -987,12 +1023,18 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`\lvert I_2\rvert=2\pi\cdot 50\cdot 14.614779\cdot10^{-6}\cdot 33000`,
     r`I_2=j\omega C\,U_{2E}`
   ], card(book + '22 · זרם במופע בריא בזמן קצר ישיר לאדמה',
+    step('מתחילים מהזרם במצב תקין', 'בעמ׳ 22 מבחינים בין זרם הקיבול במופע תקין לפני התקלה לזרם במופע בריא בזמן התקלה. הכפלה בשורש שלוש מייצגת את השינוי במתח על הקבל.',
+        r`I_C=\frac{U_{ph}}{X_C}`,
+        r`B=\frac{1}{X_C}=\omega\cdot C_0\cdot l`,
+        r`\lvert I_2\rvert=\sqrt3\cdot I_C`) +
     step('איזה מתח נמצא על הקבל?', 'במודל השאלה מופע 3 נמצא בפוטנציאל האדמה בזמן הקצר. לכן המתח ממופע 2 לאדמה הוא עכשיו המתח בין שני המופעים.',
         r`\underline U_{2E}=\underline U_{23}\qquad\lvert U_{2E}\rvert=33000\,V`) +
     step('מחלקים בעכבת הקבל', 'הופכי העכבה מכיל את היחידה המדומה. כפל בה מסובב את הזווית קדימה ב־90 מעלות. בכיוון מהמופע לאדמה הזרם מקדים את המתח שעל הקבל.',
         r`Z_C=\frac{1}{j\omega C}\qquad\underline I_2=j\omega C\underline U_{2E}`) +
     step('מחשבים את הגודל', 'מציבים קיבול בפאראד. אפשר לבדוק גם באמצעות ההספק שנמדד במצב התקין, כי שם התקבל גודל השווה לקיבול כפול התדירות הזוויתית ומתח הקו בריבוע.',
-        r`\lvert I_2\rvert=\omega CU=\frac{5\cdot10^6}{33000}\approx151.52\,A`)));
+        r`\lvert I_2\rvert=2\pi\cdot50\cdot14.614779\cdot10^{-6}\cdot33000`,
+        r`\lvert I_2\rvert\approx151.52\,\mathrm{A}`,
+        r`\frac{\lvert Q_C\rvert}{U}=\frac{5\cdot10^6}{33000}\approx151.52\,\mathrm{A}`)));
 
   add(8, [
     r`I_{C\Sigma}=\sqrt3\cdot \lvert I_2\rvert`,
@@ -1055,6 +1097,10 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`\Phi_1=\frac{80\cdot 60}{0.53\cdot 4}`,
     r`\approx2264.15\ \mathrm{lm}`
   ], card(book + '18–19 · שיטת השטף להארה ממוצעת',
+    step('פותחים בנוסחת תאורת הפנים', 'בעמ׳ 18 מציבים את הנצילות באחוזים. מקדם ההפחתה לא נמסר בשאלה ולכן מניחים שהוא 1. האותיות a ו־b הן מידות המסדרון, והשטף הכולל מתחלק בין ארבע הנורות.',
+        r`\phi_T=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}}`,
+        r`\phi_T=\frac{80\cdot3\cdot20\cdot100}{1\cdot53}`,
+        r`\phi_T=n\cdot\phi_0,\quad\phi_0=\frac{\phi_T}{n}`) +
     step('כמה אור צריך להגיע למשטח?', 'לוקס אחד הוא לומן למ״ר. כופלים את ההארה המבוקשת בשטח המסדרון.',
         r`A=20\cdot3=60\,m^2`,
         r`\Phi_{use}=E_{av}A=80\cdot60=4800\,\mathrm{lm}`) +
@@ -1067,6 +1113,8 @@ export function summerB24Proofs({key, book, rules, card, step}) {
     r`P_1=\frac{2264.15}{70}`,
     r`\approx32.35\ \mathrm W`
   ], card(book + '18–19 · תפוקה אורית',
+    step('מזהים את הסימון בעמ׳ 19', 'התפוקה האורית של הנורה מסומנת כאן באפסילון. בנוסחאון היא מסומנת באות אטא עם אינדקס E. היחידה לומן לוואט מבדילה אותה מנצילות התאורה באחוזים.',
+        r`\eta_E=\frac{\phi}{P},\quad\eta_E=70\,\mathrm{lm/W}`) +
     step('קוראים את היחידה', 'כל ואט מפיק 70 לומן. התפוקה האורית היא השטף הנפלט חלקי ההספק החשמלי.',
         r`\varepsilon=\Phi_1/P_1`) +
     step('מבודדים ואטים לנורה', 'כופלים בהספק ומחלקים בתפוקה האורית. השטף שחישבנו כבר כולל את התיקון לנצילות.',
