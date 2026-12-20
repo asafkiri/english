@@ -1,5 +1,5 @@
 import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,bars,lens,highlight} from './board.mjs';
-import rows from './times4.mjs?v=booklet1';
+import rows from './times4.mjs?v=booklet2';
 export {rows};
 export const sections=[[0,'פתיחה'],[104,'א׳'],[394,'ב׳'],[625,'ג׳'],[831,'ד׳'],[927,'סיכום']];
 export const sizes=[[670,843],[670,815]];
@@ -46,8 +46,22 @@ export function draw(s,t,images){
  return text(360,52,'שלושה כבלים צמודים על מגש רשת',gold)+path('M55 178V298H665V178',dim,12)+[180,360,540].map((x,i)=>dot(x,204,dim,90)+dot(x,204,'#122836',80)+text(x,215,'L'+(i+1))+arrow(x,118,x,113-42*lerp(t),pink,t)).join('')+text(360,374,s===483?'C₄ = 0.82':s===471?'C₁ = 0.85':'50°C    ·    Cu    ·    90°C',mint,38);
  }
  if(s<625||s===945){
- if(s>=581&&s<610)return bars([['I₂','116 A',116,sky],['1.45 × Iz′','123.30 A',123.30,mint]],t,130);
- if(s<540)return bars([['Ib','67.88 A',68,sky],['In','80 A',80,mint],...(s>=493?[['Iz × 0.697','80 A',80,gold],['Iz min','114.78 A',114.78,pale]]:[])],t,130);
+ if(s>=581&&s<610){
+  const left=s>=590?'116 A':'I₂',right=s>=599?'123.30 A':'1.45 × Iz′';
+  if(s<599)return text(360,61,'זרם הבדיקה של המא״ז מול גבול הכבל',gold,29)+
+   [left,right].map((value,i)=>{
+    const x=157+406*i,c=i?mint:sky;
+    return text(x,142,i?'צד הכבל':'צד המבטח',c,28)+arrow(x,163,x,221,c,t,.35*i)+
+     box(x-125,237,250,85,'#183448',c)+text(x,291,value,c,31);
+   }).join('')+text(360,292,'≤',gold,44)+text(360,391,s===581?'I₂ ≤ 1.45 × Iz′':'116 A ≤ 1.45 × 85.03 A',pale,28);
+  return bars([['I₂',left,116,sky],['1.45 × Iz′',right,123.30,mint]],t,130);
+ }
+ if(s<540){
+  const data=[['Ib','67.88 A',67.88,sky],['In','80 A',80,mint]];
+  if(s>=493)data.push(['Iz × 0.697','≥ 80 A',80,gold]);
+  if(s>=514)data.push(['Iz min','114.78 A',114.78,pale]);
+  return bars(data,t,130);
+ }
  return bars([['16 mm²','96 A → 66.91 A',66.91,pink],['In','80 A',80,gold],...(s>=560?[['25 mm²','122 A → 85.03 A',85.03,mint]]:[])],t,100);
  }
  if(s===638)return lens(images[0],670,843,[13,235,650,137],highlight([249,274,49,25]));

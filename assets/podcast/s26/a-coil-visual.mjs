@@ -48,12 +48,12 @@ function phasors(scene,t){
  return o+text(356,411,'U₂g = 0   ·   Ic₂ = 0',pale,27);
 }
 function caps(scene,t){let o=line(75,107,645,107,sky,5)+line(75,317,645,317,dim,4);for(let j=0;j<3;j++){const x=170+190*j;o+=line(x,107,x,202,sky,4)+line(x-34,202,x+34,202,mint,6)+line(x-34,218,x+34,218,mint,6)+line(x,218,x,317,sky,4)+text(x,173,'3.2 µF',pale,26);}return o+ground(360,317)+text(360,58,'3 × 20 km',sky,32)+text(360,398,scene==='cap'?'C = 9.6 µF':scene==='xc-formula'?'Xc = 1 / (ωC)':scene==='xc'?'Xc = 331.57 Ω':'ω = 314.16 rad/s',mint,33);}
-function compensation(scene,t){let o=line(60,215,660,215,dim,3)+dot(360,215,pale,6)+text(590,55,'קיבולי',mint,29)+text(134,55,'השראי',gold,29)+arrow(360,170,590,170,mint,t)+text(480,138,'188.05 A',mint,31);const k=scene==='residual'||scene==='inductance'?198.05:188.05;o+=arrow(360,260,360-k/188.05*230,260,gold,t,.7)+text(225,306,k.toFixed(2)+' A',gold,31);o+=text(360,390,scene==='residual'||scene==='inductance'?'10 A · שיורי השראי':'0 A · קיזוז מלא (אידאלי)',pink,31);return o;}
+function compensation(scene,t){let o=line(60,215,660,215,dim,3)+dot(360,215,pale,6)+text(590,55,'קיבולי',mint,29)+text(134,55,'השראי',gold,29)+arrow(360,170,590,170,mint,t)+text(480,138,'188.05 A',mint,31);const k=scene==='comp'?188.05:198.05;o+=arrow(360,260,360-k/188.05*230,260,gold,t,.7)+text(225,306,scene==='excess'?'|Iʟ| = ?':k.toFixed(2)+' A',gold,31);o+=text(360,390,scene!=='comp'?'10 A · שיורי השראי':'0 A · קיזוז מלא (אידאלי)',pink,31);return o;}
 export function drawCoil(scene,t,images){
  if(scene.startsWith('paper:'))return paper(scene.slice(6),images);
  if(['healthy','fault','coil'].includes(scene))return circuit(scene,t);
  if(['cap','omega','xc-formula','xc'].includes(scene))return caps(scene,t);
  if(['conversion','ampere','lead','sum-pair','axes','healthy-vector','shift','volts','volts1','volts3','currents','current1','current3','sum','k','all'].includes(scene))return phasors(scene,t);
- if(['comp','residual','inductance'].includes(scene))return compensation(scene,t);
+ if(['comp','excess','residual','inductance'].includes(scene))return compensation(scene,t);
  return text(360,56,'רשת עם סליל כיבוי',mint,35)+text(360,146,'IK = 188.05∠−30° A',gold,36)+text(360,242,'U₁g = 36∠30° kV',sky,32)+text(360,303,'U₃g = 36∠90° kV',sky,32)+text(360,391,'L = 0.334 H',mint,38);
 }

@@ -39,7 +39,7 @@ function fault(s,t){
  if(s>=405)o+=arrow(612,67,612,356,pink,t)+text(661,209,'Iᴛ',pink);
  if(s>=416)o+=text(518,115,'0 V',pink)+text(435,317,'Iᴄᴛ = 0',sky,27);
  if(s>=425||s===64)o+=flow('M113 63V141',t,gold)+text(243,212,'Uɴᴇ',gold);
- if(detailed||s>=560)o+=text(242,287,'5.41 A',pink);
+ if(detailed||s>=560)o+=text(242,287,s<623?'Iᴛ = ?':'5.41 A',pink);
  if(s>=560&&s<575)o+=arrow(321,168,321,351,mint,t)+text(323,142,'Iᴄ',mint)+arrow(113,278,113,353,gold,t);
  return o;
 }
@@ -71,7 +71,7 @@ function currents(s,t){
  }
  if(s!==822)o+=vec(x,y,54.13*k,120,mint,t)+text(163,48,'Iᴄ  120°',mint,29);
  if(complete&&s!==575)o+=vec(x,y,59.54*k,-60,gold,t)+text(562,381,'Iʟ  −60°',gold);
- if(s>=597&&s!==822&&s!==831&&s!==839)o+=vec(x,y,5.41*k,120,pink,t,0,5)+line(337,192,187,269,pink,2)+text(166,313,'Iᴛ  5.41 A',pink);
+ if(s>=597&&s!==822&&s!==831&&s!==839)o+=vec(x,y,5.41*k,120,pink,t,0,5)+line(337,192,187,269,pink,2)+text(166,313,s<623?'Iᴛ = ?':'Iᴛ  5.41 A',pink);
  return o;
 }
 export function draw(s,t,images){
@@ -82,8 +82,12 @@ export function draw(s,t,images){
  if(s>=575&&s<648||s>=759&&s<886&&![790,807,859].includes(s)||s===1021)return currents(s,t);
  if(s===957||s===987)return bars([['R, S   ·   N','13.86 kV',13.86,sky],['R, S   ·   E','24 kV',24,gold],['T   ·   E','0 V',0,pink]],t,24);
  if(s>=456&&s<560||s===648||s===907||s===930||s===979||s===1010){
+  if(s===456)return [0,1,2].map(i=>{
+   const y=80+104*i;
+   return text(117,y+10,'18.04 A',sky,27)+arrow(201,y,467,y,mint,t,i*.3);
+  }).join('')+path('M495 80H523V288H495',sky,4)+text(609,191,'Iᴄ = ?',gold,26)+text(360,388,'Iᴄ = 3 × 18.04 A',pale,30);
   const data=[['3 × 18.04 A','54.13 A',54.13,mint]];
-  if(s>=487)data.push(['110%','59.54 A',59.54,gold]);
+  if(s>=497)data.push(['110%','59.54 A',59.54,gold]);
   if(s>=648)data.push(['10%','5.41 A',5.41,pink]);
   return bars(data,t,60);
  }

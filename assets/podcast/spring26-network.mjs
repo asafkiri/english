@@ -1,7 +1,7 @@
 import {workedStep,workedHelp} from './worked-step.mjs';
 import {workedLines} from '../fault-work.mjs?v=6';
 import {openQuestion} from '../private-question.mjs?v=4';
-import {locate} from './player.mjs?v=11';
+import {locate} from './player.mjs?v=12';
 
 const sections=[[0,'פתיחה'],[175,'א׳'],[590,'ב׳'],[764,'ג׳'],[902,'סיכום']];
 // Media seconds, heading, explanation, shared calculation or short identity, reference.
@@ -84,7 +84,7 @@ const script=[
 [964,'בדיקה עצמית','נסו לשחזר את המסלולים על דף ולבדוק את התוצאות בפתרון המלא.']
 ];
 // Align the slide boundaries to pauses in this recording. Phase IDs stay stable.
-const starts=[0, 24.02, 32.96, 63.38, 80.28, 91.9, 107.93, 126.9, 139.87, 155.59, 175.22, 187.51, 201.38, 211.13, 224.17, 236.85, 251.25, 266.61, 281.27, 290.68, 302.69, 311.77, 320.12, 327.69, 347.4, 353.37, 365.13, 375.83, 386.6, 394.57, 406.95, 422.98, 436.56, 449.93, 466.16, 469.63, 478.6, 490.15, 496.83, 507.79, 513.93, 519.19, 530.33, 536.95, 541.4, 542.57, 550.19, 570.6, 578.14, 589.91, 604.47, 626.35, 654.46, 666.8, 671.29, 682.62, 692.51, 702.59, 708.26, 716.17, 724.36, 730.43, 763.91, 785.54, 802.18, 828.32, 836.25, 844.23, 855.9, 863.43, 886.21, 902.25, 919.11, 933.27, 948.76, 963.83];
+const starts=[0, 24.02, 32.96, 63.38, 80.28, 91.9, 107.93, 126.9, 139.87, 155.59, 175.22, 187.51, 201.38, 211.13, 224.17, 236.85, 251.25, 266.61, 283.95, 290.68, 302.69, 311.77, 321, 327.69, 348.2, 353.37, 365.13, 375.83, 386.6, 394.57, 406.95, 422.98, 436.56, 449.93, 466.16, 469.63, 478.6, 490.15, 496.83, 507.79, 513.93, 519.19, 530.33, 536.95, 541.4, 542.57, 550.19, 570.6, 578.14, 589.91, 604.47, 626.35, 654.46, 666.8, 671.29, 682.62, 692.51, 702.59, 708.26, 716.17, 724.36, 730.43, 763.91, 785.54, 802.18, 828.32, 836.25, 844.23, 855.9, 863.43, 886.21, 902.25, 919.11, 933.27, 948.76, 963.83];
 const at=phase=>starts[script.findIndex(row=>row[0]===phase)];
 const mint='#5debd2',gold='#ffd079',blue='#87bcff',white='#f5faff';
 const label=(x,y,v,c=white,size=32)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="bold" fill="${c}">${v}</text>`;
@@ -125,12 +125,14 @@ function route(s){
 function vector(s,t){
  const n=s<291?'B':s<328?'D':s<353?'G':'H';
  const [a,b,v]=({B:[28.87,-21.65,'20 kW   ·   0.8 L'],D:[50.23,-28.47,'40 kVA   ·   0.87 L'],G:[7.07,7.07,'10 A   ·   0.707 C'],H:[12.75,-7.90,'15 A   ·   0.85 L']})[n];
+ // The receiver's data precede the polar-to-rectangular conversion.
+ const components=[280,320,347,365,627,802].includes(s);
  const sum=s>=395&&s<423,projection=s===627,heat=s===802;
  const grid=line(66,222,670,222,'#526980',3)+line(130,56,130,395,'#526980',3)+label(661,207,'Re',white,27)+label(88,75,'j',white);
  if(sum){if(s===407)t+=4;return grid+arrow(130,222,295,57,mint,t)+arrow(295,57,592,241,blue,Math.max(0,t-1.3))+arrow(130,222,592,241,gold,Math.max(0,t-2.6))+label(204,95,'G',mint)+label(490,116,'H',blue)+label(360,312,'CG = G + H',gold)+label(360,381,'+7.07 − 7.90 = −0.83',white);}
  const x=projection||heat?67.12:a,y=projection||heat?-31.79:b,k=Math.min(410/x,151/Math.abs(y)),X=130+k*x,Y=222-k*y;
  return grid+label(390,38,projection||heat?'AB   ·   67.12 − j31.79':n+'   ·   '+v,gold)+
- line(X,Y,X,222,blue,4)+arrow(130,222,X,Y,heat?gold:mint,t)+arrow(130,222,X,222,projection?gold:blue,t)+label((130+X)/2,y>0?267:202,x,blue)+label(X+74,(222+Y)/2,(y>0?'+':'')+y,mint,27);
+ line(X,Y,X,222,blue,4)+arrow(130,222,X,Y,heat?gold:mint,t)+arrow(130,222,X,222,projection?gold:blue,t)+label((130+X)/2,y>0?267:202,components?x:'Re I',blue)+label(X+74,(222+Y)/2,components?(y>0?'+':'')+y:'Im I',mint,27);
 }
 function diagram(s,t,answers,volts,losses,src){
  if(s===0||s===24||s===140)return `<svg x="0" y="0" width="720" height="430" preserveAspectRatio="xMidYMid meet" viewBox="${s===140?'0 78 800 410':'85 192 715 380'}"><image href="${src}" width="800" height="581" clip-path="inset(0)"/>${s===140?'<rect x="95" y="144" width="120" height="40" stroke="#c27800" stroke-width="4" fill="#fcba242e"/>':''}</svg>`;

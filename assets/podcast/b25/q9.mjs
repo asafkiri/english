@@ -39,7 +39,14 @@ const art={
    text(x,291,'40',mint,27)+dot(x,90,gold,9*lerp(t,.2*i));
  }).join('')+text(360,46,'סוללות קבלים בקילו־ואר',pale,28)+line(42,247,677,247,sky)+text(360,381,'5 × 40 = 200 kvar',gold,32),
  site:t=>text(114,51,'22 kV',sky)+text(572,51,'400 V',gold)+flow('M36 115H233',t,sky)+dot(271,115,sky,52)+dot(328,115,mint,52)+dot(271,115,'#102c43',46)+dot(328,115,'#102c43',46)+flow('M380 115H571V225',t,mint)+box(439,90,81,49,'#294259',gold)+text(480,124,'QF',gold,24)+line(84,225,655,225,pale,6)+[125,240,355,470,585].map((x,i)=>arrow(x,225,x,324,i===4?gold:sky,t,.25*i)+text(x,365,i===4?'C':'L'+(i+1),i===4?gold:sky,27)).join('')+text(360,413,'ארבעה לוחות וענף קבלים מרכזי',pale,23),
- tri:(t,id)=>{const q=592.469-(['comp','qc'].includes(id)?0:id==='d'?200*lerp(t,1,3):200),y=353-.48*q;return arrow(68,353,512,353,sky,t)+arrow(512,353,512,y,gold,t)+arrow(68,353,512,y,mint,t)+text(277,400,'923.6 kW',sky)+text(605,258,q.toFixed(2),gold,25)+text(607,293,'kvar',gold,25)+text(292,74,'S = '+Math.hypot(923.6,q).toFixed(2)+' kVA',mint,27)},
+ tri:(t,id)=>{
+  const before=['comp','qc'].includes(id),sub=id==='d',unknown=sub||id==='remaining'||id==='new';
+  const q=592.469-(before?0:sub?200*lerp(t,4,4):200),y=353-.48*q;
+  return arrow(68,353,512,353,sky,t)+arrow(512,353,512,y,gold,t)+
+   arrow(68,353,512,y,mint,t)+text(277,400,'923.6 kW',sky)+
+   text(605,258,sub?'Q₂ = ?':q.toFixed(2),gold,25)+text(607,293,'kvar',gold,25)+
+   text(292,74,unknown?'S₂ = ?':'S = '+Math.hypot(923.6,q).toFixed(2)+' kVA',mint,27);
+ },
  amp:t=>bars([['שישה ממ״ר',46,'A',pink],['נדרש לסוללה',57.74,'A',gold],['עשרה ממ״ר',63,'A',mint]],t,70,57.74),
  compare:(t,id)=>{const pt=(i,k)=>[76+i*.72,365-36*k];const curve=n=>path(Array.from({length:1+Math.floor(80*lerp(t,n*.3,3))},(_,j)=>(j?'L':'M')+pt(10*j,n*.8+n*7*(10*j/(800*n))**2).join(' ')).join(''),n===1?gold:mint,5);
  return line(76,48,76,365,pale,3)+line(76,365,678,365,pale,3)+curve(1)+curve(2)+line(351.38,279,351.38,365,pale,2,'stroke-dasharray="4 5"')+dot(351.38,278.6,pink,8)+text(351,408,['transition','plug'].includes(id)?'? kVA':'382.47 kVA',pink,25)+text(433,69,'שנאי אחד',gold,24)+text(576,269,'שניים',mint,25)+text(45,35,'kW',pale,22)+(['transition','plug'].includes(id)?'':text(170,253,'2.4 kW',pink,23))}
@@ -92,8 +99,10 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(9,r
 611|rule|site|c|1.43\cdot57.735\approx82.56\ \mathrm A|switch|לאיזה רכיב מתייחס המקדם?|בעמ׳ 193 תקנה 44 עוסקת במפסק ובמגען, ותקנה 46(א) במבטח קצר ובבחירת דירוגו מהסדרה התקנית.
 628|wire|site|c|I_C=57.74\ \mathrm A|conductor|תקנה 46(ב) · המוליך|לחתך המוליכים משתמשים בזרם הנקוב של הקבל. אין להחיל על המוליך את המקדם של אביזרי המיתוג.
 646|table|amp|c|46<57.74<63\ \mathrm A|table|טבלה 90.3 · נחושת תלת־מופעית|שורת 6 ממ״ר נותנת 46 אמפר. שורת 10 ממ״ר נותנת 63. בוחרים 10 ממ״ר לפי תנאי הטבלה.
-660|d|tri|d|28:29||ד׳ · מעדכנים את העומס|מחסרים את 200 הקילו־ואר שהותקנו בפועל. ההספק הפעיל נשאר 923.6 קילוואט והעיוור יורד ל־392.469 קילו־ואר.
-672|new|tri|d|\lvert S_2\rvert=\sqrt{923.6^2+392.469^2}\approx1003.53\ \mathrm{kVA}|6|מחשבים גודל חדש|שורש סכום הריבועים של שני הרכיבים לאחר הקיזוז. זהו ההספק שהשנאי מספק.
+660|d|tri|d|28:29||ד׳ · מעדכנים את העומס|מחסרים את 200 הקילו־ואר שהותקנו בפועל. ההספק הפעיל נשאר 923.6 קילוואט. החץ האנכי מתקצר עם הפחתת ההספק העיוור.
+668.6|remaining|tri|d|Q_2=592.469-200=392.469\ \mathrm{kvar}||ההספק העיוור שנותר|ההספק הפעיל וההספק העיוור שנותר הם שני הניצבים במשולש ההספקים.
+672|new|tri|d|\lvert S_2\rvert=\sqrt{923.6^2+392.469^2}|6|מחשבים גודל חדש|נשארו 392.469 קילו־ואר. מחשבים את אורך היתר לפי שני הניצבים לאחר הקיזוז.
+674.8|loadResult|tri|d|\lvert S_2\rvert=\sqrt{923.6^2+392.469^2}\approx1003.53\ \mathrm{kVA}||ההספק המדומה לאחר הקיזוז|את ההספק החדש נשווה להספק הנקוב של השנאי.
 682|rated|site|d|\begin{gathered}I=\frac{1003.53\cdot1000}{\sqrt3\cdot400}\\ I_n=\frac{1600\cdot1000}{\sqrt3\cdot400}\end{gathered}|20|זרם בפועל לעומת זרם נקוב|מציבים פעמיים את האגף עם ההספק המדומה. בשתי ההצבות זהו אותו מתח שלוב.
 695|ratioI|site|d|\beta=\frac{I}{I_n}=\frac{\frac{1003.53\cdot1000}{\sqrt3\cdot400}}{\frac{1600\cdot1000}{\sqrt3\cdot400}}|20|מציגים את כל המנה|כופלים בהופכי של השבר התחתון. המכנים הזהים וההמרה לאותן יחידות מתבטלים.
 707|beta|tri|d|30|20|מקדם ההעמסה|כופלים 0.6272 במאה. מתקבלים 62.72 אחוזים מהדירוג של השנאי.

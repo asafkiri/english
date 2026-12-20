@@ -1,5 +1,5 @@
 import {row as r,make,labels,poles7} from './summer-a-board.mjs';
-import {lens,line,dot,text,pink,gold,sky,mint,pale,lerp} from './board.mjs';
+import {lens,line,dot,text,path,pink,gold,sky,mint,pale,lerp} from './board.mjs';
 export const sizes=[[700,1565*700/1756],[700,1937*700/1500]];
 const ranges={intro:[0,10,41,680,99],a:[0,12,151,675,39],b:[0,15,205,670,21],c:[0,7,241,681,126],road:[0,46,429,578,184],graph:[1,17,136,666,674],unit:[1,580,728,50,30]};
 export const sections=[['intro','פתיחה'],['ask-a','א׳'],['ask-b','ב׳'],['ask-c','ג׳'],['summary','סיכום']];
@@ -14,12 +14,17 @@ r(298.5,'reading','קריאה מקורבת · 275 cd/klm','בין המעגלים
 r(328.2,'normalization','יחידות העקום','קנדלה לכל 1,000 לומן. לא קוראים את מספר הקנדלות של הגוף ישירות.',null,null,'paper','unit'),
 r(349.9,'intensity','עוצמת האור האמיתית','מכפילים את קריאת העקום ב־27.1.','0:1','19','art0.2','intro'),
 r(378.4,'lux','נוסחת הארה אופקית','באנך γ=0 ולכן cos³γ=1.','2:3','19','under','a'),
-r(408.2,'height','מבודדים את הגובה','מכפילים בגובה בריבוע, מחלקים ב־75 ומוציאים שורש.','4:5','19','under','a'),
+r(408.2,'height','מבודדים את הגובה','מכפילים בגובה בריבוע, מחלקים ב־75 ומוציאים שורש.','4','19','under','a'),
+r(421,'height-root','הוצאת שורש','מקלידים את המנה בתוך השורש ושומרים את התוצאה ללא עיגול.','h=\\sqrt{7452.5/75}','19','under','a'),
+r(435,'height-result','גובה העמוד','שומרים 9.968 מטר להמשך. בתשובה מעגלים לכ־9.97 מטר.','4:5','19','under','a'),
 r(460.1,'ask-b','ב׳ · הארה בנקודה A','שני פנסים תורמים אור. תחילה מרחקים אופקיים, אחר כך זוויות.',null,null,'paper','b'),
 r(484.1,'near','מרחק מבסיס עמוד 1','10 מ׳ לאורך הכביש ו־8 מ׳ לרוחבו.','6',null,'art1.0','road'),
 r(513,'far','מרחק מבסיס עמוד 2','30−10=20 מ׳ לאורך הכביש; רוחב זהה.','7',null,'art1.0','road'),
-r(538.2,'triangle','ממבט על למבט צד','המרחק האופקי הופך לניצב במשולש שבו הגובה ידוע. הזווית נמדדת מהאנך.','8','19','art1.1','road'),
-r(585.4,'angles','טנגנס הפוך · מעלות','מהאנך מודדים את הזווית לקרן. מחלקים כל מרחק אופקי בגובה 9.968 מטר ומפעילים טנגנס הפוך במצב מעלות. הזווית גדלה כשמתרחקים מהעמוד.','9:10','19','art1.2','road'),
+r(538.2,'triangle','ממבט על למבט צד','המרחק האופקי הופך לניצב במשולש שבו הגובה ידוע. הזווית נמדדת מהאנך.','8','19','side','road'),
+r(585.4,'angles','טנגנס הפוך בעמוד 1','מחלקים את המרחק האופקי בגובה ומפעילים טנגנס הפוך במצב מעלות.','\\gamma_1=\\tan^{-1}(12.806/9.968)','19','side','road'),
+r(595,'angle1','הזווית בעמוד 1','מודדים את הזווית מהאנך אל קרן האור.','9','19','side','road'),
+r(598.5,'angle2','טנגנס הפוך בעמוד 2','מציבים את המרחק הגדול יותר באותו גובה.','\\gamma_2=\\tan^{-1}(21.541/9.968)','19','side','road'),
+r(606,'angle2-result','הזווית בעמוד 2','ככל שהמרחק האופקי גדל, הזווית מהאנך גדלה.','9:10','19','side','road'),
 r(612.7,'g-near','קריאת עקום בעמוד הקרוב','קוראים בעקום כ־525 קנדלות לכל אלף לומן בזווית 52.1°. הפנס מפיק 27.1 אלף לומן, ולכן מכפילים ב־27.1 לקבלת העוצמה בכיוון הזה.','11','19','g52','graph'),
 r(626,'g-far','קריאת עקום בעמוד הרחוק','≈375 cd/klm ב־65.17°. מכפילים ב־27.1.','12','19','g65','graph'),
 r(641.8,'cos3','מדוע קוסינוס בשלישית?','שני גורמים מהמרחק האלכסוני ועוד גורם מהיטל הקרן על הכביש.','2','19','art1.1','road'),
@@ -44,7 +49,19 @@ function graph(ang,val,t,images){
  const a=ang*Math.PI/180,k=lerp(t,0,1.4),x=350+Math.sin(a)*val*.573*k,y=328+Math.cos(a)*val*.573*k;
  return lens(images[1],...sizes[1],[16,136,668,674],line(350,328,x,y,'#225aaf',7)+dot(x,y,'#b94e07',9)+text(Math.min(610,x+38),Math.min(759,y+33),val+' cd/klm','#172c45',28));
 }
-const question=make(7,rows,sizes,ranges,{g0:(t,im)=>graph(0,275,t,im),g52:(t,im)=>graph(52.10,525,t,im),g65:(t,im)=>graph(65.17,375,t,im),units:t=>labels([['הספק','W · ואט'],['שטף','lm · לומן'],['עוצמה','cd · קנדלה'],['הארה','lx · לוקס']],t),under:t=>line(360,40,360,342,sky,6)+line(90,342,630,342,pale,4)+dot(360,40,gold,13)+line(360,45,290,342,gold,4)+line(360,45,430,342,gold,4)+text(233,195,'h ≈ 9.97 m',mint,31)+text(360,390,'75 lx · γ=0°',gold,32),poles:t=>poles7(t,'linear'),squared:t=>poles7(t,'squared'),check:t=>labels([['מפל מתח','1.85% < 3%'],['הפסד הספק','1.47% < 2%'],['חתך נבחר','10 mm²']],t),summary:t=>labels([['גובה','9.97 m'],['הארה A','40.76 lx'],['חתך','10 mm²']],t)});
+function side(t,images,[,id]){
+ const far=id==='angle2'||id==='angle2-result',r=far?21.541:12.806,h=9.968;
+ const x=158,y=58,base=295,end=x+r*(base-y)/h,a=Math.atan(r/h);
+ const result=id==='angle1'||id==='angle2-result';
+ const label=result?(a*180/Math.PI).toFixed(2)+'°':far?'γ₂':'γ₁';
+ return line(x,y,x,base,sky,5)+dot(x,y,gold,11)+line(x,base,end,base,pale,5)
+  +line(x,y,x+(end-x)*lerp(t),y+(base-y)*lerp(t),gold,5)
+  +path('M'+x+' '+(y+72)+' A72 72 0 0 0 '+(x+72*Math.sin(a))+' '+(y+72*Math.cos(a)),mint,4)
+  +text(x+54,203,label,mint,25)+text(81,180,'9.968 m',sky,26)
+  +text((x+end)/2,340,r+' m',pale,26)+dot(end,base,mint,7)+text(end,273,'A',mint,24)
+  +text(360,403,far?'עמוד 2':'עמוד 1',gold,28);
+}
+const question=make(7,rows,sizes,ranges,{side,g0:(t,im)=>graph(0,275,t,im),g52:(t,im)=>graph(52.10,525,t,im),g65:(t,im)=>graph(65.17,375,t,im),units:t=>labels([['הספק','W · ואט'],['שטף','lm · לומן'],['עוצמה','cd · קנדלה'],['הארה','lx · לוקס']],t),under:(t,im,[,id])=>line(360,40,360,342,sky,6)+line(90,342,630,342,pale,4)+dot(360,40,gold,13)+line(360,45,290,342,gold,4)+line(360,45,430,342,gold,4)+text(233,195,id==='height-result'?'h ≈ 9.97 m':'h = ?',mint,31)+text(360,390,'75 lx · γ=0°',gold,32),poles:t=>poles7(t,'linear'),squared:t=>poles7(t,'squared'),check:t=>labels([['מפל מתח','1.85% < 3%'],['הפסד הספק','1.47% < 2%'],['חתך נבחר','10 mm²']],t),summary:t=>labels([['גובה','9.97 m'],['הארה A','40.76 lx'],['חתך','10 mm²']],t)});
 export const draw=question.draw;
 export function marks(id){
  const g={graph:[0,275],reading:[0,275],'g-near':[52.1,525],'g-far':[65.17,375]}[id];

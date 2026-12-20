@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+
+const src=readFileSync(new URL('../assets/podcast/spring26-network.mjs',import.meta.url),'utf8');
+const {starts,script,diagram}=runInNewContext(src.slice(src.indexOf('const sections='),src.indexOf('function mark('))+';({starts,script,diagram})');
+const network={rows:starts.map((s,i)=>[s,...script[i]]),sizes:[],draw:(id,t)=>diagram(id,t,[],{},[],'scan.webp')};
+
+// Check every intervening frame, including its finished animation on a seek.
+// The positive control prevents passing by simply deleting an answer.
+const cases={
+ 'road-a':[[212,383,'15.81'],[402,463,'39.81'],[1114,1225,'24.57'],[1114,1227,'3.03']],
+ 'energy-a':[[128,215,'71.58'],[140,226,'250.5'],[140,251,'301.7'],[723.1,805.5,'180 kΩ'],[723.1,805.5,'45.82']],
+ 'network-a':[[756,804,'495.96'],[756,818,'19.18']],
+ 'earth-coil-a':[[545,564,'198.05']],
+ 'transformers-a':[[489,543,'1.523'],[1105,1160,'22.051']],
+ 'short-a':[[592,637,'5.926'],[885,965,'61.72']],
+ 'regulations-a':[[760.4,803.7,'113.95'],[760.4,832,'2.09'],[760.4,854.8,'3.33']],
+ network:[[224.17,283.95,'28.87'],[224.17,283.95,'21.65'],[290.68,321,'50.23'],[290.68,321,'28.47'],[327.69,348.2,'7.07'],[353.37,365.13,'12.75']],
+ coil:[[560.24,622.93,'5.41']],
+ taps:[[620.78,634.66,'411.40'],[620.78,642,'403.98']],
+ breakers:[[493.45,517,'114.78'],[581.1,602,'123.30']],
+ short:[[504.66,540,'26.07'],[504.66,601.76,'36.87'],[504.66,609.65,'53.78']],
+ light:[[518.85,542.85,'1,373,626'],[518.85,562.75,'30,525']],
+ saving:[[373.37,585.21,'30,999'],[936,987.8,'0.53452'],[936,1000,'855.24']]
+};
+for(const [name,checks] of Object.entries(cases)){
+ test('Spring 2026 progressive drawing and result timing — '+name,async()=>{
+  const {rows,draw,sizes}=name==='network'?network:await import('../assets/podcast/s26/'+name+'.mjs');
+  const images=sizes.map(()=> 'source.webp');
+  const at=t=>rows.filter(r=>r[0]<=t).at(-1);
+  const frame=([,id,title,caption,formula],elapsed)=>[title,caption,formula,draw(id,elapsed,images).replace(/<[^>]+>/g,' ')].join(' ');
+  for(const [start,reveal,value] of checks){
+   for(const row of [at(start),...rows.filter(r=>r[0]>start&&r[0]<reveal)]){
+    for(const elapsed of [0,60])assert.ok(!frame(row,elapsed).includes(value),row[1]+' gives away '+value);
+   }
+   assert.ok(frame(at(reveal+.01),60).includes(value),at(reveal+.01)[1]+' missing '+value);
+  }
+ });
+}
+
+test('Spring A Q7 keeps current density on the load check drawing',async()=>{
+ const {rows,draw,sizes}=await import('../assets/podcast/s26/kelvin-a.mjs');
+ const [,id]=rows.filter(r=>r[0]<=984).at(-1);
+ const frame=draw(id,60,sizes.map(()=> 'source.webp'));
+ assert.match(frame,/0\.891/);
+ assert.doesNotMatch(frame,/24,660,480|15,750/);
+});

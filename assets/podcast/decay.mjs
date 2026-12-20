@@ -46,14 +46,15 @@ function circuit(p,t){
 }
 
 function graph(p,t){
-  const slow=p==='slow', target=p==='limit', compare=p==='compare';
+  const minutes=p==='minutes'||p==='compareMinutes', ratio=p==='ratio';
+  const slow=p==='slow', target=p==='limit', compare=p==='compare'||p==='compareMinutes';
   const first=p==='early', late=p==='late';
   const focus=slow||compare;
   const mult=slow ? .5 : compare ? 5 : 1;
   const x=v=>round(116+532*v), y=u=>round(334-265*u);
   const U=v=>Math.exp(-k*v*mult), curve=m=>sample(110,v=>[x(v),y(Math.exp(-k*v*m))]);
   let pos=first ? .24*lim(t/12) : late ? .24+.76*lim(t/15) : lim(t/9);
-  if (target) pos=1;
+  if (target||ratio) pos=1;
   const active=slow?red:teal;
   const now=compare?Math.min(.2,pos):pos;
   const a=x(now), b=y(U(now)), lo=y(50/566);
@@ -63,18 +64,21 @@ function graph(p,t){
     +seq(5,i=>guide(`M${x((i+1)/5)} 69V334`))
     +path('M116 61V334H674',pale,4)
     +text(59,79,'566',paper)+text(64,lo+8,'50',gold)+text(96,372,'0',pale)
-    +text(x(.2),372,'60',compare?teal:pale)+text(648,372,'300',compare?blue:paper)
-    +text(378,372,'t (s)',pale,30)
+    +text(x(.2),372,minutes?'1':'60',compare?teal:pale)+text(648,372,minutes?'5':'300',compare?blue:paper)
+    +text(378,372,minutes?'זמן בדקות':'t (s)',pale,30)
     +guide(`M116 ${lo}H666`,gold)
     +path(curve(1),focus?blue:grid,focus?5:4)
     +path(sample(110,v=>[x(v*pos),y(U(v*pos))]),active,7)
     +guide(`M${a} ${b}V334`,active)+moving(a,b,active)
     +(compare && t>=13 ? moving(x(.2),y(Math.exp(-k*.2)),blue)+text(363,150,'≈ 348 V',blue,32) : '')
     +(compare? moving(648,lo,blue)+text(222,411,'תקנה 47',teal,30)+text(609,411,'תרגיל',blue,30)
-      :text(392,413,`${Math.round(now*300)} s    ·    ${Math.round(U(now)*566)} V`,active,34))
+      :ratio?moving(116,69,violet)+text(390,413,'50 V / 566 V',gold,36)
+      :text(392,413,`${minutes?round(now*5)+' min':Math.round(now*300)+' s'}    ·    ${Math.round(U(now)*566)} V`,active,34))
     +(slow?text(465,108,'2R',red,39)+text(431,232,'R',blue,35)
       :target?text(463,130,'62.5 kΩ',teal,43)
       :compare?text(439,104,'50 V',gold,37)
+      :ratio?text(299,99,'U₀ = 566 V',violet,35)+text(530,252,'U<tspan dy="7" font-size="25">C</tspan><tspan dy="-7"> = 50 V</tspan>',gold,35)
+        +path('M200 93L133 73',violet,3)+path('M580 264L630 302',gold,3)
       :text(466,128,'U(t)',teal,36));
 }
 

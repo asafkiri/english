@@ -41,10 +41,12 @@ export const rows=[
 [730.6,'find-k','פותחים את תקנה 10','הטבלה קובעת את k לפי חומר המוליך והבידוד.','',cable('תקנה 10(א) · עמ׳ 375–376')],
 [744,'k-table','בוחרים שורת אלומיניום ו־70°C','בטבלת המקדם מתקבל k=76 A·√s/mm². זהו מקדם חומר ובידוד, לא אחוז.','',cable('טבלת מקדם k · עמ׳ 376')],
 [760.4,'thermal','מבודדים את החתך מהנוסחה','זמן עמידה תרמית של המוליך תלוי בריבוע היחס של kS לזרם.','1','14'],
-[778,'thermal-sub','מציבים 5,000 A ו־3 שניות','מהגרף לוקחים 3 שניות בזרם של 5 קילו־אמפר. ממירים ל־5,000 אמפר, כופלים בשורש זמן הניתוק ומחלקים ב־76. מתקבל חתך מינימלי של 113.95 ממ״ר.','2:3','14'],
+[778,'thermal-sub','מציבים 5,000 A ו־3 שניות','מהגרף לוקחים 3 שניות בזרם של 5 קילו־אמפר. ממירים ל־5,000 אמפר, כופלים בשורש זמן הניתוק ומחלקים ב־76. במחשבון יוצאים מהשורש בעזרת החץ ימינה לפני החלוקה.','2','14'],
+[803.7,'thermal-value','החתך המינימלי המחושב','מתקבל חתך מינימלי של 113.95 ממ״ר.','2:3','14'],
 [813.5,'time-compare','זמן ניתוק מול זמן עמידה','המפסק צריך לנתק לפני הגעה לגבול התרמי של הכבל; זה אינו אותו זמן.'],
-[826,'reject95','95 ממ״ר לא מספיקים','ב־5,000 A, זמן העמידה התרמי 2.09 שניות בלבד, פחות מ־3 שניות.','4'],
-[839.1,'select120','בוחרים את החתך המינימלי המספיק','120 ממ״ר נותנים 3.33 שניות. 150 ממ״ר גדול יותר מהנדרש.','5'],
+[824,'test95','בודקים את זמן העמידה של 95 ממ״ר','מציבים 95 במקום S בנוסחת זמן העמידה התרמית ומשווים לזמן הניתוק.','1','14'],
+[832,'reject95','95 ממ״ר לא מספיקים','ב־5,000 A, זמן העמידה התרמי 2.09 שניות בלבד, פחות מ־3 שניות.','4'],
+[854.8,'select120','בוחרים את החתך המינימלי המספיק','120 ממ״ר נותנים 3.33 שניות. 150 ממ״ר גדול יותר מהנדרש.','5'],
 [868.9,'answer-d','תשובה ד׳ · אפשרות 3','120 ממ״ר אלומיניום. זאת בדיקה תרמית; כדי לוודא ניתוק בפועל נדרשת גם עכבת לולאת התקלה.','',cable('תקנה 10(א) · עמ׳ 375–376')],
 [880,'ask-e','ה׳ · חתך מוליך האיפוס','עמ׳ 11: תרשים TN-C-S מהשנאי אל לוח ראשי וארבע יציאות.'],
 [898.3,'e-options','מזהים את המוליך המסומן ?','זה חיבור האיפוס בין PEN/פס האפס לפס השוואת הפוטנציאלים.'],
@@ -80,7 +82,7 @@ const aRect={
 };
 const bRect={'ask-b':[38,250,629,76],'b-options':[230,337,367,115],'rcd-balanced':[235,432,352,22],'rcd-leak':[235,432,352,22],reject24:[235,380,363,73],floating:[38,250,629,76],'first-fault':[38,250,629,76],monitor:[282,406,312,20],'answer-b':[282,406,312,20]};
 const cRect={'ask-c':[51,483,614,227],'c-options':[472,748,125,99],'tn-t':[139,553,65,151],'tn-n':[147,626,362,28],'tn-two':[155,611,362,42],'tn-s':[155,611,362,42],'answer-c':[511,777,83,22]};
-const dRect={'ask-d':[8,6,681,106],'d-options':[478,489,139,100],'graph-time':[143,255,27,59],'graph-right':[354,272,22,26],'graph-current':[358,278,15,112],'find-k':[109,38,507,23],'k-table':[109,38,507,23],thermal:[25,410,591,68],'thermal-sub':[25,410,591,68],'time-compare':[25,410,591,68],reject95:[483,570,128,22],select120:[478,544,137,22],'answer-d':[478,544,137,22],layers:[142,137,420,255],material:[109,38,507,23]};
+const dRect={'ask-d':[8,6,681,106],'d-options':[478,489,139,100],'graph-time':[143,255,27,59],'graph-right':[354,272,22,26],'graph-current':[358,278,15,112],'find-k':[109,38,507,23],'k-table':[109,38,507,23],thermal:[25,410,591,68],'thermal-sub':[25,410,591,68],'thermal-value':[25,410,591,68],'time-compare':[25,410,591,68],test95:[483,570,128,22],reject95:[483,570,128,22],select120:[478,544,137,22],'answer-d':[478,544,137,22],layers:[142,137,420,255],material:[109,38,507,23]};
 const eRect={'ask-e':[10,8,677,58],'e-options':[130,285,105,42],'bond-rule':[286,179,31,77],incoming:[91,223,117,43],outgoing:[186,327,410,45],out1:[186,333,103,41],out2:[289,333,102,41],out3:[391,333,99,41],out4:[489,333,106,41],'answer-e':[358,524,245,23]};
 const group=id=>id in aRect?0:id in bRect?0:id in cRect?0:id in dRect?1:id in eRect?2:0;
 function trace(id,full=true,t=60){
@@ -115,8 +117,14 @@ function it(id,t){
  return out+text(360,420,monitor?'התרעה על פגיעה בבידוד':'ללא הארקת שיטה ישירה',mint,26);
 }
 function thermal(id,t){
- const max=5;let out=bars([['דרישת ניתוק','3.00 s',3,gold],['95 mm²','2.09 s',2.09,pink],['120 mm²','3.33 s',3.33,mint]],t,max)+line(36+640*3/max,47,36+640*3/max,374,gold,3,'stroke-dasharray="6 7"');
- return out+text(360,420,id==='reject95'?'2.09 < 3  ·  לא מספיק':'120 mm²  ·  3.33 ≥ 3',mint,28);
+ const final=['select120','answer-d','layers'].includes(id);
+ const tested=id==='reject95'||final;
+ const times=[['דרישת ניתוק','3.00 s',3,gold]];
+ if(tested)times.push(['95 mm²','2.09 s',2.09,pink]);
+ if(final)times.push(['120 mm²','3.33 s',3.33,mint]);
+ const rule=final?'120 mm²  ·  3.33 ≥ 3':tested?'2.09 s < 3 s':id==='test95'?'t = (76 × 95 ÷ 5,000)²':id==='thermal-value'?'Smin = 113.95 mm²':id==='thermal-sub'?'Smin = 5,000 × √3 ÷ 76':id==='time-compare'?'זמן העמידה צריך להספיק עד לניתוק':'S = ?';
+ return bars(times,t,5)+line(420,47,420,358,gold,3,'stroke-dasharray="6 7"')+
+  text(360,409,rule,final?mint:tested?pink:pale,27);
 }
 function outputs(id,t){
  const numbers=[25,70,35,25],phase=[50,120,70,50];let out=text(360,40,'ארבעה מעגלים יוצאים',gold,31)+box(41,69,638,97,'#173448',sky)+text(360,105,'לוח ראשי · פס אפס',sky,29)+line(88,140,632,140,mint,4);
@@ -130,7 +138,7 @@ export function draw(id,t,images){
  if(id==='separation')return star(false,t);
  if(id==='rcd-balanced'||id==='rcd-leak'||id==='reject24')return rcd(id,t);
  if(['floating','first-fault','monitor','answer-b'].includes(id))return it(id,t);
- if(['thermal','thermal-sub','time-compare','reject95','select120','answer-d','layers'].includes(id))return thermal(id,t);
+ if(['thermal','thermal-sub','thermal-value','time-compare','test95','reject95','select120','answer-d','layers'].includes(id))return thermal(id,t);
  if(id==='k-table'||id==='find-k'||id==='material')return text(360,42,'בחירת מקדם בטבלת התקנות',gold,31)+box(45,72,630,68,'#173448',sky)+text(360,116,'חומר המוליך: אלומיניום',sky,30)+arrow(360,146,360,192,gold,t)+box(45,192,630,70,'#173448',sky)+text(360,237,'בידוד: 70°C',sky,30)+arrow(360,268,360,311,gold,t,.4)+box(190,311,340,78,'#164e4b',mint)+text(360,362,'k = 76',mint,40);
  if(['outgoing','out1','out2','out3','out4','answer-e'].includes(id))return outputs(id,t);
  if(['summary','summary-check','end'].includes(id))return summary();

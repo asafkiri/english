@@ -18,7 +18,7 @@ r(220.5,'load-c-data','צרכנים C ו־D','הספק פעיל 7.5 ו־10.5 ק�
 r(239,'load-e-data','צרכן E','הספק מדומה 41.5 קו״א, מקדם הספק 0.85 השראי.',null,null,'paper:E','E'),
 r(248.3,'three-phase','רשת תלת־מופעית','שלושה קווים מסומנים ליד מקור A; משתמשים במתח השלוב ובשורש 3.','0','20','open','A'),
 r(275.6,'ask-a','א׳ · צפיפות זרם אחידה','מבקשים חתך לכל קטע לפי מגבלת מפל מתח של 3% לכל הקו.',null,null,'paper:a','a'),
-r(303.1,'distinction','זרם צרכן לעומת זרם קטע','AB מעביר את כל הזרמים הנדרשים לכל ארבעת הצרכנים.',null,null,'seg0','network'),
+r(303.1,'distinction','זרם צרכן לעומת זרם קטע','AB מעביר את כל הזרמים הנדרשים לכל ארבעת הצרכנים.',null,null,'distinction','network'),
 r(345.5,'formula','המרת הספק לזרם','נתון S: מחלקים בשורש 3 ובמתח. נתון P: מחלקים גם במקדם ההספק.','0','20','open','network'),
 r(373.5,'sign','השראי או קיבולי','ייחוס המתח 0°. עומס השראי: זווית שלילית. עומס קיבולי: זווית חיובית.','\\theta=\\pm\\cos^{-1}(\\mathrm{pf})','6','sign','table'),
 r(400.7,'ib','B · גודל הזרם כבר נתון','הזרם הנתון הוא 50 אמפר. במצב מעלות קוסינוס הפוך של 0.8 נותן 36.87°. בעומס השראי הזרם מפגר ולכן מציבים זווית שלילית.','1','6','ph0','B'),
@@ -91,23 +91,32 @@ const paper=(k,mark,images)=>{const [x,y,w,h]=ranges[k]||ranges.network;return l
 const xs=[45,207,317,456,605],names=['A','B','C','D','E'],colors=[gold,mint,sky,pink];
 const fmt=(n,d=2)=>Number(n).toFixed(d), rect=([a,b])=>fmt(a)+(b<0?'−j':'+j')+fmt(Math.abs(b));
 function network(s,t,m){
- const isNew=s==='closed'||s.startsWith('new'),isSeg=s.startsWith('seg')||s.startsWith('new'),index=isSeg?+s.at(-1):-1;
+ const isNew=s==='closed'||s.startsWith('new'),compare=s==='distinction',isSeg=s.startsWith('seg')||s.startsWith('new'),index=isSeg?+s.at(-1):-1;
  let o=line(xs[0],172,xs[4],172,dim,5)+line(xs[4],172,641,172,dim,4)+dot(641,172,sky,6)+dot(667,172,sky,6)+line(641,172,667,isNew?172:155,isNew?mint:pink,4)+text(667,210,'CB1',isNew?mint:pink,18)+text(52,214,m.u+' V',mint,23)+text(663,143,m.u+' V',mint,22);
- for(let i=0;i<5;i++){o+=dot(xs[i],172,sky,6)+text(xs[i],155,names[i],pale,27);if(i===4)continue;const w=m.wires[i],start=xs[i],end=xs[i+1],mid=(start+end)/2,v=isNew?w.closed:w.vector,rev=v[0]<0,sel=!isSeg||index===i,heat=s==='heat-path'&&i<2;
+ for(let i=0;i<5;i++){o+=dot(xs[i],172,sky,6)+text(xs[i],155,names[i],pale,27);if(i===4)continue;const w=m.wires[i],start=xs[i],end=xs[i+1],mid=(start+end)/2,v=isNew?w.closed:w.vector,rev=v[0]<0,sel=compare?i===0:!isSeg||index===i,heat=s==='heat-path'&&i<2;
  o+=text(mid,111,w.l+' m',sky,22);
  if(sel||heat)o+=arrow(rev?end-9:start+9,76,rev?start+9:end-9,76,heat?pink:isNew&&rev?gold:mint,t,i*.16,5);
  if((s==='all-open'||isNew||isSeg)&&sel)o+=text(mid,46,(isNew?fmt(w.mag):fmt(w.amps))+' A',heat?pink:mint,20);
  if(heat)o+=line(start+2,172,end-2,172,pink,9);
  }
  m.loads.forEach((l,i)=>{const x=xs[i+1],c=colors[i];o+=arrow(x,172,x,248,c,t,i*.12,4)+text(x,278,i===0?l.value+' A':(+l.value/1000)+(i===3?' kVA':' kW'),c,22)+text(x,308,'PF '+l.pf,pale,20);});
- if(isSeg)o+=box(125,348,470,57,'#173749',mint)+text(360,384,m.wires[index].name+' · '+rect(isNew?m.wires[index].closed:m.wires[index].vector)+' A',mint,29);
+ if(compare)o+=text((xs[0]+xs[1])/2,46,'IAB',mint,26)+text(360,377,'IAB = IB + IBC',mint,32);
+ else if(isSeg)o+=box(125,348,470,57,'#173749',mint)+text(360,384,m.wires[index].name+' · '+rect(isNew?m.wires[index].closed:m.wires[index].vector)+' A',mint,29);
  else o+=text(360,380,s==='heat-path'?'הפסדים רק בשני הקטעים המסומנים':isNew?'הזנה משני מקורות':'הזנה ממקור A בלבד',s==='heat-path'?pink:mint,28);
  return o;
 }
 function phasor(i,t,m){const l=m.loads[i],x=305,y=214,[a,b]=l.vector,k=2.8,u=x+a*k,v=y-b*k;return line(62,y,670,y,dim,3)+line(x,42,x,403,dim,3)+text(657,y-12,'Re',sky,22)+text(x+23,47,'Im',sky,22)+arrow(x,y,u,v,colors[i],t)+line(u,y,u,v,sky,3,'stroke-dasharray="7 7"')+text(360,40,'I'+l.name+' = '+fmt(Math.hypot(a,b))+' A',colors[i],32)+text(360,390,rect(l.vector)+' A',colors[i],29)+text(545,87,l.theta+'°',pale,24);}
 function add(t,m){const a=m.loads[2].vector,b=m.loads[3].vector,x=180,y=218,k=4.7,u=x+a[0]*k,v=y-a[1]*k,w=u+b[0]*k,z=v-b[1]*k;return line(40,y,678,y,dim,3)+line(x,30,x,399,dim,3)+arrow(x,y,u,v,sky,t)+arrow(u,v,w,z,pink,t,.7)+arrow(x,y,w,z,mint,t,1.4)+text(u-10,v-17,'Iᴅ',sky,26)+text(w-22,z+40,'Iᴇ',pink,26)+text(360,360,'Iᴄᴅ = '+m.wires[2].amps+' A',mint,31);}
-function budget(t,m){const limit=+m.limit,frac=+m.x/limit;return text(360,56,'מפל מתח מותר: '+limit+' V',mint,34)+box(45,121,630,62)+box(45,121,630*(1-frac)*lerp(t,0,1.3),62,mint)+box(45+630*(1-frac),121,630*frac*lerp(t,.5,1.1),62,gold)+text(360,164,m.active+' V', '#0c2433',30)+line(650,188,590,240,gold,3)+text(560,275,m.x+' V',gold,31)+text(560,307,'היגב',gold,25)+text(240,275,m.da+'%',mint,32)+text(240,307,'התנגדות',mint,25)+text(360,397,'3% · '+m.u+' V',pale,30);}
-function areas(s,t,m){const std=s==='standard'||s==='resistance',res=s==='resistance';let o=text(360,44,res?'התנגדות לכל קטע':std?'בחירה תקנית כלפי מעלה':'חתכים לפי צפיפות אחידה',mint,31);m.wires.forEach((w,i)=>{const x=100+i*173,rad=Math.sqrt(Number(std?w.standard:w.area))*6.5*lerp(t,.2*i,1.3);o+=dot(x,161,colors[i],rad)+text(x,264,w.name,sky,28)+text(x,312,(std?w.standard:w.area)+' mm²',pale,24)+text(x,353,res?fmt(w.R,5)+' Ω':std?'← '+w.area:'J = '+m.j,colors[i],22);});return o;}
+function budget(t,m,id){
+ if(!['x-drop','r-drop','percent-formula'].includes(id)){
+  return text(360,65,'מפל מתח מותר',pale,30)+box(45,108,630,68)+box(45,108,630*lerp(t),68,mint)
+   +text(360,153,'3% × '+m.u+' V = '+m.limit+' V','#0c2433',30)
+   +arrow(320,185,200,272,mint,t,.55)+arrow(400,185,520,272,gold,t,.55)
+   +text(200,320,'התנגדות',mint,28)+text(520,320,'היגב',gold,28)
+   +text(200,370,'ΔUᵣ = ?',mint,28)+text(520,370,'ΔUₓ = ?',gold,28);
+ }
+ const limit=+m.limit,frac=+m.x/limit;return text(360,56,'מפל מתח מותר: '+limit+' V',mint,34)+box(45,121,630,62)+box(45,121,630*(1-frac)*lerp(t,0,1.3),62,mint)+box(45+630*(1-frac),121,630*frac*lerp(t,.5,1.1),62,gold)+text(360,164,id==='x-drop'?'ΔUᵣ = ?':m.active+' V', '#0c2433',30)+line(650,188,590,240,gold,3)+text(560,275,m.x+' V',gold,31)+text(560,307,'היגב',gold,25)+text(240,275,id==='x-drop'?'':m.da+'%',mint,32)+text(240,307,'התנגדות',mint,25)+text(360,397,'3% · '+m.u+' V',pale,30);}
+function areas(s,t,m,id){const pending=id==='density'||id==='j';const std=s==='standard'||s==='resistance',res=s==='resistance';let o=text(360,44,res?'התנגדות לכל קטע':std?'בחירה תקנית כלפי מעלה':'חתכים לפי צפיפות אחידה',mint,31);m.wires.forEach((w,i)=>{const x=100+i*173,rad=Math.sqrt(Number(std?w.standard:w.area))*6.5*lerp(t,.2*i,1.3);o+=dot(x,161,colors[i],rad)+text(x,264,w.name,sky,28)+text(x,312,pending?'F = ?':(std?w.standard:w.area)+' mm²',pale,24)+text(x,353,res?fmt(w.R,5)+' Ω':std?'← '+w.area:id==='density'?'J = ?':'J = '+m.j,colors[i],22);});return o;}
 function profile(s,t,m){const closed=m.values.map(v=>+m.u-v),open=[+m.u];for(const w of m.wires)open.push(open.at(-1)-Math.sqrt(3)*Number(w.R)*w.vector[0]);const compare=s==='compare',count=s==='profile2'?2:4,min=compare?Math.min(...open)-.8:Math.min(...closed)-.35,scale=280/(+m.u-min),Y=u=>350-(u-min)*scale,x=[62,246,324,433,650];let o=line(47,355,684,355,dim,2)+line(47,46,47,355,dim,2)+text(37,36,'V',sky,24);
  if(compare){for(let j=0;j<5;j++){if(j)o+=line(x[j-1],Y(open[j-1]),x[j],Y(open[j]),gold,4,'stroke-dasharray="8 6"');o+=dot(x[j],Y(open[j]),gold,5);}o+=text(360,420,'פתוח: '+fmt(+m.u-open[4])+' V · סגור: '+fmt(Math.max(...m.values))+' V',gold,24);}
  for(let i=0;i<=count;i++){if(i)o+=line(x[i-1],Y(closed[i-1]),x[i],Y(closed[i]),mint,5);o+=dot(x[i],Y(closed[i]),i===2?pink:mint,7)+text(x[i]+(i===1?-22:i===2?20:0),Y(closed[i])-(i===1?35:14),fmt(closed[i]),i===2?pink:pale,24)+text(x[i],380,names[i],sky,25);}
@@ -119,8 +128,8 @@ export function draw(id,t,images,m){
  if(s==='add')return add(t,m);
  if(s==='sign')return line(75,214,650,214,dim,3)+line(280,45,280,390,dim,3)+arrow(280,214,490,90,mint,t)+arrow(280,214,490,340,gold,t,.4)+text(500,75,'קיבולי +j',mint,29)+text(500,375,'השראי −j',gold,29);
  if(s==='material')return text(360,60,'ρ = 1/'+m.conductivity,mint,34)+box(75,104,570,62,'#70512a',gold)+flow('M100 135H620',t,mint)+text(360,224,'X₀ = '+m.x0+' Ω/km',sky,32)+path('M90 300Q150 220 210 300T330 300T450 300T570 300',sky,6)+text(360,398,'השראות והיגב בזרם חילופין',pale,28);
- if(s==='budget')return budget(t,m);
- if(['areas','standard','resistance'].includes(s))return areas(s,t,m);
+ if(s==='budget')return budget(t,m,id);
+ if(['areas','standard','resistance'].includes(s))return areas(s,t,m,id);
  if(s==='verify')return bars([['ΔU R',m.ua+' V',+m.ua,mint],['ΔU X',m.ur+' V',+m.ur,gold]],t,+m.limit)+text(360,408,m.actual+' V · '+m.percent+'% &lt; 3%',mint,31);
  if(s==='heat'){const vals=m.wires.slice(0,2).map(w=>3*(+w.amps)**2*+w.R);return bars(vals.map((v,i)=>[m.wires[i].name,fmt(v,1)+' W',v,colors[i]]),t,Math.max(...vals))+text(360,401,'ΔP AC ≈ '+fmt(vals.reduce((a,b)=>a+b)/1000,2)+' kW',mint,30);}
  if(s==='h')return text(360,65,'Σ R·I = '+m.sumRI,gold,29)+line(100,104,620,104,pale,4)+text(360,155,'Σ R = '+m.sumR+' Ω',sky,30)+text(360,280,'H = '+m.h+' A',mint,36)+text(360,370,'אותו H לכל קטע',pale,31);

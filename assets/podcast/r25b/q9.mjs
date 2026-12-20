@@ -42,7 +42,7 @@ function power(t,id){
   +path('M477 337V313H501',pale,3)+path('M163 337 A82 82 0 0 0 '+(x+82*Math.cos(Math.atan(h/420)))+' '+(y-82*Math.sin(Math.atan(h/420))),sky,4)
   +text(200,315,'φ',pale,24)+text(278,395,generic?'P (kW)':first?'P = 306 kW':'P = 923.6 kW',sky)
   +text(607,211,generic?'':first?'189.642':(592.47-200*k).toFixed(2),gold,30)+text(607,246,local?'Q′ (kvar)':'Q (kvar)',gold,26)
-  +text(181,147,generic?'S (kVA)':first?'360 kVA':local?'S′':'1097.30 kVA',mint,28);
+  +text(181,147,generic?'S (kVA)':first?'360 kVA':local?'S′':'S (kVA)',mint,28);
  if(local)g+=line(x,y,u,67.58,pale,3,dotted)+(k>0?arrow(u,67.58,u,v,pink,60,0,5):'')+text(605,104,'−200',pink,26);
  return g;
 }
@@ -51,13 +51,13 @@ function branches(t,id){
  let g=text(360,41,'קיזוז מרכזי • חמש סוללות במקביל',pale,29)
   +line(32,105,688,105,sky,8)+text(60,85,'400 V',sky,23);
  for(let i=0;i<5;i++){
-  const x=88+136*i,selected=i===2,c=selected?gold:sky;
+  const x=88+136*i,selected=id!=='banks'&&i===2,c=selected?gold:sky;
   if(selected)g+=box(x-60,126,120,229,'#433821',gold);
   g+=dot(x,105,c,8)+(selected?flow('M'+x+' 105V212',t,gold):line(x,105,x,212,c,5))
     +line(x-36,212,x+36,212,c,7)+line(x-36,232,x+36,232,c,7)
     +line(x,232,x,269,c,5)+text(x,307,'40',c,30)+text(x,336,'kvar',pale,23);
  }
- return g+text(360,407,id==='current'?'IC ≈ 57.74 A':'זרם של ענף יחיד',gold,30);
+ return g+text(360,407,id==='banks'?'5 × 40 = 200 kvar':id==='current'?'IC ≈ 57.74 A':'זרם של ענף יחיד',gold,30);
 }
 function addition(t,id){
  const reflected=['high','add','abs'].includes(id);
@@ -198,7 +198,7 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(9,r
 689|qc|power|b|35:36|16|ההספק הדרוש לקיזוז|מפחיתים את ההספק העיוור שרוצים להשאיר מההספק העיוור הנוכחי. נדרשים כ־199.02 קילו־ואר.
 702|unit|scan|unit|Q_{\mathrm{unit}}=40\,\mathrm{kvar}||מה גודלה של יחידה אחת?|היצע הסוללות נתון בשאלה. כעת ממירים את ההספק המחושב למספר יחידות.
 711|count|b00|unit|\frac{Q_C}{Q_{\mathrm{unit}}}\approx\frac{199.02}{40}\approx4.98||צריך יותר מארבע סוללות|ארבע סוללות יספקו רק 160 קילו־ואר ומקדם ההספק יהיה כ־0.906, מתחת ליעד. דיוק בקריינות • המנה היא כ־4.97543 לפני העיגול.
-718|banks|b01|goal|37||בוחרים חמש יחידות שלמות|מעגלים כלפי מעלה כדי לעמוד בדרישה. חמש פעמים 40 נותנות קיזוז מותקן של 200 קילו־ואר. נשתמש בו בסעיף ד׳.
+718|banks|branches|goal|37||בוחרים חמש יחידות שלמות|מעגלים כלפי מעלה כדי לעמוד בדרישה. חמש פעמים 40 נותנות קיזוז מותקן של 200 קילו־ואר. נשתמש בו בסעיף ד׳.
 726|c|scan|c|||ג׳ • מוליך נחושת לסוללה בודדת|קראו את סוף הסעיף. מחפשים את החתך המזערי למוליך בכל מופע בענף של סוללה אחת לפי טבלה 90.3.
 738|single|branches|unit|40\,\mathrm{kvar}=40\,000\,\mathrm{var}||עוברים מהמערכת לענף אחד|רק אחת מחמש היחידות מוזנת דרך המוליך הנבדק. ממירים את ההספק העיוור שלה לוואר.
 745|ic|branches|volts|I_C=\frac{Q_{\mathrm{unit}}}{\sqrt3\cdot U}|16|זרם הקו של סוללה תלת־מופעית|המונה הוא ההספק העיוור התלת־מופעי של הסוללה. במכנה משתמשים במתח השלוב, 400 וולט.
