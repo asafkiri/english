@@ -246,3 +246,13 @@ test('formula reading pages load the shared window and retain a no-script explan
   }
   assert.ok(found);
 });
+
+test('static math retains TeX without a second copy of the visual formula on disk', () => {
+  for(const [path, html] of htmlFiles) {
+    if (!html.includes('<math ')) continue;
+    assert.ok(html.includes('assets/reading-math.js'),path);
+    assert.ok(html.includes('assets/katex/katex.min.js'),path);
+    assert.equal((html.match(/<math /g)||[]).length,(html.match(/<annotation encoding="application\/x-tex">/g)||[]).length,path);
+    assert.ok(!html.includes('class="katex-html"'),path);
+  }
+});

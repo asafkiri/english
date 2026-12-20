@@ -1,6 +1,9 @@
 import {createWindow} from '../formula-window.mjs?v=2';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
+  bus09: () => import('./bus09.mjs'),
+  office09: () => import('./office09.mjs'),
+  panels09: () => import('./panels09.mjs'),
   station: () => import('./station.mjs?v=4').then(m => m.station()),
   lighting: () => import('./lighting.mjs'),
   protection: () => import('./protection.mjs'),
@@ -199,6 +202,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       while (first && cues[first - 1][1] === kind && cues[first - 1][2] === phase) --first;
       sceneStart = cues[first][0];
       title.textContent = heading;
+      title.classList.toggle('pod-clarify', /^(?:תיקון|הבהרה|דיוק)(?: |$)/.test(heading));
       caption.textContent = description;
       svg.setAttribute('aria-label', heading + (/[?!]$/.test(heading) ? ' ' : '. ') + description);
       const formula = lessonFormula ? lessonFormula(source, lesson) : source;
