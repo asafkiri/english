@@ -370,3 +370,54 @@ link(regular25+9,'rated ratioI beta',20,current,'בזרם קווי מציבים 
 link(regular25+9,'loss test',24,losses25,'לכל שנאי מחברים הפסד קבוע להפסד נחושת שתלוי בריבוע ההעמסה.')
 link(regular25+9,'transition number plug threshold',21,r`\beta=\sqrt{\frac{N\cdot(N+1)\cdot\Delta P_{fe}}{\Delta P_{cun}}}`,'חיבור שנאי נוסף. מספר השנאים לפני החיבור הוא N. שני ההפסדים מתייחסים לשנאי יחיד.')
 link(regular25+9,'share',21,r`S_1=\frac{S_T}{\frac{S_{1n}}{U_{K1\%}}+\frac{S_{2n}}{U_{K2\%}}}\cdot\frac{S_{1n}}{U_{K1\%}}`,'משקל כל שנאי נקבע לפי ההספק הנקוב חלקי מתח הקצר באחוזים.')
+
+// Spring A 2025 · 97162. Keep each original beside the corresponding substitution.
+const reformA25='2025-spring-a-reform-';
+const starPower=r`\begin{aligned}\overline S_\Sigma={}&(U_{phA}\angle0^\circ)\cdot\overline I_{phA}^{\,*}\\&+(U_{phB}\angle{-120^\circ})\cdot\overline I_{phB}^{\,*}\\&+(U_{phC}\angle120^\circ)\cdot\overline I_{phC}^{\,*}\end{aligned}`;
+const shift25=r`\overline U_N=\dfrac{\dfrac{\overline U_{phA}}{\overline Z_A}+\dfrac{\overline U_{phB}}{\overline Z_B}+\dfrac{\overline U_{phC}}{\overline Z_C}}{\dfrac{1}{\overline Z_A}+\dfrac{1}{\overline Z_B}+\dfrac{1}{\overline Z_C}}`;
+link(reformA25+5,'phase fixed still',3,phase25,'בכוכב עם אפס מחובר, כל ענף מוזן במתח מופע.');
+for (const [i,cues] of ['one','two mode type','three'].entries()){
+ const s='ABC'[i],angle=['0','-120','120'][i];
+ link(reformA25+5,cues,3,r`\overline I_{l`+(i+1)+r`}=\overline I_{ph`+s+r`}=\frac{U_{ph`+s+r`}\angle `+angle+r`^\circ}{Z_`+s+r`\angle\varphi_`+s+r`^\circ}`,'במכנה מופיעה העכבה כולה עם זוויתה. בשאלה היא נתונה באמצעות רכיב ממשי ומדומה.');
+}
+link(reformA25+5,'addition rect',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'סכום מרוכב בכיוון החזרה דרך האפס.');
+link(reformA25+5,'powerlaw totals',3,starPower,'הכוכבית מסמנת צמוד מרוכב של זרם הענף. כל מתח מוכפל בצמוד של הזרם שלו.');
+link(reformA25+5,'conj real cap',6,r`\overline S=\overline U\cdot\overline I^{\,*}`,'חוזרים על מכפלה זו בכל אחד משלושת האיברים שבעמ׳ 3.');
+link(reformA25+5,'pf',6,angle25,'לוקחים גודל ומבודדים את הקוסינוס. את אופי העומס קובעים לפי סימן ההספק העיוור.');
+link(reformA25+5,'millman numerator denominator reuse siemens displace',4,shift25,'מתחי המופע הם מתחי המקור. האותיות A, B, C מקבילות למספרי העומסים 1, 2, 3.');
+link(reformA25+5,'subtract check',4,r`\begin{gathered}\overline I_{l1}=\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{\overline Z_A}\\\overline I_{l2}=\overline I_{phB}=\frac{\overline U_{phB}-\overline U_N}{\overline Z_B}\\\overline I_{l3}=\overline I_{phC}=\frac{\overline U_{phC}-\overline U_N}{\overline Z_C}\end{gathered}`,'המונה בכל שורה הוא המתח החדש על העומס. לחישוב הזרם מחלקים אותו בעכבה המתאימה.');
+
+link(reformA25+1,'ground z ineq isolate bound double half',11,earth25,'בוחנים את גודל הזרם בלולאה ומבודדים את העכבה המרבית.');
+link(reformA25+1,'min reduced low',11,r`I_{k\min}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`,'מקור למקדם בלבד. במערכת שבשאלה מסלול החזרה הוא דרך ההגנה והאיפוס.');
+link(reformA25+1,'energy year',20,r`W_{ya}=\sum P_i\cdot t_i`,'כל מכפלה נותנת אנרגיה. בטבלה כבר נתונה אנרגיה לחודש.');
+link(reformA25+1,'save',16,r`\begin{gathered}\Delta W=(\Delta P_1-\Delta P_2)\cdot t\\C_W=\Delta W\cdot M\end{gathered}`,'חיסכון שנתי מהתקנת קבלים. נעזרים בעקרון המאזן.');
+link(reformA25+1,'equal balance expand fraction calc',17,r`\begin{gathered}C_{Wn}=\Delta W\cdot M\cdot n\\B=b\cdot Q_C\\C_{Qn}=b\cdot Q_C\cdot(1+\frac{K\%}{100}\cdot n)\\C_{Wn}=C_{Qn}\end{gathered}`,'התאמה למערכת סולארית. את עלות ההשקעה בנוסחאון מחליפים ב־50 אלף שקלים.');
+
+const qa2=reformA25+2;
+link(qa2,'power sn',6,angle25,'גודל ההספק המדומה נקבע לפי ההספק הפעיל ומקדם ההספק.');
+link(qa2,'xg approx unit',12,r`X_G=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}`,'מזניחים התנגדות של גנרטור בלבד ומציבים 11 באחוזים.');
+link(qa2,'maximum rms fault polar target total',11,max25,'בוחרים את המתח ואת העכבה באותו צד של השנאי. למציאת הסף מבודדים את העכבה.');
+link(qa2,'instant',11,r`\begin{aligned}i_k&=i_p+i_a\\&=I_K\sqrt2\sin(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K)\\&\quad-\sqrt2 I_K\sin(\alpha-\varphi_K)\cdot e^{-t/\tau}\end{aligned}`,'הזוויות בתוך הסינוס במעלות.');
+link(qa2,'sin',11,ip25,'לשיא המחזורי לוקחים סינוס השווה לאחד.');
+link(qa2,'factor',13,r`\begin{aligned}K_{shok}=&\sin(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K)\\&+\sin(\varphi_K)\cdot e^{-0.01/\tau}\end{aligned}`,'בגבול של התנגדות זניחה אין דעיכה בחצי המחזור הראשון.');
+link(qa2,'shock',13,shock,'בהיעדר תרומת מנועים זרם הקצר הכולל הוא זרם המקורות בלבד.');
+link(qa2,'reflect scaled',13,r`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`,'המונה בצד הקצר והמכנה בצד הרכיב.');
+link(qa2,'zt',12,zt,'הצבה בצד 400 וולט.');
+link(qa2,'cu',12,rt,'הפסדי נחושת בעומס נקוב.');
+link(qa2,'xt react',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'אותו קשר פיתגורי משמש גם למציאת ההיגב הדרוש במסלול כולו.');
+link(qa2,'add',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'מוסיפים את היגב המקורות המשוקף לרכיב המדומה.');
+link(qa2,'henry',13,r`\tau=\frac{L}{R}=\frac{X_L}{\omega\cdot R}`,'כופלים בהתנגדות ומבודדים את ההשראות.');
+link(qa2,'dc ratio',11,ia25,'בחלוקה בערך ההתחלתי, כשהוא שונה מאפס, נותר הגורם המעריכי.');
+link(qa2,'tau times',11,tau,'התדירות הזוויתית ברדיאנים לשנייה.');
+const qa3=reformA25+3,qa4=reformA25+4;
+link(qa3,'mode ib rect angle save add capflow genab genbc',6,vector25,'בעומס השראתי הזרם מפגר. בקבל הזרם מקדים. מחברים רכיבים עם סימניהם.');
+link(qa3,'ic id',20,current,'לכל צרכן בוחרים צורה לפי ההספק הנתון. מחשבים ב־400 וולט.');
+link(qa3,'full active react before capnew solve calc genfull gena genr genv',7,r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\sum_{1}^{n}I_{ai}\cdot l_i\\\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\sum_{1}^{n}I_{ri}\cdot l_i\end{gathered}`,'זרמי קטעים ברשת תלת־מופעית. במפל הריאקטיבי הופכים את סימן הרכיב המדומה לפי הערת הנוסחאון.');
+link(qa3,'qc units',16,r`I_C=\frac{Q}{\sqrt3\cdot U}`,'כדי לחשב את ההספק כופלים את שני האגפים במכנה.');
+link(qa3,'loss zero dc cb kw capend',9,lineLoss25,'זרמי קטעים, שלושה מופעים. משתמשים בגודל הזרם בכל קטע.');
+link(qa4,'pf vector law derive inverse qm qe qt s angle assume kw',6,angle25,'בהשוואת הגדלים מקבלים את יחס ההספק העיוור לפעיל. לזווית אפס מחשבים ישירות לפי הסינוס.');
+link(qa4,'current ib rated va',20,current,'מציבים הספק פעיל ומקדם הספק או הספק מדומה. למנוע יחיד משתמשים בנתוני המנוע.');
+link(qa4,'drop zero plug',7,volt25,'שיטת הספקי צרכנים. רק אחרי הצגת שני האיברים מציבים היגב אפס לפי השאלה.');
+link(qa4,'area',6,r`\rho_{Al}=34^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'ההתנגדות הסגולית המתאימה לכבלי אלומיניום.');
+link(qa4,'percent',6,percent25,'מפל המתח ביחס למתח הקווי הנקוב.');
+link(qa4,'qc target sub bank',16,compensation,'הזווית הראשונה של כלל המפעל לפני קיזוז והשנייה לאחר הקיזוז.');
