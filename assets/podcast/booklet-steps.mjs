@@ -459,3 +459,115 @@ link(a9,'ratio tan angle daily',20,r`\tan\varphi_{AV}=\frac{W_{yr}}{W_{ya}}`,'ה
 link(a9,'first powers hours qsum target targetValue',20,r`W_{yr}=\sum Q_i\cdot t_i`,'מכפילים כל הספק עיוור בזמן המתאים לו.');
 link(a9,'mean last',20,r`P_{AV}=\frac{W_{ya}}t`,'זמן החיבור הוא כל היממה.');
 link(a9,'bank units goals sub divide check',16,compensation,'למטרה יומית וסוללה קבועה הפועלת יממה שלמה מציבים את ההספק הפעיל הממוצע.');
+
+// אביב תשפ״ה · מועד א׳ · שאלון 90624
+link('2025-spring-a-1','fault formula denLoop zs volts sub move bound limit inverse large verify tripSum constant half',11,earth25,'לוקחים את גודל סכום העכבות בלולאת התקלה. במתח נקוב משווים את גודל הזרם לסף ההפעלה המיידית.');
+link('2025-spring-a-1','reduce sag replace uLow subLow low',11,r`I_{k\min}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`,'שורת המינימום המקורית מתייחסת למופע ואפס. בבדיקת הרגישות משתמשים במקדם המתח ובמלוא עכבת הלולאה דרך ההגנה והאיפוס.');
+link('2025-spring-a-1','power hours times annual',20,r`W_{ya}=\sum P_i\cdot t_i`,'סכום האנרגיות הפעילות לאורך השנה. בטבלה כבר נתונה האנרגיה לחודש.');
+link('2025-spring-a-1','save',16,r`\Delta W=(\Delta P_1-\Delta P_2)\cdot t`,'במקור מדובר באנרגיה הנחסכת בעקבות התקנת קבלים.');
+link('2025-spring-a-1','annualCost tariff annualSavings gross',16,r`C_W=\Delta W\cdot M`,'החיסכון הכספי השנתי. בשאלה מתאימים את האנרגיה ואת התעריף לתרחיש של המערכת הסולארית.');
+link('2025-spring-a-1','savings mapCost',17,r`C_{Wn}=\Delta W\cdot M\cdot n`,'החיסכון הכספי המצטבר כעבור מספר שנים.');
+link('2025-spring-a-1','capital adapt',17,r`B=b\cdot Q_C`,'במקור זו עלות סוללת קבלים. בשאלה נתונה העלות הכוללת של מערכת סולארית.');
+link('2025-spring-a-1','charge percent expense',17,r`C_{Qn}=b\cdot Q_C\cdot\left(1+\frac{K\%}{100}\cdot n\right)`,'שיעור שנתי קבוע מתוך ההשקעה המקורית. במודל הזה אין ריבית דריבית.');
+link('2025-spring-a-1','balance new expand collect solve subYears years',17,r`\begin{gathered}C_{Wn}=\Delta W\cdot M\cdot n\\B=b\cdot Q_C\\C_{Qn}=b\cdot Q_C\cdot\left(1+\frac{K\%}{100}\cdot n\right)\\C_{Wn}=C_{Qn}\end{gathered}`,'בנוסחאון משווים בין החיסכון המצטבר למחיר ההשקעה המצטבר. מתאימים את שני האגפים לתנאי השאלה.');
+link('2025-spring-a-2','powerLine magnitude sn',6,r`S=\frac P{\cos\varphi}\angle\varphi^\circ=\frac Q{\sin\varphi}\angle\varphi^\circ`,'בשורת ההספקים משתמשים בביטוי עם ההספק הפעיל. להיגב הגנרטור נדרש גודל ההספק המדומה.');
+link('2025-spring-a-2','conjugate',6,r`S=U\cdot I^*`,'הכוכבית מציינת צמוד מרוכב של הזרם. בכתיב למופע כופלים את מתח המופע בצמוד הזרם המתאים.');
+link('2025-spring-a-2','xg assumption enterX single',12,r`X_G=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}`,'בשורת גנרטור מופיע אחוז מתח הקצר ההיגבי. מייחסים לו את מלוא מתח הקצר רק בהזנחת ההתנגדות.');
+link('2025-spring-a-2','nominal',11,r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,'קצר תלת־מופעי במתח נקוב. בשלב הבא בוחרים בשורת הזרם המרבי.');
+link('2025-spring-a-2','maximum correction apply resultA applyB resultB inverse isolate goalInput goal verify warning sumSetup total backupCalc backupValue',11,r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,'זרם קצר מקסימלי. לחישוב גודל הזרם מציבים את גודל עכבת המסלול בצד התקלה.');
+link('2025-spring-a-2','instant',11,r`\begin{gathered}i_k=i_p+i_a\\=I_K\sqrt2\sin\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)\\{}-\sqrt2 I_K\sin(\alpha-\varphi_K)\cdot e^{-t/\tau}\end{gathered}`,'בשורת הזרם הרגעי מחברים את שני הרכיבים באותו רגע.');
+link('2025-spring-a-2','decay',11,r`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-t/\tau}`,'הרכיב הלא־מחזורי תלוי בזווית הופעת הקצר ובקבוע הזמן.');
+link('2025-spring-a-2','sine sineResult',11,r`i_p=I_K\sqrt2\sin\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`,'בשורה זו האות הקטנה מסמנת את הרכיב המחזורי הרגעי.');
+link('2025-spring-a-2','shock multiply shockResult',13,r`\begin{gathered}I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}\\I_{K\Sigma}=I_k+I_{st}\end{gathered}`,'זרם הלם ותוספת מנועים. כאן אין תרומת מנועים בחישוב.');
+link('2025-spring-a-2','factor exp double',13,r`\begin{gathered}K_{shok}=\Big[\sin\Big(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\Big)\\{}+\sin(\varphi_K)\cdot e^{-0.01/\tau}\Big]\end{gathered}`,'מקדם ההלם בשיא הראשון בקירוב חצי מחזור ב־50 הרץ.');
+link('2025-spring-a-2','tau omega isolateL inputL valueL micro',13,r`\tau=\frac LR=\frac{X_L}{\omega\cdot R}`,'ליד מקדם ההלם מופיע קבוע הזמן. משוויון הביטויים עבור התנגדות חיובית מפתחים את הקשר בין השראות להיגב.');
+link('2025-spring-a-2','reflect ratio ohm convert milli',13,r`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`,'שיקוף עכבות. במונה המתח בנקודת הקצר ובמכנה המתח בצד המקורי של הרכיב.');
+link('2025-spring-a-2','transformer cartesian',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'בשורת העכבה המרוכבת שומרים על הציר הממשי והציר המדומה בנפרד.');
+link('2025-spring-a-2','totalZ zInput valueZ',12,r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,'בשורת אחוז הקצר הכולל מתקבל גודל עכבת השנאי. משתמשים במתח המשני הנקוב.');
+link('2025-spring-a-2','cu resistance resistanceInput valueR',12,r`R_{TR}=\frac{\Delta P_{\rm cu}\cdot U_n^2}{S_n^2}`,'בוחרים בשורת הפסדי הנחושת כי האחוז הפעיל לא נמסר.');
+link('2025-spring-a-2','xt valueX targetX targetInput targetValue',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'ההיגב הוא ניצב במשולש. בסעיף ג׳ מיישמים אותו קשר על כל מסלול התקלה.');
+link('2025-spring-a-2','heat',14,r`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`,'עמידות בהלם תרמי. לצורך השוואת החימום מתמקדים במכפלה שבמונה, בתנאי זמן וחומר זהים.');
+link('2025-spring-a-2','force',14,r`F_{3ph}=\frac{1.76\cdot I_{sh}^2\cdot l}{d\cdot100}`,'כוח על פס צבירה. זרם ההלם בקילו־אמפר, מרחקי המבדדים והפסים בסנטימטרים והכוח בקילוגרם־כוח.');
+link('2025-spring-a-2','drop',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'נוסחת קאפ לרשת תלת־מופעית. מציבים את ההתנגדות וההיגב שנוספו לכל מופע.');
+link('2025-spring-a-2','loss energy',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'בסעיף 2.2 משתמשים בשורה התלת־מופעית. ההתנגדות היא של ליפוף אחד.');
+link('2025-spring-a-3','bookrho',6,r`\rho_{\rm Cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'זהו ערך העזר המודפס. לשאלה זו נתון במפורש ערך אחר.');
+link('2025-spring-a-3','current active apparent pf icRule icSub icAnswer idRule idSub idAnswer',20,current,'בוחרים לפי סוג ההספק הנתון לצרכן ומציבים מתח קווי נקוב של 400 וולט.');
+link('2025-spring-a-3','complex lag deg bdeg bsub brect icAngle cdeg csub crect drect add activeWork activeSum reactSum joint theta comp capPath new normCalc norm genSave genAdd genFirst genPair genSecond',6,vector25,'בצרכן השראי בוחרים בסימן מינוס. בקבל בוחרים בסימן פלוס. משתמשים בזוויות במעלות.');
+link('2025-spring-a-3','before',6,drop,'נוסחת קאפ לרשת תלת־מופעית. עוברים בעמ׳ 7 לזרמי הקטעים ולהצבה לפי אורכים.');
+link('2025-spring-a-3','full dropA oneA dropR oneR km convert sign positive subA subR sumDrop totalDrop capEq capDelta isolate capSub capI capcheck check genDrop genA genR both',7,r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\sum_{i=1}^{n} I_{ai}\cdot l_i\\\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\sum_{i=1}^{n} I_{ri}\cdot l_i\end{gathered}`,'מפל בוולטים, רשת תלת־פאזית, זרמי קטעים. לפי ההערה המודפסת מחליפים את סימן הרכיב המדומה במפל ההיגבי.');
+link('2025-spring-a-3','capQ capMul capVA capResult',16,r`I_C=\frac{Q}{\sqrt3\cdot U}`,'בשורת זרם בקבל האינדקס C מסמן את הקבל. כופלים את שני האגפים במכנה.');
+link('2025-spring-a-3','heat',9,heating25,'רשת תלת־מופעית. מציבים את גודל הזרם ואת ההתנגדות למוליך אחד.');
+link('2025-spring-a-3','capLoss capDC capTerms power powerKW endLoss',9,lineLoss25,'הפסדי הספק של קו, רשת תלת־פאזית, זרמי קטעים, עמודת ההספק בוואט. מעלים בריבוע את גודל הזרם בכל קטע.');
+{
+ const id='2025-spring-a-4';
+ link(id,'pages pf power angle',6,angle25,'גודל ההספק המדומה מתקבל מהספק פעיל ומקדם הספק. הזווית נמדדת במעלות.');
+ link(id,'law inverse tan motorsQ qm equipmentQ qe',6,angle25,'משווים את שני הביטויים לגודל ההספק המדומה. כופלים בסינוס הזווית ומקבלים את ההספק העיוור. המחשבון במצב מעלות.');
+ link(id,'lightsQ',6,angle25,'בתאורה מקדם ההספק הוא אחד והזווית אפס. כופלים את גודל ההספק המדומה בסינוס אפס כדי להימנע מחלוקה באפס.');
+ link(id,'sumq rect hyp apparent',6,angle25,'מחברים בנפרד הספקים פעילים והספקים עיוורים. במשולש ההספקים שני הסכומים הם הניצבים וגודל ההספק המדומה הוא היתר.');
+ link(id,'full current numerator plug ib',20,current,'כאן מחשבים את זרם העבודה המרבי של המפעל. מציבים את גודל ההספק המדומה בוולט־אמפר ואת המתח השלוב בוולט.');
+ link(id,'voltage sumdrop active lengths reactive',7,volt25,'בטבלת מפל המתח בוולטים בוחרים רשת תלת־מופעית ושיטת הספקי קטעים. לאורך ההזנה של המפעל יש קטע אחד.');
+ link(id,'zero cancel only',7,volt25,'רק לפי ההנחה המותרת בשאלה מזניחים את היגב הכבל. ההספק העיוור של העומסים נשאר קיים.');
+ link(id,'area rhoSub numeratorDrop plugDrop volts',7,volt25,'במוליכים מקבילים זהים מציבים את החתך הכולל למופע. משתמשים בהספק התלת־מופעי בוואט ובאורך הקו במטרים.');
+ link(id,'rho',6,r`\rho_{\mathrm{Al}}=34^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'בשורת ההתנגדות הסגולית בוחרים אלומיניום. חזקה מינוס אחת פירושה אחד חלקי 34.');
+ link(id,'percentLaw percent limit',6,percent25,'מחלקים את מפל המתח בוולטים במתח השלוב הנקוב וכופלים במאה. את האחוז משווים לגבול הנתון בשאלה.');
+ link(id,'ruleCap writingCap firstTerm secondTerm diff subCap qc',16,compensation,'הזווית הראשונה היא הזווית הקיימת והשנייה היא הרצויה. ההפרש בין ההספקים העיוורים הוא הפיצוי הדרוש. הצבה בקילוואט נותנת קילוואר.');
+ link(id,'theta deg',6,angle25,'מחלקים את ההספק העיוור בפעיל. הטנגנס ההפוך של היחס נותן את הזווית הקיימת במעלות.');
+ link(id,'angleTarget',6,angle25,'מקדם ההספק הרצוי הוא הקוסינוס של זווית היעד. משתמשים בקוסינוס הפוך כדי לקבל את הזווית במעלות.');
+ link(id,'newpf',6,angle25,'אחרי הקיזוז ההספק הפעיל נשאר קבוע. את זווית ההספק מחשבים מחדש עם ההספק העיוור שנותר.');
+ link(id,'motorCurrent ratedSub rated',20,current,'מיישמים את הקשר התלת־מופעי על מנוע יחיד בעומס נקוב. מציבים את ההספק החשמלי שלו ואת מקדם ההספק שלו, ללא מקדם התלכדות.');
+ link(id,'reduced',20,current,'אחרי הקיזוז מציבים את מקדם ההספק החדש. לזרם שהתקבל יש משמעות כל עוד סוללת הקבלים מחוברת ופועלת.');
+}
+{
+ const id='2025-spring-a-5';
+ link(id,'lineLaw isolate phaseIn phase both still sameIn same',3,phase25,'מקור תלת־מופעי מאוזן. מחלקים בשורש שלוש כדי לקבל את מתח המופע מהמתח השלוב.');
+ for(const [i,cues] of ['one','two example fraction top exit arg bottom eng input','three'].entries()){
+  const s='ABC'[i],angle=['0','-120','120'][i];
+  link(id,cues,3,r`\overline I_{l`+(i+1)+r`}=\overline I_{ph`+s+r`}=\frac{U_{ph`+s+r`}\angle `+angle+r`^\circ}{Z_`+s+r`\angle\varphi_`+s+r`^\circ}`,'במכנה מציבים את העכבה המרוכבת כולה. בכתיב מלבני הזווית כבר כלולה ברכיבים.');
+ }
+ link(id,'sum add rect direction signs checkB return',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'זרם האפס מוגדר בכיוון מהעומסים אל המקור.');
+ link(id,'sourceS powerSum pa pb pc units active qSum reactive net cap totalQ',3,starPower,'הכוכבית שייכת לזרם. כופלים כל מתח בצמוד של זרם המופע המתאים ומחברים את המכפלות.');
+ link(id,'powerlaw real react product conjugate flip voltage kilo size apparent dividePF factor lag',6,r`\begin{gathered}S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ\\S=U\cdot I^*\end{gathered}`,'לענף יחיד משתמשים במתח ובצמוד הזרם. את מקדם ההספק של המתקן מחשבים מתוך סכום ההספקים בעמ׳ 3.');
+ link(id,'millman numerator denominator recognize reuse valueM admittance invert1 invert2 invert3 sumY divide displace',4,shift25,'המתחים במונה הם מתחי המופע ביחס לאפס המקור, כולל הזוויות. במכנה מחברים את הופכי העכבות.');
+ link(id,'subtract firstV secondV thirdV v1 v2 v3 prove newAmps results',4,r`\begin{gathered}I_{l1}=I_{phA}=\frac{\overline U_{phA}-\overline U_N}{\overline Z_A}\\I_{l2}=I_{phB}=\frac{\overline U_{phB}-\overline U_N}{\overline Z_B}\\I_{l3}=I_{phC}=\frac{\overline U_{phC}-\overline U_N}{\overline Z_C}\end{gathered}`,'המונה בכל שורה הוא המתח החדש על אותו ענף. את הפרש המתחים המרוכב מחלקים בעכבה המתאימה.');
+}
+// 90624 · Spring A, Q6. Keep the basic load model and the additional
+// transformer-loss calculation separate, including when seeking directly.
+link('2025-spring-a-6','current watts apparent isolate firstP secondP thirdP highKeys high reason expanded lvLaw lvKeys low',20,current,'המתח השלוב וההספק התלת־מופעי מתייחסים לאותו צד של השנאי. בזרם נתון כופלים בשורש שלוש ובמתח כדי לקבל את גודל ההספק.');
+link('2025-spring-a-6','complex calc angles angle2 other',6,angle25,'כופלים בגורם שבמכנה המתאים כדי לקבל רכיב פעיל או תגובתי. בעומס השראתי זווית ההספק חיובית.');
+link('2025-spring-a-6','vectors waves',6,r`\overline I=I\angle{\pm\varphi^\circ}=I_a\pm jI_r`,'במקרה השראתי הזרם מפגר אחרי המתח. בוחרים בסימן השלילי לכל אחד משלושת הזרמים.');
+link('2025-spring-a-6','z',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'הענף הטורי של כל שנאי מורכב מהתנגדות ומהיגב דליפה.');
+link('2025-spring-a-6','res',12,rt,'הפסד הנחושת במונה הוא ההפסד בעומס נקוב. מציבים מתח בצד המשני.');
+link('2025-spring-a-6','imp',12,zt,'אחוז מתח הקצר כתוב במונה. מחלקים במאה פעם אחת.');
+link('2025-spring-a-6','react',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'מחשבים לכל שנאי בצד שאליו יוחסו שתי העכבות.');
+link('2025-spring-a-6','activeLoss ratioLoss',24,losses25,'אין נתוני ריקם. בהרחבה משמיטים את הפסדי הברזל רק אחרי הצגת הנוסחה המלאה.');
+link('2025-spring-a-6','lossLaw',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'השורה בעמ׳ 9 עוסקת בקו תלת־מופעי. כאן לוקחים את ההתנגדות השקולה מעמ׳ 12.');
+link('2025-spring-a-6','square',20,current,'מחשבים את הזרם בצד המשני של כל שנאי. בדומה לקשר ההפסדים בעמ׳ 9, ההספק התגובתי בהיגב למופע הוא ריבוע הזרם כפול ההיגב. סוכמים שלושה מופעים.');
+link('2025-spring-a-6','three solve ik direct',12,r`S_K=\sqrt3\cdot U_K\cdot I_K`,'משתמשים בהספק הקצר הנתון בנקודת ההזנה ובמתח השלוב באותה נקודה.');
+link('2025-spring-a-6','missing',11,earth25,'השורה לקצר חד־מופעי לאדמה מדגימה את התלות בעכבת דרך החזרה.');
+link('2025-spring-a-6','max voltage',11,max25,'חישוב זרם קצר מרבי מעכבה וחישוב זרם מהספק קצר נתון הם שני חישובים שונים.');
+link('2025-spring-a-6','full material energy root stress avoid scope summary meaning equivalent table finish',14,thermal25,'קשר העמידות התרמית מפרק פסי צבירה. בתרגיל מציבים במקום זרם הקצר את זרם הגוף המשוער במוליך הנבדק.');
+link('2025-spring-a-6','qc law existing wanted subtract degrees tan substitute result extended subExt corrected',16,compensation,'הזווית הראשונה היא הזווית הקיימת והשנייה היא הרצויה. בשני המודלים יעד מקדם ההספק הוא 0.94.');
+{
+ const q='2025-spring-a-7';
+ link(q,'combine products total B omega Bkeys Bvalue inverse Xvalue constant',22,r`B=\frac1{X_C}=\omega\cdot C_0\cdot l`,'בכל סוג של קו מכפילים קיבול לקילומטר באורך. כאן מציבים בפאראד ובקילומטרים ומחברים את התרומות.');
+ link(q,'phase isolate phaseKeys phaseResult rise',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מתח המופע הוא המתח השלוב מחולק בשורש שלוש.');
+ link(q,'current normal normalValue',22,r`I_C=\frac{U_{ph}}{X_C}`,'הזרם בשגרה מחושב עבור מופע בודד.');
+ link(q,'alt subAlt',23,r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,'בעמוד זה היחידות הן מיקרו־פאראד לקילומטר. מציבים את סכום המכפלות של הקיבולים באורכים.');
+ link(q,'line phasors real',3,r`U_{BC}=U_B-U_C\quad(\angle-90^\circ)`,'סדר המופעים רגיל. מחסרים את וקטור המתח של L3 מזה של L2.');
+ link(q,'healthy multiply healthyValue check',22,r`I_{C_K,\mathrm{healthy}}=\sqrt3\cdot I_C`,'בשורת המופעים התקינים בזמן תקלה משתמשים בזרם של מופע יחיד בשגרה.');
+ link(q,'fault faultKeys faultValue',22,r`I_{CK}=3\cdot I_C`,'זרם המופע המקוצר שווה לפי שלושה מהזרם הקיבולי במופע אחד בשגרה.');
+ link(q,'definition K fullRatio reciprocal reduced ratioValue secondary sub reading day before',21,r`K=\frac{U_1}{U_2}`,'מיישמים את יחס המתחים בשנאי המדידה האידאלי. המתחים הנקובים שלו נתונים בסעיף ה׳.');
+}
+{
+ const q='2025-spring-a-8';
+ link(q,'intensity oneCd single four total',19,r`I_{\alpha\omega}=\frac{\phi}{\omega}`,'בשאלה השטף מתפזר באופן אחיד על חצי כדור. בנוסחאון השטף והזווית מסומנים באותיות קטנות ובפתרון באותיות גדולות.');
+ link(q,'whole cut halfValue',19,r`\omega_{\rm full}=4\pi\ \mathrm{sr}`,'הנתון בעמוד 19 מתייחס לכדור שלם. לפיזור אחיד כלפי מטה בלבד לוקחים מחצית מהזווית.');
+ link(q,'average',19,r`E_A=\frac{\phi}{A}`,'נוסחת הממוצע משמשת כאן להבחנה בלבד. שאלה 8 עוסקת בשתי נקודות מדידה.');
+ link(q,'ep full angle replace multiply isolate deg sqrt value check exact trap alpha epB same subB den resultB',19,r`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`,'במרכז הזווית היא אפס. בשפה מחשבים את הזווית לפי הרדיוס והגובה. עוצמת האור בכיוון המבוקש היא הסכום של ארבע הנורות.');
+ link(q,'effEq move power powerSub watt',19,r`\eta_E=\frac{\phi}{P}`,'מבודדים את ההספק של נורה אחת ואז כופלים במספר הנורות לצורך חישוב הכבל.');
+ link(q,'pct allowed',6,r`\Delta U_\%=\frac{\Delta U}{U_n}\cdot100`,'כדי לעבור לוולטים מכפילים במתח הנקוב ומחלקים במאה.');
+ link(q,'terms react active',7,r`\begin{gathered}\Delta U_\%=\Delta U_{a\%}+\Delta U_{r\%}\\\Delta U_{a\%}=\frac{200\cdot\rho}{A\cdot U_n^2}\sum_{1}^{n}P_i\cdot l_i\\\Delta U_{r\%}=\frac{2\cdot X_0}{10\cdot U_n^2}\sum_{1}^{n}Q_i\cdot l_i\end{gathered}`,'רשת חד־מופעית לפי הספקים. בסעיף ד׳ מזניחים את היגב הכבל ולכן מאפסים את הרכיב התגובתי.');
+ link(q,'areaEq trip numerator denominator distance substitute size',7,r`A=\frac{200\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i`,'הצבה באחוזים עם האורך החד־כיווני. בפתרון המשותף אותו חישוב מוצג גם לאחר המרת האחוזים לוולטים.');
+ link(q,'current ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'המעגל חד־מופעי וההספק הפעיל ידוע. מאחר שמקדם ההספק אינו נתון, ההצבה עם אחד היא אומדן.');
+ link(q,'again againSub actual',7,r`\Delta U_{a\%}=\frac{200\cdot\rho}{A\cdot U_n^2}\sum_{1}^{n}P_i\cdot l_i`,'מציבים מחדש את החתך שנבחר ובודקים את המפל הכולל. הרכיב התגובתי נשאר אפס לפי נתוני השאלה.');
+}

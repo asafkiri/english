@@ -1,0 +1,140 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { guide } from '../assets/podcast/s26/lesson.mjs';
+import { locate } from '../assets/podcast/player.mjs';
+import { bookletStep } from '../assets/podcast/booklet-steps.mjs';
+
+const exam=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)));
+
+async function lesson(n){
+ const paper='2025-spring-a-'+n;
+ const lines=[...exam[n-1].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)]
+  .map(m=>({textContent:m[1],closest:()=>null,querySelector:()=>null}));
+ const audio={paused:false};
+ const card={
+  querySelector:s=>s.endsWith('audio')?audio:{querySelectorAll:()=>lines},
+  querySelectorAll:s=>s.endsWith('img')?[{src:'scan.webp'}]:lines
+ };
+ const track=await guide(card,n,'a','spring',2025,paper);
+ function view(second){
+  const [start,kind,id,title,caption,formula,reference]=track.cues[locate(track.cues,second)];
+  const svg=track.commonScene(kind,id,second-start);
+  const origin=bookletStep(paper,id)??reference;
+  return [title,caption,track.lessonFormula(formula),origin?.topic,origin?.tex,origin?.detail,svg.replace(/<[^>]*>/g,' ')].join(' ');
+ }
+
+ // Seek to the answer, then rewind through every preceding cue. A paused
+ // seek renders the completed animation even at the beginning of a cue.
+ return function reveal(at,pattern,from=0){
+  const earlier=track.cues.map(cue=>cue[0]).filter(t=>t>=from&&t<at).reverse();
+  for(const paused of [false,true]){
+   audio.paused=paused;
+   assert.match(view(at),pattern,'missing '+pattern+' at '+at);
+   for(const second of [at-.01,...earlier]){
+    assert.doesNotMatch(view(second),pattern,'early '+pattern+' at '+second+' (paused='+paused+')');
+   }
+  }
+ };
+}
+
+test('90624 spring A Q1 · magnetic limit, savings and payback',async()=>{
+ const reveal=await lesson(1);
+ reveal(478,/51\.87/);
+ reveal(882.6,/\b250\b/);
+ reveal(949.46,/0\.92/);
+ reveal(1041.02,/0\.828/);
+ reveal(1265.5,/7[ ,]?632/);
+ reveal(1298.44,/9\.74/);
+});
+
+test('90624 spring A Q2 · RMS, peak, reactor, bus and tie currents',async()=>{
+ const reveal=await lesson(2);
+ reveal(367.54,/6\.275/);
+ reveal(465.6,/17\.75/);
+ reveal(700.48,/42\.35/);
+ reveal(811.06,/10\.94/);
+ reveal(850.22,/34\.82|34\.83/);
+ reveal(927.64,/48\.21[7-9]|48\.22/);
+ reveal(979.14,/38\.56/);
+ // The single-transformer backup case repeats the result of part B.
+ reveal(1010.42,/42\.35/,882.54);
+});
+
+test('90624 spring A Q3 · branch current, compensation, loss and generator voltage',async()=>{
+ const reveal=await lesson(3);
+ reveal(360.6,/157\.44/);
+ reveal(382.4,/196\.04/);
+ reveal(493.9,/408\.94/);
+ reveal(545.8,/32\.089|32\.09/);
+ reveal(616.8,/2650\.86|2\.651/);
+ reveal(734.8,/416\.53/);
+});
+
+test('90624 spring A Q4 · cable grouping, voltage drop, capacitor and starting time',async()=>{
+ const reveal=await lesson(4);
+ reveal(553.88,/601\.86/);
+ reveal(740.4,/624\.624/);
+ reveal(837.28,/251\.74|251\.75/);
+ reveal(860.4,/633\.13/);
+ reveal(1029.82,/4\.319|4\.32/);
+ reveal(1046.58,/1\.08/);
+ reveal(1231.52,/83\.43/);
+ reveal(1385.02,/180\.42/);
+ reveal(1414.9,/1(?:[ ,]|\\,|\{,\})?299\.(?:03|04)/);
+ reveal(1492.42,/26\.07/);
+});
+
+test('90624 spring A Q5 · neutral, power triangle and three voltages after disconnection',async()=>{
+ const reveal=await lesson(5);
+ reveal(362.98,/230\.94/);
+ reveal(474.44,/130\.217/);
+ reveal(496.74,/129\.01/);
+ reveal(549.78,/167\.81/);
+ reveal(680.34,/24\.21/);
+ reveal(687.86,/32\.61/);
+ reveal(728.96,/40\.619|40\.62/);
+ reveal(744.34,/0\.596/);
+ reveal(821.78,/230\.94/,752.64);
+ reveal(998.04,/0\.453966/);
+ reveal(1007.74,/69\.98/);
+ reveal(1034,/338\.16/);
+ reveal(1041.98,/64\.51/);
+ reveal(1048.86,/357\.17/);
+});
+
+test('90624 spring A Q6 · separate operating currents, fault, thermal limit and compensation',async()=>{
+ const reveal=await lesson(6);
+ reveal(235.41,/773\.318|773\.32/);
+ reveal(285.48,/57\.34/);
+ reveal(409.76,/1116\.19/);
+ reveal(506.53,/9\.16/);
+ reveal(588.67,/6\.48/);
+ reveal(731.21,/230\.79/);
+});
+
+test('90624 spring A Q7 · fault and residual currents, then individual meters',async()=>{
+ const reveal=await lesson(7);
+ reveal(424.76,/850\.64/);
+ reveal(445.4,/13\.57/);
+ reveal(549.74,/23\.51/);
+ // The opening question explicitly compares the fault and residual currents.
+ reveal(601.64,/40\.72/,50.6);
+ reveal(698.1,/CTΣ = 0 A/,50.6);
+ reveal(921.94,/181\.81/);
+ reveal(939.74,/\b110\b/);
+ reveal(995.18,/V_3=0|V3 · L3\s+0 V/);
+});
+
+test('90624 spring A Q8 · pole height, angle, edge illuminance and fifth lamp',async()=>{
+ const reveal=await lesson(8);
+ reveal(266,/795\.77/);
+ reveal(278.74,/3,?183\.(?:09|1)/);
+ reveal(392.94,/6\.307|6\.31/);
+ reveal(536.04,/57\.757|57\.76/);
+ reveal(610.94,/12\.148|12\.15/);
+ reveal(693.6,/50 W|50 ואט/);
+ reveal(844.46,/0\.652/);
+ reveal(925.08,/17\.4/);
+ reveal(1072.64,/100\s*(?:lx|לוקס|\\[ ,]\\mathrm\{lx\})/);
+});
