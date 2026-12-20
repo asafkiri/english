@@ -9,8 +9,8 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const bank=JSON.parse(read('content/exams/2025/spring-a-reform.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
-const modules=Array.from({length:5},(_,i)=>"q"+(i+1));
-const durations=[947.537,1079.891,855.122,958.729,907.529];
+const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
+const durations=[947.537,1079.891,855.122,958.729,907.529,1090.804,1008.373,1064.659,1084.883];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-a-reform-'+n;
  const track=await import('../assets/podcast/r25a/'+name+'.mjs');
@@ -29,7 +29,7 @@ for(const [i,name] of modules.entries()){
   assert.deepEqual(sizes,original.map(p=>[p.width,p.height]));
   assert.equal(rows[0][0],0);
   assert.ok(rows.length>=25);
-  const ids=rows.map(r=>r[1]), partIds=n===4?['a','b','c','d']:['a','b','c','d','e'];
+  const ids=rows.map(r=>r[1]), partIds=(n===4||n===6)?['a','b','c','d']:['a','b','c','d','e'];
   assert.equal(new Set(ids).size,rows.length);
   assert.deepEqual(sections.map(s=>s[0]),['intro',...partIds,'summary']);
   assert.equal(notes.length,partIds.length);
