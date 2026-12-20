@@ -9,7 +9,7 @@ function network(scene,t){
  const names=[['A',40,151],['B',172,75],['C',385,75],['D',662,151]];names.forEach(([s,x,y])=>o+=text(x,y,s,sky,27));
  o+=text(77,112,'163 kV',mint,24)+text(107,165,'1%',pale,22)+text(281,57,'T1',sky,25)+text(281,220,'T2',sky,25)+text(526,165,'10 km',pale,24)+text(572,269,'S₁ = 10+j3',gold,25)+text(472,359,'S₂ = 30+j9',mint,25)+text(281,366,'161/22 kV',sky,24)+text(281,395,'35 MVA · uk=10%',pale,23);
  if(['cd','rx','drop','answer-a'].includes(scene)){
-  o+=arrow(391,178,658,178,gold,t,0,7)+text(542,115,scene==='rx'?'R=2.3 Ω · X=3.5 Ω':scene==='drop'||scene==='answer-a'?'ΔU = 1.523 kV':'רק S₁',gold,26);
+  o+=arrow(391,178,658,178,gold,t,0,7)+text(542,115,scene==='rx'?'R=2.3 Ω · X=3.5 Ω':scene==='answer-a'?'ΔU = 1.523 kV':scene==='drop'?'ΔU = ?':'רק S₁',gold,26);
  }else if(['parallel','sum','half','same','zt','drop-t'].includes(scene)){
   o+=arrow(180,97,238,97,mint,t,0,5)+arrow(323,97,380,97,mint,t,.2,5)+arrow(180,259,238,259,mint,t,.4,5)+arrow(323,259,380,259,mint,t,.6,5)+text(282,143,scene==='sum'?'ΣS = 40+j12':scene==='half'||scene==='same'?'20+j6 MVA':scene==='zt'?'Z = 1.383 Ω':scene==='drop-t'?'ΔU = 0.377 kV':'שנאים זהים',mint,25);
   if(scene==='half'||scene==='same')o+=text(282,307,'20+j6 MVA',mint,25);
@@ -17,7 +17,7 @@ function network(scene,t){
   o+=arrow(658,355,389,355,gold,t,0,5)+text(571,322,'22 kV',gold,26)+text(519,396,'+ 1.523',gold,23);
   if(scene!=='back')o+=text(383,132,'23.523',mint,25);
   if(scene==='back-t')o+=text(282,174,'23.900 kV',gold,29);
- }else if(scene==='ub'||scene==='u0')o+=arrow(41,178,170,178,gold,t)+text(159,307,'161.37 kV',gold,23)+(scene==='u0'?text(282,174,'22.051 kV',mint,31):'');
+ }else if(scene==='ub'||scene==='u0')o+=arrow(41,178,170,178,gold,t)+text(159,307,'161.37 kV',gold,23)+(scene==='u0'?text(282,174,'U₀ = ?',mint,31):'');
  else o+=arrow(44,178,170,178,mint,t,0,5)+arrow(390,178,657,178,gold,t,.6,5)+arrow(475,241,475,327,mint,t,1,5);
  return o;
 }

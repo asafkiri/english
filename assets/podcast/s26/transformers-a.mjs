@@ -1,4 +1,4 @@
-import {sizes,marksFor,drawTaps} from './a-taps-visual.mjs?v=2';
+import {sizes,marksFor,drawTaps} from './a-taps-visual.mjs?v=3';
 export {sizes};
 const r=(t,id,title,desc,f,page,scene,mark)=>[t,id,title,desc,f,page,scene,mark];
 export const rows=[
@@ -21,7 +21,7 @@ r(431,'drop-formula','מפל מתח לפי הספקים','משתמשים בטו�
 r(458,'root3','למה אין שורש שלוש?','P ו־Q הם הספקים תלת־מופעיים כוללים. שורש שלוש כבר כלול במעבר מזרם להספק.',null,'7','pq'),
 r(489,'substitute','מציבים את שני הרכיבים','פותחים סוגריים במונה ומחלקים את כל הסכום ב־22.','3','7','drop'),
 r(522,'units','יחידות המפל','מגה־ואט ומגה־ואר, אוהם וקילו־וולט במכנה נותנים קילו־וולט.',null,null,'drop'),
-r(541,'drop-value','מפל ב־CD','1.522727 ק״ו ≈ 1.523 ק״ו; כלומר כ־1,522.73 וולט.','4',null,'answer-a'),
+r(543,'drop-value','מפל ב־CD','1.522727 ק״ו ≈ 1.523 ק״ו; כלומר כ־1,522.73 וולט.','4',null,'answer-a'),
 r(573,'answer-a','תשובה א׳','רק S₁, הסכמת הקו לפי 10 ק״מ והצבה במפל תלת־מופעי.',null,null,'answer-a','a'),
 r(599,'ask-b','ב׳ · מפל המתח בכל שנאי','עכשיו חוזרים לנקודה C. שני הצרכנים מוזנים על ידי השנאים.',null,null,'paper:b','b'),
 r(628,'sum-loads','מחברים הספקים','שומרים על החלק הפעיל והתגובתי בנפרד.','(10+j3)+(30+j9)=40+j12\\,MVA',null,'sum','C'),

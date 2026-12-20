@@ -1,4 +1,4 @@
-import {build,triangle,keys,bars,box,text,line,arrow,lerp,sky,gold,mint,dim,pink} from './board.mjs?v=2';
+import {build,triangle,keys,bars,box,text,line,arrow,lerp,sky,gold,mint,dim,pink} from './board.mjs?v=4';
 // The bank supplies the same reactive power throughout all four load intervals.
 function constantBank(t){
  const hours=[0,6,16,18,24],x=h=>60+25*h;
@@ -26,15 +26,33 @@ function compensate(t,id){
   +text(360,225,show?'1,865.87 kvarh':'אחרי הפיצוי',mint,29)
   +text(360,375,id==='check'?'457.07 / 24 ≈ 19.04 kvar':id==='divide'?'457.07 / 24 = ?':'PF   0.8834 → 0.92',gold,29);
 }
-const art={constantBank,compensate,graph:(t,id)=>{
+function pv(t,id){
+ const symbolic=['intro','solar','zero'].includes(id);
+ const animate=symbolic||id==='change'||id==='summary';
+ const p=animate?230-110*lerp(t,0,4):120,x=65+p*2.3;
+ return arrow(65,340,x,340,sky)+arrow(x,340,x,115,gold)+arrow(65,340,x,115,mint)+
+  text(360,55,symbolic?'ההספק העיוור נשאר קבוע':'Q = 97.98 kvar',gold)+
+  text(340,398,symbolic?'ההספק הפעיל מהרשת קטן':'P = '+p.toFixed(1)+' kW',sky);
+}
+function split(t,id){
+ const known=id!=='grid',x=60,w=600,fromGrid=w*120/230;
+ const edge=known?x+fromGrid:x+w-(w-fromGrid)*lerp(t,0,2.5);
+ return text(360,54,'צריכת המפעל · 230 kW',sky,29)+
+  box(x,105,w,86,'#204367',sky,3)+box(edge,105,x+w-edge,86,'#275e57',mint,3)+
+  text(x+fromGrid/2,159,known?'120 kW':'? kW',sky)+text(x+(fromGrid+w)/2,159,'110 kW',mint)+
+  text(x+fromGrid/2,241,'רשת',sky,27)+text(x+(fromGrid+w)/2,241,'ייצור מקומי',mint,27)+
+  text(360,338,id==='qValue'?'Q = 97.98 kvar':'כל ההספק העיוור מגיע מהרשת',gold,28);
+}
+const art={constantBank,compensate,pv,split,graph:(t,id)=>{
  let s=line(52,345,673,345,dim)+line(52,345,52,41,dim)+text(95,34,'kW',sky,24);
  const a=[0,6,16,18,24];
  for(let i=0;i<4;i++){
  const x=52+25*a[i],h=[135,230,230,135][i],w=25*(a[i+1]-a[i]),c=i===['one','two','three','four'].indexOf(id)?gold:sky;
  s+=box(x,345-h,w,h,'#15334a',c,0)+box(x,345-h,w*lerp(t,i*.6),h,c+'44','none',0)+text(x+w/2,325-h,h,c,21)+text(x+w/2,275,[.82,.92,.84,.86][i],mint,19)+text(x,380,a[i],sky,22);
  }return s+text(652,380,'24 h',sky,22)},
- pv:t=>{const x=65+(230-110*lerp(t,0,4))*2.3;return arrow(65,340,x,340,sky)+arrow(x,340,x,115,gold)+arrow(65,340,x,115,mint)+text(360,55,'Q = 97.98 kvar',gold)+text(340,398,'P = '+((x-65)/2.3).toFixed(1)+' kW',sky)},
- tri:t=>triangle(t,230,97.98,'kVA'),calc:t=>keys(t,['DEG   ·   135 × tan (','SHIFT COS (0.82)',') × 6'],'565.38 kvarh'),
+ tri:(t,id)=>triangle(t,230,97.98,'kVA',undefined,id==='derive'?1:0),
+ calc:(t,id)=>id==='inverse'?keys(t,['DEG','SHIFT COS (0.82)'],'φ = ?'):
+  keys(t,['DEG   ·   135 × tan (','SHIFT COS (0.82)',') × 6'],'WQ,1 = ?'),
  q:t=>bars([['00–06',565.38,'kvarh'],['06–16',979.80,'kvarh',gold],['16–18',297.13,'kvarh',mint],['18–24',480.63,'kvarh',pink]],t)};
 export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(9,{top:[38,67],g:[110,110,592,300],p1:[146,288,113,120],p2:[238,243,220,163],p3:[430,240,92,169],p4:[498,284,106,123],pv:[225,615,242,163],b:[868,29],c:[900,28],d:[929,32],e:[961,94]},String.raw`
 0|intro|pv|pv|||איך ייצור עצמי מוריד את מקדם ההספק ברשת?|נבדוק איזה רכיב של הספק המפעל מספק הממיר ומה נשאר לרשת לספק.
@@ -52,7 +70,8 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(9,{
 231|size|tri|p2|S=\sqrt{P^2+Q^2}=\frac{P}{\cos\varphi}|6|מחשבים גודל|אין צורך בזרם או במתח כאשר כבר נתונים ההספק הפעיל ומקדם ההספק.
 251|mode|graph|g|||מחלקים את הגובה במספר שבמלבן|כעת אין צורך במשך הזמן. לקראת חישוב הזוויות מכוונים את המחשבון למעלות.
 275|one|graph|p1|S_1=\frac{135}{0.82}\approx164.63\,\mathrm{kVA}|6|מדרגה ראשונה|התוצאה גדולה מההספק הפעיל כי המקדם קטן מאחד.
-284|two|graph|p2|S_2=\frac{230}{0.92}=250\,\mathrm{kVA}|6|מדרגה שנייה|שומרים את התוצאה להשוואה.
+284|two|graph|p2|S_2=\frac{230}{0.92}|6|מדרגה שנייה|מחלקים את ההספק הפעיל במקדם ההספק של המדרגה השנייה.
+289|secondValue|graph|p2|S_2=\frac{230}{0.92}=250\,\mathrm{kVA}||ההספק המדומה במדרגה השנייה|שומרים את התוצאה להשוואה.
 292|three|graph|p3|1|6|מדרגה שלישית|אותו מונה מחולק במכנה קטן יותר. מתקבל ערך גדול יותר.
 302|four|graph|p4|S_4=\frac{135}{0.86}\approx156.98\,\mathrm{kVA}|6|מדרגה רביעית|באותו הספק פעיל המקדם כאן גבוה מזה שבלילה.
 317|peak|scan|p3|S_{\max}\approx273.81\,\mathrm{kVA}||השיא בין 16:00 ל־18:00|משך קצר אינו מונע עומס שיא. משך הזמן ישפיע על האנרגיה.
@@ -90,11 +109,14 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(9,{
 847|consumer|b00|p2|||צריכת המפעל נשארה קבועה|העומס צורך 230 קילוואט במקדם 0.92. חלק מהפעיל מגיע מהייצור העצמי.
 864|solar|pv|pv|\varphi_{PV}=\cos^{-1}(1)=0^\circ|6|ממיר במקדם אחד|בזווית אפס משתמשים במנה עם הקוסינוס. חלוקה בסינוס אפס אינה מוגדרת.
 884|zero|pv|pv|Q_{PV}=110\tan0^\circ=0\,\mathrm{kvar}|6|הממיר אינו מספק הספק עיוור|כל הדרישה העיוורת ממשיכה להגיע מהרשת.
-894|grid|b01|pv|20:21||הספק פעיל מהרשת|מחסרים רק את הייצור המקומי. נשארים 120 קילוואט.
-906|qload|b01|p2|17:19|6|מחשבים לפי העומס המקורי|מציבים 230 קילוואט ומקדם 0.92. מקבלים 97.98 קילוואר.
+894|grid|split|pv|P_g=P_L-P_{PV}=230-110||הספק פעיל מהרשת|מחסרים את הייצור המקומי מההספק הפעיל בלבד.
+904|gridValue|split|pv|20:21||ההספק שנשאר לרשת לספק|120 קילוואט מגיעים מהרשת ו־110 קילוואט מהייצור המקומי.
+906|qload|split|p2|17:18|6|מחשבים לפי העומס המקורי|מציבים 230 קילוואט ומקדם 0.92. הממיר אינו מספק הספק עיוור.
+913|qValue|split|p2|17:19||ההספק העיוור של המפעל|הרשת מספקת את מלוא 97.98 הקילוואר.
 918|change|pv|pv|22:23||הצלע האופקית מתקצרת|הגובה נשאר קבוע, לכן הזווית גדלה והקוסינוס קטן.
 937|new|pv|pv|24:25||היתר החדש במשולש|מעלים כל רכיב בריבוע ומוציאים שורש מהסכום. מתקבלים כ־154.92 קו״א.
-952|pf|pv|pv|26|6|מקדם ההספק שהרשת רואה|מחלקים את הצלע האופקית ביתר החדש. התוצאה 0.7746 השראתי.
+952|pf|pv|pv|\cos\varphi_g=\frac{P_g}{S_g}=\frac{120}{154.92}|6|מקדם ההספק שהרשת רואה|מחלקים את הצלע האופקית ביתר החדש.
+963|gridPF|pv|pv|26||התוצאה אחרי הייצור העצמי|מקדם ההספק שהרשת רואה ירד מ־0.92 לכ־0.7746 השראתי.
 969|verify|pv|pv|\cos\left(\tan^{-1}\frac{97.98}{120}\right)\approx0.7746||בדיקה בדרך נוספת|לוחצים SHIFT TAN של המנה ואז COS רגיל. שני הרכיבים חיוביים.
 992|summary|pv|pv|||מה השתנה מנקודת המבט של הרשת?|המפעל עדיין במקדם 0.92. הרשת מספקת פחות הספק פעיל ואת אותו הספק עיוור.
 1020|ask|graph|g|||מדוע השתמשנו ב־182.5 ולא ב־230?|חזרו למילים ״מקדם ההספק הממוצע״ ובדקו כמה זמן הקבל פועל.

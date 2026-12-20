@@ -81,17 +81,17 @@ function circuit(mode,t,m){
  for(let i=0;i<3;i++){const y=95+i*75,c=colors[i];o+=line(80,y,620,y,dim,4)+box(500,y-18,75,36,'#183b50',c)+text(537,y+8,'Z'+(i+1),c,22)+text(220,y-17,letters[i],c,24)+arrow(150,y,470,y,c,t,.25*i,5);}
  o+=line(80,95,80,359,sky,4)+line(620,95,620,320,mint,4)+text(80,65,'N₁',sky,29)+text(620,65,'N₂',mint,29)+ground(80,359);
  if(disconnected){o+=line(80,320,316,320,sky,4)+line(400,320,620,320,mint,4)+path('M330 306l40 28m0 -28l-40 28',pink,6)+text(351,300,'A',pink,27)+text(351,385,mode==='extension'?'הארקת שיטה מתוכננת ≠ נתק':'Iₙ = 0 A',pink,29);}
- else{o+=line(80,320,620,320,mint,5)+arrow(550,320,155,320,mint,t,.7,6)+text(351,375,mode==='return'?'Iₙ = '+m.currents.total.r+' A':'מסלול חזרה תקין',mint,30);}
+ else{o+=line(80,320,620,320,mint,5)+arrow(550,320,155,320,mint,t,.7,6)+text(351,375,mode==='return'?'Iₙ = I₁ + I₂ + I₃':'מסלול חזרה תקין',mint,30);}
  return o;
 }
 function current(index,t,m){
  const {currents}=m.currents,v=m.phases.phases[index],i=currents[index],x=355,y=210;let o=axes(x,y)+vec(x,y,145,v.a,dim,t)+vec(x,y,i.r*.43,i.a,colors[index],t,.33)+text(360,35,letters[index]+' · '+i.r.toFixed(2)+' A',colors[index],32)+text(360,398,'∠ '+i.a.toFixed(2)+'°',pale,28);
  return o;
 }
-function sum(t,m){
- const {currents,total}=m.currents;let x=337,y=105,o=axes(x,y);currents.forEach((i,j)=>{const [u,v]=polar(x,y,i.r*.78,i.a);o+=arrow(x,y,u,v,colors[j],t,j*.7,6)+text(u+16,v-10,'I'+(j+1),colors[j],24);x=u;y=v;});o+=arrow(337,105,x,y,pink,t,2,7)+text(360,383,'Iₙ = '+total.r.toFixed(2)+' A  ∠ '+total.a.toFixed(2)+'°',pink,28);return o;
+function sum(t,m,known){
+ const {currents,total}=m.currents;let x=337,y=105,o=axes(x,y);currents.forEach((i,j)=>{const [u,v]=polar(x,y,i.r*.78,i.a);o+=arrow(x,y,u,v,colors[j],t,j*.7,6)+text(u+16,v-10,'I'+(j+1),colors[j],24);x=u;y=v;});o+=arrow(337,105,x,y,pink,t,2,7)+text(360,383,known?'Iₙ = '+total.r.toFixed(2)+' A  ∠ '+total.a.toFixed(2)+'°':'Iₙ = I₁ + I₂ + I₃',pink,28);return o;
 }
-function floating(t,m,show){const {phases,neutral}=m.phases,x=350,y=209,scale=.65;let o=axes(x,y);const [nx,ny]=polar(x,y,neutral.r*scale*lerp(t,0,1.6),neutral.a);phases.forEach((v,j)=>{const [u,w]=polar(x,y,v.r*scale,v.a);o+=vec(x,y,v.r*scale,v.a,dim,t)+dot(u,w,colors[j])+text(u+(j===0?18:-27),w-14,letters[j],colors[j],23);if(show){const mag=Math.hypot((u-nx)/scale,(w-ny)/scale);o+=arrow(nx,ny,u,w,colors[j],t,.8+j*.18,5)+text((nx+u)/2+(j===0?20:-36),(ny+w)/2+(j===0?-24:-8),mag.toFixed(1)+' V',colors[j],22);}});o+=arrow(x,y,nx,ny,pink,t,0,6)+dot(nx,ny,pink,7)+text(nx+18,ny+26,'N₂',pink,25)+text(360,397,'Uₙ = '+neutral.r.toFixed(2)+' V',pink,30);return o;}
+function floating(t,m,show,known){const {phases,neutral}=m.phases,x=350,y=209,scale=.65;let o=axes(x,y);const [nx,ny]=polar(x,y,neutral.r*scale*lerp(t,0,1.6),neutral.a);phases.forEach((v,j)=>{const [u,w]=polar(x,y,v.r*scale,v.a);o+=vec(x,y,v.r*scale,v.a,dim,t)+dot(u,w,colors[j])+text(u+(j===0?18:-27),w-14,letters[j],colors[j],23);if(show){const mag=Math.hypot((u-nx)/scale,(w-ny)/scale);o+=arrow(nx,ny,u,w,colors[j],t,.8+j*.18,5)+text((nx+u)/2+(j===0?20:-36),(ny+w)/2+(j===0?-24:-8),mag.toFixed(1)+' V',colors[j],22);}});o+=arrow(x,y,nx,ny,pink,t,0,6)+dot(nx,ny,pink,7)+text(nx+18,ny+26,'N₂',pink,25)+text(360,397,known?'Uₙ = '+neutral.r.toFixed(2)+' V':'Uₙ = ?',pink,30);return o;}
 function connection(cx,cy,delta,c,m){const pts=[[cx,cy-85],[cx-90,cy+70],[cx+90,cy+70]], ends=delta?[pts[1],pts[2],pts[0]]:[[cx,cy],[cx,cy],[cx,cy]];let o='';pts.forEach(([x,y],i)=>{const [u,v]=ends[i],a=Math.atan2(v-y,u-x),mx=(x+u)/2,my=(y+v)/2;const c1=[mx-9*Math.cos(a),my-9*Math.sin(a)],c2=[mx+9*Math.cos(a),my+9*Math.sin(a)];for(const [px,py] of [c1,c2])o+=line(px-15*Math.sin(a),py+15*Math.cos(a),px+15*Math.sin(a),py-15*Math.cos(a),c,4);o+=line(x,y,...c1,c,4)+line(...c2,u,v,c,4)+dot(x,y,c,5)+text(x,y-14,letters[i],pale,20);});if(!delta)o+=dot(cx,cy,sky,6);return o;}
 function power(mode,t,m){const {p,qLoad,qStar,qDelta,lineVoltage}=m.cap,q1=qLoad-qStar,q2=qLoad-qDelta,s=2,x=84,y=242,u=x+p*s;let o=line(40,y,680,y,dim,3)+line(x,42,x,385,dim,3)+arrow(x,y,u,y,mint,t)+text((x+u)/2,y+72,p.toFixed(2)+' kW',mint,25);
  const q=mode==='power'?qLoad:mode==='over'?q2:q1;const yq=y-q*s*lerp(t,.3,1.5);
@@ -122,8 +122,8 @@ export function draw(id,t,images,m){
  if(s==='calculator')return calculator(id,t);
  if(s==='phases'){let o=axes();m.phases.phases.forEach((v,j)=>{const [x,y]=polar(350,213,155,v.a);o+=vec(350,213,155,v.a,colors[j],t,j*.4)+text(x+(j===0?35:-29),y-12,letters[j],colors[j],26);});return o;}
  if(/^i[0-2]$/.test(s))return current(+s[1],t,m);
- if(s==='sum')return sum(t,m);
- if(s==='floating'||s==='shift')return floating(t,m,s==='shift');
+ if(s==='sum')return sum(t,m,id!=='sum');
+ if(s==='floating'||s==='shift')return floating(t,m,s==='shift',id!=='millman'&&id!=='denominator');
  if(['power','target','over'].includes(s))return power(s,t,m);
  if(['star','delta','connections'].includes(s)){const {lineVoltage,qStar,qDelta}=m.cap,delta=s==='delta';if(s==='connections')return connection(188,208,false,mint,m)+connection(532,208,true,gold,m)+text(188,65,'כוכב',mint,33)+text(532,65,'משולש',gold,33)+text(188,354,(lineVoltage/Math.sqrt(3)).toFixed(2)+' V',mint,31)+text(532,354,lineVoltage+' V',gold,31);return connection(360,205,delta,delta?gold:mint,m)+text(360,57,delta?'משולש':'כוכב',delta?gold:mint,34)+text(360,342,(delta?lineVoltage:(lineVoltage/Math.sqrt(3)).toFixed(2))+' V',pale,28)+text(360,392,(delta?qDelta:qStar).toFixed(2)+' kvar',delta?gold:mint,31);}
  if(s==='overview')return text(360,76,'זרם האפס',mint,34)+text(360,210,'משפט מילמן',gold,34)+text(360,350,'משולש הספקים',sky,34)+arrow(360,103,360,172,dim,t)+arrow(360,235,360,305,dim,t,.4);

@@ -25,14 +25,17 @@ function layoutLine(tex){
  return line;
 }
 // The rise is signed. A capacitive component points below the real axis.
-export function triangle(t,a,b,unit,labels=['P','Q','S']){
+// In a paused frame the clock is at the end of the animation. Only the
+// current cue decides which of the three labels have a numerical value.
+export function triangle(t,a,b,unit,labels=['P','Q','S'],known=3){
  const v=Math.hypot(a,b),x=82,y=b>=0?344:73,s=Math.min(435/Math.abs(a),255/Math.abs(b));
  const X=x+s*a,Y=y-s*b;
+ const label=(i,value)=>labels[i]+(i<known?' = '+value.toFixed(2)+(i===2?' '+unit:''):'');
  return line(x,y,620,y,dim,3)+line(x,39,x,389,dim,3)
   +arrow(x,y,X,y,sky,t)+arrow(X,y,X,Y,gold,t,1)+arrow(x,y,X,Y,mint,t,2)
-  +text((x+X)/2,y+(b>=0?41:-21),labels[0]+' = '+a.toFixed(2),sky,26)
-  +text(X+15,(y+Y)/2,labels[1]+' = '+b.toFixed(2),gold,23,'start')
-  +text(360,b>=0?42:404,labels[2]+' = '+v.toFixed(2)+' '+unit,mint,29);
+  +text((x+X)/2,y+(b>=0?41:-21),label(0,a),sky,26)
+  +text(X+15,(y+Y)/2,label(1,b),gold,23,'start')
+  +text(360,b>=0?42:404,label(2,v),mint,29);
 }
 export function keys(t,lines,answer){
  return box(23,16,674,398,'#183347',dim,24)+lines.map((s,i)=>{

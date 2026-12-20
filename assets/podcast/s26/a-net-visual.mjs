@@ -57,6 +57,15 @@ export function drawNet(scene,t,images){
  if(scene.startsWith('paper:'))return paper(scene.slice(6),images);
  if(scene.startsWith('ph'))return phasor(+scene[2],t,scene.endsWith('r'));
  if(scene.startsWith('prof'))return profile(+scene.at(-1),t);
+ if(scene==='loss-heat'||scene==='loss-rule'){
+  const rule=scene==='loss-rule';
+  return text(360,42,rule?'אותו הפסד בכל מופע':'קטע BC · כל הזרם מחמם את המוליך',pale,28)+
+   (rule?['L1','L2','L3']:['BC']).map((name,i)=>{
+    const y=rule?105+90*i:187;
+    return text(65,y+9,name,sky,26)+flow('M123 '+y+'H581',t,sky)+
+     text(642,y+9,'R',gold,25)+[225,352,479].map(x=>arrow(x,y-5,x,y-45,pink,t,i*.34,4)).join('');
+   }).join('')+text(360,384,rule?'ΔP = 3 |I|² R':'|I| ≈ 24.65 A',mint,35);
+ }
  if(scene.startsWith('loss')){const vals=[['AB','495.96 W',495.96,sky],['BC','19.18 W',19.18,mint],['CD','142.07 W',142.07,sky],['DE','1,675.85 W',1675.85,gold]];return bars(scene==='lossall'?vals:[vals[+scene.at(-1)]],t,1675.85)+(scene==='lossall'?'':text(360,225,'ΔP = 3 |I|² R',mint,36));}
  if(scene==='summary')return text(360,60,'הזנה דו־צדדית',mint,33)+text(360,144,'I₀ = 43.30 A   E → A',gold,34)+text(360,250,'Umin = 398.09 V · C',mint,36)+text(360,352,'ΔP = 2.33 kW',sky,38);
  return backbone(scene,t);

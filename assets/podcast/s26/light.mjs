@@ -60,8 +60,14 @@ export function draw(s,t,images){
  if(s>=577&&s<657||s===1091)return beam(t);
  if(s>=493&&s<577){
  const data=[['E × A','562,500 lm',562500,sky]];
- if(s>=518)data.push(['Φ T','1,373,626 lm',1373626,gold]);
- if(s>=550)data.push(['Φ T / 45','30,525 lm',30525,mint]);
+ if(s>=542)data.push(['Φ T','1,373,626 lm',1373626,gold]);
+ if(s>=563)data.push(['Φ T / 45','30,525 lm',30525,mint]);
+ if(s===518||s===534){
+  return text(360,47,'משטח העבודה',pale,27)+box(93,76,534,75,'#17344d',sky)+text(360,124,'E × A = 562,500 lm',sky,30)+
+   arrow(360,167,360,281,gold,t)+text(229,228,'× 100',gold,30)+
+   text(472,228,s===518?'÷ (k × η%)':'÷ (0.65 × 63)',mint,26)+
+   text(360,347,'Φ T = ?',mint,36)+text(360,405,'שטף האור הדרוש לכל האולם',pale,25);
+ }
  return bars(data,t,1373626);
  }
  if(s<577||s>=1105)return side(s,t);

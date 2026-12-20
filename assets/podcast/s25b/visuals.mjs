@@ -27,18 +27,23 @@ export function crossFeed(t){
 }
 export function ring(t,id){
  const ns={O:[360,57],A:[105,230],B:[360,354],C:[620,230]};
- const flow=['split','ab','cb','oc','loss','heat','c','low','left','right','equal','summary'].includes(id);
+ // Each stage follows the recording, even after a seek directly into a cue.
+ const stage={split:0,oaResult:1,abValues:1,abResult:2,cb:2,cbResult:3,oc:3,ocResult:4,b:4}[id];
+ const flow=stage!==undefined||['ab','loss','heat','c','low','left','right','equal','summary'].includes(id);
  const edges=[['O','A','150 m','113.52 A',sky],['A','B','35 m','10.44 A',sky],['O','C','55 m','268.88 A',mint],['C','B','25 m','105.18 A',mint]];
  let out='';
  edges.forEach(([a,b,L,I,c],i)=>{
   let [x,y]=ns[a],[u,v]=ns[b],X=(x+u)/2,Y=(y+v)/2;
   out+=wire(x,y,u,v);
-  const active=id==='left'?i<2:id==='right'?i>=2:id==='ab'?i===1:id==='cb'?i===3:id==='oc'?i===2:flow;
+  const order=[0,1,3,2][i];
+  const known=stage===undefined||order<stage;
+  const pending=({split:0,abValues:1,cb:3,oc:2})[id]===i;
+  const active=stage!==undefined?known||pending:id==='left'?i<2:id==='right'?i>=2:id==='ab'?i===1:flow;
   if(active)out+=arrow(x+.12*(u-x),y+.12*(v-y),x+.84*(u-x),y+.84*(v-y),c,t,.22*i);
-  out+=box(X-60,Y-25,120,36,'#142d40')+label(X,Y,active?I:L,active?c:pale,24);
+  out+=box(X-60,Y-25,120,36,'#142d40')+label(X,Y,pending?'I'+a+b+' = ?':active?I:L,active?c:pale,23);
  });
  for(const [n,[x,y]] of Object.entries(ns))out+=node(x,y,n,n==='B'&&['low','left','right','equal'].includes(id)?gold:sky);
- out+=label(360,395,id==='low'||id==='equal'?'B · 395.39 V':flow?'שני מסלולים נפגשים ב־B':'מתח מקור O: 400 V',gold,29);
+ out+=label(360,395,stage!==undefined&&stage<4?'חישוב לפי כיוון הזרם בכל קטע':id==='low'||id==='equal'?'B · 395.39 V':flow?'שני מסלולים נפגשים ב־B':'מתח מקור O: 400 V',gold,29);
  return out;
 }
 export function unroll(t){

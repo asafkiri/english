@@ -1,5 +1,5 @@
 import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,vec,bars,ground,lens,highlight} from './board.mjs';
-import rows from './times7.mjs?v=booklet1';
+import rows from './times7.mjs?v=booklet2';
 export {rows};
 export const sections=[[0,'פתיחה'],[95,'א׳'],[374,'ב׳'],[854,'ג׳'],[1196,'סיכום']];
 export const sizes=[[670,596]];
@@ -43,7 +43,7 @@ function ledger(s,t){
 }
 function payback(s,t){
  const cost=30999.38,year=3585.35;
- let out=text(364,47,'השקעה מול חיסכון מצטבר',gold)+path('M87 81V343H681',sky,4)+line(87,136,674,136,gold,4)+text(205,118,'₪ 30,999',gold,28);
+ let out=text(364,47,'השקעה מול חיסכון מצטבר',gold)+path('M87 81V343H681',sky,4)+line(87,136,674,136,gold,4)+text(205,118,s>=586?'₪ 30,999':'C₀ = ?',gold,28);
  if(s>=800)out+=arrow(87,343,637,343-207*year*10/cost,mint,t)+text(257,244,'₪ 3,585 / שנה',mint,25);
  if(s>=833)out+=dot(563,136,pale)+line(563,136,563,344,pale,3,'stroke-dasharray="8 8"')+text(562,389,'8.65',mint);
  return out+text(110,390,'שנים',sky,25);
@@ -62,7 +62,7 @@ function losses(s,t){
  const x=b=>95+536*b,y=p=>355-18*p;
  const curve=(a,b,c)=>path(Array.from({length:101},(_,i)=>(i?'L':'M')+x(i/100)+' '+y(a+b*(i/100)**2)).join(''),c,6);
  const v=x(Math.sqrt(2/7));
- return text(125,38,'kW',sky,23)+path('M95 62V355H668',sky,3)+curve(2,14,gold)+curve(4,7,mint)+text(602,48,'T1',gold)+text(616,132,'T1+T2',mint,26)+dot(v,y(6),pale)+line(v,247,v,355,pale,3,'stroke-dasharray="8 9"')+text(v,399,'β = 0.53452',pale)+text(240,105,'855.24 kVA',sky,32);
+ return text(125,38,'kW',sky,23)+path('M95 62V355H668',sky,3)+curve(2,14,gold)+curve(4,7,mint)+text(602,48,'T1',gold)+text(616,132,'T1+T2',mint,26)+dot(v,y(6),pale)+line(v,247,v,355,pale,3,'stroke-dasharray="8 9"')+text(v,399,s>=990?'β = 0.53452':'β = ?',pale)+text(240,105,s>=997?'855.24 kVA':'S = ?',sky,32);
 }
 export function draw(s,t,images){
  if(s===0)return lens(images[0],670,596,[140,96,524,219],marks(s)[0][1]);

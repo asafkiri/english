@@ -1,5 +1,5 @@
 import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,vec,bars,lens,highlight} from './board.mjs';
-import rows from './times3.mjs?v=booklet1';
+import rows from './times3.mjs?v=booklet2';
 export {rows};
 export const sections=[[0,'פתיחה'],[53,'א׳'],[434,'ב׳'],[674,'ג׳'],[780,'סיכום']];
 export const sizes=[[670,813]];
@@ -7,14 +7,14 @@ export function marks(s){
  const r=s<38?[136,300,98,160]:s<43?[185,399,250,63]:s<95?[286,666,262,25]:s<107?[430,410,188,162]:s<120?[207,410,403,162]:s<149?[120,389,120,181]:s<179?[130,61,395,30]:s<186?[371,93,275,29]:s<236?[80,90,580,69]:s<268?[322,620,326,23]:s<344?[376,185,95,27]:s<434?[124,400,490,166]:s<458?[349,736,213,24]:s<546?[106,211,542,31]:s<674?[256,262,376,35]:[16,760,623,45];
  return [[0,highlight(r)+(s>=53&&s<674?highlight([22,s<434?690:714,603,22]):'')]];
 }
-function comparison(){
+function comparison(s){
  return text(360,50,'חומר הקטע האחרון',gold)+['CD','B min','D (−2)'].map((l,i)=>text(135+222*i,127,l,sky)).join('')+
- [['נחושת','410.35 V','405.03 V'],['חמרן','411.40 V','403.98 V']].map((r,j)=>box(20,155+112*j,680,98)+r.map((l,i)=>text(135+222*i,218+112*j,l,j?mint:gold,34)).join('')).join('');
+ [['נחושת','410.35 V','405.03 V'],['חמרן',s>=635?'411.40 V':'?',s>=640?'403.98 V':'?']].map((r,j)=>box(20,155+112*j,680,98)+r.map((l,i)=>text(135+222*i,218+112*j,l,j?mint:gold,34)).join('')).join('');
 }
 export function draw(s,t,images){
  if(!s)return lens(images[0],670,813,[81,295,560,285]);
  if(s<53)return lens(images[0],670,813,[63,279,590,324],s?marks(s)[0][1]:'');
- if(s>=620&&s<674||s===780||s===790)return comparison();
+ if(s>=620&&s<674||s===780||s===790)return comparison(s);
  if(s>=674){
  const ratio=s===740?1:s===749?1.025:1/1.025;
  return text(360,48,s===740?'זרם קבוע':s===749?'עכבה קבועה':s<709?'המתח עולה · מה יקרה לזרם?':'הספק ומקדם הספק קבועים',gold)+

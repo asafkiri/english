@@ -1,5 +1,5 @@
 import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,vec,bars,lens,highlight} from './board.mjs';
-import rows from './times5.mjs?v=booklet1';
+import rows from './times5.mjs?v=booklet2';
 export {rows};
 export const sections=[[0,'פתיחה'],[173,'א׳'],[407,'ב׳'],[635,'ג׳'],[790,'ד׳'],[1043,'סיכום']];
 export const sizes=[[670,982]];
@@ -29,7 +29,7 @@ function table(s,t){
  return text(360,42,back?'מהמקדם אל היחס':'מהיחס אל המקדם',gold)+path('M116 78V335H642',dim,4)+line(172,131,563,274,sky,6)+text(62,91,'Ksh',sky,26)+text(663,371,'R/X',sky,26)+
  text(101,139,'1.50')+text(101,281,'1.40')+text(172,373,'0.20')+text(563,373,'0.30')+
  (back?arrow(123,y,x,y,gold,t)+arrow(x,y,x,331,gold,t,.6):arrow(x,329,x,y,mint,t)+arrow(x,y,121,y,mint,t,.6))+dot(x,y,gold)+
- (back?'':text(403,97,'1.45868',mint)+text(337,407,'0.241316',mint,28));
+ (back?'':text(403,97,s>=594?'1.45868':'Ksh = ?',mint)+text(337,407,'0.241316',mint,28));
 }
 function impedance(s,t){
  const [r,x]=s<291?[1.28,7.572582]:s<407?[3.291775,10.972582]:[2.285887,9.472582];
@@ -68,7 +68,19 @@ export function draw(s,t,images){
  if(s>=267&&s<291||s>=463&&s<506||s>=851&&s<869)return impedance(s,t);
  if(s>=291&&s<313)return bars([['Q','0.400 mΩ',.4,sky],['T','7.573 mΩ',7.573,gold],['L2','3 mΩ',3,mint],['Σ X','10.973 mΩ',10.973,pale]],t,11);
  if(s>=349&&s<407)return bars([['Σ R','3.292 mΩ',3.292,sky],['T','1.280 mΩ',1.28,gold],['L2','2.012 mΩ',2.012,mint]],t,3.3);
- if(s>=506&&s<550||s>=602&&s<635||s===1054)return bars([['Ik · RMS','26.07 kA',26.07,sky],['√2 × Ik','36.87 kA',36.87,mint],...(s>=602?[['Peak','53.78 kA',53.78,gold]]:[])],t,54);
+ if(s>=506&&s<539){
+  const voltage=s===506?'1.1 × Un':'1.1 × 400 V';
+  return text(360,55,'חישוב זרם קצר יעיל מרבי',gold,31)+
+   text(360,146,voltage,sky,36)+line(120,185,600,185,pale,5)+
+   text(360,250,s===527?'√3 × 9.74449 mΩ':'√3 × |Zₖ|',mint,35)+
+   arrow(360,275,360,339,gold,t)+text(360,398,'Iₖ = ?',gold,32);
+ }
+ if(s===539||s>=602&&s<635||s===1054){
+  const values=[['Ik · RMS','26.07 kA',26.07,sky]];
+  if(s>=602)values.push(['√2 × Ik','36.87 kA',36.87,mint]);
+  if(s>=610)values.push(['Peak','53.78 kA',53.78,gold]);
+  return bars(values,t,54);
+ }
  if(s>=719&&s<790||s===1068)return bars([['A · Ik','13.035 kA',13.035,sky],['A','16 kA',16,mint],['CB · Ik','26.07 kA',26.07,sky],['CB1, CB2','36 kA',36,mint]],t,36);
  if(s>=825&&s<1043&&s!==1006||s===1079)return waves(s,t);
  return route(s,t);

@@ -156,7 +156,7 @@ export function draw(id,t,images){
  if(['intro','given','cost-data','cost-km','prepare','ask-a','ask-b','ask-c'].includes(id))return lens(images[0],...sizes[0],id==='cost-data'||id==='cost-km'?[175,452,516,154]:id.startsWith('ask')?[4,615,692,90]:[6,8,690,157],marks(id)[0][1]);
  if(periodIds.includes(id)||id==='square-intro')return day(id,t);
  if(weekIds.includes(id))return weekly(id,t);
- if(['section-size','rho','density','continuous-area','answer-a'].includes(id))return cross(id,t)+text(360,414,id==='density'||id==='load-check'||id==='answer-a'?'j = 0.891 A/mm²':id==='continuous-area'?'A = 269.9 mm²':'',mint,28);
+ if(['section-size','rho','density','load-check','continuous-area','answer-a'].includes(id))return cross(id,t)+text(360,414,id==='density'||id==='load-check'||id==='answer-a'?'j = 0.891 A/mm²':id==='continuous-area'?'A = 269.9 mm²':'',mint,28);
  if(['kelvin-cost','kelvin-min','balance','kelvin-formula','kelvin-calc','parameters'].includes(id))return kelvin(id,t);
  if(id==='length')return text(360,46,'האורך מכפיל את שתי העלויות',gold,30)+flow('M70 118H340',t,sky)+text(205,96,'15 km',sky,26)+flow('M70 230H650',t,mint)+text(360,207,'30 km',mint,26)+text(360,326,'השקעה × 2  ·  הפסדים × 2',pale,32)+text(360,393,'החתך המיטבי לא משתנה',mint,28);
  if(['current','current-calc'].includes(id))return text(360,42,'שיא · הזנה תלת־מופעית',gold,32)+[0,1,2].map(i=>flow('M90 '+(104+i*63)+'H530',t,[sky,mint,gold][i])).join('')+box(530,75,165,190,'#173448',mint)+text(612,156,'10 MVA',mint,27)+text(612,196,'24 kV',sky,27)+text(360,356,id==='current'?'Imax = ?':'Imax = 240.56 A',mint,37);

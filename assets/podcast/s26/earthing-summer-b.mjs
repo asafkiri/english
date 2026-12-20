@@ -37,16 +37,17 @@ export const rows=[
  r(497,'nine','9 · מוליך PEN','המוליך המשותף עד הפיצול.','scan','part9'),
  r(505,'c','סעיף ג׳ · מתח מגע קטן מ־50 V','נבדוק את מודל הלולאה בהנחה שהחזרה מתבצעת דרך האדמה בלבד.','scan','c'),
  r(522,'parallel','במצב איפוס שלם','הנתיב המתכתי והנתיב דרך הקרקע קיימים במקביל. אין די בנתוני שתי אלקטרודות כדי לחשב מתח מגע כללי.','bank20','scanMetal'),
- r(543,'earthOnly','מודל השאלה · דרך הקרקע','מניחים תקלת מופע לגוף, ללא נתיב מתכתי חוזר. R₀ ו־Rɢ בטור.','bank21','scanGiven'),
- r(563,'current','זרם התקלה','חוק אוהם ללולאה הכוללת את שתי האלקטרודות.','bank21','scanGiven','0'),
- r(591,'touch','מתח המגע','המתח על אלקטרודת המתקן ביחס לאדמה הרחוקה.','bank21','scanThreshold','1'),
+ r(543,'earthOnly','מודל השאלה · דרך הקרקע','מניחים תקלת מופע לגוף, ללא נתיב מתכתי חוזר. R₀ ו־Rɢ בטור.','series','scanGiven'),
+ r(563,'current','זרם התקלה','חוק אוהם ללולאה הכוללת את שתי האלקטרודות.','series','scanGiven','0'),
+ r(591,'touch','מתח המגע','המתח על אלקטרודת המתקן ביחס לאדמה הרחוקה.','series','scanThreshold','1'),
  r(619,'limit','מציבים את תנאי השאלה','נדרש מתח קטן ממש מ־50 V.','graph','scanLess','2'),
  r(637,'multiply','כפל במכנה','המכנה חיובי ולכן כיוון אי־השוויון נשמר.','graph','scanLess','3'),
  r(647,'subtract','מעבירים אגפים','אוספים את האיברים שמכילים את ההתנגדות המבוקשת.','graph','scanLess','4'),
  r(659,'collect','מוציאים גורם משותף','231 פחות 50 שווה 181.','graph','scanLess','5'),
  r(668,'bound','גבול ההתנגדות','הסף 250 מתקבל מכפל 50 ב־5. המקדם 181 מתקבל מחיסור 50 מ־231. מחלקים ב־181 החיובי. נדרש ערך קטן מהגבול, כך שהשוויון עצמו אינו מספיק.','graph','scanThreshold','6'),
  r(677,'round','לא מעגלים כלפי מעלה','הגבול הוא כ־1.3812 Ω. הערך 1.4 Ω כבר עובר את הגבול.','graph','scanThreshold'),
- r(694,'examples','איך ההתנגדות משנה את המתח?','ב־1 Ω מתקבלים 38.5 V; ב־2 Ω מתקבלים 66 V, אף שזרם התקלה קטן.','bank22','scanThreshold'),
+ r(694,'examples','איך ההתנגדות משנה את המתח?','מציבים אוהם אחד ומקבלים 38.5 וולט, מתחת לגבול.','bank21','scanThreshold'),
+ r(701.5,'example-two','הגדלת התנגדות ההארקה','בשני אוהם מתקבלים 66 וולט, אף שזרם התקלה קטן.','bank22','scanThreshold'),
  r(711,'earthRule','כלל 20 אוהם הוא תנאי אחר','התנאי של תקנה 39(ג) בשיטת איפוס אינו תחליף לבדיקת מתח המגע במודל הזה.','bank20','scanGiven',null,earth),
  r(733,'d','סעיף ד׳ · נתק בנקודה A','הנתק מתחת להסתעפות האפס; מעגלי העבודה אינם בהכרח מתנתקים.','scan','d'),
  r(754,'open','הקשר בין PEN לפס ההגנה נקטע','עקבו על התרשים: האפס נשאר מחובר לצרכנים.','bank11','scanA'),
@@ -72,16 +73,28 @@ export const rows=[
 ];
 export const notes=['TN-C-S · איפוס','1–9 · לפי מספור האיור','במודל קרקע בלבד: Rɢ קטן מ־250/181 Ω','נתק ותקלה: 23.1 A, 115.5 V'];
 export const quizzes={open:['האם הנתק ב־A מנתק בהכרח גם את N?','לא','כן','נקודת A נמצאת מתחת להסתעפות N.'],bound:['האם 1.4 Ω עומד בתנאי?','לא','כן','החסם הוא 250/181, כ־1.3812 Ω.'],contrast:['האם 30 mA הוא זרם התקלה בפועל?','לא','כן','זה זרם הפעלה נקוב בדוגמה של מפסק המגן.']};
-function graph(t){
+function series(t,id){
+ const touch=id==='touch';
+ return text(360,50,'לולאת התקלה דרך הקרקע',pale,31)
+  +path('M115 179V111H606V335H115V267',dim,5)
+  +'<circle cx="115" cy="223" r="44" stroke="'+sky+'" fill="none" stroke-width="4"/>'
+  +text(115,234,'∿',sky,39)+text(184,300,'231 V',sky,26)
+  +path('M125 111H606V335H125',mint,4,'pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="'+(1-lerp(t))+'"')
+  +box(269,85,185,52,'#183347',sky)+text(361,121,'R₀ = 5 Ω',sky,29)
+  +box(269,309,185,52,'#183347',touch?gold:mint)+text(361,345,'Rɢ = ?',touch?gold:mint,28)
+  +text(370,227,touch?'Uₜ = If × Rɢ':id==='current'?'If = 231 / (5 + Rɢ)':'R₀ + Rɢ',touch?gold:mint,30)
+  +text(360,407,touch?'מתח המגע על אלקטרודת המתקן':'שתי האלקטרודות בטור',pale,25);
+}
+function graph(t,id){
  const X=r=>80+220*r,Y=v=>352-4*v;
  const lim=250/181;
  const curve=Array.from({length:81},(_,i)=>{const r=i/40;return (i?'L':'M')+X(r)+' '+Y(231*r/(5+r))}).join('');
  let out=line(80,352,650,352,dim,3)+line(80,352,80,50,dim,3)+text(360,410,'Rɢ (Ω)',pale,28)+text(46,38,'Uₜ (V)',pale,22);
  for(const [r,v] of [[0,0],[1,38.5],[lim,50],[2,66]]){
-  out+=line(X(r),352,X(r),Y(v),dim,2,'stroke-dasharray="6 7"')+text(X(r),382,r===lim?'1.381':String(r),r===lim?gold:pale,23);
+  out+=line(X(r),352,X(r),Y(v),dim,2,'stroke-dasharray="6 7"')+text(X(r),382,r===lim?(id==='bound'||id==='round'?'1.381':'?'):String(r),r===lim?gold:pale,23);
  }
  return out+line(80,Y(50),650,Y(50),pink,3,'stroke-dasharray="8 8"')+text(645,Y(50)-15,'50 V',pink,26,'end')
  +path(curve,mint,5,'pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="'+(1-lerp(t))+'"')
  +dot(X(lim),Y(50),gold)+text(X(lim)+12,Y(50)-25,'גבול לא כלול',gold,25)+text(360,35,'מתח המגע עולה עם Rɢ',pale,29);
 }
-export const {marks,draw}=board(7,rows,sizes,regions,{graph,summary:t=>cards([['שיטת ההגנה','TN-C-S'],['גבול במודל הקרקע','Rɢ &lt; 250/181 Ω'],['נתק + תקלת גוף','23.1 A · 115.5 V']],t)});
+export const {marks,draw}=board(7,rows,sizes,regions,{series,graph,summary:t=>cards([['שיטת ההגנה','TN-C-S'],['גבול במודל הקרקע','Rɢ &lt; 250/181 Ω'],['נתק + תקלת גוף','23.1 A · 115.5 V']],t)});

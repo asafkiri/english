@@ -16,7 +16,7 @@ export const rows=[
  r(30.2,'draw','בונים תרשים הזנה','שנאי 630 kVA מזין פס ראשי של 400 V. שלוש הזנות נפרדות יוצאות ממנו ללוחות A, B ו־C.','bus','intro'),
  r(59.5,'loads','נתונים לכל לוח','A ו־C נתונים בהספק פעיל. B נתון בהספק מדומה של 200 kVA.','bus','loads'),
  r(88.3,'a','א׳ · זרם עבודה ובחירת מבטח','מחשבים הספק בביקוש, ממירים להספק מדומה לפי הצורך, ואז לזרם.','scan','a','0','20'),
- r(113,'demand','מקדם ביקוש K אינו מקדם הספק','מקדם הביקוש מפחית את העומס המותקן לערך הנדרש; מקדם הספק הוא היחס בין P ל־S.','bank00','B'),
+ r(113,'demand','מקדם ביקוש K אינו מקדם הספק','מקדם הביקוש מפחית את העומס המותקן לערך הנדרש; מקדם הספק הוא היחס בין P ל־S.','bus','B'),
  r(142.2,'pa','לוח A · הספק בביקוש','מכפילים 150 kW ב־0.7 ומקבלים 105 kW. רק לאחר מכן מחלקים במקדם ההספק.','boardA','A','1:2','6'),
  r(169.1,'ia','לוח A · זרם עבודה','105,000 W חלקי שורש שלוש כפול 400 כפול 0.82. מתקבל 184.82 A.','boardA','A','3','20'),
  r(194.8,'breakerA','לוח A · דירוג מבטח','הדירוג המסחרי הקרוב מלמעלה הוא 200 A.','scan','f200'),
@@ -69,20 +69,22 @@ export const rows=[
 export const notes=['A: 184.82 → 200 A · B: 230.94 → 250 A · C: 475.46 → 500 A','A: 95 mm² · B: 150 mm² · C: 2 × 150 mm²','לוח B: 396.60 V · בהנחת 400 V בפס הראשי','140.07 kvar · 5 × 30 kvar · 63 A · 6 או 10 mm² לפי פריסה'];
 export const quizzes={sb:['האם מחלקים שוב ב־0.8 כדי למצוא S בלוח B?','לא','כן','הנתון המקורי הוא כבר kVA. מכפילים במקדם הביקוש בלבד.'],regroup:['האם פיצול C מחייב בדיקה מחדש גם של A?','כן','לא','מספר הכבלים משתנה ומשפיע על מקדם הקיבוץ המשותף.'],separate:['בקצרה: מה מציבים לחישוב המפל בכבל C אחד?','חצי מהזרם הכולל','גם חצי זרם וגם חצי עכבה','בכל כבל זהה זורם חצי הזרם; משתמשים בעכבת כבל אחד.'],steps:['25 kvar או 30 kvar לכל דרגה?','30 kvar','25 kvar','5 × 25 = 125 kvar, פחות מ־140.07 kvar.'],wireRule:['במה משתמשים לחתך הזנת הקבל לפי תקנה 46(ב)?','זרם הקבל 43.30 A','דירוג הגנת הקצר 63 A','התקנה מבדילה בין זרם הקבל הנקוב להגנת הקצר; יש לבדוק תנאי ההתקנה.']};
 const xs=[130,360,590],labels=['A','B','C'],installed=['150 kW','200 kVA','350 kW'],current=['184.82 A','230.94 A','475.46 A'],breaker=['200 A','250 A','500 A'],colors=[sky,gold,mint];
-function bus(t,mode='base',focus=-1){
+function bus(t,mode='base',focus=-1,id=''){
  let out=box(245,8,230,54,'#183347',sky)+text(360,43,'630 kVA · 22 / 0.4 kV',pale,24)+arrow(360,62,360,95,sky,t,0,5)
-  +line(65,95,655,95,pale,8)+text(360,86,'400 V',gold,21);
+  +line(65,95,655,95,pale,8)+text(452,86,'400 V',gold,21);
  const split=mode==='drop'||mode==='central',cap=mode==='central';
  for(let i=0;i<3;i++){
-  const x=xs[i],c=focus<0||i===focus?colors[i]:dim,txt=mode==='base'?installed[i]:mode==='drop'?(['40 m','60 m','30 m'][i]):current[i];
+  const x=xs[i],c=focus<0||i===focus?colors[i]:dim;
+  const waiting=focus>=0&&(i>focus||i===focus&&(id==='pa'||id==='pc'));
+  const txt=mode==='base'||waiting?installed[i]:mode==='drop'?['40 m','60 m','30 m'][i]:current[i];
   if(split&&i===2){
    out+=path('M'+x+' 95H'+(x-19)+'V245H'+x,c,4)+path('M'+x+' 95H'+(x+19)+'V245H'+x,c,4)
     +arrow(x-19,118,x-19,229,c,t,.2,4)+arrow(x+19,118,x+19,229,c,t,.4,4)+text(x,277,'2 × 237.73 A',c,20);
   }else out+=arrow(x,102,x,245,c,t,.15*i,6);
   const y=split&&i===2?292:254;
   out+=box(x-91,y,182,90,'#183347',c)+text(x,y+35,'לוח '+labels[i],pale,26)+text(x,y+70,txt,c,25);
-  if(mode==='drop')out+=text(x,y+119,['397.47 V','396.60 V','398.25 V'][i],c,24);
-  if(mode==='current')out+=text(x,y+119,breaker[i],c,25);
+  if(mode==='drop')out+=text(x,y+119,'U'+labels[i]+' = ?',c,24);
+  if(mode==='current'&&!waiting)out+=text(x,y+119,id==='ia'?'In = ?':breaker[i],c,25);
  }
  if(cap){
   // Central bank is on the supply bus, not at the downstream loads.
@@ -122,7 +124,7 @@ function stages(t){
 }
 const result=[['מבטחים','200 / 250 / 500 A'],['חתכים','95 / 150 / 2 × 150 mm²'],['מתח מזערי · B','396.60 V'],['קיזוז','5 × 30 kvar · 63 A']];
 export const {marks,draw}=board(6,rows,sizes,areas,null,{
- bus:t=>bus(t),boardA:t=>bus(t,'current',0),boardB:t=>bus(t,'current',1),boardC:t=>bus(t,'current',2),currents:t=>bus(t,'current'),dropPaths:t=>bus(t,'drop'),central:t=>bus(t,'central'),pq,stages,
+ bus:t=>bus(t),boardA:(t,id)=>bus(t,'current',0,id),boardB:(t,id)=>bus(t,'current',1,id),boardC:(t,id)=>bus(t,'current',2,id),currents:t=>bus(t,'current'),dropPaths:t=>bus(t,'drop'),central:t=>bus(t,'central'),pq,stages,
  temperature:t=>cards([['טמפרטורת סביבה','35°C'],['בידוד','90°C'],['מקדם טמפרטורה','1.00']],t),
  tray3:t=>tray(3,t),tray4:t=>tray(4,t),tray9:t=>tray(9,t),
  fail:t=>cards([['זרם טבלה · 300 ממ״ר','553 A'],['אחרי קיבוץ × 0.79','436.87 A'],['דרישת C','475.46 A / 500 A']],t),

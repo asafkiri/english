@@ -1,4 +1,4 @@
-import {build,earth,triangle,keys,bars,arrow,dot,flow,lerp,line,box,text,sky,pink,mint,gold,pale,dim} from './board.mjs';
+import {build,earth,triangle,keys,bars,arrow,dot,flow,lerp,line,box,text,sky,pink,mint,gold,pale,dim} from './board.mjs?v=4';
 const regions={u:[43,40,370,27],z:[286,101,234,113],z1:[286,147,234,24],z2:[286,168,234,24],z3:[286,188,234,24],w:[90,239,606,283],n:[240,389,403,44],tt:[222,412,476,112],A:[387,289,44,45],B:[386,385,45,47],ring:[450,279,75,154],a:[564,56],b:[458,623,352,30],c:[375,652,435,28],d:[219,682,590,30],e:[145,712,662,60]};
 const z=[[2.5,3.5],[.75,1.6],[5.5,-6.3]],u=400/Math.sqrt(3);
 const phases=[0,-120,120].map(deg=>[u*Math.cos(deg*Math.PI/180),u*Math.sin(deg*Math.PI/180)]);
@@ -38,9 +38,18 @@ function sum(t){
  });
  return s+arrow(480,150,x,y,mint,t,3)+text(280,130,'Iₙ',mint,28)+text(356,400,'Iₙ = −126.105 − j27.235 A',mint,28);
 }
-const art={circuit,sum,volts:t=>vectors(t,false),float:(t,id)=>vectors(t,true,id),power:t=>triangle(t,24.2115265,32.6145018,'kVA'),
+function power(t,id){
+ if(id==='cap')return triangle(t,4.194071,-4.804118,'kVA',['P₃','Q₃','S₃'],2);
+ return triangle(t,24.2115265,32.6145018,'kVA',undefined,
+  id==='totals'?1:['reactiveTotal','size'].includes(id)?2:3);
+}
+function keypad(t,id){
+ if(id==='mode')return keys(t,['CMPLX','DEG','ENG → i'],'I₂ = ?');
+ const input=['CMPLX   •   DEG','((400 ÷ √3) ∠ (−120°))','÷ (0.75 + 1.6 i)'];
+ return keys(t,id==='type'?input.slice(0,2):input,id==='format'?'−130.217 + 11.130 i':'I₂ = ?');
+}
+const art={circuit,sum,volts:t=>vectors(t,false),float:(t,id)=>vectors(t,true,id),power,keypad,
  compare:(t,id)=>bars([['Z₁',338.16,'V',pink],['Z₂',64.51,'V',gold],['Z₃',357.17,'V',sky]].slice(0,id==='level1'?1:id==='level2'?2:3),t,385,230.94),
- keypad:t=>keys(t,['CMPLX   •   DEG','((400 ÷ √3) ∠ (−120°))','÷ (0.75 + 1.6 i)'],'−130.217 + 11.130 i'),
  conjugate:t=>{const y=209;return line(38,y,682,y,dim,3)+line(548,29,548,394,dim,3)
  +arrow(548,y,116,y-103,sky,t)+arrow(548,y,116,y+103,mint,t,1.2)
  +text(300,66,'I₂ = −130.217 + j11.130',sky,27)+text(300,376,'I₂* = −130.217 − j11.130',mint,27)
@@ -69,8 +78,9 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(5,r
 300|one|scan|z1|5|3|זרם המופע הראשון|זווית מתח הייחוס אפס. אותה עכבה יכולה להופיע במכנה בכתיב מלבני או קוטבי.
 324|two|scan|z2|6|3|זרם המופע השני|זווית המתח היא מינוס 120 מעלות. מחלקים בכל העכבה שבסוגריים.
 338|three|scan|z3|7|3|זרם המופע השלישי|זווית המתח היא פלוס 120 מעלות. ההיגב כאן שלילי.
-353|mode|keypad|z2|6|3|מחשבון · מספרים מרוכבים במעלות|בדגם fx-991ES PLUS עוברים למצב CMPLX ובוחרים DEG. מקש ENG מכניס את היחידה המדומה.
-382|type|keypad|z2|6|3|מקלידים לדוגמה את ענף 2|יוצאים מהשורש, לוחצים SHIFT ואז מקש הסימן השלילי לזווית. את הסימן של 120 מקלידים בנפרד.
+353|mode|keypad|z2||3|מחשבון · מספרים מרוכבים במעלות|בדגם fx-991ES PLUS עוברים למצב CMPLX ובוחרים DEG. מקש ENG מכניס את היחידה המדומה.
+382|type|keypad|z2|6|3|מקלידים את המונה של ענף 2|יוצאים מהשורש, לוחצים SHIFT ואז מקש הסימן השלילי לזווית. את הסימן של 120 מקלידים בנפרד.
+394|denomInput|keypad|z2|6||מקלידים את העכבה במכנה|מכניסים את הרכיב הממשי והמדומה יחד בסוגריים.
 399|format|keypad|z2|\underline I_2\approx-130.217+j11.130\,\mathrm A||חוזרים לכתיב מלבני|בתפריט SHIFT ואז 2 בוחרים 4 למלבני או 3 לקוטבי. לסכום נוח לקרוא ממשי ומדומה.
 408|addition|sum|n|8:10|3|מחברים ראש לזנב|מחברים את החלקים הממשיים בנפרד ואת המדומים בנפרד. החץ הירוק מחבר את ההתחלה לסוף.
 419|rect|sum|n|11|3|תוצאת החיבור|שני הרכיבים שליליים. החץ השקול פונה שמאלה ולמטה.
@@ -83,8 +93,10 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(5,r
 501|conj|conjugate|z1|13|6|מה עושה הכוכבית?|בזרם הראשון הרכיב המדומה שלילי. בצמוד הוא חיובי. את המתח משאירים ללא שינוי.
 512|real|conjugate|z2|14|6|תיקון לקריינות · זרם והספק|החלק הממשי של הזרם השני נשאר שלילי בצמוד. ההספק הפעיל של הענף דווקא חיובי, כ־12.81 קילוואט.
 522|cap|power|z3|15|6|ענף 3 מקטין את ההספק העיוור|המכפלה השלישית נותנת 4.194 קילוואט ומינוס 4.804 קילו־ואר. מחלקים באלף להמרה לקילו.
-532|totals|power|c|16:19|3|מחברים לפי רכיבים|מחברים את שלושת ההספקים הפעילים ואת שלושת ההספקים העיוורים עם הסימן שלהם.
-545|size|power|c|\begin{gathered}\lvert S\rvert=\sqrt{P^2+Q^2}\\=\sqrt{24.2115^2+32.6145^2}\\\approx40.619\,\mathrm{kVA}\end{gathered}||גודל ההספק המרוכב|הניצבים בקילוואט ובקילו־ואר. אורך היתר בקילו־וולט־אמפר.
+532|totals|power|c|16:17|3|סכום ההספקים הפעילים|מחברים את שלוש התרומות לצלע האופקית בקילוואט.
+539|reactiveTotal|power|c|16:19||מחברים לפי רכיבים|סוכמים את ההספקים העיוורים עם הסימן שלהם. בענף השלישי התרומה שלילית.
+545|size|power|c|\lvert S\rvert=\sqrt{P^2+Q^2}=\sqrt{24.2115^2+32.6145^2}||גודל ההספק המרוכב|הניצבים בקילוואט ובקילו־ואר. אורך היתר בקילו־וולט־אמפר.
+549|apparentPower|power|c|\begin{gathered}\lvert S\rvert=\sqrt{P^2+Q^2}\\=\sqrt{24.2115^2+32.6145^2}\\\approx40.619\,\mathrm{kVA}\end{gathered}||אורך היתר|שומרים את התוצאה המלאה לחישוב מקדם ההספק.
 555|pf|power|c|20:21|6|מבודדים את הקוסינוס|מהגודל של האגף הראשון מתקבל מקדם ההספק. ההספק העיוור הכולל חיובי ולכן המקדם מפגר.
 582|d|circuit|A|||ד׳ · נתק בנקודה A בלבד|המופע הראשון מנותק. עוקבים אחרי החיבור של העומס השני בין המופע השני לאפס.
 599|fixed|circuit|n|22|3|האפס עדיין מחובר|בהזנחת מפל במוליכים, חיבור האפס מחזיק את נקודת הכוכב של העומסים במתח האפס של המקור.

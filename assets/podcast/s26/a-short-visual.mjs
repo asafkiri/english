@@ -33,7 +33,7 @@ function tray(scene,t){
  return o;
 }
 function zboard(scene,t){const stages={grid:[0,.4],transformer:[0,6],rt:[.9375,5.926],zb:[.9375,6.326],zc:[2.594,7.417],cable:[1.657,1.091]};const [R,X]=stages[scene],origin=[152,343],scale=35,x=origin[0]+R*scale,y=origin[1]-X*scale;let o=line(50,343,678,343,dim,3)+line(152,43,152,400,dim,3)+text(653,373,'R',sky,25)+text(129,44,'jX',sky,25)+line(...origin,x,343,sky,5)+line(x,343,x,y,mint,5)+arrow(...origin,x,y,gold,t,.5,6)+text(475,95,'R = '+R.toFixed(3)+' mΩ',sky,28)+text(475,143,'X = '+X.toFixed(3)+' mΩ',mint,28)+text(475,192,'|Z| = '+Math.hypot(R,X).toFixed(3)+' mΩ',gold,27);return o;}
-function peak(t){const pts=[];for(let i=0;i<=200;i++){const sec=i*.00065;const v=45.72*(Math.exp(-sec/(7.417/2.594/(2*Math.PI*50)))-Math.cos(2*Math.PI*50*sec));pts.push([55+i*3.05,236-v*1.9]);}return line(55,236,668,236,dim,3)+line(55,47,55,386,dim,3)+text(68,35,'i(t)',sky,25)+path('M'+pts.map(p=>p.join(' ')).join('L'),mint,4)+text(435,55,'Ish ≈ 61.72 kA',gold,31)+text(360,402,'גל סכמתי · ערך שיא, לא ערך יעיל',pale,25);}
+function peak(scene,t){const pts=[];for(let i=0;i<=200;i++){const sec=i*.00065;const v=45.72*(Math.exp(-sec/(7.417/2.594/(2*Math.PI*50)))-Math.cos(2*Math.PI*50*sec));pts.push([55+i*3.05,236-v*1.9]);}return line(55,236,668,236,dim,3)+line(55,47,55,386,dim,3)+text(68,35,'i(t)',sky,25)+path('M'+pts.map(p=>p.join(' ')).join('L'),mint,4)+text(434,48,scene==='peak'?'Ish ≈ 61.72 kA':scene==='peak-product'?'√2 × 1.35 × 32.33 kA':'Ish = ?',gold,29)+text(360,402,'גל סכמתי · ערך שיא, לא ערך יעיל',pale,25);}
 function busbars(scene,t){let o=text(360,40,'פסי צבירה · קצר תלת־מופעי',sky,30);const X=[190,360,530];for(let i=0;i<3;i++){const x=X[i];o+=box(x-30,95,60,240,'#b18b4b',gold,3)+arrow(x,122,x,286,sky,t,i*.25,6)+text(x,82,'L'+(i+1),pale,25);}
  o+=line(190,353,360,353,mint,3)+line(190,346,190,362,mint,3)+line(360,346,360,362,mint,3)+text(275,384,'15 cm',mint,25)+line(574,95,574,335,sky,3)+line(567,95,581,95,sky,3)+line(567,335,581,335,sky,3)+text(625,373,'100 cm',sky,23);
  if(scene!=='bus')o+=arrow(165,213,84,213,pink,t,.4,9)+arrow(555,213,636,213,pink,t,.7,9)+text(360,420,'F ≈ 447 kgf/m',mint,29);return o;}
@@ -42,6 +42,14 @@ export function drawShort(scene,t,images){
  if(['network','pathA','pathB','pathC','work','six','parallel'].includes(scene))return chain(scene,t);
  if(['tray','conditions','temperature','kt','group','kg','product','divide','threshold'].includes(scene))return tray(scene,t);
  if(scene==='transformer')return box(116,77,488,260,'#16384a',sky)+text(360,151,'uk = 6%',gold,37)+text(360,217,'|ZT| = 6 mΩ',mint,39)+text(360,292,'לפני הפרדת R ו־X',pale,29);
+ if(scene==='loss-parts'||scene==='resistance'){
+  const known=scene==='resistance';
+  return text(360,44,'רכיבי העכבה הטורית של השנאי',pale,28)+
+   arrow(144,337,188,337,sky,t)+arrow(188,337,188,87,mint,t,.45)+arrow(144,337,188,87,gold,t,.9)+
+   text(450,141,'|Z| = 6 mΩ',gold,31)+text(450,218,known?'R = 0.9375 mΩ':'R = ?',sky,31)+
+   text(450,295,'X = ?',mint,31)+
+   text(360,400,known?'X² = |Z|² − R²':'הפסדי נחושת קובעים את ההתנגדות',pale,27);
+ }
  if(['grid','rt','zb','zc','cable'].includes(scene))return zboard(scene,t);
  if(scene==='small')return bars([['120 mm²','332 A',332,pink],['דרישת טבלה','372.18 A',372.18,gold]],t,400);
  if(scene==='table')return bars([['120 mm²','206.01 A',206.01,pink],['150 mm²','237.65 A',237.65,mint],['Ib','230.94 A',230.94,gold]],t,250);
@@ -49,7 +57,7 @@ export function drawShort(scene,t,images){
  if(scene==='ib')return bars([['Ik B','39.72 kA',39.72,mint],['דוגמה','50 kA · 400 V',50,gold]],t,50);
  if(scene==='ic')return bars([['B','39.72 kA',39.72,sky],['C','32.33 kA',32.33,mint],['דוגמה C','36 kA · 400 V',36,gold]],t,40);
  if(scene==='ksh')return line(105,215,615,215,dim,5)+dot(105,215,sky,10)+dot(615,215,sky,10)+dot(360,215,mint,13)+text(105,172,'0.30',sky,30)+text(615,172,'0.40',sky,30)+text(360,172,'0.35',mint,32)+text(105,268,'1.4',sky,31)+text(615,268,'1.3',sky,31)+text(360,268,'1.35',mint,35)+text(360,360,'אינטרפולציה בין שתי שורות',pale,28);
- if(scene==='peak')return peak(t);
+ if(['peak','peak-shape','peak-product'].includes(scene))return peak(scene,t);
  if(scene==='bus'||scene==='force')return busbars(scene,t);
  return text(360,55,'סיכום · מעומס רגיל לקצר',mint,32)+text(360,130,'150 mm² Cu',sky,35)+text(360,205,'A: 11.55 · B: 39.72 · C: 32.33 kA',gold,27)+text(360,295,'Ish = 61.72 kA',pale,35)+text(360,383,'447 kgf/m',mint,36);
 }

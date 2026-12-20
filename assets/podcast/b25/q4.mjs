@@ -2,6 +2,30 @@ import {build,source,cable,cards,bars,arrow,box,dot,flow,gold,ground,lerp,line,m
 const regions={start:[42,42],loads:[103,92,581,287],one:[108,94,575,104],lifts:[108,307,575,41],data:[453,92],a:[553,38],b:[590,30],c:[621,28],d:[652,62],e:[716,26]};
 const med=d=>source('מיתקני חשמל באתרים רפואיים',d);
 const art={
+ supply:(t,id)=>{
+  // The protection described here is on the supply side. The insulation
+  // monitor on the floating secondary is shown separately in the next cue.
+  const peak=id==='inrush',heat=id==='heat';
+  let out=text(360,41,'צד הזינה של השנאי המבדל',pale,29)+
+   text(74,125,'זינה',sky,26)+line(39,175,52,175,sky,6)+
+   flow('M52 175H321',t,sky)+box(142,151,115,48,'#132c40',gold)+
+   line(142,175,257,175,gold,6)+text(199,124,'מבטח',gold,26)+
+   path('M321 175h9a60 60 0 1 0 120 0a60 60 0 1 0-120 0',sky,6)+
+   path('M520 175a60 60 0 1 0-120 0a60 60 0 1 0 120 0',mint,6)+
+   text(424,91,'שנאי',pale,25)+line(520,175,566,175,mint,5)+
+   box(566,136,125,78,'#163a42',mint)+text(628,184,'ציוד',mint,28);
+  if(peak)return out+line(88,376,630,376,pale,3)+
+   path('M88 376H159L172 272L206 318L248 347H630',gold,6,
+    'pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="'+(1-lerp(t,0,3))+'"')+
+   text(167,254,'340 A',gold,28)+text(452,309,'זרם חיבור מרבי',gold,25)+
+   text(360,413,'המחשה ללא קנה מידה',pale,23);
+  if(heat)return out+arrow(423,243,423,301,gold,t)+
+   box(228,310,390,82,'#3a2a20',gold)+text(423,362,'התרעה על התחממות',gold,28);
+  if(id==='protect')return out+arrow(199,205,199,295,gold,t)+
+   box(39,298,320,87,'#3a2a20',gold)+text(199,352,'הגנת קצר בלבד',gold,28)+
+   text(526,350,'בצד הראשוני',sky,26);
+  return out+text(360,304,'שנאי חד־מופעי',pale,26)+text(360,371,'5 kVA     •     22.5 A',sky,31);
+ },
  monitor:(t,id)=>{
   const alarm=id==='alarm',c=alarm?gold:sky;
   // Signal and supply are separate: the first fault raises an alarm, the load stays on.
@@ -34,8 +58,9 @@ const art={
  },
  amps:(t,id)=>bars([['ביקוש',438.41,'A'],['כוונון לדוגמה',500,'A',gold],['כושר נשיאה מתוקן',553.28,'A',mint]].slice(0,({plug:1,rating:2,check:2})[id]??3),t,643,id==='plug'?null:500),
  drop:(t,id)=>bars([['מגבלה',4,'V',gold],['ארבעה כבלים',3.704,'V',mint],['שלושה כבלים',4.05,'V',pink]].slice(0,id==='limit'?1:id==='percent'?2:3),t,5.1,4),
- transfer:t=>{const left=t<2.5,right=t>4;return [150,570].map((x,i)=>{
- const on=i?right:left,c=on?mint:sky;return text(x,37,i?'קו חלופי':'קו מועדף',c,26)+line(x,55,x,165,c)+box(x-72,77,144,53,'#19334b',c)+text(x,112,'מבטח',c,25)+dot(x,165,c)+line(x,165,x+(on?0:61),249,c)+dot(x,249,c)+line(x,249,x,298,c)+text(x-68,220,'K'+(i+1),c,25)+(on?flow('M'+x+' 249V298H360V340',t):'')}).join('')+path('M150 298H570M360 298V340',left||right?mint:pale,4)+text(360,367,'לוח חיוני')+line(54,397,665,397,mint,6)+text(360,183,'שילוב כפול',gold,25)+text(360,225,left?'מועדף':right?'חלופי':'שניהם פתוחים',pale,24)+text(32,407,'PE',mint,22)}
+ transfer:(t,id)=>{
+ const pe=id==='pe',left=pe||t<2.5,right=!pe&&t>4;return [150,570].map((x,i)=>{
+ const on=i?right:left,c=on?mint:sky;return text(x,37,i?'קו חלופי':'קו מועדף',c,26)+line(x,55,x,165,c)+box(x-72,77,144,53,'#19334b',c)+text(x,112,'מבטח',c,25)+dot(x,165,c)+line(x,165,x+(on?0:61),249,c)+dot(x,249,c)+line(x,249,x,298,c)+text(x-68,220,'K'+(i+1),c,25)+(on?flow('M'+x+' 249V298H360V340',t):'')}).join('')+path('M150 298H570M360 298V340',left||right?mint:pale,4)+text(360,367,'לוח חיוני')+line(54,397,665,397,mint,pe?10:6)+(pe?line(54,397,54+611*lerp(t),397,pale,4):'')+text(360,183,pe?'הארקה רציפה':'שילוב כפול',gold,25)+text(360,225,left?'מועדף':right?'חלופי':'שניהם פתוחים',pale,24)+text(32,407,'PE',mint,22)}
 };
 export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(4,regions,String.raw`
 0|intro|transfer|start|||שני קווים, עומס אחד|כשקו אחד מנותק, מי יישא את כל הזרם? זו נקודת המוצא לחישוב הזינה לחדר ניתוח.
@@ -78,15 +103,15 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(4,r
 507|contactor|b00|c|32|feed|ערך מזערי לכל מגען|כל אחד צריך להתאים לפחות ל־438.41 אמפר בתנאי השימוש ובקטגוריית ההפעלה המתאימה.
 520|catalog|b01|c|500\ \mathrm A>438.41\ \mathrm A|feed|דוגמת דירוג|500 אמפר היא בחירה אפשרית. דירוג מגען אינו תחליף להגנה על הכבל.
 534|d|scan|d||transformer|ד׳ · שנאי מבדל 5 קו״א|מפרידים בין צד הזינה לשנאי לבין המעגלים הסופיים ביציאה. לשימוש בטבלה נניח שנאי חד־מופעי.
-545|row|b22|d|5\ \mathrm{kVA}\quad I_n=22.5\ \mathrm A|appendix|התוספת השישית|קוראים בחלק החד־מופעי את שורת 5.0 קו״א. הזרם הנקוב בטבלה הוא 22.5 אמפר.
-554|inrush|b22|d|I_{\rm inrush,max}=340\ \mathrm A|appendix|זרם חיבור קצר בזמן|זהו זרם ההפעלה המרבי של השנאי בטבלה, גודל שונה מזרם הלם של קצר ברשת.
+545|row|supply|d|5\ \mathrm{kVA}\quad I_n=22.5\ \mathrm A|appendix|התוספת השישית|קוראים בחלק החד־מופעי את שורת 5.0 קו״א. הזרם הנקוב בטבלה הוא 22.5 אמפר.
+554|inrush|supply|d|I_{\rm inrush,max}=340\ \mathrm A|appendix|זרם חיבור קצר בזמן|זהו זרם ההפעלה המרבי של השנאי בטבלה, גודל שונה מזרם הלם של קצר ברשת.
 565|examples|scan|d|\mathrm{gL}\ 50\ \mathrm A\quad C63\quad \mathrm{MCCB}\ 70\ \mathrm A|appendix|דוגמאות לחלופות באותה שורה|קוראים את העמודה המתאימה לסוג המבטח. כל חלופה נבחנת בנפרד.
-579|protect|b22|d||transformer|בכניסה · הגנת קצר בלבד|אין להתקין הגנת עומס יתר מנתקת בזינה לשנאי המבדל הרפואי. נדרשות השגחה והתרעה מתאימות.
-591|heat|b20|d||transformer|דיוק חשוב לגבי התחממות|חובה לטפל בהתרעה על עומס וחימום. רציפות הטיפול הרפואי אינה היתר להפעיל ציוד עד שרפה.
+579|protect|supply|d||transformer|בכניסה · הגנת קצר בלבד|אין להתקין הגנת עומס יתר מנתקת בזינה לשנאי המבדל הרפואי. נדרשות השגחה והתרעה מתאימות.
+591|heat|supply|d||transformer|דיוק חשוב לגבי התחממות|חובה לטפל בהתרעה על עומס וחימום. רציפות הטיפול הרפואי אינה היתר להפעיל ציוד עד שרפה.
 598.5|monitor|monitor|d||medical|ביציאה · זינה צפה IT|משגוח הבידוד עוקב אחר מצב הבידוד של הרשת ביחס לאדמה.
 602.9|alarm|monitor|d||medical|התרעה על ירידת בידוד|בתקלה הראשונה המשגוח מתריע באור ובקול והציוד ממשיך לפעול. למעגלים הסופיים יש הגנות משלהם.
 611.7|e|transfer|e||feed|ה׳ · מציירים החלפה|מציירים שני קווים נפרדים. בכל מסלול הגנה ומגען, ומשניהם מגיעים לפס משותף. התרשים עקרוני.
-630|pe|b00|e||feed|משאירים את ההגנה רציפה|כשהקו המועדף מחובר, השני פתוח. מוליך ההגנה נשאר מחובר גם בזמן המעבר.
+630|pe|transfer|e||feed|משאירים את ההגנה רציפה|כשהקו המועדף מחובר, השני פתוח. מוליך ההגנה נשאר מחובר גם בזמן המעבר.
 642|lock|transfer|e||lock|שני שילובים בלתי תלויים|לדוגמה שילוב מכני וחשמלי. פתיחת המגען הפעיל קודמת לסגירת המגען החלופי.
 655|delay|b01|e||feed|מתי מחליפים?|בחוסר מתח או בנפילה מעל 30 אחוז במופע ורק כשהקו האחר תקין. הפרעה קצרה מ־0.6 שנייה או מזמן ההחלפה הנדרש אינה מפעילה החלפה.
 665|pause|transfer|e|0.2\ \mathrm s\;\text{–}\;1.0\ \mathrm s|feed|השהיה בין הפקודות|בין פקודת ניתוק לפקודת חיבור ממתינים 0.2 עד שנייה. תנועת התרשים מואטת להמחשה.
