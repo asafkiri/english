@@ -138,3 +138,18 @@ test('90624 spring A Q8 · pole height, angle, edge illuminance and fifth lamp',
  reveal(925.08,/17\.4/);
  reveal(1072.64,/100\s*(?:lx|לוקס|\\[ ,]\\mathrm\{lx\})/);
 });
+
+test('90624 spring A Q9 · a seek cannot reveal the peak, energies, power factors or compensation in advance',async()=>{
+ const reveal=await lesson(9);
+ reveal(246.24,/250\s*(?:kVA|\\,\\mathrm\{kVA\})/);
+ reveal(274.28,/273\.81/);
+ reveal(377.52,/4,?380/);
+ reveal(501.68,/2,?322\.94/);
+ reveal(537.84,/0\.530350/);
+ reveal(569.76,/0\.8834/);
+ reveal(643.66,/182\.5/);
+ reveal(709.82,/19\.0443/);
+ reveal(782.28,/120\s*(?:kW|\\,\\mathrm\{kW\})/);
+ reveal(841.48,/3,?280/);
+ reveal(870.62,/0\.8161/);
+});

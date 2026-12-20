@@ -571,3 +571,21 @@ link('2025-spring-a-6','qc law existing wanted subtract degrees tan substitute r
  link(q,'current ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'המעגל חד־מופעי וההספק הפעיל ידוע. מאחר שמקדם ההספק אינו נתון, ההצבה עם אחד היא אומדן.');
  link(q,'again againSub actual',7,r`\Delta U_{a\%}=\frac{200\cdot\rho}{A\cdot U_n^2}\sum_{1}^{n}P_i\cdot l_i`,'מציבים מחדש את החתך שנבחר ובודקים את המפל הכולל. הרכיב התגובתי נשאר אפס לפי נתוני השאלה.');
 }
+{
+ const id='2025-spring-a-9';
+ const power=r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
+ const cap=r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`;
+ const active=r`W_{ya}=\sum P_i\cdot t_i`,reactive=r`W_{yr}=\sum Q_i\cdot t_i`;
+ const ratio=r`\tan\varphi_{AV}=\frac{W_{yr}}{W_{ya}}`;
+ link(id,'book polar sin choice voltage size magnitude top firstDiv firstValue lower secondPair divide maximum all cause',6,power,'הזווית מתארת כיוון. אורך הווקטור מתקבל מחלוקת ההספק הפעיל במקדם ההספק.');
+ link(id,'complex',6,r`S=U\cdot I^{*}`,'מכפילים את מתח המופע בצמוד המרוכב של זרם המופע. בשאלה נתון ההספק הפעיל הכולל.');
+ link(id,'derive trig inverse enter tanKey firstP inside stillQ closing',6,power,'השוואת המנות נותנת את ההספק התגובתי כמכפלה של ההספק הפעיל בטנגנס הזווית.');
+ link(id,'zero unityQ supplyPV',6,power,'בזווית אפס משתמשים במנה עם הקוסינוס. את ההספק התגובתי מחשבים בכפל בסינוס, כדי להימנע מחלוקה באפס.');
+ link(id,'lawCap formulaCap knownP old wantedCalc minusQ split subCap capAns',16,cap,'הזווית הראשונה מתארת את המצב הקיים והשנייה את היעד. בסוללה קבועה לאורך יממה מציבים את ההספק הפעיל הממוצע.');
+ link(id,'perPeriod atPeak',16,cap,'לבדיקת כל מקטע בנפרד מציבים את ההספק הפעיל ואת הזווית של אותו מקטע.');
+ link(id,'energy sum readSum w1 w2 w3 w4 timeCheck add total weight gridLaw net1 net2 hoursSun net3 net4 netAdd netResult saved',20,active,'בנוסחאון תקופת החישוב היא שנה. בגרף כאן סוכמים רק את מקטעי היממה.');
+ link(id,'threeRows',20,r`\begin{gathered}${active}\\${reactive}\\${ratio}\end{gathered}`,'מחשבים אנרגיה פעילה ותגובתית על אותו פרק זמן.');
+ link(id,'reactiveLaw firstRule firstQ nextQ otherQ sumQ totalQ qUnchanged gridQ',20,reactive,'כופלים כל הספק תגובתי במשך המקטע שלו בשעות ומחברים את התרומות.');
+ link(id,'ratio nameRatio numerator denominator tanResult recover getAngle resultC oldCalc byEnergy quota net gridRatio gridNum gridDen gridTan gridAngle resultE whyPF goodbye',20,ratio,'במונה אנרגיה תגובתית ובמכנה אנרגיה פעילה באותה נקודת מדידה. את הזווית מחלצים בטנגנס הפוך.');
+ link(id,'average avgLaw avgDiv meanValue mean dailyGoal last',20,r`P_{AV}=\frac{W_{ya}}{t}`,'מחלקים את האנרגיה הפעילה ביממה במספר השעות שלה.');
+}

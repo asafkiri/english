@@ -12,9 +12,9 @@ const paper=JSON.parse(read('content/exams/2025/spring-a.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const app=read('assets/app.js').toString();
-// ffprobe format.duration, in seconds, for the eight 90624 M4A files.
+// ffprobe format.duration, in seconds, for the nine 90624 M4A files.
 // Read the media header in the test so a checkout needs only Node.
-const durations=[1389.692,1191.579,855.238,1703.440,1163.854,898.729,1043.737,1107.360];
+const durations=[1389.692,1191.579,855.238,1703.440,1163.854,898.729,1043.737,1107.360,979.975];
 const render=tex=>katex.renderToString(tex,{displayMode:true,throwOnError:true,strict:'ignore'});
 
 for(const [i,duration] of durations.entries()){

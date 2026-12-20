@@ -7,7 +7,7 @@ export const source=(topic,detail)=>({topic,detail});
 export const cable=detail=>source('העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך',detail);
 export const earth=detail=>source('הארקות ואמצעי הגנה בפני חישמול במתח עד 1,000 וולט',detail);
 // Rectangles measured on 820-pixel previews, in the order of the original paper.
-const dimensions=[[1709,2127],[1706,2338],[1696,1954],[1668,1617],[1679,1658],[1672,1648],[1710,2032],[1696,2243]];
+const dimensions=[[1709,2127],[1706,2338],[1696,1954],[1668,1617],[1679,1658],[1672,1648],[1710,2032],[1696,2243],[1583,2233]];
 export function build(n,regions,script,notes,quizzes,custom,refs={}){
  const H=Math.round(820*dimensions[n-1][1]/dimensions[n-1][0]),regionSets=[];
  regionSets[n-1]=Object.fromEntries(Object.entries(regions).map(([key,rect])=>[key,
