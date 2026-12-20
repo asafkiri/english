@@ -28,7 +28,7 @@ test('Current cancellation, branch losses and larger cross section',()=>{
 test('All recorded exam lessons use continuous playback with three navigation controls',()=>{
  const app=read('assets/app.js');
  const loaders=[...app.matchAll(/'([\d-]+(?:spring|summer)-[ab]-(?:reform-)?\d+)': async \(\) => narratedNetwork/g)].map(m=>m[1]);
- const audioFiles=JSON.parse(read('content/catalog.json')).examLessons.filter(l=>/^(?:2026-(?:spring|summer)-[ab]|2025-summer-[ab]|2025-spring-[ab](?:-reform)?)-\d+$/.test(l.id)).map(l=>l.id);
+ const audioFiles=JSON.parse(read('content/catalog.json')).examLessons.filter(l=>/^(?:2026-(?:spring|summer)-[ab]|2024-summer-b|2025-summer-[ab]|2025-spring-[ab](?:-reform)?)-\d+$/.test(l.id)).map(l=>l.id);
  assert.deepEqual(loaders.sort(),audioFiles.sort());
  const listeners={};
  const node=()=>({children:[],style:{},append(...children){this.children.push(...children)},setAttribute(){}});

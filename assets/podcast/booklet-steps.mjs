@@ -589,3 +589,111 @@ link('2025-spring-a-6','qc law existing wanted subtract degrees tan substitute r
  link(id,'ratio nameRatio numerator denominator tanResult recover getAngle resultC oldCalc byEnergy quota net gridRatio gridNum gridDen gridTan gridAngle resultE whyPF goodbye',20,ratio,'במונה אנרגיה תגובתית ובמכנה אנרגיה פעילה באותה נקודת מדידה. את הזווית מחלצים בטנגנס הפוך.');
  link(id,'average avgLaw avgDiv meanValue mean dailyGoal last',20,r`P_{AV}=\frac{W_{ya}}{t}`,'מחלקים את האנרגיה הפעילה ביממה במספר השעות שלה.');
 }
+
+// Summer B 2024 · 90624 · formulas on the printed February 2026 pages.
+{
+ const paper='2024-summer-b-1';
+ link(paper,'powerEq plugIn work',20,r`I_{\max}=\frac{P_{\max}}{\sqrt{3}\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt{3}\cdot U_n}`,'למנוף יחיד בעבודה נקובה זיהינו את זרם העבודה עם זרם העומס המרבי. ההספק הפעיל נתון, ולכן נשתמש בשבר הראשון.');
+ link(paper,'joule road heatArea',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'ההספק האובד בשלושת המופעים. ההתנגדות היא של מוליך מופע אחד. השטח במכנה.');
+ link(paper,'drop eqDrop check70 check95',6,r`\Delta U=\sqrt{3}\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'רשת תלת־מופעית. בשאלה זו בלבד מזניחים את היגב הכבל ומציבים את זרם ההתנעה. מקדם ההספק בהתנעה הונח כשווה לנתון בשגרה.');
+ link(paper,'percent convert limit percent70 percent95',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'המתח השלוב הוא 400 וולט. כופלים את שני האגפים במתח ומחלקים במאה כדי לבודד את המפל בוולט.');
+ link(paper,'copper hotR coefficient',6,r`\rho_{\rm Cu}=57^{-1}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'זהו ערך הייחוס לנחושת במודל ב־20 מעלות. תיקון הטמפרטורה הוא הקשר הליניארי עם המקדם מסעיף ב׳.');
+ link(paper,'resistance',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum_{i=1}^{n}l_i`,'בקו יחיד בעל חתך אחיד מציבים את אורך הקטע האחד במטרים ואת ההתנגדות הסגולית של הנחושת החמה.');
+ link(paper,'active',6,r`\begin{gathered}I_a=I\cdot\cos\varphi\\\Delta U_{a\%}=\Delta U_{\%}-\Delta U_{r\%}\end{gathered}`,'ברשת תלת־מופעית משתמשים ברכיב הפעיל של זרם הקטע. ללא היגב, כל תקציב המפל זמין לרכיב הפעיל.');
+ link(paper,'fullArea formulaArea',7,r`A=\frac{\sqrt{3}\cdot100\cdot\rho}{\Delta U_{a\%}\cdot U_n}\cdot\sum_{i=1}^{n}I_{ai}\cdot l_i`,'ברשת תלת־מופעית עם חתך אחיד משתמשים בנוסחה לפי זרמי הקטעים. כאן יש איבר יחיד בסכום, ו־15 כפול 400 חלקי 100 הם 60 וולט.');
+}
+{
+ const paper='2024-summer-b-2';
+ const phasor=r`\underline S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
+ link(paper,'sourceP polarForm sourceQ',6,phasor,'הזווית במעלות. כאשר סינוס הזווית הוא אפס משתמשים בביטוי עם ההספק הפעיל.');
+ link(paper,'conjugate',6,r`\underline S=\underline U\cdot\underline I^{*}`,'הזרם מוצמד לפני הכפל במתח של המופע. בהספק כולל מחברים את הספקי המופעים.');
+ link(paper,'groupD angleD angleP angleE complexIn',6,phasor,'מחלצים את הזווית של כל קבוצה בעזרת קוסינוס הפוך ומחברים את ההספקים המרוכבים.');
+ link(paper,'line activeCurrent apparentCurrent amperes resultB',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'הזרם המרבי כאן הוא זרם העבודה של מפלס אחד. המתח הקווי נקוב בוולט ולכן מציבים ואט או וולט־אמפר.');
+ link(paper,'thermal bigger',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'הפסדי ההספק בכבל תלת־מופעי. הזרם מתייחס לכבל עצמו וההתנגדות למוליך אחד.');
+ link(paper,'payback',16,r`\begin{gathered}\Delta W=(\Delta P_1-\Delta P_2)\cdot t\\ C_W=\Delta W\cdot M\end{gathered}`,'הנוסחאון מדגים חיסכון שנתי בסוללת קבלים. כאן נשתמש בקשר בין כמות אנרגיה, מחיר ליחידה וסכום כספי.');
+ link(paper,'cashback',17,r`\begin{gathered}C_{Wn}=\Delta W\cdot M\cdot n\\B=b\cdot Q_C\\C_{Qn}=b\cdot Q_C\cdot\left(1+\frac{K\%}{100}\cdot n\right)\\C_{Wn}=C_{Qn}\end{gathered}`,'הנוסחאות שייכות לסוללת קבלים. לטעינה מיישמים את עקרון השוויון בשורה האחרונה, עם השקעה נתונה וקבועה.');
+ link(paper,'yearEnergy',20,r`\begin{gathered}W_{ya}=\sum_i P_i\cdot t_i\\C_w=\Delta W\cdot M\end{gathered}`,'הביטוי השני עוסק בעלות הפסדי אנרגיה. לטעינה מכפילים את האנרגיה הנמכרת בהפרש התעריפים.');
+ link(paper,'instant sale answerDay',20,r`W_{ya}=\sum_i P_i\cdot t_i`,'הנוסחאון מסכם אנרגיה פעילה לשנה. אותו חיבור של הספק כפול זמן מתאים גם ליממה.');
+}
+{
+ const paper='2024-summer-b-3';
+ const three=r`S=U_{phA}\cdot I_{phA}^{*}+U_{phB}\cdot I_{phB}^{*}+U_{phC}\cdot I_{phC}^{*}`;
+ const single=r`S=U\cdot I^{*}`;
+ link(paper,'full balanced third',4,three,'מניחים עומס מאוזן. שלושת האיברים שווים וכל אחד מתאר שליש מההספק הכולל.');
+ link(paper,'divide star current loadSub loadInput loadResult',4,three,'מציבים 240 וולט כמתח מופע בזווית אפס. מחלקים בשלוש ובמתח המופע ואז לוקחים צמוד של שני האגפים.');
+ link(paper,'edition conjugate flip converted',6,single,'במכפלה מופיע צמוד הזרם. עבור מתח ייחוס ממשי מקבלים את הזרם מחלוקת צמוד הספק המופע במתח.');
+ link(paper,'sign',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'במקרה השראי הזרם מפגר ביחס למתח הייחוס ולכן נבחר הסימן השלילי.');
+ link(paper,'vFormula vSub compareModels',4,three,'בפתרון הראשי משתמשים בזרם עומס קבוע שחושב לפי מתח המופע במקור. במצב הראשון רק זרם זה גורם למפל מתח במוליך המופע.');
+ link(paper,'constant',4,three,'בהרחבה בלבד מניחים הספק קבוע ומחשבים מחדש את הזרם לפי המתח המקומי. לכן לוקחים צמוד של כל המנה.');
+}
+{
+ const paper='2024-summer-b-4';
+ const maximum=r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt{3}\cdot Z_k}`;
+ const transformer=r`\begin{gathered}Z_{TR}=R_{TR}+jX_{TR}\\R_{TR}=\frac{U_{a\%}\cdot U_n^2}{100\cdot S_n}\\X_{TR}=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}\end{gathered}`;
+ const reflected=r`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`;
+ link(paper,'maximum margin bookMax',11,maximum,'בנוסחה לזרם קצר תלת־מופעי מרבי כופלים את המתח הנקוב השלוב ב־1.1. העכבה היא למופע עד נקודת הקצר.');
+ link(paper,'variation',11,r`I_{K3ph}=\frac{U_n}{\sqrt{3}\cdot Z_K}`,'זו הנוסחה במתח הנקוב. לחישוב המרבי עוברים לנוסחה הכוללת את המקדם 1.1 באותו עמוד.');
+ link(paper,'maxA subA brackets divideA',11,maximum,'בנקודה A המתח 22 קילו־וולט ועכבת הרשת והשנאי בטור באוהם. הזרם מתקבל בקילו־אמפר.');
+ link(paper,'subB ansB',11,maximum,'בנקודה B המתח 400 וולט. במצב רגיל מחברים את עכבת המקור המשוקפת ועכבת הענף הראשון במילי־אוהם.');
+ link(paper,'subC',11,maximum,'מוסיפים לעכבה המשותפת את העכבה השקולה של שני הענפים במקביל. המתח 400 וולט והעכבות במילי־אוהם.');
+ link(paper,'totalAll',11,maximum,'תחילה מוצאים את הזרם הכולל עם שלושה ענפים במקביל אחרי העכבה המשותפת. אחר כך מחשבים את חלקו של המתג.');
+ link(paper,'gridPower',12,r`S_K=\sqrt{3}\cdot U_K\cdot I_K`,'בנוסחה התלת־מופעית מציבים מתח שלוב וזרם קו. הספק הקצר של הרשת כבר נתון באיור.');
+ link(paper,'larger',11,maximum,'גם לאחר השיקוף יש להוסיף את עכבת ענף החלוקה. משווים את היחס בין המתח לעכבה בכל נקודה.');
+ link(paper,'gridFormula gridSub gridX',12,r`X_s=\frac{U_n^2}{S_k}`,'מתח הפס 22 קילו־וולט. במכנה הספק הקצר של הרשת, 500 מגה־וולט־אמפר. במודל היגבי בלבד כותבים את העכבה כיחידה המדומה כפול ההיגב.');
+ link(paper,'transformer txRules txR txX txValue series',12,transformer,'בשנאי הראשי מציבים 2 ו־15 כאחוזים עם 100 במכנה, מתח 22 קילו־וולט והספק נקוב 34 מגה־וולט־אמפר. את היגב הרשת מוסיפים בטור.');
+ link(paper,'firstTx branch1 branch2 branch3',12,transformer,'מחשבים בכל ענף את שני הרכיבים בצד של 0.4 קילו־וולט. ממירים מאוהם למילי־אוהם בכפל באלף, ואז מוסיפים את עכבת הקו המשוקפת.');
+ link(paper,'reflect coef factor common',13,reflected,'במונה מתח נקודת הקצר, 0.4 קילו־וולט. במכנה מתח הייחוס המקורי, 22 קילו־וולט. הכפל הנוסף באלף הוא להמרת אוהם למילי־אוהם.');
+ link(paper,'lineData lineSub',13,r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\\Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2\end{gathered}`,'מכפילים את ההתנגדות וההיגב לקילומטר באורך הקו בקילומטרים. משקפים את שני הרכיבים יחד וממירים למילי־אוהם.');
+ link(paper,'thermalRule energy equate limit limitSub limitValue',14,r`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`,'הנוסחה המודפסת עוסקת בשטח חתך. מכאן נובע הקשר התרמי בין ריבוע הזרם לזמן. בפתרון הבחינה מיישמים את הקשר להערכת עמידות המתג לפי הדירוג הנתון.');
+}
+{
+ const paper='2024-summer-b-5';
+ const power5=r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
+ const capacitor5=r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`;
+ const current5=r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`;
+ link(paper,'bookS polarP size choose testFour zoomPeak frac answerPeak other1 other3 other4 answerA trap',6,power5,'את גודל ההספק המדומה מחשבים מההספק הפעיל וממקדם ההספק של אותה מדרגה.');
+ link(paper,'conjugate',6,r`\begin{gathered}S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ\\S=U\cdot I^*\end{gathered}`,'שתי שורות ההספקים. הכוכבית מסמנת את הצמוד המרוכב של הזרם.');
+ link(paper,'individual angle nightQ qInput qAnswer qSecond qThird qFourth',6,power5,'משווים את שני הגדלים ומכפילים בסינוס הזווית כדי לבודד את ההספק העיוור.');
+ link(paper,'again complex newS afterFormula squareRoot peakNew verifyOther answerD proofPeak reviewAnswer',6,power5,'היתר מחושב משני הניצבים. אחרי הפיצוי מחליפים את ההספק העיוור המקורי בהפרש בינו לבין הספק הסוללה.');
+ link(paper,'activeDay sumP dayOnly area p1 p2 p3 allP answerB',20,r`W_{ya}=\sum P_i\cdot t_i`,'בפתרון מסכמים לתקופה של יממה ומסמנים את האנרגיה הפעילה היומית באות W עם אינדקס P.');
+ link(paper,'estimate averageInput mean',20,r`P_{AV}=\frac{W_{ya}}{t}`,'במקום שנה משתמשים ביממה אחת, ולכן מחלקים את האנרגיה היומית ב־24 שעות.');
+ link(paper,'average back reverse checked reason',20,r`\tan\varphi_{AV}=\frac{W_{yr}}{W_{ya}}`,'לוקחים את האנרגיה העיוורת ואת האנרגיה הפעילה מאותה יממה. לאחר הפיצוי מפחיתים את אנרגיית הקבלים במונה.');
+ link(paper,'dailyP',20,r`\begin{gathered}P_{AV}=\frac{W_{ya}}{t}\\\tan\varphi_{AV}=\frac{W_{yr}}{W_{ya}}\end{gathered}`,'את שני היחסים מחשבים לאותה יממה כדי להתאים את נוסחת הפיצוי ליעד היומי.');
+ link(paper,'capLaw combine dailyCap denominator energyMix numerator capInput answerC',16,capacitor5,'ליעד יומי מציבים את ההספק הפעיל הממוצע ואת טנגנס הזווית הממוצעת לפי עמ׳ 20.');
+ link(paper,'needQ qArea qSum wq',20,r`W_{yr}=\sum Q_i\cdot t_i`,'כאן הסכום הוא ליממה. בפתרון האינדקס Q מציין את האנרגיה העיוורת.');
+ link(paper,'fixedQ keepP cut nightFix',16,capacitor5,'הספק הסוללה הוא ההפרש בין ההספק העיוור לפני הפיצוי ואחריו. הסוללה קבועה, ולכן מחסרים אותו ערך בכל מדרגה.');
+ link(paper,'heating heat square',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'הפסדי הספק ברשת תלת־מופעית. אותו זרם אפקטיבי עובר בכל אחד משלושת מוליכי המופע.');
+ link(paper,'current imaxP imaxU iInput iAnswer samePF',20,current5,'בסעיף ה׳ בלבד מקדם ההספק אחיד בכל השעות. המתח הנקוב הוא המתח השלוב של הרשת.');
+ link(paper,'eqTime whySquare future',20,r`T_{\max}=\frac{\sum I_i^2\cdot t_i}{I_{\max}^2}=\frac{\sum S_i^2\cdot t_i}{S_{\max}^2}`,'זהו זמן שקול להפסדים. העומסים נכנסים בריבוע ומשך הפעולה מופיע בחזקה הראשונה.');
+ link(paper,'lossTime',20,r`\begin{gathered}T_{\max}=\frac{\sum P_i^2\cdot t_i}{P_{\max}^2}\\T_V=\frac{W_{ya}}{P_{\max}}\end{gathered}`,'במקדם הספק אחיד משתמשים בנוסחה העליונה להפסדים. התחתונה מבטאת זמן ניצול השיא עבור אנרגיה פעילה.');
+ link(paper,'dailyT annual yearT fullT tInput tDen',20,r`T_{\max}=\frac{\sum P_i^2\cdot t_i}{P_{\max}^2}`,'הנוסחה מתאימה למקדם הספק אחיד. מכפילים ב־365 כי הנחנו שהגרף היומי חוזר בכל יום בשנה.');
+ link(paper,'kelvin kelvinTop kelvinBottom hundred areaInput areaAnswer',20,r`A=\sqrt{\frac{3\cdot I_{\max}^2\cdot100\cdot\rho\cdot T_{\max}\cdot M}{K\%\cdot x}}`,'מציבים את נתוני השאלה, כולל ההתנגדות הסגולית אחת חלקי 37 ושיעור הריבית והפחת באחוזים.');
+ link(paper,'standard choices compareCosts',20,r`\begin{gathered}C_W=\Delta W\cdot M\\C_W=3\cdot I_{\max}^2\cdot\rho\cdot\frac{l}{A}\cdot T_{\max}\cdot M\end{gathered}`,'מחשבים את עלות ההפסדים לקילומטר ומוסיפים 10% ממחיר ההקמה לקילומטר עבור כל חתך בנפרד.');
+}
+{
+ const paper='2024-summer-b-6';
+ const optimum=r`\beta_{\eta\max}=\sqrt{\frac{\Delta P_{fe}}{\Delta P_{cun}}}`;
+ const loss=r`\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{CU}`;
+ const s=r`S=U\cdot I^*`;
+ const angle=r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
+ const amps=r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`;
+ const cap=r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`;
+ const uRatio=r`Q'_C=Q_C\cdot\left(\frac{U'}{U_n}\right)^2`;
+ const tr=r`\begin{aligned}Z_{TR}&=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}\\ R_{TR}&=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}\\ X_{TR}&=\sqrt{Z_{TR}^2-R_{TR}^2}\end{aligned}`;
+ link(paper,'noI',24,r`Y_T=\frac{I_0}{U_{ph}}=\frac{I_{0\%}\cdot S_n}{100\cdot U_n^2}`,'שורת מתירות השנאי דורשת את זרם הריקם או את אחוזו.');
+ link(paper,'omit',24,r`\begin{gathered}G_T=\frac{\Delta P_{Fe}}{U^2}\\B_T=\sqrt{Y_T^2-G_T^2}\end{gathered}`,'ההפסד הפעיל ידוע. מתירות ענף הריקם חסרה ולכן רכיב המגנוט מוזנח בהנחה.');
+ link(paper,'instant formula root ratio place sqrtKey beta',21,optimum,'מקדם העמסה לנצילות מרבית של שנאי אחד מבחינת הפסדי הספק. שני ההפסדים באותן יחידות.');
+ link(paper,'equal verify check',24,loss,'בהעמסה המתאימה לנצילות מרבית שני המחוברים בהפסדי השנאי שווים.');
+ link(paper,'general conjugate',6,s,'הכוכבית מציינת צמוד מרוכב של הזרם. מחברים את ההספקים של שלושה מופעים מאוזנים.');
+ link(paper,'threePhase mode magnitude active second third',20,amps,'קשר הגודל התלת־מופעי בשורת זרם השיא. מעבירים את המכנה לאגף השני ומיישמים לכל לוח בעומס הנתון.');
+ link(paper,'polarForm polar rect reactive sumP sumQ',6,angle,'זווית חיובית לעומס השראתי. כפל הגודל בקוסינוס נותן את הרכיב הפעיל, ובסינוס את העיוור.');
+ link(paper,'direct slope tangent tValue',16,cap,'הטנגנס הרצוי קובע את יחס ההספקים בצד הגבוה. את הקיזוז בצד הנמוך מוצאים לאחר הכללת השנאי.');
+ link(paper,'current',20,amps,'הגודל המדומה לאחר הפיצוי הוא היתר במשולש החדש. המתח הקווי נשאר קבוע.');
+ link(paper,'lossChange feedback balancePower unknown highReady after return result',24,loss,'ריבוע ההעמסה נקבע מההספק המדומה שעל השנאי לספק אחרי הפיצוי. רכיב ההיגב מחושב בנפרד מעמ׳ 12.');
+ link(paper,'factors impedances qDerive',12,tr,'עכבה, התנגדות והיגב בשנאי. מכפילים כל צלע בשלוש פעמים ריבוע הזרם הנקוב כדי לעבור להספק תלת־מופעי.');
+ link(paper,'qFormula qPercent qInput qRated',12,tr,'פיתוח מעכבת השנאי. הגודל הטורי בזרם נקוב הוא מתח הקצר באחוזים כפול ההספק הנקוב חלקי מאה.');
+ link(paper,'collect kRule kInput kValue develop expand constant repeat same laterD',24,loss,'פיתוח אלגברי עם היגב השנאי מעמ׳ 12 ויעד הפיצוי מעמ׳ 16. הסימונים K ו־D הוגדרו עבור השאלה.');
+ link(paper,'subtract plug ready allNeeded totalLater',16,cap,'בצד הנמוך המכפלה הראשונה היא ביקוש הלוחות העיוור והשנייה היא השארית X שחושבה ממאזן הצד הגבוה.');
+ link(paper,'boundary end',6,angle,'מהיחס בין ההספק הפעיל לגודל ההספק המדומה מוצאים את מקדם ההספק בכניסה לשנאי.');
+ link(paper,'printed square isolate invert ratedInput nominal ceiling larger returnRated recapRated threshold',16,uRatio,'הגרש מציין את מתח העבודה ואת ההספק בפועל. מבודדים את ההספק הנקוב לפי ריבוע יחס המתחים.');
+}
