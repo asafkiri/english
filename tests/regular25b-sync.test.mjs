@@ -1,0 +1,113 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {locate} from '../assets/podcast/player.mjs';
+
+// Timestamps are relative to the original 90624 Spring B recordings. Inspect the
+// settled illustration too: pause, seek and reduced motion may bypass animation.
+const tracks=new Map();
+for(const n of [1,2,3,4,5,6,7,9]){
+ const {rows,draw}=await import('../assets/podcast/b25/q'+n+'.mjs');
+ const at=t=>rows[locate(rows,t)];
+ const diagram=(t,settled=false)=>draw(at(t)[1],settled?60:t-at(t)[0],['scan.webp']);
+ const before=(second,re)=>{
+  for(const [s,key,title,caption,formula] of rows){
+   if(s>=second)break;
+   const frame=diagram(s,true).replace(/<[^>]*>/g,' ');
+   assert.doesNotMatch([frame,title,caption,formula].join(' '),re,'Q'+n+' '+key+' at '+s+' s');
+  }
+ };
+ tracks.set(n,{at,diagram,before});
+}
+test('90624 B1 · breaker choice precedes comparison of corrected cable ratings',()=>{
+ const {before,diagram}=tracks.get(1);
+ before(378.3,/39\.13/);
+ before(395.5,/51\.87/);
+ before(594.2,/61\.91/);
+ assert.doesNotMatch(diagram(236,true),/51\.87/);
+ assert.match(diagram(247),/32 A/);
+ assert.match(diagram(252),/40 A/);
+ assert.match(diagram(380),/39\.13 A/);
+ assert.match(diagram(396),/51\.87 A/);
+});
+test('90624 B2 · convert reactance units, then add drops before the voltage at C',()=>{
+ const {before,diagram}=tracks.get(2);
+ before(802.3,/387\.68/);
+ assert.match(diagram(702),/0\.1 Ω\/km/);
+ assert.match(diagram(710),/0\.0001 Ω\/m/);
+ assert.match(diagram(797),/12\.321 V/);
+ assert.match(diagram(805),/387\.68/);
+});
+test('90624 B3 · impedance reflection precedes the six parallel conductors',()=>{
+ const {diagram,before}=tracks.get(3);
+ before(823.4,/0\.32588/);
+ for(const second of [790,804,817,822,830,836]){
+  const svg=diagram(second,true);
+  assert.match(svg,/400 \/ 33 000/);
+  assert.doesNotMatch(svg,/240 mm|שישה מוליכים/);
+ }
+ assert.match(diagram(821),/1000.*mΩ/);
+ assert.match(diagram(828),/0\.32588 mΩ/);
+ assert.match(diagram(858),/שישה מוליכים/);
+});
+test('90624 B4 · audible and visual alarm with supply maintained',()=>{
+ const {before,diagram}=tracks.get(4);
+ before(345,/553\.28/);
+ assert.match(diagram(601.7),/משגוח בידוד/);
+ assert.doesNotMatch(diagram(601.7,true),/התראה באור ובקול/);
+ for(const t of [603,605,610.8]){
+  const svg=diagram(t);
+  assert.match(svg,/משגוח בידוד/);
+  assert.match(svg,/התראה באור ובקול/);
+  assert.match(svg,/בפעולה/);
+ }
+});
+test('90624 B5 · impedance triangle at 50 Hz before the current vectors',()=>{
+ const {before,diagram}=tracks.get(5);
+ before(263.8,/7\.78707/);
+ for(const t of [242,252,264.5]){
+  const svg=diagram(t,true);
+  assert.match(svg,/R = 4\.6/);
+  assert.match(svg,/6\.28319/);
+  assert.match(svg,/\|Z\|/);
+  assert.doesNotMatch(svg,/120°|7\.53982/);
+ }
+ assert.match(diagram(264.5),/7\.78707/);
+ assert.match(diagram(269),/53\.7917°/);
+ assert.match(diagram(680),/7\.53982/);
+});
+test('90624 B6 · direct and star starting line currents are distinct from winding current',()=>{
+ const {diagram,before}=tracks.get(6);
+ before(573.9,/195\.57/);
+ assert.match(diagram(480),/52\.11 A/);
+ assert.match(diagram(569),/586\.71 A ÷ 3/);
+ assert.match(diagram(575),/195\.57 A/);
+ for(const t of [556,563,569,575,586])assert.doesNotMatch(diagram(t,true),/52\.11/);
+});
+test('90624 B7 · measuring transformers and resistor branch are shown in context',()=>{
+ const {before,diagram}=tracks.get(7);
+ before(1277,/3\.33 A/);
+ assert.match(diagram(735),/200 \/ 5/);
+ assert.match(diagram(735),/750 \/ 5/);
+ for(const t of [1180,1191,1196,1201]){
+  const svg=diagram(t,true);
+  assert.doesNotMatch(svg,/נקודת אפס מבודדת/);
+  assert.match(svg,/R = 42 Ω/);
+  assert.match(svg,/98\.97 A/);
+ }
+ assert.match(diagram(1197),/קיבול הכבלים/);
+});
+test('90624 B9 · stay on panel 1 through reactive power, then compare the other panels',()=>{
+ const {at,diagram,before}=tracks.get(9);
+ before(514,/95\.896|66\.932/);
+ assert.match(diagram(505),/306 kW/);
+ assert.doesNotMatch(diagram(505,true),/189\.642/);
+ for(const t of [509,511,513.8]){
+  assert.equal(at(t)[7],'one');
+  assert.match(diagram(t),/189\.642/);
+  assert.match(diagram(t),/kvar/);
+ }
+ assert.equal(at(514.2)[7],'loads');
+ assert.match(diagram(515),/95\.896/);
+ assert.match(diagram(520),/592\.469/);
+ before(660,/392\.47/);
+});

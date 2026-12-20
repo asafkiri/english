@@ -405,17 +405,18 @@
   async function narratedNetwork(article, launch) {
     const existing = article.querySelector('#network-listening');
     if (existing) { existing.scrollIntoView({block:'start'}); return; }
-    const {networkLesson, controls} = await import('./podcast/spring26-network.mjs?v=4');
+    const {networkLesson, controls} = await import('./podcast/spring26-network.mjs?v=5');
     if (!article.isConnected) return;
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=22')).guide(article,n,season,term,Number(year),id);
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=23')).guide(article,n,season,term,Number(year),id);
     if (!article.isConnected) return;
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=9');
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=10');
     if (!article.isConnected) return;
     track.bookletStep = phase => bookletStep(id,phase);
-    const parts = [{file:'audio/exams/'+id+'.m4a', title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track}];
+    const audioVersion = ['2025-spring-b-reform-6','2026-spring-a-4','2026-spring-a-7'].includes(id) ? '?v=2' : '';
+    const parts = [{file:'audio/exams/'+id+'.m4a'+audioVersion, title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
     const box = launch.nextElementSibling;
     stopListening = setupPodcast(box, id, parts);
@@ -1315,7 +1316,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline } = await import('./podcast/player.mjs?v=10');
+        const { mount, timeline } = await import('./podcast/player.mjs?v=11');
         if (revision !== request) return;
         const track = parts[part].track ?? await timeline(parts[part].art);
         if (revision !== request || !el.isConnected) return;

@@ -9,8 +9,9 @@ function chain(scene,t){
  let o=text(75,49,'22 kV',sky,26)+text(311,49,'400 V',sky,26)+text(646,49,'400 V',sky,26)+line(30,157,675,157,dim,4)+line(88,108,88,208,sky,5)+line(310,108,310,208,sky,5)+line(645,108,645,208,sky,5)+fuse(122,157,gold)+fuse(269,157,gold);
  o+=`<circle cx="180" cy="157" r="31" stroke="${sky}" stroke-width="4" fill="none"/><circle cx="213" cy="157" r="31" stroke="${sky}" stroke-width="4" fill="none"/>`;
  [88,310,645].forEach((x,i)=>o+=text(x,246,['A','B','C'][i],sky,32));o+=text(195,103,'1.6 MVA',pale,25)+text(477,92,'6 × 85 m',gold,27);
- if(scene==='six'||scene==='work'||target===2){for(let i=0;i<6;i++){let y=125+i*13;o+=path(`M310 157L326 ${y}H627L645 157`,scene==='pathC'?mint:sky,2);}}
+ if(scene==='parallel'||scene==='six'||target===2){for(let i=0;i<6;i++){let y=125+i*13;o+=path(`M310 157L326 ${y}H627L645 157`,scene==='pathC'?mint:sky,2);}}
  if(target>=0){const x=[88,310,645][target];o+=flow(`M30 157H${x}`,t,mint)+path(`M${x} 157l-10 14 13 4-10 17 13 4-12 28`,pink,4)+ground(x,224)+text(x,290,'Ik',pink,28);}
+ if(scene==='parallel')o+=text(360,350,'1,385.64 A ÷ 6',mint,36);
  if(scene==='work'||scene==='six')o+=text(360,350,scene==='six'?'Ib = 230.94 A לכל כבל':'I = 1385.64 A',mint,36);
  if(target>=0)o+=text(360,360,['רשת בלבד','רשת + שנאי','רשת + שנאי + כבלים'][target],mint,31);
  if(scene==='network')o+=text(360,360,'שלוש נקודות לבדיקת קצר',mint,32);
@@ -20,7 +21,12 @@ function tray(scene,t){
  let o=box(35,74,650,166,'#3e3b34',gold)+text(360,47,'90°C · 50°C',gold,29);
  for(let i=0;i<6;i++){let x=88+i*108;o+=dot(x,158,'#122b3f',43)+`<circle cx="${x}" cy="158" r="42" stroke="${sky}" stroke-width="3" fill="none"/>`;[0,1,2].forEach(j=>o+=dot(...polar(x,158,18,j*120+90),gold,9));}
  for(let i=0;i<12;i++)o+=line(35+i*55,250,35+i*55+20,250,dim,6);
- if(scene==='kt')o+=text(360,330,'C₁ = 0.85',mint,41);
+ if(scene==='conditions')o+=text(360,326,'35°C → 50°C',mint,34)+text(360,384,'שישה כבלים יחד',pale,27);
+ else if(scene==='temperature')o+=text(360,319,'סביבה 50°C · בידוד 90°C',sky,30)+text(360,386,'C₁ = ?',mint,34);
+ else if(scene==='group')o+=text(360,319,'שורה 4 · שישה כבלים',sky,30)+text(360,386,'C₄ = ?',mint,34);
+ else if(scene==='product')o+=text(360,330,'C₁ × C₄ = 0.85 × 0.73',mint,36);
+ else if(scene==='divide')o+=text(360,330,'Iz ≥ Ib / (C₁ × C₄)',mint,36);
+ else if(scene==='kt')o+=text(360,330,'C₁ = 0.85',mint,41);
  else if(scene==='kg')o+=text(360,330,'C₄ = 0.73',mint,41);
  else if(scene==='threshold')o+=text(360,330,'230.94 / 0.6205 = 372.18 A',mint,32);
  else o+=text(360,330,'6 כבלים · שכבה אחת',mint,34);
@@ -33,10 +39,11 @@ function busbars(scene,t){let o=text(360,40,'פסי צבירה · קצר תלת�
  if(scene!=='bus')o+=arrow(165,213,84,213,pink,t,.4,9)+arrow(555,213,636,213,pink,t,.7,9)+text(360,420,'F ≈ 447 kgf/m',mint,29);return o;}
 export function drawShort(scene,t,images){
  if(scene.startsWith('paper:'))return paper(scene.slice(6),images);
- if(['network','pathA','pathB','pathC','work','six'].includes(scene))return chain(scene,t);
- if(['tray','kt','kg','threshold'].includes(scene))return tray(scene,t);
+ if(['network','pathA','pathB','pathC','work','six','parallel'].includes(scene))return chain(scene,t);
+ if(['tray','conditions','temperature','kt','group','kg','product','divide','threshold'].includes(scene))return tray(scene,t);
  if(scene==='transformer')return box(116,77,488,260,'#16384a',sky)+text(360,151,'uk = 6%',gold,37)+text(360,217,'|ZT| = 6 mΩ',mint,39)+text(360,292,'לפני הפרדת R ו־X',pale,29);
  if(['grid','rt','zb','zc','cable'].includes(scene))return zboard(scene,t);
+ if(scene==='small')return bars([['120 mm²','332 A',332,pink],['דרישת טבלה','372.18 A',372.18,gold]],t,400);
  if(scene==='table')return bars([['120 mm²','206.01 A',206.01,pink],['150 mm²','237.65 A',237.65,mint],['Ib','230.94 A',230.94,gold]],t,250);
  if(scene==='ia')return bars([['Ik A','11.55 kA',11.55,mint],['דוגמה','12.5 kA · 22 kV',12.5,gold]],t,12.5);
  if(scene==='ib')return bars([['Ik B','39.72 kA',39.72,mint],['דוגמה','50 kA · 400 V',50,gold]],t,50);

@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {locate} from '../assets/podcast/player.mjs';
+import * as core from '../assets/podcast/s25a/core.mjs';
+import * as barn from '../assets/podcast/s25b/barn.mjs';
+import * as neutral from '../assets/podcast/s25b/neutral.mjs';
+import * as ring from '../assets/podcast/s25b/ring.mjs';
+import * as generator from '../assets/podcast/s25b/generator.mjs';
+import * as tap from '../assets/podcast/s25b/tap.mjs';
+import * as short from '../assets/podcast/s25b/short.mjs';
+import * as coil from '../assets/podcast/s25b/coil.mjs';
+import * as lighting from '../assets/podcast/s25b/lighting.mjs';
+
+const at=(track,t)=>track.rows[locate(track.rows,t)];
+const frame=(track,t,elapsed=60)=>track.draw(at(track,t)[1],elapsed,['scan.webp']);
+
+// Times independently sampled from the published AAC files, in seconds.
+test('Summer 2025 · the spoken exercise continues until the next topic begins',()=>{
+ for(const [track,points] of [
+  [core,[[1016,'alternate'],[1025,'max'],[1034,'max'],[1038,'c'],[1051,'ring']]],
+  [barn,[[708,'ratingBarn'],[729.3,'barnI'],[739,'barnI'],[745,'resistance'],[769,'balanced'],[800,'drop']]],
+  [neutral,[[851.1,'disconnected'],[858,'disconnected'],[867,'d'],[900,'tt']]],
+  [ring,[[177,'setup'],[188,'a'],[229,'loads'],[242,'complex'],[251,'givenA'],[266,'aLoad'],[282,'ampsA']]],
+  [generator,[[257,'sumPQ'],[280,'connection'],[627.8,'insulation'],[641,'insulation'],[645,'e'],[669,'breaker'],[696,'duration']]],
+  [tap,[[770,'rating'],[779,'d'],[821,'e'],[868,'transfer'],[891,'pe'],[899,'summary'],[908,'summary']]],
+  [short,[[839,'closed'],[850,'e'],[1006,'natural'],[1015,'excitation'],[1034,'bands'],[1045,'bands'],[1048,'summary']]],
+  [coil,[[431.3,'rating'],[443,'rating'],[446,'c'],[466,'charge'],[480,'faultCharge'],[779,'parallelLeak'],[794.3,'resistance'],[808,'summary']]],
+  [lighting,[[143.2,'assume'],[151,'three'],[157,'degrees'],[165,'a'],[185,'formula'],[207,'alignment'],[226,'legs'],[239,'angle'],[248,'keys'],[258,'mid'],[305,'side'],[335,'alpha'],[352,'sideAngle'],[363,'groundDistance'],[385,'r'],[409,'span'],[420,'b'],[521,'far'],[527,'farE'],[562,'c'],[622,'hemisphere'],[684,'d'],[723,'e'],[853,'conclusion'],[858,'summary']]]
+ ]){
+  for(const [sec,expected] of points)assert.equal(at(track,sec)[1],expected,`${sec}s: ${expected}`);
+ }
+});
+
+test('Summer 2025 B · no side lamp distance or final span in the first geometry steps',()=>{
+ for(const elapsed of [0,.7,60]){
+  for(const [time] of lighting.rows){
+   const svg=frame(lighting,time,elapsed);
+   if(time<354.2)assert.doesNotMatch(svg,/20\.82/);
+   if(time<396.1)assert.doesNotMatch(svg,/19\.94/);
+  }
+ }
+ assert.match(frame(lighting,157),/DEG/);
+ assert.match(frame(lighting,226),/h = 6 m/);
+ assert.match(frame(lighting,239),/45°/);
+ assert.match(frame(lighting,385),/20\.82/);
+ assert.match(frame(lighting,409),/19\.94/);
+ assert.match(frame(coil,435),/27\.08 MVA.*35 MVA/);
+ assert.match(frame(short,1035),/45–55.*90–110.*177\.5 Hz/);
+ assert.match(frame(ring,178),/CMPLX.*DEG/);
+});

@@ -44,7 +44,13 @@ export function drawTaps(scene,t,images){
  if(scene.startsWith('tap'))return turns(scene,t);
  if(scene.startsWith('check'))return compare(+scene.at(-1),t);
  if(scene==='pq')return text(360,56,'S₁ = 10+j3 MVA',gold,38)+bars([['P','10 MW',10,sky],['Q','3 MVAr',3,mint]],t,10).replace(/^/,'<g transform="translate(0 95) scale(1 .72)">')+'</g>';
- if(scene==='zt-triangle')return line(175,335,175,75,sky,6)+line(175,335,175,75,gold,3,'stroke-dasharray="9 7"')+text(421,113,'Z = 1.383 Ω',gold,34)+text(426,213,'R ≈ 0',pale,33)+text(424,302,'X ≈ Z',mint,34);
+ if(scene==='zt-parts'||scene==='zt-triangle'){
+  const approx=scene==='zt-triangle',theta=approx?Math.PI/2:(36+25*lerp(t,0,4))*Math.PI/180;
+  const x=109+254*Math.cos(theta),y=335-254*Math.sin(theta);
+  const tri=line(109,335,x,335,sky,6)+line(x,335,x,y,mint,6)+arrow(109,335,x,y,gold,60,0,4);
+  const labels=approx?'בקירוב ההיגבי':'המחשה בלבד · הזווית אינה נתונה';
+  return tri+text(360,43,labels,pale,26)+text(500,120,'|Z| ≈ 1.383 Ω',gold,35)+text(500,211,approx?'R ≈ 0':'R = ?',sky,34)+text(500,302,approx?'X ≈ 1.383 Ω':'X = ?',mint,34)+text(360,403,approx?'Z ≈ jX':'Z = R + jX',pale,28);
+ }
  if(scene==='both')return bars([['דרגה 0','20.151 kV',20.151,pink],['דרגה 3','21.939 kV',21.939,pink],['דרגה 4','22.601 kV',22.601,mint],['יעד','22.000 kV',22,gold]],t,25);
  if(scene==='summary')return text(360,59,'סיכום · מפל מתח ושנאים',mint,32)+text(360,156,'ΔUCD = 1.523 kV',gold,37)+text(360,250,'ΔUT = 0.377 kV',sky,37)+text(360,340,'4 צעדים → 22.60 kV',mint,37);
  return network(scene,t);

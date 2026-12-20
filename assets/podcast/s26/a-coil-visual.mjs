@@ -24,27 +24,36 @@ function axes(){return line(58,218,668,218,dim,3)+line(348,28,348,409,dim,3)+tex
 function phasors(scene,t){
  let o=axes(),X=348,Y=218,r=146;
  const V=[0,-120,120];
+ if(scene==='axes')return o+text(360,357,'מתח בקילו־וולט · זרם באמפר',gold,27);
  if(scene==='healthy-vector'){V.forEach((a,i)=>{o+=vec(X,Y,r,a,sky,t,i*.3)+text(...polar(X,Y,r+28,a),'E'+(i+1),sky,26)});return o+text(555,376,'20.785 kV',mint,27);}
+ if(scene==='lead'){
+  const start=30, end=start+90*lerp(t,.5,2.2);
+  const [x,y]=polar(X,Y,85,start),[u,v]=polar(X,Y,85,end);
+  return o+vec(X,Y,r,start,sky,60)+text(526,143,'U₁g',sky,26)+path(`M${x} ${y}A85 85 0 0 0 ${u} ${v}`,gold,4)+vec(X,Y,106,end,mint,60)+text(360,380,'+90°',gold,34);
+ }
  if(scene==='shift'){
   const [x,y]=polar(X,Y,91,-120);
   V.forEach((a,i)=>{const [u,v]=polar(X,Y,91,a);o+=line(X,Y,u,v,dim,3,'stroke-dasharray="8 7"');if(i!==1)o+=arrow(x,y,u,v,sky,t,i*.35,5);});return o+dot(x,y,pink,8)+text(248,337,'L2 = g',pink,23)+text(530,385,'U = E − E₂',gold,31);
  }
  const u=[30,90],i=[120,180];
+ if(scene==='conversion'||scene==='ampere'){
+  return text(360,46,'מתח כל מופע בריא ביחס לאדמה',sky,31)+box(20,91,230,103,'#173448',sky)+text(135,155,'36 kV',sky,38)+arrow(255,143,412,143,gold,t)+text(334,120,'× 1,000',gold,25)+box(421,91,276,103,'#173448',mint)+text(559,155,'36,000 V',mint,37)+text(360,275,'Xc = 331.57 Ω',pale,34)+text(360,366,scene==='conversion'?'|Ic₁| = |Ic₃| = ?':'|Ic₁| = |Ic₃| = 108.57 A',mint,37);
+ }
  if(['volts','volts1','volts3','currents','current1','current3','all'].includes(scene)){u.forEach((a,j)=>{if((scene==='volts1'&&j===1)||(scene==='volts3'&&j===0))return;o+=vec(X,Y,r,a,sky,t,j*.35,5)+text(...polar(X,Y,r+33,a),'U'+(j?3:1)+'g',sky,25);});o+=text(534,50,'36 kV',sky,24);}
- if(['currents','current1','current3','sum','k','all'].includes(scene)){i.forEach((a,j)=>{if((scene==='current1'&&j===1)||(scene==='current3'&&j===0))return;o+=vec(X,Y,105,a,mint,t,.6+j*.35,5)+text(...polar(X,Y,137,a),'Ic'+(j?3:1),mint,24)});}
+ if(['currents','current1','current3','sum-pair','sum','k','all'].includes(scene)){i.forEach((a,j)=>{if((scene==='current1'&&j===1)||(scene==='current3'&&j===0))return;o+=vec(X,Y,105,a,mint,t,.6+j*.35,5)+text(...polar(X,Y,137,a),'Ic'+(j?3:1),mint,24)});}
  if(['sum','k','all'].includes(scene)){
   const p=polar(X,Y,105,120),q=polar(X,Y,105,180),s=[p[0]+q[0]-X,p[1]+q[1]-Y];o+=line(...p,...s,dim,3,'stroke-dasharray="5 6"')+line(...q,...s,dim,3,'stroke-dasharray="5 6"')+arrow(X,Y,...s,gold,t,1)+text(s[0]-14,s[1]-24,'Σ · 150°',gold,25);
   if(scene!=='sum')o+=vec(X,Y,105*Math.sqrt(3),-30,pink,t,1.4)+text(565,335,'IK · −30°',pink,27);
  }
  return o+text(356,411,'U₂g = 0   ·   Ic₂ = 0',pale,27);
 }
-function caps(scene,t){let o=line(75,107,645,107,sky,5)+line(75,317,645,317,dim,4);for(let j=0;j<3;j++){const x=170+190*j;o+=line(x,107,x,202,sky,4)+line(x-34,202,x+34,202,mint,6)+line(x-34,218,x+34,218,mint,6)+line(x,218,x,317,sky,4)+text(x,173,'3.2 µF',pale,26);}return o+ground(360,317)+text(360,58,'3 × 20 km',sky,32)+text(360,398,scene==='cap'?'C = 9.6 µF':scene==='xc'?'Xc = 331.57 Ω':'ω = 314.16 rad/s',mint,33);}
+function caps(scene,t){let o=line(75,107,645,107,sky,5)+line(75,317,645,317,dim,4);for(let j=0;j<3;j++){const x=170+190*j;o+=line(x,107,x,202,sky,4)+line(x-34,202,x+34,202,mint,6)+line(x-34,218,x+34,218,mint,6)+line(x,218,x,317,sky,4)+text(x,173,'3.2 µF',pale,26);}return o+ground(360,317)+text(360,58,'3 × 20 km',sky,32)+text(360,398,scene==='cap'?'C = 9.6 µF':scene==='xc-formula'?'Xc = 1 / (ωC)':scene==='xc'?'Xc = 331.57 Ω':'ω = 314.16 rad/s',mint,33);}
 function compensation(scene,t){let o=line(60,215,660,215,dim,3)+dot(360,215,pale,6)+text(590,55,'קיבולי',mint,29)+text(134,55,'השראי',gold,29)+arrow(360,170,590,170,mint,t)+text(480,138,'188.05 A',mint,31);const k=scene==='residual'||scene==='inductance'?198.05:188.05;o+=arrow(360,260,360-k/188.05*230,260,gold,t,.7)+text(225,306,k.toFixed(2)+' A',gold,31);o+=text(360,390,scene==='residual'||scene==='inductance'?'10 A · שיורי השראי':'0 A · קיזוז מלא (אידאלי)',pink,31);return o;}
 export function drawCoil(scene,t,images){
  if(scene.startsWith('paper:'))return paper(scene.slice(6),images);
  if(['healthy','fault','coil'].includes(scene))return circuit(scene,t);
- if(['cap','omega','xc'].includes(scene))return caps(scene,t);
- if(['healthy-vector','shift','volts','volts1','volts3','currents','current1','current3','sum','k','all'].includes(scene))return phasors(scene,t);
+ if(['cap','omega','xc-formula','xc'].includes(scene))return caps(scene,t);
+ if(['conversion','ampere','lead','sum-pair','axes','healthy-vector','shift','volts','volts1','volts3','currents','current1','current3','sum','k','all'].includes(scene))return phasors(scene,t);
  if(['comp','residual','inductance'].includes(scene))return compensation(scene,t);
  return text(360,56,'רשת עם סליל כיבוי',mint,35)+text(360,146,'IK = 188.05∠−30° A',gold,36)+text(360,242,'U₁g = 36∠30° kV',sky,32)+text(360,303,'U₃g = 36∠90° kV',sky,32)+text(360,391,'L = 0.334 H',mint,38);
 }

@@ -220,6 +220,7 @@ const reform25='2025-spring-b-reform-';
 const phase25=r`U_{line}=\sqrt3\cdot U_{ph}`;
 const earth25=r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`;
 link(reform25+1,'a power va actual fix calc recap review',20,current,'בוחרים את האגף המתאים לנתונים. מתח קווי בוולט והספק בוואט או בוולט־אמפר.')
+link(reform25+1,'xy sumXY',6,vector25,'מחברים את הרכיבים הממשיים בנפרד ואת הרכיבים המדומים בנפרד.')
 link(reform25+1,'net',3,phase25,'בכוכב מחלקים מתח קווי בשורש שלוש.')
 link(reform25+1,'formula time path invert contact',11,earth25,'סכום עכבות המסלול הוא עכבת הלולאה הכוללת. משתמשים במתח מופעי.')
 const lineZ25=r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\end{gathered}`;
@@ -261,7 +262,7 @@ link(reform25+5,'complex',5,r`\begin{gathered}S_\Sigma=U_{AB}\angle30^\circ\cdot
 link(reform25+5,'target first second calc2',16,compensation,'הטנגנס הראשון כפול ההספק הפעיל הוא ההספק ההיגבי הקיים.')
 link(reform25+5,'micro micro60',16,r`\begin{gathered}Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C\\ C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^2}\end{gathered}`,'מתח המופע של הקבל הוא 400 וולט בחיבור משולש.')
 link(reform25+6,'a remain percent verify',6,percent25,'את האחוז מקבלים מחלוקת המפל במתח וכפל במאה.')
-link(reform25+6,'work angle pb pc pe',6,angle25,'כל לוח מחושב לפי מה שנתון בו. החלק הממשי פעיל והמדומה היגבי.')
+link(reform25+6,'work powerLaw angle pb pc pe',6,angle25,'כל לוח מחושב לפי מה שנתון בו. החלק הממשי פעיל והמדומה היגבי.')
 link(reform25+6,'base pd amps',20,current,'משתמשים במתח הקווי ובגודל ההספק התלת־מופעי.')
 link(reform25+6,'x mx ux check',7,volt25,'לחתכים שונים מחשבים את החלק הפעיל לכל קטע עם החתך שלו לפני החיבור.')
 link(reform25+6,'density weighted j',10,r`j=\frac{\Delta U_{a\%}\cdot U_n}{\sqrt3\cdot100\cdot\rho\cdot\sum(l_i\cdot\cos\varphi_i)}`,'במונה רק אחוז המפל הפעיל ובמכנה סכום משוקלל של אורכי הקטעים.')
@@ -269,7 +270,7 @@ link(reform25+6,'sizes',10,r`A_i=\frac{I_i}{j}`,'מחלקים כל זרם באו
 link(reform25+6,'b sum',10,r`\Delta P=3\cdot\rho\cdot\sum_1^n\frac{I_i^2\cdot l_i}{A_i}`,'החתך נמצא בתוך הסכום כי הוא משתנה מקטע לקטע.')
 link(reform25+6,'example factor',9,heating25,'מחשבים קטע אחד של רשת תלת־מופעית.')
 link(reform25+6,'induct total',23,r`\Delta Q_L=3\times I^2\times X_0\times L`,'מתאימים את יחידת האורך ליחידת ההיגב.')
-link(reform25+6,'target phi goal qc',16,compensation,'ההספק הפעיל במקור כולל את הפסדי הקו.')
+link(reform25+6,'input target phi goal qc',16,compensation,'ההספק הפעיל במקור כולל את הפסדי הקו.')
 link(reform25+6,'e real sub flip rated summary',16,r`Q'_C=Q_C\cdot\left(\frac{U'}{U_n}\right)^2`,'עם גרש מסומן הערך בפועל. ללא גרש מסומן הערך הנקוב.')
 link(reform25+7,'cap missing',22,susceptance,'הקיבול הכולל הוא קיבול ליחידת אורך כפול אורך.')
 link(reform25+7,'formula apparent high low',20,current,'עבור השנאי מציבים את ההספק המדומה הנקוב ואת המתח הקווי בצד הנבדק.')
@@ -277,7 +278,7 @@ link(reform25+7,'phase',3,phase25,'מחלקים בשורש שלוש לקבלת �
 link(reform25+7,'source',12,r`X_s=\frac{U_n^2}{S_k}`,'כאשר הספק הקצר שואף לאינסוף, עכבת המקור שואפת לאפס.')
 link(reform25+7,'trans sub assume',12,zt,'מייחסים את עכבת השנאי לצד המנועים. המתח בנוסחה הוא קווי.')
 link(reform25+7,'z root keys min verify',22,neutralR,'הזרם במודל הטורי נקבע באמצעות המתח המופעי וגודל העכבה.')
-link(reform25+8,'point equal add check be lux',19,pointLight,'הגובה הוא המרחק האנכי בין הגוף למישור המדידה. הזווית נמדדת מהאנך.')
+link(reform25+8,'point equal add check be lux',19,light,'הגובה הוא המרחק האנכי בין הגוף למישור המדידה. הזווית נמדדת מהאנך.')
 link(reform25+8,'flux solid answer',19,r`I_{\alpha0}=\frac{\phi}{\omega}`,'הסימון לזווית מרחבית בנוסחאון הוא אומגה. כאן משתמשים באומגה גדולה לאותה זווית.')
 link(reform25+8,'eta watt',19,r`\eta_E=\frac{\phi}{P}`,'מבודדים את ההספק באמצעות כפל בהספק וחלוקה בנצילות האורית.')
 
@@ -410,10 +411,10 @@ link(qa2,'henry',13,r`\tau=\frac{L}{R}=\frac{X_L}{\omega\cdot R}`,'כופלים 
 link(qa2,'dc ratio',11,ia25,'בחלוקה בערך ההתחלתי, כשהוא שונה מאפס, נותר הגורם המעריכי.');
 link(qa2,'tau times',11,tau,'התדירות הזוויתית ברדיאנים לשנייה.');
 const qa3=reformA25+3,qa4=reformA25+4;
-link(qa3,'mode ib rect angle save add capflow genab genbc',6,vector25,'בעומס השראתי הזרם מפגר. בקבל הזרם מקדים. מחברים רכיבים עם סימניהם.');
-link(qa3,'ic id',20,current,'לכל צרכן בוחרים צורה לפי ההספק הנתון. מחשבים ב־400 וולט.');
-link(qa3,'full active react before capnew solve calc genfull gena genr genv',7,r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\sum_{1}^{n}I_{ai}\cdot l_i\\\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\sum_{1}^{n}I_{ri}\cdot l_i\end{gathered}`,'זרמי קטעים ברשת תלת־מופעית. במפל הריאקטיבי הופכים את סימן הרכיב המדומה לפי הערת הנוסחאון.');
-link(qa3,'qc units',16,r`I_C=\frac{Q}{\sqrt3\cdot U}`,'כדי לחשב את ההספק כופלים את שני האגפים במכנה.');
+link(qa3,'mode ib ibKeys rect angle save add sumKeys capflow genab genbc',6,vector25,'בעומס השראתי הזרם מפגר. בקבל הזרם מקדים. מחברים רכיבים עם סימניהם.');
+link(qa3,'current ic id',20,current,'לכל צרכן בוחרים צורה לפי ההספק הנתון. מחשבים ב־400 וולט.');
+link(qa3,'full active react before capnew solve calc capKeys genfull gena genr genv',7,r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\sum_{1}^{n}I_{ai}\cdot l_i\\\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\sum_{1}^{n}I_{ri}\cdot l_i\end{gathered}`,'זרמי קטעים ברשת תלת־מופעית. במפל הריאקטיבי הופכים את סימן הרכיב המדומה לפי הערת הנוסחאון.');
+link(qa3,'qc qInsert units',16,r`I_C=\frac{Q}{\sqrt3\cdot U}`,'כדי לחשב את ההספק כופלים את שני האגפים במכנה.');
 link(qa3,'loss zero dc cb kw capend',9,lineLoss25,'זרמי קטעים, שלושה מופעים. משתמשים בגודל הזרם בכל קטע.');
 link(qa4,'pf vector law derive inverse qm qe qt s angle assume kw',6,angle25,'בהשוואת הגדלים מקבלים את יחס ההספק העיוור לפעיל. לזווית אפס מחשבים ישירות לפי הסינוס.');
 link(qa4,'current ib rated va',20,current,'מציבים הספק פעיל ומקדם הספק או הספק מדומה. למנוע יחיד משתמשים בנתוני המנוע.');
@@ -437,15 +438,15 @@ link(a6,'full square root summary',14,thermal25,'קשר תרמי מתוך פרק
 link(a6,'max',11,max25,'השוואה לחישוב מעכבה. לא מוסיפים מקדם לנתון ההספק ללא הצדקה.');
 link(a6,'qc old new result approx',16,compensation,'מחשבים את שתי הזוויות באותה נקודת מדידה.');
 link(a7,'phase an diff volts',3,phase25,'בחיבור כוכב מאוזן, גודל הפרש שני מתחי מופע הוא מתח הקו.');
-link(a7,'bform combine input xc',22,r`B=\frac1{X_C}=\omega\cdot C_0\cdot l`,'סוכמים קיבולים למופע יחיד. הקיבול כאן בפאראד.');
+link(a7,'bform combine capSum input bValue xc',22,r`B=\frac1{X_C}=\omega\cdot C_0\cdot l`,'סוכמים קיבולים למופע יחיד. הקיבול כאן בפאראד.');
 link(a7,'normal',22,r`I_C=\frac{U_{ph}}{X_C}`,'זרם קיבולי למופע במצב תקין.');
 link(a7,'alt',23,r`I_c=\frac{U}{\sqrt3}\cdot C_0\cdot\omega\cdot10^{-6}\cdot L`,'כאן הקיבול במיקרו־פאראד לקילומטר. אין להמיר פעמיים.');
 link(a7,'healthy check',22,r`I_{CK,\mathrm{healthy}}=\sqrt3\cdot I_C`,'שתי הפאזות הבריאות בקצר ישיר לאדמה בנקודת אפס מבודדת.');
 link(a7,'fault result',22,r`I_{CK}=3\cdot I_C`,'זרם בנקודת התקלה במודל הקיבולי. קריאת הטבעת נקבעת לפי מסלולי הזרם.');
 link(a7,'ratio cancel meter read before',21,r`K=\frac{U_1}{U_2}`,'יחס מתחי השנאי הנמדד באותן יחידות בשני הצדדים.');
 
-link(a8,'sphere intensity one sum',19,r`I_{\alpha\omega}=\frac{\Phi}{\omega}`,'זווית מרחבית בסטרדיאנים. לכדור שלם ארבע פאי.');
-link(a8,'point center solve root formula cube edge answer',19,pointLight,'הזווית נמדדת מהאנך. מציבים את העוצמה הכוללת בכיוון הנקודה.');
+link(a8,'sphere intensity one singleKey sum',19,r`I_{\alpha\omega}=\frac{\Phi}{\omega}`,'זווית מרחבית בסטרדיאנים. לכדור שלם ארבע פאי.');
+link(a8,'point center solve root formula cube edge answer noRepeat',19,pointLight,'הזווית נמדדת מהאנך. מציבים את העוצמה הכוללת בכיוון הנקודה.');
 link(a8,'average',19,r`E_A=\frac{\Phi}{A}`,'הארה ממוצעת לפי השטף המגיע לשטח.');
 link(a8,'eff power',19,r`\eta_E=\frac{\Phi}{P}`,'יעילות אורית בלומן לוואט.');
 link(a8,'allow verify',6,percent25,'המרה בין אחוזים לוולטים.');
@@ -455,6 +456,6 @@ link(a8,'ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\
 link(a9,'law rect size one two three four derive inverse solar zero qload pf',6,angle25,'הזווית שייכת להספק המרוכב. בגודל משתמשים במנה המתאימה. עבור זווית אפס נמנעים מחלוקה בסינוס אפס.');
 link(a9,'energy add total',20,r`W_{ya}=\sum P_i\cdot t_i`,'גבולות הסכימה מותאמים ליממה.');
 link(a9,'ratio tan angle daily',20,r`\tan\varphi_{AV}=\frac{W_{yr}}{W_{ya}}`,'העיוורת במונה והפעילה במכנה. מחשבים את שתיהן לאותה תקופה.');
-link(a9,'first powers hours qsum target',20,r`W_{yr}=\sum Q_i\cdot t_i`,'מכפילים כל הספק עיוור בזמן המתאים לו.');
+link(a9,'first powers hours qsum target targetValue',20,r`W_{yr}=\sum Q_i\cdot t_i`,'מכפילים כל הספק עיוור בזמן המתאים לו.');
 link(a9,'mean last',20,r`P_{AV}=\frac{W_{ya}}t`,'זמן החיבור הוא כל היממה.');
-link(a9,'bank units goals sub check',16,compensation,'למטרה יומית וסוללה קבועה הפועלת יממה שלמה מציבים את ההספק הפעיל הממוצע.');
+link(a9,'bank units goals sub divide check',16,compensation,'למטרה יומית וסוללה קבועה הפועלת יממה שלמה מציבים את ההספק הפעיל הממוצע.');

@@ -8,20 +8,32 @@ export function paper(id,images){const r=ranges[id]||ranges.network;const [x,y,w
 function backbone(stage,t){
  let o=line(nodeX[0],172,nodeX[4],172,dim,6);
  names.forEach((name,i)=>{const x=nodeX[i];o+=dot(x,172,sky,8)+text(x,146,name,sky,28);if(i<4)o+=text((x+nodeX[i+1])/2,112,lengths[i]+' m',pale,23);});
- const mode=stage==='equal'||stage.startsWith('dist')||stage.startsWith('source'), disconnected=stage==='balance'||stage==='resistance'||stage==='voltage';
+ const measuring=stage.startsWith('dist')||stage==='term1';
+ const mode=stage==='equal'||stage==='map'||measuring||stage.startsWith('source'), disconnected=stage==='balance'||stage==='resistance'||stage==='voltage';
  o+=text(66,205,'400 V',mint,27)+text(650,205,mode?'400 V':'405 V',mint,27);
  for(let i=1;i<=3;i++){
   const x=nodeX[i],c=[gold,sky,mint][i-1];
   if(disconnected)o+=line(x,172,x,203,dim,3)+line(x,203,x+19,224,pink,3)+line(x,239,x,270,dim,3)+text(x,297,'מנותק',dim,20);
   else o+=arrow(x,172,x,250,c,t,i*.15,4)+text(x,280,['65 A','55 kW','45 kVA'][i-1],c,22)+text(x,307,['0.707','0.84','0.82'][i-1],pale,19);
  }
- if(stage.startsWith('dist')){
-  const j=+stage.at(-1),x=nodeX[j],end=nodeX[4];
-  o+=line(x,64,end,64,mint,6)+line(x,55,x,76,mint,3)+line(end,55,end,76,mint,3)+text((x+end)/2,43,[0,125,95,75][j]+' m',mint,30);
+ if(stage==='map'){
+  ['U₁','A','B','C','U₂'].forEach((s,i)=>{
+   const x=nodeX[i];
+   o+=text(x,39,s,gold,29)+arrow(x,52,x,118,gold,t,.1*i,3);
+  });
+  o+=text(360,387,'למעלה סימוני הנוסחאון · למטה סימוני השאלה',gold,26);
+ }else if(measuring){
+  const j=+stage.at(-1),x=nodeX[j],end=nodeX[4],dist=[0,125,95,75];
+  o+=line(x,64,x+(end-x)*lerp(t,0,.7),64,mint,6)+line(x,55,x,76,mint,3)+line(end,55,end,76,mint,3)+text((x+end)/2,43,dist[j]+' m',mint,30);
+  if(stage!=='dist1')for(let i=1;i<=j;i++){
+   const c=i===j?mint:pale;
+   o+=text(nodeX[i],376,(i>1?'+ ':'')+dist[i]+' × I<tspan dy="7" font-size="21">'+names[i]+'</tspan>',c,31);
+  }
  }else if(disconnected){
   o+=arrow(640,83,55,83,pink,t,0,6)+text(360,46,stage==='balance'?'I₀ = −43.30 A':stage==='resistance'?'R = 0.06667 Ω':'ΔVf = −2.887 V',gold,30);
  }else if(mode){
   o+=arrow(55,65,246,65,mint,t)+arrow(643,65,419,65,mint,t,.65)+text(360,35,'הזנה משני קצוות',mint,28);
+  if(stage==='sourceA')o+=line(48,373,650,373,mint,5)+line(48,363,48,383,mint,4)+line(650,363,650,383,mint,4)+text(349,355,'190 m',mint,30);
  }else{
   const c=['47.65−j70.56','1.69−j24.59','−77.69+j26.69','−130.95+j63.87'];
   const max=stage.startsWith('seg')?+stage.at(-1)+1:4;

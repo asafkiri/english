@@ -49,9 +49,10 @@ export const cues = [
   [350,'feeder','group','נקודת החיבור היא הגבול','נסו לעקוב מהסוללה לכיוון הרשת. זהו החלק שבו נראה את ההקלה.'],
 
   [360,'feeder','main','פיצוי מרכזי','כאן סוללת קבלים אחת מחוברת בלוח הראשי. היא משפיעה על מקדם ההספק שהרשת רואה בכניסה.'],
-  [380,'feeder','main','מה רואים מחוץ למפעל?','פיצוי מתאים מקטין את הזרם בכניסה למפעל ועשוי להפחית חיובים על מקדם הספק נמוך.'],
-  [404,'feeder','main','ומה נשאר בתוך המפעל?','ההזנה מהלוח הראשי ללוחות המשנה ומהם למנועים עדיין נושאת את הזרם המקורי של העומסים.'],
-  [419,'feeder','main','כבל עמוס בתוך המפעל','קבל בלוח הראשי לא יפתור לבדו העמסה עודפת בכבל שיוצא אל מכונה.'],
+  [380,'feeder','inside','למה הכבלים במפעל עדיין מתחממים?','בכתום מסומנים הענפים מהלוח הראשי אל המנועים. הפיצוי בלוח הראשי אינו מקטין את הזרם בענפים האלה.'],
+  [397,'feeder','outside','מה רואים מחוץ למפעל?','פיצוי מתאים מקטין את הזרם בכניסה למפעל ועשוי להפחית חיובים על מקדם הספק נמוך.'],
+  [406,'feeder','inside','ומה נשאר בתוך המפעל?','ההזנה מהלוח הראשי ללוחות המשנה ומהם למנועים עדיין נושאת את הזרם המקורי של העומסים.'],
+  [419,'feeder','inside','כבל עמוס בתוך המפעל','קבל בלוח הראשי לא יפתור לבדו העמסה עודפת בכבל שיוצא אל מכונה.'],
   [434,'feeder','recap','הכלל לבדיקת המיקום','בכל דוגמה מסמנים את נקודת הפיצוי וחוזרים ממנה למקור. רק הקטעים בדרך הזו נהנים מהפחתת הזרם.'],
   [446,'feeder','recap','בדיקה עצמית','כשהקבל עובר ללוח הראשי, האם הזרם בכבל הסופי של המנוע קטן?'],
 
@@ -140,16 +141,17 @@ const motor=(x,y,t,s=1,c=blue)=>group(x,y,dot(0,0,39,c)+dot(0,0,33,panel)
 // Three attachment points on one single-line drawing. Only the unique path
 // from the selected capacitor to the source changes colour, never the load.
 function feeder(p,t) {
-  const cycle=p==='recap', pick=cycle?['motor','group','main'][Math.min(2,Math.floor(t/5))]:p;
+  const inside=p==='inside', outside=p==='outside';
+  const cycle=p==='recap', pick=inside||outside?'main':cycle?['motor','group','main'][Math.min(2,Math.floor(t/5))]:p;
   const site=['motor','group','main'].indexOf(pick);
   const delay=cycle?t-5*site:t;
   const focus=p==='route', options=p==='options';
   const stage=p==='trunk'?0:p==='branch'?1:p==='twig'?2:-1;
   function wire(d,layer,chosen) {
-    const improved=site!==-1 && chosen && layer<=2-site && delay>(2-site-layer)*.85;
+    const improved=site!==-1 && chosen && layer<=2-site && (inside || outside || delay>(2-site-layer)*.85);
     const on=stage===layer||focus&&chosen;
     const color=improved?teal:on?blue:site!==-1?gold:'#65839c';
-    const vigorous=on||improved;
+    const vigorous=inside?layer>0:on||improved;
     return (vigorous?path(d,color,21,'opacity=".14"'):'')+path(d,color,improved?7:11)
       +(vigorous?pulse(d,t):'');
   }

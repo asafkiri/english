@@ -4,12 +4,13 @@ const z=[[2.5,3.5],[.75,1.6],[5.5,-6.3]],u=400/Math.sqrt(3);
 const phases=[0,-120,120].map(deg=>[u*Math.cos(deg*Math.PI/180),u*Math.sin(deg*Math.PI/180)]);
 const currents=phases.map(([x,y],i)=>{const [a,b]=z[i],k=a*a+b*b;return [(x*a+y*b)/k,(a*y-b*x)/k]});
 const cs=[pink,gold,sky];
-function vectors(t,shift){
+function vectors(t,shift,id){
+ const showValues=id==='check';
  const k=shift?lerp(t,.6,3):0,x=347-69.98142*.8*k,y=208+154.26355*.8*k;
  let s=line(120,208,612,208,dim,2)+line(347,23,347,393,dim,2)+dot(347,208,pale,6);
  if(shift)s+=arrow(347,208,x,y,mint)+text(405,295,'Uₙ',mint);
  return s+phases.map(([a,b],i)=>arrow(x,y,347+a*.8,208-b*.8,cs[i],t,.24*i)
-  +text([599,146,146][i],[195,381,54][i],shift?Math.hypot(a-(x-347)/.8,b+(y-208)/.8).toFixed(2)+' V':['0°','−120°','+120°'][i],cs[i],27)).join('')
+  +text([599,146,146][i],[195,381,54][i],shift?(showValues?Math.hypot(a+69.98142,b+154.26355).toFixed(2)+' V':['U₁′','U₂′','U₃′'][i]):['0°','−120°','+120°'][i],cs[i],27)).join('')
   +dot(x,y,mint,7)+text(x+16,y+33,shift?'N′':'N',mint,25);
 }
 function circuit(t,id){
@@ -37,8 +38,8 @@ function sum(t){
  });
  return s+arrow(480,150,x,y,mint,t,3)+text(280,130,'Iₙ',mint,28)+text(356,400,'Iₙ = −126.105 − j27.235 A',mint,28);
 }
-const art={circuit,sum,volts:t=>vectors(t,false),float:t=>vectors(t,true),power:t=>triangle(t,24.2115265,32.6145018,'kVA'),
- compare:t=>bars([['Z₁',338.16,'V',pink],['Z₂',64.51,'V',gold],['Z₃',357.17,'V',sky]],t,385,230.94),
+const art={circuit,sum,volts:t=>vectors(t,false),float:(t,id)=>vectors(t,true,id),power:t=>triangle(t,24.2115265,32.6145018,'kVA'),
+ compare:(t,id)=>bars([['Z₁',338.16,'V',pink],['Z₂',64.51,'V',gold],['Z₃',357.17,'V',sky]].slice(0,id==='level1'?1:id==='level2'?2:3),t,385,230.94),
  keypad:t=>keys(t,['CMPLX   •   DEG','((400 ÷ √3) ∠ (−120°))','÷ (0.75 + 1.6 i)'],'−130.217 + 11.130 i'),
  conjugate:t=>{const y=209;return line(38,y,682,y,dim,3)+line(548,29,548,394,dim,3)
  +arrow(548,y,116,y-103,sky,t)+arrow(548,y,116,y+103,mint,t,1.2)
@@ -100,7 +101,9 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(5,r
 757|siemens|scan|z|27:30|4|מחברים שלוש מוליכויות מרוכבות|במחשבון מחברים את שלושת השברים ושומרים את התוצאה המרוכבת כולה.
 779|displace|float|B|31:32|4|מחלקים את המונה במכנה|אמפר חלקי סימנס נותנים וולט. התקבל מתח מרוכב, כולל סימן לכל רכיב.
 798|subtract|float|z2|33:34|4|מחסרים וקטורים לפני שלוקחים גודל|מחסרים את מתח הכוכב בסוגריים מכל מתח מקור. מינוס של רכיב שלילי הופך לפלוס.
-813|levels|compare|z|35:36||שלושה מתחים שונים|קו הייחוס הוא 230.94 וולט. ענף 2 יורד לכ־64.51 וולט וענף 3 עולה לכ־357.17 וולט.
+813|level1|compare|z1|U_{Z1}=\lvert\underline U_1-\underline U_n\rvert\approx338.16\,\mathrm V||המתח על העומס הראשון|אחרי חיסור המתח המרוכב של נקודת הכוכב מוצאים את גודל המתח על הענף. הוא גבוה ממתח המופע המקורי.
+820.7|level2|compare|z2|U_{Z2}=\lvert\underline U_2-\underline U_n\rvert\approx64.51\,\mathrm V||המתח על העומס השני|נקודת הכוכב התקרבה לקצה וקטור המופע השני. המתח על העומס ירד.
+827.4|levels|compare|z|35:36||שלושה מתחים שונים|קו הייחוס הוא 230.94 וולט. ענף 2 יורד לכ־64.51 וולט וענף 3 עולה לכ־357.17 וולט.
 833|check|float|ring|\begin{gathered}\underline I'_1\approx69.8501-j36.0847\\\underline I'_2\approx-34.3618+j12.3233\\\underline I'_3\approx-35.4882+j23.7614\\\underline I'_1+\underline I'_2+\underline I'_3\approx0\,\mathrm A\end{gathered}|4|בודקים עם הזרמים החדשים|מחלקים כל מתח עומס מרוכב בעכבה שלו. גם הרכיבים הממשיים וגם המדומים מתאפסים בסכום עד כדי עיגול.
 852|summary|circuit|n|\underline I_\Delta=\underline I_1+\underline I_2+\underline I_3-\underline I_N=0||סיכום · האם זרם אפס גדול מוכיח זליגה?|חזרנו למצב תקין. זרם החזרה עובר בתוך הטבעת בכיוון ההפוך. בהיעדר זליגה הוא מאזן את זרמי המופעים.
 884|contrast|b11|ring|||מתי כן נוצר הפרש?|בדוגמה הנפרדת הזאת חלק מהזרם חוזר מחוץ לטבעת. זה ההבדל בין זליגה לבין חוסר איזון בעומס.
