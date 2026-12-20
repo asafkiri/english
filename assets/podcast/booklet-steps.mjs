@@ -697,3 +697,68 @@ link('2025-spring-a-6','qc law existing wanted subtract degrees tan substitute r
  link(paper,'boundary end',6,angle,'מהיחס בין ההספק הפעיל לגודל ההספק המדומה מוצאים את מקדם ההספק בכניסה לשנאי.');
  link(paper,'printed square isolate invert ratedInput nominal ceiling larger returnRated recapRated threshold',16,uRatio,'הגרש מציין את מתח העבודה ואת ההספק בפועל. מבודדים את ההספק הנקוב לפי ריבוע יחס המתחים.');
 }
+{
+ const paper='2024-summer-b-7';
+ link(paper,'condition percent lower factorOut floorInput limit floor again unchanged thresholdC',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'האחוז נמדד ממתח הרשת הנקוב. כופלים ב־115 קילו־וולט ומחלקים במאה כדי לקבל את הירידה המותרת.');
+ link(paper,'wider metre oneKm inputR rResult gTop gBottom',8,r`R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i`,'למוליך באורך קילומטר מציבים אלף מטר. אף שערך העזר לאלומיניום בעמ׳ 6 הוא אחד חלקי 34, בשאלה ניתנה התנגדות סגולית של אחד חלקי 37.');
+ link(paper,'givenRho',6,r`\rho_{AL}=34^{-1}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm{m}}`,'זה ערך העזר הכללי. בשאלה ניתן במפורש אחד חלקי 37 ולכן משתמשים בנתון השאלה.');
+ link(paper,'both combine gRule gFull gPlus firstG equalsG verifyG ansG saveG derive printed',7,r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{i=1}^{n}P_i\cdot l_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{i=1}^{n}Q_i\cdot l_i\end{gathered}`,'בטבלת המפל בוולטים בוחרים רשת תלת־מופעית ושורת הספקי קטעים. האורך במטרים וההיגב לקילומטר. בכל ענף יש קטע אחד.');
+ link(paper,'pqStart inductiveQ term gAngle arcG pq whatQ tanQ calcQ qValue',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'משווים את שני הביטויים לגודל ההספק המדומה. מכפילים בסינוס הזווית ומקבלים את ההספק העיוור מתוך ההספק הפעיל.');
+ link(paper,'receive adapt fixed',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'בקירוב האורכי מחשבים את התרומה של הזרם הפעיל דרך ההתנגדות ואת התרומה של הזרם העיוור דרך ההיגב.');
+ link(paper,'isolate unpack denominator mainLine terms subP endP brackets separate branch1 split1 branch2 split2',7,r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{i=1}^{n}P_i\cdot l_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{i=1}^{n}Q_i\cdot l_i\end{gathered}`,'בנוסחאון מופיע המתח הנקוב. כאן מחשבים את הזרם לפי ההספק שמגיע לצומת, לכן בפיתוח משתמשים במתח הקבלה. לכל ענף מניחים אותו מקדם הספק בקבלה.');
+ link(paper,'hypotenuse calcS apparent sanity',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'לגודל ההספק המדומה לוקחים את היחס בין ההספק הפעיל למקדם ההספק. היחידות הן מגה־וולט־אמפר.');
+ link(paper,'currentRule threePhase current firstI firstInput calcI1 i1 twoI secondInput calcI2 i2second',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot \cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'בעמ׳ 20 הנוסחה רשומה למתח נקוב. כאן מציבים את ההספק והמתח באותו קצה מקבל של הקו. מגה־ואט חלקי קילו־וולט נותן קילו־אמפר.');
+ link(paper,'powerLoss square three firstHeat calcH1 loss1 secondHeat calcH2 as2 loss2 far',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'בשורה התלת־מופעית מכפילים בשלוש את הפסד החום במוליך אחד. התנגדות כל מוליך היא ההתנגדות לקילומטר כפול אורך הקו בקילומטרים.');
+ link(paper,'thevenin ut',8,r`I_{U1}+I_{U2}=I_A+I_B+I_C`,'בחישוב מתח הריקם של שקול תבנין מסירים את הצרכן. אין צרכנים נוספים, ולכן סכום זרמי שני הקווים אל הצומת הוא אפס.');
+ link(paper,'zt equalMaterial shorter',8,r`\begin{gathered}R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i\\X_{\Sigma}=X_0\cdot\sum l_i\\ Z_{\Sigma}=R_{\Sigma}+j X_{\Sigma}\end{gathered}`,'במכפלה של ההיגב לקילומטר משתמשים באורך בקילומטרים. בהתנגדות הסגולית משתמשים במטרים.');
+ link(paper,'conjugate sign conjKey',4,r`\begin{aligned}S={}&U_{phA}\cdot I_{phA}^{*}\\&+U_{phB}\cdot I_{phB}^{*}\\&+U_{phC}\cdot I_{phC}^{*}\end{aligned}`,'הכוכבית על זרם כל מופע מציינת צמוד מרוכב. ההספק הפעיל הוא החלק הממשי של הסכום. בהרחבה בלבד מניחים זווית מקור זהה.');
+ link(paper,'near cLaw cNumerator cDrop cLength cFactor cSub calcP3 merge comparison compare',7,r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{i=1}^{n}P_i\cdot l_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{i=1}^{n}Q_i\cdot l_i\end{gathered}`,'לאחר סגירת המפסק מוסיפים ענף אחד באותו קירוב. ההפרש בין מתח המקור השלישי למתח הקבלה חיובי, ואורך הקו הוא 15 קילומטרים.');
+}
+{
+ const paper='2024-summer-b-8';
+ const phase=r`U_{line}=\sqrt3\cdot U_{ph}`;
+ const watts=r`Q_C=3\cdot U_{ph}^{2}\cdot\omega\cdot C`;
+ const cap=r`C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^{2}}`;
+ const lineB=r`B=\frac{1}{X_C}=\omega\cdot C_0\cdot l`;
+ const charging=r`\begin{gathered}I_C=\frac{U_{ph}}{X_C}\\B=\frac{1}{X_C}=\omega\cdot C_0\cdot l\end{gathered}`;
+ const healthy=r`\begin{gathered}I_C=\frac{U_{ph}}{X_C}\\I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C\end{gathered}`;
+ const total=r`\begin{gathered}I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C\\I_{CK}=3\cdot I_C\end{gathered}`;
+ const react=r`X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P`;
+ const induct=r`L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}`;
+ const cancel=r`I_L=I_{CK}`;
+ link(paper,'phaseLine phaseOver divideRoot square powerBase before',3,phase,'במצב תקין הקיבול לאדמה רואה מתח מופע. מחלקים את המתח הקווי בשורש שלוש.');
+ link(paper,'u23 sixty',3,r`U_{BC}=U_B-U_C\qquad(\angle-90^\circ)`,'המופעים B ו־C מקבילים למופעים השני והשלישי. הקצר קובע את פוטנציאל האדמה בפוטנציאל המופע השלישי.');
+ link(paper,'lineRise uFault',3,phase,'בקצר ישיר המתח של המופע הבריא לאדמה הוא מתח קווי. הוא גדול פי שורש שלוש ממתח המופע.');
+ link(paper,'numerator',3,phase,'המתח על הסליל בזמן הקצר הוא בגודל מתח מופע, בין נקודת הכוכב למופע התקול.');
+ link(paper,'booklet caps inputPower omega isolate',16,watts,'מייחסים את ההספק העיוור שנמדד לשלושה קיבולים שווים. מתח כל קיבול במצב תקין הוא מתח המופע.');
+ link(paper,'originalC base fullSub reduce unitFactor origin expression',16,cap,'במקום מתח המופע מציבים את המתח הקווי חלקי שורש שלוש. גורם שלוש מצטמצם רק לאחר העלאה בריבוע.');
+ link(paper,'five den twoPi hz uInput squaredKey closeKey farad capValue',16,cap,'ההספק בוואר, התדר בהרץ והמתח בוולטים. התוצאה בפאראד היא קיבול מופע אחד לכל אורך הקו.');
+ link(paper,'shorter shortcut checkPower noGeneral cancelU readQ readU',16,watts,'זו מדידת ההספק במצב תקין. הקיבול והתדר נשארים קבועים בזמן התקלה, אך המתח על המופע הבריא משתנה.');
+ link(paper,'alternateC alternateValue alternateRatio',16,cap,'בחלופה בלבד מציבים מתח מופע של 22 אלף חלקי שורש שלוש. ההספק והתדר נשארים קבועים.');
+ link(paper,'length susceptance deriveLength ratio lenSub lenKey lengthAnswer checkLength variable alternateLength',22,lineB,'הקיבול המצטבר של מופע אחד הוא מכפלת הקיבול לקילומטר באורך. כדי לבודד את האורך מחלקים בקיבול לקילומטר.');
+ link(paper,'fixedC nominal',22,charging,'זרם המופע בשגרה הוא מתח המופע כפול ההופכי של ההיגב הקיבולי. מציבים קיבול בפאראד.');
+ link(paper,'healthyLaw expand iFormula iSub long calcI iValue iAnswer alternateI alternateAmp',22,healthy,'מכפילים את זרם השגרה בשורש שלוש. לפי שורת הסוספטנס באותו עמוד, ההופכי של ההיגב הוא התדירות הזוויתית כפול הקיבול המצטבר.');
+ link(paper,'capacitive sumTwo sumRelation rootSum sumInput sumValue',22,total,'זרם המופע הבריא גדול פי שורש שלוש מזרם השגרה. הסכום הקיבולי בתקלה גדול פי שלוש מזרם השגרה, לפני קיזוז הסליל.');
+ link(paper,'ideal full nominalCancel',22,cancel,'התנאי לקיזוז מלא משווה בין גודל זרם הסליל לגודל הזרם הקיבולי הכולל לפני קיזוז.');
+ link(paper,'calcK ilSub coilAmp alternateCoil',22,cancel,'הנוסחה המודפסת מתייחסת לקיזוז מלא. סעיף ד׳ מבקש להגדיל את זרם הסליל ב־15 אחוז ולכן מכפילים את הסכום הקיבולי ב־1.15.');
+ link(paper,'inductive xl reactance ohm inverseLaw lastCorrection',22,react,'ההיגב של הסליל תלוי בתדר ובהשראות. בזרם חילופין סינוסי זרם הסליל האידאלי מפגר ברבע מחזור אחרי המתח עליו.');
+ link(paper,'formulaL denominator lSub openKey typeU exitRoot openDen typeOmega typeIL finish hValue mhValue alternateSub alternateAnswer',22,induct,'במונה מתח המופע. במכנה מציבים את מלוא זרם הסליל אחרי תוספת 15 אחוז, יחד עם התדירות הזוויתית.');
+ link(paper,'tuned smaller',22,r`\begin{gathered}I_L=I_{CK}\\L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}\\L_P=\frac{1}{3\cdot\omega^2\cdot C_0\cdot l}\end{gathered}`,'הביטוי האחרון תקף לקיזוז מלא. להגדלת הזרם פי 1.15 באותו מתח ובאותו תדר מחלקים את ההשראות ב־1.15.');
+}
+{
+ const paper='2024-summer-b-9';
+ const total=r`\phi_T=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}}`;
+ const average=r`E=\frac{k\cdot\eta_{\%}\cdot\phi_T}{100\cdot a\cdot b}`;
+ const each=r`\phi_T=n\cdot\phi_0`;
+ const efficacy=r`\eta_E=\frac{\phi}{P}`;
+ const point=r`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`;
+ link(paper,'book total top bottom asFraction noData exampleK examOnly totalFlux',18,total,'בתאורת פנים מציבים נצילות 53 באחוזים. מקדם ההפחתה 1 הוא הנחת פתרון בהיעדר נתון נפרד.');
+ link(paper,'inverse checkLoss reverse',18,average,'להארה הממוצעת מחלקים את השטף המנוצל בשטח המסדרון. נצילות באחוזים מופיעה כאן במונה ו־100 במכנה.');
+ link(paper,'fourSplit share check',18,each,'השטף של ארבעה גופים זהים הוא ארבע פעמים השטף של גוף יחיד.');
+ link(paper,'count',18,r`n=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}\cdot\phi_0}`,'זו השורה למציאת כמות הגופים. בשאלה הכמות כבר נתונה ומחפשים את השטף מכל גוף.');
+ link(paper,'oneFlux lampLm fullInput enterTop',18,r`\begin{gathered}\phi_T=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}}\\\phi_T=n\cdot\phi_0\end{gathered}`,'מחלקים את השטף הכולל במספר הגופים. בפתרון מסומן שטף הגוף היחיד באינדקס 1, והנצילות נכתבת כשבר עשרוני.');
+ link(paper,'efficacy efficacyLaw isolate watts enterBottom answerA',19,efficacy,'התפוקה האורית היא שטף אור לוואט. מסמנים אותה בפתרון באפסילון ומבודדים את ההספק החשמלי.');
+ link(paper,'surfaceSum known reviewAverage',19,r`E_A=\frac{\phi}{A}`,'בשורה זו האות A מסמנת שטח, והשטף הוא השטף שמגיע למשטח.');
+ link(paper,'pointLaw readPoint hSquare questionCube oblique distance spread cube long',19,point,'באיור שבנוסחאון הזווית נמדדת מהאנך. הגובה הוא המרחק האנכי מן הגוף למישור המואר.');
+ link(paper,'add expand commonFactor anglesInput noDouble direct inputB answerB ratioCheck reviewAngles conclusion',19,point,'האות P בנוסחאון היא נקודת המדידה. כאן זו A. מחשבים תרומה מכל אחד מארבעת הגופים ומחברים את שתי התרומות בכל זוג.');
+}

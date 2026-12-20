@@ -7,6 +7,7 @@ import katex from '../assets/katex/katex.min.js';
 import '../assets/search.js';
 import {guide} from '../assets/podcast/s26/lesson.mjs';
 import {bookletKeys,bookletStep} from '../assets/podcast/booklet-steps.mjs';
+import {formulaHelp} from '../assets/formula-sources.mjs';
 import {locate} from '../assets/podcast/player.mjs';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url));
@@ -14,7 +15,7 @@ const questions=JSON.parse(read('content/exams/2024/summer-b.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const bank=JSON.parse(read('content/exams/catalog.json'));
 const app=String(read('assets/app.js'));
-const durations=[677.373,1032.731,865.245,820.338,1324.699,1069.488];
+const durations=[677.373,1032.731,865.245,820.338,1324.699,1069.488,1468.244,1249.117,1109.844];
 const tex=value=>katex.renderToString(value,{throwOnError:true,displayMode:true,strict:'ignore'});
 
 async function lesson(n){
@@ -111,6 +112,9 @@ const spoken=[
  [[275.05,/4\.483/],[378.05,/41\.31/],[454.4,/75\.26/],[530.5,/35\.36/],[581.7,/91\.66/],[607.9,/60\.44/]],
  [[395.45,/2,?500/],[512.27,/34,?340/],[790.46,/281\.22/],[933.82,/2,?379\.33/],[1065.82,/187\.67/],[1148.17,/4,?579\.13/],[1213.17,/228\.7/]],
  [[316.8,/44\.87/],[470.8,/1198\.78/],[475.8,/835\.28/],[669.5,/245\.8/],[795.4,/291\.7/],[814.8,/45\.87/],[874.6,/55\.51/]],
+ [[350.2,/110\.4/],[409.9,/0\.054054/],[532,/0\.108028/],[680.1,/494\.08/],[721.8,/266\.67/],[746.95,/561\.45/],[1056.3,/283\.03/],[1074.8,/445\.55/],[1283.95,/381\.53/],[1300.55,/875\.61/]],
+ [[514.6,/14\.614/],[555.7,/243\.58/],[776,/151\.515/],[781,/151\.52/],[1015.3,/262\.43/],[1069,/301\.80/],[1125,/0\.201/],[1165.6,/32\.88/],[1169.8,/548\.05/],[1178.9,/227\.27/],[1185.6,/89\.31/]],
+ [[427.1,/32\.35/],[436.8,/129\.38/],[689.84,/71\.565/],[751.18,/55\.47/],[815.24,/30\s*(?:W|ואט|\\[^0-9]*W)/],[954.15,/7\.5\s*(?:Ah|אמפר|\\[^0-9]*Ah)/],[979.25,/15\s*(?:Ah|אמפר|\\[^0-9]*Ah)/]],
 ];
 for(const [i,checks] of spoken.entries()){
  test('Summer B 90624 · Q'+(i+1)+' · answer timing when playing, pausing and seeking',async()=>{
@@ -133,3 +137,49 @@ for(const [i,checks] of spoken.entries()){
   }
  });
 }
+
+// A learner opening the derivation from the player or the worked solution
+// should see the printed coefficients and units before the reduced expression.
+test('Summer B 90624 · complete voltage drop, capacitive current and lighting derivations',()=>{
+ const r=String.raw;
+ for(const [n,index,parts] of [
+  [7,8,[r`\Delta U=\Delta U_a+\Delta U_r`,r`\frac{\rho}{A\cdot U_n}`,r`\frac{X_0}{1000\cdot U_n}`,r`U_A=110.4`]],
+  [8,0,[r`3\cdot U_{ph}^{2}\cdot\omega\cdot C`,r`3\cdot2\pi\cdot f\cdot U_{ph}^{2}`]],
+  [8,5,[r`\frac{U_{ph}}{X_C}`,r`\sqrt3\cdot I_C`,r`14.614779\cdot10^{-6}\cdot33000`]],
+  [9,0,[r`\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}}`,r`\frac{80\cdot3\cdot20\cdot100}{1\cdot53}`,r`\phi_T=n\cdot\phi_0`]]
+ ]){
+  const line=[...questions[n-1].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)][index][1];
+  const proof=formulaHelp(line,'2024-summer-b-'+n);
+  let prev=-1;
+  for(const term of parts){
+   const at=proof.indexOf(term,prev+1);
+   assert.ok(at>prev,'Q'+n+' expected step '+term);
+   prev=at;
+  }
+ }
+});
+
+// Keep the paper's exceptions visible at the time a learner has to choose.
+test('Summer B 90624 · spoken units, conflicting transformer data and separate battery ratings',async()=>{
+ const cueAt=async n=>{
+  const {track}=await lesson(n);
+  return second=>{
+   const [, , ,title,caption,f]=track.cues[locate(track.cues,second)];
+   return [title,caption,track.lessonFormula(f)].join(' ');
+  };
+ };
+ const q7=await cueAt(7);
+ assert.match(q7(383),/37/);
+ assert.match(q7(383),/34/);
+ assert.match(q7(728),/266\.67.*מגה/);
+ assert.match(q7(728),/קילו/);
+ const q8=await cueAt(8);
+ assert.match(q8(149),/אין נקודת כוכב/);
+ assert.match(q8(208),/33/);
+ assert.match(q8(218),/22/);
+ assert.match(q8(218),/חלופה/);
+ const q9=await cueAt(9);
+ assert.match(q9(878),/הפסדי המרה/);
+ assert.match(q9(955),/7\.5.*נפרדות/);
+ assert.match(q9(980),/משותפת.*15/);
+});
