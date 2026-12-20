@@ -79,7 +79,7 @@ test('lessons: unique ids, titled sections, links that land', () => {
   }
 });
 
-test('lessons: links to other lessons land, and no invisible direction marks', () => {
+test('lessons: links to other lessons land, and no invisible direction marks', async () => {
   for (const [key, p] of parsed) {
     for (const link of p.lessonLinks) {
       if (link === '' || link === 'concepts') continue;
@@ -90,6 +90,15 @@ test('lessons: links to other lessons land, and no invisible direction marks', (
       const [topicId, n, anchor] = link.split('/');
       const target = parsed.get(`${topicId}/${n}`);
       assert.ok(target, `${key}: link #/${link} goes to a lesson that does not exist`);
+      const clip = /^podcast-(\d+)-(\d+)$/.exec(anchor);
+      if (clip) {
+        const lesson = lessons.find(row => row.key === topicId + '/' + n).l;
+        const track = lesson.illustrations[Number(clip[1])-1];
+        assert.ok(track && lesson.audio[Number(clip[1])-1], link);
+        const { chapters } = await import('../assets/podcast/' + track + '.mjs');
+        assert.ok(chapters.some(([s]) => s === Number(clip[2])), link);
+        continue;
+      }
       if (anchor) assert.ok(target.ids.includes(anchor), `${key}: link #/${link} has no target`);
     }
     // right-to-left marks and the like are invisible in an editor and change how text is shown; <bdi> does that job
@@ -161,10 +170,12 @@ test('pictures: only where allowed, and each one exists, is described, sized and
   for (const { t, l, key } of lessons) {
     const html = read(l.file).replace(/<!--[\s\S]*?-->/g, '');
     for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
-      assert.ok(TOPICS_WITH_PICTURES.includes(t.id), `${key}: pictures are allowed only in ${TOPICS_WITH_PICTURES.join(', ')}; draw it as SVG`);
       const attr = name => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
       const src = attr('src');
       assert.ok(src, `${key}: <img> without src`);
+      // Original 3D ruler shared with the recording, not a scan of course material.
+      const ruler = key === 'power-systems/9' && src === 'img/lesson-09/ruler.webp';
+      assert.ok(ruler || TOPICS_WITH_PICTURES.includes(t.id), `${key}: draw course diagrams as SVG`);
       const file = new URL(src, new URL(l.file, root));
       assert.ok(existsSync(file), `${key}: ${src} exists`);
       assert.ok((attr('alt') || '').trim(), `${key}: ${src} has an alt text that says what it shows`);

@@ -1,7 +1,7 @@
 import {createWindow} from '../formula-window.mjs?v=2';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
-  bus09: () => import('./bus09.mjs'),
+  bus09: () => import('./bus09.mjs?v=2'),
   office09: () => import('./office09.mjs'),
   panels09: () => import('./panels09.mjs'),
   station: () => import('./station.mjs?v=4').then(m => m.station()),
