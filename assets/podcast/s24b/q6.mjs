@@ -196,7 +196,7 @@ function options(t,id){
 const art={options,control,luggage,network,losses,power,reactance,residual,curve,growth,voltage,
  calc:(t,id)=>keys(t,keyLines[id],id==='tValue'?'0.512315196':''),
 };
-export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(6,regions,String.raw`
+export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine:formatLine}=build(6,regions,String.raw`
 0|intro|luggage|title|||מה בדיוק שוקלים בשדה התעופה?|נתחיל במשל שיעזור לנו לבחור את נקודת המדידה בשאלה 6.
 8.8|bag|luggage|title|||המזוודה שוקלת 19.9 ק״ג|במשקל הביתי נכללת רק המזוודה. בחשמל נתחיל באופן דומה מהביקוש של הלוחות.
 19.8|cart|luggage|supply|||מה קורה כשמוסיפים עגלה?|עכשיו המשקל כולל גם את האמצעי שמוביל את המטען.
@@ -295,7 +295,7 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(6,r
 654.8|subtract|residual|volts|25|16|מוצאים את חלקה של הסוללה|מחסרים את השארית מדרישת הלוחות המקורית. שני הגדלים נמדדים בצד 400 וולט.
 663.2|plug|residual|boards|26|16|מציבים בלי לעגל בדרך|שומרים את מלוא הדיוק גם אם בקריינות מקריאים פחות ספרות.
 669.5|ready|b31|b|27|16|ב׳ · כ־245.83 קילו־ואר ב־400 וולט|זה סף הפיצוי המחושב. הערך המדויק ישמש גם בסעיף ג׳.
-675.9|highReady|b21|high|\beta^2=\frac{1198.787^2+589.45289^2}{3500^2}\approx0.145677|24|בודקים את ההעמסה לאחר הפיצוי|כעת אפשר לחשב את צריכת השנאי לפי ההעמסה המעודכנת.
+675.9|highReady|b21|high|\begin{gathered}\beta^2=\frac{1198.787^2+589.45289^2}{3500^2}\\{}\approx0.145677\end{gathered}|24|בודקים את ההעמסה לאחר הפיצוי|כעת אפשר לחשב את צריכת השנאי לפי ההעמסה המעודכנת.
 679.5|after|b22|high|19|24|מוסיפים את צריכת השנאי|ההספקים בצד הגבוה כוללים כעת גם את ההפסדים ואת צריכת היגב הפיזור.
 683.3|boundary|b22|high|29:31|6|בדיקת הסף בצד הגבוה|התקבל מקדם הספק 0.89. אם נדרשת בחירה מסחרית, נמנעים מדירוג שתרומתו נמוכה מהסף.
 687.1|c|scan|c|||ג׳ · כמה צריך להוסיף בעוד חמש שנים?|הסוללה מסעיף ב׳ נשארת במתקן. נחשב את התוספת הנדרשת ואת דירוגה במתח הנקוב שלה.
@@ -372,3 +372,10 @@ export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(6,r
  group:['מה מפחית זרם גם במזין למנוע הבודד?','פיצוי מקומי','פיצוי ראשי','הקבל הקרוב למנוע מספק חלק מהביקוש ממש לידו.'],
  question:['האם דירוג התוספת ב־440 וולט קטן מ־45.88 קילו־ואר?','כן','לא','במתח הרשת הקבל נותן רק כ־82.64% מדירוגו.',1]
 },art);
+
+// The two capacitor ratings are kept at their full precision on small screens.
+export function layoutLine(tex,index){
+ if(index===24||index===44)return tex.replace('X^2-','X^2\\\\{}-');
+ if(index===50)return tex.replace('}-','}\\\\{}-');
+ return formatLine(tex,index);
+}
