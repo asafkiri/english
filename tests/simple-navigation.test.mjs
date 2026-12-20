@@ -20,7 +20,11 @@ test('common Hebrew queries lead straight to the lesson, audio or exam topic', (
   assert.deepEqual(find('שיעור 1'), ['#/power-systems/1', '#/technical-drawing/1']);
   assert.deepEqual(find('אוטוקאד שיעור 1'), ['#/technical-drawing/1']);
   assert.deepEqual(find('שיעור 17'), []);
-  assert.deepEqual(find('פודקאסט'), [2,3,5,7,8].map(n => '#/power-systems/' + n + '/podcast'));
+  assert.deepEqual(find('פודקאסט'), [2,3,5,7,8,9].map(n => '#/power-systems/' + n + '/podcast'));
+  assert.equal(find('שיעור פרטי פסי צבירה')[0], '#/power-systems/9/first-steps');
+  assert.equal(find('שיעור פרטי 9')[0], '#/power-systems/9/first-steps');
+  assert.equal(find('פודקאסט עם המחשות 9')[0], '#/power-systems/9/illustrations');
+  assert.equal(find('תהודה')[0], '#/power-systems/9');
   assert.equal(find('שיעור 8')[0], '#/power-systems/8');
   for (const query of ['האזנה זרמי קצר', 'פודקאסט 8']) {
     assert.equal(find(query)[0], '#/power-systems/8/podcast');

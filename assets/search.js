@@ -25,7 +25,8 @@ globalThis.studySearch = (() => {
     [['protection', 'הגנות'], ['fault', 'קצר ולולאת תקלה'], ['transformers', 'שנאים'], ['cables', 'כבלים'], ['lighting', 'תאורה'], ['earthing', 'הארקות']], [['power-factor', 'שיפור מקדם הספק']],
     [['cables', 'כבלים'], ['voltage', 'מפל מתח'], ['power-factor', 'שיפור מקדם הספק'], ['earthing', 'הארקות']],
     [['earthing', 'הגנה בפני חישמול'], ['neutral', 'נתק באפס'], ['power-factor', 'שיפור מקדם הספק']],
-    [['fault', 'זרמי קצר'], ['transformers', 'שנאים'], ['generators', 'גנרטורים'], ['busbars', 'פסי צבירה'], ['power-factor', 'שיפור מקדם הספק']]
+    [['fault', 'זרמי קצר'], ['transformers', 'שנאים'], ['generators', 'גנרטורים'], ['busbars', 'פסי צבירה'], ['power-factor', 'שיפור מקדם הספק']],
+    [['busbars', 'פסי צבירה'], ['fault', 'זרמי קצר'], ['protection', 'מבטחים והגנות'], ['power-factor', 'שיפור מקדם ההספק']]
   ];
 
   const aliases = {
@@ -130,8 +131,9 @@ globalThis.studySearch = (() => {
       }
       if (!number && !podcast && !terms.length) continue;
       // Prefer a lesson whose own title matches over a related exam tag.
+      const titleTerms = terms.filter(term => term !== 'פרטי');
       const ranked = c.lessons.slice().sort((a, b) =>
-        Number(matches(terms, [b.title])) - Number(matches(terms, [a.title])));
+        Number(matches(titleTerms, [b.title])) - Number(matches(titleTerms, [a.title])));
       for (const l of ranked) {
         if (number && l.n !== Number(number)) continue;
         if (podcast && ![].concat(l.audio || []).length) continue;

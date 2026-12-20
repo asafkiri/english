@@ -1,0 +1,323 @@
+<button type="button" class="fault-launch" id="first-steps" data-busbar-intro data-title="שיעור פרטי · פסי צבירה" data-keywords="שיעור פרטי 9 · קומת משרדים · שלושה לוחות · פסי צבירה · מפסק ראשי · זרם קצר · מומנט התנגדות · עמידות בכפיפה · אביב 2023 מועד ב שאלה 2 · קיץ 2026 מועד א שאלה 3" aria-haspopup="dialog">
+  <svg class="fault-play" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M6 4.6c0-1.3 1.4-2.1 2.5-1.4l12 7.4a1.65 1.65 0 0 1 0 2.8l-12 7.4C7.4 21.5 6 20.7 6 19.4Z"/>
+  </svg>
+  <span class="fault-invite">
+    <strong>שיעור פרטי</strong>
+    <span>פותרים את שני תרגילי הכיתה צעד אחר צעד</span>
+  </span>
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+</button>
+
+<section id="busbar" data-title="מה עושה פס הצבירה?">
+  <h2>הזנה אחת, כמה מעגלים</h2>
+  <p class="lead">בלוח נכנס זרם של 20 אמפר. מה יראה מד זרם על הפס אחרי שמסתעף ממנו מעגל שצורך 10 אמפר?</p>
+  <p><strong>פס צבירה</strong> הוא מוליך משותף שמחבר את ההזנה לכמה יציאות בלוח. בכיתה התמקדנו בפסי נחושת. קיימים גם פסי אלומיניום. בדוגמה שלנו כל העומסים מחוברים לאותה פאזה והזרמים באותו מופע, ולכן בקטע הבא נשארים 10 אמפר.</p>
+  <p>בשגרה בוחרים פס שיכול לשאת את הזרם לאורך זמן. בקצר בודקים כמה חום מצטבר עד הניתוק. אחרי בחירת החתך נשארות שתי שאלות מכניות שעלו בשיעור.</p>
+  <ol>
+    <li><a href="#span">כפיפה</a> · כמה רחוק זה מזה אפשר להציב את המבודדים התומכים בפס?</li>
+    <li><a href="#resonance">תהודה</a> · האם הקטע שביניהם עלול לרטוט בעוצמה במרווח שבחרנו?</li>
+  </ol>
+  <p class="small muted">חלק 1 בפודקאסט עוקב אחרי הבדיקות. בחלק 2 פותרים את <a href="#offices">קומת המשרדים</a> ובחלק 3 את <a href="#panels">שלושת הלוחות</a>.</p>
+</section>
+
+<section id="comb" data-title="מסרק הזנה בלוח הביתי">
+  <h2>האם הפאזה עוברת ממא״ז למא״ז?</h2>
+  <p>בלוח ביתי אפשר לפגוש פס צבירה בצורת <strong>מסרק הזנה</strong>. כל שן מחברת כניסה של מא״ז לפס המשותף. גם כשמגשרים בין הכניסות בחוטים, כל יציאה מקבלת הזנה דרך המא״ז שלה. מבחינה חשמלית המעגלים מחוברים במקביל.</p>
+  <figure class="figure" data-study-view="all">
+    <figcaption>פתחו את המא״ז האמצעי ועקבו אחרי הזרמים</figcaption>
+    <svg class="dia" viewBox="0 0 340 211" role="img" aria-label="הפאזה מזינה שלושה ענפים במקביל. פתיחת המא״ז באמצע מפסיקה את זרם השקעים בלבד.">
+      <g text-anchor="middle">
+        <rect x="16" y="42" width="300" height="12" rx="4" fill="#bc6931"/>
+        <path d="M63 48V82 M170 48V82 M277 48V82" stroke="#bc6931" stroke-width="7"/>
+        <g class="field"><rect x="34" y="77" width="58" height="62" rx="6"/><rect x="141" y="77" width="58" height="62" rx="6"/><rect x="248" y="77" width="58" height="62" rx="6"/></g>
+        <path class="edge" d="M63 85V163 M170 85V93 M170 124V163 M277 85V163"/>
+        <circle class="base" cx="170" cy="93" r="3"/><circle class="base" cx="170" cy="124" r="3"/>
+        <g data-layer="all">
+          <path class="study-ray study-draw" pathLength="1" d="M16 48H277V163 M63 48V163 M170 48V163"/>
+          <text x="37" y="29">20 A</text><text x="116" y="29">10 A</text><text class="study-label" x="170" y="113">6 A</text>
+        </g>
+        <g data-layer="open" hidden>
+          <path class="study-ray study-draw" pathLength="1" d="M16 48H277V163 M63 48V163 M170 48V93"/>
+          <path class="study-ray fault-route" d="M170 124L150 96"/>
+          <text x="37" y="29">14 A</text><text x="116" y="29">4 A</text><text x="193" y="115">0 A</text>
+        </g>
+        <text x="225" y="29">4 A</text>
+        <text class="study-label" x="63" y="114">10 A</text><text class="study-label" x="277" y="114">4 A</text>
+        <g direction="rtl"><text x="63" y="191">תאורה</text><text x="170" y="191">שקעים</text><text x="277" y="191">מזגן</text></g>
+      </g>
+    </svg>
+    <div class="study-controls">
+      <button type="button" class="btn ghost" data-view="all" data-note="בכניסה 20 אמפר. אחרי הסתעפות התאורה נשארים 10, ואחרי השקעים 4 אמפר ממשיכים למזגן.">הכול מחובר</button>
+      <button type="button" class="btn ghost" data-view="open" data-note="זרם השקעים ירד לאפס. התאורה והמזגן ממשיכים לקבל הזנה. בכניסה נמדוד כעת 14 אמפר.">ניתוק השקעים</button>
+    </div>
+    <p class="study-status" role="status"></p>
+    <figcaption class="small muted">דוגמה עקרונית לפאזה אחת. מוצג צד ההזנה בלבד, ללא מוליכי החזרה. המספרים מייצגים זרמי עומס.</figcaption>
+  </figure>
+  <p class="source">דוגמת יצרן להרחבה · <a href="https://www.se.com/il/en/product/A9XPH112/acti9-comb-busbar-1l-18-mm-pitch-12-modules-100a/" target="_blank" rel="noopener noreferrer">מסרק חד־מופעי של Schneider Electric</a>.</p>
+</section>
+
+<section id="thermal" data-title="שטח חתך ועמידות תרמית">
+  <h2>האם הפס יעמוד בחימום עד לניתוק?</h2>
+  <p>כשזרם קצר גדול עובר בפס, החום מצטבר במהירות. ככל שזמן הניתוק ארוך יותר, נדרש שטח חתך גדול יותר לאותו זרם ולאותם תנאי חומר.</p>
+  <div class="tex-block">A=\sqrt{\frac{I_K^2\cdot t}{k^2}}</div>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>סימון</th><th>מה מציבים או מקבלים?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="tex">I_K</span></th><td>זרם הקצר התלת־מופעי הצפוי בפס, ערך יעיל באמפר.</td></tr>
+      <tr><th scope="row"><span class="tex">t</span></th><td>משך הקצר עד הניתוק, בשניות.</td></tr>
+      <tr><th scope="row"><span class="tex">k</span></th><td>המקדם התרמי המתאים לחומר ולתנאים בשאלה.</td></tr>
+      <tr><th scope="row"><span class="tex">A</span></th><td>שטח חתך מינימלי לבדיקה התרמית, בממ״ר.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><strong>איזה מקדם לקחת?</strong> על הלוח שימש <span class="tex">k=155</span> לנחושת. בתרגיל המשרדים נתון בטבלה <span class="tex">K=176</span> ולכן מציבים 176. אם השאלה נותנת מקדם, משתמשים בנתון שלה.</p>
+  <h3>דוגמת המרה והצבה</h3>
+  <p>נניח זרם קצר של 8 קילו־אמפר למשך שנייה ומקדם 155. מעבירים תחילה לאמפר.</p>
+  <div class="tex-block">I_K=8\cdot 1000=8000\ \mathrm{A}</div>
+  <div class="tex-block">A=\sqrt{\frac{8000^2\cdot1}{155^2}}\approx51.61\ \mathrm{mm^2}</div>
+  <p>במחשבון מקלידים את כל השבר בתוך השורש. כשהזמן גדל פי ארבעה, השטח הנדרש גדל פי שניים. אם נשכח את ההמרה לאמפר, השגיאה בתוך השורש תהיה פי מיליון ואחרי השורש פי אלף.</p>
+  <p><strong>בדיקה נוספת.</strong> מחשבים את שטח הפס המוצע לפי רוחב כפול עובי במ״מ. משווים לשטח הנדרש לפני עיגול ובודקים בנפרד בטבלה את הזרם המותר בהעמסה רציפה.</p>
+  <p class="source">נוסחאון מה״ט, פברואר 2026, עמ׳ 14, עמידות בהלם תרמי. <a href="#/power-systems/8/withstand">חזרה על עמידות ציוד בשיעור 8</a>.</p>
+</section>
+
+<section id="distances" data-title="המרחק בין הפסים והמרווח בין התומכים">
+  <h2>איפה מודדים כל מרחק?</h2>
+  <p>הפסים של המופעים השונים מונחים זה לצד זה. כל פס נשען לאורך הדרך על מבודדים. מסתכלים פעם אחת על קצות הפסים ופעם שנייה על פס יחיד לכל אורכו.</p>
+  <figure class="figure" data-study-view="d">
+    <figcaption>שני מבטים על אותו לוח</figcaption>
+    <svg class="dia" viewBox="0 0 340 263" role="img" aria-label="למעלה המרחק בין מרכזי שני פסים סמוכים. למטה המרווח בין שתי תמיכות של אותו פס.">
+      <g text-anchor="middle">
+        <g fill="#bc6931"><rect x="55" y="52" width="18" height="54"/><rect x="161" y="52" width="18" height="54"/><rect x="267" y="52" width="18" height="54"/><rect x="16" y="194" width="308" height="12" rx="3"/></g>
+        <text x="64" y="126">L1</text><text x="170" y="126">L2</text><text x="276" y="126">L3</text>
+        <path class="grid" d="M15 141H325"/>
+        <path class="edge" d="M50 208V236 M290 208V236 M34 215H66 M34 223H66 M34 231H66 M274 215H306 M274 223H306 M274 231H306 M19 237H321"/>
+        <g data-layer="d">
+          <path class="dim-dot" d="M64 29V87 M170 29V87 M276 29V87"/>
+          <path class="study-ray study-draw" pathLength="1" d="M64 28H276 M64 20V36 M170 20V36 M276 20V36"/>
+          <text class="pt-label" x="117" y="18">d</text><text class="pt-label" x="223" y="18">d</text>
+        </g>
+        <g data-layer="span" hidden>
+          <path class="dim-dot" d="M50 174V209 M290 174V209"/>
+          <path class="study-ray study-draw" pathLength="1" d="M50 174H290 M50 167V181 M290 167V181"/>
+          <text class="pt-label" x="170" y="166">ℓ</text>
+        </g>
+      </g>
+    </svg>
+    <div class="study-controls">
+      <button type="button" class="btn ghost" data-view="d" data-note="מסתכלים מול קצות הפסים. מודדים ממרכז פס אחד למרכז הפס הסמוך, כולל חצי עובי מכל צד של הרווח הפנוי.">d · בין פסים</button>
+      <button type="button" class="btn ghost" data-view="span" data-note="מסתכלים לאורך פס אחד. מודדים בין שתי תמיכות סמוכות. הוספת תמיכה מקצרת את המפתח בלי להזיז את הפאזות.">ℓ · בין מבודדים</button>
+    </div>
+    <p class="study-status" role="status"></p>
+  </figure>
+  <p>מודדים את שני המרחקים בס״מ בנוסחאות השיעור. אם אורך הפס הכולל הוא שני מטרים והוא נתמך כל 50 ס״מ, מציבים <span class="tex">\ell=50\,\mathrm{cm}</span> בחישוב לקטע אחד.</p>
+  <p class="source">נוסחאון מה״ט, פברואר 2026, עמ׳ 14, שיטות התקנה של פסי צבירה.</p>
+</section>
+
+<section id="orientation" data-title="פס מאונך או מאוזן">
+  <h2>איך סיבוב של אותו פס משפיע על הכפיפה?</h2>
+  <p>קחו סרגל ודמיינו לחיצה באמצעו. כשמסובבים אותו על צדו, משתנה הקושי לכופף אותו. גם בפס צבירה חשוב לשים לב לכיוון הכוח. בשרטוטי הנוסחאון <span class="tex">h</span> היא המידה הארוכה של החתך ו־<span class="tex">b</span> היא העובי. נבחן כוח אופקי בין הפסים.</p>
+  <figure class="figure" data-study-view="vertical">
+    <figcaption>סובבו את החתך תוך שמירה על כיוון הכוח</figcaption>
+    <svg class="dia" viewBox="0 0 340 174" role="img" aria-label="כוח אופקי על חתך מאונך פועל בכיוון העובי. לאחר סיבוב החתך למצב מאוזן אותו כוח פועל בכיוון המידה הארוכה.">
+      <g text-anchor="middle">
+        <g data-layer="vertical">
+          <rect x="176" y="26" width="26" height="122" rx="2" fill="#bc6931"/>
+          <path class="study-ray fault-route study-draw" pathLength="1" d="M26 87H167 M154 77L167 87L154 97"/>
+          <text class="sym" x="189" y="20">b</text><text class="sym" x="220" y="94">h</text>
+        </g>
+        <g data-layer="horizontal" hidden>
+          <rect x="128" y="74" width="122" height="26" rx="2" fill="#bc6931"/>
+          <path class="study-ray fault-route study-draw" pathLength="1" d="M26 87H119 M106 77L119 87L106 97"/>
+          <text class="sym" x="189" y="63">h</text><text class="sym" x="267" y="94">b</text>
+        </g>
+        <text class="sym" x="69" y="72">F</text>
+      </g>
+    </svg>
+    <div class="study-controls">
+      <button type="button" class="btn ghost" data-view="vertical" data-note="הכוח פועל בכיוון העובי b. בחישוב הכפיפה מעלים את b בריבוע ובחישוב התדר מעלים אותו בשלישית.">מאונך</button>
+      <button type="button" class="btn ghost" data-view="horizontal" data-note="כעת המידה הארוכה h בכיוון הכוח. היא נכנסת בריבוע לכפיפה ובשלישית לתדר. שטח החתך נשאר קבוע.">מאוזן</button>
+    </div>
+    <p class="study-status" role="status"></p>
+  </figure>
+  <p><span class="tex">W</span> הוא מומנט ההתנגדות של החתך לכפיפה, בסמ״ק. <span class="tex">J</span> הוא מומנט האינרציה של שטח החתך, בס״מ בחזקת ארבע. הוא מתאר כיצד השטח מפוזר ביחס לציר הכפיפה ומשמש לבדיקת התדר העצמי.</p>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>מצב</th><th>כפיפה</th><th>תדר עצמי</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">מאונך</th><td><span class="tex">W=\dfrac{b^2\cdot h}{6}</span></td><td><span class="tex">J=\dfrac{b^3\cdot h}{12}</span></td></tr>
+      <tr><th scope="row">מאוזן</th><td><span class="tex">W=\dfrac{h^2\cdot b}{6}</span></td><td><span class="tex">J=\dfrac{b\cdot h^3}{12}</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">המידות בנוסחאות האלו הן בסנטימטרים. לפס של <bdi>40 × 5 mm</bdi> מציבים 4 ו־0.5. בכוח אופקי, החתך המאוזן בדוגמה נותן <span class="tex">W</span> גדול פי 8 ו־<span class="tex">J</span> גדול פי 64. בהאזנה לדוגמת הסרגל יש להשוות תחילה את כיוון הכוח לשרטוט.</p>
+  <p class="source">נוסחאון מה״ט, פברואר 2026, עמ׳ 14–15, לפי שרטוטי פסים מקבילים.</p>
+</section>
+
+<section id="shock" data-title="זרם ההלם והכוח בין המופעים">
+  <h2>מה מפעיל את הכוח על הפס?</h2>
+  <p>לזרם בכל פס יש שדה מגנטי. כשזורם זרם גם בפס הסמוך, נוצר כוח בין הפסים. בתחילת קצר עלול להופיע שיא גבוה מאוד. כדי לבדוק את הכוח המרבי עוברים מהזרם היעיל ל<strong>זרם ההלם</strong>.</p>
+  <div class="tex-block">I_{shok}=\sqrt{2}\cdot I_{K\Sigma}\cdot K_{shok}</div>
+  <p>את <span class="tex">I_{K\Sigma}</span> לוקחים מחישוב הקצר בנקודה הנבדקת, עם התרומות הרלוונטיות לשאלה. אם הזרם כבר כולל את מקדם המתח 1.1, אין מכפילים בו שוב. את <span class="tex">K_{shok}</span> מוצאים לפי היחס <span class="tex">R_k/X_k</span> בעקומה או בטבלה בעמ׳ 13. בטבלה מחפשים את היחס בשורה העליונה וקוראים את המקדם באותה עמודה בשורה התחתונה.</p>
+  <p class="source">נוסחאון מה״ט, פברואר 2026, עמ׳ 13. <a href="#/power-systems/8/peak-factor">דוגמה לקריאת מקדם ההלם בשיעור 8</a>.</p>
+  <h3>מקצר תלת־מופעי לכוח על קטע אחד</h3>
+  <p>בעמ׳ 14 מסמנים את זרם ההלם בקיצור <span class="tex">I_{sh}</span>. בנוסחת הכוח מציבים אותו <strong>בקילו־אמפר</strong>, ואת שני המרחקים בס״מ. הכוח מתקבל בקילוגרם־כוח.</p>
+  <div class="tex-block">F_{3ph}=\frac{1.76\cdot I_{sh}^{2}\cdot\ell}{d\cdot100}</div>
+  <p>אם זרם ההלם מוכפל ושאר הנתונים קבועים, הכוח גדל פי ארבעה. אם מגדילים פי שניים את המרחק בין מרכזי הפסים, הכוח קטן לחצי.</p>
+  <p class="source">נוסחאון מה״ט, פברואר 2026, עמ׳ 14, כוח בקטע בין שני מבודדים.</p>
+</section>
+
+<section id="span" data-title="מאמץ כפיפה ומרווח מרבי">
+  <h2>האם בודקים מרווח קיים או מחפשים מרווח מותר?</h2>
+  <p><strong>כשהמרווח נתון</strong>, מחשבים את הכוח בקטע, מציבים אותו בתור <span class="tex">F</span> ומחשבים את מאמץ הכפיפה בפס.</p>
+  <div class="tex-block">\sigma=\frac{F\cdot\ell}{12\cdot W}</div>
+  <p>משווים את התוצאה למאמץ המותר באותן יחידות, ק״ג־כוח לסמ״ר. תנאי הבדיקה הוא <span class="tex">\sigma\leq\sigma_{\max}</span>. אם הכוח הוא כמו בנוסחה הקודמת, הכפלת המרווח תכפיל את הכוח וגם את אורך הזרוע. לכן המאמץ יגדל פי ארבעה.</p>
+  <p><strong>כשמחפשים מרווח מרבי</strong>, מציבים את המאמץ המותר ומקבלים את הגבול בסנטימטרים. במחשבון מכניסים את כל השבר מתחת לשורש.</p>
+  <div class="tex-block">\ell_{\max}=\sqrt{\frac{\sigma_{\max}\cdot12\cdot W\cdot d\cdot100}{1.76\cdot I_{sh}^{2}}}</div>
+  <p>על הלוח נרשם לנחושת ערך של <bdi>2,500 kgf/cm²</bdi> לצורך החישוב בכיתה. כאשר התרגיל מציין מאמץ מותר אחר מציבים את הערך שבתרגיל.</p>
+  <p class="callout"><strong>דגש כיתה · 70 ס״מ.</strong> בתרגול הונח גבול נוסף של 70 ס״מ. אם החישוב נותן 95 ס״מ, נתחיל בבדיקת 70 ס״מ. אם מתקבלים 40 ס״מ, מותר לבחור עד 40 ס״מ לפי בדיקת הכפיפה. זהו כלל בחירה שניתן בשיעור. הנוסחה לבדה אינה קובעת תקרה של 70 ס״מ.</p>
+  <p>אחרי בחירת המרווח ממשיכים לבדיקת התדר העצמי לפי <strong>המרווח שנבחר בפועל</strong>.</p>
+  <p class="source">נוסחאון מה״ט, פברואר 2026, עמ׳ 14, מאמץ כפיפה ואורך מרבי בין מבודדים.</p>
+</section>
+
+<section id="resonance" data-title="תדר עצמי וסכנת תהודה">
+  <h2>איך פס חזק מספיק עלול בכל זאת לרטוט?</h2>
+  <p>דמיינו נדנדה. אם כל דחיפה קטנה מגיעה בכיוון התנועה ובתזמון המתאים, התנודה הולכת וגדלה. גם לפס שבין שני מבודדים יש <strong>תדר עצמי</strong>. כאשר הכוח המחזורי פועל בתדר קרוב אליו, משרעת התנודות עלולה לגדול. התופעה נקראת <strong>תהודה</strong>.</p>
+  <p>תדר הרשת הוא 50 הרץ. הכוח המגנטי בין פסים תלוי במכפלת הזרמים, ולכן יכול להופיע גם רכיב בתדר כפול. לדוגמה, כשמעלים גל סינוס בריבוע, גם חצי הגל השלילי נעשה חיובי ומתקבלים שני שיאים בכל מחזור.</p>
+  <p>בנוסחאון בודקים שהפס מחוץ לשני תחומים. מחשבים עשרה אחוזים מכל תדר בנפרד.</p>
+  <div class="tex-block">\begin{aligned}50\pm10\%&amp;=50\pm5\ \mathrm{Hz}\\100\pm10\%&amp;=100\pm10\ \mathrm{Hz}\end{aligned}</div>
+  <p><strong>תחומי הסכנה הם 45–55 הרץ ו־90–110 הרץ, כולל הגבולות.</strong> אם התוצאה בתוך אחד מהם, מקטינים את המרווח ובודקים שוב את שניהם.</p>
+  <h3>חישוב התדר העצמי</h3>
+  <div class="tex-block">f_0=\frac{112}{\ell^2}\cdot\sqrt{\frac{E\cdot J}{G}}</div>
+  <div class="tex-block">G=g_0\cdot h\cdot b</div>
+  <ul>
+    <li><span class="tex">\ell</span> הוא המרווח בפועל בס״מ. שימו לב שהריבוע נמצא במכנה מחוץ לשורש.</li>
+    <li><span class="tex">E</span> הוא מודול האלסטיות. לנחושת מציבים <span class="tex">E_{Cu}=1.1\cdot10^6\,\mathrm{kgf/cm^2}</span>.</li>
+    <li><span class="tex">J</span> הוא מומנט האינרציה של השטח לפי <a href="#orientation">כיוון החתך</a>, ביחידות <span class="tex">\mathrm{cm^4}</span>.</li>
+    <li><span class="tex">G</span> הוא משקל הפס ליחידת אורך בק״ג לס״מ לפי הנוסחאון. לנחושת מציבים <span class="tex">g_{0Cu}=8.9\cdot10^{-3}\,\mathrm{kg/cm^3}</span> ומידות בס״מ.</li>
+  </ul>
+  <p class="source">נוסחאון מה״ט, פברואר 2026, עמ׳ 15, בדיקת תהודה.</p>
+</section>
+
+<section id="tune" data-title="המחשה · מ־60 ל־55 ס״מ">
+  <h2>מה משתנה כשמקרבים מבודד בחמישה ס״מ?</h2>
+  <p class="lead">דוגמת הרחבה מהפודקאסט. נניח פס נחושת מאונך במידות <bdi>40 × 5 mm</bdi> שעבר את בדיקות הזרם והחימום, ובדיקת הכפיפה מאפשרת מרווח של 60 ס״מ.</p>
+  <h3>1 · מחשבים פעם אחת את נתוני החתך</h3>
+  <div class="tex-block">\begin{aligned}J&amp;=\frac{b^3\cdot h}{12}\\&amp;=\frac{0.5^3\cdot4}{12}=\frac{1}{24}\ \mathrm{cm^4}\end{aligned}</div>
+  <div class="tex-block">\begin{aligned}G&amp;=g_0\cdot h\cdot b\\&amp;=8.9\cdot10^{-3}\cdot4\cdot0.5\\&amp;=0.0178\ \mathrm{kg/cm}\end{aligned}</div>
+  <h3>2 · בודקים מרווח של 60 ס״מ</h3>
+  <div class="tex-block">\begin{aligned}f_0&amp;=\frac{112}{\ell^2}\cdot\sqrt{\frac{E\cdot J}{G}}\\&amp;=\frac{112}{60^2}\cdot\sqrt{\frac{1.1\cdot10^6\cdot(1/24)}{0.0178}}\\&amp;\approx49.92\ \mathrm{Hz}\end{aligned}</div>
+  <p>התדר נמצא בתוך התחום הראשון. משאירים את החומר והחתך ללא שינוי ומקרבים תמיכה אחת.</p>
+  <h3>3 · מציבים 55 ס״מ ובודקים שוב</h3>
+  <div class="tex-block">\begin{aligned}f_0&amp;=\frac{112}{55^2}\cdot\sqrt{\frac{1.1\cdot10^6\cdot(1/24)}{0.0178}}\\&amp;\approx59.41\ \mathrm{Hz}\end{aligned}</div>
+  <p>התוצאה גבוהה מ־55 הרץ ונמוכה מ־90 הרץ. <strong>מרווח של 55 ס״מ עומד בבדיקת התהודה בדוגמה.</strong></p>
+  <figure class="figure" data-study-view="sixty">
+    <figcaption>הזיזו את התמיכה ובדקו לאיזה תחום מגיע הסמן</figcaption>
+    <svg class="dia" viewBox="0 0 340 214" role="img" aria-label="שלושה מרווחים שונים לאותו פס. תדר הפס במרווח 60 ס״מ בתחום הראשון, ב־55 מחוץ לתחומים וב־42 בתחום השני.">
+      <rect x="12" y="61" width="316" height="10" rx="3" fill="#bc6931"/>
+      <path class="edge" d="M32 71V97 M21 80H43 M21 88H43 M8 98H332"/>
+      <g text-anchor="middle">
+        <rect class="plane" x="20" y="153" width="300" height="15" rx="4"/>
+        <rect class="curve" x="128" y="153" width="24" height="15"/>
+        <rect class="curve" x="236" y="153" width="48" height="15"/>
+        <g data-layer="sixty">
+          <path class="edge" d="M308 71V97 M297 80H319 M297 88H319"/>
+          <path class="study-ray study-draw" pathLength="1" d="M32 41H308 M32 34V48 M308 34V48"/>
+          <text x="170" y="28">ℓ = 60 cm</text>
+          <text class="study-label" x="140" y="134">49.92 Hz</text>
+          <path class="study-ray fault-route study-draw" pathLength="1" d="M139.81 142V172"/>
+        </g>
+        <g data-layer="fiftyfive" hidden>
+          <path class="edge" d="M285 71V97 M274 80H296 M274 88H296"/>
+          <path class="study-ray study-draw" pathLength="1" d="M32 41H285 M32 34V48 M285 34V48"/>
+          <text x="158" y="28">ℓ = 55 cm</text>
+          <text class="study-label" x="163" y="134">59.41 Hz</text>
+          <path class="study-ray study-draw" pathLength="1" d="M162.59 142V172"/>
+        </g>
+        <g data-layer="fortytwo" hidden>
+          <path class="edge" d="M225.2 71V97 M214.2 80H236.2 M214.2 88H236.2"/>
+          <path class="study-ray study-draw" pathLength="1" d="M32 41H225.2 M32 34V48 M225.2 34V48"/>
+          <text x="128" y="28">ℓ = 42 cm</text>
+          <text class="study-label" x="265" y="134">101.88 Hz</text>
+          <path class="study-ray fault-route study-draw" pathLength="1" d="M264.51 142V172"/>
+        </g>
+        <g class="role"><text x="20" y="190">0</text><text x="128" y="190">45</text><text x="152" y="190">55</text><text x="236" y="190">90</text><text x="284" y="190">110</text><text x="320" y="190">125</text></g>
+        <text class="role" x="170" y="209">f₀ [Hz]</text>
+      </g>
+    </svg>
+    <div class="study-controls">
+      <button type="button" class="btn ghost" data-view="sixty" data-note="49.92 הרץ. הסמן בין 45 ל־55, בתוך התחום הראשון.">60 ס״מ</button>
+      <button type="button" class="btn ghost" data-view="fiftyfive" data-note="59.41 הרץ. הסמן נמצא בין שני התחומים. בדוגמה זהו מרווח מתאים.">55 ס״מ</button>
+      <button type="button" class="btn ghost" data-view="fortytwo" data-note="101.88 הרץ. הקטנה נוספת הכניסה את הסמן לתחום השני. צריך לבדוק כל מרווח מחדש.">42 ס״מ</button>
+    </div>
+    <p class="study-status" role="status"></p>
+  </figure>
+  <p class="note"><strong>תיקון לדוגמה בשמע.</strong> במרווח 20 ס״מ התדר גדל פי תשעה ביחס ל־60 ס״מ, ומתקבלים 449.30 הרץ, מחוץ לשני התחומים. כדי להדגים כניסה לתחום השני השתמשנו במרווח 42 ס״מ.</p>
+  <p class="source">הצבות לפי נוסחאון מה״ט, פברואר 2026, עמ׳ 15. התוצאות עוגלו רק בסוף החישוב.</p>
+</section>
+
+<section id="offices" data-title="תרגיל 1 · קומת המשרדים">
+  <h2>אביב 2023 מועד ב׳ · שאלה 2</h2>
+  <p>בשאלון 90624, עמ׳ 3, מופיעים שני סוגי משרדים ולוח ציבורי. לפני החישוב הפרידו בין שני נתונים בטבלה. <strong>מקדם הבו־זמניות</strong> מתאר איזה חלק מהעומסים פועל יחד. <strong>שעות הפעילות</strong> עוזרות לחשב אנרגיה או הספק ממוצע ביממה.</p>
+  <h3>למה התקבלו בכיתה ובפתרון שתי תוצאות שונות?</h3>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>אופן החישוב</th><th>זרם</th><th>דירוג מהרשימה</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">שקלול לפי שעות על הלוח</th><td>239.19 A</td><td>250 A</td></tr>
+      <tr><th scope="row">עומס בו־זמני בסעיף א׳</th><td>332.45 A</td><td><strong>400 A</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p>בלוח הוכפל ההספק של משרדי A גם ב־<span class="tex">18/24</span> ושל משרדי B ב־<span class="tex">12/24</span>. בחישוב זה בלי עיגולי ביניים מתקבלים כ־239.24 אמפר. ההפרש הקטן מול הלוח נובע מהעיגול. הפער הגדול מול 332.45 אמפר נובע משקלול השעות.</p>
+  <p class="callout"><strong>בסעיף א׳ בוחרים 400 אמפר.</strong> אם משרד פועל 12 שעות ביום, הוא עדיין יכול לצרוך בזמן הפעילות את מלוא ההספק המתוכנן לו. לחיבור מחשבים את העומס הממושך הצפוי כאשר הצרכנים עובדים יחד לפי מקדמי הבו־זמניות. ברשימת המפסקים בשאלה אין דירוג בין 250 ל־400 אמפר.</p>
+  <p>בסעיפים ב׳–ג׳ בודקים בנפרד העמסה ממושכת וחימום במשך שלוש שניות. בסעיף ד׳ שימו לב שחסר מאמץ מותר ושמדידת לולאה לבדה אינה קובעת בוודאות את עכבת המופע. הפתרון מציג את ההנחות. בסעיף ה׳ בדקו לאיזה מצב עומס מתייחס הפיצוי.</p>
+  <div class="bank-exercise" data-exam-question="2023-spring-b-2"></div>
+</section>
+
+<section id="panels" data-title="תרגיל 2 · שלושה לוחות">
+  <h2>קיץ 2026 מועד א׳ · שאלה 3</h2>
+  <p>בשאלון 90624, עמ׳ 4, עקבו באיור 3 מהשנאי אל לוח A, משם דרך שני כבלים במקביל אל לוח B ובכבל אחד אל לוח C. בכל מעבר מתווספת עכבה שמגבילה את זרם הקצר.</p>
+  <ol>
+    <li><strong>סעיף א׳.</strong> מחלצים את עכבת המקור מהזרם שניתן במתח נקוב. בדרך אל C מחלקים בשניים רק את עכבת הקטע שיש בו שני כבלים זהים במקביל. הארבע שבסימון הכבל היא מספר הגידים.</li>
+    <li><strong>סעיף ב׳.</strong> כל מפסק נבדק לפי זרם הקצר המרבי במקום התקנתו. למפסק ביציאה מ־B לכיוון C קובע הקצר ליד המפסק ב־B.</li>
+    <li><strong>סעיף ג׳.</strong> בלוח C עוברים מהזרם היעיל לזרם ההלם. שייכו את 10 הס״מ למרחק בין מרכזי הפסים ואת 50 הס״מ למרווח בין המבודדים. בשאלה זו נתון מאמץ מותר של <bdi>1,250 kgf/cm²</bdi>.</li>
+  </ol>
+  <p class="source">חזרה על <a href="#/power-systems/8/breaking">מקדם המתח וכושר ההפסקה בשיעור 8</a>. נוסחאון מה״ט, פברואר 2026, עמ׳ 11–14.</p>
+  <div class="bank-exercise" data-exam-question="2026-summer-a-3"></div>
+</section>
+
+<section id="checks" data-title="בדיקה עצמית לפני הגשה">
+  <h2>ארבע טעויות שאפשר לזהות לפני ההצבה</h2>
+  <ul>
+    <li><a href="#thermal">חימום</a> · אומדן שטח זעיר במיוחד? בדקו אם זרם הקצר נשאר בקילו־אמפר במקום לעבור לאמפר.</li>
+    <li><a href="#orientation">חתך</a> · סמנו את כיוון הכוח ובדקו איזו מידה עולה בריבוע בכפיפה ובשלישית בתדר.</li>
+    <li><a href="#shock">כוח</a> · חפשו זרם שיא בקילו־אמפר. הבחינו בין המקדם התרמי, מקדם המתח ומקדם ההלם.</li>
+    <li><a href="#tune">תדר</a> · חזרו אל המרווח שבחרתם בפועל. בדקו את שני התחומים גם אם כבר עברתם את בדיקת הכפיפה.</li>
+  </ul>
+</section>
+
+<footer class="lesson-sources" id="sources">
+  <h2>מקורות וחזרה</h2>
+  <ul>
+    <li>מערכות הספק ומתקני חשמל · שיעור 9 · 20.12.2026. לפי הלוח וסדר התרגילים בכיתה. זרמי הלוח הביתי, הצבת 8 קילו־אמפר ודוגמת התהודה הם דוגמאות לימודיות.</li>
+    <li>נוסחאון מה״ט למערכות הספק ומתקני חשמל, פברואר 2026. עמ׳ 6 ו־16 להספקים ולפיצוי, עמ׳ 11–13 לעכבות, לזרם קצר ולזרם הלם, עמ׳ 14 לפסי צבירה ועמ׳ 15 לתהודה.</li>
+    <li>שאלון 90624 · <a href="#offices">אביב 2023 ב׳, שאלה 2, עמ׳ 3</a> · <a href="#panels">קיץ 2026 א׳, שאלה 3, עמ׳ 4</a>. צילומי המקור והפתרונות נפתחים במקומם מתוך מאגר הבחינות.</li>
+  </ul>
+</footer>
+
+<script type="application/json" id="quiz-data">
+[
+  {"q":"האם מא״ז אחד יכול להפסיק את זרם השקעים בלי להפסיק את זרם התאורה כשהם מוזנים מאותו מסרק בענפים נפרדים?","a":true,"explain":"המסרק משותף בצד הכניסות. לכל ענף יש יציאה משלו דרך מא״ז נפרד.","ref":"comb"},
+  {"q":"האם בכל קטע לאורך הפס זורם בהכרח אותו זרם?","a":false,"explain":"בכל הסתעפות חלק מהזרם עובר לענף. בדוגמה הזרם בקטעי הפס יורד מ־20 ל־10 ול־4 אמפר.","ref":"comb"},
+  {"q":"האם די בכך שהפס עמד בחימום במשך הקצר כדי לאשר אותו להעמסה רציפה?","a":false,"explain":"העמסה ממושכת נבדקת בנפרד מול הזרם המותר בטבלה.","ref":"thermal"},
+  {"q":"האם מותר להציב 8 בנוסחת החימום כשזרם הקצר הוא 8 קילו־אמפר?","a":false,"explain":"בנוסחת השטח מציבים אמפר. עבור 8 קילו־אמפר יש להציב 8,000.","ref":"thermal"},
+  {"q":"כאשר משך הקצר גדל פי ארבעה והזרם והחומר קבועים, האם שטח החתך התרמי הנדרש מוכפל?","a":true,"explain":"הזמן נמצא מתחת לשורש. השורש של ארבע הוא שתיים.","ref":"thermal"},
+  {"q":"האם בתרגיל המשרדים משתמשים במקדם התרמי 176 גם אם על הלוח השתמשו ב־155?","a":true,"explain":"המקדם נתון במפורש בטבלה של השאלה.","ref":"thermal"},
+  {"q":"האם d הוא המרחק בין שני מבודדים שתומכים באותו פס?","a":false,"explain":"d נמדד בין מרכזי הפסים הסמוכים. המרווח בין התמיכות לאורך פס אחד מסומן באות ℓ.","ref":"distances"},
+  {"q":"האם סיבוב הפס עשוי לשנות את מומנט ההתנגדות לכפיפה גם כששטח החתך קבוע?","a":true,"explain":"הכיוון ביחס לכוח משתנה. בחתך מלבני המידה שבכיוון הכוח נכנסת בריבוע למומנט ההתנגדות.","ref":"orientation"},
+  {"q":"האם הכפלת זרם ההלם מגדילה פי ארבעה את הכוח אם המרחקים קבועים?","a":true,"explain":"זרם ההלם מופיע בריבוע במונה של נוסחת הכוח.","ref":"shock"},
+  {"q":"חישוב הכפיפה נתן 40 ס״מ. האם לפי כלל הכיתה אפשר לבחור 70 ס״מ?","a":false,"explain":"המגבלה המחמירה היא 40 ס״מ. לאחר בחירת המרווח נדרשת גם בדיקת תדר.","ref":"span"},
+  {"q":"האם תדר עצמי של 95 הרץ מחייב בחירה מחדש לפי הנוסחאון?","a":true,"explain":"95 הרץ נמצאים בתחום השני, בין 90 ל־110 הרץ.","ref":"resonance"},
+  {"q":"באותו פס ובאותו כיוון, האם הקטנת המרווח מ־60 ל־55 ס״מ תקטין את התדר העצמי?","a":false,"explain":"המרווח בריבוע נמצא במכנה. בדוגמה התדר עולה מ־49.92 ל־59.41 הרץ.","ref":"tune"},
+  {"q":"האם תוצאה של 59.41 הרץ נמצאת מחוץ לשני תחומי התהודה של השיעור?","a":true,"explain":"התוצאה גדולה מ־55 וקטנה מ־90 הרץ. היא נמצאת בין התחומים.","ref":"tune"},
+  {"q":"האם הקטנת המרווח מבטיחה שהתדר יישאר מחוץ לשני התחומים?","a":false,"explain":"בדוגמה, המעבר מ־55 ל־42 ס״מ מעלה את התדר ל־101.88 הרץ, בתוך התחום השני.","ref":"tune"},
+  {"q":"האם כופלים ב־12 חלקי 24 את ההספק של משרדי B כדי לבחור את המפסק הראשי בסעיף א׳?","a":false,"explain":"שקלול שעות נותן ממוצע יממתי. לצורך בחירת החיבור בודקים עומס עבודה בו־זמני ומגיעים למפסק של 400 אמפר.","ref":"offices"},
+  {"q":"האם מפסק ביציאה מלוח B אל C נבדק מול הקצר הצפוי בלוח B?","a":true,"explain":"הבדיקה מתייחסת לנקודת התקנת המפסק. קצר סמוך אליו אינו כולל את מלוא עכבת הכבל עד C.","ref":"panels"}
+]
+</script>

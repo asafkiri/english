@@ -72,3 +72,4 @@
   .seo-page details > :not(summary):not(.concept-help) { display: block !important; }
   .seo-page .card { box-shadow: none; }
 }
+.seo-page .katex > math { direction:ltr; unicode-bidi:isolate; }

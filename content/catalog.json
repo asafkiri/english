@@ -324,6 +324,21 @@
           },
           "illustrations": ["origin", "design", "physics"],
           "audio": [{"title": "למה קצר חלש מסוכן יותר מפיצוץ?", "file": "audio/power-systems/lesson-08-1.m4a"}, {"title": "חישוב זרם קצר ועמידות במערכות הספק", "file": "audio/power-systems/lesson-08-2.m4a"}, {"title": "הפיזיקה מאחורי זרמי קצר במערכות הספק", "file": "audio/power-systems/lesson-08-3.m4a"}]
+        },
+        {
+          "n": 9,
+          "title": "פסי צבירה",
+          "date": "2026-12-20",
+          "topicsLine": "חימום בקצר · מרחק בין מבודדים · תהודה מכנית",
+          "summary": "איך מחלקים זרם בלוח, ומה מונע מהפס להתכופף ולרטוט בזמן קצר? נבדוק את שטח החתך, את כיוון הפס ואת המרווח בין התמיכות. בהמחשה נזיז תומך ב־5 ס״מ ונראה כיצד התדר העצמי משתנה. בשיעור הפרטי נפתור את שאלת קומת המשרדים מאביב 2023 ב׳ ואת שאלת שלושת הלוחות מקיץ 2026 א׳.",
+          "privateLesson": true,
+          "file": "content/power-systems/lesson-09.html",
+          "illustrations": ["bus09", "office09", "panels09"],
+          "audio": [
+            {"title": "תדר עצמי ותהודה · מה משנים חמישה סנטימטרים?", "file": "audio/power-systems/lesson-09-1.m4a"},
+            {"title": "קומת המשרדים · עומס שיא וממוצע יומי", "file": "audio/power-systems/lesson-09-2.m4a"},
+            {"title": "שלושה לוחות · האם הפסים יעמדו בזרם הקצר?", "file": "audio/power-systems/lesson-09-3.m4a"}
+          ]
         }
       ]
     },
@@ -686,13 +701,13 @@
       "term": "זרם עבודה",
       "aliases": ["Ib", "I_b", "Iβ"],
       "def": "הזרם הממושך שהעומס דורש. בתלת־מופעי מאוזן: \\(I_b = \\frac{S}{\\sqrt{3} \\cdot U}\\), כש־U הוא המתח בין פאזות.",
-      "where": ["power-systems/3/working-current", "power-systems/4/symbols", "power-systems/6/q2-a-total", "power-systems/8/fault-start"]
+      "where": ["power-systems/3/working-current", "power-systems/4/symbols", "power-systems/6/q2-a-total", "power-systems/8/fault-start", "power-systems/9/offices"]
     },
     {
       "term": "זרם נקוב",
       "aliases": ["In", "I_n", "זרם כוונון"],
       "def": "הזרם הנקוב, או זרם הכוונון, של אמצעי ההגנה. בוחרים אותו מהרשימה כך ש־\\(I_b \\le I_n\\).",
-      "where": ["power-systems/3/sym-in", "power-systems/4/symbols", "power-systems/5/ex2-breaker", "power-systems/6/breaker-500", "power-systems/7/rcd-marks-table", "power-systems/8/fault-start"]
+      "where": ["power-systems/3/sym-in", "power-systems/4/symbols", "power-systems/5/ex2-breaker", "power-systems/6/breaker-500", "power-systems/7/rcd-marks-table", "power-systems/8/fault-start", "power-systems/9/offices"]
     },
     {
       "term": "הספק היגבי",
@@ -710,7 +725,7 @@
       "term": "מקדם בו־זמניות",
       "aliases": ["K", "בו זמניות", "simultaneity", "מקדם ביקוש"],
       "def": "החלק מהעומס שנלקח בחשבון כעומס משותף. נכנס לנוסחת הקבוצה \\(\\underline{S} = (nPK/\\cos\\varphi)\\angle\\varphi\\), והוא לא מקדם ההספק.",
-      "where": ["power-systems/3/simultaneity", "power-systems/4/group-power", "power-systems/6/loads-formula"]
+      "where": ["power-systems/3/simultaneity", "power-systems/4/group-power", "power-systems/6/loads-formula", "power-systems/9/offices"]
     },
     {
       "term": "נצילות מנוע",
@@ -722,13 +737,13 @@
       "term": "שעות עבודה",
       "aliases": ["h/24", "ממוצע יומי"],
       "def": "יחס של \\(h/24\\) משקלל פעולה בחלק מהיממה. לא בוחרים לפיו מפסק או כבל: בזמן ההפעלה העומס המלא עדיין קיים.",
-      "where": "power-systems/3/working-hours"
+      "where": ["power-systems/3/working-hours", "power-systems/9/offices"]
     },
     {
       "term": "חיבור הספקים",
       "aliases": ["חיבור קוטבי", "פאזורים", "P+jQ", "Σ"],
       "def": "מחברים הספקים בגודל ובזווית, במחשבון, ולא בחיבור רגיל: \\(5\\angle 0^\\circ + 5\\angle 60^\\circ = 8.66\\angle 30^\\circ\\). ברכיבים: \\(P_T = \\Sigma P_i\\), \\(Q_T = \\Sigma Q_i\\).",
-      "where": ["power-systems/3/phasor-sum", "power-systems/4/group-power", "power-systems/5/ex2-complex", "power-systems/7/total-pf"]
+      "where": ["power-systems/3/phasor-sum", "power-systems/4/group-power", "power-systems/5/ex2-complex", "power-systems/7/total-pf", "power-systems/9/offices"]
     },
     {
       "term": "ספר תקנות החשמל",
@@ -806,7 +821,7 @@
       "term": "חתך מוליך",
       "aliases": ["שטח חתך", "ממ״ר", "mm²"],
       "def": "שטח המתכת של מוליך אחד, בממ״ר. לא קוטר הכבל ולא שטח המעטפת. בטבלאות מסוימות מסומן גם הוא S.",
-      "where": ["power-systems/3/cable-section", "power-systems/4/q6-cable", "power-systems/6/iz-required", "power-systems/8/thermal-limit"]
+      "where": ["power-systems/3/cable-section", "power-systems/4/q6-cable", "power-systems/6/iz-required", "power-systems/8/thermal-limit", "power-systems/9/thermal"]
     },
     {
       "term": "סלקטיביות",
@@ -878,7 +893,7 @@
       "term": "שיפור מקדם הספק",
       "aliases": ["שיפור מקדם ההספק", "תיקון מקדם הספק", "קיזוז", "פיצוי", "פיצוי היגבי"],
       "def": "פיצוי היגבי, בדרך כלל בקבלים, כדי שהרשת תספק פחות הספק היגבי ופחות זרם לאותה עבודה: \\(Q_2 = Q_1 - Q_C\\). ההספק הפעיל נשאר בקירוב קבוע.",
-      "where": ["power-systems/5/compensation-idea", "power-systems/6/qc-needed", "power-systems/7/ex2-c-calc", "power-systems/8/summer-2023-q1"]
+      "where": ["power-systems/5/compensation-idea", "power-systems/6/qc-needed", "power-systems/7/ex2-c-calc", "power-systems/8/summer-2023-q1", "power-systems/9/offices"]
     },
     {
       "term": "סוללת קבלים",
@@ -1842,7 +1857,7 @@
       "term": "כושר ניתוק",
       "aliases": ["כושר הפסקה", "Icu", "I_cu", "כושר ניתוק של מפסק", "כושר הפסקה של מבטח"],
       "def": "זרם הקצר המרבי שהמפסק מסוגל להפסיק במתח נתון ובתנאי הבדיקה המוגדרים. את \\(I_{cu}\\) קוראים במפרט המפסק לפי מתח העבודה, בדרך כלל בקילו־אמפר (kA).",
-      "where": "power-systems/8/breaking"
+      "where": ["power-systems/8/breaking", "power-systems/9/panels"]
     },
     {
       "term": "מתח בנקודת הקצר",
@@ -1860,7 +1875,7 @@
       "term": "זרם קצר מרבי",
       "aliases": ["זרם קצר מקסימלי", "זרם הקצר המרבי", "Ikmax", "I_kmax", "Ik,max", "I_k,max", "מקדם מתח", "מקדם מתח 1.1", "זרם קצר מירבי"],
       "def": "\\(I_{kmax}\\) הוא הזרם הגדול ביותר הצפוי בתנאי הקצר שנבדקים. בנוסחאון מה״ט מפברואר 2026 חפשו בעמ׳ 11 תחת ״זרם קצר תמידי״ את השורה ״זרם קצר מקסימלי״. לפי שיטת הקורס, בהיעדר הוראה אחרת כופלים את מתח הקו ב־1.1 פעם אחת בכל מסלול. המקדם כבר כלול בסכום הזרמים וגם כשעוברים לחישוב זרם ההלם.",
-      "where": "power-systems/8/voltage-factor"
+      "where": ["power-systems/8/voltage-factor", "power-systems/9/panels"]
     },
     {
       "term": "קצר דו־מופעי",
@@ -1896,13 +1911,13 @@
       "term": "זרם הלם",
       "aliases": ["Ish", "Ishok", "Ishock", "זרם שיא", "זרם קצר בשיא"],
       "def": "השיא הרגעי הגדול של הזרם בתחילת הקצר. לפיו בודקים את הכוחות המכניים על פסי הצבירה והתומכות.",
-      "where": "power-systems/8/peak"
+      "where": ["power-systems/8/peak", "power-systems/9/shock"]
     },
     {
       "term": "מקדם הלם",
       "aliases": ["Ksh", "Kshock", "מקדם ההלם", "גרף מקדם ההלם", "Rk/Xk"],
       "def": "מקדם שמתחשב בהשפעת רכיב המעבר על שיא הזרם. בקירוב הנלמד מוצאים אותו לפי יחס ההתנגדות להיגב במסלול הקצר.",
-      "where": "power-systems/8/peak-factor"
+      "where": ["power-systems/8/peak-factor", "power-systems/9/shock"]
     },
     {
       "term": "עמידות דינמית",
@@ -1956,7 +1971,7 @@
       "term": "פס צבירה",
       "aliases": ["פסי צבירה", "Busbar", "BB2"],
       "def": "מוליך משותף בלוח שמחבר בין הזנות ויציאות. בקצר בודקים את החימום עד הניתוק ואת הכוחות בשיא הזרם.",
-      "where": "power-systems/8/withstand"
+      "where": ["power-systems/8/withstand", "power-systems/9/busbar"]
     },
     {
       "term": "שנאים במקביל",
@@ -1986,7 +2001,61 @@
       "term": "עמידות תרמית",
       "aliases": ["Ith", "Icw", "I²t", "Ik²t", "I2t", "מדד החימום", "זמן הייחוס של הפס", "זמן דירוג הפס", "tref", "tcut", "זרם עמידה", "קילו־אמפר בריבוע", "עמידות בהלם טרמי", "עמידות בחום", "פסי צבירה בקצר"],
       "def": "יכולת הציוד לשאת זרם למשך זמן נתון בלי להתחמם מעבר למותר. מדד החימום בקצר הוא ריבוע הזרם כפול משך הקצר. כשמשך הקצר שווה לזמן הייחוס של הפס אפשר להשוות ישירות את הזרמים.",
-      "where": "power-systems/8/withstand"
+      "where": ["power-systems/8/withstand", "power-systems/9/thermal"]
+    },
+    {
+      "term": "מסרק הזנה",
+      "aliases": ["מסרק פאזות", "גישור בין מא״זים", "פס גישור", "פס צבירה ביתי"],
+      "def": "מוליך בעל שיניים שמזין כמה כניסות של מא״זים. כל מעגל יוצא דרך המא״ז שלו. פתיחה של מא״ז אחד משאירה את יתר הענפים מחוברים להזנה המשותפת.",
+      "where": "power-systems/9/comb"
+    },
+    {
+      "term": "מקדם חימום בקצר",
+      "aliases": ["מקדם תרמי של פס", "k של פס צבירה", "חתך מינימלי לחימום"],
+      "def": "המקדם בנוסחת שטח החתך תלוי בחומר ובתנאי החימום. בשאלת בחינה מציבים את הערך שניתן בה ומקפידים על יחידות הזרם.",
+      "where": "power-systems/9/thermal"
+    },
+    {
+      "term": "מרחק בין מרכזי הפסים",
+      "aliases": ["מרחק בין מופעים", "מרחק בין פאזות", "d בין הפסים"],
+      "def": "המרחק בין קווי המרכז של פסים סמוכים. הוא משפיע על הכוח בין הפסים בזמן קצר. את המרווח בין התומכים מודדים לאורך פס יחיד.",
+      "where": "power-systems/9/distances"
+    },
+    {
+      "term": "מומנט התנגדות לכפיפה",
+      "aliases": ["מומנט חתך", "מומנט ההתנגדות", "W של פס"],
+      "def": "גודל גאומטרי שקובע כיצד מומנט כפיפה מתורגם למאמץ בחתך. בוחרים את הביטוי לפי כיוון הכוח והצירים בשרטוט. בבדיקת הפס מציבים אותו בסמ״ק.",
+      "where": "power-systems/9/orientation"
+    },
+    {
+      "term": "מומנט אינרציה של שטח החתך",
+      "aliases": ["J של פס", "מומנט שטח מסדר שני", "מומנט ההתמד של השטח"],
+      "def": "מדד לפיזור שטח החתך ביחס לציר הכפיפה. בתרגיל התדר העצמי מציבים אותו בסנטימטרים בחזקה רביעית.",
+      "where": "power-systems/9/orientation"
+    },
+    {
+      "term": "כוח אלקטרודינמי בפסי צבירה",
+      "aliases": ["כוח בין פסים", "כוח מגנטי בקצר", "F3ph"],
+      "def": "כוח הנוצר בין מוליכים נושאי זרם. בנוסחת הכוח לתקלה תלת־מופעית הוא גדל לפי ריבוע זרם ההלם. הכפלת זרם ההלם מגדילה אותו פי ארבעה באותו מבנה.",
+      "where": "power-systems/9/shock"
+    },
+    {
+      "term": "מרווח מרבי בין מבודדים",
+      "aliases": ["מרחק בין תומכים", "אורך מקסימלי של פס", "מרחק מקסימלי בין מבודדים", "lmax", "ℓmax"],
+      "def": "האורך המרבי של קטע פס בין שתי תמיכות סמוכות לפי מאמץ הכפיפה המותר. את בדיקת התדר מבצעים לפי המרווח שנבחר בפועל.",
+      "where": "power-systems/9/span"
+    },
+    {
+      "term": "תדר עצמי של פס צבירה",
+      "aliases": ["תדירות עצמית", "f0", "תדר התנודה הטבעי"],
+      "def": "התדר שבו קטע הפס נוטה לרטוט לאחר הפרעה. כאשר החומר והחתך קבועים, התדר תלוי ביחס הפוך לריבוע המרחק בין התמיכות.",
+      "where": "power-systems/9/resonance"
+    },
+    {
+      "term": "תהודה מכנית",
+      "aliases": ["תדר תהודה", "רזוננס", "רעידות בפסי צבירה", "תחומי תהודה", "תהודת פס צבירה"],
+      "def": "כוח מחזורי קרוב לתדר העצמי עלול להגדיל את משרעת התנודה. בשיטת הכיתה בודקים את התחומים סביב 50 ו־100 הרץ ומחשבים מחדש אחרי כל שינוי במרווח.",
+      "where": "power-systems/9/tune"
     }
   ]
 }

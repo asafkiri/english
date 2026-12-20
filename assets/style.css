@@ -2491,6 +2491,7 @@ body:has(.ls-mini:not([hidden])) .fab-text { clip-path: inset(50%); position: ab
 .pod-jump { min-width:0; flex:1; font-size:1rem; padding-inline:7px; text-overflow:ellipsis }
 .pod-board { max-width:760px; margin:auto }
 .pod-idea { font-size:clamp(1.11rem,3.5vw,1.5rem); font-weight:650; color:#60e7d8; line-height:1.3; text-wrap:balance; margin:4px 0 }
+.pod-idea.pod-clarify { color:#ffd092; border-block-end:2px solid #fcab56; padding-bottom:.28em }
 .pod-drawing { display:block; width:100%; max-height:46vh; aspect-ratio:720 / 430; direction:ltr; margin:6px auto; font-family:Arial,sans-serif }
 .pod-explain { padding:10px 8px; border-radius:10px; background:#102536; display:grid; align-content:center; min-height:6rem; gap:6px }
 .pod-caption { font-size:clamp(1rem,2.5vw,1.16rem); text-wrap:pretty; line-height:1.4; unicode-bidi:plaintext }

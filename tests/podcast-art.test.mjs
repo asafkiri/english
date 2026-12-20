@@ -132,7 +132,8 @@ for (const [num,duration] of [
   [3,[974.518]],
   [5,[844.254,1200.007,1026.484,1432.996]],
   [7,[1274.241,1273.8,1071.159,958.241]],
-  [8,[784.091,811.723,1219.001]]
+  [8,[784.091,811.723,1219.001]],
+  [9,[1728.400,956.012,976.886]]
 ]) {
   const lesson = findLesson(num);
   for (const [i,name] of lesson.illustrations.entries()) {
@@ -175,3 +176,19 @@ for (const [num,duration] of [
     });
   }
 }
+
+test('busbar podcast opens the matching shared exam and follows both resonance bands', async () => {
+  const lesson = findLesson(9);
+  assert.equal(lesson.audio.length,3);
+  assert.equal(lesson.narrated,undefined);
+  const [bus,office,panels]=await Promise.all(lesson.illustrations.map(timeline));
+  for (const [t,id] of [[office,'2023-spring-b-2'],[panels,'2026-summer-a-3']]) {
+    assert.equal(typeof t.markPaper,'function');
+    for (const row of t.cues) assert.equal(row[6].paper.id,id);
+  }
+  for(const [seconds,length] of [[1450.4,60],[1519.2,55],[1587.5,20],[1596.3,42]]) {
+    const [,kind,phase]=bus.cues[locate(bus.cues,seconds)];
+    const hz=112/length**2*Math.sqrt(1.1e6*(.5**3*4/12)/(.0089*4*.5));
+    assert.ok(frame(bus,kind,phase,5).includes(hz.toFixed(2)+' Hz'));
+  }
+});
