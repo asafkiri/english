@@ -6,6 +6,14 @@
 (function () {
   'use strict';
 
+  // Pages injects the verified recording URLs. Local previews use the source files.
+  const publishedAudio = null;
+  function audioUrl(file) {
+    if (!publishedAudio) return file;
+    const path = file.split(/[?#]/, 1)[0];
+    return publishedAudio[path] ? publishedAudio[path] + file.slice(path.length) : file;
+  }
+
   const STORE = 'studySite.v1.';
   const homeTitle = document.title;
   const siteName = document.querySelector('meta[property="og:site_name"]').content;
@@ -416,7 +424,7 @@
     if (!article.isConnected) return;
     track.bookletStep = phase => bookletStep(id,phase);
     const audioVersion = ['2025-spring-b-reform-6','2026-spring-a-4','2026-spring-a-7'].includes(id) ? '?v=2' : '';
-    const parts = [{file:'audio/exams/'+id+'.m4a'+audioVersion, title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track}];
+    const parts = [{file:audioUrl('audio/exams/'+id+'.m4a'+audioVersion), title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
     const box = launch.nextElementSibling;
     stopListening = setupPodcast(box, id, parts);
@@ -605,7 +613,7 @@
         </header>
         ${lesson.listening ? `<section id="podcast" class="card listen" data-listening="${esc(lesson.listening)}">
           <h2>הסבר קולי ותרגול</h2>
-          <audio controls preload="metadata" src="${esc(lesson.audio)}"></audio>
+          <audio controls preload="metadata" src="${esc(audioUrl(lesson.audio))}"></audio>
         </section>` : parts.length ? podcastHtml(parts) : ''}
         ${lesson.narrated ? `<details class="card" id="station-audio" style="margin-bottom:14px">
           <summary style="cursor:pointer;font-weight:750;color:var(--teal)">▶ שיעור פרטי עם קריינות · ${esc(lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')}</summary>
@@ -1296,8 +1304,8 @@
     // a part is a file, or {title, file}; the buttons say "חלק 1", "חלק 2", … and a title, when given,
     // is shown in full under them for the part that is on
     return [].concat(lesson.audio).map((p, i) => typeof p === 'string'
-      ? { label: `חלק ${i + 1}`, title: '', file: p }
-      : { label: `חלק ${i + 1}`, title: p.title || '', file: p.file, art: lesson.illustrations?.[i] });
+      ? { label: `חלק ${i + 1}`, title: '', file: audioUrl(p) }
+      : { label: `חלק ${i + 1}`, title: p.title || '', file: audioUrl(p.file), art: lesson.illustrations?.[i] });
   }
   function podcastHtml(parts, id = "podcast", title = "פודקאסט השיעור") {
     return `<section class="card podcast" id="${id}" aria-label="${title}">
