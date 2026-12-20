@@ -410,9 +410,9 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=24')).guide(article,n,season,term,Number(year),id);
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=25')).guide(article,n,season,term,Number(year),id);
     if (!article.isConnected) return;
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=10');
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=11');
     if (!article.isConnected) return;
     track.bookletStep = phase => bookletStep(id,phase);
     const audioVersion = ['2025-spring-b-reform-6','2026-spring-a-4','2026-spring-a-7'].includes(id) ? '?v=2' : '';
@@ -428,6 +428,14 @@
   }
 
   const examLessonLoaders = {
+    '2025-spring-a-1': async () => narratedNetwork,
+    '2025-spring-a-2': async () => narratedNetwork,
+    '2025-spring-a-3': async () => narratedNetwork,
+    '2025-spring-a-4': async () => narratedNetwork,
+    '2025-spring-a-5': async () => narratedNetwork,
+    '2025-spring-a-6': async () => narratedNetwork,
+    '2025-spring-a-7': async () => narratedNetwork,
+    '2025-spring-a-8': async () => narratedNetwork,
     '2025-spring-a-reform-1': async () => narratedNetwork,
     '2025-spring-a-reform-2': async () => narratedNetwork,
     '2025-spring-a-reform-3': async () => narratedNetwork,

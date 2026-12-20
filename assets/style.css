@@ -2634,4 +2634,4 @@ html.pod-open, .pod-open body { overflow:hidden }
   #station-player .pod-wide .pod-caption { font-size:.94rem }
 }
 @media print { #station-audio { display:none !important } }
-@media print { [data-exam-question^="2025-spring-b-"] :is(#network-listening,.fault-launch) {display:none!important} }
+@media print { [data-exam-question^="2025-spring-b-"] :is(#network-listening,.fault-launch), [data-exam-question^="2025-spring-a-"]:not([data-exam-question^="2025-spring-a-reform-"]) :is(#network-listening,.fault-launch) {display:none!important} }

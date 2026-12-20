@@ -1,0 +1,26 @@
+import {regular} from '../../concepts-spring-a-2025.mjs';
+export {keys,triangle} from '../r25a/board.mjs';
+import {makeTrack,parse} from '../exam-board.mjs';
+export * from '../s26/board.mjs';
+export {bars,cards} from '../exam-board.mjs';
+export const source=(topic,detail)=>({topic,detail});
+export const cable=detail=>source('העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך',detail);
+export const earth=detail=>source('הארקות ואמצעי הגנה בפני חישמול במתח עד 1,000 וולט',detail);
+// Rectangles measured on 820-pixel previews, in the order of the original paper.
+const dimensions=[[1709,2127],[1706,2338],[1696,1954],[1668,1617],[1679,1658],[1672,1648],[1710,2032],[1696,2243]];
+export function build(n,regions,script,notes,quizzes,custom,refs={}){
+ const H=Math.round(820*dimensions[n-1][1]/dimensions[n-1][0]),regionSets=[];
+ regionSets[n-1]=Object.fromEntries(Object.entries(regions).map(([key,rect])=>[key,
+  (rect.length===2?[7,rect[0],806,rect[1]]:rect).map((x,i)=>x/(i%2?H:820))]));
+ return makeTrack({dimensions,regionSets,art:i=>regular.get('2025-spring-a-'+i),
+  cropWide:false,layoutLine},n,parse(script,refs),notes,quizzes,custom);
+}
+function layoutLine(tex){
+ const line=tex.replace(/\\mathopen\{\\angle\}\\underline\{\\quad (.*?)\\,\}/g,'\\angle $1');
+ if(line.length>48&&line.includes(')}+{('))return line.replace(')}+{(',')}\\\\{}+{(');
+ if(line.includes('\\begin{'))return line;
+ if(line.includes('\\qquad'))return line.replaceAll('\\qquad','\\\\');
+ const k=Math.max(line.lastIndexOf('='),line.lastIndexOf('\\approx'));
+ if(k>line.indexOf('=')&&line.includes('=')&&line.length>49)return line.slice(0,k)+'\\\\{}'+line.slice(k);
+ return line;
+}
