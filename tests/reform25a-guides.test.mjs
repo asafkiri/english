@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import katex from '../assets/katex/katex.min.js';
+import '../assets/search.js';
+import {workedStep} from '../assets/podcast/worked-step.mjs';
+import {bookletStep,bookletKeys} from '../assets/podcast/booklet-steps.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url));
+const bank=JSON.parse(read('content/exams/2025/spring-a-reform.json'));
+const catalog=JSON.parse(read('content/catalog.json'));
+const exams=JSON.parse(read('content/exams/catalog.json'));
+const modules=Array.from({length:5},(_,i)=>"q"+(i+1));
+const durations=[947.537,1079.891,855.122,958.729,907.529];
+for(const [i,name] of modules.entries()){
+ const n=i+1,id='2025-spring-a-reform-'+n;
+ const track=await import('../assets/podcast/r25a/'+name+'.mjs');
+ test('Spring 2025 A reform · recorded question '+n,()=>{
+  const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
+  const {original,solution}=bank[i], duration=durations[i];
+  assert.equal(catalog.examLessons.filter(l=>l.id===id).length,1);
+  assert.ok(read('assets/app.js').includes("'"+id+"': async () => narratedNetwork"));
+  assert.ok(read('exams/2025/spring-a-reform/'+n+'/index.html').includes('?lesson=1'));
+  const links=globalThis.studySearch.destinations('שיעור פרטי אביב 2025 מועד א רפורמה שאלה '+n,catalog.topics,exams,catalog.examLessons,catalog.examResources);
+  assert.ok(links.some(l=>l.href==='#/exams/2025/spring-a-reform/'+n+'?lesson=1'));
+  const mp4=read('audio/exams/'+id+'.m4a');
+  const header=mp4.indexOf('mvhd');
+  assert.ok(header>0 && header<mp4.indexOf('mdat'));
+  assert.ok(Math.abs(mp4.readUInt32BE(header+20)/mp4.readUInt32BE(header+16)-duration)<.08);
+  assert.deepEqual(sizes,original.map(p=>[p.width,p.height]));
+  assert.equal(rows[0][0],0);
+  assert.ok(rows.length>=25);
+  const ids=rows.map(r=>r[1]), partIds=n===4?['a','b','c','d']:['a','b','c','d','e'];
+  assert.equal(new Set(ids).size,rows.length);
+  assert.deepEqual(sections.map(s=>s[0]),['intro',...partIds,'summary']);
+  assert.equal(notes.length,partIds.length);
+  assert.ok(sections.every(([key],j)=>ids.includes(key)&&(!j||ids.indexOf(key)>ids.indexOf(sections[j-1][0]))));
+  assert.ok(Object.keys(quizzes).length>=4);
+  for(const [key,q] of Object.entries(quizzes)){
+   assert.ok(ids.includes(key)&&q.length>=4&&q[1]!==q[2]&&[0,1].includes(q[4]??0));
+  }
+  for(const k of bookletKeys())if(k.startsWith(id+'/'))assert.ok(ids.includes(k.slice(id.length+1)),k);
+  const lines=[...solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replace(/\\textcolor\{#\w+\}/g,'').replaceAll('&lt;','<').replaceAll('&gt;','>'));
+  for(const [j,[at,key,title,caption,formula,ref,view]] of rows.entries()){
+   assert.ok(title&&caption&&at<duration&&(!j||at>rows[j-1][0]),key);
+   if(typeof ref==='string')assert.match(ref,/^§?\d+$/,key);
+   const printed=bookletStep(id,key);
+   if(typeof ref==='string')assert.ok(printed,key);
+   if(printed){
+    assert.equal(printed.page,Number(ref),key);
+    katex.renderToString(printed.tex,{displayMode:true,throwOnError:true,strict:'ignore'});
+   }
+   if(formula){
+    let math=formula;
+    if(/^\d+(:\d+)?$/.test(formula)){
+     const [lo,hi=lo]=formula.split(':').map(Number);
+     assert.ok(lo<=hi&&hi<lines.length,key);
+     math=workedStep(lines,lo,hi,track.layoutLine);
+    }
+    katex.renderToString(math,{displayMode:true,throwOnError:true,strict:'ignore'});
+   }
+   assert.match(marks(key)[0][1],/<rect/);
+   for(const t of [0,.7,60]){
+    const frame=()=>draw(key,t,['scan.webp']);
+    assert.doesNotMatch(frame(),/undefined|NaN|Infinity/,key);
+    assert.equal(frame(),frame(),key);
+   }
+  }
+ });
+}
