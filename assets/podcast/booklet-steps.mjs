@@ -1,6 +1,15 @@
 import {registerSummerA24Reform} from './r24a/booklet.mjs';
 // Printed notation from the February 2026 booklet, followed by the change of
 // variables used in this particular solution. Keys are phase IDs, never times.
+import {register as spring24b1} from './b24/book1.mjs';
+import {register as spring24b2} from './b24/book2.mjs';
+import {register as spring24b3} from './b24/book3.mjs';
+import {register as spring24b4} from './b24/book4.mjs';
+import {register as spring24b5} from './b24/book5.mjs';
+import {register as spring24b6} from './b24/book6.mjs';
+import {register as spring24b7} from './b24/book7.mjs';
+import {register as spring24b8} from './b24/book8.mjs';
+import {register as spring24b9} from './b24/book9.mjs';
 const entries=new Map();
 const r=String.raw;
 function link(paper,phases,page,tex,detail){
@@ -1091,3 +1100,6 @@ link('2024-summer-b-reform-6','buildCost drySub dryAmount wetAmount',20,r`C_w=\D
 }
 
 registerSummerA24Reform(link,current);
+
+// Regular spring B, 90624. Each registration follows one recording.
+for(const register of [spring24b1, spring24b2, spring24b3, spring24b4, spring24b5, spring24b6, spring24b7, spring24b8, spring24b9]) register(link);

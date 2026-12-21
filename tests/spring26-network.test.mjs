@@ -28,7 +28,7 @@ test('Current cancellation, branch losses and larger cross section',()=>{
 test('All recorded exam lessons use the shared playback controls',()=>{
  const app=read('assets/app.js');
  const loaders=[...app.matchAll(/'([\d-]+(?:spring|summer)-[ab]-(?:reform-)?\d+)': async \(\) => narratedNetwork/g)].map(m=>m[1]);
- const audioFiles=JSON.parse(read('content/catalog.json')).examLessons.filter(l=>/^(?:2026-(?:spring|summer)-[ab]|2024-summer-[ab](?:-reform)?|2025-summer-[ab]|2025-spring-[ab](?:-reform)?)-\d+$/.test(l.id)).map(l=>l.id);
+ const audioFiles=JSON.parse(read('content/catalog.json')).examLessons.filter(l=>/^(?:2026-(?:spring|summer)-[ab]|2024-spring-b|2024-summer-[ab](?:-reform)?|2025-summer-[ab]|2025-spring-[ab](?:-reform)?)-\d+$/.test(l.id)).map(l=>l.id);
  assert.deepEqual(loaders.sort(),audioFiles.sort());
  assert.equal(JSON.parse(read('content/catalog.json')).site.examSkipSeconds,10);
 });
