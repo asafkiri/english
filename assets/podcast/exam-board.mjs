@@ -27,28 +27,34 @@ export function parse(raw,refs={}){
  });
 }
 export function makeTrack({dimensions,regionSets,art,layoutLine,cropWide=true},n,rows,notes,quizzes,custom,sections){
- const sizes=[dimensions[n-1]], regions=regionSets[n-1], [W,H]=sizes[0];
+ // A continuation scan can have a different aspect ratio than the first page.
+ const size=dimensions[n-1],sizes=Array.isArray(size[0])?size:[size],regions=regionSets[n-1];
  const byId=new Map(rows.map(r=>[r[1],r]));
- const coords=id=>{const a=regions[byId.get(id)[7]];if(!a)throw Error('Missing scan area '+n+' '+id);return a.map((v,i)=>v*(i%2?H:W))};
- const marks=id=>[[0,highlight(coords(id))]];
+ const coords=id=>{
+  const a=regions[byId.get(id)[7]];
+  if(!a)throw Error('Missing scan area '+n+' '+id);
+  const page=a.length===5?a[0]:0,[W,H]=sizes[page];
+  return [page,a.slice(-4).map((v,i)=>v*(i%2?H:W))];
+ };
+ const marks=id=>{const [page,rect]=coords(id);return [[page,highlight(rect)]]};
  const draw=(id,t,images)=>{
   const row=byId.get(id),view=row[6];
   if(view==='scan'){
-   const a=coords(id),[x,y,w,h]=a;
+   const [page,a]=coords(id),[W,H]=sizes[page],[x,y,w,h]=a;
    const dw=Math.min(W*.018,x),dh=Math.min(H*.014,y);
    const r=[x-dw,y-dh,Math.min(W-x+dw,w+2*dw),Math.min(H-y+dh,h+2*dh)];
    // Very wide lines: preview the Hebrew beginning at a useful magnification.
    // The full highlighted region remains available in the original-question viewer.
    if(cropWide&&r[2]/r[3]>4.4&&r[2]>W*.55){const width=Math.max(W*.55,r[3]*3);r[0]+=r[2]-width;r[2]=width;}
    const s=Math.min(720/r[2],430/r[3]),sw=r[2]*s,sh=r[3]*s;
-   return lens(images[0],W,H,r,highlight(a)).replace('width="720" height="430"','x="'+(720-sw)/2+'" y="'+(430-sh)/2+'" width="'+sw+'" height="'+sh+'"');
+   return lens(images[page],W,H,r,highlight(a)).replace('width="720" height="430"','x="'+(720-sw)/2+'" y="'+(430-sh)/2+'" width="'+sw+'" height="'+sh+'"');
   }
   const m=/^b(\d)(\d)$/.exec(view);
   if(m)return fit(art(n)[+m[1]].states[+m[2]].art,t);
   if(!custom[view])throw Error('Missing illustration '+n+' '+view);
   return custom[view](t,id);
  };
- return {rows,notes,quizzes,sections:sections||[['intro','פתיחה'],...['a','b','c','d','e'].filter(k=>byId.has(k)).map((k,i)=>[k,'אבגדה'[i]+'׳']),['summary','סיכום']],sizes,marks,draw,
+ return {rows,notes,quizzes,sections:sections||[['intro','פתיחה'],...[...'abcdef'].flatMap((k,i)=>byId.has(k)?[[k,'אבגדהו'[i]+'׳']]:[]),['summary','סיכום']],sizes,marks,draw,
   layoutLine
  };
 }
