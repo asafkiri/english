@@ -114,7 +114,11 @@ link('2026-summer-a-7','f-loss',9,r`\Delta P=\frac{2\,\rho}{A}\sum I_i^2 l_i`,'�
 link('2025-summer-b-3','loss',9,r`A=\frac{300\,\rho}{\Delta P_{\%}P_\Sigma}\sum I_i^2 l_i`,'ההפסד המותר כבר הומר מאחוזים לוואטים. אחרי החלוקה ב־100 נותר הגורם 3 לשלושת המופעים.');
 link('2025-summer-b-7','loss',23,r`\Delta P_L=3I^2 R_0 L`,'מחברים את ההפסדים בקטעים לפי הזרמים והאורכים שלהם. מחלקים במיליון כדי לעבור מוואט למגה־ואט.');
 link('2026-spring-b-1','785 836 856',9,r`\Delta P=3I^2R=3I^2\frac{\rho\,l}{A}`,'לוקחים את גודל הזרם המרוכב. ההתנגדות הסגולית היא ההופכי של המוליכות.');
-link('2026-summer-a-3','ab ab-equiv bc',13,r`R_l=r_0\,l,\qquad X_l=x_0\,l`,'הערכים ליחידת אורך צריכים להתאים ליחידת האורך. בשני כבלים זהים במקביל שני הרכיבים נחצים.');
+const panels26='2026-summer-a-3';
+link(panels26,'ab ab-data ab-r ab-r-value ab-x ab-one bc-data bc bc-x',13,r`R_l=r_0\,l,\qquad X_l=x_0\,l`,'מתאימים את יחידות האורך. בחישוב לכבל יחיד מציבים כבל אחד.');
+link(panels26,'ab-pair ab-half ab-equiv',13,r`Z_l=R_l+jX_l`,'מחשבים עכבה לכל כבל לפני חיבור הכבלים במקביל.');
+link(panels26,'za phase phasor units rect nominal-sub nominal-value',11,r`I_{K3ph}=\frac{U_n}{\sqrt{3}\cdot Z_K}`,'משתמשים במתח הנקוב כדי לשחזר את נתון השאלה או לבדוק את התוצאה במתח זה.');
+link(panels26,'a-max a-result b-max b-result',11,r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt{3}\cdot Z_k}`,'מציבים את עכבת המסלול עד ללוח שבודקים. מקדם המתח נכלל פעם אחת.');
 
 // Summer 2025 A. Keep the degree conversion inside the sine, even at 50 Hz.
 const a25='2025-summer-a-';
