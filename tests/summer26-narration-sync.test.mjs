@@ -5,7 +5,16 @@ import assert from 'node:assert/strict';
 // In particular, a final answer or disclaimer is still part of the previous cue.
 const checkpoints = {
  'neutral-summer-a': [[89,'plan'],[94,'calculator'],[108,'imaginary'],[117,'polar-keys']],
- 'breakers-summer-a': [[528,'split'],[533,'ask-b']],
+ 'breakers-summer-a': [
+  [139,'ask-a'],[320,'ab'],[335,'ab-r'],[345,'ab-x'],[349,'ab-one'],[352,'ab-pair'],
+  [361,'ab-pair'],[365,'ab-half'],[372,'ab-half'],[376,'ab-equiv'],[382,'zb'],[392,'zb-value'],
+  [403,'bc-data'],[430,'bc-why'],[450,'zc-value'],[470,'nominal-c'],[478,'nominal-value'],
+  [481,'max-c'],[490,'max-result'],[501,'bc-current'],[511,'per-cable'],[519,'recap-current'],
+  [528,'split'],[533,'ask-b'],[570,'compare'],[605,'a-check'],[628,'b-check'],[644,'b-result'],
+  [661,'c-result'],[718,'ask-c'],[740,'limit'],[840,'endpoints'],[849,'coefficient'],
+  [865,'rounded'],[871,'peak-sub'],[905,'supports'],[925,'denominator'],[950,'lying'],
+  [956,'edge'],[990,'w-sub'],[1005,'stress-sub'],[1056,'summary']
+ ],
  'line-t-summer-a': [[296,'resistance'],[306,'reactance'],[323,'capacitance'],[350,'halves'],[372,'admittance'],[387,'admittance-result'],[400,'check-t'],[415,'check-t'],[418,'ask-b'],[456,'load-voltage'],[465,'load-current']],
  'transformer-summer-a': [[557,'reserve'],[564,'ask-b'],[628,'current-keys'],[637,'current-result'],[646,'feed'],[656,'feed'],[659,'installation'],[665,'method'],[675,'base'],[682,'spacing'],[695,'temperature'],[708,'nominal-pair'],[714,'temp'],[721,'two-heat'],[731,'two'],[740,'try-three'],[753,'three-factor'],[762,'one-cable'],[768,'three'],[868,'reject'],[874,'ask-d']],
  'cables-summer-a': [[1034,'ans-a'],[1040,'ask-b'],[1446,'energy'],[1452,'hours'],[1472,'price']],
@@ -46,4 +55,31 @@ test('Summer B · lengths, cross-sections and signed current stay distinct',asyn
  assert.match(units,/>35 mm²</);
  assert.match(await frame('short-summer-b',553),/−972\.9 A/);
  assert.match(await frame('mixed-summer-b',68),/בחירה עצמית/);
+});
+test('Summer A Q3 · pauses and seeks never reveal the next calculation',async()=>{
+ const lesson=await track('breakers-summer-a');
+ for(const paused of [false,true]){
+  const labels=time=>{
+   const [start,id]=active(lesson,time);
+   return lesson.draw(id,paused?60:time-start,[],{}).replace(/<[^>]+>/g,' ');
+  };
+  const pair=labels(352);
+  assert.equal(pair.match(/70 m/g)?.length,2);
+  assert.match(pair,/Z₁ = Z₂/);
+  assert.doesNotMatch(pair,/5\.029|2\.800|ZC|ZAB/);
+  assert.match(labels(365),/Z₁ \/ 2/);
+  assert.doesNotMatch(labels(365),/5\.029/);
+  assert.match(labels(376),/5\.029/);
+  assert.match(labels(392),/5\.766/);
+  assert.doesNotMatch(labels(392),/ZC|16\.111/);
+  assert.match(labels(478),/10\.94/);
+  assert.doesNotMatch(labels(478),/12\.04/);
+  assert.match(labels(490),/12\.04/);
+  assert.match(labels(615),/30\.03/);
+  assert.doesNotMatch(labels(615),/20\.13|12\.04/);
+  assert.match(labels(646),/20\.13/);
+  assert.doesNotMatch(labels(646),/12\.04/);
+  assert.match(labels(660),/12\.04/);
+  assert.match(labels(925),/100 × 10 = 1,000/);
+ }
 });
