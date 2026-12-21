@@ -413,7 +413,7 @@
   async function narratedNetwork(article, launch) {
     const existing = article.querySelector('#network-listening');
     if (existing) { existing.scrollIntoView({block:'start'}); return; }
-    const {networkLesson, controls} = await import('./podcast/spring26-network.mjs?v=6');
+    const {networkLesson, controls} = await import('./podcast/spring26-network.mjs?v=7');
     if (!article.isConnected) return;
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
@@ -428,7 +428,7 @@
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
     const box = launch.nextElementSibling;
     stopListening = setupPodcast(box, id, parts);
-    controls(box, article, parts[0].track);
+    controls(box, article, parts[0].track, catalog.site.examSkipSeconds);
     box.style.scrollMarginTop = 'calc(var(--header-h) + 6px)';
     launch.hidden = true;
     launch.style.display = 'none';
