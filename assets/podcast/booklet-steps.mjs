@@ -1,3 +1,4 @@
+import {registerSummerA24Reform} from './r24a/booklet.mjs';
 // Printed notation from the February 2026 booklet, followed by the change of
 // variables used in this particular solution. Keys are phase IDs, never times.
 const entries=new Map();
@@ -1084,3 +1085,5 @@ link('2024-summer-b-reform-6','buildCost drySub dryAmount wetAmount',20,r`C_w=\D
  link(q,'alternate oneHalf derive cosRatio raise expand reduce radius exponent sameResult',19,point,'מחליפים קוסינוס של הזווית ביחס בין הגובה לבין אורך הקרן. בפתרון המשותף אותה זווית מסומנת תטא.');
  link(q,'energyLaw sigma oneInterval energySub wattHours compareUnits',20,r`W_{ya}=\sum P_i\cdot t_i`,'בנוסחאון סוכמים אנרגיה פעילה שנתית. כאן מחשבים פרק זמן אחד של שעתיים. ואט כפול שעה נותן ואט־שעה.');
 }
+
+registerSummerA24Reform(link,current);
