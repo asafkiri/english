@@ -1,6 +1,6 @@
 import {addSummerB24ReformNetworks} from './formula-summer-b-reform-2024-networks.mjs';
 import {addSummerB24ReformLightingEconomics} from './formula-summer-b-reform-2024-lighting-economics.mjs';
-import {addSummerB24ReformProtection} from './formula-summer-b-reform-2024-protection.mjs';
+import {addSummerB24ReformProtection} from './formula-summer-b-reform-2024-protection.mjs?v=r24b1';
 
 // Summer B 2024 reform, questionnaire 97162. Its data differ from the regular paper.
 export function summerB24ReformProofs(helpers) {

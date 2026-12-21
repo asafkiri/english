@@ -946,3 +946,141 @@ link('2025-spring-a-6','qc law existing wanted subtract degrees tan substitute r
  link(paper,'illuminance area unitLx',19,r`E_A=\frac{\phi}{A}`,'זהו ממוצע על שטח. A שבמכנה מסמנת שטח במטרים רבועים. בשאלון A הוא גם שם נקודת הבדיקה, שבה ההארה מחושבת לפי נוסחת ההארה בנקודה.');
  link(paper,'variableE readingLamp',19,point,'בניסוי ההזזה הגובה והעוצמה קבועים. המרחק האופקי משנה את הזווית ומכאן את ההארה הנקודתית.');
 }
+
+// Summer 2024, B, reform 97162.
+{
+ const paper='2024-summer-b-reform-1';
+ link(paper,'book angles',3,r`\begin{gathered}U_{phA}\angle 0^\circ,\quad U_{phB}\angle -120^\circ\\U_{phC}\angle120^\circ\end{gathered}`,'במערכת מתחים סימטרית הגדלים שווים. כל מתח מופע נמדד ביחס לנקודת האפס.');
+ link(paper,'neutral sum components rectangular magnitude convert current normal recapB',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'מחברים זרמים כמספרים מרוכבים. כיוון הייחוס של זרם האפס הוא חזרה לשנאי.');
+ link(paper,'between root sub uValue numerator unchanged pin kept resultD recapD',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מתחי המקור סימטריים והאפס מחובר. מחלקים את המתח השלוב בשורש שלוש.');
+ const currents=[
+  r`\overline I_{l1}=\overline I_{phA}=\frac{U_{phA}\angle0^\circ}{Z_A\angle\varphi_A^\circ}`,
+  r`\overline I_{l2}=\overline I_{phB}=\frac{U_{phB}\angle-120^\circ}{Z_B\angle\varphi_B^\circ}`,
+  r`\overline I_{l3}=\overline I_{phC}=\frac{U_{phC}\angle120^\circ}{Z_C\angle\varphi_C^\circ}`
+ ];
+ link(paper,'ohm math',3,r`\begin{gathered}`+currents.join(r`\\`)+r`\end{gathered}`,'במכנה אפשר להציב את העכבה המלאה בהצגה מלבנית לפי הטבלה בשאלה.');
+ for(const [i,ids] of ['iOne','second angleKey denom iTwo','iThree'].entries())
+  link(paper,ids,3,currents[i],'בוחרים את זווית המתח של המופע המתאים. העכבה נתונה בצורת התנגדות ועוד היגב מדומה.');
+ link(paper,'products round kilo insert offset natural total',3,r`\begin{aligned}\overline S_\Sigma&=U_{phA}\angle0^\circ\cdot I_{phA}^*\angle\varphi_A\\&{}+U_{phB}\angle-120^\circ\cdot I_{phB}^*\angle\varphi_B\\&{}+U_{phC}\angle120^\circ\cdot I_{phC}^*\angle\varphi_C\end{aligned}`,'בכל מכפלה הכוכבית מסמנת הצמדה של פאזור הזרם כולו. מציבים את חוק אוהם בכל ענף בנפרד.');
+ link(paper,'starI phaseDiff conjugate derive square zStar negQ',6,r`S=U\cdot I^*`,'הצמדת הזרם מחסירה את זווית הזרם מזווית המתח. מחשבים לכל צרכן ומחברים לפי עמ׳ 3.');
+ link(paper,'pq pf hypot fraction factor recapC',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'מהגודל בהצגה הראשונה מבודדים את הקוסינוס. הסימן של ההספק העיוור קובע את אופי העומס.');
+ link(paper,'float branches divide correction',4,r`\overline U_N=\frac{\dfrac{\overline U_{phA}}{\overline Z_A}+\dfrac{\overline U_{phB}}{\overline Z_B}+\dfrac{\overline U_{phC}}{\overline Z_C}}{\dfrac1{\overline Z_A}+\dfrac1{\overline Z_B}+\dfrac1{\overline Z_C}}`,'הרחבה לניתוק האפס בלבד. מחסרים את מתח נקודת הכוכב הצפה ממתח המקור של כל מופע.');
+}
+link('2024-summer-b-reform-2','factorP angles vectorSum book real direction reactive stretch which zero findAngle inverse sumRule houseS publicS parkingS complex rect size angle picture',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'לכל קבוצה ידועים ההספק הפעיל ומקדם ההספק. בוחרים בשבר הראשון עם זווית מתאימה. בטעינה הזווית אפס והשבר השני אינו מוגדר.');
+link('2024-summer-b-reform-2','betaPage',24,r`\Delta P_{T}=\Delta P_{fe}+\beta^2\Delta P_{CU}`,'הנוסחה מובאת לזיהוי הסימון בטא בלבד. להגדרת יחס ההעמסה משתמשים בגודל העומס חלקי ההספק הנקוב.');
+link('2024-summer-b-reform-2','formulaI denominator subI third sqrt perLine exit current',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'לוח יחיד במפלס אחד. משתמשים בהספק הפעיל בוואט במונה השבר הראשון ובמתח השלוב בוולט במכנה.');
+link('2024-summer-b-reform-2','checkDrop allowed volts reject16',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'המפל באחוזים יחסי למתח השלוב הנתון. למעבר לוולט כופלים במתח ומחלקים במאה.');
+link('2024-summer-b-reform-2','totalDrop activeDrop',7,r`\begin{gathered}\Delta U_{\%}=\Delta U_{a\%}+\Delta U_{r\%}\\\Delta U_{a\%}=\frac{100\cdot\rho}{A\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i\\\Delta U_{r\%}=\frac{X_0}{10\cdot U_n^2}\cdot\sum_{1}^{n}Q_i\cdot l_i\end{gathered}`,'שורה אחרונה בטבלת האחוזים, לפי הספקי קטעים ברשת תלת־מופעית. כשמקדם ההספק אחד, כל מכפלה בטור העיוור היא אפס.');
+link('2024-summer-b-reform-2','expression sumPL halfPower halfLength distance path70 plug16 drop16 plug25 drop25 summaryDrop',7,r`\begin{gathered}\Delta U_{\%}=\Delta U_{a\%}+\Delta U_{r\%}\\\Delta U_{a\%}=\frac{100\cdot\rho}{A\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i\end{gathered}`,'מפל פעיל באחוזים ברשת תלת־מופעית לפי הספקי הקטעים. מחשבים לכל כבל בנפרד. בטעינה המפל העיוור אפס.');
+link('2024-summer-b-reform-2','copper',6,r`\rho_{\rm Cu}=57^{-1}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'החזקה מינוס אחת פירושה אחד חלקי 57. שומרים את השבר עד התוצאה.');
+link('2024-summer-b-reform-2','volt25',7,r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\cdot\sum_{1}^{n}P_i\cdot l_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\cdot\sum_{1}^{n}Q_i\cdot l_i\end{gathered}`,'ברשת תלת־מופעית עם מקדם הספק אחד נותר המפל הפעיל בלבד. משתמשים במחצית הספק הלוח בכל כבל ובאורך המלא.');
+{
+ const paper='2024-summer-b-reform-3';
+ link(paper,'angles refZero realU spacing',3,r`\begin{gathered}U_{phA}\angle0^\circ,\quad U_{phB}\angle-120^\circ\\U_{phC}\angle120^\circ\end{gathered}`,'מתח המקור בשאלה הוא מתח מופע. בוחרים במופע הראשון כייחוס לזוויות.');
+ link(paper,'balanced allPower phaseA phaseB phaseC cancel',3,r`\begin{gathered}\overline S_\Sigma=U_{phA}\angle0^\circ\cdot I_{phA}^{*}\angle\varphi_A\\{}+U_{phB}\angle-120^\circ\cdot I_{phB}^{*}\angle\varphi_B\\{}+U_{phC}\angle120^\circ\cdot I_{phC}^{*}\angle\varphi_C\end{gathered}`,'הכוכבית מציינת את הצמוד המרוכב של כל פאזור הזרם, כולל היפוך הזווית שלו.');
+ link(paper,'book single third equal share',4,r`\begin{gathered}S=U_{phA}\cdot I_{phA}^{*}+U_{phB}\cdot I_{phB}^{*}\\{}+U_{phC}\cdot I_{phC}^{*}\end{gathered}`,'סכום שלוש המכפלות עם הזרמים הצמודים. הנחת האיזון מאפשרת חלוקה בשלוש.');
+ link(paper,'whyStar difference reflect multiply branchPower istar wantReal unstar divideFull substitute ib lag bank1 input1 alternate regulation compensate fuel',6,r`S=U\cdot I^*`,'לענף אחד מציבים את ההספק למופע ואת המתח המתאים. בקירוב הראשי זהו מתח המקור שנבחר בזווית אפס.');
+ link(paper,'powerParts',6,r`\begin{gathered}S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ\\S=U\cdot I^*\end{gathered}`,'מכפילים את גודל ההספק המדומה בקוסינוס הזווית לקבלת ההספק הפעיל ובסינוס לקבלת ההספק התגובתי.');
+ link(paper,'neutral balancedReturn',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'בעומס המאוזן סכום הפאזורים של זרמי העומס מתאפס. במוליך ההגנה מחושב זרם הבדיקה בנפרד.');
+}
+{
+ const id='2024-summer-b-reform-4';
+ const three=r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`;
+ const max=r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`;
+ const earth=r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`;
+ const ac=r`I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`;
+ const dc=r`\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}`;
+ const full=r`\begin{aligned}i_k&=i_p+i_a\\&=${ac}\\&\quad{}-${dc}\end{aligned}`;
+ link(id,'read a nominal',11,r`\begin{gathered}${three}\\${max}\end{gathered}`,'בשיטת הקורס בוחרים בשורה השנייה לחישוב הזרם המרבי.');
+ link(id,'length maximum voltage ans complexA answerA maxCB almost prospective rms rmsB once again whyNear duty',11,max,'המתח שלוב. העכבה כוללת רק את המסלול מהרשת עד לקצר הנבדק.');
+ link(id,'sourceZ powerK givenK sourceSub sourceResult',12,r`\begin{gathered}X_s=\frac{U_n^2}{S_k}\\S_K=\sqrt3\cdot U_K\cdot I_K\end{gathered}`,'מייחסים את היגב הרשת לצד המשני של השנאי הראשון.');
+ link(id,'firstZ firstR firstX firstData pct firstResult',12,r`\begin{gathered}Z_{\rm TR}=R_{\rm TR}+jX_{\rm TR}\\R_{\rm TR}=\frac{U_{a\%}\cdot U_n^2}{100\cdot S_n}\\X_{\rm TR}=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}\end{gathered}`,'בנתוני השנאי הראשון האחוז הפעיל והאחוז ההיגבי ניתנו בנפרד.');
+ link(id,'lineRule rline wholeLine upper units metre sumB',13,r`\begin{gathered}Z_l=R_l+jX_l\\ R_l=r_0\cdot l,\quad X_l=x_0\cdot l\end{gathered}`,'לכל כפל בוחרים יחידת אורך שמתאימה לנתון. את ההיגב מההשראות מחשבים לפי עמ׳ 22.');
+ link(id,'coil frequency km',22,r`X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P`,'בשורת סליל פטרסון מופיע הקשר הכללי בין היגב להשראות. כאן מיישמים אותו על הקו.');
+ link(id,'reflect convert square transformed',13,r`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`,'המתח בנקודת הקצר החדשה במונה. את שני המתחים מציבים באותן יחידות.');
+ link(id,'baseT t2Size',12,r`Z_{\rm TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,'בפתרון מסמנים את ריבוע המתח חלקי ההספק כעכבת בסיס. במעבר למילי־אוהם כופלים באלף.');
+ link(id,'loss copperRt copperSub',12,r`R_{\rm TR}=\frac{\Delta P_{\rm cu}\cdot U_n^2}{S_n^2}`,'מחלקים את הפסדי הנחושת בהספק הנקוב וכופלים בעכבת הבסיס שחישבנו.');
+ link(id,'xt2',12,r`X_{\rm TR}=\sqrt{Z_{\rm TR}^2-R_{\rm TR}^2}`,'מתח הקצר הכולל של השנאי השני נתן את גודל העכבה.');
+ link(id,'iron',24,r`\begin{gathered}G_T=\frac{\Delta P_{\rm Fe}}{U^2}\\Y=G_T-jB_T,\qquad Z=R_T+jX_T\end{gathered}`,'במעגל התמורה של השנאי מפרידים בין הענף המקביל לעכבה הטורית.');
+ link(id,'motorMissing missingB motors reverse contribution',13,r`I_{k\Sigma}=I_k+I_{st}`,'בתחתית העמוד מופיעה ההנחיה לקצר בהדקי מנוע. התרומה הנוספת אינה נתונה.');
+ link(id,'c shock ratio ratioResult columns coefficient factors peakSub answerC',13,r`I_{\rm shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{\rm shok}`,'בטבלת מקדם ההלם שבתחתית העמוד, מעל המקדם מופיע היחס בין ההתנגדות להיגב.');
+ link(id,'d startAngle sampleTime totalWave instant answerD',11,full,'הזוויות במעלות. מציבים זרם יעיל, זמן וקבוע זמן בשניות.');
+ link(id,'acPart sinus timeAngle sample',11,r`i_p=${ac}`,'הרכיב המחזורי מחושב באותו רגע שבו מחשבים את הרכיב הדועך.');
+ link(id,'decay minus sign delta negative positive inertia exponent',11,r`i_a=-${dc}`,'שומרים גם על המינוס שמחוץ לסינוס וגם על המינוס במעריך.');
+ link(id,'tau tauNumber',11,r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`,'התדירות הזוויתית היא שתי פאי כפול התדר בהרץ.');
+ link(id,'earthPath backPE equal double',11,earth,'במודל החזרה דרך מוליך הגנה, מוסיפים למופע את עכבת החזרה.');
+ link(id,'balanced',11,three,'בקצר מאוזן מחשבים לפי המעגל השקול למופע אחד.');
+ link(id,'e ratioEarth qualify',11,r`\begin{gathered}${three}\\${earth}\end{gathered}`,'משווים באותו מתח מופע. ההנחה שעכבת הקו דומיננטית נחוצה לקירוב.');
+}
+link('2024-summer-b-reform-5','changed subtract root square nightNew eveningNew noonNew morningNew morningValue why morningWhy answerE corrected ratios newProfile',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'הזווית משתנה אחרי הפיצוי. מציבים את ההפרש בין ההספק העיוור לקיזוז מעמ׳ 16 בניצב האנכי ומחשבים את היתר.');
+link('2024-summer-b-reform-5','equal isolate tangent inverse qFirst qType qClose qValue polar polarKeys complex qSecond qThird qFourth',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'משווים את הגדלים בשתי ההצגות, כופלים בסינוס ומקבלים את ההספק העיוור. בהצגה מלבנית קוראים אותו ליד היחידה המדומה.');
+link('2024-summer-b-reform-5','cosine work field combine bookPower activeForm reactiveForm size trap firstDiv firstResult secondDiv thirdDiv lastDiv answerA heavy',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'הזווית שייכת לשתי ההצגות. כדי להשוות גדלים מחלקים את ההספק הפעיל במקדם ההספק.');
+link('2024-summer-b-reform-5','area sumP daily activeInputs precedence activeResult share',20,r`W_{ya}=\sum P_i\cdot t_i`,'מתאימים את הסכימה ליממה אחת. כל הספק פעיל מוכפל במספר השעות שבהן נצרך.');
+link('2024-summer-b-reform-5','mean meanValue replace',20,r`P_{AV}=\frac{W_{ya}}{t}`,'את האנרגיה הפעילה ביממה מחלקים ב־24 שעות.');
+link('2024-summer-b-reform-5','mirror sumQ qInputs qLate qResult saved',20,r`W_{yr}=\sum Q_i\cdot t_i`,'מסכמים אנרגיה עיוורת על פני יממה. לסוללה קבועה יש מכפלה אחת של ההספק ב־24 שעות.');
+link('2024-summer-b-reform-5','ratio ratioNum notPF angleKey dayPF answerC subRatio check dailyGoal',20,r`\tan\varphi_{AV}=\frac{W_{yr}}{W_{ya}}`,'את שתי האנרגיות מחשבים לאותו יום. לפני הקיזוז מציבים את מלוא האנרגיה העיוורת, ואחריו מפחיתים ממנה את תרומת הקבלים.');
+link('2024-summer-b-reform-5','law change desired expand simplify whole parentheses qDay',16,r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'ליעד יומי מחליפים את ההספק הפעיל בהספק הממוצע ואת הטנגנס הקיים ביחס האנרגיות לפי עמ׳ 20.');
+link('2024-summer-b-reform-6','ratio',21,r`K=\frac{U_1}{U_2}`,'יחס ההשנאה בדרגה אפס מחושב משני המתחים הנקובים כשהם באותן יחידות.');
+link('2024-summer-b-reform-6','bestLaw order units root optAnswer percent optValue optKva',21,r`\beta_{\eta\max}=\sqrt{\frac{\Delta P_{fe}}{\Delta P_{cun}}}`,'זו שורת הפסדי ההספק של שנאי אחד. שתי הכמויות מוצבות בקילוואט.');
+link('2024-summer-b-reform-6','lossLaw components iron idle copper square cross intersection verify loss dry dryLoss wetLoss copperDrop constant vary effect',24,r`\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{CU}`,'הפסדי הריקם קבועים בקירוב. הפסדי הקצר הנתונים מתאימים לעומס נקוב ורק אותם מכפילים בריבוע ההעמסה.');
+link('2024-summer-b-reform-6','directions differentAngles',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'לוח השראי מיוצג בזרם מפגר בזווית שלילית ביחס למתח המופע שלו.');
+link('2024-summer-b-reform-6','conjugate meaning lag flip',6,r`S=U\cdot I^*`,'מכפילים את מתח המופע בצמוד של הזרם באותו מופע. הצמוד הופך את סימן הזווית.');
+link('2024-summer-b-reform-6','beer foam glass degrees angle tangent newS actual actualAnswer',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'מחלקים את ההספק הפעיל במקדם ההספק כדי לקבל את גודל ההספק המדומה. היחס בין העיוור לפעיל הוא טנגנס הזווית.');
+link('2024-summer-b-reform-6','combine phaseLaw precision mode input firstInput sum active reactive',4,r`S=U_{phA}\cdot I_{phA}^*+U_{phB}\cdot I_{phB}^*+U_{phC}\cdot I_{phC}^*`,'זו סכימה על פני שלושת המופעים של לוח אחד. בהנחת איזון שלוש התרומות שוות. לאחר מכן מחברים את ההספקים של שלושת הלוחות.');
+link('2024-summer-b-reform-6','balanced',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחליפים כל מתח מופע במתח השלוב חלקי שורש שלוש בסכום ההספקים של מערכת סימטרית.');
+link('2024-summer-b-reform-6','ic denominator icValue alternative newAmp',16,r`I_C=\frac{Q}{\sqrt3\cdot U}`,'מציבים את הספק הסוללה בקילו־ואר ואת המתח השלוב בקילו־וולט ומקבלים אמפר.');
+link('2024-summer-b-reform-6','law difference qcSub qcValue minimum base connected',16,r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'הטנגנס הקיים כפול ההספק הפעיל הוא ההספק העיוור של שלושת הלוחות. מפחיתים ממנו את ההספק העיוור הרצוי.');
+link('2024-summer-b-reform-6','buildCost drySub dryAmount wetAmount',20,r`C_w=\Delta W\cdot M`,'מכפילים את הפסדי ההספק מעמ׳ 24 בשעות הפעולה כדי למצוא את האנרגיה. את עלות ההפסדים מוסיפים למחיר הרכישה.');
+{
+ const q='2024-summer-b-reform-7';
+ const split=r`\bar I_{U1}=\frac{\begin{aligned}&\bar I_A(\ell_{AB}+\ell_{BC}+\ell_{CU2})\\&{}+\bar I_B(\ell_{BC}+\ell_{CU2})+\bar I_C\ell_{CU2}\end{aligned}}{\ell_{U1A}+\ell_{AB}+\ell_{BC}+\ell_{CU2}}\pm I_0`;
+ const drop=r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{i=1}^n P_i\ell_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{i=1}^n Q_i\ell_i\end{gathered}`;
+ link(q,'complex angleA calcA reactA valueA angleC signC valueC calcD substD valueD review',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'בצורה מלבנית מציבים את הרכיב הפעיל ואת הרכיב העיוור עם הסימן המתאים לאופי העומס.');
+ link(q,'phase',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'במערכת סימטרית המתח השלוב גדול ממתח המופע פי שורש שלוש.');
+ link(q,'calcB valueB lookup formula kv firstI allI joule',20,r`I_{max}=\frac{P_{max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt3\cdot U_n}`,'מיישמים את הקשר בין גודל ההספק לזרם של קטע ברשת תלת־מופעית מאוזנת בתנאי העומס הנתונים.');
+ link(q,'open equal',8,r`U_1=U_2\quad\Rightarrow\quad I_0=0\,\mathrm A`,'פותחים את הטבעת במקור יחיד ולכן המתח זהה בשני הקצוות.');
+ link(q,'original four numerator weights factor add divide oaStart ansOA',8,split,'חתך וחומר אחידים. מרחיבים משלושה לארבעה עומסים, ועם מתח אחיד לכל הצרכנים משקלי האורך חלים גם על ההספקים.');
+ link(q,'zero',8,r`\begin{gathered}I_0=\frac{U_{high}-U_{low}}{\sqrt3\,(Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2})}\\=\frac{U_{high}-U_{low}}{\sqrt3\,Z_\Sigma}\end{gathered}`,'לתרגיל ארבעה עומסים ולכן הסכום כולל חמש עכבות. הפרש מתחי הקצוות אפס.');
+ link(q,'drop',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'רשת תלת־מופעית. בעמוד הבא מופיעה הצורה המתאימה להספקי קטעים.');
+ link(q,'low parts scale reactive resistive varV larger verified combine test back',7,drop,'בטבלת המפל בוולטים קוראים את השורה האחרונה, רשת תלת־מופעית והספקי קטעים. כאן שטח החתך מסומן באות F.');
+ link(q,'limit varPct check',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'מציבים את המפל ואת המתח השלוב בוולט.');
+ link(q,'left',6,r`\Delta U_{a\%}=\Delta U_{\%}-\Delta U_{r\%}`,'הפרש האחוזים קובע את הגבול לרכיב הפעיל.');
+ link(q,'top denom times num area',7,r`A=\frac{100\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\cdot\sum_{i=1}^nP_i\cdot\ell_i`,'חתך אחיד לפי הספקים ברשת תלת־מופעית. במסלול הישיר יש איבר יחיד בסכום.');
+ link(q,'loss why phases square signHeat big unchanged',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot\ell}{A}`,'מחשבים הפסד בוואט בכל שלושת המופעים של קטע אחד.');
+ link(q,'sumHeat sumSub answer kw',9,r`\Delta P=\frac{3\cdot\rho}{A}\cdot\sum_{i=1}^nI_i^2\cdot\ell_i`,'טבלת הפסדי הספק של קו, רשת תלת־מופעית, זרמי קטעים, עמודת ואט. כאן המוליכות הסגולית היא 58.');
+}
+{
+ const q='2024-summer-b-reform-8';
+ const charging=r`\begin{gathered}I_C=\frac{U_{ph}}{X_C}\\B=\frac1{X_C}=\omega C_0\cdot\ell\end{gathered}`;
+ const coil=r`\begin{gathered}X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P\\L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}\end{gathered}`;
+ link(q,'voltage phaseV healthy',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'הקשר בין גדלי המתחים במערכת סימטרית. בקצר ישיר המתח לאדמה במופע בריא הוא המתח בינו לבין המופע שנפגע.');
+ link(q,'omega rad reactance inverse smaller fullL fullVal newL substitute answerD',22,coil,'בזמן התקלה מתח המופע מופיע על הסליל. בוחרים את גודל זרם הסליל לפי שיעור הקיזוז הנדרש.');
+ link(q,'qcap findC numerator denominator squared result method',16,r`\begin{gathered}Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C\\C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^2}\end{gathered}`,'שלושת קיבולי הקו במצב תקין מקבלים מתח מופע. ההספק העיוור שייך לשלושתם יחד והקיבול המתקבל שייך למופע אחד.');
+ link(q,'conduct length divide prior normal normalI routine',22,charging,'בעמוד זה הקיבול ליחידת אורך נתון בפאראד לקילומטר. מכפילים באורך לקבלת קיבול למופע.');
+ link(q,'alternative once',23,r`\begin{gathered}I_C=\frac{U}{\sqrt3}\cdot C_0\cdot\omega\cdot10^{-6}\cdot L\\\Delta Q_C=\sqrt3\cdot I_C\cdot U\end{gathered}`,'כאן האות L מסמנת את אורך הקו בקילומטרים. הקיבול מוצב במיקרו־פאראד לקילומטר.');
+ link(q,'cancelNormal',22,r`I_{CR}+I_{CS}+I_{CT}=0\,\mathrm A`,'הזרמים מחוברים כסכום מרוכב במצב תקין וסימטרי.');
+ link(q,'l3',22,r`I_C=\frac{U_{ph}}{X_C}`,'זהו הקשר במצב תקין. במקרה התקלה מציבים עבור הקיבול השלישי את המתח החדש עליו, שהוא אפס.');
+ link(q,'increase currentH',22,r`I_{Ck,\mathrm{healthy}}=\sqrt3\cdot I_C`,'הזרם בכל מופע תקין בזמן התקלה. הנוסחאון מסמן את המופעים התקינים במלל ליד האינדקס.');
+ link(q,'factor faultI verify ic inherit review',22,r`I_{CK}=3\cdot I_C`,'תרומת קיבולי המופעים בנקודת הקצר היא פי שלושה מזרם הטעינה הרגיל של מופע אחד.');
+ link(q,'only depends coil tuned full targetI multiply ampL',22,r`I_L=I_{CK}`,'זהו תנאי הקיזוז המלא בלבד. בקיזוז יתר מוסיפים לזרם הסליל את האחוז שניתן בשאלה.');
+}
+{
+ const q='2024-summer-b-reform-9';
+ const flux=r`\phi=\frac{E\cdot A\cdot100}{k\cdot\eta}`;
+ const point=r`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`;
+ const average=r`E_A=\frac{\phi}{A}`;
+ const conversion=r`\eta_E=\frac{\phi}{P}`;
+ link(q,'booklet age maintenance fluxLaw fullFlux denominator area',18,flux,'במסגרת בעמ׳ 18 האות A היא שטח הרצפה. כאן k שווה 1 בהיעדר נתון הפחתה, ומציבים את הנצילות באחוזים.');
+ link(q,'hundred whole fraction equivalence top bottom large fluxValue',18,r`\phi_T=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}}`,'בשורת תאורת פנים השטח הוא רוחב כפול אורך. להצבה באחוזים נשאר גורם 100 במונה.');
+ link(q,'group divideFour each allFlux',18,r`\phi_T=n\cdot\phi_0`,'שטף האור הכולל הוא מספר הגופים הזהים כפול שטף האור של גוף אחד.');
+ link(q,'bankPower',18,r`\begin{gathered}\phi_T=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}}\\\phi_T=n\cdot\phi_0\end{gathered}`,'משלבים עם היעילות האורית בעמ׳ 19. בפתרון השטח מסומן S, מספר הנורות N, היעילות האורית K והנצילות העשרונית u.');
+ link(q,'halfFlux floorFlux',18,r`E=\frac{k\cdot\eta_{\%}\cdot\phi_T}{100\cdot a\cdot b}`,'השטף שמגיע לרצפה הוא השטף המופק כפול מקדם ההפחתה וכפול הנצילות המומרת לשבר.');
+ link(q,'compare hardware oneWatt convert page19 efficacy isolate etaPower oneLamp watt answerA precision',19,conversion,'מחלקים לומן בוואט כדי למצוא יעילות אורית. לחישוב הספק של נורה אחת משתמשים בשטף של נורה אחת.');
+ link(q,'twoFacts reverseArea verified reviewMean macro overlap corners',19,average,'האות A במכנה היא שטח במטרים רבועים. מציבים את השטף שמגיע אל אותו שטח.');
+ link(q,'rays air focus geometry pointLaw pointRead cosine square order',19,point,'הנקודה P בנוסחאון היא הנקודה A בשאלה. לכל גוף מציבים את עוצמתו בכיוון הנקודה ואת הזווית שלו מהאנך.');
+ link(q,'whyCube spread physical distance projection ellipse flashlight product physics whyGap',19,point,'המרחק האלכסוני מסומן כאן באות r. שני גורמי קוסינוס מתקבלים מהמרחק בריבוע וגורם נוסף מזווית הפגיעה.');
+ link(q,'alpha hypotenuse vertical slant angleN startNear numeratorN powerN squareN keyN firstLux storeNear angleF flatF inputF farLux sharpLoss',19,point,'בשרטוט שבנוסחאון מציינים את הגובה באות h והזווית מהאנך היא אלפא. מחשבים עבור גוף אחד בכל פעם.');
+ link(q,'add sumPairs goSum answerB pointRecap sharp',19,point,'מחברים את ההארה מכל ארבעת הגופים. בכל זוג שני הגופים שווים בתרומתם לנקודה.');
+ link(q,'alternate oneHalf derive cosRatio raise expand reduce radius exponent sameResult',19,point,'מחליפים קוסינוס של הזווית ביחס בין הגובה לבין אורך הקרן. בפתרון המשותף אותה זווית מסומנת תטא.');
+ link(q,'energyLaw sigma oneInterval energySub wattHours compareUnits',20,r`W_{ya}=\sum P_i\cdot t_i`,'בנוסחאון סוכמים אנרגיה פעילה שנתית. כאן מחשבים פרק זמן אחד של שעתיים. ואט כפול שעה נותן ואט־שעה.');
+}
