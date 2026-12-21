@@ -210,24 +210,43 @@ export function networkLesson(card){
  },
  commonScene:(_,s,t)=>diagram(s,card.querySelector('#network-listening audio')?.paused && s>=175?Math.max(4,t):t,answers,volts,losses,src)};
 }
-export function controls(box,article,track){
+export function controls(box,article,track,skipSeconds=10){
  const audio=box.querySelector('audio'),stage=audio.parentElement;
  const row=document.createElement('div');
- row.className='station-head exam-narration-controls';
+ row.className='exam-narration-controls';
  row.setAttribute('role','group');
  row.setAttribute('aria-label','ניווט בשיעור המוקלט');
- row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;justify-content:center';
  stage.append(row);
  const button=(name,action)=>{
-  const b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.cssText='padding:7px 11px;font-size:.93rem;background:#eff7ff;color:#13324d';b.textContent=name;b.onclick=action;row.append(b);return b;
+  const b=document.createElement('button');
+  b.type='button';b.className='btn';b.textContent=name;b.onclick=action;
+  row.append(b);
+  return b;
  };
  const index=()=>locate(track.cues,audio.currentTime);
- // Seeking preserves the audio element's play/pause state. Cue boundaries
- // update the illustration only; they never interrupt continuous narration.
- const jump=i=>{audio.currentTime=track.cues[Math.max(0,Math.min(track.cues.length-1,i))][0]};
- button('חזרה',()=>jump(index()-1));
- const next=button('המשך',()=>jump(index()+1));
- next.style.cssText='padding:7px 18px;background:#067564;color:white';
+ // Use the same media clock as the drawing, including when paused or at 2×.
+ function skip(delta){
+  audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+delta));
+ }
+ const back=button('אחורה '+skipSeconds+' שניות',()=>skip(-skipSeconds));
+ const toggle=button('הפעל',()=>{
+  if(!audio.paused && !audio.ended)return audio.pause();
+  if(audio.ended)audio.currentTime=0;
+  return audio.play().catch(sync);
+ });
+ const forward=button('קדימה '+skipSeconds+' שניות',()=>skip(skipSeconds));
  const paper=button('השאלה המלאה',()=>{audio.pause();(track.markPaper ?? mark)(openQuestion(stage,article,paper),track.cues[index()][2])});
+ paper.setAttribute('aria-haspopup','dialog');
+ // Native controls, the question viewer and quizzes can also pause playback.
+ function sync(){
+  const playing=!audio.paused && !audio.ended;
+  toggle.textContent=playing?'עצור':audio.currentTime>0 && !audio.ended?'המשך':'הפעל';
+  toggle.setAttribute('data-playing',String(playing));
+  back.disabled=forward.disabled=!Number.isFinite(audio.duration) || audio.duration<=0;
+ }
+ for(const event of ['loadedmetadata','durationchange','play','pause','seeked','ended','emptied','error']){
+  audio.addEventListener(event,sync);
+ }
+ sync();
  track.review?.(stage,audio,track,index);
 }
