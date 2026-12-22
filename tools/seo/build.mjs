@@ -76,7 +76,7 @@ export async function buildSite({ root = DEFAULT_ROOT, baseUrl = SITE_URL } = {}
   const json = path => JSON.parse(read(path));
   const require = createRequire(pathToFileURL(join(root, 'tools/seo/build.mjs')));
   const katex = require('../../assets/katex/katex.min.js');
-  const { commands, groups, axesSymbol, axesReading } = await import(pathToFileURL(join(root, 'assets/autocad.mjs')).href);
+  const { commands, groups, axesSymbol, axesReading, examGuideLink } = await import(pathToFileURL(join(root, 'assets/autocad.mjs')).href);
   const {classSymbols,learning}=await import(pathToFileURL(join(root,'assets/command-learning.mjs')).href);
   const {recording}=await import(pathToFileURL(join(root,'assets/apartment-sim/commands.mjs')).href);
   const { workshopIcons } = await import(pathToFileURL(join(root, 'assets/apartment-sim/workshop-art.mjs')).href);
@@ -338,7 +338,9 @@ ${lesson ? `<a class="fault-launch" href="${appHref(path,route)}?lesson=1"><span
   const symbolMap=new Map();
   for(const n of [3,2]) for(const symbol of read(`content/technical-drawing/lesson-0${n}.html`).matchAll(/<symbol\b[^>]*\bid="([^"]+)"[^>]*>[\s\S]*?<\/symbol>/g)) if(!symbolMap.has(symbol[1])) symbolMap.set(symbol[1],symbol[0]);
   const symbols=`<svg class="dia cad-symbols" width="0" height="0" aria-hidden="true"><defs>${[...symbolMap.values()].join('')}${basicSymbols}${classSymbols}<symbol id="tool-layout" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="M2 5h28v22H2zM6 9h20v11H6zM17 23h10"/></symbol><symbol id="tool-print" viewBox="0 0 32 32"><path class="cad-glyph-stroke" d="M8 12V3h16v9M8 23H3V12h26v11h-5M8 18h16v11H8zM24 15h1"/></symbol></defs></svg>`;
-  add({path:'autocad/',title:'פקודות AutoCAD — הסברים, הדמיות ותרגול',description:'מדריכים קצרים לשרטוט טכני וסכמתי ב־AutoCAD: מיקום הכפתור, מה עושים בכל שלב, תרגול ופתרון בעיות נפוצות.',route:'autocad',kind:'commands',crumbs:[{path:'technical-drawing/',title:'שרטוט טכני וסכמתי'}],body:
+  const cadGuide = topics.find(t => t.id === 'technical-drawing').examGuide;
+  add({path:'autocad/',title:'פקודות AutoCAD — הסברים, הדמיות ותרגול',description:'חוברת עזר להדפסה לקראת המבחן ומדריכים לשרטוט טכני וסכמתי ב־AutoCAD עם שלבי ביצוע, תרגול ופתרון בעיות נפוצות.',route:'autocad',kind:'commands',crumbs:[{path:'technical-drawing/',title:'שרטוט טכני וסכמתי'}],body:
+    `<p>${examGuideLink(cadGuide, localHref('autocad/',cadGuide.file))}</p>` +
     groups.map(group=>`<section id="${group.id}"><h2>${esc(group.title)}</h2><p>${esc(group.lead)}</p><div class="seo-cards">${commands.filter(c=>c.group===group.id).map(c=>link('autocad/','autocad/'+c.id+'/',`<strong><bdi>${esc(c.name)}</bdi> — ${esc(c.he)}</strong><span>${esc(c.does)}</span>`,'card')).join('')}</div></section>`).join('')});
   for(const command of commands) {
     const path='autocad/'+command.id+'/', group=groups.find(g=>g.id===command.group);

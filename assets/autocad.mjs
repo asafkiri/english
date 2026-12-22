@@ -225,7 +225,7 @@ function markLearned(id, on) {
 
 // Each group is its own native disclosure. A search opens only matching groups.
 let lastFilter={text:'',lesson:''};
-function setupFilters(page, norm) {
+function setupFilters(page, norm, drawingCourse) {
   const input = page.querySelector('.cmd-filter input');
   const clear = page.querySelector('.cmd-filter button');
   const status = page.querySelector('.cmd-results');
@@ -233,11 +233,16 @@ function setupFilters(page, norm) {
   const lesson=page.querySelector('.cmd-lesson-filter');
   const byId=new Map(commands.map(c=>[c.id,lessonNumbers(c)]));
   const best=page.querySelector('.cmd-best');
+  const actions = page.querySelector('.cmd-count');
+  const guide = actions.querySelector('a[type="application/pdf"]');
   input.value=lastFilter.text;
   lesson.value=lastFilter.lesson;
   function apply() {
     lastFilter={text:input.value,lesson:lesson.value};
     const query = norm(input.value);
+    const guideMatch = guide && globalThis.studySearch?.matchesExamGuide?.(input.value, drawingCourse);
+    if (guideMatch) status.after(guide);
+    else if (guide && !actions.contains(guide)) actions.prepend(guide);
     const matches = new Set(searchCommands(norm, input.value, true).map(([id]) => id));
     let count = 0;
     for (const section of sections) {
@@ -258,6 +263,7 @@ function setupFilters(page, norm) {
     }
     clear.hidden = !input.value && !lesson.value;
     status.textContent = !query && !lesson.value ? '' : count ? `מספר הפעולות שנמצאו · ${count}`
+      : guideMatch ? ''
       : 'לא נמצאה פעולה מתאימה. נסו שם קצר יותר או נקו את החיפוש כדי לראות את כל הקבוצות.';
   }
   lesson.addEventListener('change',apply);
@@ -266,7 +272,14 @@ function setupFilters(page, norm) {
   apply();
 }
 
-function indexPage(defs, norm) {
+export function examGuideLink(guide, href = guide?.file) {
+  if (!guide) return '';
+  return `<a class="btn ghost" href="${esc(href)}" type="application/pdf">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 14h12v7H6zM18 12h1"/></svg>
+    <span>${esc(guide.title)} · <bdi>PDF</bdi> להדפסה</span></a>`;
+}
+
+function indexPage(defs, norm, drawingCourse) {
   const done = learned();
   const count = commands.filter(c => done.has(c.id)).length;
   const next = commands.find(c => !done.has(c.id));
@@ -277,6 +290,7 @@ function indexPage(defs, norm) {
     html: `${defs}<article class="cmd-index"><header class="page-head">${courseLink}<h1 tabindex="-1">${heading}</h1>
       <p>אפשר לחפש גם לפי מה שרוצים לעשות, למשל ״איך מאריכים חלון״. בכל פעולה אפשר לבחור צעד בהדמיה ולבדוק את עצמכם.</p>
       <div class="cmd-count">
+        ${examGuideLink(drawingCourse?.examGuide)}
         ${next ? `<a class="btn cmd-resume" href="${root}/${next.id}">${count ? 'להמשך התרגול' : 'מתחילים כאן'} · <bdi>${title(next)}</bdi></a>`
           : '<strong>תרגלתם את כל הפעולות! אפשר לבחור כל פעולה לחזרה.</strong>'}
         <span class="chip ok">${count ? "תרגלתי "+count+" מתוך "+commands.length : commands.length+" פעולות"}</span>
@@ -293,7 +307,7 @@ function indexPage(defs, norm) {
             ${glyph(c.icon, 'cmd-card-icon')}
             <span class="cmd-card-text"><strong>${title(c)}</strong><span class="small muted">${c.supplement?"תרגול משלים · ":""}${esc(c.does.split('. ')[0].replace(/\.$/, ''))}.</span></span>
             ${done.has(c.id) ? '<span class="chip ok cmd-done">✓ תרגלתי</span>' : ''}</a>`).join('')}</div></details>`).join('')}</article>`,
-    setup(page) { setupFilters(page, norm); }
+    setup(page) { setupFilters(page, norm, drawingCourse); }
   };
 }
 
@@ -359,10 +373,10 @@ function commandHtml(c, defs) {
 }
 
 // Keep the original public addresses even though the folder belongs to the drawing course.
-export async function commandPage(parts, norm = text => text.trim().toLowerCase()) {
+export async function commandPage(parts, norm = text => text.trim().toLowerCase(), drawingCourse) {
   if (parts.length > 1) return null;
   const defs = await readSymbols();
-  if (!parts.length) return indexPage(defs, norm);
+  if (!parts.length) return indexPage(defs, norm, drawingCourse);
   const command = commands.find(c => c.id === parts[0]);
   if (!command) return null;
   return {

@@ -412,6 +412,12 @@
       "subtitle": "AutoCAD 2021 · הנדסאי חשמל, שנה ג׳",
       "color": "purple",
       "icon": "📐",
+      "examGuide": {
+        "file": "assets/autocad/exam-guide.pdf",
+        "title": "חוברת עזר למבחן",
+        "definition": "פעולות וקיצורי AutoCAD לפי נושאים · 10 עמודי PDF להדפסה",
+        "keywords": ["דף עזר", "דפי עזר", "הדפסה", "קיצורי מקשים", "קיצורים", "מבחן", "בחינה", "PDF"]
+      },
       "lessons": [
         {
           "n": 1,
