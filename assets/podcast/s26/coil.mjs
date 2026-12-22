@@ -1,99 +1,126 @@
-import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,vec,bars,ground,lens,highlight} from './board.mjs';
-import rows from './times2.mjs?v=booklet1';
+import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,vec,bars,ground} from './board.mjs';
+import {reading,excerpt} from './coil-paper.mjs';
+import {faultScene} from './coil-fault.mjs';
+import rows from './times2.mjs?v=read2';
+export {marks,sizes} from './coil-paper.mjs';
 export {rows};
 export const sections=[[0,'פתיחה'],[184,'א׳'],[390,'ב׳'],[662,'ג׳'],[894,'ד׳'],[999,'סיכום']];
-export const sizes=[[670,494]];
-export function marks(s){
- const part=s<184?null:s<390?[387,193,246,22]:s<662?[36,218,598,48]:s<894?[8,266,628,24]:s<999?[150,291,484,25]:null;
- const data=s<49?[129,352,367,89]:s<87?[178,370,63,115]:s<98?[13,37,260,32]:s<114?[144,136,339,30]:s<155?[186,351,188,134]:s<184?[131,97,523,35]:s<297?[101,166,226,28]:s<390?[361,135,120,31]:s<455?[464,96,192,35]:s<662?[177,372,69,113]:s<894?[130,97,514,34]:[169,357,79,128];
- return [[0,highlight(data)+(part?highlight(part):'')]];
-}
-function network(s,t){
- let o=path('M20 144H70 M206 144H236',dim)+[115,164].map(x=>`<circle cx="${x}" cy="144" r="49" fill="none" stroke="${pale}" stroke-width="5"/>`).join('')+path('M164 117V144L142 163 M164 144L185 163',pale,4);
- const at=s+t;
- if(at>=31)o+=line(236,102,236,183,sky)+text(236,220,'A',sky);
- if(at>=35)o+=line(236,144,236+406*lerp(at,35,3),144,pale);
- if(at>=38)o+=line(642,102,642,183,sky)+text(642,220,'B',sky);
- if(s>=40)o+=path('M274 158l19 -28m-5 28l19 -28m-5 28l19 -28',pale,4);
- if(s>=49)o+=dot(164,144,gold)+text(115,223,'N',gold)+path('M164 144V221M164 323V365',gold)+ground(164,365)+text(104,384,'E',sky);
- if(s>=64)o+=path('M164 221'+ 'c42 0 42 25.5 0 25.5'.repeat(4),gold,7)+text(111,286,'Lₚ',gold);
- if(s>=87)o+=text(173,43,'160 / 24 kV',mint)+text(483,43,'45 MVA  ·  50 Hz',sky);
- if(s>=98&&s<155)o+=text(469,107,'Lᴀʙ  [km]',gold)+text(475,259,'R₀ = 0.2 Ω/km',s===133?dim:pale)+text(475,311,'X₀ = 0.1 Ω/km',s===133?dim:pale)+text(475,365,'C₀ = 0.2 μF/km',mint);
- if(s>=184&&s<390||s===999||s===941){
-  o+=text(430,106,s>=361&&s!==941?'20.72 km':'750 kvar',gold);
-  const count=s===941?4-Math.min(2,Math.floor(t/1.7)):s===236?Math.min(4,1+Math.floor(t/1.6)):4;
-  for(let i=0;i<count;i++){
-   const x=302+i*86,amp=12+12*Math.sin(t*2.6);
-   o+=path(`M${x} 144V261m-25 0h50m-50 23h50m-25 0V365`,sky,4)+ground(x,365)+box(x-24,261-amp,48,amp,mint,'none',1);
-  }
-  if(s===941)o+=line(304+count*86,144,642,144,dim,9);
-  o+=flow('M236 144H302V250',Math.sin(t*2.6)*1.5);
+
+// Draw successive components by cue, not by adding elapsed time to an ID.
+// A paused frame finishes only the component being described.
+function network(s,t,src){
+ const data=s>=87&&s<=107;
+ let out='';
+ if(s===64)out=excerpt(src,[761,173,900,64],s);
+ if(s===87||s===92||s===94||s===241)out=excerpt(src,[28,100,609,68],s);
+ if(s===98||s===104||s===107||s===149)out=excerpt(src,[382,345,815,73],s);
+ if(s===114||s===121||s===76)return excerpt(src,[312,869,945,365],s,12)
+  +text(360,369,s===114?'A ⟶ B   ·   Lᴀʙ   [km]':s===121?'N ⟶ E   ·   Lₚ   [H]':'הסליל מחובר בענף נפרד מהקו',gold,36);
+ out+=path('M26 167H78 M214 167H250',dim)+[123,169].map(x=>
+  `<circle cx="${x}" cy="167" r="46" fill="none" stroke="${pale}" stroke-width="5"/>`).join('')
+  +path('M169 139V167L147 187 M169 167L191 187',pale,4);
+ if(s>=33)out+=line(250,128,250,206,sky)+text(250,246,'A',sky,34);
+ if(s>=35)out+=line(250,167,s===949?474:250+391*(s===35?lerp(t,0,2.4):1),167,pale);
+ if(s>=38)out+=line(641,128,641,206,sky)+text(641,246,'B',sky,34);
+ if(s>=40)out+=path('M303 183l22 -32m-6 32l22 -32m-6 32l22 -32',s===40?gold:pale,5);
+ if(s>=49)out+=dot(169,167,gold)+text(114,255,'N',gold);
+ if(s>=54)out+=path('M169 167V249M169 347V377',gold)+ground(169,377)+text(108,395,'E',sky);
+ if(s>=64)out+=path('M169 249'+'c42 0 42 24.5 0 24.5'.repeat(4),gold,6)+text(105,312,'Lₚ',gold);
+ if(s<87)return out+text(464,357,s<33?'שנאי':s<40?'קו הזנה':s<49?'שלושה מופעים':s<54?'נקודת הכוכב':s<64?'חיבור לאדמה':'סליל כיבוי',mint,34);
+ if(data||s===149||s===241){
+  const values={87:'160 / 24 kV',92:'45 MVA',94:'50 Hz',98:'R₀ = 0.2 Ω/km',104:'X₀ = 0.1 Ω/km',107:'C₀ = 0.2 μF/km',149:'R₀  ,  X₀',241:'U = 24 kV'};
+  return out+text(458,321,values[s],mint,40)+text(458,390,s===241?'מתח שלוב בצד הקו':s===149?'מזניחים במודל':s<98?'נתוני השנאי':'נתונים לקילומטר',pale,30);
  }
- return o;
-}
-function fault(s,t){
- const detailed=s>=790&&s<=807;
- let o=text(103,42,'N',gold)+text(628,42,'T',pink)+line(113,63,612,63,dim,4)+dot(275,63,pale,36)+dot(275,63,'#102539',32)+text(275,75,'∿',sky,37)+dot(113,63,gold)+dot(612,63,pink);
- o+=path('M113 63V143'+'c46 0 46 32 0 32'.repeat(4)+'V359',gold)+line(64,359,662,359,sky)+ground(360,359)+text(360,417,'E',sky);
- o+=text(63,214,'Lₚ',gold)+path('M430 63V190m-33 0h66m-66 25h66m-33 0V359',dim)+text(426,272,'Cᴛ',sky);
- if(s>=405)o+=arrow(612,67,612,356,pink,t)+text(661,209,'Iᴛ',pink);
- if(s>=416)o+=text(518,115,'0 V',pink)+text(435,317,'Iᴄᴛ = 0',sky,27);
- if(s>=425||s===64)o+=flow('M113 63V141',t,gold)+text(243,212,'Uɴᴇ',gold);
- if(detailed||s>=560)o+=text(242,287,s<623?'Iᴛ = ?':'5.41 A',pink);
- if(s>=560&&s<575)o+=arrow(321,168,321,351,mint,t)+text(323,142,'Iᴄ',mint)+arrow(113,278,113,353,gold,t);
- return o;
-}
-function volts(s,t){
- if(s<184)return line(120,227,655,227,dim,3)+vec(352,227,148,90,mint,t)+vec(352,227,148,-30,sky,t,.65)+vec(352,227,148,-150,gold,t,1.3)+text(352,54,'R  +90°',mint)+text(542,350,'S  −30°',sky)+text(162,350,'T  −150°',gold);
- if(s<662){
-  return line(65,211,676,211,dim,3)+vec(358,211,223,-150,pink)+text(190,381,'Uᴛɴ  −150°',pink)+vec(358,211,223,30,gold,t)+text(519,68,'Uɴᴇ  +30°',gold)+text(356,269,'180°',pale,30);
+ if(s===133)return out+text(461,300,'ערכים יעילים',sky,34)+text(461,376,'RMS',mint,39);
+ // Model one phase of a cable as distributed capacitance to earth.
+ const short=s===949, n=short?2:4;
+ if(short)out+=line(526,167,641,167,dim,5)+dot(526,167,dim)+line(474,167,517,129,pink,5)+dot(474,167,gold);
+ for(let i=0;i<n;i++){
+  const x=319+i*82, a=s===236?lerp(t,i*.68,.38):1;
+  const charge=12+11*Math.sin(t*2.6);
+  out+='<g opacity="'+a+'">'+path('M'+x+' 167V273m-24 0h48m-48 24h48m-24 0V377',sky,4)
+   +ground(x,377)+box(x-23,273-charge,46,charge,mint,'none',1)+'</g>';
  }
- const full=s>=734;
- let o=dot(162,340,sky)+text(148,389,'E = T',sky)+line(162,340,631,340,dim,3);
- if(s>=694)o+=arrow(162,340,323,247,gold,s===694?t:60)+text(361,219,'N',gold)+text(201,250,'30°',gold);
- if(s>=706)o+=arrow(323,247,323,61,mint,s===706?t:60)+text(323,39,'R',mint);
- if(s>=714)o+=arrow(323,247,484,340,sky,s===714?t:60)+text(502,385,'S',sky);
- if(s>=721)o+=arrow(316,236,155,329,pink,s===721?t:60);
- if(full)o+=arrow(162,340,323,61,mint,s===734?t:60)+arrow(162,340,484,340,sky,s===734?t:60)+text(142,146,'24 ∠60°',mint)+text(568,307,'24 ∠0°',sky);
- return o+text(603,77,'kV',pale,30);
+ out+=flow('M250 167H319V267',1.7*Math.sin(t*2.6));
+ const label=s===236?'C = C₀ × Lᴀʙ':s===941?'Lᴀʙ':short?'הקיבול הכולל קטן':s===999?'750 kvar':s>=361?'20.72 km':'קו פתוח בקצה';
+ return out+text(444,95,label,gold,35);
 }
-function currents(s,t){
- const complete=s<662||s>=839,early=s>=759&&s<822;
- const x=351,y=207,k=early?4.3:3.45;
- let o=line(78,y,660,y,dim,3)+dot(x,y,pale,5);
- if(s<662)o+=vec(x,y,136,30,pale)+text(548,126,'Uɴᴇ  30°',pale,27);
- if(s===759||s===768)return o+vec(x,y,31.25*k,0,sky,t)+text(356,321,s===759?'ω C U':'31.25 A',gold,38);
- if(s>=759){
-  o+=vec(x,y,31.25*k,150,sky,t)+text(131,123,'R  150°',sky);
-  if(s>=782)o+=vec(x,y,31.25*k,90,sky,t)+text(449,70,'S  90°',sky);
-  if(early)return o+text(361,343,s<768?'ω C U':'31.25 A',gold,40);
-  o+=path('M257.63 153.1V45.3L351 99.2',dim,3,'stroke-dasharray="7 7"');
+
+function angles(s,t,src){
+ if(s===170)return text(360,66,'הגדרות המחשבון',gold,34)+['CMPLX','DEG'].map((k,i)=>
+  box(56+322*i,118,286,105,'#112b42',mint)+text(199+322*i,188,k,mint,41)
+  +text(199+322*i,286,i?'מעלות':'מרוכבים',pale,34)).join('')+text(360,390,'שומרים את התוצאה המלאה',sky,31);
+ const phases=[[160,'R',90,mint,350,431],[162,'S',-30,sky,795,398],[164,'T',-150,gold,1208,436]];
+ // Keep each sine expression at a readable scale before drawing its vector.
+ if(s===155)return excerpt(src,[117,171,645,62],s,5,686)
+  +phases.map((p,i)=>excerpt(src,[p[4],247,p[5],88],s,82+i*115,p[5]*1.2)).join('');
+ const current=phases.find(p=>p[0]===s);
+ let out=excerpt(src,[current[4],247,current[5],88],s,5,476);
+ out+=line(86,281,634,281,dim,3)+dot(360,281,pale,5);
+ for(const [id,name,a,c] of phases){
+  if(id>s)continue;
+  out+=vec(360,281,118,a,c,s===id?t:60)+text(id===160?444:id===162?526:188,id===160?178:391,name+'  '+a+'°',c,32);
  }
- if(s!==822)o+=vec(x,y,54.13*k,120,mint,t)+text(163,48,'Iᴄ  120°',mint,29);
- if(complete&&s!==575)o+=vec(x,y,59.54*k,-60,gold,t)+text(562,381,'Iʟ  −60°',gold);
- if(s>=597&&s!==822&&s!==831&&s!==839)o+=vec(x,y,5.41*k,120,pink,t,0,5)+line(337,192,187,269,pink,2)+text(166,313,s<623?'Iᴛ = ?':'Iᴛ  5.41 A',pink);
- return o;
+ return out;
+}
+
+function charging(s,t,src){
+ // The original givens remain accessible on the calculation board.
+ const printed=s===314?[430,101,207,66]:s===322?[27,100,158,69]:s===328?[904,345,292,72]:null;
+ if(printed)return excerpt(src,printed,s,16,372)+text(360,273,s===314?'U ÷ √3':s===322?'2π × f':'μF ⟶ F',gold,45)
+   +text(360,379,s===314?'מתח בין מופע לאדמה':s===322?'תדירות זוויתית':'המרה אחת בלבד',pale,34);
+ const length=s>=297, done=s>=361;
+ const unknown=length?'Lᴀʙ':'Iᴄ₀';
+ const value=length?(done?'20.7233 km':'?'):(s>=287?'18.0422 A':'?');
+ let out=text(360,56,length?'מהזרם לאורך הקו':'מההספק לזרם הטעינה',gold,35)
+  +line(93,175,627,175,sky,5)+dot(93,175,mint)+dot(627,175,mint)
+  +text(93,146,'A',sky)+text(627,146,'B',sky)
+  +text(360,138,unknown+' = '+value,done||s===287?mint:pale,39);
+ for(let i=0;i<4;i++){
+  const x=159+i*134;
+  out+=path('M'+x+' 175v69m-26 0h52m-52 21h52m-26 0v47',sky,4)+ground(x,312);
+ }
+ out+=flow('M93 175H159V238',Math.sin(t*2.6)*1.5);
+ const footer=s===248?'750 kvar   ·   24 kV':s===268?'750 000 var   ·   24 000 V':s<297?'√3 × 24 000':s===368?'C = C₀ × Lᴀʙ':s===375?'C ≈ 4.14466 μF':s===384?'Lᴀʙ ≈ 20.72 km':'C₀ = 0.2 μF/km';
+ return out+text(360,404,footer,gold,33);
+}
+
+function tradeoffs(s,t,src){
+ if(s===941||s===949)return network(s,t,src);
+ if(s===957)return bars([['R, S   ·   N','13.86 kV',13.86,sky],['R, S   ·   E','24 kV',24,gold],['T   ·   E','0 V',0,pink]],t,24);
+ if(s===919){
+  const wave=(a,c)=>path(Array.from({length:151},(_,i)=>(i?'L':'M')+(58+i*4)+' '+(217-a*Math.sin(i*Math.PI/75))).join(''),c);
+  return line(48,217,677,217,dim,3)+wave(142,dim)+wave(14.2,mint)
+   +text(360,47,'מעבר הזרם באפס',mint,32)+dot(58+600*(t%4/4),217-14.2*Math.sin(t*Math.PI/2),gold,10)
+   +text(360,407,'54.13 A  ⟶  5.41 A',pale,33);
+ }
+ if(s===930)return text(360,48,'איזה קו תקול?',pale,36)+line(87,94,87,368,sky,6)
+  +[0,1,2].map(i=>{
+    const y=130+100*i;
+    return line(87,y,587,y,dim,6)+dot(87,y,sky)+text(637,y+10,['A','B','C'][i],pale)
+     +(i===1?flow('M87 230H456V281',t,pink)+ground(456,281)+text(331,214,'5.41 A',pink):'');
+   }).join('');
+ if(s===907)return bars([['לפני קיזוז','54.13 A',54.13,sky],['אחרי קיזוז','5.41 A',5.41,mint]],t,55);
+ const benefits=s===979||s===1028;
+ const top=benefits?'יתרונות':'חסרונות';
+ const labels=s===1028?['הקטנת זרם התקלה וכיבוי קשת','קושי באיתור, כוונון ובידוד']:benefits?['הקטנת זרם התקלה','סיוע בכיבוי קשת חולפת']:['איתור התקלה','כוונון הסליל','בידוד למתח מוגדל'];
+ return text(360,52,s===1028?'יתרונות וחסרונות':top,gold,36)+labels.map((v,i)=>{
+  const y=91+i*105,c=(s===1028?i===0:benefits)?mint:sky;
+  return box(36,y,648,87,'#132d43',c)+text(360,y+56,v,c,31);
+ }).join('');
 }
 export function draw(s,t,images){
- if(!s)return lens(images[0],670,494,[107,341,412,149],highlight([183,410,55,73]));
- if(s===155||s===170||s>=425&&s<456||s>=681&&s<759||s===859)return volts(s,t);
- if(s===662)return box(25,24,321,382)+box(374,24,321,382)+text(186,83,'kV',mint)+text(534,83,'A',gold)+vec(112,312,184,60,mint,t)+vec(112,312,184,0,sky,t)+vec(534,210,114,120,mint,t)+vec(534,210,126,-60,gold,t);
- if(s<390||s===941||s===999)return network(s,t);
- if(s>=575&&s<648||s>=759&&s<886&&![790,807,859].includes(s)||s===1021)return currents(s,t);
- if(s===957||s===987)return bars([['R, S   ·   N','13.86 kV',13.86,sky],['R, S   ·   E','24 kV',24,gold],['T   ·   E','0 V',0,pink]],t,24);
- if(s>=456&&s<560||s===648||s===907||s===930||s===979||s===1010){
-  if(s===456)return [0,1,2].map(i=>{
-   const y=80+104*i;
-   return text(117,y+10,'18.04 A',sky,27)+arrow(201,y,467,y,mint,t,i*.3);
-  }).join('')+path('M495 80H523V288H495',sky,4)+text(609,191,'Iᴄ = ?',gold,26)+text(360,388,'Iᴄ = 3 × 18.04 A',pale,30);
-  const data=[['3 × 18.04 A','54.13 A',54.13,mint]];
-  if(s>=497)data.push(['110%','59.54 A',59.54,gold]);
-  if(s>=648)data.push(['10%','5.41 A',5.41,pink]);
-  return bars(data,t,60);
- }
- if(s===919){
-  const wave=(a,c)=>path(Array.from({length:151},(_,i)=>(i?'L':'M')+(58+i*4)+' '+(211-a*Math.sin(i*Math.PI/75))).join(''),c);
-  return line(48,211,677,211,dim,3)+wave(153,dim)+wave(15,mint)+text(360,55,'Iᴛ  ·  5.41 A',mint)+dot(358,211,gold,10)+text(360,279,'i = 0',gold);
- }
- return fault(s,t);
+ const src=images[0];
+ if(s<26||s>=184&&s<217||s>=390&&s<403||s===662||s===668||s===894||s===899)return reading(s,t,src);
+ if(s>=155&&s<184)return angles(s,t,src);
+ if(s<248||s===999||s===1005)return network(s,t,src);
+ if(s<390)return charging(s,t,src);
+ if(s===672)return line(360,32,360,402,dim,3)+text(180,71,'kV',mint,37)+text(540,71,'A',gold,37)
+  +vec(80,306,193,60,mint,t)+vec(80,306,193,0,sky,t,.5)+vec(540,235,134,120,mint,t,1)+vec(540,235,147,-60,gold,t,1.4);
+ if(s<894)return faultScene(s,t);
+ if(s===1010||s===1033)return faultScene(416,t);
+ if(s===1014)return faultScene(550,t);
+ if(s===1018||s===1049)return faultScene(648,t);
+ if(s===1021)return faultScene(876,t);
+ return tradeoffs(s,t,src);
 }
