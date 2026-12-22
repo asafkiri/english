@@ -1,6 +1,14 @@
 import {registerSummerA24Reform} from './r24a/booklet.mjs';
 // Printed notation from the February 2026 booklet, followed by the change of
 // variables used in this particular solution. Keys are phase IDs, never times.
+import {register as spring23b1} from './b23/book1.mjs';
+import {register as spring23b2} from './b23/book2.mjs';
+import {register as spring23b3} from './b23/book3.mjs';
+import {register as spring23b4} from './b23/book4.mjs';
+import {register as spring23b5} from './b23/book5.mjs';
+import {register as spring23b6} from './b23/book6.mjs';
+import {register as spring23b7} from './b23/book7.mjs';
+import {register as spring23b8} from './b23/book8.mjs';
 import {register as spring24a1} from './a24/book1.mjs';
 import {register as spring24a2} from './a24/book2.mjs';
 import {register as spring24a3} from './a24/book3.mjs';
@@ -1111,5 +1119,6 @@ link('2024-summer-b-reform-6','buildCost drySub dryAmount wetAmount',20,r`C_w=\D
 registerSummerA24Reform(link,current);
 
 // Regular spring B, 90624. Each registration follows one recording.
+for(const register of [spring23b1, spring23b2, spring23b3, spring23b4, spring23b5, spring23b6, spring23b7, spring23b8]) register(link);
 for(const register of [spring24a1, spring24a2, spring24a3, spring24a4, spring24a5, spring24a6, spring24a7, spring24a8, spring24a9]) register(link);
 for(const register of [spring24b1, spring24b2, spring24b3, spring24b4, spring24b5, spring24b6, spring24b7, spring24b8, spring24b9]) register(link);
