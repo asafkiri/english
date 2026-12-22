@@ -76,6 +76,39 @@ figcaption{font-size:11.25pt;line-height:1.26}
 .print .row{grid-template-columns:54mm 1fr}
 .print .label{gap:2.4mm}
 .print .label>i{font:650 13pt Rubik;min-width:7.2mm;line-height:7.2mm;color:var(--accent);border:1.4px solid var(--accent);border-radius:50%;text-align:center}
+.dialog{position:relative;direction:ltr}
+.dialog img{display:block;width:100%;height:auto}
+.dialog svg{position:absolute;inset:0;width:100%;height:100%;stroke-linejoin:round}
+.dialog .boxes{stroke:var(--accent);stroke-width:2.6;fill:none}
+.dialog circle{fill:var(--accent);stroke:white;stroke-width:2.2}
+.dialog text{text-anchor:middle;font:710 20px Rubik,Arial;fill:white}
+.credit{display:flex;align-items:center;justify-content:space-between;font-size:10.6pt;color:var(--mid);margin-top:1.2mm}
+.credit a{font-size:9.8pt;text-decoration:underline;text-underline-offset:2px}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}
+.key>div+div{border-right:1px solid var(--rule);padding-right:4mm}
+.field{display:flex;gap:2.1mm;align-items:center;min-height:12.5mm;padding:1.1mm 0;font-size:11.45pt;line-height:1.25}
+.field+.field{border-top:1px solid #d1dadc}
+.field i{flex:none;font:680 12.1pt/7.4mm Rubik,Arial;text-align:center;background:var(--accent);color:white;border-radius:50%;width:7.4mm}
+.field bdi{font-weight:610}
+.field strong{font-weight:710}
+.open-plot{display:flex;align-items:center;justify-content:space-between;line-height:1.48}
+.detail{display:block;overflow:hidden;position:relative;direction:ltr}
+.detail img{position:absolute;left:0;top:0}
+.open-plot .detail{width:36mm;height:13mm}
+.open-plot img{height:100%;left:auto;right:0}
+.window-help .detail{width:100%;height:25mm}
+.window-help .choices{width:49mm}
+.window-help .choices img{width:179%;left:0;top:0}
+.window-help .repeat{height:17mm; margin-block:4mm}
+.window-help .repeat img{width:181%;left:-2%;top:0}
+.window-help figure{margin:3mm 0 0}
+.window-help figure>div{justify-content:start;gap:1.6mm}
+.save-panel{display:grid;grid-template-columns:58mm 1fr;align-items:center;gap:3.5mm;margin:3mm 0 1mm}
+.save-panel .field{align-items:flex-start;padding:2.8mm 0;line-height:1.33}
+.save-panel .field:first-child{padding-top:0}
+.save-panel .field:last-child{padding-bottom:0}
+.save-panel .field bdi{font-size:.94em}
+.save-panel .dialog text{font-size:24px}
 </style>
 <body>
 <script type="module">
@@ -97,8 +130,8 @@ for(const el of document.querySelectorAll('symbol [fill^="#"]')){
   const col=el.getAttribute('fill');
   el.setAttribute('fill',parseInt(col.slice(1,3),16)>185?'#e9eeee':'#344950');
 }
-const groups=['התחלה','בחירה','קווים','קשתות','עריכה','התאמה','שכפול','בלוקים','מידות','הדפסה'];
-const topics=['','בחירה והצמדות','קווים וזוויות','מעגלים ופינות','חיתוך ומתיחה','סיבוב ושינוי גודל','שכפול ומערכים','שכבות ובלוקים','מידות, כיתוב ומילוי','הדפסה ושמירה'];
+const groups=['התחלה','בחירה','קווים','קשתות','עריכה','התאמה','שכפול','בלוקים','מידות','הדפסה','שמירה'];
+const topics=['','בחירה והצמדות','קווים וזוויות','מעגלים ופינות','חיתוך ומתיחה','סיבוב ושינוי גודל','שכפול ומערכים','שכבות ובלוקים','מידות, כיתוב ומילוי','הדפסה מהירה'];
 const num=n=>String(n).padStart(2,'0');
 const site='https://asafkiri.github.io/english/#/autocad/';
 const known=new Map(commands.map(c=>[c.id,c]));
@@ -132,11 +165,11 @@ const ring=(x,y,r,k='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+k+'"/
 
 page(1,'פתיחה, שמירה והתמצאות',
   part('איפה מוצאים כל פעולה?','עמודי החוברת',
-    '<div class="toc">'+topics.map((t,i)=>i?'<a href="#p'+(i+1)+'"><b>'+num(i+1)+'</b>'+t+'</a>':'').join('')+'</div>')+
+    '<div class="toc">'+topics.map((t,i)=>i?'<a href="#p'+(i+1)+'"><b>'+(i===9?'10–11':num(i+1))+'</b>'+t+'</a>':'').join('')+'</div>')+
   part('קבצים במחשב הכיתה','[Windows  ·  AutoCAD]',
     row('open class-template shared-drive','פתיחת תבנית','Open','Ctrl+O','[This PC › Shared (Y:)]|תיקיית הקורס|טמפלט חשמל. בוחרים קובץ [DWG] ובודקים את השכבות גם אם [Model] ריק.')+
     row('save-as','שמירה בשם','Save As','Ctrl+Shift+S','בוחרים [Privte (Z:)]|שם חדש|סוג קובץ [AutoCAD 2018 Drawing]|[Save]. מוודאים שהשם החדש מופיע בכותרת.')+
-    row('save','שמירה שוטפת','Save','Ctrl+S','שומרים אחרי כל חלק. בסוף שומרים גם [PDF] לפי עמ׳ 10.')+
+    row('save','שמירה שוטפת','Save','Ctrl+S','שומרים אחרי כל חלק. בסוף שומרים גם [PDF] לפי עמ׳ 10–11.')+
     row('new','שרטוט ריק','New','Ctrl+N','[A › New › Drawing]|חץ ליד [Open]|[Open with no Template - Metric]. עובדים בלשונית [Model].'))+
   part('עכבר ומקלדת','[Command Line]',
     row('zoom-pan','ניווט בשרטוט','Zoom / Pan','','גלילה מקרבת ומרחיקה סביב הסמן. גרירת גלגלת לחוצה מזיזה את המבט. *לחיצה כפולה בגלגלת* מציגה את כל השרטוט.')+
@@ -305,22 +338,82 @@ page(9,'מידות, כיתוב ומילוי',
     row('hatch-spacing','מילוי צפוף מדי','Hatch Editor','','לוחצים על המילוי. ב־[User Defined] מגדילים [Spacing]. ב־[ANSI31] מגדילים [Scale]. למילוי מפוספס מחליפים [SOLID] בדוגמת קווים.')),'compact');
 
 const step=(n,ids,he,en,s)=>row(ids,he,en,'',s,n);
-page(10,'הדפסה ושמירה כ־PDF',
-  part('מתחילים בלשונית Model','[A › Print › Plot  ·  Ctrl+P]',
-    step(1,'plot-model','פתיחת ההדפסה','Plot – Model','שומרים ב־[Ctrl+S] ופותחים ב־[Ctrl+P]. אם חסרות אפשרויות, לוחצים על החץ בפינה הימנית התחתונה של החלון.')+
-    step(2,'plot-model','בחירת מדפסת','Printer/plotter › Name','לקובץ בוחרים [DWG To PDF.pc3] או [AutoCAD PDF (High Quality Print).pc3]. להדפסה ישירה בוחרים את שם המדפסת בכיתה.')+
-    step(3,'plot-model','גודל וכיוון','Paper size','בוחרים [ISO full bleed A4] אם זמין, או [ISO A4]. תחת [Drawing orientation] בוחרים [Landscape] לרוחב או [Portrait] לאורך, לפי המסגרת.')+
-    step(4,'plot-model','אזור להדפסה','What to plot › Window','בוחרים [Window]. בשרטוט לוחצים בשתי פינות נגדיות מעט מחוץ למסגרת, כולל טבלת הכותרת. לתיקון לוחצים שוב על לחצן [Window].')+
-    step(5,'plot-model','מרכוז וקנה מידה','Plot offset / Plot scale','מסמנים [Center the plot]. אם אין קנה מידה מחייב מסמנים [Fit to paper]. לקנה מידה קבוע מבטלים את הסימון ובוחרים יחס מתאים ליחידות השרטוט.')+
-    step(6,'plot-model','הדפסה בשחור','Plot style table','בשרטוט עם סגנונות [CTB] בוחרים [monochrome.ctb]. מסמנים [Plot with plot styles] ו־[Plot object lineweights].'))+
-  part('בודקים ורק אז מאשרים','[Preview › OK › Save]',
-    step(7,'plot-model','תצוגה מקדימה','Preview','לוחצים על [Preview] למטה משמאל. בודקים שהמסגרת שלמה וממורכזת, שהעברית קריאה ושהקווים מופיעים. חוזרים ב־[Esc], מתקנים אם צריך ולוחצים [OK].')+
-    step(8,'plot-save','שמירה לקובץ','Browse for Plot File','בחלון השמירה בוחרים [This PC › Privte (Z:)]|שם לקובץ|[Save]. פותחים את ה־[PDF] ובודקים אותו. שומרים גם את ה־[DWG].')+
-    step(9,'plot-save','הדפסה מהקובץ','Print','בקורא ה־[PDF] לוחצים [Ctrl+P]|מדפסת|[A4]|[Print]. לשמירה על קנה מידה מדויק בוחרים [Actual size] ובודקים שהשוליים לא נחתכים.'))+
+// Unmodified Autodesk screenshots. The measurements below use original image pixels.
+// AutoCAD 2021 Plot dialog (GUID-A45065DB-5870-4EAE-8DE0-556B49349BD8.png).
+const plotHelp='https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-Core/files/GUID-264D3513-0D22-4461-82D6-14F391BC5CDE.htm';
+// Autodesk AutoCAD Foundations: insight12, images 009, 010, 013 and 019.
+const saveHelp='https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/files/ACD_FOUNDATIONS_MAIN12.html';
+const source=(url,caption,credit)=>'<div class="credit">'+
+  '<span>'+fmt(caption)+'</span><a href="'+url+'">'+fmt(credit)+'</a></div>';
+const detail=(asset,description,cls='')=>'<span class="detail '+cls+'"><img src="autocad-plot-'+asset+'.png" alt="'+description+'"></span>';
+function dialog(asset,label,w,h,marks){
+  const boxes=marks.map(([,,,areas,leader])=>areas.map(a=>rect(...a)).join('')+(leader?path(leader):'')).join('');
+  const badges=marks.map(([n,x,y])=>ring(x,y,w===745?16:20)+txt(x,y+(w===745?7:8),n)).join('');
+  return '<div class="dialog"><img src="autocad-plot-'+asset+'.png" width="'+w+'" height="'+h+'" alt="'+label+'">'+
+    '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><g class="boxes">'+boxes+'</g>'+badges+'</svg></div>';
+}
+const field=(n,s)=>'<div class="field"><i>'+n+'</i><div>'+fmt(s)+'</div></div>';
+covered.add('plot-model');
+const plotMap=dialog('2021','חלון ההדפסה מתוך Model לפני בחירת מדפסת',745,557,[
+  [1,65,141,[[85,127,299,29]],'M80 141H85'],
+  [2,377,310,[[19,296,336,28]],'M355 310H363'],
+  [3,649,467,[[521,446,80,40]],'M601 467H634'],
+  [4,150,391,[[19,377,107,28]],'M126 391H135'],
+  [5,149,454,[[171,444,96,21]],'M164 454H171'],
+  [6,412,371,[[302,360,80,22]],'M382 371H397'],
+  [7,500,81,[[522,67,177,28]],'M515 81H522'],
+  [8,697,296,[[521,264,131,21],[521,308,117,21]],'M652 274H670V318H638M670 296H683'],
+  [9,108,533,[[7,520,75,27]],'M82 533H93'],
+  [10,491,494,[[451,520,81,27]],'M491 508V520']
+]);
+page(10,'הדפסה מהירה',
+  '<div class="open-plot"><a href="'+site+'plot-model">'+
+  fmt('בלשונית [Model] שומרים ב־[Ctrl+S] ופותחים הדפסה ב־[Ctrl+P] או [A › Print › Plot].<br>רואים רק חצי חלון? לוחצים על *החץ הקטן למטה מימין* כדי להציג את כל השדות.')+
+  '</a><a href="'+saveHelp+'">'+detail('more','החץ להרחבת החלון ליד Help')+'</a></div>'+
+  '<div>'+plotMap+source(plotHelp,'*הצילום לפני המילוי.* בוחרים את הערכים לפי המספרים למטה.','[Autodesk · AutoCAD 2021]')+'</div>'+
+  '<div class="key"><div>'+
+    field(1,'ב־[Printer/plotter] פותחים את [Name]<br>ובוחרים [DWG To PDF.pc3].')+
+    field(2,'ב־[Paper size] בוחרים [ISO full bleed A4].<br>אם חסר, בוחרים [ISO A4].')+
+    field(3,'*כיוון הדף* לפי המסגרת<br>[Landscape] לרוחב או [Portrait] לאורך.')+
+    field(4,'ב־[What to plot] בוחרים [Window].<br>לוחצים מעט מעבר לשתי פינות נגדיות.')+
+    field(5,'מסמנים [Center the plot] למרכוז.<br>ערכי [X] ו־[Y] מתעדכנים אוטומטית.')+
+  '</div><div>'+
+    field(6,'מסמנים [Fit to paper] להתאמה לדף.<br>*לקנה מידה קבוע* מבטלים את הסימון ובוחרים [Scale] לפי יחידות השרטוט.')+
+    field(7,'לשחור־לבן ב־[Plot style table]<br>בוחרים [monochrome.ctb].')+
+    field(8,'מסמנים [Plot object lineweights]<br>וגם [Plot with plot styles].')+
+    field(9,'לוחצים [Preview]. בודקים מסגרת שלמה,<br>מרכוז, קווים וכיתוב. חוזרים עם [Esc].')+
+    field(10,'הכול תקין? לוחצים [OK].<br><a href="#p11">לשמירת ה־[PDF] עוברים ל*עמוד 11*.</a>')+
+  '</div></div>'+
+  note('*אין [DWG To PDF.pc3] ברשימה?* בוחרים [AutoCAD PDF (High Quality Print).pc3].'));
+
+const corners=art(214,110,
+  rect(24,15,166,80,'dash')+rect(35,26,144,58)+rect(112,63,67,21,'thin')+
+  path('M112 74H179M155 63V84','thin')+path('M15 15H33M24 6V24M181 95H199M190 86V104','bold')+
+  txt(8,20,'1')+txt(206,100,'2'));
+const saveMap=dialog('save','חלון שמירת קובץ PDF אחרי לחיצה על OK',644,507,[
+  [11,51,49,[[127,36,251,28]],'M70 49H77'],
+  [12,275,416,[[204,441,347,27]],'M275 435V441'],
+  [13,99,481,[[204,472,347,26]],'M117 481H128'],
+  [14,615,408,[[553,440,82,26]],'M615 426V440']
+]);
+page(11,'הדפסה מהירה · בחירה ושמירה',
+  '<div class="window-help">'+part('בחירת המסגרת בשתי לחיצות','<a href="#p10">שלב 4 בעמוד 10</a>',
+    fig(25,[detail('area','בחירת Window מתוך הרשימה','choices'), 'ברשימה [What to plot] בוחרים [Window].'],
+          [corners,'בוחרים שתי פינות נגדיות מחוץ למסגרת, כולל טבלת הכותרת.'],
+          [detail('window','לחצן Window לבחירה מחדש','repeat'),'לתיקון לוחצים על [Window <] ובוחרים שוב שתי פינות.']))+'</div>'+
+  part('שמירת הקובץ אחרי לחיצה על OK','[Browse for Plot File]',
+    '<div class="save-panel"><div>'+
+      field(11,'*בחירת הכונן*<br>ב־[Save in] בוחרים [This PC] ולוחצים פעמיים על [Privte (Z:)].')+
+      field(12,'*שם הקובץ*<br>ב־[File name] מקלידים את השם הנדרש במבחן.')+
+      field(13,'*סוג הקובץ*<br>ב־[Files of type] בודקים שמופיע [PDF (*.pdf)].')+
+      field(14,'*שמירה*<br>לוחצים [Save]. פותחים את הקובץ מכונן [Z:] ובודקים אותו.')+
+    '</div>'+saveMap+'</div>'+
+    source(saveHelp,'בצילום מופיעה התיקייה [Documents]. בכיתה בוחרים את הכונן [Z:].','צילומי מסך מתוך [Autodesk Help]'))+
+  row('plot-save','הדפסה מהקובץ','Print PDF','','ב־[PDF] לוחצים [Ctrl+P]|מדפסת בכיתה|[A4]|לקנה מידה מדויק בוחרים [Actual size] או [100%]|בודקים שוליים|[Print].')+
   part('רק אם מדפיסים מגיליון מוכן','[Layout]',
-    step('א','layout','קנה מידה בחלון','Viewport','לוחצים פעמיים מחוץ לחלון, בוחרים את המסגרת|[Ctrl+1]|משחררים [Display Locked]|מגדירים [Custom Scale] לפי היחידות ונועלים שוב.')+
-    step('ב','title-block','טבלת כותרת','Title Block','לוחצים פעמיים על טבלה עם שדות עריכים, מעדכנים את שם התוכנית ואת קנה המידה ב־[Value] ומאשרים ב־[OK].')+
-    step('ג','plot','הדפסת הגיליון','What to plot › Layout','[Ctrl+P]|מדפסת וגודל דף|[Layout]|קנה מידה [1:1] לגיליון|[Preview]|[Esc]|[OK].')),'compact print');
+    step('א','layout','קנה מידה בחלון','Viewport','לחיצה כפולה מחוץ לחלון|בחירת המסגרת|[Ctrl+1]|שחרור [Display Locked]|הגדרת [Custom Scale] לפי היחידות ונעילה מחדש.')+
+    step('ב','title-block','טבלת כותרת','Title Block','לוחצים פעמיים על טבלה עם שדות עריכים|מעדכנים שם וקנה מידה ב־[Value]|[OK].')+
+    step('ג','plot','הדפסת הגיליון','What to plot › Layout','[Ctrl+P]|מדפסת ודף|[Layout]|[1:1]|[Preview]|[Esc]|[OK].')),'compact print');
 
 // The two full-board walkthroughs are exercises, intentionally excluded.
 const missing=commands.filter(c=>!covered.has(c.id)&&!['board-class','board-home'].includes(c.id));

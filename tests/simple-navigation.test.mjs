@@ -47,14 +47,14 @@ test('the printable AutoCAD guide opens directly from both folders and Hebrew se
     assert.equal(source.split(`href="${prefix}${guide.file}"`).length, 2);
     assert.ok(source.includes(guide.title));
   }
-  for (const query of ['חוברת עזר למבחן', 'דף עזר באוטוקאד', 'מבחן AutoCAD', 'פקודות להדפסה', 'קיצורים באוטוקד']) {
+  for (const query of ['חוברת עזר למבחן', 'דף עזר באוטוקאד', 'מבחן AutoCAD', 'פקודות להדפסה', 'קיצורים באוטוקד', 'הדפסה מהירה', 'הדפסה מהירה באוטוקאד']) {
     assert.equal(find(query)[0], guide.file, query);
   }
   for (const query of ['מבחנים לפי נושאים', 'פקודות אוטוקאד', 'תרגול שרטוט']) {
     assert.ok(!find(query).includes(guide.file), query);
   }
   assert.equal(find('אוטוקאד')[0], '#/technical-drawing');
-  for (const query of ['חוברת', 'מבחן', 'דף עזר']) {
+  for (const query of ['חוברת', 'מבחן', 'דף עזר', 'הדפסה מהירה']) {
     assert.ok(globalThis.studySearch.matchesExamGuide(query, drawing), query);
   }
   assert.ok(!globalThis.studySearch.matchesExamGuide('TRIM', drawing));
