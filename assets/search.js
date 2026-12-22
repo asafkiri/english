@@ -53,6 +53,14 @@ globalThis.studySearch = (() => {
       || (t.length >= 4 && /^[בלוה]/.test(t) && n.startsWith(t.slice(1)))));
   };
 
+  function matchesExamGuide(raw, course) {
+    const guide = course?.examGuide;
+    if (!guide) return false;
+    const terms = norm(raw).split(' ').filter(t => t && !filler.has(t));
+    const names = [course.title, ...(courseNames[course.id] || []), 'פקודות', 'פעולות'];
+    return !matches(terms, names) && matches(terms, [...names, guide.title, ...guide.keywords]);
+  }
+
   function destinations(raw, courses, bank, examLessons = [], examResources = []) {
     const query = norm(raw).replace(/(שיעור|שעור)(\d)/g, '$1 $2');
     if (query.length < 2) return [];
@@ -66,6 +74,11 @@ globalThis.studySearch = (() => {
     const terms = tokens.filter(t => !(podcast && t === 'הסבר') && !filler.has(t) && !exams.has(t) && !audio.has(t) && !lessons.has(t) && t !== number);
     const result = [];
     const add = (href, title, detail) => result.push({href, title, detail});
+    for (const course of courses) {
+      if (!terms.length || !matchesExamGuide(query, course)) continue;
+      const { file, title, definition } = course.examGuide;
+      add(file, title, definition);
+    }
     const resourceTerms = tokens.filter(t => !filler.has(t) && !exams.has(t));
     const question = query.match(/(?:^| )(?:שאלה|תרגיל) (?:מספר |מס )?(\d{1,2})(?: |$)/)?.[1];
     // A written solution has a regular question URL, even when its old lesson is gone.
@@ -157,5 +170,5 @@ globalThis.studySearch = (() => {
     if (!wantsExam && !podcast && !number) practice();
     return result;
   }
-  return { normalize, norm, destinations, lessonExamTopics };
+  return { normalize, norm, destinations, lessonExamTopics, matchesExamGuide };
 })();

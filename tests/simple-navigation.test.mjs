@@ -35,6 +35,31 @@ test('common Hebrew queries lead straight to the lesson, audio or exam topic', (
   assert.equal(searchCommands(norm, 'איך מעתיקים ציור')[0][0], 'copy');
 });
 
+test('the printable AutoCAD guide opens directly from both folders and Hebrew search', async () => {
+  const drawing = courses.find(c => c.id === 'technical-drawing');
+  const guide = drawing.examGuide;
+  const {html} = await commandPage([], norm, drawing);
+  const reading = readFileSync(new URL('../autocad/index.html', import.meta.url), 'utf8');
+  assert.match(guide.file, /^assets\/autocad\/[a-z0-9-]+\.pdf$/);
+  const pdf = readFileSync(new URL('../' + guide.file, import.meta.url));
+  assert.equal(pdf.subarray(0,5).toString(), '%PDF-');
+  for (const [source, prefix] of [[html, ''], [reading, '../']]) {
+    assert.equal(source.split(`href="${prefix}${guide.file}"`).length, 2);
+    assert.ok(source.includes(guide.title));
+  }
+  for (const query of ['חוברת עזר למבחן', 'דף עזר באוטוקאד', 'מבחן AutoCAD', 'פקודות להדפסה', 'קיצורים באוטוקד']) {
+    assert.equal(find(query)[0], guide.file, query);
+  }
+  for (const query of ['מבחנים לפי נושאים', 'פקודות אוטוקאד', 'תרגול שרטוט']) {
+    assert.ok(!find(query).includes(guide.file), query);
+  }
+  assert.equal(find('אוטוקאד')[0], '#/technical-drawing');
+  for (const query of ['חוברת', 'מבחן', 'דף עזר']) {
+    assert.ok(globalThis.studySearch.matchesExamGuide(query, drawing), query);
+  }
+  assert.ok(!globalThis.studySearch.matchesExamGuide('TRIM', drawing));
+});
+
 test('all AutoCAD groups start closed, with explicit open and close labels', async () => {
   const {html} = await commandPage([]);
   const rows = [...html.matchAll(/<details class="cmd-group"([^>]*)>\s*<summary>(.*?)<\/summary>/gs)];

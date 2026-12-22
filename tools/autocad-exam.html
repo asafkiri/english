@@ -1,0 +1,330 @@
+<!doctype html>
+<!-- Serve the repository root locally. Print this page to assets/autocad/exam-guide.pdf
+     in Chromium at 100%, A4, without browser headers/footers, after the fonts load.
+     Each entry lists its source command(s). The first one supplies the icon and link. -->
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<title>AutoCAD | חוברת עזר למבחן בשרטוט טכני וסכמתי</title>
+<style>
+@font-face{font-family:Rubik;src:url(../assets/fonts/rubik-hebrew-wght-normal.woff2);font-weight:300 900;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:Rubik;src:url(../assets/fonts/rubik-latin-wght-normal.woff2);font-weight:300 900;unicode-range:U+0000-024F,U+2000-206F,U+2100-215F}
+*{box-sizing:border-box}
+@page{size:A4;margin:0}
+:root{--ink:#151f25;--mid:#40505a;--rule:#b3bfc2;--tone:#edf1f2;--accent:#174c52;--blue:#162b32;--surface:white;--teal:#465e63;--blue-bg:#e5ebeb;--amber:#34545c;--ok:#1c353e}
+body{margin:0;color:var(--ink);font:400 12pt/1.32 Rubik,Arial,sans-serif;print-color-adjust:exact}
+@media screen{body{background:#cdd2d5}article{margin:6mm auto;box-shadow:0 1mm 4mm #0002}}
+article{width:210mm;height:296.8mm;position:relative;background:white;padding:11mm 13mm 10mm;break-after:page;display:flex;flex-direction:column}
+article:last-of-type{break-after:auto}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:660}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:550;font-size:.96em}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid var(--ink);padding-bottom:3.2mm}
+.brand{font-weight:500;font-size:10.8pt;color:var(--mid)}
+.brand b{color:var(--accent);font-weight:750;font-size:12pt}
+.brand i{margin:0 2mm;border-left:1px solid var(--rule)}
+h1{font-size:25pt;letter-spacing:-.45pt;font-weight:720;line-height:1.1;margin:1.1mm 0 0}
+.num{direction:ltr;line-height:1;font-weight:730;letter-spacing:-1.4pt;color:var(--accent);font-size:40pt;font-variant-numeric:tabular-nums}
+main{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0;margin:1.6mm 0 2.4mm}
+main>*{flex:none}
+section{margin:1.3mm 0}
+h2{margin:0;padding:1.35mm 2.6mm;border-right:1.14mm solid var(--accent);background:var(--tone);font-weight:720;font-size:14pt;display:flex;align-items:center;justify-content:space-between;line-height:1.22}
+h2 span{color:var(--mid);font-size:11.2pt;font-weight:500}
+.row{display:grid;grid-template-columns:46mm 1fr;align-items:center;column-gap:2.7mm;padding:2mm 1.8mm;border-bottom:1px solid #d0d7da}
+.row:last-child{border-bottom:none}
+.label{display:flex;align-items:center;gap:2.1mm;line-height:1.15;font-size:11.85pt;font-weight:650}
+.label small{display:block;margin-top:.7mm;direction:ltr;text-align:right;font-size:10.3pt;color:var(--mid);font-weight:500}
+.icon{flex-shrink:0;width:7.2mm;height:7.2mm}
+.withkey{grid-template-columns:43mm 25mm 1fr}
+kbd{font:660 11.35pt/1.14 Rubik,Arial,sans-serif;display:inline-block;min-width:8.5mm;padding:.73mm 1.15mm .77mm;justify-self:center;text-align:center;direction:ltr;unicode-bidi:isolate;border:1px solid #879599;border-bottom:1.65px solid #697579;border-radius:1.15mm;letter-spacing:.05pt;white-space:nowrap}
+kbd.wide{font-size:10.1pt}
+.go{display:inline-block;direction:ltr;unicode-bidi:isolate;color:var(--accent);font:700 13pt/1 Arial;vertical-align:.03em;margin:0 .22em}
+.note{font-size:11.75pt;margin:1mm 0;padding:1.8mm 2.6mm 1.8mm 3mm;border-right:3px solid var(--accent);background:#f4f6f6}
+.note strong{font-weight:700}
+footer{display:flex;border-top:1.1px solid #61727a;align-items:start;justify-content:space-between;font-size:9.6pt;color:#3d4c53}
+footer a{display:flex;flex-direction:column;text-align:center;align-items:center;gap:.1mm;position:relative;padding:1.7mm 1mm 0;min-width:15mm;line-height:1.2}
+footer b{font-size:10.25pt;font-weight:600}
+footer a.here{font-weight:740;color:var(--ink)}
+.here:before{content:'';position:absolute;top:-.45mm;height:.95mm;background:currentColor;width:100%}
+.here b{font-weight:800}
+.cad-glyph-stroke,.dia .ico{stroke:var(--blue);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.cad-glyph-thin,.dia .ico-thin{stroke:var(--blue);stroke-width:1.3;fill:none}
+.cad-glyph-dash,.dia .ico-dash{stroke:var(--teal);stroke-width:1.3;stroke-dasharray:3 2;fill:none}
+.cad-glyph-point,.dia .ico-pt{fill:white;stroke:var(--teal);stroke-width:1.3}
+.cad-glyph-dot,.dia .ico-dot{fill:var(--blue)}
+.cad-glyph-snap,.dia .snapm{fill:none;stroke:var(--ok);stroke-width:2.2;stroke-linejoin:round}
+.cad-symbols{position:absolute;width:0;height:0}
+figure{margin:1.5mm 0;display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:2mm;align-items:stretch}
+figure>div{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1mm 2mm;gap:.8mm}
+figure>div+div{border-right:1px solid var(--rule)}
+.art{height:var(--height,19mm);width:100%;display:block;font:500 14px Rubik,Arial;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;direction:ltr}
+.art text{stroke:none;fill:var(--ink);text-anchor:middle}
+.art .thin{stroke-width:1.15}
+.art .dash{stroke-dasharray:5 4;stroke:#54676f;stroke-width:1.45}
+.art .bold{stroke-width:3}
+.art .mark{fill:var(--ink);stroke:none}
+figcaption{font-size:11.25pt;line-height:1.26}
+.snaps{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}
+.snaps .row{grid-template-columns:44mm 1fr;padding:2.15mm .8mm;column-gap:1mm}
+.snaps .label{font-size:11pt}
+.snaps .act{font-size:11.3pt}
+.snaps .row:nth-last-child(2){border:0}
+.compact .row{padding-block:1.62mm}
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4mm}
+.toc a{display:flex;align-items:center;gap:2.1mm;font-weight:520;padding:2mm 1mm;border-bottom:1px solid #d0d7da}
+.toc b{font-size:13pt;font-weight:740;color:var(--accent);font-variant-numeric:tabular-nums}
+.toc a:nth-last-child(-n+3){border:0}
+.print .row{grid-template-columns:54mm 1fr}
+.print .label{gap:2.4mm}
+.print .label>i{font:650 13pt Rubik;min-width:7.2mm;line-height:7.2mm;color:var(--accent);border:1.4px solid var(--accent);border-radius:50%;text-align:center}
+</style>
+<body>
+<script type="module">
+import {commands,axesSymbol} from '../assets/autocad.mjs';
+import {basicSymbols} from '../assets/apartment-sim/basic-guides.mjs';
+import {classSymbols} from '../assets/command-learning.mjs';
+import {workshopIcons} from '../assets/apartment-sim/workshop-art.mjs';
+
+const symbols = new Map();
+for(const lesson of [3,2]){
+  const res = await fetch('../content/technical-drawing/lesson-0'+lesson+'.html');
+  const doc = new DOMParser().parseFromString(await res.text(),'text/html');
+  for(const el of doc.querySelectorAll('symbol[id]')) if(!symbols.has(el.id))symbols.set(el.id,el.outerHTML);
+}
+document.body.insertAdjacentHTML('afterbegin','<svg class="cad-symbols" width="0" height="0"><defs>'+[...symbols.values()].join('')+basicSymbols+classSymbols+workshopIcons+axesSymbol+'</defs></svg>');
+// Keep pale icon details legible on a monochrome laser printer.
+for(const el of document.querySelectorAll('symbol [stroke^="#"]'))el.setAttribute('stroke','#243c41');
+for(const el of document.querySelectorAll('symbol [fill^="#"]')){
+  const col=el.getAttribute('fill');
+  el.setAttribute('fill',parseInt(col.slice(1,3),16)>185?'#e9eeee':'#344950');
+}
+const groups=['התחלה','בחירה','קווים','קשתות','עריכה','התאמה','שכפול','בלוקים','מידות','הדפסה'];
+const topics=['','בחירה והצמדות','קווים וזוויות','מעגלים ופינות','חיתוך ומתיחה','סיבוב ושינוי גודל','שכפול ומערכים','שכבות ובלוקים','מידות, כיתוב ומילוי','הדפסה ושמירה'];
+const num=n=>String(n).padStart(2,'0');
+const site='https://asafkiri.github.io/english/#/autocad/';
+const known=new Map(commands.map(c=>[c.id,c]));
+const covered=new Set();
+const fmt=s=>s.replace(/\[([^\]]+)\]/g,(_,v)=>'<bdi dir="ltr">'+v.replace(/</g,'&lt;')+'</bdi>')
+  .replace(/\*([^*]+)\*/g,'<strong>$1</strong>').replaceAll('|','<span class="go">‹</span><wbr>');
+const page=(n,title,html,cls='')=>{
+  const nav=groups.map((t,i)=>'<a class="'+(i+1===n?'here':'')+'" href="#p'+(i+1)+'"><b>'+num(i+1)+'</b>'+t+'</a>').join('');
+  document.body.insertAdjacentHTML('beforeend','<article id="p'+n+'" class="'+cls+'"><header><div><div class="brand"><b>AutoCAD</b><i></i>חוברת עזר למבחן בשרטוט טכני וסכמתי</div><h1>'+fmt(title)+'</h1></div><div class="num">'+num(n)+'</div></header><main>'+html+'</main><footer>'+nav+'</footer></article>');
+};
+const part=(title,where,body)=>'<section><h2>'+fmt(title)+'<span>'+fmt(where)+'</span></h2>'+body+'</section>';
+const note=s=>'<aside class="note">'+fmt(s)+'</aside>';
+function row(ids,he,en,key,s,step=0){
+  for(const id of ids.split(' ')){
+    if(!known.has(id))throw new Error('Unknown AutoCAD entry '+id);
+    covered.add(id);
+  }
+  const c=known.get(ids.split(' ')[0]);
+  const ic=step?'<i>'+step+'</i>':'<svg class="icon dia"><use href="#'+c.icon+'"/></svg>';
+  const label='<a class="label" href="'+site+c.id+'">'+ic+'<div>'+fmt(he)+(en?'<small>'+en+'</small>':'')+'</div></a>';
+  const cap=key?'<kbd class="'+(key.length>7?'wide':'')+'">'+key+'</kbd>':'';
+  return '<div class="row'+(key?' withkey':'')+'">'+label+cap+'<div class="act">'+fmt(s)+'</div></div>';
+}
+const art=(width,height,body)=>'<svg class="art" viewBox="0 0 '+width+' '+height+'">'+body+'</svg>';
+const fig=(mm,...items)=>'<figure style="--cols:'+items.length+';--height:'+mm+'mm">'+items.map(([img,legend])=>'<div>'+img+'<figcaption>'+fmt(legend)+'</figcaption></div>').join('')+'</figure>';
+const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+const dot=(x,y,r=3)=>'<circle class="mark" cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+const path=(d,k='')=>'<path class="'+k+'" d="'+d+'"/>';
+const rect=(x,y,w,h,k='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+k+'"/>';
+const ring=(x,y,r,k='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+k+'"/>';
+
+page(1,'פתיחה, שמירה והתמצאות',
+  part('איפה מוצאים כל פעולה?','עמודי החוברת',
+    '<div class="toc">'+topics.map((t,i)=>i?'<a href="#p'+(i+1)+'"><b>'+num(i+1)+'</b>'+t+'</a>':'').join('')+'</div>')+
+  part('קבצים במחשב הכיתה','[Windows  ·  AutoCAD]',
+    row('open class-template shared-drive','פתיחת תבנית','Open','Ctrl+O','[This PC › Shared (Y:)]|תיקיית הקורס|טמפלט חשמל. בוחרים קובץ [DWG] ובודקים את השכבות גם אם [Model] ריק.')+
+    row('save-as','שמירה בשם','Save As','Ctrl+Shift+S','בוחרים [Privte (Z:)]|שם חדש|סוג קובץ [AutoCAD 2018 Drawing]|[Save]. מוודאים שהשם החדש מופיע בכותרת.')+
+    row('save','שמירה שוטפת','Save','Ctrl+S','שומרים אחרי כל חלק. בסוף שומרים גם [PDF] לפי עמ׳ 10.')+
+    row('new','שרטוט ריק','New','Ctrl+N','[A › New › Drawing]|חץ ליד [Open]|[Open with no Template - Metric]. עובדים בלשונית [Model].'))+
+  part('עכבר ומקלדת','[Command Line]',
+    row('zoom-pan','ניווט בשרטוט','Zoom / Pan','','גלילה מקרבת ומרחיקה סביב הסמן. גרירת גלגלת לחוצה מזיזה את המבט. *לחיצה כפולה בגלגלת* מציגה את כל השרטוט.')+
+    row('enter-esc','אישור וחזרה','Enter / Esc','','[Enter] מאשר ערך או מסיים בחירה. בשורה ריקה הוא חוזר על הפקודה האחרונה. [Esc] יוצא מהפקודה ומנקה בחירה בלחיצה נוספת.')+
+    row('command-line','שורת הפקודה','Command Line','Ctrl+9','מציג או מסתיר את השורה למטה. אם נתקעים, קוראים מה התוכנה מבקשת כעת. אפשר ללחוץ על אפשרות בשורה.')+
+    row('erase','מחיקה וביטול','Erase / Undo','E','בוחרים עצמים ולוחצים [Delete], או מקלידים [E]|בחירה|[Enter]. לביטול הפעולה האחרונה לוחצים [Ctrl+Z].'))+
+  note('*מקרא* · קיצור במסגרת מקלידים באנגלית. אחרי פקודה, אפשרות מוקלדת או ערך מספרי לוחצים [Enter]. קיצורי [Ctrl] ומקשי [F] פועלים מיד. בקובץ הדיגיטלי לוחצים על שם הפעולה להדגמה באתר.')
+);
+
+const wbox=(cross)=>art(230,70,
+  rect(49,8,132,54,cross?'dash':'thin')+ring(88,35,15,'bold')+rect(147,20,64,30,cross?'bold':'thin')+
+  (cross?path('M179 4H51m6-3-6 3 6 3')+txt(194,13,1)+txt(36,65,2):path('M51 4H179m-6-3 6 3-6 3')+txt(36,13,1)+txt(194,65,2)));
+const snap=(id,en,desc)=>row(id,'['+en+']','','',desc);
+page(2,'בחירה והצמדות מדויקות',
+  part('אילו עצמים ייבחרו?','[Select objects]',
+    fig(18,[wbox(false),'*חלון כחול* [Window] · משמאל לימין<br>רק מה שנכנס בשלמותו. כאן רק המעגל.'],
+      [wbox(true),'*חלון ירוק* [Crossing] · מימין לשמאל<br>גם מה שהמסגרת חוצה. כאן שתי הצורות.'])+
+    row('selection remove-selection','הוספה והסרה','Select / Remove','','לחיצה בשטח ריק, שחרור ולחיצה בפינה הנגדית. לחיצה על עצם מוסיפה אותו. [Shift] ולחיצה מסירות אותו. [Enter] מסיים בחירה בפקודה.')+
+    row('selection','בחירה חופשית','Fence / Polygon','','בזמן בחירה מקלידים [F] לקו חוצה, [WP] למצולע מקיף או [CP] למצולע חוצה. מסמנים קודקודים|[Enter].'))+
+  part('לאיזו נקודה להצמיד?','[Status Bar › Object Snap ▾]',
+    row('osnap','הצמדה קבועה','Object Snap','F3','בחץ למטה מסמנים הצמדות קבועות. לנקודה אחת לוחצים [Shift] וכפתור ימני, בוחרים סוג ומחכים לסימן לפני הלחיצה.')+
+    '<div class="snaps">'+
+    snap('endpoint','Endpoint','קצה קו או קשת')+snap('midpoint','Midpoint','אמצע קטע')+
+    snap('center','Center','מרכז מעגל או קשת')+snap('quadrant','Quadrant','רבע היקף על הצירים')+
+    snap('intersection','Intersection','מפגש שני קווים')+snap('geometric-center','Geometric Center','מרכז פוליליין סגור')+
+    snap('perpendicular','Perpendicular','אנך לקו יעד')+snap('tangent','Tangent','השקה למעגל')+
+    snap('insertion','Insertion','בסיס בלוק או טקסט')+snap('node','Node','עצם מסוג [Point]')+'</div>')+
+  part('נקודה שאין עליה סימון','[Shift + Right Click]',
+    row('mid-between','אמצע בין נקודות','Mid Between 2 Points','M2P','כשנדרשת נקודה, מקלידים [M2P] ולוחצים על שתי פינות. אפשר גם על פינות נגדיות של מלבן כדי למצוא את מרכזו.')+
+    row('from','מרחק מפינה','From','','בוחרים [From]|לוחצים על פינת הייחוס|מקלידים היסט יחסי [@X,Y]. לתזוזה אופקית בלבד מזינים אפס ב־[Y].')+
+    row('tracking extension','מעקב והמשך','Tracking / Extension','F11','עם [F3] פעיל מרחפים על קצה בלי ללחוץ, זזים לאורך קו העזר ולוחצים ביעד. להמשך באותו שיפוע בוחרים [Extension] ומרחפים מעל הקצה.'))+
+  note('*מרכז מעגל לא נתפס?* מקרבים את הסמן להיקף עד שמופיע סימן המרכז. כדי למנוע הצמדה לנקודה סמוכה, בוחרים [Center] חד־פעמית.'),'compact');
+
+const compass=art(182,108,path('M91 22V86M45 54H137m-6-4 6 4-6 4M87 29l4-7 4 7','thin')+
+  path('M91 54L119 26m-8 1 8-1-1 8','bold')+dot(91,54)+txt(153,59,'0°')+txt(91,15,'90°')+txt(23,59,'180°')+txt(91,103,'270°')+txt(142,27,'45°'));
+page(3,'קווים, זוויות וצורות',
+  part('מכוונים את הסמן','שורת המצב בתחתית המסך',
+    row('grid-snap','רשת וקפיצות','Grid / Snap','F7  ·  F9','[F7] מציג רשת. אם הסמן קופץ במרווחים קבועים, מכבים את [Snap Mode] בעזרת [F9].')+
+    row('ortho','אופקי או אנכי','Ortho','F8','מפעילים, מכוונים את העכבר לצד הרצוי *בלי ללחוץ* ומקלידים אורך. לכיוון חופשי מכבים.')+
+    row('polar-tracking polar-absolute','מעקב זוויתי','Polar Tracking','F10','בחץ ליד [Polar]|[Tracking Settings]|[Absolute]. מגדירים [Increment angle] ומכוונים לקו העזר. [F8] ו־[F10] מחליפים זה את זה.')+
+    row('dynamic-input','קלט ליד הסמן','Dynamic Input','F12','מפעיל או מכבה קלט ליד הסמן. ליעד מוחלט מקלידים בשורת הפקודה [X,Y] כשהקלט כבוי, או [#X,Y] ליד הסמן כשהקלט פעיל.'))+
+  part('קו לפי הנתונים בשאלה','[Home › Draw › Line]',
+    row('line line-undo','קו או רצף קווים','Line','L','לוחצים על ההתחלה|כיוון ואורך לכל קטע|[Enter] נוסף לסיום. בזמן השרטוט [U] מבטל קטע אחרון ו־[C] סוגר לנקודת ההתחלה.')+
+    row('line-relative','תזוזה יחסית','X, Y','','מנקודה קיימת מקלידים [@X,Y]. מחליפים את [X] במרחק האופקי ואת [Y] במרחק האנכי, כולל הסימנים. אפשר גם כש־[F8] פעיל.')+
+    row('line-polar','אורך וזווית','Polar','','אחרי נקודת ההתחלה מקלידים [@] ואז אורך, הסימן [<] וזווית במעלות, ברצף. בדרך כלל זווית חיובית נמדדת נגד כיוון השעון.')+
+    fig(24,[compass,'*כיווני הזוויות* · ימינה [0°]'],
+      [art(238,100,path('M28 23H202V82','dash')+path('M28 23L202 82','bold')+dot(28,23)+dot(202,82)+txt(116,16,'+X')+txt(221,57,'-Y')+txt(83,75,'@X,-Y')),'*מינוס* ב־[X] שמאלה, ב־[Y] למטה']))+
+  part('מלבן ומצולע','[Home › Draw › Rectangle ▾]',
+    row('rectangle rectangle-dimensions','מלבן','Rectangle','REC','פינה ראשונה|פינה נגדית או [@X,Y]. בשיטת [Dimensions] לוחצים פינה|[D]|אורך|גובה|לוחצים ברבע הרצוי.')+
+    row('polygon','מצולע משוכלל','Polygon','POL','מספר צלעות|מרכז|[I] אם הקודקודים על המעגל, [C] אם הצלעות משיקות לו|כיוון ורדיוס.'))+
+  note('*צורת ההקלדה* · [@40,-15] לתזוזה יחסית, [@50<30] לאורך וזווית. מקלידים מספרים במקום האותיות, בלי רווחים ובלי סימן מעלות. מאשרים פעם אחת בסוף כל ביטוי.')
+);
+
+const bridge=art(192,86,path('M94 5V81M12 55H70M118 55H178')+path('M70 55A24 24 0 0 1 118 55','bold')+dot(70,55)+dot(94,31)+dot(118,55)+txt(68,74,1)+txt(110,22,2)+txt(121,74,3));
+const tangent=art(192,86,path('M68 72H128V12','thin')+path('M128 12A60 60 0 0 0 68 72','bold')+dot(68,72)+dot(128,12)+txt(142,17,'1')+txt(53,77,'2')+path('M127 12H71m7-5-7 5 7 5','dash')+txt(58,17,'3'));
+page(4,'מעגלים, קשתות ועיגול פינות',
+  part('מעגל לפי מה שידוע','[Home › Draw › Circle ▾]',
+    row('circle circle-diameter','רדיוס או קוטר','Circle','C','לפי רדיוס לוחצים על המרכז ומקלידים את הרדיוס. לפי קוטר לוחצים על המרכז|[D]|מקלידים את הקוטר.')+
+    row('circle-2p circle-3p','נקודות על ההיקף','2-Point / 3-Point','C','[2P]|שני קצות הקוטר. כשנתונות שלוש נקודות על ההיקף בוחרים [3P] ולוחצים על שלושתן.')+
+    row('circle-ttr circle-ttt','מעגל משיק','Tan, Tan, Radius','C','[TTR]|לוחצים על שני העצמים ליד אזורי ההשקה|רדיוס. לשלושה משיקים פותחים [Circle ▾ › Tan, Tan, Tan] ולוחצים על כל אחד.'))+
+  part('קשת לפי סדר הלחיצות','[Home › Draw › Arc ▾]',
+    row('arc','התחלה ומרכז','Start, Center, End','A','התחלה|[C]|מרכז|כיוון הקצה. הקשת מתקדמת כברירת מחדל נגד כיוון השעון. הרדיוס נקבע מהמרכז להתחלה.')+
+    row('arc-direction','התחלה וסוף','Start, End, Direction','A','התחלה|[E]|סוף|[D]|כיוון המשיק בנקודת ההתחלה. מצביעים בכיוון היציאה הרצוי או מקלידים זווית.')+
+    row('arc-continue','המשך משיק','Continue','A','אחרי קו או קשת מקלידים [A], מאשרים ב־[Enter] ולוחצים שוב [Enter] במקום נקודת התחלה. בוחרים רק סוף.')+
+    row('arc-bridge','גשר בחצייה','3-Point','A','לחצייה ללא חיבור פותחים רווח ב־[BR] בקו אחד. בוחרים התחלה, נקודה על הקשת וסוף. הקו החוצה נשאר רציף.')+
+    fig(19,[tangent,'*כיוון יציאה* · 1 התחלה, 2 סוף, 3 כיוון המשיק.'],[bridge,'*גשר* · שלוש לחיצות לפי המספרים']))+
+  part('עיגול או סגירה של פינה','[Home › Modify › Fillet]',
+    row('fillet fillet-zero','זוג קווים','Fillet','F','[R]|רדיוס|שני הקווים בצד שרוצים להשאיר. לפינה חדה מזינים רדיוס [0]. לפינות ברצף בוחרים [M] אחרי הרדיוס.')+
+    row('fillet-polyline fillet-parallel','מלבן או מקבילים','Polyline / Parallel','','למלבן שלם בוחרים [F]|[R]|רדיוס|[P]|צלע במלבן. ליצירת חצי מעגל בין מקבילים בוחרים [F] ולוחצים על שניהם ליד הקצוות הרצויים.'))+
+  note('*הקווים בולטים מעבר לפינה?* בתוך [Fillet] מגדירים [Trim › Trim]. אם מוצג [Chamfer] בסרגל, פותחים את החץ לידו ובוחרים [Fillet].'),'compact');
+
+const cut=art(240,82,path('M15 29H91M147 29H222M15 52H91M147 52H222M91 10V72M147 10V72')+
+  path('M91 29H147M91 52H147','dash')+path('M114 24l10 10m-10 0 10-10m-10 23 10 10m-10 0 10-10','bold')+txt(77,18,'1')+txt(162,18,'2'));
+const stretch=art(236,82,rect(10,21,182,38)+path('M131 21V59','bold')+path('M185 40H137l7-4m-7 4 7 4')+rect(158,7,54,68,'dash')+dot(192,21)+dot(192,59));
+page(5,'הזזה, חיתוך ומתיחה',
+  part('מזיזים או יוצרים עותק','[Home › Modify]',
+    row('move move-snap','הזזה','Move','M','בחירה|[Enter]|בסיס|יעד. בוחרים נקודת בסיס מדויקת בעזרת [Endpoint] או [Center] ומצמידים אותה ליעד.')+
+    row('copy','העתקה','Copy','CO','בחירה|[Enter]|בסיס|יעד. לעוד עותקים לוחצים על יעדים נוספים במצב [Multiple]. מסיימים ב־[Enter].')+
+    row('offset offset-series','מקביל במרחק','Offset','O','מרחק|קו, קשת או מלבן|לחיצה בצד הרצוי. לסדרה בוחרים בכל פעם את העותק החדש. [Enter] לסיום.'))+
+  part('מסירים קטע או מאריכים עד גבול','[Home › Modify › Trim]',
+    row('trim-quick','חיתוך מהיר','Trim · Quick','TR','לוחצים על החלק המיותר בין המפגשים|[Enter]. אם מופיעה בקשת גבולות, [Enter] ראשון בוחר את כל העצמים כגבולות. ללא גבול העצם עלול להימחק.')+
+    row('trim trim-one','גבולות מסוימים','Cutting edges','TR','אם כבר במצב חיתוך לוחצים [Cutting edges]. בוחרים גבול אחד או שניים|[Enter]|לוחצים על החלק להסרה|[Enter]. להארכה מחזיקים [Shift] ולוחצים ליד הקצה הקצר.')+
+    row('break','רווח בלי גבולות','Break','BR','קו|[F] לבחירה מחדש|תחילת הרווח|סופו. בלי [F] הלחיצה על הקו קובעת את תחילת הרווח.')+
+    fig(20,[cut,'*חיתוך* · בוחרים את הגבולות 1 ו־2 ואז לוחצים על כל קטע שמסומן ב־[X].'],
+      [stretch,'*קיצור מצד ימין* · החלון המקווקו מקיף רק את הקצוות שיזוזו שמאלה.']))+
+  part('משנים אורך בצד אחד','[Stretch / Grips]',
+    row('stretch','מתיחת קצוות','Stretch','S','חלון חוצה מימין לשמאל סביב הקצוות שיזוזו|[Enter]|בסיס|כיוון ומרחק. מקלידים את *השינוי* באורך. עצם שנכנס כולו לחלון יזוז בשלמותו.')+
+    row('grip-stretch','עריכה בידית','Grip Stretch','','בוחרים קו בלי פקודה ולוחצים על ריבוע הקצה. במצב [Stretch] מכוונים ומקלידים תוספת. [Base point] משנה בסיס, [Copy] שומר מקור. [Esc] לסיום. ידית אמצע של קו מזיזה את כולו.'))+
+  note('*העצם זז כולו?* מקטינים את חלון הבחירה כך שיחצה את הקווים. אם העצם הוא בלוק, בודקים אפשרות לשינוי רוחב לפי עמ׳ 8.')
+);
+
+const alignDiagram=art(244,106,
+  rect(19,67,90,15)+dot(19,82)+dot(109,82)+txt(19,100,1)+txt(109,100,3)+
+  path('M197 1v7h15V1M197 105v-7h15v7')+rect(197,8,15,90,'dash')+dot(212,98)+dot(212,8)+
+  txt(229,102,2)+txt(229,15,4)+path('M109 82L212 8M19 82L212 98','dash'));
+const rotDiagram=art(220,106,path('M24 84H133M24 84L112 20','bold')+path('M24 84L112 20','thin')+
+  path('M80 84A56 56 0 0 0 69 50l1 9m-1-9 9 3','thin')+path('M117 83L205 19','dash')+
+  dot(24,84)+dot(133,84)+dot(117,83)+dot(205,19)+txt(22,101,1)+txt(139,101,2)+txt(113,101,3)+txt(204,13,4));
+page(6,'סיבוב, שינוי גודל ויישור',
+  part('סיבוב סביב נקודה קבועה','[Home › Modify › Rotate]',
+    row('rotate','זווית ידועה','Rotate','RO','בחירה|[Enter]|ציר|זווית. חיובי נגד כיוון השעון, שלילי עם כיוון השעון. להשארת המקור בוחרים [C] לפני הזווית.')+
+    row('rotate-reference','לפי קו קיים','Reference','RO','בחירה|[Enter]|ציר|[R]|שני קצות הצלע הקיימת. מקלידים זווית יעד או בוחרים [P] ולוחצים על שני קצות קו היעד באותו כיוון.'))+
+  part('התאמת הגודל','[Home › Modify › Scale]',
+    row('scale','מקדם ידוע','Scale','SC','בחירה|[Enter]|בסיס|מקדם. מעל 1 מגדיל, בין 0 ל־1 מקטין. לעותק בוחרים [C] לפני המקדם.')+
+    row('scale-reference','לפי אורך רצוי','Reference','SC','בחירה|[Enter]|בסיס|[R]|שני קצות האורך הקיים|האורך הרצוי. כל המידות משתנות באותו יחס.'))+
+  part('יישור לפי שני זוגות נקודות','[Home › Modify ▾ › Align]',
+    row('align','הזזה וסיבוב יחד','Align','AL','בוחרים את העצם|[Enter]|מקור ראשון|יעד ראשון|מקור שני|יעד שני|[Enter] במקום זוג שלישי. [N] שומר גודל. [Y] משנה גם את העובי.')+
+    fig(24,[rotDiagram,'*סיבוב לפי קו* · [RO] עם [R] ואז [P]<br>שתי נקודות על הצלע ואז שתיים על קו היעד.'],
+      [alignDiagram,'*הזזה וסיבוב* · [AL]<br>עוברים לסירוגין בין המקור ליעד לפי המספרים.']))+
+  part('שיקוף סביב ציר','[Home › Modify › Mirror]',
+    row('mirror','שיקוף','Mirror','MI','בחירה|[Enter]|שתי נקודות על קו המראה. בשאלה [Erase source objects?] בוחרים [N] לשמירת המקור או [Y] למחיקתו.')+
+    row('mirrtext','טקסט קריא','MIRRTEXT','','לפני שיקוף טקסט עצמאי מקלידים [MIRRTEXT]|[0]. אחר כך מבצעים [MI] ובודקים את כיוון הקריאה.'))+
+  note('*מה נשאר קבוע?* בסיבוב ובשינוי גודל נקודת הבסיס נשארת במקום. ב־[Align] נקודת המקור הראשונה עוברת ליעד הראשון. לשינוי רוחב בלבד ראו עמ׳ 8.')
+);
+
+const span=(full)=>art(300,75,
+  [0,1,2,3].map(i=>rect(16+i*81,34,27,27,i?'':'bold')+dot(16+i*81,34)).join('')+
+  (full?path('M16 29V14M259 29V14M16 22H259M23 19l-7 3 7 3M252 19l7 3-7 3','thin')+txt(137,15,'Total'):
+     path('M16 29V14M97 29V14M16 22H97M23 19l-7 3 7 3M90 19l7 3-7 3','thin')+txt(56,15,'Between')));
+page(7,'שכפול ומערכים',
+  part('עותקים בשורה אחת','[Home › Modify › Copy]',
+    row('copy-array','מרווח קבוע','Copy › Array','CO','בחירה|[Enter]|בסיס|[A] לבחירת [Array]|כמות *כולל המקור*|מיקום העותק הראשון. שאר העותקים יופיעו באותו מרווח.')+
+    row('copy-fit','מהראשון לאחרון','Array › Fit','CO','בחירה|[Enter]|בסיס|[A]|כמות|[F] לבחירת [Fit]|מיקום האחרון. אפשר לכוון ולהקליד את המרחק הכולל. [Enter] אם הפקודה עדיין פעילה.')+
+    fig(23,[span(false),'*מרווח בין שכנים* · מודדים מנקודה בפריט אחד לאותה נקודה בפריט הבא.'],
+        [span(true),'*מרחק כולל* · מודדים מנקודת הבסיס בראשון לנקודה התואמת באחרון.']))+
+  part('שורות, עמודות וסיבוב','[Home › Modify › Array ▾]',
+    row('array','מערך מלבני','Rectangular Array','','[ARRAYRECT]|בחירה|[Enter]. קובעים [Columns] לעמודות ו־[Rows] לשורות. בכל כיוון [Between] הוא המרחק בין שכנים ו־[Total] בין הראשון לאחרון. מסיימים ב־[Close Array].')+
+    row('array-grips','שינוי כמות','Row Count','','במערך מקושר [Associative] לוחצים על פריט, מרחפים על ידית השורות|[Row Count]|כמות השורות הכוללת|[Esc].')+
+    row('array-polar','סביב מרכז','Polar Array','','[ARRAYPOLAR]|בחירה|[Enter]|מרכז. [Items] לכמות, [Fill Angle] לזווית הכוללת, [Rotate Items] לסיבוב כל פריט. לסיבוב מלא מזינים [360] ומסיימים ב־[Close Array].'))+
+  part('העתקה בין שרטוטים','[Home › Clipboard]',
+    row('copy-between','העתקה והדבקה','Copy / Paste','','פותחים את שני הקבצים. בוחרים במקור|[Ctrl+C]|עוברים ללשונית היעד ב־[Model]|[Ctrl+V]|לוחצים להצבה.')+
+    row('copy-between','העתקה עם בסיס','Copy with Base Point','','במקור מקישים [Ctrl+Shift+C]|לוחצים על נקודת בסיס|בוחרים עצמים|[Enter]. עוברים לקובץ היעד|[Ctrl+V]|מצמידים את הבסיס למקום הרצוי.'))+
+  note('*העותקים צמודים מדי?* בשדה [Between] מזינים את רוחב הפריט בתוספת הרווח הפנוי. בהעתקה בין קבצים בודקים ב־[DI] שמידה מוכרת נשמרה.')
+);
+
+page(8,'שכבות, ספריות ובלוקים',
+  part('בחירת שכבה וניהולה','[Home › Layers]',
+    row('layers current-layer','בחירת שכבה','Layers ▾','','לשרטוט הבא מנקים בחירה ב־[Esc] ובוחרים שכבה ברשימה. לקווים שכבר צוירו בוחרים אותם קודם, משנים שכבה ואז [Esc].')+
+    row('layer-states','ניהול שכבות','Layer Properties','LA','[New Layer] ליצירת שכבה ומתן שם. שכבה נעלמה? מדליקים את הנורה ולוחצים על פתית השלג להפשרה. אי אפשר לערוך? פותחים את המנעול.'))+
+  part('מציבים סמל מוכן','[Home › Block › Insert ▾]',
+    row('libraries class-library','ספריית הקורס','Blocks from Libraries','','[Libraries]|סמל תיקייה [Open Block Libraries]|כונן [Y:]|תיקיית הקורס|[BLOCKS]|תיקייה או קובץ [DWG]|[Open].')+
+    row('insert repeat-insert','הצבת בלוק','Insert','I','לבלוק שבקובץ בוחרים [Recent Blocks › Current Drawing]. ב־[Options] מסמנים [Insertion Point] ו־[Rotation]|אריח הבלוק|נקודת הצבה|זווית. לרצף מסמנים גם [Repeat Placement].')+
+    row('units','גודל לא צפוי','Units','UNITS','בודקים [Insertion scale] במקור וביעד ומודדים ב־[DI]. שינוי הגדרת היחידות לבדו משאיר קווים קיימים באותו אורך.'))+
+  part('משנים רוחב בלי לשנות עובי','[Properties]',
+    row('dynamic-block','בלוק דינמי','Properties › Custom','Ctrl+1','בוחרים את הבלוק ומחפשים שדה רוחב או ידית מתיחה. אם קיימים, קובעים את הרוחב הרצוי ומודדים שוב.')+
+    row('axes insert-scale','קנה מידה בציר אחד','Scale X / Y / Z','','כשהרוחב הוא בציר [X] המקומי ומותר שינוי נפרד, בוחרים [Options › Scale] בהצבה או [Properties › Geometry] בבלוק קיים. אם המקדם ההתחלתי 1, מזינים ב־[X] רוחב רצוי חלקי רוחב מקורי. משאירים [Y = 1] ו־[Z = 1].'))+
+  part('משנים עותק אחד או את כולם','[Home › Block]',
+    row('explode','פירוק עותק','Explode','X','יוצרים עותק|[X]|בוחרים רק אותו|[Enter]. עורכים את החלקים, ב־[S] למתיחת צד אחד. שומרים בשם בלוק חדש.')+
+    row('create','יצירת בלוק','Block','B','שם חדש|[Pick point]|פינה נוחה להצבה|[Select objects]|בחירת החלקים|[Enter]|[Convert to block]|[OK].')+
+    row('block-editor','כל המופעים','Block Editor','BEDIT','בוחרים את שם הבלוק|עורכים|[Close Block Editor]|שומרים את השינויים בהגדרה. כל המופעים שלה בקובץ מתעדכנים.')),'compact');
+
+page(9,'מידות, כיתוב ומילוי',
+  part('מדידה וסימון מידות','[Annotate › Dimensions]',
+    row('distance','בדיקת מרחק','Distance','DI','שתי נקודות|קוראים [Distance] בשורת הפקודה. בסרגל [Home › Utilities › Measure › Distance].')+
+    row('linear','מידה קבועה','Dimlinear','DLI','בוחרים שכבה וסגנון מידות. נצמדים לשני קצוות ומזיזים את הסמן לאופקי או לאנכי. לוחצים למיקום קו המידה.')+
+    row('continue continue-grip','שרשרת מידות','Dimcontinue','DCO','אחרי המידה הראשונה בוחרים קצוות נוספים לפי הסדר. [Esc] לסיום. מידית קצה של מידה מסומנת בוחרים [Continue Dimension].'))+
+  part('כיתוב ועריכה','[Home › Annotation › Text ▾]',
+    row('text','שורה בודדת','Single Line','TEXT','נקודת התחלה|גובה אם נדרש|זווית|טקסט|[Enter] פעמיים. לשורה אופקית מזינים זווית [0].')+
+    row('edit-text class-label','שינוי כיתוב','Text Edit','TEXTEDIT','בוחרים טקסט, מתקנים ולוחצים מחוץ לעורך. אפשר גם ללחוץ פעמיים על הכתוב. במצב [Multiple] ממשיכים לכיתוב הבא. [Esc] לסיום.')+
+    row('properties text-style quick-properties','מאפייני טקסט','Properties','Ctrl+1','בוחרים טקסט. [Contents] לתוכן, [Height] לגובה, [Rotation] לזווית, [Style] לסגנון ו־[Layer] לשכבה. [Ctrl+Shift+P] מציג או מסתיר מאפיינים מהירים.')+
+    row('text-grip','סיבוב בידית','Grip Rotate','','בוחרים את הכיתוב|לוחצים על הידית הכחולה|מקישים רווח עד [Rotate]|מקלידים זווית|[Esc].')+
+    row('fonts','עברית משובשת','Fonts','','בודקים סגנון וגופן. אם חסר גופן [SHX], סוגרים את התוכנה ומעתיקים אותו מתיקיית [Fonts] של הקורס לתיקיית [Fonts] של התוכנה בהרשאה מתאימה. פותחים שוב.'))+
+  part('מילוי תחום סגור','[Home › Draw › Hatch]',
+    row('hatch class-hatch','בחירה מבפנים','Pick Points','H','בוחרים דוגמה ב־[Pattern]|[Pick Points]|לוחצים בתוך התחום הרצוי. בחפיפה לוחצים בתוך האזור הדרוש בלבד. מסיימים ב־[Close Hatch Creation].')+
+    row('hatch-objects','בחירת גבולות','Select Objects','','[Boundaries › Select Objects]|בוחרים את כל הגבולות, כולל גבול פנימי שצריך להישאר ריק|[Enter]. משאירים חור בעזרת [Island Detection › Normal].')+
+    row('hatch-spacing','מילוי צפוף מדי','Hatch Editor','','לוחצים על המילוי. ב־[User Defined] מגדילים [Spacing]. ב־[ANSI31] מגדילים [Scale]. למילוי מפוספס מחליפים [SOLID] בדוגמת קווים.')),'compact');
+
+const step=(n,ids,he,en,s)=>row(ids,he,en,'',s,n);
+page(10,'הדפסה ושמירה כ־PDF',
+  part('מתחילים בלשונית Model','[A › Print › Plot  ·  Ctrl+P]',
+    step(1,'plot-model','פתיחת ההדפסה','Plot – Model','שומרים ב־[Ctrl+S] ופותחים ב־[Ctrl+P]. אם חסרות אפשרויות, לוחצים על החץ בפינה הימנית התחתונה של החלון.')+
+    step(2,'plot-model','בחירת מדפסת','Printer/plotter › Name','לקובץ בוחרים [DWG To PDF.pc3] או [AutoCAD PDF (High Quality Print).pc3]. להדפסה ישירה בוחרים את שם המדפסת בכיתה.')+
+    step(3,'plot-model','גודל וכיוון','Paper size','בוחרים [ISO full bleed A4] אם זמין, או [ISO A4]. תחת [Drawing orientation] בוחרים [Landscape] לרוחב או [Portrait] לאורך, לפי המסגרת.')+
+    step(4,'plot-model','אזור להדפסה','What to plot › Window','בוחרים [Window]. בשרטוט לוחצים בשתי פינות נגדיות מעט מחוץ למסגרת, כולל טבלת הכותרת. לתיקון לוחצים שוב על לחצן [Window].')+
+    step(5,'plot-model','מרכוז וקנה מידה','Plot offset / Plot scale','מסמנים [Center the plot]. אם אין קנה מידה מחייב מסמנים [Fit to paper]. לקנה מידה קבוע מבטלים את הסימון ובוחרים יחס מתאים ליחידות השרטוט.')+
+    step(6,'plot-model','הדפסה בשחור','Plot style table','בשרטוט עם סגנונות [CTB] בוחרים [monochrome.ctb]. מסמנים [Plot with plot styles] ו־[Plot object lineweights].'))+
+  part('בודקים ורק אז מאשרים','[Preview › OK › Save]',
+    step(7,'plot-model','תצוגה מקדימה','Preview','לוחצים על [Preview] למטה משמאל. בודקים שהמסגרת שלמה וממורכזת, שהעברית קריאה ושהקווים מופיעים. חוזרים ב־[Esc], מתקנים אם צריך ולוחצים [OK].')+
+    step(8,'plot-save','שמירה לקובץ','Browse for Plot File','בחלון השמירה בוחרים [This PC › Privte (Z:)]|שם לקובץ|[Save]. פותחים את ה־[PDF] ובודקים אותו. שומרים גם את ה־[DWG].')+
+    step(9,'plot-save','הדפסה מהקובץ','Print','בקורא ה־[PDF] לוחצים [Ctrl+P]|מדפסת|[A4]|[Print]. לשמירה על קנה מידה מדויק בוחרים [Actual size] ובודקים שהשוליים לא נחתכים.'))+
+  part('רק אם מדפיסים מגיליון מוכן','[Layout]',
+    step('א','layout','קנה מידה בחלון','Viewport','לוחצים פעמיים מחוץ לחלון, בוחרים את המסגרת|[Ctrl+1]|משחררים [Display Locked]|מגדירים [Custom Scale] לפי היחידות ונועלים שוב.')+
+    step('ב','title-block','טבלת כותרת','Title Block','לוחצים פעמיים על טבלה עם שדות עריכים, מעדכנים את שם התוכנית ואת קנה המידה ב־[Value] ומאשרים ב־[OK].')+
+    step('ג','plot','הדפסת הגיליון','What to plot › Layout','[Ctrl+P]|מדפסת וגודל דף|[Layout]|קנה מידה [1:1] לגיליון|[Preview]|[Esc]|[OK].')),'compact print');
+
+// The two full-board walkthroughs are exercises, intentionally excluded.
+const missing=commands.filter(c=>!covered.has(c.id)&&!['board-class','board-home'].includes(c.id));
+if(missing.length)console.warn('Check coverage for',missing.map(c=>c.id));
+</script>
+</body>
+</html>

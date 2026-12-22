@@ -300,7 +300,7 @@
   function commandsEntry() {
     return `<a class="card exam-entry cmd-entry" href="#/autocad"><span class="folder-symbol">${icon('ruler')}</span>
       <span class="topic-body"><b class="topic-title">פקודות AutoCAD</b>
-      <span class="topic-sub">תרגול קצר של פעולה אחת בכל פעם, עם הדמיה והסבר</span></span>${icon('forward')}</a>`;
+      <span class="topic-sub">חוברת עזר למבחן להדפסה · הדמיות ותרגול באתר</span></span>${icon('forward')}</a>`;
   }
 
   function showHome() {
@@ -849,6 +849,7 @@
   }
 
   // The AutoCAD commands folder: its pages come from autocad.mjs, with the lessons' tool icons and the simulator dialog.
+  const drawingCourse = () => catalog.topics.find(t => t.id === 'technical-drawing');
   function showCommands(rest) {
     leaveLesson();
     const hash = location.hash;
@@ -856,8 +857,8 @@
       : { href: '#/technical-drawing', label: 'חזרה לשיעורי השרטוט' });
     setTitle('פקודות AutoCAD');
     app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-    import('./autocad.mjs?v=class4').then(async ({ commandPage }) => {
-      const page = await commandPage(rest, norm);
+    import('./autocad.mjs?v=class4print').then(async ({ commandPage }) => {
+      const page = await commandPage(rest, norm, drawingCourse());
       if (hash !== location.hash) return;
       if (!page) return showNotFound();
       setTitle(page.title, `/${['autocad', ...rest].map(encodeURIComponent).join('/')}`);
@@ -1606,7 +1607,7 @@
     renderResults(raw, quick(), found, numbered ? [] : null);
     if (numbered) return;
     const entries = ensureTextIndex();
-    const commands = import('./autocad.mjs?v=class4').then(m => m.searchCommands(norm, raw)).catch(() => []);
+    const commands = import('./autocad.mjs?v=class4print').then(m => m.searchCommands(norm, raw)).catch(() => []);
     const guides = showGuides ? import('./guides.mjs').then(m => m.searchGuides(norm, raw)).catch(() => []) : [];
     // Direct links must work while the longer lesson texts are still downloading.
     if (!examData) {
@@ -1689,6 +1690,7 @@
     closeSearch();
     searchInput.value = '';
     searchInput.blur();
+    if (href === drawingCourse()?.examGuide?.file) return location.assign(href);
     if (location.hash === href) route(); else location.hash = href;
   }
 
