@@ -413,7 +413,7 @@
   async function narratedNetwork(article, launch) {
     const existing = article.querySelector('#network-listening');
     if (existing) { existing.scrollIntoView({block:'start'}); return; }
-    const {networkLesson, controls} = await import('./podcast/spring26-network.mjs?v=8');
+    const {networkLesson, controls} = await import('./podcast/spring26-network.mjs?v=9');
     if (!article.isConnected) return;
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
@@ -801,22 +801,8 @@
       root.querySelector('#station-demo')?.insertAdjacentHTML('beforebegin',
         '<a class="btn ghost" href="#/power-systems/8/station-audio">פתרון עם קריינות והמחשות</a> ');
       const stopPodcast = stopListening;
-      // Hide the floating contents button only while it would cover this player.
-      const floating = app.querySelector('.nav-fab');
-      function avoidOverlap() {
-        if (!floating) return;
-        const area = box.getBoundingClientRect(), button = floating.getBoundingClientRect();
-        floating.style.visibility = box.open && area.top < button.bottom && area.bottom > button.top ? 'hidden' : '';
-      }
-      const watchBox = new ResizeObserver(avoidOverlap);
-      watchBox.observe(box);
-      window.addEventListener('scroll', avoidOverlap, {passive:true});
-      window.addEventListener('resize', avoidOverlap);
       let stopGuide;
       stopListening = () => {
-        watchBox.disconnect();
-        window.removeEventListener('scroll', avoidOverlap);
-        window.removeEventListener('resize', avoidOverlap);
         stopGuide?.();
         stopPodcast?.();
       };
@@ -848,9 +834,10 @@
     if (questionLoads.size || listeningReady) {
       const hash = location.hash;
       const pending = Promise.all([listeningReady, ...questionLoads.values()]);
-      // The player sits above the exams and already has native controls.
-      // Other anchors need the scans and player to occupy their final space.
-      if (place && place !== intro?.id && !['podcast', 'illustrations', 'video-preview'].includes(place)) await pending;
+      // Apply a linked part/time immediately so delayed scans cannot undo a manual seek.
+      const opensPodcast = ['podcast', 'illustrations', 'video-preview'].includes(place) ||
+        (parts.length && !lesson.listening && place?.startsWith('podcast-'));
+      if (place && place !== intro?.id && !opensPodcast) await pending;
       if (!root.isConnected || hash !== location.hash) return;
     }
     goToPlace(place);
@@ -1153,7 +1140,21 @@
   // they stopped are kept for the list of lessons.
   function followReader(topic, lesson) {
     const key = lessonKey(topic, lesson);
-    const fabText = app.querySelector('.nav-fab .fab-text');
+    const floating = app.querySelector('.nav-fab');
+    const fabText = floating.querySelector('.fab-text');
+    const podcast = app.querySelector('#podcast.podcast');
+    const speeds = podcast?.querySelector('.speeds');
+    const station = app.querySelector('#station-audio');
+    // Keep the floating contents button out of the way of the media controls.
+    function avoidOverlap() {
+      const button = floating.getBoundingClientRect();
+      const overlaps = area => area.top < button.bottom && area.bottom > button.top;
+      const coversPodcast = speeds && overlaps({
+        top: speeds.getBoundingClientRect().top,
+        bottom: podcast.getBoundingClientRect().bottom
+      });
+      floating.style.visibility = coversPodcast || (station?.open && overlaps(station.getBoundingClientRect())) ? 'hidden' : '';
+    }
     const sheet = document.getElementById('toc-sheet');
     const marks = [...sheet.querySelectorAll('.sl-item')]
       .map(a => ({ a, id: a.dataset.id, el: document.getElementById(a.dataset.id), title: a.querySelector('.sl-title').textContent, section: a.classList.contains('section') }))
@@ -1170,6 +1171,7 @@
     }
     function update() {
       ticking = false;
+      if (podcast || station) avoidOverlap();
       const line = header.offsetHeight + Math.min(160, window.innerHeight * 0.3);
       let cur = marks[0];
       for (const m of marks) { if (m.el.getBoundingClientRect().top <= line) cur = m; else break; }
@@ -1187,9 +1189,13 @@
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    const watchPlayers = (podcast || station) && new ResizeObserver(onScroll);
+    if (podcast) watchPlayers.observe(podcast);
+    if (station) watchPlayers.observe(station);
     paintRead();
     update();
     stopFollowing = () => {
+      watchPlayers?.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
@@ -1406,6 +1412,12 @@
       el.querySelectorAll('.speed').forEach(b => b.classList.toggle('on', Number(b.dataset.speed) === s));
     };
     setSpeed(load('speed') || 1);
+    // Exams mount the same controls with their own question viewer.
+    if (el.id !== 'network-listening') {
+      import('./podcast/playback.mjs?v=1').then(({playbackControls}) => {
+        if (el.isConnected) playbackControls(audio, catalog.site.playback);
+      }).catch(error => console.warn('Native audio controls in use', error));
+    }
 
     // each part remembers where the last listen stopped; a lesson with parts also remembers which part
     const posKey = i => parts.length > 1 ? `pos.${key}.${i}` : `pos.${key}`;

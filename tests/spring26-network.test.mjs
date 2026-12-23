@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
+import {playbackControls} from '../assets/podcast/playback.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const source=read('assets/podcast/spring26-network.mjs');
 const {starts,script,diagram}=runInNewContext(source.slice(source.indexOf('const sections='),source.indexOf('function mark('))+';({starts,script,diagram})');
@@ -30,22 +31,64 @@ test('All recorded exam lessons use the shared playback controls',()=>{
  const loaders=[...app.matchAll(/'([\d-]+(?:spring|summer)-[ab]-(?:reform-)?\d+)': async \(\) => narratedNetwork/g)].map(m=>m[1]);
  const audioFiles=JSON.parse(read('content/catalog.json')).examLessons.filter(l=>/^(?:2026-(?:spring|summer)-[ab]|2023-(?:spring-b|summer-[ab])|2024-spring-[ab]|2024-summer-[ab](?:-reform)?|2025-summer-[ab]|2025-spring-[ab](?:-reform)?)-\d+$/.test(l.id)).map(l=>l.id);
  assert.deepEqual(loaders.sort(),audioFiles.sort());
- assert.equal(JSON.parse(read('content/catalog.json')).site.examSkipSeconds,10);
+ assert.equal(JSON.parse(read('content/catalog.json')).site.playback.skipSeconds,10);
 });
 
-test('Exam controls skip media seconds, follow native playback and keep the question in sync',async()=>{
+function playerFixture(){
  const node=()=>({children:[],style:{setProperty(k,v){this[k]=v}},append(...children){this.children.push(...children)},setAttribute(k,v){this[k]=v}});
  const parent=node();
  const audio=Object.assign(new EventTarget(),{
-  controls:true,currentTime:0,duration:NaN,paused:true,ended:false,playbackRate:2,parentElement:parent,
+  controls:true,currentTime:0,duration:NaN,paused:true,ended:false,playbackRate:2,parentElement:parent,ownerDocument:{createElement:node},
   pause(){this.paused=true;this.dispatchEvent(new Event('pause'))},
   async play(){this.paused=false;this.ended=false;this.dispatchEvent(new Event('play'))}
  });
+ return {audio,parent};
+}
+
+test('Lesson controls follow the active recording and discard an unfinished drag between parts',()=>{
+ const {audio,parent}=playerFixture();
+ const {playback}=JSON.parse(read('content/catalog.json')).site;
+ audio.duration=1139;
+ audio.currentTime=209;
+ playbackControls(audio,playback);
+ const [bar,row]=parent.children;
+ const [elapsed,slider,total]=bar.children;
+ assert.equal(audio.controls,false);
+ assert.equal(row.children.length,3);
+ const [back,toggle,forward]=row.children;
+ assert.deepEqual(row.children.map(b=>b.textContent),['אחורה 10 שניות','המשך','קדימה 10 שניות']);
+ assert.equal(elapsed.textContent,'3:29');
+ assert.equal(total.textContent,'18:59');
+ slider.value='550';
+ slider.oninput();
+ audio.duration=NaN;
+ audio.currentTime=0;
+ audio.dispatchEvent(new Event('emptied'));
+ assert.ok(slider.disabled && back.disabled && forward.disabled);
+ assert.equal(total.textContent,'--:--');
+ audio.duration=91.5;
+ audio.currentTime=16;
+ audio.dispatchEvent(new Event('loadedmetadata'));
+ slider.ontouchend();
+ assert.equal(audio.currentTime,16);
+ assert.equal(slider.value,'16');
+ assert.equal(total.textContent,'1:31');
+ assert.equal(elapsed.textContent,'0:16');
+ assert.ok(!slider.disabled && !back.disabled && !forward.disabled);
+ forward.onclick();
+ assert.equal(audio.currentTime,26);
+ assert.equal(audio.playbackRate,2);
+ assert.equal(toggle.textContent,'המשך');
+ assert.equal(parent.children.length,2);
+});
+
+test('Exam controls skip media seconds, follow native playback and keep the question in sync',async()=>{
+ const {audio,parent}=playerFixture();
  const cues=[[0,'exam26','first'],[10,'exam26','second'],[20,'exam26','third']];
  let markArgs,reviewed=false;
  const viewer={};
  const controls=runInNewContext(source.slice(source.indexOf('export function controls')).replace('export function','function')+';controls',{
-  document:{createElement:node},
+  playbackControls,
   locate:(rows,time)=>rows.reduce((last,r,i)=>r[0]<=time?i:last,0),
   openQuestion:()=>viewer
  });
@@ -58,7 +101,7 @@ test('Exam controls skip media seconds, follow native playback and keep the ques
  assert.equal(audio.controls,false);
  assert.equal(bar.dir,'ltr');
  assert.equal(slider.type,'range');
- assert.equal(slider['aria-label'],site.examSeekLabel);
+ assert.equal(slider['aria-label'],site.playback.seekLabel);
  assert.ok(slider.disabled);
  assert.equal(total.textContent,'--:--');
  const buttons=row.children;
