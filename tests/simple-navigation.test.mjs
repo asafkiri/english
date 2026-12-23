@@ -47,7 +47,7 @@ test('the printable AutoCAD guide opens directly from both folders and Hebrew se
     assert.equal(source.split(`href="${prefix}${guide.file}"`).length, 2);
     assert.ok(source.includes(guide.title));
   }
-  for (const query of ['חוברת עזר למבחן', 'דף עזר באוטוקאד', 'מבחן AutoCAD', 'פקודות להדפסה', 'קיצורים באוטוקד', 'הדפסה מהירה', 'הדפסה מהירה באוטוקאד', 'מדריך מצולם לאוטוקאד', 'צילומי מסך AutoCAD', 'הגדרות התחלה באוטוקאד', 'הגדרות הצמדה למבחן', 'מיקום הכפתורים באוטוקאד']) {
+  for (const query of ['חוברת עזר למבחן', 'דף עזר באוטוקאד', 'מבחן AutoCAD', 'פקודות להדפסה', 'קיצורים באוטוקד', 'הדפסה מהירה', 'הדפסה מהירה באוטוקאד', 'מדריך מצולם לאוטוקאד', 'צילומי מסך AutoCAD', 'הגדרות התחלה באוטוקאד', 'הגדרות הצמדה למבחן', 'מיקום הכפתורים באוטוקאד', 'שרטוט מטרי חדש למבחן', 'פתיחת טמפלט באוטוקאד', 'חוברת Metric']) {
     assert.equal(find(query)[0], guide.file, query);
   }
   for (const query of ['מבחנים לפי נושאים', 'פקודות אוטוקאד', 'תרגול שרטוט']) {
