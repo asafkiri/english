@@ -151,6 +151,31 @@ figcaption{font-size:11.25pt;line-height:1.26}
 #p1 .result .split{margin-top:0}
 #p1 .note a{font-weight:640;text-decoration:underline;text-underline-offset:2px}
 #p1 .credit a{font-size:9.8pt}
+#p2 .deskwin{display:grid;grid-template-columns:1fr 43mm 1fr 24mm;gap:3mm;align-items:center;margin-top:2.4mm}
+#p2 .deskwin .field{padding:0}
+#p2 .deskwin .field:nth-of-type(2){border-right:1px solid var(--rule);padding-right:3mm}
+.class-detail{display:block;width:100%;direction:ltr;border:1px solid var(--rule)}
+.class-detail text{font-family:Rubik,Arial;font-weight:515}
+.class-detail text[font-size="13"]{font-size:15px}
+.class-detail rect[stroke="#ffb22e"]{stroke:var(--accent)}
+#p2 .files{display:grid;grid-template-columns:79mm 1fr;align-items:center;gap:1.7mm 4mm;margin-top:2mm}
+#p2 .files .field{padding:0}
+#p2 .files .field~.field{border-top:1px solid #d1dadc;padding-top:1mm}
+.class-detail .step{fill:white;text-anchor:middle;font-size:18px;font-weight:700}
+.class-detail .target{stroke:var(--accent);stroke-width:2.5px;fill:none}
+#p2 section{margin-block:.8mm}
+#p2 .field{line-height:1.27;padding-block:1.65mm}
+#p2 .savekey{display:grid;grid-template-columns:1fr 48mm;gap:3mm;align-items:center;margin-top:1.7mm}
+#p2 .savekey .field{padding:0}
+#p2 .credit a{font-size:9.6pt}
+#p16 section{margin-block:.7mm}
+#p16 .split{margin-top:1.6mm}
+#p16 .field{padding-block:1.3mm;line-height:1.24}
+#p16 .course-picker{font-size:11.5pt;line-height:1.26}
+#p16 .course-picker p{margin:1.4mm 0 0}
+#p16 .course-picker p:first-child{margin-top:0}
+#p16 .course-picker .class-detail{width:100%}
+#p16 .credit a{font-size:9.8pt}
 #p3 .split{margin-top:3mm}
 #p3 .zoom{width:82mm;margin:1.2mm auto 2mm}
 #p3 .field{padding-block:1.9mm}
@@ -170,6 +195,7 @@ figcaption{font-size:11.25pt;line-height:1.26}
 </style>
 <body>
 <script type="module">
+import {explorer} from '../assets/apartment-sim/workshop-windows.mjs';
 import {commands,axesSymbol} from '../assets/autocad.mjs';
 import {basicSymbols} from '../assets/apartment-sim/basic-guides.mjs';
 import {classSymbols} from '../assets/command-learning.mjs';
@@ -193,7 +219,7 @@ const topics=[
   ['פתיחה','שרטוט מטרי חדש'],['טמפלט','טמפלט ושמירת עותק'],['הגדרות','כניסה להגדרות'],['סימון','סימון הצמדות'],['מפתח','מפתח וקיצורים'],
   ['בחירה','בחירה והצמדות'],['קווים','קווים וזוויות'],['קשתות','מעגלים ופינות'],['עריכה','חיתוך ומתיחה'],
   ['התאמה','סיבוב ויישור'],['תפריטים','איתור כפתורים'],['שכפול','שכפול והעתקה'],['מערכים','הגדרת מערכים'],
-  ['בלוקים','שכבות ובלוקים'],['שכבות','ניהול שכבות'],['הצבה','הצבת בלוק'],['גודל','שינוי גודל בלוק'],
+  ['בלוקים','שכבות ובלוקים'],['שכבות','ניהול שכבות'],['הצבה','בלוקים מוכנים'],['גודל','שינוי גודל בלוק'],
   ['מידות','מידות וכיתוב'],['מילוי','מילוי ופתחים'],['הדפסה','הדפסה מהירה'],['שמירה','שמירת [PDF]']
 ];
 const num=n=>String(n).padStart(2,'0');
@@ -245,7 +271,7 @@ const photos={
   'array-menu': [926,246,'https://www.educba.com/polar-array-in-autocad/','jpg'],
   // Original discussion: https://forums.autodesk.com/t5/autodesk-community-tips-autocad/autocad-101-tip-amp-trick-006-we-want-a-boundary/ta-p/11795748
   'hatch-menu': [587,413,'https://forums.autodesk.com/t5/image/serverpage/image-id/1184104iF9DD201DB0D09157?v=v2'],
-  open: [644, 507, 'https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/files/acd_foundations_main2/ACD_FOUNDATIONS_MAIN2A.html'],
+  desktop: [1280,720,'https://brownb315.weebly.com/file-mgmt--class-folders.html','jpg'],
   save: [644, 507, 'https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/files/acd_foundations_main2/ACD_FOUNDATIONS_MAIN2A.html'],
   bar: [716, 28, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-DidYouKnow/files/GUID-0E4DE630-C2D9-4C0B-889B-16774D8AB1EE.htm'],
   snap: [476, 464, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-Core/files/GUID-50383F73-4F23-4F70-B4FC-52D5748D80AF.htm'],
@@ -291,7 +317,7 @@ const turnTo=(n,s)=>'<a href="#p'+n+'">'+fmt(s)+'</a>';
 const onMap=label=>label+'<a class="map-link" href="#p11">מיקום הכפתור בעמ׳ 11</a>';
 
 page(1,'פתיחת AutoCAD ושרטוט חדש',
-  note('*מתחילים בשרטוט ריק?* מבצעים את חמש הפעולות כאן. אם קיבלתם *טמפלט חשמל*, '+turnTo(2,'עוברים ישר לעמוד 2.'))+
+  note('*סדר העבודה בכיתה*  ·  פותחים שרטוט מטרי, עוברים לשולחן העבודה '+turnTo(2,'ופותחים את טמפלט החשמל בעמ׳ 2.'))+
   part('פותחים שרטוט חדש','[A › New › Drawing]',
     split(71,
       field(1,'פותחים את [AutoCAD]. לוחצים על ה־[A] האדום *למעלה משמאל*.')+
@@ -320,37 +346,57 @@ page(1,'פתיחת AutoCAD ושרטוט חדש',
         [5,74,124,[[110,110,318,28]],'M89 124H110']
       ],15)))+
   '<div class="result">'+split(119,
-    fmt('*איך יודעים שהצלחנו?* מופיעה לשונית שרטוט חדש, למשל [Drawing1], עם שטח שרטוט ריק. ')+turnTo(3,'*ממשיכים להגדרות בעמ׳ 3.*'),
+    fmt('*נפתחה לשונית חדשה?* אם מופיע שרטוט ריק כמו [Drawing1], משאירים אותו פתוח. ')+turnTo(2,'*ממשיכים לעמוד 2.*'),
     shot('ui','לשונית Drawing1 של השרטוט החדש',[23,152,325,88],[[null,0,0,[[95,155,94,28]]]],12))+'</div>'+
   refs('<a href="'+site+'new">להדגמת הפתיחה באתר</a>',['menu-new','[AutoCAD Electrical 2023 · New]'],['metric','[Metric]'],['ui','[AutoCAD · Model]']),'plus');
 
-page(2,'פתיחת הטמפלט ושמירת עותק',
-  '<div class="leadshot"><div>'+fmt('לפתיחת טמפלט קיים לוחצים על [Open] במסך [Start] או מקישים [Ctrl+O]. בסרגל *למעלה משמאל* התיקייה פותחת קובץ והדיסקט עם העיפרון שומר בשם.')+'</div>'+
-    shot('ui','הסרגל העליון משמאל, פתיחה ושמירה בשם',[0,-26,206,57],[
-      [1,92,-13,[[81,3,22,24]],'M92 -3V3'],[4,141,-13,[[130,3,22,24]],'M141 -3V3']
-    ],10)+'</div>'+
-  part('פותחים את קובץ הקורס','[Ctrl+O  ·  Select File]',
-    split(74,
-      field(1,'*מיקום הקובץ*<br>ב־[Look in] בוחרים [This PC]|[Shared (Y:)]|תיקיית הקורס.')+
-      field(2,'*בחירת הטמפלט*<br>בוחרים *טמפלט חשמל* מסוג [DWG]. בתיקייה נמצאים גם המקרא וקובץ הבלוקים.')+
-      field(3,'*פתיחה*<br>לוחצים [Open]. גם אם [Model] ריק, בודקים ברשימת השכבות ששכבות הקורס נטענו.'),
-      shot('open','בחירת כונן ותיקייה, בחירת קובץ ולחיצה על Open',null,[
-        [1,48,50,[[127,36,251,28]],'M70 50H77'],
-        [2,418,213,[[122,197,258,32]],'M380 213H398'],
-        [3,590,404,[[549,440,68,27]],'M590 425V440']
+// These are details from the lesson 4 simulation, separate from the real UI photos.
+function classDetail(step,view,description){
+  const art=explorer(step,3).body.replaceAll('wall','class-wall-'+step);
+  const [cx,cy]=[[0,0],[510,460],[616,259],[626,346]][step];
+  const typeMark=step===3?'<rect class="target" x="768" y="332" width="91" height="28"/>':'';
+  return '<svg class="class-detail" viewBox="'+view+'" role="img" aria-label="'+description+'">'+art+typeMark+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="15" fill="var(--accent)" stroke="white" stroke-width="2"/>'+
+    '<text class="step" x="'+cx+'" y="'+(cy+6)+'">'+(step+2)+'</text></svg>';
+}
+
+page(2,'פתיחת הטמפלט ושמירת עותק פרטי',
+  part('חוזרים לשולחן העבודה','[AutoCAD  ›  Windows]',
+    '<div class="deskwin">'+
+      field(1,'*ממזערים את התוכנה*<br>לוחצים על המינוס למעלה מימין.')+
+      shot('ui','כפתור המזעור בחלק העליון של חלון התוכנה',[1421,-35,179,66],[
+        [1,1484,-18,[[1465,2,38,26]],'M1484 -6V2']
+      ],13)+
+      field(2,'*בשולחן העבודה*<br>לוחצים פעמיים על [This PC].')+
+      shot('desktop','סמל המחשב בשולחן העבודה של Windows',[0,0,440,400],[
+        [2,369,190,[[18,27,280,354]],'M298 190H315']
+      ],55)+'</div>')+
+  part('פותחים מכונן השיתוף','איורי הכוננים והקבצים משיעור 4',
+    '<div class="files">'+
+      field(3,'תחת [Network locations] לוחצים פעמיים על [Shared (Y:)].')+
+      classDetail(1,'313 410 442 87','כונן השיתוף Y משמאל והכונן הפרטי Z מימין')+
+      field(4,'פותחים בלחיצה כפולה את *תיקיית המרצה*.')+
+      classDetail(2,'311 237 354 44','תיקיית הקורס בכונן המשותף')+
+      field(5,'בודקים שבעמודת [Type] כתוב [DWG File]. לוחצים פעמיים על *טמפלט חשמל*.')+
+      classDetail(3,'309 300 566 92','השורה המסומנת היא טמפלט חשמל מסוג DWG')+'</div>')+
+  note('*לפני השמירה*  ·  בודקים שהלשונית הפעילה היא *טמפלט חשמל*. [Drawing1] הוא השרטוט הריק מעמ׳ 1.')+
+  part('שומרים עותק בכונן הפרטי','[Save As  ·  Ctrl+Shift+S]',
+    '<div class="savekey">'+
+      field(6,'לוחצים על *הדיסקט עם העיפרון* למעלה משמאל או מקישים [Ctrl+Shift+S]. בצילום למטה מופיעים שמות לדוגמה.')+
+      shot('ui','כפתור שמירה בשם בסרגל העליון של AutoCAD',[3,-28,185,59],[
+        [6,141,-14,[[130,3,22,24]],'M141 -4V3']
+      ],11)+'</div>'+
+    split(82,
+      field(7,'*כונן פרטי*<br>ב־[Save in] בוחרים [This PC] ואז [Private (Z:)]. בכיתה כתוב [Privte].')+
+      field(8,'*שם וסוג הקובץ*<br>ב־[File name] מקלידים שם אישי. ב־[Files of type] בוחרים<br>[AutoCAD 2018 Drawing (&#42;.dwg)].')+
+      field(9,'*שמירה ובדיקה*<br>לוחצים [Save]. מוודאים ששם העותק מופיע בכותרת. מעכשיו שומרים ב־[Ctrl+S].'),
+      shot('save','חלון שמירה בשם. המיקום ושם הקובץ בצילום הם דוגמאות',null,[
+        [7,48,50,[[127,36,251,28]],'M70 50H77'],
+        [8,99,466,[[126,438,424,60]],'M120 466H126'],
+        [9,603,405,[[551,440,83,27]],'M603 426V440']
       ],22)))+
-  note('*בצילומים מופיעים שמות לדוגמה.* במחשב הכיתה פותחים מכונן [Y:] ושומרים עותק בכונן [Z:].')+
-  part('שומרים עותק לפני השרטוט','[Ctrl+Shift+S  ·  Save Drawing As]',
-    split(74,
-      field(4,'*הכונן האישי*<br>מקישים [Ctrl+Shift+S]. ב־[Save in] בוחרים [This PC] ופותחים את [Privte (Z:)].')+
-      field(5,'*שם וסוג הקובץ*<br>ב־[File name] מקלידים שם חדש לפי ההנחיות. ב־[Files of type] בוחרים [AutoCAD 2018 Drawing] עם סיומת [DWG].')+
-      field(6,'*אישור ובדיקה*<br>לוחצים [Save] ובודקים ששם העותק מופיע בלשונית השרטוט. מכאן שומרים ב־[Ctrl+S].'),
-      shot('save','שמירת עותק של השרטוט בשם חדש ובסוג קובץ DWG',null,[
-        [4,48,50,[[127,36,251,28]],'M70 50H77'],
-        [5,99,466,[[126,438,424,60]],'M120 466H126'],
-        [6,603,405,[[551,440,83,27]],'M603 426V440']
-      ],22)))+
-  refs(turnTo(3,'*הגדרות התחלה בעמ׳ 3*')+' · '+turnTo(5,'מפתח הפעולות בעמ׳ 5'),['ui','[Autodesk · AutoCAD]'],['open','חלונות הקבצים']),'plus');
+  note('*<a href="https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Drawing-file-is-write-protected-when-trying-to-save-a-drawing.html">הגנה מכתיבה?</a>* [Drawing file is write protected.] לוחצים [OK]|[Save As]|[Z:]|שם חדש.')+
+  refs(turnTo(3,'*להגדרות בעמ׳ 3*')+' · '+turnTo(16,'*לבלוקים מוכנים בעמ׳ 16*')+' · <a href="'+site+'class-template">הדגמת הכיתה</a>',['ui','[AutoCAD]'],['desktop','[This PC]'],['save','[Save As]']),'plus');
 
 page(3,'איך מגיעים להגדרות ההצמדה?',
   '<div class="shortcut"><strong>קיצור במקלדת</strong><div>'+fmt('[Esc] פעמיים|מקלידים בשורת הפקודה <kbd>OSNAP</kbd>|<kbd>Enter</kbd>')+'</div>'+turnTo(4,'*לעמ׳ 4*')+'</div>'+
@@ -414,8 +460,8 @@ page(5,'מפתח פעולות וקיצורים',
     '<div class="toc">'+topics.map(([,title],i)=>turnTo(i+1,'<b>'+num(i+1)+'</b>'+title)).join('')+'</div>')+
   part('קבצים במחשב הכיתה',turnTo(2,'לפתיחת הטמפלט ולשמירה בעמ׳ 2'),
     row('new','שרטוט ריק','New','Ctrl+N','[A › New › Drawing]|חץ ליד [Open]|[Open with no Template - Metric]. '+turnTo(1,'לצילום בעמ׳ 1.'))+
-    row('open class-template shared-drive','פתיחת תבנית','Open','Ctrl+O','[Shared (Y:)]|תיקיית הקורס|טמפלט חשמל|[Open].')+
-    row('save-as','שמירה בשם','Save As','Ctrl+Shift+S','[Privte (Z:)]|שם חדש|[AutoCAD 2018 Drawing]|[Save].')+
+    row('open class-template shared-drive','פתיחת תבנית','Open','Ctrl+O','[This PC]|[Shared (Y:)]|תיקיית המרצה|*טמפלט חשמל*.')+
+    row('save-as','שמירה בשם','Save As','Ctrl+Shift+S','[Private (Z:)]|שם חדש|[AutoCAD 2018 Drawing]|[Save].')+
     row('save','שמירה שוטפת','Save','Ctrl+S','שומרים אחרי כל חלק. בסוף שומרים גם [PDF] לפי <a href="#p20">עמ׳ [20–21]</a>.'))+
   part('עכבר ומקלדת','[Command Line]',
     row('zoom-pan','ניווט בשרטוט','Zoom / Pan','','גלילה מקרבת ומרחיקה סביב הסמן. גרירת גלגלת לחוצה מזיזה את המבט. *לחיצה כפולה בגלגלת* מציגה את כל השרטוט.')+
@@ -668,31 +714,39 @@ page(15,'שכבות · יצירה, בחירה ותצוגה',
       ],14)))+
   refs('שמות השכבות בצילום הם להמחשה. בכיתה בוחרים לפי הטמפלט.',['manager','[Autodesk · Layers]'],['layers','[Home]']),'plus');
 
-page(16,'הכנסת בלוק מספרייה',
-  part(onMap('בחירת ספריית בלוקים'),'[Home › Block › Insert]',
-    split(93,
-      field(1,'פותחים את החץ של [Insert]. לספרייה חיצונית בוחרים [Blocks from Libraries].')+
-      field(2,'בחלונית הבלוקים לוחצים על הלשונית האנכית [Libraries] בצד שמאל.')+
-      field(3,'לוחצים על סמל הספרים עם התיקייה|[Shared (Y:)]|תיקיית הקורס|[BLOCKS]. בוחרים תיקייה או קובץ [DWG]|[Open].'),
+// Highlight the course folder and the separate sample DWG using the lesson 4 file list.
+const filesArt=explorer(3,5).body.replaceAll('wall','school-files');
+page(16,'בלוקים מוכנים וסמלי חשמל',
+  part('מה פותחים ליד טמפלט חשמל?','איור מתיקיית הקורס בשיעור 4',
+    '<div class="course-picker">'+split(103,
+      '<p>'+fmt('אחרי שמירת העותק ב־[Z:] חוזרים לתיקיית המרצה ב־[Shared (Y:)] לפי '+turnTo(2,'*עמ׳ 2.*'))+'</p>'+
+      '<p>'+fmt('*תיקיית [BLOCKS]*  ·  מתוך השרטוט הפרטי פותחים את הספרייה לפי השלבים למטה.')+'</p>'+
+      '<p>'+fmt('*קובץ דוגמאות לבלוקים חשמל*  ·  פותחים בלחיצה כפולה. גם במצב [Read Only] אפשר להעתיק ממנו.')+'</p>',
+      '<svg class="class-detail" viewBox="306 236 332 190" role="img" aria-label="תיקיית BLOCKS בשורה העליונה וקובץ דוגמאות לבלוקים חשמל בשורה התחתונה">'+
+        filesArt+'<rect class="target" x="321" y="245" width="277" height="28"/></svg>')+'</div>')+
+  note('*להעתקת פרט מקובץ הדוגמאות*  ·  בוחרים את הסמל|[Ctrl+C]|עוברים ללשונית העותק הפרטי ב־[Model]|[Ctrl+V]|לוחצים במקום הרצוי. '+turnTo(12,'להעתקה עם נקודת בסיס ראו עמ׳ 12.'))+
+  part(onMap('פתיחת תיקיית BLOCKS'),'[Home › Block › Insert]',
+    split(106,
+      field(1,'בעותק הפרטי פותחים את החץ של [Insert] ובוחרים [Blocks from Libraries].')+
+      field(2,'בחלונית [Blocks] בוחרים בלשונית [Libraries] משמאל, כמו בצילום התחתון.')+
+      field(3,'לוחצים על סמל הספרים עם התיקייה|[Shared (Y:)]|תיקיית המרצה|[BLOCKS]. בוחרים תיקיית סמלים או קובץ [DWG] ולוחצים [Open].'),
       '<div>'+shot('insert','תפריט Insert ופתיחת ספריית בלוקים',[7,0,412,268],[
         [1,218,241,[[19,228,160,27]],'M179 241H200']
       ],16)+'<div class="browse"><div>'+shot('library','הסמל לבחירת ספרייה',[10,26,145,88],[[3,128,78,[[56,62,43,34]],'M99 78H113']],14)+'</div>'+fmt('[Browse Block Libraries]')+'</div></div>'))+
-  note('*הבלוק כבר בשרטוט?* פותחים [Insert › Recent Blocks] ועוברים ללשונית [Current Drawing].')+
-  part('מגדירים את אפשרויות ההצבה','[Blocks › Options]',
-    split(102,
-      field(4,'בתחתית החלונית פותחים [Options]. מסמנים [Insertion Point] כדי לבחור את נקודת ההצבה בשרטוט.')+
-      field(5,'מסמנים [Rotation] אם רוצים לקבוע את הזווית בהצבה. לשינוי הגודל ראו '+turnTo(17,'*עמוד 17*.'))+
-      field(6,'לרצף הצבות מסמנים [Repeat Placement]. כדי לשמור את הסמל כבלוק משאירים את [Explode] כבוי.')+
-      field(7,'לוחצים על אריח הבלוק *בלי לגרור*. מצמידים את נקודת הבסיס ליעד ולוחצים. לבקשת זווית מקלידים ערך|[Enter].'),
-      shot('palette','הלשוניות, אריח לבחירת סמל ואפשרויות ההצבה',[-36,0,390,515],[
+  part('בוחרים סמל ומציבים בשרטוט','[Blocks › Options]',
+    split(108,
+      field(4,'פותחים [Options] למטה. מסמנים [Insertion Point] לבחירת נקודת ההצבה.')+
+      field(5,'לסיבוב מסמנים [Rotation]. לשינוי גודל ראו '+turnTo(17,'*עמ׳ 17*.'))+
+      field(6,'להצבה חוזרת מסמנים [Repeat Placement]. משאירים [Explode] כבוי כדי שהסמל יישאר בלוק.')+
+      field(7,'לוחצים על תמונת הסמל *בלי לגרור*. מצמידים לנקודת היעד ולוחצים. אם נדרשת זווית מקלידים ערך|[Enter]. לסיום [Esc].'),
+      shot('palette','הלשוניות, אריח לבחירת סמל ואפשרויות ההצבה',[-36,153,390,362],[
         [2,-17,436,[[4,372,21,132]],'M-3 436H4'],
         [4,240,382,[[41,371,129,23]],'M170 382H225'],
         [5,174,431,[[41,420,102,23]],'M143 431H159'],
         [6,241,464,[[41,446,148,23]],'M189 457L226 463'],
         [7,201,181,[[135,187,48,62]],'M183 198L190 190']
       ],16)))+
-  note('*סיום הצבה* | אם סמל נוסף נצמד לסמן, לוחצים [Esc]. הבלוקים שכבר הוצבו נשארים בשרטוט.')+
-  refs('האריחים משתנים לפי הקובץ. בוחרים לפי השם והציור.',['insert','[Autodesk · Blocks]'],['library','[Libraries]']),'plus');
+  refs('<a href="'+site+'shared-drive">פתיחת קובץ הדוגמאות</a> · <a href="'+site+'class-library">בחירה מספרייה</a> · <a href="'+site+'copy-between">העתקה</a>',['insert','[Autodesk · Blocks]'],['library','[Libraries]']),'plus');
 
 page(17,'שינוי גודל בלוק בציר אחד',
   part(onMap('בלוק שכבר נמצא בשרטוט'),'[Ctrl+1  ·  Properties]',
@@ -831,7 +885,7 @@ page(21,'הדפסה מהירה · בחירה ושמירה',
           [detail('window','לחצן Window לבחירה מחדש','repeat'),'לתיקון לוחצים על [Window <] ובוחרים שוב שתי פינות.']))+'</div>'+
   part('שמירת הקובץ אחרי לחיצה על OK','[Browse for Plot File]',
     '<div class="save-panel"><div>'+
-      field(11,'*בחירת הכונן*<br>ב־[Save in] בוחרים [This PC] ולוחצים פעמיים על [Privte (Z:)].')+
+      field(11,'*בחירת הכונן*<br>ב־[Save in] בוחרים [This PC] ופותחים את הכונן הפרטי [Private (Z:)].')+
       field(12,'*שם הקובץ*<br>ב־[File name] מקלידים את השם הנדרש במבחן.')+
       field(13,'*סוג הקובץ*<br>ב־[Files of type] בודקים שמופיע [PDF (*.pdf)].')+
       field(14,'*שמירה*<br>לוחצים [Save]. פותחים את הקובץ מכונן [Z:] ובודקים אותו.')+
