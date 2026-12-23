@@ -131,6 +131,8 @@ main:focus { outline: none; }
 .sp-item:hover, .sp-item.active { background: var(--surface-2); }
 .sp-direct { border-inline-start: 3px solid var(--teal); margin-block: 3px; min-height: 44px; justify-content: center; }
 .sp-term { font-weight: 700; }
+.sp-guide { display: flex; align-items: center; gap: 6px; }
+.sp-guide [download] { flex: none; justify-content: center; min-height: 44px; font-weight: 700; }
 .sp-def, .sp-snippet { font-size: .93rem; line-height: 1.55; }
 .sp-where { font-size: .78rem; color: var(--muted); }
 .sp-empty { padding: 12px; color: var(--muted); font-size: .95rem; }
@@ -1737,6 +1739,16 @@ body:has(.bank-viewer[open]) { overflow: hidden; }
 .cmd-index h1 { margin: 4px 0; }
 .cmd-count, .cmd-learn, .cmd-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .cmd-count { margin-top: 12px; }
+.cmd-guide, .cmd-guide-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cmd-guide { width: 100%; gap: 8px 16px; }
+.cmd-guide-actions .btn { min-height: 44px; padding: 7px 15px; line-height: 1.4; }
+.cmd-guide [download], .sp-guide [download] { background: var(--teal); color: var(--surface); border-color: var(--teal); }
+.cmd-guide [download]:hover, .sp-guide [download]:is(:hover,.active) { background: var(--blue); border-color: var(--blue); }
+.cmd-results + .cmd-guide { margin-block: 10px; }
+@media (max-width: 500px) {
+  .cmd-guide-actions { width: 100%; }
+  .cmd-guide-actions .btn { flex: 1 0 auto; }
+}
 .cmd-resume, .cmd-nav a { max-width: 100%; line-height: 1.45; white-space: normal; overflow-wrap: anywhere; }
 .cmd-resume { display: inline-block; text-align: center; }
 .cmd-filter input {

@@ -35,7 +35,7 @@ test('common Hebrew queries lead straight to the lesson, audio or exam topic', (
   assert.equal(searchCommands(norm, 'איך מעתיקים ציור')[0][0], 'copy');
 });
 
-test('the printable AutoCAD guide opens directly from both folders and Hebrew search', async () => {
+test('the AutoCAD guide has separate preview and download links in both folders and is searchable', async () => {
   const drawing = courses.find(c => c.id === 'technical-drawing');
   const guide = drawing.examGuide;
   const {html} = await commandPage([], norm, drawing);
@@ -44,10 +44,15 @@ test('the printable AutoCAD guide opens directly from both folders and Hebrew se
   const pdf = readFileSync(new URL('../' + guide.file, import.meta.url));
   assert.equal(pdf.subarray(0,5).toString(), '%PDF-');
   for (const [source, prefix] of [[html, ''], [reading, '../']]) {
-    assert.equal(source.split(`href="${prefix}${guide.file}"`).length, 2);
+    const links = [...source.matchAll(/<a\b[^>]+>/g)].map(m => m[0])
+      .filter(a => a.includes(`href="${prefix}${guide.file}"`));
+    assert.equal(links.length, 2);
+    assert.equal(links.filter(a => !a.includes('download')).length, 1);
+    assert.match(guide.downloadName, /^[a-z0-9-]+\.pdf$/i);
+    assert.equal(links.filter(a => a.includes(`download="${guide.downloadName}"`)).length, 1);
     assert.ok(source.includes(guide.title));
   }
-  for (const query of ['חוברת עזר למבחן', 'דף עזר באוטוקאד', 'מבחן AutoCAD', 'פקודות להדפסה', 'קיצורים באוטוקד', 'הדפסה מהירה', 'הדפסה מהירה באוטוקאד', 'מדריך מצולם לאוטוקאד', 'צילומי מסך AutoCAD', 'הגדרות התחלה באוטוקאד', 'הגדרות הצמדה למבחן', 'מיקום הכפתורים באוטוקאד', 'שרטוט מטרי חדש למבחן', 'פתיחת טמפלט באוטוקאד', 'חוברת Metric', 'כונן פרטי באוטוקאד', 'חוברת This PC', 'טמפלט חשמל למבחן', 'חוברת Private', 'חוברת בלוקים מוכנים', 'חוברת BLOCKS', 'קובץ דוגמאות לבלוקים חשמל למבחן']) {
+  for (const query of ['חוברת עזר למבחן', 'דף עזר באוטוקאד', 'מבחן AutoCAD', 'פקודות להדפסה', 'קיצורים באוטוקד', 'הדפסה מהירה', 'הדפסה מהירה באוטוקאד', 'מדריך מצולם לאוטוקאד', 'צילומי מסך AutoCAD', 'הגדרות התחלה באוטוקאד', 'הגדרות הצמדה למבחן', 'מיקום הכפתורים באוטוקאד', 'שרטוט מטרי חדש למבחן', 'פתיחת טמפלט באוטוקאד', 'חוברת Metric', 'כונן פרטי באוטוקאד', 'חוברת This PC', 'טמפלט חשמל למבחן', 'חוברת Private', 'חוברת בלוקים מוכנים', 'חוברת BLOCKS', 'קובץ דוגמאות לבלוקים חשמל למבחן', 'הורדת חוברת אוטוקאד', 'חוברת להורדה']) {
     assert.equal(find(query)[0], guide.file, query);
   }
   for (const query of ['מבחנים לפי נושאים', 'פקודות אוטוקאד', 'תרגול שרטוט']) {

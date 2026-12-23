@@ -852,7 +852,7 @@
       : { href: '#/technical-drawing', label: 'חזרה לשיעורי השרטוט' });
     setTitle('פקודות AutoCAD');
     app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-    import('./autocad.mjs?v=class4print').then(async ({ commandPage }) => {
+    import('./autocad.mjs?v=guide-download1').then(async ({ commandPage }) => {
       const page = await commandPage(rest, norm, drawingCourse());
       if (hash !== location.hash) return;
       if (!page) return showNotFound();
@@ -1627,7 +1627,7 @@
     renderResults(raw, quick(), found, numbered ? [] : null);
     if (numbered) return;
     const entries = ensureTextIndex();
-    const commands = import('./autocad.mjs?v=class4print').then(m => m.searchCommands(norm, raw)).catch(() => []);
+    const commands = import('./autocad.mjs?v=guide-download1').then(m => m.searchCommands(norm, raw)).catch(() => []);
     const guides = showGuides ? import('./guides.mjs').then(m => m.searchGuides(norm, raw)).catch(() => []) : [];
     // Direct links must work while the longer lesson texts are still downloading.
     if (!examData) {
@@ -1642,10 +1642,17 @@
     if (run !== searchRun) return;
     renderResults(raw, quick(), found, searchText(texts, raw), extra, actions);
   }
+  // A PDF can have a preview and a download at the same URL.
+  const searchKey = link => link.hasAttribute('download') ? 'download:' + link.getAttribute('href') : link.getAttribute('href');
   function renderResults(raw, quick, found, texts, guides = [], commands = []) {
     const query = norm(raw);
-    let html = quick.map(({href, title, detail}) =>
-      `<a class="sp-item sp-direct" role="option" href="${esc(href)}"><span class="sp-term">${esc(title)}</span>${detail ? `<span class="sp-where">${esc(detail)}</span>` : ''}</a>`).join('');
+    const guide = drawingCourse()?.examGuide;
+    let html = quick.map(({href, title, detail}) => {
+      const item = `<a class="sp-item sp-direct" role="option" href="${esc(href)}"><span class="sp-term">${esc(title)}</span>${detail ? `<span class="sp-where">${esc(detail)}</span>` : ''}</a>`;
+      if (href !== guide?.file) return item;
+      return `<div class="sp-guide" role="group" aria-label="${esc(title)}">${item}
+        <a class="sp-item" role="option" href="${esc(href)}" download="${esc(guide.downloadName)}" aria-label="הורדת ${esc(title)} כקובץ PDF">הורדה</a></div>`;
+    }).join('');
     const folderMatch = query.length >= 2 && ['פקודות AutoCAD', 'פקודות אוטוקאד', 'פעולות אוטוקד', 'פעולות AutoCAD']
       .some(label => norm(label).includes(query));
     if (folderMatch || commands.length) {
@@ -1678,16 +1685,17 @@
         : `<div class="sp-empty">לא נמצא ״${esc(raw.trim())}״. אפשר לנסות מילה קצרה יותר, או מילה אחרת.</div>`;
     }
     const same = searchPanel.dataset.query === raw && !searchPanel.hidden;
-    const selected = same && searchPanel.querySelector('.active')?.getAttribute('href');
+    const current = same && searchPanel.querySelector('.active');
+    const selected = current && searchKey(current);
     const scroll = same ? searchPanel.scrollTop : 0;
     searchPanel.dataset.query = raw;
     searchPanel.innerHTML = html;
     const seen = new Set();
     for (const link of searchPanel.querySelectorAll('.sp-item')) {
-      const href = link.getAttribute('href');
+      const key = searchKey(link);
       // Separate concepts can share a paragraph. Keep both definitions searchable.
-      if (seen.has(href) && !link.querySelector('.sp-def')) link.remove();
-      seen.add(href);
+      if (seen.has(key) && !link.querySelector('.sp-def')) link.remove();
+      seen.add(key);
     }
     for (const group of searchPanel.querySelectorAll('.sp-group')) {
       if (!group.nextElementSibling?.matches('.sp-item')) group.remove();
@@ -1697,7 +1705,7 @@
     searchInput.setAttribute('aria-expanded', 'true');
     searchPanel.scrollTop = scroll;
     const items = [...searchPanel.querySelectorAll('.sp-item')];
-    active = items.findIndex(it => it.getAttribute('href') === selected);
+    active = items.findIndex(it => searchKey(it) === selected);
     if (active >= 0) items[active].classList.add('active');
   }
   function closeSearch() {
@@ -1706,10 +1714,12 @@
     searchInput.setAttribute('aria-expanded', 'false');
     active = -1;
   }
-  function go(href) {
+  function go(link) {
+    const href = link.getAttribute('href');
     closeSearch();
     searchInput.value = '';
     searchInput.blur();
+    if (link.hasAttribute('download')) return;
     if (href === drawingCourse()?.examGuide?.file) return location.assign(href);
     if (location.hash === href) route(); else location.hash = href;
   }
@@ -1732,7 +1742,7 @@
       items[active].scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Enter') {
       const it = items[active >= 0 ? active : 0];
-      if (it) { e.preventDefault(); go(it.getAttribute('href')); }
+      if (it) { e.preventDefault(); it.click(); }
     } else if (e.key === 'Escape') {
       closeSearch();
       searchInput.blur();
@@ -1740,7 +1750,9 @@
   });
   searchPanel.addEventListener('click', e => {
     const a = e.target.closest('a');
-    if (a) { e.preventDefault(); go(a.getAttribute('href')); }
+    if (!a) return;
+    if (!a.hasAttribute('download')) e.preventDefault();
+    go(a);
   });
   document.addEventListener('click', e => {
     if (!e.target.closest('.search')) closeSearch();
