@@ -2483,7 +2483,7 @@ body:has(.ls-mini:not([hidden])) .fab-text { clip-path: inset(50%); position: ab
   html:has(.nt-player[open]) { overflow:visible; }
 }
 
-/* The podcast uses the same native audio controls in both display modes. */
+/* Shared podcast and exam display modes. */
 .pod-art { margin-bottom:10px; background:#091827; color:#f3fafc; padding:10px; border-radius:16px; text-align:center }
 .pod-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; color:#b7dae3 }
 .pod-size, .pod-jump, .pod-art [data-retry] { height:40px; background:#112a3f; color:inherit; border:1px solid #284358; border-radius:10px; font:inherit; font-size:.94rem; cursor:pointer }
@@ -2518,9 +2518,21 @@ html.pod-open, .pod-open body { overflow:hidden }
 .pod-wide .pod-drawing { max-height:calc(100dvh - 360px) }
 .pod-wide .speeds { justify-content:center; gap:5px }
 .pod-wide .speeds-label { color:#b7dae3 }
+#network-listening audio:not([controls]) { display:none }
+.exam-timeline {
+  width:min(100%,32rem); margin:2px auto 0; font-size:.92rem; font-weight:500;
+  color:var(--text); line-height:1; white-space:nowrap;
+}
+.exam-timeline span { min-width:4.8ch; text-align:center }
+.exam-timeline input { height:44px; touch-action:pan-y; direction:ltr }
+.exam-timeline input:disabled { cursor:default; opacity:.55 }
+.exam-timeline input::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px }
+.exam-timeline input::-moz-range-thumb { width:20px; height:20px }
+.pod-wide .exam-timeline { --teal:#62e3d0; --border:#44647e; color:#e4f5ff }
+.pod-wide .exam-timeline input:focus-visible { outline-color:var(--teal) }
 .exam-narration-controls {
   display:grid; grid-template-columns:1fr 1fr 1fr 1.35fr; gap:6px;
-  width:min(100%,32rem); margin:8px auto 0;
+  width:min(100%,32rem); margin:0 auto;
 }
 .exam-narration-controls .btn {
   min-width:0; min-height:46px; padding:4px; border-color:var(--border);

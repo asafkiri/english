@@ -2,6 +2,7 @@
   "site": {
     "title": "הלימודים שלי",
     "examSkipSeconds": 10,
+    "examSeekLabel": "מיקום בשיעור המוקלט",
     "tagline": "הסיכומים מסודרים לפי נושאים ושיעורים, עם שאלות הבנה וחיפוש מושגים."
   },
   "examResources": [

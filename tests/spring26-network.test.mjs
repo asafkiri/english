@@ -34,10 +34,10 @@ test('All recorded exam lessons use the shared playback controls',()=>{
 });
 
 test('Exam controls skip media seconds, follow native playback and keep the question in sync',async()=>{
- const node=()=>({children:[],append(...children){this.children.push(...children)},setAttribute(k,v){this[k]=v}});
+ const node=()=>({children:[],style:{setProperty(k,v){this[k]=v}},append(...children){this.children.push(...children)},setAttribute(k,v){this[k]=v}});
  const parent=node();
  const audio=Object.assign(new EventTarget(),{
-  currentTime:0,duration:NaN,paused:true,ended:false,playbackRate:2,parentElement:parent,
+  controls:true,currentTime:0,duration:NaN,paused:true,ended:false,playbackRate:2,parentElement:parent,
   pause(){this.paused=true;this.dispatchEvent(new Event('pause'))},
   async play(){this.paused=false;this.ended=false;this.dispatchEvent(new Event('play'))}
  });
@@ -50,15 +50,33 @@ test('Exam controls skip media seconds, follow native playback and keep the ques
   openQuestion:()=>viewer
  });
  const track={cues,markPaper:(v,id)=>markArgs=[v,id],review:()=>{reviewed=true}};
- controls({querySelector:()=>audio},{},track);
+ const site=JSON.parse(read('content/catalog.json')).site;
+ controls({querySelector:()=>audio},{},track,site);
  assert.equal(reviewed,true);
- const buttons=parent.children[0].children;
+ const [bar,row]=parent.children;
+ const [elapsed,slider,total]=bar.children;
+ assert.equal(audio.controls,false);
+ assert.equal(bar.dir,'ltr');
+ assert.equal(slider.type,'range');
+ assert.equal(slider['aria-label'],site.examSeekLabel);
+ assert.ok(slider.disabled);
+ assert.equal(total.textContent,'--:--');
+ const buttons=row.children;
  const [back,toggle,forward,paper]=buttons;
  assert.deepEqual(buttons.map(b=>b.textContent),['אחורה 10 שניות','הפעל','קדימה 10 שניות','השאלה המלאה']);
  assert.ok(back.disabled && forward.disabled);
  audio.duration=32.5;
  audio.dispatchEvent(new Event('loadedmetadata'));
- assert.ok(!back.disabled && !forward.disabled);
+ assert.ok(!back.disabled && !forward.disabled && !slider.disabled);
+ assert.equal(total.textContent,'0:32');
+ assert.equal(slider.max,'33');
+ slider.value='12';
+ slider.oninput();
+ slider.onchange();
+ assert.equal(audio.currentTime,12);
+ assert.equal(audio.paused,true);
+ assert.equal(elapsed.textContent,'0:12');
+ assert.equal(slider['aria-valuetext'],'0:12 מתוך 0:32');
  await toggle.onclick();
  assert.equal(audio.paused,false);
  assert.equal(toggle.textContent,'עצור');
@@ -68,8 +86,32 @@ test('Exam controls skip media seconds, follow native playback and keep the ques
   assert.equal(audio.paused,false);
   assert.equal(audio.currentTime,time);
  }
+ // Time updates must not pull the thumb away during a drag or seek on every frame.
+ slider.value='5';
+ slider.oninput();
+ audio.dispatchEvent(new Event('timeupdate'));
+ assert.equal(audio.currentTime,23);
+ assert.equal(slider.value,'5');
+ assert.equal(elapsed.textContent,'0:05');
+ slider.onpointercancel();
+ assert.equal(slider.value,'23');
+ slider.value='9';
+ slider.oninput();
+ slider.onpointerup(); // A tap may not produce change in mobile WebKit.
+ assert.equal(audio.currentTime,9);
+ audio.currentTime=9.3;
+ slider.ontouchend();
+ slider.onchange();
+ assert.equal(audio.currentTime,9.3);
+ assert.equal(audio.paused,false);
+ assert.equal(audio.playbackRate,2);
+ audio.currentTime=23;
+ audio.dispatchEvent(new Event('seeking'));
+ assert.equal(slider.value,'23');
  back.onclick();
  assert.equal(audio.currentTime,13);
+ audio.dispatchEvent(new Event('seeked'));
+ assert.equal(elapsed.textContent,'0:13');
  assert.equal(audio.paused,false);
  toggle.onclick();
  assert.equal(audio.paused,true);
@@ -98,11 +140,31 @@ test('Exam controls skip media seconds, follow native playback and keep the ques
  audio.currentTime=audio.duration;
  audio.paused=audio.ended=true;
  audio.dispatchEvent(new Event('ended'));
+ assert.equal(slider.style['--done'],'100%');
  assert.equal(toggle.textContent,'הפעל');
  await toggle.onclick();
  assert.equal(audio.currentTime,0);
  assert.equal(audio.paused,false);
  audio.pause();
+ slider.value=slider.max;
+ slider.oninput();
+ slider.onchange();
+ assert.equal(audio.currentTime,audio.duration);
+ audio.currentTime=0;
+ audio.duration=Infinity;
+ audio.dispatchEvent(new Event('durationchange'));
+ assert.ok(slider.disabled);
+ audio.duration=665.5;
+ audio.dispatchEvent(new Event('durationchange'));
+ assert.equal(total.textContent,'11:05');
+ assert.ok(!slider.disabled);
+ audio.error={code:2};
+ audio.dispatchEvent(new Event('error'));
+ assert.ok(slider.disabled && back.disabled && forward.disabled);
+ audio.error=null;
+ audio.duration=NaN;
+ audio.dispatchEvent(new Event('emptied'));
+ assert.equal(total.textContent,'--:--');
  audio.play=()=>Promise.reject(new Error('Playback blocked'));
  await toggle.onclick();
  assert.equal(toggle.textContent,'הפעל');
