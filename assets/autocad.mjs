@@ -234,7 +234,7 @@ function setupFilters(page, norm, drawingCourse) {
   const byId=new Map(commands.map(c=>[c.id,lessonNumbers(c)]));
   const best=page.querySelector('.cmd-best');
   const actions = page.querySelector('.cmd-count');
-  const guide = actions.querySelector('a[type="application/pdf"]');
+  const guide = actions.querySelector('.cmd-guide');
   input.value=lastFilter.text;
   lesson.value=lastFilter.lesson;
   function apply() {
@@ -274,9 +274,16 @@ function setupFilters(page, norm, drawingCourse) {
 
 export function examGuideLink(guide, href = guide?.file) {
   if (!guide) return '';
-  return `<a class="btn ghost" href="${esc(href)}" type="application/pdf">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 14h12v7H6zM18 12h1"/></svg>
-    <span>${esc(guide.title)} · <bdi>PDF</bdi> להדפסה</span></a>`;
+  const title = esc(guide.title);
+  return `<span class="cmd-guide" role="group" aria-label="${title}">
+    <strong>${title}</strong>
+    <span class="cmd-guide-actions">
+      <a class="btn ghost" href="${esc(href)}" type="application/pdf" aria-label="צפייה והדפסה של ${title}">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>צפייה</a>
+      <a class="btn" href="${esc(href)}" type="application/pdf" download="${esc(guide.downloadName)}" aria-label="הורדת ${title} כקובץ PDF">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>הורדת <bdi>PDF</bdi></a>
+    </span>
+  </span>`;
 }
 
 function indexPage(defs, norm, drawingCourse) {
