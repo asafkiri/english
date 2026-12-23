@@ -1,0 +1,15 @@
+export function register(link){
+ const id='2023-spring-a-4',r=String.raw;
+ const book=(ids,p,tex,why)=>link(id,ids,p,tex,why);
+ book('lineV relation isolation volts',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'המקור תלת־מופעי סימטרי. כשהאפס שלם, כל עומס מקבל את מתח המופע אף שהעכבות שונות. מחלקים את שני האגפים בשורש שלוש.');
+ book('degrees third',3,r`\begin{gathered}U_{phA}\angle0^\circ\\U_{phB}\angle{-120^\circ}\\U_{phC}\angle120^\circ\end{gathered}`,'קובעים את המופע הראשון כייחוס. הסדר והסימנים קובעים את כיוון וקטור המתח בכל ענף.');
+ book('page first firstKey parentheses currentA',3,r`\overline I_{l1}=\overline I_{phA}=\frac{U_{phA}\angle0^\circ}{Z_A\angle\varphi_A^\circ}`,'לפני הנתק משתמשים בחיבור כוכב עם אפס בעמוד 3. העכבה ניתנת בצורה מלבנית ושקולה לעכבה הקוטבית שבנוסחאון. מקיפים אותה בסוגריים.');
+ book('currentB',3,r`\overline I_{l2}=\overline I_{phB}=\frac{U_{phB}\angle{-120^\circ}}{Z_B\angle\varphi_B^\circ}`,'זווית המופע השני שלילית. בחלוקת מספרים מרוכבים מחסרים ממנה את זווית העכבה.');
+ book('currentC keep',3,r`\overline I_{l3}=\overline I_{phC}=\frac{U_{phC}\angle120^\circ}{Z_C\angle\varphi_C^\circ}`,'ההיגב שלילי. מחסרים זווית שלילית ולכן הזרם מקדים את מתח הענף.');
+ book('sumS',3,r`\begin{aligned}\overline S_\Sigma&=U_{phA}\angle0^\circ\cdot I^*_{phA}\angle\varphi_A\\&+U_{phB}\angle{-120^\circ}\cdot I^*_{phB}\angle\varphi_B\\&+U_{phC}\angle120^\circ\cdot I^*_{phC}\angle\varphi_C\end{aligned}`,'הכוכבית חלה על הזרם המרוכב כולו. מחליפים את סימן זווית הזרם פעם אחת. שימו לב שלא הופכים את זווית המתח.');
+ book('products prodA prodB prodC polar rect sign sumReal sumImag total',4,r`\begin{aligned} S&=U_{phA}\cdot I^*_{phA}\\&+U_{phB}\cdot I^*_{phB}\\&+U_{phC}\cdot I^*_{phC}\end{aligned}`,'זוהי צורת הסכום המודפסת בעמוד 4. גם בכוכב עם אפס בעמוד 3 כל ענף תורם מתח כפול זרם צמוד. האותיות מייצגות מספרים מרוכבים. מחלקים באלף למעבר מוולט־אמפר לקילו־וולט־אמפר.');
+ book('absS isolatePF pfValue phaseQ lag backPF',6,r`\begin{gathered}\overline S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ\\S=U\cdot I^*\end{gathered}`,'הביטוי האחרון בעמוד מתייחס להספק של ענף. עבור המתקן כולו משתמשים בסכום ההספקים. גודלו לפי פיתגורס במישור המרוכב. מהביטוי הראשון מבודדים את הקוסינוס על ידי כפל בקוסינוס וחלוקה בגודל ההספק המדומה.');
+ book('neutral vector value',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'אלה זרמי העבודה לפני הנתק, בהתאם להנחיה בסעיף ג׳. מחברים אותם עם הזוויות המקוריות. אין כאן צמוד מרוכב.');
+ book('branch thirdEq multiply difference ans minus subtract result exam backC',4,r`I_{l3}=I_{phC}=\frac{\overline U_{phC}-\overline U_N}{Z_C}`,'מכפילים בעכבת הענף כדי למצוא את המתח עליו. במונה מחסרים את מתח נקודת הכוכב בשלמותו. את הסטת האפס מאמדים כאן מחוק אוהם לפי זרמי העבודה לפני הנתק.');
+ book('millman exact fourth refined',4,r`\overline U_N=\frac{\dfrac{U_{phA}}{Z_A}+\dfrac{U_{phB}}{Z_B}+\dfrac{U_{phC}}{Z_C}}{\dfrac1{Z_A}+\dfrac1{Z_B}+\dfrac1{Z_C}}`,'הרחבה. זהו ביטוי המקור לשלושה ענפים ללא מוליך אפס. מוסיפים ענף רביעי לאדמה שמקור המתח בו אפס. במונה נוסף אפס ובמכנה נוסף ההופכי של התנגדות מסלול האדמה. זהו מודל עכבות קבועות, להבדיל מהקירוב שנדרש בבחינה.');
+}
