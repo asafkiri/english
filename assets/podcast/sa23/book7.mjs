@@ -1,0 +1,32 @@
+export function register(link){
+ const id='2023-summer-a-7',r=String.raw;
+ const maximum=r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_K}`;
+ const transformer=r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`;
+ const parts=r`Z_{TR}=R_{TR}+jX_{TR}\\X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`;
+ const tau=r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`;
+ const wave=r`\begin{aligned}i_k&=i_p+i_a\\&=I_K\cdot\sqrt2\cdot\sin\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)\\&\quad-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac t\tau}\end{aligned}`;
+ const ac=r`i_p=I_K\cdot\sqrt2\cdot\sin\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`;
+ const dc=r`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac t\tau}`;
+ const shock=r`\begin{aligned}K_{shok}=\Bigg[&\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\&+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Bigg]\end{aligned}`;
+ const drop=r`\begin{aligned}\Delta U_{TR}&=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\&=\sqrt3\cdot I\cdot(R_{TR}\cdot\cos(\varphi)+X_{TR}\cdot\sin(\varphi))\end{aligned}`;
+ link(id,'upstream omit',12,r`X_s=\frac{U_n^2}{S_k}`,'מה״ט מתיר להניח היגב מקור אפס כשלא נתון הספק הקצר. ההספק הנקוב של T מתאר את השנאי בלבד.');
+ link(id,'formulaT square plugT zT memory',12,transformer,'מתח קצר באחוזים מחייב מכנה של מאה כפול ההספק הנקוב. משתמשים במתח בצד שאליו מייחסים את העכבה.');
+ link(id,'noLoss imag',12,parts,'כשהפסדי נחושת או נתוני התנגדות של השנאי אינם נתונים, משתמשים בקירוב של היגב בלבד.');
+ link(id,'line ohms add sum',13,r`Z_l=R_l+jX_l\\R_l=r_0\cdot l\qquad X_l=x_0\cdot l`,'קילומטר כפול אוהם לקילומטר נותן אוהם. לחלק המדומה של הקו מוסיפים את היגב השנאי בטור.');
+ link(id,'max',11,r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}\\I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_K}`,'משווים בין שתי שורות בעמוד 11. השאלה מבקשת את השנייה, לקצר מרבי.');
+ link(id,'factor denom cmplx polar rms',11,maximum,'בנקודה A מציבים מתח שלוב 22,000 וולט ועכבה באוהם. הגודל של המנה המרוכבת נותן את הערך היעיל באמפר.');
+ link(id,'periodic',11,ac,'זהו רכיב סינוסי. שורש שתיים מעביר מערך יעיל למשרעת. הפרש המופע מוגדר כאן מזווית העכבה.');
+ link(id,'continuity combine full instant afterPeak alternative',11,wave,'משתמשים בזוויות במעלות. בזמן אפס התרומות שוות בגודל והפוכות בסימן. בכל זמן מציבים את הזרם, הזווית וקבוע הזמן של אותה נקודת קצר.');
+ link(id,'offset dcB',11,dc,'הסימן השלילי מחוץ לסינוס נשמר עד להצבה. כאשר אלפא אפס וזווית העכבה חיובית, הרכיב דועך מערך התחלתי חיובי.');
+ link(id,'tau omega tauA tauB',11,tau,'אומגה שווה לשתיים כפול פאי כפול 50 הרץ. התנגדות והיגב צריכים להיכתב באותן יחידות.');
+ link(id,'shock half sine exponential calculator coefficient graph nearTwo',13,shock,'עמ׳ 13 מציג גם עקומה לבדיקת סדר הגודל. מציבים את זווית העכבה של A במעלות. 0.01 שנייה היא חצי מחזור בתדר 50 הרץ.');
+ link(id,'crest peakCalc peakA',13,r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,'אין בתרגיל תוספת של זרם התנעת מנוע בנקודת הקצר. לכן משתמשים בערך היעיל שחושב בסעיף א׳.');
+ link(id,'refer ratio milli',13,r`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`,'מתח נקודת הקצר B במונה. מתח הצד המקורי A במכנה. יחידות המתח צריכות להיות זהות.');
+ link(id,'transformer2',12,transformer,'ב־T2 מתייחסים לצד של 400 וולט. הכפלה באלף בסוף היא המרה מאוהם למילי־אוהם.');
+ link(id,'sumB',12,parts,'בהזנחת התנגדות T2 נשאר בשנאי היגב בלבד. מוסיפים אותו לעכבת הרשת שכבר שוקפה.');
+ link(id,'maxB resultB',11,maximum,'בנקודה B מתח של 400 וולט חלקי עכבה במילי־אוהם נותן זרם בקילו־אמפר.');
+ link(id,'convert acB',11,ac,'כדי לקבל מעלות מכפילים את אומגה כפול הזמן ב־360 חלקי שני פאי. את זווית העכבה מחסרים אחרי ההמרה.');
+ link(id,'current working',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'משתמשים בקשר בין זרם להספק מדומה בשלושה מופעים מאוזנים. כאן ההספק בעומס הוא 60% מהנקוב לכל שנאי.');
+ link(id,'drop neglect firstDrop secondDrop compare',21,drop,'משתמשים בצורת הזרם. אחרי הזנחת התנגדות השנאי מציבים היגב מעמוד 12 וזרם לפי עמוד 20. מקדם ההעמסה נתון בשאלה.');
+ link(id,'pole poleResult',21,drop,'הנוסחה לעיל מחשבת את ההיטל השלוב. ההפרש בין מגעים הוא פיתוח נפרד לפי חוק אוהם לפאזה עם הפרש ההיגבים וזרמי עומס שווים בקירוב.');
+}

@@ -1,0 +1,20 @@
+export function register(link){
+ const id='2023-summer-a-3',r=String.raw;
+ link(id,'rho copper',6,r`\rho_{cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'הערך בטבלה הוא ברירת מחדל. בשאלה ניתן במפורש אחד חלקי 58, ולכן זה הערך שיוצב בכל הקטעים.');
+ link(id,'how phase p s unity eLoad eCalc',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'משתמשים בענף המתאים לנתון בלוח. במעגל החד־מופעי כל מתח הזנה בחישוב זרמי הלוחות הוא מתח מופע של 230 וולט.');
+ link(id,'ref complex split vector lag rect dLoad lead dRect sum rule eRect magnitude',6,r`\begin{gathered}\overline{I}=I\angle\pm\varphi^\circ=I_a\pm j I_r\\ I_a=I\cdot\cos\varphi^\circ,\quad I_r=I\cdot\sin\varphi^\circ\end{gathered}`,'הסימן של החלק המדומה תלוי בכיוון הזווית. זרם מפגר נכתב בסימן מינוס וזרם מקדים בסימן פלוס. הזווית נמדדת ביחס למתח.');
+ link(id,'triangle ratings',6,r`\begin{gathered}\overline S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ\\ \overline S=\overline U\cdot\overline I^{*}\end{gathered}`,'הכוכבית היא צמוד מרוכב. בדימוי הכוס שבהקלטה יש לזכור שגודל ההספק המדומה הוא יתר במשולש, ולא סכום חשבוני של ההספקים.');
+ link(id,'limit drop percent check',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'ממירים בין אחוזים לוולטים לפי מתח של 230 וולט. בנוסחת הצפיפות כותבים את ערך האחוזים כמספר, למשל 3.0548.');
+ link(id,'total minus sub budget balance uc answerC',7,r`\Delta U=\Delta U_a+\Delta U_r`,'המפל הכולל מתקבל בחיבור אלגברי בוולטים. לחישוב הרכיב הפעיל מחסרים את הרכיב ההיגבי, כולל סימנו.');
+ link(id,'two convert sumr signs invert putr negative cap comp cr',7,r`\Delta U_r=\frac{2\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`,'שורת רשת חד־פאזית לפי זרמי קטעים. מיישמים פעם אחת את הערת הסימן בתחתית עמ׳ 7. הכפל בשתיים למופע ולאפס, החלוקה באלף בגלל אוהם לקילומטר.');
+ link(id,'j numerator denom cosine product jCalc density',10,r`j=\frac{\Delta U_{a\%}\cdot U_n}{200\cdot\rho\cdot\sum(l_i\cdot\cos\varphi_i)}`,'בסעיף 2.4 בוחרים רשת חד־מופעית. מציבים את רכיב המפל הפעיל באחוזים ואת מקדם ההספק של כל קטע. j הקטנה מסומנת בפתרון J.');
+ link(id,'areas divide realAreas',10,r`A_i=\frac{I_i}{j}`,'כאן I הוא גודל זרם הקטע בלי זווית. אמפר חלקי אמפר למילימטר רבוע נותן מילימטר רבוע.');
+ link(id,'actual actual2 ca',7,r`\Delta U_a=\frac{2\cdot\rho}{A}\cdot\sum_{1}^{n} I_{ai}\cdot l_i`,'הנוסחה המודפסת מוציאה חתך משותף מחוץ לסכום. כאשר החתך משתנה מפעילים אותה לכל קטע בנפרד ומחברים, ולכן כל איבר מחולק בחתך שלו.');
+ link(id,'loss watts rms heat lossSub result lossEnd',10,r`\Delta P=2\cdot\rho\cdot\sum_{1}^{n}\frac{I_i^2\cdot l_i}{A_i}`,'בראש עמ׳ 10, חד־מופעי עם חתכים שונים. ריבוע הזרם הוא ריבוע גודלו האפקטיבי. משתמשים בחתכים המסחריים.');
+ link(id,'ln voltage division denomK magnitudeK amps kilo',11,r`I_{K1ph(L-N)}=\frac{U_{ph}}{Z_L+Z_N}`,'קצר מופע–אפס. מחברים את עכבת המופע ואת עכבת האפס. אם כבר חישבנו את הלולאה בשלמותה, משתמשים בה פעם אחת.');
+ link(id,'z pathZ doubleZ xLoop impedance',13,r`\begin{gathered}Z_l=R_l+jX_l\\ R_l=r_0\cdot l,\quad X_l=x_0\cdot l\end{gathered}`,'בהתנגדות, למוליך יחיד, ההתנגדות ליחידת אורך היא ההתנגדות הסגולית חלקי שטח החתך. בהיגב נתון ערך לקילומטר, לכן ממירים את האורך.');
+ link(id,'shock peak peakValue crest',13,r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,'הערך שמציבים הוא זרם הקצר היעיל. מקדם ההלם מתאר את השפעת רכיב המעבר. יחידת הזרם נשמרת.');
+ link(id,'start',13,r`I_{K\Sigma}=I_k+I_{st}`,'בנוסחאון מוסיפים תרומת התנעה בקצר בהדקי מנוע. כאן מדובר בקצר בלוח D ולא ניתנה תרומת מנוע, ולכן משתמשים בזרם שחושב.');
+ link(id,'ratio tau decay ten',11,r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`,'אם מניחים תדר רשת של 50 הרץ, הזמן של חצי מחזור הוא 10 אלפיות השנייה. כאן הוא גדול בהרבה מקבוע הזמן.');
+ link(id,'factor one',13,r`\begin{aligned}K_{shok}=\Bigg[&\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\&+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Bigg]\end{aligned}`,'הביטוי המודפס מתייחס להנחות הזווית בעמ׳ 13. כאן יחס ההתנגדות להיגב חורג מהטבלה. בודקים את דעיכת הרכיב הזמני ומעריכים את השיא הסינוסואידלי, בלי להציב את זווית הקו הקטנה כאילו רגע השיא תמיד 10 מילישניות.');
+}
