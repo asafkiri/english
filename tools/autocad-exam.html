@@ -109,6 +109,47 @@ figcaption{font-size:11.25pt;line-height:1.26}
 .save-panel .field:last-child{padding-bottom:0}
 .save-panel .field bdi{font-size:.94em}
 .save-panel .dialog text{font-size:24px}
+/* Supplementary pages keep the command pages and the quick-print section at their original numbers. */
+.indexPlus{display:flex;align-items:center;gap:1.5mm;justify-content:space-between;border-top:1px solid var(--rule);padding:1.6mm 0 0}
+.indexPlus a{display:grid;gap:.7mm;text-align:center;font-size:10.8pt;line-height:1.18;font-weight:500}
+.indexPlus b{font-weight:730;color:var(--accent);font-size:12pt}
+.indexPlus strong{line-height:1.14;border-right:3px solid var(--accent);padding-right:2mm;font-size:11.1pt}
+.plus footer a{min-width:19mm}
+.plus .field{line-height:1.32;font-size:11.8pt;padding-block:1.6mm;min-height:12.7mm}
+.plus .field i{font-size:12.1pt}
+.plus .field bdi{font-weight:590}
+.plus .key{gap:0 4mm}
+.plus .credit{border-top:1px solid var(--rule);padding:1.8mm 0 .5mm;margin-top:1mm;font-size:10.2pt}
+.plus .credit a{font-size:10.2pt;font-weight:490}
+.plus .credit span:last-child{display:flex;gap:2.6mm}
+.shot{display:block;width:100%;direction:ltr;overflow:hidden}
+.shot text{fill:white;text-anchor:middle;font-weight:720;font-family:Rubik,Arial}
+.shot .pin{fill:var(--accent);stroke:white}
+.shot .ink,.shot .halo{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke:var(--accent)}
+.shot .halo{stroke:white}
+.split{display:grid;grid-template-columns:var(--labels,1fr) minmax(0,1fr);align-items:center;column-gap:4mm;margin:2mm 0 0}
+.split>div{min-width:0}
+.split .field{padding-block:2mm}
+.split .field:first-child{padding-top:0}
+.split .field:last-child{padding-bottom:0}
+.band{margin:2.3mm 0 1.2mm}
+.plus .act{font-size:11.7pt}
+.plus .row{padding:1.75mm 1mm;grid-template-columns:43mm 1fr}
+.plus .label{font-size:11.8pt}
+.plus .label small{font-size:10.4pt}
+.plus h2 span{direction:ltr}
+.sbar{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}
+.sbar>div{display:flex;gap:1.6mm;align-items:center;padding:1.4mm 0;font-size:11.5pt;line-height:1.2}
+.sbar kbd{font-size:10.7pt;min-width:9.8mm}
+.sbar bdi{min-width:13mm}
+.browse{display:flex;gap:2mm;align-items:center;line-height:1.31;font-size:11.7pt;padding-bottom:2mm;border-bottom:1px solid #d1dadc}
+.browse>div:first-child{flex:none}
+.twoShots{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:end;margin:2mm 0;direction:rtl}
+.browse{padding:1mm 0 0;justify-content:center;border-bottom:0}
+.browse>div:first-child{width:25mm}
+#p14 .band{width:92%;margin-inline:auto}
+#p17 .band{width:82%;margin-inline:auto}
+#p18 .band{width:90%;margin-inline:auto}
 </style>
 <body>
 <script type="module">
@@ -131,6 +172,7 @@ for(const el of document.querySelectorAll('symbol [fill^="#"]')){
   el.setAttribute('fill',parseInt(col.slice(1,3),16)>185?'#e9eeee':'#344950');
 }
 const groups=['התחלה','בחירה','קווים','קשתות','עריכה','התאמה','שכפול','בלוקים','מידות','הדפסה','שמירה'];
+const visualTopics=['פתיחה','הגדרות','שכבות','הצבת בלוק','גודל בלוק','מילוי','מערכים'];
 const topics=['','בחירה והצמדות','קווים וזוויות','מעגלים ופינות','חיתוך ומתיחה','סיבוב ושינוי גודל','שכפול ומערכים','שכבות ובלוקים','מידות, כיתוב ומילוי','הדפסה מהירה'];
 const num=n=>String(n).padStart(2,'0');
 const site='https://asafkiri.github.io/english/#/autocad/';
@@ -139,7 +181,8 @@ const covered=new Set();
 const fmt=s=>s.replace(/\[([^\]]+)\]/g,(_,v)=>'<bdi dir="ltr">'+v.replace(/</g,'&lt;')+'</bdi>')
   .replace(/\*([^*]+)\*/g,'<strong>$1</strong>').replaceAll('|','<span class="go">‹</span><wbr>');
 const page=(n,title,html,cls='')=>{
-  const nav=groups.map((t,i)=>'<a class="'+(i+1===n?'here':'')+'" href="#p'+(i+1)+'"><b>'+num(i+1)+'</b>'+t+'</a>').join('');
+  const navItems=n<=11?groups.map((t,i)=>[i+1,t]):[[1,'תוכן'],[10,'הדפסה'],...visualTopics.map((t,i)=>[i+12,t])];
+  const nav=navItems.map(([p,t])=>'<a class="'+(p===n?'here':'')+'" href="#p'+p+'"><b>'+num(p)+'</b>'+t+'</a>').join('');
   document.body.insertAdjacentHTML('beforeend','<article id="p'+n+'" class="'+cls+'"><header><div><div class="brand"><b>AutoCAD</b><i></i>חוברת עזר למבחן בשרטוט טכני וסכמתי</div><h1>'+fmt(title)+'</h1></div><div class="num">'+num(n)+'</div></header><main>'+html+'</main><footer>'+nav+'</footer></article>');
 };
 const part=(title,where,body)=>'<section><h2>'+fmt(title)+'<span>'+fmt(where)+'</span></h2>'+body+'</section>';
@@ -165,7 +208,9 @@ const ring=(x,y,r,k='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+k+'"/
 
 page(1,'פתיחה, שמירה והתמצאות',
   part('איפה מוצאים כל פעולה?','עמודי החוברת',
-    '<div class="toc">'+topics.map((t,i)=>i?'<a href="#p'+(i+1)+'"><b>'+(i===9?'10–11':num(i+1))+'</b>'+t+'</a>':'').join('')+'</div>')+
+    '<div class="toc">'+topics.map((t,i)=>i?'<a href="#p'+(i+1)+'"><b>'+(i===9?'10–11':num(i+1))+'</b>'+t+'</a>':'').join('')+'</div>'+
+    '<div class="indexPlus"><strong>צילומי מסך<br>לפי שלבים</strong>'+
+      visualTopics.map((t,i)=>'<a href="#p'+(i+12)+'"><b>'+(i+12)+'</b>'+t+'</a>').join('')+'</div>')+
   part('קבצים במחשב הכיתה','[Windows  ·  AutoCAD]',
     row('open class-template shared-drive','פתיחת תבנית','Open','Ctrl+O','[This PC › Shared (Y:)]|תיקיית הקורס|טמפלט חשמל. בוחרים קובץ [DWG] ובודקים את השכבות גם אם [Model] ריק.')+
     row('save-as','שמירה בשם','Save As','Ctrl+Shift+S','בוחרים [Privte (Z:)]|שם חדש|סוג קובץ [AutoCAD 2018 Drawing]|[Save]. מוודאים שהשם החדש מופיע בכותרת.')+
@@ -414,6 +459,246 @@ page(11,'הדפסה מהירה · בחירה ושמירה',
     step('א','layout','קנה מידה בחלון','Viewport','לחיצה כפולה מחוץ לחלון|בחירת המסגרת|[Ctrl+1]|שחרור [Display Locked]|הגדרת [Custom Scale] לפי היחידות ונעילה מחדש.')+
     step('ב','title-block','טבלת כותרת','Title Block','לוחצים פעמיים על טבלה עם שדות עריכים|מעדכנים שם וקנה מידה ב־[Value]|[OK].')+
     step('ג','plot','הדפסת הגיליון','What to plot › Layout','[Ctrl+P]|מדפסת ודף|[Layout]|[1:1]|[Preview]|[Esc]|[OK].')),'compact print');
+
+const photos={
+  open: [644, 507, 'https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/files/acd_foundations_main2/ACD_FOUNDATIONS_MAIN2A.html'],
+  save: [644, 507, 'https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/files/acd_foundations_main2/ACD_FOUNDATIONS_MAIN2A.html'],
+  bar: [716, 28, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-DidYouKnow/files/GUID-0E4DE630-C2D9-4C0B-889B-16774D8AB1EE.htm'],
+  snap: [476, 464, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-Core/files/GUID-50383F73-4F23-4F70-B4FC-52D5748D80AF.htm'],
+  manager: [511, 294, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-Core/files/GUID-B297EBD9-D68C-47E1-87CE-1B3798496599.htm'],
+  layers: [292, 185, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-GettingStarted/files/GUID-FA005756-B8F5-4A78-988F-31335A68D77C.htm'],
+  insert: [430, 270, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-Core/files/GUID-8F9E9A25-A27B-4C09-9DA0-3EA0C1E0207B.htm'],
+  palette: [350, 515, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-Core/files/GUID-8F9E9A25-A27B-4C09-9DA0-3EA0C1E0207B.htm'],
+  library: [166, 129, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-GettingStarted/files/GUID-2DA2ADA1-C8CC-4E61-9598-06580FFD3544.htm'],
+  props: [315, 582, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-Architecture/files/GUID-4D03E308-E070-4F6F-B747-BDFEBA2B417E.htm'],
+  hatch: [1277, 149, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-DidYouKnow/files/GUID-A3713CE1-0743-4CC9-9B37-B51563486C89.htm'],
+  // Original discussion: https://forums.autodesk.com/t5/autocad-forum/hatch-issue-in-autocad-region-overlap/m-p/13920907/highlight/true
+  islands: [400, 274, 'https://forums.autodesk.com/t5/image/serverpage/image-id/1599415iCDDF3486DF40C8BC/image-size/medium?px=400&v=v2'],
+  rect: [398, 139, 'https://help.autodesk.com/cloudhelp/2021/ENU/AutoCAD-DidYouKnow/files/GUID-11F6539E-DFA2-4DC9-8146-50C95799675C.htm'],
+  polar: [980, 121, 'https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/files/ACD_FOUNDATIONS_MAIN7.html'],
+};
+// Display the original UI at the indicated viewport. Boxes and pointers are separate
+// vector marks in source pixel coordinates. The visible size varies with column width.
+function shot(name,description,frame,marks=[],r=14){
+  const [w,h]=photos[name];
+  const [left,top,width,height]=frame||[0,0,w,h];
+  const outlines=[],pins=[];
+  for(const [n,cx,cy,boxes,line] of marks){
+    for(const box of boxes)outlines.push(rect(...box));
+    if(line)outlines.push(path(line));
+    if(n) pins.push('<g transform="translate('+cx+' '+cy+')" style="font-size:'+
+      (String(n).length>1?r*.94:r*1.21)+'px">'+ring(0,0,r,'pin')+txt(0,r*.38,n)+'</g>');
+  }
+  return '<svg class="shot" viewBox="'+[left,top,width,height].join(' ')+'" role="img" aria-label="'+description+'">'+
+    '<image href="autocad-screens/'+name+'.png" width="'+w+'" height="'+h+'"/>'+
+    '<g class="halo" stroke-width="'+r*.235+'">'+outlines.join('')+'</g>'+
+    '<g class="ink" stroke-width="'+r*.115+'">'+outlines.join('')+'</g>'+
+    '<g stroke-width="'+r*.13+'">'+pins.join('')+'</g></svg>';
+}
+const split=(mm,labels,photo)=>'<div class="split" style="--labels:'+mm+'mm"><div>'+labels+'</div><div>'+photo+'</div></div>';
+const band=photo=>'<div class="band">'+photo+'</div>';
+const pair=(a,b)=>'<div class="key"><div>'+a+'</div><div>'+b+'</div></div>';
+const refs=(s,...credits)=>'<div class="credit"><span>'+fmt(s)+'</span><span>'+
+  credits.map(([id,title])=>'<a href="'+photos[id][2]+'">'+fmt(title)+'</a>').join('')+'</span></div>';
+const turnTo=(n,s)=>'<a href="#p'+n+'">'+fmt(s)+'</a>';
+
+page(12,'פתיחת הטמפלט ושמירת עותק',
+  part('פותחים את קובץ הקורס','[Ctrl+O  ·  Select File]',
+    split(68,
+      field(1,'*מיקום הקובץ*<br>פותחים את [AutoCAD] ולוחצים [Ctrl+O]. ב־[Look in] פותחים את [This PC]|[Shared (Y:)]|תיקיית הקורס.')+
+      field(2,'*בחירת הטמפלט*<br>בוחרים *טמפלט חשמל*. בודקים שזו תבנית הכיתה מסוג [DWG]. באותה תיקייה נמצאים גם המקרא וקובץ הבלוקים.')+
+      field(3,'*פתיחה*<br>לוחצים [Open]. גם אם [Model] ריק, פותחים את רשימת השכבות ובודקים שנטענו שכבות הקורס.'),
+      shot('open','בחירת כונן ותיקייה, בחירת קובץ ולחיצה על Open',null,[
+        [1,49,50,[[127,36,251,28]],'M70 50H77'],
+        [2,418,213,[[122,197,258,32]],'M380 213H398'],
+        [3,590,404,[[549,440,68,27]],'M590 425V440']
+      ],22)))+
+  note('*בצילומים מופיעים שמות לדוגמה.* במחשב הכיתה פותחים מכונן [Y:] ושומרים עותק בכונן [Z:].')+
+  part('שומרים בשם חדש לפני שמתחילים לשרטט','[Ctrl+Shift+S  ·  Save Drawing As]',
+    split(68,
+      field(4,'*הכונן האישי*<br>לוחצים [Ctrl+Shift+S]. ב־[Save in] בוחרים [This PC] ופותחים את [Privte (Z:)].')+
+      field(5,'*שם וסוג הקובץ*<br>ב־[File name] מקלידים שם חדש לפי ההנחיות. ב־[Files of type] בוחרים [AutoCAD 2018 Drawing] עם סיומת [DWG].')+
+      field(6,'*אישור ובדיקה*<br>לוחצים [Save] ובודקים ששם העותק מופיע בלשונית השרטוט. מכאן שומרים ב־[Ctrl+S].'),
+      shot('save','שמירת עותק של השרטוט בשם חדש ובסוג קובץ DWG',null,[
+        [4,49,50,[[127,36,251,28]],'M70 50H77'],
+        [5,99,466,[[126,438,424,60]],'M120 466H126'],
+        [6,603,405,[[551,440,83,27]],'M603 426V440']
+      ],22)))+
+  note('*אם נדרש שרטוט ריק* פותחים [A › New › Drawing]|חץ ליד [Open]|[Open with no Template - Metric].')+
+  refs(turnTo(13,'להגדרת ההצמדות עוברים ל*עמוד 13*.'),['open','צילומי חלונות הקבצים · [Autodesk]']),'plus');
+
+const keyHelp=(key,text)=>'<div><kbd>'+key+'</kbd><span>'+fmt(text)+'</span></div>';
+page(13,'הגדרות התחלה והצמדות',
+  part('בודקים את שורת המצב בתחתית המסך','[Status Bar]',
+    band(shot('bar','מיקום כפתורי הרשת, הקלט, כיוון הקו וההצמדות',[201,-25,264,56],[
+      ['F7',215,-14,[],'M215 -5V5'],['F9',241,-14,[],'M241 -5V5'],
+      ['F12',277,-14,[],'M277 -5L281 5'],['F8',306,-14,[],'M306 -5V5'],
+      ['F10',333,-14,[],'M333 -5L330 5'],['F11',406,-14,[],'M406 -5L410 5'],
+      ['F3',433,-14,[],'M433 -5V5'],['1',456,-14,[[445,3,17,22]],'M456 -5V3']
+    ],8.3))+
+    '<div class="sbar">'+
+      keyHelp('F3','*מפעילים* הצמדה לנקודות מדויקות.')+keyHelp('F11','*מפעילים* מעקב מנקודות הצמדה.')+
+      keyHelp('F8','מפעילים לקווים אופקיים ואנכיים.')+keyHelp('F10','מפעילים לזוויות במקום [F8].')+
+      keyHelp('F9','*מכבים* אם הסמן קופץ במרווחים.')+keyHelp('F7','מציגים או מסתירים את הרשת.')+
+      keyHelp('F12','מציגים או מסתירים קלט ליד הסמן.')+
+      '<div><strong>כחול = פעיל.</strong> לחיצה נוספת מכבה.</div></div>')+
+  part('מסמנים את ההצמדות של שיעור 1','[Drafting Settings › Object Snap]',
+    split(71,
+      field(1,'*פתיחת ההגדרות*<br>בחץ ליד [Object Snap] בוחרים [Object Snap Settings].')+
+      field(2,'*שתי התיבות העליונות*<br>מסמנים את [F3] ואת [F11].')+
+      field(3,'*הטור השמאלי*<br>מסמנים את כל שבע התיבות, מ־[Endpoint] ועד [Intersection], כולל [Midpoint].')+
+      field(4,'*הטור הימני*<br>מסמנים [Extension] וגם [Perpendicular]. משאירים את יתר התיבות בטור הזה ריקות.')+
+      field(5,'*אישור*<br>לוחצים [OK]. לפני בחירת נקודה מחכים לסמל ההצמדה.'),
+      shot('snap','הגדרות הכיתה לפי המסגרות הממוספרות סביב תיבות הסימון',[-3,0,482,464],[
+        [2,440,82,[[24,70,391,24]],'M415 82H425'],
+        [3,17,201,[[36,116,141,191]],'M31 201H36'],
+        [4,432,210,[[215,116,101,24],[215,170,145,24]],'M316 128H329V166H381V210H418M360 182H381'],
+        [5,207,442,[[228,427,80,28]],'M222 442H228']
+      ],15)))+
+  note('*בצילום חלק מהתיבות ריקות.* מסמנים את כל התיבות במסגרות 3 ו־4. להצמדה חד־פעמית לוחצים [Shift] וכפתור ימני בזמן בחירת נקודה, ובוחרים הצמדה.')+
+  refs(turnTo(2,'לסמלי ההצמדות ולשימוש בכל אחת מהן ראו *עמוד 2*.'),['bar','[Autodesk · Status Bar]'],['snap','[Object Snap]']),'plus');
+
+page(14,'שכבות · יצירה, בחירה ותצוגה',
+  part('יצירת שכבה והפיכתה לפעילה','[Home › Layers › Layer Properties]',
+    band(shot('manager','חלון ניהול שכבות עם כפתורי יצירה, הפעלה ועמודות המאפיינים',[-2,-23,515,236],[
+      [1,127,-8,[[129,33,18,17]],'M127 4L137 33'],
+      [2,188,188,[[145,84,73,14]],'M145 91H128V188H177'],
+      [3,413,194,[[327,52,139,112]],'M413 164V183'],
+      [4,193,-8,[[183,33,18,17]],'M193 4V33'],
+      [5,250,180,[[224,52,21,109]],'M234 161L250 180'],
+      [6,284,198,[[248,52,30,109]],'M263 161L284 198'],
+      [7,317,180,[[281,52,27,109]],'M295 161L317 180']
+    ],11))+
+    pair(field(1,'[LA]|[Enter]|[New Layer] עם הכוכבית.')+
+         field(2,'בשורה החדשה בעמודת [Name] מקלידים שם לשכבה ומאשרים ב־[Enter].'),
+         field(3,'[Color] לצבע, [Linetype] לסוג קו ו־[Lineweight] לעובי. בוחרים ערך|[OK].')+
+         field(4,'בוחרים שורה|[Set Current]. סימן האישור עובר לשכבה שבחרנו.')))+
+  part('השכבה נעלמה או שקשה לערוך אותה','[On  ·  Freeze  ·  Lock]',
+    field(5,'*נורה* [On] | לוחצים על נורה כבויה כדי להציג את השכבה. לחיצה נוספת מסתירה אותה.')+
+    field(6,'*פתית או שמש* [Freeze] | אם מופיע פתית שלג, לוחצים עליו כדי להפשיר את השכבה. מופיעה שמש.')+
+    field(7,'*מנעול* [Lock] | אם רואים את הקווים אך אי אפשר לערוך אותם, פותחים את המנעול בשורה שלהם.'))+
+  part('בחירת שכבה מהסרגל','[Home › Layers]',
+    split(108,
+      field(8,'*לקווים חדשים* לוחצים [Esc] לניקוי הבחירה. פותחים את החץ ובוחרים בשם השכבה. היא הופכת לפעילה.')+
+      field(9,'*לקווים קיימים* בוחרים קודם את הקווים. בוחרים שכבה ברשימה ולוחצים [Esc]. הקווים עוברים אליה.'),
+      shot('layers','פתיחת רשימת השכבות ולחיצה על שם שכבה',[4,0,321,180],[
+        [8,307,34,[[260,22,22,24]],'M282 34H293'],
+        [9,307,130,[[159,117,89,25]],'M248 130H293']
+      ],14)))+
+  refs('שמות השכבות בצילום הם להמחשה. בכיתה בוחרים לפי הטמפלט.',['manager','[Autodesk · Layers]'],['layers','[Home]']),'plus');
+
+page(15,'הכנסת בלוק מספרייה',
+  part('בוחרים מאיפה לקחת את הבלוק','[Home › Block › Insert]',
+    split(93,
+      field(1,'פותחים את החץ של [Insert]. לספרייה חיצונית בוחרים [Blocks from Libraries].')+
+      field(2,'בחלונית הבלוקים לוחצים על הלשונית האנכית [Libraries] בצד שמאל.')+
+      field(3,'לוחצים על סמל הספרים עם התיקייה|[Shared (Y:)]|תיקיית הקורס|[BLOCKS]. בוחרים תיקייה או קובץ [DWG]|[Open].'),
+      '<div>'+shot('insert','תפריט Insert ופתיחת ספריית בלוקים',[7,0,412,268],[
+        [1,218,241,[[19,228,160,27]],'M179 241H200']
+      ],16)+'<div class="browse"><div>'+shot('library','הסמל לבחירת ספרייה',[10,26,145,88],[[3,128,78,[[56,62,43,34]],'M99 78H113']],14)+'</div>'+fmt('[Browse Block Libraries]')+'</div></div>'))+
+  note('*הבלוק כבר בשרטוט?* פותחים [Insert › Recent Blocks] ועוברים ללשונית [Current Drawing].')+
+  part('מגדירים את אפשרויות ההצבה','[Blocks › Options]',
+    split(102,
+      field(4,'בתחתית החלונית פותחים [Options]. מסמנים [Insertion Point] כדי לבחור את נקודת ההצבה בשרטוט.')+
+      field(5,'מסמנים [Rotation] אם רוצים לקבוע את הזווית בהצבה. לשינוי הגודל ראו '+turnTo(16,'*עמוד 16*.'))+
+      field(6,'לרצף הצבות מסמנים [Repeat Placement]. כדי לשמור את הסמל כבלוק משאירים את [Explode] כבוי.')+
+      field(7,'לוחצים על אריח הבלוק *בלי לגרור*. מצמידים את נקודת הבסיס ליעד ולוחצים. לבקשת זווית מקלידים ערך|[Enter].'),
+      shot('palette','הלשוניות, אריח לבחירת סמל ואפשרויות ההצבה',[-36,0,390,515],[
+        [2,-17,436,[[4,372,21,132]],'M-3 436H4'],
+        [4,240,382,[[41,371,129,23]],'M170 382H225'],
+        [5,174,431,[[41,420,102,23]],'M143 431H159'],
+        [6,241,464,[[41,446,148,23]],'M189 457L226 463'],
+        [7,201,181,[[135,187,48,62]],'M183 198L190 190']
+      ],16)))+
+  note('*סיום הצבה* | אם סמל נוסף נצמד לסמן, לוחצים [Esc]. הבלוקים שכבר הוצבו נשארים בשרטוט.')+
+  refs('האריחים משתנים לפי הקובץ. בוחרים לפי השם והציור.',['insert','[Autodesk · Blocks]'],['library','[Libraries]']),'plus');
+
+page(16,'שינוי גודל בלוק בציר אחד',
+  part('בלוק שכבר נמצא בשרטוט','[Ctrl+1  ·  Properties]',
+    split(94,
+      field(1,'*בחירת הבלוק*<br>לוחצים [Esc], בוחרים בלוק אחד ופותחים מאפיינים ב־[Ctrl+1]. בראש החלון בודקים שמופיע [Block Reference].')+
+      field(2,'*איתור הגדלים*<br>פותחים [Geometry]. משנים שדות [Scale]. שדות [Position] קובעים את המיקום.')+
+      field(3,'*שינוי הרוחב*<br>כשהרוחב בכיוון [X] המקומי של הבלוק, לוחצים על הערך של [Scale X], מזינים מקדם ומאשרים ב־[Enter].')+
+      field(4,'*שמירה על יתר המידות*<br>משאירים את [Scale Y] ואת [Scale Z] בערכים המקוריים. כשהם התחילו ב־[1] הם נשארים [1].')+
+      field(5,'*בדיקת כיוון*<br>ב־[Rotation] רואים אם הבלוק מסובב. גם אחרי סיבוב, [X] ו־[Y] מתייחסים לצירים של הבלוק.'),
+      shot('props','חלונית Properties של בלוק עם שדות קנה המידה והסיבוב',[0,0,330,455],[
+        [1,297,94,[[26,13,185,29]],'M211 28H213V42H286V84'],
+        [2,297,267,[[34,259,239,20]],'M273 267H284'],
+        [3,297,340,[[51,336,219,19]],'M270 345H284'],
+        [4,297,383,[[51,356,219,38]],'M270 375H284'],
+        [5,297,437,[[51,436,219,17]],'M270 445L284 439']
+      ],14)))+
+  note('*כשהמקדם ההתחלתי הוא 1* מחלקים את הרוחב הרצוי ברוחב המקורי באותן יחידות. מקלידים את התוצאה בשדה [Scale X]. בודקים ב־[DI] את המרחק בין שני קצות הבלוק.')+
+  part('שינוי גודל בזמן ההצבה','[Insert › Options]',
+    split(102,
+      field(6,'פותחים [Options], מסמנים את התיבה ליד [Scale] ובוחרים [Scale] ברשימה. מסמנים [Insertion Point] ו־[Rotation] לפי הצורך.')+
+      field(7,'בוחרים אריח ולוחצים בנקודת ההצבה. לבקשת [X] מקלידים מקדם|[Enter]. לבקשת [Y] מקלידים [1]|[Enter]. אם מופיעה גם בקשת [Z], מזינים [1]|[Enter]. לבקשת [Rotation] מזינים זווית|[Enter].'),
+      shot('palette','אפשרויות קנה מידה בחלונית ההצבה',[28,340,320,154],[
+        [6,193,356,[[41,394,159,25]],'M193 370V394'],
+        [7,320,458,[[201,395,125,24]],'M320 419V443']
+      ],14)))+
+  note('*אם הבלוק שומר על יחס קבוע* בודקים אם יש ידית מתיחה או שדה רוחב תחת [Custom]. משתמשים בהם אם הם קיימים ומודדים שוב.')+
+  refs('לשוניות הצד עשויות להשתנות בין גרסאות.',['props','[AutoCAD Architecture 2021]'],['palette','[Blocks]']),'plus');
+
+page(17,'מילוי שטח ופתחים פנימיים',
+  part('בוחרים דרך אחת לסימון השטח','[H  ·  Hatch Creation]',
+    band(shot('hatch','בחירה בנקודה פנימית או בקווי גבול ובחירת דוגמת הקווים',[0,-13,466,135],[
+      [1,30,0,[[4,26,66,69]],'M30 10V26'],
+      [2,105,0,[[72,26,68,23]],'M105 10V26'],
+      [3,337,0,[[302,25,69,73]],'M337 10V25']
+    ],10))+
+    field(1,'*בחירה מבפנים* | [H]|[Enter]|[Pick Points]|לחיצה בתוך התחום הסגור שרוצים למלא.')+
+    field(2,'*לפי גבולות* | [H]|[Enter]|[Select]. בוחרים את המתאר החיצוני ואת גבולות הפתחים|[Enter].')+
+    field(3,'*סוג המילוי* | בוחרים [ANSI31] לפסים אלכסוניים או [SOLID] לצבע אחיד.'))+
+  part('משאירים פתח ריק','[Options › Island Detection]',
+    split(112,
+      field(4,'בסרגל למעלה, ליד [Close], פותחים את החץ של [Options]|רשימת [Island Detection]|[Normal Island Detection].')+
+      field(5,'בודקים שהפתח נשאר ריק ולוחצים על סימן האישור [Close Hatch Creation].'),
+      shot('islands','תפריט זיהוי איים ומיקום כפתור הסיום',[0,0,265,168],[
+        [4,173,149,[[9,136,131,27]],'M140 149H160'],
+        [5,242,25,[[168,8,60,58]],'M228 26H232']
+      ],12)))+
+  part('מתקנים פסים צפופים או משנים זווית','[Hatch Editor]',
+    split(86,
+      field(6,'לוחצים על המילוי. לריווח הפסים ב־[ANSI31] מגדילים [Scale]. ב־[User Defined] מגדילים [Spacing]. לאישור לוחצים [Enter].')+
+      field(7,'משנים את [Angle] לסיבוב הפסים|[Enter]|[Close Hatch Editor].'),
+      shot('hatch','קנה מידה וזווית במאפייני המילוי',[644,22,242,123],[
+        [6,727,127,[[674,75,207,25]],'M727 100V114'],
+        [7,659,63,[[674,50,207,23]],'M669 63H674']
+      ],11)))+
+  note('*המילוי גולש החוצה?* לוחצים [Esc], סוגרים פערים בין קווי הגבול ובוחרים שוב את השטח.')+
+  refs('המסגרת הפנימית צריכה להיות סגורה.',['hatch','[Autodesk · Hatch]'],['islands','[Autodesk Community · Options]']),'plus');
+
+page(18,'מערך מלבני ומערך מעגלי',
+  part('שכפול בשורות ובעמודות','[Home › Modify › Array › Rectangular]',
+    note('[ARRAYRECT]|[Enter]|בוחרים עצם|[Enter]. לעריכה משותפת משאירים [Associative] פעיל.')+
+    band(shot('rect','שדות הכמות, המרווח והמרחק הכולל במערך מלבני',[-31,5,460,125],[
+      [1,-15,36,[[12,24,181,24]],'M-4 36H12'],
+      [2,413,36,[[198,24,191,24]],'M389 36H401'],
+      [3,-15,61,[[12,49,377,23]],'M-4 61H12'],
+      [4,413,86,[[12,73,377,23]],'M389 86H401']
+    ],10))+
+    pair(field(1,'ב־[Columns] מקלידים את מספר העמודות הכולל, כולל עמודת המקור.')+
+         field(2,'ב־[Rows] מקלידים את מספר השורות הכולל, כולל שורת המקור.'),
+         field(3,'ב־[Between] מגדירים לכל כיוון מרחק בין נקודות תואמות בעותקים סמוכים.')+
+         field(4,'למרחק מהראשון לאחרון מגדירים [Total] במקום [Between]. מסיימים ב־[Close Array].')))+
+  note('*רווח בין הקצוות* | ב־[Between] מזינים רוחב ועוד רווח לעמודות, וגובה ועוד רווח לשורות.')+
+  part('שכפול סביב מרכז','[Home › Modify › Array › Polar]',
+    note('[ARRAYPOLAR]|[Enter]|בוחרים עצם|[Enter]|לוחצים במרכז הסיבוב. למרכז מעגל נעזרים ב־[Center].')+
+    '<div class="twoShots">'+
+    shot('polar','מספר הפריטים, הזווית בין שכנים וזווית הפריסה',[67,20,231,100],[
+      [5,86,38,[[110,26,181,23]],'M95 38H110'],
+      [6,86,77,[[110,51,181,48]],'M95 77H110']
+    ],9.2)+
+    shot('polar','סיבוב העותקים וסיום המערך',[736,-14,244,134],[
+      [7,836,0,[[800,24,71,74]],'M836 10V24'],
+      [8,952,0,[[930,23,49,95]],'M952 10V23']
+    ],10.5)+'</div>'+
+    pair(field(5,'ב־[Items] מזינים כמות כולל המקור.')+
+         field(6,'ב־[Fill] מזינים זווית כוללת, [360] למעגל מלא. לזווית בין שכנים משתמשים ב־[Between].'),
+         field(7,'מפעילים [Rotate Items] לסיבוב כל עותק לפי מיקומו. מכבים לכיוון אחיד.')+
+         field(8,'בודקים כמות וכיוון|[Close Array]. לעריכת מערך מקושר לוחצים על פריט ומשנים ערכים בסרגל.')))+
+  refs('מזינים את נתוני השאלה ומאשרים כל שינוי ב־[Enter].',['rect','[Autodesk · Rectangular]'],['polar','[Polar]']),'plus');
 
 // The two full-board walkthroughs are exercises, intentionally excluded.
 const missing=commands.filter(c=>!covered.has(c.id)&&!['board-class','board-home'].includes(c.id));
