@@ -1448,7 +1448,10 @@
     }
 
     // each part remembers where the last listen stopped; a lesson with parts also remembers which part
-    const posKey = i => parts.length > 1 ? `pos.${key}.${i}` : `pos.${key}`;
+    const posKey = i => {
+      const partKey = parts[i].question && parts[i].art !== 's26/lesson' ? key.replace(/\.theory$/, '') : key;
+      return parts.length > 1 ? `pos.${partKey}.${i}` : `pos.${key}`;
+    };
     let part = 0, saved = 0, ready = false, requestedTime = null;
     const panel = el.querySelector('.pod-art');
     let drawing, revision = 0;
@@ -1459,7 +1462,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=15');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=16');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {
@@ -1467,11 +1470,14 @@
           if (revision !== request || !el.isConnected) return;
           if (!active.card?.querySelector('.bank-answer')) throw Error('Missing question ' + active.question);
         }
-        const track = active.question ? await recordedQuestion(active.card) : active.track ?? await timeline(active.art);
+        // A class can have its own narrated walkthrough of the shared question.
+        const track = active.question && active.art === 's26/lesson'
+          ? await recordedQuestion(active.card)
+          : active.track ?? await timeline(active.art);
         if (revision !== request || !el.isConnected) return;
         drawing = mount(panel, audio, track, parts.length === 1 ? parts[0].title : active.label, stayWide);
         if (active.question) {
-          const { attachExercise } = await import('./podcast/class-exercise.mjs');
+          const { attachExercise } = await import('./podcast/class-exercise.mjs?v=2');
           if (revision !== request || !el.isConnected) return;
           const detach = attachExercise(panel, audio, active.card, track, locate);
           const original = drawing;
