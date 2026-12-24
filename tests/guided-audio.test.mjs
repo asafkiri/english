@@ -9,7 +9,7 @@ const courses = JSON.parse(read('content/catalog.json')).topics;
 test('lesson 8 uses the regular multipart podcast player and keeps its three shared exam questions', () => {
   const lesson = courses.find(t=>t.id==='power-systems').lessons.find(l=>l.n===8);
   assert.ok(Array.isArray(lesson.audio));
-  assert.equal(lesson.audio[0].file, 'audio/power-systems/lesson-08-1.m4a');
+  assert.equal(lesson.audio[0].file, 'audio/power-systems/lesson-08-theory.m4a');
   assert.ok(lesson.audio[0].title.trim());
   assert.equal(lesson.listening, undefined);
   const ids = [...String(read(lesson.file)).matchAll(/data-exam-question="([^"]+)"/g)].map(m => m[1]);

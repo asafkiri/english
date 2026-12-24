@@ -410,19 +410,28 @@
     }
   }
 
+  // In either entry point, build the timeline from the same rendered bank card.
+  async function recordedQuestion(article) {
+    const {networkLesson} = await import('./podcast/spring26-network.mjs?v=9');
+    const id = article.dataset.examQuestion;
+    const n = Number(id.split('-').at(-1));
+    const [year, term, season] = id.split('-');
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=41')).guide(article,n,season,term,Number(year),id);
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=26');
+    track.bookletStep = phase => bookletStep(id,phase);
+    return track;
+  }
+
   async function narratedNetwork(article, launch) {
     const existing = article.querySelector('#network-listening');
     if (existing) { existing.scrollIntoView({block:'start'}); return; }
-    const {networkLesson, controls} = await import('./podcast/spring26-network.mjs?v=9');
+    const {controls} = await import('./podcast/spring26-network.mjs?v=9');
     if (!article.isConnected) return;
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=40')).guide(article,n,season,term,Number(year),id);
+    const track = await recordedQuestion(article);
     if (!article.isConnected) return;
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=26');
-    if (!article.isConnected) return;
-    track.bookletStep = phase => bookletStep(id,phase);
     const audioVersion = ['2025-spring-b-reform-6','2026-spring-a-4','2026-spring-a-7'].includes(id) ? '?v=2' : '';
     const parts = [{file:audioUrl('audio/exams/'+id+'.m4a'+audioVersion), title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
@@ -692,7 +701,7 @@
           <h2>הסבר קולי ותרגול</h2>
           <audio controls preload="metadata" src="${esc(audioUrl(lesson.audio))}"></audio>
         </section>` : parts.length ? podcastHtml(parts) : ''}
-        ${lesson.narrated ? `<details class="card" id="station-audio" style="margin-bottom:14px">
+        ${lesson.narrated && !parts.some(p => p.question) ? `<details class="card" id="station-audio" style="margin-bottom:14px">
           <summary style="cursor:pointer;font-weight:750;color:var(--teal)">▶ שיעור פרטי עם קריינות · ${esc(lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')}</summary>
           <div class="station-head"><span>עקבו אחרי החצים או בחרו סעיף</span><button class="btn ghost" type="button" data-page disabled aria-haspopup="dialog">השאלה המלאה</button></div>
         </details>` : ''}
@@ -712,6 +721,7 @@
     const root = document.getElementById('lesson-root');
     root.querySelector('.lesson-actions').append(studyShare.page('שיתוף השיעור',
       `${topic.title} · שיעור ${lesson.n} · ${lesson.title}`, lessonHref(topic, lesson)));
+    if (lesson.narrated && parts[2]?.question === '2023-spring-a-3') root.querySelector('#podcast').dataset.stationAlias = '';
     const intro = root.querySelector('.fault-launch');
     if (intro) root.querySelector('.lesson-head').after(intro);
     for (const launch of root.querySelectorAll('.fault-launch, [data-fault-step]')) {
@@ -787,6 +797,10 @@
     const decorateTools = cadToolLabels(root.querySelector('.cad-symbols'));
     if (decorateTools) root.querySelectorAll('.lesson-body, .q-text, .concept-term').forEach(decorateTools);
     if (data.quiz.length) setupQuiz(root.querySelector('.quiz'), data.quiz, key, topic, lesson, decorateTools);
+    const questionLoads = new Map();
+    for (const host of root.querySelectorAll('[data-exam-question]')) {
+      questionLoads.set(host, loadLessonQuestion(host));
+    }
     let listeningReady;
     if (lesson.listening) {
       const panel = root.querySelector('[data-listening]');
@@ -796,13 +810,16 @@
           if (root.isConnected) stopListening = dispose;
           else dispose?.();
         }).catch(error => console.warn('Native audio controls in use', error));
-    } else if (parts.length) stopListening = setupPodcast(root.querySelector('#podcast'), key, parts);
-    followReader(topic, lesson);
-    const questionLoads = new Map();
-    for (const host of root.querySelectorAll('[data-exam-question]')) {
-      questionLoads.set(host, loadLessonQuestion(host));
+    } else if (parts.length) {
+      for (const part of parts) if (part.question) {
+        part.card = root.querySelector('[data-exam-question="' + part.question + '"]');
+        part.ready = questionLoads.get(part.card);
+      }
+      // Do not apply positions from the previous edition to unrelated recordings.
+      stopListening = setupPodcast(root.querySelector('#podcast'), parts.some(p => p.question) ? key + '.theory' : key, parts);
     }
-    if (lesson.narrated) {
+    followReader(topic, lesson);
+    if (lesson.narrated && root.querySelector('#station-audio')) {
       const box = root.querySelector('#station-audio');
       const card = root.querySelector('[data-exam-question="2023-spring-a-3"]');
       const button = box.querySelector('[data-page]');
@@ -1082,6 +1099,7 @@
   }
 
   function goToPlace(place) {
+    if (place === 'station-audio' && document.querySelector('#podcast[data-station-alias]')) place = 'podcast-3';
     const episode = /^podcast-(\d+)(?:-(\d+))?$/.exec(place);
     if (episode) {
       const podcast = document.getElementById('podcast');
@@ -1113,7 +1131,7 @@
     const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
     if (data.places['first-steps']) items.push({ id: 'first-steps', mark: icon('bolt'), title: 'שיעור פרטי' });
     if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : lesson.illustrations ? 'פודקאסט והמחשות' : 'פודקאסט השיעור' });
-    if (lesson.narrated) items.push({id:'station-audio', mark:icon('headphones'), title:'שיעור פרטי עם קריינות · ' + (lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')});
+    if (lesson.narrated && !lesson.audio?.[2]?.question) items.push({id:'station-audio', mark:icon('headphones'), title:'שיעור פרטי עם קריינות · ' + (lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')});
     data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
     if (data.quiz.length) items.push({ id: 'quiz', mark: icon('question'), title: 'שאלות הבנה' });
@@ -1394,13 +1412,15 @@
     // is shown in full under them for the part that is on
     return [].concat(lesson.audio).map((p, i) => typeof p === 'string'
       ? { label: `חלק ${i + 1}`, title: '', file: audioUrl(p) }
-      : { label: `חלק ${i + 1}`, title: p.title || '', file: audioUrl(p.file), art: lesson.illustrations?.[i] });
+      : { label: `חלק ${i + 1}`, title: p.title || '', file: audioUrl(p.file), art: lesson.illustrations?.[i], question: p.question });
   }
   function podcastHtml(parts, id = "podcast", title = "פודקאסט השיעור") {
-    return `<section class="card podcast" id="${id}" aria-label="${title}">
+    const series = parts.some(part => part.question);
+    if (series) title = 'פודקאסט עם המחשות';
+    return `<section class="card podcast${series ? ' pod-series' : ''}" id="${id}" aria-label="${title}">
       <h2><span class="pod-ico">${icon('headphones')}</span>${title}${parts.length > 1 ? ` <span class="pod-count">${parts.length} חלקים</span>` : ''}</h2>
       ${parts.length > 1 ? `<div class="pod-parts" role="group" aria-label="חלקי הפודקאסט">${parts.map((p, i) =>
-        `<button type="button" class="pod-part" data-part="${i}" aria-pressed="false"${p.title ? ` title="${esc(p.title)}"` : ''}>${esc(p.label)}</button>`).join('')}</div>` : ''}
+        `<button type="button" class="pod-part" data-part="${i}" aria-pressed="false"${p.title ? ` title="${esc(p.title)}"` : ''}>${esc(p.label)}${series ? `<small>${p.question ? 'שאלה ' + esc(p.question.split('-').at(-1)) : 'סיכום עיוני'}</small>` : ''}</button>`).join('')}</div>` : ''}
       ${parts.length > 1 && parts.some(p => p.title) ? '<p class="pod-now" aria-live="polite"></p>' : ''}
       <div class="pod-stage">
       ${parts[0].art ? '<div class="pod-art"></div>' : ''}
@@ -1439,13 +1459,27 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline } = await import('./podcast/player.mjs?v=14');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=15');
         if (revision !== request) return;
-        const track = parts[part].track ?? await timeline(parts[part].art);
+        const active = parts[part];
+        if (active.question) {
+          await active.ready;
+          if (revision !== request || !el.isConnected) return;
+          if (!active.card?.querySelector('.bank-answer')) throw Error('Missing question ' + active.question);
+        }
+        const track = active.question ? await recordedQuestion(active.card) : active.track ?? await timeline(active.art);
         if (revision !== request || !el.isConnected) return;
-        drawing = mount(panel, audio, track, parts.length === 1 ? parts[0].title : parts[part].label, stayWide);
+        drawing = mount(panel, audio, track, parts.length === 1 ? parts[0].title : active.label, stayWide);
+        if (active.question) {
+          const { attachExercise } = await import('./podcast/class-exercise.mjs');
+          if (revision !== request || !el.isConnected) return;
+          const detach = attachExercise(panel, audio, active.card, track, locate);
+          const original = drawing;
+          drawing = { dispose() { detach(); original.dispose(); } };
+        }
       } catch (e) {
         if (revision !== request) return;
+        console.warn('Illustration unavailable', e);
         panel.innerHTML = 'ההמחשה לא נטענה. אפשר להמשיך להאזין. <button type="button" data-retry>ניסיון נוסף</button>';
       }
     }
@@ -1472,11 +1506,16 @@
           ? `<span class="pod-now-n">${esc(parts[i].label)}</span> ${esc(parts[i].title)}` : '';
       }
       if (audio.getAttribute('src') !== parts[i].file) audio.setAttribute('src', parts[i].file);
+      el.classList.toggle('pod-exercise', !!parts[i].question);
       if (panel) showArt();
       if (play) audio.play().catch(() => { /* the browser may ask for a tap first */ });
     }
     el.addEventListener('click', e => {
-      if (e.target.closest('[data-retry]')) showArt();
+      if (e.target.closest('[data-retry]')) {
+        const active = parts[part];
+        if (active.card && !active.card.querySelector('.bank-answer')) active.ready = loadLessonQuestion(active.card);
+        showArt();
+      }
       const b = e.target.closest('.speed');
       if (b) { const s = Number(b.dataset.speed); setSpeed(s); save('speed', s); }
       const p = e.target.closest('.pod-part');
