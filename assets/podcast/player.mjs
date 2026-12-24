@@ -4,6 +4,7 @@ const tracks = {
   theory06: () => import('./theory06.mjs'),
   theory07: () => import('./theory07.mjs'),
   theory08: () => import('./theory08.mjs'),
+  theory09: () => import('./theory09.mjs'),
   bus09: () => import('./bus09.mjs?v=2'),
   office09: () => import('./office09.mjs'),
   panels09: () => import('./panels09.mjs'),
@@ -36,7 +37,7 @@ const drawings = {
 
 // Resolve only the drawings used by this recording. Listening requires none of them.
 export async function timeline(name) {
-  if (/^theory0[678]$/.test(name)) return tracks[name]();
+  if (/^theory0[6789]$/.test(name)) return tracks[name]();
   if (['origin', 'design', 'physics'].includes(name)) {
     const [track, scenes, map] = await Promise.all([
       tracks[name](), import('./scenes.mjs'), name !== 'origin' && import('./network.mjs')
@@ -210,6 +211,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       title.textContent = heading;
       title.classList.toggle('pod-clarify', /^(?:תיקון|הבהרה|דיוק)(?: |$)/.test(heading));
       caption.textContent = description;
+      track.onCue?.(panel, phase);
       svg.setAttribute('aria-label', heading + (/[?!]$/.test(heading) ? ' ' : '. ') + description);
       const formula = lessonFormula ? lessonFormula(source, lesson) : source;
       math.hidden = !formula;
@@ -221,7 +223,8 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       } else original.replaceChildren();
       proof = globalThis.HTMLDialogElement?.prototype.showModal && track.formulaHelp?.(source);
       proofButton.hidden = !proof;
-      showSource(reference, origin ? {page:origin.page, detail:origin.detail} : source && !formula ? null : ref);
+      const citation = ref?.paper && panel.closest('.pod-series') ? {...ref, paper:null} : ref;
+      showSource(reference, origin ? {page:origin.page, detail:origin.detail} : source && !formula ? null : citation);
       if (origin) get('booklet-label').replaceChildren(reference.firstElementChild);
       if (formula) {
         if (globalThis.katex) math.innerHTML = katex.renderToString(formula, { displayMode: true, throwOnError: false });

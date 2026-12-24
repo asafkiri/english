@@ -43,15 +43,35 @@ export function illustratedClass(rows, pages, motion) {
     motion(svg,svg.querySelector('.class-page'),row,seconds,first,reduced);
   }
 
-  function tools(panel,audio,signal) {
+  return {cues,chapters,commonScene,paint,tools:sheetTools(pages)};
+}
+
+// A class may provide the full sheet collection on demand, independently of
+// the lighter SVG scenes used during playback.
+export function sheetTools(pages) {
+  return function tools(panel,audio,signal) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'class-sheet';
     btn.setAttribute('aria-haspopup','dialog');
     btn.textContent = 'דף מלא';
     panel.querySelector('.pod-size').before(btn);
-    btn.onclick = () => {
+    btn.onclick = async () => {
       audio.pause();
+      if (typeof pages === 'function') {
+        btn.disabled = true;
+        btn.textContent = 'טוען…';
+        try {
+          pages = await pages();
+        } catch {
+          btn.textContent = 'ניסיון נוסף';
+          return;
+        } finally {
+          btn.disabled = false;
+        }
+        if (signal.aborted || !btn.isConnected) return;
+        btn.textContent = 'דף מלא';
+      }
       const dialog = document.createElement('dialog');
       dialog.className = 'class-atlas';
       dialog.setAttribute('aria-label','איורים, נוסחאות ומקורות');
@@ -101,6 +121,5 @@ export function illustratedClass(rows, pages, motion) {
       display();
       dialog.showModal();
     };
-  }
-  return {cues,chapters,commonScene,paint,tools};
+  };
 }

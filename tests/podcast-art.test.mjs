@@ -137,7 +137,7 @@ for (const [num,duration] of [
 ]) {
   const lesson = findLesson(num);
   // Keep checking the previous editions, including all timing boundaries.
-  const archived = {7:['ground','isolated','insulation','earthreview'],8:['origin','design','physics']}[num];
+  const archived = {7:['ground','isolated','insulation','earthreview'],8:['origin','design','physics'],9:['bus09','office09','panels09']}[num];
   for (const [i,name] of (archived ?? lesson.illustrations).entries()) {
     test('lesson '+num+' timed illustrations follow the full recording and support arbitrary seeks, part '+(i+1), async () => {
       const track = await timeline(name);
@@ -196,11 +196,11 @@ test('the ruler follows both orientations on replay and returns to horizontal fo
   }
 });
 
-test('busbar podcast opens the matching shared exam and follows both resonance bands', async () => {
+test('busbar classroom exercises open the matching shared exams and archived theory retains both bands', async () => {
   const lesson = findLesson(9);
   assert.equal(lesson.audio.length,3);
   assert.equal(lesson.narrated,undefined);
-  const [bus,office,panels]=await Promise.all(lesson.illustrations.map(timeline));
+  const [bus,office,panels]=await Promise.all(['bus09',...lesson.illustrations.slice(1)].map(timeline));
   for (const [t,id] of [[office,'2023-spring-b-2'],[panels,'2026-summer-a-3']]) {
     assert.equal(typeof t.markPaper,'function');
     for (const row of t.cues) assert.equal(row[6].paper.id,id);

@@ -17,7 +17,10 @@ export function attachExercise(panel, audio, card, track, locate) {
   }
   const paper = action('השאלה המלאה', button => {
     const dialog = openQuestion(stage, card, button);
-    if (dialog) track.markPaper?.(dialog, track.cues[index()][2]);
+    if (!dialog) return;
+    // Class walkthroughs locate both the section and the scene from the audio.
+    if (track.cues[index()][6]?.paper) audio.dispatchEvent(new CustomEvent('paperopen', {detail:dialog}));
+    else track.markPaper?.(dialog, track.cues[index()][2]);
   });
   paper.setAttribute('aria-haspopup', 'dialog');
   // Reveal the existing solution in place. Retain the current cue and scroll
