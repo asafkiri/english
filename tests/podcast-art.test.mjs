@@ -16,7 +16,7 @@ test('lesson 8 opens with illustrations, adds visual search destinations and ret
     assert.equal(globalThis.studySearch.destinations(text,courses)[0].href,'#/power-systems/8/illustrations');
   }
   assert.equal(globalThis.studySearch.destinations('פודקאסט 8',courses)[0].href,'#/power-systems/8/podcast');
-  assert.deepEqual(findLesson(8).illustrations, ['origin','design','physics']);
+  assert.deepEqual(findLesson(8).illustrations, ['theory08','s26/lesson','s26/lesson']);
   const html = read('power-systems/8/index.html');
   assert.match(html, /#\/power-systems\/8\/illustrations/);
   assert.doesNotMatch(html, /lesson-08-preview|<video\b/);
@@ -67,13 +67,13 @@ test('lesson 5 keeps the recordings and offers distinct audio and illustration l
   for (const [i] of lesson.audio.entries()) assert.ok(html.includes('/podcast-'+(i+1)));
 });
 
-test('lesson 7 opens with illustrations with all four original recordings', () => {
+test('lesson 7 opens with theory and two linked recordings', () => {
   const lesson = findLesson(7);
   for (const q of ['הדמיות שיעור 7','שיעור 7 עם המחשות','פודקאסט עם אנימציות 7']) {
     assert.equal(globalThis.studySearch.destinations(q,courses)[0].href,'#/power-systems/7/illustrations');
   }
   assert.equal(globalThis.studySearch.destinations('פודקאסט 7',courses)[0].href,'#/power-systems/7/podcast');
-  assert.deepEqual(lesson.illustrations, ['ground','isolated','insulation','earthreview']);
+  assert.deepEqual(lesson.illustrations, ['theory07','s26/lesson','s26/lesson']);
   assert.equal(lesson.audio.length,lesson.illustrations.length);
   const html = read('power-systems/7/index.html');
   assert.match(html, /#\/power-systems\/7\/illustrations/);
@@ -136,11 +136,15 @@ for (const [num,duration] of [
   [9,[1728.400,956.012,976.886]]
 ]) {
   const lesson = findLesson(num);
-  for (const [i,name] of lesson.illustrations.entries()) {
+  // Keep checking the previous editions, including all timing boundaries.
+  const archived = {7:['ground','isolated','insulation','earthreview'],8:['origin','design','physics']}[num];
+  for (const [i,name] of (archived ?? lesson.illustrations).entries()) {
     test('lesson '+num+' timed illustrations follow the full recording and support arbitrary seeks, part '+(i+1), async () => {
       const track = await timeline(name);
       const suffix = duration.length === 1 ? '' : '-'+(i+1);
-      assert.equal(lesson.audio[i].file, 'audio/power-systems/lesson-0'+num+suffix+'.m4a');
+      const file = 'audio/power-systems/lesson-0'+num+suffix+'.m4a';
+      if (archived) assert.ok(readFileSync(new URL('../'+file,import.meta.url)).length > 0);
+      else assert.equal(lesson.audio[i].file, file);
       if ([2,3,5,7].includes(num)) {
         for (const [s,title] of track.chapters) {
           assert.ok(title && track.cues.some(row => row[0] === s), 'chapter without a matching cue at '+s);

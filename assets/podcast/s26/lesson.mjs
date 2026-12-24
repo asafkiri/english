@@ -126,4 +126,9 @@ function review(stage,audio,track,n,index,questions=quizzes[n],results=notes[n])
  audio.addEventListener('timeupdate',sync);
  audio.addEventListener('seeked',sync);
  sync();
+ return () => {
+  audio.removeEventListener('timeupdate',sync);
+  audio.removeEventListener('seeked',sync);
+  wrap.remove();
+ };
 }

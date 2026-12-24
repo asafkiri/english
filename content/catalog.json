@@ -374,7 +374,12 @@
           "summary": "שיעור פרטי בשני תרגילים. בשאלת הכיתה על לוח של מרכז אנרגיה נבדוק איך קוראים את הנצילות בטבלה. נמשיך לפי סדר הכיתה: עומס ומפסק, ארבעה כבלי אלומיניום במקביל, מפל מתח בנוסחת קנאפ, קיזוז מרכזי בסוללות של 20kVAr ושרטוט לוח הקבלים. ואחריה הארקות: חישמול, N, PE ו־PEN, שיטות TT ו־TN, הארקת יסוד ופה״פ, ושאר אמצעי ההגנה. בתרגול המשלים נזהה נתק בחיבור האיפוס ונחשב מתח מגע.",
           "privateLesson": true,
           "file": "content/power-systems/lesson-06.html",
-          "audio": null
+          "illustrations": ["theory06", "s26/lesson", "s26/lesson"],
+          "audio": [
+            {"title": "סיכום עיוני · מפל מתח, קיזוז מרכזי והארקות", "file": "audio/power-systems/lesson-06-theory.m4a"},
+            {"title": "אביב 2026 מועד א׳ · שאלה 2 · מרכז אנרגיה וקיזוז מרכזי", "file": "audio/exams/2026-spring-a-2.m4a", "question": "2026-spring-a-2"},
+            {"title": "קיץ 2026 מועד ב׳ · שאלה 7 · איפוס ומתח מגע", "file": "audio/exams/2026-summer-b-7.m4a", "question": "2026-summer-b-7"}
+          ]
         },
         {
           "n": 7,
@@ -384,8 +389,12 @@
           "summary": "הזרם צריך דרך חזרה: שיטות ההגנה בפני חישמול, TT, איפוס, זינה צפה, הפרד מגן, מתח נמוך מאוד, בידוד מגן ופחת, עם ההפניות לתקנות. שיעור פרטי בכל 15 הסעיפים של שלוש שאלות הכיתה: בניית סכום וקטורי, צמוד מרוכב, נתק באפס ומתח הכוכב במילמן, מתח העומס כהפרש פוטנציאלים, קבלים בכוכב ובמשולש ופיצוי יתר. ההמחשות משתנות יחד עם שלבי החישוב; כל שלב נשאר עד ללחיצה על כפתור ההמשך.",
           "privateLesson": true,
           "file": "content/power-systems/lesson-07.html",
-          "illustrations": ["ground", "isolated", "insulation", "earthreview"],
-          "audio": [{"title": "האדמה לא בולעת", "file": "audio/power-systems/lesson-07-1.m4a"}, {"title": "איך מונעים התחשמלות ללא ניתוק החשמל", "file": "audio/power-systems/lesson-07-2.m4a"}, {"title": "מפסק פחת, השהיה וסלקטיביות, בידוד כפול", "file": "audio/power-systems/lesson-07-3.m4a"}, {"title": "איך הארקה ומפסק פחת מונעים התחשמלות", "file": "audio/power-systems/lesson-07-4.m4a"}]
+          "illustrations": ["theory07", "s26/lesson", "s26/lesson"],
+          "audio": [
+            {"title": "סיכום עיוני · שיטות הגנה, מפסק מגן ונתק באפס", "file": "audio/power-systems/lesson-07-theory.m4a"},
+            {"title": "אביב 2025 מועד א׳ · שאלה 5 · הארקת הגנה, זרם האפס ופחת", "file": "audio/exams/2025-spring-a-5.m4a", "question": "2025-spring-a-5"},
+            {"title": "קיץ 2026 מועד א׳ · שאלה 1 · כוכב צף וקבלים", "file": "audio/exams/2026-summer-a-1.m4a", "question": "2026-summer-a-1"}
+          ]
         },
         {
           "n": 8,
@@ -403,8 +412,12 @@
               {"title":"אביב 2023 מועד א׳ · שאלה 3 · סעיפים א׳–ד׳","file":"audio/power-systems/station-spring-2023.m4a"}
             ]
           },
-          "illustrations": ["origin", "design", "physics"],
-          "audio": [{"title": "למה קצר חלש מסוכן יותר מפיצוץ?", "file": "audio/power-systems/lesson-08-1.m4a"}, {"title": "חישוב זרם קצר ועמידות במערכות הספק", "file": "audio/power-systems/lesson-08-2.m4a"}, {"title": "הפיזיקה מאחורי זרמי קצר במערכות הספק", "file": "audio/power-systems/lesson-08-3.m4a"}]
+          "illustrations": ["theory08", "s26/lesson", "s26/lesson"],
+          "audio": [
+            {"title": "סיכום עיוני · זרמי קצר, הגנת המוליך ועמידות פסי צבירה", "file": "audio/power-systems/lesson-08-theory.m4a"},
+            {"title": "קיץ 2023 מועד א׳ · שאלה 1 · קצר במפעל ועמידות פסי הצבירה", "file": "audio/exams/2023-summer-a-1.m4a", "question": "2023-summer-a-1"},
+            {"title": "אביב 2023 מועד א׳ · שאלה 3 · שני גנרטורים, זרם הלם ומפסק מקשר", "file": "audio/exams/2023-spring-a-3.m4a", "question": "2023-spring-a-3"}
+          ]
         },
         {
           "n": 9,

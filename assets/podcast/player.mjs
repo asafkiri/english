@@ -1,6 +1,9 @@
 import {createWindow} from '../formula-window.mjs?v=2';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
+  theory06: () => import('./theory06.mjs'),
+  theory07: () => import('./theory07.mjs'),
+  theory08: () => import('./theory08.mjs'),
   bus09: () => import('./bus09.mjs?v=2'),
   office09: () => import('./office09.mjs'),
   panels09: () => import('./panels09.mjs'),
@@ -33,6 +36,7 @@ const drawings = {
 
 // Resolve only the drawings used by this recording. Listening requires none of them.
 export async function timeline(name) {
+  if (/^theory0[678]$/.test(name)) return tracks[name]();
   if (['origin', 'design', 'physics'].includes(name)) {
     const [track, scenes, map] = await Promise.all([
       tracks[name](), import('./scenes.mjs'), name !== 'origin' && import('./network.mjs')
@@ -146,6 +150,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
   chapters.forEach(([start, topic]) => menu.add(new Option(timestamp(start) + ' · ' + topic, start)));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController();
+  track.tools?.(panel, audio, events.signal);
   const on = (el, type, call) => el.addEventListener(type, call, { signal: events.signal });
   const original = get('original'), booklet = get('booklet'), proofButton = get('proof');
   let proof, showProof;
@@ -191,7 +196,8 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
     const i = locate(cues, time), j = locate(chapters, time);
     const [, kind, phase, heading, description, source, ref] = cues[i];
     if (chapter !== j) menu.selectedIndex = chapter = j;
-    if (cue !== i) {
+    const changed = cue !== i;
+    if (changed) {
       cue = i;
       if (parts) {
         const active = locate(track.sections, time);
@@ -229,6 +235,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
     if (tick === lastTick) return;
     lastTick = tick;
     const seconds = tick / 10;
+    if (track.paint) return track.paint(svg, phase, seconds, changed, reduce.matches);
     const content = frame(track, kind, phase, seconds);
     if (content !== lastFrame) {
       svg.innerHTML = content;
