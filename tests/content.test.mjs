@@ -95,7 +95,15 @@ test('lessons: links to other lessons land, and no invisible direction marks', a
         const lesson = lessons.find(row => row.key === topicId + '/' + n).l;
         const track = lesson.illustrations[Number(clip[1])-1];
         assert.ok(track && lesson.audio[Number(clip[1])-1], link);
-        const { chapters } = await import('../assets/podcast/' + track + '.mjs');
+        const module = await import('../assets/podcast/' + track + '.mjs');
+        let chapters = module.chapters;
+        if (track === 's26/lesson') {
+          // Bank recordings resolve the guide from the existing exam card.
+          const id = lesson.audio[Number(clip[1])-1].question;
+          const [year,term,season,number] = id.split('-');
+          const card = {querySelectorAll:()=>[],querySelector:()=>card};
+          chapters = (await module.guide(card,+number,season,term,+year,id)).chapters;
+        }
         assert.ok(chapters.some(([s]) => s === Number(clip[2])), link);
         continue;
       }
