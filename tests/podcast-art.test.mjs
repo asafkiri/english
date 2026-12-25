@@ -51,12 +51,13 @@ test('lesson 3 adds synchronized visuals to the original single audio file', () 
   assert.doesNotMatch(html, /<video\b/);
 });
 
-test('lesson 5 keeps the recordings and offers distinct audio and illustration links', () => {
+test('lesson 5 offers theory and two distinct classroom questions', () => {
   const lesson = findLesson(5);
-  assert.deepEqual(lesson.illustrations, ['powerfactor','compensation','banks','factorreview']);
+  assert.deepEqual(lesson.illustrations, ['theory05','capacitors05','s26/lesson']);
+  assert.deepEqual(lesson.audio.map(p => p.question),[undefined,'2019-summer-a-6','2023-spring-a-1']);
   assert.equal(lesson.audio.length, lesson.illustrations.length);
   assert.ok(lesson.audio.every(p => p.title.trim()));
-  assert.equal(new Set(lesson.audio.map(p => p.title)).size, 4);
+  assert.equal(new Set(lesson.audio.map(p => p.title)).size, 3);
   for (const q of ['הדמיות שיעור 5','שיעור 5 עם המחשות','אנימציות מקדם הספק 5']) {
     assert.equal(globalThis.studySearch.destinations(q,courses)[0].href,'#/power-systems/5/illustrations',q);
   }
@@ -137,7 +138,7 @@ for (const [num,duration] of [
 ]) {
   const lesson = findLesson(num);
   // Keep checking the previous editions, including all timing boundaries.
-  const archived = {7:['ground','isolated','insulation','earthreview'],8:['origin','design','physics'],9:['bus09','office09','panels09']}[num];
+  const archived = {5:['powerfactor','compensation','banks','factorreview'],7:['ground','isolated','insulation','earthreview'],8:['origin','design','physics'],9:['bus09','office09','panels09']}[num];
   for (const [i,name] of (archived ?? lesson.illustrations).entries()) {
     test('lesson '+num+' timed illustrations follow the full recording and support arbitrary seeks, part '+(i+1), async () => {
       const track = await timeline(name);

@@ -1,6 +1,8 @@
 import {createWindow} from '../formula-window.mjs?v=2';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
+  theory05: () => import('./theory05.mjs'),
+  capacitors05: () => import('./capacitors05.mjs'),
   theory06: () => import('./theory06.mjs?v=pages1'),
   theory07: () => import('./theory07.mjs?v=pages1'),
   theory08: () => import('./theory08.mjs?v=pages1'),
@@ -37,7 +39,11 @@ const drawings = {
 
 // Resolve only the drawings used by this recording. Listening requires none of them.
 export async function timeline(name) {
-  if (/^theory0[6789]$/.test(name)) return tracks[name]();
+  if (name === 'capacitors05') {
+    const [track,review] = await Promise.all([tracks[name](),timeline('factorreview')]);
+    return track.exercise(review);
+  }
+  if (/^theory0[56789]$/.test(name)) return tracks[name]();
   if (['origin', 'design', 'physics'].includes(name)) {
     const [track, scenes, map] = await Promise.all([
       tracks[name](), import('./scenes.mjs'), name !== 'origin' && import('./network.mjs')
