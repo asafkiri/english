@@ -416,8 +416,8 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=42')).guide(article,n,season,term,Number(year),id);
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=27');
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=43')).guide(article,n,season,term,Number(year),id);
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=28');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;
   }
@@ -1470,7 +1470,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=16');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=17');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {
@@ -1483,7 +1483,7 @@
           ? await recordedQuestion(active.card)
           : active.track ?? await timeline(active.art);
         if (revision !== request || !el.isConnected) return;
-        drawing = mount(panel, audio, track, parts.length === 1 ? parts[0].title : active.label, stayWide);
+        drawing = mount(panel, audio, track, parts.length === 1 ? parts[0].title : active.label, stayWide, isolateNumbers);
         if (active.question) {
           const { attachExercise } = await import('./podcast/class-exercise.mjs?v=2');
           if (revision !== request || !el.isConnected) return;
