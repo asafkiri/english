@@ -416,8 +416,8 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=44')).guide(article,n,season,term,Number(year),id);
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=28');
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=45')).guide(article,n,season,term,Number(year),id);
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=29');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;
   }
@@ -445,6 +445,14 @@
   }
 
   const examLessonLoaders = {
+    '2022-summer-a-1': async () => narratedNetwork,
+    '2022-summer-a-2': async () => narratedNetwork,
+    '2022-summer-a-3': async () => narratedNetwork,
+    '2022-summer-a-4': async () => narratedNetwork,
+    '2022-summer-a-5': async () => narratedNetwork,
+    '2022-summer-a-6': async () => narratedNetwork,
+    '2022-summer-a-7': async () => narratedNetwork,
+    '2022-summer-a-8': async () => narratedNetwork,
     '2022-summer-b-1': async () => narratedNetwork,
     '2022-summer-b-2': async () => narratedNetwork,
     '2022-summer-b-3': async () => narratedNetwork,
@@ -655,7 +663,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=r24b1');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=sa22');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -1675,7 +1683,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=r24b1').then(m => m.examCatalog())
+    return import('./exams.mjs?v=sa22').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1855,7 +1863,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=r24b1').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=sa22').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;

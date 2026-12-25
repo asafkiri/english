@@ -1160,7 +1160,7 @@ test('Summer A 2022 checks coil compensation, all discharge times, protection an
     has22A(6,r*c*log,2);
     assert.ok(r*c*log<60);
   }
-  const limit=1.45*5*383*.95*.75,rc=.0175*40*1000/(5*150);
+  const limit=1.45*5*383*.95*.75,rc=(1/57)*40*1000/(5*150);
   has22A(7,limit,2);
   assert.ok(1.3*1250<limit && limit<1.6*1250);
   has22A(7,2*rc,3);
