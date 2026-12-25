@@ -8,6 +8,7 @@ const catalog = JSON.parse(read('content/catalog.json'));
 const course = catalog.topics.find(t=>t.id==='power-systems');
 const used = new Set();
 for (const [n,second,third] of [
+  [4,'2026-summer-a-5','2026-spring-b-6'],
   [6,'2026-spring-a-2','2026-summer-b-7'],
   [7,'2025-spring-a-5','2026-summer-a-1'],
   [8,'2023-summer-a-1','2023-spring-a-3']
@@ -43,7 +44,7 @@ for (const [n,second,third] of [
    const track=await timeline(lesson.illustrations[0]);
    assert.equal(track.chapters.length,track.cues.length);
    assert.equal(track.cues[0][0],0);
-   assert.equal(typeof track.paint,'function');
+   assert.equal(typeof (n===4 ? track.commonScene : track.paint),'function');
    assert.ok(track.cues.length>=90);
    for (const [i,[t,kind,phase,title,description]] of track.cues.entries()){
      assert.deepEqual(track.chapters[i],[t,title]);
