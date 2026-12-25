@@ -2,9 +2,13 @@
 // The audio clock drives both the point of interest and the physical process.
 const ns = 'http://www.w3.org/2000/svg';
 
-export function illustratedClass(rows, pages, motion) {
+export function illustratedClass(rows, pages, motion, laws) {
   const data = row => pages[row.p-1];
-  const cues = rows.map(({start,title,note},i) => [start,'theory',i,title,note]);
+  // In the zoomed view the sheet footer is outside the SVG viewport. Keep
+  // the relevant printed reference on the cue, independent of the crop.
+  const cues = rows.map(({start,title,note,law},i) => [
+    start,'theory',i,title,note,undefined,law ? {...laws[law], printed:true} : undefined
+  ]);
   const chapters = rows.map(({start,title}) => [start,title]);
   const commonScene = (_,i) => '<g class="class-page">' + data(rows[i]).art + '</g>';
 
@@ -49,7 +53,7 @@ export function illustratedClass(rows, pages, motion) {
 // A class may provide the full sheet collection on demand, independently of
 // the lighter SVG scenes used during playback.
 export function sheetTools(pages) {
-  return function tools(panel,audio,signal) {
+  return function tools(panel,audio,signal,isolateNumbers) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'class-sheet';
@@ -101,7 +105,9 @@ export function sheetTools(pages) {
         // local glyph references in this copy to the dialog.
         figure.innerHTML = sheet.art.replaceAll('id="','id="atlas-').replaceAll('href="#','href="#atlas-').replaceAll('url(#','url(#atlas-');
         figure.setAttribute('aria-label',sheet.title);
-        dialog.querySelector('.class-sources').textContent = sheet.source;
+        const sources = dialog.querySelector('.class-sources');
+        sources.textContent = sheet.source;
+        isolateNumbers?.(sources);
         resize(1);
         viewport.scrollTo(0,0);
       }

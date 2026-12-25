@@ -2699,6 +2699,9 @@ html.pod-open, .pod-open body { overflow:hidden }
 .pod-series .pod-caption { font-size:1rem; line-height:1.48; color:#f4f9ff }
 .pod-series .pod-explain:has(.pod-source:not([hidden])) .pod-source { font-size:.81rem; line-height:1.35 }
 .pod-series:not(.pod-exercise) .pod-explain:has(.pod-source:not([hidden])) .pod-source { order:3; border-top:1px solid #345064; padding-top:5px; margin-top:3px; color:#bfd3df }
+.class-law { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 1em; font-size:.94rem }
+.class-law span { color:#80efda; font-weight:600; white-space:nowrap }
+.class-law strong:has(+ span + span) { flex-basis:100% }
 .pod-series .pod-explain:has(.pod-caption.is-precision) { box-shadow:inset -4px 0 #f9bf53 }
 .pod-series .pod-caption.is-precision { color:#ffdf9d; font-weight:650 }
 .pod-series .series-actions { display:flex; align-items:center; justify-content:center; gap:6px; margin-block:0 5px }
@@ -2719,6 +2722,13 @@ html.pod-open, .pod-open body { overflow:hidden }
 }
 @media(orientation:landscape) and (max-height:600px) {
  .pod-series .pod-wide .pod-drawing { max-height:max(180px,calc(100dvh - 195px)) }
+}
+@media (orientation:portrait) and (max-width:360px) and (max-height:620px) {
+ #podcast .pod-wide .pod-drawing { max-height:max(110px,calc(100dvh - 430px)) }
+ #podcast .pod-wide .pod-explain { min-height:0 }
+}
+@media (orientation:landscape) and (max-height:620px) {
+ #podcast:not(.pod-series) .pod-wide .pod-drawing { max-height:max(130px,calc(100dvh - 204px)) }
 }
 @media print { .series-return { display:none } }
 .pod-tools .class-sheet {

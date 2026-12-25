@@ -1,9 +1,9 @@
 import {createWindow} from '../formula-window.mjs?v=2';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
-  theory06: () => import('./theory06.mjs'),
-  theory07: () => import('./theory07.mjs'),
-  theory08: () => import('./theory08.mjs'),
+  theory06: () => import('./theory06.mjs?v=pages1'),
+  theory07: () => import('./theory07.mjs?v=pages1'),
+  theory08: () => import('./theory08.mjs?v=pages1'),
   theory09: () => import('./theory09.mjs'),
   bus09: () => import('./bus09.mjs?v=2'),
   office09: () => import('./office09.mjs'),
@@ -13,11 +13,11 @@ const tracks = {
   protection: () => import('./protection.mjs'),
   powerfactor: () => import('./powerfactor.mjs'),
   compensation: () => import('./compensation.mjs?v=2'),
-  banks: () => import('./banks.mjs'),
+  banks: () => import('./banks.mjs?v=pages1'),
   factorreview: () => import('./factorreview.mjs?v=2'),
   ground: () => import('./ground.mjs?v=2'),
-  isolated: () => import('./isolated.mjs'),
-  insulation: () => import('./insulation.mjs?v=2'),
+  isolated: () => import('./isolated.mjs?v=pages1'),
+  insulation: () => import('./insulation.mjs?v=pages1'),
   earthreview: () => import('./earthreview.mjs'),
   origin: () => import('./origin.mjs?v=2'),
   design: () => import('./design.mjs?v=2'),
@@ -98,6 +98,19 @@ function showSource(box, ref) {
   const line = document.createElement('div');
   const title = document.createElement('strong');
   title.textContent = topic;
+  if (ref.printed) {
+    // Book citations stay outside the crop. Wrap between references so
+    // each page number stays with its label, including on narrow phones.
+    line.className = 'class-law';
+    line.append(title);
+    for (const item of detail.split(' · ')) {
+      const part = document.createElement('span');
+      part.textContent = item;
+      line.append(part);
+    }
+    box.append(line);
+    return;
+  }
   if (topic) line.append(title, ' · ');
   if (paper) {
     const button = document.createElement('button');
@@ -119,7 +132,7 @@ function showSource(box, ref) {
 }
 
 const timestamp = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
-export function mount(panel, audio, track, label, initiallyWide = false) {
+export function mount(panel, audio, track, label, initiallyWide = false, isolateNumbers) {
   const stage = panel.parentElement;
   const { chapters, cues, lessonFormula } = track;
   const lesson = panel.closest('#lesson-root');
@@ -151,7 +164,7 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
   chapters.forEach(([start, topic]) => menu.add(new Option(timestamp(start) + ' · ' + topic, start)));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController();
-  track.tools?.(panel, audio, events.signal);
+  track.tools?.(panel, audio, events.signal, isolateNumbers);
   const on = (el, type, call) => el.addEventListener(type, call, { signal: events.signal });
   const original = get('original'), booklet = get('booklet'), proofButton = get('proof');
   let proof, showProof;
@@ -226,6 +239,8 @@ export function mount(panel, audio, track, label, initiallyWide = false) {
       const citation = ref?.paper && panel.closest('.pod-series') ? {...ref, paper:null} : ref;
       showSource(reference, origin ? {page:origin.page, detail:origin.detail} : source && !formula ? null : citation);
       if (origin) get('booklet-label').replaceChildren(reference.firstElementChild);
+      if (!reference.hidden) isolateNumbers?.(reference);
+      if (caption.textContent.includes('עמ׳')) isolateNumbers?.(caption);
       if (formula) {
         if (globalThis.katex) math.innerHTML = katex.renderToString(formula, { displayMode: true, throwOnError: false });
         else math.textContent = formula;

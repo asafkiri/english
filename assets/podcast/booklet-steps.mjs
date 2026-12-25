@@ -30,7 +30,7 @@ import {register as summer23b2} from './sb23/book2.mjs';
 import {register as summer23b3} from './sb23/book3.mjs';
 import {register as summer23b4} from './sb23/book4.mjs';
 import {register as summer23b5} from './sb23/book5.mjs';
-import {register as summer23b6} from './sb23/book6.mjs';
+import {register as summer23b6} from './sb23/book6.mjs?v=2';
 import {register as summer23b7} from './sb23/book7.mjs';
 import {register as summer23b8} from './sb23/book8.mjs';
 import {register as spring23b1} from './b23/book1.mjs';

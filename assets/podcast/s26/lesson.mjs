@@ -35,27 +35,27 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
  const summer25=year===2025&&term==='summer'&&season==='b';
  const summerB=term==='summer'&&season==='b';
  const name=summerB?({1:'pi-summer-b',2:'hall-summer-b',3:'ring-summer-b',4:'short-summer-b',5:'payback-summer-b',6:'feeders-summer-b',7:'earthing-summer-b',8:'mixed-summer-b'})[n]:term==='summer'&&season==='a'?({1:'neutral-summer-a',2:'dual-feed-summer-a',3:'breakers-summer-a',4:'line-t-summer-a',5:'transformer-summer-a',6:'cables-summer-a',7:'road-summer-a',8:'regulations-summer-a'})[n]:season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a',7:'kelvin-a',8:'regulations-a'})[n]:modules[n];
- const content=id==='2022-summer-b-'+n?await import('../sb22/q'+n+'.mjs'):
+ const content=id==='2022-summer-b-'+n?await import('../sb22/q'+n+'.mjs?v=pages1'):
   id==='2023-spring-a-'+n?await import('../a23/q'+n+'.mjs?v=2'):
   id==='2023-summer-a-'+n?await import('../sa23/q'+n+'.mjs'):
-  id==='2023-summer-b-'+n?await import('../sb23/q'+n+'.mjs'):
+  id==='2023-summer-b-'+n?await import('../sb23/q'+n+'.mjs?v=pages1'):
   id==='2023-spring-b-'+n?await import('../b23/q'+n+'.mjs'):
   id==='2024-spring-a-'+n?await import('../a24/q'+n+'.mjs'):
-  id==='2024-spring-b-'+n?await import('../b24/q'+n+'.mjs'):
-  id==='2024-summer-a-'+n?await import('../s24a/q'+n+'.mjs'):
-  id==='2024-summer-a-reform-'+n?await import('../r24a/q'+n+'.mjs'):
-  id==='2024-summer-b-reform-'+n?await import('../r24b/q'+n+'.mjs'):
-  id==='2024-summer-b-'+n?await import('../s24b/q'+n+'.mjs?v=2'):
-  id==='2025-spring-a-'+n?await import('../a25/q'+n+'.mjs'):
-  id==='2025-spring-a-reform-'+n?await import('../r25a/q'+n+'.mjs?v=4'):
-  id==='2025-spring-b-8'?await import('../b25/q8.mjs?v=pool2'):
-  id==='2025-spring-b-'+n?await import('../b25/q'+n+'.mjs?v=4'):
-  id==='2025-spring-b-reform-'+n?await import('../r25b/q'+n+'.mjs?v=4'):
+  id==='2024-spring-b-'+n?await import('../b24/q'+n+'.mjs?v=pages1'):
+  id==='2024-summer-a-'+n?await import('../s24a/q'+n+'.mjs?v=pages1'):
+  id==='2024-summer-a-reform-'+n?await import('../r24a/q'+n+'.mjs?v=pages1'):
+  id==='2024-summer-b-reform-'+n?await import('../r24b/q'+n+'.mjs?v=pages1'):
+  id==='2024-summer-b-'+n?await import('../s24b/q'+n+'.mjs?v=pages1'):
+  id==='2025-spring-a-'+n?await import('../a25/q'+n+'.mjs?v=pages1'):
+  id==='2025-spring-a-reform-'+n?await import('../r25a/q'+n+'.mjs?v=pages1'):
+  id==='2025-spring-b-8'?await import('../b25/q8.mjs?v=pool3'):
+  id==='2025-spring-b-'+n?await import('../b25/q'+n+'.mjs?v=pages1'):
+  id==='2025-spring-b-reform-'+n?await import('../r25b/q'+n+'.mjs?v=pages1'):
   id==='2026-spring-b-2'?await import('./coil.mjs?v=5'):
   id==='2026-spring-b-3'?await import('./taps.mjs?v=5'):
   id==='2026-summer-a-3'?await import('./breakers-summer-a.mjs?v=5'):
-  summer25A?await import('../s25a/'+['workshop','star','charging','transformers','tie','motors','core','court'][n-1]+'.mjs?v=4'):
-  summer25?await import('../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=4'):await import('./'+name+'.mjs?v=4');
+  summer25A?await import('../s25a/'+['workshop','star','charging','transformers','tie','motors','core','court'][n-1]+'.mjs?v=pages1'):
+  summer25?await import('../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=pages1'):await import('./'+name+'.mjs?v=pages1');
  const {rows,draw,sections,marks,sizes}=content;
  const model=content.prepare?.(card);
  const images=[...card.querySelectorAll('.bank-original .bank-page img')].map(img=>img.src);
@@ -89,7 +89,7 @@ const notes={
 const quizzes={
  6:{222:['כמה מרווחים בין תשעה מרכזים?','תשעה','שמונה','בין המרכז הראשון לתשיעי יש שמונה מרווחים.',1],441:['איזה החזר מחפשים בקבוצה העליונה?','תקרה','קירות','תחילה תקרה 50% ואחר כך קירות 30%.'],644:['מה מחלקים בנצילות האורית?','קנדלה','לומן','הנצילות נתונה בלומן לוואט.',1],815:['האם שורה שלמה תכבה?','לא','כן','כל שורה מוזנת משלושה מעגלים מפוזרים.']},
  7:{176:['כמה מתקנים פועלים ב־11:00?','שלושה','שניים','גם המתקן הפועל מ־10 עד 14 נמצא בעבודה.'],679:['כשהזרם מוכפל, מה קורה להפסד?','פי שניים','פי ארבעה','ההספק המתבזבז תלוי בריבוע הזרם.',1],957:['מה ערך N במעבר משנאי אחד לשניים?','1','2','סופרים לפני התוספת.'],1016:['אפשר להשוות ישירות קילוואט לקו״א?','כן','לא','צריך להתחשב במקדם ההספק.',1]},
- 8:{171:['מי יכול להפסיק גם זרם קצר?','מפסק זרם','מנתק עומס','מפסק זרם בתחום כושר ההפסקה שלו.'],357:['האם אפשר כבר לבחור 25 אמפר?','כן','לא','חסר מקדם המגען הרגיל לפי תקנה 44.',1],515:['איזו בדיקה חלה על מעגלי המחסן?','הפעלה','תקופתית','המעגלים עצמם חדשים.'],714:['מה מחפשים בסעיף ד׳?','טענה נכונה','טענה שגויה','הקיפו את המילים ״אינה נכונה״.',1],841:['מה מפחיתים מ־22?','2.2','1.1','הסטייה כולה חלה בכל צד.']},
+ 8:{171:['מי יכול להפסיק גם זרם קצר?','מפסק זרם','מנתק עומס','מפסק זרם בתחום כושר ההפסקה שלו.'],357:['האם אפשר כבר לבחור 25 אמפר?','כן','לא','חסר מקדם המגען הרגיל לפי תקנה 44 בעמ׳ 193.',1],515:['איזו בדיקה חלה על מעגלי המחסן?','הפעלה','תקופתית','המעגלים עצמם חדשים.'],714:['מה מחפשים בסעיף ד׳?','טענה נכונה','טענה שגויה','הקיפו את המילים ״אינה נכונה״.',1],841:['מה מפחיתים מ־22?','2.2','1.1','הסטייה כולה חלה בכל צד.']},
  2:{236:['מה קורה לקיבול כשמאריכים קו אחיד?','גדל','קטן','כל קטע נוסף תורם קיבול במקביל.'],487:['מהו קיזוז יתר של עשרה אחוזים?','90%','110%','זרם הסליל גדול בעשירית מהזרם הקיבולי.',1],790:['האם מתאפס גם זרם התקלה?','כן','לא','זרם הקבל מתאפס בגלל המתח האפסי. בנתיב המתכתי נשאר זרם שיורי.',1]},
  3:{95:['כמה צרכנים מוזנים דרך הקטע הראשון?','שניים','שלושה','הצרכן הראשון מסתעף לפני הכבל.'],558:['כשהמכנה קטן, מה קורה למתח המשני?','קטן','גדל','מתח ההזנה קבוע והיחס גדל.',1],724:['אם הזרם מוכפל, פי כמה יגדלו ההפסדים?','פי ארבעה','פי שניים','הזרם מופיע בריבוע.']},
  4:{324:['מה מכפילים ב־6.5?','זרם המנוע','דירוג המפסק','המכפיל הוא נתון של המנוע.'],504:['איך חוזרים מזרם מתוקן לזרם טבלה?','כופלים','מחלקים','הכפל במקדם מבוצע בדרך מטבלת ההעמסה לתנאי השטח.',1],651:['לאיזה ערך משווים את העומס?','200 A','250 A','משווים לכוונון התרמי בפועל.'],849:['מי צריך לסיים את הניתוק קודם?','הראשי','הענפי','ניתוק בענף משאיר את יתר המדחסים בפעולה.',1]},
