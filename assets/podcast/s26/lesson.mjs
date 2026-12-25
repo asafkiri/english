@@ -36,7 +36,7 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
  const summerB=term==='summer'&&season==='b';
  const name=summerB?({1:'pi-summer-b',2:'hall-summer-b',3:'ring-summer-b',4:'short-summer-b',5:'payback-summer-b',6:'feeders-summer-b',7:'earthing-summer-b',8:'mixed-summer-b'})[n]:term==='summer'&&season==='a'?({1:'neutral-summer-a',2:'dual-feed-summer-a',3:'breakers-summer-a',4:'line-t-summer-a',5:'transformer-summer-a',6:'cables-summer-a',7:'road-summer-a',8:'regulations-summer-a'})[n]:season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a',7:'kelvin-a',8:'regulations-a'})[n]:modules[n];
  const content=id==='2022-summer-a-'+n?await import('../sa22/q'+n+'.mjs'):
-  id==='2022-summer-b-'+n?await import('../sb22/q'+n+'.mjs?v=pages1'):
+  id==='2022-summer-b-'+n?await import('../sb22/q'+n+'.mjs?v=pages2'):
   id==='2023-spring-a-'+n?await import('../a23/q'+n+'.mjs?v=2'):
   id==='2023-summer-a-'+n?await import('../sa23/q'+n+'.mjs'+(n===6?'?v=pe2':'')):
   id==='2023-summer-b-'+n?await import('../sb23/q'+n+'.mjs?v=pages1'):

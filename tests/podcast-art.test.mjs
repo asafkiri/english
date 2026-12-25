@@ -23,10 +23,12 @@ test('lesson 8 opens with illustrations, adds visual search destinations and ret
   assert.doesNotMatch(read('index.html'), /assets\/podcast\//);
 });
 
-test('lesson 2 adds synchronized visuals to the original single audio file', () => {
+test('lesson 2 keeps original illustrations alongside the three new parts', () => {
   const lesson = findLesson(2);
-  assert.deepEqual(lesson.illustrations,['lighting']);
-  assert.equal(lesson.audio.length,1);
+  assert.deepEqual(lesson.illustrations,['theory02','s26/lesson','s26/lesson']);
+  assert.equal(lesson.audio.length,3);
+  assert.deepEqual(lesson.previousPodcast.illustrations,['lighting']);
+  assert.equal(lesson.previousPodcast.audio[0].file,'audio/power-systems/lesson-02.m4a');
   for (const q of ['הדמיה שיעור 2','פודקאסט 2 עם המחשות','אינטרפולציה שיעור 2 עם הדמיות']) {
     assert.equal(globalThis.studySearch.destinations(q,courses)[0].href,'#/power-systems/2/illustrations',q);
   }
@@ -139,7 +141,7 @@ for (const [num,duration] of [
 ]) {
   const lesson = findLesson(num);
   // Keep checking the previous editions, including all timing boundaries.
-  const archived = {3:lesson.previousPodcast?.illustrations,5:['powerfactor','compensation','banks','factorreview'],7:['ground','isolated','insulation','earthreview'],8:['origin','design','physics'],9:['bus09','office09','panels09']}[num];
+  const archived = {2:lesson.previousPodcast?.illustrations,3:lesson.previousPodcast?.illustrations,5:['powerfactor','compensation','banks','factorreview'],7:['ground','isolated','insulation','earthreview'],8:['origin','design','physics'],9:['bus09','office09','panels09']}[num];
   for (const [i,name] of (archived ?? lesson.illustrations).entries()) {
     test('lesson '+num+' timed illustrations follow the full recording and support arbitrary seeks, part '+(i+1), async () => {
       const track = await timeline(name);

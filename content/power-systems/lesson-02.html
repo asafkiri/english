@@ -18,10 +18,13 @@
 <section id="big-question" data-title="השאלה שמלווה את השיעור">
   <h2>השאלה שמלווה את השיעור</h2>
   <p class="lead">כמה גופי תאורה צריך, היכן ממקמים אותם, וכמה אור מגיע למשטח העבודה?</p>
+  <p>הסרגל עובר ממרכז השולחן לקצה. המנורות ממשיכות לפלוט אותו שטף אור, אבל הסימונים נעשים קשים לקריאה. ההארה הממוצעת מתארת את כל המשטח. כדי לדעת מה קורה ליד הסימון בודקים בנפרד את ההארה בנקודה.</p>
+  <div class="formula"><div class="tex-block">E_A=\frac{\phi}{A}</div></div>
+  <p>נוסחאון מה״ט, פברואר 2026, עמ׳ 19. מחלקים את שטף האור שפוגע בשטח בלומן בגודל השטח במטרים רבועים. כך מקבלים את ההארה הממוצעת על השטח בלוקס.</p>
   <h3 id="path">המסלול שלמדנו בכיתה</h3>
   <ol class="path">
     <li>מחשבים <a href="#effective-height"><strong>גובה אפקטיבי</strong></a></li>
-    <li>מוצאים <a href="#room-coefficient"><strong>מקדם אולם</strong></a> <span class="tex">R_k</span></li>
+    <li>מוצאים <a href="#room-coefficient"><strong>מקדם אולם</strong></a> <span class="tex">R_K</span></li>
     <li class="tint">קוראים <a href="#eta-table"><strong>נצילות</strong></a> <span class="tex">\eta\%</span> מהטבלה (לפעמים <a href="#interpolation">באינטרפולציה</a>)</li>
     <li>מחשבים <a href="#luminaire-count"><strong>מספר גופים, שטף והספק</strong></a></li>
     <li>מתכננים <a href="#spacing"><strong>מיקום גופים</strong></a> או <a href="#example-3"><strong>הארה בנקודה</strong></a></li>
@@ -34,7 +37,7 @@
       <span class="qty-unit"><b>W</b><span>ואט</span></span>
     </div>
     <div class="qty" id="q-flux">
-      <span class="qty-sym tex">\Phi</span>
+      <span class="qty-sym tex">\phi</span>
       <span class="qty-name"><strong>שטף אור</strong><span>כמה אור המקור מפיק בסך הכול</span></span>
       <span class="qty-unit"><b>lm</b><span>לומן</span></span>
     </div>
@@ -49,12 +52,12 @@
       <span class="qty-unit"><b>lux</b><span>לוקס</span></span>
     </div>
     <div class="qty" id="q-efficacy">
-      <span class="qty-sym tex">\eta_e</span>
+      <span class="qty-sym tex">\eta_E</span>
       <span class="qty-name"><strong>נצילות אורית</strong><span>כמה לומן מקבלים מכל ואט</span></span>
       <span class="qty-unit"><b>lm/W</b><span>לומן לוואט</span></span>
     </div>
   </div>
-  <p class="note" id="names-note"><strong>שימו לב לשמות:</strong> בשיעור 1 קראנו ל־<span class="tex">\eta_e</span> ״יעילות אורית״, וכאן ״נצילות אורית״. זה אותו גודל, בלומן לוואט. הוא לא ״נצילות התאורה״ באחוזים, שקוראים מהטבלה.</p>
+  <p class="note" id="names-note"><strong>שימו לב לשמות:</strong> בשיעור 1 קראנו ל־<span class="tex">\eta_E</span> ״יעילות אורית״, וכאן ״נצילות אורית״. זה אותו גודל, בלומן לוואט. הוא לא ״נצילות התאורה״ באחוזים, שקוראים מהטבלה.</p>
   <p class="callout"><strong>מה למדנו בפועל?</strong> תאורה ישירה ובלתי ישירה, מקדם אולם, נצילות מטבלאות, אינטרפולציה, חישוב מספר גופים, מיקום מנורות, ושלושה תרגילי מה״ט.</p>
   <p class="small muted">הסיכום בנוי לפי צילומי הלוח והשאלות שנשלחו לאורך השיעור. דוגמאות ההסבר החדשות מסומנות בנפרד מחומר המרצה.</p>
 </section>
@@ -109,24 +112,25 @@
     <figcaption class="small muted">המרחק שבין גוף התאורה למשטח העבודה.</figcaption>
   </figure>
   <div class="formula">
-    <div class="tex-block">\begin{aligned} h' &amp;= H - d - h_{work} \\ &amp;= 6.5 - 0.3 - 0.7 = 5.5\,\text{m} \end{aligned}</div>
+    <div class="tex-block">\begin{aligned} h' &amp;= H - d - h_s \\ &amp;= 6.5 - 0.3 - 0.7 = 5.5\,\text{m} \end{aligned}</div>
   </div>
+  <p class="small">בסימוני הכיתה <span class="tex">H</span> הוא גובה התקרה, <span class="tex">d</span> הוא מרחק התלייה ו־<span class="tex">h_s</span> הוא גובה משטח העבודה מעל הרצפה. כל המידות במטרים.</p>
   <p class="callout"><strong>חשוב:</strong> לא תמיד מודדים מהרצפה. הגובה האפקטיבי הוא המרחק <strong>מגוף התאורה אל משטח העבודה</strong>. בדוגמה מהלוח: 6.5 מטר גובה החדר, 0.3 מטר הנמכת הגוף ו־0.7 מטר גובה המשטח.</p>
 </section>
 
 <section id="room-coefficient" data-title="מקדם האולם ונצילות התאורה">
   <h2>מקדם האולם ונצילות התאורה</h2>
   <p class="lead">השלב שמחבר בין מידות החדר לטבלה.</p>
-  <p>מקדם האולם <span class="tex">R_k</span> מתאר את הגאומטריה של החלל לפי נוסחת הקורס. הוא לא נצילות ולא אחוז.</p>
+  <p>מקדם האולם <span class="tex">R_K</span> מתאר את הגאומטריה של החלל לפי נוסחת הקורס. הוא לא נצילות ולא אחוז.</p>
   <div class="grid-2" id="rk-formulas">
     <div class="card tint-blue">
       <h3>תאורה ישירה</h3>
-      <div class="tex-block">R_k = \frac{2a + b}{6h'}</div>
-      <p class="small">בנוסחאון מה״ט, פברואר 2026, עמ׳ 18, בתוך המסגרת מודפס h. באיור ובמקרא של תאורה ישירה המרחק מהגוף למשטח מסומן בגרש. כך סימנו אותו גם בכיתה.</p>
+      <div class="tex-block">R_K = \frac{2a + b}{6h'}</div>
+      <p class="small">בנוסחאון מה״ט, פברואר 2026, עמ׳ 18, האיור של תאורה ישירה מסמן ב־<span class="tex">h'</span> את הגובה מגוף התאורה עד למשטח העבודה. זה הגובה שמציבים במכנה.</p>
     </div>
     <div class="card">
       <h3>תאורה בלתי ישירה</h3>
-      <div class="tex-block">R_k = \frac{2a + b}{4h}</div>
+      <div class="tex-block">R_K = \frac{2a + b}{4h}</div>
       <p class="small">כאן מודדים מהתקרה עד משטח העבודה. הנוסחה הוצגה בכיתה בלי תרגיל מספרי.</p>
     </div>
   </div>
@@ -137,22 +141,22 @@
         <tr><td><span class="tex">a</span></td><td>רוחב האולם</td><td>m</td></tr>
         <tr><td><span class="tex">b</span></td><td>אורך האולם</td><td>m</td></tr>
         <tr><td><span class="tex">h'</span></td><td>מרחק גוף התאורה ממשטח העבודה</td><td>m</td></tr>
-        <tr><td><span class="tex">R_k</span></td><td>מקדם האולם</td><td>ללא יחידה</td></tr>
+        <tr><td><span class="tex">R_K</span></td><td>מקדם האולם</td><td>ללא יחידה</td></tr>
       </tbody>
     </table>
   </div>
-  <h3>אחרי שמצאנו <span class="tex">R_k</span>: מה עושים?</h3>
+  <h3>אחרי שמצאנו <span class="tex">R_K</span>: מה עושים?</h3>
   <ol class="steps" id="after-rk">
     <li>מזהים את אחוז החזר האור של התקרה.</li>
     <li>מזהים את אחוז החזר האור של הקירות.</li>
-    <li>בוחרים בטבלה את השורה שמתאימה ל־<span class="tex">R_k</span>, ואת העמודה של ההחזרים.</li>
+    <li>בוחרים בטבלה את השורה שמתאימה ל־<span class="tex">R_K</span>, ואת העמודה של ההחזרים.</li>
     <li>קוראים את נצילות התאורה <span class="tex">\eta\%</span>. אם אין ערך מדויק, <a href="#interpolation">מבצעים אינטרפולציה</a>.</li>
   </ol>
   <div class="table-wrap" id="eta-table">
     <table class="data">
       <caption>נצילות התאורה <span class="tex">\eta\%</span>, לתאורה ישירה (גוף תאורה מסוג א׳)</caption>
       <thead>
-        <tr><th rowspan="2" class="num"><span class="tex">R_k</span></th><th colspan="3" class="group">תקרה 75%</th><th colspan="3" class="group">תקרה 50%</th><th colspan="2" class="group">תקרה 30%</th></tr>
+        <tr><th rowspan="2" class="num"><span class="tex">R_K</span></th><th colspan="3" class="group">תקרה 75%</th><th colspan="3" class="group">תקרה 50%</th><th colspan="2" class="group">תקרה 30%</th></tr>
         <tr><th class="num sep">קירות 50</th><th class="num">30</th><th class="num">10</th><th class="num sep">50</th><th class="num">30</th><th class="num">10</th><th class="num sep">30</th><th class="num">10</th></tr>
       </thead>
       <tbody>
@@ -168,7 +172,7 @@
   </div>
   <p class="legend"><span class="l-1">דוגמה 1: <bdi>63%</bdi></span><span class="l-2">דוגמה 2: <bdi>60%</bdi> ו־<bdi>66%</bdi>, ובאמצע <bdi>63%</bdi></span></p>
   <p class="small muted">הטבלה מתוך שאלוני מה״ט (90624). תקרה וקירות הם אחוזי ההחזר שלהם.</p>
-  <p class="card" id="eta-example"><strong>דוגמה מהתרגיל הראשון:</strong> כש־<span class="tex">R_k \approx 3</span>, החזר התקרה 50% והחזר הקירות 30%, הנצילות שנקראת מהטבלה היא <strong><span class="tex">\eta = 63\%</span></strong>. ה־3 בוחר שורה; ה־63% הוא התוצאה שמכניסים לנוסחה.</p>
+  <p class="card" id="eta-example"><strong>דוגמה מהתרגיל הראשון:</strong> כש־<span class="tex">R_K \approx 3</span>, החזר התקרה 50% והחזר הקירות 30%, הנצילות שנקראת מהטבלה היא <strong><span class="tex">\eta = 63\%</span></strong>. ה־3 בוחר שורה; ה־63% הוא התוצאה שמכניסים לנוסחה.</p>
 </section>
 
 <section id="interpolation" data-title="אינטרפולציה: מחשבים ערך ביניים">
@@ -177,7 +181,7 @@
   <h3>הדוגמה הראשונה מהלוח</h3>
   <div class="table-wrap narrow-table">
     <table class="data">
-      <thead><tr><th class="num"><span class="tex">R_k</span></th><th class="num">נצילות <span class="tex">\eta</span></th></tr></thead>
+      <thead><tr><th class="num"><span class="tex">R_K</span></th><th class="num">נצילות <span class="tex">\eta</span></th></tr></thead>
       <tbody>
         <tr><td class="num">2</td><td class="num">61%</td></tr>
         <tr><td class="num">2.5</td><td class="num">?</td></tr>
@@ -188,7 +192,7 @@
   <div class="formula"><div class="tex-block">\eta = 61 + \frac{68 - 61}{2} = 64.5\%</div></div>
   <p class="callout" id="why-half"><strong>למה חילקנו ב־2?</strong> כי 2.5 נמצא בדיוק באמצע בין 2 לבין 3. <strong>לא תמיד אפשר לעשות ממוצע</strong>: רק כשהמרחק לשני הצדדים שווה.</p>
   <h3 id="ratio-formula">נוסחת היחסים שהמרצה כתב</h3>
-  <div class="tex-block">\frac{\eta^+ - \eta^-}{\eta^+ - X} = \frac{R_k^+ - R_k^-}{R_k^+ - R_k}</div>
+  <div class="tex-block">\frac{\eta^+ - \eta^-}{\eta^+ - X} = \frac{R_K^+ - R_K^-}{R_K^+ - R_K}</div>
   <p class="small muted">הסימנים + ו־− מציינים ערך עליון ותחתון בטבלה; <span class="tex">X</span> הוא ערך הנצילות שמחפשים.</p>
   <div class="tex-block">\frac{68 - 61}{68 - X} = \frac{3 - 2}{3 - 2.5}</div>
   <div class="tex-block">\frac{7}{68 - X} = 2 \;\Rightarrow\; X = 64.5\%</div>
@@ -203,9 +207,9 @@
       <text class="big" x="40" y="27" text-anchor="middle">60%</text>
 
       <text class="big" x="280" y="27" text-anchor="middle">66%</text>
-      <text x="40" y="78" text-anchor="middle">R<tspan dy="3" font-size="10">k</tspan><tspan dy="-3"> = 2</tspan></text>
+      <text x="40" y="78" text-anchor="middle">R<tspan dy="3" font-size="10">K</tspan><tspan dy="-3"> = 2</tspan></text>
 
-      <text x="280" y="78" text-anchor="middle">R<tspan dy="3" font-size="10">k</tspan><tspan dy="-3"> = 3</tspan></text>
+      <text x="280" y="78" text-anchor="middle">R<tspan dy="3" font-size="10">K</tspan><tspan dy="-3"> = 3</tspan></text>
     </svg>
     <figcaption class="small muted">הזז את הנקודה בין שתי שורות הטבלה. בחצי המרחק מתקבלת חצי מהתוספת של שש נקודות אחוז.</figcaption>
     <div class="study-slider">
@@ -219,11 +223,16 @@
 
 <section id="luminaire-count" data-title="כמה גופי תאורה ואיזה שטף?">
   <h2>כמה גופי תאורה ואיזה שטף?</h2>
-  <p class="lead">נוסחאות תאורת הפנים שבנוסחאון מה״ט.</p>
+  <p class="lead">נוסחאון מה״ט, פברואר 2026, עמ׳ 18 · תאורת פנים.</p>
   <p>עכשיו השאלה היא כמה אור צריך להפיק בכל גוף, כדי לעמוד ברמת ההארה הדרושה על כל השטח.</p>
+  <h3>מהשטח אל השטף הכולל</h3>
+  <div class="formula"><div class="tex-block">\phi=\frac{E\cdot A\cdot100}{k\cdot\eta}</div>
+    <div class="tex-block">A=a\cdot b</div>
+    <div class="tex-block">\phi_T=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}}</div></div>
+  <p>מציבים שטח במטרים רבועים, הארה בלוקס ונצילות באחוזים. התוצאה בלומן. אם שטף כל גוף ידוע, מחלקים בו את השטף הכולל ומעגלים את מספר הגופים כלפי מעלה.</p>
   <h3>מספר גופי התאורה</h3>
   <div class="formula big" id="count-formula">
-    <div class="tex-block">n = \frac{E \cdot a \cdot b \cdot 100}{\eta\% \cdot K \cdot \Phi_0}</div>
+    <div class="tex-block">n = \frac{E \cdot a \cdot b \cdot 100}{k \cdot \eta_{\%} \cdot \phi_0}</div>
   </div>
   <div class="table-wrap">
     <table class="data">
@@ -232,18 +241,18 @@
         <tr><td><span class="tex">n</span></td><td>מספר הגופים</td><td>—</td></tr>
         <tr><td><span class="tex">E</span></td><td>רמת ההארה הרצויה</td><td>lux</td></tr>
         <tr><td><span class="tex">a \cdot b</span></td><td>שטח האולם</td><td>m²</td></tr>
-        <tr><td><span class="tex">\eta\%</span></td><td>נצילות התאורה מהטבלה</td><td>%</td></tr>
-        <tr><td><span class="tex">K</span></td><td>מקדם ההפחתה</td><td>ללא יחידה</td></tr>
-        <tr><td><span class="tex">\Phi_0</span></td><td>השטף של גוף אחד</td><td>lm</td></tr>
+        <tr><td><span class="tex">\eta_{\%}</span></td><td>נצילות התאורה מהטבלה</td><td>%</td></tr>
+        <tr><td><span class="tex">k</span></td><td>מקדם ההפחתה</td><td>ללא יחידה</td></tr>
+        <tr><td><span class="tex">\phi_0</span></td><td>השטף של גוף אחד</td><td>lm</td></tr>
       </tbody>
     </table>
   </div>
   <p class="callout" id="why-100"><strong>למה יש 100?</strong> מפני שהנצילות בטבלה מופיעה באחוזים, למשל 63, ולא כשבר 0.63. אם הופכים את האחוז לשבר, משנים גם את צורת הנוסחה.</p>
-  <h3 id="reduction-factor">מקדם ההפחתה <span class="tex">K</span></h3>
-  <p>מקדם ההפחתה נקרא מטבלה משלו: לפי סוג התאורה (ישירה, שווה או בלתי ישירה), סוג הנורה ומצב האבק. בחלק מהשאלות הוא נתון ישירות, כמו <span class="tex">K = 0.65</span> בדוגמה 1.</p>
+  <h3 id="reduction-factor">מקדם ההפחתה <span class="tex">k</span></h3>
+  <p>מקדם ההפחתה נקרא מטבלה משלו: לפי סוג התאורה (ישירה, שווה או בלתי ישירה), סוג הנורה ומצב האבק. בחלק מהשאלות הוא נתון ישירות, כמו <span class="tex">k = 0.65</span> בדוגמה 1.</p>
   <div class="table-wrap" id="k-table">
     <table class="data">
-      <caption>מקדמי ההפחתה <span class="tex">K</span></caption>
+      <caption>מקדמי ההפחתה <span class="tex">k</span></caption>
       <thead>
         <tr><th rowspan="2">גופים לתאורה</th><th colspan="2" class="group">ליבון</th><th colspan="2" class="group">כספית</th><th colspan="2" class="group">פלורסנטית</th></tr>
         <tr><th class="num sep">אבק מועט</th><th class="num">מרובה</th><th class="num sep">מועט</th><th class="num">מרובה</th><th class="num sep">מועט</th><th class="num">מרובה</th></tr>
@@ -255,21 +264,32 @@
       </tbody>
     </table>
   </div>
-  <p class="legend"><span class="l-2">דוגמה 2: כספית, ישירה, אבק מועט: <bdi>K = 0.8</bdi></span></p>
-  <h3 id="flux-per-luminaire">כשמספר הגופים כבר נתון, מבודדים את <span class="tex">\Phi_0</span></h3>
-  <div class="formula"><div class="tex-block">\Phi_0 = \frac{E \cdot a \cdot b \cdot 100}{n \cdot \eta\% \cdot K}</div></div>
+  <p class="legend"><span class="l-2">דוגמה 2: כספית, ישירה, אבק מועט: <bdi>k = 0.8</bdi></span></p>
+  <h3 id="flux-per-luminaire">כשמספר הגופים כבר נתון, מבודדים את <span class="tex">\phi_0</span></h3>
+  <div class="formula"><div class="tex-block">\phi_0 = \frac{E \cdot a \cdot b \cdot 100}{n \cdot k \cdot \eta_{\%}}</div></div>
   <div class="grid-2">
     <div class="card" id="total-flux">
       <h3>שטף אור כולל</h3>
-      <div class="tex-block">\Phi_T = n \cdot \Phi_0</div>
+      <div class="tex-block">\phi_T = n \cdot \phi_0</div>
       <p class="small">סכום השטפים של כל הגופים.</p>
     </div>
     <div class="card" id="lamp-power">
       <h3>הספק של גוף אחד</h3>
-      <div class="tex-block">P = \Phi_0 / \eta_e</div>
-      <p class="small">כאן <span class="tex">\eta_e</span> היא <strong>נצילות אורית בלומן לוואט</strong>, לא נצילות התאורה באחוזים.</p>
+      <div class="tex-block">\eta_E=\frac{\phi}{P}</div>
+      <div class="tex-block">\eta_E\cdot P=\phi</div>
+      <div class="tex-block">P_0=\frac{\phi_0}{\eta_E}</div>
+      <p class="small">נוסחאון מה״ט, פברואר 2026, עמ׳ 19. כאן <span class="tex">\eta_E</span> היא <strong>נצילות אורית בלומן לוואט</strong>, לא נצילות התאורה באחוזים.</p>
     </div>
   </div>
+</section>
+
+<section id="average-light" data-title="בדיקת ההארה הממוצעת">
+  <h2>האם הפריסה שנבחרה מספיקה?</h2>
+  <p>נוסחאון מה״ט, פברואר 2026, עמ׳ 18. אחרי עיגול הכמות משתמשים במספר הגופים בפועל ובשטף של כל גוף שנבחר.</p>
+  <div class="formula"><div class="tex-block">E=\frac{k\cdot\eta_{\%}\cdot\phi_T}{100\cdot a\cdot b}</div>
+    <div class="tex-block">\phi_T=n\cdot\phi_0</div>
+    <div class="tex-block">E=\frac{k\cdot\eta_{\%}\cdot n\cdot\phi_0}{100\cdot a\cdot b}</div></div>
+  <p>משווים את התוצאה בלוקס ליעד הממוצע. שתי פריסות עם ממוצע זהה יכולות לתת הארה שונה בקצה השולחן.</p>
 </section>
 
 <section id="spacing" data-title="איך מפזרים מנורות לאורך ולרוחב?">
@@ -388,7 +408,8 @@
         <p class="small muted">כמו בדוגמה הזו.</p>
       </figure>
     </div>
-    <p class="note" id="steradian-mistake">היחידה של זווית מרחבית היא סטרדיאן. בחלוקה של לומן בסטרדיאן מקבלים קנדלה. נוסחאון מה״ט, פברואר 2026, עמ׳ 19.</p>
+    <p class="note" id="steradian-mistake">זווית מרחבית נמדדת בסטרדיאנים. מחלקים את השטח שמסמנים על מעטפת הכדור בריבוע הרדיוס. זו מדידה של תחום כיוונים. בפיזור אחיד מתקבלת העוצמה בכל כיוון בתחום. בפיזור משתנה המנה נותנת רק ממוצע על התחום. בחלוקה של לומן בסטרדיאן מקבלים קנדלה. נוסחאון מה״ט, פברואר 2026, עמ׳ 19.</p>
+    <div class="tex-block">I_{\alpha\mathrm{o}}=\frac{\phi}{\omega}</div>
   </div>
 </section>
 
@@ -431,7 +452,7 @@
   <h2>טעויות שחוזרות בתרגילים</h2>
   <ul class="checklist donts">
     <li>לא להציב את גובה האולם כשצריך את המרחק אל משטח העבודה.</li>
-    <li>לא לבלבל בין <span class="tex">\eta\%</span> של טבלת הנצילות לבין <span class="tex">\eta_e</span> בלומן לוואט.</li>
+    <li>לא לבלבל בין <span class="tex">\eta\%</span> של טבלת הנצילות לבין <span class="tex">\eta_E</span> בלומן לוואט.</li>
     <li>לא לחלק ב־<span class="tex">4\pi</span> כשנתון חצי מרחב (<span class="tex">2\pi</span>), ולא להפך.</li>
     <li>לא לכפול במספר הגופים אם התוצאה המבוקשת היא עבור גוף אחד; כן מחברים תרומות הארה לאותה נקודה.</li>
   </ul>
@@ -439,26 +460,27 @@
   <div class="chip-flow">
     <span>מזהים נקודה</span><span class="arr">←</span><span>מוצאים מרחק קרקע</span><span class="arr">←</span><span>מחשבים <span class="tex">\alpha</span></span><span class="arr">←</span><span>מציבים <span class="tex">E</span></span><span class="arr">←</span><span>מחברים תרומות</span>
   </div>
-  <div class="formula big"><div class="tex-block">E = \frac{I \cdot \cos^3\alpha}{h^2}</div></div>
+  <div class="formula big"><div class="tex-block">E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}</div></div>
+  <p>נוסחאון מה״ט, פברואר 2026, עמ׳ 19. עבור מקור נקודתי מעל מישור אופקי מציבים את עוצמת האור בכיוון הנקודה בקנדלה ואת הגובה האנכי במטרים. מחברים את התרומות בלוקס. כפל במספר הגופים מתאים רק לתרומות שוות.</p>
   <p class="small muted" id="deg-note">הזווית <span class="tex">\alpha</span> נמדדת מהאנך של גוף התאורה לכיוון הקרן. כשהזוויות במעלות, המחשבון צריך להיות במצב <bdi>DEG</bdi>.</p>
 </section>
 
 <section id="formulas" data-title="דף נוסחאות לחזרה">
   <h2>נוסחאות שיעור 2: דף חזרה</h2>
-  <p class="lead">להתמצאות מהירה לפני תרגול.</p>
+  <p class="lead">נוסחאון מה״ט, פברואר 2026, עמ׳ 18–19. הגבהים, המרווחים ובידוד הנעלמים לפי פיתוחי הכיתה.</p>
   <div class="table-wrap">
     <table class="data">
       <thead><tr><th>נושא</th><th>נוסחה</th></tr></thead>
       <tbody>
-        <tr><td>גובה אפקטיבי</td><td><span class="tex">h' = H - d - h_{work}</span></td></tr>
-        <tr><td>מקדם אולם, תאורה ישירה</td><td><span class="tex">R_k = (2a+b)/(6h')</span></td></tr>
-        <tr><td>מקדם אולם, תאורה בלתי ישירה</td><td><span class="tex">R_k = (2a+b)/(4h)</span></td></tr>
-        <tr><td>מספר הגופים באולם</td><td><span class="tex">n = E a b \cdot 100/(\eta\% \cdot K \cdot \Phi_0)</span></td></tr>
-        <tr><td>שטף של גוף אחד</td><td><span class="tex">\Phi_0 = E a b \cdot 100/(n \cdot \eta\% \cdot K)</span></td></tr>
-        <tr><td>שטף כולל</td><td><span class="tex">\Phi_T = n \cdot \Phi_0</span></td></tr>
-        <tr><td>הספק נורה</td><td><span class="tex">P = \Phi_0/\eta_e</span></td></tr>
-        <tr><td>עוצמת אור</td><td><span class="tex">I = \Phi/\omega</span>, <span class="tex">\omega = 2\pi</span> או <span class="tex">4\pi</span></td></tr>
-        <tr><td>הארה בנקודה</td><td><span class="tex">E = I \cos^3\alpha/h^2</span></td></tr>
+        <tr><td>גובה אפקטיבי</td><td><span class="tex">h' = H - d - h_s</span></td></tr>
+        <tr><td>מקדם אולם, תאורה ישירה</td><td><span class="tex">R_K=\frac{2a+b}{6h'}</span></td></tr>
+        <tr><td>מקדם אולם, תאורה בלתי ישירה</td><td><span class="tex">R_K=\frac{2a+b}{4h}</span></td></tr>
+        <tr><td>מספר הגופים באולם</td><td><span class="tex">n=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}\cdot\phi_0}</span></td></tr>
+        <tr><td>שטף של גוף אחד</td><td><span class="tex">\phi_0=\frac{E\cdot a\cdot b\cdot100}{n\cdot k\cdot\eta_{\%}}</span></td></tr>
+        <tr><td>שטף כולל</td><td><span class="tex">\phi_T=n\cdot\phi_0</span></td></tr>
+        <tr><td>הספק נורה</td><td><span class="tex">\eta_E=\frac{\phi}{P}\ \Rightarrow\ P_0=\frac{\phi_0}{\eta_E}</span></td></tr>
+        <tr><td>עוצמת אור</td><td><span class="tex">I_{\alpha\mathrm{o}}=\frac{\phi}{\omega}</span>, <span class="tex">\omega = 2\pi</span> או <span class="tex">4\pi</span></td></tr>
+        <tr><td>הארה בנקודה</td><td><span class="tex">E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}</span></td></tr>
         <tr><td>מרחקים לאורך</td><td><span class="tex">L = b/n_b</span>, <span class="tex">l = L/2</span></td></tr>
         <tr><td>מרחקים לרוחב</td><td><span class="tex">W = a/n_a</span>, <span class="tex">w = W/2</span></td></tr>
       </tbody>
@@ -489,7 +511,7 @@
   </div>
   <h3 id="self-practice">מה כדאי לתרגל לבד?</h3>
   <ol class="steps">
-    <li>למצוא לבד את <span class="tex">\eta</span> מטבלה כש־<span class="tex">R_k</span> נופל בין שתי שורות: פעם אחת באמצע, ופעם לא באמצע.</li>
+    <li>למצוא לבד את <span class="tex">\eta</span> מטבלה כש־<span class="tex">R_K</span> נופל בין שתי שורות: פעם אחת באמצע, ופעם לא באמצע.</li>
     <li>לחזור על מיקום 45 גופי התאורה: למה 9 על 5, ואיך מתקבלים המרחקים 5 ו־2.5 מטר.</li>
     <li>לחשב שוב את ההספק בסעיף ג׳ של אביב 2026, בלי להסתכל בפתרון: כ־250 ואט לגוף.</li>
     <li>לפתור שוב את שאלה 9 של קיץ 2024, במיוחד את משולש המרחקים ואת הקשר בין <span class="tex">l</span> לבין <span class="tex">L</span>.</li>
@@ -513,13 +535,13 @@
   {
     "q": "האם הגובה האפקטיבי h′ נמדד מגוף התאורה עד הרצפה?",
     "a": false,
-    "explain": "לא. h′ הוא המרחק מגוף התאורה אל משטח העבודה: \\(h' = H - d - h_{work}\\). בדוגמה מהלוח: 6.5 − 0.3 − 0.7 = 5.5 מטר.",
+    "explain": "לא. h′ הוא המרחק מגוף התאורה אל משטח העבודה: \\(h' = H - d - h_s\\). בדוגמה מהלוח: 6.5 − 0.3 − 0.7 = 5.5 מטר.",
     "ref": "effective-height"
   },
   {
-    "q": "בתאורה ישירה, האם מקדם האולם הוא \\(R_k = \\frac{2a+b}{6h'}\\)?",
+    "q": "בתאורה ישירה, האם מקדם האולם הוא \\(R_K = \\frac{2a+b}{6h'}\\)?",
     "a": true,
-    "explain": "כן. זו הנוסחה שבה השתמשו בתרגילי הכיתה. לתאורה בלתי ישירה הוצגה \\(R_k = \\frac{2a+b}{4h}\\), אבל לא נפתר בעזרתה תרגיל.",
+    "explain": "כן. זו הנוסחה שבה השתמשו בתרגילי הכיתה. לתאורה בלתי ישירה הוצגה \\(R_K = \\frac{2a+b}{4h}\\), אבל לא נפתר בעזרתה תרגיל.",
     "ref": "rk-formulas"
   },
   {
@@ -561,7 +583,7 @@
   {
     "q": "האם את הספק הנורה מחשבים עם הנצילות האורית בלומן לוואט, ולא עם נצילות התאורה באחוזים?",
     "a": true,
-    "explain": "כן. \\(P = \\Phi_0/\\eta_e\\), כש־\\(\\eta_e\\) בלומן לוואט. בדוגמה 2: 26,455 לחלק ל־106, כלומר כ־250 ואט.",
+    "explain": "כן. \\(P = \\phi_0/\\eta_E\\), כש־\\(\\eta_E\\) בלומן לוואט. בדוגמה 2: 26,455 לחלק ל־106, כלומר כ־250 ואט.",
     "ref": "lamp-power"
   },
   {
