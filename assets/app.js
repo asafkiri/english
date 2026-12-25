@@ -1457,7 +1457,7 @@
 
     // each part remembers where the last listen stopped; a lesson with parts also remembers which part
     const posKey = i => {
-      const partKey = parts[i].question && parts[i].art !== 's26/lesson' ? key.replace(/\.theory$/, '') : key;
+      const partKey = ['office09','panels09'].includes(parts[i].art) ? key.replace(/\.theory$/, '') : key;
       return parts.length > 1 ? `pos.${partKey}.${i}` : `pos.${key}`;
     };
     let part = 0, saved = 0, ready = false, requestedTime = null;
@@ -1470,7 +1470,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=17');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=18');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {
