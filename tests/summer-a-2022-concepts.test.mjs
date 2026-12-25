@@ -165,7 +165,7 @@ test('corrected transformer, grouped cables, separate interruption and overload 
   assert.ok(cap(4,.77)<ib && ib<1250 && 1250<cap(5,.75));
   const limit=1.45*cap(5,.75);
   assert.ok(1.3*1250<limit && 1.6*1250>limit);
-  const xt=.06*400**2/800,rc=17.5*40/(5*150),xc=.12*40/5;
+  const xt=.06*400**2/800,rc=(1000/57)*40/(5*150),xc=.12*40/5;
   close(1.1*400/root3/Math.hypot(rc,xt+xc),19.55,.005);
   close(.9*400/root3/Math.hypot(2*rc,xt+2*xc),14.8,.05);
   contains(7,'uk = 6%','0.77','0.75','14.8','0.3 s','1978.43','עמ׳ 12');

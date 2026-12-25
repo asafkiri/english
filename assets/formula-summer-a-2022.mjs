@@ -1258,7 +1258,7 @@ export function summerA22Proofs({key, book, rules, card, step}) {
   add(7, [
     r`I_b=I_n=\frac{S_n}{\sqrt3 U_n}=\frac{800000}{\sqrt3\cdot400}`,
     r`=1154.70\,\mathrm A`
-  ], book + "3 ו־6 · זרם השנאי בעומס נקוב",
+  ], book + "20 · זרם השנאי בעומס נקוב",
     step("למה משתמשים בהספק המדומה?",
       "השנאי מדורג ב־800 קו״א. זה כבר ההספק המדומה של שלושת המופעים. בחישוב לעומס מלא זרם התכנון הוא הזרם הנקוב.",
       r`S_n=\sqrt3 U_n I_n`),
@@ -1356,16 +1356,16 @@ export function summerA22Proofs({key, book, rules, card, step}) {
       r`X_T\simeq12\,\mathrm{m\Omega}`));
 
   add(7, [
-    r`R_c=\frac{\rho L}{nA}\cdot1000=\frac{0.0175\cdot40\cdot1000}{5\cdot150}`,
-    r`=0.933\,\mathrm{m}\Omega`
+    r`R_c=\frac{\rho L}{nA}\cdot1000=\frac{\tfrac{1}{57}\cdot40\cdot1000}{5\cdot150}`,
+    r`\approx0.936\,\mathrm{m}\Omega`
   ], book + "6 ו־13 · התנגדות כבלים במקביל",
     step("מחשבים מוליך בכיוון אחד",
       "כופלים את ההתנגדות הסגולית באורך במטרים ומחלקים בחתך בממ״ר. לכל כבל מוליך אחד של המופע הנבדק.",
       r`R_1=\rho L/A`),
     step("מחלקים בחמישה",
       "חמישה מוליכים זהים במקביל שקולים לחתך גדול פי חמישה. הכפל באלף ממיר מאוהם למילי־אוהם.",
-      r`R_c=1000\frac{0.0175\cdot40}{5\cdot150}`,
-      r`\approx0.933\,\mathrm{m\Omega}`));
+      r`R_c=1000\frac{\tfrac{1}{57}\cdot40}{5\cdot150}`,
+      r`\approx0.936\,\mathrm{m\Omega}`));
 
   add(7, [
     r`X_c=\frac{0.12\cdot0.040}{5}\cdot1000=0.960\,\mathrm{m}\Omega`
@@ -1378,12 +1378,12 @@ export function summerA22Proofs({key, book, rules, card, step}) {
       r`X_c=1000X_1/5=0.960\,\mathrm{m\Omega}`));
 
   add(7, [
-    r`Z_C=\sqrt{0.933^2+(12+0.960)^2}`,
+    r`Z_C=\sqrt{0.936^2+(12+0.960)^2}`,
     r`=12.994\,\mathrm{m}\Omega`
   ], book + "11–13 · העכבה עד הלוח בקצר תלת־מופעי",
     step("מחברים רכיבים מאותו סוג",
       "בהנחת מקור קשיח והתנגדות שנאי זניחה, ההתנגדות באה מהכבל. ההיגב כולל את השנאי ואת הכבל בטור, במילי־אוהם.",
-      r`R\approx0.933,\quad X=12+0.960`),
+      r`R\approx0.936,\quad X=12+0.960`),
     step("מוצאים גודל בפיתגורס",
       "הרכיב הממשי והמדומה ניצבים זה לזה. מחברים את הריבועים ואז מוציאים שורש.",
       r`Z_C=\sqrt{R^2+X^2}\approx12.994\,\mathrm{m\Omega}`));
@@ -1401,18 +1401,18 @@ export function summerA22Proofs({key, book, rules, card, step}) {
       r`\approx19.55\,\mathrm{kA}`));
 
   add(7, [
-    r`R_s=2\cdot0.93333\ldots\approx1.867\,\mathrm{m}\Omega`,
+    r`R_s=2\cdot0.93567\ldots\approx1.871\,\mathrm{m}\Omega`,
     r`X_s=12+2\cdot0.960=13.92\,\mathrm{m}\Omega`
   ], book + "11–13 · לולאת קצר בין מופע לאפס",
     step("למה הכבל נספר פעמיים?",
       "הזרם יוצא במופע וחוזר באפס. מניחים אותה עכבה בשני הכיוונים. מכפילים את ערך ההתנגדות המלא ורק בסוף מעגלים במילי־אוהם.",
-      r`R_s=2R_c\approx1.867`),
+      r`R_s=2R_c\approx1.871`),
     step("ומה עם השנאי?",
       "עכבת המקור השקולה של השנאי כבר מתייחסת למופע ומופיעה פעם אחת. רק היגב הכבל מוכפל.",
       r`X_s=12+2\cdot0.960=13.92`));
 
   add(7, [
-    r`Z_s=\sqrt{1.867^2+13.92^2}=14.045\,\mathrm{m}\Omega`,
+    r`Z_s=\sqrt{1.871^2+13.92^2}=14.045\,\mathrm{m}\Omega`,
     r`I_{k,\min}=\frac{0.9\cdot400/\sqrt3}{14.045}=14.8\,\mathrm{kA}`
   ], book + "11 · אומדן קצר מזערי",
     step("מחשבים את גודל עכבת הלולאה",
