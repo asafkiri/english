@@ -416,7 +416,7 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=45')).guide(article,n,season,term,Number(year),id);
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=46')).guide(article,n,season,term,Number(year),id);
     const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=29');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;
@@ -717,6 +717,9 @@
           <h2>הסבר קולי ותרגול</h2>
           <audio controls preload="metadata" src="${esc(audioUrl(lesson.audio))}"></audio>
         </section>` : parts.length ? podcastHtml(parts) : ''}
+        ${lesson.previousPodcast ? `<details class="card" id="previous-podcast" style="margin-bottom:14px">
+          <summary style="cursor:pointer;font-weight:700">הפודקאסט הקודם עם ההמחשות</summary>
+        </details>` : ''}
         ${lesson.narrated && !parts.some(p => p.question) ? `<details class="card" id="station-audio" style="margin-bottom:14px">
           <summary style="cursor:pointer;font-weight:750;color:var(--teal)">▶ שיעור פרטי עם קריינות · ${esc(lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')}</summary>
           <div class="station-head"><span>עקבו אחרי החצים או בחרו סעיף</span><button class="btn ghost" type="button" data-page disabled aria-haspopup="dialog">השאלה המלאה</button></div>
@@ -835,6 +838,25 @@
       stopListening = setupPodcast(root.querySelector('#podcast'), parts.some(p => p.question) ? key + '.theory' : key, parts);
     }
     followReader(topic, lesson);
+    if (lesson.previousPodcast) {
+      // Keep the original illustrations, saved position and speed. Load only on request.
+      const box = root.querySelector('#previous-podcast');
+      const stopSeries = stopListening;
+      let stopPrevious;
+      stopListening = () => { stopPrevious?.(); stopSeries?.(); };
+      box.addEventListener('toggle', () => {
+        if (!box.open) { box.querySelector('audio')?.pause(); return; }
+        if (stopPrevious || !box.isConnected) return;
+        const tracks = audioParts(lesson.previousPodcast);
+        box.insertAdjacentHTML('beforeend', podcastHtml(tracks, 'original-player', 'הקלטה קודמת'));
+        stopPrevious = setupPodcast(box.querySelector('#original-player'), key, tracks);
+      });
+      root.addEventListener('play', event => {
+        if (event.target.matches('audio')) root.querySelectorAll('audio').forEach(other => {
+          if (other !== event.target) other.pause();
+        });
+      }, true);
+    }
     if (lesson.narrated && root.querySelector('#station-audio')) {
       const box = root.querySelector('#station-audio');
       const card = root.querySelector('[data-exam-question="2023-spring-a-3"]');
@@ -1478,7 +1500,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=19');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=20');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {

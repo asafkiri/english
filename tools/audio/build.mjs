@@ -34,7 +34,7 @@ export function build(origin, output = join(root, '_site')) {
   };
   for (const { id } of examLessons) requireTrack('audio/exams/' + id + '.m4a');
   for (const topic of topics) for (const lesson of topic.lessons)
-    for (const tracks of [lesson.audio, lesson.narrated?.audio])
+    for (const tracks of [lesson.audio, lesson.narrated?.audio, lesson.previousPodcast?.audio])
       for (const track of [].concat(tracks || [])) requireTrack(typeof track === 'string' ? track : track.file);
 
   const marker = 'const publishedAudio = null;';

@@ -1,6 +1,7 @@
 import {createWindow} from '../formula-window.mjs?v=2';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
+  theory03: () => import('./theory03.mjs'),
   theory04: () => import('./theory04.mjs'),
   theory05: () => import('./theory05.mjs'),
   capacitors05: () => import('./capacitors05.mjs'),
@@ -44,7 +45,7 @@ export async function timeline(name) {
     const [track,review] = await Promise.all([tracks[name](),timeline('factorreview')]);
     return track.exercise(review);
   }
-  if (/^theory0[4-9]$/.test(name)) return tracks[name]();
+  if (/^theory0[3-9]$/.test(name)) return tracks[name]();
   if (['origin', 'design', 'physics'].includes(name)) {
     const [track, scenes, map] = await Promise.all([
       tracks[name](), import('./scenes.mjs'), name !== 'origin' && import('./network.mjs')

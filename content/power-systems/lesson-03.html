@@ -18,6 +18,8 @@
 
 <section id="plan" data-title="מפת התכנון">
   <h2>מהצרכנים אל הזרם, המפסק והכבל המתאים</h2>
+  <p class="lead">למה המפסק מאפשר למדחס להתניע גם כשהזרם מזנק? <a href="#/power-systems/3/podcast-1-0">עקבו אחרי ההתנעה בסיכום העיוני</a>. כפתור ״דף מלא״ פותח את האיור עם הנוסחאות והמקורות.</p>
+  <p>לתרגילי הכיתה בנגן · <a href="#/power-systems/3/podcast-2-0">אוניית המשא וחיבור ההספקים</a> · <a href="#/power-systems/3/podcast-3-0">בחירת כבלים באיכילוב</a></p>
   <div class="flow flow-4" id="plan-flow">
     <div class="flow-card teal"><span>הצרכנים</span><span class="tex">P,\,Q,\,S</span></div>
     <span class="flow-arrow" aria-hidden="true">←</span>
@@ -190,20 +192,20 @@
   <p class="callout"><strong>ההיגיון, ולא רק הכלל:</strong> לכן C עשוי להתאים למנוע יותר מ־B. לא בוחרים D אוטומטית כדי ״שלא יקפוץ״: עדיין צריך לוודא שההגנה תפעל בתקלה.</p>
   <p class="note"><strong>מהלוח:</strong> B לעומסים אוהמיים, אלקטרוניקה ותאורה; C למנועים; D למנועים גדולים. זו חלוקה לימודית כללית: הבחירה תלויה גם בזרם ההתנעה, במשכו ובזרם הקצר הצפוי.</p>
   <h3 id="working-current">איך מחשבים את זרם העבודה?</h3>
-  <p>בוחרים נוסחה לפי סוג ההזנה והנתון שבידינו:</p>
-  <div class="grid-2">
-    <div class="card tint-blue">
-      <h4>חד־מופעי</h4>
-      <div class="tex-block">I_b = \frac{P}{U \cdot \cos\varphi}</div>
-      <div class="tex-block">I_b = \frac{S}{U}</div>
-    </div>
-    <div class="card tint-blue">
-      <h4>תלת־מופעי מאוזן</h4>
-      <div class="tex-block">I_b = \frac{P}{\sqrt{3} \cdot U \cdot \cos\varphi}</div>
-      <div class="tex-block">I_b = \frac{S}{\sqrt{3} \cdot U}</div>
-    </div>
+  <p>בוחרים נוסחה לפי סוג ההזנה וסוג ההספק הנתון. בשיא העבודה הממושכת המתוכנן נזהה את הזרם המתקבל עם <span class="tex">I_b</span>.</p>
+  <div class="card tint-blue">
+    <h4>ענף חד־מופעי בין מופע לאפס</h4>
+    <div class="tex-block">I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}</div>
+    <p>עם הספק פעיל נדרש גם מקדם ההספק. עם הספק מדומה מחלקים במתח הענף. כשנתונה עכבה, גודל הזרם הוא המתח חלקי גודל העכבה.</p>
+    <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 3, סעיף 1.1, הזרם בפאזה. בשבר הראשון <span class="tex">U</span> הוא מתח הענף.</p>
   </div>
-  <p class="small muted">בתלת־מופעי, U הוא המתח בין הפאזות. P בוואט, S בוולט־אמפר (VA) והזרם באמפר. נוסחה עם נצילות מופיעה <a href="#efficiency">בפרק על נצילות</a>. מקור: הלוח; השלמה <a class="ref" href="#sources">[ה2, ה3]</a>.</p>
+  <div class="card tint-blue">
+    <h4>הזנה תלת־מופעית מאוזנת</h4>
+    <div class="tex-block">I_{max}=\frac{P_{max}}{\sqrt{3}\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt{3}\cdot U_n}</div>
+    <p>במונה מציבים את ההספק הכולל של שלושת המופעים. במכנה מציבים מתח שלוב נקוב. בחיבור כוכב סימטרי מתקיים <span class="tex">U_{line}=\sqrt{3}\cdot U_{ph}</span>.</p>
+    <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 20, סעיף 7, ועמ׳ 3 ליחס המתחים בכוכב.</p>
+  </div>
+  <p>כשהמתח בוולט משתמשים בוואט או בוולט־אמפר ומקבלים אמפר. המעבר מקילוואט לוואט הוא כפל באלף. במעבר חזרה מחלקים באלף. כשנתון הספק ציר, נעזרים גם ב<a href="#efficiency">נצילות</a>.</p>
 </section>
 
 <section id="pqs" data-title="שלושת ההספקים: P, Q, S">
@@ -248,6 +250,9 @@
 <section id="group-load" data-title="ממכשיר אחד לקבוצת צרכנים">
   <h2>ממכשיר אחד לקבוצת צרכנים</h2>
   <p class="lead">לכל קבוצת צרכנים מחשבים <strong>הספק עם זווית</strong> לפי נוסחת המרצה. את ההספקים מחברים במחשבון.</p>
+  <p>מתחילים בשורה המלאה בנוסחאון מה״ט, פברואר 2026, עמ׳ 6. משתמשים בשבר שהמכנה שלו שונה מאפס.</p>
+  <div class="tex-block">S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ</div>
+  <p>לקבוצה אחידה מציבים את ההספק הפעיל של כל הצרכנים אחרי בו־זמניות ושומרים את זווית הקבוצה.</p>
   <div class="formula big" id="group-formula"><div class="tex-block">\underline{S} = \left(\frac{n \cdot P \cdot K}{\cos\varphi}\right) \angle\, \varphi</div></div>
   <div class="grid-2">
     <div class="card">
@@ -299,7 +304,9 @@
   </div>
   <p class="callout">בשתי שאלות המבחן, ההספק בטבלה מוגדר ״הספק חשמלי לצרכן״. לכן לא מחלקים אותו בנצילות נוספת.</p>
   <h3 id="working-hours">יחס שעות עבודה <span class="tex">h/24</span></h3>
-  <p>משקלל פעולה במשך חלק מהיממה. בעומס קבוע, עם אותו מקדם הספק בזמן הפעולה, אפשר להשתמש בו לחישוב רכיבי ההספק הממוצעים על פני יממה.</p>
+  <p class="small muted">נוסחאון מה״ט, פברואר 2026, עמ׳ 20. מחברים את האנרגיות של פרקי הזמן ומחלקים במשך התקופה כולה.</p>
+  <div class="tex-block">W_{ya}=\sum_i P_i\cdot t_i,\qquad P_{AV}=\frac{W_{ya}}{t}</div>
+  <p>היחס בין שעות הפעולה ליממה משקלל פעולה במשך חלק מהיממה. בעומס קבוע, עם אותו מקדם הספק בזמן הפעולה, אפשר להשתמש בו לחישוב רכיבי ההספק הממוצעים על פני יממה.</p>
   <div class="tex-block">\underline{S}_{avg} = \left(\frac{n \cdot P \cdot K}{\cos\varphi} \cdot \frac{h}{24}\right) \angle\, \varphi</div>
   <figure class="figure">
     <svg class="dia" viewBox="0 0 340 112" role="img" aria-label="עומס של 10 קילוואט במשך 8 שעות, ואפס ב־16 השעות האחרות. הממוצע היומי 3.33 קילוואט">
@@ -322,6 +329,8 @@
 
 <section id="phasor-sum" data-title="הרחבת רשות: להבין את החיבור">
   <h2>הרחבת רשות: להבין את החיבור</h2>
+  <p>לפי נוסחאון מה״ט, פברואר 2026, עמ׳ 6, בחישוב הספק מרוכב של ענף משתמשים בצמוד של הזרם פעם אחת. שומרים את גודל הזרם והופכים את סימן זוויתו. אם כבר נתונים הספקים מרוכבים, מחברים אותם ישירות.</p>
+  <div class="tex-block">S=U\cdot I^*</div>
   <p class="lead">בפתרון הראשי מחברים במחשבון הספקים בגודל ובזווית. הפירוק לרכיבים כאן הוא הרחבת הבנה בלבד, ואינו שלב חובה.</p>
   <div class="formula"><div class="tex-block">\underline{S} = S \angle \varphi = P + jQ</div></div>
   <p>הרכיב ההיגבי מאונך לרכיב הפעיל. מחברים כל סוג רכיב בנפרד; בדרך הראשית המחשבון עושה זאת בשבילנו.</p>
@@ -557,9 +566,16 @@
     <li><strong>מחשבים את זרם העבודה.</strong> בוחרים חד־מופעי או תלת־מופעי. ממירים kVA ל־VA; מחלקים בין מקורות רק אם השאלה מחייבת.</li>
     <li class="tint"><strong>בוחרים את המבטח.</strong> <span class="tex">I_n \ge I_b</span> מהרשימה. בספר, עמ׳ 372: זה חלק מתנאי התיאום עם הכבל.</li>
     <li class="tint"><strong>בוחרים תצורת כבלים ותיקונים.</strong> שיטות בעמ׳ 397–400; תיקונים בעמ׳ 380–383. בוחרים N וסידור כבלים.</li>
-    <li class="tint"><strong>מוצאים זרם טבלאי וחתך.</strong> <span class="tex">I_z \ge I_n/(N \cdot C_T)</span>. בספר: טבלת השיטה, ובה המתכת, המופעים והחתך.</li>
+    <li class="tint"><strong>מוצאים זרם טבלאי וחתך.</strong> מחשבים את שני הגבולות להלן ובוחרים בטבלת השיטה את עמודת חומר המוליך וסוג המעגל.</li>
     <li class="tint"><strong>בודקים, וחוזרים לפי הצורך.</strong> עמ׳ 372–373: שני תנאי ההגנה, כולל <span class="tex">I_2</span> לפי סוג המבטח.</li>
   </ol>
+  <h3>כיצד מוצאים את ערך הסף בטבלה?</h3>
+  <p>פיתוח לימודי לפי תקנות ההעמסה וההגנה, תקנה 6(א) בעמ׳ 372–373 ותקנה 8 בעמ׳ 374–375. ההנחה היא שיש <span class="tex">N</span> כבלים זהים במקביל, עם חלוקת זרם שווה ומבטח משותף. מתקנים את כושר הנשיאה של כל כבל בהתאם לסידור בפועל.</p>
+  <div class="tex-block">I'_z=I_z\cdot C,\qquad I'_{z,\Sigma}=N\cdot I_z\cdot C_T</div>
+  <div class="tex-block">I_b\le I_n\le I'_{z,\Sigma},\qquad I_2\le1.45\cdot I'_{z,\Sigma}</div>
+  <p>שני התנאים צריכים להתקיים יחד. לוקחים את הגדול מבין הזרם הנקוב או המכוון לבין זרם הבדיקה חלקי 1.45. מחלקים במספר הכבלים ובמקדם המשוקלל, ששניהם חיוביים.</p>
+  <div class="tex-block">I_z\ge\frac{\max\left(I_n,\frac{I_2}{1.45}\right)}{N\cdot C_T}</div>
+  <p>במא״ז, ובהתאם גם במפסק המתכוונן שבטבלה, די בגבול של <span class="tex">I_n</span> במונה. בנתיכים שבשתי שורות הטבלה בעמ׳ 373 הגבול של <span class="tex">I_2/1.45</span> גבוה יותר.</p>
   <p class="callout" id="cyclic">מספר הכבלים משפיע על מקדם הקיבוץ, ולכן התהליך יכול להיות מחזורי: בוחרים N, מוצאים <span class="tex">C_4</span>, מחשבים ובודקים. <strong>כשמשנים N, חוזרים למקדם הקיבוץ.</strong></p>
   <div class="table-wrap">
     <table class="data">
@@ -683,10 +699,13 @@
 
 <section id="fault-loop" data-title="טבלת העזר מעמוד 138">
   <h2>טבלת העזר מעמוד 138</h2>
+  <p><strong>הרחבה לימודית לפי נוסחאון מה״ט, פברואר 2026, עמ׳ 11.</strong> במודל של קצר חד־מופעי לאדמה מחלקים את מתח המופע בסכום עכבות מוליך המופע ומסלול ההארקה. הזרם הצפוי במודל תלוי בלולאה כולה.</p>
+  <div class="tex-block">I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}</div>
+  <p>זרם התקלה המזערי הצפוי צריך להספיק לניתוק בזמן. בנפרד בודקים את כושר ההפסקה מול זרם הקצר המרבי הצפוי לפי תקנות ההעמסה וההגנה, תקנה 9(ב) בעמ׳ 375.</p>
   <p class="lead"><strong>ספר, עמ׳ 137–138, תקנה 42(א)(2):</strong> טבלת עזר ללולאת תקלה ולניתוק. היא חלה על נתיכי gL או על מא״ז לפי ת״י 745, אופיין L. <strong>היא אינה טבלת העמסה לבחירת חתך.</strong></p>
   <div class="table-wrap">
     <table class="data">
-      <thead><tr><th class="num"><span class="tex">I_n\,[\text{A}]</span></th><th class="num"><span class="tex">Z_1\,[\Omega]</span></th><th class="num"><span class="tex">I_k\,[\text{A}]</span></th></tr></thead>
+      <thead><tr><th class="num"><span class="tex">I_n\,[\text{A}]</span></th><th class="num"><span class="tex">Z_{\ell}\,[\Omega]</span></th><th class="num"><span class="tex">I_k\,[\text{A}]</span></th></tr></thead>
       <tbody>
         <tr><td class="num">6</td><td class="num">8.85</td><td class="num">26</td></tr>
         <tr><td class="num">10</td><td class="num">4.89</td><td class="num">47</td></tr>
@@ -714,10 +733,10 @@
       </tbody>
     </table>
   </div>
-  <p class="small"><strong>קריאת השורה המודגשת:</strong> עבור <span class="tex">I_n = 16\,\text{A}</span> מופיעים <span class="tex">Z_1 = 3.19\,\Omega</span> ו־<span class="tex">I_k = 72\,\text{A}</span>. אלה שלושה גדלים שונים, ולא ״זרם העבודה״ של הצרכן.</p>
-  <p class="note" id="fault-loop-230"><strong>הערה שנוספה באתר:</strong> בכל שורה <span class="tex">I_k \cdot Z_1 \approx 230\,\text{V}</span>, המתח לאדמה. כלומר <span class="tex">Z_1</span> היא העכבה הגדולה ביותר של הלולאה שבה זרם התקלה עדיין מגיע ל־<span class="tex">I_k</span>.</p>
-  <p class="callout"><strong>מתי פותחים כאן?</strong> כשבודקים לולאת תקלה ותנאי ניתוק בהקשר התקנה: מתח 230V לאדמה וניתוק בתוך 5 שניות. אין להחיל את טבלת L אוטומטית על B/C/D.</p>
-  <p class="small muted"><strong>איך קוראים?</strong> בוחרים את שורת <span class="tex">I_n</span>, וקוראים את <span class="tex">I_k</span> ואת <span class="tex">Z_1</span> באותה שורה. עמ׳ 138, תקנה 42(ב): הוראות סעיף קטן (א) אינן חלות על רשתות חלוקה. בקובץ 1–149: עמודי ה־PDF 71–72 מציגים את עמ׳ 136–139.</p>
+  <p class="small"><strong>קריאת השורה המודגשת:</strong> עבור <span class="tex">I_n = 16\,\text{A}</span> מופיעים <span class="tex">Z_{\ell} = 3.19\,\Omega</span> ו־<span class="tex">I_k = 72\,\text{A}</span>. אלה שלושה גדלים שונים, ולא ״זרם העבודה״ של הצרכן.</p>
+  <p class="note" id="fault-loop-230"><strong>הערה שנוספה באתר:</strong> בכל שורה <span class="tex">I_k \cdot Z_{\ell} \approx 230\,\text{V}</span>, המתח לאדמה. כלומר <span class="tex">Z_{\ell}</span> היא העכבה הגדולה ביותר של הלולאה שבה זרם התקלה עדיין מגיע ל־<span class="tex">I_k</span>.</p>
+  <p class="callout"><strong>מתי פותחים כאן?</strong> כשבודקים לולאת תקלה ותנאי ניתוק בהקשר התקנה: מתח 230V לאדמה וניתוק בתוך 5 שניות. לאופייני B, C ו־D יש לבדוק את אופיין המבטח המתאים בנפרד.</p>
+  <p class="small muted"><strong>איך קוראים?</strong> בוחרים את שורת <span class="tex">I_n</span>, וקוראים את <span class="tex">I_k</span> ואת <span class="tex">Z_{\ell}</span> באותה שורה. עמ׳ 138, תקנה 42(ב): הוראות סעיף קטן (א) אינן חלות על רשתות חלוקה. בקובץ 1–149: עמודי ה־PDF 71–72 מציגים את עמ׳ 136–139.</p>
 </section>
 
 <section id="self-check" data-title="בדיקה עצמית ותרגיל חזרה">
@@ -772,7 +791,7 @@
 <footer class="lesson-sources" id="sources">
   <h2>מקורות</h2>
   <ul>
-    <li>צילומי הלוח והשאלות המקוריות של השיעור, 01.11.2026. נוסחאון מה״ט, פברואר 2026, עמ׳ 3, 6.</li>
+    <li>צילומי הלוח והשאלות המקוריות של השיעור, 01.11.2026. נוסחאון מה״ט, פברואר 2026, עמ׳ 3, 6, 11 ו־20.</li>
     <li>שאלוני 90624 המצולמים והפתרונות במאגר. להשלמות בספר [ה1] תקנות הארקות ואמצעי הגנה בפני חישמול במתח עד 1,000 וולט, תקנות 50–51 עמ׳ 141. תקנות מיתקני חשמל באתרים רפואיים במתח שאינו עולה על מתח נמוך, תקנות 2, 11, 13–16, 19 בעמ׳ 415, 420–425.</li>
     <li>[ה1] ״חוק ותקנות בנושא חשמל״, המוסד לבטיחות ולגיהות, הדפסה מעודכנת ספטמבר 2026. עמ׳ 372–400: תקנות העמסה והגנה ותוספות; עמ׳ 137–138: לולאת תקלה. כל ״עמ׳״ בספר הוא מספר מודפס במהדורה שהועלתה; <a href="#book-pdf-map">מפת ההתאמה לעמודי ה־PDF</a> נמצאת בסעיף על הספר.</li>
     <li><bdi>[ה2] Schneider Electric: Practical values for a protective scheme</bdi>, תיאום זרמים והגנות.</li>
@@ -877,7 +896,7 @@
   {
     "q": "האם טבלת העזר מעמוד 138 היא טבלת העמסה לבחירת חתך כבל?",
     "a": false,
-    "explain": "לא. היא טבלת עזר ללולאת תקלה ולניתוק: לכל \\(I_n\\) מופיעים \\(Z_1\\) ו־\\(I_k\\).",
+    "explain": "לא. היא טבלת עזר ללולאת תקלה ולניתוק: לכל \\(I_n\\) מופיעים \\(Z_{\\ell}\\) ו־\\(I_k\\).",
     "ref": "fault-loop"
   }
 ]
