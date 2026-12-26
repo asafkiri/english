@@ -347,7 +347,7 @@
           "file": "content/power-systems/lesson-01.html",
           "illustrations": ["theory01", "s26/lesson", "s26/lesson"],
           "audio": [
-            {"title": "סיכום עיוני · מהפנס למדרכה, הגיאומטריה של תאורת חוץ", "file": "audio/power-systems/lesson-01-theory.m4a", "stops": [33.665, 86.738, 108.82, 184.15, 228.898, 244.693, 296.125, 327.747, 352.792, 390.54, 421.099, 434.772, 466.126, 488.894, 518.245, 558.33, 582.826, 627.39, 646.72, 680.795, 713.29, 730.939, 772.171, 790.665, 803.973, 838.629, 863.028, 933.388, 975.278, 1016.533, 1039.142, 1063.69, 1089.139]},
+            {"title": "סיכום עיוני · מהפנס למדרכה, הגיאומטריה של תאורת חוץ", "file": "audio/power-systems/lesson-01-theory.m4a"},
             {"title": "אביב 2023 מועד א׳ · שאלה 8 · עקום פוטומטרי והארה במגרש ספורט", "file": "audio/exams/2023-spring-a-8.m4a", "question": "2023-spring-a-8"},
             {"title": "קיץ 2023 מועד א׳ · שאלה 8 · מרווח בין עמודי תאורה ברחוב", "file": "audio/exams/2023-summer-a-8.m4a", "question": "2023-summer-a-8"}
           ]
@@ -362,7 +362,7 @@
           "file": "content/power-systems/lesson-02.html",
           "illustrations": ["theory02", "s26/lesson", "s26/lesson"],
           "audio": [
-            {"title": "סיכום עיוני · תאורת פנים, הארה ממוצעת וחוק הקוסינוס בשלישית", "file": "audio/power-systems/lesson-02-theory.m4a", "stops": [138.676, 188.518, 260.312, 422.727, 485.529, 523.981, 610.456, 736.439, 887.933, 920.431, 961.942, 1051.401, 1060.593, 1086.738, 1194.171, 1231.429, 1300.935, 1374.861, 1434.626]},
+            {"title": "סיכום עיוני · תאורת פנים, הארה ממוצעת וחוק הקוסינוס בשלישית", "file": "audio/power-systems/lesson-02-theory.m4a"},
             {"title": "קיץ 2022 מועד ב׳ · שאלה 5 · אינטרפולציה באולם התעשייתי", "file": "audio/exams/2022-summer-b-5.m4a", "question": "2022-summer-b-5"},
             {"title": "קיץ 2024 מועד א׳ · שאלה 9 · עמדת הצילום", "file": "audio/exams/2024-summer-a-9.m4a", "question": "2024-summer-a-9"}
           ],
@@ -381,7 +381,7 @@
           "file": "content/power-systems/lesson-03.html",
           "illustrations": ["theory03", "s26/lesson", "s26/lesson"],
           "audio": [
-            {"title": "סיכום עיוני · זרם התנעה, אופייני מפסקים ולולאת תקלה", "file": "audio/power-systems/lesson-03-theory.m4a", "stops": [18.104, 115.236, 184.388, 296.998, 394.848, 478.659, 556.186, 645.403, 763.09, 833.662, 857.557, 887.692]},
+            {"title": "סיכום עיוני · זרם התנעה, אופייני מפסקים ולולאת תקלה", "file": "audio/power-systems/lesson-03-theory.m4a"},
             {"title": "קיץ 2024 מועד א׳ · שאלה 1 · אוניית משא והספקי הגנרטורים", "file": "audio/exams/2024-summer-a-1.m4a", "question": "2024-summer-a-1"},
             {"title": "קיץ 2023 מועד א׳ · שאלה 6 · בחירת כבלים בבית החולים איכילוב", "file": "audio/exams/2023-summer-a-6.m4a", "question": "2023-summer-a-6"}
           ],
@@ -400,7 +400,7 @@
           "file": "content/power-systems/lesson-04.html",
           "illustrations": ["theory04", "s26/lesson", "s26/lesson"],
           "audio": [
-            {"title": "סיכום עיוני · עומסים, הגנות וסלקטיביות", "file": "audio/power-systems/lesson-04-theory.m4a", "stops": [26.981, 182.387, 253.887, 348.246, 384.759, 469.396, 570.343, 652.75, 733.285, 786.733, 855.414, 892.71, 929.169, 968.85, 996.81], "revision": 2},
+            {"title": "סיכום עיוני · עומסים, הגנות וסלקטיביות", "file": "audio/power-systems/lesson-04-theory.m4a", "revision": 2},
             {"title": "קיץ 2026 מועד א׳ · שאלה 5 · שנאי וכבלים במחסן קירור", "file": "audio/exams/2026-summer-a-5.m4a", "question": "2026-summer-a-5"},
             {"title": "אביב 2026 מועד ב׳ · שאלה 6 · תאורת בית מלאכה ולוח התאורה", "file": "audio/exams/2026-spring-b-6.m4a", "question": "2026-spring-b-6"}
           ]
@@ -415,7 +415,7 @@
           "file": "content/power-systems/lesson-05.html",
           "illustrations": ["theory05", "capacitors05", "s26/lesson"],
           "audio": [
-            {"title": "סיכום עיוני · שיפור מקדם ההספק", "file": "audio/power-systems/lesson-05-theory.m4a", "stops": [54.203, 110.888, 178.116, 257.349, 307.558, 350.779, 402.334, 482.787, 538.804, 583.2, 662.991, 746.576]},
+            {"title": "סיכום עיוני · שיפור מקדם ההספק", "file": "audio/power-systems/lesson-05-theory.m4a"},
             {"title": "קיץ 2019 מועד א׳ · שאלה 6 · מפריקת קבל להספק המפעל", "file": "audio/power-systems/lesson-05-capacitors.m4a", "question": "2019-summer-a-6"},
             {"title": "אביב 2023 מועד א׳ · שאלה 1 · שיפור מקדם ההספק ובחירת מפסק ראשי", "file": "audio/exams/2023-spring-a-1.m4a", "question": "2023-spring-a-1"}
           ]
@@ -430,7 +430,7 @@
           "file": "content/power-systems/lesson-06.html",
           "illustrations": ["theory06", "s26/lesson", "s26/lesson"],
           "audio": [
-            {"title": "סיכום עיוני · מפל מתח, קיזוז מרכזי והארקות", "file": "audio/power-systems/lesson-06-theory.m4a", "stops": [125.599, 262.612, 348.136, 430.771, 454.087, 508.277, 552.799, 600.692, 632.297, 658, 685.809, 715.528, 735.497, 760.087, 792.303, 812.643, 837.147, 858.461, 868.391, 891.288, 910.368, 938.222, 969.108, 1026.049, 1049.361, 1070.305, 1101.671, 1139.713, 1155.027, 1178.791, 1191.475, 1208.613, 1229.752, 1243.788, 1264.802, 1296.375, 1311.132], "revision": 2},
+            {"title": "סיכום עיוני · מפל מתח, קיזוז מרכזי והארקות", "file": "audio/power-systems/lesson-06-theory.m4a", "revision": 2},
             {"title": "אביב 2026 מועד א׳ · שאלה 2 · מרכז אנרגיה וקיזוז מרכזי", "file": "audio/exams/2026-spring-a-2.m4a", "question": "2026-spring-a-2"},
             {"title": "קיץ 2026 מועד ב׳ · שאלה 7 · איפוס ומתח מגע", "file": "audio/exams/2026-summer-b-7.m4a", "question": "2026-summer-b-7"}
           ]
@@ -445,7 +445,7 @@
           "file": "content/power-systems/lesson-07.html",
           "illustrations": ["theory07", "s26/lesson", "s26/lesson"],
           "audio": [
-            {"title": "סיכום עיוני · שיטות הגנה, מפסק מגן ונתק באפס", "file": "audio/power-systems/lesson-07-theory.m4a", "revision": 2, "stops": [75.897, 118.32, 147.82, 220.92, 251.29, 305.95, 370.36, 413.467, 495.91, 590.869, 645.29, 732.483, 828.036, 893.978, 976.76, 1020.287, 1129.51, 1212.93, 1270.95, 1330.73, 1403.9, 1455.09, 1520.17, 1592.81, 1657.916, 1721.05, 1762.764, 1813.34, 1866.387, 1915.42]},
+            {"title": "סיכום עיוני · שיטות הגנה, מפסק מגן ונתק באפס", "file": "audio/power-systems/lesson-07-theory.m4a", "revision": 2},
             {"title": "אביב 2025 מועד א׳ · שאלה 5 · הארקת הגנה, זרם האפס ופחת", "file": "audio/exams/2025-spring-a-5.m4a", "question": "2025-spring-a-5"},
             {"title": "קיץ 2026 מועד א׳ · שאלה 1 · כוכב צף וקבלים", "file": "audio/exams/2026-summer-a-1.m4a", "question": "2026-summer-a-1"}
           ]
@@ -468,7 +468,7 @@
           },
           "illustrations": ["theory08", "s26/lesson", "s26/lesson"],
           "audio": [
-            {"title": "סיכום עיוני · זרמי קצר, הגנת המוליך ועמידות פסי צבירה", "file": "audio/power-systems/lesson-08-theory.m4a", "stops": [29.723, 83.874, 170.751, 231.682, 316.821, 413.489, 486.695, 545.2, 596.7, 630.3, 655.1, 679.35, 710.33, 730.85, 754.8, 777.8, 843.77, 890.15, 915.896, 1005.359, 1122.718, 1187.097, 1314.234, 1386.836], "revision": 2},
+            {"title": "סיכום עיוני · זרמי קצר, הגנת המוליך ועמידות פסי צבירה", "file": "audio/power-systems/lesson-08-theory.m4a", "revision": 2},
             {"title": "קיץ 2023 מועד א׳ · שאלה 1 · קצר במפעל ועמידות פסי הצבירה", "file": "audio/exams/2023-summer-a-1.m4a", "question": "2023-summer-a-1"},
             {"title": "אביב 2023 מועד א׳ · שאלה 3 · שני גנרטורים, זרם הלם ומפסק מקשר", "file": "audio/exams/2023-spring-a-3.m4a", "question": "2023-spring-a-3"}
           ]
@@ -483,7 +483,7 @@
           "file": "content/power-systems/lesson-09.html",
           "illustrations": ["theory09", "office09", "panels09"],
           "audio": [
-            {"title": "סיכום עיוני · פסי צבירה, כפיפה ותהודה", "file": "audio/power-systems/lesson-09-theory.m4a", "stops": [86.361, 163.7, 224.707, 299.16, 415.487, 480.386, 501.827, 520.653, 618.407, 759.141, 853.286, 1017.956, 1094.321, 1203.908, 1312.992, 1406.024, 1479.979]},
+            {"title": "סיכום עיוני · פסי צבירה, כפיפה ותהודה", "file": "audio/power-systems/lesson-09-theory.m4a"},
             {"title": "אביב 2023 מועד ב׳ · שאלה 2 · קומת המשרדים", "file": "audio/power-systems/lesson-09-2.m4a", "question": "2023-spring-b-2"},
             {"title": "קיץ 2026 מועד א׳ · שאלה 3 · שלושה לוחות ועמידות הפסים", "file": "audio/power-systems/lesson-09-3.m4a", "question": "2026-summer-a-3"}
           ]

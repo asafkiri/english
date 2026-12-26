@@ -1,4 +1,3 @@
-import {observation} from './observation.mjs';
 import {createWindow} from '../formula-window.mjs?v=2';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
@@ -48,7 +47,7 @@ export async function timeline(name) {
     const [track,review] = await Promise.all([tracks[name](),timeline('factorreview')]);
     return track.exercise(review);
   }
-  if (/^theory0[1-9]$/.test(name)) return tracks[name]();
+  if (/^theory0[1-9]$/.test(name)) return { ...await tracks[name](), isTheory:true };
   if (['origin', 'design', 'physics'].includes(name)) {
     const [track, scenes, map] = await Promise.all([
       tracks[name](), import('./scenes.mjs'), name !== 'origin' && import('./network.mjs')
@@ -143,7 +142,7 @@ function showSource(box, ref) {
 }
 
 const timestamp = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
-export function mount(panel, audio, track, label, initiallyWide = false, isolateNumbers, stops) {
+export function mount(panel, audio, track, label, initiallyWide = false, isolateNumbers) {
   const stage = panel.parentElement;
   const { chapters, cues, lessonFormula } = track;
   const lesson = panel.closest('#lesson-root');
@@ -168,7 +167,8 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
         <div class="pod-caption"></div>
         <button type="button" class="pod-proof" aria-haspopup="dialog" hidden>מאיפה הגיעה הנוסחה?</button>
       </div>
-    </div>`;
+    </div>
+    ${track.isTheory ? '<button type="button" class="pod-replay">חזרה לשלב</button>' : ''}`;
   const get = name => panel.querySelector('.pod-' + name);
   const menu = get('jump'), size = get('size'), svg = get('drawing'), math = get('math');
   const title = get('idea'), caption = get('caption'), reference = get('source');
@@ -177,7 +177,6 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
   const events = new AbortController();
   track.tools?.(panel, audio, events.signal, isolateNumbers);
   const on = (el, type, call) => el.addEventListener(type, call, { signal: events.signal });
-  const observe = observation(panel,audio,stops,events.signal);
   const original = get('original'), booklet = get('booklet'), proofButton = get('proof');
   let proof, showProof;
   on(proofButton, 'click', () => {
@@ -200,12 +199,16 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
     const strip = document.createElement('div');
     strip.className = 'pod-sections';
     strip.setAttribute('role','group');
-    strip.setAttribute('aria-label',stops?.length ? 'מעבר בין פרקי התיאוריה' : 'מעבר לסעיף בשאלה');
+    strip.setAttribute('aria-label', track.isTheory ? 'מעבר בין פרקי התיאוריה' : 'מעבר לסעיף בשאלה');
     strip.append(...parts);
     get('tools').after(strip);
   }
   let cue = -1, chapter = -1, lastFrame, lastTick = -1, raf = 0, inView = true;
   let sceneStart = 0;
+  const replay = get('replay');
+  if (replay) on(replay, 'click', () => {
+    if (audio.readyState && Number.isFinite(audio.duration)) audio.currentTime = sceneStart;
+  });
   function fit() {
     if (!math.hidden) fitLine(math);
     if (!booklet.hidden) fitLine(original);
@@ -260,7 +263,6 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
       fit();
       lastTick = -1;
     }
-    observe?.(time, sceneStart);
     // Quantize in media time, never add elapsed wall time to a simulated clock.
     const tick = reduce.matches ? 600 : Math.floor(Math.max(0, time - sceneStart) * 10);
     if (tick === lastTick) return;
@@ -278,7 +280,7 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
     cancelAnimationFrame(raf);
     if (!inView || document.hidden || events.signal.aborted) return;
     sync();
-    if ((!reduce.matches || observe) && !audio.paused && !audio.ended && audio.readyState >= 2)
+    if (!reduce.matches && !audio.paused && !audio.ended && audio.readyState >= 2)
       raf = requestAnimationFrame(refresh);
   }
   function expand(on) {
@@ -325,6 +327,7 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
   });
   function setReady() {
     menu.disabled = !audio.readyState;
+    if (replay) replay.disabled = menu.disabled;
     parts?.forEach(b => { b.disabled = menu.disabled; });
   }
   setReady();
