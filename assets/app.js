@@ -1518,7 +1518,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=25');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=26');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {

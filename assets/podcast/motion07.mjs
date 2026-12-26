@@ -1,3 +1,5 @@
+import {floatingDiagram, floatingMotion} from './floating07.mjs'
+
 // Use the artwork's 680-unit coordinate system. All phases come from media time,
 // so a paused frame can be reproduced exactly, including after a backward seek.
 const frames = new WeakMap()
@@ -65,7 +67,9 @@ function build(page, row) {
     if (x === u && y === v) halo(x, y, green, 12, delay + 3.3)
     else vector(x, y, u, v, red, delay + 3.4)
   }
-  if(mode==='geometry'){
+  if(mode==='it'){
+    floatingMotion(step,layer,draw,halo)
+  } else if(mode==='geometry'){
     if(step===0)halo(198,191,blue)
     if(step>=1 && step<=3)vector(198,191,...[[198,51,blue],[77,261,green],[319,261,purple]][step-1])
     if(step===4)halo(198,191,purple,44)
@@ -106,18 +110,6 @@ function build(page, row) {
     halo(266, 347, green, 12, .6)
     flow('M561 278V290H88', blue)
     flow('M88 226H561V238', red)
-  } else if (p === 4 && visible(228)) {
-    if (start < 277) {
-      // Restore the second fault only in the cue about the two-fault path.
-      const part = [...page.children]
-      const a = part.findIndex(e => e.textContent === 'תקלה נוספת')
-      if (a > 0) rest.push(...part.slice(a, a + 8))
-      if (start > 250) halo(343, 300)
-      halo(176, 339, red, 30, .6)
-    } else {
-      flow('M90 228H343V306H295V364H343V391H536V364H584V306H536V271H90', red, .6)
-      halo(536, 300)
-    }
   } else if (p === 5 && visible(232)) {
     // The transformer transfers energy by magnetic coupling, with isolated windings.
     flow('M93 232H193M193 296H93', blue)
@@ -367,5 +359,6 @@ function geometry(step) {
 }
 
 export function detail({mode,step}) {
+  if(mode==='it')return floatingDiagram(step)
   return mode==='geometry'? geometry(step):fridge(mode,step)
 }

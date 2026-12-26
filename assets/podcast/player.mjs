@@ -8,7 +8,7 @@ const tracks = {
   theory05: () => import('./theory05.mjs'),
   capacitors05: () => import('./capacitors05.mjs'),
   theory06: () => import('./theory06.mjs?v=voice2'),
-  theory07: () => import('./theory07.mjs?v=voice2'),
+  theory07: () => import('./theory07.mjs?v=it3'),
   theory08: () => import('./theory08.mjs?v=voice2'),
   theory09: () => import('./theory09.mjs'),
   bus09: () => import('./bus09.mjs?v=2'),
