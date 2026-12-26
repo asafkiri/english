@@ -1,0 +1,10 @@
+export function register(link){
+ link('2022-spring-a-7','s01_13',12,String.raw`X_s=\frac{U_n^2}{S_k}`,'הספק קצר אינסופי של הרשת מאפשר להזניח את היגב המקור בלבד.');
+ link('2022-spring-a-7','s02_04 s02_05 s02_06 s02_07 s02_08 s02_09 s02_10',12,String.raw`\begin{gathered}\bar Z_{TR}=R_{TR}+jX_{TR}\\R_{TR}=\frac{U_{a\%}\cdot U_n^2}{100\cdot S_n}\\X_{TR}=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}\end{gathered}`,'משתמשים באחוזים כפי שניתנו ובמתח השלוב בצד הייחוס. כאשר המתח בוולט וההספק בוולט־אמפר מתקבלת עכבה באוהם.');
+ link('2022-spring-a-7','s02_11 s02_12 s02_13 s02_14 s03_05 s03_06 s03_07 s03_08',13,String.raw`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`,'מייחסים את העכבה לצד הקצר. יחס המתחים הוא 0.4 חלקי 22 בשני מתחים בקילו־וולט.');
+ link('2022-spring-a-7','s03_01 s03_02 s03_03 s03_04',13,String.raw`\begin{gathered}\bar Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\end{gathered}`,'מכפילים כל רכיב ליחידת אורך באורך הקו באותה יחידה.');
+ link('2022-spring-a-7','s04_01 s04_02 s04_03 s04_04 s04_05 s04_06 s04_07 s04_08 s04_09 s04_10 s09_05 s09_06 s09_07 s09_08 s09_09 s09_10 s09_11 s09_12 s09_13 summary',8,String.raw`\bar Z_\Sigma=R_\Sigma+jX_\Sigma`,'מסכמים כל רכיב בנפרד. במעגל הקצר מחליפים את סימן הסכום באות K.');
+ link('2022-spring-a-7','s05_01 s05_02 s05_03 s05_04 s05_05 s05_06 s05_07 s05_08 s05_09 s05_10 s10_01 s10_02 s10_03 s10_06 s10_07 s10_08 s10_11',11,String.raw`\begin{gathered}I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}\\I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}\end{gathered}`,'במקרה המרבי לפי שיטת הקורס מכפילים את המתח הנקוב ב־1.1. זוהי תוצאה אפקטיבית.');
+ link('2022-spring-a-7','b s06_02 s06_03 s06_04 s06_05 s06_06 s06_07 s06_08 s06_09 s07_01 s07_02 s07_03 s07_04 s07_05',13,String.raw`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,'קוראים את מקדם ההלם מהטבלה לפי היחס בין ההתנגדות להיגב. הזרם המתקבל הוא ערך פסגה.');
+ link('2022-spring-a-7','s08_02 s08_03 s08_04 s08_05 s08_06 s08_07 s08_08 s10_04 s10_05 s10_09 s10_10 s10_12 s10_13 s10_14 s08_09',14,String.raw`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`,'בנוסחה זו האות A היא שטח חתך. להשוואת דירוגי עמידות תרמית משווים את מכפלת ריבוע הזרם בזמן.');
+}

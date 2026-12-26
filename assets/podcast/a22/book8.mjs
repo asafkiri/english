@@ -1,0 +1,6 @@
+export function register(link){
+ link('2022-spring-a-8','s01_10 s01_11 s01_12 s01_13 s01_14 s01_15 s02_01',20,String.raw`\begin{gathered}W_{ya}=\sum P_i\cdot t_i\\W_{yr}=\sum Q_i\cdot t_i\end{gathered}`,'שתי הקריאות מתייחסות לאותה תקופה שנתית. ליממה מייצגת משתמשים בממוצע של 365 יממות.');
+ link('2022-spring-a-8','s02_02 s02_03 s02_04 s02_05 s02_06 s02_07 s02_08 s03_04 s03_05 s03_06 s03_07 s03_08 s03_09 s03_10 s03_11 s03_12 s03_13',20,String.raw`\begin{gathered}P_{AV}=\frac{W_{ya}}{t}\\\tan\varphi_{AV}=\frac{W_{yr}}{W_{ya}}\end{gathered}`,'מחלקים את האנרגיה בזמן. ביחס בין ההספקים הממוצעים גורם הזמן מצטמצם.');
+ link('2022-spring-a-8','b s04_02 s04_03 s04_04 s04_05 s04_06 s04_07 s04_08 s04_09 s05_02 s05_03 s05_04 s05_05 s05_06 s05_07 s05_08 s05_09 s05_10 s05_11 s07_01 s07_02 s07_03 s07_04 s07_05 s07_06 s07_07 s07_08 s07_09 s08_02 s08_03 s08_04 s08_05 s08_06 s07_10 s07_11 s05_15 summary s07_13 s07_14',16,String.raw`Q_C=P\cdot(\tan\varphi_1-\tan\varphi_2)`,'זווית 1 שייכת למצב הקיים וזווית 2 ליעד. ההספק הפעיל הוא זה שהרשת מספקת במצב הנבדק.');
+ link('2022-spring-a-8','s05_12 s05_13 s05_14',6,String.raw`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'הגודל הוא ההספק המדומה. ממנו מוצאים את הרכיב הפעיל ואת הרכיב העיוור לפי הזווית.');
+}

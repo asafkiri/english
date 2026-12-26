@@ -2785,3 +2785,16 @@ html.pod-open, .pod-open body { overflow:hidden }
   .pod-wide:has(.pod-replay) .speeds-label {display:none}
   .pod-wide:has(.pod-replay) .pod-playback {grid-column:1/-1}
 }
+
+/* Spring 2022 A: long substitutions must not push the scrubber off screen. */
+@media screen and (max-width: 900px) and (min-height: 480px) {
+  [data-exam-question^="2022-spring-a-"] #network-listening .pod-stage { --dock-h: 48px }
+  [data-exam-question^="2022-spring-a-"] #network-listening :is(.exam-timeline,.exam-narration-controls) {
+    position: sticky; bottom: 0; z-index: 2; background: var(--surface, white);
+  }
+  [data-exam-question^="2022-spring-a-"] #network-listening .exam-timeline {
+    bottom: var(--dock-h); border-radius: 10px 10px 0 0;
+  }
+  [data-exam-question^="2022-spring-a-"] #network-listening .exam-narration-controls { min-height: var(--dock-h) }
+  [data-exam-question^="2022-spring-a-"] #network-listening .pod-wide :is(.exam-timeline,.exam-narration-controls) { background:#091827 }
+}
