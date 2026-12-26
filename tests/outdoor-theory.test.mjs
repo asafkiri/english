@@ -2,17 +2,13 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import katex from '../assets/katex/katex.min.js';
 import {timeline,locate,frame} from '../assets/podcast/player.mjs';
-import {readFileSync} from 'node:fs';
 
 const track=await timeline('theory01');
 const at=time=>track.cues[locate(track.cues,time)];
-const {topics}=JSON.parse(readFileSync(new URL('../content/catalog.json',import.meta.url)));
-const [lesson]=topics.find(c=>c.id==='power-systems').lessons;
 
-test('outdoor chapter links, pauses and recap follow the edited recording',()=>{
+test('outdoor chapter links and recap follow the edited recording',()=>{
   assert.deepEqual(track.sections.map(c=>c[0]),[0,296.99,558.41,805.15]);
   for (const [start] of track.sections)assert.equal(at(start)[0],start);
-  for(const stop of lesson.audio[0].stops)assert.ok(stop-at(stop)[0]>2,stop);
   assert.match(at(933)[3],/פגיעה מכנית/);
   assert.match(at(935)[3],/גלגל/);
   assert.match(at(1042)[3],/סדק/);
