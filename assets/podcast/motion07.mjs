@@ -1,4 +1,4 @@
-import {floatingDiagram, floatingMotion} from './floating07.mjs'
+import {floatingDiagram, floatingMotion} from './floating07.mjs?v=2'
 
 // Use the artwork's 680-unit coordinate system. All phases come from media time,
 // so a paused frame can be reproduced exactly, including after a backward seek.

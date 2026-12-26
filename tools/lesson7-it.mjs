@@ -8,7 +8,7 @@ export function comparison() {
   const states = {normal:'work',first:'return',second:'loop',trip:'trip'}
   const layers = Object.entries(states).map(([view,step]) =>
     `      <g data-layer="${view}"${view==='normal'?'':' hidden'}>${floatingDiagram(step)}</g>`)
-  return `<svg viewBox="22 0 636 414" role="img" direction="ltr" style="display:block;width:100%;max-width:610px;margin:auto" aria-label="זינה צפה בשני מכשירים. בחרו מצב כדי להשוות בין זרם העבודה, חזרה קיבולית בתקלה ראשונה, לולאה מתכתית בתקלה שנייה וניתוק המבטח.">
+  return `<svg viewBox="22 0 636 414" role="img" direction="ltr" style="display:block;width:100%;max-width:610px;margin:auto" aria-label="זינה צפה. שני המכשירים למעלה ומקור הזינה משמאל למטה. בחרו מצב כדי להשוות בין זרם העבודה, חזרה קיבולית בתקלה ראשונה, לולאה מתכתית בתקלה שנייה וניתוק המבטח.">
 ${layers.join('\n')}
     </svg>`
 }
