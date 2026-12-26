@@ -9,6 +9,16 @@ const track = await timeline('theory07')
 const at = t => track.cues[locate(track.cues,t)]
 const picture = t => frame(track, ...at(t).slice(1,3), 0)
 
+test('IT keeps both devices above the supply and circuit throughout the explanation',()=>{
+  for (const [t] of track.cues.filter(([t])=>t>=333 && t<429)) {
+    const labels = picture(t).matchAll(/<text x="[^"]+" y="([\d.]+)"[^>]*>([^<]+)<\/text>/g)
+    const y = Object.fromEntries(Array.from(labels,([,pos,name])=>[name,Number(pos)]))
+    const devices = Math.max(y['מכשיר א׳'],y['מכשיר ב׳'],y['מעטפת א׳'],y['מעטפת ב׳'],y['משגוח בידוד'])
+    assert.ok(devices < Math.min(y['מקור צף'],y.L1,y.L2), 'Equipment above supply at '+t)
+    assert.ok(Math.max(y.L1,y.L2) < y.PE, 'PE below the supply at '+t)
+  }
+})
+
 test('IT shows the source and bonded cases before the first fault, including on reverse seeks',()=>{
   for (const t of [333,345,355,363,375,377.99]) {
     assert.doesNotMatch(picture(t),/data-fault=|התרעה|data-return=/)
