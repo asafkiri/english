@@ -1510,7 +1510,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=23');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=24');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {

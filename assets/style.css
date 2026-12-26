@@ -2760,3 +2760,30 @@ html.pod-open, .pod-open body { overflow:hidden }
   .pod-stage.pod-wide:has(.pod-observe) .pod-drawing {max-height:max(120px,calc(100dvh - 235px))}
 }
 @media print { .pod-observe {display:none} }
+
+
+/* Keep the outdoor lesson's chapter buttons, sketch and transport together
+   on a landscape phone. The exercise players keep their own layout. */
+.pod-series .pod-drawing.outdoor-light { background:transparent }
+@media (orientation:landscape) and (max-height:620px) {
+  .pod-wide:has(.outdoor-light) {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto auto; column-gap:10px;
+  }
+  .pod-wide .pod-art:has(.outdoor-light) {
+    grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto; align-self:stretch; gap:4px 10px; margin:0;
+  }
+  .pod-wide .pod-art:has(.outdoor-light) :is(.pod-tools,.pod-sections) {margin:0; min-width:0}
+  .pod-wide .pod-board:has(.outdoor-light) {
+    grid-column:1/-1; grid-template-columns:minmax(0,45%) minmax(0,55%);
+    grid-template-rows:auto minmax(0,1fr); height:100%; min-height:0;
+  }
+  .pod-wide .pod-board:has(.outdoor-light) .pod-explain {align-self:center; align-content:start; max-height:100%; overflow:auto}
+  .pod-series .pod-stage.pod-wide .pod-drawing.outdoor-light {height:100%;max-height:100%;min-height:0}
+  .pod-wide .pod-art:has(.outdoor-light) .pod-observe {grid-column:1/-1; width:100%;margin-block:0}
+  .pod-wide .pod-board:has(.outdoor-light) .pod-caption {font-size:.94rem;line-height:1.32}
+  .pod-wide:has(.outdoor-light) .speeds {margin:0; gap:3px}
+  .pod-wide:has(.outdoor-light) .speeds-label {display:none}
+  .pod-wide:has(.outdoor-light) .pod-playback {grid-column:1/-1}
+}

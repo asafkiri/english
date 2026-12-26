@@ -8,6 +8,7 @@ const catalog = JSON.parse(read('content/catalog.json'));
 const course = catalog.topics.find(t=>t.id==='power-systems');
 const used = new Set();
 for (const [n,second,third] of [
+  [1,'2023-spring-a-8','2023-summer-a-8'],
   [2,'2022-summer-b-5','2024-summer-a-9'],
   [3,'2024-summer-a-1','2023-summer-a-6'],
   [4,'2026-summer-a-5','2026-spring-b-6'],
