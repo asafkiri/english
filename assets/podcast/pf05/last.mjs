@@ -1,3 +1,4 @@
+import {discharge,materials} from './workshop.mjs';
 // The latter part of the lesson, from the manufacturer's rating to both meters.
 // The plotted values are dimensionless except the two annotated legal thresholds.
 import {C,S,B,G,O,V,P,PB,PG,PO,W,box,path,line,dot,arrow,label,flow,ramp,wave} from '../busbars/ink.mjs';
@@ -34,26 +35,6 @@ function rating(scene,t){
   s+=line(492,278,671,278,G,2)+label(517,337,'U′',35,G)+arrow(556,329,594,329,G,4)+sub(629,337,'Q′','C',G,35);
   if(active||rated)s+=box(488,active?292:101,69,67,'none',9,active?G:V,2.8+2*pulse(t));
   return s;
-}
-
-function circuit(scene,t){
-  const opening=scene==='open', drain=scene==='resistor';
-  const f=opening?ramp(t,2.5,.68):1, q=drain?Math.exp(-.49*t):1;
-  let s=box(20,63,171,246,P,15)+label(104,46,'מקור',26)+label(388,46,'קבל',26,G)+label(609,46,'נגד',26,O);
-  s+=path('M101 155V91H181M101 228V292H181',S,4)+dot(101,191,38,W,S,4)+path('M76 191q12 -27 25 0t25 0',S,4);
-  for(const y of [91,292])s+=line(181,y,fixed(181+65*Math.cos(.77*f)),fixed(y-65*Math.sin(.77*f)),f>.1?O:B,5)+dot(181,y,6,W,C,3)+dot(246,y,6,W,C,3);
-  s+=path('M246 91H609V155M246 292H609V228',C,4)+box(592,155,34,73,PO,3,O,4);
-  s+=path('M388 91V175M388 292V207',C,4)+dot(388,91)+dot(388,292);
-  s+=line(331,175,445,175,G,6)+line(331,207,445,207,G,6);
-  for(let i=0;i<4;i++)s+=group('opacity="'+fixed(q)+'"',label(345+29*i,165,'+',26,O)+label(345+29*i,234,'−',27,B));
-  s+=box(279,126,16,124,P,6)+box(279,fixed(126+124*(1-q)),16,fixed(124*q),G,6)+label(254,196,'U',23,G);
-  if(drain){
-    const current='M388 167V91H609V292H388V214';
-    s+=group('opacity="'+Math.max(.05,fixed(q**.55))+'"',flow(current,t,G,5,68)+arrow(453,91,504,91,G)+arrow(504,292,453,292,G));
-    s+=heat(587,146,t)+label(664,198,'חום',24,O);
-  }else if(opening&&f<.97)s+=flow('M101 154V91H181',t,B,4);
-  else s+=emphasis(388,190,t,G,61);
-  return s+tag(360,372,642,drain?'במעגל הזה אנרגיית הקבל הופכת לחום בנגד':f<.06?'המגעים מחוברים למקור':'המקור מנותק, עדיין ייתכן מתח על הקבל',f<.06?B:drain?G:O,f<.06?PB:drain?PG:PO);
 }
 
 function peak(t){
@@ -323,7 +304,7 @@ export function render({scene,page},seconds){
   let s='';
   switch(page){
     case 11:s=rating(scene,t);break;
-    case 12:s=scene==='peak'?peak(t):circuit(scene,t);break;
+    case 12:s=scene==='peak'?peak(t):materials+discharge(scene,t);break;
     case 13:s=['logSign','positive'].includes(scene)?signedLog(scene,t):decay(scene,t);break;
     case 14:s=supply(scene,t);break;
     case 15:s=scene==='scope'?supply(scene,t):protection(scene,t);break;

@@ -93,7 +93,7 @@ function impedance(k,t) {
     banner(warn?'עכבה גבוהה יותר · זרם תקלה קטן יותר':'מחברים את שתי העכבות במסלול',warn?O:G,warn?PO:PG);
 }
 
-const recap={coil:'field',read:'slope',speed:'both',finish:'complete'};
+const recap={coil:'weak',read:'slope',speed:'both',finish:'complete'};
 export function render(row,t) {
   const k=row.scene;
   if (recap[k]) return revisit({...row,scene:recap[k]},t);

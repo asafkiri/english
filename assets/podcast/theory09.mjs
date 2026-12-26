@@ -1,3 +1,4 @@
+import {spatial} from './busbars/spatial.mjs';
 import {sheetTools} from './theory.mjs?v=2';
 import {render as supply} from './busbars/first.mjs';
 import {render as mechanics} from './busbars/middle.mjs';
@@ -70,5 +71,5 @@ export function onCue(panel,phase) {
 }
 export function commonScene(kind,phase,seconds) {
   const row=rows[phase];
-  return draw[row.part](row,seconds);
+  return spatial(row,seconds) ?? draw[row.part](row,seconds);
 }

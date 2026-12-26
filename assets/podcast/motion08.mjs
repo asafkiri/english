@@ -1,3 +1,4 @@
+import {sceneFor} from './short-circuit-views.mjs'
 // Coordinates are those of the lesson 8 drawings. All progress comes from the audio clock.
 const states = new WeakMap()
 const blue = '#166bc2', green = '#00826f', orange = '#cc521a', purple = '#7549af'
@@ -203,6 +204,15 @@ function build(page, row) {
 }
 
 export function motion(svg, page, row, seconds, first, reduced) {
+  const closeup = sceneFor(row,reduced?60:Math.max(0,seconds))
+  if (closeup) {
+    if(first){
+      svg.setAttribute('viewBox','0 0 720 410')
+      svg.style.aspectRatio='720 / 410'
+    }
+    svg.innerHTML='<g class="class-page">'+closeup+'</g>'
+    return
+  }
   let state = states.get(page)
   if (first || !state) {
     if (state) state.layer.remove()

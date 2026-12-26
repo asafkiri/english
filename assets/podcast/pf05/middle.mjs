@@ -1,4 +1,5 @@
-import {C,S,B,G,O,V,A,P,PB,PG,PO,W,box,path,line,dot,arrow,label as T,dim,bar,flow,ramp as R,wave} from '../busbars/ink.mjs';
+import {cable,can,heating,materials} from './workshop.mjs';
+import {C,S,B,G,O,V,P,PB,PG,PO,W,box,path,line,dot,arrow,label as T,dim,flow,ramp as R,wave} from '../busbars/ink.mjs';
 
 const L='#c1d1da',PV='#f2eefb';
 const opacityGroup=(opacity,art)=>'<g opacity="'+opacity+'">'+art+'</g>';
@@ -9,27 +10,6 @@ const motor=(x,y)=>dot(x,y,32,W,B,4)+T(x,y+10,'M',29,B);
 const pulse=(x,y,t,c)=>dot(x,y,9+6*wave(t,2.37),W,c,3)+dot(x,y,5,c);
 function curve(x,y,r,a,b,c=V){
  return path('M'+(x+r*Math.cos(a))+' '+(y+r*Math.sin(a))+'A'+r+' '+r+' 0 0 '+Number(b>a)+' '+(x+r*Math.cos(b))+' '+(y+r*Math.sin(b)),c,4);
-}
-function losses(mode,t){
- if(mode==='wire'){
-  const end=393+66*R(t,.6,1.75),diam=38+13*R(t,2.05,1.15);
-  return T(260,46,'מוליך מופע אחד',28)+bar(65,151,end-65,diam)+dim(65,end,116,'ℓ',B)
-   +box(140,225,242,68,PO)+T(261,269,'התנגדות סגולית',25,O)+T(106,269,'ρ',30,O)
-   +line(488,42,488,304,L,2)+T(594,60,'מבט מהקצה',25)+dot(596,186,74,'#f7e0c7',A,3)
-   +dot(596,186,diam*1.05,'#eba15e',A,3)+T(596,195,'A',29,C)+T(596,307,'שטח חתך',26,S)
-   +row('האורך במונה ושטח החתך במכנה');
- }
- const k=1-.32*R(t,.25,2.2);
- let s=T(174,43,'שלושת המופעים',27)+T(530,43,'אותה התנגדות',27);
- for(let i=0;i<3;i++){
-  const y=126+82*i;
-  s+=T(51,y+8,'L'+(i+1),25,S)+line(86,y,307,y,C,4)+flow('M89 '+y+'H306',t,B,7,43*k)+box(161,y-13,74,26,PO,2,O,3);
-  for(let j=0;j<3;j++)s+=opacityGroup(k*k,path('M'+(176+21*j)+' '+(y-24)+'q-9 -7 0 -15t0 -15',O,3.8));
- }
- for(const [y,name,n,c] of [[125,'זרם',k,B],[251,'הפסדי חום',k*k,O]]){
-  s+=T(520,y-24,name,26,c)+box(362,y,318,40,P,6)+box(362,y,318*n,40,c,6);
- }
- return s+row('כשהזרם קטן, ההפסדים קטנים לפי ריבוע הזרם');
 }
 function lead(t){
  let s=T(188,44,'זרם הקבל',27,G)+line(275,34,332,34,G,5)+T(454,44,'מתח',27,B)+line(511,34,568,34,B,5);
@@ -180,13 +160,29 @@ function joined([x,y],[X,Y],color,curr,t){
 function wiring(mode,t){
  if(mode==='where'){
   let s=T(354,45,'לוח ראשי',28)+arrow(42,108,623,108,C,4)+motor(630,108)+line(354,108,354,173,G,5)+dot(354,108,8,G);
-  s+=box(156,173,395,145,PG,17,G,3)+T(354,214,'סוללת קבלים',27,G)+line(355,231,355,304,L,2);
-  s+=path('M239 240L203 294H275Z',V,5)+path('M458 237V271L428 295M458 271L488 295',B,5)+dot(458,271,6,B);
+  s+=materials+box(132,157,429,169,'#edf3f6',10,S,3)+T(351,192,'סוללת קבלים',27,G);
+  for(const x of [223,345,467])s+=can(x,262,.78);
+
   return s+pulse(354,108,t,G)+row('המיקום בלוח אינו קובע את החיבור הפנימי');
+ }
+ if(mode==='wye'||mode==='delta'){
+   const wye=mode==='wye',c=wye?B:V,links=[[255,62],[104,272],[406,272]],center=[255,209];
+   let out=materials+box(36,9,407,317,wye?PB:PV,16);
+   const reveal=R(t,.45,2.1);
+   for(let i=0;i<3;i++){
+     const p=links[i],q=wye?center:links[(i+1)%3];
+     out+=joined(p,q,c,i===0,t)+dot(...p,7,c)+T(p[0],p[1]+(i?37:-20),'L'+(i+1),24,c);
+   }
+   if(wye)out+=dot(...center,7,c);
+   const target=wye?center:links[1];
+   out+=pulse(...links[0],t,c)+opacityGroup(reveal,pulse(...target,t,c));
+   out+=T(569,42,wye?'כוכב סימטרי':'משולש',27,c)+can(568,165,1.08);
+   out+=T(565,275,'קבל אחד',25,c)+T(566,312,wye?'ממופע למרכז':'בין שני מופעים',24,c);
+   return out+row(wye?'כל הקבלים נפגשים בנקודה משותפת':'שני הדקי הקבל מחוברים לשני קווי מופע');
  }
  let s=line(360,27,360,322,L,2);
  for(let j=0;j<2;j++){
-  const X=182+354*j, color=j?B:V,chosen=mode==='inside'?j===Number(t>3.1):mode==='wye'?j:!j;
+  const X=182+354*j, color=j?B:V,chosen=j===Number(t>3.1);
   const points=[[X,96],[X-108,263],[X+108,263]],center=[X,207];
   const pts=points.map((p,i)=>j?[p,center]:[p,points[(i+1)%3]]);
   if(chosen)s+=box(X-162,12,324,315,j?PB:PV,16);
@@ -200,7 +196,7 @@ function wiring(mode,t){
    for(const p of pts[0])s+=pulse(...p,t,color);
   }
  }
- return s+row(mode==='inside'?'שני חיבורים אפשריים באותו מקום':mode==='wye'?'בכוכב כל קבל מגיע לנקודה המשותפת':'במשולש כל קבל מחבר בין שני קווי מופע');
+ return s+row('שני חיבורים אפשריים באותו מקום');
 }
 function calculator(mode,t){
  const find=mode==='acos',x=423,y=264;
@@ -268,7 +264,7 @@ function plate(mode,t){
  for(const x of [408,670])for(const y of [55,294])s+=dot(x,y,5,V);
  s+=sub(462,184,'U','n',V)+T(575,183,'מתח',26,C)+sub(462,255,'Q','C',V)+T(575,254,'הספק',26,C);
  if(mode==='name'){
-  for(const x of [88,176,264])s+=box(x-30,99,60,160,P,9,S,3)+cap(x,179,G)+box(x-14,79,28,21,S,4);
+  s+=materials+can(88,173,1.1)+can(176,173,1.1)+can(264,173,1.1);
   s+=T(176,307,'סוללת קבלים',26,S)+pulse(421,t<2?177:248,t,V);
  }else{
   const v=R(t,.4,2);
@@ -281,7 +277,8 @@ function plate(mode,t){
  return s+row(mode==='name'?'המתח וההספק הנקובים מופיעים כזוג':'הפיצוי בפועל תלוי במתח העבודה');
 }
 function draw(mode,t){
- if(['wire','squareLoss'].includes(mode))return losses(mode,t);
+ if(mode==='wire')return materials+cable(t);
+ if(mode==='squareLoss')return materials+heating(mode,t);
  if(mode==='lead')return lead(t);
  if(['why','upQ','star','reflect','motorQ','capacitorI','capacitorQ'].includes(mode))return phasor(mode,t);
  if(triModes.includes(mode))return triangle(mode,t);

@@ -1222,7 +1222,7 @@
       const button = floating.getBoundingClientRect();
       const overlaps = area => area.top < button.bottom && area.bottom > button.top;
       const coversPodcast = speeds && overlaps({
-        top: speeds.getBoundingClientRect().top,
+        top: (podcast.querySelector('.pod-observe') ? podcast : speeds).getBoundingClientRect().top,
         bottom: podcast.getBoundingClientRect().bottom
       });
       floating.style.visibility = coversPodcast || (station?.open && overlaps(station.getBoundingClientRect())) ? 'hidden' : '';
@@ -1458,7 +1458,7 @@
     // is shown in full under them for the part that is on
     return [].concat(lesson.audio).map((p, i) => typeof p === 'string'
       ? { label: `חלק ${i + 1}`, title: '', file: audioUrl(p) }
-      : { label: `חלק ${i + 1}`, title: p.title || '', file: audioUrl(p.file), art: lesson.illustrations?.[i], question: p.question });
+      : { label: `חלק ${i + 1}`, title: p.title || '', file: audioUrl(p.file), art: lesson.illustrations?.[i], question: p.question, stops: p.stops });
   }
   function podcastHtml(parts, id = "podcast", title = "פודקאסט השיעור") {
     const series = parts.some(part => part.question);
@@ -1508,7 +1508,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=21');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=22');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {
@@ -1521,7 +1521,7 @@
           ? await recordedQuestion(active.card)
           : active.track ?? await timeline(active.art);
         if (revision !== request || !el.isConnected) return;
-        drawing = mount(panel, audio, track, parts.length === 1 ? parts[0].title : active.label, stayWide, isolateNumbers);
+        drawing = mount(panel, audio, track, parts.length === 1 ? parts[0].title : active.label, stayWide, isolateNumbers, active.stops);
         if (active.question) {
           const { attachExercise } = await import('./podcast/class-exercise.mjs?v=2');
           if (revision !== request || !el.isConnected) return;

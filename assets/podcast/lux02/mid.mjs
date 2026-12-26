@@ -1,7 +1,8 @@
+import {workshop} from './studio.mjs';
+import {sphere} from './solid-angle.mjs';
 import {art} from './art.mjs';
 const ink='#132f48', sky='#2362be', teal='#007e78', plum='#744bb7', amber='#ab4808', sun='#ffca47', pale='#fff4c9', line='#bed4df', white='#fff', mint='#d7f2ee', blue='#e2efff', bg='#f5f9fb';
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''), cap=x=>Math.min(1,Math.max(0,x)), smooth=x=>cap(x)**2*(3-2*cap(x)), cycle=x=>x-Math.floor(x);
-const turn=(x,y,r,a)=>[x+r*Math.cos(a),y+r*Math.sin(a)];
 const path=(d,c=ink,w=3,fill='none',op=1,dash='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${fill}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${dash}" opacity="${op}"/>`;
 const rect=(x,y,w,h,c,r=10,edge='none',sw=2,op=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" stroke="${edge}" stroke-width="${sw}" opacity="${op}"/>`;
 const dot=(x,y,r,c,b='none',w=2,op=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${b}" stroke-width="${w}" opacity="${op}"/>`;
@@ -214,13 +215,7 @@ function rowView(s,p,t){
 }
 function surface(s,p,t){
  if(s==='done')return grid(s,p,t);
- if(['ruler','zoom','ray'].includes(s)){
-  let a=group(art[1],0,60,.8);
-  const x=594,y=244;
-  if(s==='ruler')a+=pip(360,248,x,248,p,plum,8)+glow(360+234*p,248,t,plum,12);
-  else a+=l(445,144,x,y,amber,3,'5 6')+pip(445,144,x,y,cycle(t*.39),amber,6)+dot(x,y,26-18*p,'none',plum,3);
-  return a+txt(360,39,s==='ruler'?'הסרגל עבר לקצה':'מבודדים את הקרן אל הסרגל',ink,28);
- }
+ if(['ruler','zoom','ray'].includes(s))return workshop(s,p,t);
  let a=group(art[15],0,63,.8),x=292,y=232;
  if(['mean','flat','comfort','distribution'].includes(s)){
   for(const u of [40,392])a+=rect(u+280*p,124,8,143,white,3,sky,1,.8);
@@ -229,28 +224,6 @@ function surface(s,p,t){
   a+=l(180,y,x,y,plum,2,'4 5')+pip(180,y,x,y,p,plum,6)+glow(180+112*p,y,t,plum,13);
  }else a+=glow(x,y,t,plum,16)+glow(644,y,t,plum,16)+dot(x,y,12+22*(1-p),'none',plum,2);
  return a+txt(360,40,'אותו ממוצע, חלוקה שונה',ink,29)+txt(360,409,'מפות להמחשה בלבד',ink,22);
-}
-function sphere(s,p,t){
- const both=s==='hemi'||s==='hood',direction=s==='direction',whole=s==='all'||s==='bulb'||s==='fullSphere';
- const top=s==='sterad'?'שטח על המעטפת חלקי ריבוע הרדיוס':whole?'אור לכל הכיוונים':both?'כל חצי המרחב שמתחת למקור':'כיווני האור סביב המקור';
- const ball=art[16].slice(art[16].indexOf('<defs>'),art[16].indexOf('<g transform="translate(215 174)"'));
- let a=both?group(art[16],0,63,.8):group(ball,360-685*1.18,214-174*1.18,1.18),x=both?172:360,y=both?202.2:214,r=both?99:146;
- const phi=both?Math.PI:Math.PI*2,theta=direction||s==='angle'||s==='sterad'||s==='globe'?.64:phi;
-
- const start=theta<1?1.83:0;
- a+=seq(23,j=>{let angle=start+theta*(j+.5)/23;let [u,v]=turn(x,y,r-4,angle);return pip(x,y,u,v,cycle(t*.43+j*.021),amber,j%2?3.2:4.2)});
- if(theta<1){
-  let [u,v]=turn(x,y,r,start),[j,k]=turn(x,y,r,start+theta);
-  a+=path(`M${x} ${y}L${u} ${v}A${r} ${r} 0 0 1 ${j} ${k}Z`,plum,3,plum,.26)+l(x,y,u,v,plum,2)+l(x,y,j,k,plum,2);
-  a+=path(`M${u} ${v}A${r} ${r} 0 0 1 ${j} ${k}Q${x-46} ${y+59} ${u} ${v}Z`,plum,3,plum,.61);
-  a+=l(229,306,296,306,plum,3)+txt(151,315,'שטח מואר',plum,22);
-  a+=l(x,y,x+r,y,sky,3)+pip(x,y,x+r,y,p,sky,6)+txt(565,222,'רדיוס',sky,25);
-
- }else{
-  let [u,v]=turn(x,y,r,phi*p);a+=path(`M${x+r} ${y}A${r} ${r} 0 ${phi*p>Math.PI?1:0} 1 ${u} ${v}`,both?teal:sky,5);
- }
- if(s==='hood')a+=path('M121 201Q172 160 223 201Z',ink,2,ink)+l(121,201,223,201,sun,4);
- return a+txt(360,40,top,ink,26)+txt(360,405,both?'2π sr':whole?'4π sr':s==='directions'?'Φ  [lm]':'ω  [sr]',both?teal:sky,27);
 }
 export function render(scene,t,row,duration){
  const p=smooth(.02+.96*cap(t/(duration||5))),page=row.page;

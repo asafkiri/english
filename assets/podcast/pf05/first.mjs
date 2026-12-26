@@ -1,3 +1,4 @@
+import {conveyor,heating,materials} from './workshop.mjs';
 import {B,C,G,O,P,PB,PG,PO,S,V,W,arrow,box,dim,dot,flow,label,line,path,ramp,wave} from '../busbars/ink.mjs';
 
 const polar = (x,y,r,a) => [x+r*Math.cos(a),y+r*Math.sin(a)];
@@ -23,26 +24,14 @@ function rotor(x,y,t,r) {
     dot(x,y,r*.56,W,B,2)+many(3,i=>line(x,y,...polar(x,y,r*.44,t*2+i*2*Math.PI/3),B,r*.1))+dot(x,y,r*.15,C);
 }
 
-function conveyor(k,t) {
-  const time=t+(k==='steady'?6.82:0);
-  const pulse=wave(t,3);
-  return box(22,27,676,289,'#f6fafc',18)+box(177,215,119,16,S,6)+rotor(129,221,time,71)+
-    line(129,221,285,221,C,11)+dot(129,221,12,'#9eb3c1',C,3)+belt(260,221,time,381)+
-    arrow(293,110,628,110,G,3,13)+flow('M293 110H612',time,'#7ac8ac',4,35)+
-    label(462,87,'קצב קבוע',28,G)+label(129,98,'מנוע',29,B)+
-    label(209,199,'ציר',23,S)+label(459,300,'מסוע',25,S)+
-    (k==='factory'?chip(116,333,488,'המנוע מניע את המסוע',B,PB):
-      chip(27,333,300,'מתח קבוע',B,PB)+chip(346,333,347,'עומס מכני קבוע')+
-      group(dot(129,221,80,'none',B,4),.12+pulse*.36));
-}
 function meter(x,y,pos,c,lit,t) {
   const z=(f,r)=>polar(x,y+18,r,Math.PI*(1.13+.74*f));
   return (lit?dot(x,y,82,'none',c,4+wave(t,2.4)*3):'')+
-    dot(x,y,72,W,c,4)+many(9,i=>line(...z(i/8,i%2?54:48),...z(i/8,61),S,3))+
+    dot(x,y+4,75,'#b1c5d4',C,2)+dot(x,y,72,W,c,4)+dot(x,y,65,'#f5f9fc','#cadbe7',1.5)+many(9,i=>line(...z(i/8,i%2?54:48),...z(i/8,61),S,3))+
     (pos<.994?line(x,y+18,...z(.86,53),S,2.5,'4 4'):'')+
     line(x,y+18,...z(.38+.48*pos,50),c,5)+dot(x,y+18,7,c)+label(x,y+54,'A',25,c);
 }
-function meters(k,t) {
+function meters(k,t,clock) {
   const after=['stable','mystery'].includes(k), fed=after||k==='drop'||k==='connect';
   const branch=!['supply','motor'].includes(k);
   const closes=fed?(k==='connect'?ramp(t,0,1.1):1):0;
@@ -51,8 +40,8 @@ function meters(k,t) {
   const right=k==='motor'||k==='stable'||k==='mystery';
   let s=box(252,21,171,321,PG,14)+label(338,60,'לוח ראשי',26,G)+
     line(30,161,638,161,C,5)+label(42,128,'רשת',23,S)+
-    flow('M29 161H338',t,G,4,45)+flow('M338 161H627',t,B,4,45)+
-    meter(151,161,current,G,left,t)+rotor(649,161,t,44)+label(648,244,'מנוע',23,B);
+    flow('M29 161H338',clock,G,3+current*3,45)+flow('M338 161H627',clock,B,6,45)+
+    meter(151,161,current,G,left,t)+rotor(649,161,clock,44)+label(648,244,'מנוע',23,B);
   if (k!=='supply') s+=meter(520,161,1,B,right,t)+label(520,56,'ליד המנוע',25,B);
   s+=label(151,56,'בכניסה',25,G);
   if(branch) {
@@ -155,7 +144,7 @@ function energy(k,t) {
 function copper(t) {
   const shift=t>=60?14:22*Math.sin(t*2.6);
   return label(360,57,'תנועת מטענים במוליך',29)+
-    box(64,143,591,107,'#f8c695',45,'#a85c30',3)+
+    materials+box(64,143,591,107,'url(#pf5-copper)',45,'#a85c30',3)+
     box(89,159,533,10,'#ffe6cb',5)+
     many(8,i=>dot(126+65*i+shift,198,14,B)+line(120+65*i+shift,198,132+65*i+shift,198,W,3))+
     many(6,i=>path('M'+(137+i*87)+' '+(128-wave(t+i*.35,2)*10)+'q-15 -9 0 -18t0 -18',O,4))+
@@ -227,30 +216,18 @@ function component(k,t) {
     label(575,223,'אחרי פיצוי',24,G)+box(485,242,180*d,25,G,6)+
     dot(a+(X-a)*rate,b+h*rate,7,V,W,2)+chip(56,341,608,k==='lineCurrent'?'זרם הקו באמפר, מתח שלוב בוולט':'הרכיב הפעיל נשמר והזרם קטן',G,PG);
 }
-function heat(k,t) {
-  return label(360,44,'הפסדי חום במוליכי המופע',28)+
-    many(3,i=>{
-      const y=115+89*i;
-      const u=k==='three'?ramp(t,.6*i,.66):.75;
-      return label(69,y+10,'L'+(i+1),25,S)+line(115,y,604,y,C,4)+
-       arrow(136,y,252,y,B,4,16)+flow('M138 '+y+'H223',t,B,7,38)+label(195,y-21,'I',25,B)+
-       box(296,y-19,123,38,PO,3,O,3)+label(358,y+10,'R',26,O)+
-       group(many(3,j=>path('M'+(326+j*32)+' '+(y-28-wave(t+j*.3,2)*8)+'q-12 -6 0 -12t0 -12',O,3)),.3+.7*u)+
-       group(label(640,y+9,'I²R',25,O),.4+.6*u);
-    })+chip(83,341,554,k==='three'?'אותו הפסד בכל אחד משלושת המוליכים':'לכל מוליך מופע יש התנגדות',O,PO);
-}
 export function render(row,seconds) {
   const k=row.scene,t=seconds;
   let body;
-  if(k==='factory'||k==='steady')body=conveyor(k,t);
+  if(k==='factory'||k==='steady')body=materials+conveyor(k,row.start+t);
   else if(k==='noSum'||k==='vectors')body=addition(k,t);
-  else if(row.page===1)body=meters(k,t);
+  else if(row.page===1)body=meters(k,t,row.start+t);
   else if(k==='copper')body=copper(t);
   else if(k==='apparent')body=apparent(t);
   else if(['two','active','reactive','exchange'].includes(k))body=energy(k,t);
   else if(row.page===2)body=plot(k,t);
   else if(row.page===3)body=triangle(k,t);
-  else if(k==='loss'||k==='three')body=heat(k,t);
+  else if(k==='loss'||k==='three')body=materials+heating(k,t);
   else body=component(k,t);
   return box(0,0,720,410,W,0)+body;
 }

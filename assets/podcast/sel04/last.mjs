@@ -15,7 +15,7 @@ const source=(x,y,r=28)=>dot(x,y,r,W,B,4)+path('M'+(x-19)+' '+y+'q9 -27 19 0t19 
 function returnPaths(k,t){
   if(k==='soil')return tt4(t+4.98,'earth');
   if(k==='impedance')return tt4(t+7.92,'earth')+
-    tag(245,41,161,'Z  [Ω]',O,PO,28)+box(41,328,603,35,'none',12,O,2+2*wave(t));
+    tag(264,41,161,'Z  [Ω]',O,PO,28)+box(94,346,571,43,'none',12,O,2+2*wave(t));
   const risk=k==='risk', fault=k==='defect'||risk, compare=k==='compare';
   let s='';
   if(!fault){

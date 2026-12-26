@@ -1,3 +1,6 @@
+import {workshop} from './studio.mjs';
+import {sphere} from './solid-angle.mjs';
+import {plan,planReference} from './geometry.mjs';
 // Point illuminance. Every construction depends only on the media clock.
 import {B,C,G,O,P,PG,S,V,W,arrow,box,dot,label,line,path,ramp,wave} from '../busbars/ink.mjs';
 import {art} from './art.mjs';
@@ -22,26 +25,6 @@ function sector(x,y,d,h,r=58) {
 function width(x,X,y,s,c=G,w=54) {
   return line(x,y-10,x,y+10,c,2)+line(X,y-10,X,y+10,c,2)+arrow(x,y,X,y,c,2.8,11,true)+box((x+X-w)/2,y-16,w,32,W,5)+label((x+X)/2,y+9,s,26,c);
 }
-function spread(t) {
-  const arcs=rep(2,i=>{const x=i?685:215,a=i?PI*2:PI;
-    return rep(9,j=>{const phi=(j+.5)*a/9;return flow(x,174,x+110*cos(phi),174+110*sin(phi),t,O,2);});});
-  return title('שטף שווה בשני תחומים מרחביים')+tr(0,63,art[16]+arcs,0,.8)+label(360,408,'פיזור אחיד בכל תחום',26,G);
-}
-function plan(k,p,t) {
-  const turn=k==='turn', f=turn?ramp(p,.08,.79):0, a=-36.8699*f;
-  const x=193-68*f,y=86+216*f, X=513,z=326;
-  const l=k==='plan', xy=k==='planXY', init=l?ramp(p,.08,.58):1;
-  const g=box(75,49,570,311,P,14)+rep(12,i=>line(106+46*i,66,106+46*i,348,soft,1.4))+rep(7,i=>line(92,68+46*i,628,68+46*i,soft,1.4));
-  const marks=path('M193 86H513V326',B,2,'none','7 6')+path('M494 86V105H513',B,2)+box(316,66,74,40,W)+label(353,94,'Δx',26,B)+box(526,185,70,40,W)+label(561,214,'Δy',26,B);
-  const end=tr(x,y,line(0,0,320*init,240*init,G,5)+flow(0,0,320*init,240*init,t,G)+target(0,0,t,B)+target(320,240,t,V),a);
-  const d=36.8699*(1-f)*PI/180;
-  return title(turn?'אותו קטע מסתובב למבט צד':'מבט על · מישור העבודה')+
-    alpha(1-f,g+alpha(l?.25:1,marks)+(xy?flow(193,86,310,86,t,B)+flow(399,86,513,86,t,B)+flow(513,86,513,326,t,B):''))+
-    alpha(f,bench(74,642,302)+line(125,78,125,302,B,3,'6 6')+lamp(125,78)+line(125,78,525,302,Y,5))+
-    end+label(x-30,y+8-24*f,'O',26,B)+label(x+400*cos(d)+29,y+400*sin(d)+9-24*f,'P',27,V)+
-    label(x+200*cos(d)-40*sin(d),y+200*sin(d)+34*cos(d),'ℓ',31,G)+
-    tag(turn?'אלכסון במבט על · בסיס במבט צד':xy?'שני הפרשי המיקום ניצבים זה לזה':l?'מהיטל הגוף אל הסימון שעל השולחן':'מרחק אופקי · שורש מסכום הריבועים');
-}
 function triangle(k,p,t) {
   const dct={aim:'עקבו אחר הקרן אל השולחן',aimBase:'מההיטל אל נקודת המטרה',right:'זווית ישרה בהיטל הגוף',sides:'גובה אנכי ובסיס אופקי',hyp:'אורך הקרן הוא היתר',normal:'אלפא נמדדת מהאנך',atan:'מול הזווית חלקי צמוד לזווית',known:'כיוון הקרן קובע את עוצמת האור',target:'ההארה נמדדת על משטח העבודה',point:'מבט מהצד · מקור נקודתי',lux:'הארה בנקודה מסומנת',beam:'עוצמת האור בכיוון הקרן',cos3:'גורם הזווית נכנס למונה',height:'הגובה הוא המרחק האנכי',length:'הדרך אל הנקודה מתארכת',replace:'מקשרים את היתר לגובה',review:'שלושה גורמים של קוסינוס'};
   const x=125,y=78,h=224,v=y+h;
@@ -60,7 +43,7 @@ function triangle(k,p,t) {
     ((k==='aimBase'||k==='sides'||k==='atan')?flow(x,v,X,v,t,G,4):line(x,v,X,v,G,4))+
     target(x,v,t,B)+target(X,v,t)+label(x-23,v-20,'O',24,B)+label(X+22,v-28,'P',25,V)+width(x,X,340,'ℓ')+
     (k==='point'||k==='target'||k==='lux'?box(454,71,209,80,lilac)+label(559,108,'Eₚ',33,V)+label(559,138,'lux',22,V)+line(595,151,X+28,251,V,2):'')+
-    tag(msg);
+    (['right','sides','hyp'].includes(k)?planReference():'')+tag(k==='right'?'הקטע הירוק הוא עדיין אותו מרחק על השולחן':msg);
 }
 function keys(k,t,p) {
   const tanKey=k==='calcTan', inv=k==='invertCos', warning=k==='calcWarn';
@@ -90,14 +73,38 @@ function footprint(k,p,t) {
     arrow(559-65/cos(angle),297,559+65/cos(angle),297,G,3,11,true)+
     label(559,336,angle>.12?'כתם מוארך':'כתם עגול',24,G)+tag(angle>.12?'אותו שטף מתפרס על שטח גדול יותר':'אלומה מקבילה בניצב למשטח');
 }
+// A fixed bundle of directions from a point source meets a perpendicular
+// screen. At twice the range each dimension doubles. The two views are
+// projections of the same square cross-section of the beam.
 function distance(k,p,t) {
-  const X=(k==='range'?334+270*ramp(p,.03,.92):604),y=208,d=X-97,h=d*.22;
-  const lines=rep(7,i=>flow(97,y,X,y+(i-3)*h/3,t,O,2.5));
-  return title('אותה אלומה · מרחק אחר מהמקור')+alpha(.18,path('M97 208L'+X+' '+(y-h)+'v'+2*h+'Z','none',0,Y))+lines+
-    tr(97,y,lamp(0,0),-90)+ellipse(X,y,h*.31,h,Y,.72*(237/d)**2)+
-    line(X,y-h,X,y+h,C,3)+line(334,156,334,260,S,2,'5 6')+width(97,X,69,'r',O)+
-    label(196,145,'מקור נקודתי',23)+label(334,298,'קרוב',22,S)+
-    label(596,348,'רחוק',22,S)+tag('השטח גדל ביחס לריבוע המרחק');
+  const u=k==='range'?ramp(p,.12,.62):1, ratio=1+u;
+  const x=80,y=204,r=158,X=x+r*ratio,h=46*ratio,fade=1/(ratio*ratio);
+  const complete=u===1, near=u===0, shade='#ffc640';
+  const caption=complete?'פי ארבעה שטח':near?'שטח התחלתי':'השטח גדל';
+  const labelRange=complete?'2r':near?'r':'';
+  const screen=(x,y,z)=>[x+z*.30,y-z*.17];
+  const corners=[[-1,-1],[-1,1],[1,1],[1,-1]].map(([a,b])=>screen(X,y+a*h,b*h));
+  const beamOutline='M'+[x,y]+'L'+corners[3]+'L'+corners[1]+'Z';
+  const edges=corners.map(([a,b])=>line(x,y,a,b,'#df8b22',2)).join('');
+  const panel='M'+corners.join('L')+'Z';
+  const front=alpha(fade,box(577-h,y-h,2*h,2*h,shade,0))+
+    box(577-h,y-h,2*h,2*h,'none',0,G,3)+
+    alpha(ramp(u,.8,.2),line(577-h,y,577+h,y,G,2)+line(577,y-h,577,y+h,G,2));
+  const sample=rep(16,i=>{
+    const a=(i%4-1.5)/2,b=(Math.floor(i/4)-1.5)/2;
+    return dot(577+h*a,y+h*b,4.6,O);
+  });
+  return title('אותה אלומה · מרחיקים את המשטח')+
+    line(447,46,447,343,soft,2)+label(577,83,'מבט מול המשטח',25,S)+
+    line(x+r,y-53,x+r,y+53,S,2,'5 5')+
+    (labelRange?width(x,X,73,labelRange,O):arrow(x,73,X,73,O,3,12,true))+
+    alpha(.17,path(beamOutline,'none',0,shade))+edges+
+    alpha(fade,path(panel,'none',0,shade))+path(panel,G,3)+
+    rep(3,i=>flow(x,y,X,y+(i-1)*h*.72,t+.31*i,O,2))+
+    tr(x,y,lamp(0,0),-90)+label(122,270,'מקור נקודתי',24)+
+    front+sample+label(577,337,caption,25,G)+
+    label(239,337,complete?'מרחק כפול':near?'מרחק התחלתי':'המרחק גדל',26,O)+
+    tag(complete?'במרחק כפול נשאר רבע מההארה':'השטף קבוע והמשטח ניצב לציר האלומה');
 }
 function factors(k,p,t) {
   const sq=k==='square',both=k==='both',inv=k==='inverse',flip=inv&&p>.5;
@@ -145,7 +152,7 @@ function groupLight(k,p,t) {
   }).join('');
   return title(equal?'שתי תרומות שוות בנקודה אחת':pair?'גובה שווה ומרחקים שונים':'מקורות שונים · נקודת מטרה אחת')+
     bench(30,690,v)+ruler(360,v,.85)+line(56,51,664,51,soft,3)+rays+target(360,v,t)+label(360,303,'P',24,V)+
-    tag(k==='firstOnly'?'בודקים גם את התרומות האחרות':equal?'אותו גובה, אותה זווית ואותה עוצמה בכיוון הקרן':'כל צבע מייצג תרומת הארה בלוקס');
+    tag(k==='equality'?'כופלים רק אם התרומות בלוקס שוות':k==='firstOnly'?'בודקים גם את התרומות האחרות':equal?'אותו גובה, אותה זווית ואותה עוצמה בכיוון הקרן':'כל צבע מייצג תרומת הארה בלוקס');
 }
 function missing(k,p,t) {
   const only=k==='addOnly',measure=k==='gap',show=k==='demand'||measure||only;
@@ -169,7 +176,7 @@ function reverse(k,p,t) {
     target(u,v,t)+target(X,v,t,B)+label(u+27,v-27,'P',26,V)+label(X-26,v-11,'O',24,B)+
     arrow(X-69,y,X-69,v,B,3,11,true)+label(X-93,205,'h',28,B)+
     width(X,u,337,'ℓ',G)+line(X,v,X+d*z,v,G,5)+
-    tag(search?'הגוף הנייד מספק את תוספת ההארה':'האנך קובע את ההיטל של גוף התאורה');
+    tag(search?'כאן עוצמת האור בכיוון הנקודה ידועה':'האנך קובע את ההיטל של גוף התאורה');
 }
 function isolate(k,p,t) {
   const rt=k==='root'||k==='cosOnly';
@@ -202,16 +209,6 @@ function wall(k,p,t) {
     (k==='minus'||k==='plus'?flow(P,v,X,v,t,G,4):'')+
     tag(both?'בוחרים לפי המיקום בתכנית':far?'מוסיפים את המרחק מהנקודה להיטל':'מחסרים את המרחק מהנקודה להיטל');
 }
-function workshop(k,p,t) {
-  const ending=['relit','ticks','final','last'].includes(k), room=k==='room';
-  const z=ending?(k==='relit'?ramp(p,.04,.74):1):0;
-  const beams=rep(2,i=>flow(i?557:336,104,743,227,t,O,2.5));
-  const addition=alpha(z,ray(680,105,743,227,t,64,G)+lamp(680,105,.74,G)+ellipse(743,230,86,15,Y,.55)+ruler(743,244,.9));
-  const full=art[1].split('<g opacity=".59">')[0];
-  return title(room?'ממוצע בשטח ובדיקה בקצה':ending?'מאירים גם את קצה השולחן':'האור שמגיע לקצה השולחן')+
-    tr(0,51,full+ruler(743,244,.9)+beams+addition+target(743,227,t)+label(799,186,'P',31,V),0,.8)+
-    tag(ending?'בודקים את ההארה במקום שבו עובדים':'אותו שולחן · קרניים שונות בכל נקודה');
-}
 function room(k,p,t){
   const refl=k==='reflection', shadow=k==='shadow', proj=k==='paths';
   if(refl)return title('ישירה מימין · בלתי ישירה משמאל')+tr(0,50,art[4]+flow(700,148,700,271,t)+flow(184,144,104,68,t)+flow(104,68,94,270,t),0,.8)+tag('גם התקרה מחזירה חלק מהאור');
@@ -227,7 +224,7 @@ function room(k,p,t){
 }
 const cases={};
 function assign(names,fn){for(const name of names.split(' '))cases[name]=fn;}
-assign('scatter',(k,p,t)=>spread(t));
+assign('scatter',sphere);
 assign('aim aimBase right sides hyp normal atan known target point lux beam cos3 height length replace review',triangle);
 assign('plan planXY planHyp turn',plan);
 assign('calcTan calcCos calcWarn invertCos',(k,p,t)=>keys(k,t,p));
@@ -235,7 +232,7 @@ assign('why3 tilt breakdown first slant spread dilute torch ellipse angleOne',fo
 assign('range r2',distance);
 assign('factors square both inverse pair combine cubed',factors);
 assign('many sum separate stack shortcut firstOnly testSame equality symmetric closer changed trace network whole',groupLight);
-assign('ruler edge relit ticks final last room',workshop);
+assign('ruler edge relit ticks final last room',(k,p,t)=>workshop(k,p,t,true));
 assign('missing mobile where demand gap addOnly',missing);
 assign('original seeking fromCube resolved tri offset',reverse);
 assign('step ratio root cosOnly',isolate);
