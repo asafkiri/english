@@ -4,12 +4,12 @@ import {createWindow} from '../formula-window.mjs?v=2';
 const tracks = {
   theory02: () => import('./theory02.mjs'),
   theory03: () => import('./theory03.mjs'),
-  theory04: () => import('./theory04.mjs'),
+  theory04: () => import('./theory04.mjs?v=voice2'),
   theory05: () => import('./theory05.mjs'),
   capacitors05: () => import('./capacitors05.mjs'),
-  theory06: () => import('./theory06.mjs?v=pages1'),
-  theory07: () => import('./theory07.mjs?v=pages1'),
-  theory08: () => import('./theory08.mjs?v=pages1'),
+  theory06: () => import('./theory06.mjs?v=voice2'),
+  theory07: () => import('./theory07.mjs?v=voice2'),
+  theory08: () => import('./theory08.mjs?v=voice2'),
   theory09: () => import('./theory09.mjs'),
   bus09: () => import('./bus09.mjs?v=2'),
   office09: () => import('./office09.mjs'),
@@ -199,7 +199,7 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
     const strip = document.createElement('div');
     strip.className = 'pod-sections';
     strip.setAttribute('role','group');
-    strip.setAttribute('aria-label','מעבר לסעיף בשאלה');
+    strip.setAttribute('aria-label',stops?.length ? 'מעבר בין פרקי התיאוריה' : 'מעבר לסעיף בשאלה');
     strip.append(...parts);
     get('tools').after(strip);
   }

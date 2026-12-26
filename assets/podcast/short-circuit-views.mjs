@@ -1,3 +1,4 @@
+import {instantFrame,omega,periodic,transient,total,peak} from './instant08.mjs';
 // Enlarged, audio-driven details. "Full page" retains the original figures and sources.
 import {C,S,B,G,O,V,P,PB,PG,PO,W,box,dot,label,path,line,arrow,ramp,flow,support} from './busbars/ink.mjs';
 
@@ -62,20 +63,7 @@ function loop(cue,t){
 
 // Same RL example as the atlas, x measured in periods. Locate the actual
 // first maximum of the sum, not the nearest maximum of the periodic term.
-const angle=80*Math.PI/180, omega=2*Math.PI;
-const periodic=x=>Math.sin(omega*x-angle);
-const transient=x=>Math.sin(angle)*Math.exp(-omega*x/Math.tan(angle));
-const total=x=>periodic(x)+transient(x);
-function firstPeak(){
- let left=.25,right=.5;
- for(let i=0;i<25;i++){
-   const x=(left+right)/2;
-   if(Math.cos(omega*x-angle)>transient(x)/Math.tan(angle))left=x;
-   else right=x;
- }
- return (left+right)/2;
-}
-const peak=firstPeak(), X=x=>67+607*x/3.65, Y=y=>209-y*87;
+const X=x=>67+607*x/3.65, Y=y=>209-y*87;
 const graph=(fn,color,sw,dash)=>path('M'+Array.from({length:361},(_,i)=>{
  const q=i*3.65/360;
  return X(q).toFixed(1)+' '+Y(fn(q)).toFixed(1);
@@ -84,8 +72,8 @@ const traces=graph(periodic,B,3.5,'9 7')+graph(transient,V,4,'6 8')+graph(total,
 const equation='<text x="435" y="102" font-size="27" font-family="serif" font-style="italic" text-anchor="middle" direction="ltr">'+
  [[G,'k'],[B,'p'],[V,'a']].map(([c,l],i)=>(i===0?'':i===1?' = ':' + ')+'<tspan fill="'+c+'">i<tspan dy="7" font-size="19">'+l+'</tspan><tspan dy="-7">(t)</tspan></tspan>').join('')+'</text>';
 function peakView(cue,t){
- const first=cue===545.7, decay=cue===605.1;
- const x=first?peak*ramp(t,2.75,3.6):decay?3.65*ramp(t,.3,7):peak+(3.65-peak)*ramp(t,3.4,7);
+ const decay=cue===605.1;
+ const x=decay?3.65*ramp(t,.3,4.1):peak+(3.65-peak)*ramp(t,3.4,7);
  const a=periodic(x), b=transient(x);
  let s=label(159,30,'זרם ההלם',25,O)+line(158,38,X(peak),Y(total(peak))-10,O,2)+
    arrow(67,316,67,39,S,2)+arrow(45,209,699,209,S,2)+label(41,61,'i',24,S)+label(695,237,'t',22,S)+
@@ -94,14 +82,8 @@ function peakView(cue,t){
    equation+traces+dot(X(peak),Y(total(peak)),7,O,W,2);
  s+=line(X(x),54,X(x),309,S,2,'6 6');
  for(const [v,col] of [[a,B],[b,V],[a+b,G]])s+=dot(X(x),Y(v),8,col,W,2.5);
- if(first){
-   // A signed vertical addition. The second arrow starts at the first endpoint.
-   s+=arrow(X(x)-29,Y(0),X(x)-29,Y(a),B,4,11)+arrow(X(x)-14,Y(a),X(x)-14,Y(a+b),V,4,11);
- }
- const msg=first?(x===0?'ברגע הקצר הרכיבים מנוגדים והסכום אפס':a<0?'הרכיב המחזורי עדיין שלילי':'שני הרכיבים חיוביים והסכום מגיע לשיא'):
-   decay?'הרכיב הזמני דועך והסכום מתקרב לסינוס':
-   cue===556.2?'השיא הרגעי קובע את המאמץ המכני':'השיא הראשון גבוה משיא הסינוס לבדו';
- return s+note(msg,first&&x===0?O:G,first&&x===0?PO:PG);
+ const msg=decay?'הרכיב הזמני דועך והסכום מתקרב לסינוס':'השיא הראשון גבוה משיא הסינוס לבדו';
+ return s+note(msg,G,PG);
 }
 
 // Axonometric detail. In this illustrative instant the two outer phases
@@ -136,7 +118,9 @@ function bars(cue,t){
  return s+note(load?'הכיפוף בין המבודדים מוצג בהגזמה':'המרחק בין המבודדים נמדד לאורך הפס',load?O:B,load?PO:PB);
 }
 
-export function sceneFor({p,t:cue,y},seconds){
+export function sceneFor(row,seconds){
+ if(row.shot)return instantFrame(row,seconds);
+ const {p,t:cue,y}=row;
  if(p===1&&y<500)return loop(cue,seconds);
  if(p===2&&[141.1,151.05,175.25].includes(cue))return contacts(cue,seconds);
  if(p===3&&y<200)return symmetry(cue,seconds);

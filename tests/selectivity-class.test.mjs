@@ -20,7 +20,7 @@ test('selectivity: every frame follows the audio clock and its own full-page dia
   for(const [i,[t,kind,phase,,,tex]] of track.cues.entries()){
     assert.equal(phase,i);
     assert.equal(t,rows[i].start);
-    const span=(rows[i+1]?.start??818)-t;
+    const span=(rows[i+1]?.start??1061.594)-t;
     assert.ok(span>0 && span<12);
     const sample=s=>frame(track,kind,phase,s);
     const initial=sample(0);
@@ -36,7 +36,7 @@ test('selectivity: the full active-power formula retains power factor throughout
   const regulation=track.cues[rows.findIndex(r=>r.source==='room')][6];
   assert.equal(regulation.printed,true);
   assert.match(regulation.detail,/13.*182/);
-  assert.match(ref('divisor')[4],/הושמט קוסינוס/);
+  assert.match(ref('divisor')[4],/מקדם ההספק/);
   for(const step of ['current','total','denominator','voltage','roots','combined','cancel']){
     const cue=track.cues[rows.findIndex(r=>r.formula===step)];
     assert.match(cue[5],/\\cos\\varphi/);

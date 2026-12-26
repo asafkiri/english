@@ -4,7 +4,7 @@ const frames = new WeakMap();
 const blue = '#1766b3', green = '#00816c', hot = '#c44a1e', purple = '#7955b2';
 const clamp = x => Math.max(0, Math.min(1, x));
 
-function scene(page, {p, t, y, h}, reduced) {
+function scene(page, {p, t, y, h, start}, reduced) {
   const updates = [];
   const has = level => y <= level && level < y + h;
   function add(name, attrs) {
@@ -140,44 +140,20 @@ function scene(page, {p, t, y, h}, reduced) {
       halo(213,459,14,purple);
       flow('M276 349V363H141V397M141 428V487',green,46);
     }
-  } else if (p === 11 && has(225)) {
-    if (t < 670 || t > 940) {
-      flow('M94 225H488',hot);
-      flow('M488 281H94',blue);
-    } else {
-      flow('M94 393H434V367H577Q587 367 587 377V463Q587 473 577 473H393', hot);
-      flow('M393 473V490H94',green);
-    }
-  } else if (p === 12) {
-    const tn = t >= 726;
-    const shift = tn ? 210 : 0;
-    const route = tn ? 'M552 305V325H113V280' : 'M552 305V364H113V280';
-    const layer = page.children.length;
-    flow('M113 224H506V196H606Q618 196 618 208V293Q618 305 606 305H552',hot);
-    flow(route,green);
-    if (shift) for (const wire of [...page.children].slice(layer)) wire.setAttribute('transform','translate(0 210)');
-  } else if (p === 13) {
-    if (t >= 769 && t < 789) {
-      // Break the shared conductor before the split, keeping both earths intact.
-      add('rect',{x:159,y:278,width:37,height:14,fill:'white'});
-      line('M154 285l15 9M184 277l17 8', hot);
-      halo(177,285,20,hot);
-      if (t >= 777) trace('M305 333H552V310H608Q618 310 618 300V210',hot);
-    } else {
-      trace('M552 285H113',blue);
-      trace('M304 285V333H552V310',green,1.2);
-    }
   } else if (p === 15) {
     for (let i=0; i<5; i++) halo(100+65*i,286,20,green,.37*i);
   } else if (p === 16 && has(358)) {
-    if (t < 872) {
+    if (start < 1165.52 || start >= 1191.47) {
       flow('M387 248H580',hot);
       flow('M580 312H387',blue);
     } else {
-      halo(431,359,28,hot);
+      // The fault is on the live conductor, not inside the insulation monitor.
+      line('M548 248V314L557 329',hot,3);
+      halo(557,330,13,hot);
+      if (start>=1180.7) halo(431,359,28,hot);
     }
   } else if (p === 17 && has(308)) {
-    if (t < 921) {
+    if (start < 1233.64) {
       // The printed drawing contains the fault path. The first scene is healthy.
       let el = page.querySelector('path[d^="M511 88H552"]');
       while (el) {
@@ -191,7 +167,7 @@ function scene(page, {p, t, y, h}, reduced) {
       halo(315,307,57,hot);
     }
     flow('M100 270H551',hot,46);
-    flow('M551 344H100',blue,t < 921 ? 46 : 51);
+    flow('M551 344H100',blue,start < 1233.64 ? 46 : 51);
   } else if (p === 18 && has(250)) {
     trace('M76 216H183V323H76Z',green,0,1.5);
     trace('M100 240H159V299H100Z',blue,1.5,1.2);

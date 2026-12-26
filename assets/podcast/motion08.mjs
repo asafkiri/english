@@ -1,4 +1,4 @@
-import {sceneFor} from './short-circuit-views.mjs'
+import {sceneFor} from './short-circuit-views.mjs?v=voice2'
 // Coordinates are those of the lesson 8 drawings. All progress comes from the audio clock.
 const states = new WeakMap()
 const blue = '#166bc2', green = '#00826f', orange = '#cc521a', purple = '#7549af'

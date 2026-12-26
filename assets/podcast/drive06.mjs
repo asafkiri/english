@@ -1,5 +1,5 @@
-// Part 1, before the earthing chapter. Retain the sheet, printed equations
-// and timebase; only the animated illustrations are drawn here.
+// The motor, its timebase and the original formula strips are shared by both chapters.
+import {protection} from './protection06.mjs';
 import {B,C,G,O,P,PG,S,V,W,arrow,box,dot,label,line,path,ramp,wave} from './busbars/ink.mjs';
 const {cos,sin,PI,hypot}=Math;
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -99,7 +99,7 @@ function drive(row,t,p) {
 // horizontal component stays constant and the vertical component shrinks.
 function triangle(row,t,p,compensated=false) {
   const start=row.start, clock=start+t;
-  const k=compensated?(start===503.63||start===57.16?1:ramp(p,.12,.59)):0;
+  const k=compensated?(start===503.63||start===57.16||start===1286.45?1:ramp(p,.12,.59)):0;
   const x=65,y=241,w=active,h=reactive-(reactive-remaining)*k,X=x+w,Y=y-h;
   const angle=Math.atan2(h,w), emphasis=start===170.46?1:start===182.78?2:start===189.42?3:0;
   const title=compensated?'אותו הספק פעיל · פחות הספק תגובתי מהרשת':
@@ -154,8 +154,8 @@ function grid() {
 }
 function feeder(row,t,p) {
   const clock=row.start+t, late=row.p===10, start=row.start;
-  const connecting=late?start===652.34:start===484.48;
-  const k=connecting?ramp(p,.3,.19):!late&&(start===508.48||start===57.16)?1:
+  const connecting=late?start===652.34:start===484.48||start===1266.1;
+  const k=connecting?ramp(p,.3,.19):!late&&(start===508.48||start===57.16||start===1273.45)?1:
     start===24.2?ramp(p,.20,.15):0;
   const closed=k===1, flow=closed?currentRatio(remaining):1;
   const header=start===652.34?'הבקר מפעיל את המגען':start===640.69?'משנה הזרם נמצא לפני הפיצול':'הבקר מקבל מדידות זרם ומתח';
@@ -261,15 +261,16 @@ function picture(row,seconds,span,art) {
 }
 
 export function driveLesson(base,rows,pages) {
-  const use=row=>row.start<659.61&&([1,6,7,10].includes(row.p)||([2,8].includes(row.p)&&row.y<200));
+  const use=row=>row.scene||row.p===6||row.start<659.61&&([1,6,7,10].includes(row.p)||([2,8].includes(row.p)&&row.y<200));
   const scene=(i,t)=>{
     const row=rows[i];
+    if(row.scene)return {drawing:protection(row,t,motor),formula:"",height:432};
     return picture(row,t,rows[i+1].start-row.start,pages[row.p-1].art);
   };
   function paint(svg,i,t,first,reduced) {
     const row=rows[i];
     if(!use(row))return base.paint(svg,i,t,first,reduced);
-    const {drawing,formula,height}=scene(i,reduced?rows[i+1].start-row.start:t);
+    const {drawing,formula,height}=scene(i,reduced?(rows[i+1]?.start??1326.98)-row.start:t);
     if(first) {
       const panel=svg.closest('.pod-art');
       panel.querySelector('.pod-caption').classList.toggle('is-precision',/^(דיוק|הבהרה|תיקון|חשוב|זהירות)/.test(row.note));

@@ -1,9 +1,9 @@
 import {sheetTools} from './theory.mjs?v=2';
 import {render as opening} from './sel04/first.mjs';
 import {render as coordination} from './sel04/middle.mjs';
-import {render as loads} from './sel04/last.mjs';
-import {rows} from './sel04/cues.mjs';
-import {terms} from './sel04/formulas.mjs';
+import {render as loads} from './sel04/last.mjs?v=voice2';
+import {rows} from './sel04/cues.mjs?v=voice2';
+import {terms} from './sel04/formulas.mjs?v=voice2';
 
 const draw = [opening,coordination,loads];
 const installation = 'תקנות החשמל (העמסה והגנה במתח נמוך)';
@@ -32,6 +32,7 @@ function citation({source,formula}) {
   if (!source) return;
   if (typeof source === 'number') {
     const combined = ['voltage','roots','combined','cancel'].includes(formula);
+    if (formula==='activeLink'||formula==='conversion') return {page:source,detail:'בשילוב משולש ההספקים · עמ׳ 6'};
     return {page:source,detail:combined ? 'בשילוב עמ׳ 3 · מערכת מאוזנת' : ''};
   }
   const [topic,detail] = references[source];
