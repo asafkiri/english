@@ -1,0 +1,14 @@
+export function register(link){
+ const book=(ids,p,tex,detail)=>link('2022-spring-b-5',ids,p,tex,detail);
+ book('source where delta radius isolate phaseValue after',3,String.raw`U_{line}=\sqrt3\cdot U_{ph}`,'המקור סימטרי. מתח המופע שווה למתח השלוב חלקי שורש שלוש. רק לפני הנתק זהו המתח על כל צרכן.');
+ book('angles',3,String.raw`\begin{gathered}U_{phA}\angle0^\circ\\U_{phB}\angle-120^\circ\\U_{phC}\angle120^\circ\end{gathered}`,'המופע הראשון קובע את ייחוס הזוויות. במספור השאלה המופעים הם 1, 2 ו־3.');
+ book('current impedance lag input first save',3,String.raw`\overline I_{L1}=\overline I_{phA}=\frac{U_{phA}\angle0^\circ}{Z_A\angle\varphi_A^\circ}`,'מכנה השבר הוא כל העכבה הראשונה. בעומס השראתי הזווית של הזרם קטנה מזווית המתח.');
+ book('second',3,String.raw`\overline I_{L2}=\overline I_{phB}=\frac{U_{phB}\angle-120^\circ}{Z_B\angle\varphi_B^\circ}`,'מחסרים את זווית העכבה השנייה מזווית מתח המופע השני.');
+ book('capacitor lead third',3,String.raw`\overline I_{L3}=\overline I_{phC}=\frac{U_{phC}\angle120^\circ}{Z_C\angle\varphi_C^\circ}`,'לעכבה הקיבולית זווית שלילית. כשמחלקים בה, הזרם מקדים את מתח המופע השלישי.');
+ book('kcl chain real imag answerA direction summary',3,String.raw`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'חץ זרם האפס מוגדר מהצרכנים לשנאי. מחברים רכיבים, כולל סימניהם.');
+ book('sumPower s1 s2 s3 offset mean active reactive',3,String.raw`\begin{aligned}\overline S_\Sigma&=U_{phA}\angle0^\circ\cdot I_{phA}^{*}\angle\varphi_A\\&\quad+U_{phB}\angle-120^\circ\cdot I_{phB}^{*}\angle\varphi_B\\&\quad+U_{phC}\angle120^\circ\cdot I_{phC}^{*}\angle\varphi_C\end{aligned}`,'בשורת ההספקים הכוכבית חלה על כל זרם מרוכב. הופכים את זווית הזרם פעם אחת בלבד. זוויות המתחים נשארות כפי שהן.');
+ book('conj anglePower flip times combined',6,String.raw`S=U\cdot I^*`,'מצמידים את הזרם. בצורתו המלבנית הופכים את סימן החלק המדומה בלבד.');
+ book('tri hypot pfResult inductive recapB',6,String.raw`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'לאחר סכימת ההספקים משתמשים בגודל ההספק המרוכב ומבודדים את קוסינוס הזווית.');
+ book('law old numerator admittance recip denom divide answerC float recapC',4,String.raw`\overline U_N=\frac{\frac{\overline U_{phA}}{Z_A}+\frac{\overline U_{phB}}{Z_B}+\frac{\overline U_{phC}}{Z_C}}{\frac1{Z_A}+\frac1{Z_B}+\frac1{Z_C}}`,'זהו מתח הכוכב של הצרכנים ביחס לאפס השנאי אחרי הנתק. הסכום במונה הוא ערך הזרם לפני הנתק.');
+ book('balance test3 diff high check',4,String.raw`\begin{gathered}\overline I_{L1}=\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}\\\overline I_{L2}=\overline I_{phB}=\frac{\overline U_{phB}-\overline U_N}{Z_B}\\\overline I_{L3}=\overline I_{phC}=\frac{\overline U_{phC}-\overline U_N}{Z_C}\end{gathered}`,'המונה בכל זרם הוא מתח הצרכן לאחר הנתק. לחישוב מתח הצרכן השלישי נעצור לפני החלוקה בעכבה.');
+}
