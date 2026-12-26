@@ -1,6 +1,7 @@
 // First section of indoor lighting. Every coordinate is derived from the media clock.
+import {workshop,illuminationMap} from './studio.mjs';
 import {art as artwork} from './art.mjs';
-const art=Object.fromEntries([1,2,3,4,5,6,7].map(i=>[i,artwork[i]
+const art=Object.fromEntries([2,3,4,5,6,7].map(i=>[i,artwork[i]
   .replace('x="829" y="250"','x="826" y="250"')
   .replace('x="847" y="257"','x="851" y="259"')
   .replace(/font-size="(1[7-9]|2[0-3])"/g,'font-size="24"')]));
@@ -31,41 +32,6 @@ function aperture(x,y,w,h,t,c=teal){
 }
 function frame(i,more,s,c){
   return part(0,14,art[i]+more,.8)+band(s,c);
-}
-const studio=art[1].split('<g opacity=".59">')[0];
-function ruler(shadow=0){
-  const c=shadow?'#4e6072':amber;
-  return rect(-77,226,154,22,shadow?'#82939e':'#fff5cc',3,c)+items(25,i=>line(-72+i*6,227,-72+i*6,i%4?234:241,c,1.5));
-}
-function workshop(s,t,u){
-  const move=s==='move',motion=move?smooth((u-.15)/.81):+!['desk','bright','goal'].includes(s),x=mix(450,743,motion);
-  let layer=studio;
-  for(const lx of [336,557])layer+=items(3,j=>photon(lx+(j-1)*24,108,lx+(j-1)*107,238,t*.37+j*.26));
-  if(['path','ray','station','geometry','zero'].includes(s)){
-    let indirect=s==='station',angle=s==='geometry';
-    layer+=indirect?ray(557,110,845,177,t)+ray(845,177,743,225,t+.25):ray(557,110,743,225,t);
-    if(angle)layer+=line(557,108,557,221,teal)+line(557,221,743,221,blue)+txt(532,178,'h',32,teal)+txt(650,205,'ℓ',32,blue);
-  }
-  layer+=part(x,0,ruler(motion>.73));
-  if(s==='point'||s==='local'||s==='edge'||s==='gap'||s==='path'||s==='ray'||s==='zero')layer+=line(743,180,743,222,violet,3)+dot(743,163,24+beat(t)*3,violet)+txt(743,173,'P',30,white);
-  if(move||s==='desk'||s==='goal')layer+=txt(460,180,'מרכז השולחן',29)+txt(764,180,'קצה',29,teal);
-  if(['bright','dark','compare'].includes(s)){
-    let side=(x,label,on,shadow)=>part(x,0,rect(-197,298,394,164,shadow?'#ecf0f4':'#fff7df',12,on?teal:'#c8d5db',on?4:2)+txt(0,336,label,28,shadow?slate:ink)+part(0,-84,part(0,0,ruler(shadow),2))+items(5,i=>txt((i-2)*48,438,i+1,24,shadow?'#657688':ink)));
-    let close=side(235,'במרכז',s!=='dark',false)+side(665,'בקצה',s!=='bright',true);
-    const lens=mix(83,386,(t*.24)%1);
-    close+=line(lens+(s==='dark'?430:0),355,lens+(s==='dark'?430:0),414,teal,3);
-    return part(0,1,layer+close,.8)+txt(360,405,'אותו סרגל בשני מקומות',26);
-  }
-  let note={desk:'שולחן אחד ושני גופי תאורה',move:'מן המרכז אל הקצה',edge:'הסרגל מחוץ למרכז האלומה',goal:'מה קורה במשטח כולו?',gap:'מה קורה דווקא בקצה?',point:'P   •   Point',local:'נבדוק מקום אחד על המשטח',path:'מהמקור אל הנקודה',ray:'הקרן מגיעה אל קצה הסרגל',station:'גם קרניים מוחזרות מגיעות למשטח',geometry:'גובה ומרחק אופקי',zero:'מתחילים במקור האנרגיה'}[s];
-  return part(0,32,layer,.8)+band(note);
-}
-function map(s,t,u){
-  const x=s==='mean'?360:90+540*(s==='scan'?smooth(u):(.5-.5*Math.cos(.85*t)));
-  let g=rect(22,58,676,183,ink,14)+items(19,i=>rect(35+i*34.2,71,32,157,['#3f5f7a','#62818f','#899c9a','#a1b097','#d4c995','#f6da93','#ffce6a','#ffc245','#ffb52c','#ffb52c'][Math.min(i,18-i)],2));
-  if(s==='mean')g+=rect(30,66,660,167,'none',7,white,3)+line(mix(36,679,u),69,mix(36,679,u),229,ink,5);
-  else g+=dot(x,147,15,white,violet,6)+line(x,165,x,267,violet)+txt(x,297,'P',29,violet);
-  const bars=s==='mean'?items(19,i=>rect(37+i*34,349-mix(20+Math.min(i,18-i)*5,41,smooth(u*1.4)),31,mix(20+Math.min(i,18-i)*5,41,smooth(u*1.4)),teal,2)):rect(132,312,456,28,'#d4e2ea')+rect(132,312,456-1.15*Math.abs(x-360),28,teal);
-  return g+bars+txt(360,37,'מפת הארה במבט על',28)+band(s==='mean'?'ממוצע לכל השטח':'ההארה במיקום הסמן');
 }
 function route(s,t,u){
   let step={socket:0,order:Math.min(3,Math.floor(u*4)),watts:0,current:0,conversion:1,flux:1,inout:Math.floor(t*.72)%2,alpha:2,candela:2,arrival:3,lux:3}[s],x=780-step*220;
@@ -236,8 +202,8 @@ function useful(s,t,u){
 }
 export function render(s,t,row,duration){
   const u=Math.max(0,Math.min(1,t/(duration||5)));
-  if(['scan','mean','map'].includes(s))return map(s,t,u);
-  if(row.page===1)return workshop(s,t,u);
+  if(['scan','mean','map'].includes(s))return illuminationMap(s,t,u);
+  if(row.page===1)return workshop(s,u,t);
   if(['mirror','focus','axial'].includes(s))return reflector(s,t,u);
   if(['hose','flow','jet','wet'].includes(s))return water(s,t,u);
   if(['efficiency','relation','fraction','lmW','twice','quality'].includes(s))return efficacy(s,t,u);

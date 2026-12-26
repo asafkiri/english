@@ -1,3 +1,4 @@
+import {peeledCable} from './cutaway.mjs';
 import {C,S,B,G,O,V,P,PB,PG,PO,W,box as rect,line,path,dot,label as T,ramp as R,wave,arrow} from '../busbars/ink.mjs';
 
 // All reveals, heat waves and cursors follow elapsed audio time, including after a scrub.
@@ -32,7 +33,7 @@ const waves=(x,y,r,t,n=3,l=46)=>many(n,i=>{
  many(2,j=>{const m=(j*.5+t*.75)%1,H=-r-l*m;
  return fade(Math.sin(m*Math.PI),arrow(0,H,0,H-22,O,4,10))})+'</g>'});
 function sections(m,t){
- const both=m==='metal'||m==='both',al=m==='pvc',bare=m==='layers';
+ const both=m==='metal'||m==='both';
  if(both)return many(2,i=>{
    const x=190+i*340,c=i?V:G,r=99,b=m==='both',a=R(t,i*1.7,1);
    let s=T(x,46,i?'NAYY':'N2XY',34,c)+cable(x,167,r,!!i)+
@@ -40,18 +41,7 @@ function sections(m,t){
    if(b)s+=plate(x,365,300,58,i?'PVC    70°C':'XLPE    90°C',c,i?'#eee8fa':PG,29);
    else s+=plate(x,365,300,58,i?'Al':'Cu',c,i?'#eee8fa':PG,30);
    return group(s,0,12*(1-a),1,.5+.5*a)})+line(360,40,360,380,'#d9e5eb',2);
- const c=al?V:G;
- let s=cable(195,192,139,al)+T(194,39,bare?'חתך כבל':al?'NAYY':'N2XY',32,c);
- const k=Math.min(2,Math.floor(t/1.3));
- const labels=[bare?'מוליך מתכתי':al?'מוליך אלומיניום':'מוליך נחושת',bare?'בידוד הגיד':al?'בידוד הגיד • PVC':'בידוד הגיד • XLPE',bare?'מעטה חיצוני':'מעטה חיצוני • PVC'];
- for(let j=0;j<3;j++){
-   const x=[214,294,275][j],y=[119,222,291][j],Y=[81,184,285][j],col=[al?S:O,c,C][j],a=R(t,j*.84,.94);
-   s+=path('M'+x+' '+y+'L356 '+Y+'H406',W,8)+path('M'+x+' '+y+'L356 '+Y+'H406',col,3)+dot(x,y,6,col,W,2)+
-    dot(x+(356-x)*a,y+(Y-y)*a,5,col)+plate(548,Y,269,60,labels[j],col,[al?P:PO,al?'#efeaf9':PG,P][j],25);
-   if(k===j)s+=halo(x,y,9,t,col);
- }
- return s+(bare?end('מעטה משותף מקיף את שלושת הגידים',C,P):
-  plate(485,368,397,55,'טמפרטורת מוליך מרבית',C,P)+plate(151,368,212,55,al?'70°C':'90°C',c,al?'#efeaf9':PG,35));
+ return peeledCable(m,t);
 }
 function lookup(t){
  const a=R(t,.3,1.4),b=R(t,.8,1.25),p=t<.95;

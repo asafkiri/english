@@ -1,41 +1,8 @@
+import {peeledCable} from '../sel03/cutaway.mjs';
 import {C,S,B,G,O,V,P,PB,PG,PO,W,box,line,path,dot,label,flow,ramp,wave,arrow} from '../busbars/ink.mjs';
 
-// TT fault loop. The broken line through the soil marks one instant in AC.
-export function tt4(t,mode){
-  const fault=mode==='fault', earth=mode==='earth', live=fault||earth;
-  const a=fault?ramp(t,1.45,1.45):+earth, p=fault?ramp(t,3.6,1.45):+earth, u=earth?ramp(t,0,2.85):0;
-  const F='M90 100H468V146L452 151L478 173L461 177L501 205H565V241H595V345H90V206';
-  let s=box(26,63,132,210,PB,20)+box(0,302,720,108,'#f4ebe1',0)+
-    line(0,302,720,302,'#b9a286',3)+label(92,40,'מקור',27,B)+label(518,40,'גוף המכשיר',27,C)+
-    path('M90 100H468V146M90 238H345V221H395V184',C,5)+box(374,70,191,171,'none',14,C,6)+
-    box(368,90,12,20,W,0)+box(368,212,12,19,W,0)+line(363,100,388,100,C,5)+line(363,221,388,221,C,5)+dot(90,169,35,W,B,4)+line(90,100,90,134,B,5)+line(90,204,90,238,B,5)+
-    path('M65 169q12 -36 25 0t25 0',B,4)+dot(90,100,6)+dot(90,238,6)+
-    label(187,88,'L',26,B)+label(187,226,'N',26,B)+
-    path('M468 146H395V152',C,4)+box(383,152,24,32,W,1,C,3)+
-    path('M565 241H595V345M90 238V345',G,6)+dot(565,241,7,G)+label(635,267,'PE',26,G)+
-    label(208,286,'הארקת המקור',23,G)+label(467,286,'אלקטרודת המתקן',23,G);
-  for(const x of [90,595])s+=box(x-8,309,16,52,'#ae673f',4,C,2);
-  if(!live){
-    // Separate earth electrodes, identified in the order of the narration.
-    for (const [x,delay] of [[595,0],[90,2.55]]) {
-      const k=ramp(t,delay,1.2);
-      s+=box(x-20,304,40,62,'none',7,G,2+2*k)+
-        dot(x,340+15*(1-k),4+4*k,'#ffce77',C,2);
-    }
-  }
-  if(live){
-    const h=wave(t,1.3);
-    s+=dot(473,174,35+4*h,'#ffe5bf')+
-      path('M468 146L452 151L478 173L461 177L501 205H565',O,5)+
-      label(283,174,'תקלה',24,O)+arrow(330,166,363,166,O,2.4,10);
-    const length=424+218*a+134*p+505*u+141*ramp(t,2.85,1.5)*earth;
-    s+='<path d="'+F+'" fill="none" stroke="'+O+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+length+' 3000"/>';
-    s+=arrow(180,100,311,100,O,5,17)+flow('M100 100H463',t,'#ffb45a',3,100);
-    if(p>0.6)s+=arrow(595,241,595,298,O,5,16);
-    if(earth)s+=flow('M595 345H'+(595-505*u),t,'#f6af62',5,100)+(u>.56?arrow(420,345,336,345,O,4,16):'')+(t>3.2?arrow(90,318,90,254,O,4,16):'');
-  }
-  return s+label(350,earth?390:362,earth?'החזרה דרך האדמה':'שתי אלקטרודות נפרדות',25,earth?O:G);
-}
+import {tt4} from './earth.mjs';
+export {tt4};
 
 const T=label,R=ramp,D='#c6d4df',PV='#f0eafb';
 const ghost=(k,body)=>'<g opacity="'+k+'">'+body+'</g>';
@@ -276,15 +243,7 @@ function arcing(m,t){
   return s+badge(m==='return'?'הראשי חוזר להוליך':m==='rebound'?'אין די אנרגיה לשימוט בראשי':m==='trip'?'הענף פותח את המעגל':m==='limit'?'מתח הקשת מסייע בהגבלת הזרם':'קשת נוצרת בין המגעים',m==='arc'||m==='limit'?O:G,m==='arc'||m==='limit'?PO:PG);
 }
 function sheath(m,t){
-  if(m==='copper'||m==='cable'){
-    const show=m==='copper'?R(t,2.7,2.5):1;
-    return T(360,45,'כבל חד־גידי',29)+box(68,136,564,68,'#b35b29',32)+
-      box(77,144,535,13,'#ffbe75',6)+box(75,186,531,9,'#8c411d',4)+
-      box(76,115,136+253*show,109,B,41)+box(74,91,102+190*show,158,C,62)+(m==='cable'?flow('M478 170H620',t,'#ffd698',4):'')+
-      cable(104,170,79,B)+T(287,309,'בידוד',26,B)+arrow(298,279,194+216*show,202,B,3.1,12)+
-      T(562,309,'נחושת',26,O)+arrow(562,279,562,208,O,3.1,12)+
-      badge(m==='copper'?'ליבה מוליכה עטופה בבידוד':'חומר, בידוד, חתך ושיטת התקנה',C,P);
-  }
+  if(m==='copper'||m==='cable')return peeledCable(m,t,true);
   let s=line(360,23,360,304,D,2);
   for(let i=0;i<2;i++){
     const x=180+i*360,c=i?G:B;

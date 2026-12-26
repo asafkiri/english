@@ -1,3 +1,4 @@
+import {cutaway} from './cutaway.mjs';
 // Coordinates and movement are evaluated directly from the media position.
 import {B,C,G,O,P,PB,PG,PO,S,V,W,arrow,box,dot,flow,label,line,path,ramp,wave,bar} from '../busbars/ink.mjs';
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -18,8 +19,23 @@ export function rotor(x,y,t,r=68) {
     repeat(12,i=>group(0,0,box(-6,-61,12,13,copper,3,O),1,30*i))+
     dot(0,0,44,W,B,3)+group(0,0,repeat(4,i=>group(0,0,path('M0 -6Q-26 -34 1 -38Q15 -35 6 -6Z',B,2,'#72bbd8'),1,90*i)),1,t*121)+dot(0,0,11,ink)+dot(0,0,5,W),r/75);
 }
+// A reciprocating compressor example. The crank pin follows the rotor,
+// while the connecting rod stays a fixed length and drives a sliding piston.
+function compressor(t) {
+  const a=t*121*Math.PI/180, x=594+20*Math.sin(a), y=221-20*Math.cos(a);
+  const pin=y-Math.sqrt(80**2-(594-x)**2);
+  return path('M550 155V105Q550 81 574 81H614Q638 81 638 105V158',steel,9)+
+    path('M611 84V65H665',copper,8)+path('M611 84V65H665',gold,2)+
+    box(557,88,74,pin-95,ice,6)+
+    box(555,pin-11,78,24,steel,3,C,2)+line(556,pin-5,632,pin-5,S,3)+
+    rotor(594,221,t,64)+
+    line(x,y,594,pin,C,18)+line(x,y,594,pin,steel,12)+
+    dot(594,pin,9,S,W,3)+dot(x,y,10,copper,W,3)+
+    path('M512 183V154Q512 142 524 142H548',copper,7)+
+    label(594,316,'בוכנה וטלטל',23,W);
+}
 function fridge(k,t) {
-  const on=k!=='night', hum=k==='hum', elapsed=t+({night:0,wake:4.3,hum:8.2})[k];
+  const on=k!=='night', hum=k==='hum', elapsed=t+({night:0,wake:4.3,hum:8.15})[k];
   const speed=on?Math.max(0,elapsed-4.3):0, light=on?gold:steel;
   let g=box(17,10,686,320,ink,20)+box(43,28,242,196,'#092138',12,steel,6)+
     dot(105,86,30,'#fff0af')+dot(118,75,27,'#092138')+
@@ -32,11 +48,11 @@ function fridge(k,t) {
     box(319,81,9,25,S,3)+box(319,136,9,62,S,3)+line(356,315,356,322,steel,8)+line(452,315,452,322,steel,8)+
     box(356,47,73,31,ink,6)+dot(370,62,5,light)+label(401,69,'4°',20,W)+
     box(370,245,80,41,ink,11)+dot(410,265,12,light)+
-    path('M493 160H508V265H451',steel,4)+
-    rotor(598,159,speed,72)+label(599,51,on?'מדחס פעיל':'מדחס כבוי',24,W);
-  if(on)g+=flow('M451 265H508V160H493',t,gold,5)+repeat(hum?4:2,i=>{
-    const p=(speed*.73+i/(hum?4:2))%1;
-    return opacity(1-p,group(598,159,path('M-53 72 Q0 113 53 72',gold,5),1+.47*p));
+    path('M451 265H508V220H530',steel,4)+
+    compressor(speed)+label(599,46,'מדחס בוכנה לדוגמה',21,W);
+  if(on)g+=flow('M451 265H508V220H530',speed,gold,5)+repeat(hum?3:1,i=>{
+    const p=(speed*.73+i/(hum?3:1))%1;
+    return opacity(1-p,group(594,221,path('M60 -38 Q86 0 60 38',gold,4),1+.29*p));
   });
   return g+footer(hum?'הרחש מלווה את תחילת הסיבוב':on?'המנוע מתחיל להאיץ':'בין שני מחזורי קירור',on?G:B,on?PG:PB);
 }
@@ -135,27 +151,6 @@ function duo(k,t){
     arrow(182,255,255,301,O,4)+arrow(539,255,465,301,B,4)+lever(360,307,opened,1);
   const caption={trip:'שני מנגנונים פועלים על אותו מנגנון פתיחה',split:'כל מנגנון יכול לשחרר את התפס',why:'עומס יתר מתמשך לעומת קצר גדול',when:'התגובה תלויה בגודל הזרם ובמשך הזרימה',both:'שתי דרכי שחרור, זוג מגעים אחד'};
   return g+footer(caption[k]);
-}
-function mechanism(k,t){
-  const magnet=inSet(k,'magnet field pull fast'), trip=inSet(k,'pull fast latch');
-  const p=trip?.31+.69*ramp(t,.25,magnet?.66:1.42):
-    ({thermal:.12+.55*wave(t,6),strip:.06+.15*wave(t,5.8),stretch:.19+.37*wave(t,7),bend:.26+.65*wave(t,7),gradual:.09+.63*wave(t,6),slow:.18+.42*wave(t,8),magnet:.07+.3*wave(t,4.2),field:.15+.57*wave(t,4.7)})[k];
-  const release=trip?ramp(p,.91,.09):0, color=magnet?V:O;
-  let g=box(19,18,682,304,P,19)+box(36,38,377,267,W,16)+
-    label(223,69,magnet?'סליל וליבה נעה':'פס דו־מתכתי',26,color)+
-    label(558,60,'מגעי המפסק',25,ink)+lever(560,179,release,1.24,release?O:G)+
-    path('M442 178V'+(256+16*release)+'H528',S,8)+
-    box(416,229+16*release,42,21,steel,5,C,3)+
-    label(591,299,release?'תפס משוחרר':'תפס',22,release?O:S);
-  if(magnet)g+=group(85,184,solenoid(p,t,k!=='magnet'&&!release),1.49)+
-    path('M'+(344+77*p)+' 184V238H424',S,5);
-  else g+=group(89,118,strips(p,t,!release),1.48)+
-    path('M391 252H423',S,5)+
-    (k==='strip'?label(198,269,'שכבות מחוברות',22,C):hot(135,249,t,5));
-  if(!release)g+=flow('M448 179H672',t,G,5);
-  else g+=focus(628,179,t,O);
-  const desc={thermal:'הזרם מחמם שתי שכבות מחוברות',strip:'כל צבע מסמן שכבת מתכת אחרת',stretch:'אחת המתכות מתפשטת יותר מהשנייה',bend:'הקצה החופשי מתרחק מן הקו המקווקו',latch:'כשהתפס משתחרר, המגעים נפרדים',gradual:'החימום מצטבר בהדרגה',slow:'הפס אינו מתכופף בבת אחת',magnet:'זרם בסליל יוצר שדה מגנטי',field:'קווי השדה מקיפים את הסליל',pull:'הליבה מפעילה את מנגנון השחרור',fast:'גם פתיחה מהירה אורכת זמן'};
-  return g+footer(desc[k],color,magnet?PB:PO);
 }
 function loads(k,t) {
   const split=inSet(k,'compare faults two'), high=k==='energy'||k==='excess';
@@ -289,7 +284,7 @@ function scene(k,t){
   if(inSet(k,'trip split why when both'))return duo(k,t);
   if(inSet(k,'compare faults two add excess short bypass jump energy'))return loads(k,t);
   if(inSet(k,'heat sheath'))return insulation(k,t);
-  if(inSet(k,'thermal strip stretch bend latch gradual slow magnet field pull fast'))return mechanism(k,t);
+  if(inSet(k,'thermal strip stretch bend latch gradual slow magnet field pull fast weak'))return cutaway(k,t,3);
   if(inSet(k,'select locate axes horizontal multiple vertical band slope drop quick finite'))return graph(k,t);
   if(inSet(k,'labels cases question same fixed'))return fronts(k,t);
   return thresholds(k,t);

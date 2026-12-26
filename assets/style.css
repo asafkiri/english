@@ -2747,3 +2747,16 @@ html.pod-open, .pod-open body { overflow:hidden }
 .class-scroll { overflow:auto; overscroll-behavior:contain; min-height:0; text-align:left }
 .class-scroll svg { display:block; max-width:none; height:auto; background:#fff }
 .class-sources { font-size:.85rem; line-height:1.4; padding:8px; background:#e7f3f0 }
+
+/* Room to look at a finished illustration, without moving the transport. */
+.pod-observe {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 6px;max-width:760px;margin:4px auto 0;color:#d6e8ee;font-size:.86rem}
+.pod-observe label,.pod-observe button {display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:3px;cursor:pointer;color:inherit}
+.pod-observe button {font:inherit;background:none;border:none;text-decoration:underline;text-underline-offset:3px}
+.pod-observe input {width:18px;height:18px;accent-color:#67e6bf;margin:0}
+.pod-observe span {color:#74f6d6;font-weight:600}
+.pod-observe.is-holding label {display:none}
+.pod-observe.is-holding button {color:#ffdf9d}
+@media (orientation:landscape) and (max-height:600px) {
+  .pod-stage.pod-wide:has(.pod-observe) .pod-drawing {max-height:max(120px,calc(100dvh - 235px))}
+}
+@media print { .pod-observe {display:none} }

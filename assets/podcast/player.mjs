@@ -1,3 +1,4 @@
+import {observation} from './observation.mjs';
 import {createWindow} from '../formula-window.mjs?v=2';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
@@ -141,7 +142,7 @@ function showSource(box, ref) {
 }
 
 const timestamp = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
-export function mount(panel, audio, track, label, initiallyWide = false, isolateNumbers) {
+export function mount(panel, audio, track, label, initiallyWide = false, isolateNumbers, stops) {
   const stage = panel.parentElement;
   const { chapters, cues, lessonFormula } = track;
   const lesson = panel.closest('#lesson-root');
@@ -175,6 +176,7 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
   const events = new AbortController();
   track.tools?.(panel, audio, events.signal, isolateNumbers);
   const on = (el, type, call) => el.addEventListener(type, call, { signal: events.signal });
+  const observe = observation(panel,audio,stops,events.signal);
   const original = get('original'), booklet = get('booklet'), proofButton = get('proof');
   let proof, showProof;
   on(proofButton, 'click', () => {
@@ -257,6 +259,7 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
       fit();
       lastTick = -1;
     }
+    observe?.(time, sceneStart);
     // Quantize in media time, never add elapsed wall time to a simulated clock.
     const tick = reduce.matches ? 600 : Math.floor(Math.max(0, time - sceneStart) * 10);
     if (tick === lastTick) return;
@@ -274,7 +277,7 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
     cancelAnimationFrame(raf);
     if (!inView || document.hidden || events.signal.aborted) return;
     sync();
-    if (!reduce.matches && !audio.paused && !audio.ended && audio.readyState >= 2)
+    if ((!reduce.matches || observe) && !audio.paused && !audio.ended && audio.readyState >= 2)
       raf = requestAnimationFrame(refresh);
   }
   function expand(on) {

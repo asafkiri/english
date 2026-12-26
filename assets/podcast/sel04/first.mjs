@@ -1,3 +1,4 @@
+import {cutaway} from '../sel03/cutaway.mjs';
 import {B,C,G,O,P,PB,PG,PO,S,V,W,arrow,box,dot,flow,label,line,path,ramp,wave} from '../busbars/ink.mjs';
 import {reading} from './middle.mjs';
 
@@ -22,12 +23,20 @@ function hall(k,t,elapsed){
   const shine=k==='shining', h=k==='hall'?ramp(t,.55,1.8):1;
   // The belt and eccentric press are on another branch. Only the motor on
   // the right coasts to a stop. The illuminated floor does not blink.
-  let g=box(21,10,678,326,'#f1f7fa',17)+line(27,305,693,305,steel,5)+
+  let g='<defs><linearGradient id="hall-ceiling" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bcd7e6"/><stop offset="1" stop-color="#ebf5fb"/></linearGradient><linearGradient id="hall-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe583"/><stop offset="1" stop-color="#ffeab8" stop-opacity=".45"/></linearGradient></defs>'+
+    box(21,10,678,326,'url(#hall-ceiling)',17)+
+    path('M21 232H699V331H21Z',steel,1,'#c0d1dc')+
+    repeat(8,i=>line(100+74*i,232,24+i*95,331,'#8fa7b8',2))+
+    repeat(3,i=>line(22,245+i*i*15,698,245+i*i*15,'#8fa7b8',2))+
+    path('M22 303H699M22 325H699',steel,4)+
+    repeat(3,i=>'<ellipse cx="'+(134+222*i)+'" cy="291" rx="106" ry="22" fill="#fff5bf" opacity=".72"/>')+
+    repeat(4,i=>box(40+160*i,48,12,182,'#92aabd',1)+line(49+i*160,57,49+i*160,227,steel,3))+
+
     path('M42 44V21H678V44M52 21L113 45L176 21L239 45L302 21L365 45L428 21L491 45L554 21L617 45L671 21M42 45H678',steel,4)+
     repeat(4,i=>box(48+160*i,119,138,98,W,3,'#d1e3ee')+line(117+160*i,119,117+160*i,217,'#d1e3ee',3)+line(48+160*i,164,186+160*i,164,'#d1e3ee',3));
   for(const x of [134,356,581]){
-    g+=group(path('M'+(x-44)+' 83l-62 219h212l-62 -219Z','none',0,'#ffe5a9'),.36+.34*(shine?wave(t,2.6):0))+
-      line(x,45,x,71,S,4)+path('M'+(x-43)+' 82l14 -16h58l14 16Z',C,2,C)+box(x-43,82,86,7,amber,4);
+    g+=group(path('M'+(x-44)+' 83l-62 219h212l-62 -219Z','none',0,'url(#hall-light)'),.73)+
+      line(x,45,x,71,S,4)+path('M'+(x-43)+' 82l14 -16h58l14 16Z',C,2,C)+box(x-43,82,86,7,amber,4)+repeat(7,i=>dot(x-34+i*11.4,85,2.8,W));
     if(shine)g+=repeat(3,i=>line(x-26+26*i,99,x-31+31*i,109+6*wave(t,2),orange,4));
   }
   g+=box(63,162,98,24,B,5)+box(63,179,22,120,B,1)+box(142,179,19,120,B,1)+
@@ -35,9 +44,16 @@ function hall(k,t,elapsed){
     box(199,244,197,26,C,14)+line(220,272,220,300,S,9)+line(374,272,374,300,S,9)+
     repeat(7,i=>dot(215+27*i,257,9,W)+line(215+27*i,257,...polar(215+27*i,257,6,elapsed*3.5),G,3))+
     repeat(2,i=>{const f=(elapsed*.24+i*.5)%1,x=200+150*f;
-      return group(box(x,205,44,39,'#f5be8d',3,O)+box(x+18,205,8,16,'#b45d2b',1),Math.min(1,f*8,(1-f)*8));});
-  g+=box(456,283,186,20,C,4)+box(478,257,146,28,B,4)+box(463,153,111,124,B,21,C,2)+
+      return group(path('M'+x+' 205l12 -9h44l-12 9Z',O,1,'#ffddaf')+
+        path('M'+(x+44)+' 205l12 -9v39l-12 9Z',O,1,'#b66b3c')+
+        box(x,205,44,39,'#f5be8d',3,O)+box(x+18,205,8,16,'#b45d2b',1)+box(x+5,229,19,9,W,1)+
+        repeat(4,j=>line(x+7+5*j,231,x+7+5*j,236,S,1.8)),Math.min(1,f*8,(1-f)*8));});
+  g+=path('M480 130V115Q480 100 466 100H429V46',S,5)+
+    path('M461 160l23 -14H585L572 161Z',B,3,sky)+
+    box(456,283,186,20,C,4)+box(478,257,146,28,B,4)+box(463,153,111,124,B,21,C,2)+
     repeat(6,i=>line(468,166+i*19,546,166+i*19,sky,6))+box(475,130,52,24,B,4,C)+
+    box(477,231,25,15,steel,2,C)+
+    line(482,236,497,236,S,2)+line(482,241,491,241,S,2)+
     wheel(578,215,67,turn);
   if(focus)g+=box(446,121,217,193,'none',22,broken?O:G,3+2*wave(t,2));
   if(k==='spark')g+=group(dot(579,216,48,'#ffe7c4')+bolt(579,216,1.15)+repeat(6,i=>line(...polar(579,216,57,i*Math.PI/3),...polar(579,216,67+10*wave(t),i*Math.PI/3),O,4)),.98-.4*ramp(t,1,2));
@@ -177,37 +193,6 @@ function pair(k,t) {
     repeat(4,i=>dot(56+606*(i%2),62+215*Math.floor(i/2),12,W,S,3)),1-u);
   return g+chip(28,349,664,caseView?'זרם גבוה יכול להתפתח בשני המצבים':tr?'המנגנון התרמי זקוק לזמן כדי להתחמם':mg?'המנגנון המגנטי מגיב לזרם גבוה דיו':'שתי דרכים לפתוח את אותו מפסק',C,P);
 }
-function bimetal(k,t){
-  const layers=k==='layers',release=k==='release';
-  const bend=layers?.08*ramp(t,3,2):release?.66+.34*ramp(t,0,2.29):.09+.57*ramp(t,.65,4.13);
-  const close=release?ramp(t,2.32,.43):0;
-  let g=box(13,16,694,301,P,18)+label(203,64,'פס דו־מתכתי',28)+
-    strip(77,131,297,bend,13)+
-    group(repeat(4,i=>path('M'+(122+42*i)+' 220q-9 11 0 21t0 21',O,4)),layers?ramp(t,2.6,1.16):1)+
-    path('M316 233H384V250H439V174',S,4,'none','6 5')+
-    box(315,233+20*close,67,15,orange,6,O)+
-    label(544,64,'מגעי המפסק',28)+
-    line(437,133,664,133,steel,4,'5 7')+
-    line(441,133,491,133,C,6)+line(600,133,661,133,C,6)+
-    line(491,133,...polar(491,133,109,-.52*close),close?O:G,7)+dot(491,133,8,W,C,4)+dot(600,133,8,W,C,4)+
-    path('M441 133V176H461L468 161L481 190L494 161L508 190L521 161L531 176H558',S,3)+
-    label(553,226,close>.5?'המגעים נפתחו':'מגעים סגורים',25,close>.5?O:G)+
-    label(401,298,'נקודת שחרור',24,S)+arrow(377,274,349,254+close*10,S,2.5,9);
-  return g+(layers?chip(16,343,331,'מתכת א׳',O,PO)+chip(372,343,332,'מתכת ב׳',B,PB):
-    chip(16,343,688,release?'כשהפס מגיע לנצרה, המגעים נפתחים':'ככל שהפס מתחמם הוא מתכופף',O,PO));
-}
-function magnet(k,t){
-  const live=k==='plunger',a=live?ramp(t,1.99,2.5):0,b=live?ramp(t,4.59,.49):0;
-  let g=box(17,22,686,306,PB,18)+label(190,71,'סליל',28,O)+label(561,71,'מגעים',28,C)+
-    coil(64,169,319,125,a)+line(428,110,428,223,S,6)+line(428,169,483,169,S,4)+
-    line(479,169,509,169,C,6)+line(612,169,671,169,C,6)+
-    line(509,169,...polar(509,169,103,-.64*b),b?O:G,7)+dot(509,169,8,W,C,4)+dot(612,169,8,W,C,4)+
-    arrow(102+97*a,259,252+97*a,259,B,4)+label(179+97*a,300,'ליבה נעה',26,B)+
-    label(563,278,b>.45?'נפתחו':'סגורים',28,b>.45?O:G);
-  if(!live)g+=group(box(74,128,180,82,'none',12,B,4),ramp(t,1.9,1.1));
-  if(live)g+=group(repeat(3,i=>arrow(184+123*a,95+i*74,313+96*a,95+i*74,V,3.5,13)),(1-b)*(.46+.32*wave(t,1.3)));
-  return g+chip(27,347,666,live?'כוח מגנטי משחרר את מנגנון הפתיחה':'הליבה יכולה לנוע בתוך הסליל',B,PB);
-}
 function loop(k,t){
   const high=k==='threshold', low=k==='below';
   const p=low?1:high?0:ramp(t,2.8,2.04);
@@ -247,8 +232,7 @@ export function render(row,t){
   }
   if(row.page===3){
     if(['cases','housing','pair','thermal','fast'].includes(k))return base+pair(k,t);
-    if(['layers','bend','release'].includes(k))return base+bimetal(k,t);
-    if(['coil','plunger'].includes(k))return base+magnet(k,t);
+    if(['layers','bend','release','coil','plunger'].includes(k))return base+cutaway(k,t,4);
     if(['warm','factors'].includes(k))return base+warm(k,t);
     return base+loop(k,t);
   }
