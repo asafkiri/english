@@ -2753,34 +2753,35 @@ html.pod-open, .pod-open body { overflow:hidden }
   background:none; border:none; color:#d6e8ee; font:inherit; font-size:.86rem;
   text-decoration:underline; text-underline-offset:3px;
 }
-@media (orientation:landscape) and (max-height:600px) {
-  .pod-stage.pod-wide:has(.pod-replay) .pod-drawing {max-height:max(120px,calc(100dvh - 235px))}
-}
 @media print { .pod-replay {display:none} }
 
 
-/* Keep the outdoor lesson's chapter buttons, sketch and transport together
-   on a landscape phone. The exercise players keep their own layout. */
+/* Let the illustration use the space left by the manual controls in landscape. */
 .pod-series .pod-drawing.outdoor-light { background:transparent }
 @media (orientation:landscape) and (max-height:620px) {
-  .pod-wide:has(.outdoor-light) {
+  .pod-wide:has(.pod-replay) {
     display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     grid-template-rows:minmax(0,1fr) auto auto; column-gap:10px;
   }
-  .pod-wide .pod-art:has(.outdoor-light) {
+  .pod-wide .pod-art:has(.pod-replay) {
     grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     grid-template-rows:auto minmax(0,1fr) auto; align-self:stretch; gap:4px 10px; margin:0;
   }
-  .pod-wide .pod-art:has(.outdoor-light) :is(.pod-tools,.pod-sections) {margin:0; min-width:0}
-  .pod-wide .pod-board:has(.outdoor-light) {
+  .pod-wide .pod-art:has(.pod-replay) :is(.pod-tools,.pod-sections) {margin:0; min-width:0}
+  .pod-wide .pod-art:has(.pod-replay) .pod-board {
     grid-column:1/-1; grid-template-columns:minmax(0,45%) minmax(0,55%);
     grid-template-rows:auto minmax(0,1fr); height:100%; min-height:0;
   }
-  .pod-wide .pod-board:has(.outdoor-light) .pod-explain {align-self:center; align-content:start; max-height:100%; overflow:auto}
-  .pod-series .pod-stage.pod-wide .pod-drawing.outdoor-light {height:100%;max-height:100%;min-height:0}
-  .pod-wide .pod-art:has(.outdoor-light) .pod-replay {grid-column:1/-1; margin-block:0}
+  .pod-wide .pod-art:has(.pod-replay) .pod-board .pod-explain {align-self:center; align-content:start; max-height:100%; overflow:auto}
+  .pod-series .pod-stage.pod-wide:has(.pod-replay) .pod-drawing {height:100%;max-height:100%;min-height:0}
+  .pod-wide .pod-replay {margin-block:0}
+  .pod-wide .pod-art:has(.pod-sections) .pod-replay {grid-column:1/-1}
+  .pod-wide .pod-art:has(.pod-replay):not(:has(.pod-sections)) {
+    grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto minmax(0,1fr);
+  }
+  .pod-wide .pod-art:not(:has(.pod-sections)) .pod-replay {grid-column:2; grid-row:1}
   .pod-wide .pod-board:has(.outdoor-light) .pod-caption {font-size:.94rem;line-height:1.32}
-  .pod-wide:has(.outdoor-light) .speeds {margin:0; gap:3px}
-  .pod-wide:has(.outdoor-light) .speeds-label {display:none}
-  .pod-wide:has(.outdoor-light) .pod-playback {grid-column:1/-1}
+  .pod-wide:has(.pod-replay) .speeds {margin:0; gap:3px}
+  .pod-wide:has(.pod-replay) .speeds-label {display:none}
+  .pod-wide:has(.pod-replay) .pod-playback {grid-column:1/-1}
 }
