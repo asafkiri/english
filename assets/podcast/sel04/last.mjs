@@ -221,6 +221,59 @@ function panel(k,t){
   return s+tag(360,382,650,caption,ask?V:G,ask?lilac:PG);
 }
 
+// The three loads share a star point. Voltage arrows measure across a
+// branch, never along a wire. Identical halos indicate equal RMS values.
+function star(k,t){
+  const volts=k==='symmetric';
+  let s=label(360,40,volts?'בין כל מופע לאפס':'שלושה ענפים ונקודת אפס אחת',28);
+  for(let j=0;j<3;j++){
+    const y=102+j*108, p=volts?1:ramp(t,j*.78,.78);
+    s+=label(52,y+9,'L'+(j+1),26,B)+line(85,y,257,y,B,5)+
+      lamp(287,y,30,t)+line(317,y,528,y,S,5)+dot(528,y,6,S)+
+      fade(p,flow('M86 '+y+'H253',t,'#9ac9fa',4,52)+line(317,y,528,y,G,5)+dot(528,y,8,G));
+    if(volts)s+=line(226,y,226,y+41,S,2,'4 4')+line(348,y,348,y+41,S,2,'4 4')+
+      arrow(226,y+41,348,y+41,V,3.5,14,true)+sub(403,y+48,'U','ph',V,25);
+  }
+  return s+path('M528 102V318M528 210H628',G,5)+dot(528,210,9+3*wave(t),G)+label(659,220,'N',30,G)+
+    label(610,160,'אפס',25,G)+(volts?'':tag(280,383,435,'החיבור המשותף בצד ימין'));
+}
+
+// Keep the same triangle across the three operations. The foot of the
+// perpendicular moves with the angle and the hypotenuse has constant length.
+function projection(k,t){
+  const rev=k==='reverse', vary=k==='projection', p=ramp(t,.22,2.14);
+  const angle=vary?.34+.28*p:.62;
+  const x=53,y=312,x1=x+360*Math.cos(angle),y1=y-360*Math.sin(angle);
+  const a=rev?p:1-p, v=y1+(y-y1)*(1-a);
+  return label(362,40,rev?'מההספק הפעיל לגודל המדומה':'ההיטל של ההספק המדומה',28)+
+    path('M53 312L'+x1+' '+y1+'V312Z','#e2eaf2',2,'#f5f9fc')+
+    path('M133 312 A80 80 0 0 0 '+(53+80*Math.cos(angle))+' '+(312-80*Math.sin(angle)),G,3)+
+    label(164,299,'φ',26,G)+line(x1,y1,x1,y,O,3,'7 6')+path('M'+(x1-17)+' 312v-17h17',O,2)+
+    arrow(x,y,x1,y1,V,rev?7:5,15)+arrow(x,y,x1,y,B,rev?5:7,15)+
+    label((x+x1)/2-18,(y+y1)/2-21,'S',30,V)+label((x+x1)/2,355,'P',30,B)+
+    label(x1+26,(y+y1)/2,'Q',27,O)+dot(x1,v,8+wave(t),W,G,4)+
+    box(448,83,242,91,rev?PB:lilac)+label(569,121,rev?'הספק פעיל':'הספק מדומה',26,rev?B:V)+
+    label(569,156,rev?'P  [W]':'S  [VA]',26,rev?B:V)+
+    arrow(480,181,480,264,G,4,14)+label(586,233,rev?'÷ cos φ':'× cos φ',29,G)+
+    box(448,271,242,91,rev?lilac:PB)+label(569,309,rev?'הספק מדומה':'הספק פעיל',26,rev?V:B)+
+    label(569,344,rev?'S  [VA]':'P  [W]',26,rev?V:B);
+}
+
+function routes(k,t){
+  let s=label(360,38,'איך מגיעים לאותו זרם קו?',28);
+  for(const j of [0,1]){
+    const y=j?280:105, c=j?V:B, on=k==='routes'||(j?k==='fromS':k==='fromP');
+    const wire='M167 '+y+'H471L531 193H570';
+    s+=fade(on?1:.32,path(wire,c,5)+flow(wire,t,j?'#d3c6fc':'#a6d3fc',4,64)+
+      box(24,y-39,144,79,j?lilac:PB,12,c,2)+label(96,y+10,j?'S  [VA]':'P  [W]',27,c)+
+      (j?label(310,331,'כבר נתון בוולט־אמפר',23,V):
+        box(217,70,177,68,PO,10,O,2.8)+label(305,114,'÷ cos φ',30,O))+
+      dot(471,y,7,c));
+  }
+  return s+box(212,162,269,65,PG,12)+label(347,203,'÷ (√3 × Uₙ)',30,G)+
+    arrow(534,193,575,193,G,5)+dot(633,193,55,W,G,4)+label(633,203,'I  [A]',29,G)+
+    tag(360,384,656,'בשני המסלולים מחלקים בשורש שלוש ובמתח השלוב',G,PG,23);
+}
 function totals(k,t){
   const full=k==='full',sum=k==='total';
   let s=label(360,43,'שלושת הענפים המאוזנים',28);
@@ -276,23 +329,26 @@ function volts(k,t){
   return s+tag(360,385,623,'מקדם ההספק נשאר במכנה',O,PO);
 }
 function cancel(k,t){
-  const roots=k==='replace', product=k==='product', crossed=k==='cancel', same=k==='matching';
-  const prog=roots?ramp(t,.24,1.33):1, joint=roots?0:product?ramp(t,.56,2.27):1;
-  const gone=crossed?ramp(t,.4,1.36):0, emphasis=same?wave(t,2.4):0;
+  const step=['rootOne','rootTwo'].includes(k), roots=k==='replace'||step, product=k==='product';
+  const crossed=k==='cancel'||k==='remain', same=k==='matching'||k==='topThree'||k==='bottomThree';
+  const prog=step?1:roots?ramp(t,.24,1.33):1, joint=roots?0:product?ramp(t,.56,2.27):1;
+  const gone=k==='remain'?1:crossed?ramp(t,.4,1.36):0, emphasis=same?wave(t,2.4):0;
   let s=label(360,42,roots?'מחליפים את המתח השלוב':product?'כפל של שני שורשים שווים':same?'גורם משותף במונה ובמכנה':'מצמצמים במונה ובמכנה',27,C)+
     sub(56,192,'I','max',B,29)+label(113,191,'=',31,C)+line(139,182,681,182,C,3.5);
   const tile=(x,y,w,c,bg,txt,subText='',highlight=false)=>
     box(x-w/2,y-37,w,69,bg,10,highlight?G:'none',2.4+emphasis*2)+
     (subText?sub(x-7,y+8,txt,subText,c,29):label(x,y+9,txt,31,c));
-  s+=fade(1-ramp(gone,0,.27),tile(324,116,88,G,PG,'3','',same)+label(389,123,'×',25,S))+
+  s+=fade(1-ramp(gone,0,.27),tile(324,116,88,G,PG,'3','',same&&k!=='bottomThree')+label(389,123,'×',25,S))+
     tile(475-63*gone,116,125,B,PB,'P','ph');
   const mult=(x)=>label(x,260,'×',24,S);
   s+=fade(1-ramp(joint,0,.48),tile(190,252,85,B,PB,'√3')+mult(246)+
     fade(1-ramp(prog,0,.48),tile(359,252,172,V,lilac,'U','line'))+
     fade(ramp(prog,.48,.52),tile(303,252,85,V,lilac,'√3')+mult(362)))+
-    fade(ramp(joint,.48,.52)*(1-ramp(gone,0,.4)),tile(264,252,88,G,PG,'3','',same)+mult(334))+
+    fade(ramp(joint,.48,.52)*(1-ramp(gone,0,.4)),tile(264,252,88,G,PG,'3','',same&&k!=='topThree')+mult(334))+
     fade(ramp(prog,.48,.52),tile(428-8*joint-85*gone,252,93+21*joint,B,PB,'U','ph'))+
     mult(499-85*gone)+tile(590-85*gone,252,145,O,PO,'cos φ');
+  if(step)s+=box(k==='rootOne'?144:257,211,92,77,'none',12,k==='rootOne'?B:V,3+2*wave(t));
+  if(k==='remain')s+=box(428,212,155,76,'none',13,O,3+wave(t));
   if(crossed){
     const progress=ramp(t,.03,.45);
     s+=fade(1-ramp(gone,0,.27),line(289,144,289+70*progress,144-62*progress,O,4)+line(229,280,229+70*progress,280-62*progress,O,4));
@@ -308,9 +364,12 @@ export function render(row,t){
   if(p===16)return white+room(k,t);
   if(p===18)return white+(k==='parallel'?branch(t):convert(k,t));
   if(p===19){
+    if(['star','symmetric'].includes(k))return white+star(k,t);
+    if(['projection','projected','reverse'].includes(k))return white+projection(k,t);
+    if(['routes','fromP','fromS'].includes(k))return white+routes(k,t);
     if(['full','numerator','total'].includes(k))return white+totals(k,t);
     if(['divisor','line','phase','vector'].includes(k))return white+volts(k,t);
-    if(['replace','product','matching','cancel'].includes(k))return white+cancel(k,t);
+    if(['replace','rootOne','rootTwo','product','matching','topThree','bottomThree','cancel','remain'].includes(k))return white+cancel(k,t);
     return white+panel(k,t);
   }
   // Match the exact drawings encountered earlier in the recording.

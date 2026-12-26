@@ -1458,7 +1458,7 @@
     // is shown in full under them for the part that is on
     return [].concat(lesson.audio).map((p, i) => typeof p === 'string'
       ? { label: `חלק ${i + 1}`, title: '', file: audioUrl(p) }
-      : { label: `חלק ${i + 1}`, title: p.title || '', file: audioUrl(p.file), art: lesson.illustrations?.[i], question: p.question, stops: p.stops });
+      : { label: `חלק ${i + 1}`, title: p.title || '', file: audioUrl(p.file), art: lesson.illustrations?.[i], question: p.question, revision: p.revision, stops: p.stops });
   }
   function podcastHtml(parts, id = "podcast", title = "פודקאסט השיעור") {
     const series = parts.some(part => part.question);
@@ -1496,7 +1496,9 @@
     // each part remembers where the last listen stopped; a lesson with parts also remembers which part
     const posKey = i => {
       const partKey = ['office09','panels09'].includes(parts[i].art) ? key.replace(/\.theory$/, '') : key;
-      return parts.length > 1 ? `pos.${partKey}.${i}` : `pos.${key}`;
+      const base = parts.length > 1 ? `pos.${partKey}.${i}` : `pos.${key}`;
+      // A new cut can put a different scene at the old offset. Leave exercise bookmarks intact.
+      return parts[i].revision ? `${base}.v${parts[i].revision}` : base;
     };
     let part = 0, saved = 0, ready = false, requestedTime = null;
     const panel = el.querySelector('.pod-art');
@@ -1508,7 +1510,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=22');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=23');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {
