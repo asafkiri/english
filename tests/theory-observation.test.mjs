@@ -26,7 +26,7 @@ test('observation times refer to an existing diagram on the theory clock only',a
       last=when;
     }
   }
-  assert.deepEqual(selected,[2,3,4,5,6,7,8,9]);
+  assert.deepEqual(selected,[1,2,3,4,5,6,7,8,9]);
 });
 
 test('different busbar dimensions are shown in their own projections',()=>{
