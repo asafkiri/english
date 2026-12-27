@@ -1,7 +1,7 @@
 import {createWindow} from '../formula-window.mjs?v=2';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
-  theory01: () => import('./theory01.mjs'),
+  theory01: () => import('./theory01.mjs?v=voice2'),
   theory02: () => import('./theory02.mjs'),
   theory03: () => import('./theory03.mjs'),
   theory04: () => import('./theory04.mjs?v=voice2'),
@@ -264,10 +264,11 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
       lastTick = -1;
     }
     // Quantize in media time, never add elapsed wall time to a simulated clock.
-    const tick = reduce.matches ? 600 : Math.floor(Math.max(0, time - sceneStart) * 10);
+    const fps = track.framesPerSecond ?? 10;
+    const tick = reduce.matches ? 60 * fps : Math.floor(Math.max(0, time - sceneStart) * fps);
     if (tick === lastTick) return;
     lastTick = tick;
-    const seconds = tick / 10;
+    const seconds = tick / fps;
     if (track.paint) return track.paint(svg, phase, seconds, changed, reduce.matches);
     const content = frame(track, kind, phase, seconds);
     if (content !== lastFrame) {

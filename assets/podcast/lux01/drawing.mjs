@@ -1,0 +1,12 @@
+export const ink='#143555', teal='#008374', blue='#2366b7', amber='#bc6500', red='#b33b29';
+export const lineBlue='#8babc7', sun='#ffd16e';
+export const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+export const fade=(p,s)=>p>0?'<g opacity="'+p+'">'+s+'</g>':'';
+export const eased=(t,d=2.2,wait=0)=>{ const u=Math.min(1,Math.max(0,(t-wait)/d));return u*u*(3-2*u); };
+export const path=(d,c=ink,w=4,fill='none',extra='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" fill="'+fill+'" '+extra+'/>';
+export const oval=(x,y,a,b,fill,c='none',w=3)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+export const dot=(x,y,r,fill,c,w)=>oval(x,y,r,r,fill,c,w);
+export const box=(x,y,w,h,fill,c='none',r=12)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="3"/>';
+export const label=(x,y,s,c=ink,size=26)=>'<text x="'+x+'" y="'+y+'" direction="'+(/[א-ת]/.test(s)?'rtl':'ltr')+'" font-size="'+size+'" font-weight="bold" text-anchor="middle" fill="'+c+'">'+s+'</text>';
+export const polar=(r,degrees)=>[Math.cos(degrees*Math.PI/180)*r,Math.sin(degrees*Math.PI/180)*r];
+export const group=(x,y,body,scale=1)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+body+'</g>';
