@@ -379,7 +379,7 @@
     const parts = audioParts(l);
     // a lesson whose date the summary does not give has none ("date": null)
     const chips = l.date ? [`<span class="chip">${icon('calendar')}${fmtDate(l.date)}</span>`] : [];
-    if (parts.length) chips.push(`<span class="chip">${icon('headphones')}${l.listening ? 'הסבר קולי' : parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
+    if (parts.length) chips.push(`<span class="chip">${icon('headphones')}${l.listening ? 'הסבר קולי' : isPracticeOnly(parts) ? 'תרגול מוקלט' : parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
     if (result) chips.push(`<span class="chip ok">${icon('check')}שאלות: ${result.correct} מתוך ${result.total}</span>`);
     // the lesson the reader left last opens where they stopped
     const here = last && last.key === key;
@@ -716,10 +716,11 @@
     const prev = topic.lessons[i - 1], next = topic.lessons[i + 1];
     const here = lessonConcepts(topic, lesson, data);
     const parts = audioParts(lesson);
+    const practiceOnly = isPracticeOnly(parts);
     const chips = [...(lesson.date ? [`<span class="chip">${icon('calendar')}${fmtDate(lesson.date)}</span>`] : []),
       `<span class="chip">${icon('list')}${data.sections.length} פרקים</span>`];
     if (data.quiz.length) chips.push(`<span class="chip">${icon('question')}${data.quiz.length} שאלות</span>`);
-    if (parts.length && !lesson.listening) chips.push(`<span class="chip">${icon('headphones')}${parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
+    if (parts.length && !lesson.listening) chips.push(`<span class="chip">${icon('headphones')}${practiceOnly ? 'תרגול מוקלט' : parts.length > 1 ? `פודקאסט, ${parts.length} חלקים` : 'פודקאסט'}</span>`);
     app.innerHTML = `
       <article class="lesson" id="lesson-root" style="--accent: var(--${esc(topic.color || 'teal')})">
         <header class="lesson-head" id="lesson-top">
@@ -759,9 +760,18 @@
     if (lesson.narrated && parts[2]?.question === '2023-spring-a-3') root.querySelector('#podcast').dataset.stationAlias = '';
     const intro = root.querySelector('.fault-launch');
     if (intro) root.querySelector('.lesson-head').after(intro);
+    if (lesson.podcastBefore && parts.length) {
+      document.getElementById(lesson.podcastBefore)?.before(root.querySelector('#podcast'));
+    }
     for (const launch of root.querySelectorAll('.fault-launch, [data-fault-step]')) {
       launch.addEventListener('click', async () => {
         if (launch.disabled) return;
+        if (launch.hasAttribute('data-recorded-practice')) {
+          goToPlace('podcast');
+          const audio = root.querySelector('#podcast audio');
+          if (audio?.paused) audio.play().catch(() => {}); // Deep links can require a second tap.
+          return;
+        }
         const startingHash = location.hash;
         launch.disabled = true;
         try {
@@ -824,6 +834,13 @@
     const loopDemo = root.querySelector('.loop-demo');
     if (loopDemo) setupFaultLoop(loopDemo);
     root.querySelectorAll('figure[data-study-view]').forEach(setupDiagramViews);
+    const wave = root.querySelector('[data-fault-wave]');
+    if (wave) import('./instant-current.mjs?v=1').then(({mountWave}) => {
+      if (wave.isConnected) mountWave(wave);
+    }).catch(() => {
+      wave.querySelectorAll('.iw-seek,.iw-actions').forEach(node => node.remove());
+      wave.querySelector('[data-iw-note]').textContent = 'ההמחשה לא נטענה. הגרף מציג את רגע ההתחלה.';
+    });
     root.querySelectorAll('[data-apartment-player]').forEach(link =>
       link.addEventListener('click', openApartmentPlayer));
     if (root.querySelector('.sk-zoom')) setupSketchZoom(root);
@@ -851,7 +868,7 @@
         part.ready = questionLoads.get(part.card);
       }
       // Do not apply positions from the previous edition to unrelated recordings.
-      stopListening = setupPodcast(root.querySelector('#podcast'), parts.some(p => p.question) ? key + '.theory' : key, parts);
+      stopListening = setupPodcast(root.querySelector('#podcast'), practiceOnly ? key + '.practice' : parts.some(p => p.question) ? key + '.theory' : key, parts);
     }
     followReader(topic, lesson);
     if (lesson.previousPodcast) {
@@ -1184,9 +1201,15 @@
   function navHtml(topic, lesson, data, hasConcepts) {
     const items = [{ id: 'lesson-top', mark: icon('up'), title: 'תחילת השיעור' }];
     if (data.places['first-steps']) items.push({ id: 'first-steps', mark: icon('bolt'), title: 'שיעור פרטי' });
-    if (audioParts(lesson).length) items.push({ id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : lesson.illustrations ? 'פודקאסט והמחשות' : 'פודקאסט השיעור' });
+    const tracks = audioParts(lesson);
+    const playerItem = { id: 'podcast', mark: icon('headphones'), title: lesson.listening ? 'הסבר קולי ותרגול' : isPracticeOnly(tracks) ? 'תרגול מוקלט' : lesson.illustrations ? 'פודקאסט והמחשות' : 'פודקאסט השיעור' };
+    const before = data.sections.find(s => s.id === lesson.podcastBefore);
+    if (tracks.length && !before) items.push(playerItem);
     if (lesson.narrated && !lesson.audio?.[2]?.question) items.push({id:'station-audio', mark:icon('headphones'), title:'שיעור פרטי עם קריינות · ' + (lesson.narrated.title || 'אביב 2023 מועד א׳ · שאלה 3')});
-    data.sections.forEach((s, n) => items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true }));
+    data.sections.forEach((s, n) => {
+      if (tracks.length && s === before) items.push(playerItem);
+      items.push({ id: s.id, mark: String(n + 1), title: s.title, section: true });
+    });
     if (hasConcepts) items.push({ id: 'lesson-concepts', mark: icon('book'), title: 'מושגים בשיעור' });
     if (data.quiz.length) items.push({ id: 'quiz', mark: icon('question'), title: 'שאלות הבנה' });
     if (topic.id === 'power-systems' && lessonExamTopics[lesson.n]) {
@@ -1224,6 +1247,7 @@
     const fabText = floating.querySelector('.fab-text');
     const podcast = app.querySelector('#podcast.podcast');
     const speeds = podcast?.querySelector('.speeds');
+    const wave = app.querySelector('[data-fault-wave]');
     const station = app.querySelector('#station-audio');
     // Keep the floating contents button out of the way of the media controls.
     function avoidOverlap() {
@@ -1233,7 +1257,7 @@
         top: (podcast.querySelector('.pod-replay') ? podcast : speeds).getBoundingClientRect().top,
         bottom: podcast.getBoundingClientRect().bottom
       });
-      floating.style.visibility = coversPodcast || (station?.open && overlaps(station.getBoundingClientRect())) ? 'hidden' : '';
+      floating.style.visibility = coversPodcast || (wave && overlaps(wave.getBoundingClientRect())) || (station?.open && overlaps(station.getBoundingClientRect())) ? 'hidden' : '';
     }
     const sheet = document.getElementById('toc-sheet');
     const marks = [...sheet.querySelectorAll('.sl-item')]
@@ -1460,17 +1484,20 @@
 
   const SPEEDS = [1, 1.25, 1.5, 1.75, 2];
   // a lesson's podcast in the catalog: one file, or a list of parts, each a file or {"title", "file"}
+  function isPracticeOnly(parts) {
+    return parts.length > 0 && parts.every(part => part.question);
+  }
   function audioParts(lesson) {
     if (!lesson.audio) return [];
     // a part is a file, or {title, file}; the buttons say "חלק 1", "חלק 2", … and a title, when given,
     // is shown in full under them for the part that is on
     return [].concat(lesson.audio).map((p, i) => typeof p === 'string'
       ? { label: `חלק ${i + 1}`, title: '', file: audioUrl(p) }
-      : { label: `חלק ${i + 1}`, title: p.title || '', file: audioUrl(p.file), art: lesson.illustrations?.[i], question: p.question, revision: p.revision });
+      : { label: p.label || `חלק ${i + 1}`, title: p.title || '', file: audioUrl(p.file), art: lesson.illustrations?.[i], question: p.question, revision: p.revision });
   }
   function podcastHtml(parts, id = "podcast", title = "פודקאסט השיעור") {
     const series = parts.some(part => part.question);
-    if (series) title = 'פודקאסט עם המחשות';
+    if (series) title = isPracticeOnly(parts) ? 'תרגול מוקלט עם המחשות' : 'פודקאסט עם המחשות';
     return `<section class="card podcast${series ? ' pod-series' : ''}" id="${id}" aria-label="${title}">
       <h2><span class="pod-ico">${icon('headphones')}</span>${title}${parts.length > 1 ? ` <span class="pod-count">${parts.length} חלקים</span>` : ''}</h2>
       ${parts.length > 1 ? `<div class="pod-parts" role="group" aria-label="חלקי הפודקאסט">${parts.map((p, i) =>
