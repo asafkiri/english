@@ -11,6 +11,7 @@ const tracks = {
   theory07: () => import('./theory07.mjs?v=it4'),
   theory08: () => import('./theory08.mjs?v=voice2'),
   theory09: () => import('./theory09.mjs'),
+  theory10: () => import('./theory10.mjs'),
   bus09: () => import('./bus09.mjs?v=2'),
   office09: () => import('./office09.mjs'),
   panels09: () => import('./panels09.mjs'),
@@ -47,7 +48,7 @@ export async function timeline(name) {
     const [track,review] = await Promise.all([tracks[name](),timeline('factorreview')]);
     return track.exercise(review);
   }
-  if (/^theory0[1-9]$/.test(name)) return { ...await tracks[name](), isTheory:true };
+  if (/^theory\d+$/.test(name)) return { ...await tracks[name](), isTheory:true };
   if (['origin', 'design', 'physics'].includes(name)) {
     const [track, scenes, map] = await Promise.all([
       tracks[name](), import('./scenes.mjs'), name !== 'origin' && import('./network.mjs')

@@ -17,7 +17,7 @@ test('theory tracks keep manual replay without scheduled pauses',async()=>{
     selected.push(n);
     assert.equal((await timeline(illustrations[0])).isTheory, true);
   }
-  assert.deepEqual(selected,[1,2,3,4,5,6,7,8,9]);
+  assert.deepEqual(selected,[1,2,3,4,5,6,7,8,9,10]);
   assert.ok(!(await timeline('office09')).isTheory);
 });
 

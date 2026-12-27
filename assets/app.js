@@ -766,12 +766,6 @@
     for (const launch of root.querySelectorAll('.fault-launch, [data-fault-step]')) {
       launch.addEventListener('click', async () => {
         if (launch.disabled) return;
-        if (launch.hasAttribute('data-recorded-practice')) {
-          goToPlace('podcast');
-          const audio = root.querySelector('#podcast audio');
-          if (audio?.paused) audio.play().catch(() => {}); // Deep links can require a second tap.
-          return;
-        }
         const startingHash = location.hash;
         launch.disabled = true;
         try {
@@ -789,6 +783,8 @@
             ? (await import('./energy-intro.mjs?v=4')).openEnergyIntro
             : intro?.hasAttribute('data-neutral-intro')
             ? (await import('./neutral-intro.mjs?v=star1')).openNeutralIntro
+            : intro?.hasAttribute('data-instant-intro')
+            ? (await import('./instant-intro.mjs?v=1')).openInstantIntro
             : intro?.hasAttribute('data-busbar-intro')
             ? (await import('./busbar-intro.mjs?v=1')).openBusbarIntro
             : (await import('./fault-intro.mjs?v=23')).openFaultIntro;
@@ -1171,6 +1167,11 @@
 
   function goToPlace(place) {
     if (place === 'station-audio' && document.querySelector('#podcast[data-station-alias]')) place = 'podcast-3';
+    // Keep the three published chapter links from the original exercise-only player.
+    if (shownLesson === 'power-systems/10' && document.querySelector('#podcast [data-part="2"]')) {
+      if (place === 'podcast-2-909') place = 'podcast-3-909';
+      else if (place === 'podcast-1-1140' || place === 'podcast-1-1260') place = place.replace('podcast-1-', 'podcast-2-');
+    }
     const episode = /^podcast-(\d+)(?:-(\d+))?$/.exec(place);
     if (episode) {
       const podcast = document.getElementById('podcast');
@@ -1530,6 +1531,8 @@
 
     // each part remembers where the last listen stopped; a lesson with parts also remembers which part
     const posKey = i => {
+      // The two lesson 10 exercises retain their individual positions after prepending theory.
+      if (parts[0].art === 'theory10' && parts[i].question) return 'pos.power-systems/10.practice.' + (i - 1);
       const partKey = ['office09','panels09'].includes(parts[i].art) ? key.replace(/\.theory$/, '') : key;
       const base = parts.length > 1 ? `pos.${partKey}.${i}` : `pos.${key}`;
       // A new cut can put a different scene at the old offset. Leave exercise bookmarks intact.
@@ -1545,7 +1548,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=28');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=29');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {

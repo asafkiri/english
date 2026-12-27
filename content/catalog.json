@@ -504,11 +504,11 @@
           "summary": "איך מוצאים את הזרם ברגע מסוים אחרי קצר? נגרור סמן על הגרף, נחבר את שני הרכיבים ונבדוק מתי מחסרים 120° מזווית המתח. לתרגול נפתור את שאלה 8 משני מועדי אביב 2024.",
           "privateLesson": true,
           "file": "content/power-systems/lesson-10.html",
-          "podcastBefore": "class-task",
-          "illustrations": ["s26/lesson", "s26/lesson"],
+          "illustrations": ["theory10", "s26/lesson", "s26/lesson"],
           "audio": [
-            {"label": "מועד ב׳", "title": "אביב 2024 מועד ב׳ · שאלה 8 · תרגיל הכיתה", "file": "audio/exams/2024-spring-b-8.m4a", "question": "2024-spring-b-8"},
-            {"label": "מועד א׳", "title": "אביב 2024 מועד א׳ · שאלה 8 · קצר ברשת של 60 הרץ", "file": "audio/exams/2024-spring-a-8.m4a", "question": "2024-spring-a-8"}
+            {"title": "סיכום עיוני · זרם קצר רגעי וזווית המתח", "file": "audio/power-systems/lesson-10-theory.m4a"},
+            {"label": "2 · מועד ב׳", "title": "אביב 2024 מועד ב׳ · שאלה 8 · תרגיל הכיתה", "file": "audio/exams/2024-spring-b-8.m4a", "question": "2024-spring-b-8"},
+            {"label": "3 · מועד א׳", "title": "אביב 2024 מועד א׳ · שאלה 8 · קצר ברשת של 60 הרץ", "file": "audio/exams/2024-spring-a-8.m4a", "question": "2024-spring-a-8"}
           ]
         }
       ]
