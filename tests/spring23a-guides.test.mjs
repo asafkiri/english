@@ -116,7 +116,7 @@ const spoken=[
  [[475,'39.89'],[679,'91.3'],[767,'344'],[1136,'1000'],[1155,'58'],[1286,'1.927551'],[1410,'70.4'],[1432,'25'],[1647,'680.89839'],[1756,'1.32']],
  [[377,'36.04382'],[464,'108.13'],[542,'62.43'],[636,'62.43'],[732,'0.408'],[737,'408']],
  [[256,'5–10'],[262,'30'],[312,'1.5'],[414,'30'],[480,'115'],[501,'0.02975625'],[513,'29.76'],[624,'430']],
- [[409,'250'],[519,'6.94'],[617,'58.181'],[644,'4914'],[700,'59.86'],[854,'56.71734'],[864,'55.23'],[898,'55.26']]
+ [[413.5,'250'],[525,'6.94'],[621.2,'58.181'],[647,'4914'],[700,'59.86'],[792,'39.27'],[839,'17.44'],[851.5,'56.71734'],[869,'55.23'],[896,'55.26']]
 ];
 for(const [i,checks] of spoken.entries()){
  test('Spring A 2023 90624 · Q'+(i+1)+' · answer timing when playing, pausing and seeking',async()=>{
@@ -137,3 +137,44 @@ for(const [i,checks] of spoken.entries()){
   }
  });
 }
+
+// Independently sampled speech positions in the uncut 16:57.29 recording.
+// The class and exam reuse this track. A paused frame uses the final SVG
+// state of the current cue and must still withhold the next spoken answer.
+test('Spring A 2023 · Q8 · narration, keystrokes and results stay together on rewind',async()=>{
+ const {track,audio}=await lesson(8);
+ const anchors=[
+  [53,'title'],[54,'page'],[87,'preface'],[88,'led'],[128,'one'],[131,'two'],
+  [133.5,'three'],[135,'four'],[141,'markA'],[144.5,'markB'],
+  [196,'spray'],[207.2,'a'],[214.5,'anchor'],[362.2,'lumens'],
+  [409,'zero','275'],[413.5,'read'],[423,'cd','5197.5'],[428,'i0'],
+  [498,'root','6.94'],[511,'calculator','5197.5 ÷ 108'],[518,'enterH','6.937'],
+  [523,'equalsH','6.937'],[525,'valueH'],[531,'saveH'],
+  [567.8,'b'],[572,'triangles','11.18'],[583,'half','11.18'],[590,'diagonal'],
+  [600,'sideA','58.18'],[606,'keyA','58.18'],[610,'radicand','÷ X'],
+  [618.5,'divideH','58.18'],[621.2,'angleA'],[643,'scaleA','4914'],
+  [652,'single','14.965'],[656,'singleResult'],[683,'keyEA','59.86'],
+  [688,'cosine','³'],[692,'cube','÷ X²'],[696,'denominator','59.86'],[700,'answerA'],
+  [714,'c'],[724,'near'],[730,'far'],[740,'pairs'],[761,'angleN','55.25'],
+  [766.3,'valueN'],[769,'curveN','270'],[771.5,'readN'],[790,'luxN','39.27'],
+  [792,'storeN'],[812,'angleF','63.87'],[816,'valueF'],[819,'curveF','260'],
+  [823,'readF'],[836,'luxF','17.44'],[839,'farResult'],[848,'sub','56.72'],
+  [852,'answerB'],[869,'classValue','55.26'],[893,'subClass','55.26'],
+  [896,'totalClass'],[922,'summary'],[932,'recap'],[967,'maintenance'],[1015,'end']
+ ];
+ // Results keep the completed diagram instead of drawing it from scratch.
+ for(const key of ['angleA','valueN','valueF','answerA','answerB','totalClass']){
+  const [,kind]=track.cues.find(c=>c[2]===key);
+  assert.equal(track.commonScene(kind,key,0),track.commonScene(kind,key,60),key);
+ }
+ for(const paused of [false,true]){
+  audio.paused=paused;
+  for(const [at,expected,hidden] of paused?[...anchors].reverse():anchors){
+   const [start,kind,key,title,caption,f]=track.cues[locate(track.cues,at)];
+   assert.equal(key,expected,'speech at '+at);
+   const svg=track.commonScene(kind,key,at-start).replace(/<[^>]*>/g,' ');
+   const visible=[title,caption,track.lessonFormula(f),svg].join(' ');
+   if(hidden)assert.ok(!visible.includes(hidden),hidden+' shown too early at '+at);
+  }
+ }
+});

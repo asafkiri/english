@@ -39,7 +39,7 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
   id==='2022-spring-b-'+n?await import('../b22/q'+n+'.mjs'):
   id==='2022-summer-a-'+n?await import('../sa22/q'+n+'.mjs'):
   id==='2022-summer-b-'+n?await import('../sb22/q'+n+'.mjs?v=pages2'):
-  id==='2023-spring-a-'+n?await import('../a23/q'+n+'.mjs?v=2'):
+  id==='2023-spring-a-'+n?await import('../a23/q'+n+'.mjs'+(n===8?'?v=3':'?v=2')):
   id==='2023-summer-a-'+n?await import('../sa23/q'+n+'.mjs'+(n===6?'?v=pe2':'')):
   id==='2023-summer-b-'+n?await import('../sb23/q'+n+'.mjs?v=pages1'):
   id==='2023-spring-b-'+n?await import('../b23/q'+n+'.mjs'):

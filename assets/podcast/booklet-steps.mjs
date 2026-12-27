@@ -40,7 +40,7 @@ import {register as spring23a4} from './a23/book4.mjs';
 import {register as spring23a5} from './a23/book5.mjs';
 import {register as spring23a6} from './a23/book6.mjs';
 import {register as spring23a7} from './a23/book7.mjs';
-import {register as spring23a8} from './a23/book8.mjs';
+import {register as spring23a8} from './a23/book8.mjs?v=2';
 import {register as summer23a1} from './sa23/book1.mjs';
 import {register as summer23a2} from './sa23/book2.mjs';
 import {register as summer23a3} from './sa23/book3.mjs';
