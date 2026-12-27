@@ -10,7 +10,7 @@ const {lessons}=topics.find(c=>c.id==='power-systems');
 const at=(track,t)=>track.cues[locate(track.cues,t)];
 
 test('the new cuts have independent bookmarks and valid equations, without replacing practice audio',async()=>{
-  for (const n of [4,6,7,8]) {
+  for (const n of [1,4,6,7,8]) {
     const {audio,illustrations}=lessons.find(l=>l.n===n);
     assert.equal(audio[0].revision,2);
     assert.ok(audio.slice(1).every(p=>p.question&&!p.revision&&!p.stops));

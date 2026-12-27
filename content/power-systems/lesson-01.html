@@ -325,9 +325,15 @@
     <p id="ik">בכיתה הוזכר סימון שלישי לפגיעות. בסימון המקובל כיום, הגנה מפגיעה מכנית מסומנת בנפרד ב־<bdi>IK</bdi>. <a class="ref" href="#sources">[1]</a></p>
   </div>
   <div class="topic" id="stroboscopic">
-    <h3>אפקט סטרובוסקופי: תנועה מטעה</h3>
-    <p>אור מהבהב עלול לגרום לחלק מסתובב להיראות עומד. בכיתה הוזכרו LED, קבל ושינוי מופע.</p>
-    <p><strong>גם LED עלול להבהב; דרייבר מתאים חשוב לצמצום התופעה.</strong> <a class="ref" href="#sources">[2]</a></p>
+    <h3>האפקט הסטרובוסקופי • גלגל מסתובב נראה עומד</h3>
+    <p>נניח שבין שני שיאי אור הגלגל משלים סיבוב. בכל שיא רואים את הסימון על הגלגל באותו מקום. כך הגלגל עלול להיראות עומד גם כשלא מבחינים בהבהוב בעין. <a class="ref" href="#sources">[2]</a></p>
+    <p><strong>איך מצמצמים את התופעה בתאורת <bdi>LED</bdi>?</strong></p>
+    <ol>
+      <li><strong>בוחרים דרייבר מתאים.</strong> הדרייבר מספק את הזרם לנוריות. מחפשים גוף תאורה עם דרייבר שמצמצם את התנודות בתפוקת האור. אם יש עמעום, בוחרים גם עמעם תואם.</li>
+      <li><strong>בודקים את השילוב בפועל.</strong> מבקשים נתוני בדיקה מהיצרן ומאמתים במדידה מתאימה איך תפוקת האור משתנה בזמן, בעוצמה מלאה ובדרגות העמעום שבשימוש. הסימון <bdi>LED</bdi> לבדו אינו מבטיח אור יציב. <a class="ref" href="#sources">[2]</a></li>
+    </ol>
+    <p><strong>ליד מכונה שומרים על המיגון.</strong> אין להסיק ממראה הגלגל שהוא עצר. לפני טיפול, צוות מוסמך עוצר את המכונה, מבודד את מקורות האנרגיה, מונע הפעלה מחדש ומוודא עצירה מלאה לפי נוהל הבטיחות. <a class="ref" href="#sources">[3]</a></p>
+    <p class="small muted"><strong>מה הקשר לקבל ולשינוי המופע שהוזכרו בכיתה?</strong> בדרייברים מסוימים קבל מסייע להחליק תנודות בזרם. בגופי פלואורסצנט ישנים עם שתי נורות השתמשו בהפרש מופע כדי שהאור משתי הנורות לא ייחלש באותו רגע. <a class="ref" href="#sources">[4]</a> <a class="ref" href="#sources">[5]</a></p>
   </div>
 </section>
 
@@ -368,7 +374,10 @@
   <ul>
     <li>צילומי השיעור והנוסחאון מה״ט, פברואר 2026, עמ׳ 19.</li>
     <li><a href="https://download.se.com/files?p_Doc_Ref=Electrical_installation_guide#page=168"><bdi>[1] Schneider Electric · IP / IK</bdi></a></li>
-    <li><a href="https://www.energy.gov/cmei/ssl/flicker-basics"><bdi>[2] U.S. DOE · Flicker Basics</bdi></a></li>
+    <li><a href="https://www.energy.gov/cmei/ssl/flicker-research"><bdi>[2] U.S. DOE · Flicker Research</bdi></a></li>
+    <li><a href="https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm"><bdi>[3] HSE · Maintenance of work equipment</bdi></a></li>
+    <li><a href="https://www.ti.com/lit/ds/symlink/tps922050.pdf#page=17"><bdi>[4] Texas Instruments · TPS922050/1</bdi> · סעיף <bdi>8.2.1.2.3</bdi>, עמ׳ 17</a></li>
+    <li><a href="https://www.st.com/resource/en/application_note/cd00003901.pdf#page=2"><bdi>[5] STMicroelectronics · Electronic fluorescent lamp ballast</bdi> · סעיף <bdi>2.3</bdi>, עמ׳ 2</a></li>
   </ul>
   <p>השאלות והפתרונות משותפים למאגר מה״ט. בשיעור הפרטי מוצגת דרך הכיתה לצד ההבדלים בקריאות הגרף ובעיגול.</p>
 </footer>
@@ -474,7 +483,19 @@
   {
     "q": "האם גם נורת LED עלולה להבהב ולגרום לאפקט סטרובוסקופי?",
     "a": true,
-    "explain": "כן. גם LED עלול להבהב, ודרייבר מתאים חשוב לצמצום התופעה. אור מהבהב עלול לגרום לחלק מסתובב להיראות עומד.",
+    "explain": "כן. תפוקת האור תלויה גם בזרם שמספק הדרייבר. אם הסימון על גלגל מסתובב חוזר לאותו מקום בכל שיא אור, הגלגל עלול להיראות עומד.",
+    "ref": "stroboscopic"
+  },
+  {
+    "q": "האם די בבדיקת גוף תאורה בעוצמה מלאה אם משתמשים בו גם בעמעום?",
+    "a": false,
+    "explain": "לא. העמעום עשוי לשנות את התנודות בתפוקת האור. בוחרים דרייבר ועמעם תואמים ובודקים את השילוב גם בדרגות העמעום שבשימוש.",
+    "ref": "stroboscopic"
+  },
+  {
+    "q": "הגלגל נראה עומד ואין הבהוב נראה לעין. האם זו הוכחה שבטוח לגשת אליו לטיפול?",
+    "a": false,
+    "explain": "לא. מראה עיניים עלול להטעות. שומרים על המיגון. לפני טיפול צוות מוסמך מבודד את מקורות האנרגיה, מונע הפעלה מחדש ומוודא עצירה מלאה לפי הנוהל.",
     "ref": "stroboscopic"
   }
 ]
