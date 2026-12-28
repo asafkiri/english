@@ -132,12 +132,12 @@ link('2026-spring-b-3','515 530',21,r`\begin{gathered}\Delta U_{TR}=\frac{P\cdot
 link('2026-spring-b-7','981 990',21,r`\beta=\sqrt{\frac{N(N+1)\Delta P_{fe}}{\Delta P_{cun}}}`,'לפני התוספת פועל שנאי אחד. במונה יש מכפלה של 1, 2 והפסדי הברזל.');
 link('2026-spring-b-7','898',24,r`\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{\rm Cu}`,'הפסדי הברזל קבועים במודל. רק הפסדי הנחושת מוכפלים בריבוע מקדם העומס.');
 const discharge=r`R=-\frac{t}{C\ln\left(\frac{U_C}{U_0}\right)}`;
-link('2026-spring-a-2','log resistor',16,discharge,'המתח הסופי הוא 50 וולט. כשמחליפים בין המונה והמכנה בלוגריתם, הסימן מתהפך.');
+link('2026-spring-a-2','log resistor',16,discharge,'בתוך הלוגריתם הטבעי מחלקים את מתח הסיום במתח ההתחלתי. המינוס נשאר לפני השבר.');
 link('2026-summer-b-8','formula sub max',16,discharge,'מתח הסיום המסומן בנוסחאון באות C מסומן בפתרון באות f. שניהם מתייחסים ל־50 וולט.');
 link('2025-summer-b-5','rated',16,r`Q'_C=Q_C\left(\frac{U'}{U_n}\right)^2`,'נתון ההספק הדרוש במתח העבודה. מבודדים את ההספק הנקוב ולכן הופכים את היחס בריבוע.');
 link('2026-summer-a-1','ratio over',16,r`Q_C=3U_{ph}^2\,\omega C`,'לאותו קיבול ותדר, היחס בין ההספקים הוא ריבוע היחס בין המתחים על כל קבל.');
 const compensation=r`Q_C=P(\tan\varphi_1-\tan\varphi_2)`;
-for(const [id,cue] of [['2025-summer-b-5','cap'],['2026-spring-a-2','target'],['2026-summer-a-1','target compensation'],['2026-summer-b-6','target']]){
+for(const [id,cue] of [['2025-summer-b-5','cap'],['2026-summer-a-1','target compensation'],['2026-summer-b-6','target']]){
  link(id,cue,16,compensation,'1 מסמן את המצב הקיים ו־2 את הרצוי. ההספק הפעיל כפול כל טנגנס נותן את ההספק התגובתי המתאים.');
 }
 link('2026-spring-b-8','314',16,r`I_C=\frac Q{\sqrt3\,U}`,'מציבים הספק תגובתי בוַאר ומתח שלוב בוולטים לקבלת זרם באמפר.');
@@ -173,7 +173,7 @@ link('2026-summer-b-2','point single',19,light,'זווית הקרן מהאנך �
 const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`;
 for(const [id,cues] of [
  ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],['2025-summer-b-6','loads'],
- ['2026-spring-a-2','ib'],['2026-spring-a-3','load-c load-d'],['2026-spring-a-6','i-load'],
+ ['2026-spring-a-3','load-c load-d'],['2026-spring-a-6','i-load'],
  ['2026-spring-b-1','251 303'],['2026-spring-b-4','193 241'],['2026-spring-b-7','668'],
  ['2026-summer-a-2','ic id ie'],['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
  ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']
@@ -192,7 +192,7 @@ link('2026-spring-a-3','phase-diff balance',8,r`I_0=\frac{U_{\rm high}-U_{\rm lo
 const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
 link('2025-summer-b-1','balanced drop',6,drop,'בדרך הפתרון מזניחים את היגב הקו. נשאר האיבר הכולל את ההתנגדות ואת קוסינוס הזווית.');
 link('2026-summer-b-6','separate dropA dropB dropC',6,drop,'מוציאים את האורך מחוץ לסוגריים. האות g מסמנת את התרומה למטר. כששני כבלים זהים במקביל משתמשים בזרם לכבל אחד.');
-link('2026-spring-a-2','full-pq drop',6,drop,'כופלים ומחלקים במתח השלוב. המכפלות עם קוסינוס וסינוס נותנות את ההספק הפעיל ואת ההספק התגובתי בהתאמה.');
+link('2026-spring-a-2','total-i',6,drop,'סעיף 2.1 · שורת הרשת התלת־מופעית. מציבים את הזרם הכולל ואת ההתנגדות וההיגב השקולים.');
 link('2026-summer-a-2','j',10,r`j=\frac{\Delta U_{a\%}\,U_n}{\sqrt3\,100\,\rho\sum(l_i\cos\varphi_i)}`,'מפל המתח הפעיל באחוזים כפול המתח הנקוב חלקי 100 נותן 11.314 וולט.');
 link('2026-spring-a-1','fmin',7,r`A=\frac{100\,\rho\sum P_i\,l_i}{\Delta U_{a\%}\,U_n^2}`,'שני אחוזים מ־400 וולט הם 8 וולט. לכן במכנה לאחר ההמרה נשארת המכפלה של 400 ב־8.');
 link('2026-summer-a-7','f-drop',7,r`A=\frac{200\,\rho\sum I_{ai}\,l_i}{\Delta U_{a\%}\,U_n}`,'ממירים אחוזים לוולטים. הגורם 200 הוא 2 כפול 100, ואחרי ההמרה נותר 2 עבור הלוך וחזור.');

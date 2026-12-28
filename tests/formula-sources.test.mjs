@@ -81,7 +81,7 @@ for (const [year, paperName, counts, examples] of [
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
   [2026,'spring-b',[27,20,31,18,33,19,32,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
-  [2026,'spring-a',[31,46,28,28,19,27,13,6],
+  [2026,'spring-a',[31,87,28,28,19,27,13,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,41,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
@@ -330,12 +330,40 @@ test('summer B distinguishes both coil settings and reverses the cube before the
   assert.equal(Math.sqrt((6*Math.tan(radians))**2-36).toFixed(2),'19.94');
 });
 
+test('spring 2026 A uses the total line current in the page 6 equation for both cable choices',()=>{
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-a.json',import.meta.url))).find(q=>q.number===2);
+  const eq=raw`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`;
+  const proof=formulaHelp(eq,'2026-spring-a-2');
+  assert.ok(proof.includes(eq));
+  assert.match(proof,/עמ׳ 6 · סעיף 2\.1/);
+  assert.doesNotMatch(solution+proof,/PR\+QX|276200|276600/);
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const p=250500,q=115500*Math.tan(Math.acos(.85))+90000*Math.tan(Math.acos(.82))+33750;
+  const phi=Math.atan2(q,p),i=Math.hypot(p,q)/(Math.sqrt(3)*400);
+  assert.ok(lines.includes(raw`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`));
+  assert.ok(lines.includes(raw`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`));
+  assert.ok(lines.includes(raw`R_L=\frac{R_1}{4}=\frac{115}{34\cdot4\cdot185}`));
+  assert.ok(lines.includes(raw`X_L=\frac{X_1}{4}=\frac{0.1\cdot0.115}{4}`));
+  const substitutions=lines.filter(line=>line.startsWith(raw`\begin{aligned}\Delta U`));
+  assert.equal(substitutions.length,2);
+  for(const [j,n,area,places] of [[0,4,185,4],[1,3,300,3]]){
+    const r=115/(34*n*area),x=.1*.115/n;
+    const drop=Math.sqrt(3)*i*(r*Math.cos(phi)+x*Math.sin(phi));
+    const line=substitutions[j];
+    assert.equal(lines[lines.indexOf(line)-1],eq);
+    for(const value of [i.toFixed(4),r.toFixed(8),String(+x.toFixed(8)),(phi*180/Math.PI).toFixed(5)])
+      assert.ok(line.includes(value),value);
+    assert.ok(lines.includes(raw`\approx${drop.toFixed(places)}\,V`));
+    assert.ok(solution.includes(raw`\approx${(drop/4).toFixed(2)}\%&lt;3\%`));
+  }
+});
+
 test('spring 2026 A ties the discharge limit and tap setting to the correct question',()=>{
-  const eq='R_{max}=\\frac{t}{C\\ln(U_0/50)}';
+  const eq=raw`R=-\frac{t}{C\cdot\ln\!\left(\frac{U_C}{U_0}\right)}`;
   const discharge=formulaHelp(eq,'2026-spring-a-2');
   assert.match(discharge,/תקנה 47/);
-  assert.ok(discharge.includes('\\ln(U_c/U_0)'));
-  assert.ok(discharge.includes('\\ln(U_0/U_c)'));
+  assert.ok(discharge.includes(eq));
+  assert.ok(discharge.includes(raw`\ln\left(\frac{U_C}{U_0}\right)=-\frac{t}{RC}`));
   assert.equal(formulaHelp(eq,'2026-spring-a-3'),'');
   assert.equal(formulaHelp(eq,'2025-spring-a-2'),'');
   const c=20000/(3*2*Math.PI*50*400**2);

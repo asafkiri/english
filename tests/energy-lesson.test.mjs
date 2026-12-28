@@ -90,7 +90,21 @@ for(const id of ids){
         assert.ok(required>60&&required<80&&count===4);
         assert.equal((C*1e6).toFixed(2),'132.63');
       }
-      if(key==='1v')assert.match(rows.at(-1).math[0],/\\cdot100/);
+      if(key==='1v'){
+        const eq=rows.find(r=>r.view==='knappR').math[0];
+        assert.equal(eq,String.raw`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`);
+        assert.ok(parts['ב'].lines.includes(eq));
+        assert.match(rows.find(r=>r.view==='drop').math[0],/481\.17/);
+        assert.match(rows.at(-1).math[0],/\\cdot100/);
+      }
+      if(key==='1f'){
+        assert.match(rows.find(r=>r.view==='oneTrip').math[0],/41\.28.*50/);
+        assert.match(rows.find(r=>r.view==='allFeed').math.at(-1),/165\.12.*200/);
+      }
+      if(key==='1r'){
+        assert.match(rows.find(r=>r.view==='decay').math.join(' '),/R=-\\frac.*186\.47/);
+        assert.match(rows.find(r=>r.view==='example').math.join(' '),/45\.82.*50.*0\.89/);
+      }
       if(key==='2b')assert.equal((rows.map(r=>r.more).join('').match(/<li>/g)||[]).length,9);
       if(key==='2c'){
         const chart={},buttons=[0,1].map(()=>({click(){this.onclick()},setAttribute(){}}));

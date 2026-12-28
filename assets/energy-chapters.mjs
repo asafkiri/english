@@ -48,6 +48,19 @@ const ref=(source,entry)=>({...entry,source});
 const last=(result,entry)=>({...entry,result});
 const fixed=(v,n=2)=>v.toFixed(n);
 const val=(text,re)=>Number(text.match(re)[1]);
+// Locate shared calculations by their leading symbols, independently of how
+// many lines the written answer uses for the previous derivation.
+function equation(lines,prefix){
+  const index=lines.findIndex(line=>line.startsWith(prefix));
+  if(index===-1)throw Error('Missing shared spring 2026 A expression: '+prefix);
+  return index;
+}
+function expression(lines,prefix){
+  const first=equation(lines,prefix);
+  let end=first+1;
+  while(end<lines.length && /^(?:=|\\approx)/.test(lines[end]))end++;
+  return lines.slice(first,end);
+}
 const num=value=>`<bdi dir="ltr">${value}</bdi>`;
 
 // Only the classroom variant is evaluated here. Use the original load rows,
@@ -62,26 +75,26 @@ export function energyData(table,parts) {
   const sum=key=>groups.reduce((s,g)=>s+g[key],0);
   const P=sum('P'),Q=sum('Q'),S=Math.hypot(P,Q),angle=Math.atan2(Q,P);
   const [U,Ib]=a.find(l=>l.startsWith('I_b=')&&l.includes('A')).match(/\\cdot(\d+)\}=([\d.]+)/).slice(1).map(Number);
-  const printed=val(a.find(l=>l.startsWith('=')&&l.endsWith(',A')),/=([\d.]+)\\,A/);
+  const printed=val(expression(a,t`I_b=I_{\max}`).at(-1),/\\approx([\d.]+)\\,A/);
   const [In,n,t2,t3,t5]=b.find(l=>l.startsWith('I_z')).match(/[\d.]+/g).map(Number);
   const Iz=val(b.find(l=>l.startsWith("I'")&&/\d/.test(l)),/\\cdot(\d+)\\cdot/);
-  const [L,rho,,A]=b.find(l=>l.startsWith('R=\\frac')).split('=').at(-1).match(/\d+/g).map(Number);
-  const x=val(b.find(l=>l.startsWith('X=')),/\\frac\{([\d.]+)\\cdot/);
-  const target=val(c.find(l=>l.startsWith('Q_t')),/(0\.\d+)\)/);
-  const [step,f]=c.find(l=>l.startsWith('C=')).match(/\d+/g).map(Number).filter(v=>v>3);
+  const [L,rho,paths,A]=b[equation(b,t`R_L=\frac{R_1}`)].split('=').at(-1).match(/\d+/g).map(Number);
+  const x=val(b[equation(b,t`X_L=\frac{X_1}`)],/\\frac\{([\d.]+)\\cdot/);
+  const target=val(c[equation(c,t`\varphi_2=\cos^{-1}`)],/(0\.\d+)\)/);
+  const [step,f]=c.find(l=>/^C=\\frac\{\d/.test(l)).match(/\d+/g).map(Number).filter(v=>v>3);
   const required=Q-P*Math.tan(Math.acos(target)),count=Math.ceil(required*1000/step);
   const K=t2*t3*t5,R=L/(rho*n*A),X=x*L/1000/n,drop=Math.sqrt(3)*S*1000/(Math.sqrt(3)*U)*(R*Math.cos(angle)+X*Math.sin(angle));
   const C=step/(3*2*Math.PI*f*U**2),peak=U*Math.sqrt(2);
   const resistor=val(c.find(l=>l.startsWith('RC=')),/^RC=(\d+)/);
   if(groups.length!==3 || fixed(S*1000/(Math.sqrt(3)*U))!==fixed(Ib)
     || !a.some(l=>l.includes(fixed(P))&&l.includes(fixed(Q)))
-    || !b.includes('='+fixed(n*Iz*K)+'\\,A') || !c.some(l=>l.includes(fixed(C*1e6)))
-    || !c.some(l=>l.startsWith('Q_{net}')&&l.includes(count+'\\cdot'+step/1000)))
+    || paths!==n || !b.includes('\\approx'+fixed(n*Iz*K)+'\\,A') || !c.some(l=>l.includes(fixed(C*1e6)))
+    || !c.some(l=>l.startsWith(t`Q_{\rm net}\approx`)&&l.includes(count+'\\cdot'+step/1000)))
     throw Error('Review the classroom variant against the updated exam');
   return {groups,P,Q,S,angle,phi:angle*180/Math.PI,U,Ib,printed,In,n,t2,t3,t5,Iz,L,rho,A,x,target,step,f,required,count,K,R,X,drop,C,peak,resistor};
 }
 
-function loads(d){
+function loads(d,a){
   const {groups:g,P,Q,S,phi,U,Ib,In,printed}=d;
   const group=(i,title,note)=>{
     const {n,p,k,eff,eta,pf,P,Q}=g[i];
@@ -97,7 +110,7 @@ function loads(d){
     row('shaft','למה מחלקים בנצילות?','כדי להוציא הספק לציר, המנוע לוקח יותר חשמל בגלל ההפסדים. אם ידוע המוצא, מחלקים בנצילות. את המשמעות של k רואים בשורת המדחסים. הוא מצמצם את העומס לפי הביקוש.',
       t`\eta=\frac{P_{out}}{P_{in}}\quad P_{in}=\frac{P_{out}}{\eta}`,t`P_i=\frac{n_i P_{unit} k_i}{\eta_i}`),
     ref(page(6)+' · הספקים. היחס בין Q ל־P נותן את הטנגנס.',row('pq','ממקדם ההספק לזווית','לכל קבוצה מקדם הספק משלה. מוצאים במעלות את הזווית עם קוסינוס הפוך. אחר כך כופלים את P של אותה קבוצה בטנגנס. המקדם הזה שונה מהנצילות.',
-      t`\varphi_i=\cos^{-1}(\mathrm{pf}_i)`,t`Q_i=P_i\tan\varphi_i`)),
+      ...expression(a,'S='),t`\varphi_i=\cos^{-1}(\mathrm{pf}_i)`,t`Q_i=P_i\tan\varphi_i`)),
     group(0,'מדחסים · קוראים שורה אחת','שלושה מנועים. כופלים בכמות ובמקדם הביקוש, מחלקים בנצילות לפי הכיתה ורק אז מוצאים Q. שומרים במחשבון את הערכים המלאים.'),
     group(1,'משאבות · נסו קודם על הדף','איזה מספר נכנס למכנה? הנצילות. בתוך הקוסינוס ההפוך נכנס מקדם ההספק של המשאבות.'),
     group(2,'מפוחים · בודקים את היחידות','מספר המפוחים מכפיל את ההספק של יחידה אחת. את P רושמים בקילוואט ואת Q בקילו־ואר.'),
@@ -105,8 +118,8 @@ function loads(d){
       t`P\approx${add('P')}`,t`\approx${fixed(P)}\,\mathrm{kW}`,t`Q\approx${add('Q')}`,t`\approx${fixed(Q)}\,\mathrm{kvar}`),
     ref(page(6)+' · הספק מרוכב',row('phasor','שומרים גם את הזווית','במצב מרוכבים ובמעלות מציבים את שני הסכומים. הגודל ייתן את הזרם והזווית תשמש לקנאפ. בדגם fx‑991ES PLUS אפשר להמיר עם '+num('SHIFT → 2 → 3 → =')+'.',
       t`\underline S=P+jQ`,t`\approx${fixed(P,4)}+j${fixed(Q,4)}`,t`\approx${fixed(S,4)}\angle${fixed(phi,3)}^\circ\,\mathrm{kVA}`)),
-    row('current','מהספק מדומה לזרם קו','שלוש קבוצות מאוזנות בחישוב הכיתה. ממירים מקילו־וולט־אמפר לוולט־אמפר. במכנה משתמשים במתח שבין שני מופעים.',
-      t`S\approx${fixed(S,4)}\cdot1000\,\mathrm{VA}`,t`I_b=\frac{S}{\sqrt3\,U}`,t`I_b\approx\frac{${fixed(S*1000,1)}}{\sqrt3\cdot${U}}=${Ib}\,\mathrm A`),
+    ref(page(20)+' · זרם מרבי ברשת תלת־מופעית',row('current','מהספק מדומה לזרם קו','שלוש קבוצות מאוזנות בחישוב הכיתה. ממירים מקילו־וולט־אמפר לוולט־אמפר. במכנה משתמשים במתח שבין שני מופעים.',
+      t`S\approx${fixed(S,4)}\cdot1000\,\mathrm{VA}`,...expression(a,t`I_{\max}=`),t`I_b\approx\frac{${fixed(S*1000,1)}}{\sqrt3\cdot${U}}=${Ib}\,\mathrm A`)),
     last('לפי הכיתה נמשיך עם '+num(Ib+' A')+' ומפסק '+num(In+' A'),
       row('breaker','בוחרים מהרשימה המקורית','הדירוג הקודם קטן מזרם הביקוש. לפי כותרת השאלון משתמשים בהספק הכניסה פעם אחת ומתקבל '+num(printed+' A')+'. שני הזרמים נמצאים בין אותם דירוגים. ב״פתרון מלא״ מופיעה הקריאה המודפסת.',
         t`400 < I_b \le ${In}\,\mathrm A`))
@@ -120,49 +133,48 @@ function heating(d,b){
     ref(cable+'טבלאות 2 ו־3, עמ׳ 381. טבלה 5, עמ׳ 382.',row('factors','שלוש קריאות מהספר','בטבלה 2 פוגשים את שורת טמפרטורת הקרקע בעמודת הבידוד. בטבלה 3 קוראים מתחת להתנגדות התרמית. בטבלה 5 בוחרים את שורת מספר הכבלים ואת עמודת המרווח האפסי. סימוני C בצילום נוספו בכתב יד.',
       t`C_t=C_2\cdot C_3\cdot C_5`,t`=${t2}\cdot${t3}\cdot${fixed(t5)}=${K}`)),
     ref(cable+'תקנה 6(א), עמ׳ 372–373',row('split','הולכים מהמפסק בחזרה לטבלה',num('I<sub>b</sub>')+' הוא זרם העבודה. '+num('I<sub>n</sub>')+' הוא דירוג המפסק. '+num('I<sub>z</sub>')+' הוא הזרם בטבלה לכבל אחד לפני התיקון. בפועל כופלים בארבעה כבלים ובמקדם התיקון. כשמחפשים את הזרם בטבלה מחלקים בשניהם.',
-      b[0],t`I_z\ge\frac{I_n}{n\cdot C_t}`,t`I_z\ge\frac{${In}}{${n}\cdot${K}}\approx${fixed(In/n/K)}\,\mathrm A`)),
+      b[equation(b,'I_b')],t`I_z\ge\frac{I_n}{n\cdot C_t}`,t`I_z\ge\frac{${In}}{${n}\cdot${K}}\approx${fixed(In/n/K)}\,\mathrm A`)),
     ref(cable+'טבלה 90.6, עמ׳ 394 · אלומיניום, מעגל תלת־מופעי',row('table','בוחרים את השורה הראשונה שמספיקה','מחפשים בעמודת הזרם את הערך הראשון שמכסה את הדרישה. רק אז חוזרים באותה שורה לעמודת שטח החתך.')),
     last('לפי העמסה נבחר '+num(A+' mm²')+' לגיד מופע בכל כבל. נשארה בדיקת המתח.',
-      row('verify','עכשיו בודקים בכיוון ההפוך','מחזירים את המקדם ואת מספר הכבלים. בודקים את כל ההזנה מול המפסק. המרווח קטן ולכן שינוי בתנאי ההתקנה מחייב בדיקה מחדש.',
-        t`I'_{z,\Sigma}=n\cdot I_z\cdot C_t`,t`=${n}\cdot${Iz}\cdot${K}\approx${fixed(n*Iz*K)}\,\mathrm A`,t`${Ib}\le${In}\le${fixed(n*Iz*K)}`))
+      row('verify','עכשיו בודקים בכיוון ההפוך','מחזירים את המקדם ואת מספר הכבלים. בודקים את כל ההזנה מול המפסק. כמו בפתרון השאלה, מניחים מפסק מתכוונן ומוודאים שגם זרם השימוט עומד בגבול. המרווח קטן ולכן שינוי בתנאי ההתקנה מחייב בדיקה מחדש.',
+        t`I'_{z,\Sigma}=n\cdot I_z\cdot C_t`,t`=${n}\cdot${Iz}\cdot${K}\approx${fixed(n*Iz*K)}\,\mathrm A`,t`${Ib}\le${In}\le${fixed(n*Iz*K)}`,...expression(b,t`I_2\le`),...expression(b,'I_2='),...expression(b,'1.45'),...expression(b,'650')))
   ];
 }
 
 
-function voltage(d){
-  const {U,Ib,L,A,n,x,rho,R,X,drop,phi,angle}=d;
+function voltage(d,b){
+  const {U,Ib,R,X,drop,phi,angle}=d;
   const r=R*Math.cos(angle),z=X*Math.sin(angle);
   const source=page(6)+' · סעיף 2.1, רשת תלת־מופעית';
   return [
     ref(source,row('limit','תרגמו את הדרישה לוולטים','שלושה אחוזים הם הגבול שנתון בסעיף ב׳. המתח בתחילת הקו הוא המתח בין מופעים.',
       t`\Delta U_{\max}=U\cdot\frac{3}{100}`,t`=${U}\cdot\frac{3}{100}=${U*3/100}\,\mathrm V`)),
-    ref(page(6)+' · ההתנגדות הסגולית של חמרן',row('resistance','התנגדות · כאן עובדים במטרים','החזקה מינוס אחת פירושה הופכי. זהו נתון חשמלי של החמרן. ההתנגדות התרמית של הקרקע כבר שימשה לבחירת המקדם. במקביל יש ארבעה שטחי חתך לכל מופע.',
-      t`\rho_{Al}=${rho}^{-1}=\frac1{${rho}}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,
-      t`R_L=\frac{\rho\cdot L}{n\cdot A}=\frac{(1/${rho})\cdot${L}}{${n}\cdot${A}}`,t`R_L\approx${fixed(R,8)}\,\Omega`)),
+    ref(page(6)+' · חמרן, עמ׳ 8 · התנגדות מצטברת',row('resistance','התנגדות · כאן עובדים במטרים','החזקה מינוס אחת פירושה הופכי. מציבים בנוסחה קטע אחד שאורכו 115 מטרים. אחרי שמצאנו את ההתנגדות למסלול אחד, מחלקים בארבעה מסלולים זהים במקביל.',
+      ...expression(b,t`\rho_`),...expression(b,t`R_\Sigma=`),...expression(b,t`R_1=`),...expression(b,t`R_L=\frac{R_1}`))),
     row('length','היגב · קודם ממירים את האורך','ההיגב בשאלה ניתן לכל קילומטר. מאה וחמישה עשר מטר הם פחות מקילומטר, ולכן התוצאה חייבת להיות קטנה מאחת.',
-      t`L_{km}=\frac{${L}}{1000}=${L/1000}\,\mathrm{km}`),
-    row('reactance','מכבל אחד לארבעה במקביל','מכפילים את ההיגב ליחידת אורך באורך בקילומטרים. בקירוב של הכיתה מחלקים במספר הכבלים הזהים. R ו־X כבר מתייחסים לכל הקו.',
-      t`X_L=\frac{x_0 L_{km}}{n}`,t`=\frac{${x}\cdot${L/1000}}{${n}}=${fixed(X,6)}\,\Omega`),
+      ...expression(b,'l=')),
+    ref(page(13)+' · קו הולכה',row('reactance','מכבל אחד לארבעה במקביל','מכפילים את ההיגב ליחידת אורך באורך בקילומטרים. בקירוב של הכיתה מחלקים במספר הכבלים הזהים. R ו־X כבר מתייחסים לכל הקו.',
+      ...expression(b,'X_l='),...expression(b,'X_1='),...expression(b,t`X_L=\frac{X_1}`))),
     ref(source,row('knappR','קנאפ · קודם תרומת ההתנגדות','בוחרים בנוסחת התלת־מופעי עם שורש שלוש. משתמשים בזווית הכוללת מסעיף א׳ ובמצב מעלות. חשבו תחילה את האיבר עם הקוסינוס.',
-      t`\Delta U=\sqrt3 I(R_L\cos\varphi+X_L\sin\varphi)`,t`R_L\cos\varphi\approx${fixed(R,8)}\cos ${fixed(phi,3)}^\circ`,t`\approx${fixed(r,8)}\,\Omega`)),
+      ...expression(b,t`\Delta U=\sqrt3`),t`R_L\cos\varphi\approx${fixed(R,8)}\cos ${fixed(phi,3)}^\circ`,t`\approx${fixed(r,8)}\,\Omega`)),
     ref(source,row('knappX','עכשיו תרומת ההיגב','אותה זווית בדיוק. הפעם ההיגב מוכפל בסינוס. שני האיברים נמדדים באוהם ולכן אפשר לחבר אותם.',
-      t`X_L\sin\varphi=${fixed(X,6)}\sin ${fixed(phi,3)}^\circ`,t`\approx${fixed(z,8)}\,\Omega`,
+      t`X_L\sin\varphi\approx${fixed(X,6)}\sin ${fixed(phi,3)}^\circ`,t`\approx${fixed(z,8)}\,\Omega`,
       t`${fixed(r,8)}+${fixed(z,8)}\approx${fixed(r+z,8)}\,\Omega`)),
     ref(source,row('drop','מכפילים בזרם העבודה','הזרם הוא זה שחישבנו לפני הפיצוי. המפסק מייצג דירוג ציוד. המקביליות כבר נכללת בנתוני הקו, ובתלת־מופעי אין מכפלה נוספת בשתיים.',
       t`\Delta U\approx\sqrt3\cdot${Ib}\cdot${fixed(r+z,8)}`,t`\approx${fixed(drop,5)}\,\mathrm V`)),
     last('שתי הבדיקות עברו. המפל לפי הכיתה כ־'+num(fixed(drop)+' V')+' מתוך '+num(U*3/100+' V')+' מותרים.',
       ref(source,row('compare','בודקים באחוזים לפני עיגול','מחלקים במתח הנקוב וכופלים במאה. אם היינו מעגלים כבר בשלב הקודם, הספרה האחרונה באחוזים הייתה עלולה להשתנות.',
-        t`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,t`\approx\frac{${fixed(drop,5)}}{${U}}\cdot100`,t`\approx${fixed(drop/U*100,4)}\%\lt3\%`)))
+        b[equation(b,t`\Delta U_{\%}=`)],t`\approx\frac{${fixed(drop,5)}}{${U}}\cdot100`,t`\approx${fixed(drop/U*100,4)}\%\lt3\%`)))
   ];
 }
-function compensation(d){
+function compensation(d,c){
   const {P,Q,phi,target,required,count,step,U}=d,one=step/1000,total=count*one;
   const goal=Math.acos(target)*180/Math.PI,q=Q-total,s=Math.hypot(P,q);
   return [
     ref(page(16)+' · פרק 5',row('before','מה נשאר לרשת לספק?','הקו האופקי מייצג את העבודה של המנועים. הקבלים מספקים חלק מההספק התגובתי במקום הרשת. הזווית שלפני הקיזוז באה מסעיף א׳.',
       t`\varphi_1\approx${fixed(phi,3)}^\circ`,t`\varphi_2=\cos^{-1}(${target})\approx${fixed(goal,3)}^\circ`)),
     ref(page(16)+' · הספק הקבל',row('goal','הפרש הגבהים הוא הפיצוי הדרוש','כופלים את ההספק הפעיל בהפרש הטנגנסים. שימו לב לסדר החיסור, מהמצב הקיים למצב הרצוי.',
-      t`Q_C=P(\tan\varphi_1-\tan\varphi_2)`,t`\approx${fixed(P)}(\tan ${fixed(phi,3)}^\circ-\tan ${fixed(goal,3)}^\circ)`,t`\approx${fixed(required)}\,\mathrm{kvar}`)),
+      ...expression(c,'Q_C=P'),t`\approx${fixed(P)}(\tan ${fixed(phi,3)}^\circ-\tan ${fixed(goal,3)}^\circ)`,t`\approx${fixed(required)}\,\mathrm{kvar}`)),
     row('three','האם שלוש דרגות יספיקו?','מחלקים בהספק של סוללה אחת. אסור לעגל למספר הקרוב אם הוא משאיר חוסר. בדקו את גובה הצלע מול קו היעד.',
       t`N=\frac{Q_C}{Q_{step}}\approx\frac{${fixed(required)}}{${one}}\approx${fixed(required/one,3)}`,t`${count-1}\cdot${one}=${total-one}\lt${fixed(required)}`),
     row('four','מחברים דרגה נוספת','כעת מחסרים מ־Q המקורי את ההספק המותקן בפועל. זה מה שנשאר לרשת לספק כשכל הדרגות מחוברות.',
@@ -179,9 +191,9 @@ function feeds(d,c){
   return [
     ref(common,row('oneFeed','מפרידים בין שתי הזנות','היציאה הבודדת מזינה דרגה אחת. הקו מהלוח הראשי מזין את הלוח כולו. ממירים כל הספק מקילו־ואר לוואר.',
       t`${step/1000}\cdot1000=${step}\,\mathrm{var}`,t`${step*count/1000}\cdot1000=${step*count}\,\mathrm{var}`)),
-    ref(common,row('oneCurrent','זרם דרגה אחת','זהו הזרם הקווי של הסוללה כולה. שלושת הקבלים שבתוכה כבר כלולים בהספק שלה.',c[19],c[20])),
-    ref(bank+'תקנות 44 ו־46(א)',row('oneTrip','מבטח קצר ליציאה','מכפילים ב־1.43 ובוחרים את הדירוג התקני הקרוב מלמעלה. למפסק או למגען קיימת גם דרישת תקנה 44, עם חריג לאבזר שהיצרן ייעד במיוחד לחיבור קבלים.',c[21])),
-    ref(common+' · '+bank+'תקנה 46(א)',row('allFeed','אותו חישוב לקו המשותף','מחשבים לפי הספק כל הדרגות. ברשימת השאלה הדירוג שמתחת לתוצאה קטן מדי. בוחרים לפי הזרם שחושב לפני העיגול.',c[22],c[23])),
+    ref(common,row('oneCurrent','זרם דרגה אחת','זהו הזרם הקווי של הסוללה כולה. שלושת הקבלים שבתוכה כבר כלולים בהספק שלה.',...expression(c,t`I_C=\frac`),...expression(c,t`I_{\rm step}=`))),
+    ref(bank+'תקנות 44 ו־46(א)',row('oneTrip','מבטח קצר ליציאה','מכפילים ב־1.43 ובוחרים את הדירוג התקני הקרוב מלמעלה. למפסק או למגען קיימת גם דרישת תקנה 44, עם חריג לאבזר שהיצרן ייעד במיוחד לחיבור קבלים.',...expression(c,t`1.43\cdot I_{\rm step}`))),
+    ref(common+' · '+bank+'תקנה 46(א)',row('allFeed','אותו חישוב לקו המשותף','מחשבים לפי הספק כל הדרגות. ברשימת השאלה הדירוג שמתחת לתוצאה קטן מדי. בוחרים לפי הזרם שחושב לפני העיגול.',...expression(c,t`I_{\rm bank}=`),...expression(c,t`1.43\cdot I_{\rm bank}`))),
     ref(bank+'תקנה 46(ב) · '+cable+'שיטה ה׳ עמ׳ 397, טבלה 70.3 עמ׳ 385',
       row('smallCable','למה כבל לזרם קטן מדירוג המבטח?','התרגיל משתמש בהיתר מיוחד להזנת קבל. משווים את כושר המוליך לזרם הקבל, ועדיין נדרשת הגנת קצר. בכיתה הניחו חמרן תלת־מופעי, שיטה ה׳, בידוד 70°C ואוויר 35°C, ללא הפחתה נוספת. בודקים קודם יציאה אחת.')),
     last('תנאי הכבלים המקומיים הם הנחת כיתה. בפתרון המלא יש גם דוגמת נחושת בתנאים אחרים.',
@@ -189,23 +201,23 @@ function feeds(d,c){
   ];
 }
 function capacitor(d,c) {
-  const {step,f,U,C,peak,resistor}=d;
+  const {step,U,C,resistor}=d;
   const cap=page(16)+' · פרק 5, סוללת קבלים';
   const discharge=page(16)+' · נגדי פריקה. '+bank+'תקנה 47(א)–(ג)';
   return [
     ref(cap,row('delta','מגדילים דרגה אחת','במשולש כל ענף מחובר בין שני מופעים. הסימון Uₚₕ בנוסחת הקיבול מציין את המתח על קבל אחד. כאן זה מתח הקו. ההספק הוא של סוללה אחת.',
-      t`U_{ph}=${U}\,\mathrm V`,t`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`)),
+      t`U_{ph}=${U}\,\mathrm V`,...expression(c,'Q_C=3'),...expression(c,t`\omega=`))),
     ref(cap,row('single','קיבול של קבל אחד','מציבים תדירות רשת ומשתמשים בהספק בוואר. השלוש במכנה מייצג את שלושת הענפים. אין חלוקה נוספת בשלוש.',
-      t`C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^2}`,c[8],t`C\approx${fixed(C,10)}\,\mathrm F`)),
+      ...expression(c,t`C=\frac{Q_C}`),...expression(c,t`C=\frac{`+step+'}'))),
     row('micro','מפאראד למיקרו־פאראד','לכתיבת התשובה מכפילים במיליון. לחישוב הפריקה שומרים את התוצאה המקורית בפאראד.',
       t`${fixed(C,10)}\cdot10^6\approx${fixed(C*1e6)}\,\mu\mathrm F`,t`C\approx${fixed(C*1e6)}\cdot10^{-6}\,\mathrm F`),
     ref(discharge,row('peak','מה קורה ברגע הניתוק?','הקבל עשוי להישאר טעון. לפי הכיתה מניחים ניתוק בשיא. נגד מקביל נשאר מחובר. לפי ספר הקורס המתח בין ההדקים צריך לרדת ל־50 וולט לכל היותר בתוך דקה.',
-      t`U_0=\sqrt2\cdot U_{ph}`,c[10],t`t=1\cdot60=60\,\mathrm s`)),
+      ...expression(c,'U_0='),t`t=1\cdot60=60\,\mathrm s`)),
     ref(discharge,row('decay','למה מחפשים התנגדות מרבית?','נגד גדול מאט את הפריקה. מציבים את מתח הסיום במונה שבתוך הלוגריתם ואת מתח השיא במכנה. ln של מספר בין אפס לאחת שלילי, ולכן המינוס נותן התנגדות חיובית.',
-      t`R=-\frac{t}{C\cdot\ln(U_C/U_0)}`,t`R_{\max}\approx-\frac{60}{${fixed(C*1e6)}\cdot10^{-6}\ln(50/${fixed(peak)})}`,t`R_{\max}\approx${fixed(-60/C/Math.log(50/peak))}\,\Omega`,c[14])),
+      ...expression(c,'R=-'),...expression(c,t`R_{\max}`))),
     last('הגבול מתייחס לנגד אחד במקביל לכל קבל. יש שלושה זוגות בכל דרגה.',
       ref(discharge,row('example','השלמה מהמאגר · בודקים בחירה אפשרית','הנגד בדוגמה קטן מהגבול. כופלים את R באוהם ב־C בפאראד ומחשבים את המתח לאחר דקה. זו בדיקה בערכים נקובים. יש להביא בחשבון גם סבולות, הספק ודירוג מתח.',
-        t`R=${resistor/1000}\cdot1000=${resistor}\,\Omega`,c[15],c[16],c[11],c[17],c[18])))
+        t`R=${resistor/1000}\cdot1000=${resistor}\,\Omega`,...expression(c,'RC='),...expression(c,'U_C=U_0'),...expression(c,'U_C(60)'),...expression(c,'P_R='))))
   ];
 }
 
