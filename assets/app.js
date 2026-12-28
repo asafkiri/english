@@ -416,8 +416,8 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=51')).guide(article,n,season,term,Number(year),id);
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=33');
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=52')).guide(article,n,season,term,Number(year),id);
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=34');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;
   }
@@ -432,8 +432,9 @@
     const [year, term, season] = id.split('-');
     const track = await recordedQuestion(article);
     if (!article.isConnected) return;
-    const audioVersion = ['2025-spring-b-reform-6','2026-spring-a-4','2026-spring-a-7'].includes(id) ? '?v=2' : '';
-    const parts = [{file:audioUrl('audio/exams/'+id+'.m4a'+audioVersion), title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track}];
+    const revision = catalog.examLessons.find(item => item.id === id)?.revision;
+    const audioVersion = revision ? '?v='+revision : ['2025-spring-b-reform-6','2026-spring-a-4','2026-spring-a-7'].includes(id) ? '?v=2' : '';
+    const parts = [{file:audioUrl('audio/exams/'+id+'.m4a'+audioVersion), title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track, revision}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
     const box = launch.nextElementSibling;
     stopListening = setupPodcast(box, id, parts);
@@ -679,7 +680,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=book4');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=knapp1');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -1753,7 +1754,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=book4').then(m => m.examCatalog())
+    return import('./exams.mjs?v=knapp1').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1933,7 +1934,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=book4').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=knapp1').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;

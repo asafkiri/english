@@ -124,7 +124,6 @@ for(const [id,cue] of [['2025-summer-b-6','shock'],['2026-spring-b-5','610'],['2
 
 // Transformer ratio and correction of the power factor.
 const tap=r`K_x=\frac{U_1(1\pm\frac{n\,a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`;
-link('2026-spring-a-5','tap-ratio inequality n',21,tap,'מורידים ליפופים בצד הראשוני. כל דרגה היא 2.5 חלקי 100, כלומר 0.025. לפני המפלים דרושים 23.900 ק״ו.');
 link('2026-spring-b-3','546 558 607',21,tap,'מתח הדרגה הוא המונה בצד שמאל. כדי לקבל את המתח המשני לפני המפל, מחלקים את מתח ההזנה ביחס ההשנאה.');
 link('2025-summer-b-5','add primary tap5',21,tap,'תחילה מחשבים את היחס הנדרש מהצד הימני. כפל במתח המשני הנקוב נותן את דרגת הראשוני המבוקשת.');
 link('2026-summer-a-8','ratio selection',21,tap,'במתח הזנה קבוע, הגדלת מתח הדרגה הנקוב בצד הראשוני מקטינה את המתח המשני.');

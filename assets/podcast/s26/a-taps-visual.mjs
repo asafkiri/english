@@ -1,57 +1,135 @@
-import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,bars,ground,lens,highlight,vec,polar} from './board.mjs';
+import {mint,sky,gold,pale,dim,lerp,text,dot,path,line,box,arrow,flow,lens,highlight} from './board.mjs';
+import {power} from './a-taps-power.mjs';
+import {sharing} from './a-taps-sharing.mjs';
+import {regulation} from './a-taps-regulation.mjs';
+
 export const sizes=[[700,1536*700/1760]];
-const rects={intro:[5,8,690,188],data:[5,30,690,150],network:[85,219,555,233],A:[87,243,81,84],B:[209,235,72,112],T:[264,219,108,218],C:[359,232,68,114],D:[465,241,166,90],S2:[365,302,230,64],a:[5,502,690,23],b:[5,528,690,23],c:[5,551,690,50]};
-export const marksFor=id=>[[0,highlight(rects[id]||rects.network)]];
-function paper(id,images){const [x,y,w,h]=rects[id]||rects.network;return lens(images[0],...sizes[0],[Math.max(0,x-4),Math.max(0,y-8),Math.min(700-x+4,w+8),Math.min(sizes[0][1]-y+8,h+16)],highlight([x,y,w,h]));}
-function tx(x,y,c){return `<circle cx="${x-16}" cy="${y}" r="25" stroke="${c}" stroke-width="4" fill="none"/><circle cx="${x+16}" cy="${y}" r="25" stroke="${c}" stroke-width="4" fill="none"/>`;}
-function network(scene,t){
- let o=line(40,178,172,178,dim,5)+line(172,97,172,259,sky,5)+line(385,97,385,259,sky,5)+line(172,97,240,97,dim,4)+line(172,259,240,259,dim,4)+tx(281,97,sky)+tx(281,259,sky)+line(322,97,385,97,dim,4)+line(322,259,385,259,dim,4)+line(385,178,662,178,dim,5)+line(385,236,475,236,dim,5)+line(475,236,475,330,dim,5)+line(662,178,662,239,dim,5);
- const names=[['A',40,151],['B',172,75],['C',385,75],['D',662,151]];names.forEach(([s,x,y])=>o+=text(x,y,s,sky,27));
- o+=text(77,112,'163 kV',mint,24)+text(107,165,'1%',pale,22)+text(281,57,'T1',sky,25)+text(281,220,'T2',sky,25)+text(526,165,'10 km',pale,24)+text(572,269,'S₁ = 10+j3',gold,25)+text(472,359,'S₂ = 30+j9',mint,25)+text(281,366,'161/22 kV',sky,24)+text(281,395,'35 MVA · uk=10%',pale,23);
- if(['cd','rx','drop','answer-a'].includes(scene)){
-  o+=arrow(391,178,658,178,gold,t,0,7)+text(542,115,scene==='rx'?'R=2.3 Ω · X=3.5 Ω':scene==='answer-a'?'ΔU = 1.523 kV':scene==='drop'?'ΔU = ?':'רק S₁',gold,26);
- }else if(['parallel','sum','half','same','zt','drop-t'].includes(scene)){
-  o+=arrow(180,97,238,97,mint,t,0,5)+arrow(323,97,380,97,mint,t,.2,5)+arrow(180,259,238,259,mint,t,.4,5)+arrow(323,259,380,259,mint,t,.6,5)+text(282,143,scene==='sum'?'ΣS = 40+j12':scene==='half'||scene==='same'?'20+j6 MVA':scene==='zt'?'Z = 1.383 Ω':scene==='drop-t'?'ΔU = 0.377 kV':'שנאים זהים',mint,25);
-  if(scene==='half'||scene==='same')o+=text(282,307,'20+j6 MVA',mint,25);
- }else if(['back','back-c','back-t'].includes(scene)){
-  o+=arrow(658,355,389,355,gold,t,0,5)+text(571,322,'22 kV',gold,26)+text(519,396,'+ 1.523',gold,23);
-  if(scene!=='back')o+=text(383,132,'23.523',mint,25);
-  if(scene==='back-t')o+=text(282,174,'23.900 kV',gold,29);
- }else if(scene==='ub'||scene==='u0')o+=arrow(41,178,170,178,gold,t)+text(159,307,'161.37 kV',gold,23)+(scene==='u0'?text(282,174,'U₀ = ?',mint,31):'');
- else o+=arrow(44,178,170,178,mint,t,0,5)+arrow(390,178,657,178,gold,t,.6,5)+arrow(475,241,475,327,mint,t,1,5);
- return o;
+const rects={
+ network:[85,219,555,233],A:[87,243,81,84],B:[210,233,81,120],T:[211,216,171,225],
+ C:[355,230,54,115],D:[466,242,157,84],S2:[365,303,213,66],rx:[225,157,466,29],
+ CD:[358,247,180,44],rated:[258,355,127,88],step:[464,104,227,29],
+ a:[82,502,592,28],b:[326,530,347,24],c:[38,555,637,50]
+};
+export const marksFor=id=>[[0,highlight(rects[id])]];
+function paper(id,images){
+ const [x,y,w,h]=rects[id];
+ // Keep the surrounding drawing or the adjacent lines visible for context.
+ const crop={a:[61,460,628,96],b:[200,478,495,119],c:[15,505,680,105],
+  D:[348,215,294,160],A:[72,212,248,148],rated:[202,288,277,166],T:[143,200,404,249],
+  rx:[191,94,509,126]}[id]||[x-5,y-8,w+10,h+16];
+ return lens(images[0],...sizes[0],crop,highlight(rects[id]));
 }
-function turns(scene,t){
- const n=scene==='tap3'?3:scene==='tap4'?4:scene==='tap0'?0:4;const k=1-.025*n;
- let o=box(85,72,550,250,'#16384a',dim)+box(305,95,110,204,'#28475d',dim);
- const turns=40-n;
- for(let i=0;i<40;i++){let y=105+i*4.9;o+=line(160,y,280,y,i<turns?gold:dim,i<turns?2.7:1.6);}
- for(let i=0;i<12;i++){let y=115+i*16;o+=line(440,y,555,y,sky,5);}
- o+=text(218,48,'ראשוני',gold,30)+text(499,48,'משני',sky,30)+text(219,348,(k*100).toFixed(1)+'% N₁',gold,29)+text(497,348,'N₂ קבוע',sky,29);
- return o+text(360,399,scene==='tap0'?'יחס 161/22':scene==='tap3'?'3 × 2.5%':scene==='tap4'?'4 × 2.5%':'פחות ליפופים בראשוני → יותר מתח במשני',mint,26);
-}
-function compare(n,t){const U0=161.37*22/161/(1-.025*n),dt=.10*22**2/35*6/22,dc=33.5/22,U=[U0,U0-dt,U0-dt-dc],X=[156,360,565],y=v=>350-(v-20)*52;let o=line(48,y(22),680,y(22),pink,3,'stroke-dasharray="8 8"')+text(62,y(22)-14,'22 kV',pink,23)+text(360,45,n+' דרגות',gold,35);for(let i=0;i<3;i++){if(i)o+=arrow(X[i-1],y(U[i-1]),X[i],y(U[i]),mint,t,i*.4,4);o+=dot(X[i],y(U[i]),i===2?(U[i]>=22?mint:pink):sky,10)+text(X[i],y(U[i])-20,U[i].toFixed(3),pale,27)+text(X[i],389,['U₀','C','D'][i],sky,25);}return o+text(565, y(U[2])+39,U[2]>=22?'מעל היעד':'מתחת ליעד',U[2]>=22?mint:pink,24);}
-function backwards(scene,t){
- const active=scene==='back'?1:scene==='back-c'?2:3;
- let o=text(360,45,'חוזרים מהצרכן אל המקור',mint,31)+line(110,207,610,207,dim,4);
- const parts=[['D','22.000 kV',610],['C','23.523 kV',360],['U₀','23.900 kV',110]];
- for(let i=0;i<active;i++){const [label,value,x]=parts[i];o+=dot(x,207,i===0?gold:mint,12)+text(x,178,label,sky,32)+text(x,267,value,pale,29);if(i)o+=arrow(parts[i-1][2]-15,207,x+15,207,gold,t,i*.5,6)+text((parts[i-1][2]+x)/2,135,i===1?'+1.523 kV':'+0.377 kV',gold,24);}
- return o+text(360,382,'מוסיפים את המפלים · לא מחסרים',mint,28);
-}
-export function drawTaps(scene,t,images){
- if(['back','back-c','back-t'].includes(scene))return backwards(scene,t);
- if(scene.startsWith('paper:'))return paper(scene.slice(6),images);
- if(scene.startsWith('tap'))return turns(scene,t);
- if(scene.startsWith('check'))return compare(+scene.at(-1),t);
- if(scene==='pq')return text(360,56,'S₁ = 10+j3 MVA',gold,38)+bars([['P','10 MW',10,sky],['Q','3 MVAr',3,mint]],t,10).replace(/^/,'<g transform="translate(0 95) scale(1 .72)">')+'</g>';
- if(scene==='zt-parts'||scene==='zt-triangle'){
-  const approx=scene==='zt-triangle',theta=approx?Math.PI/2:(36+25*lerp(t,0,4))*Math.PI/180;
-  const x=109+254*Math.cos(theta),y=335-254*Math.sin(theta);
-  const tri=line(109,335,x,335,sky,6)+line(x,335,x,y,mint,6)+arrow(109,335,x,y,gold,60,0,4);
-  const labels=approx?'בקירוב ההיגבי':'המחשה בלבד · הזווית אינה נתונה';
-  return tri+text(360,43,labels,pale,26)+text(500,120,'|Z| ≈ 1.383 Ω',gold,35)+text(500,211,approx?'R ≈ 0':'R = ?',sky,34)+text(500,302,approx?'X ≈ 1.383 Ω':'X = ?',mint,34)+text(360,403,approx?'Z ≈ jX':'Z = R + jX',pale,28);
+const ink='#113049';
+function endVoltage(scene,t){
+ const slope=scene==='slope'||scene==='recap-drop';
+ const k=slope?lerp(t,0,1.65):0;
+ const y=142+108*k;
+ const v=scene==='recap-drop'?'≈ 20.48 kV':'? kV';
+ let out=text(360,42,'מה יימדד בשני קצות הקו?',pale,31)
+    +line(105,142,610,142,dim,3,'stroke-dasharray="9 10"')
+    +flow('M105 142L610 '+y,t,sky);
+ for(const [x,h,label,value,c] of [[105,142,'C','22 kV',mint],[610,y,'D',v,gold]]){
+  out+=dot(x,h,c,11)+text(x,h-28,label,c,31)+line(x,h+13,x,h+36,c,4)
+    +box(x-94,h+36,188,70,ink,c)+text(x,h+82,value,c,value.length>9?25:31);
  }
- if(scene==='both')return bars([['דרגה 0','20.151 kV',20.151,pink],['דרגה 3','21.939 kV',21.939,pink],['דרגה 4','22.601 kV',22.601,mint],['יעד','22.000 kV',22,gold]],t,25);
- if(scene==='summary')return text(360,59,'סיכום · מפל מתח ושנאים',mint,32)+text(360,156,'ΔUCD = 1.523 kV',gold,37)+text(360,250,'ΔUT = 0.377 kV',sky,37)+text(360,340,'4 צעדים → 22.60 kV',mint,37);
- return network(scene,t);
+ out+=text(356,112,'10 km',sky,29);
+ if(slope)out+=arrow(493,141,493,141+82*k,gold,t,0,4)+text(426,264,'ΔU',gold,31);
+ return out+text(360,404,'דוגמה · מכוונים את המתח ביציאה מהשנאים',pale,26);
+}
+
+function route(scene,t){
+ const meter=['meter','split-question','total-i'].includes(scene);
+ const local=['network','route','branch','junction','split-question'].includes(scene);
+ const col=local?mint:dim;
+ let out=text(360,42,meter?'מד זרם במופע אחד של הקו':scene==='branch'?'הסתעפות לצרכן המקומי':local?'מהמקור לשני הצרכנים':'בקטע הנבדק עובר זרם הצרכן הראשון',pale,30);
+ out+=flow('M22 188H126',t,sky)+line(126,126,126,260,sky,7)+line(350,126,350,260,mint,7);
+ for(const [i,y] of [130,256].entries()){
+  out+=flow('M126 '+y+'H196',t,sky)+flow('M280 '+y+'H350',t,mint);
+  for(const x of [223,253])out+='<circle cx="'+x+'" cy="'+y+'" r="27" fill="none" stroke="'+sky+'" stroke-width="5"/>';
+  out+=text(238,y+(i?62:-42),i?'T₂':'T₁',sky,29);
+ }
+ out+=text(36,163,'A',sky)+text(126,101,'B',sky)+text(350,101,'C',mint)+text(648,101,'D',gold)
+   +flow('M350 130H648V211',t,gold)+arrow(648,211,648,230,gold,60,0,6)
+   +text(570,272,'S₁ = 10 + j3',gold,30)
+   +(local?flow('M350 256H403V317',t,col):path('M350 256H403V317',dim,5))
+   +arrow(403,317,403,336,col,60,0,5)+text(477,377,'S₂ = 30 + j9',col,30)
+   +text(141,380,'MVA',pale,26);
+ for(const y of [130,256])out+=dot(350,y,mint,10);
+ if(meter){
+  out+=dot(497,130,gold,39)+dot(497,130,ink,34)+text(497,142,'A',gold,34)
+    +text(491,211,scene==='total-i'?'273.987 A':scene==='split-question'?'I₁  ÷  2  ?':'I = I₁',gold,32);
+ }else out+=text(505,102,'10 km',gold,28)+arrow(419,166,589,166,gold,t,0,5);
+ if(scene==='junction'||scene==='branch')out+=arrow(363,279,363,334,mint,t,.15,5);
+ return out;
+}
+
+function units(scene,t){
+ const xPart=scene.startsWith('x'),done=!scene.endsWith('-input');
+ const c=xPart?mint:sky;
+ let out=text(360,44,xPart?'היגב לאורך כל הקו':'התנגדות לאורך כל הקו',pale,31)
+  +text(360,113,xPart?'X₀ = 0.35 Ω/km':'R₀ = 0.23 Ω/km',c,37)
+  +line(60,208,660,208,dim,5)+text(53,175,'C',gold)+text(667,175,'D',gold);
+ for(let i=0;i<10;i++){
+  const w=56*lerp(t,i*.16,.29);
+  out+=box(62+i*60,187,56,42,ink,dim,5)+box(62+i*60,187,w,42,c,'none',5);
+ }
+ out+=text(360,272,'10 × 1 km',pale,29);
+ return out+text(360,367,(xPart?'0.35 × 10':'0.23 × 10')+(done?(xPart?' = 3.5 Ω':' = 2.3 Ω'):' = ?'),c,40);
+}
+
+function pages(id,t){
+ if(id==='plan'){
+  let out='';
+  for(const [i,x] of [22,374].entries()){
+   const c=i?mint:sky;
+   out+=box(x,45,323,336,ink,c,18)+text(x+161,105,i?'נוסחאון מה״ט':'שאלון 90624',c,31)
+     +text(x+161,192,'6',pale,68)+line(x+44,219,x+276,219,c,3)
+     +text(x+161,278,i?'סעיף 2.1':'איור 5',c,31)
+     +text(x+161,336,i?'נוסחת קנאפ':'רשת ונתונים',pale,28);
+  }
+  return out+arrow(193,9,193,42,sky,t,0,5)+arrow(535,9,535,42,mint,t,.7,5);
+ }
+ return box(44,17,632,396,'#f5f9ff',sky,12)+text(360,76,'עמוד 6 בנוסחאון','#163850',35)
+  +text(360,131,'סעיף 2.1 · למטה מימין','#284461',30)+line(73,166,647,166,dim,2)
+  +text(476,230,'רשת חד־מופעית','#46596d',28)+text(162,230,'2 · I','#46596d',31)
+  +box(67,273,586*lerp(t,.3,1.45),94,'#a4efdb','none',10)
+  +text(476,331,'רשת תלת־מופעית','#045853',30)+text(162,331,'√3 · I','#045853',32);
+}
+
+const stages=['formula','term-i','term-r','term-x','place-i','place-r','place-x','calculate'];
+function terms(scene,t){
+ const stage=stages.indexOf(scene),focus=stage===0||stage===7?-1:(stage-1)%3;
+ let out=text(360,49,'נוסחת קנאפ · רשת תלת־מופעית',pale,31)
+   +text(132,111,'ΔU =',pale,34)+text(223,194,'· (',pale,40)+text(454,193,'+',pale,35)+text(689,195,')',pale,40);
+ const data=[
+   [111,181,'√3 · I','√3 × 273.987','זרם הקו',gold],
+   [341,185,'Rʟ · cos φ','2.3 × 10/√109','התנגדות',sky],
+   [572,185,'Xʟ · sin φ','3.5 × 3/√109','היגב',mint]
+ ];
+ for(const [j,[x,w,part,value,label,c]] of data.entries()){
+  const accent=focus===j||focus<0?c:pale;
+  out+=box(x-w/2,142,w,80,ink,accent)+text(x,192,part,accent,29);
+  if(stage>=4+j)out+=arrow(x,231,x,274,c,stage===4+j?t:60,0,5)+text(x,313,value,c,26);
+  else if(stage>=1+j)out+=arrow(x,231,x,274,c,stage===1+j?t:60,0,5)+text(x,313,label,c,27);
+ }
+ return out+path('M247 350v11h415v-11',dim,3)+text(456,405,'מחברים בתוך הסוגריים',pale,25);
+}
+function result(scene,t){
+ const kv=scene==='answer-a';
+ return text(360,51,'מפל המתח לאורך עשרה קילומטרים',pale,30)
+   +text(80,129,'C',mint)+text(640,129,'D',gold)+flow('M80 158H640',t,sky)
+   +dot(80,158,mint,11)+dot(640,158,gold,11)+text(360,124,'ΔU',gold,35)
+   +text(360,239,'≈ 1522.727 V',gold,41)+arrow(360,260,360,332,mint,t,0,5)
+   +text(443,303,'÷ 1000',pale,29)+text(360,392,kv?'≈ 1.523 kV':'? kV',mint,41);
+}
+
+export function drawTaps(scene,t,images){
+ if(scene.startsWith('paper:'))return paper(scene.slice(6),images);
+ if(['target','end-point','slope','recap-drop'].includes(scene))return endVoltage(scene,t);
+ if(['route','network','cd','branch','junction','meter','only','split-question','total-i'].includes(scene))return route(scene,t);
+ if(['r-input','x-input','r','x'].includes(scene))return units(scene,t);
+ if(scene==='plan'||scene==='locate')return pages(scene,t);
+ if(stages.includes(scene))return terms(scene,t);
+ if(scene==='volts'||scene==='answer-a')return result(scene,t);
+ return power(scene,t)||sharing(scene,t)||regulation(scene,t);
 }
