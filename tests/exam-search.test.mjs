@@ -145,19 +145,20 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   assert.equal(await examPage(['book-organization', 'invalid']), null);
   const layout = read('content/exams/book-organization/layout.json');
   // Use the opening page of each chapter or appendix in the printed edition.
-  assert.deepEqual(layout.top.map(row => row[0]), [174, 199, 214, 112, 128, 135, 154]);
-  assert.deepEqual(layout.top.map(row => row[3]), ['blue', 'blue', 'blue', 'green', 'green', 'green', 'green']);
+  assert.deepEqual(layout.top.map(row => row[0]), [174, 199, 214, 112, 128, 154]);
+  assert.deepEqual(layout.top.map(row => row[3]), ['blue', 'blue', 'blue', 'green', 'green', 'green']);
   assert.deepEqual(layout.side.map(row => row[3]), ['pink', 'pink', 'yellow', 'yellow', 'yellow']);
   assert.deepEqual(layout.side[2], [380, 'מקדמי', 'תיקון', 'yellow']);
   assert.deepEqual(layout.side[3], [384, 'טבלאות', 'העמסה Iz', 'yellow']);
   assert.deepEqual(layout.side.map(row => row[0]), [372, 375, 380, 384, 397]);
-  assert.deepEqual(layout.cover.map(card => card.rows.map(row => row[0])), [[300, 319], [241, 271], [401, 410], [471, 484]]);
-  assert.deepEqual(layout.cover.map(card => card.position), ['below-title', 'left', 'right', 'right']);
-  assert.deepEqual(layout.cover.map(card => card.color), ['blue', 'pink', 'blue', 'blue']);
-  assert.match(page.html, /7 סימניות למעלה, 5 משמאל ו-4 פתקים כפולים/);
+  assert.deepEqual(layout.cover.map(card => card.rows.map(row => row[0])), [[135], [300, 319], [241, 271], [401, 410], [471, 484]]);
+  assert.deepEqual(layout.cover.map(card => card.position), ['top-left', 'below-title', 'below-title-left', 'right', 'right']);
+  assert.deepEqual(layout.cover.map(card => card.color), ['green', 'blue', 'pink', 'blue', 'blue']);
+  assert.match(page.html, /6 סימניות למעלה ו־5 משמאל/);
   assert.match(page.html, /הגנה בפני חישמול · 135[^]*לולאת תקלה/);
-  assert.deepEqual(layout.shortcut, {position: 'top-left', color: 'pink', row: [138, 'גדלי מפסקים']});
-  assert.match(page.html, /למעלה משמאל[^]*גדלי מפסקים 138[^]*הפתק הכחול של גנרטורים[^]*אופיין L בלבד/);
+  assert.deepEqual(layout.shortcut, {position: 'left', color: 'pink', row: [138, 'גדלי מפסקים']});
+  assert.match(page.html, /למעלה משמאל[^]*הגנה בפני חישמול״ \(135\) ומתחתיו[^]*גדלי מפסקים״ \(138\)/);
+  assert.match(page.html, /גנרטורים \(300\) ואתר בנייה \(319\)\. משמאלו[^]*התקנת מוליכים \(241\) וכבלים במתח נמוך \(271\)[^]*אופיין L בלבד/);
   assert.match(page.html, /מעגלים סופיים · 174[^]*מנועים וקבלים/);
   assert.match(page.html, /טבלאות העמסה[^]*384[^]*70°C[^]*90°C/);
   assert.doesNotMatch(page.html, /(?:^|\D)(?:137|180|193|204|230|248|267|278|306|382|390|394)\b|90\.6|70\.6/);
@@ -166,7 +167,7 @@ test('book organization is a dedicated resource in both bank indexes', async () 
   assert.equal(new Set(pages).size, pages.length);
   await import('../assets/search.js');
   const metadata = read('content/catalog.json');
-  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות', 'סימניית מקדמי תיקון', 'סימניית טבלאות העמסה', 'סימניית שיטות התקנה', 'סימניית לולאת תקלה', 'סימניית גדלי מבטחים', 'סימניית גדלי מפסקים', 'סימניית מעגלים סופיים', 'סימניית גנרטורים', 'סידור סימניות לפי צבעים']) {
+  for (const query of ['סימניות', 'סידור ספר תקנות החשמל', 'סימניות דביקות', 'סימניית מקדמי תיקון', 'סימניית טבלאות העמסה', 'סימניית שיטות התקנה', 'סימניית לולאת תקלה', 'סימניית הגנה בפני חשמול', 'סימניית גדלי מבטחים', 'סימניית גדלי מפסקים', 'סימניית התקנת מוליכים', 'סימניית כבלים במתח נמוך', 'סימניית מעגלים סופיים', 'סימניית גנרטורים', 'סידור סימניות לפי צבעים']) {
     assert.equal(globalThis.studySearch.destinations(query, metadata.topics, catalog, metadata.examLessons, metadata.examResources)[0]?.href, '#/exams/book-organization');
   }
 });

@@ -65,11 +65,20 @@ def tab(c, x, y, w, h, t, edge=None):
         label(c, x+w/2, y+h*.41, s, h*.27, w*.92)
     label(c, x+w/2, y+h*.875, n, h*.32, w*.87)
 
-def pair(c, x, y, w, h, card, edge=None):
-    rect(c, x, y, w, h, colors[card['color']], edge)
+def cover_note(c, x, y, card):
+    rows = card['rows']
+    w, h = 350, 76 if len(rows) == 1 else 90
+    rect(c,x+3,y+4,w,h,'#d8d5ce',radius=2)
+    rect(c,x,y,w,h,colors[card['color']])
+    if len(rows) == 1:
+        n, title = rows[0]
+        line(c,x+90,y+10,x+90,y+66,'#99546b' if card['color'] == 'pink' else '#71866d',1)
+        label(c,x+45,y+50,n,36,78)
+        label(c,x+335,y+49,title,31,230,'r')
+        return
     line(c, x+w*.24, y+h*.12, x+w*.24, y+h*.88, '#71866d', max(.35, h*.008))
     line(c, x+w*.28, y+h*.5, x+w*.96, y+h*.5, '#71866d', max(.35, h*.008))
-    for i, (n, s) in enumerate(card['rows']):
+    for i, (n, s) in enumerate(rows):
         label(c, x+w*.12, y+h*(.37+i*.48), n, h*.32, w*.21)
         label(c, x+w*.96, y+h*(.365+i*.48), s, h*.29, w*.68, 'r')
 
@@ -97,25 +106,17 @@ def diagram():
         rect(c,bx,by,bw,bh,'#f8f4ec','#b7bdc4',7)
         rect(c,bx+bw-21,by,bw*.026,bh,'#243e55')
         rect(c,bx+1,by+1,8,bh-2,'#e7ded0')
-        # Reserve the top-left slot for the single breaker shortcut.
-        positions = {'top-left': (183, 192), 'left': (183, 295), 'right': (562, 185), 'below-title': (562, 755)}
-        for card in data['cover']:
+        positions = {'top-left': (183, 192), 'left': (183, 302), 'right': (562, 185),
+                     'below-title-left': (183, 755), 'below-title': (562, 755)}
+        shortcut = data['shortcut']
+        for card in [*data['cover'], {**shortcut, 'rows': [shortcut['row']]}]:
             slot = card['position']
             x, y = positions[slot]
             positions[slot] = (x, y + 110)
-            rect(c,x+3,y+4,350,90,'#d8d5ce',radius=2)
-            pair(c,x,y,350,90,card)
+            cover_note(c,x,y,card)
         label(c,bx+bw/2,562,'חוק ותקנות בנושא',37,660,color='#334e63')
         label(c,bx+bw/2,666,'חשמל',105,680,color='#203e57')
         line(c,bx+170,702,bx+bw-170,702,'#aab9c0',2)
-        shortcut = data['shortcut']
-        n, title = shortcut['row']
-        x, y = positions[shortcut['position']]
-        rect(c,x+3,y+4,350,76,'#d8d5ce',radius=2)
-        rect(c,x,y,350,76,colors[shortcut['color']])
-        line(c,x+90,y+10,x+90,y+66,'#99546b',1)
-        label(c,x+45,y+50,n,36,78)
-        label(c,x+335,y+49,title,31,230,'r')
         c.save()
         with fitz.open(source) as doc:
             doc[0].get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False).save(DIR/'book-layout.png')
