@@ -5,7 +5,7 @@ import katex from '../assets/katex/katex.min.js';
 const file=p=>new URL('../'+p,import.meta.url);
 const bank=JSON.parse(readFileSync(file('content/exams/2026/spring-a.json')));
 const catalog=JSON.parse(readFileSync(file('content/catalog.json')));
-for(const [n,name,end] of [[1,'road-a',1629.275],[2,'energy-a',1054.06],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',1667.843],[6,'short-a',1110.657],[7,'kelvin-a',1560.636],[8,'regulations-a',1178.296]]){
+for(const [n,name,end] of [[1,'road-a',1629.275],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',1667.843],[6,'short-a',1110.657],[7,'kelvin-a',1560.636],[8,'regulations-a',1178.296]]){
  test('Spring A 2026 · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-spring-a-'+n).length,1);
@@ -32,6 +32,13 @@ test('independent optical and electrical calculations',()=>{
  assert.ok(315000/(58*400*2.5)/400*100<2);
  const P=250.5,Q=115.5*Math.tan(Math.acos(.85))+90*Math.tan(Math.acos(.82))+45*Math.tan(Math.acos(.8));
  assert.equal((Math.hypot(P,Q)*1000/Math.sqrt(3)/400).toFixed(2),'435.47');
+ const I=Math.hypot(P,Q)*1000/(Math.sqrt(3)*400),phi=Math.atan(Q/P);
+ for(const [runs,area,result,pct] of [[4,185,'4.07','1.02'],[3,300,'3.96','0.99']]){
+   const R=115/(34*area*runs),X=.1*.115/runs;
+   const drop=Math.sqrt(3)*I*(R*Math.cos(phi)+X*Math.sin(phi));
+   assert.equal(drop.toFixed(2),result);
+   assert.equal((drop/400*100).toFixed(2),pct);
+ }
  assert.equal((4*219*.91*1.05*.60).toFixed(2),'502.21');
  assert.equal(Math.ceil((Q-P*Math.tan(Math.acos(.92)))/20),4);
  const C=20000/(3*2*Math.PI*50*400**2);
@@ -72,4 +79,24 @@ test('Spring A questions 7–8 · independent numeric checkpoints',()=>{
  assert.equal(min.toFixed(2),'113.95');
  assert.equal((76*95/5000)**2<3,true);assert.equal((76*120/5000)**2>=3,true);
  assert.equal(Math.max(25,70,35,25),70);
+});
+
+test('Spring A Q2 · recorded total line current and equivalent impedances stay together',async()=>{
+ const {rows,sections}=await import('../assets/podcast/s26/energy-a.mjs');
+ const cue=id=>rows.find(r=>r[1]===id);
+ const eq=[...bank[1].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
+ const expression=id=>{const [lo,hi=lo]=cue(id)[4].split(':').map(Number);return eq.slice(lo,hi+1).join(' ')};
+ assert.deepEqual(sections.map(([key])=>cue(key)[0]),[0,108.73,372.43,725.32,891.18,948.45]);
+ const printed=String.raw`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`;
+ for(const key of ['locate','formula','terms','which-i','once','cos','sin']){
+   assert.equal(cue(key)[5].page,6);
+   assert.equal(expression(key),printed);
+ }
+ assert.match(expression('total-i'),/435\.4714/);
+ assert.ok(expression('r').includes(String.raw`\frac{R_1}{4}`));
+ assert.ok(expression('x').includes(String.raw`\frac{X_1}{4}`));
+ assert.match(expression('close'),/435\.4714.*0\.00457075.*cos.*0\.002875.*sin/);
+ assert.match(expression('result'),/1\.02/);
+ assert.ok(cue('close')[0]<cue('drop')[0]&&cue('drop')[0]<cue('result')[0]);
+ assert.ok(rows.every(row=>row[1]!=='full-pq'));
 });
