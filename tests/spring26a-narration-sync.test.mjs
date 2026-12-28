@@ -40,13 +40,37 @@ test('Spring A Q4: capacitance, healthy voltages, current magnitude and directio
   assert.match(at(coil,606).formula,/2\\pi f/);
 });
 
-test('Spring A Q5: avoid treating the approximation as a known property',()=>{
-  assert.equal(at(taps,790).id,'short-voltage');
-  assert.match(at(taps,803).frame,/R = \?/);
-  assert.doesNotMatch(at(taps,813).paused,/R ≈ 0/);
-  assert.match(at(taps,827).frame,/R ≈ 0/);
-  assert.doesNotMatch(at(taps,889).paused,/0\.377/);
-  assert.match(at(taps,921).frame,/0\.377/);
+test('Spring A Q5: the line uses the full current and the three-phase law from §2.1',()=>{
+  assert.equal(at(taps,232).formula,'9');
+  assert.equal(at(taps,235).formula,'9:10');
+  assert.match(at(taps,235).frame,/273\.987 A/);
+  assert.equal(at(taps,299).formula,'14');
+  assert.equal(at(taps,319).formula,'15');
+  assert.equal(at(taps,340).formula,'16:17');
+  assert.equal(at(taps,345).id,'ask-b');
+  for(const [,,title,,f,ref] of taps.rows){
+    if(['14','15','16','16:17','17'].includes(f)){
+      assert.equal(ref.page,6,title);
+      assert.match(ref.detail,/2\.1/);
+    }
+    assert.notEqual(ref?.page,7);
+  }
+});
+
+test('Spring A Q5: the approximation follows the missing resistance, then the transformer voltage drop',()=>{
+  assert.equal(at(taps,421).id,'magnitude');
+  assert.match(at(taps,428).frame,/R = \?/);
+  assert.doesNotMatch(at(taps,433).paused,/R ≈ 0/);
+  assert.match(at(taps,438).frame,/R ≈ 0/);
+  assert.equal(at(taps,459).formula,'29');
+  assert.doesNotMatch(at(taps,489).paused,/0\.377/);
+  assert.match(at(taps,491).frame,/0\.377/);
+  assert.equal(at(taps,539).id,'ask-c');
+  assert.equal(at(taps,662).formula,'39');
+  assert.equal(at(taps,796).formula,'52');
+  assert.equal(at(taps,814).formula,'56');
+  assert.equal(at(taps,843).formula,null);
+  assert.equal(at(taps,854).formula,'57');
 });
 
 test('Spring A Q6: current per phase, then tray, then each correction and cable selection',()=>{

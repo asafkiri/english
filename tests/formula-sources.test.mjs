@@ -81,7 +81,7 @@ for (const [year, paperName, counts, examples] of [
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
   [2026,'spring-b',[27,20,31,18,33,19,32,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
-  [2026,'spring-a',[31,87,28,28,19,27,13,6],
+  [2026,'spring-a',[31,87,28,28,58,27,13,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,41,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
@@ -370,10 +370,39 @@ test('spring 2026 A ties the discharge limit and tap setting to the correct ques
   const peak=Math.SQRT2*400;
   assert.equal((60/(c*Math.log(peak/50))/1000).toFixed(2),'186.47');
   assert.ok(peak*Math.exp(-60/(180000*c))<50);
-  const taps=formulaHelp('U_0(n)=\\frac{22.051}{1-0.025n}\\ge23.900','2026-spring-a-5');
+  const taps=formulaHelp(raw`\frac{161}{22}(1-0.025n)\le K_{x,\max}`,'2026-spring-a-5');
   assert.match(taps,/3\.095/);
   const atLoad=n=>161.37*22/161/(1-.025*n)-1.900;
   assert.ok(atLoad(3)<22 && atLoad(4)>=22);
+});
+
+test('spring 2026 A Q5 separates page 6 line current from the two page 21 transformer expressions',()=>{
+  const id='2026-spring-a-5';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-a.json',import.meta.url))).find(q=>q.number===5);
+  const [,line,transformers,taps]=solution.split('<details class="worked-part">');
+  const eq=raw`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`;
+  const proof=formulaHelp(eq,id);
+  assert.ok(line.includes(eq)&&proof.includes(eq));
+  assert.match(proof,/עמ׳ 6 · סעיף 2\.1/);
+  assert.doesNotMatch(line+proof,/PR\+QX|עמ׳ 7|435\.47/);
+  const phi=Math.atan2(3,10), i=Math.hypot(10,3)*1e6/(Math.sqrt(3)*22000);
+  const drop=Math.sqrt(3)*i*(2.3*Math.cos(phi)+3.5*Math.sin(phi));
+  for(const value of [i.toFixed(3),drop.toFixed(3),(drop/1000).toFixed(3)]){
+    assert.ok(line.includes(value)&&proof.includes(value),value);
+  }
+  assert.ok(transformers.includes(raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`));
+  assert.ok(transformers.includes(raw`\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}`));
+  assert.ok(transformers.includes(raw`\sqrt3\cdot I\cdot(R_{TR}\cdot\cos\varphi`));
+  const x=.1*22000**2/35e6, dt=6e6*x/22000;
+  assert.ok(transformers.includes(x.toFixed(6))&&transformers.includes(dt.toFixed(3)));
+  const u=22+(drop+dt)/1000, k=161.37/u;
+  assert.ok(taps.includes(u.toFixed(6))&&taps.includes(k.toFixed(5)));
+  assert.ok(taps.includes(((1-k*22/161)/.025).toFixed(4)));
+  for(const n of [3,4]){
+    const atD=161.37*22/(161*(1-.025*n))-(drop+dt)/1000;
+    assert.ok(taps.includes(atD.toFixed(2)));
+    assert.equal(atD>=22,n===4);
+  }
 });
 
 test('spring 2026 A distinguishes equivalent loss hours from energy consumption hours',()=>{
