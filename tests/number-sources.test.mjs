@@ -378,8 +378,50 @@ test('reform hospital source cards follow the total current, parallel impedance 
   assert.equal(resolve('100',3,{text:'MCCB 100 A'}),'isolation');
   assert.equal(resolve('100',0,{math:true}),'limit');
   assert.equal(resolve('100',0,{cell:'100',text:'בתי תקע 100 × 3.6'}),'row6');
-  const regular=guideFor('2025-spring-b-4');
-  assert.equal(regular.resolve('0.00463158',0),undefined);
-  assert.equal(regular.resolve('4.05',0),'alt');
-  assert.match(regular.cards.drop.lines[0],/P × R/);
+  assert.equal(resolve('438.40663',0),undefined);
+  assert.equal(resolve('4.05',0),undefined);
+});
+
+test('regular hospital source cards follow the total current, parallel impedance and switching times',()=>{
+  const {resolve,cards}=guideFor('2025-spring-b-4');
+  assert.match(cards.ib.source,/עמ׳ 20/);
+  assert.match(cards.drop.source,/עמ׳ 6 · סעיף 2\.1/);
+  for (const [id,values] of Object.entries({
+    sum:['126.3714366','303.73702'],angle:['0.90933926','0.41605542'],ib:['438.40663','438.41'],
+    pair:['390.64'],largest:['634.79'],split:['109.60'],size:['138.32','553.28'],trip:['802.256','743.44'],
+    rx:['0.01852632','0.0064','0.00463158','0.0016'],drop:['3.703591','3.704','0.925898','0.926','396.30'],
+    area:['0.00506085','86.942'],alt:['250.63','512.715','512.72','0.00488889','0.00213333','4.049759','4.05','1.01244']
+  })) for (const value of values) {
+    assert.equal(resolve(value,0,{math:true}),id,value);
+    assert.ok(cards[id].lines.some(line=>line.includes(value)),value);
+  }
+  for (const id of ['drop','area','alt']) {
+    assert.ok(cards[id].lines.includes('ΔU = √3 × I × (RL × cos φ + XL × sin φ)'));
+    assert.doesNotMatch(cards[id].lines.join(' '),/PR|QX|P × R/);
+  }
+  assert.equal(resolve('3',0,{math:true,root:true}),'root');
+  assert.equal(resolve('4',0,{math:true,text:'438.40663 / 4 ≈ 109.60'}),'split');
+  assert.equal(resolve('257',0,{math:true,text:'2 × 257 × 0.95 × 0.80'}),'pair');
+  assert.equal(resolve('257',0,{math:true,text:'3 × 257 × 0.95 × 0.70'}),'alt');
+  assert.equal(resolve('120',0),'alt');
+  for (const value of ['30','0.6','0.2','1.0','120','240']) assert.equal(resolve(value,4),'timing');
+  for (const value of ['5','22.5','340','50','63','70'])
+    assert.equal(resolve(value,3,{text:'5 kVA gL 50 A C63 MCCB 70 A'}),'isolation');
+  assert.equal(resolve('90',4),'fire');
+  assert.equal(resolve('2',1,{text:'מקבוצה 2'}),'group');
+  assert.equal(resolve('30',0,{text:'30°C עד 40°C'}),'route');
+  assert.equal(resolve('257',0,{text:'120 257 634.79'}),'largest');
+  assert.equal(resolve('360',0,{text:'3 × 120 = 360, 4 × 95 = 380'}),'copper');
+  assert.equal(resolve('4',0,{text:'4 V, 360 mm², 380 mm²',after:' V'}),'limit');
+  assert.equal(resolve('90',0,{text:'טמפרטורה'}),'factors');
+  assert.equal(resolve('80',0,{cell:'80',text:'מיזוג אוויר 1 × 80'}),'row3');
+  assert.equal(resolve('80',0,{math:true,text:'80 ÷ 1000'}),'route');
+  assert.equal(resolve('4',0,{math:true,text:'4 × 138.32'}),'size');
+  assert.equal(resolve('4',0,{math:true,text:'R_1 ÷ 4'}),'rx');
+  assert.equal(resolve('4',0,{math:true,text:'4 R_{lim}'}),'area');
+  assert.equal(resolve('4',0,{math:true,text:'400 × 1 / 100 = 4'}),'limit');
+  assert.equal(resolve('438.49698',0),undefined);
+  assert.equal(resolve('3.03808',0),undefined);
+  assert.equal(resolve('100',0,{math:true}),'limit');
+  assert.equal(resolve('100',0,{cell:'100',text:'בתי תקע 100 × 3.6'}),'row6');
 });

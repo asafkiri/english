@@ -50,11 +50,12 @@ test('90624 B3 · finish typing the voltage drop before showing the result',asyn
 
 test('90624 B4 · the primary protection and continuous PE are visible when described',async()=>{
  const {expect}=await lesson(4);
- expect(550,[/5 kVA/,/22\.5 A/],/340 A/);
- expect(557,[/מבטח/,/340 A/]);
- expect(586,[/הגנת קצר בלבד/,/בצד הראשוני/,/מבטח/],/הליפוף המשני/);
- expect(593,[/התרעה על התחממות/]);
- expect(633,[/PE/,/הארקה רציפה/,/K1/,/K2/],/438\.41/);
+ expect(642,[/5 kVA/,/הגנת קצר בלבד/,/צד הזינה/],/340 A/);
+ expect(658,[/5 kVA/,/22\.5 A/],/340 A/);
+ expect(663,[/340 A/,/22\.5 A/]);
+ expect(679,[/340 A/,/gL 50 A/]);
+ expect(683,[/התרעה/,/עומס יתר/,/התחממות יתר/]);
+ expect(744,[/PE/,/מוליך הגנה רציף/,/K1/,/K2/],/438\.41/);
 });
 
 test('90624 B5 · reference, branch angle and line losses have distinct drawings',async()=>{

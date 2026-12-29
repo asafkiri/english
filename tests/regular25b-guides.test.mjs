@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-b.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[939.410,1052.282,1448.972,734.935,904.859,1054.697,1384.931,1079.171,881.801];
+const durations=[939.410,1052.282,1448.972,915.701,904.859,1054.697,1384.931,1079.171,881.801];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-b-'+n;
  const track=await import('../assets/podcast/b25/'+name+'.mjs');
@@ -67,3 +67,60 @@ for(const [i,name] of modules.entries()){
   }
  });
 }
+
+test('Regular B4 · the 80 m feeder uses full line current with the equivalent R and X',async()=>{
+ const track=await import('../assets/podcast/b25/q4.mjs');
+ const id='2025-spring-b-4';
+ assert.equal(catalog.examLessons.find(q=>q.id===id).revision,2);
+ const at=t=>track.rows.findLast(([start])=>start<=t);
+ const image=t=>track.draw(at(t)[1],t-at(t)[0],['question.webp']);
+ for(const [t,key] of [[81.2,'a'],[570.7,'b'],[598.5,'c'],[627.3,'d'],[711.1,'e'],[807,'summary']])
+  assert.equal(at(t)[1],key);
+ assert.match(image(97),/שמונה מכשירים/);
+ assert.match(image(123),/4 × 8 × 0\.85 = 27\.2/);
+ assert.match(image(209),/SHIFT/);
+ assert.equal(bookletStep(id,'ib').page,20);
+ assert.doesNotMatch(image(271),/438\.41/);
+ assert.match(image(283),/438\.41 A/);
+ assert.match(image(345),/0\.65/);
+ assert.match(image(373),/202\.43 A/);
+ assert.match(image(376),/224 A/);
+ assert.match(image(395),/553\.28 A/);
+ assert.equal(image(471).match(/109\.60 A/g).length,4);
+ const full=String.raw`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`;
+ for(const t of [407,445,455,459,462,489,515,522,554,842,882]){
+  const step=bookletStep(id,at(t)[1]);
+  assert.equal(step.page,6,at(t)[1]);
+  assert.equal(step.tex,full);
+ }
+ assert.match(image(515),/438\.41.*0\.00463158.*0\.001600/);
+ assert.doesNotMatch(image(515),/3\.704 V|0\.926%/);
+ assert.match(image(523),/3\.704 V/);
+ assert.match(image(536),/0\.926%/);
+ assert.match(at(560)[3],/1\.01244/);
+ assert.match(image(882),/438\.41.*0\.00463158.*0\.001600/);
+ const pf=[.95,.95,1,.87,.9,.85,.95],p=[8*3*.5,10*5,5,80,2*33,4*8*.85,100*3.6*.1];
+ const P=p.reduce((a,b)=>a+b,0),Q=p.reduce((s,x,i)=>s+x*Math.tan(Math.acos(pf[i])),0);
+ const S=Math.hypot(P,Q),I=S*1000/(Math.sqrt(3)*400);
+ assert.equal(I.toFixed(2),'438.41');
+ for(const [count,size,expected] of [[4,95,'3.703591'],[3,120,'4.049759']]){
+  const r=.022*80/size,x=.08*.080;
+  const drop=Math.sqrt(3)*I*(r/count*P/S+x/count*Q/S);
+  assert.equal(drop.toFixed(6),expected);
+  assert.equal(drop<4,count===4);
+  assert.ok(Math.abs(drop-Math.sqrt(3)*(I/count)*(r*P/S+x*Q/S))<1e-9);
+ }
+});
+test('Regular B4 · two alternative feeds, PE continuity and three distinct delays',async()=>{
+ const {draw}=await import('../assets/podcast/b25/q4.mjs');
+ for(const key of ['blackout','open','switch','back']){
+  for(let i=0;i<=40;i++){
+   const frame=draw(key,i/10,[]);
+   assert.ok((frame.match(/>סגור</g)??[]).length<=1);
+   assert.match(frame,/מוליך הגנה רציף/);
+  }
+ }
+ assert.match(draw('brief',2,[]),/0\.6 s/);
+ assert.match(draw('wait',2,[]),/0\.2 – 1 s/);
+ assert.match(draw('backTime',2,[]),/120 – 240 s/);
+});
