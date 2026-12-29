@@ -14,7 +14,7 @@ const questions=JSON.parse(read('content/exams/2023/summer-a.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const bank=JSON.parse(read('content/exams/catalog.json'));
 const app=String(read('assets/app.js'));
-const durations=[1099.814,1049.798,1219.561,1028.412,953.690,1007.932,1641.163,1537.533];
+const durations=[1099.814,1049.798,1219.561,1028.412,953.690,1007.932,2122.581,1537.533];
 const tex=value=>katex.renderToString(value,{throwOnError:true,displayMode:true,strict:'ignore'});
 
 async function lesson(n){
@@ -116,7 +116,7 @@ const spoken=[
  [[303,'230.940108'],[381,'26.6667'],[397,'44.4444'],[543,'71.73'],[571,'6.81'],[581,'6.73'],[590,'7.75'],[747,'4907'],[853,'125.83'],[907,'1']],
  [[278,'7.32'],[311,'19,052.56'],[359,'43.81'],[494,'60'],[515,'131.44'],[543,'121.29'],[562,'10.15'],[608,'13.32'],[672,'0.25356'],[744,'0.5144'],[760,'239.18'],[814,'33']],
  [[218,'12'],[224,'50'],[284,'27.2'],[310,'276.2'],[318,'126.37'],[336,'303.74'],[427,'438.41'],[441,'500'],[509,'650'],[554,'0.95'],[573,'488.3'],[605,'0.70'],[616,'0.665'],[638,'446.88'],[651,'512.72'],[674,'0.79'],[679,'504.336'],[814,'50'],[917,'0.2']],
- [[166.8,'7.8'],[326,'2.25866667'],[438,'1.1'],[495,'5.26'],[601,'0.42314'],[660,'1.977'],[712,'14.69'],[845,'48.56'],[936,'68.19'],[955,'7.12'],[1052,'6.8'],[1165,'1,500'],[1209,'1,395'],[1270,'551.34'],[1297,'551,339.28'],[1382,'0.004992'],[1402,'0.004352'],[1496,'6.88'],[1520,'6.00'],[1566,'0.88'],[1587,'0.88']],
+ [[166.8,'7.8'],[326,'2.25866667'],[438,'1.1'],[495,'5.26'],[601,'0.42314'],[660,'1.977'],[712,'14.69'],[845,'48.56'],[936,'68.19'],[955,'7.12'],[1093,'6.8'],[1361,'1,500'],[1478,'1,395'],[1559,'551.34'],[1599,'551,339.28'],[1786,'0.004992'],[1806,'0.004352'],[1894,'6.88'],[1923,'6.00'],[2041,'0.88'],[2068,'0.88']],
  [[489,'58.27'],[600,'25.88'],[700,'13.54'],[780,'22.61'],[830,'39.02'],[839,'0.6962'],[846,'23.31'],[851,'23.33'],[1017,'26.21'],[1033,'22.71'],[1199,'230.4'],[1476,'0.70']]
 ];
 for(const [i,checks] of spoken.entries()){
@@ -165,16 +165,43 @@ test('Summer A 2023 · Q7(e) follows the revised recording and the P,Q bank solu
  const {module:{rows},track,id}=await lesson(7);
  const start=rows.findIndex(r=>r[1]==='e'),end=rows.findIndex(r=>r[1]==='summary');
  const part=rows.slice(start,end);
- assert.equal(catalog.examLessons.find(q=>q.id===id).revision,2);
- assert.deepEqual([part[0][0],rows[end][0]],[959.38,1575.73]);
+ assert.equal(catalog.examLessons.find(q=>q.id===id).revision,3);
+ assert.deepEqual([part[0][0],rows[end][0]],[959.36,2057.14]);
  const keyAt=t=>track.cues[locate(track.cues,t)][2];
- for(const [t,key] of [[959.1,'alternative'],[959.4,'e'],[1095,'drop'],[1104,'ampsForm'],
-  [1255,'nested'],[1262,'closeQ'],[1417,'clarifyX'],[1496,'firstDrop'],[1520,'secondDrop'],
-  [1575.5,'answerE'],[1576,'summary'],[1591,'sharedLine']])assert.equal(keyAt(t),key);
+ assert.deepEqual(part[0].slice(6),['scan','e']);
+ assert.match(part[0][2],/קוראים/);
+ assert.match(part.find(r=>r[1]==='goalE')[3],/גבוה יותר, ובכמה וולטים/);
+ for(const [t,key] of [[959.1,'alternative'],[959.4,'e'],[964,'readE'],[967,'readLoad'],[970,'readPf'],
+  [973,'readAsk'],[978,'goalE'],[985,'blueMeter'],[994,'bluePair'],[1006,'greenMeter'],[1023,'readings'],
+  [1199,'drop'],[1213,'ampsForm'],[1542,'nested'],[1548,'closeQ'],[1731,'clarifyX'],
+  [1894,'firstDrop'],[1923,'secondDrop'],[1976,'subtract'],[1990,'expandE'],[2001,'cancel'],
+  [2046,'finalMeters'],[2057,'answerE'],[2057.2,'summary'],[2071,'sharedLine']])assert.equal(keyAt(t),key);
+ for(const key of ['blueMeter','bluePair','greenMeter','lineVoltage','readings','finalMeters']){
+  const svg=track.commonScene('exam26',key,5);
+  for(const text of ['BB1','BB2','Q1','פתוח','L1','L2'])assert.ok(svg.includes(text));
+  assert.equal(svg.split('V ∼').length-1,['blueMeter','bluePair','lineVoltage'].includes(key)?1:2);
+  assert.equal(svg.includes('0.88 V'),key==='finalMeters');
+ }
+ const formulaFor=k=>track.lessonFormula(part.find(r=>r[1]===k)[4]);
+ const stage=(key,t)=>track.commonScene('exam26',key,t);
+ for(const k of ['e','readE','readLoad','readPf','readAsk']){
+  const svg=stage(k,4);
+  assert.equal(svg.split('href="scan0.webp"').length-1,5,k+' shows the entire reflowed scan');
+  assert.equal(svg.includes('#ffbc0030'),k!=='e');
+ }
+ const q=1500000*Math.sin(Math.acos(.93));
+ const drops=[7.8,6.8].map(uk=>q*(uk*400**2/(100*2500000))/400);
+ for(const [i,key] of ['firstDrop','secondDrop'].entries())
+  assert.ok(formulaFor(key).includes(drops[i].toFixed(6)));
+ assert.ok(formulaFor('answerE').includes((drops[0]-drops[1]).toFixed(6)));
+ assert.match(stage('closeQ',1),/0.93\)<\/text>/);
+ assert.match(stage('closeQ',4),/0.93\)\)<\/text>/);
+ assert.doesNotMatch(stage('blueDrop',5),/6\.00 V/);
+ assert.match(stage('twoDrops',5),/6\.00 V/);
+ assert.ok(stage('cancel',0)!==stage('cancel',2));
  for(const [k,page] of [['drop',21],['polarS',6],['qValue',6],['pureX',12],['x1',12],['x2',12],['firstDrop',21],['secondDrop',21]]){
   assert.equal(bookletStep(id,k).page,page);
  }
- const formulaFor=k=>track.lessonFormula(part.find(r=>r[1]===k)[4]);
  assert.match(formulaFor('firstDrop'),/0\.004992/);
  assert.match(formulaFor('secondDrop'),/0\.004352/);
  assert.match(formulaFor('answerE'),/0\.882143/);
