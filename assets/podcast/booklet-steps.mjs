@@ -47,7 +47,7 @@ import {register as summer23a3} from './sa23/book3.mjs';
 import {register as summer23a4} from './sa23/book4.mjs';
 import {register as summer23a5} from './sa23/book5.mjs';
 import {register as summer23a6} from './sa23/book6.mjs';
-import {register as summer23a7} from './sa23/book7.mjs';
+import {register as summer23a7} from './sa23/book7.mjs?v=2';
 import {register as summer23a8} from './sa23/book8.mjs';
 import {register as summer23b1} from './sb23/book1.mjs';
 import {register as summer23b2} from './sb23/book2.mjs';

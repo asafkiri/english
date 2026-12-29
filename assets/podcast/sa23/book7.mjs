@@ -8,7 +8,7 @@ export function register(link){
  const ac=r`i_p=I_K\cdot\sqrt2\cdot\sin\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`;
  const dc=r`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac t\tau}`;
  const shock=r`\begin{aligned}K_{shok}=\Bigg[&\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\&+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Bigg]\end{aligned}`;
- const drop=r`\begin{aligned}\Delta U_{TR}&=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\&=\sqrt3\cdot I\cdot(R_{TR}\cdot\cos(\varphi)+X_{TR}\cdot\sin(\varphi))\end{aligned}`;
+ const drop=r`\begin{aligned}\Delta U_{TR}&=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\&=\sqrt3\cdot I\cdot\left(\begin{aligned}&R_{TR}\cdot\cos(\varphi)\\&+X_{TR}\cdot\sin(\varphi)\end{aligned}\right)\end{aligned}`;
  link(id,'upstream omit',12,r`X_s=\frac{U_n^2}{S_k}`,'מה״ט מתיר להניח היגב מקור אפס כשלא נתון הספק הקצר. ההספק הנקוב של T מתאר את השנאי בלבד.');
  link(id,'formulaT square plugT zT memory',12,transformer,'מתח קצר באחוזים מחייב מכנה של מאה כפול ההספק הנקוב. משתמשים במתח בצד שאליו מייחסים את העכבה.');
  link(id,'noLoss imag',12,parts,'כשהפסדי נחושת או נתוני התנגדות של השנאי אינם נתונים, משתמשים בקירוב של היגב בלבד.');
@@ -26,7 +26,10 @@ export function register(link){
  link(id,'sumB',12,parts,'בהזנחת התנגדות T2 נשאר בשנאי היגב בלבד. מוסיפים אותו לעכבת הרשת שכבר שוקפה.');
  link(id,'maxB resultB',11,maximum,'בנקודה B מתח של 400 וולט חלקי עכבה במילי־אוהם נותן זרם בקילו־אמפר.');
  link(id,'convert acB',11,ac,'כדי לקבל מעלות מכפילים את אומגה כפול הזמן ב־360 חלקי שני פאי. את זווית העכבה מחסרים אחרי ההמרה.');
- link(id,'current working',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'משתמשים בקשר בין זרם להספק מדומה בשלושה מופעים מאוזנים. כאן ההספק בעומס הוא 60% מהנקוב לכל שנאי.');
- link(id,'drop neglect firstDrop secondDrop compare',21,drop,'משתמשים בצורת הזרם. אחרי הזנחת התנגדות השנאי מציבים היגב מעמוד 12 וזרם לפי עמוד 20. מקדם ההעמסה נתון בשאלה.');
- link(id,'pole poleResult',21,drop,'הנוסחה לעיל מחשבת את ההיטל השלוב. ההפרש בין מגעים הוא פיתוח נפרד לפי חוק אוהם לפאזה עם הפרש ההיגבים וזרמי עומס שווים בקירוב.');
+ const power=r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
+ link(id,'bookE drop denominator ampsForm usePower ub denomE',21,drop,'סעיף 8 · ויסות מתח · הנוסחה הראשונה מתחת לשרטוט.');
+ link(id,'polarS solveP cosine valueP activeP solveQ needAngle inverse sineE typeQ nested closeQ equalsQ qValue precision',6,power,'השורה הראשונה תחת ״הספקים״ · גודל וזווית.');
+ link(id,'zE partsE missingR noteE noR pureX',12,parts,'לפי ההערה בתחתית עמ׳ 12, בהיעדר נתונים על החלק הפעיל של השנאי אפשר לייצג את עכבתו באמצעות ההיגב בלבד.');
+ link(id,'sideE zFormula zNum hundred zDen x1 newUk x2',12,transformer,'משתמשים במתח של הצד המשני ובהספק הנקוב. מחלקים במאה פעם אחת. ההיגב שווה בקירוב לגודל העכבה.');
+ link(id,'return21 topDrop plugP zeroR stillP addQ multiplyX divideAll firstDrop bottomDrop otherX otherPlug secondDrop',21,drop,'ויסות מתח · השבר עם ההספקים בוואט ובוואר וההיגב באוהם.');
 }
