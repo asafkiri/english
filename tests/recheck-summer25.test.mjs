@@ -15,7 +15,11 @@ const checks=[
  ['b3','ring',[[595.9,708,/268\.88/],[814.2,993,/3370\.1/]]],
  ['b4','generator',[[137.7,377.2,/314\.58/]]],
  ['b5','tap',[[0,422,/12\.1[45]/],[203.4,445.7,/412\.147/]]],
- ['b6','short',[[399.9,484,/10\.05/],[621.8,725.8,/37\.24/]]],
+ ['b6','short',[
+   [0,513,/10\.05/],[554,658,/11\.28/],[678,872,/1\.83733/],[678,884,/37\.24/],
+   [895,988,/24\.32/],[995,1048,/1\.68780/],[995,1087,/58\.06/],[1110,1178,/533\.95/],
+   [1110,1187,/2,?002/],[1211,1237,/177\.5/]
+ ]],
  ['b7','coil',[[0,517.7,/71\.4395/],[572.4,644.7,/35\.17/]]]
 ];
 for(const [key,name,windows] of checks){
@@ -50,10 +54,13 @@ test('Summer B · section B starts on the spoken transition, before reading the 
  assert.equal(rows[locate(rows,395)][1],'b');
  assert.equal(rows[locate(rows,403)][1],'b');
 });
-test('Summer B · correct the spoken branch current before the voltage drops',async()=>{
+test('Summer B · full recording gives the branch current directly before the voltage drops',async()=>{
  const {rows}=await import('../assets/podcast/s25b/short.mjs');
- const row=rows[locate(rows,419)];
- assert.match(row[2],/תיקון לקריינות/);
+ const row=rows[locate(rows,375)];
+ assert.equal(row[1],'amps');
+ assert.equal(row[5],'20');
+ assert.equal(rows[locate(rows,419)][1],'ohm');
+ assert.doesNotMatch(JSON.stringify(rows),/תיקון לקריינות|ההקלטה מקוצרת/);
  assert.ok(row[3].includes((600000/(Math.sqrt(3)*400*.9)).toFixed(2)));
  assert.equal(row[4],'11:12');
 });
