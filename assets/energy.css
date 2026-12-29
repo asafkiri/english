@@ -203,3 +203,12 @@
   .short-circuit [data-component] p { line-height:1.42; }
   .short-circuit [data-component] .en-ref { font-size:.79rem; line-height:1.35; }
 }
+/* Keep the help button beside the full working on a phone. KaTeX's
+   unbreakable groups let long substitutions wrap at mathematical operators. */
+@container (max-width: 34rem) {
+  [data-exam-question="2026-summer-b-6"] .worked-substitution:not(:has(.worked-zoom input:checked)) .formula-row > .formula-trigger .katex-display > .katex > .katex-html {
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
