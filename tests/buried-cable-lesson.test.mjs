@@ -15,16 +15,14 @@ const image={getAttribute:()=> 'content/exams/2026/originals/summer-a/q6-p7.webp
 // Adapt the published solution to the parts read by the existing guided player.
 const parts=Object.fromEntries(q.solution.split('<details class="worked-part">').slice(1).map(section=>{
   const lines=[...section.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(([,eq])=>
-    eq.replace(/\\textcolor\{#\w+\}\{([^{}]*)\}/g,'$1').replaceAll('&lt;','<'));
+    eq.replace(/\\textcolor\{#\w+\}\{([^{}]*)\}/g,'$1').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'));
   const tables=[...section.matchAll(/<tbody>(.*?)<\/tbody>/gs)].map(([,body])=>({
     closest:()=>null,querySelectorAll:()=>[...body.matchAll(/<tr>(.*?)<\/tr>/gs)].map(([,tr])=>({
       cells:[...tr.matchAll(/<td>(.*?)<\/td>/gs)].map(([,td])=>({textContent:td.replace(/<[^>]*>/g,'')}))
     }))
   }));
-  const note=section.match(/<details [^>]*data-copper-reference[^>]*>.*?<\/details>/s)?.[0];
   return [section.match(/<summary>(.)/)[1],{lines,node:{
-    querySelectorAll:s=>s==='table'?tables:[],
-    querySelector:s=>s==='[data-copper-reference]'&&note?{outerHTML:note}:null
+    querySelectorAll:s=>s==='table'?tables:[]
   }}];
 }));
 const groups=chapters.map(ch=>lessonRows(ch,parts).rows);
@@ -46,9 +44,9 @@ test('Summer A Q6 links to the written solution and the narrated player',()=>{
 });
 
 test('Q6 has a check in every chapter, with shared results only at the three section boundaries',()=>{
-  assert.equal(rows.length,57);
+  assert.equal(rows.length,64);
   assert.equal(Object.keys(byView).length,rows.length);
-  assert.deepEqual(groups.map(r=>r.length),[5,4,4,5,4,4,7,4,3,5,4,6,2]);
+  assert.deepEqual(groups.map(r=>r.length),[5,4,5,5,4,9,8,3,3,5,4,7,2]);
   for(const [letter,ids] of Object.entries({א:'start method three choose limit hot drop',ב:'resistance loss',ג:'purchase time energy compare'})){
     const part=chapters.filter(c=>c.letter===letter);
     assert.equal(part.map(c=>c.key).join(' '),ids);
@@ -68,10 +66,14 @@ test('Q6 has a check in every chapter, with shared results only at the three sec
       assert.doesNotMatch(drawing,/NaN|undefined|Infinity/);
     }
   }
-  assert.ok(q.solution.includes(byView.toggle90.more));
-  assert.match(byView.toggle90.more,/1\/57/);
-  assert.match(byView.toggle20.math[0],/C_\{20\}=54000\+18124=72124/);
-  assert.match(byView.toggle90.math[0],/C_\{90\}=54000\+23110=77110/);
+  assert.deepEqual(byView.toggle20.math,byView.bank30.math);
+  assert.deepEqual(byView.toggle90.math,byView.bank31.math);
+  assert.match(byView.toggle20.math.join(' '),/54000\+18442\.11 =72442\.11/);
+  assert.match(byView.toggle90.math.join(' '),/54000\+23515\.53 =77515\.53/);
+  for(const [letter,part] of Object.entries(parts)){
+    const rowsInPart=groups.filter((g,i)=>chapters[i].letter===letter).flatMap(g=>g.flatMap(row=>row.math));
+    for(const formula of part.lines)assert.ok(rowsInPart.includes(formula),formula);
+  }
 });
 
 test('original scan, exact bank states and adjacent correction cells remain visible in the right steps',()=>{
@@ -87,7 +89,7 @@ test('original scan, exact bank states and adjacent correction cells remain visi
       assert.ok(+x + +w <= q.original[0].width && +y + +h <= q.original[0].height);
     }
   }
-  for(const [key,value] of Object.entries({soilTemp:'0.96',soilK:'1.00',grouping3:'0.65',grouping4:'0.60'}))
+  for(const [key,value] of Object.entries({soilTemp:'0.96',soilK:'1.00',grouping2:'0.75',grouping3:'0.65',grouping4:'0.60'}))
     assert.ok(art(key).includes('class="en-hit">'+value+'</td>'));
   assert.equal((art('singleR').match(/M20 \d+H340/g)||[]).length,4);
 });
@@ -95,19 +97,41 @@ test('original scan, exact bank states and adjacent correction cells remain visi
 test('values passed to graphics and formulas stay paired with the worked solution',()=>{
   const d=byView.phases.data;
   const expected={amps:800,count:4,each:200,length:150,km:.15,metres:600,thermal:2.5,soil:35,insulation:90,
-    area:300,base:368,low:326,capSmall:751.1,cap3:688.9,cap4:847.87,kg3:.65,kg4:.60,target:347.22,
-    pf:.92,x:.08,conductivity:58,volts:400,limit:20,drop:5.13,percent:1.28,alpha:.00393,kR:1.2751,
-    single:.008621,R20:.00215517,R90:.00274806,p20:4.138,p90:5.276,pSingle:1034.5,
-    price:900,fixed:54000,rate:10,hours:8760,tariff:.5,e20:36248,e90:46220,bill20:18124,bill90:23110};
+    area:300,base:368,low:326,capSmall:751.104,cap3:688.896,cap4:847.872,kg2:.75,kg3:.65,kg4:.60,target:347.22,
+    pf:.92,x:.08,conductivity:57,volts:400,limit:20,drop:5.193832,percent:1.29846,coldDrop:4.424765,coldPercent:1.10619,
+    alpha:.00393,kR:1.2751,single:.00877193,R20:.00219298246,R90:.00279627193,singleX:.012,X:.003,
+    p20:4.210526,p90:5.368842,pSingle:1052.6316,price:900,fixed:54000,rate:10,hours:8760,tariff:.5,
+    e20:36884.210526,e90:47031.056842,bill20:18442.11,bill90:23515.53,total20:72442.11,total90:77515.53};
   for(const [key,value] of Object.entries(expected))assert.equal(d[key],value,key);
-  assert.equal(d.real.toFixed(5),'0.06742');
-  assert.equal(d.reactive.toFixed(5),'0.03135');
-  assert.match(byView.year.math.join(' '),/T_V=.*T_\{\\max\}=.*8760/);
-  assert.match(byView.energy20.math.join(' '),/4\.137931/);
-  assert.match(byView.energy90.math.join(' '),/5\.276276/);
+  assert.equal(d.real.toFixed(8),'0.00257257');
+  assert.equal(d.reactive.toFixed(8),'0.00117576');
+  assert.match(byView.energyCheck.math.join(' '),/4\.2105263.*5\.3688421/);
   // A corrected bank value must reach the lesson, rather than a second copy.
-  const revised={...parts,ב:{...parts.ב,lines:parts.ב.lines.map(eq=>eq.replace('4.138','4.139'))}};
+  const revised={...parts,ב:{...parts.ב,lines:parts.ב.lines.map(eq=>eq.replace('4.210526','4.210527'))}};
   const changed=lessonRows(chapters.find(ch=>ch.key==='loss'),revised).rows[0];
-  assert.equal(changed.data.p20,4.139);
-  assert.match(changed.math.join(' '),/4\.139/);
+  assert.equal(changed.data.p20,4.210527);
+  assert.match(changed.math.join(' '),/4\.210527/);
+});
+
+test('Q6 pairs 800 A with the equivalent R and X in both complete Knapp substitutions',()=>{
+  const d=byView.phases.data;
+  const formula=String.raw`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`;
+  for(const [view,R,answer] of [['bank12',d.R90,d.drop],['bank13',d.R20,d.coldDrop]]){
+    const [knapp,substitution]=byView[view].math;
+    assert.equal(knapp,formula);
+    assert.ok(substitution.includes(String.raw`\sqrt3\cdot800`));
+    assert.ok(substitution.includes(R.toFixed(9)));
+    assert.ok(substitution.includes(String.raw`0.003\cdot0.39191836`));
+    assert.ok(Math.abs(Math.sqrt(3)*d.amps*(R*d.pf+d.X*Math.sqrt(1-d.pf**2))-answer)<0.000001);
+  }
+  assert.equal(byView.year.math[0],String.raw`T_{\max}=\frac{\sum I_i^2\cdot t_i}{I_{\max}^2}=\frac{\sum S_i^2\cdot t_i}{S_{\max}^2}`);
+  for(const temp of [20,90]){
+    assert.equal(byView['energy'+temp].math[0],String.raw`\Delta W=3\cdot I_{\max}^2\cdot\rho\cdot\frac{l}{A}\cdot T_{\max}`);
+    const R=d.length*(temp===20?1:d.kR)/(d.conductivity*d.count*d.area);
+    const energy=3*d.amps**2*R*d.hours/1000;
+    assert.equal(+energy.toFixed(6),d['e'+temp]);
+    assert.equal(+(d.fixed+energy*d.tariff).toFixed(2),d['total'+temp]);
+  }
+  assert.doesNotMatch(rows.map(r=>[r.note,...r.math,r.view.startsWith('toggle')?'':art(r.view)].join(' ')).join(' '),
+    /1\/58|58 ×|0\.002155|4\.138\s*kW|5\.276\s*kW|72,124|77,110/);
 });

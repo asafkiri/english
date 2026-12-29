@@ -159,7 +159,17 @@ link('2026-summer-b-5','annualHeat ratio root newCurrent',20,r`\Delta W=3I_{\max
 link('2026-summer-b-5','payback',17,r`C_{Qn}=b\,Q_C\left(1+\frac{K\%}{100}n\right)`,'ההשקעה היא 10,000 שקלים. לשנה אחת מציבים 10 חלקי 100 כתוספת.');
 link('2026-summer-b-5','saving',16,r`C_W=\Delta W\cdot M`,'כדי לעבור מחיסכון כספי לאנרגיה מחלקים במחיר לקוט״ש.');
 link('2026-spring-b-7','833',17,r`C_{Wn}=\Delta W\,M\,n,\quad C_{Wn}=C_{Qn}`,'בחישוב ההחזר הפשוט משווים את החיסכון המצטבר להשקעה ומחלקים בחיסכון השנתי.');
-link('2026-summer-a-6','annual annual-hot',20,r`C_W=\Delta W\cdot M`,'מכפילים את אנרגיית ההפסדים במחיר לקוט״ש. כאן מוסיפים גם את עלות ההקמה השנתית.');
+const cu800='2026-summer-a-6';
+link(cu800,'copper rho',6,r`\rho_{\mathrm{Cu}}=57^{-1}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'עמ׳ 6 · נתוני עזר לנחושת. מעריך שלילי פירושו ההופכי של 57.');
+link(cu800,'resistance rKeys r20 counted',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`,'מחשבים התנגדות לגיד באורך 150 מטר. ארבעה גידים זהים במקביל מקטינים את ההתנגדות פי ארבעה.');
+link(cu800,'reactance x0 xSingle xEq',8,r`X_\Sigma=X_0\cdot\sum l_i`,'ממירים את האורך לקילומטרים כי ההיגב הסגולי נתון באוהם לק״מ בהנחת החישוב. מחלקים בארבע אחרי חישוב המסלול היחיד.');
+link(cu800,'knapp read readI readR readX powerFactor substitute knappKeys drop lengthOnce avoid ans-a trapR wrongR',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · קנאפ לרשת תלת־מופעית. עם זרם של 800 אמפר משתמשים בהתנגדות ובהיגב של ארבעת הכבלים במקביל.');
+link(cu800,'percent percentKeys pct limit referencePct',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'משווים את המפל למתח השלוב. כאן הנחנו מתח של 400 וולט.');
+link(cu800,'lossBook lossRead square field react model area coldKeys cold hotLoss hot verify single oneLoss multiply match common recallHeat',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'סעיף 2.2 · ההפסד בשלושת המופעים. מציבים זרם כולל וחתך שקול או זרם של כבל יחיד וחתך גיד יחיד ומחברים את ההפסדים.');
+link(cu800,'time tmax constant day year',20,r`T_{\max}=\frac{\sum I_i^2\cdot t_i}{I_{\max}^2}=\frac{\sum S_i^2\cdot t_i}{S_{\max}^2}`,'זמן ההפסדים המרבי משקלל ריבועי זרמים. בעומס מלא וקבוע מתקבלות כל שעות השנה.');
+link(cu800,'tv',20,r`T_V=\frac{W_{ya}}{P_{\max}}`,'זמן ניצול העומס נקבע לפי האנרגיה הפעילה. כאן העומס קבוע ולכן גם הוא שווה ל־8,760 שעות.');
+link(cu800,'original energyLink km units kwh kwhHot',20,r`\Delta W=3\cdot I_{\max}^2\cdot\rho\cdot\frac{l}{A}\cdot T_{\max}`,'האיברים שלפני הזמן נותנים את הפסד ההספק בעומס מלא. עם אורך בקילומטרים מתקבלת כאן אנרגיה בקוט״ש.');
+link(cu800,'price costCold costHot',20,r`C_w=\Delta W\cdot M`,'מציבים מחיר בשקלים לקוט״ש. בסוף מוסיפים ריבית ופחת פעם אחת.');
 link('2026-summer-b-2','percent decimal calc',18,r`n=\frac{E\,a\,b\,100}{k\,\eta_{\%}\,\phi_0}`,'שטח האולם הוא אורך כפול רוחב. 100 חלקי 66 שווה ל־1 חלקי 0.66.');
 link('2026-spring-b-6','534 542',18,r`\phi_T=\frac{E\,a\,b\,100}{k\,\eta_{\%}}`,'מציבים את מקדם הניצול באחוזים. לכן שומרים את הכפל ב־100.');
 const light=r`E_P=\frac{I_{\alpha}\,(\cos\alpha)^3}{h^2}`;
