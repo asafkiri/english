@@ -206,7 +206,7 @@
 /* Keep the help button beside the full working on a phone. KaTeX's
    unbreakable groups let long substitutions wrap at mathematical operators. */
 @container (max-width: 34rem) {
-  :is([data-exam-question="2026-summer-a-6"], [data-exam-question="2026-summer-b-3"], [data-exam-question="2026-summer-b-6"]) .worked-substitution:not(:has(.worked-zoom input:checked)) .formula-row > .formula-trigger .katex-display > .katex > .katex-html {
+  :is([data-exam-question="2025-spring-b-reform-4"], [data-exam-question="2026-summer-a-6"], [data-exam-question="2026-summer-b-3"], [data-exam-question="2026-summer-b-6"]) .worked-substitution:not(:has(.worked-zoom input:checked)) .formula-row > .formula-trigger .katex-display > .katex > .katex-html {
     width: fit-content;
     max-width: 100%;
     white-space: normal;

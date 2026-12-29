@@ -5,30 +5,55 @@ import {formulaHelp, readingFormulas} from '../assets/formula-sources.mjs';
 
 const raw=String.raw;
 const paper=id=>JSON.parse(readFileSync(new URL('../content/exams/2025/'+id+'.json',import.meta.url)))[3];
-test('the two hospital papers derive the voltage drop from the same table with separate substitutions',()=>{
-  for (const reform of [false,true]) {
-    const name='spring-b'+(reform?'-reform':'');
-    const qid='2025-'+name+'-4';
-    const solution=paper(name).solution;
-    const output=readingFormulas(solution,qid);
-    const steps=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>formulaHelp(m[1],qid)).filter(Boolean);
-    assert.ok(steps.length>=13);
-    const drop=steps.filter(s=>s.includes('formula-more'));
-    assert.equal(drop.length,1);
-    const html=drop[0];
-    for (const phrase of ['עמ׳ 7','הספקי קטעים','\\sum_i','\\underbrace','\\boxed','\\sqrt3','2\\rho','\\Delta U_r']) assert.ok(html.includes(phrase),phrase);
-    assert.match(html,reform?/276600/:/276200/);
-    assert.doesNotMatch(html,reform?/276200/:/276600/);
-    const [p,q,l,n]=reform?[276600,125645,60,3]:[276200,126371,80,4];
-    const dropV=(p*.022*l/(95*n)+q*.08*l/(1000*n))/400;
-    assert.ok(html.includes(dropV.toFixed(4)));
-    assert.ok(output.includes('<details class="formula-help"><summary><span class="tex-block">'));
-    assert.ok(!output.includes('<details class="formula-help" open'));
-    assert.ok(steps.some(s=>s.includes('תקנה 6(א)')));
-    assert.ok(steps.some(s=>s.includes('למה דווקא טנגנס')));
-    assert.equal(steps.filter(s=>s.includes('מוליכים במקביל בתקנה')).length,2);
-    assert.equal(steps.filter(s=>s.includes('אחרי הזרם כשהזנה')).length,1);
+test('the regular 80 m hospital feeder retains its own page 7 calculation',()=>{
+  const solution=paper('spring-b').solution, qid='2025-spring-b-4';
+  const output=readingFormulas(solution,qid);
+  const steps=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>formulaHelp(m[1],qid)).filter(Boolean);
+  const drop=steps.filter(s=>s.includes('formula-more'));
+  assert.equal(drop.length,1);
+  const html=drop[0];
+  for (const phrase of ['עמ׳ 7','הספקי קטעים','\\sum_i','\\underbrace','\\boxed','\\sqrt3','2\\rho','\\Delta U_r']) assert.ok(html.includes(phrase),phrase);
+  assert.match(html,/276200/);
+  assert.doesNotMatch(html,/276600|438\.49698/);
+  const dropV=(276200*.022*80/(95*4)+126371*.08*80/(1000*4))/400;
+  assert.ok(html.includes(dropV.toFixed(4)));
+  assert.ok(output.includes('<details class="formula-help"><summary><span class="tex-block">'));
+  assert.ok(!output.includes('<details class="formula-help" open'));
+  assert.ok(steps.some(s=>s.includes('תקנה 6(א)')));
+  assert.ok(steps.some(s=>s.includes('למה דווקא טנגנס')));
+  assert.equal(steps.filter(s=>s.includes('מוליכים במקביל בתקנה')).length,2);
+  assert.equal(steps.filter(s=>s.includes('אחרי הזרם כשהזנה')).length,1);
+});
+
+test('the 60 m reform hospital feeder uses the page 20 line current and full page 6 Knapp in both cases',()=>{
+  const id='2025-spring-b-reform-4', solution=paper('spring-b-reform').solution;
+  const html=readingFormulas(solution,id);
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const knapp=raw`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`;
+  const peak=raw`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`;
+  assert.equal(lines.filter(tex=>tex===knapp).length,3);
+  assert.ok(lines.includes(peak));
+  assert.match(formulaHelp(peak,id),/עמ׳ 20.*438\.49698/);
+  assert.match(formulaHelp(knapp,id),/עמ׳ 6 · סעיף 2\.1.*קנאפ.*438\.49698/);
+  assert.equal(formulaHelp(raw`\Delta U\simeq\frac{PR+QX}{U}`,id),'');
+  assert.doesNotMatch(html,/276200|126371|הספקי קטעים|4U-QX|PR\+QX/);
+  for (const tex of lines) if(!/^(?:=|\\approx)/.test(tex)) assert.ok(formulaHelp(tex,id),tex);
+  const loads=[[12,.95],[50,.95],[7,1],[75,.87],[66,.9],[30.6,.85],[36,.95]];
+  const P=loads.reduce((n,[p])=>n+p,0), Q=loads.reduce((n,[p,pf])=>n+p*Math.tan(Math.acos(pf)),0);
+  const S=Math.hypot(P,Q), I=S*1000/(Math.sqrt(3)*400), X=.08*.06/3;
+  for (const [section,places] of [[95,7],[120,5]]) {
+    const R=.022*60/(3*section);
+    const dU=Math.sqrt(3)*I*(R*P/S+X*Q/S);
+    const substitution=lines.find(tex=>tex.includes('438.49698')&&tex.includes(R.toFixed(8)));
+    const proof=formulaHelp(substitution,id);
+    assert.ok(proof.includes(knapp));
+    assert.ok(proof.includes(dU.toFixed(places)));
+    assert.ok(html.includes((dU/4).toFixed(2)));
   }
+  const Rlim=(4/(Math.sqrt(3)*I)-X*Q/S)/(P/S);
+  const threshold=formulaHelp(lines.find(t=>t.startsWith('A&gt;')),id);
+  assert.ok(threshold.includes(knapp));
+  assert.ok(threshold.includes((.022*60/(3*Rlim)).toFixed(3)));
 });
 test('only reviewed formulas get help and shared equations do not inherit a different exam’s numbers',()=>{
   const other='2026-spring-a-2';
@@ -90,7 +115,7 @@ for (const [year, paperName, counts, examples] of [
   [2025,'spring-b',[7,36,27,18,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
     'החלוקה בשלוש','יחס שנאי הזרם','החזקה השלישית','נקודת המעבר']],
-  [2025,'spring-b-reform',[16,31,34,24,27,45,12,19,35],
+  [2025,'spring-b-reform',[16,31,34,71,27,45,12,19,35],
     ['תקנה 25(ד)','ארבע חלקי חמש','מקדם ההלם','חלופת 500','שתי עכבות שוות',
      'צפיפות זרם אחידה','אמפר־כריכות','החזקה השלישית','נקודת השוויון']]
 ]) test(year+' '+paperName+' exposes reviewed derivations for every question in both views',()=>{

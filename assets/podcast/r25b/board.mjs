@@ -1,4 +1,4 @@
-import {springBReform} from '../../concepts-spring-b-reform-2025.mjs?v=max1';
+import {springBReform} from '../../concepts-spring-b-reform-2025.mjs?v=or4';
 import {makeTrack,parse} from '../exam-board.mjs';
 export * from '../s26/board.mjs';
 export {cards,bars} from '../exam-board.mjs';
