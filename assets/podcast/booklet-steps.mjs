@@ -214,7 +214,12 @@ link(feeders,'qEach',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\si
 link(feeders,'stepCurrent',16,r`I_c=\frac{Q}{\sqrt3\cdot U}`,'הספק של דרגה אחת בוואר ומתח שלוב בוולט.');
 link('2026-spring-a-2','total-i',6,drop,'סעיף 2.1 · שורת הרשת התלת־מופעית. מציבים את הזרם הכולל ואת ההתנגדות וההיגב השקולים.');
 link('2026-summer-a-2','j',10,r`j=\frac{\Delta U_{a\%}\,U_n}{\sqrt3\,100\,\rho\sum(l_i\cos\varphi_i)}`,'מפל המתח הפעיל באחוזים כפול המתח הנקוב חלקי 100 נותן 11.314 וולט.');
-link('2026-spring-a-1','fmin',7,r`A=\frac{100\,\rho\sum P_i\,l_i}{\Delta U_{a\%}\,U_n^2}`,'שני אחוזים מ־400 וולט הם 8 וולט. לכן במכנה לאחר ההמרה נשארת המכפלה של 400 ב־8.');
+link('2026-spring-a-1','uph-val reference20',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'לחיבור בין פאזה לאפס מחלקים את המתח השלוב בשורש שלוש.');
+link('2026-spring-a-1','i-lamp seven ib ib-val unity ib-use warning back-ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בביטוי הראשון המתח הוא מתח הפנס. למציאת זרם הפאזה כופלים במספר הפנסים שלה.');
+link('2026-spring-a-1','balanced-val',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'זרם קו בחלוקה מאוזנת. בשאלה העומס הפעיל הכולל הוא 2,000 ואט.');
+link('2026-spring-a-1','v15 v25 v4 cos-product cos-equal cos-condition',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · ההיגב מוזנח. כופלים בשורש שלוש גם כאשר האיבר השני מתאפס.');
+link('2026-spring-a-1','w15 w25 w4 passed-four limit drop-15 ratio-25 choose save phase-percent answer-b',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'למפל שלוב מציבים 400 וולט. למפל בין פאזה לאפס מציבים את מתח המופע.');
+link('2026-spring-a-1','r15 r25 r4 lamp20',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum_i\ell_i`,'התנגדות בחתך אחיד. ההתנגדות הסגולית נתונה בשאלון.');
 link('2026-summer-a-7','f-drop',7,r`A=\frac{200\,\rho\sum I_{ai}\,l_i}{\Delta U_{a\%}\,U_n}`,'ממירים אחוזים לוולטים. הגורם 200 הוא 2 כפול 100, ואחרי ההמרה נותר 2 עבור הלוך וחזור.');
 link('2026-summer-a-7','f-loss',9,r`\Delta P=\frac{2\,\rho}{A}\sum I_i^2 l_i`,'מבודדים את שטח החתך, המסומן בפתרון באות F. מעלים את הזרם של כל קטע בריבוע לפני הסכימה.');
 link('2025-summer-b-3','loss',9,r`A=\frac{300\,\rho}{\Delta P_{\%}P_\Sigma}\sum I_i^2 l_i`,'ההפסד המותר כבר הומר מאחוזים לוואטים. אחרי החלוקה ב־100 נותר הגורם 3 לשלושת המופעים.');

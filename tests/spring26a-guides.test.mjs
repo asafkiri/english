@@ -5,7 +5,7 @@ import katex from '../assets/katex/katex.min.js';
 const file=p=>new URL('../'+p,import.meta.url);
 const bank=JSON.parse(readFileSync(file('content/exams/2026/spring-a.json')));
 const catalog=JSON.parse(readFileSync(file('content/catalog.json')));
-for(const [n,name,end] of [[1,'road-a',1629.275],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',954.39],[6,'short-a',1110.657],[7,'kelvin-a',1560.636],[8,'regulations-a',1178.296]]){
+for(const [n,name,end] of [[1,'road-a',1930.69],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',954.39],[6,'short-a',1110.657],[7,'kelvin-a',1560.636],[8,'regulations-a',1178.296]]){
  test('Spring A 2026 · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-spring-a-'+n).length,1);
@@ -104,4 +104,32 @@ test('Spring A Q2 · recorded total line current and equivalent impedances stay 
  assert.match(expression('result'),/1\.02/);
  assert.ok(cue('close')[0]<cue('drop')[0]&&cue('drop')[0]<cue('result')[0]);
  assert.ok(rows.every(row=>row[1]!=='full-pq'));
+});
+
+test('Road lighting · revised audio, reference lines, minimum and neutral projection', async()=>{
+ const {rows}=await import('../assets/podcast/s26/road-a.mjs');
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const q='2026-spring-a-1',at=s=>rows.findLast(row=>row[0]<=s);
+ assert.equal(catalog.examLessons.find(e=>e.id===q).revision,2);
+ for(const [time,id] of [[809.99,'answer-a'],[810,'ask-b'],[1031,'in'],[1135,'iz'],[1240,'root'],[1369,'pair1'],[1442,'choose'],[1508,'neutral'],[1557,'answer-b'],[1559.2,'ask-c'],[1812.4,'summary'],[1930,'end']])assert.equal(at(time)[1],id);
+ const formulas=[...bank[0].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
+ for(const [phase,expected] of Object.entries({'ib-val':'3.29466',threshold:'6.593',root:'sqrt3',w15:'4.31',w25:'2.59',w4:'1.62',choose:'1.36',neutral:'0.586','phase-percent':'1.75',correct25:'24.57'})){
+  const f=rows.find(row=>row[1]===phase)[4];
+  assert.ok(formulas[Number(f)].includes(expected),phase);
+ }
+ assert.equal(bookletStep(q,'v25').page,6);
+ const U=400/Math.sqrt(3),pf=.92,phi=Math.acos(pf),lamp=100/U/pf;
+ assert.equal((7*lamp).toFixed(2),'3.29');
+ for(const [a,worst,balanced,pct] of [[1.5,'4.31','2.26','2.91'],[2.5,'2.59','1.36','1.75']]){
+  const r=300/(58*a),full=Math.sqrt(3)*2000/(Math.sqrt(3)*400*pf)*r*pf;
+  assert.equal((full/4).toFixed(2),worst);
+  assert.equal((full/4*315/600).toFixed(2),balanced);
+  const lamps=Array.from({length:20},(_,i)=>i);
+  const drop=lamps.map(n=>lamps.reduce((sum,j)=>{
+   const d=lamp*r*(Math.min(j,n)+1)/20;
+   return sum+d*(Math.cos((n-j)*2*Math.PI/3-phi)+(j%3===n%3?pf:0));
+  },0));
+  assert.equal(drop.indexOf(Math.max(...drop)),19);
+  assert.equal((drop[19]*100/U).toFixed(2),pct);
+ }
 });
