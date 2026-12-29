@@ -102,9 +102,6 @@ const fault='2026-spring-b-5';
 link(fault,'869',11,tau,'מחליפים את התדירות הזוויתית במכפלה של 2π בתדר.');
 link('2026-summer-b-4','tau',11,tau,'בתדר 50 הרץ התדירות הזוויתית היא 2π כפול 50.');
 link('2026-summer-b-4','aperiodic',11,ia,'הסימון δ מייצג את זווית ההתחלה פחות זווית העכבה. כאן ההפרש הוא מינוס 30.81°.');
-link('2025-summer-b-6','tauClosed',13,r`\tau=\frac LR=\frac{X_L}{\omega\cdot R}`,'היחס בין ההיגב להתנגדות משתנה בסגירת המקשר. משתמשים באותן יחידות לשניהם.');
-link('2025-summer-b-6','k tau coefficient peak2',13,r`\begin{gathered}K_{shok}=\Big[\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\{}+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Big]\end{gathered}`,
- 'בקירוב של עמ׳ 13 מציבים זווית עכבה של 90° וחצי מחזור של 180°. שני הסינוסים שווים ל־1.');
 const zt=r`Z_{TR}=\frac{U_{k\%}\,U_n^2}{100\,S_n}`;
 const rt=r`R_{TR}=\frac{\Delta P_{\rm Cu}\,U_n^2}{S_n^2}`;
 link('2026-spring-a-6','tx-z',12,zt,'הספק נקוב הוא √3 כפול מתח שלוב וזרם נקוב. 6 חלקי 100 הם 0.06.');
@@ -113,13 +110,10 @@ link(fault,'254',12,zt,'הכפל באלף בסיום ממיר אוהם למיל�
 link(fault,'261',12,r`R_{TR}=\frac{U_{a\%}\,U_n^2}{100\,S_n}`,'כאן נדרש הרכיב הפעיל של מתח הקצר, 1%.');
 link('2026-spring-a-6','losses rt',12,rt,'מציבים את ההספק הנקוב בריבוע כמכפלה של 3, המתח בריבוע והזרם בריבוע. המתח בריבוע מצטמצם.');
 link('2026-spring-b-3','479',12,rt,'מציבים את הפסדי הנחושת בוואט ואת ההספק הנקוב בוולט־אמפר. המתח הנקוב בצד המשני הוא 400 וולט.');
-for(const [id,cues] of [['2025-summer-b-6','transformers'],['2026-summer-b-4','xt1 xt3']]){
- link(id,cues,12,zt,'כאשר מזניחים את התנגדות השנאי, גודל העכבה שווה בקירוב להיגב. ממירים אחוזים בחלוקה ב־100.');
-}
+link('2026-summer-b-4','xt1 xt3',12,zt,'כאשר מזניחים את התנגדות השנאי, גודל העכבה שווה בקירוב להיגב. ממירים אחוזים בחלוקה ב־100.');
 link('2026-summer-b-4','xg',12,r`X_G=\frac{U_{r\%}\,U_n^2}{100\,S_n}`,'לגנרטור מציבים את ההיגב באחוזים ואת המתח בצד שלו.');
 link('2026-spring-a-8','thermal thermal-sub',14,r`A=\sqrt{\frac{I_K^2\,t}{k^2}}`,'מוציאים את גודל הזרם ואת מקדם החומר מחוץ לשורש. בפתרון שטח החתך מסומן S.');
 const shock=r`I_{\rm shok}=\sqrt2\,I_{K\Sigma}\,K_{\rm shok}`;
-link('2025-summer-b-6','shock closedShock',13,r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,'מציבים את הזרם היעיל ואת מקדם ההלם מאותו מצב של המקשר.');
 for(const [id,cue] of [['2026-spring-b-5','610'],['2026-summer-a-3','peak'],['2026-summer-b-4','shock']]){
  link(id,cue,13,shock,'מתחילים בזרם הקצר היעיל הכולל. השורש ומקדם ההלם ממירים אותו לזרם שיא.');
 }
@@ -183,7 +177,7 @@ link('2026-summer-b-2','point single',19,light,'זווית הקרן מהאנך �
 // Line and phase quantities, single runs, parallel cables and voltage drop.
 const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`;
 for(const [id,cues] of [
- ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],['2025-summer-b-6','loads'],
+ ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],
  ['2026-spring-a-3','load-c load-d'],['2026-spring-a-6','i-load'],
  ['2026-spring-b-1','251 303'],['2026-spring-b-4','193 241'],['2026-spring-b-7','668'],
  ['2026-summer-a-2','three-phase formula ic id ie'],['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
@@ -422,6 +416,52 @@ link(reform25+9,'lineI ratio same cancel',20,current,'משתמשים באגף ה
 link(reform25+9,'transition number watts threshold rated limit',21,r`\beta=\sqrt{\frac{N\cdot(N+1)\cdot\Delta P_{fe}}{\Delta P_{cun}}}`,'בוחרים בשורת חיבור שנאי נוסף. ההפסדים מתייחסים לשנאי יחיד והמקדם כפול דירוגו נותן את עומס המעבר הכולל.')
 link(reform25+9,'share split',21,r`S_1=\frac{S_T}{\frac{S_{1n}}{U_{K1\%}}+\frac{S_{2n}}{U_{K2\%}}}\cdot\frac{S_{1n}}{U_{K1\%}}`,'בשורה האחרונה בעמוד, משקלו של כל שנאי נקבע לפי ההספק הנקוב שלו חלקי מתח הקצר באחוזים.')
 link(reform25+9,'loss two equal below above',24,losses25,'הנוסחה לשנאי יחיד. לשני שנאים זהים מציבים בכל אחד חצי מההעמסה ומחברים את שני ההפסדים.')
+
+// Summer 2025 B · Q6. The printed expressions are shared by both switch states.
+{
+ const id='2025-summer-b-6';
+ link(id,'transformers txFormula t1 t1va t1ohm milli t2 secondX',12,r`\begin{gathered}Z_{TR}=R_{TR}+jX_{TR}\\Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}\end{gathered}`,
+  'השורה הראשונה מתארת את העכבה המרוכבת. בשנייה מחשבים את גודלה באוהם לפי מתח הקצר באחוזים, המתח המשני בוולט וההספק הנקוב בוולט־אמפר.');
+ link(id,'neglect reactive',12,r`\begin{gathered}X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}\\Z_{TR}=jX_{TR}\end{gathered}`,
+  'השורה השנייה חלה בהיעדר נתונים על הרכיב הפעיל של השנאי. במקרה זה מזניחים את התנגדותו. התנגדות הכבל נשארת בחישוב.');
+ link(id,'cable cableUnit length r0 x0 cableZ cableTwo',13,lineZ25,
+  'ממירים את אורך הכבל לקילומטרים. כופלים בנפרד בהתנגדות ובהיגב לקילומטר, ואז מחברים את הרכיב הממשי ואת הרכיב המדומה.');
+ link(id,'loads s1 amps1 active pf usePf amps',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,
+  'משתמשים בקשר התלת־מופעי לעומס הנתון. בענף הראשון נתון הספק מדומה. בענף השני נתון הספק פעיל ולכן מציבים במכנה גם את מקדם ההספק.');
+ link(id,'angle deg lag lagAngle',6,r`\begin{gathered}\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r\\I_a=I\cdot\cos\varphi^\circ,\quad I_r=I\cdot\sin\varphi^\circ\end{gathered}`,
+  'מוצאים את הזווית בקוסינוס הפוך במצב מעלות. לעומס השראי בוחרים בסימן מינוס כי הזרם מפגר אחרי המתח.');
+ link(id,'ohm cmplx drops topDrop bottomDrop',3,r`\overline I_{l1}=\overline I_{phA}=\frac{U_{phA}\angle0^\circ}{Z_A\angle\varphi_A^\circ}`,
+  'משורת הזרם בדוגמת הכוכב לוקחים את חוק אוהם המרוכב. כופלים בעכבה כדי לבודד את המתח ומיישמים על כל ענף בשקול למופע אחד. חיבור השנאים נשאר כפי שמופיע בשאלה.');
+ link(id,'grid xs gridValue gridResult',12,r`X_s=\frac{U_n^2}{S_k}`,
+  'מייחסים את היגב הרשת לצד של 400 וולט. ממירים את הספק הקצר לוולט־אמפר כדי לקבל את ההיגב באוהם.');
+ link(id,'phasePhase loop sub2 nominal2 units',11,r`I_{K2ph}=\frac{U_n}{2\cdot Z_K}`,
+  'בקצר בין שני מופעים הזרם יוצא במופע אחד וחוזר בשני. במכנה מופיעה פעמיים עכבת המסלול למופע. וולט חלקי מיליאוהם נותן קילו־אמפר.');
+ link(id,'rated rated3 ratedResult',11,r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,
+  'בשורת הקצר התלת־מופעי במתח הנקוב מציבים מתח שלוב וגודל של עכבת מסלול למופע אחד. התוצאה היא זרם יעיל.');
+ link(id,'max3 assumption sub3 rms3 high3 closed',11,r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,
+  'בשורת זרם הקצר המרבי מכפילים את המתח הנקוב ב־1.1 פעם אחת. לאחר סגירת המקשר מציבים את גודל העכבה השקולה החדשה.');
+ link(id,'timeConstant tauFormula tauInput tauOpen tauClosed',13,r`\tau=\frac LR=\frac{X_L}{\omega\cdot R}`,
+  'משתמשים בהיגב ובהתנגדות של אותו מעגל ובאותן יחידות. אחרי סגירת המקשר מחשבים שוב את קבוע הזמן בשניות.');
+ link(id,'k half phiK sine1 sine2 tau expValue coefficient reapply peak2',13,r`\begin{gathered}K_{shok}=\Big[\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\{}+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Big]\end{gathered}`,
+  'בקירוב המודפס מעל הנוסחה מניחים התחלה במעבר המתח באפס וזווית עכבה של 90°. בתדר 50 הרץ עוברות 180° במאית השנייה. במעריך מציבים את קבוע הזמן שחושב למצב המקשר.');
+ link(id,'peakFormula shock peakResult closedInput closedShock closedPeak',13,r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,
+  'מציבים את זרם הקצר היעיל הכולל ואת מקדם ההלם מאותו מצב של המקשר. התוצאה היא זרם השיא.');
+ link(id,'section w',14,r`W=\frac{b^2\cdot h}{6}`,
+  'בשורה של פס מאונך מעלים את העובי בריבוע. מציבים מידות בסנטימטרים ומקבלים את מומנט ההתנגדות בסנטימטרים מעוקבים.');
+ link(id,'inertia',15,r`J=\frac{b^3\cdot h}{12}`,
+  'בשורה של פס מאונך מעלים את העובי בשלישית. מומנט ההתמד של שטח החתך נמדד בסנטימטרים בחזקה רביעית ומשמש לחישוב התדר העצמי.');
+ link(id,'square forceInput force forceResult',14,force25,
+  'מציבים את זרם ההלם בקילו־אמפר. המרחק בין המבודדים במונה והמרחק בין מרכזי הפסים במכנה, שניהם בסנטימטרים. הכוח מתקבל בקילוגרם־כוח.');
+ link(id,'stress precision',14,stress25,
+  'כופלים את הכוח במרחק בין המבודדים ומחלקים במכפלה של 12 במומנט ההתנגדות. משווים את מאמץ הכפיפה לגבול שבטבלה באותן יחידות.');
+ link(id,'resonance mass',15,r`G=g_0\cdot h\cdot b`,
+  'כופלים את צפיפות הנחושת בשטח החתך. התוצאה היא המסה בקילוגרמים לכל סנטימטר אורך של הפס.');
+ link(id,'naturalFormula natural',15,r`f_0=\frac{112}{l^2}\cdot\sqrt{\frac{E\cdot J}{G}}`,
+  'מודדים את המרחק בין המבודדים בסנטימטרים ומעלים אותו בריבוע מחוץ לשורש. בתוך השורש מחלקים את מכפלת מודול האלסטיות ומומנט ההתמד במסה ליחידת אורך.');
+ link(id,'excitation bands firstBand secondBand',15,r`\begin{gathered}100\,\mathrm{Hz}\pm10\%\\50\,\mathrm{Hz}\pm10\%\end{gathered}`,
+  'מוסיפים ומחסרים עשרה אחוזים מכל אחד מתדרי המרכז. בודקים שהתדר העצמי של הפס נמצא מחוץ לשני התחומים.');
+}
+
 // Spring B 2025 · 90624
 const regular25="2025-spring-b-";
 link(regular25+1,'phase',3,phase25,'בחיבור כוכב מחלקים את שני האגפים בשורש שלוש לקבלת המתח המופעי.')
