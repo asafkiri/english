@@ -15,7 +15,7 @@ import * as mixed from '../assets/podcast/s26/mixed-summer-b.mjs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
 const lessons=JSON.parse(read('content/catalog.json')).examLessons;
-for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.641],[4,short,816.019],[5,payback,1255.178],[6,feeders,904.254],[7,earthing,1099.766],[8,mixed,924.247]]){
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.641],[4,short,816.019],[5,payback,1255.178],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
  test('Summer B 2026 · recorded walkthrough '+n,()=>{
   const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
   const {original,solution}=bank[n-1];
@@ -35,7 +35,7 @@ for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.64
   const starts=sections.map(([id])=>ids.indexOf(id));
   assert.ok(starts.every((k,i)=>k>=0&&(!i||k>starts[i-1])));
   for(const key of Object.keys(quizzes))assert.ok(ids.includes(key));
-  const lines=[...solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replace(/\\textcolor\{#\w+\}/g,''));
+  const lines=[...solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replaceAll('&amp;','&').replace(/\\textcolor\{#\w+\}/g,''));
   const clean=s=>s.replace(/<[^>]*>/g,'');
   const parts=Object.fromEntries(solution.split('class="worked-part">').slice(1).map(s=>[
    s.match(/<summary>(.)/)[1],{calc:[...s.matchAll(/<span class="calc-conversion"[^>]*><bdi>(.*?)<\/bdi><kbd>.*?<\/kbd><bdi>(.*?)<\/bdi>/g)].map(m=>m.slice(1).map(clean))}]));
@@ -92,10 +92,10 @@ test('Summer B Q5–6 maintain the distinctions emphasized by the recording',()=
  assert.equal(at(payback,1150)[4],'37:39');
  assert.match(feeders.draw('three',60,[],{}),/0.79/);
  assert.match(feeders.draw('regroup',60,[],{}),/0.75/);
- assert.equal(at(feeders,606)[1],'voltage');
+ assert.equal(at(feeders,467)[1],'voltage');
  assert.match(feeders.draw('voltage',60,[],{}),/396.60 V/);
  assert.match(feeders.draw('verify',60,[],{}),/0.9361/);
- assert.equal(at(feeders,807)[1],'wireRule');
+ assert.equal(at(feeders,588)[1],'wireRule');
 });
 
 test('Last Summer B recordings preserve the earthing and capacitor qualifications',()=>{
@@ -151,4 +151,32 @@ test('Summer B Q4 uses the page 11 periodic current before simplification and ke
  assert.match(shown(520.5).math,/^i=i_p\+i_a.*-972\.9/);
  assert.match(shown(573.2).math,/X_\{?T3/);
  assert.match(shown(737).math,/1657\.93/);
+});
+
+test('Summer B Q6 uses each board current once with the matching equivalent line impedance',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const id='2026-summer-b-6';
+ const lines=[...bank[5].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
+ const at=t=>feeders.rows.findLast(row=>row[0]<=t);
+ assert.equal(lessons.find(l=>l.id===id).revision,2);
+ assert.equal(at(377)[4],'25');
+ for(const [name,sec,p,cos,length,area,n] of [
+  ['A',398,105,.82,40,95,1],['B',407,128,.8,60,150,1],['C',455,280,.85,30,150,2]
+ ]){
+  const current=p*1000/(Math.sqrt(3)*400*cos);
+  const r=length/(57*area*n), x=.08*length/(1000*n);
+  const drop=Math.sqrt(3)*current*(r*cos+x*Math.sqrt(1-cos*cos));
+  const [,key,,,line,ref]=at(sec);
+  assert.equal(key,'drop'+name);
+  assert.equal(ref.page,6);
+  assert.equal(bookletStep(id,key).tex,lines[25]);
+  assert.ok(lines[line].includes(current.toFixed(6)));
+  assert.ok(lines[line].includes(r.toFixed(9))&&lines[line].includes(x.toFixed(4)));
+  assert.ok(lines[+line+1].includes(drop.toFixed(5)));
+  assert.ok(lines[+line+2].includes((400-drop).toFixed(2)));
+ }
+ assert.equal(bookletStep(id,'target').tex,lines[63]);
+ assert.equal(at(685)[1],'quiz');
+ assert.equal(at(685)[4],'25');
+ assert.equal(at(690)[4],at(407)[4]);
 });

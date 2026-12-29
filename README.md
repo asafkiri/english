@@ -251,6 +251,8 @@ node --test
 [קו הולכה במודל π](https://asafkiri.github.io/english/#/exams/2026/summer-b/1?lesson=1) ו[תאורת אולם ספורט](https://asafkiri.github.io/english/#/exams/2026/summer-b/2?lesson=1) משתמשים בנגן הרציף. תזמוני ההקלטות נמצאים בקבצים `pi-summer-b.mjs` ו־`hall-summer-b.mjs` בתיקייה `assets/podcast/s26/`. הסימון בסריקה והאיורים מקושרים למאגר. בשאלה 1 הושתקה המילה ״מינוס״ סביב 7:31 בלי להזיז את המשך ההקלטה. זרם הקבל בקבלה הוא `+j8.434 A`. אחרי שינוי בסריקה, בנוסחאות או בהקלטה בודקים גם את `tests/summer26b-guides.test.mjs`.
 
 
+[הזנת שלושה לוחות · שאלה 6](https://asafkiri.github.io/english/#/exams/2026/summer-b/6?lesson=1) משתמשת בגרסת שמע 2. הזמנים ב־`assets/podcast/s26/feeders-summer-b.mjs` מתייחסים להקלטה הערוכה. בסעיף ג׳ משתמשים בנוסחת קנאפ מעמ׳ 6 ובזרם העבודה של כל לוח. בקו C מחלקים בשתיים את שני רכיבי העכבה של כבל אחד. שינוי בשורות הפתרון מחייב בדיקה גם של ההמחשות ב־`board-feeders-intro.mjs` ושל ההפניות ב־`booklet-steps.mjs`. בדיקות התזמון ב־`tests/summer26b-guides.test.mjs` וב־`tests/recheck-summer26.test.mjs` כוללות עצירה וקפיצה בין השלבים.
+
 [איפוס ומתח מגע · שאלה 7](https://asafkiri.github.io/english/#/exams/2026/summer-b/7?lesson=1) ו[חמש שאלות קצרות · שאלה 8](https://asafkiri.github.io/english/#/exams/2026/summer-b/8?lesson=1) משלימות את ארבעת מבחני 2026 (32 שיעורים מוקלטים). התזמונים ב־`earthing-summer-b.mjs` וב־`mixed-summer-b.mjs`; ההמחשות משתמשות בסריקות ובתרשימי המאגר המשותף. בשאלה 7 הגבול המדויק 250/181 אוהם חל רק במודל החזרה דרך האדמה. בשאלה 8 הדיוק במתח המופע משפיע על עמידת הנגד בסף 50 וולט; מרחק חדר השנאים אינו נתון מספרי בשאלון.
 
 ### שיעורים מוקלטים — קיץ 2025, מועד ב׳

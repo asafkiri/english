@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import '../assets/search.js';
 import {trayExample,diagram,crops} from '../assets/board-feeders-visuals.mjs';
 import {chapters,exercises,lessonRows,checks,feederData} from '../assets/board-feeders-intro.mjs';
-import {summerB26} from '../assets/concepts-summer-b-2026.mjs?v=ring3';
+import {summerB26} from '../assets/concepts-summer-b-2026.mjs?v=knapp6';
 
 const katex=createRequire(import.meta.url)('../assets/katex/katex.min.js');
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
@@ -17,7 +17,7 @@ const route='#/exams/2026/summer-b/6';
 const parts=Object.fromEntries(question.solution.split('class="worked-part">').slice(1).map(part=>{
   const letter=part.match(/<summary>(.)/)[1];
   const lines=[...part.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>
-    m[1].replace(/\\textcolor\{#\w+\}\{([^{}]*)\}/g,'$1'));
+    m[1].replaceAll('&amp;','&').replace(/\\textcolor\{#\w+\}\{([^{}]*)\}/g,'$1'));
   return [letter,{lines}];
 }));
 const rows=chapter=>lessonRows(chapter,parts).rows;
@@ -131,6 +131,33 @@ test('demand, load current, common protection, parallel conductors and both comp
   });
   assert.equal(Math.min(...end),end[1]);
   assert.equal(end[1].toFixed(2),'396.60');
+});
+
+test('each board uses the shared Knapp substitution, with the full current and equivalent impedance in C',()=>{
+  const steps=chapters.flatMap(rows);
+  const step=view=>steps.find(row=>row.view===view);
+  const {boards}=feederData(parts);
+  const formula=step('kapp').math[0];
+  assert.match(step('kapp').source,/עמ׳ 6 · סעיף 2\.1/);
+  assert.equal(formula,parts.ג.lines[0]);
+  assert.match(formula,/R_L.*cos.*X_L.*sin/);
+  for(const b of boards){
+    const {math}=step('sum'+b.name);
+    assert.equal(math[0],formula);
+    assert.ok(parts.ג.lines.includes(math[1]));
+    const current=b.kw*1000/(Math.sqrt(3)*400*b.pf);
+    assert.ok(math[1].includes(current.toFixed(6)));
+    assert.ok(math[1].includes(b.r.toFixed(9)));
+    assert.ok(math[1].includes(String(b.x)));
+    assert.ok(math[2].includes((b.da+b.dr).toFixed(5)));
+  }
+  const split=step('split');
+  assert.ok(split.math.some(row=>row.includes(String.raw`\frac{R_1}{2}+j\frac{X_1}{2}`)));
+  assert.doesNotMatch(split.math.join(' '),/237\.73/);
+  const rx=diagram('rxC',step('rxC').label,split.data);
+  assert.match(rx,/475\.46 A/);
+  assert.match(rx,/1\.754 mΩ/);
+  assert.match(rx,/1\.20 mΩ/);
 });
 
 test('the reactive sum feeds the target, controller and single capacitor circuit',()=>{

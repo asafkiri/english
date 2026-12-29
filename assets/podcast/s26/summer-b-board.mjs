@@ -1,4 +1,4 @@
-import {summerB26} from '../../concepts-summer-b-2026.mjs?v=review26';
+import {summerB26} from '../../concepts-summer-b-2026.mjs?v=knapp6';
 import {readParts} from '../../neutral-chapters.mjs';
 import {box,text,lerp,mint,sky,gold,pale,pink,highlight,lens} from './board.mjs';
 
