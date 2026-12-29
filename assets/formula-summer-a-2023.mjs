@@ -1544,71 +1544,172 @@ export function summerA23Proofs({key, book, rules, card, step}) {
       r`i_A=\sqrt2\cdot5.25507(a+b)\simeq+7.12\,\mathrm{kA}`));
 
   add(7, [
-    r`\Delta U\approx\textcolor{#1d4e89}{U_n}\cdot\textcolor{#087066}{\beta}\cdot\frac{\textcolor{#733b94}{u_{k1\%}-u_{k2\%}}}{100}\cdot\sqrt{1-\textcolor{#994910}{\cos\varphi}^2}`,
-    r`\Delta U\approx\textcolor{#1d4e89}{400}\cdot\textcolor{#087066}{0.6}\cdot\frac{\textcolor{#733b94}{7.8-6.8}}{100}\cdot\sqrt{1-\textcolor{#994910}{0.93}^2}`,
+    r`\begin{aligned}\Delta U_{TR}&=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\[5pt]&=\sqrt3\cdot I\cdot\left(\begin{aligned}&R_{TR}\cdot\cos(\varphi)\\&+X_{TR}\cdot\sin(\varphi)\end{aligned}\right)\end{aligned}`
+  ], book + "21 · ויסות מתח בשנאי",
+    step("איזה אגף מתאים לנתונים?",
+      "שתי הצורות מתארות אותו מפל מתח. מקדם ההעמסה ומקדם ההספק נתונים, לכן נשתמש בשבר עם ההספקים.",
+      r`\Delta U_{TR}=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}`),
+    step("מה מחלקים במתח?",
+      "מחברים את שתי המכפלות במונה, ורק אז מחלקים את הסכום במתח השלוב ביציאה. הצורה השנייה משתמשת בזרם ובזווית העומס.",
+      r`P=\sqrt3\,U_B I\cos\varphi`,
+      r`Q=\sqrt3\,U_B I\sin\varphi`));
+
+  add(7, [
+    r`\beta=\frac{S}{S_n}\quad\Rightarrow\quad S=\beta\cdot S_n`,
+    r`S=0.6\cdot2\,500=1\,500\ \mathrm{kVA}`
+  ], "שאלון מה״ט 90624 · קיץ 2023 מועד א׳, עמ׳ 8 · נתוני סעיף ה׳ והגדרת מקדם ההעמסה",
+    step("מה משמעות 0.6?",
+      "מקדם ההעמסה נתון לכל שנאי בנפרד. זוהי הגדרת מקדם ההעמסה. הנוסחאות המודפסות בעמ׳ 21 לחישוב העמסה מיטבית עוסקות בשאלה אחרת.",
+      r`\beta=\frac{S}{S_n}`,
+      r`\beta\cdot S_n=S`),
+    step("מדוע אין חלוקה לשניים?",
+      "כל שנאי מספק שישים אחוזים מההספק הנקוב שלו.",
+      r`S=0.6\cdot2\,500=1\,500\ \mathrm{kVA}`));
+
+  add(7, [
+    r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`
+  ], book + "6 · הספקים בהצגה קוטבית",
+    step("מה מסמן הסימן של הזווית?",
+      "בכל הצגה השבר נותן את גודל ההספק המדומה. הזווית היא זווית העומס. בהנחת עומס השראי היא חיובית.",
+      r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ`,
+      r`S=\frac{Q}{\sin\varphi}\angle\varphi^\circ`),
+    step("איך קוראים את משולש ההספקים?",
+      "ההספק המדומה הוא היתר. ההיטל האופקי הוא ההספק הפעיל וההיטל האנכי הוא ההספק התגובתי.",
+      r`\cos\varphi=\frac{P}{S}\qquad\sin\varphi=\frac{Q}{S}`));
+
+  add(7, [
+    r`S=\frac P{\cos\varphi}\quad\Rightarrow\quad P=S\cdot\cos\varphi`,
+    r`P=1\,500\cdot0.93=1\,395\ \mathrm{kW}`
+  ], book + "6 · ההספק הפעיל של כל שנאי",
+    step("מה מציבים בהספק המדומה?",
+      "בעבודה רגילה משתמשים בעומס שחישבנו לכל שנאי. מקדם ההספק נתון בסעיף ה׳.",
+      r`P=S\cos\varphi`,
+      r`P=1\,500\cdot0.93=1\,395\ \mathrm{kW}`),
+    step("בדיקת היגיון",
+      "מקדם ההספק קטן מאחת. לכן ערכו המספרי של ההספק הפעיל בקילוואט קטן מזה של ההספק המדומה בקילו־וולט־אמפר."));
+
+  add(7, [
+    r`S=\frac Q{\sin\varphi}\quad\Rightarrow\quad Q=S\cdot\sin\varphi`,
+    r`\varphi=\cos^{-1}(0.93)\approx21.5652^\circ`,
+    r`Q=1\,500\cdot\sin(\cos^{-1}(0.93))`,
+    r`Q\approx551.339278\ \mathrm{kVAr}`
+  ], book + "6 · חילוץ הזווית וחישוב ההספק התגובתי",
+    step("מה מקלידים קודם?",
+      "במצב מעלות לוחצים על שיפט ואז על קוסינוס. הפונקציה ההפוכה מחזירה את הזווית המתאימה למקדם ההספק.",
+      r`\varphi=\cos^{-1}(0.93)\approx21.565185^\circ`),
+    step("למה יש שני סוגריים בסוף?",
+      "סוגרים קודם את הקוסינוס ההפוך ואז את הסינוס. שומרים את התוצאה המלאה במחשבון.",
+      r`\sin\varphi\approx0.367559519`,
+      r`Q\approx551.339278\ \mathrm{kVAr}`));
+
+  add(7, [
+    r`P=1\,395\cdot1\,000=1\,395\,000\ \mathrm W`,
+    r`Q\approx551\,339.28\ \mathrm{VAr}`,
+    r`S_n=2\,500\cdot1\,000=2\,500\,000\ \mathrm{VA}`
+  ], book + "6, 12, 21 · התאמת היחידות להצבה",
+    step("מה ההבדל בין שני ההספקים המדומים?",
+      "ההספק בעבודה קובע את P ואת Q. ההספק הנקוב קובע את עכבת השנאי.",
+      r`S=1\,500\ \mathrm{kVA}`,
+      r`S_n=2\,500\ \mathrm{kVA}`),
+    step("למה להכפיל באלף?",
+      "המתח בוולט וההיגב באוהם. נציב את ההספק הפעיל בוואט, התגובתי בוואר ואת הנקוב בוולט־אמפר.",
+      r`Q\approx551.339278\cdot1\,000\ \mathrm{VAr}`));
+
+  add(7, [
+    r`Z_{TR}=R_{TR}+jX_{TR}`,
+    r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
+    r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`
+  ], book + "12 · עכבת שנאי, גודל העכבה וההיגב",
+    step("מתי משתמשים בגודל העכבה?",
+      "בשורה הראשונה העכבה מרוכבת. נוסחת מתח הקצר נותנת את גודלה. מתוך משולש העכבות מחלצים את ההיגב.",
+      r`|Z_{TR}|^2=R_{TR}^2+X_{TR}^2`),
+    step("מה עושים כשההתנגדות אינה נתונה?",
+      "בתחתית עמ׳ 12 נתון הקירוב לחלק פעיל שאינו ידוע. בשאלה חסרים גם הפסדי הנחושת וגם הרכיב הפעיל של מתח הקצר.",
+      r`Z_{TR}=jX_{TR}`,
+      r`X_{TR}\approx|Z_{TR}|`));
+
+  add(7, [
+    r`Z_{T1}=\frac{\textcolor{#733b94}{7.8}\cdot400^2}{100\cdot2\,500\,000}`,
+    r`X_{T1}\approx 0.004992\ \Omega`
+  ], book + "12 · היגב השנאי הראשון בצד המתח הנמוך",
+    step("איזה ערך מופיע במונה?",
+      "ליד שנאי T1 בשרטוט בעמ׳ 8 רשום מתח קצר של 7.8 אחוזים. מזינים את המספר באחוזים כי במכנה כבר יש מאה.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
+      r`Z_{T1}=\frac{\textcolor{#733b94}{7.8}\cdot400^2}{100\cdot2\,500\,000}`),
+    step("באילו יחידות ממשיכים?",
+      "משאירים את ההיגב באוהם להצבה עם וולט והספקים ביחידות הבסיס.",
+      r`X_{T1}\approx 0.004992\ \Omega`,
+      r`X_{T1}\approx 4.992\ \mathrm{m}\Omega`));
+
+  add(7, [
+    r`Z_{T2}=\frac{\textcolor{#733b94}{6.8}\cdot400^2}{100\cdot2\,500\,000}`,
+    r`X_{T2}\approx 0.004352\ \Omega`
+  ], book + "12 · היגב השנאי השני בצד המתח הנמוך",
+    step("איזה ערך מופיע במונה?",
+      "ליד שנאי T2 בשרטוט בעמ׳ 8 רשום מתח קצר של 6.8 אחוזים. מזינים את המספר באחוזים כי במכנה כבר יש מאה.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
+      r`Z_{T2}=\frac{\textcolor{#733b94}{6.8}\cdot400^2}{100\cdot2\,500\,000}`),
+    step("באילו יחידות ממשיכים?",
+      "משאירים את ההיגב באוהם להצבה עם וולט והספקים ביחידות הבסיס.",
+      r`X_{T2}\approx 0.004352\ \Omega`,
+      r`X_{T2}\approx 4.352\ \mathrm{m}\Omega`));
+
+  add(7, [
+    r`\Delta U_{T1}=\frac{\textcolor{#1d4e89}{P}\cdot R_{T1}+\textcolor{#087066}{Q}\cdot \textcolor{#733b94}{X_{T1}}}{U_B}`,
+    r`\Delta U_{T1}\approx\frac{\begin{aligned}&\textcolor{#1d4e89}{1\,395\,000}\cdot0\\&+\textcolor{#087066}{551\,339.28}\cdot\textcolor{#733b94}{0.004992}\end{aligned}}{400}`,
+    r`\Delta U_{T1}\approx 6.880714\ \mathrm V\approx 6.88\ \mathrm V`
+  ], book + "21 · מפל המתח בשנאי הראשון",
+    step("למה האיבר הראשון מתאפס?",
+      "העומס צורך הספק פעיל, אבל הזנחנו את התנגדות השנאי. לכן רק המכפלה של ההספק הפעיל בהתנגדות מתאפסת.",
+      r`P\cdot R_{T1}\approx1\,395\,000\cdot0=0`,
+      r`Q\cdot X_{T1}\approx551\,339.28\cdot 0.004992`),
+    step("מה מחלקים בארבע מאות?",
+      "מחלקים את כל המונה במתח היציאה המקורב. בחישוב שומרים את ערכו המלא של ההספק התגובתי.",
+      r`\Delta U_{T1}\approx\frac{\begin{aligned}&\textcolor{#1d4e89}{1\,395\,000}\cdot0\\&+\textcolor{#087066}{551\,339.28}\cdot\textcolor{#733b94}{0.004992}\end{aligned}}{400}`,
+      r`\Delta U_{T1}\approx 6.880714\ \mathrm V\approx 6.88\ \mathrm V`));
+
+  add(7, [
+    r`\Delta U_{T2}=\frac{\textcolor{#1d4e89}{P}\cdot R_{T2}+\textcolor{#087066}{Q}\cdot \textcolor{#733b94}{X_{T2}}}{U_B}`,
+    r`\Delta U_{T2}\approx\frac{\begin{aligned}&\textcolor{#1d4e89}{1\,395\,000}\cdot0\\&+\textcolor{#087066}{551\,339.28}\cdot\textcolor{#733b94}{0.004352}\end{aligned}}{400}`,
+    r`\Delta U_{T2}\approx 5.998571\ \mathrm V\approx 6.00\ \mathrm V`
+  ], book + "21 · מפל המתח בשנאי השני",
+    step("מה השתנה בהצבה?",
+      "העומס זהה. לשנאי השני היגב קטן יותר, ולכן גם מפל המתח בו קטן יותר.",
+      r`P\cdot R_{T2}\approx1\,395\,000\cdot0=0`,
+      r`Q\cdot X_{T2}\approx551\,339.28\cdot 0.004352`),
+    step("מה מחלקים בארבע מאות?",
+      "מחלקים את כל המונה במתח היציאה המקורב. בחישוב שומרים את ערכו המלא של ההספק התגובתי.",
+      r`\Delta U_{T2}\approx\frac{\begin{aligned}&\textcolor{#1d4e89}{1\,395\,000}\cdot0\\&+\textcolor{#087066}{551\,339.28}\cdot\textcolor{#733b94}{0.004352}\end{aligned}}{400}`,
+      r`\Delta U_{T2}\approx 5.998571\ \mathrm V\approx 6.00\ \mathrm V`));
+
+  add(7, [
+    r`U_{BB2}-U_{BB1}\approx\Delta U_{T1}-\Delta U_{T2}`,
+    r`6.880714-5.998571\approx0.882143\ \mathrm V`,
     r`6.88-6.00=0.88\ \mathrm V`
-  ], book + "6, 12, 21 · הפרש הגדלים של המתחים השלובים",
-    step("למה מחסרים מפלים?",
-      "לשני השנאים אותו מתח ריקם בקירוב. כל מתח בעומס שווה למתח הריקם פחות המפל שלו. בחיסור מתחי היציאה מתח הריקם מצטמצם.",
-      r`U_2-U_1=(U_0-\Delta U_2)-(U_0-\Delta U_1)`,
-      r`=\Delta U_1-\Delta U_2`),
-    step("מה שונה בין השנאים?",
-      "ההעמסה ומקדם ההספק שווים. מוציאים את הגורמים המשותפים ונשאר הפרש מתחי הקצר. המפל הראשון גדול יותר ולכן המתח השני גבוה יותר.",
-      r`400\cdot0.6\frac{7.8-6.8}{100}\sqrt{1-0.93^2}\simeq0.88\,V`));
+  ], book + "21 · השוואת שני מפלים מאותו מתח מוצא",
+    step("למה מחסרים דווקא בסדר הזה?",
+      "נסמן את המתח השלוב המשותף בריקם באות U עם אינדקס אפס. מכל מתח מוצא מחסירים את המפל המתאים.",
+      r`U_{BB1}\approx U_0-\Delta U_{T1}`,
+      r`U_{BB2}\approx U_0-\Delta U_{T2}`),
+    step("מה נשאר בחיסור?",
+      "מתח הריקם מתבטל. המפל הגדול יותר בענף הראשון גורם למתח גבוה יותר בענף השני.",
+      r`U_{BB2}-U_{BB1}\approx\Delta U_{T1}-\Delta U_{T2}`,
+      r`6.880714-5.998571\approx0.88\ \mathrm V`));
 
   add(7, [
-    r`\Delta U_T\approx\sqrt3\,I X_T\sin\varphi`,
-    r`I\approx\frac{\beta S_n}{\sqrt3\,U_n}\qquad X_T\approx\frac{u_{k\%}}{100}\frac{U_n^2}{S_n}`,
-    r`\Delta U_T\approx U_n\beta\,\frac{u_{k\%}}{100}\sin\varphi`
-  ], book + "6, 12, 21 · מפל מתח שנאי בהזנחת התנגדות",
-    step("מתחילים במפל התלת־פאזי",
-      "בקירוב האורכי לוקחים את ההיטל על כיוון המתח. כשמזניחים התנגדות נשאר האיבר עם סינוס הזווית.",
-      r`\Delta U_T\simeq\sqrt3 I(R_T\cos\varphi+X_T\sin\varphi)`,
-      r`\simeq\sqrt3 I X_T\sin\varphi`),
-    step("מציבים זרם לפי ההעמסה",
-      "הזרם בפועל הוא חלק מהזרם הנקוב. את ההיגב מקבלים מחלוקת מתח ניסוי הקצר הפאזי בזרם הנקוב.",
-      r`I=\beta I_n,\quad X_T\simeq\frac{u_{k\%}}{100}\frac{U_n}{\sqrt3 I_n}`),
-    step("מצמצמים",
-      "הזרם הנקוב ושורש שלוש מצטמצמים, ונשאר ביטוי ישיר בוולט.",
-      r`\Delta U_T\simeq U_n\beta\frac{u_{k\%}}{100}\sin\varphi`));
-
-  add(7, [
-    r`\Delta U_1\approx\textcolor{#1d4e89}{U_n}\cdot\textcolor{#087066}{\beta}\cdot\textcolor{#733b94}{u_{k1}}\sqrt{1-\textcolor{#994910}{\cos\varphi}^2}`,
-    r`\Delta U_1\approx\textcolor{#1d4e89}{400}\cdot\textcolor{#087066}{0.6}\cdot\textcolor{#733b94}{0.078}\sqrt{1-\textcolor{#994910}{0.93}^2}`,
-    r`\Delta U_1\approx6.88\ \mathrm V`
-  ], book + "21 · מפל השנאי הראשון",
-    step("ממירים אחוזים וזווית",
-      "מחלקים את אחוז מתח הקצר במאה. בעומס מפגר משתמשים בשורש החיובי בזהות הטריגונומטרית.",
-      r`u_{k1}=7.8/100=0.078`,
-      r`\sin\varphi=\sqrt{1-\cos^2\varphi}=\sqrt{1-0.93^2}`),
-    step("מחשבים במתח שלוב",
-      "מקדם העמסה של שישים אחוז נכנס כ־0.6.",
-      r`\Delta U_1\simeq400\cdot0.6\cdot0.078\sqrt{1-0.93^2}\simeq6.88\,V`));
-
-  add(7, [
-    r`\Delta U_2\approx\textcolor{#1d4e89}{U_n}\cdot\textcolor{#087066}{\beta}\cdot\textcolor{#733b94}{u_{k2}}\sqrt{1-\textcolor{#994910}{\cos\varphi}^2}`,
-    r`\Delta U_2\approx\textcolor{#1d4e89}{400}\cdot\textcolor{#087066}{0.6}\cdot\textcolor{#733b94}{0.068}\sqrt{1-\textcolor{#994910}{0.93}^2}`,
-    r`\Delta U_2\approx6.00\ \mathrm V`
-  ], book + "21 · מפל השנאי השני",
-    step("מחליפים את מתח הקצר",
-      "גם כאן מזניחים התנגדות. מקדם ההעמסה וזווית העומס זהים לאלה של השנאי הראשון.",
-      r`u_{k2}=6.8/100=0.068`,
-      r`\sin\varphi=\sqrt{1-0.93^2}`),
-    step("בודקים את כיוון השינוי",
-      "מתח הקצר קטן יותר ולכן גם המפל קטן יותר.",
-      r`\Delta U_2\simeq400\cdot0.6\cdot0.068\sqrt{1-0.93^2}\simeq6.00\,V`));
-
-  add(7, [
-    r`|U_{\rm pole}|\approx\frac{\textcolor{#1d4e89}{U_n}}{\sqrt3}\cdot\textcolor{#087066}{\beta}\cdot\frac{\textcolor{#733b94}{u_{k1\%}-u_{k2\%}}}{100}`,
-    r`|U_{\rm pole}|\approx\frac{\textcolor{#1d4e89}{400}}{\sqrt3}\cdot\textcolor{#087066}{0.6}\cdot\frac{\textcolor{#733b94}{7.8-6.8}}{100}`,
+    r`I\approx\frac{1\,500\,000}{\sqrt3\cdot400}\approx2\,165.06\ \mathrm A`,
+    r`|U_{\rm pole}|\approx I\cdot|X_{T1}-X_{T2}|`,
+    r`|U_{\rm pole}|\approx2\,165.06\cdot0.000640`,
     r`|U_{\rm pole}|\approx1.39\ \mathrm V`
-  ], book + "12, 21 · חלופה למדידה בין מגעי קוטב פתוח",
-    step("מה מודדים כאן?",
-      "שני המגעים שייכים לאותה פאזה. בהנחת מתחי ריקם זהים וזרמי עומס באותה זווית, ההפרש המרוכב נקבע מהפרש מפלי הפאזה המלאים. אין הקרנה על ציר המתח ולכן אין גורם סינוס.",
-      r`\lvert U_{\rm pole}\rvert\simeq I\lvert X_1-X_2\rvert`),
-    step("מציבים מתח פאזי",
-      "מציבים את ההיגבים לפי מתחי הקצר ואת הזרם לפי ההעמסה. זו מדידה שונה מהפרש הגדלים של המתחים השלובים.",
-      r`\lvert U_{\rm pole}\rvert\simeq\frac{400}{\sqrt3}\cdot0.6\cdot\frac{7.8-6.8}{100}\simeq1.39\,V`));
+  ], book + "12, 20 · הרחבה לפי חוק אוהם למופע אחד",
+    step("איך מוצאים את זרם העבודה?",
+      "לפי הקשר התלת־מופעי בראש עמ׳ 20 משתמשים כאן בהספק העבודה של שנאי אחד ובמתח השלוב הנקוב בקירוב.",
+      r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,
+      r`I\approx\frac{1\,500\,000}{\sqrt3\cdot400}`),
+    step("למה מתקבל ערך שונה?",
+      "כאן לוקחים את מלוא ההפרש הווקטורי באותה פאזה. בהשוואת גדלי המתחים השלובים משתמשים במפל האורכי לפי עמ׳ 21.",
+      r`|X_{T1}-X_{T2}|=0.000640\ \Omega`,
+      r`|U_{\rm pole}|\approx2\,165.06\cdot0.000640\approx1.39\ \mathrm V`));
 
   add(8, [
     r`\textcolor{#994910}{E_A}=2\cdot\frac{\textcolor{#087066}{I}\cdot(\cos \textcolor{#733b94}{\alpha})^3}{\textcolor{#1d4e89}{h}^2}`,
