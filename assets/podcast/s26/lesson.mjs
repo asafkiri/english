@@ -55,6 +55,7 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
   id==='2025-spring-b-'+n?await import('../b25/q'+n+'.mjs?v=pages1'):
   id==='2025-spring-b-reform-'+n?await import('../r25b/q'+n+'.mjs?v=pages1'):
   id==='2026-spring-a-2'?await import('./energy-a.mjs?v=total1'):
+  id==='2026-summer-b-3'?await import('./ring-summer-b.mjs?v=ring26'):
   id==='2026-summer-b-6'?await import('./feeders-summer-b.mjs?v=knapp6'):
   id==='2026-spring-a-5'?await import('./transformers-a.mjs?v=knapp1'):
   id==='2026-summer-a-5'?await import('./transformer-summer-a.mjs?v=class4'):

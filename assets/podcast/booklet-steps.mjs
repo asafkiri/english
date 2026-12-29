@@ -191,6 +191,11 @@ link('2026-spring-a-3','phase-diff balance',8,r`I_0=\frac{U_{\rm high}-U_{\rm lo
 const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
 link('2025-summer-b-1','balanced drop',6,drop,'בדרך הפתרון מזניחים את היגב הקו. נשאר האיבר הכולל את ההתנגדות ואת קוסינוס הזווית.');
 const feeders='2026-summer-b-6';
+const ring26='2026-summer-b-3';
+link(ring26,'subAB subBC checkPath match thickAB thickBC both expandR toD toC toB',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · קנאפ לרשת תלת־מופעית. בוחרים את זרם הקטע ואת ההתנגדות וההיגב לכל אורכו.');
+link(ring26,'rValue r50 rxNew',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i,\qquad X_\Sigma=X_0\cdot\sum l_i`,'כל קטע מחושב בנפרד. מציבים אורך במטרים בהתנגדות ובקילומטרים בהיגב.');
+link(ring26,'xValueAB',13,r`Z_l=R_l+jX_l,\quad R_l=r_0\cdot l,\quad X_l=x_0\cdot l`,'נתון היגב לקילומטר. ממירים 85 מטר ל־0.085 קילומטר.');
+link(ring26,'lossAB lossBC lossAD lossDC',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'סעיף 2.2 · ההפסד בוואט בקטע תלת־מופעי אחד. מחברים את ארבעת ההפסדים לפני עיגול.');
 link(feeders,'target',16,r`Q_c=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'הזווית הראשונה מתאימה למקדם ההספק של המפעל לפני הפיצוי. את הזווית הרצויה מחשבים לפי היעד 0.93.');
 link(feeders,'dropA dropB dropC finalI',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · קנאפ לרשת תלת־מופעית. מציבים את זרם העבודה המלא של כל לוח. בקו C משתמשים בהתנגדות ובהיגב השקולים.');
 link(feeders,'rxA rxB rxC',8,r`R_\Sigma=\frac{\rho}{A}\sum l_i,\qquad X_\Sigma=X_0\sum l_i`,'מקטע אחד לכל כבל. לנתוני השאלה מציבים מרחק במטרים בהתנגדות ובקילומטרים בהיגב.');

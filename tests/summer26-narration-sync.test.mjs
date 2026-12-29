@@ -20,7 +20,17 @@ const checkpoints = {
  'cables-summer-a': [[1034,'ans-a'],[1040,'ask-b'],[1446,'energy'],[1452,'hours'],[1472,'price']],
  'road-summer-a': [[748,'e2'],[754.8,'ask-c']],
  'regulations-summer-a': [[78,'references'],[82,'ask-a']],
- 'ring-summer-b': [[106,'loads'],[114,'units'],[191,'pf'],[196,'a']],
+ 'ring-summer-b': [
+  [52,'tourA'],[54,'tourB'],[55.6,'tourC'],[57,'tour'],[59,'loads'],[97,'pf'],[108,'lengths'],[110,'spanBC'],[114,'spanCD'],[118,'spanDA'],[132,'section'],[151,'a'],
+  [200,'ibKeys'],[205,'ib'],[217,'dData'],[231,'idKeys'],[235,'id'],
+  [286,'unroll'],[293,'zero'],[298,'opposite'],[341,'weightB'],[343,'weightC'],[345,'weightD'],
+  [353,'iab'],[377,'bc'],[397,'dc'],[415,'iad'],[461,'rAB'],[465,'rValue'],[484,'xValueAB'],
+  [510,'knapp'],[528,'readK'],[555,'subAB'],[562,'dropAB'],[572,'dropBC'],[586,'drop'],
+  [590,'checkPath'],[593,'match'],[595,'sameC'],[601,'percent'],[603,'b'],[662,'lossAB'],[665,'lossBC'],[670,'lossDC'],
+  [675,'resultb'],[684,'c'],[744,'option1'],[761,'reset'],[764,'new'],[820,'both'],
+  [842,'reduce'],[857,'solve'],[861,'xValue'],[891,'negative'],[897,'flipped'],[904,'neg'],
+  [925,'toD'],[932,'toC'],[938,'toB'],[943,'summary'],[971,'trap'],[1001,'lower']
+ ],
  'short-summer-b': [[243,'fault-side'],[250,'xg'],[549,'zero'],[553,'answer-b'],[556,'c']],
  'mixed-summer-b': [[69,'overview'],[75,'a'],[85,'a'],[89,'half'],[95,'options'],[108,'axis']]
 };
@@ -50,7 +60,7 @@ test('Summer A · the T model and cable sketch only reveal the narrated stage',a
  assert.doesNotMatch(await frame(transformer,715),/784\.78/);
 });
 test('Summer B · lengths, cross-sections and signed current stay distinct',async()=>{
- const units=await frame('ring-summer-b',119);
+ const units=await frame('ring-summer-b',130);
  assert.match(units,/>35 m</);
  assert.match(units,/>35 mm²</);
  assert.match(await frame('short-summer-b',553),/−972\.9 A/);
