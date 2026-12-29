@@ -1,6 +1,6 @@
 // The scans and equations remain in the common exercise bank. Reuse its
 // verified diagrams, recoloured for the listening board, with timed arrows.
-import {summerA26} from '../../concepts-summer-a-2026.mjs';
+import {summerA26} from '../../concepts-summer-a-2026.mjs?v=cu800';
 import {mint,sky,gold,pink,pale,dim,text,line,box,path,dot,arrow,flow,vec,polar,lens,highlight,lerp} from './board.mjs';
 export const row=(...v)=>v;
 export const law=(topic,detail)=>({topic,detail});

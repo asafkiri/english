@@ -55,6 +55,7 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
   id==='2025-spring-b-'+n?await import('../b25/q'+n+'.mjs?v=pages1'):
   id==='2025-spring-b-reform-'+n?await import('../r25b/q'+n+'.mjs?v=pages1'):
   id==='2026-spring-a-2'?await import('./energy-a.mjs?v=total1'):
+  id==='2026-summer-a-6'?await import('./cables-summer-a.mjs?v=cu800'):
   id==='2026-summer-b-3'?await import('./ring-summer-b.mjs?v=ring26'):
   id==='2026-summer-b-6'?await import('./feeders-summer-b.mjs?v=knapp6'):
   id==='2026-spring-a-5'?await import('./transformers-a.mjs?v=knapp1'):
@@ -78,6 +79,11 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
   lessonFormula(f){
    if(!f||!/^\d+(:\d+)?$/.test(f))return f;
    const [start,end=start]=f.split(':').map(Number);
+   // A matching original already appears above the calculation. Keep the
+   // complete range for the proof dialog, but typeset the working only once.
+   if(content.originalLines?.has(start)){
+    return start===end?'':workedStep(lines.slice(start+1,end+1),0,end-start-1);
+   }
    return workedStep(lines,start,end,content.layoutLine);
   },
   commonScene:(_,id,t)=>draw(id,card.querySelector('#network-listening audio')?.paused?60:t,images,model),

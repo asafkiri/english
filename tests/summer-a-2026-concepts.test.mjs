@@ -75,8 +75,22 @@ test('count only one L1 per group or multicore cable and update the grouping fac
     assert.equal(art(n,i,j).split('>L1<').length-1,count);
   }
   assert.ok(art(6,0,2).includes((4*368*.96*.60).toFixed(2)));
-  assert.match(art(6,1,1),/R \/ 4/);
-  assert.match(art(6,1,2),/600 m/);
+  assert.ok(art(6,0,0).includes((3*368*.96*.65).toFixed(3)));
+});
+
+test('Q6 pairs 800 A with both equivalent components in Knapp, and buys four whole cables',()=>{
+  const [paths,equivalent,knapp,limit]=items(6)[1].states.map(s=>s.art.replace(/<[^>]+>/g,''));
+  assert.equal(art(6,1,0).match(/>200 A</g).length,4);
+  assert.match(paths,/4 × 200 A = 800 A/);
+  for(const term of ['800 A','R₁ / 4','X₁ / 4','57⁻¹'])assert.ok(equivalent.includes(term));
+  const r=150/(57*300*4),x=.08*.15/4;
+  const drop=Math.sqrt(3)*800*(r*1.2751*.92+x*Math.sqrt(1-.92**2));
+  assert.ok(knapp.includes('ΔU = √3 · I · (RL · cosφ + XL · sinφ)'));
+  for(const term of ['√3 · 800',drop.toFixed(6)+' V',(100*drop/400).toFixed(2)+'%'])assert.ok(knapp.includes(term));
+  assert.match(limit,/20 V/);
+  assert.match(art(6,2,0),/200² × \[\(1\/57\) × 150 \/ 300\]/);
+  assert.match(art(6,2,1),/800² × \[\(1\/57\) × 150 \/ 1,200\]/);
+  assert.match(art(6,2,2),/4 × 150 = 600 m/);
 });
 
 test('the polar reading is approximate and both angles are taken from the vertical',()=>{

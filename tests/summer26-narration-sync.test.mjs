@@ -17,7 +17,15 @@ const checkpoints = {
  ],
  'line-t-summer-a': [[296,'resistance'],[306,'reactance'],[323,'capacitance'],[350,'halves'],[372,'admittance'],[387,'admittance-result'],[400,'check-t'],[415,'check-t'],[418,'ask-b'],[456,'load-voltage'],[465,'load-current']],
  'transformer-summer-a': [[557,'reserve'],[564,'ask-b'],[628,'current-keys'],[637,'current-result'],[646,'feed'],[656,'feed'],[659,'installation'],[665,'method'],[675,'base'],[682,'spacing'],[695,'temperature'],[708,'nominal-pair'],[714,'temp'],[721,'two-heat'],[731,'two'],[740,'try-three'],[753,'three-factor'],[762,'one-cable'],[768,'three'],[868,'reject'],[874,'ask-d']],
- 'cables-summer-a': [[1034,'ans-a'],[1040,'ask-b'],[1446,'energy'],[1452,'hours'],[1472,'price']],
+ 'cables-summer-a': [
+  [52,'perPhase'],[88.2,'ask-a'],[128,'rating'],[235,'fourFactor'],[255,'keys'],[316,'split'],
+  [340,'equivalent'],[380,'rKeys'],[398,'xEq'],[427,'hotKeys'],[437,'r90'],[455,'readI'],
+  [490,'knappKeys'],[500,'drop'],[533,'pct'],[540,'ans-a'],[543,'ask-b'],[550,'joule'],
+  [600,'coldKeys'],[604,'cold'],[610,'hot'],[650,'common'],[657,'common'],[658,'ask-c'],[680,'lengthBuy'],
+  [685,'purchase'],[706,'fixed'],[731,'tmax'],[747,'original'],[749,'energyLink'],[760,'units'],
+  [781,'annual'],[789,'annualHot'],[794,'summary'],[804,'examTrap'],[830,'think'],[860,'answerL'],
+  [890,'recallHeat'],[904,'finish']
+ ],
  'road-summer-a': [[748,'e2'],[754.8,'ask-c']],
  'regulations-summer-a': [[78,'references'],[82,'ask-a']],
  'ring-summer-b': [

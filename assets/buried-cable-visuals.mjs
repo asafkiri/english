@@ -1,6 +1,6 @@
 // Q6 · Topic illustrations only. Keep source wording, shared exercises and
 // scenario switches linked to the question bank and its original page 7 scan.
-import {summerA26} from './concepts-summer-a-2026.mjs?v=buried1';
+import {summerA26} from './concepts-summer-a-2026.mjs?v=cu800';
 import {svg,t,wire,box,dot,arrow,ink,blue,green,red,muted,pale,mint,dash} from './concepts-summer-2026.mjs';
 
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
@@ -10,7 +10,7 @@ const trace=(d,c=blue,w=4,delay=0)=>wire(d,c,w,'class="en-line" pathLength="1" '
 const circle=(x,y,r,c,stroke='none',weight=2)=>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${stroke}" stroke-width="${weight}"/>`;
 const tag=(x,y,w,s,c=blue,bg=pale)=>box(x,y,w,34,bg,c,7)+t(x+w/2,y+23,s,c);
-const factorLabel=(index,value)=>`k<tspan dy="4" font-size="13">${index}</tspan><tspan dy="-4"> = ${value.toFixed(2)}</tspan>`;
+const factorLabel=(index,value)=>`c<tspan dy="4" font-size="13">${index}</tspan><tspan dy="-4"> = ${value.toFixed(2)}</tspan>`;
 const amount=n=>n.toLocaleString('en-US',{maximumFractionDigits:0});
 const warm='#ffebda',copper='#995011',track='#edf1f6';
 const line=(y,w,l,c=green)=>box(21,y,318,15,track,'none',0)+box(21,y,318*w/l,15,c,'none',0);
@@ -68,7 +68,7 @@ function ground(view,d){
     seq(10,i=>wire(`M${25+33*i} 46l-8 7`,'#c6925a',2))+cable(94,97,46);
   if(rho)return t(180,25,'פיזור חום בקרקע')+section+
     [-1,0,1].map(k=>trace(`M139 ${97+20*k}l47 ${14*k}`,red,3)+arrow(185,97+34*k,17*k,red)).join('')+
-    t(267,85,'ערך ייחוס',copper)+t(267,115,d.thermal+' K·m/W')+t(180,178,factorLabel('ρ',d.krho),green);
+    t(267,85,'ערך ייחוס',copper)+t(267,115,d.thermal+' K·m/W')+t(180,178,factorLabel('soil',d.krho),green);
   if(soil)return t(180,25,'מה קובע את תיקון הטמפרטורה?')+section+
     trace('M77 80L112 64H190',red,2)+t(265,69,'גבול הבידוד',red)+t(265,92,d.insulation+' °C',red)+
     dot(160,131,green)+trace('M160 131h30',green,2)+t(233,136,'קרקע',green)+t(303,136,d.soil+' °C',green)+
@@ -87,7 +87,7 @@ function lookup(view,d){
   if(view==='soilTemp')return grid(['קרקע','70°C',d.insulation+'°C'],[['30°C',1,1],[d.soil+'°C',.94,d.kt,1]]);
   if(view==='soilK')return grid(['קרקע','2.0',d.thermal],[['מקדם',1.05,d.krho,1]]);
   const n=Number(view.at(-1));
-  return grid(['כבלים','רווח אפס','רווח של קוטר'],[[3,d.kg3,.70,n===3?0:-1],[4,d.kg4,.60,n===4?0:-1]]);
+  return grid(['כבלים','רווח אפס','רווח של קוטר'],[[2,d.kg2,.80,n===2?0:-1],[3,d.kg3,.70,n===3?0:-1],[4,d.kg4,.60,n===4?0:-1]]);
 }
 function grouping(n,d){
   return t(180,26,'כבלים צמודים באדמה')+
@@ -117,13 +117,12 @@ function capacity(view,d){
 
 
 function voltage(view,d){
-  const percent=view==='dropPercent',limit=view==='limit';
-  const max=limit?d.volts:percent?d.pct:d.limit;
-  const value=limit?d.limit:percent?d.percent:d.drop,unit=percent?'%':' V';
+  const limit=view==='limit',max=limit?d.volts:d.pct;
+  const value=limit?d.limit:d.percent,unit=limit?' V':'%';
   const x=21+318*value/max;
   return t(180,23,limit?'מתח קווי לחישוב':'גבול מפל המתח',muted)+
     t(180,49,max+unit,ink)+line(76,value,max,limit?blue:green)+
-    wire('M21 68V99M339 68V99',ink,2)+t(21,119,'0')+t(328,119,max+unit)+
+    wire('M21 68V99M339 68V99',ink,2)+t(21,119,'0')+t(320,119,max+unit)+
     wire(`M${x} 93V119L151 134`,limit?blue:green,2)+
     tag(103,134,154,limit?d.pct+'% = '+d.limit+' V':value.toFixed(2)+unit,limit?blue:green,limit?pale:mint);
 }
@@ -134,15 +133,29 @@ function distance(d){
     t(154,86,d.length+' m',blue)+trace('M20 99V119H68V99',blue,3)+
     trace('M68 119L242 130',blue,2)+tag(94,130,172,d.km+' km',green,mint);
 }
+function parallel(view,d){
+  const area=view==='area',reactance=view==='reactance',resistance=view==='equivalentR';
+  const branch=area?d.area+' mm²':reactance?d.singleX+' Ω':resistance?(d.single*1000).toFixed(3)+' mΩ':'Z₁';
+  const result=area?d.area*d.count+' mm²':reactance?d.X+' Ω':resistance?(d.R20*1000).toFixed(3)+' mΩ':'Z₁ / '+d.count;
+  const c=reactance?green:blue;
+  return t(180,23,area?'שטח חתך למופע':reactance?'היגב לכל אורך הקו':resistance?'התנגדות לכל אורך הקו':'ארבעה מסלולים במקביל')+
+    wire('M17 49V154M141 49V154',ink,3)+seq(d.count,i=>{
+      const y=49+35*i;
+      return trace(`M17 ${y}H141`,c,3,i*120)+box(32,y-13,94,26,pale,c,4)+t(79,y+5,branch,c);
+    })+trace('M156 102H192',muted,3,480)+arrow(192,102,0,muted)+
+    wire('M210 80V124M345 80V124',ink,3)+trace('M210 102H345',c,4,640)+
+    tag(223,85,108,result,c,mint)+t(277,68,'שקול למופע')+t(277,144,d.amps+' A',c);
+}
 function resistance(view,d){
-  const factor=view==='warmR',parallel=view==='parallelHot',first=view==='res20';
-  const cold=factor?1:parallel?d.R20:d.r20,hot=factor?d.kR:parallel?d.R90:d.r90;
-  const unit=factor?'':parallel?' Ω':' Ω/km',digits=factor?4:parallel?8:5;
+  if(view==='res20')return t(180,25,'גיד נחושת בטמפרטורת הייחוס')+
+    box(25,64,310,32,warm,copper,10)+trace('M37 80H323',copper,6)+
+    t(180,53,'20 °C',copper)+t(180,132,`ρ = 1 / ${d.conductivity}   Ω·mm²/m`,blue);
+  const factor=view==='warmR';
+  const cold=factor?1:d.R20,hot=factor?d.kR:d.R90;
+  const unit=factor?'':' Ω',digits=factor?4:8;
   const row=(y,temp,v,c)=>t(57,y,temp+' °C',c)+t(236,y,v.toFixed(digits)+unit,c)+line(y+11,v,hot*1.04,c);
-  return t(180,25,factor?'שינוי יחסי בהתנגדות':parallel?'התנגדות שקולה למופע':'התנגדות גיד לקילומטר')+
-    row(59,20,cold,blue)+(first?
-      wire('M22 113H338M22 105V121M338 105V121',copper,3)+t(180,144,`1 km    ·    ${d.area} mm²`,copper):
-      row(122,d.insulation,hot,red));
+  return t(180,25,factor?'שינוי יחסי בהתנגדות':'התנגדות שקולה למופע')+
+    row(59,20,cold,blue)+row(122,d.insulation,hot,red);
 }
 function triangle(d){
   // Unit hypotenuse, with the projection and perpendicular at the supplied φ.
@@ -155,13 +168,13 @@ function triangle(d){
 }
 function components(view,d){
   const showX=view!=='dropR',showSum=view==='dropSum';
-  const width=320*d.real/d.g;
-  return t(180,25,'תרומה למפל המתח ליחידת אורך')+
-    t(20+width/2,56,'r · cos φ',blue)+(showX?t(180+width/2,56,'x · sin φ',green):'')+
+  const sum=d.real+d.reactive,width=320*d.real/sum;
+  return t(180,25,'האיברים בסוגריים לכל הקו')+
+    t(20+width/2,56,'R<tspan dy="3" font-size="12">L</tspan><tspan dy="-3"> · cos φ</tspan>',blue)+(showX?t(180+width/2,56,'X<tspan dy="3" font-size="12">L</tspan><tspan dy="-3"> · sin φ</tspan>',green):'')+
     box(20,68,320,24,track,'none',0)+box(20,68,width,24,pale,blue,0)+
     (showX?box(20+width,68,320-width,24,mint,green,0):'')+
-    t(20+width/2,119,d.real.toFixed(5),blue)+(showX?t(180+width/2,119,d.reactive.toFixed(5),green):'')+
-    (showSum?trace('M20 129V139H340V129',ink,2)+t(180,166,`g = ${d.g.toFixed(5)} Ω/km`):t(180,159,'Ω/km',muted));
+    t(20+width/2,119,d.real.toFixed(7),blue)+(showX?t(180+width/2,119,d.reactive.toFixed(7),green):'')+
+    (showSum?trace('M20 129V139H340V129',ink,2)+t(180,166,`${sum.toFixed(8)} Ω`):t(180,159,'Ω',muted));
 }
 function single(d){
   return t(180,25,'מסלול של גיד אחד')+
@@ -169,17 +182,14 @@ function single(d){
     wire('M20 66V137M340 66V137',ink,3)+trace('M20 66H340',copper,6)+
     t(180,53,`${d.length} m    ·    ${d.area} mm²`,copper)+t(180,166,`20 °C    ·    ${d.single.toFixed(6)} Ω`,blue);
 }
-function heat(view,d){
-  if(view==='compareLoss')return t(215,25,'אותו הפסד בכל כבל')+t(88,25,'20 °C',blue)+
-    seq(4,i=>cable(57+82*i,72,29)+t(57+82*i,125,d.pSingle.toFixed(1)+' W',blue))+
-    trace('M17 138V148H343V138',blue,2)+t(180,175,`4 × ${d.pSingle.toFixed(1)} W ≈ ${d.p20.toFixed(3)} kW`,blue);
-  const hot=view==='heat90',c=hot?red:blue,p=hot?d.p90:d.p20;
+function heat(d){
+  const c=red,p=d.p90;
   return t(211,24,'חימום בשלושה מופעים בזרם של')+t(51,24,d.amps+' A')+
     seq(3,i=>{
       const y=50+33*i;
       return t(34,y+6,'L'+(i+1),ink)+box(61,y-7,191,14,track)+
         trace(`M68 ${y}h${177*p/d.p90}`,c,14,120*i)+t(304,y+6,(p/3).toFixed(3)+' kW',c);
-    })+tag(57,143,246,`${hot?d.insulation:20} °C    ·    ${p.toFixed(3)} kW`,c,hot?warm:pale);
+    })+tag(57,143,246,`${d.insulation} °C    ·    ${p.toFixed(3)} kW`,c,warm);
 }
 
 
@@ -204,6 +214,13 @@ function annual(view,d){
     tag(81,122,198,d.tariff.toFixed(2)+' ₪/kWh',green,mint);
 }
 function energy(view,d){
+  if(view==='energyCheck')return t(180,22,'הפסד אנרגיה בשנה בעומס מלא')+
+    [20,d.insulation].map((temp,i)=>{
+      const y=46+i*67,c=i?red:blue;
+      return t(54,y,temp+' °C',c)+t(221,y,`${d['p'+temp].toFixed(4)} kW × ${d.hours} h`,c)+
+        line(y+10,d['e'+temp],d.e90,c)+t(180,y+44,amount(d['e'+temp])+' kWh',c);
+    }).join('');
+
   const cold=view.endsWith('20'),temp=cold?20:90,c=cold?blue:red;
   const p=d['p'+temp],e=d['e'+temp],bill=d['bill'+temp];
   const h=78*p/d.p90;
@@ -226,19 +243,20 @@ export function visualMarkup({view,label,data:d},image,chapter){
     case 'phases':return frame(172,phases(d));
     case 'ground':return frame(164,ground(view,d));
     case 'soilTemp':case 'soilK':return frame(193,ground(view,d))+lookup(view,d);
-    case 'grouping3':case 'grouping4':return frame(207,grouping(Number(view.at(-1)),d))+lookup(view,d);
+    case 'grouping2':case 'grouping3':case 'grouping4':return frame(207,grouping(Number(view.at(-1)),d))+lookup(view,d);
     case 'tableBase':case 'section':return frame(196,table(view,d));
     case 'capacity3':case 'target':return frame(184,capacity(view,d));
-    case 'limit':case 'dropVolts':case 'dropPercent':return frame(181,voltage(view,d));
+    case 'limit':case 'dropPercent':return frame(181,voltage(view,d));
     case 'km':return frame(177,distance(d));
+    case 'equivalentR':case 'parallel':case 'reactance':case 'area':return frame(177,parallel(view,d));
     case 'res20':case 'warmR':case 'hotR':case 'parallelHot':return frame(162,resistance(view,d));
     case 'triangle':return frame(177,triangle(d));
     case 'dropR':case 'dropX':case 'dropSum':return frame(180,components(view,d));
     case 'singleR':return frame(181,single(d));
-    case 'heat20':case 'heat90':case 'compareLoss':return frame(190,heat(view,d));
+    case 'heat90':return frame(190,heat(d));
     case 'buy':case 'fixed':return frame(192,purchase(view,d));
     case 'year':case 'tariff':return frame(168,annual(view,d));
-    case 'energy20':case 'energy90':case 'bill20':case 'bill90':return frame(175,energy(view,d));
+    case 'energyCheck':case 'energy20':case 'energy90':case 'bill20':case 'bill90':return frame(175,energy(view,d));
     default:throw Error('Unknown buried cable view '+view);
   }
 }
