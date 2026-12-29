@@ -99,7 +99,7 @@ for (const [year, paperName, counts, examples] of [
     ['הבסיס המשותף','טבלה 70.4','שיקוף עכבה','משפט מילמן','במרחק הנגדי','חוצה הזווית','הולם החום','החזקה השלישית']],
   [2023,'spring-b',[25,29,32,36,20,27,7,19],
     ['טבלה 90.6','מאמץ כפיפה','עכבת השנאי','צמוד הזרם','במרחק הנגדי','הזרם הקיבולי','גבול החימום','החזקה השלישית']],
-  [2023,'summer-a',[30,22,56,33,36,99,49,36],
+  [2023,'summer-a',[30,22,56,33,36,99,67,36],
     ['ניסוי קצר','רוחב המשולש','צפיפות זרם אחידה','משפט מילמן','חוצה הזווית','טבלה 90.4','שיקוף עכבה','שורש שלישי']],
   [2023,'summer-b',[45,46,38,22,18,28,38,23],
     ['זרם נקוב','שעות הטעינה','המרחק הנגדי','צמוד הזרם','שיקוף','טבלה 5','חצי מחזור','הקוסינוס הרביעי']],
@@ -845,9 +845,30 @@ test('Summer A 2023 derives neutral displacement and checks compensation and gro
 });
 
 test('Summer A 2023 distinguishes pole voltage from line magnitude difference and checks street geometry',()=>{
-  const drop=400*.6*(.078-.068);
-  assert.ok(summer23AHelp(7,45).includes((drop*Math.sqrt(1-.93**2)).toFixed(2)));
-  assert.ok(summer23AHelp(7,48).includes((drop/Math.sqrt(3)).toFixed(2)));
+  const html=summer23A[6].solution.split('data-transformer-drops>')[1];
+  const [main]=html.split('<details class="worked-check">');
+  const eqs=[...main.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.match(eqs[0],/P\\cdot R_\{TR\}\+Q\\cdot X_\{TR\}/);
+  assert.match(eqs[0],/\\sqrt3\\cdot I/);
+  assert.doesNotMatch(main,/7\.8-6\.8|u_\{k1|1\.39\\ /);
+  const sn=2500e3, u=400, s=.6*sn, p=s*.93, q=s*Math.sin(Math.acos(.93));
+  const reactance=[7.8,6.8].map(uk=>uk*u**2/(100*sn));
+  const drops=reactance.map(x=>(p*0+q*x)/u);
+  const normalize=t=>t.replaceAll('\\,','').replace(/\\textcolor\{#\w+\}/g,'').replace(/[{} ]/g,'');
+  const lines=eqs.map(normalize);
+  for(const [i,x] of reactance.entries()){
+    const index=lines.findIndex(t=>t.includes(p+'\\cdot0')&&t.includes(q.toFixed(2)+'\\cdot'+x.toFixed(6)));
+    assert.ok(index>0 && lines[index].endsWith('400'));
+    assert.ok(lines[index-1].includes('P\\cdotR')&&lines[index-1].includes('Q\\cdotX'));
+    assert.ok(lines[index+1].includes(drops[i].toFixed(6)));
+  }
+  const proofFor=needle=>{
+    const row=[...summer23A[6].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].findIndex(m=>m[1].includes(needle));
+    assert.ok(row>=0);
+    return summer23AHelp(7,row);
+  };
+  assert.ok(proofFor('6.88-6.00').includes((drops[0]-drops[1]).toFixed(2)));
+  assert.ok(proofFor('U_{\\rm pole}').includes((s/(Math.sqrt(3)*u)*(reactance[0]-reactance[1])).toFixed(2)));
   const h=8, half=Math.sqrt((2*5500*h/25)**(2/3)-h*h);
   const help=summer23AHelp(8,7);
   assert.match(help,/<svg [^>]*role="img"/);
@@ -865,7 +886,7 @@ test('Summer A 2023 links every displayed row and keeps the derivations specific
       explanations.add(help);
     }
   }
-  assert.equal(explanations.size,143);
+  assert.equal(explanations.size,151);
 });
 
 test('Summer A 2023 checks transformer fault current, capacitor rating and feeder losses before rounding',()=>{
@@ -958,7 +979,7 @@ test('Spring B 2023 checks cable limits, thermal area, ring, neutral current, lo
 
 const spring23A=JSON.parse(readFileSync(new URL('../content/exams/2023/spring-a.json',import.meta.url)));
 test('each 2023 equation has a derivation in its own question, including repeated substitutions',()=>{
-  for (const [name,total,distinct] of [['summer-b',258,114],['summer-a',361,143],['spring-b',195,91],['spring-a',265,108]]) {
+  for (const [name,total,distinct] of [['summer-b',258,114],['summer-a',379,151],['spring-b',195,91],['spring-a',265,108]]) {
     const questions=JSON.parse(readFileSync(new URL('../content/exams/2023/'+name+'.json',import.meta.url)));
     const proofs=new Set();
     let count=0;

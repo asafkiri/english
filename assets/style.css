@@ -2060,6 +2060,21 @@ html:has(.origin-dialog[open]) { overflow: hidden; }
   .worked-substitution:has(.worked-zoom input:checked) > .formula-row + .tex-block .katex,
   .worked-wide:has(.worked-zoom input:checked) > .formula-row:first-child .formula-trigger .katex { font-size: 1.35rem; }
 }
+@media print {
+  [data-transformer-drops] .worked-substitution,
+  [data-transformer-drops] .worked-result { break-inside: avoid; }
+  [data-transformer-drops] h4, [data-transformer-drops] .worked-ref { break-after: avoid; }
+}
+/* Keep long transformer substitutions legible after the proof buttons wrap each row. */
+@container (max-width: 34rem) {
+  [data-transformer-drops] .worked-substitution:not(:has(.worked-zoom input:checked)) .formula-trigger .katex,
+  [data-transformer-drops] .worked-substitution:not(:has(.worked-zoom input:checked)) > .tex-block .katex {
+    font-size: min(1.28rem, var(--fit));
+  }
+  [data-transformer-drops] .worked-substitution:has(.worked-zoom input:checked) .formula-trigger .katex {
+    font-size: 1.35rem;
+  }
+}
 html:has(.formula-window[open]) { overflow: hidden; }
 .formula-window {
   width: min(94vw, 34rem); max-width: 96vw; max-height: 86vh; max-height: 86dvh;
