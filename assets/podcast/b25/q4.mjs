@@ -1,128 +1,574 @@
-import {build,source,cable,cards,bars,arrow,box,dot,flow,gold,ground,lerp,line,mint,pale,path,pink,sky,text,vec} from './board.mjs';
-const regions={start:[42,42],loads:[103,92,581,287],one:[108,94,575,104],lifts:[108,307,575,41],data:[453,92],a:[553,38],b:[590,30],c:[621,28],d:[652,62],e:[716,26]};
-const med=d=>source('מיתקני חשמל באתרים רפואיים',d);
-const art={
- supply:(t,id)=>{
-  // The protection described here is on the supply side. The insulation
-  // monitor on the floating secondary is shown separately in the next cue.
-  const peak=id==='inrush',heat=id==='heat';
-  let out=text(360,41,'צד הזינה של השנאי המבדל',pale,29)+
-   text(74,125,'זינה',sky,26)+line(39,175,52,175,sky,6)+
-   flow('M52 175H321',t,sky)+box(142,151,115,48,'#132c40',gold)+
-   line(142,175,257,175,gold,6)+text(199,124,'מבטח',gold,26)+
-   path('M321 175h9a60 60 0 1 0 120 0a60 60 0 1 0-120 0',sky,6)+
-   path('M520 175a60 60 0 1 0-120 0a60 60 0 1 0 120 0',mint,6)+
-   text(424,91,'שנאי',pale,25)+line(520,175,566,175,mint,5)+
-   box(566,136,125,78,'#163a42',mint)+text(628,184,'ציוד',mint,28);
-  if(peak)return out+line(88,376,630,376,pale,3)+
-   path('M88 376H159L172 272L206 318L248 347H630',gold,6,
-    'pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="'+(1-lerp(t,0,3))+'"')+
-   text(167,254,'340 A',gold,28)+text(452,309,'זרם חיבור מרבי',gold,25)+
-   text(360,413,'המחשה ללא קנה מידה',pale,23);
-  if(heat)return out+arrow(423,243,423,301,gold,t)+
-   box(228,310,390,82,'#3a2a20',gold)+text(423,362,'התרעה על התחממות',gold,28);
-  if(id==='protect')return out+arrow(199,205,199,295,gold,t)+
-   box(39,298,320,87,'#3a2a20',gold)+text(199,352,'הגנת קצר בלבד',gold,28)+
-   text(526,350,'בצד הראשוני',sky,26);
-  return out+text(360,304,'שנאי חד־מופעי',pale,26)+text(360,371,'5 kVA     •     22.5 A',sky,31);
- },
- monitor:(t,id)=>{
-  const alarm=id==='alarm',c=alarm?gold:sky;
-  // Signal and supply are separate: the first fault raises an alarm, the load stays on.
-  return text(360,42,'זינה צפה במוצא השנאי המבדל',pale,27)+
-   path('M89 86q-38 13 0 26q-38 13 0 26q-38 13 0 26q-38 13 0 26',sky,5)+
-   flow('M89 86H520',t,mint)+flow('M520 190H89',t,mint)+
-   box(520,67,163,144,'#163a42',mint)+text(601,129,'ציוד',mint)+text(601,169,'בפעולה',mint,25)+
-   line(171,190,171,231,sky,4)+dot(171,190,sky)+
-   box(58,231,227,89,'#1c344a',c)+text(171,284,'משגוח בידוד',c,27)+
-   line(171,320,171,371,sky,4)+ground(171,371)+
-   (alarm?arrow(285,276,390,276,gold,t)+
-    dot(443,276,gold,24)+Array.from({length:8},(_,i)=>{
-     const a=i*Math.PI/4,r=36+10*lerp(t,.3);
-     return line(443+31*Math.cos(a),276+31*Math.sin(a),443+r*Math.cos(a),276+r*Math.sin(a),gold,5);
-    }).join('')+
-    path('M529 263H549L572 244V308L549 289H529Z',gold)+
-    [0,1,2].map(i=>path('M'+(586+i*14)+' '+(261-i*7)+'q'+(18+i*8)+' '+(15+i*7)+' 0 '+(30+i*14),gold,4,'opacity="'+lerp(t,.5+i*.2,.3)+'"')).join('')+
-    text(505,386,'התראה באור ובקול',gold,29):
-    text(472,291,'ניטור הבידוד',sky,26));
- },
- parallel:(t,id)=>{
-  const n=id==='alt'?3:4,details=['group','min'].includes(id)?'כבלים צמודים בקו אחד':n===4?'4 × 95 mm²':'3 × 120 mm²';
-  return text(360,46,details)+line(80,83,80,349,sky,9)+line(640,83,640,349,sky,9)+
-   Array.from({length:n},(_,i)=>flow('M80 '+(112+i*212/(n-1))+'H640',t,mint)).join('')+
-   text(360,405,id==='active'?'ΔUₐ ≈ 3.1981 V':id==='react'?'ΔUᵣ ≈ 0.5055 V':id==='share'?'P / 4     •     Q / 4':n===4?'C₄ = 0.65':'C₄ = 0.70',gold);
- },
- power:(t,id)=>{
-  const total=id==='total'||id==='size';
-  return arrow(62,340,603,340,sky,t)+arrow(603,340,603,92,gold,t,.4)+arrow(62,340,603,92,mint,t,1)+text(340,384,total?'276.2 kW':'P',sky)+text(419,75,id==='size'?'303.737 kVA':'S',mint)+text(520,254,total?'126.371':'Q',gold,26)+text(526,287,'kvar',gold,26);
- },
- amps:(t,id)=>bars([['ביקוש',438.41,'A'],['כוונון לדוגמה',500,'A',gold],['כושר נשיאה מתוקן',553.28,'A',mint]].slice(0,({plug:1,rating:2,check:2})[id]??3),t,643,id==='plug'?null:500),
- drop:(t,id)=>bars([['מגבלה',4,'V',gold],['ארבעה כבלים',3.704,'V',mint],['שלושה כבלים',4.05,'V',pink]].slice(0,id==='limit'?1:id==='percent'?2:3),t,5.1,4),
- transfer:(t,id)=>{
- const pe=id==='pe',left=pe||t<2.5,right=!pe&&t>4;return [150,570].map((x,i)=>{
- const on=i?right:left,c=on?mint:sky;return text(x,37,i?'קו חלופי':'קו מועדף',c,26)+line(x,55,x,165,c)+box(x-72,77,144,53,'#19334b',c)+text(x,112,'מבטח',c,25)+dot(x,165,c)+line(x,165,x+(on?0:61),249,c)+dot(x,249,c)+line(x,249,x,298,c)+text(x-68,220,'K'+(i+1),c,25)+(on?flow('M'+x+' 249V298H360V340',t):'')}).join('')+path('M150 298H570M360 298V340',left||right?mint:pale,4)+text(360,367,'לוח חיוני')+line(54,397,665,397,mint,pe?10:6)+(pe?line(54,397,54+611*lerp(t),397,pale,4):'')+text(360,183,pe?'הארקה רציפה':'שילוב כפול',gold,25)+text(360,225,left?'מועדף':right?'חלופי':'שניהם פתוחים',pale,24)+text(32,407,'PE',mint,22)}
+import {build,source,cable,cards,bars,arrow,box,dot,flow,gold,lerp,line,mint,pale,path,pink,sky,text,dim} from './board.mjs?v=or80';
+
+// Page 5 of the regular paper. Values are in the 790 × 755 preview coordinate system.
+const regions={
+ intro:[243,46,537,35],data:[454,91],table:[110,95,570,276],columns:[111,96,219,274],
+ motor:[111,154,565,41],light:[111,230,565,23],lift:[111,307,565,41],parts:[554,195],
+ a:[91,557,689,34],b:[458,591,322,30],c:[7,621,773,30],d:[13,652,767,61],e:[266,714,514,31]
 };
+const med=detail=>source('מיתקני חשמל באתרים רפואיים',detail);
+// The booklet already supplies these full formulas above the worked lines.
+export const originalLines=new Set([1,16,36,39,51,54,75,78]);
+
+const medicalArt={
+ theatre:(t,id)=>{
+  const breath=(1-Math.cos(t*1.65))/2,beat=(t*1.18)%1,screen='#081d2e';
+  const title={intro:'שני קווי זינה לחדר ניתוח',patient:'מכונת הנשמה בזמן ניתוח',life:'רציפות הפעולה של ציוד חיוני',vital:'אספקה לציוד חיוני'}[id];
+  let s=text(360,40,title||'חדר ניתוח',gold,31);
+  // Monitor and ventilator. The trace scrolls to the left as the chest rises.
+  s+=box(22,83,218,220,'#1a3850',sky,16)+box(37,102,188,93,screen);
+  const trace=[];
+  for(let i=0;i<=168;i++){
+   const p=(beat+i/104)%1;
+   const pulse=(x,w)=>Math.max(0,1-Math.abs(p-x)/w);
+   trace.push((i?'L':'M')+(47+i)+' '+(152+8*pulse(.31,.045)-34*pulse(.38,.035)+16*pulse(.44,.04)-10*pulse(.66,.09)));
+  }
+  s+=path(trace.join(''),mint,3)+dot(214,148,beat<.17?mint:dim,6)
+   +text(131,232,'מכונת הנשמה',pale,25)+box(44,253,133,19,screen)
+   +box(44,253,34+99*breath,19,sky)+dot(202,263,mint,10)
+   +line(131,306,131,358,sky,8)+line(65,361,197,361,sky,10);
+  // Suspended theatre light, padded table, mask and breathing circuit.
+  s+=path('M587 69V94H483V112',dim,10)+box(411,112,144,19,sky)
+   +[438,483,528].map(x=>dot(x,135,gold,9)).join('')
+   +'<path d="M431 144L535 144L601 235H365Z" fill="#ffcf7315"/>'
+   +box(264,292,428,35,'#24455c',sky)+box(440,327,82,45,dim)+line(386,375,576,375,sky,11)
+   +dot(337,250,'#ecc7aa',36)+box(284,279,105,12,pale)
+   +'<path d="M374 290V250 Q436 '+(207-15*breath)+' 499 243 L651 254 Q674 256 674 290Z" fill="#348f99" stroke="'+mint+'" stroke-width="3"/>'
+   +dot(318,232,sky,15)+path('M331 232q6 4 11 0',dim,3)+path('M239 207H272Q289 207 299 220L318 232',sky,12)
+   +path('M239 207H272Q289 207 299 220L318 232',pale,4,'stroke-dasharray="4 15" stroke-dashoffset="'+(-breath*65)+'"');
+  return s+text(360,415,'אתר רפואי מקבוצה 2',mint,27);
+ },
+ transfer:(t,id)=>{
+  const fade=id==='blackout',reverse=id==='back',swap=fade||id==='switch'||reverse;
+  // A moving contact is already open. The second only closes after a dead interval.
+  let a=1,b=0;
+  if(['other','preferred','restore'].includes(id)){a=0;b=1}
+  if(id==='open'){a=0;b=0}
+  if(swap){
+   a=1-lerp(t,fade?1:id==='switch'?0:.35,.6);
+   b=lerp(t,id==='back'?1.65:2.4,.6);
+   if(reverse)[a,b]=[b,a];
+  }
+  const failed=fade&&t>=1,active=(!failed&&a===1)||b===1;
+  const interlock=['interlock','blocks','mechanical','two','forbid'].includes(id);
+  const dashed='stroke-dasharray="8 8"';
+  let s=line(147,284,573,284,dim,7)+line(360,284,360,310,dim,6);
+  for(const [i,k] of [a,b].entries()){
+   const x=i?573:147,on=k===1,c=failed&&!i?pink:on?mint:sky;
+   const angle=(1-k)*.75;
+   s+=text(x,37,failed&&!i?'חוסר מתח':i?'קו חלופי':'קו רגיל',c,28)
+    +line(x,56,x,155,c,5)+box(x-59,77,118,50,'#19374c',c)
+    +text(x,111,'מבטח',pale,26)+line(x,232,x,284,dim,6)
+    +line(x,232,x+(i?1:-1)*77*Math.sin(angle),232-77*Math.cos(angle),c,6)
+    +text(x+(i?65:-65),158,'K'+(i+1),pale,26)
+    +text(x+(i?64:-64),263,on?'סגור':'פתוח',on?mint:pale,25);
+   if(on&&!(failed&&!i))s+=flow('M'+x+' 129V284H360V312',t);
+   s+=dot(x,155,c,8)+dot(x,232,c,8)+dot(x,284,on?mint:dim,7);
+  }
+  s+=box(245,57,230,55,'#19374c',sky)+text(360,94,'בקר החלפה',pale,27)
+   +path('M147 65H245M475 65H573M360 112V139',sky,2,dashed)
+   +line(151,161,569,161,interlock?gold:sky,3,dashed)
+   +box(245,139,230,46,'#112a3f',interlock?gold:sky)+text(360,170,'שולב חשמלי',pale,25)
+   +line(151,225,569,225,gold,3,dashed)+box(245,203,230,46,'#112a3f',gold)+text(360,234,'שולב מכני',gold,25)
+   +dot(360,284,active?mint:dim,8)
+   +box(170,310,380,53,'#112a3f',active?mint:gold)
+   +text(360,346,active?(['contact','normal','exam'].includes(id)?'438.41 A':'לוח חדר הניתוח'):a===1?'הזינה נכשלה':'שני המגענים פתוחים',active?mint:gold,27);
+  return s+path('M48 414H672M505 363V414',mint,4)
+   +text(360,399,'מוליך הגנה רציף',mint,25)+text(102,399,'PE',mint,25)+text(618,399,'PE',mint,25);
+ },
+ switchgear:t=>{
+  const phi=-2.6+1.7*lerp(t,.1,1.25),c='#14344b';
+  return text(360,43,'זרם העבודה בקו הפעיל',pale,29)+text(360,94,'438.41 A',mint,39)
+   +flow('M20 212H61',t)+flow('M310 212H410',t)+flow('M659 212H700',t)
+   +box(61,133,249,160,c,sky)+box(410,133,249,160,c,gold)
+   +path('M109 250A77 77 0 0 1 263 250',sky,8)
+   +[0,1,2,3,4,5,6].map(i=>line(186-65*Math.cos(i*Math.PI/6),250-65*Math.sin(i*Math.PI/6),186-75*Math.cos(i*Math.PI/6),250-75*Math.sin(i*Math.PI/6),pale,4)).join('')
+   +line(186,250,186+57*Math.cos(phi),250+57*Math.sin(phi),mint,6)+dot(186,250,pale)
+   +line(410,212,475,212,gold,5)+line(595,212,659,212,gold,5)+flow('M475 212H595',t,gold)
+   +dot(475,212,pale,10)+dot(595,212,pale,10)+text(535,181,'מגען סגור',gold,25)
+   +text(186,342,'כוונון הגנת העומס',sky,25)+text(535,342,'דירוג כל מגען',gold,25)
+   +text(186,398,'500 A',sky,38)+text(535,398,'500 A',gold,38);
+ },
+ itPrimary:t=>{
+  const blink=1.5*Math.sin(4*t);
+  return text(360,43,'כניסה לשנאי מבדל חד־מופעי',pale,30)
+   +text(98,123,'צד הזינה',sky,26)+flow('M22 185H101',t,sky)
+   +box(101,148,180,74,'#14344b',sky)+text(191,195,'הגנת קצר בלבד',pale,23)
+   +flow('M281 185H360',t,sky)+path('M360 185H375',sky,5)
+   +'<circle cx="430" cy="185" r="55" fill="none" stroke="'+sky+'" stroke-width="6"/>'
+   +'<circle cx="505" cy="185" r="55" fill="none" stroke="'+mint+'" stroke-width="6"/>'
+   +flow('M560 185H691',t,mint)+text(630,123,'מוצא',mint,26)
+   +text(468,104,'5 kVA',gold,32)
+   +path('M468 240V276H184V306M468 276H536V306',gold,3,'stroke-dasharray="7 7"')
+   +[184,536].map((x,i)=>box(x-156,307,312,91,'#192f40',gold)+dot(x-119,353,gold,10+blink)
+    +text(x+12,342,'התרעה',gold,25)+text(x+12,379,i?'התחממות יתר':'עומס יתר',pale,27)).join('');
+ },
+ itMonitor:(t,id)=>{
+  const alarm=id==='alarm';
+  const c='#14344b',dash='stroke-dasharray="8 7"';
+  return text(360,37,alarm?'דוגמה לירידה ברמת הבידוד':'מוצא השנאי בזינה צפה',pale,30)
+   +text(81,88,'משני',sky,25)+text(352,88,'מא״ז דו־קוטבי',gold,25)+text(605,88,'מכשיר בפעולה',mint,25)
+   +path('M68 119V133c-32 0 -32 25 0 25c-32 0 -32 25 0 25c-32 0 -32 25 0 25c-32 0 -32 25 0 25V247',sky,5)
+   +box(257,102,190,162,c,gold)+box(516,102,178,184,c,mint)
+   +box(501,109,30,20,'#0a1e2d','none',1)+box(501,237,30,20,'#0a1e2d','none',1)
+   +flow('M68 119H604V157',t,sky)+flow('M604 209V247H68',t,sky)
+   +box(572,157,64,52,'#0f2233',pale,1)+text(604,191,'עומס',pale,25)
+   +[119,247].map(y=>dot(304,y,gold)+dot(400,y,gold)).join('')
+   +line(278,126,278,240,gold,3,dash)+text(352,176,'ניתוק',gold,25)+text(352,211,'משותף',gold,25)
+   +dot(166,247,sky)+line(166,247,166,303,gold,3,dash)
+   +box(48,303,236,55,c,gold)+text(166,340,'משגוח בידוד',pale,26)
+   +line(166,358,166,396,mint,4)+dot(166,396,mint)
+   +path('M604 286V396H50',mint,5)+dot(604,286,mint)+text(652,364,'PE',mint,27)
+   +dot(316,331,alarm?gold:mint,alarm?11+3*Math.sin(5*t):9)
+   +text(461,340,alarm?'התרעה באור ובקול':'ניטור רציף',alarm?gold:mint,24);
+ },
+ timers:(t,id)=>{
+  const [title,range,start,end,note]={
+   brief:['משך ההפרעה','0.6 s',0,.60,'הפרעה קצרה יותר אינה גורמת להחלפה'],
+   wait:['בין פקודות המיתוג','0.2 – 1 s',.2,1,'מפקודת הניתוק ועד פקודת החיבור'],
+   backTime:['חזרה לקו העדיף','120 – 240 s',.5,1,'מרגע חזרת המתח התקין']
+  }[id];
+  const point=(fraction,r)=>[184+r*Math.sin(fraction*2*Math.PI),225-r*Math.cos(fraction*2*Math.PI)];
+  const p=lerp(t,0,3.2),hand=point(end*p,91);
+  let s=text(360,46,title,pale,34)+dot(184,225,'#152f46',127);
+  for(let i=0;i<60;i++){
+   const a=point(i/60,i%5===0?104:113),b=point(i/60,122);
+   s+=line(...a,...b,i/60>=start&&i/60<end?gold:dim,i%5===0?6:3);
+  }
+  return s+line(184,225,...hand,mint,7)+dot(184,225,pale,10)
+   +text(511,212,range,gold,44)+text(511,267,'המחשת זמן',sky,27)
+   +text(360,400,note,pale,26);
+ }
+};
+
+// Keep each scene deterministic on scrubs. Time is measured from the cue boundary.
+const dark='#102c42',ink='#091e2c';
+function powerTriangle(t,id){
+ const group=['hyp','apparent'].includes(id),unity=['unity','zero','noDiv'].includes(id),show=id==='apparent';
+ const y=336,x=80,w=468,h=unity?0:group?213:154;
+ let out=arrow(x,y,x+w,y,mint,t,0)+text(308,389,group?'P = 276.20 kW':unity?'P = 5 kW':'P = 12 kW',mint,30);
+ if(unity)return out+text(360,104,'cos φ = 1',sky,40)+text(360,185,'φ = 0°',pale,33)+text(360,263,'Q = 0 kvar',gold,35);
+ out+=path('M80 336H548V'+(y-h)+'Z',dim,2)
+  +arrow(x+w,y,x+w,y-h,gold,t,.27)+arrow(x,y,x+w,y-h,sky,t,.56)
+  +path('M520 336V308H548',dim,3)
+  +text(622,y-h*.5,group?'126.371':'Q',gold,26)+text(622,y-h*.5+33,'kvar',gold,23)
+  +text(285,y-h*.53-46,show?'303.737 kVA':group?'S = ?':'S',sky,32)
+  +text(238,316,group?'24.59°':'φ',pale,25)
+  +path(group?'M178 336A98 98 0 0 0 169.2 295.4':'M178 336A98 98 0 0 0 173.1 305.4',pale,3);
+ return out+text(360,55,group?'משולש ההספקים הכולל':'cos φ = 0.95',pale,31);
+}
+function calculator(t,id){
+ // Button highlights follow the spoken keystrokes rather than a fixed interval.
+ const [tokens,offsets,answer]={
+  calc:[['12','×','tan(','SHIFT','cos','0.95',')',')'],[0,4.2,5.7,8.6,10.8,14.2,17.3,18.2],'DEG'],
+  q:[['12 ×','tan(','cos⁻¹(','0.95',') )','='],[0,0,0,0,0,0],'3.94421 kvar'],
+  ibKeys:[['303.73702','× 1000','÷ (','√3','× 400',')'],[0,2.3,4.3,5.1,6.2,7.4],'VA ÷ V'],
+  required:[['500','÷ (','4','× 0.95','× 0.65',')'],[0,.5,1.7,4,6.3,8.8],'A'],
+  target:[['500','÷ (','4','× 0.95','× 0.65',')'],[0,0,0,0,0,0],'202.43 A'],
+  single:[['4','× 224','× 0.95','× 0.65'],[0,1,2,3],'A'],
+  percent:[['Ans','÷ 400','× 100'],[0,1.1,3.1],'%']
+ }[id];
+ const idx=Math.max(0,offsets.filter(x=>t>=x).length-1);
+ const sentence=tokens.slice(0,idx+1).join(' ').replace('SHIFT cos','cos⁻¹(');
+ let out=box(26,27,668,371,dark,dim,21)+box(51,57,618,90,'#c6ecdf')
+  +text(360,114,sentence,ink,sentence.length>25?29:34);
+ const weights=tokens.map(k=>Math.max(60,26+16*k.length)),scale=565/weights.reduce((a,b)=>a+b,0);
+ let x=(720-565-(tokens.length-1)*9)/2;
+ tokens.forEach((k,i)=>{
+  const w=weights[i]*scale;
+  out+=box(x,183,w,77,i===idx?gold:'#20425c')+text(x+w/2,231,k,i===idx?ink:pale,25);x+=w+9;
+ });
+ return out+text(360,344,idx===tokens.length-1?answer:'...',mint,35);
+}
+function sums(t,id){
+ const ps=[12,50,5,80,66,27.2,36],qs=[3.94,16.43,0,45.34,31.97,16.86,11.83];
+ let s=text(166,47,'P   [kW]',mint,30)+text(400,47,'Q   [kvar]',gold,30);
+ ['מכשירים','הנשמה','תאורה','מיזוג','גילוי אש','מעליות','בתי תקע'].forEach((a,i)=>{
+  const y=92+i*40,k=id==='totals'?lerp(t,i*.31,.55):1;
+  s+=text(607,y,a,pale,24)+box(60,y-21,204*ps[i]/80*k,21,'#1e665f')
+   +box(301,y-21,193*qs[i]/46*(id==='sum'?1:id==='addQ'?lerp(t,i*.65,.6):0),21,'#78501b')+text(166,y,k>0?String(ps[i]):'…',pale,25)+text(400,y,id==='sum'||(id==='addQ'&&t>=i*.65)?qs[i].toFixed(2):'—',pale,25);
+ });
+ return s+line(43,354,671,354,dim,3)+text(607,401,'סה״כ',pale,25)
+  +text(166,401,id==='totals'?'?':'276.20',mint,30)+text(400,401,id==='sum'?'126.371':'?',gold,30);
+}
+const subL='<tspan dy="7" font-size="21">L</tspan><tspan dy="-7"> </tspan>';
+function cables(t,id){
+ const eq=['parallel','rEq','xEq','avoid','double','trap','grouped'].includes(id),single=id==='trapI';
+ let o=text(360,49,eq?'מכבל אחד לקו שקול':'חלוקת הזרם בתוך קו אחד',pale,31)
+  +line(153,102,153,318,sky,8)+line(566,102,566,318,sky,8)
+  +flow('M26 209H153',t)+flow('M566 209H694',t);
+ for(const y of [102,174,246,318]){
+  o+=flow('M153 '+y+'H566',t,gold)+box(246,y-28,228,56,dark,sky)+text(360,y+10,eq?'R₁ + jX₁':id==='paths'?'I / 4':'109.60 A',single?gold:pale,30);
+ }
+ return o+text(82,173,'I',mint,32)+text(636,173,'I',mint,32)
+  +text(360,390,eq?'R'+subL+' = R₁ / 4   ·   X'+subL+' = X₁ / 4':'I = 438.41 A',mint,31);
+}
+function bundle(t,id){
+ const one=id==='method',xs=one?[360]:[150,290,430,570];
+ let s=text(360,40,one?'שיטה ו׳ · תעלה על קיר':'ארבעה כבלים צמודים',pale,30)
+  +box(63,110,594,175,'#1b354d',dim)+line(51,287,669,287,dim,10);
+ for(const x of xs){
+  if(!one)s+=dot(x,204,'#824522',77+5*Math.sin(t*2));
+  s+=dot(x,204,dim,70)+dot(x,204,ink,65);
+  for(const [j,[dx,dy]] of [[-26,-26],[26,-26],[-26,26],[26,26]].entries())
+   s+=dot(x+dx,204+dy,j===3?sky:gold,23)+dot(x+dx,204+dy,'#b46137',12);
+ }
+ const footer={method:'נחושת · XLPE · שלושה מוליכים עמוסים',factor:'4   →   0.65',touch:'0.95 × 0.65 = 0.6175'};
+ return s+text(360,380,footer[id]||'כבלים צמודים משפיעים זה על זה',gold,29);
+}
+function lookup(t,id){
+ let s=text(360,48,'טבלה 90.4 · נחושת, תלת־מופעי',pale,31)
+  +text(516,113,'חתך למופע',sky,25)+text(209,113,'זרם לפני תיקון',sky,25);
+ const pick=['section','above'].includes(id)?1:id==='limits'?2:-1;
+ [70,95,120].forEach((a,i)=>{
+  const y=141+86*i;
+  s+=box(48,y,624,75,i===pick?'#185b56':dark,i===pick?mint:dim);
+  s+=text(516,y+48,a+' mm²',pale,31)+text(209,y+48,[186,224,257][i]+' A',i===pick?mint:pale,31);
+  if(pick===i)s+=arrow(399,y+38,320,y+38,mint,t,0,5);
+ });
+ return s;
+}
+
+function lineData(t,id){
+ const rho=id==='rho',x=['react','x0'].includes(id);
+ let s=text(360,46,'מסלול יחיד בתוך קו הזינה',pale,30)+text(360,119,x?'80 m = 0.080 km':'80 m',gold,33)
+  +path('M112 142V163M608 142V163M112 153H608',sky,4)
+  +box(21,180,92,113,dark,sky)+text(67,244,'מקור',pale,25)
+  +box(608,180,92,113,dark,mint)+text(654,244,'לוח',mint,25);
+ for(const y of [201,225,249,273])s+=flow('M113 '+y+'H608',t,id==='route'||y===201?mint:dim);
+ return s+text(360,370,rho?'ρ = 0.022 Ω·mm²/m':x?'x₀ = 0.08 Ω/km':id==='resistance'?'A = 95 mm²':'400 V   →   U ?',gold,33);
+}
+function knapp(t,id){
+ const hasI=['all','ready','substitute','right'].includes(id),numeric=['substitute','right'].includes(id);
+ const left=id==='readR',right=id==='readX',current=id==='readI'||hasI;
+ const total=id!=='knapp'&&id!=='formula';
+ let s=text(360,49,'קנאפ · תלת־מופעי · עמ׳ 6',pale,30);
+ const parts=[
+  [139,113,214,hasI?'√3 × 438.41':'√3 × I',current?gold:sky],
+  [324,192,239,numeric?'0.00463158':'R'+subL+'× cos φ',left||numeric?mint:sky],
+  [324,293,239,numeric?'0.001600':'X'+subL+'× sin φ',right||numeric?mint:sky]
+ ];
+ s+=path('M139 153V292H204M139 192H204M444 192H487V293H444M487 242H523',dim,5);
+ if(total){
+  if(!right)s+=flow('M139 153V192H204',t,mint);
+  if(!left)s+=flow('M139 153V293H204',t,gold);
+ }
+ for(const [x,y,w,k,c] of parts){
+  s+=box(x-w/2,y-39,w,78,dark,c)+text(x,numeric&&x===324?y-6:y+10,k,c,28);
+  if(numeric&&x===324)s+=text(x,y+25,y===192?'× 0.90933926':'× 0.41605542',pale,24);
+ }
+ s+=dot(488,242,'#1f4056',22)+text(488,251,'+',pale,28)+arrow(514,242,564,242,sky,t,0,4)
+  +text(620,254,'ΔU',pale,39);
+ const label=left?'cos φ = 276.20 / 303.73702 ≈ 0.90934':right?'sin φ = 126.37144 / 303.73702 ≈ 0.41606':hasI?'מציבים את זרם העבודה הכולל':'שני האיברים מוכפלים באותו זרם';
+ return s+text(360,399,label,gold,27);
+}
+function volts(t,id){
+ const done=!['volts','pct'].includes(id);
+ return text(360,48,'מתחילים ב־400 וולט',pale,30)
+  +text(360,128,done?'3.70359 V  →  0.92590%':'ΔU ≈ 3.70359 V',mint,35)
+  +box(54,204,596,49,'#253f55')+box(54,204,596*.925898*lerp(t,0,.85),49,mint)
+  +line(650,181,650,276,pink,5)+text(602,313,'4 V',pink,28)
+  +text(360,388,done?'0.926% &lt; 1%':'3.704 V &lt; 4 V',gold,33);
+}
+const art={
+ ...medicalArt,
+ socketTrip:t=>{
+  const k=lerp(t,2.6,.55),closed=k===0;
+  let s=text(360,40,'מעגל בית תקע בזינה צפה',pale,31)
+   +box(220,67,280,225,dark,sky,16)
+   +text(360,104,'מא״ז דו־קוטבי',sky,26)
+   +text(102,104,'מהשנאי',pale,24)+text(608,104,'לבית התקע',pale,24)
+   +line(357,160-17*k,357,249-17*k,gold,4,'stroke-dasharray="6 7"');
+  for(const y of [160,249]){
+   s+=line(50,y,248,y,sky,6)+box(248,y-13,46,26,dark,sky,1)
+    +line(294,y,310,y,sky,5)+dot(310,y,pale,8)+dot(402,y,pale,8)
+    +line(310,y,402-10*k,y-40*k,closed?mint:gold,7)
+    +line(402,y,660,y,closed?sky:dim,6);
+  }
+  return s+line(50,327,660,327,mint,7)+text(118,316,'PE',mint,24)
+   +text(360,393,closed?'שני המוליכים הפעילים מוגנים':'שניהם מתנתקים יחד · ההארקה רציפה',closed?mint:gold,29);
+ },
+ split:cables,parallel:cables,keys:calculator,trig:powerTriangle,triangle:powerTriangle,
+ sums,duct:bundle,heat:bundle,lookup,run:lineData,knapp,volts,
+ motors:(t,id)=>{
+  let s=text(360,59,'שמונה מכשירים ממונעים',pale,31);
+  for(let i=0;i<8;i++){
+   const x=101+i%4*173,y=i<4?152:283;
+   const active=i<4||t<.6;
+   s+=box(x-80,y-55,160,106,dark,active?mint:dim)+text(x+31,y+8,'3 kW',active?pale:dim,27)
+    +dot(x-41,y,active?mint:dim,30)+dot(x-41,y,ink,24);
+   for(const a of [0,2.094,4.189]){
+    const rad=active?t*3+a:a;
+    s+=line(x-41,y,x-41+17*Math.sin(rad),y+17*Math.cos(rad),active?mint:dim,7);
+   }
+  }
+  return s+text(360,397,id==='active'?'24 × 0.5 = 12 kW':'מקדם בו־זמניות 0.5',gold,30);
+ },
+ choice:t=>cards([['לוח חדר הניתוח','400 V'],['שני קווי זינה','קו רגיל וקו חלופי'],['כל קו צריך לשאת','חצי מהעומס או את כולו?']],t),
+ setup:t=>cards([['מצב זווית במחשבון','DEG'],['בין פעולות','Ans'],['מעגלים לתצוגה','בסוף החישוב']],t),
+ current:(t,id)=>cards([['הספק מדומה','303.73702 kVA'],['מתח בין מופעים','400 V'],['זרם העבודה',['full','currentGoal'].includes(id)?'438.41 A':'I = ?']],t),
+ temperature:t=>cards([['שורת טמפרטורת האוויר','40 °C'],['עמודת בידוד XLPE','90 °C'],['מקדם הטמפרטורה','0.95']],t),
+ pair:t=>bars([['שני כבלים מתוקנים',390.64,'A',pink],['זרם העבודה',438.41,'A',sky]],t,500),
+ setting:t=>cards([['זרם העבודה','438.41 A'],['כוונון הגנת העומס','500 A'],['מספר הכבלים במקביל','4']],t),
+ rating:t=>bars([['זרם העבודה',438.41,'A',sky],['כוונון המבטח',500,'A',gold],['זרם מותר מתוקן',553.28,'A',mint]],t,600),
+ test:(t,id)=>id==='trip'?cards([['המבטח','מפסק ניתן לכוונון'],['שורת הטבלה','I₂ = 1.3 × In'],['זרם השימוט','650 A']],t):
+  bars([['זרם השימוט',650,'A',sky],['גבול השימוט',802.256,'A',mint]],t,860),
+ lift:(t,id)=>{
+  const pf=id==='pf',known=pf||id==='liftP';
+  let s=text(360,42,'מעליות מטענים',pale,32);
+  for(let i=0;i<4;i++){
+   const x=90+180*i,y=102+18*Math.sin(t*1.9+i);
+   s+=line(x,58,x,y,sky,4)+box(x-65,y,130,76,dark,sky)+text(x,y+49,'8 kW',pale,31);
+  }
+  for(const [x,k,on] of [[180,'מקדם הספק',pf],[540,'בו־זמניות',!pf]]){
+   s+=box(x-153,211,306,109,dark,on?gold:dim)+text(x,251,k,pale,25)+text(x,296,'0.85',on?gold:dim,32);
+  }
+  return s+text(360,390,pf?'cos φ = 0.85':known?'4 × 8 × 0.85 = 27.2 kW':'4 × 8 = 32 kW',mint,33);
+ },
+ amps:t=>cards([['בכבל יחיד','109.60 A'],['בקו כולו','438.41 A'],['כוונון המפסק','500 A']],t),
+ equiv:(t,id)=>{
+  const k=id==='combine'?lerp(t,.35,2.7):1;
+  let s=text(360,45,'אותו זרם נכנס ויוצא',pale,31)
+   +flow('M15 216H163',t)+flow('M557 216H705',t)
+   +text(86,176,'438.41 A',mint,25)+text(634,176,'438.41 A',mint,25);
+  const d=105*(1-k);
+  s+=line(163,216-d,163,216+d,sky,6)+line(557,216-d,557,216+d,sky,6);
+  for(const i of [-1,-1/3,1/3,1]){
+   const y=216+d*i;
+   s+=flow('M163 '+y+'H557',t,gold)+box(225,y-26,270,52,dark,sky)+text(360,y+9,k<.82?'Z₁':'Z'+subL+' = Z₁ / 4',gold,27);
+  }
+  return s+text(360,403,k<.82?'ארבעה מסלולים מקבילים':'מסלול שקול אחד',mint,31);
+ },
+ alt:(t,id)=>{
+  if(['alternative','altHeat'].includes(id))
+   return bars([['זרם עבודה',438.41,'A',sky],['כוונון',500,'A',gold],['שלושה כבלים של 120 ממ״ר',512.715,'A',mint]],t,540);
+  if(id==='altfall')return cards([['מסלולים במקביל','3 × 120 mm²'],['התנגדות שקולה','0.00488889 Ω'],['היגב שקול','0.00213333 Ω']],t);
+  const scale=5,limit=32+656*4/scale;
+  return bars([['שלושה של 120 ממ״ר',4.05,'V',pink],['גבול עליון',4,'V',gold],['ארבעה של 95 ממ״ר',3.704,'V',mint]],t,scale)+line(limit,56,limit,385,gold,3,'stroke-dasharray="7 7"');
+ },
+ fuse:(t,id)=>cards([['שנאי חד־מופעי','5 kVA'],['זרם נקוב',id==='fuse'?'?':'22.5 A'],['זרם הפעלה מרבי',['fuse','ratedI'].includes(id)?'?':'340 A'],
+  ['דוגמה להגנת קצר',id==='example'?'gL 50 A':'?']],t),
+ surge:t=>{
+  let curve='';
+  for(let i=0;i<=570;i++){
+   const y=206-(18+108*Math.exp(-i/124))*Math.cos(i*.095);
+   curve+=(i?'L':'M')+(75+i)+' '+y;
+  }
+  return text(360,42,'זרם חיבור חולף · המחשה בלבד',pale,30)
+   +path('M75 67V340M75 206H662',dim,3)+path(curve,gold,5,'pathLength="1" stroke-dasharray="1" stroke-dashoffset="'+(1-lerp(t,0,2.8))+'"')
+   +text(193,390,'340 A',gold,35)+text(496,390,'22.5 A',mint,35)
+   +text(497,318,'זרם נקוב',mint,25)+text(201,318,'הפעלה מרבית',gold,25);
+ },
+ timing:t=>cards([['הפרעה קצרה','0.6 s'],['בין פקודות','0.2 – 1 s'],['חזרה לקו העדיף','120 – 240 s']],t),
+ signal:t=>{
+  let s=text(360,41,'ניטור מתח ויכולת התרעה',pale,30);
+  for(let i=0;i<3;i++){
+   const x=127+i*233,c=i===0?pink:mint;
+   s+=box(x-101,89,202,86,dark,c)+text(x,142,['קו רגיל','קו חלופי','מוצא משותף'][i],pale,26)
+    +path('M'+x+' 175V229H360',c,3);
+  }
+  return s+line(360,229,360,269,sky,5)+box(122,269,476,104,dark,gold)
+   +text(386,313,'התרעה חזותית וקולית',gold,28)+text(386,350,'במקום מאויש בקביעות',pale,24)
+   +dot(177,321,pink,19+4*Math.sin(t*4));
+ },
+ mistake:(t,id)=>cards([['הצעה לבדיקה','I = 438.41 A'],['בגלל שני הקווים','I ÷ 2  ?'],
+   ...(id==='half'?[]:[['בגלל ארבעת הכבלים','I ÷ 2 ÷ 4  ?']]),...(['repeat','pause'].includes(id)?[['בנוסף הוצבה עכבה שקולה','Z₁ ÷ 4']]:[])],t)
+};
+
+
 export const {rows,sections,notes,quizzes,marks,sizes,draw,layoutLine}=build(4,regions,String.raw`
-0|intro|transfer|start|||שני קווים, עומס אחד|כשקו אחד מנותק, מי יישא את כל הזרם? זו נקודת המוצא לחישוב הזינה לחדר ניתוח.
-31|read|scan|loads|||שבע קבוצות צרכנים|המתח הקווי 400 וולט. מסמנים בכל שורה כמות, הספק יחידה ושני מקדמים נפרדים.
-44|data|scan|data|||מה ידוע על התוואי?|כבל נחושת XLPE, אורך 80 מטר, תעלה על קיר וטמפרטורה עד 40 מעלות.
-55|goal|scan|a|||שתי בדיקות לכל קו|גם העמסה מותרת וגם מפל מתח קטן מאחוז אחד. בהמשך נצטרך מגענים ושנאי מבדל.
-67|assume|scan|data|\rho=0.022\ \frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m},\quad x_0=0.08\ \Omega/\mathrm{km}||הנחות הפתרון|ערכי העכבה וכוונון ההגנה חסרים. נבחן פתרון אפשרי עם הערכים האלה, ארבעה כבלים שווים וכוונון 500 אמפר.
-90|a|scan|one|0||א׳ · קובעים את הביקוש|כמות כפול הספק יחידה כפול מקדם בו־זמניות. זהו ההספק הפעיל לכל שורה.
-103|complex|power|one||6|מקשרים בין שני רכיבי ההספק|שני השברים בנוסחאון נותנים אותו גודל. משווים ביניהם ומכפילים במכנים.
-119|tan|power|one|\begin{gathered}P\sin\varphi=Q\cos\varphi\\Q=P\frac{\sin\varphi}{\cos\varphi}=P\tan\varphi\end{gathered}|6|כך מתקבל הטנגנס|כדי לבודד את ההספק העיוור מחלקים בקוסינוס. היחס סינוס חלקי קוסינוס הוא טנגנס.
-132|keys|scan|one|\varphi=\cos^{-1}(0.95)\approx18.195^\circ|6|מה לוחצים במחשבון?|במצב מעלות מקלידים SHIFT ואז COS ואז 0.95. הזווית הזו תשמש בתוך הטנגנס.
-144|p|scan|one|0:1||שורת המכשירים הממונעים|שמונה מכשירים של שלושה קילוואט עובדים לפי מקדם בו־זמניות של חצי.
-158|q|scan|one|2:3|6|משלימים את השורה|כופלים את 12 בטנגנס של הזווית, לפני עיגול. מקבלים 3.944 קילו־ואר.
-173|lifts|scan|lifts|\begin{gathered}P=4\cdot8\cdot0.85=27.2\ \mathrm{kW}\\Q=27.2\tan(\cos^{-1}0.85)=16.857\ \mathrm{kvar}\end{gathered}|6|שתי עמודות עם 0.85|הראשון מתאר כמה צרכנים פועלים יחד. השני קובע זווית. הפעלה כפולה של מקדם בו־זמניות תקטין בטעות את הביקוש.
-190|add|scan|loads|\begin{gathered}P_\Sigma=12+50+5+80+66+27.2+36\\Q_\Sigma\approx3.944+16.434+0+45.338\\{}+31.965+16.857+11.833\end{gathered}|6|מחברים כל עמודה בנפרד|השורות לפי הסדר שבתצלום. למאור מקדם הספק אחד ולכן הזווית אפס והרכיב העיוור אפס.
-201|total|power|loads|4:5|6|מתחילים במשולש ההספקים|הספק פעיל בקילוואט על הציר האופקי ועיוור בקילו־ואר על האנכי.
-213|size|power|loads|\lvert S\rvert=\sqrt{276.2^2+126.371^2}\approx303.737\ \mathrm{kVA}|6|מחשבים את אורך היתר|מעלים כל רכיב בריבוע ומוציאים שורש מכל הסכום. ממירים לוולט־אמפר בכפל באלף.
-235|ib|scan|start|6|20|לכל הזנה בנפרד|בוחרים את השבר שמכיל הספק מדומה, כי מקדם ההספק כבר הובא בחשבון.
-248|plug|amps|a|7|20|זרם העבודה|מקלידים 303737 חלקי סוגריים ובהם שורש שלוש כפול 400. מקבלים 438.41 אמפר.
-267|rating|amps|a|I_n=500\ \mathrm A|§372|כוונון לדוגמה|מניחים מפסק מתכוונן ובוחנים את התאמת הכבל לכוונון שבחרנו. הכוונון אינו נתון בשאלה.
-282|check|amps|a|12|§372|קוראים את שני סימני האי־שוויון|זרם העבודה אינו עולה על הכוונון, והכוונון אינו עולה על כושר הנשיאה המתוקן.
-294|method|scan|data||route|שיטה ו׳ · תעלה על קיר|בוחרים טבלה 90.4 לפי הבידוד. נשתמש בעמודת נחושת למעגל תלת־מופעי.
-303|temp|scan|data|C_1=0.95|§380|טבלה 1|בטווח שניתן בוחרים 40 מעלות, בעמודת בידוד 90 מעלות.
-310|group|parallel|data|C_4=0.65|group|מה נחשב קבוצה?|אין קווים נוספים בתעלה. ארבעת הכבלים הצמודים של אותו קו מחממים זה את זה. משתמשים בשורה 1 ובעמודה 4.
-329|min|parallel|a|8:9|§372|מבודדים את הזרם הטבלאי לכבל|מחלקים 500 בכל המכפלה של מספר הכבלים ומקדמי התיקון. דרושים לפחות 202.43 אמפר לכבל.
-338|table|scan|a|I_z=224\ \mathrm A|table|שורת 95 ממ״ר|בעמודת נחושת תלת־מופעית מוצאים 224 אמפר. זהו זרם טבלאי לכל כבל.
-345|allow|amps|a|10:11|§372|חוזרים לכושר הנשיאה בפועל|כופלים את הזרם הטבלאי בארבעה כבלים ובשני המקדמים. מתקיים 438.41 קטן מ־500 ו־500 קטן מ־553.28.
-355|i2|amps|a|14:15|§372|גם תנאי זרם הבדיקה מתקיים|למפסק שבדוגמה משווים 1.3 כפול הכוונון עם 1.45 כפול הזרם המתוקן.
-368|limit|drop|a|16|6|אחוז אחד במונחי וולט|מבודדים את המפל בכפל במתח הנקוב וחלוקה במאה. צריך פחות מארבעה וולט.
-383|share|parallel|data|P_1=\frac{276200}{4},\quad Q_1=\frac{126371}{4}|7|מחלקים רק בתוך הקו|ארבעה כבלים זהים במקביל. מציבים רבע מההספק בכל כבל ומשאירים את חתכו 95 ממ״ר.
-397|active|parallel|a|\Delta U_a=\frac{0.022\cdot(276200/4)\cdot80}{95\cdot400}\approx3.1981\ \mathrm V|7|החלק הפעיל|כופלים התנגדות סגולית בהספק לכבל ובאורך. מחלקים במכפלת החתך והמתח.
-407|react|parallel|a|\Delta U_r=\frac{0.08\cdot(126371/4)\cdot80}{1000\cdot400}\approx0.5055\ \mathrm V|7|החלק ההיגבי|האלף במכנה מתאם מטרים לנתון באוהם לקילומטר. יחד מתקבלים 3.7036 וולט.
-416|percent|drop|a|24:25|6|ארבעה כבלים עוברים|המפל כ־0.926 אחוז. בתנאים שהנחנו זהו פתרון אפשרי לכל קו.
-425|alt|parallel|a|26|group|חלופה עם שלושה כבלים|לשלושה כבלים צמודים המקדם 0.70, ול־120 ממ״ר הזרם הטבלאי 257 אמפר. בדיקת ההעמסה עוברת.
-433|fail|drop|a|\begin{gathered}\Delta U=\frac{0.022(276200/3)\cdot80}{120\cdot400}\\{}+\frac{0.08(126371/3)\cdot80}{1000\cdot400}\approx4.05\ \mathrm V\end{gathered}|7|המפל פוסל את החלופה|עוברים את גבול ארבעת הוולטים. ההבדל קטן ולכן שומרים ספרות ביניים.
-446|b|scan|b||group2|ב׳ · אתר רפואי מקבוצה 2|ציוד חשמלי חיוני לטיפול, למשל בניתוח או בהנשמה, נדרש להמשיך לפעול גם בקצר לגוף מכשיר או לחזור לפעולה בזמן מוגדר אחרי כשל בזינה הרגילה.
-469|it|b20|b||medical|דוגמה לתקלה ראשונה|בזינה צפה רפואית המשני מבודד מהאדמה. זרם התקלה הראשונה עשוי להיות קטן והמשגוח מתריע כדי לאפשר טיפול.
-487|leak|b21|b||medical|דיוק בקריינות · קיים מסלול זליגה|קיבולים ובידוד לא מושלם מאפשרים זרם גם בזינה צפה. מוליכי ההגנה נשארים מחוברים.
-494|c|transfer|c|31|feed|ג׳ · בוחרים כל מגען בנפרד|כל מגען עשוי להיות היחיד שמחובר ללוח. אין לחלק בשתיים את זרם העבודה של הקו.
-507|contactor|b00|c|32|feed|ערך מזערי לכל מגען|כל אחד צריך להתאים לפחות ל־438.41 אמפר בתנאי השימוש ובקטגוריית ההפעלה המתאימה.
-520|catalog|b01|c|500\ \mathrm A>438.41\ \mathrm A|feed|דוגמת דירוג|500 אמפר היא בחירה אפשרית. דירוג מגען אינו תחליף להגנה על הכבל.
-534|d|scan|d||transformer|ד׳ · שנאי מבדל 5 קו״א|מפרידים בין צד הזינה לשנאי לבין המעגלים הסופיים ביציאה. לשימוש בטבלה נניח שנאי חד־מופעי.
-545|row|supply|d|5\ \mathrm{kVA}\quad I_n=22.5\ \mathrm A|appendix|התוספת השישית|קוראים בחלק החד־מופעי את שורת 5.0 קו״א. הזרם הנקוב בטבלה הוא 22.5 אמפר.
-554|inrush|supply|d|I_{\rm inrush,max}=340\ \mathrm A|appendix|זרם חיבור קצר בזמן|זהו זרם ההפעלה המרבי של השנאי בטבלה, גודל שונה מזרם הלם של קצר ברשת.
-565|examples|scan|d|\mathrm{gL}\ 50\ \mathrm A\quad C63\quad \mathrm{MCCB}\ 70\ \mathrm A|appendix|דוגמאות לחלופות באותה שורה|קוראים את העמודה המתאימה לסוג המבטח. כל חלופה נבחנת בנפרד.
-579|protect|supply|d||transformer|בכניסה · הגנת קצר בלבד|אין להתקין הגנת עומס יתר מנתקת בזינה לשנאי המבדל הרפואי. נדרשות השגחה והתרעה מתאימות.
-591|heat|supply|d||transformer|דיוק חשוב לגבי התחממות|חובה לטפל בהתרעה על עומס וחימום. רציפות הטיפול הרפואי אינה היתר להפעיל ציוד עד שרפה.
-598.5|monitor|monitor|d||medical|ביציאה · זינה צפה IT|משגוח הבידוד עוקב אחר מצב הבידוד של הרשת ביחס לאדמה.
-602.9|alarm|monitor|d||medical|התרעה על ירידת בידוד|בתקלה הראשונה המשגוח מתריע באור ובקול והציוד ממשיך לפעול. למעגלים הסופיים יש הגנות משלהם.
-611.7|e|transfer|e||feed|ה׳ · מציירים החלפה|מציירים שני קווים נפרדים. בכל מסלול הגנה ומגען, ומשניהם מגיעים לפס משותף. התרשים עקרוני.
-630|pe|transfer|e||feed|משאירים את ההגנה רציפה|כשהקו המועדף מחובר, השני פתוח. מוליך ההגנה נשאר מחובר גם בזמן המעבר.
-642|lock|transfer|e||lock|שני שילובים בלתי תלויים|לדוגמה שילוב מכני וחשמלי. פתיחת המגען הפעיל קודמת לסגירת המגען החלופי.
-655|delay|b01|e||feed|מתי מחליפים?|בחוסר מתח או בנפילה מעל 30 אחוז במופע ורק כשהקו האחר תקין. הפרעה קצרה מ־0.6 שנייה או מזמן ההחלפה הנדרש אינה מפעילה החלפה.
-665|pause|transfer|e|0.2\ \mathrm s\;\text{–}\;1.0\ \mathrm s|feed|השהיה בין הפקודות|בין פקודת ניתוק לפקודת חיבור ממתינים 0.2 עד שנייה. תנועת התרשים מואטת להמחשה.
-673|return|b00|e|120\ \mathrm s\;\text{–}\;240\ \mathrm s|feed|חזרה לקו המועדף|משלימים מעבר שכבר התחיל. החזרה האוטומטית היא אחרי 120 עד 240 שניות מחזרת מתח תקין.
-683|summary|transfer|c|||מתי מחלקים זרם?|מזהים אם מדובר בנתיבים שמוליכים יחד או בנתיבים שמחליפים זה את זה.
-698|same|b11|a|438.41/4\approx109.60\ \mathrm A||ארבעה כבלים בקו הפעיל|בהנחת חלוקה שווה כל אחד נושא רבע מזרם הקו.
-708|other|transfer|c|32|feed|שני מגענים חלופיים|כאשר אחד פתוח כל העומס עובר דרך השני. כל מגען נבחר למלוא הזרם.
-`,['לכל קו 438.41 אמפר. בדוגמה ארבעה כבלי 95 ממ״ר ומפל 0.926 אחוז','קבוצה 2 מחייבת רציפות או חידוש בזמן מוגדר','כל מגען מתאים לפחות ל־438.41 אמפר','לשנאי הגנת קצר בכניסה, וביציאה זינה צפה ומשגוח','שני שילובים. ניתוק קודם לחיבור וההגנה רציפה'],{
-lifts:['איזה מקדם מפחית ביקוש?','בו־זמניות','מקדם הספק','הקוסינוס קובע את זווית ההספק.'],
-fail:['מדוע שלושה כבלי 120 נפסלו בהנחות התרגיל?','העמסה','מפל מתח','4.05 וולט חורגים מארבעה.',1],
-contactor:['לכמה זרם מתאים כל מגען לפחות?','438.41 אמפר','219.2 אמפר','בכל רגע קו אחד נושא את כל הביקוש.'],
-inrush:['מה מייצגים 340 אמפר?','זרם הפעלה מרבי','זרם רציף','קוראים את עמודת זרם החיבור.'],
-lock:['מה קורה לפני סגירת החלופי?','מנתקים את המועדף','סוגרים את שניהם','שילובים עצמאיים מונעים סגירה יחד.']},art,{
-route:cable('שיטה ו׳ · עמ׳ 397'),group:cable('טבלה 4, שורה 1 · עמ׳ 382'),table:cable('טבלה 90.4 · עמ׳ 392'),group2:med('תקנה 2(א)(3) · עמ׳ 415'),feed:med('תקנה 6(ב)(1)–(4) · עמ׳ 417'),lock:med('תקנה 6(ב)(5) · עמ׳ 418'),transformer:med('תקנות 13(ב), 14(א)(8)–(10) · עמ׳ 421–422'),medical:med('תקנות 11(ג), 13–16 · עמ׳ 420–423'),appendix:med('התוספת השישית · עמ׳ 458')});
+0|intro|theatre|intro|||חדר ניתוח בזמן פעולה|מכונת הנשמה ומכשירי ניטור פועלים בזמן ניתוח. מה יקרה אם הזינה הרגילה תיפסק?
+6.3|patient|theatre|intro||group2|מכונת הנשמה בזמן ניתוח|מכונת ההנשמה וציוד הניטור זקוקים לזינה אמינה.
+12.5|blackout|transfer|intro||feed|המתח בקו הראשון נעלם|המחלף בודק את הקו החלופי. תחילה פותחים את המגען הראשון ורק אז סוגרים את השני. ההמחשה אינה בקנה מידה של זמן.
+21.5|feed|transfer|intro||feed|שני קווים מגיעים ללוח|עקבו אחרי המגעים. דרך איזה קו עובר הזרם כרגע?
+25.4|ask|choice|intro||feed|האם כל קו נושא חצי מהזרם?|נבדוק את הרעיון עם זרם הביקוש שיופיע בהמשך. מה יקרה כשקו אחד לא יהיה זמין?
+32.6|guess|choice|intro||feed|האם מחלקים בשניים?|כדי לענות, עקבו אחרי מצב שני המגענים.
+38.3|solo|transfer|intro||feed|רק קו אחד מזין בכל רגע יציב|במצב המוצג המגען הראשון סגור. המגען השני פתוח, אף שהקו החלופי במתח.
+45.1|other|transfer|intro||feed|גיבוי מלא|כשהזינה עוברת לקו השני, כל זרם הביקוש עובר דרכו. אין מחלקים את הזרם בשניים.
+51.7|demand|transfer|intro||feed|כל קו מתוכנן למלוא העומס|לעומת זאת, כבלים מקבילים בתוך אותו קו כן מתחלקים בזרם.
+60|plan|scan|parts|||מה נפתור בכל סעיף?|נתחיל בחתך הכבלים ונמשיך להגדרת האתר, למגענים, לשנאי ולתרשים המיתוג.
+63.3|map|scan|intro|||אביב 2025 ב׳ · רגיל|שאלון 90624, שאלה 4 בעמ׳ 5. מתח שלוב של 400 וולט, חדרי ניתוח מקבוצה 2.
+69.4|voltage|scan|intro|||מתח הזינה הוא 400 וולט|זהו המתח בין שני מופעים ברשת התלת־מופעית.
+74.6|site|scan|data|||הנתונים מתחת לטבלה|קו תלת־מופעי באורך 80 מטר, תעלה על קיר, מוליכי נחושת בבידוד XLPE.
+81.1|a|scan|a|||בחירת חתך למוליכי המופע|שני תנאים מצטברים. הגנה מפני העמסת יתר ומפל מתח קטן מ־1%.
+82.8|loads|scan|table|||שבע קבוצות צרכנים|בכל שורה מזהים את הכמות, ההספק ליחידה ושני המקדמים.
+89.6|columns|scan|columns|||שני המקדמים בטבלה|מקדם בו־זמניות קובע את הביקוש הפעיל. מקדם ההספק מתאר את היחס בין ההספק הפעיל למדומה.
+92|active|motors|motor|0||מההספק המותקן לביקוש|מכפילים את ההספק החשמלי במקדם בו־זמניות. הביקוש שקול לארבעה מכשירים מתוך שמונה, כלומר 12 קילוואט.
+98.5|lifts|scan|lift|||שני ערכים של 0.85|בשורת מעליות המטענים מופיע אותו מספר בשתי עמודות סמוכות.
+105.5|question|lift|lift|||האם מכפילים פעמיים?|לכל מקדם תפקיד אחר. נתחיל מהעמודה שליד ההספק ליחידה.
+110|roles|lift|lift|||מה קובע כל מקדם?|בו־זמניות קובעת ביקוש. מקדם ההספק קושר בין הספק פעיל למדומה.
+116.9|fraction|lift|lift|||מקדם הבו־זמניות|כל ארבע המעליות יחד הן 32 קילוואט מותקנים. לביקוש מייחסים 85 אחוז.
+122.8|liftP|lift|lift|P=4\cdot8\cdot0.85=27.2\ \mathrm{kW}||הביקוש של המעליות|סיימנו לחשב את ההספק הפעיל בשורה. שומרים 27.2 קילוואט.
+128.2|pf|lift|lift|||מקדם ההספק של המעליות|הערך השמאלי הוא קוסינוס הזווית. נשתמש בו לחישוב ההספק התגובתי.
+135.5|totals|sums|table|||מחברים את ההספקים הפעילים|כל שורה כבר כוללת את מקדם הבו־זמניות שלה.
+142.4|sumP|sums|table|7||סכום ההספקים הפעילים|בכל שורה כבר השתמשנו במקדם הבו־זמניות המתאים לה.
+150|reactive|trig|motor|||מדוע צריך גם את Q?|ההספק הפעיל וההספק התגובתי הם שני ניצבים במשולש ההספקים.
+154|motorQ|trig|motor|||מנוע עם עומס השראותי|עבור אותו הספק פעיל נדרש זרם גדול יותר כאשר מקדם ההספק נמוך יותר.
+160.782|power|trig|motor|1|6|עמ׳ 6 · הספקים|מתחילים מהצורה הקוטבית המלאה. נשתמש בשוויון הגדלים.
+164.882|pSide|trig|motor|1|6|ההספק המדומה דרך P|גודל ההספק המדומה שווה להספק הפעיל חלקי קוסינוס הזווית.
+170.082|qSide|trig|motor|1|6|ההספק המדומה דרך Q|כשהסינוס שונה מאפס אפשר להביע אותו גודל גם באמצעות ההספק התגובתי.
+174.482|derive|trig|motor|1:2|6|כפל בהצלבה|הזווית משותפת. מכפילים את שני האגפים בסינוס ובקוסינוס.
+179.082|tan|trig|motor|2:3|6|מבודדים את Q|מחלקים בקוסינוס. סינוס חלקי קוסינוס נותן טנגנס.
+182.582|angle|trig|motor|4:5|6|מקוסינוס לזווית|מפעילים קוסינוס הפוך על מקדם ההספק. במחשבון משתמשים במצב מעלות.
+187.382|settings|setup|motor|||דיוק במחשבון|שומרים את תוצאת הביניים בזיכרון. מעגלים רק את התשובה שמציגים במחברת.
+193.482|degrees|setup|motor|||בוחרים מעלות במחשבון|הסימון DEG מציין מעלות. משאירים את ספרות הביניים בזיכרון.
+197.782|calc|keys|motor|5|6|מקלידים את השורה הראשונה|פותחים טנגנס, מקלידים SHIFT ואז cos עם 0.95 וסוגרים שני זוגות סוגריים.
+219.782|q|keys|motor|5:6|6|תוצאה למכשירים הממונעים|מתקבלים כ־3.94421 קילו־ואר. בחיבור השורות שומרים גם את הספרות שאחרי המאית.
+221.782|lamp|scan|light|||ומה קורה בתאורה?|בשורה השלישית נתון מקדם הספק 1. ההספק הפעיל הוא 5 קילוואט.
+225.382|unity|trig|light|1|6|בתאורה הזווית אפס|מקדם ההספק 1, ולכן הרכיב התגובתי אפס. משתמשים בטנגנס של אפס ונמנעים מחלוקה בסינוס אפס.
+229.382|zero|trig|light|Q=5\cdot\tan(0^\circ)=0\ \mathrm{kvar}||טנגנס של אפס|לשורת התאורה אין תרומה לסכום התגובתי.
+233.982|noDiv|trig|light|1|6|נזהרים מחלוקה באפס|כאן הסינוס אפס. משתמשים בטנגנס או באגף של ההספק הפעיל.
+240.682|addQ|sums|table|7||מסכמים את העמודה השנייה|מחשבים כל שורה לפי מקדם ההספק שלה. המספרים בטבלה מעוגלים לתצוגה.
+248.482|sum|sums|table|7:8||שני הסכומים לחישוב|כ־126.371 קילו־ואר לצד 276.20 קילוואט. שומרים את שניהם בנפרד.
+253.382|hyp|triangle|table|9:10||היתר במשולש ההספקים|מציבים את שני הסכומים במשפט פיתגורס. כל סכום עולה בריבוע ואת שניהם מכניסים לשורש אחד.
+259.149|apparent|triangle|table|9:11||ההספק המדומה של הלוח|גודל ההספק המדומה כ־303.737 קילו־וולט־אמפר. הקוסינוס הוא הבסיס חלקי היתר, והסינוס הוא הגובה חלקי היתר.
+263.299|ib|current|intro|16|20|זרם העבודה המרבי|נוסחאון פברואר 2026, תחילת פרק 7. ברשת מאוזנת בוחרים באגף עם ההספק המדומה.
+269.299|lineVoltage|current|intro|16|20|רשת תלת־מופעית|במכנה מציבים שורש שלוש כפול המתח בין המופעים.
+272.599|ibKeys|keys|intro|17|20|מציבים את המתח בין המופעים|מכפילים באלף להמרה לוולט־אמפר. סוגרים בסוגריים את כל המכנה, שורש שלוש כפול 400.
+281.599|full|current|intro|17:18|20|זרם הקו בכל מופע|זה הזרם שכל קו זינה פעיל יעביר בעצמו. נשתמש בערך המלא בחישובים.
+286.299|normal|transfer|intro||feed|438.41 אמפר בקו הפעיל|הקו החלופי צריך להיות מסוגל לשאת את אותו זרם גם כשהקו הראשון אינו זמין.
+290.499|conditions|scan|data|||איזו שיטת התקנה מתאימה?|הכבל רב־גידי בהנחת הפתרון. שימו לב לתעלה על הקיר, לבידוד ולחומר המוליך.
+294.899|currentGoal|current|a|18||מחפשים דרך לשאת את הזרם|כ־440 אמפר הוא אומדן. בבדיקות נשתמש בזרם העבודה לפני עיגול.
+301.699|method|duct|data||method|שיטת התקנה ו׳|תעלה על גבי קיר וכבל רב־גידי. לבידוד XLPE בוחרים בטבלת 90 מעלות.
+305.699|lookup|lookup|data||method|טבלה 90.4|קוראים את עמודת נחושת, מעגל תלת־מופעי. מימין בוחרים את שטח החתך של מוליך מופע אחד.
+307.999|limits|lookup|data||method|מה גבול הכבל היחיד?|השורה הגדולה בטבלה היא 120 ממ״ר. הזרם המרבי בה הוא 257 אמפר לפני התיקונים.
+313.299|pair|pair|a|21:22|protect|שני כבלים אינם מספיקים|הזרם המותר אחרי התיקון קטן מזרם הביקוש, גם בשורה של 120 ממ״ר.
+318.299|paths|split|data||parallel|מוסיפים מסלולים מקבילים|בתוך אותו קו מניחים כבלים זהים, תוואי משותף וחלוקה שווה של הזרם.
+323.599|chosen|split|a|23|parallel|ארבעה כבלים של 95 ממ״ר|בכל אחד משני קווי הזינה נבחרה רביעייה נפרדת. 95 ממ״ר הוא שטח החתך של כל מוליך מופע בכל כבל.
+328.499|warm|heat|data||group|מה קורה בתוך התעלה?|כל כבל מייצר חום והכבל שלידו מקשה על פיזור החום. נניח קיבוץ ללא רווח.
+334.799|hot|scan|data|19:20|protect|הטמפרטורה לאורך הקו|מבין 30 עד 40 מעלות בוחרים לחישוב את הטמפרטורה הגבוהה.
+338.199|temp|temperature|data||temp|טבלה 1 · ארבעים מעלות|שורת הסביבה 40 מעלות ועמודת בידוד 90 מעלות נותנות מקדם טמפרטורה 0.95.
+343.899|factor|heat|data||group|טבלה 4 · שורה 1|ארבעה כבלים צמודים בתעלה. בעמודת ארבעה כבלים מקדם הקיבוץ הוא 0.65.
+350.299|touch|heat|data|19:20|protect|מתקנים את הזרם המותר|כופלים את הזרם מהטבלה במקדם הטמפרטורה ובמקדם הקיבוץ.
+353.299|setting|setting|a|24:26|protect|בוחרים כוונון של 500 אמפר|זו בחירה לדוגמה למפסק מתכוונן. הכוונון צריך להספיק לביקוש ולהתאים לכושר ההעמסה המתוקן.
+358.899|required|keys|a|27:28|protect|כמה צריך לקרוא בטבלה?|מבודדים את הזרם לכבל יחיד לפני התיקון. מחלקים בכמות הכבלים ובשני המקדמים.
+370.699|target|keys|a|28:29|protect|סף לחיפוש בטבלה|מחפשים ערך של 202.43 אמפר לפחות לכל כבל לפני התיקונים. במחשבון שומרים את התוצאה המלאה.
+374.499|section|lookup|data|29|method|טבלה 90.4 · בחירת החתך|ל־70 ממ״ר מותר 186 אמפר בלבד. השורה הבאה היא 95 ממ״ר עם 224 אמפר לכבל.
+379.899|above|lookup|data|30|method|מתקנים את הערך שמצאנו|224 גדול מ־202.43. בתנאי השאלה מותרים 138.32 אמפר לכל כבל.
+383.699|checks|setting|a|24:26|protect|שתי בדיקות העמסת יתר|נבדוק את סדר הזרמים ואת זרם השימוט המובטח של המפסק.
+386.799|trip|test|a|33|protect|מפסק אוטומטי ניתן לכוונון|בשורה המתאימה בטבלה בעמ׳ 373 קוראים 1.3 כפול הזרם המכוונן.
+389.899|single|keys|a|30:31|protect|חוזרים מהטבלה אל הקו|מכפילים את הזרם המותר המתוקן לכבל בארבעה.
+394.699|first|rating|a|32|protect|זרם העבודה, הכוונון והגבול|זרם העבודה 438.41 אמפר, הכוונון 500 אמפר והזרם המותר לאחר תיקון 553.28 אמפר.
+397.299|tripPass|test|a|33:35|protect|גם התנאי השני מתקיים|זרם השימוט קטן מפי 1.45 מהזרם המותר המתוקן לכל הקו.
+401.299|drop|scan|a|54:55|6|הדרישה בסעיף א׳|אחוז אחד מתוך 400 וולט הוא 4 וולט. בשאלה נדרש מפל קטן ממש מהגבול הזה.
+403.399|route|run|data|||לאורך 80 מטר|מתחילת הקו ועד הלוח יש 80 מטר בכל אחד מהמסלולים. האורך זהה גם לאחר החיבור במקביל.
+406.499|knapp|knapp|a|51|6|נוסחת קנאפ לרשת תלת־מופעית|עמ׳ 6, סעיף 2.1. לפני ההצבה נמצא את ההתנגדות ואת ההיגב של הקו.
+413.199|assume|run|data|39:40|13|אילו נתונים חסרים?|נתוני ההתנגדות וההיגב ליחידת אורך אינם מפורטים בשאלה. הערכים שנבחר כעת הם הנחות חישוב.
+415.499|rho|run|data|36:37|6|הנחה לנחושת חמה|בנוסחאון מופיע ערך הייחוס 1 חלקי 57. בדוגמה מניחים לנחושת חמה התנגדות סגולית של 0.022.
+419.399|x0|run|data|38||היגב לקילומטר|נניח 0.08 אוהם לקילומטר. להיגב משתמשים ב־0.080 ק״מ, להתנגדות משתמשים ב־80 מטר.
+422.799|resistance|run|data|44|8|התנגדות בכבל אחד|בכל מסלול יש קטע יחיד באורך 80 מטר. החתך הוא 95 ממ״ר.
+426.399|react|run|data|45:46|8|היגב בכבל אחד|ממירים לקילומטרים ומכפילים בהיגב ליחידת אורך. התוצאה באוהם.
+429.499|parallel|parallel|data|47:48|13|ארבע עכבות זהות במקביל|מניחים חלוקה שווה והשפעה הדדית זניחה. גם ההתנגדות וגם ההיגב של המסלול השקול קטנים פי ארבעה.
+433.499|rEq|parallel|data|49|8|התנגדות שקולה|מחלקים את ההתנגדות של מוליך אחד בארבע. האורך כבר כלול בחישוב.
+436.599|xEq|parallel|data|49:50|8|היגב שקול|רבע מההיגב של כבל אחד. כעת שני הערכים מתארים את כל הקו.
+443.899|formula|knapp|a|51|6|איפה הנוסחה בנוסחאון?|עמ׳ 6 למטה מימין, סעיף 2.1, השורה התלת־מופעית תחת נוסחאות קנאפ לרשת השראתית.
+447.899|row|knapp|a|51|6|בוחרים בשורה התלת־מופעית|מזהים את שורש שלוש בתחילת אגף ימין ואת שני האיברים בתוך הסוגריים.
+453.999|readI|knapp|a|51|6|שורש שלוש כפול זרם הקו|הגורם שמחוץ לסוגריים מכפיל את שני האיברים שבתוכם.
+458.499|readR|knapp|a|51|6|האיבר ההתנגדותי|מכפילים את ההתנגדות השקולה בקוסינוס הזווית הכוללת. הקוסינוס מתקבל מחלוקת ההספק הפעיל במדומה.
+461.099|readX|knapp|a|51|6|האיבר ההיגבי|מכפילים את ההיגב השקול בסינוס הזווית הכוללת. מחברים את שתי התרומות וסוגרים את הסוגריים.
+464.099|which|amps|a|51|6|מה מציבים במקום I?|לפני שמקלידים, בודקים לאיזה חלק של המערכת שייכים ההתנגדות וההיגב.
+470.499|trapI|split|a|23|parallel|האם להציב 109.60 אמפר?|זה הזרם במוליך של כבל בודד. האם הוא מתאים לעכבה השקולה של ארבעת הכבלים?
+474.099|candidates|amps|a||protect|זרם העבודה או כוונון המפסק?|זרם הלוח כ־438.41 אמפר. המפסק מכוון ל־500 אמפר.
+479.599|trap|parallel|a|49:50|8|איפה כבר ספרנו את הכבלים?|כבר חילקנו את העכבה בארבע. ההתנגדות וההיגב על המסך שייכים לקו כולו.
+484.199|avoid|parallel|a|51|6|הימנעות מחלוקה כפולה|בהצבה עם עכבה שקולה משתמשים בזרם של כל הקו. חלוקה חוזרת בארבע תיתן רק רבע ממפל המתח הנכון.
+487.999|all|knapp|a|51|6|מציבים את זרם העבודה הכולל|438.41 אמפר הוא זרם הביקוש. 500 אמפר הוא כוונון ההגנה.
+492.099|grouped|parallel|a|49:50|8|כל ארבעת המסלולים יחד|העכבה השקולה כבר מייצגת ארבעה כבלים במקביל.
+497.499|combine|equiv|a|48|13|מחליפים את ארבעת המסלולים באחד|הזרם שנכנס לקבוצת הכבלים שווה לזרם הנכנס למסלול השקול.
+502.299|sumI|equiv|a|51|6|זרם אחד עבור הקו השקול|משתמשים בזרם הלוח עם ההתנגדות וההיגב השקולים.
+506.099|again|equiv|a|51|6|מה יקרה בחלוקה נוספת?|הצבת זרם של כבל יחיד עם עכבה שקולה תקטין את התוצאה פי ארבעה בטעות.
+510.999|ready|knapp|a|51|6|מציבים בלי לעגל באמצע|לוקחים את הקוסינוס ואת הסינוס ממשולש ההספקים הכולל.
+513.699|substitute|knapp|a|51:52|6|הצבה מלאה בשני האיברים|שומרים במחשבון את הקוסינוס והסינוס ממשולש ההספקים. מכפילים את כל הסוגריים בשורש שלוש ובזרם.
+521.899|volts|volts|a|53|6|מפל המתח בוולטים|התוצאה קטנה מ־4 וולט. שומרים את הערך המדויק לפני ההמרה לאחוזים.
+525.899|pct|volts|a|54|6|איך עוברים לאחוזים?|משווים למתח בין המופעים בתחילת הקו.
+528.599|percent|keys|a|54:56|6|מהו המפל באחוזים?|מחלקים את תוצאת המפל במתח השלוב ומכפילים במאה.
+533.899|passed|volts|a|56:57|6|מפל המתח קטן מאחוז אחד|בכל קו ארבעה כבלים של 95 ממ״ר למופע. בזרם העבודה המלא מתקבל מפל של כ־0.926%.
+536.999|limit|volts|a|55:57|6|קטן מאחוז אחד|המפל קטן מ־4 וולט. בקצה הקו נשארים כ־396.30 וולט.
+543.699|alternative|alt|a|67:69|method|ומה עם שלושה כבלים של 120 ממ״ר?|בשלושה כבלים מקדם הקיבוץ משתנה ל־0.70. הכוונון נשאר 500 אמפר.
+551.099|altHeat|alt|a|70:71|protect|החלופה עוברת את בדיקות ההעמסה|מותרים 512.715 אמפר. נותר לבדוק את מפל המתח.
+553.699|altfall|alt|a|75:76|6|חוזרים לקנאפ באותו זרם|מחשבים מחדש גם את ההתנגדות וגם את ההיגב עבור שלושה מסלולים.
+556.599|altV|alt|a|77|6|כ־4.050 וולט|גם חריגה קטנה מעל 4 וולט חורגת מהדרישה.
+559.099|altpct|alt|a|78:79|6|החלופה חורגת מאחוז אחד|בתנאי החישוב מתקבלים כ־1.01244 אחוזים. עמידה בהעמסה בלבד אינה מספיקה.
+561.399|selected|alt|a|56:57|6|נבחרו ארבעה כבלים בכל קו|95 ממ״ר למופע בכל כבל. גם ההגנה וגם מפל המתח מתאימים.
+566.799|finishA|split|a|23|parallel|כבלים בתוך קו אחד|אותו תכנון חוזר בקו הגיבוי. כל קו נושא לבדו את מלוא הביקוש.
+570.599|b|scan|b||group2|מהי קבוצה 2?|הסיווג נתון בשאלה. בסעיף ב׳ כותבים את ההגדרה לפי תקנה 2(א)(3).
+574.799|medical|theatre|b||group2|הגדרת אתר רפואי מקבוצה 2|הסיווג נובע מהשימוש הרפואי ומהצורך להבטיח את פעולת הציוד החיוני.
+580.599|life|theatre|b||group2|ציוד רפואי חיוני למטופל|באתר מופעל מכשיר חשמלי רפואי חיוני בעת ניתוח, החייאה, הנשמה וכדומה.
+585.099|vital|theatre|b||group2|שני מצבים בהגדרה|המכשיר חייב להמשיך לפעול גם בקצר לגוף המכשיר או לחדש את פעולתו בתוך זמן מוגדר אחרי כשל בזינה הרגילה.
+589.059|restore|transfer|b||group2|חידוש הפעולה בזמן מוגדר|בכשל בזינה הרגילה המכשיר נדרש לחדש את פעולתו בתוך הזמן שנקבע.
+594.859|change|transfer|c||feed|איך מעבירים את העומס?|בכניסה ללוח יש מערכת החלפה אוטומטית ובה שני מגענים.
+598.359|c|scan|c||feed|בחירת שני מגענים|המחלף מפעיל שני מגענים. מגען אחד לכל קו זינה שלם.
+605.459|guard|switchgear|c||inter|האם המגען מגן על הכבל?|המגען פותח וסוגר את המעגל לפי פקודה. מבטח הקו מספק את הגנת זרם היתר.
+609.959|breaker|switchgear|c||protect|המפסק מגן על הכבלים|בדוגמה כוונון ההגנה על הקו הוא 500 אמפר.
+612.659|gear|transfer|c||inter|מגעי המגען|מתאימים את המגען למתח ולזרם לפי קטגוריית השימוש, זרמי החיבור, עומסי המנועים והטמפרטורה.
+616.559|contact|transfer|c|80:81|feed|כל מגען נושא את מלוא הזרם|לכל מגען נדרש זרם עבודה נקוב בתנאי השימוש של לפחות 438.41 אמפר.
+620.359|rated|switchgear|c||feed|בחירה אפשרית של 500 אמפר|יש לוודא בקטלוג שהדירוג תקף במתח, בקטגוריית השימוש ובתנאי העבודה של המתקן.
+627.183|d|scan|d|||שתי שאלות על השנאי|נפריד בין ההגנה בכניסה לשנאי ובין שיטת ההגנה בפני חשמול במעגלים הסופיים במוצא.
+633.483|transformer|itPrimary|d||primary|שנאי מבדל של 5 קו״א|נניח שזה אחד משני שנאים חד־מופעיים לפחות. לכל זינה צפה של בתי התקע בחדר יש שנאי משלה.
+640.483|sides|itPrimary|d||primary|מה נדרש בכל צד?|בצד הזינה יש הגנה בפני קצר בלבד. על עומס יתר ועל התחממות יתר מתריעים באור ובצליל.
+647.783|rcd|itPrimary|d||primary|במעגל הזינה אין מפסק מגן|תקנה 13(ב) עוסקת במעגל שמזין את השנאי המבדל. אין להסיק ממנה על כלל המעגלים בבית החולים.
+651.673|fuse|fuse|d||appendix|תוספת שישית · שורת 5 קו״א|בחלק החד־מופעי קוראים בנפרד את הזרם הנקוב ואת זרם ההפעלה המרבי.
+657.173|ratedI|fuse|d||appendix|זרם נקוב של 22.5 אמפר|זהו הערך בטבלת השנאים. הוא מתאר עבודה רגילה.
+660.173|inrush|surge|d||appendix|זרם הפעלה מרבי 340 אמפר|זהו זרם חיבור קצר בזמן. הוא אינו זרם הקצר הצפוי.
+665.173|flux|surge|d||appendix|בניית השדה המגנטי|ברגע החיבור עלול להופיע זרם מגנוט גבוה. ההמחשה איכותית בלבד.
+669.573|peak|surge|d||appendix|התאמת הגנת הקצר|בודקים את זרם החיבור ואת משכו מול אופיין המבטח. הדירוג לבדו אינו קובע את זמן הניתוק.
+674.772|options|fuse|d||appendix|קוראים את חלופות הטבלה|בשורת השנאי מופיעים נתיך gL של 50 אמפר, מא״ז C63 או מפסק קומפקטי של 70 אמפר. בוחרים אפשרות אחת.
+677.352|example|fuse|d||appendix|דוגמת בחירה · נתיך gL של 50 אמפר|זוהי אחת החלופות להגנת קצר בצד הזינה של השנאי החד־מופעי.
+681.528|overload|itPrimary|d||primary|ומה עם עומס יתר?|על עומס יתר ועל התחממות יתר של השנאי מתריעים באור ובצליל.
+687.628|secondary|itMonitor|d||it|המעגלים הסופיים במוצא|בצד המשני של השנאי משתמשים בזינה צפה עם משגוח בידוד.
+693.028|floating|itMonitor|d||it|במוצא השנאי זינה צפה|אין חיבור ישיר של מוליך פעיל במשני לאדמה. מעטפות הציוד מחוברות להארקה ולהשוואת פוטנציאלים.
+698.628|alarm|itMonitor|d||it|משגוח בידוד|ירידת בידוד מתחת לסף מפעילה התרעה חזותית וקולית. יש לאתר את התקלה ולטפל בה מיד.
+705.228|poles|socketTrip|d||it|הגנת המעגלים הסופיים|במוצא מגינים במא״זים בלבד. במעגל בית תקע כל מוליך פעיל מוגן, ובשימוט מתנתקים כולם יחד. ההארקה רציפה.
+710.978|e|scan|e||feed|תרשים עקרוני למיתוג קווי הזינה|מסמנים שני קווים נפרדים המוזנים בקביעות, הגנה לכל קו ומחלף אוטומטי בכניסה ללוח.
+715.178|sketch|transfer|e||feed|מתחילים מהכניסה ללוח|מציירים קו רגיל וקו חלופי. לכל קו מבטח ומגען משלו.
+719.878|wires|transfer|e||feed|מה לצייר בכל קו?|מוליכי מופע, אפס והארקה. מפרידים תוואים או מגינים מפני פגיעה משותפת. מוליך ההארקה נשאר רציף.
+727.078|forbid|transfer|e||inter|מונעים חיבור מקביל|היציאות מתחברות לפס משותף רק אחרי המגענים. כל מגען מסוגל להעביר את מלוא העומס.
+731.978|interlock|transfer|e||inter|שני שולבים עצמאיים לפחות|למשל שולב מכני ושולב חשמלי. כל אחד מהם מונע לבדו חיבור מקביל. אין להפעיל את שניהם מהתקן אלקטרוני יחיד.
+738.578|blocks|transfer|e||inter|רק מגען אחד יכול להיסגר|כל אחד משני השולבים מונע בפני עצמו את חיבור המקורות יחד.
+740.955|open|transfer|e||inter|מנתקים לפני שמחברים|בין הפקודות שני המגענים פתוחים. מתכננים את הפיקוד כך שתקלה אחת בו לא תשבית את שני הקווים.
+747.155|pe|transfer|e||inter|מוליך ההגנה רציף|קו ההארקה הירוק עוקף את המגענים. הוא נשאר מחובר גם בזמן ההחלפה.
+755.055|timing|timing|e||feed|שלושה זמנים שונים|מבחינים בין משך הפרעה, ההשהיה בין שתי הפקודות וזמן החזרה לקו העדיף.
+762.355|switch|transfer|e||feed|מעבר לקו תקין|בחוסר מתח או בנפילה מעל 30% בקו המזין עוברים לקו האחר בתנאי שהמתח בו תקין. ההמחשה מואטת.
+769.455|brief|timers|e||feed|זיהוי הפרעה קצרה|הפרעה קצרה מהזמן הנחוץ להחלפה או קצרה מ־0.6 שנייה אינה גורמת להחלפה.
+776.255|wait|timers|e||feed|השהיה בין הפקודות|ממתינים 0.2 עד 1 שנייה בין פקודת הניתוק לפקודת החיבור. אם המתח חזר אחרי פקודת הניתוק, משלימים את המעבר.
+782.655|preferred|transfer|e||feed|הקו העדיף שוב תקין|ממשיכים בינתיים להזין מהקו החלופי ומוודאים שהמתח בקו העדיף יציב.
+788.955|backTime|timers|e||feed|חזרה לקו שהוגדר עדיף|לאחר 120 עד 240 שניות של מתח תקין בקו העדיף חוזרים אליו אוטומטית, תוך שמירת ההשהיה בין הפקודות.
+793.655|back|transfer|e||feed|חזרה מבוקרת|תחילה פותחים את המגען שבקו החלופי. לאחר ההשהיה סוגרים את המגען בקו העדיף.
+797.555|notify|signal|e||feed|התרעה קולית וחזותית|על אובדן מתח או נפילה בשיעור האמור בכל אחד מהמקורות או במוצא המשותף מתריעים במקום מאויש דרך קבע.
+803.655|output|signal|e||feed|מנטרים גם את המוצא המשותף|כך אפשר לזהות גם מצב שבו קיים מתח בכניסה אך אין זינה ללוח.
+806.855|summary|choice|intro|||תרגיל סיום · שתי טעויות|עקבו אחרי הדרך המוצעת. האם כל חלוקה מוצדקת?
+815.655|challenge|choice|a|||תרגיל עצמי|בכל שלב בדקו אם מדובר בקו זינה שלם או בכבל יחיד בתוכו.
+822.055|exam|transfer|a||feed|נקודת הפתיחה|זרם העבודה של הלוח הוא 438.41 אמפר למופע.
+828.455|half|mistake|a|||הצעת התלמיד · שלב ראשון|התלמיד מחלק בשניים כי יש שני קווי זינה. האם שני הקווים פועלים יחד?
+833.855|eighth|mistake|a|||הצעת התלמיד · שלב שני|כעת הוא מחלק גם בארבע, כמספר הכבלים בקו. עדיין מדובר בהצעה לבדיקה.
+840.755|repeat|mistake|a|51|6|מה הוכנס לנוסחת קנאפ?|התלמיד משתמש גם בהתנגדות ובהיגב שכבר חולקו בארבע. עצרו ונסו לזהות את שתי הטעויות.
+848.155|pause|mistake|a|||עצרו לרגע|בדקו את שתי החלוקות. באיזה שלב כבר התחשבנו במספר הכבלים?
+854.255|two|transfer|intro||feed|טעות ראשונה · חלוקה בשניים|הקווים מגבים זה את זה. קו הזינה הפעיל נושא את מלוא זרם הביקוש.
+863.455|normalEnd|transfer|intro||feed|מלוא זרם הביקוש|כשאחד הקווים מושבת, השני עדיין מסוגל להזין את כל הלוח.
+866.755|double|parallel|a|49:50|8|טעות שנייה · חלוקה כפולה|ההתנגדות וההיגב השקולים כבר מייצגים ארבעה כבלים במקביל.
+874.455|eqEnd|equiv|a|49:50|8|ארבעת הכבלים כבר נכללו בעכבה|ההתנגדות וההיגב השקולים מתייחסים לכל ארבעת המסלולים יחד.
+880.755|right|knapp|a|51:52|6|הזרם המלא עם העכבה השקולה|בוחרים את מלוא הזרם, 438.41 אמפר. רבע מהזרם יחד עם רבע מהעכבה היה מקטין את המפל פי ארבעה בטעות.
+887.655|recap|volts|a|56:57|6|תוצאת הבדיקה|בכל קו ארבעה כבלים, 95 ממ״ר למופע בכל כבל. המפל בקו הפעיל הוא כ־3.704 וולט, פחות מאחוז אחד.
+894.655|closing|transfer|e||inter|מיתוג בין שני מקורות|כל מקור נושא לבדו את כל העומס. השולבים מונעים משני המגענים להיסגר יחד.
+898.855|safe|signal|e||feed|רציפות והתרעה|ההשהיות מונעות מיתוג מיותר. ניטור המתח וניטור הבידוד מתריעים על תקלות שונות.
+903.255|end|theatre|b||group2|מטרת התכנון|שומרים על רציפות פעולתו של ציוד חיוני למטופל, ומאפשרים לזהות תקלות ולטפל בהן.
+`,[
+ 'בכל קו ארבעה כבלים, 95 ממ״ר למופע בכל כבל. בזרם העבודה המפל כ־0.926%.',
+ 'בקבוצה 2 נדרשת רציפות לציוד חיוני או חידוש הפעולה בזמן מוגדר.',
+ 'כל מגען נושא לפחות 438.41 אמפר בתנאי השימוש. בדוגמה בחרנו 500 אמפר.',
+ 'בכניסה לשנאי הגנת קצר בלבד, במוצא זינה צפה עם משגוח והגנות למעגלים.',
+ 'שני שולבים עצמאיים מונעים סגירה משותפת. מנתקים לפני שמחברים.'
+],{
+ solo:['מהו הזרם שלפיו מתכננים כל קו?','מלוא זרם הביקוש','מחצית הזרם','הקווים מגבים זה את זה.'],
+ section:['למה בחרנו 95 ממ״ר?','זה החתך הגדול בטבלה','זה החתך הראשון שעובר את הסף','בשורת 70 מופיעים רק 186 אמפר.',1],
+ avoid:['איזה זרם מציבים עם העכבה השקולה?','438.41 אמפר','109.60 אמפר','החלוקה בארבע כבר כלולה בעכבה.'],
+ guard:['האם מגען של 500 אמפר מחייב כוונון הגנה ל־500?','לא','כן','הדירוג והכוונון ממלאים תפקידים שונים.'],
+ example:['מהו 340 אמפר בשורת השנאי?','זרם קצר צפוי','זרם הפעלה מרבי','זרם החיבור גבוה מזרם העבודה.',1],
+ open:['מה מצב המגענים בהשהיה?','שניהם פתוחים','שניהם סגורים','מונעים חיבור במקביל של המקורות.']
+},art,{
+ feed:med('תקנה 6(ב)(1)–(3) · עמ׳ 417'),inter:med('תקנה 6(ב)(4)–(5) · עמ׳ 417–418'),
+ group2:med('תקנה 2(א)(3) · עמ׳ 415'),primary:med('תקנות 13 ו־14(8)–(10) · עמ׳ 421–422'),
+ it:med('תקנות 11, 13–16 · עמ׳ 420–424'),appendix:med('תוספת שישית · עמ׳ 458'),
+ temp:cable('טבלה 1 · עמ׳ 380'),group:cable('טבלה 4 שורה 1 · עמ׳ 382'),
+ method:cable('שיטה ו׳ עמ׳ 397 · טבלה 90.4 עמ׳ 392'),protect:cable('תקנה 6(א) · עמ׳ 372–373'),
+ parallel:cable('תקנה 8(א) · עמ׳ 374–375')
+});

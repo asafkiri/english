@@ -1,4 +1,4 @@
-import {springB} from '../../concepts-spring-b-2025.mjs?v=hp736';
+import {springB} from '../../concepts-spring-b-2025.mjs?v=or80';
 import {makeTrack,parse} from '../exam-board.mjs';
 export * from '../s26/board.mjs';
 export {cards,bars} from '../exam-board.mjs';

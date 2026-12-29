@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {locate} from '../assets/podcast/player.mjs';
 
-// Timestamps are relative to the original 90624 Spring B recordings. Inspect the
+// Timestamps are relative to the published 90624 Spring B recordings. Inspect the
 // settled illustration too: pause, seek and reduced motion may bypass animation.
 const tracks=new Map();
 for(const n of [1,2,3,4,5,6,7,9]){
@@ -51,13 +51,13 @@ test('90624 B3 · impedance reflection precedes the six parallel conductors',()=
 });
 test('90624 B4 · audible and visual alarm with supply maintained',()=>{
  const {before,diagram}=tracks.get(4);
- before(345,/553\.28/);
- assert.match(diagram(601.7),/משגוח בידוד/);
- assert.doesNotMatch(diagram(601.7,true),/התראה באור ובקול/);
- for(const t of [603,605,610.8]){
+ before(394,/553\.28/);
+ assert.match(diagram(697.7),/משגוח בידוד/);
+ assert.doesNotMatch(diagram(697.7,true),/התרעה באור ובקול/);
+ for(const t of [699,701,704.8]){
   const svg=diagram(t);
   assert.match(svg,/משגוח בידוד/);
-  assert.match(svg,/התראה באור ובקול/);
+  assert.match(svg,/התרעה באור ובקול/);
   assert.match(svg,/בפעולה/);
  }
 });
