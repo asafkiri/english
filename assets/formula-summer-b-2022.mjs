@@ -441,11 +441,13 @@ export function summerB22Proofs({key, book, rules, card, step}) {
       r`I_{L2}\approx117.92\angle(-153.87^\circ)\,\mathrm A`));
 
   add(3, [
-    r`I_{k,g}=\frac{S_k}{\sqrt3 U_g}`,
+    r`\begin{gathered}X_s=\frac{U_n^2}{S_k}\\S_K=\sqrt3\cdot U_K\cdot I_K\\I_{k,g}=\frac{S_k}{\sqrt3 U_g}\end{gathered}`,
     r`=\frac{800}{\sqrt3\cdot160}\approx2.88675\,\mathrm{kA}`
   ], book + "12 · הספק קצר של רשת המזינה שנאי",
     step("מתחילים בהספק הקצר",
       "השאלה נותנת את חוזק הרשת באמצעות הספק קצר תלת־מופעי. מחלקים במתח השלוב ובשורש שלוש כדי למצוא את זרם הקצר בצד הגבוה.",
+      r`X_s=\frac{U_n^2}{S_k}`,
+      r`S_K=\sqrt3\cdot U_K\cdot I_K`,
       r`S_k=\sqrt3 U_g I_{k,g}`,
       r`I_{k,g}=\frac{S_k}{\sqrt3 U_g}`),
     step("מתאימים יחידות",
@@ -472,7 +474,7 @@ export function summerB22Proofs({key, book, rules, card, step}) {
   add(3, [
     r`X_g^{\prime}=32\left(\frac{400}{160\,000}\right)^2`,
     r`=0.0002\ \Omega=0.200\ \mathrm{m\Omega}`,
-    r`X_{T1}^{\prime}=X_{T2}^{\prime}=2.592\left(\frac{400}{36000}\right)^2`,
+    r`\begin{gathered}Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2\\X_{T1}^{\prime}=X_{T2}^{\prime}=2.592\left(\frac{400}{36000}\right)^2\end{gathered}`,
     r`=0.320\ \mathrm{m\Omega}`,
     r`Z_L^{\prime}=(2.4+j8)\left(\frac{400}{36000}\right)^2`,
     r`=(0.296296+j0.987654)\ \mathrm{m\Omega}`
@@ -491,43 +493,45 @@ export function summerB22Proofs({key, book, rules, card, step}) {
       r`\approx(0.2963+j0.9877)\,\mathrm{m\Omega}`));
 
   add(3, [
-    r`I_n=\frac{\textcolor{#1d4e89}{S_n}}{\sqrt3\,\textcolor{#087066}{U_n}}=\frac{\textcolor{#1d4e89}{55\cdot10^6}}{\sqrt3\cdot\textcolor{#087066}{36000}}=882.06\ \mathrm A`,
-    r`I_{n4}=\frac{2.5\cdot10^6}{\sqrt3\cdot400}=3608.44\ \mathrm A`
-  ], book + "12 ו־20 · זרם נקוב בשנאי תלת־מופעי",
-    step("קוראים את נתוני השנאי המתאים",
-      "ההספק הנקוב מתייחס לשלושת המופעים יחד. מחלקים במתח השלוב של הצד שבו רוצים לחשב עכבה ובשורש שלוש. אין צורך במקדם הספק כשנתון הספק מדומה.",
-      r`S_n=\sqrt3 U_n I_n\quad\Rightarrow\quad I_n=\frac{S_n}{\sqrt3 U_n}`),
-    step("מחשבים לכל צד בנפרד",
-      "בשני השנאים העליונים משתמשים בצד 36 ק״ו. בשנאי הרביעי משתמשים בצד 400 וולט.",
-      r`I_{n1}=I_{n2}=\frac{55\cdot10^6}{\sqrt3\cdot36000}\approx882.06\,\mathrm A`,
-      r`I_{n4}=\frac{2.5\cdot10^6}{\sqrt3\cdot400}\approx3608.44\,\mathrm A`));
+    r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
+    r`\begin{gathered}Z_{T1}=Z_{T2}=\frac{11\cdot36000^2}{100\cdot55\cdot10^6}\\=2.592\,\Omega\end{gathered}`
+  ], book + "12 · גודל העכבה בכל אחד משני השנאים העליונים",
+    step("מה מסמנים הגדלים?",
+      "בניסוי קצר בודקים איזה אחוז מהמתח הנקוב דרוש כדי להעביר זרם נקוב. מכניסים את המספר שבאחוזים למונה. המכנה כבר כולל חלוקה במאה.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`),
+    step("מדוע משתמשים ב־36 ק״ו?",
+      "בוחרים את הצד שממנו יוצא קו החלוקה. החישוב הוא לשנאי יחיד, לכן מציבים את מלוא הספקו בנפרד בכל אחד מהענפים.",
+      r`\begin{gathered}Z_{T1}=Z_{T2}=\frac{11\cdot36000^2}{100\cdot55\cdot10^6}\\=2.592\,\Omega\end{gathered}`));
 
   add(3, [
-    r`U_{k,ph}=\frac{u_k\%}{100}\frac{U_n}{\sqrt3}`,
-    r`=0.11\cdot\frac{36000}{\sqrt3}=2286.31\ \mathrm V`,
-    r`U_{k4,ph}=0.06\frac{400}{\sqrt3}=13.856\ \mathrm V`
-  ], book + "12 · משמעות מתח הקצר באחוזים",
-    step("מתי זורם הזרם הנקוב בניסוי קצר?",
-      "כאשר הצד השני מקוצר, מספיק חלק מהמתח הנקוב כדי לקבל זרם נקוב. ממירים אחוזים לשבר ומחשבים מתח קצר שלוב.",
-      r`U_{k,L}=(u_k\%/100)U_n`),
-    step("עוברים למתח עבור עכבת מופע",
-      "מחלקים בשורש שלוש כדי להשתמש במעגל התמורה למופע. שומרים על אותו צד שבו חושב הזרם.",
-      r`U_{k,ph,1}=0.11\cdot36000/\sqrt3\approx2286.31\,\mathrm V`,
-      r`U_{k,ph,4}=0.06\cdot400/\sqrt3\approx13.856\,\mathrm V`));
+    r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,
+    r`\begin{gathered}X_{T1}=X_{T2}\approx\sqrt{2.592^2-0^2}\\=2.592\,\Omega\end{gathered}`
+  ], book + "12 · היגב השקול לגודל העכבה בקירוב",
+    step("מה נותר אם מזניחים התנגדות?",
+      "גודל העכבה הוא היתר במשולש העכבות. כאשר ההתנגדות זניחה, אורך הניצב ההיגבי שווה בקירוב לגודל העכבה.",
+      r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,
+      r`R_{TR}\approx0\ \Rightarrow\ X_{TR}\approx Z_{TR}`),
+    step("איך מפרשים את התוצאה?",
+      "כל אחד מהשנאים מוסיף היגב השראי. מעבירים כל היגב לצד הקצר לפני חיבורו להיגב של הקו המתאים.",
+      r`\begin{gathered}X_{T1}=X_{T2}\approx\sqrt{2.592^2-0^2}\\=2.592\,\Omega\end{gathered}`,
+      r`Z_{T1}\approx j2.592\,\Omega`));
 
   add(3, [
-    r`X_T\approx\frac{U_{k,ph}}{I_n}=\frac{2286.31}{882.06}=2.592\ \Omega`,
-    r`X_{T4}\approx\frac{13.856}{3608.44}=0.00384\ \Omega`,
-    r`=3.840\ \mathrm{m\Omega}`
-  ], book + "12 · חוק אוהם בניסוי קצר",
-    step("איזה מתח מחלקים בזרם הנקוב?",
-      "בניסוי קצר הזרם הנקוב נוצר כבר במתח הקצר. מחלקים את מתח הקצר למופע בזרם הנקוב של אותו צד. בהיעדר נתוני הפסדים מניחים התנגדות זניחה.",
-      r`Z_T=U_{k,ph}/I_n,\qquad X_T\approx\lvert Z_T\rvert`),
-    step("שומרים את הצד והיחידה",
-      "הראשון מתקבל בצד 36 ק״ו ודורש שיקוף. הרביעי כבר בצד הקצר. אלף מיליאוהם הם אוהם אחד.",
-      r`X_{T1}=X_{T2}\approx2286.31/882.06\approx2.592\,\Omega`,
-      r`X_{T4}\approx13.856/3608.44\approx0.00384\,\Omega`,
-      r`0.00384\,\Omega=3.84\,\mathrm{m\Omega}`));
+    r`Z_{T4}=\frac{6\cdot400^2}{100\cdot2.5\cdot10^6}`,
+    r`=0.00384\,\Omega`,
+    r`X_{T4}\approx\sqrt{0.00384^2-0^2}`,
+    r`=0.00384\,\Omega=3.840\,\mathrm{m\Omega}`
+  ], book + "12 · השנאי התחתון במסלול הקצר",
+    step("באיזה מתח מציבים?",
+      "לשנאי הרביעי יש משני של 400 וולט. מחשבים כבר ביחס לצד הזה. המתח בריבוע וההספק הנקוב בוולט־אמפר.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
+      r`Z_{T4}=\frac{6\cdot400^2}{100\cdot2.5\cdot10^6}`,
+      r`=0.00384\,\Omega`),
+    step("מהו ההיגב במיליאוהם?",
+      "באותו קירוב מזניחים את ההתנגדות. מכפילים באלף כדי לקבל את היחידות של שאר הרכיבים בצד הקצר.",
+      r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,
+      r`X_{T4}\approx\sqrt{0.00384^2-0^2}`,
+      r`=0.00384\,\Omega=3.840\,\mathrm{m\Omega}`));
 
   add(3, [
     r`Z_L=20(0.12+j0.4)=2.4+j8\ \Omega`
@@ -1311,42 +1315,46 @@ export function summerB22Proofs({key, book, rules, card, step}) {
       r`I_n=\frac{630000}{\sqrt3\cdot400}\approx909.33\,\mathrm A`));
 
   add(6, [
-    r`U_{k,L}=0.04\cdot400=16\,V`,
-    r`Z_T=\frac{U_{k,L}/\sqrt3}{I_n}`,
-    r`=\frac{16/\sqrt3}{909.33}=0.010159\,\Omega`
-  ], book + "12 · מתח קצר ועכבת מופע לפי חוק אוהם",
-    step("ממירים אחוזים למתח",
-      "בדף היצרן מתח הקצר הוא ארבעה אחוזים. זה החלק מהמתח הנקוב שמזרים זרם נקוב בניסוי קצר. מחשבים תחילה מתח שלוב ואחר כך מתח מופע.",
-      r`U_{k,L}=400\cdot4/100=16\,\mathrm V`,
-      r`U_{k,ph}=16/\sqrt3\approx9.238\,\mathrm V`),
-    step("מחלקים בזרם הנקוב",
-      "זה גודל העכבה השקולה למופע בצד הנמוך.",
-      r`Z_T=U_{k,ph}/I_n\approx9.238/909.33`,
-      r`\approx0.010159\,\Omega`));
+    r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
+    r`Z_{TR}=\frac{4\cdot400^2}{100\cdot630000}`,
+    r`\approx0.010159\,\Omega`
+  ], book + "12 · מתח קצר וגודל העכבה בצד הנמוך",
+    step("מה מסמנים הגדלים?",
+      "בניסוי קצר בודקים איזה אחוז מהמתח הנקוב דרוש כדי להעביר זרם נקוב. מכניסים את המספר שבאחוזים למונה. המכנה כבר כולל חלוקה במאה.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`),
+    step("מציבים את נתוני היצרן",
+      "ההספק הנקוב הוא 630 קו״א. ממירים אותו לוולט־אמפר ומציבים מתח משני של 400 וולט לקבלת עכבה באוהם.",
+      r`Z_{TR}=\frac{4\cdot400^2}{100\cdot630000}`,
+      r`\approx0.010159\,\Omega`),
+    step("בדיקה לפי חוק אוהם",
+      "4% מהמתח השלוב הם 16 וולט. מחלקים בשורש שלוש לקבלת מתח מופע, ואז בזרם הנקוב. מתקבלת אותה עכבה.",
+      r`\frac{16/\sqrt3}{909.33}\approx0.010159\,\Omega`));
 
   add(6, [
-    r`R_T=\frac{P_k}{3I_n^2}=\frac{5460}{3\cdot909.33^2}`,
-    r`=0.002201\,\Omega`
-  ], book + "9 ו־12 · חילוץ התנגדות מהפסדי העומס",
-    step("איזו שורה בדף היצרן מתאימה?",
-      "לוקחים את הפסדי העומס בזרם נקוב, 5460 ואט לכל השנאי. הנתון 900 ואט שייך להפסדי ריקם. לכל מופע מיוחסת שליש מהאבדה בעומס.",
-      r`P_k=3I_n^2R_T`),
-    step("מבודדים התנגדות",
-      "מחלקים בשלוש ובריבוע הזרם הנקוב שחושב בצד הנמוך.",
-      r`R_T=\frac{P_k}{3I_n^2}\approx\frac{5460}{3\cdot909.33^2}`,
+    r`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`,
+    r`R_{TR}=\frac{5460\cdot400^2}{630000^2}\approx0.002201\,\Omega`
+  ], book + "12 ו־24 · התנגדות מהפסדי העומס",
+    step("באיזו שורה בוחרים?",
+      "בעמ׳ 12 משתמשים בביטוי הכולל את הפסדי הנחושת. בדף היצרן נתונים 5,460 ואט כהפסדי העומס בזרם הנקוב.",
+      r`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`,
+      r`R_{TR}=\frac{5460\cdot400^2}{630000^2}\approx0.002201\,\Omega`),
+    step("מה הקשר לזרם הנקוב?",
+      "אפשר לבדוק את התוצאה דרך הפסדי שלושת המופעים לפי עמ׳ 9. מהצבת הזרם הנקוב וביטול הגורם שלוש מתקבלת שורת הנוסחאון.",
+      r`\Delta P_{cu}=3I_n^2R_{TR}`,
+      r`R_{TR}=\frac{5460}{3\cdot909.33^2}`,
       r`\approx0.002201\,\Omega`));
 
   add(6, [
-    r`X_T=\sqrt{Z_T^2-R_T^2}`,
-    r`=\sqrt{0.010159^2-0.002201^2}`,
-    r`=0.009917\,\Omega`
+    r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,
+    r`\approx\sqrt{0.010159^2-0.002201^2}`,
+    r`\approx0.009917\,\Omega`
   ], book + "12 · משולש העכבות",
     step("מזהים את היתר",
       "ההתנגדות וההיגב הם רכיבים ניצבים. גודל העכבה שחושב ממתח הקצר הוא היתר.<svg role=\"img\" aria-label=\"משולש העכבות. הניצבים הם ההתנגדות וההיגב והיתר הוא גודל העכבה\" viewBox=\"0 0 300 154\" direction=\"ltr\" style=\"display:block;width:100%;max-width:330px;height:auto;background:white;margin:.65em auto\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M70 128H213V22 M199 128V114H213\" fill=\"none\" stroke=\"#213d59\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M70 128L213 22\" fill=\"none\" stroke=\"#007465\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"142\" y=\"147\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">R</text><text x=\"236\" y=\"79\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">X</text><text x=\"123\" y=\"65\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" fill=\"#132f49\">|Z|</text></svg>",
-      r`Z_T^2=R_T^2+X_T^2`),
+      r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`),
     step("מבודדים את ההיגב",
       "מחסרים את ריבוע ההתנגדות ומוציאים שורש חיובי כי ההיגב השראי.",
-      r`X_T=\sqrt{Z_T^2-R_T^2}`,
+      r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,
       r`\approx\sqrt{0.010159^2-0.002201^2}`,
       r`\approx0.009917\,\Omega`));
 
@@ -1372,12 +1380,15 @@ export function summerB22Proofs({key, book, rules, card, step}) {
       r` \sin\varphi=\sqrt{1-0.85^2}\approx0.52678`));
 
   add(6, [
-    r`\Delta U_T\approx\sqrt3 I_T(\textcolor{#1d4e89}{R_T}\cos\varphi+\textcolor{#087066}{X_T}\sin\varphi)`,
+    r`\begin{gathered}\Delta U_{TR}=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\=\sqrt3\cdot I\cdot(R_{TR}\cos\varphi+X_{TR}\sin\varphi)\end{gathered}`,
     r`=\sqrt3\cdot721.69\cdot(`,
     r`\quad \textcolor{#1d4e89}{0.002201}\cdot0.85`,
     r`+\;\textcolor{#087066}{0.009917}\cdot0.52678)`,
     r`\approx8.87\,V`
   ], book + "21 · מפל מתח אורכי בשנאי",
+    step("בוחרים את השוויון המתאים",
+      "בעמ׳ 21 אפשר להציב הספקים או זרם. ידוע לנו זרם העומס ולכן נשתמש בביטוי השני.",
+      r`\begin{gathered}\Delta U_{TR}=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\=\sqrt3\cdot I\cdot(R_{TR}\cos\varphi+X_{TR}\sin\varphi)\end{gathered}`),
     step("מאיפה באים הסינוס והקוסינוס?",
       "בוחרים את מתח המופע כייחוס. בזרם מפגר הרכיב המדומה שלילי. מכפילים בעכבת השנאי ולוקחים את החלק הממשי של המפל.",
       r`I=I_T(\cos\varphi-j\sin\varphi)`,
@@ -1390,9 +1401,12 @@ export function summerB22Proofs({key, book, rules, card, step}) {
       r`\approx8.87\,\mathrm V`));
 
   add(6, [
-    r`U_{tap}=22(1+d)\ \mathrm{kV}`,
+    r`\begin{gathered}K_x=\frac{U_1\cdot(1\pm\frac{n\cdot a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}\\d=\pm\frac{n\cdot a\%}{100}\\U_{tap}=22(1+d)\ \mathrm{kV}\end{gathered}`,
     r`U_2\approx400\frac{U_{in}}{U_{tap}}-8.87`
   ], book + "21 · ויסות מתח בדרגות בראשוני, טווח הדרגות בדף השנאי בעמ׳ 9",
+    step("מה אומר יחס ההשנאה?",
+      "המונה בשבר הראשון מתאר את המתח הנקוב בראשוני לאחר שינוי הדרגה. את התוספת היחסית מסמנים כאן באות d.",
+      r`\begin{gathered}K_x=\frac{U_1\cdot(1\pm\frac{n\cdot a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}\\d=\pm\frac{n\cdot a\%}{100}\\U_{tap}=22(1+d)\ \mathrm{kV}\end{gathered}`),
     step("מה משנה הבורר?",
       "הדרגה משנה את מספר הליפופים הפעילים בראשוני. מחשבים את מתח הראשוני המתאים ל־400 וולט בריקם בדרגה הזאת. מציבים את שינוי הדרגה כשבר.",
       r`U_{tap}=22(1+d)\,\mathrm{kV}`),

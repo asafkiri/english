@@ -1,9 +1,9 @@
 import { springB21 } from './concepts-spring-b-2021.mjs?v=shok21';
 import { summerA18 } from './concepts-summer-a-2018.mjs?v=hp736';
-import { summerB22 } from './concepts-summer-b-2022.mjs?v=hp736';
+import { summerB22 } from './concepts-summer-b-2022.mjs?v=mahat13';
 import { summerA22 } from './concepts-summer-a-2022.mjs?v=max1';
-import { springB22 } from './concepts-spring-b-2022.mjs?v=max1';
-import { springA22 } from './concepts-spring-a-2022.mjs?v=max1';
+import { springB22 } from './concepts-spring-b-2022.mjs?v=mahat13';
+import { springA22 } from './concepts-spring-a-2022.mjs?v=mahat13';
 import { summerB23 } from './concepts-summer-b-2023.mjs?v=max1';
 import { summerA23 } from './concepts-summer-a-2023.mjs?v=dropPQ';
 import { springB23 } from './concepts-spring-b-2023.mjs?v=max1';

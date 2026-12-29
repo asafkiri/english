@@ -781,40 +781,55 @@ export function summerBProofs({key, book, rules, card, step, current, phase, per
 
   add([
     [6, r`\frac{R}{X}=\frac{1}{17.69524}=0.05651`],
-    [6, r`K=1+e^{-\pi R/X}`],
-    [6, r`K=1+e^{-\pi\cdot1/17.69524}\approx1.83733`],
-    [6, r`\tau=\frac{X}{2\pi fR}`],
-    [6, r`K=1+e^{-0.01/\tau}`],
-    [6, r`-\frac{0.01}{\tau}=-0.01\cdot2\pi\cdot50\frac{R}{X}=-\pi\frac{R}{X}`],
-    [6, r`K=1+e^{-\pi\cdot1.23543/10.37035}=1.68780`]
-  ], card(book + "11, 13 · פיתוח מקדם ההלם בקירוב חצי מחזור",
-    step("מתחילים בקבוע הזמן",
-      "בכל מצב מחשבים את היחס בין ההתנגדות להיגב של העכבה השקולה באותו מצב. קבוע הזמן של הדעיכה תלוי ביחס ההפוך. מחליפים את השראות המסלול בהיגב חלקי התדירות הזוויתית.",
-      r`X=2\pi fL,\qquad \tau=L/R=\frac{X}{2\pi fR}`) +
-    step("למה מוסיפים 1 לרכיב הדועך?",
-      "בקירוב של עמ׳ 13 בוחרים זווית התחלה אפס וזווית עכבה של 90 מעלות בגורמי הסינוס. אחרי חצי מחזור התרומה היחסית של החלק המחזורי היא 1. מצטרף אליו מה שנשאר מהרכיב הדועך. בתדר 50 הרץ חצי מחזור נמשך 0.01 שנייה.",
-      r`K\simeq\sin(180^\circ-90^\circ)-\sin(-90^\circ)e^{-0.01/\tau}`,
-      r`K\simeq1+e^{-0.01/\tau}`) +
-    step("מצמצמים את המעריך",
-      "מציבים את קבוע הזמן. המכפלה של מאית בשתיים ובחמישים שווה ל־1. לכן נשאר פאי כפול היחס בין ההתנגדות להיגב.",
-      r`-\frac{0.01}{\tau}=-0.01\cdot2\pi\cdot50\frac{R}{X}=-\pi\frac R X`,
-      r`K\simeq1+e^{-\pi R/X}`) +
-    step("למה יש שני ערכים?",
-      "במצב הפתוח היחס קטן מהערך הראשון בטבלה בעמ׳ 13, ולכן משתמשים בביטוי. בסגירה העכבה משתנה ומחשבים שוב באותה דרך.",
-      r`K_{\rm open}\simeq1+e^{-\pi\cdot0.05651}\approx1.837`,
-      r`K_{\rm closed}\simeq1+e^{-\pi\cdot0.11913}\approx1.688`)));
+    [6, r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`],
+    [6, r`\begin{aligned}\tau&=\frac{17.69524}{2\pi\cdot50\cdot 1}\\&\approx 0.05632569\,\mathrm s\end{aligned}`],
+    [6, r`\begin{aligned}\tau&=\frac{10.3703544}{2\pi\cdot50\cdot 1.23542645}\\&\approx 0.02671941\,\mathrm s\end{aligned}`]
+  ], card(book + "11, 13 · קבוע הזמן של המעגל השקול",
+    step("מה מסמנת העכבה?",
+      "בכל מצב של המקשר מחלקים את ההיגב של העכבה השקולה במכפלה של התדירות הזוויתית וההתנגדות. מציבים את שני הרכיבים במיליאוהם.",
+      r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`,
+      r`\omega=2\pi f=2\pi\cdot50`) +
+    step("למה יש שני קבועי זמן?",
+      "במצב הפתוח, בסעיף ג׳, רק הענף הראשון מזין את הקצר. בסעיף ה׳ שני הענפים פועלים במקביל ולכן משתמשים בעכבה החדשה.",
+      r`\begin{aligned}\tau&=\frac{17.69524}{2\pi\cdot50\cdot 1}\\&\approx 0.05632569\,\mathrm s\end{aligned}`,
+      r`\begin{aligned}\tau&=\frac{10.3703544}{2\pi\cdot50\cdot 1.23542645}\\&\approx 0.02671941\,\mathrm s\end{aligned}`)));
 
   add([
-    [6, r`i_{\rm sh}=\sqrt2\,K I_{k3,\max}`],
-    [6, r`i_{\rm sh}=\sqrt2\cdot1.68780\cdot24.3242`]
+    [6, r`\begin{aligned}K_{shok}=\Bigg[&\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\&+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Bigg]\end{aligned}`],
+    [6, r`0.01\cdot(2\pi\cdot50)\cdot\frac{360}{2\pi}=180^\circ`],
+    [6, r`\begin{aligned}K_{shok}&=\sin(180^\circ-90^\circ)\\&\quad+\sin(90^\circ)\cdot e^{-\frac{0.01}{0.05632569}}\\&\approx 1.83733\end{aligned}`],
+    [6, r`\begin{aligned}K_{shok}&=\sin(180^\circ-90^\circ)\\&\quad+\sin(90^\circ)\cdot e^{-\frac{0.01}{0.02671941}}\\&\approx 1.68780\end{aligned}`]
+  ], card(book + "13 · מקדם ההלם בקירוב חצי מחזור",
+    step("מזהים את תנאי הקירוב",
+      "זווית המתח בהתחלת הקצר היא אפס. מקרבים את זווית העכבה ל־90 מעלות בסינוסים. אחרי חצי מחזור ב־50 הרץ הזווית מתקדמת ב־180 מעלות.",
+      r`\begin{aligned}K_{shok}=\Bigg[&\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\&+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Bigg]\end{aligned}`,
+      r`0.01\cdot(2\pi\cdot50)\cdot\frac{360}{2\pi}=180^\circ`) +
+    step("מציבים את קבוע הזמן המתאים",
+      "בסעיף ג׳ המקשר פתוח. בסעיף ה׳ הוא סגור. קבוע זמן קטן יותר משאיר פחות מהרכיב הדועך אחרי חצי מחזור.",
+      r`\begin{aligned}K_{shok}&=\sin(180^\circ-90^\circ)\\&\quad+\sin(90^\circ)\cdot e^{-\frac{0.01}{0.05632569}}\\&\approx 1.83733\end{aligned}`,
+      r`\begin{aligned}K_{shok}&=\sin(180^\circ-90^\circ)\\&\quad+\sin(90^\circ)\cdot e^{-\frac{0.01}{0.02671941}}\\&\approx 1.68780\end{aligned}`) +
+    step("איך מתקבל הביטוי לפי יחס העכבות?",
+      "שני הסינוסים שווים ל־1. מציבים את קבוע הזמן ומצמצמים רק אחרי הצבת התדר. זו דרך לבדוק את החישוב.",
+      r`K_{shok}=1+e^{-0.01/\tau}`,
+      r`\begin{aligned}-\frac{0.01}{\tau}&=-0.01\cdot2\pi\cdot50\frac{R}{X}\\&=-\pi\frac{R}{X}\end{aligned}`,
+      r`K_{shok}=1+e^{-\pi R/X}`)));
+
+  add([
+    [6, r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`],
+    [6, r`I_{shok}\approx\sqrt2\cdot\textcolor{#1d4e89}{14.3332}\cdot\textcolor{#087066}{1.83733}`],
+    [6, r`I_{shok}\approx\sqrt2\cdot\textcolor{#1d4e89}{24.3242}\cdot\textcolor{#087066}{1.68780}`],
+    [6, r`I_{shok}\approx37.24\,\mathrm{kA}`],
+    [6, r`I_{shok}\approx58.06\,\mathrm{kA}`]
   ], card(book + "13 · זרם הלם",
-    step("עוברים מערך אפקטיבי לשיא",
-      "זרם הקצר שחושב עד כאן הוא ערך אפקטיבי. בגל סינוס השיא גדול ממנו פי שורש שתיים.",
-      r`i_{\rm peak,sine}=\sqrt2 I_{k3,\max}`) +
-    step("מוסיפים את השפעת הרכיב החולף",
-      "מקדם ההלם מכפיל את השיא הסינוסי. מציבים את המקדם ואת הזרם מאותו מצב של המקשר. מקדם המתח 1.1 כבר נכלל בזרם המרבי.",
-      r`i_{\rm sh}=\sqrt2 K I_{k3,\max}`,
-      r`i_{\rm open}\approx37.24\,\mathrm{kA},\quad i_{\rm closed}\approx58.06\,\mathrm{kA}`)));
+    step("מה נכנס לנוסחה?",
+      "מקדם ההלם מכפיל את השיא הסינוסי. מקדם המתח 1.1 כבר נכלל בזרם הקצר היעיל המרבי.",
+      r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`) +
+    step("משווים בין מצבי המקשר",
+      "מציבים את המקדם ואת הזרם מאותו מצב. בסגירת המקשר זרם הקצר היעיל גדל במידה שמעלה את הפסגה למרות הירידה במקדם ההלם.",
+      r`I_{shok}\approx\sqrt2\cdot\textcolor{#1d4e89}{14.3332}\cdot\textcolor{#087066}{1.83733}`,
+      r`I_{shok}\approx37.24\,\mathrm{kA}`,
+      r`I_{shok}\approx\sqrt2\cdot\textcolor{#1d4e89}{24.3242}\cdot\textcolor{#087066}{1.68780}`,
+      r`I_{shok}\approx58.06\,\mathrm{kA}`)));
 
   add([
     [6, r`W=\frac{b^2h}{6}=\frac{1^2\cdot6}{6}=1\,\mathrm{cm^3}`],
@@ -829,8 +844,8 @@ export function summerBProofs({key, book, rules, card, step, current, phase, per
       r`W=\frac{hb^2}{6}=1\,\mathrm{cm^3}`)));
 
   add([
-    [6, r`F=\frac{1.76\,i_{\rm sh}^2\,\ell}{d\cdot100}`],
-    [6, r`\sigma=\frac{F\,\ell}{12W}=\frac{533.96\cdot45}{12\cdot1}`]
+    [6, r`F_{3ph}=\frac{1.76\cdot I_{sh}^2\cdot \ell}{d\cdot100}`],
+    [6, r`\sigma=\frac{F\,\ell}{12W}=\frac{533.95\cdot45}{12\cdot1}`]
   ], card(book + "14 · כוח בין פסים ומאמץ כפיפה במודל התמיכות שבנוסחאון",
     step("מזהים את המידות",
       "בנוסחת הכוח מציבים זרם הלם בקילו־אמפר. אורך המפתח בין מבודדים הוא 45 ס״מ והמרחק בין מרכזי פסים הוא 5 ס״מ. המקדם המספרי שייך לנוסחה וליחידות האלה. הכוח גדל כריבוע זרם השיא.",
@@ -842,7 +857,7 @@ export function summerBProofs({key, book, rules, card, step, current, phase, per
       r`\sigma=\frac{F\ell}{12W}\approx2002\,\mathrm{kgf/cm^2}`)));
 
   add([
-    [6, r`K=2+(1.6-2)\frac{0.11913-0.10}{0.15-0.10}\approx1.847`]
+    [6, r`\begin{aligned}K&=2+(1.6-2)\frac{0.11913-0.10}{0.15-0.10}\\&\approx1.847\end{aligned}`]
   ], card(book + "13 · טבלת מקדם ההלם, חלופת אינטרפולציה כשהמקשר סגור",
     step("מוצאים את שתי העמודות",
       "היחס לאחר הסגירה נמצא בין 0.10 ל־0.15. בטבלה המקדם יורד מ־2 ל־1.6. מחשבים איזה חלק מהמרווח עברנו.",
@@ -852,12 +867,12 @@ export function summerBProofs({key, book, rules, card, step, current, phase, per
       r`K\simeq2+(1.6-2)t\approx1.847`)));
 
   add([
-    [6, r`G=g_0hb=0.0089\cdot6\cdot1=0.0534\,\mathrm{kg/cm}`],
+    [6, r`\begin{aligned}G&=g_0hb=0.0089\cdot6\cdot1\\&=0.0534\,\mathrm{kg/cm}\end{aligned}`],
     [6, r`f_0=\frac{112}{\ell^2}\sqrt{\frac{EJ}{G}}`]
   ], card(book + "15 · בדיקת תהודה של פס צבירה",
     step("מוצאים מסה ליחידת אורך",
       "לסנטימטר אחד של פס יש נפח השווה מספרית לשטח החתך בסמ״ר. כופלים את שטח המלבן בצפיפות הנחושת שבשאלה כדי לקבל ק״ג לס״מ.",
-      r`G=g_0hb=0.0089\cdot6\cdot1=0.0534\,\mathrm{kg/cm}`) +
+      r`\begin{aligned}G&=g_0hb=0.0089\cdot6\cdot1\\&=0.0534\,\mathrm{kg/cm}\end{aligned}`) +
     step("מציבים בשורת התדר העצמי",
       "המקדם 112 שייך למודל וליחידות שבנוסחאון. במונה שבתוך השורש מציבים מודול אלסטיות כפול מומנט שטח שני. במכנה מציבים מסה ליחידת אורך. מחוץ לשורש מציבים את המפתח בס״מ בריבוע.",
       r`f_0=\frac{112}{\ell^2}\sqrt{\frac{EJ}{G}}`,

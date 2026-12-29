@@ -40,8 +40,8 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
   id==='2022-summer-a-'+n?await import('../sa22/q'+n+'.mjs'):
   id==='2022-summer-b-'+n?await import('../sb22/q'+n+'.mjs?v=pages2'):
   id==='2023-spring-a-'+n?await import('../a23/q'+n+'.mjs'+(n===8?'?v=3':'?v=2')):
-  id==='2023-summer-a-'+n?await import('../sa23/q'+n+'.mjs'+(n===6?'?v=pe2':n===7?'?v=powerAudio':'')):
-  id==='2023-summer-b-'+n?await import('../sb23/q'+n+'.mjs?v=pages1'):
+  id==='2023-summer-a-'+n?await import('../sa23/q'+n+'.mjs'+(n===6?'?v=pe2':n===7?'?v=mahat13':'')):
+  id==='2023-summer-b-'+n?await import('../sb23/q'+n+'.mjs?v=mahat13'):
   id==='2023-spring-b-'+n?await import('../b23/q'+n+'.mjs'):
   id==='2024-spring-a-'+n?await import('../a24/q'+n+'.mjs'):
   id==='2024-spring-b-'+n?await import('../b24/q'+n+'.mjs?v=pages1'):
@@ -49,8 +49,8 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
   id==='2024-summer-a-reform-'+n?await import('../r24a/q'+n+'.mjs?v=pages1'):
   id==='2024-summer-b-reform-'+n?await import('../r24b/q'+n+'.mjs?v=pages1'):
   id==='2024-summer-b-'+n?await import('../s24b/q'+n+'.mjs?v=pages1'):
-  id==='2025-spring-a-'+n?await import('../a25/q'+n+'.mjs?v=pages1'):
-  id==='2025-spring-a-reform-'+n?await import('../r25a/q'+n+'.mjs?v=pages1'):
+  id==='2025-spring-a-'+n?await import('../a25/q'+n+'.mjs?v=mahat13'):
+  id==='2025-spring-a-reform-'+n?await import('../r25a/q'+n+'.mjs?v=mahat13'):
   id==='2025-spring-b-4'?await import('../b25/q4.mjs?v=or80'):
   id==='2025-spring-b-8'?await import('../b25/q8.mjs?v=pool3'):
   id==='2025-spring-b-'+n?await import('../b25/q'+n+'.mjs?v=pages1'):
@@ -68,7 +68,7 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
   id==='2026-spring-b-3'?await import('./taps.mjs?v=5'):
   id==='2026-summer-a-3'?await import('./breakers-summer-a.mjs?v=5'):
   summer25A?await import('../s25a/'+['workshop','star','charging','transformers','tie','motors','core','court'][n-1]+'.mjs?v=pages1'):
-  summer25?await import('../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=pages1'):await import('./'+name+'.mjs?v=pages1');
+  summer25?await import('../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=mahat13'):await import('./'+name+'.mjs?v=mahat13');
  const {rows,draw,sections,marks,sizes}=content;
  const model=content.prepare?.(card);
  const images=[...card.querySelectorAll('.bank-original .bank-page img')].map(img=>img.src);

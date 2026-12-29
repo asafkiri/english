@@ -39,7 +39,7 @@ test('90624 summer 2018 A uses the official pages in both reading modes',()=>{
       }
     }
     const expressions=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)];
-    assert.equal(expressions.length,({1:45,2:35,5:43,6:46,7:37,8:8})[n]);
+    assert.equal(expressions.length,({1:45,2:39,5:43,6:46,7:37,8:8})[n]);
     for(const [i,[,tex]] of expressions.entries()){
       const source=n===6 && i<5?/הגדרת נצילות והספקי הצרכנים/:
         n===8 && i>=4?/עמ׳ 10, סעיף ב׳ · בדיקת יחסי המדידה/:/פברואר 2026/;
@@ -115,6 +115,10 @@ test('two inductive loads, one series capacitor, transformer reference and sendi
   answer(2,'ΔU ≈ '+(longitudinal/1000).toFixed(3)+' kV ≈ '+(longitudinal/220).toFixed(2)+'%');
   answer(2,'ΔUₜ ≈ '+transformer.toFixed(2)+' V ≈ '+(transformer/240).toFixed(2)+'%');
   assert.ok(solution(2).includes((transformer/220).toFixed(2)+'%'));
+  const part=solution(2).split('<summary>ג׳ · מפל המתח בשנאי</summary>')[1].split('class="worked-result"')[0];
+  const original=part.indexOf(String.raw`\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}`);
+  assert.ok(original>0 && original<part.indexOf(String.raw`I_r=I\cdot\sin\varphi`));
+  assert.ok(part.includes(String.raw`0\cdot419.891`) && part.includes(String.raw`1.6128\cdot293.413`));
   const bus=22000+longitudinal;
   assert.ok(Math.hypot(bus,transverse)-bus<1);
   assert.ok(165*24/161<bus/1000);

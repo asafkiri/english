@@ -1,4 +1,4 @@
-import { addSummerA26Networks } from './formula-summer-a-2026-networks.mjs';
+import { addSummerA26Networks } from './formula-summer-a-2026-networks.mjs?v=dual6';
 import { addSummerA26LightingEconomics } from './formula-summer-a-2026-lighting-economics.mjs?v=cu800';
 
 // Exact question/equation pairs share one reviewed explanation between the

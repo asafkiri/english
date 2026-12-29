@@ -1,5 +1,5 @@
 import { addSpringA25Networks } from './formula-spring-a-2025-networks.mjs';
-import { addSpringA25LightingEconomics } from './formula-spring-a-2025-lighting-economics.mjs';
+import { addSpringA25LightingEconomics } from './formula-spring-a-2025-lighting-economics.mjs?v=pole7';
 import { addSpringA25Faults } from './formula-spring-a-2025-faults.mjs?v=max1';
 
 // This paper is the regular 90624 version. Do not reuse its numbers in the reform paper.
