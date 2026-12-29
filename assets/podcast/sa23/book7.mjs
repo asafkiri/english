@@ -27,9 +27,9 @@ export function register(link){
  link(id,'maxB resultB',11,maximum,'בנקודה B מתח של 400 וולט חלקי עכבה במילי־אוהם נותן זרם בקילו־אמפר.');
  link(id,'convert acB',11,ac,'כדי לקבל מעלות מכפילים את אומגה כפול הזמן ב־360 חלקי שני פאי. את זווית העכבה מחסרים אחרי ההמרה.');
  const power=r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
- link(id,'bookE drop denominator ampsForm usePower ub denomE',21,drop,'סעיף 8 · ויסות מתח · הנוסחה הראשונה מתחת לשרטוט.');
+ link(id,'bookE drop denominator ampsForm usePower choosePQ ub unknownB smallDrop denomE',21,drop,'סעיף 8 · ויסות מתח · הנוסחה הראשונה מתחת לשרטוט.');
  link(id,'polarS solveP cosine valueP activeP solveQ needAngle inverse sineE typeQ nested closeQ equalsQ qValue precision',6,power,'השורה הראשונה תחת ״הספקים״ · גודל וזווית.');
- link(id,'zE partsE missingR noteE noR pureX',12,parts,'לפי ההערה בתחתית עמ׳ 12, בהיעדר נתונים על החלק הפעיל של השנאי אפשר לייצג את עכבתו באמצעות ההיגב בלבד.');
- link(id,'sideE zFormula zNum hundred zDen x1 newUk x2',12,transformer,'משתמשים במתח של הצד המשני ובהספק הנקוב. מחלקים במאה פעם אחת. ההיגב שווה בקירוב לגודל העכבה.');
+ link(id,'zE partsE findX missingR noteE noR pureX',12,parts,'לפי ההערה בתחתית עמ׳ 12, בהיעדר נתונים על החלק הפעיל של השנאי אפשר לייצג את עכבתו באמצעות ההיגב בלבד.');
+ link(id,'zMagnitude whichS sideE zFormula zNum hundred zDen x1 newUk x2',12,transformer,'משתמשים במתח של הצד המשני ובהספק הנקוב. מחלקים במאה פעם אחת. ההיגב שווה בקירוב לגודל העכבה.');
  link(id,'return21 topDrop plugP zeroR stillP addQ multiplyX divideAll firstDrop bottomDrop otherX otherPlug secondDrop',21,drop,'ויסות מתח · השבר עם ההספקים בוואט ובוואר וההיגב באוהם.');
 }
