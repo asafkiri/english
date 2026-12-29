@@ -102,7 +102,8 @@ const fault='2026-spring-b-5';
 link(fault,'869',11,tau,'מחליפים את התדירות הזוויתית במכפלה של 2π בתדר.');
 link('2026-summer-b-4','tau',11,tau,'בתדר 50 הרץ התדירות הזוויתית היא 2π כפול 50.');
 link('2026-summer-b-4','aperiodic',11,ia,'הסימון δ מייצג את זווית ההתחלה פחות זווית העכבה. כאן ההפרש הוא מינוס 30.81°.');
-link('2025-summer-b-6','k tau peak2',13,r`\begin{gathered}K_{sh}=\sin\left(0.01\omega\frac{360}{2\pi}-\varphi_K\right)\\{}+\sin(\varphi_K)e^{-0.01/\tau}\end{gathered}`,
+link('2025-summer-b-6','tauClosed',13,r`\tau=\frac LR=\frac{X_L}{\omega\cdot R}`,'היחס בין ההיגב להתנגדות משתנה בסגירת המקשר. משתמשים באותן יחידות לשניהם.');
+link('2025-summer-b-6','k tau coefficient peak2',13,r`\begin{gathered}K_{shok}=\Big[\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\{}+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Big]\end{gathered}`,
  'בקירוב של עמ׳ 13 מציבים זווית עכבה של 90° וחצי מחזור של 180°. שני הסינוסים שווים ל־1.');
 const zt=r`Z_{TR}=\frac{U_{k\%}\,U_n^2}{100\,S_n}`;
 const rt=r`R_{TR}=\frac{\Delta P_{\rm Cu}\,U_n^2}{S_n^2}`;
@@ -118,7 +119,8 @@ for(const [id,cues] of [['2025-summer-b-6','transformers'],['2026-summer-b-4','x
 link('2026-summer-b-4','xg',12,r`X_G=\frac{U_{r\%}\,U_n^2}{100\,S_n}`,'לגנרטור מציבים את ההיגב באחוזים ואת המתח בצד שלו.');
 link('2026-spring-a-8','thermal thermal-sub',14,r`A=\sqrt{\frac{I_K^2\,t}{k^2}}`,'מוציאים את גודל הזרם ואת מקדם החומר מחוץ לשורש. בפתרון שטח החתך מסומן S.');
 const shock=r`I_{\rm shok}=\sqrt2\,I_{K\Sigma}\,K_{\rm shok}`;
-for(const [id,cue] of [['2025-summer-b-6','shock'],['2026-spring-b-5','610'],['2026-summer-a-3','peak'],['2026-summer-b-4','shock']]){
+link('2025-summer-b-6','shock closedShock',13,r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,'מציבים את הזרם היעיל ואת מקדם ההלם מאותו מצב של המקשר.');
+for(const [id,cue] of [['2026-spring-b-5','610'],['2026-summer-a-3','peak'],['2026-summer-b-4','shock']]){
  link(id,cue,13,shock,'מתחילים בזרם הקצר היעיל הכולל. השורש ומקדם ההלם ממירים אותו לזרם שיא.');
 }
 
@@ -184,7 +186,7 @@ for(const [id,cues] of [
  ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],['2025-summer-b-6','loads'],
  ['2026-spring-a-3','load-c load-d'],['2026-spring-a-6','i-load'],
  ['2026-spring-b-1','251 303'],['2026-spring-b-4','193 241'],['2026-spring-b-7','668'],
- ['2026-summer-a-2','ic id ie'],['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
+ ['2026-summer-a-2','three-phase formula ic id ie'],['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
  ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']
 ]){
  link(id,cues,20,current,'משתמשים בקשר התלת־מופעי לעומס שבשאלה. בהספק פעיל מציבים גם מקדם הספק. בהספק מדומה הוא כבר כלול.');
@@ -213,7 +215,12 @@ link(feeders,'equiv half',13,r`Z_l=R_l+jX_l`,'בשני כבלים זהים במ�
 link(feeders,'qEach',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'משווים גדלים וכופלים בסינוס הזווית כדי למצוא את ההספק העיוור.');
 link(feeders,'stepCurrent',16,r`I_c=\frac{Q}{\sqrt3\cdot U}`,'הספק של דרגה אחת בוואר ומתח שלוב בוולט.');
 link('2026-spring-a-2','total-i',6,drop,'סעיף 2.1 · שורת הרשת התלת־מופעית. מציבים את הזרם הכולל ואת ההתנגדות וההיגב השקולים.');
-link('2026-summer-a-2','j',10,r`j=\frac{\Delta U_{a\%}\,U_n}{\sqrt3\,100\,\rho\sum(l_i\cos\varphi_i)}`,'מפל המתח הפעיל באחוזים כפול המתח הנקוב חלקי 100 נותן 11.314 וולט.');
+link('2026-summer-a-2','budget',6,r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`,'שלושה אחוזים מהמתח השלוב הם 12 וולט לכל המסלול.');
+link('2026-summer-a-2','reactive-budget valley profile',6,drop,'סעיף 2.1 · מחשבים את המפל בכל קטע לפי זרם הקטע. בסעיף ד׳ מזניחים היגב ושומרים על סימן הרכיב הפעיל.');
+link('2026-summer-a-2','drop-formula minus moment x-drop',7,r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`,'מפל מתח בוולטים · רשת תלת־מופעית, זרמי קטעים. הופכים את סימן הרכיב המדומה לפי ההערה בתחתית העמוד. כאן כל ארבעת הקטעים השראיים.');
+link('2026-summer-a-2','r-drop',6,r`\Delta U_{a\%}=\Delta U_{\%}-\Delta U_{r\%}`,'מחסרים אחוזים מאחוזים. את המפל התגובתי בוולטים מחלקים ב־400 וכופלים במאה.');
+link('2026-summer-a-2','answer-a',10,r`A_i=\frac{I_i}{j}`,'מחלקים את גודל זרם הקטע בצפיפות הזרם האחידה. התוצאה היא שטח חתך בממ״ר לפני עיגול לחתך תקני.');
+link('2026-summer-a-2','density percent-formula j',10,r`j=\frac{\Delta U_{a\%}\,U_n}{\sqrt3\,100\,\rho\sum(l_i\cos\varphi_i)}`,'מפל המתח הפעיל באחוזים כפול המתח הנקוב חלקי 100 נותן 11.314 וולט.');
 link('2026-spring-a-1','uph-val reference20',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'לחיבור בין פאזה לאפס מחלקים את המתח השלוב בשורש שלוש.');
 link('2026-spring-a-1','i-lamp seven ib ib-val unity ib-use warning back-ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בביטוי הראשון המתח הוא מתח הפנס. למציאת זרם הפאזה כופלים במספר הפנסים שלה.');
 link('2026-spring-a-1','balanced-val',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'זרם קו בחלוקה מאוזנת. בשאלה העומס הפעיל הכולל הוא 2,000 ואט.');
@@ -575,7 +582,7 @@ link(a8,'point center solve root formula cube edge answer noRepeat',19,pointLigh
 link(a8,'average',19,r`E_A=\frac{\Phi}{A}`,'הארה ממוצעת לפי השטף המגיע לשטח.');
 link(a8,'eff power',19,r`\eta_E=\frac{\Phi}{P}`,'יעילות אורית בלומן לוואט.');
 link(a8,'allow verify',6,percent25,'המרה בין אחוזים לוולטים.');
-link(a8,'drop omit',7,r`\begin{gathered}\Delta U_\%=\Delta U_{a\%}+\Delta U_{r\%}\\\Delta U_{a\%}=\frac{200\rho}{A U_n^2}\sum_{1}^{n}P_i l_i\\\Delta U_{r\%}=\frac{X_0}{5 U_n^2}\sum_{1}^{n}Q_i l_i\end{gathered}`,'רשת חד־מופעית לפי הספקי קטעים, באחוזים.');
+link(a8,'drop omit',7,r`\begin{gathered}\Delta U_\%=\Delta U_{a\%}+\Delta U_{r\%}\\\Delta U_{a\%}=\frac{200\rho}{A U_n^2}\sum_{1}^{n}P_i l_i\\\Delta U_{r\%}=\frac{2\cdot X_0}{10\cdot U_n^2}\sum_{1}^{n}Q_i l_i\end{gathered}`,'רשת חד־מופעית לפי הספקי קטעים, באחוזים.');
 link(a8,'area sub size',7,r`A=\frac{200\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\sum_{1}^{n}P_i\cdot l_i`,'האורך הוא בכיוון אחד. גורם החזרה כבר כלול במקדם.');
 link(a8,'ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'משתמשים בהספק כלל הגופים על אותו מופע.');
 link(a9,'law rect size one two three four derive inverse solar zero qload pf',6,angle25,'הזווית שייכת להספק המרוכב. בגודל משתמשים במנה המתאימה. עבור זווית אפס נמנעים מחלוקה בסינוס אפס.');
@@ -690,9 +697,9 @@ link('2025-spring-a-6','qc law existing wanted subtract degrees tan substitute r
  link(q,'average',19,r`E_A=\frac{\phi}{A}`,'נוסחת הממוצע משמשת כאן להבחנה בלבד. שאלה 8 עוסקת בשתי נקודות מדידה.');
  link(q,'ep full angle replace multiply isolate deg sqrt value check exact trap alpha epB same subB den resultB',19,r`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`,'במרכז הזווית היא אפס. בשפה מחשבים את הזווית לפי הרדיוס והגובה. עוצמת האור בכיוון המבוקש היא הסכום של ארבע הנורות.');
  link(q,'effEq move power powerSub watt',19,r`\eta_E=\frac{\phi}{P}`,'מבודדים את ההספק של נורה אחת ואז כופלים במספר הנורות לצורך חישוב הכבל.');
- link(q,'pct allowed',6,r`\Delta U_\%=\frac{\Delta U}{U_n}\cdot100`,'כדי לעבור לוולטים מכפילים במתח הנקוב ומחלקים במאה.');
+ link(q,'pct allowed',6,r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`,'כדי לעבור לוולטים מכפילים במתח הנקוב ומחלקים במאה.');
  link(q,'terms react active',7,r`\begin{gathered}\Delta U_\%=\Delta U_{a\%}+\Delta U_{r\%}\\\Delta U_{a\%}=\frac{200\cdot\rho}{A\cdot U_n^2}\sum_{1}^{n}P_i\cdot l_i\\\Delta U_{r\%}=\frac{2\cdot X_0}{10\cdot U_n^2}\sum_{1}^{n}Q_i\cdot l_i\end{gathered}`,'רשת חד־מופעית לפי הספקים. בסעיף ד׳ מזניחים את היגב הכבל ולכן מאפסים את הרכיב התגובתי.');
- link(q,'areaEq trip numerator denominator distance substitute size',7,r`A=\frac{200\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i`,'הצבה באחוזים עם האורך החד־כיווני. בפתרון המשותף אותו חישוב מוצג גם לאחר המרת האחוזים לוולטים.');
+ link(q,'areaEq trip numerator denominator distance substitute size',7,r`A=\frac{200\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i`,'ברשת חד־מופעית מציבים 2 באחוזים ואת המרחק החד־כיווני של 100 מטר. המקדם 200 כבר כולל את הדרך חזרה.');
  link(q,'current ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'המעגל חד־מופעי וההספק הפעיל ידוע. מאחר שמקדם ההספק אינו נתון, ההצבה עם אחד היא אומדן.');
  link(q,'again againSub actual',7,r`\Delta U_{a\%}=\frac{200\cdot\rho}{A\cdot U_n^2}\sum_{1}^{n}P_i\cdot l_i`,'מציבים מחדש את החתך שנבחר ובודקים את המפל הכולל. הרכיב התגובתי נשאר אפס לפי נתוני השאלה.');
 }

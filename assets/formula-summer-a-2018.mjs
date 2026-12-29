@@ -2,14 +2,14 @@
 // The app and the static reading pages use the same derivation.
 export function summerA18Proofs({key, card, step}) {
   const papers = new Map();
-  function add(n, source, why, base, example, lines) {
+  function add(n, source, why, base, example, lines, includeBase=false) {
     const id = '2018-summer-a-' + n;
     if (!papers.has(id)) papers.set(id, new Map());
     const entries = papers.get(id);
     const proof = card(source,
       step('מה הקשר בין הגדלים?', why, ...base) +
       step('מציבים בשאלה', example, ...lines));
-    for (const tex of lines) {
+    for (const tex of includeBase ? [...base, ...lines] : lines) {
       if (entries.has(key(tex))) throw Error('Duplicate formula in ' + id);
       entries.set(key(tex), proof);
     }
@@ -206,20 +206,33 @@ export function summerA18Proofs({key, card, step}) {
       String.raw`\Delta U_\%\approx\frac{4433.71}{22000}\cdot100\approx20.15\%`
     ]);
 
-  add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 12 ו־21 · שורת מפל המתח בשנאי",
-    "הנוסחה כוללת התנגדות והיגב. התנגדות השנאי אפס לפי נתוני השאלה. הרכיב העיוור של הזרם הוא שמייצר את המפל האורכי.", [
-      String.raw`X_T=\frac{u_k}{100}\frac{U_{2n}^2}{S_n}`,
-      String.raw`\Delta U_T=\sqrt3(I_aR_T+I_rX_T)`,
-      String.raw`R_T=0\Rightarrow\Delta U_T=\sqrt3I_rX_T`
+  add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 12 · שנאי",
+    "מתח הקצר באחוזים קובע את גודל העכבה. המתח הוא המתח הנקוב בצד שבו מחושבים הזרמים, כאן הצד המשני.", [
+      String.raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
+      String.raw`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`
     ],
-    "כדי להציג אחוזים צריך לבחור מתח ייחוס. כאן מחלקים במתח הנקוב של צד השנאי שאליו שיקפנו את ההיגב.", [
-      String.raw`X_T=\frac{u_k}{100}\frac{U_{2n}^2}{S_n}`,
-      String.raw`X_T=0.07\frac{24^2}{25}=1.6128\,\Omega`,
-      String.raw`\Delta U_T=\sqrt3\,I_r X_T`,
-      String.raw`\Delta U_T\approx\sqrt3\cdot293.413\cdot1.6128`,
-      String.raw`\Delta U_T\approx819.64\,\mathrm V`,
-      String.raw`\frac{819.64}{24000}\cdot100\approx3.42\%`
-    ]);
+    "בעמוד 3 של השאלון נתונה עכבה השראתית בלבד. מציבים אפס בהתנגדות ומקבלים היגב השווה לגודל העכבה.", [
+      String.raw`Z_{TR}=\frac{7\cdot24^2}{100\cdot25}=1.6128\,\Omega`,
+      String.raw`X_{TR}=\sqrt{1.6128^2-0^2}=1.6128\,\Omega`
+    ], true);
+
+  add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 21 · מפל המתח בשנאי, ועמ׳ 6 · רכיבי הזרם",
+    "השורה הראשונה בסעיף 8 מציעה שתי דרכים לאותו מפל. בוחרים בזרם כי מסעיף א׳ כבר ידועים הרכיב הפעיל והרכיב העיוור.", [
+      String.raw`\begin{aligned}\Delta U_{TR}&=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\&=\sqrt3\cdot I\cdot\big(R_{TR}\cos\varphi\\&\hspace{4.25em}{}+X_{TR}\sin\varphi\big)\end{aligned}`,
+      String.raw`I_a=I\cdot\cos\varphi,\quad I_r=I\cdot\sin\varphi`
+    ],
+    "מכפילים את ההתנגדות ברכיב הפעיל ואת ההיגב ברכיב העיוור. השנאי השראתי בלבד, ולכן התרומה של ההתנגדות מתאפסת.", [
+      String.raw`\Delta U_{TR}=\sqrt3\,(R_{TR}I_a+X_{TR}I_r)`,
+      String.raw`\begin{aligned}\Delta U_{TR}&\approx\sqrt3\,\big(0\cdot419.891\\&\quad+1.6128\cdot293.413\big)\\&\approx819.64\,\mathrm V\end{aligned}`
+    ], true);
+
+  add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6 · סעיף 2.1, המרה לאחוזים",
+    "מחלקים את המפל במתח הייחוס באותן יחידות. כופלים במאה כדי לעבור מיחס לאחוזים.", [
+      String.raw`\Delta U_\%=\frac{\Delta U}{U}\cdot100`
+    ],
+    "מייחסים את המפל למתח המשני הנקוב של השנאי. ממירים 24 קילו־וולט לוולטים לפני החלוקה.", [
+      String.raw`\Delta U_{TR\%}\approx\frac{819.64}{24000}\cdot100\approx3.42\%`
+    ], true);
 
   add(2, "נוסחאון מה״ט, פברואר 2026, עמ׳ 6 ו־21 · מאזן מתחים בין שתי נקודות",
     "מפל המתח שווה להפרש בין המתח בתחילת הקו למתח בסופו. מעבירים את מתח הסיום לאגף השני.", [

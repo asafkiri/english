@@ -1,3 +1,5 @@
+import { addPoleFeed } from './formula-spring-a-2025-pole-feed.mjs';
+
 // Equation-specific derivations for Spring 2025 A, regular paper 90624: Q1, Q8, Q9.
 export function addSpringA25LightingEconomics({add, book, card, step, more}) {
   const r = String.raw;
@@ -249,43 +251,7 @@ export function addSpringA25LightingEconomics({add, book, card, step, more}) {
       'הכבל המשותף מזין ארבע נורות. לפי הנחת נורה אחת בכל גוף וללא תוספת הספק שלא נמסרה, מחברים ארבע פעמים את ההספק הזה.',
       r`P_\Sigma=4P_1=4\cdot50=200\,\mathrm W`)));
 
-  add([[8, r`\Delta U_{\max}=\frac{2}{100}\cdot230=4.6\ \mathrm V`]],
-    card('שאלה 8 סעיף ד׳ · מגבלת מפל של 2% היא נתון השאלה; הגדרת אחוז מתוך המתח הנקוב',
-      step('כותבים מה פירוש אחוז מפל',
-        'אחוז מפל המתח הוא המפל בוולט חלקי המתח שאליו משווים, כפול מאה. כאן המעגל חד־מופעי ומתח הייחוס הוא 230 וולט.',
-        r`\Delta U_\%=100\frac{\Delta U}{U}`) +
-      step('מבודדים את המפל בוולט',
-        'כופלים במתח ומחלקים במאה. 2 הוא מספר האחוזים; 0.02 הוא אותו שיעור כשבר.',
-        r`\Delta U_{\max}=\frac{\Delta U_\%}{100}U`,
-        r`\Delta U_{\max}=\frac2{100}\cdot230`,
-        r`\Delta U_{\max}=4.6\,\mathrm V`)));
-
-  add([
-    [8, r`A_{\min}=\frac{2\cdot\rho\cdot\textcolor{#1d4e89}{l}\cdot\textcolor{#087066}{P}}{U\cdot\textcolor{#733b94}{\Delta U_{\max}}}`],
-    [8, r`A_{\min}=\frac{2\cdot(1/58)\cdot\textcolor{#1d4e89}{100}\cdot\textcolor{#087066}{200}}{230\cdot\textcolor{#733b94}{4.6}}`],
-    [8, r`A_{\min}\approx0.652\ \mathrm{mm^2}`]
-  ], card(book + '6–7 ו־9 · מפל מתח חד־מופעי והתנגדות מוליך; פיתוח לפי הספק פעיל והזנחת היגב כנתון בשאלה 8',
-    step('מתחילים בשני מוליכים נושאי זרם',
-      'במעגל חד־מופעי הזרם זורם הלוך במופע וחזור באפס. התנגדות מוליך אחד היא התנגדות סגולית כפול אורך חלקי חתך. בנוסחת המפל כבר מופיע גורם שתיים עבור ההלוך והחזור.',
-      r`R=\frac{\rho l}{A}`,
-      r`\Delta U\approx2RI\cos\varphi`) +
-    step('מחליפים זרם בהספק פעיל',
-      'מנוסחת ההספק החד־מופעי מקבלים שזרם כפול מקדם הספק שווה להספק חלקי מתח. מציבים ומקבלים נוסחה עם P. בהזנחת היגב מקדם ההספק מצטמצם במפל המקורב הזה.',
-      r`P=UI\cos\varphi`,
-      r`I\cos\varphi=\frac PU`,
-      r`\Delta U\approx\frac{2\rho lP}{AU}`) +
-    step('דורשים מפל שאינו עולה על הגבול',
-      'כופלים בחתך ובמתח, ואז מחלקים במפל המרבי. כל הגדלים חיוביים. A הוא חתך של גיד אחד, ולא סכום החתכים בכבל.',
-      r`\frac{2\rho lP}{AU}\le\Delta U_{\max}`,
-      r`2\rho lP\le AU\Delta U_{\max}`,
-      r`A\ge\frac{2\rho lP}{U\Delta U_{\max}}`) +
-    step('מציבים את האורך החד־כיווני',
-      'האיור נותן 90 מטרים עד השפה ועוד רדיוס 10 מטרים עד בסיס העמוד. מציבים 100 מטרים; אין להכפיל גם את האורך בשתיים. ההתנגדות הסגולית נלקחת כפי שניתנה בשאלה.',
-      r`l=90+10=100\,\mathrm m`,
-      r`A_{\min}=\frac{2(1/58)\cdot100\cdot200}{230\cdot4.6}`,
-      r`A_{\min}\approx0.651848\,\mathrm{mm^2}`),
-    more('מדוע לא בוחרים מיד חתך של 0.652 ממ״ר?',
-      '<p>זו רק דרישת מפל המתח. למעגל סופי קבוע זה חל גם חתך הנחושת המזערי שבתקנה 9(א), עמ׳ 180 בספר: 1.5 ממ״ר. בוחרים את החתך שעומד בכל התנאים ובודקים גם העמסה והתאמת הגנה. אורך 100 מטרים מתייחס לתוואי הנתון עד בסיס העמוד; אין כאן נתון נפרד של כבל פנימי במעלה העמוד.</p>')));
+  addPoleFeed({add, book, card, step});
 
   add([[8, r`I_B=\frac{P}{U\cos\varphi}=\frac{200}{230\cdot1}\approx0.87\ \mathrm A`]],
     card(book + '6 · הספק חד־מופעי; הנחת מקדם הספק 1 לצורך אומדן הזרם בשאלה 8',
@@ -298,7 +264,7 @@ export function addSpringA25LightingEconomics({add, book, card, step, more}) {
         r`I_B=\frac{200}{230\cdot1}`,
         r`I_B\approx0.869565\,\mathrm A`)));
 
-  add([[8, r`I'_z=I_z C_2 C_3=20\cdot0.87\cdot1=17.4\ \mathrm A`]],
+  add([[8, r`\begin{aligned}I'_z&=I_z C_2 C_3=20\cdot0.87\cdot1\\&=17.4\ \mathrm A\end{aligned}`]],
     card(cableRules + ' · תקנה 6, עמ׳ 372–374; טבלה 70.6 עמ׳ 387; טבלאות 2–3 עמ׳ 381; שיטה ל׳ עמ׳ 400',
       step('קוראים את העמודה המתאימה',
         'כבל רב־גידי בצינור באדמה הוא שיטה ל׳. לבידוד 70 מעלות פונים לטבלה 70.6. בשורת 1.5 ממ״ר ובעמודת נחושת למעגל חד־מופעי מופיע זרם 20 אמפר. אין לקחת את עמודת המעגל התלת־מופעי.',
@@ -312,23 +278,6 @@ export function addSpringA25LightingEconomics({add, book, card, step, more}) {
         r`I_B\approx0.87<17.4\,\mathrm A`,
         r`I_B\le I_n\le I_z'`,
         r`I_2\le1.45I_z'`)));
-
-  add([
-    [8, r`\Delta U=\frac{2\rho lP}{A U}`],
-    [8, r`\Delta U=\frac{2\cdot100\cdot200}{58\cdot\textcolor{#1d4e89}{1.5}\cdot230}\approx2.00\ \mathrm V`],
-    [8, r`\frac{2.00}{230}\cdot100\approx0.87\%&lt;2\%`]
-  ], card(book + '6–7 · בדיקת מפל חד־מופעי בחתך שנבחר, 1.5 ממ״ר',
-    step('חוזרים לנוסחת המפל עם החתך המעשי',
-      'החתך שנבחר גדול מהסף המחושב 0.651848 ממ״ר. לכן מציבים 1.5 ממ״ר בנוסחת המפל, ולא משאירים במכנה את החתך המזערי שהתקבל מהאלגברה.',
-      r`\Delta U\approx\frac{2\rho lP}{AU}`,
-      r`\Delta U\approx\frac{2\cdot100\cdot200}{58\cdot1.5\cdot230}`,
-      r`\Delta U\approx1.9990005\,\mathrm V`) +
-    step('ממירים לאחוזים ובודקים את הגבול',
-      'מחלקים במתח המעגל וכופלים במאה. בחישוב שומרים את המפל לפני עיגול, ולכן האחוז המלא הוא כ־0.8691.',
-      r`\Delta U_\%=100\frac{\Delta U}{230}`,
-      r`\Delta U_\%\approx0.869131\%<2\%`) +
-    step('בודקים את כיוון השינוי',
-      'מפל המתח קטן כאשר החתך גדל. לכן סביר שבחתך 1.5 ממ״ר המפל נמוך מן הגבול שהתקבל בחתך המחושב הקטן יותר.')));
 
   // Question 9 — an energy-based daily power factor, capacitor operation and PV.
   add([

@@ -1112,32 +1112,41 @@ export function summerB23Proofs({key, book, rules, card, step}) {
       r`I_{k,\max}=\frac{1.1\cdot33}{\sqrt3\cdot3.536574}\approx5.926\,\mathrm{kA}`));
 
   add(7, [
-    r`\tau_A=\frac{\textcolor{#1d4e89}{X_A}}{2\pi\cdot \textcolor{#087066}{f}\cdot \textcolor{#733b94}{R_A}}`,
+    r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`,
     r`\tau_A=\frac{\textcolor{#1d4e89}{3.5287841}}{2\pi\cdot \textcolor{#087066}{50}\cdot \textcolor{#733b94}{0.23459875}}`
-  ], book + "13 · קבוע הזמן בנקודה A",
-    step("מתחילים מהיחס בין השראות להתנגדות",
-      "במעגל השקול ההיגב הוא התדירות הזוויתית כפול ההשראות. מבודדים את ההשראות.",
-      r`\tau=L/R,\qquad L=X/(2\pi f)`),
-    step("מציבים את הרכיבים של אותה עכבה",
-      "לוקחים את החלק המדומה ואת החלק הממשי של עכבת A. שניהם באוהם. התוצאה בשניות.",
-      r`\tau_A=\frac{3.5287841}{2\pi\cdot50\cdot0.23459875}`,
-      r`\approx0.04788\,\mathrm s`));
+  ], book + "11, 13 · קבוע הזמן בנקודה A",
+    step("מתחילים בקבוע הזמן",
+      "בשורת קבוע הזמן בעמ׳ 11 מציבים את ההיגב ואת ההתנגדות של אותה נקודת קצר. בעמ׳ 13 ההיגב מסומן באות X עם אינדקס L.",
+      r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`),
+    step("מציבים את נתוני הנקודה",
+      "כופלים את התדר בשתיים ובפאי לקבלת התדירות הזוויתית. ההיגב וההתנגדות באותן יחידות, וקבוע הזמן בשניות.",
+      r`\tau_A=\frac{\textcolor{#1d4e89}{3.5287841}}{2\pi\cdot \textcolor{#087066}{50}\cdot \textcolor{#733b94}{0.23459875}}`,
+      r`\tau_A\approx0.0478795\,\mathrm s`));
 
   add(7, [
-    r`\begin{aligned}i_{\rm peak}&\approx \sqrt2\cdot \textcolor{#1d4e89}{I_{k,\max}}\sin(\textcolor{#087066}{\varphi_A})\\&\quad{}\cdot\left(1+e^{-\textcolor{#733b94}{t}/\textcolor{#994910}{\tau_A}}\right)\end{aligned}`,
-    r`\begin{aligned}i_{\rm peak}&\approx \sqrt2\cdot \textcolor{#1d4e89}{5.926022}\sin(\textcolor{#087066}{86.19649^\circ})\\&\quad{}\cdot\left(1+e^{-\textcolor{#733b94}{0.01}/\textcolor{#994910}{0.0478795}}\right)\end{aligned}`
-  ], book + "11, 13 · קירוב הפסגה בחצי מחזור",
-    step("מה מציבים בסינוס?",
-      "לאומדן הפסגה מניחים שהקצר מתחיל במעבר המתח באפס. בחצי מחזור הזווית מתקדמת ב־180 מעלות. בתדר 50 הרץ זה קורה אחרי 0.01 שנייה.",
-      r`\sin(180^\circ-\varphi_A)=\sin\varphi_A`),
-    step("למה הרכיב הדועך מתווסף?",
-      "בתחילת הקצר הרכיב הדועך מבטל את הסינוס ההתחלתי השלילי. אחרי חצי מחזור שני הרכיבים חיוביים. מסמנים את הגורם המשותף באות K.",
-      r`K=\sqrt2 I_{k,\max}\sin\varphi_A`,
-      r`i_s=K,\quad i_a=K e^{-0.01/\tau_A}`),
-    step("מוציאים גורם משותף",
-      "מקדם המתח 1.1 כבר כלול בזרם היעיל. בחישוב בעכבה השקולה מקבלים אומדן לפסגה אחרי חצי מחזור.",
-      r`i_s+i_a=K(1+e^{-0.01/\tau_A})`,
-      r`\approx15.15\,\mathrm{kA}`));
+    r`\begin{aligned}K_{shok}=\Bigg[&\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\&+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Bigg]\end{aligned}`,
+    r`0.01\cdot(2\pi\cdot50)\cdot\frac{360}{2\pi}=180^\circ`,
+    r`\begin{aligned}K_{shok}&=\sin(180^\circ-86.19649^\circ)\\&\quad+\sin(86.19649^\circ)\cdot e^{-\frac{0.01}{0.0478795}}\\&\approx 1.80752\end{aligned}`
+  ], book + "13 · מקדם ההלם אחרי חצי מחזור",
+    step("מה מציבים בכל איבר?",
+      "בהנחת תחילת קצר במעבר המתח באפס, האיבר הראשון מתאר את הסינוס אחרי חצי מחזור. האיבר השני הוא מה שנשאר מהרכיב הדועך.",
+      r`\begin{aligned}K_{shok}=\Bigg[&\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\&+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Bigg]\end{aligned}`),
+    step("ממירים למעלות",
+      "מציבים את התדירות הזוויתית לפי תדר הרשת. שני האיברים כוללים את זווית העכבה של אותה נקודה.",
+      r`0.01\cdot(2\pi\cdot50)\cdot\frac{360}{2\pi}=180^\circ`,
+      r`\begin{aligned}K_{shok}&=\sin(180^\circ-86.19649^\circ)\\&\quad+\sin(86.19649^\circ)\cdot e^{-\frac{0.01}{0.0478795}}\\&\approx 1.80752\end{aligned}`));
+
+  add(7, [
+    r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,
+    r`\begin{gathered}I_{shok}\approx\sqrt2\cdot\textcolor{#1d4e89}{5.926022}\cdot\textcolor{#087066}{1.80752}\\I_{shok}\approx 15.1482\,\mathrm{kA}\end{gathered}`
+  ], book + "13 · זרם ההלם בנקודה A",
+    step("איזה זרם נכנס לנוסחה?",
+      "זה הזרם האפקטיבי הכולל בנקודת הקצר. מקדם המתח 1.1 כבר נכלל בו.",
+      r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`),
+    step("מהזרם היעיל לשיא",
+      "שורש שתיים ממיר את הערך היעיל לשיא הסינוס. מקדם ההלם מביא בחשבון גם את הרכיב הדועך.",
+      r`I_{shok}\approx\sqrt2\cdot\textcolor{#1d4e89}{5.926022}\cdot\textcolor{#087066}{1.80752}`,
+      r`I_{shok}\approx 15.15\,\mathrm{kA}`));
 
   add(7, [
     r`X_1=\frac{\textcolor{#1d4e89}{u_{k1}\%}}{100}\cdot\frac{\textcolor{#087066}{U}^2}{\textcolor{#733b94}{S_n}}`,
@@ -1167,7 +1176,7 @@ export function summerB23Proofs({key, book, rules, card, step}) {
   add(7, [
     r`|\Delta U_{ph}|=I\,|X_1-X_2|`,
     r`|\Delta U_{ph}|=\frac{\textcolor{#1d4e89}{\beta}\cdot \textcolor{#087066}{S_n}}{\sqrt3\cdot \textcolor{#733b94}{U_L}}\cdot \textcolor{#994910}{\lvert X_1-X_2\rvert}`,
-    r`|\Delta U_{ph}|=\frac{\textcolor{#1d4e89}{0.74}\cdot \textcolor{#087066}{1600000}}{\sqrt3\cdot \textcolor{#733b94}{400}}\cdot \textcolor{#994910}{(0.008-0.007)}`
+    r`\begin{aligned}|\Delta U_{ph}|&=\frac{\textcolor{#1d4e89}{0.74}\cdot \textcolor{#087066}{1600000}}{\sqrt3\cdot \textcolor{#733b94}{400}}\\&\cdot \textcolor{#994910}{(0.008-0.007)}\end{aligned}`
   ], book + "12, 21 · מתח בין הדקי אותה פאזה במקשר פתוח",
     step("מוצאים את זרם העבודה",
       "שני השנאים מועמסים באותו שיעור ובאותו מקדם הספק. בקירוב השאלה הזרמים שווים גם בזווית.",
@@ -1192,15 +1201,23 @@ export function summerB23Proofs({key, book, rules, card, step}) {
       r`\lvert\Delta U_{12}\rvert=\sqrt3\cdot1.709\approx2.96\,\mathrm V`));
 
   add(7, [
-    r`2.96\sqrt{1-0.93^2}\simeq1.09\ \mathrm V`
-  ], book + "6–7 · הפרש בין קריאות של שני מדי מתח שלוב",
-    step("מה רואה מד מתח מקומי?",
-      "כל מד מציג גודל. בקירוב מפל קטן, ההפרש בין הקריאות תלוי רק ברכיב המפל בכיוון המתח. בהיגב טהור זה הרכיב עם סינוס הזווית.",
-      r`\Delta U_{\rm long}\simeq2.96\sin\varphi`),
-    step("נתון קוסינוס",
-      "לוקחים שורש חיובי לפי העומס ההשראי. זה מסביר למה הפרש הקריאות שונה מהמתח הנמדד ישירות על המקשר.",
-      r`\sin\varphi=\sqrt{1-0.93^2}`,
-      r`2.96\sin\varphi\approx1.09\,\mathrm V`));
+    r`\begin{aligned}\Delta U_{TR}&=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\[5pt]&=\sqrt3\cdot I\cdot\left(\begin{aligned}&R_{TR}\cdot\cos(\varphi)\\&+X_{TR}\cdot\sin(\varphi)\end{aligned}\right)\end{aligned}`,
+    r`\varphi=\cos^{-1}(0.93)\approx21.5652^\circ`,
+    r`\begin{aligned}\Delta U_{T1}&\approx\sqrt3\cdot1708.96\\&\cdot\left(\begin{aligned}&0\cdot0.93\\&+0.008\cdot\sin(21.5652^\circ)\end{aligned}\right)\\&\approx 8.70381\,\mathrm V\end{aligned}`,
+    r`\begin{aligned}\Delta U_{T2}&\approx\sqrt3\cdot1708.96\\&\cdot\left(\begin{aligned}&0\cdot0.93\\&+0.007\cdot\sin(21.5652^\circ)\end{aligned}\right)\\&\approx 7.61583\,\mathrm V\end{aligned}`,
+    r`\begin{aligned}U_{BB2}-U_{BB1}&\approx\Delta U_{T1}-\Delta U_{T2}\\&\approx8.70381-7.61583\\&\approx1.09\,\mathrm V\end{aligned}`
+  ], book + "21 · הבדל בין שתי קריאות של מתח שלוב",
+    step("היכן מחברים את מכשיר המדידה?",
+      "מודדים בין שני מופעים ב־BB1 ושוב בין שני מופעים ב־BB2. בוחרים בביטוי עם הזרם המשותף בקירוב לשני הענפים.",
+      r`\begin{aligned}\Delta U_{TR}&=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\[5pt]&=\sqrt3\cdot I\cdot\left(\begin{aligned}&R_{TR}\cdot\cos(\varphi)\\&+X_{TR}\cdot\sin(\varphi)\end{aligned}\right)\end{aligned}`),
+    step("מחשבים לכל שנאי בנפרד",
+      "הזרם הוא זרם העבודה של שנאי אחד. בהזנחת התנגדות, ההיגב הוא שקובע כמה מהמתח נופל בכל ענף.",
+      r`\varphi=\cos^{-1}(0.93)\approx21.5652^\circ`,
+      r`\begin{aligned}\Delta U_{T1}&\approx\sqrt3\cdot1708.96\\&\cdot\left(\begin{aligned}&0\cdot0.93\\&+0.008\cdot\sin(21.5652^\circ)\end{aligned}\right)\\&\approx 8.70381\,\mathrm V\end{aligned}`,
+      r`\begin{aligned}\Delta U_{T2}&\approx\sqrt3\cdot1708.96\\&\cdot\left(\begin{aligned}&0\cdot0.93\\&+0.007\cdot\sin(21.5652^\circ)\end{aligned}\right)\\&\approx 7.61583\,\mathrm V\end{aligned}`),
+    step("מחסרים לפני עיגול",
+      "המפל ב־T1 גדול יותר ולכן קריאת המתח של BB1 נמוכה יותר. למדידה בין הדקי אותו מופע דרוש הפרש וקטורי, שערכו כאן 1.71 וולט.",
+      r`\begin{aligned}U_{BB2}-U_{BB1}&\approx\Delta U_{T1}-\Delta U_{T2}\\&\approx8.70381-7.61583\\&\approx1.09\,\mathrm V\end{aligned}`));
 
   add(7, [
     r`1.71\ \mathrm V&lt;10\ \mathrm V`

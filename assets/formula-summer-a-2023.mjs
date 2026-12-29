@@ -1408,41 +1408,41 @@ export function summerA23Proofs({key, book, rules, card, step}) {
       r`\simeq5.25507\angle(-89.569^\circ)\,\mathrm{kA}`));
 
   add(7, [
-    r`\tau_A=\frac{\textcolor{#087066}{X_A}}{2\pi\cdot\textcolor{#733b94}{f}\cdot\textcolor{#1d4e89}{R_A}}`,
+    r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`,
     r`\tau_A=\frac{\textcolor{#087066}{2.658667}}{2\pi\cdot\textcolor{#733b94}{50}\cdot\textcolor{#1d4e89}{0.02}}`,
     r`\tau_A\approx0.42314\ \mathrm s`
-  ], book + "13 · קבוע הזמן בנקודה הראשונה",
-    step("מחליפים השראות בהיגב",
-      "במעגל טורי קבוע הזמן הוא השראות חלקי התנגדות. מתוך ההיגב מוצאים את ההשראות.",
-      r`\tau=L/R,\qquad X=2\pi f L`),
-    step("מציבים את נתוני אותה נקודה",
-      "היחס הגדול בין ההיגב להתנגדות מסביר את הדעיכה האיטית ביחס למחזור של 0.02 שנייה.",
-      r`\tau_A=\frac{X_A}{2\pi f R_A}=\frac{2.658667}{2\pi\cdot50\cdot0.02}\simeq0.42314\,s`));
+  ], book + "11, 13 · קבוע הזמן בנקודה A",
+    step("מתחילים בקבוע הזמן",
+      "בשורת קבוע הזמן בעמ׳ 11 מציבים את ההיגב ואת ההתנגדות של אותה נקודת קצר. בעמ׳ 13 ההיגב מסומן באות X עם אינדקס L.",
+      r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`),
+    step("מציבים את נתוני הנקודה",
+      "כופלים את התדר בשתיים ובפאי לקבלת התדירות הזוויתית. ההיגב וההתנגדות באותן יחידות, וקבוע הזמן בשניות.",
+      r`\tau_A=\frac{\textcolor{#087066}{2.658667}}{2\pi\cdot\textcolor{#733b94}{50}\cdot\textcolor{#1d4e89}{0.02}}`,
+      r`\tau_A\approx0.42314\ \mathrm s`));
 
   add(7, [
-    r`K_{\rm sh}=\sin(\textcolor{#1d4e89}{\varphi_k})\left(1+e^{-\dfrac{0.01}{\textcolor{#087066}{\tau_A}}}\right)`,
-    r`K_{\rm sh}=\sin(\textcolor{#1d4e89}{89.569^\circ})\left(1+e^{-\dfrac{0.01}{\textcolor{#087066}{0.42314}}}\right)`
-  ], book + "11, 13 · מקדם ההלם אחרי חצי מחזור",
-    step("למה מופיע אותו סינוס פעמיים?",
-      "מניחים שהקצר מתחיל במעבר המתח באפס ושהזרם ההתחלתי אפס. הרכיב הדועך מתחיל בערך שמבטל את הסינוס ההתחלתי. אחרי חצי מחזור הזווית התקדמה ב־180 מעלות.",
-      r`\frac{i(t)}{\sqrt2 I_k}=\begin{aligned}&\sin(360^\circ ft-\varphi_k)\\&+\sin\varphi_k\,e^{-t/\tau}\end{aligned}`,
-      r`\sin(180^\circ-\varphi_k)=\sin\varphi_k`),
-    step("מוציאים גורם משותף",
-      "בתדר 50 הרץ חצי מחזור הוא 0.01 שנייה. הקירוב מתאים כאן כי זווית העכבה כמעט ישרה.",
-      r`K_{\rm sh}=\sin\varphi_k(1+e^{-0.01/\tau_A})`,
-      r`\simeq\sin89.569^\circ(1+e^{-0.01/0.42314})\simeq1.97659`));
+    r`\begin{aligned}K_{shok}=\Bigg[&\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\&+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Bigg]\end{aligned}`,
+    r`\begin{gathered}0.01\cdot(2\pi\cdot50)\cdot\frac{360}{2\pi}=180^\circ\\[3pt]\begin{aligned}K_{shok}&=\sin(180^\circ-89.569^\circ)\\&\quad+\sin(89.569^\circ)\cdot e^{-\frac{0.01}{0.42314}}\\&\approx 1.97659\end{aligned}\end{gathered}`
+  ], book + "13 · מקדם ההלם אחרי חצי מחזור",
+    step("מה מציבים בכל איבר?",
+      "בהנחת תחילת קצר במעבר המתח באפס, האיבר הראשון מתאר את הסינוס אחרי חצי מחזור. האיבר השני הוא מה שנשאר מהרכיב הדועך.",
+      r`\begin{aligned}K_{shok}=\Bigg[&\sin\left(0.01\omega\cdot\frac{360}{2\pi}-\varphi_K\right)\\&+\sin(\varphi_K)\cdot e^{-\frac{0.01}{\tau}}\Bigg]\end{aligned}`),
+    step("ממירים למעלות",
+      "מציבים את התדירות הזוויתית לפי תדר הרשת. שני האיברים כוללים את זווית העכבה של אותה נקודה.",
+      r`0.01\cdot(2\pi\cdot50)\cdot\frac{360}{2\pi}=180^\circ`,
+      r`\begin{aligned}K_{shok}&=\sin(180^\circ-89.569^\circ)\\&\quad+\sin(89.569^\circ)\cdot e^{-\frac{0.01}{0.42314}}\\&\approx 1.97659\end{aligned}`));
 
   add(7, [
-    r`i_{\rm peak}\approx\sqrt2\cdot\textcolor{#1d4e89}{I_{kA}}\cdot\textcolor{#087066}{K_{\rm sh}}`,
-    r`i_{\rm peak}\approx\sqrt2\cdot\textcolor{#1d4e89}{5.25507}\cdot\textcolor{#087066}{1.97659}`
-  ], book + "13 · שיא הזרם בנקודה הראשונה",
-    step("ממירים מערך יעיל לשיא הסינוס",
-      "שורש שתיים מעביר את ערך הזרם היעיל לשיא הרכיב המחזורי.",
-      r`I_m=\sqrt2\cdot5.25507\,\mathrm{kA}`),
-    step("כוללים את הרכיב הדועך",
-      "מקדם ההלם מתאר בכמה השיא הראשון גדול משיא הסינוס בקירוב הזה.",
-      r`i_{\rm peak}\simeq I_m K_{\rm sh}\simeq\sqrt2\cdot5.25507\cdot1.97659`,
-      r`i_{\rm peak}\simeq14.69\,\mathrm{kA}`));
+    r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,
+    r`I_{shok}\approx\sqrt2\cdot\textcolor{#1d4e89}{5.25507}\cdot\textcolor{#087066}{1.97659}`
+  ], book + "13 · זרם ההלם בנקודה A",
+    step("איזה זרם נכנס לנוסחה?",
+      "זה הזרם האפקטיבי הכולל בנקודת הקצר. מקדם המתח 1.1 כבר נכלל בו.",
+      r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`),
+    step("מהזרם היעיל לשיא",
+      "שורש שתיים ממיר את הערך היעיל לשיא הסינוס. מקדם ההלם מביא בחשבון גם את הרכיב הדועך.",
+      r`I_{shok}\approx\sqrt2\cdot\textcolor{#1d4e89}{5.25507}\cdot\textcolor{#087066}{1.97659}`,
+      r`I_{shok}\approx 14.69\,\mathrm{kA}`));
 
   add(7, [
     r`\sqrt2\cdot5.25507\cdot2\approx14.86\ \mathrm{kA}`

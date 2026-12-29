@@ -1,3 +1,5 @@
+import { addPoleFeed } from './formula-spring-a-2025-pole-feed.mjs';
+
 // Formula origins for Spring 2025 A reform, questionnaire 97162, Q1/Q8/Q9.
 export function addSpringA25ReformLightingEconomics({add, book, card, step, more}) {
   const r = String.raw;
@@ -253,50 +255,7 @@ export function addSpringA25ReformLightingEconomics({add, book, card, step, more
     more('ומה לגבי כבל בתוך העמוד?',
       '<p>האיור נותן את מסלול ההזנה עד מרכז המגרש. חישוב זה משתמש ב־100 מטרים עד בסיס העמוד, כמו הפתרון. לא נמסרו מסלול ופרטי חיבור נפרדים לכבל העולה בתוך העמוד; אין להוסיף לו אורך לא מסומן בלי להגדיר הנחה נוספת.</p>')));
 
-  add([
-    [8, r`\Delta U_{\max}=\frac{\textcolor{#1d4e89}{\Delta U_{\%}}}{100}\,\textcolor{#087066}{U}`],
-    [8, r`\Delta U_{\max}=\frac{\textcolor{#1d4e89}{2}}{100}\cdot\textcolor{#087066}{230}=4.60\ \mathrm V`]
-  ], card('שאלה 8 סעיף ד׳ · הגדרת אחוז מפל מתוך המתח הנקוב; הגבול 2% הוא נתון התרגיל',
-    step('כותבים את היחס בין מפל לאחוז',
-      'אחוז המפל הוא המפל בוולט חלקי מתח הייחוס, כפול מאה. ההזנה חד־מופעית ולכן מתח הייחוס כאן הוא 230 וולט.',
-      r`\Delta U_\%=100\frac{\Delta U}{U}`) +
-    step('מבודדים את המפל בוולט',
-      'כופלים במתח ומחלקים במאה. אין להציב 2 כאילו היה שבר; השבר המתאים לשני אחוזים הוא 0.02.',
-      r`\Delta U_{\max}=\frac{\Delta U_\%}{100}U`,
-      r`\Delta U_{\max}=\frac2{100}\cdot230`,
-      r`\Delta U_{\max}=4.60\,\mathrm V`)));
-
-  add([[8, r`\Delta U=\frac{2\rho\ell P}{A U}`]],
-    card(book + '6–7 ו־9 · מפל מתח חד־מופעי והתנגדות מוליך; הזנחת היגב כנתון בשאלה 8',
-      step('כותבים את התנגדות המוליך ואת מסלול הזרם',
-        'התנגדות מוליך היא התנגדות סגולית כפול אורך חלקי חתך. זרם המעגל עובר במופע וחוזר באפס. לשניהם אותו חתך ואורך, ולכן בקירוב המפל מופיע גורם שתיים. מוליך ההגנה אינו מוליך חזרה של זרם העבודה.',
-        r`R=\frac{\rho\ell}{A}`,
-        r`\Delta U\approx2RI\cos\varphi`) +
-      step('מחליפים זרם בהספק פעיל',
-        'במעגל חד־מופעי ההספק הפעיל הוא מתח כפול זרם כפול מקדם הספק. מבודדים את מכפלת הזרם בקוסינוס ומציבים.',
-        r`P=UI\cos\varphi`,
-        r`I\cos\varphi=\frac PU`,
-        r`\Delta U\approx\frac{2\rho\ell P}{AU}`) +
-      step('מציינים היכן מקדם ההספק מצטמצם',
-        'בהזנחת היגב ובהצבה לפי הספק פעיל, אין צורך להניח מקדם הספק כדי לחשב את המפל המקורב. לצורך זרם העבודה והעמסה עדיין נדרש מקדם הספק, והוא מטופל בנפרד בהמשך.')));
-
-  add([
-    [8, r`A_{\Delta U}=\frac{2\rho \textcolor{#1d4e89}{\ell}\,\textcolor{#087066}{P}}{U\,\Delta U_{\max}}`],
-    [8, r`A_{\Delta U}=\frac{2\cdot(1/58)\cdot\textcolor{#1d4e89}{100}\cdot\textcolor{#087066}{200}}{230\cdot4.60}`],
-    [8, r`A_{\Delta U}\approx0.652\ \mathrm{mm^2}`]
-  ], card(book + '6–7 ו־9 · בידוד חתך מנוסחת המפל; התנגדות סגולית וגבול מפל נתונים בשאלה 8',
-    step('דורשים שהמפל לא יעלה על הגבול',
-      'מתחילים בנוסחת המפל עם חתך לא ידוע. כופלים בחתך ובמתח, שהם גדלים חיוביים, ומקבלים אי־שוויון בלי המכנה.',
-      r`\frac{2\rho\ell P}{AU}\le\Delta U_{\max}`,
-      r`2\rho\ell P\le AU\Delta U_{\max}`) +
-    step('מחלקים ומקבלים חתך מזערי למפל',
-      'מחלקים במתח ובמפל המרבי. התוצאה היא גבול תחתון לחתך: חתך גדול יותר יקטין את המפל.',
-      r`A\ge\frac{2\rho\ell P}{U\Delta U_{\max}}`,
-      r`A_{\Delta U}=\frac{2(1/58)\cdot100\cdot200}{230\cdot4.60}`,
-      r`A_{\Delta U}\approx0.651848\,\mathrm{mm^2}`) +
-    step('משווים גם לדרישת החתך המזערי',
-      'A הוא חתך של גיד אחד. לפי תקנות מעגלים סופיים, תקנה 9(א), עמ׳ 180 בספר, חתך נחושת מזערי במעגל סופי קבוע זה הוא 1.5 ממ״ר. לכן בודקים את החתך הזה גם בהעמסה, אף שדרישת המפל לבדה קטנה יותר.',
-      r`A_{\mathrm{chosen}}=1.5\,\mathrm{mm^2}>A_{\Delta U}`)));
+  addPoleFeed({add, book, card, step});
 
   add([
     [8, r`I^\prime_z=\textcolor{#1d4e89}{I_z}\cdot\textcolor{#087066}{C_T}\cdot C_\rho`],
@@ -329,20 +288,6 @@ export function addSpringA25ReformLightingEconomics({add, book, card, step, more
       'יכולת הכבל לאחר תיקון גדולה מאומדן הזרם. השלמת תיאום ההגנה דורשת גם דירוג מבטח, זרם הפעלה ונתוני הציוד. התנאים הכלליים מופיעים בתקנה 6, עמ׳ 372–373.',
       r`I_b\le I_n\le I_z'`,
       r`I_2\le1.45I_z'`)));
-
-  add([
-    [8, r`\Delta U=\frac{2\cdot100\cdot200}{58\cdot\textcolor{#087066}{1.5}\cdot230}\approx2.00\ \mathrm V`],
-    [8, r`\Delta U_{\%}=\frac{2.00}{230}\cdot100\approx0.87\%&lt;2\%`]
-  ], card(book + '6–7 · בדיקת מפל חד־מופעי בחתך שנבחר, 1.5 ממ״ר',
-    step('חוזרים לנוסחה עם החתך המעשי',
-      'לאחר שנבחר 1.5 ממ״ר מציבים אותו במכנה ומחשבים מחדש את המפל. אי אפשר להציג את מפל הגבול 4.6 וולט כאילו הוא המפל בחתך החדש.',
-      r`\Delta U\approx\frac{2\rho\ell P}{AU}`,
-      r`\Delta U\approx\frac{2\cdot100\cdot200}{58\cdot1.5\cdot230}`,
-      r`\Delta U\approx1.9990005\,\mathrm V`) +
-    step('ממירים לאחוזים ומשווים לנתון',
-      'מחלקים במתח המעגל וכופלים במאה. משתמשים בערך המלא לפני עיגול לתצוגה. התוצאה קטנה מן המגבלה של שני אחוזים.',
-      r`\Delta U_\%=100\frac{\Delta U}{230}`,
-      r`\Delta U_\%\approx0.869131\%<2\%`)));
 
   // Q9 daily-energy derivations are followed by the reform-specific 06:00–16:00 calculation.
   add([

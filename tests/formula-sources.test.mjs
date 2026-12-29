@@ -101,7 +101,7 @@ for (const [year, paperName, counts, examples] of [
     ['טבלה 90.6','מאמץ כפיפה','עכבת השנאי','צמוד הזרם','במרחק הנגדי','הזרם הקיבולי','גבול החימום','החזקה השלישית']],
   [2023,'summer-a',[30,22,56,33,36,99,67,36],
     ['ניסוי קצר','רוחב המשולש','צפיפות זרם אחידה','משפט מילמן','חוצה הזווית','טבלה 90.4','שיקוף עכבה','שורש שלישי']],
-  [2023,'summer-b',[45,46,38,22,18,28,38,23],
+  [2023,'summer-b',[45,46,38,22,18,28,45,23],
     ['זרם נקוב','שעות הטעינה','המרחק הנגדי','צמוד הזרם','שיקוף','טבלה 5','חצי מחזור','הקוסינוס הרביעי']],
   [2024,'spring-a',[27,20,64,55,42,45,84,42,21],
     ['זרם נקוב','יחס ליפופים','הכפלת מתח','צפיפות זרם','משוואת הצומת','סליל הכיבוי','טבלה 90.6','שיקוף עכבה','הזווית נמדדת']],
@@ -115,19 +115,19 @@ for (const [year, paperName, counts, examples] of [
     ['האלקטרודה','תקנה 8(א)','צמוד הזרם','המקשר','זמן ניצול השיא','השורש השלילי','מתח תבנין','חוצה הזווית','החזקה השלישית']],
   [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
-  [2025,'spring-a-reform',[9,44,38,35,37,65,29,28,27],
+  [2025,'spring-a-reform',[9,44,38,35,37,65,29,34,27],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מילמן','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
-  [2025,'spring-a',[12,49,33,35,20,30,17,22,21],
+  [2025,'spring-a',[12,49,33,35,20,30,17,29,21],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
   [2026,'summer-b',[38,20,143,36,25,82,11,14],
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
-  [2026,'summer-a',[26,34,18,30,24,106,31,5],
+  [2026,'summer-a',[26,52,18,30,24,106,31,5],
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
   [2026,'spring-b',[27,20,31,18,33,19,32,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[71,87,28,28,58,27,13,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
-  [2025,'summer-b',[16,16,27,22,25,41,36,27],
+  [2025,'summer-b',[16,16,27,22,25,48,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
   [2025,'summer-a',[26,20,10,40,25,35,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
@@ -798,7 +798,7 @@ test('Summer B 2023 separates fuse and breaker cases and checks the half-cycle c
   assert.match(summer23BHelp(6,23),/לדוגמה בלבד/);
   const delta=(90-89.535529)*Math.PI/180;
   const current=-Math.SQRT2*59.74553*Math.sin(delta)*(1+Math.exp(-.01/.392649));
-  assert.ok(summer23BHelp(7,37).includes(current.toFixed(5)));
+  assert.ok(summer23BHelp(7,44).includes(current.toFixed(5)));
   const L=20.19501975, E=d=>900000/(100+d*d)**2;
   assert.ok(Math.abs(2*E(L/2)+E(1.5*L)-45)<1e-6);
   assert.ok(summer23BHelp(8,17).includes((E(7.5)+2*E(Math.hypot(7.5,L))).toFixed(2)));
@@ -979,7 +979,7 @@ test('Spring B 2023 checks cable limits, thermal area, ring, neutral current, lo
 
 const spring23A=JSON.parse(readFileSync(new URL('../content/exams/2023/spring-a.json',import.meta.url)));
 test('each 2023 equation has a derivation in its own question, including repeated substitutions',()=>{
-  for (const [name,total,distinct] of [['summer-b',258,114],['summer-a',379,151],['spring-b',195,91],['spring-a',265,108]]) {
+  for (const [name,total,distinct] of [['summer-b',265,115],['summer-a',379,151],['spring-b',195,91],['spring-a',265,108]]) {
     const questions=JSON.parse(readFileSync(new URL('../content/exams/2023/'+name+'.json',import.meta.url)));
     const proofs=new Set();
     let count=0;
@@ -1247,13 +1247,34 @@ test('Summer A 2022 checks the three light contributions and the two-feed phasor
   has22A(2,Math.hypot(400-root*(r*a-x*b),root*(r*b+x*a)),2);
 });
 
-test('Summer A 2022 derives source and transformer by Ohm’s law before the compact forms',()=>{
+test('2022 transformer solutions start from the February booklet, page 12',()=>{
+  const z=raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`;
+  const x=raw`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`;
+  for(const [paper,n,uk,u,sn] of [
+    ['spring-a',5,8.8,6900,6000000],['spring-b',7,8.8,3600,6000000],
+    ['summer-a',3,4.4,400,400],['summer-a',7,6,400,800000],
+    ['summer-b',3,11,36000,55000000],['summer-b',6,4,400,630000]
+  ]){
+    const id='2022-'+paper+'-'+n;
+    const source=JSON.parse(readFileSync(new URL('../content/exams/2022/'+paper+'.json',import.meta.url)))[n-1].solution;
+    const index=source.indexOf(z);
+    assert.ok(index>=0 && source.indexOf(x)>index,id);
+    const sub=source.slice(index,source.indexOf(x)).replaceAll('\\,','').replaceAll('6\\cdot10^6','6000000').replaceAll('55\\cdot10^6','55000000');
+    assert.ok(sub.includes('{'+uk+'\\cdot'+u+'^2}{100\\cdot'+sn+'}'),id);
+    const proof=formulaHelp(z,id);
+    assert.match(proof,/פברואר 2026, עמ׳ 12/);
+    assert.ok(proof.includes(z),id);
+  }
+});
+
+test('Summer A 2022 maps the paper’s active component before combining the two impedances',()=>{
   const s=summer22A[2].solution;
-  for (const sequence of [['I_{kA}=','U_{A,\\phi}=','X_s\\simeq','X_s=\\frac'],
-    ['I_n=\\frac','U_{k,\\phi}=','|Z_T|=','R_T=','X_T=','Z_T=\\frac']]) {
+  for (const sequence of [['X_s=\\frac','I_{kA}=','U_{A,\\phi}=','X_s\\simeq'],
+    ['Z_{TR}=\\frac','4.4\\cdot400^2','R_{TR}=\\frac','1.2\\cdot400^2','X_{TR}=\\sqrt','Z_{TR}=R_{TR}+jX_{TR}','4.8+j16.93281']]) {
     const positions=sequence.map(t=>s.indexOf(t));
     assert.ok(positions.every((p,i)=>p>=0 && (!i || p>positions[i-1])),sequence);
   }
+  assert.doesNotMatch(s,/הנוסחה המרוכזת של הנוסחאון/);
   const u=400/Math.sqrt(3),i=400000/(Math.sqrt(3)*400);
   const z=1000*.044*u/i,rt=1000*.012*u/i;
   const xs=(24/Math.sqrt(3))/(400/(Math.sqrt(3)*24));
