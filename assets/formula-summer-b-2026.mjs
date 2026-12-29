@@ -1,4 +1,4 @@
-import { addSummerB26Networks } from './formula-summer-b-2026-networks.mjs';
+import { addSummerB26Networks } from './formula-summer-b-2026-networks.mjs?v=ring26';
 import { addSummerB26LightingEconomics } from './formula-summer-b-2026-lighting-economics.mjs';
 
 // Exact question/equation pairs serve both the formula window and reading pages.

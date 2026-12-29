@@ -54,10 +54,48 @@ test('the hall has 50 general fixtures, then two extras, and the unlabelled curv
   assert.match(items(2)[3].intro,/יחידת הסולם חסרה/);
 });
 
-test('the added AC leg reverses BC, while opening SW isolates G2 but leaves both paths from A to C',()=>{
+test('ring diagrams keep the opposite lengths, full segment drops and four unrounded losses',()=>{
+  const groups=items(3);
+  assert.deepEqual(groups.map(g=>g.states.length),[3,3,3,3]);
+  assert.match(groups[0].book,/עמ׳ 20.*עמ׳ 8/);
+  assert.match(groups[1].book,/עמ׳ 6 סעיף 2\.1.*13.*עמ׳ 9 סעיף 2\.2/);
+  assert.doesNotMatch(JSON.stringify(groups),/g_(?:\{)?(?:F|35|50)|מקדם מפל/);
+  assert.match(art(3,0,2),/50 \+ 35 \+ 85 = 170 m/);
+  const pf=.85,b=40000/(Math.sqrt(3)*400*pf),c=100,d=30000/(Math.sqrt(3)*400);
+  const ab=(b*170+c*120+d*85)/255,bc=ab-b,dc=c-bc,ad=d+dc;
+  const segments=[[ab,85],[bc,50],[ad,85],[dc,35]];
+  const drop=(i,l)=>Math.sqrt(3)*i*(l/(58*35)*pf+.3*l/1000*Math.sqrt(1-pf**2));
+  for(const j of [0,1]){
+    const path=art(3,1,j);
+    assert.match(path,/ΔU = √3 · I · \(Rʟ · cosφ \+ Xʟ · sinφ\)/);
+    const volts=segments.slice(j*2,j*2+2).map(([i,l])=>drop(i,l));
+    for(const v of volts)assert.ok(path.includes(v.toFixed(2)+' V'));
+    assert.ok(path.includes((volts[0]+volts[1]).toFixed(2)));
+  }
+  const losses=segments.map(([i,l])=>3*i*i*l/(58*35));
+  const watts=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' W';
+  for(const p of [...losses,losses.reduce((a,b)=>a+b)])assert.ok(art(3,1,2).includes(watts(p)));
+  assert.match(art(3,1,2),/3\.108 kW/);
+
+  // Equate the drops at the two ends of AC, keeping BC signed.
+  const constant=(85*ab+50*bc).toFixed(6);
+  for(const j of [0,1])assert.ok(art(3,3,j).includes(constant));
+  const viaB=x=>drop(ab-120*x/255,85)+drop(bc-120*x/255,50);
+  const x=viaB(0)/(drop(1,65)+viaB(0)-viaB(1));
+  assert.ok(Math.abs(drop(x,65)-viaB(x))<1e-10);
+  assert.ok(art(3,3,1).includes(x.toFixed(3)+' A'));
+  const abNew=ab-120*x/255,bcNew=abNew-b,adNew=d+c-x-bcNew;
+  assert.ok(bcNew<0 && art(3,3,2).includes((-bcNew).toFixed(3)+' A'));
+  for(const i of [abNew,x,-bcNew,adNew,adNew-d])assert.ok(art(3,2,1).includes(i.toFixed(2)));
+  const drops=[drop(abNew,85),drop(x,65),drop(adNew,85)];
+  assert.equal(Math.max(...drops),drops[0]);
+  for(const v of drops)assert.ok(art(3,2,2).includes(v.toFixed(2)));
   assert.match(art(3,2,0),/translate\(119 146\) rotate\(33\)/);
   assert.match(art(3,2,1),/translate\(119 146\) rotate\(213\)/);
   assert.match(art(3,2,1),/M180 28V186/);
+});
+
+test('opening SW isolates G2 but leaves both paths from A to C',()=>{
   const detour=art(4,0,1);
   assert.match(detour,/M57 68H235L161 163/);
   assert.match(detour,/M252 68L277 46/);

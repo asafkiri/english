@@ -15,7 +15,7 @@ import * as mixed from '../assets/podcast/s26/mixed-summer-b.mjs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
 const lessons=JSON.parse(read('content/catalog.json')).examLessons;
-for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,879.641],[4,short,816.019],[5,payback,1255.178],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,1016.920],[4,short,816.019],[5,payback,1255.178],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
  test('Summer B 2026 · recorded walkthrough '+n,()=>{
   const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
   const {original,solution}=bank[n-1];
@@ -74,7 +74,7 @@ test('Summer B narration keeps the positive shunt and distinguishes the two pola
 
 test('ring reversal and signed instantaneous current remain synced with their narration',()=>{
  const at=(track,t)=>track.rows.findLast(row=>row[0]<=t);
- assert.equal(at(ring,747)[1],'neg');
+ assert.equal(at(ring,904)[1],'neg');
  assert.match(ring.draw('neg',60,[],{}),/1.491 A/);
  assert.match(ring.draw('neg',60,[],{}),/85.727 A/);
  assert.equal(at(short,530)[1],'instant');
@@ -179,4 +179,24 @@ test('Summer B Q6 uses each board current once with the matching equivalent line
  assert.equal(at(685)[1],'quiz');
  assert.equal(at(685)[4],'25');
  assert.equal(at(690)[4],at(407)[4]);
+});
+
+test('Summer B Q3 · narrated substitutions stay tied to the booklet and the corresponding branch',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const id='2026-summer-b-3';
+ assert.equal(lessons.find(l=>l.id===id).revision,2);
+ const lines=[...bank[2].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
+ const at=t=>ring.rows.findLast(row=>row[0]<=t);
+ assert.equal(lines[at(510)[4]],String.raw`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`);
+ for(const [t,segment,current] of [[555,'AB','106.774954'],[566,'BC','38.851393'],[590,'AD','104.449877'],[593,'DC','61.148607'],[925,'D','59.064995'],[932,'C','85.726999'],[938,'B','66.432837']]){
+  const [,key,,,range]=at(t);
+  const reference=bookletStep(id,key);
+  assert.equal(reference.page,6);
+  assert.equal(reference.tex,lines[at(510)[4]]);
+  const line=lines[range.split(':')[0]];
+  assert.ok(line.includes('U_{'+segment+'}')&&line.includes(current),key);
+ }
+ assert.doesNotMatch(ring.draw(at(114)[1],60,[],{}),/stroke-dashoffset/);
+ assert.doesNotMatch(ring.draw(at(891)[1],60,[],{}),/rotate\(180\)/);
+ assert.match(ring.draw(at(898)[1],60,[],{}),/rotate\(180\)/);
 });

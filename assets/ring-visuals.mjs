@@ -1,4 +1,4 @@
-import {summerB26} from './concepts-summer-b-2026.mjs?v=ring3';
+import {summerB26} from './concepts-summer-b-2026.mjs?v=ring26';
 import {svg,wire,box,t,dot,ink,muted,green,blue,red,mint,pale,dash,tag,vec,arrow,bars} from './concepts-summer-2026.mjs';
 
 // Original page coordinates (1039 × 1227). Trace only the relevant part of
@@ -9,7 +9,7 @@ const back='Q674 993 720 940C807 819 693 702 500 702';
 const right='M573 1014'+back;
 const ac='M500 702L573 1014';
 const trace=(d,c=blue,w=4)=>wire(d,c,w,'class="en-line" pathLength="1"');
-const scans={
+export const scans={
   scanRing:[[ringCrop,[235,1001,84,42],[485,1074,76,45],[732,1003,90,45]]],
   scanSource:[[[276,43,506,61],[324,54,212,44]],[[644,106,379,52],[698,112,141,38]]],
   scanB:[[[212,900,248,170],[234,1005,81,40]]],
@@ -60,14 +60,17 @@ const partsBar=a=>box(23,34,314,38,pale,blue,3)+box(23,34,314*a/100,38,mint,gree
   t(23+157*a/100,59,a+' A',green);
 const atan=31.79*Math.PI/180;
 const legDrops={dropAB:['AB','106.775 A','85 m'],dropBC:['BC','38.851 A','50 m'],
+  dropAD:['AD','104.450 A','85 m'],dropDC:['DC','61.149 A','35 m'],
+  wideAB:['AB','7.09 V','106.775 A'],wideBC:['BC','1.52 V','38.851 A'],
+  wideAD:['AD','6.94 V','104.450 A'],wideDC:['DC','1.67 V','61.149 A'],
   heatAB:['AB','1,432 W','85 m'],heatBC:['BC','112 W','50 m'],heatAD:['AD','1,370 W','85 m'],heatDC:['DC','193 W','35 m'],
   toB:['AB','5.64 V','66.433 A'],toC:['AC','5.57 V','85.727 A'],toD:['AD','5.02 V','59.065 A']};
-function diagram(view,label){
+export function diagram(view,label){
   const frame=(h,art)=>svg(h,label,art);
   if(legDrops[view]){
     const [key,value,caption]=legDrops[view];
-    const heat=view.startsWith('heat'),after=view.startsWith('to');
-    return frame(250,ring([[key,value,heat?red:after?green:blue]],key+'  ·  '+caption,after));
+    const heat=view.startsWith('heat'),after=view.startsWith('to'),wide=view.startsWith('wide');
+    return frame(250,ring([[key,value,heat?red:after?green:blue]],key+'  ·  '+caption+(wide?'  ·  50 mm²':''),after));
   }
   switch(view){
     case 'powerB':return frame(109,tag(12,20,96,'40 kW')+vec(114,37,218,37)+tag(229,20,119,'67.924 A',green)+
@@ -98,7 +101,7 @@ function diagram(view,label){
     case 'nodeD':return frame(187,node('D','104.450 A','43.301 A','61.149 A'));
     case 'resistance':return frame(173,box(42,65,235,36,'#ffe4c6','#99511f',4)+
       wire('M42 49V37H277V49',muted)+t(158,27,'85 m')+wire('M277 83H309V125',blue)+t(302,146,'35 mm²',blue)+t(155,139,'R ≈ 0.04187 Ω',green));
-    case 'reactance':return frame(144,lengthScale(.001,'1 m  →  0.0003 Ω',blue)+t(180,77,'0.3 Ω'));
+    case 'reactance':return frame(144,lengthScale(.085,'85 m  →  0.085 km',blue)+t(180,77,'0.3 Ω'));
     case 'impedance':return frame(144,lengthScale(.085,'85 m  →  0.0255 Ω',green)+t(180,77,'0.3 Ω'));
     case 'sine':return frame(182,wire('M46 31H245V154Z',muted,2)+wire('M232 31V44H245',muted,1.5)+
       trace('M46 31H245')+trace('M245 31V154',green)+wire('M106 31A60 60 0 0 1 97 63',red,2)+
@@ -116,11 +119,9 @@ function diagram(view,label){
       return `<circle cx="${x}" cy="63" r="${41*Math.sqrt(n/35)}" fill="#ffe0bb" stroke="#a65f2b" stroke-width="2"/>`+
         t(x,68,n+' mm²')+t(x,148,i?'0.02931 Ω':'0.04187 Ω',i?green:blue);
     }).join(''));
-    case 'factor':return frame(136,tag(12,20,100,'I',blue)+t(127,42,'×')+tag(141,20,79,'ℓ',blue)+
-      t(234,42,'×')+tag(250,20,98,'g',green)+wire('M12 66V78H220V66M250 66V78H348V66',muted)+
-      t(116,104,'משתנים בכל קטע',blue)+t(299,104,'קבוע לקו',green));
-    case 'moment':return frame(228,ring([['AB','85 × 106.775'],['BC','50 × 38.851']],''));
-    case 'factor35':case 'factor50':return frame(143,bars([['35 mm²',11.01],...(view==='factor50'?[['50 mm²',8.61]]:[])],12)+t(180,126,'מפל מתח בוולט'));
+    case 'viaB50':return frame(250,ring([['AB','7.09 V'],['BC','1.52 V']],'50 mm²  ·  A → B → C'));
+    case 'viaD50':return frame(250,ring([['AD','6.94 V',green],['DC','1.67 V',green]],'50 mm²  ·  A → D → C'));
+    case 'wideResult':return frame(143,bars([['35 mm²',11.01],['50 mm²',8.61]],12)+t(180,126,'מפל מתח מרבי בוולט'));
     case 'residual':return frame(250,ring([['AC','x',red],['BC',''],['DC','',green]],'100 A − x',true));
     case 'substitute':return frame(178,rail+trace('M189 76H333',green,5)+along(189,80,189,127,blue)+t(189,158,'100 − x',blue)+t(265,129,'120 m',green));
     case 'split':return frame(137,box(22,30,316,41,pale,blue,2)+box(229,30,109,41,'#ffeadc',red,2)+
@@ -128,7 +129,20 @@ function diagram(view,label){
     case 'bcPrime':return frame(187,node('B','I′AB','67.924 A','I′BC'));
     case 'direct':return frame(250,ring([['AC','65 m',red]],'A → C',true));
     case 'detour':return frame(250,ring([['AB','85 m'],['BC','50 m']],'A → B → C',true));
-    case 'same':return frame(250,ring([['AB','85 m'],['BC','50 m'],['AC','65 m',red]],'ΔUAC = ΔUAB + ΔUBC',true));
+    case 'same':return frame(250,ring([['AB','85 m'],['BC','50 m'],['AC','65 m',red]],'ΔUAC = ΔU′AB + ΔU′BC',true));
+    case 'lineData':return frame(189,
+      t(70,25,'קטע')+t(180,25,'אורך עבור R',blue)+t(290,25,'אורך עבור X',green)+
+      [['AC',65],['AB',85],['BC',50]].map(([leg,m],i)=>{
+        const y=58+50*i;
+        return t(70,y+5,leg)+tag(129,y-17,102,m+' m',blue)+tag(239,y-17,102,(m/1000).toFixed(3)+' km',green);
+      }).join(''));
+    case 'cancel':return frame(170,
+      t(180,24,'אותם נתוני מוליך לכל מטר')+
+      [[65,red],[85,blue],[50,green]].map(([m,c],i)=>{
+        const y=48+42*i;
+        return t(34,y+5,['AC','AB','BC'][i],c)+
+          trace('M64 '+y+'h'+(m*2.4),c,5)+t(314,y+5,m+' m',c);
+      }).join(''));
     case 'expand':return frame(250,ring([['AB','85 × I′AB'],['BC','50 × I′BC'],['AC','65x',red]],'65x = 85 I′AB + 50 I′BC',true));
     case 'numbers':return frame(164,bars([['AB',9075.87],['BC',1942.57]],9100)+t(180,140,'11,018.44 A·m',green));
     case 'unknowns':return frame(148,tag(28,24,187,'85 m',blue)+tag(215,24,110,'50 m',green)+wire('M28 69V84H325V69')+t(177,114,'135 × (120 / 255) x'));
