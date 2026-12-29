@@ -351,3 +351,35 @@ test('65 HP star-delta feeder keeps the terminal fault multiple and starting cur
   assert.ok(cards.winding.label.includes((amps/Math.sqrt(3)).toFixed(2)));
   for (const a of [6.5*amps,6.5*amps/3]) assert.ok(cards.start.label.includes(a.toFixed(1)));
 });
+
+test('reform hospital source cards follow the total current, parallel impedance and switching times',()=>{
+  const {resolve,cards}=guideFor('2025-spring-b-reform-4');
+  assert.match(cards.ib.source,/עמ׳ 20/);
+  assert.match(cards.drop.source,/עמ׳ 6 · סעיף 2\.1/);
+  for (const [id,values] of Object.entries({
+    sum:['125.6449367','303.79962'],angle:['0.91046855','0.41357832'],ib:['438.49698','438.50'],
+    pair:['390.64'],split:['146.17'],size:['148.96','446.88'],trip:['647.976','743.44'],
+    rx:['0.01389474','0.0048','0.00463158','0.0016'],drop:['3.7053166','3.71','0.926329','0.93','396.29'],
+    area:['0.00505773','86.996'],alt:['250.63','512.715','512.72','0.00366667','3.03808','3.04','0.76']
+  })) for (const value of values) {
+    assert.equal(resolve(value,0,{math:true}),id,value);
+    assert.ok(cards[id].lines.some(line=>line.includes(value)),value);
+  }
+  for (const id of ['drop','area','alt']) {
+    assert.ok(cards[id].lines.includes('ΔU = √3 × I × (RL × cos φ + XL × sin φ)'));
+    assert.doesNotMatch(cards[id].lines.join(' '),/PR|QX|P × R/);
+  }
+  assert.equal(resolve('3',0,{math:true,root:true}),'root');
+  assert.equal(resolve('3',0,{math:true,text:'438.49698 / 3'}),'split');
+  assert.equal(resolve('257',0,{math:true,text:'2 × 257 × 0.95 × 0.80'}),'pair');
+  assert.equal(resolve('257',0,{math:true,text:'3 × 257 × 0.95 × 0.70'}),'alt');
+  assert.equal(resolve('120',0),'alt');
+  for (const value of ['30','0.6','0.2','1.0','120','240']) assert.equal(resolve(value,4),'timing');
+  assert.equal(resolve('100',3,{text:'MCCB 100 A'}),'isolation');
+  assert.equal(resolve('100',0,{math:true}),'limit');
+  assert.equal(resolve('100',0,{cell:'100',text:'בתי תקע 100 × 3.6'}),'row6');
+  const regular=guideFor('2025-spring-b-4');
+  assert.equal(regular.resolve('0.00463158',0),undefined);
+  assert.equal(regular.resolve('4.05',0),'alt');
+  assert.match(regular.cards.drop.lines[0],/P × R/);
+});

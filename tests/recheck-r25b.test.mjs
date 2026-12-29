@@ -36,11 +36,12 @@ test('Reform 2025 B · segment direction, delayed drop calculation and the corre
 });
 test('Reform 2025 B · voltage drop, density and capacitor branches stay on the current step',async()=>{
  const four=await at(4),six=await at(6),nine=await at(9);
- assert.match(four(203),/Q הוא ההספק ההיגבי/);
- for (const t of [519,567,577]){
-  assert.match(four(t),/P R \/ U/);
-  assert.doesNotMatch(four(t),/446\.88/);
+ assert.match(four(169),/Q הוא ההספק ההיגבי/);
+ for(const t of [555.5,566,572,606,610]){
+  assert.doesNotMatch(four(t),/P R \/ U|Q X \/ U|446\.88/);
  }
+ assert.match(four(606),/438\.50/);
+ assert.match(four(617),/0\.93%/);
  for (const t of [341,370])assert.doesNotMatch(six(t),/45\.06|33\.36|21\.82/);
  assert.match(six(397),/45\.06/);
  assert.doesNotMatch(nine(654),/1097\.30/);

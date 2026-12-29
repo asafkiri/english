@@ -22,7 +22,7 @@ import { springB26Proofs } from './formula-spring-b-2026.mjs?v=booklet1';
 import { spring26Proofs } from './formula-spring-a-2026.mjs?v=cd26';
 import { summerBProofs } from './formula-summer-b-2025.mjs?v=max1';
 import { summerAProofs } from "./formula-summer-a-2025.mjs?v=a25";
-import { springBProofs } from './formula-spring-b-2025.mjs?v=hp736';
+import { springBProofs } from './formula-spring-b-2025.mjs?v=or4';
 import { enableFormulaWindows } from './formula-window.mjs';
 
 // Reviewed derivations only. The same steps serve the app and the no-JS reading pages.
@@ -36,17 +36,16 @@ const more = (title, body) => '<details class="formula-more"><summary>'+title+'<
 const card = (source, steps, extra='') => '<div class="formula-proof"><div class="formula-ref">'+source+'</div><ol>'+steps+'</ol>'+extra+'</div>';
 
 function voltageDrop(id) {
-  const example = id===regular || id===reform;
-  const alt = id===reform;
-  const n = alt ? 3 : 4;
+  const example = id===regular;
+  const n = 4;
   const divisor = example ? n+raw`\cdot ` : '';
   const numbers = !example ? '' : step('בודקים את שני החלקים בשאלה',
     'המתח בין המופעים הוא 400 וולט. מציבים הספק פעיל בוואט והספק תגובתי בוואר. בחישוב ההתנגדות וההיגב כבר הבאנו בחשבון את '+n+' הכבלים במקביל, ולכן משתמשים בהספק של כל הקו. הערכים של ההתנגדות וההיגב מבוססים על הנחות הדוגמה. שומרים את כל הספרות עד לסיום החישוב.',
-    raw`R=\frac{0.022\cdot `+(alt?'60':'80')+'}{'+n+raw`\cdot95}\approx0.004632\,\Omega`,
+    raw`R=\frac{0.022\cdot 80}{`+n+raw`\cdot95}\approx0.004632\,\Omega`,
     raw`X=0.0016\,\Omega`,
-    alt ? raw`\Delta U_a=\frac{276600\,R}{400}\approx3.2027\,V` : raw`\Delta U_a=\frac{276200\,R}{400}\approx3.1981\,V`,
-    alt ? raw`\Delta U_r=\frac{125645\,X}{400}\approx0.5026\,V` : raw`\Delta U_r=\frac{126371\,X}{400}\approx0.5055\,V`,
-    alt ? raw`\Delta U\approx3.7053\,V\approx3.71\,V` : raw`\Delta U\approx3.7036\,V\approx3.704\,V`);
+    raw`\Delta U_a=\frac{276200\,R}{400}\approx3.1981\,V`,
+    raw`\Delta U_r=\frac{126371\,X}{400}\approx0.5055\,V`,
+    raw`\Delta U\approx3.7036\,V\approx3.704\,V`);
   return card(book+'7 · ״מפל מתח בוולטים״ · תלת־פאזית · הספקי קטעים',
     step('קוראים את שתי העמודות באותה שורה',
       'בעמודה האקטיבית משתמשים בהספק הפעיל ובהתנגדות. בעמודה הריאקטיבית משתמשים בהספק התגובתי ובהיגב. מעל הטבלה כתוב שמחברים את שני המפלים.',
@@ -164,7 +163,9 @@ function proof(tex,id) {
   const k=key(tex);
   const reviewed = springB.get(id)?.get(k) ?? summerA.get(id)?.get(k) ?? summerB.get(id)?.get(k) ?? spring26.get(id)?.get(k) ?? springB26.get(id)?.get(k) ?? summerA26.get(id)?.get(k) ?? summerB26.get(id)?.get(k) ?? springA25.get(id)?.get(k) ?? springA25Reform.get(id)?.get(k) ?? summerB24Reform.get(id)?.get(k) ?? summerB24.get(id)?.get(k) ?? summerAR24.get(id)?.get(k) ?? summerA24.get(id)?.get(k) ?? springB24.get(id)?.get(k) ?? springA24.get(id)?.get(k) ?? summerB23.get(id)?.get(k) ?? summerA23.get(id)?.get(k) ?? springB23.get(id)?.get(k) ?? springA23.get(id)?.get(k) ?? summerB22.get(id)?.get(k) ?? summerA22.get(id)?.get(k) ?? springB22.get(id)?.get(k) ?? springA22.get(id)?.get(k) ?? springB21.get(id)?.get(k) ?? summerA18.get(id)?.get(k);
   if (reviewed) return reviewed;
-  const local=id===regular || id===reform;
+  // The 60 m reform feeder uses only its own reviewed Knapp steps.
+  if (id===reform) return '';
+  const local=id===regular;
   if (/^\\DeltaU(?:_\{(?:AB|CD)\})?(?:\\approx|\\simeq|=)\\frac\{P(?:_\{AB\})?R\+Q(?:_\{AB\})?X\}\{U(?:_[Ln])?\}$/.test(k)) return voltageDrop(id);
   if (/^P=nP_(?:1|u|\{(?:unit|\\rmunit)\})k$/.test(k)) return load;
   if (/^Q=P\\tan(?:\(\\cos\^\{-1\}(?:\\mathrm\{PF\}|c|\\cos\\varphi)\)|\\varphi)$/.test(k)) return reactive;
@@ -177,7 +178,7 @@ function proof(tex,id) {
   if (k.startsWith(raw`P=nP_{\rmunit}k=`)) return load;
   if (k==='S=P+jQ' || k===raw`S=\sqrt{P_\Sigma^2+Q_\Sigma^2}`) return power;
   if (k.startsWith(raw`I_b=\frac{S}{\sqrt3U}=`)) return current;
-  if ((k.startsWith('I_{z,') && k.includes(raw`\frac{I_n}`)) || k.startsWith(raw`I_z^\prime=n`) || (id===reform && k.startsWith(raw`I_z^\prime=3224`))) return cable(id);
+  if ((k.startsWith('I_{z,') && k.includes(raw`\frac{I_n}`)) || k.startsWith(raw`I_z^\prime=n`)) return cable(id);
   if (k.startsWith('I_2=1.3I_n')) return trip;
   if (k.startsWith(raw`\DeltaU_{\rmlimit}`) || /^\\DeltaU_\{\\%\}=/.test(k)) return percent;
   if (k.startsWith(raw`R=\frac{\rho`)) return resistance;

@@ -73,3 +73,13 @@
   .seo-page .card { box-shadow: none; }
 }
 .seo-page .katex > math { direction:ltr; unicode-bidi:isolate; }
+@container (max-width: 34rem) {
+  .seo-page .bank-exercise:has(a[href$="/2025/spring-b-reform/4?lesson=1"]) .worked-substitution:not(:has(.worked-zoom input:checked)) .formula-row > .formula-trigger .katex-display > .katex > .katex-html {
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+@media (max-width:420px) {
+  .seo-page .bank-exercise:has(a[href$="/2025/spring-b-reform/4?lesson=1"]) .worked-check > .worked-substitution { margin-inline: 0; }
+}

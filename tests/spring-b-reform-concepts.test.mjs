@@ -17,7 +17,7 @@ test('97162 attaches every explanation once in the solution and the reading page
     const html=withConcepts(solution,key(n));
     const published=read('exams/2025/spring-b-reform/'+n+'/index.html');
     const anchors=[...solution.matchAll(/<(p|h4)>([\s\S]*?)<\/\1>/g)];
-    assert.equal(items(n).length,[3,3,5,3,3,4,2,4,3][n-1]);
+    assert.equal(items(n).length,[3,3,5,4,3,4,2,4,3][n-1]);
     assert.equal(html.split('class="concept-slot"').length-1,items(n).length);
     assert.equal(withConcepts(solution+solution,key(n)),solution+solution);
     const shortcut={3:'TN-C-S',4:'IT',5:'EB'}[n];
@@ -39,7 +39,27 @@ test('97162 attaches every explanation once in the solution and the reading page
       }
     }
   }
-  assert.equal(states,70);
+  assert.equal(states,74);
+});
+
+test('97162 Q4 pairs the full load current with the impedance of three parallel cables in Knapp’s formula',()=>{
+  const {states,book,check}=items(4).find(item=>item.at.includes('קנאפ'));
+  const [paths,line,drop,limit]=states.map(s=>s.art.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '));
+  const rows=[[12,.95],[50,.95],[7,1],[75,.87],[66,.9],[30.6,.85],[36,.95]];
+  const p=rows.reduce((s,[kw])=>s+kw,0), q=rows.reduce((s,[kw,pf])=>s+kw*Math.tan(Math.acos(pf)),0);
+  const s=Math.hypot(p,q), i=s*1000/(Math.sqrt(3)*400);
+  const r=.022*60/95/3, x=.08*.060/3;
+  const resistive=Math.sqrt(3)*i*r*p/s, reactive=Math.sqrt(3)*i*x*q/s;
+  const volts=resistive+reactive;
+  assert.equal(paths.split((i/3).toFixed(2)+' A').length-1,3);
+  assert.ok(line.includes(i.toFixed(2)+' A'));
+  for(const value of ['R₁ / 3','X₁ / 3',r.toFixed(8)+' Ω',x.toFixed(6)+' Ω'])assert.ok(line.includes(value),value);
+  assert.match(drop,/ΔU = √3 · I · \(R L · cos φ \+ X L · sin φ\)/);
+  for(const value of [i.toFixed(5),r.toFixed(8),(p/s).toFixed(8),x.toFixed(6),(q/s).toFixed(8)])assert.ok(drop.includes(value),value);
+  for(const v of [resistive,reactive,volts])assert.ok(drop.includes(v.toFixed(5)+' V'),v);
+  assert.ok(limit.includes((volts/400*100).toFixed(2)+'% &lt; 1%'));
+  assert.match(book,/פברואר 2026.*עמ׳ 6.*2\.1.*תלת־מופעית/);
+  assert.match(check.answer,/שליש מהמפל.*438\.50/);
 });
 
 test('the assumed PEN and the single bond stay connected in both supply views',()=>{
