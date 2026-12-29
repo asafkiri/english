@@ -136,7 +136,7 @@ link('2026-summer-b-8','formula sub max',16,discharge,'מתח הסיום המס�
 link('2025-summer-b-5','rated',16,r`Q'_C=Q_C\left(\frac{U'}{U_n}\right)^2`,'נתון ההספק הדרוש במתח העבודה. מבודדים את ההספק הנקוב ולכן הופכים את היחס בריבוע.');
 link('2026-summer-a-1','ratio over',16,r`Q_C=3U_{ph}^2\,\omega C`,'לאותו קיבול ותדר, היחס בין ההספקים הוא ריבוע היחס בין המתחים על כל קבל.');
 const compensation=r`Q_C=P(\tan\varphi_1-\tan\varphi_2)`;
-for(const [id,cue] of [['2025-summer-b-5','cap'],['2026-summer-a-1','target compensation'],['2026-summer-b-6','target']]){
+for(const [id,cue] of [['2025-summer-b-5','cap'],['2026-summer-a-1','target compensation']]){
  link(id,cue,16,compensation,'1 מסמן את המצב הקיים ו־2 את הרצוי. ההספק הפעיל כפול כל טנגנס נותן את ההספק התגובתי המתאים.');
 }
 link('2026-spring-b-8','314',16,r`I_C=\frac Q{\sqrt3\,U}`,'מציבים הספק תגובתי בוַאר ומתח שלוב בוולטים לקבלת זרם באמפר.');
@@ -190,7 +190,13 @@ link('2026-spring-b-1','497 514',8,r`I_0=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\
 link('2026-spring-a-3','phase-diff balance',8,r`I_0=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\,Z_\Sigma}`,'הנוסחאון נותן גודל מהמתח הגבוה לנמוך. בפתרון נבחר כיוון מ־A אל E והמתח הגבוה ב־E, ולכן התוצאה שלילית.');
 const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
 link('2025-summer-b-1','balanced drop',6,drop,'בדרך הפתרון מזניחים את היגב הקו. נשאר האיבר הכולל את ההתנגדות ואת קוסינוס הזווית.');
-link('2026-summer-b-6','separate dropA dropB dropC',6,drop,'מוציאים את האורך מחוץ לסוגריים. האות g מסמנת את התרומה למטר. כששני כבלים זהים במקביל משתמשים בזרם לכבל אחד.');
+const feeders='2026-summer-b-6';
+link(feeders,'target',16,r`Q_c=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'הזווית הראשונה מתאימה למקדם ההספק של המפעל לפני הפיצוי. את הזווית הרצויה מחשבים לפי היעד 0.93.');
+link(feeders,'dropA dropB dropC finalI',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · קנאפ לרשת תלת־מופעית. מציבים את זרם העבודה המלא של כל לוח. בקו C משתמשים בהתנגדות ובהיגב השקולים.');
+link(feeders,'rxA rxB rxC',8,r`R_\Sigma=\frac{\rho}{A}\sum l_i,\qquad X_\Sigma=X_0\sum l_i`,'מקטע אחד לכל כבל. לנתוני השאלה מציבים מרחק במטרים בהתנגדות ובקילומטרים בהיגב.');
+link(feeders,'equiv half',13,r`Z_l=R_l+jX_l`,'בשני כבלים זהים במקביל, ללא צימוד הדדי, שני רכיבי העכבה השקולה נחצים.');
+link(feeders,'qEach',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'משווים גדלים וכופלים בסינוס הזווית כדי למצוא את ההספק העיוור.');
+link(feeders,'stepCurrent',16,r`I_c=\frac{Q}{\sqrt3\cdot U}`,'הספק של דרגה אחת בוואר ומתח שלוב בוולט.');
 link('2026-spring-a-2','total-i',6,drop,'סעיף 2.1 · שורת הרשת התלת־מופעית. מציבים את הזרם הכולל ואת ההתנגדות וההיגב השקולים.');
 link('2026-summer-a-2','j',10,r`j=\frac{\Delta U_{a\%}\,U_n}{\sqrt3\,100\,\rho\sum(l_i\cos\varphi_i)}`,'מפל המתח הפעיל באחוזים כפול המתח הנקוב חלקי 100 נותן 11.314 וולט.');
 link('2026-spring-a-1','fmin',7,r`A=\frac{100\,\rho\sum P_i\,l_i}{\Delta U_{a\%}\,U_n^2}`,'שני אחוזים מ־400 וולט הם 8 וולט. לכן במכנה לאחר ההמרה נשארת המכפלה של 400 ב־8.');

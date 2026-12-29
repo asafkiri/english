@@ -1,4 +1,4 @@
-import {summerB26} from './concepts-summer-b-2026.mjs?v=ring3';
+import {summerB26} from './concepts-summer-b-2026.mjs?v=knapp6';
 import {svg,wire,box,t,dot,ink,muted,green,blue,red,mint,pale,dash,tag,vec,arrow,bars} from './concepts-summer-2026.mjs';
 
 const trace=(d,c=blue,w=3)=>wire(d,c,w,'class="en-line" pathLength="1"');
@@ -120,17 +120,17 @@ export function diagram(view,label,data){
     center(26,'לוח '+z.name+' · זרמים באמפר')+
     barsAt(25,[['Ib',z.ib,z.ib],['In',z.rating,z.rating]],z.rating*1.1,z.ib));
   if(view.startsWith('size'))return draw(213,label,
-    center(27,`${z.name}      Iz ≥ ${z.min} A`,blue)+grid([['F (mm²)','Iz (A)','I′z (A)'],...wires],wires.indexOf(z.selected)+1,1,40));
+    center(27,`${z.name}      Iz ≥ ${z.min} A`,blue)+grid([['A (mm²)','Iz (A)','I′z (A)'],...wires],wires.indexOf(z.selected)+1,1,40));
   if(view.startsWith('group')){
     const n=+view.at(-1);
     return draw(174,label,tray(n,n===5)+
       grid([['כבלים',3,4,5],['מקדם',...factors]],1,n-2,97));
   }
   if(view.startsWith('rx'))return draw(172,label,
-    center(23,z.name+'    ·    '+z.length+' m')+wire('M16 74H344',ink,2.5)+
+    center(23,z.name+'    ·    '+z.length+' m    ·    '+z.ib+' A')+wire('M16 74H344',ink,2.5)+
     box(64,56,88,36,pale,blue,2)+t(108,79,'R')+box(193,49,107,48,'white','none')+
     trace('M193 74a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0h3',green)+
-    t(248,43,'X',green)+t(102,127,(1000*z.length/(57*z.selected[0])).toFixed(3)+' mΩ',blue)+t(244,127,(z.length*.08).toFixed(2)+' mΩ',green)+
+    t(248,43,'X',green)+t(102,127,(1000*z.r).toFixed(3)+' mΩ',blue)+t(244,127,(1000*z.x).toFixed(2)+' mΩ',green)+
     center(158,'1 mΩ = 0.001 Ω',muted));
   switch(view){
     case 'path':return draw(192,label,tag(23,14,135,'A, C    ·    kW')+tag(202,14,135,'B    ·    kVA')+
@@ -141,19 +141,27 @@ export function diagram(view,label,data){
     case 'method':return draw(157,label,center(27,'שיטה י״ג · מגש לא מחורר')+
       grid([['בידוד','טבלה'],['70°C','70.5'],['90°C','90.5']],2,1,43));
     case 'temp':return draw(151,label,grid([['אוויר','70°C','90°C'],['30°C','1.06','1.04'],['35°C','1.00','1.00'],['40°C','0.93','0.95']],2,2));
-    case 'limit':return draw(162,label,grid([['F (mm²)','חד־מופעי','תלת־מופעי'],[185,486,407],[240,575,480],[300,665,553]],3,2));
+    case 'limit':return draw(162,label,grid([['A (mm²)','חד־מופעי','תלת־מופעי'],[185,486,407],[240,575,480],[300,665,553]],3,2));
     case 'required':return draw(161,label,tag(20,12,127,'Iz')+vec(151,29,208,29)+tag(218,12,120,'I′z',green)+
       t(180,69,'× 0.75',green)+tag(20,86,127,'Iz min',blue)+vec(208,103,156,103)+tag(218,86,120,'In / n')+center(144,'÷ 0.75',blue));
-    case 'perCable':case 'split':{
-      const b=boards[2],i=view==='split'?b.ib:b.rating;
+    case 'split':{
+      const b=boards[2];
+      return draw(196,label,center(22,b.ib+' A · '+b.length+' m',blue)+
+        trace('M19 81H74V54H287V108H74V81M287 81H341',ink)+dot(74,81)+dot(287,81)+
+        [54,108].map(y=>tag(124,y-17,112,'R₁ + jX₁',blue)).join('')+
+        arrow(56,81,0,green)+arrow(334,81,0,green)+
+        vec(180,128,180,145,green)+tag(55,151,250,'R₁ / 2 + jX₁ / 2',green));
+    }
+    case 'perCable':{
+      const i=boards[2].rating;
       return draw(165,label,tag(110,10,140,i+' A')+trace('M180 44V71H88V101M180 71H272V101',green)+dot(180,71)+
         [88,272].map(x=>arrow(x,101,90,green)+tag(x-75,112,150,(i/2)+' A',green)).join(''));
     }
     case 'margin':return draw(181,label,bars([['Ib',boards[0].ib,boards[0].ib],['In',200,200],['I′z',200.25,200.25]],210,200)+center(168,'200.25 − 200 = 0.25 A',green));
-    case 'trip':return draw(153,label,grid([['לוח','I₂ (A)','1.45 n I′z (A)'],...boards.map(b=>[b.name,1.3*b.rating,+(1.45*b.count*b.selected[2]).toFixed(3)])],-1));
+    case 'trip':return draw(153,label,grid([['לוח','I₂ (A)','1.45 n I′z (A)'],...boards.map(b=>[b.name,1.3*b.rating,+(1.45*b.count*b.selected[2]).toFixed(4)])],-1));
     case 'impedance':return draw(180,label,center(23,'אורך הקו · מטרים')+barsAt(14,boards.map(b=>[b.name,b.length,b.length]),60));
     case 'kapp':return draw(146,label,tag(12,10,118,'400 V')+vec(137,27,214,27)+tag(224,10,124,'400 − ΔU')+
-      trace('M16 72v9h328v-9')+box(17,94,173,37,pale,blue,2)+box(190,94,153,37,mint,green,2)+t(103,118,'√3 I R cos φ',blue)+t(265,118,'√3 I X sin φ',green));
+      trace('M16 72v9h328v-9')+box(17,94,173,37,pale,blue,2)+box(190,94,153,37,mint,green,2)+t(103,118,'√3 I Rʟ cos φ',blue)+t(265,118,'√3 I Xʟ sin φ',green));
     case 'watts':case 'vars':{
       const key=view==='watts'?'kw':'reactive',unit=key==='kw'?'kW':'kvar';
       return draw(185,label,bars(boards.map(b=>[b.name,b[key],b[key]]),Math.max(...boards.map(b=>+b[key])))+

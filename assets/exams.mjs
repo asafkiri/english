@@ -1,7 +1,7 @@
 import { bookOrganization, bookOrganizationContent } from './book-organization.mjs?v=book3';
-import { withConcepts } from './exam-concepts.mjs?v=cd26';
+import { withConcepts } from './exam-concepts.mjs?v=knapp6';
 import { enableConceptWindows } from './concept-window.mjs?v=visual4';
-import { attachFormulaSources } from './formula-sources.mjs?v=cd26';
+import { attachFormulaSources } from './formula-sources.mjs?v=knapp6';
 
 const root = '#/exams';
 const files = new Map();

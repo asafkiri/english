@@ -82,7 +82,10 @@ test('grouping is counted by cable, and the capacitor feeder distinguishes two i
   assert.equal(art(6,1,0).split('<circle ').length-1,3);
   assert.equal(art(6,1,1).split('<circle ').length-1,4);
   assert.match(art(6,1,1),/267 × 0.75 = 200.25/);
-  assert.match(art(6,2,1),/237.73 A/);
+  assert.match(art(6,2,1),/475\.46 A/);
+  assert.match(art(6,2,1),/R₁ \/ 2.*X₁ \/ 2/);
+  assert.doesNotMatch(art(6,2,1),/237\.73 A/);
+  assert.match(items(6)[2].book,/עמ׳ 6 סעיף 2\.1/);
   assert.match(art(6,3,2),/63 A/);
   assert.match(art(6,4,1),/68 × 0.73 = 49.64/);
 });
