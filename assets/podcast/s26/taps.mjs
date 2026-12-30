@@ -1,7 +1,9 @@
 import {mint,sky,gold,pale,dim,lerp,text,dot,path,line,box,arrow,flow,polar,highlight} from './board.mjs';
 import {transformer} from './taps-transformer.mjs';
-import rows from './times3.mjs?v=taps3';
+import rows from './times3.mjs?v=tap26b';
 export {rows};
+// The booklet panel already displays these exact lines from the shared solution.
+export const originalLines=new Set([5, 7, 12, 17, 23, 40, 43, 45, 48, 51, 77, 78, 80, 85, 92]);
 export const sections=[[0,'פתיחה'],[53,'א׳'],[434,'ב׳'],[674,'ג׳'],[780,'סיכום']];
 export const sizes=[[670,813]];
 

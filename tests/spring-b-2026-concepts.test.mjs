@@ -43,8 +43,12 @@ test('the fault shifts the reference to T and compensation exceeds the capacitiv
   assert.match(art(2,1,1),/59.54 − 54.13 = 5.41/);
 });
 test('the tap comparison is at D and the breaker uses two different references',()=>{
-  assert.match(art(3,1,0),/393.03 V/);
-  assert.match(art(3,1,1),/403.98 V/);
+  assert.equal(items(3).length,3);
+  assert.match(art(3,0,1),/402\.75 V.*410\.35 V/);
+  assert.match(art(3,1,0),/394\.08 V/);
+  assert.match(art(3,1,1),/405\.03 V/);
+  assert.match(art(3,2,1),/410\.35–411\.40/);
+  assert.match(items(3)[2].check.answer,/405\.03.*403\.98/);
   assert.match(art(4,1,0),/I \/ Ir = 10/);
   assert.match(art(4,1,1),/10 In = 2,500/);
   assert.match(items(4)[1].book,/4–5/);
