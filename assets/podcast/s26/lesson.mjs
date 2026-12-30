@@ -30,63 +30,69 @@ function overlay(viewer,marks,sizes){
  };
  viewer.querySelector('[data-close]').before(button);
 }
-export async function guide(card,n,season='b',term='spring',year=2026,id=''){
+// The Pages builder and the browser must select exactly the same cue file.
+export function questionModule(n,season,term,year,id){
+ if(id==='2026-spring-b-1')return '../spring26-network.mjs?v=audio3';
  const summer25A=year===2025&&term==='summer'&&season==='a';
  const summer25=year===2025&&term==='summer'&&season==='b';
  const summerB=term==='summer'&&season==='b';
  const name=summerB?({1:'pi-summer-b',2:'hall-summer-b',3:'ring-summer-b',4:'short-summer-b',5:'payback-summer-b',6:'feeders-summer-b',7:'earthing-summer-b',8:'mixed-summer-b'})[n]:term==='summer'&&season==='a'?({1:'neutral-summer-a',2:'dual-feed-summer-a',3:'breakers-summer-a',4:'line-t-summer-a',5:'transformer-summer-a',6:'cables-summer-a',7:'road-summer-a',8:'regulations-summer-a'})[n]:season==='a'?({1:'road-a',2:'energy-a',3:'network-a',4:'earth-coil-a',5:'transformers-a',6:'short-a',7:'kelvin-a',8:'regulations-a'})[n]:modules[n];
- const content=id==='2022-spring-a-'+n?await import('../a22/q'+n+'.mjs'):
-  id==='2022-spring-b-'+n?await import('../b22/q'+n+'.mjs'):
-  id==='2022-summer-a-'+n?await import('../sa22/q'+n+'.mjs'):
-  id==='2022-summer-b-'+n?await import('../sb22/q'+n+'.mjs?v=pages2'):
-  id==='2023-spring-a-'+n?await import('../a23/q'+n+'.mjs'+(n===8?'?v=3':'?v=2')):
-  id==='2023-summer-a-'+n?await import('../sa23/q'+n+'.mjs'+(n===6?'?v=pe2':n===7?'?v=meters3':'')):
-  id==='2023-summer-b-'+n?await import('../sb23/q'+n+'.mjs?v=mahat13'):
-  id==='2023-spring-b-'+n?await import('../b23/q'+n+'.mjs'):
-  id==='2024-spring-a-'+n?await import('../a24/q'+n+'.mjs'):
-  id==='2024-spring-b-'+n?await import('../b24/q'+n+'.mjs?v=pages1'):
-  id==='2024-summer-a-'+n?await import('../s24a/q'+n+'.mjs?v=pages1'):
-  id==='2024-summer-a-reform-'+n?await import('../r24a/q'+n+'.mjs?v=pages1'):
-  id==='2024-summer-b-reform-'+n?await import('../r24b/q'+n+'.mjs?v=pages1'):
-  id==='2024-summer-b-'+n?await import('../s24b/q'+n+'.mjs?v=pages1'):
-  id==='2025-spring-a-'+n?await import('../a25/q'+n+'.mjs?v=mahat13'):
-  id==='2025-spring-a-reform-'+n?await import('../r25a/q'+n+'.mjs?v=mahat13'):
-  id==='2025-spring-b-4'?await import('../b25/q4.mjs?v=or80'):
-  id==='2025-spring-b-8'?await import('../b25/q8.mjs?v=pool3'):
-  id==='2025-spring-b-'+n?await import('../b25/q'+n+'.mjs?v=pages1'):
-  id==='2025-spring-b-reform-4'?await import('../r25b/q4.mjs?v=or4'):
-  id==='2025-spring-b-reform-'+n?await import('../r25b/q'+n+'.mjs?v=pages1'):
-  id==='2026-spring-a-1'?await import('./road-a.mjs?v=road7d'):
-  id==='2026-spring-a-3'?await import('./network-a.mjs?v=dual26a3'):
-  id==='2026-spring-a-2'?await import('./energy-a.mjs?v=total1'):
-  id==='2026-summer-a-2'?await import('./dual-feed-summer-a.mjs?v=feed26a2'):
-  id==='2026-summer-a-1'?await import('./neutral-summer-a.mjs?v=star26a1'):
-  id==='2026-summer-a-7'?await import('./road-summer-a.mjs?v=road26a7'):
-  id==='2026-summer-a-6'?await import('./cables-summer-a.mjs?v=cu800'):
-  id==='2026-summer-b-2'?await import('./hall-summer-b.mjs?v=hall26b'):
-  id==='2026-summer-b-3'?await import('./ring-summer-b.mjs?v=ring26'):
-  id==='2026-summer-b-4'?await import('./short-summer-b.mjs?v=sync26b4'):
-  id==='2026-summer-b-5'?await import('./payback-summer-b.mjs?v=pay5rec3'):
-  id==='2026-summer-b-6'?await import('./feeders-summer-b.mjs?v=knapp6'):
-  id==='2026-spring-a-4'?await import('./earth-coil-a.mjs?v=coil4'):
-  id==='2026-spring-a-6'?await import('./short-a.mjs?v=fault26a6'):
-  id==='2026-spring-a-7'?await import('./kelvin-a.mjs?v=kelvin7'):
-  id==='2026-spring-a-5'?await import('./transformers-a.mjs?v=knapp1'):
-  id==='2026-summer-a-5'?await import('./transformer-summer-a.mjs?v=class4'):
-  id==='2026-spring-b-7'?await import('./saving.mjs?v=voice2'):
-  id==='2026-spring-b-5'?await import('./short.mjs?v=tie26b'):
-  id==='2026-spring-b-6'?await import('./light.mjs?v=shop26b'):
-  id==='2026-spring-b-2'?await import('./coil.mjs?v=coilb2'):
-  id==='2026-spring-b-3'?await import('./taps.mjs?v=tap26b'):
-  id==='2026-summer-a-3'?await import('./breakers-summer-a.mjs?v=panels3'):
-  summer25A?await import('../s25a/'+['workshop','star','charging','transformers','tie','motors','core','court'][n-1]+'.mjs?v=pages1'):
-  id==='2025-summer-b-6'?await import('../s25b/short.mjs?v=q6direct'):
-  summer25?await import('../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=mahat13'):await import('./'+name+'.mjs?v=mahat13');
+ return id==='2022-spring-a-'+n?'../a22/q'+n+'.mjs':
+  id==='2022-spring-b-'+n?'../b22/q'+n+'.mjs':
+  id==='2022-summer-a-'+n?'../sa22/q'+n+'.mjs':
+  id==='2022-summer-b-'+n?'../sb22/q'+n+'.mjs?v=audio3':
+  id==='2023-spring-a-'+n?'../a23/q'+n+'.mjs'+(n===8?'?v=3':'?v=2'):
+  id==='2023-summer-a-'+n?'../sa23/q'+n+'.mjs'+(n===6?'?v=pe2':n===7?'?v=meters3':''):
+  id==='2023-summer-b-'+n?'../sb23/q'+n+'.mjs?v=mahat13':
+  id==='2023-spring-b-'+n?'../b23/q'+n+'.mjs':
+  id==='2024-spring-a-'+n?'../a24/q'+n+'.mjs':
+  id==='2024-spring-b-'+n?'../b24/q'+n+'.mjs?v=pages1':
+  id==='2024-summer-a-'+n?'../s24a/q'+n+'.mjs?v=pages1':
+  id==='2024-summer-a-reform-'+n?'../r24a/q'+n+'.mjs?v=pages1':
+  id==='2024-summer-b-reform-'+n?'../r24b/q'+n+'.mjs?v=pages1':
+  id==='2024-summer-b-'+n?'../s24b/q'+n+'.mjs?v=pages1':
+  id==='2025-spring-a-'+n?'../a25/q'+n+'.mjs?v=mahat13':
+  id==='2025-spring-a-reform-'+n?'../r25a/q'+n+'.mjs?v=mahat13':
+  id==='2025-spring-b-4'?'../b25/q4.mjs?v=or80':
+  id==='2025-spring-b-8'?'../b25/q8.mjs?v=pool3':
+  id==='2025-spring-b-'+n?'../b25/q'+n+'.mjs?v=pages1':
+  id==='2025-spring-b-reform-4'?'../r25b/q4.mjs?v=or4':
+  id==='2025-spring-b-reform-'+n?'../r25b/q'+n+'.mjs?v=pages1':
+  id==='2026-spring-a-1'?'./road-a.mjs?v=road7d':
+  id==='2026-spring-a-3'?'./network-a.mjs?v=dual26a3':
+  id==='2026-spring-a-2'?'./energy-a.mjs?v=total1':
+  id==='2026-summer-a-2'?'./dual-feed-summer-a.mjs?v=feed26a2':
+  id==='2026-summer-a-1'?'./neutral-summer-a.mjs?v=star26a1':
+  id==='2026-summer-a-7'?'./road-summer-a.mjs?v=road26a7':
+  id==='2026-summer-a-6'?'./cables-summer-a.mjs?v=cu800':
+  id==='2026-summer-b-2'?'./hall-summer-b.mjs?v=hall26b':
+  id==='2026-summer-b-3'?'./ring-summer-b.mjs?v=ring26':
+  id==='2026-summer-b-4'?'./short-summer-b.mjs?v=sync26b4':
+  id==='2026-summer-b-5'?'./payback-summer-b.mjs?v=pay5rec3':
+  id==='2026-summer-b-6'?'./feeders-summer-b.mjs?v=knapp6':
+  id==='2026-spring-a-4'?'./earth-coil-a.mjs?v=coil4':
+  id==='2026-spring-a-6'?'./short-a.mjs?v=fault26a6':
+  id==='2026-spring-a-7'?'./kelvin-a.mjs?v=kelvin7':
+  id==='2026-spring-a-5'?'./transformers-a.mjs?v=knapp1':
+  id==='2026-summer-a-5'?'./transformer-summer-a.mjs?v=class4':
+  id==='2026-spring-b-7'?'./saving.mjs?v=voice2':
+  id==='2026-spring-b-5'?'./short.mjs?v=tie26b':
+  id==='2026-spring-b-6'?'./light.mjs?v=shop26b':
+  id==='2026-spring-b-2'?'./coil.mjs?v=coilb2':
+  id==='2026-spring-b-3'?'./taps.mjs?v=tap26b':
+  id==='2026-summer-a-3'?'./breakers-summer-a.mjs?v=panels3':
+  summer25A?'../s25a/'+['workshop','star','charging','transformers','tie','motors','core','court'][n-1]+'.mjs?v=pages1':
+  id==='2025-summer-b-6'?'../s25b/short.mjs?v=q6direct':
+  summer25?'../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=audio3':'./'+name+'.mjs?v=audio3';
+}
+export async function guide(card,n,season='b',term='spring',year=2026,id=''){
+ const content=await import(questionModule(n,season,term,year,id));
  const {rows,draw,sections,marks,sizes}=content;
  const model=content.prepare?.(card);
  const images=[...card.querySelectorAll('.bank-original .bank-page img')].map(img=>img.src);
  const lines=workedLines(card.querySelector('.worked-example')).map(l=>l.replace(/\\textcolor\{#\w+\}/g,''));
  return {
+  recording:content.recording,
   tools:content.tools,
   review:(stage,audio,track,index)=>review(stage,audio,track,n,index,content.quizzes,content.notes),
   sections:sections.map(([id,h])=>[rows.find(r=>r[1]===id)[0],h]),

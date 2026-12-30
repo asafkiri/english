@@ -412,11 +412,11 @@
 
   // In either entry point, build the timeline from the same rendered bank card.
   async function recordedQuestion(article) {
-    const {networkLesson} = await import('./podcast/spring26-network.mjs?v=branch26b1');
+    const {networkLesson} = await import('./podcast/spring26-network.mjs?v=audio3');
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=feed26a2')).guide(article,n,season,term,Number(year),id);
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=audio3')).guide(article,n,season,term,Number(year),id);
     const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=feed26a2');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;
@@ -425,16 +425,17 @@
   async function narratedNetwork(article, launch) {
     const existing = article.querySelector('#network-listening');
     if (existing) { existing.scrollIntoView({block:'start'}); return; }
-    const {controls} = await import('./podcast/spring26-network.mjs?v=branch26b1');
+    const {controls} = await import('./podcast/spring26-network.mjs?v=audio3');
     if (!article.isConnected) return;
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = await recordedQuestion(article);
+    const [track, {pairedSource}] = await Promise.all([recordedQuestion(article), import('./podcast/recording.mjs')]);
     if (!article.isConnected) return;
     const revision = catalog.examLessons.find(item => item.id === id)?.revision;
     const audioVersion = revision ? '?v='+revision : id === '2025-spring-b-reform-6' ? '?v=2' : '';
-    const parts = [{file:audioUrl('audio/exams/'+id+'.m4a'+audioVersion), title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track, revision}];
+    const file = pairedSource(audioUrl('audio/exams/'+id+'.m4a'+audioVersion), track.recording);
+    const parts = [{file, title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track, revision}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
     const box = launch.nextElementSibling;
     stopListening = setupPodcast(box, id, parts);
@@ -1543,7 +1544,7 @@
     };
     let part = 0, saved = 0, ready = false, requestedTime = null;
     const panel = el.querySelector('.pod-art');
-    let drawing, revision = 0;
+    let drawing, revision = 0, chapterRequest = null;
     async function showArt() {
       const request = ++revision;
       const stayWide = panel.parentElement.classList.contains('pod-wide');
@@ -1551,7 +1552,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=panels3');
+        const { mount, timeline, locate, pairedSource } = await import('./podcast/player.mjs?v=audio3');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {
@@ -1564,6 +1565,16 @@
           ? await recordedQuestion(active.card)
           : active.track ?? await timeline(active.art);
         if (revision !== request || !el.isConnected) return;
+        // A tab can outlive a deployment. The loaded cues own their audio cut.
+        const paired = pairedSource(active.file, track.recording);
+        if (paired !== active.file) {
+          active.file = paired;
+          ready = false;
+          saved = 0;
+          // Discard a different cut's offset but honor an explicit chapter link.
+          requestedTime = chapterRequest ?? 0;
+        }
+        chapterRequest = null;
         drawing = mount(panel, audio, track, parts.length === 1 ? parts[0].title : active.label, stayWide, isolateNumbers);
         if (active.question) {
           const { attachExercise } = await import('./podcast/class-exercise.mjs?v=2');
@@ -1586,7 +1597,7 @@
     }
     function choose(i, play) {
       part = i;
-      requestedTime = null;
+      chapterRequest = requestedTime = null;
       ready = false;
       saved = 0;
       if (parts.length > 1) save('part.' + key, i);
@@ -1622,6 +1633,7 @@
     });
     // A shared chapter link takes priority over the resume point, even on a cold load.
     el.addEventListener('podcast-seek', ({ detail: seconds }) => {
+      if (panel && !drawing) chapterRequest = seconds;
       if (!ready) requestedTime = seconds;
       else if (seconds < audio.duration) audio.currentTime = seconds;
     });
