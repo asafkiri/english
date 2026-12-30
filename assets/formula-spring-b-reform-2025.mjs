@@ -14,7 +14,6 @@ export function reformProofs({register, book, rules, card, step, phase, current,
     [20,150,280].map((x,i)=>'<g transform="translate('+x+' 0)"><circle cy="42" r="4"/><text y="20">'+['V₂','B','V₃'][i]+'</text></g>').join(''));
 
   add([
-    [1, r`U_{ph}=\frac{U}{\sqrt3}=\frac{400}{\sqrt3}\approx231\ \mathrm V`],
     [5, r`U_{ph}=\frac{400}{\sqrt3}=230.94\ \mathrm V`],
     [7, r`U_{ph}=\frac{U_L}{\sqrt3}=\frac{7200}{\sqrt3}=4156.92\ \mathrm V`]
   ], phase);
@@ -33,24 +32,51 @@ export function reformProofs({register, book, rules, card, step, phase, current,
     [6, r`\Delta U_{\%}=100\cdot\frac{5.304}{400}\approx1.33\%<1.5\%`]
   ], percent);
 
+  const peak = r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`;
   add([
-    [1, r`P=\sqrt3\,U I_b\cos\varphi`],
-    [1, r`I_b=\frac{P}{\sqrt3\,U\cos\varphi}`],
-    [1, r`I_b=\frac{20950}{\sqrt3\cdot400\cdot0.95}=31.83\ \mathrm A`]
-  ], card(book + "3, 6 · הספק פעיל תלת־מופעי מאוזן",
-    step("מתחילים במופע אחד",
-      "כופלים את ההספק של מופע אחד בשלוש. בייצוג כוכב שקול מתח המופע הוא המתח בין הקווים חלקי שורש שלוש.",
-      r`P=3U_{ph}I_b\cos\varphi`,
-      r`P=3\frac{U}{\sqrt3}I_b\cos\varphi`) +
-    step("משאירים את הזרם לבד",
-      "שלוש חלקי שורש שלוש שווה שורש שלוש. מחלקים במתח, בשורש שלוש ובמקדם ההספק. מציבים בוואט את ההספק של הצרכן שבודקים, למשל עמדת הטעינה לבדה.",
-      r`I_b=\frac{P}{\sqrt3 U\cos\varphi}`,
-      r`I_{\rm EV}=\frac{11000}{\sqrt3\cdot400\cdot0.95}\approx16.71\,A`)));
+    [1, peak],
+    [1, r`I_b=\frac{P}{\sqrt3\cdot U_n\cdot\cos\varphi}`],
+    [1, r`\begin{gathered}I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}\\I_b=\frac{20950}{\sqrt3\cdot400\cdot0.95}\approx31.83\ \mathrm A\end{gathered}`]
+  ], card(book + "20 · פרק 7 · זרם בעומס תלת־מופעי מאוזן",
+    step("איזה הספק נתון?",
+      "הנוסחה מציגה שתי דרכים לחשב את אותו זרם. עבור הספק פעיל בוואט משתמשים בשבר הראשון. עבור הספק מדומה בוולט־אמפר משתמשים בשני. המתח הוא המתח בין המופעים.",
+      peak) +
+    step("כבל העמדה",
+      "לכבל הייעודי מציבים את כל ההספק של העמדה. כדי לקבל הספק בוואט כופלים באלף. השורש חל על שלוש בלבד.",
+      r`P=11\cdot1000=11000\ \mathrm W`,
+      r`I_b=\frac{11000}{\sqrt3\cdot400\cdot0.95}\approx16.71\ \mathrm A`) +
+    step("החיבור לבית",
+      "לחיבור הראשי מציבים במקום הספק העמדה את סכום שבע התרומות מטבלה א׳ לאחר ההתלכדות. גם כאן מקדם ההספק הנתון הוא 0.95.",
+      r`P_b=20.95\cdot1000=20950\ \mathrm W`,
+      r`I_b=\frac{20950}{\sqrt3\cdot400\cdot0.95}\approx31.83\ \mathrm A`)));
+
+  add([
+    [1, r`\begin{gathered}U_{line}=\sqrt3\cdot U_{ph}\\U_{ph}=\frac{U_{line}}{\sqrt3}=\frac{400}{\sqrt3}\\{}\approx230.94\ \mathrm V\end{gathered}`]
+  ], card(book + "3 · תקנות התקנת מוליכים, תקנה 57(א)–(ב), עמ׳ 267",
+    step("איזה מתח קובע?",
+      "לסיווג המעגל דרוש מתח המופע לאדמה. בשאלה נתון המתח בין שני מופעים של מערכת סימטרית.",
+      r`U_{line}=\sqrt3\cdot U_{ph}`) +
+    step("מחלקים את שני האגפים בשורש שלוש",
+      "תוצאת החלוקה קטנה מ־250 וולט. לפי תקנה 57 למדידה הראשונה של המעגל החדש נדרשת התנגדות בידוד של 1.5 מגאוהם לפחות.",
+      r`U_{ph}=\frac{U_{line}}{\sqrt3}`,
+      r`U_{ph}=\frac{400}{\sqrt3}\approx230.94\ \mathrm V`)));
+
+  add([
+    [1, r`\begin{gathered}I_{k1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}\\I_{k1ph(L-GND)}\cdot(Z_L+Z_E)=U_{ph}\\|Z_L+Z_E|=\frac{U_{ph}}{|I_{k1ph(L-GND)}|}\end{gathered}`]
+  ], card(book + "11 · זרם קצר ממופע לאדמה · איור 1 בשאלה",
+    step("מה כלול בלולאה?",
+      "במכנה מחברים את עכבת מוליך המופע ואת עכבת דרך החזרה. כופלים את שני האגפים בסכום הזה ומחלקים בזרם הקצר.",
+      r`I_{k1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,
+      r`I_{k1ph(L-GND)}\cdot(Z_L+Z_E)=U_{ph}`,
+      r`|Z_L+Z_E|=\frac{U_{ph}}{|I_{k1ph(L-GND)}|}`) +
+    step("מה אפשר להסיק מהגרף?",
+      "מהגרף קוראים גבול זרם משוער של 200 אמפר. הזרם גדל כשהעכבה קטנה, ולכן לעכבה מתקבל גבול תחתון משוער לצורך סלקטיביות. לקביעת גבול עליון מטעמי ניתוק צריך לדעת מהו הזרם שיבטיח ניתוק בזמן המותר.",
+      r`|Z_L+Z_E|_{\rm lim}\approx\frac{230}{200}=1.15\ \Omega`)));
 
   add([
     [1, r`C=1.00\cdot1.10=1.10`],
-    [1, r`I_z^\prime=C I_z\ge I_n`],
-    [1, r`I_z\ge\frac{I_n}{C}=\frac{20}{1.10}=18.18\ \mathrm A`],
+    [1, r`I_z^\prime=I_z\cdot C\ge I_n`],
+    [1, r`I_z\ge\frac{I_n}{C}=\frac{20}{1.10}\approx18.18\ \mathrm A`],
     [1, r`I_z^\prime=20\cdot1.10=22\ \mathrm A`]
   ], card(rules + " · טבלאות 2 ו־3 בעמ׳ 381, טבלה 90.6 בעמ׳ 394",
     step("מתאימים את הזרם לתנאי הקרקע",
@@ -58,7 +84,7 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`C=1.00\cdot1.10=1.10`) +
     step("למה מחלקים ואז כופלים?",
       "מחפשים את הזרם המזערי שצריך להופיע בטבלה לפני התיקון. לכן מחלקים במקדם החיובי. שומרים את הערך המלא לצורך הבחירה.",
-      r`I'_z=C I_z\ge I_n`,
+      r`I'_z=I_z\cdot C\ge I_n`,
       r`I_z\ge20/1.10=18.1818\ldots\,A`) +
     step("בודקים את הכבל שנבחר",
       "בשיטה ל׳, בעמודת נחושת תלת־מופעית, שורת 1.5 ממ״ר נותנת 20 אמפר. עכשיו כופלים כדי לחזור לתנאי הקרקע בפועל.",
@@ -66,7 +92,7 @@ export function reformProofs({register, book, rules, card, step, phase, current,
 
   add([
     [1, r`I_b\le I_n\le I_z^\prime`],
-    [1, r`I_2=1.45\cdot20=29\ \mathrm A`],
+    [1, r`\begin{gathered}I_2\le1.45 I_z^\prime\\I_2=1.45\cdot I_n\\{}=1.45\cdot20=29\ \mathrm A\end{gathered}`],
     [1, r`1.45 I_z^\prime=1.45\cdot22=31.9\ \mathrm A`]
   ], card(rules + " · שני תנאי ההגנה וטבלת זרמי השימוט",
     step("בודקים את הדירוג",
@@ -90,7 +116,7 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`A_{PE,\min}=A_{ph}=1.5\,\mathrm{mm^2}`)));
 
   add([
-    [1, r`P_b=\sum n_i P_i k_i`]
+    [1, r`P_b=\sum_{i=1}^{7} n_i\cdot P_i\cdot k_i`]
   ], card("טבלה א׳ בשאלה 1 · הגדרת מקדם ההתלכדות",
     step("כמה מכל שורה משתתף בשיא?",
       "כמות כפול הספק יחידה נותנת את ההספק המותקן. כופלים במקדם מאותה שורה. למשל לעמדה אחת של 11 קילוואט עם מקדם 0.2 מתקבלת התרומה הבאה.",
@@ -98,20 +124,21 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`1\cdot11\cdot0.2=2.2\,\mathrm{kW}`) +
     step("מחברים את התרומות",
       "האות סיגמה מבקשת לחזור על אותו חישוב בכל שורה ולחבר פעם אחת. לעבודה בטעינה מלאה יש חישוב נפרד.",
-      r`P_b=\sum_i n_iP_i k_i=20.95\,\mathrm{kW}`)));
+      r`P_b=\sum_{i=1}^{7} n_i\cdot P_i\cdot k_i=20.95\,\mathrm{kW}`)));
 
   add([
-    [1, r`I_{\rm house}=\frac{18750}{\sqrt3\cdot400\cdot0.95}=28.49\ \mathrm A`],
-    [1, r`I_{\rm full}=28.49+16.71=45.20\ \mathrm A`]
-  ], card(book + "3, 6 · שילוב הספקי טבלה א׳ בשאלה 1 בתרחיש טעינה מלאה",
+    [1, r`I_{\rm house}=\frac{18750}{\sqrt3\cdot400\cdot0.95}\approx28.49\ \mathrm A`],
+    [1, r`\begin{gathered}I_{\rm full}=\frac{18750+11000}{\sqrt3\cdot400\cdot0.95}\\{}\approx45.20\ \mathrm A\end{gathered}`]
+  ], card(book + "20 · שילוב הספקי טבלה א׳ בשאלה 1 בתרחיש טעינה מלאה",
     step("מחליפים את תרומת העמדה",
       "הביקוש הכולל כבר כולל 2.2 קילוואט לטעינה. מחסרים אותם לפני שמוסיפים את מלוא ההספק.",
       r`P_{\rm house}=20.95-2.2=18.75\,\mathrm{kW}`,
       r`P_{\rm full}=18.75+11=29.75\,\mathrm{kW}`) +
-    step("למה אפשר לחבר כאן זרמים?",
-      "בפתרון מניחים עומסים מאוזנים באותו מתח ועם אותה זווית הספק. לשני הזרמים יש אותו מכנה ולכן אפשר גם לחבר את ההספקים ולחלק פעם אחת.",
+    step("חישוב הזרם לאחר חיבור ההספקים",
+      "בפתרון מניחים עומסים מאוזנים באותו מתח ועם אותה זווית הספק. מחברים את ההספקים לפני ההצבה כדי למנוע עיגול של זרמי הביניים.",
+      peak,
       r`I_{\rm full}=\frac{18750+11000}{\sqrt3\cdot400\cdot0.95}`,
-      r`I_{\rm full}\approx28.49+16.71=45.20\,A`)));
+      r`I_{\rm full}\approx45.20\ \mathrm A`)));
 
   add([
     [2, r`Q_A=P_A\tan\varphi_A`],
@@ -357,7 +384,6 @@ export function reformProofs({register, book, rules, card, step, phase, current,
 
   // 97162 · שאלה 4. כל קו מסוגל לשאת את הביקוש. שלושת הכבלים שבתוכו חולקים את הזרם.
   const demand = r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
-  const peak = r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`;
   const threePhase = r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`;
   const relative = r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`;
   const knappRef = book+'6 · סעיף 2.1 · נוסחת קנאפ לרשת השראתית, שורת רשת תלת־מופעית';

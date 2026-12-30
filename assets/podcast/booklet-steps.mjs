@@ -525,10 +525,9 @@ link(a25+8,'formula cube far near addA first second third addB',19,pointLight,'�
 const reform25='2025-spring-b-reform-';
 const phase25=r`U_{line}=\sqrt3\cdot U_{ph}`;
 const earth25=r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`;
-link(reform25+1,'a power va actual fix calc recap review',20,current,'בוחרים את האגף המתאים לנתונים. מתח קווי בוולט והספק בוואט או בוולט־אמפר.')
-link(reform25+1,'xy sumXY',6,vector25,'מחברים את הרכיבים הממשיים בנפרד ואת הרכיבים המדומים בנפרד.')
-link(reform25+1,'net',3,phase25,'בכוכב מחלקים מתח קווי בשורש שלוש.')
-link(reform25+1,'formula time path invert contact',11,earth25,'סכום עכבות המסלול הוא עכבת הלולאה הכוללת. משתמשים במתח מופעי.')
+link(reform25+1,'source power va whyCos unitsVA parentheses keystrokes actual calc denominator house answer review recap',20,current,'בוחרים את האגף המתאים לנתונים. מתח שלוב בוולט והספק בוואט או בוולט־אמפר.')
+link(reform25+1,'net phase',3,phase25,'במערכת סימטרית מחלקים את המתח השלוב בשורש שלוש.')
+link(reform25+1,'formula both invert nominal limit word inverse ratio bound time threshold',11,earth25,'סכום עכבות המסלול הוא עכבת הלולאה הכוללת. משתמשים במתח מופעי.')
 const lineZ25=r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\end{gathered}`;
 const volt25=r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{1}^{n}P_i\cdot l_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{1}^{n}Q_i\cdot l_i\end{gathered}`;
 const percent25=r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`;
