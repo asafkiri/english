@@ -61,15 +61,16 @@ function electricalInputs(key) {
   const parts=bank.get(chapter.id);
   const power=chapter.number===2;
   const part=parts[chapter.number===1?'ב':'א'];
-  const voltage=part.lines.find(line=>/^U_/.test(line));
+  const voltage=part.lines.find(line=>/^U_/.test(line)&&/(\d+)(?=\/\\sqrt3|\}\{\\sqrt3)/.test(line));
   const lineVoltage=Number(voltage.match(/(\d+)(?=\/\\sqrt3|\}\{\\sqrt3)/)[1]);
   const phaseVoltage=lineVoltage/Math.sqrt(3);
   const loads=part.calc.slice(0,3).map(([entry],i)=>{
     if(power) {
-      const formula=part.lines.find(line=>line.startsWith(`I_${i+1}=`));
-      const s=Number(formula.match(/\\frac\{([\d.]+)\}/)[1]);
-      const a=Number(formula.match(/\\angle\((-?[\d.]+)\^/)[1]);
-      const pf=Number(formula.match(/\\cos\^\{-1\}([\d.]+)/)[1]);
+      const branch=part.lines.find(line=>line.startsWith('S_'+(i+1)+'='));
+      const s=Number(branch.match(/=(\d+)\\,\\mathrm\{VA\}/)[1]);
+      const pfLine=part.lines.find(line=>line.startsWith('\\varphi_'+(i+1)+'='));
+      const pf=Number(pfLine.match(/\\cos\^\{-1\}\(([\d.]+)\)/)[1]);
+      const a=[0,-120,120][i];
       const phase=polar(phaseVoltage,a);
       const z=polar(phaseVoltage*phaseVoltage/s,Math.acos(pf)*180/Math.PI);
       return {phase,z,s,pf};
@@ -161,7 +162,7 @@ test('the same three capacitors see phase voltage in star and line voltage in de
   const {parts,loads,lineVoltage}=electricalInputs('2a');
   const p=loads.reduce((sum,l)=>sum+l.s*l.pf/1000,0);
   const q=loads.reduce((sum,l)=>sum+l.s*Math.sin(Math.acos(l.pf))/1000,0);
-  const target=Number(parts.ג.lines.find(line=>line.startsWith('Q_t=')).match(/\\cos\^\{-1\}([\d.]+)/)[1]);
+  const target=Number(parts.ג.lines.find(line=>line.startsWith('\\varphi_{\\text{רצוי}}=')).match(/\\cos\^\{-1\}\(([\d.]+)\)/)[1]);
   const qTarget=p*Math.tan(Math.acos(target));
   const before=sceneModel(findScene('2c','capacitors','before'));
   const star=sceneModel(findScene('2c','capacitors','star'));
@@ -190,19 +191,19 @@ test('the same three capacitors see phase voltage in star and line voltage in de
   near(delta.capacitorVoltage,lineVoltage,1e-9,'delta capacitor voltage');
   assert.doesNotMatch(sceneMarkup(voltageScene),/class="ns-q-axis"/,'the voltage step must not reveal the later Q answer');
   assert.doesNotMatch(sceneMarkup(deltaScene),/ns-q-net|ns-leading/,'net Q stays hidden until its own step');
-  near(star.qCap,q-qTarget,0.001,'star bank reaches the requested power factor');
+  near(star.qCap,q-qTarget,1e-6,'star bank reaches the requested power factor');
   near(delta.qCap/star.qCap,(delta.capacitorVoltage/star.capacitorVoltage)**2,0.00002,
     'with unchanged capacitance, bank Q grows as capacitor voltage squared');
-  near(delta.qCap,3*(q-qTarget),0.002,'delta uses the same capacitors');
+  near(delta.qCap,3*(q-qTarget),1e-6,'delta uses the same capacitors');
   assert.ok(star.qNet>0 && over.qNet<0,'overcompensation crosses zero Q into a leading power factor');
   near(over.qCap,delta.qCap,1e-9,'the final calculation uses the delta bank only');
 
-  const capacitanceLine=parts.ג.lines.find(line=>line.startsWith('C='));
+  const capacitanceLine=parts.ג.lines.find(line=>line.startsWith('C\\approx\\frac'));
   const frequency=Number(capacitanceLine.match(/\\pi\\cdot([\d.]+)/)[1]);
-  const statedCapacitance=Number(parts.ג.lines.find(line=>/^=[\d.]+\\,F$/.test(line)).slice(1).split('\\')[0]);
+  const statedCapacitance=Number(parts.ג.lines.find(line=>/^C\\approx[\d.]+\\,\\mathrm F$/.test(line)).match(/\\approx([\d.]+)/)[1]);
   const starCapacitance=star.qCap*1000/(star.count*2*Math.PI*frequency*star.capacitorVoltage**2);
   const deltaCapacitance=delta.qCap*1000/(delta.count*2*Math.PI*frequency*delta.capacitorVoltage**2);
-  near(starCapacitance,statedCapacitance,0.0000005,'per-capacitor value agrees with the rounded bank answer');
+  near(starCapacitance,statedCapacitance,1e-10,'per-capacitor value agrees with the rounded bank answer');
   near(deltaCapacitance,starCapacitance,0.00000001,'both connections retain exactly the same physical capacitance');
 });
 

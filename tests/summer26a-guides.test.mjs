@@ -19,13 +19,13 @@ for(const piece of bank[0].solution.split('<details class="worked-part">').slice
  };
 }
 const models=[modelForParts(neutralParts),readNetwork(dualParts)];
-for(const [n,name,end] of [[1,'neutral-summer-a',890.972],[2,'dual-feed-summer-a',1679.499],[3,'breakers-summer-a',1013.265],[4,'line-t-summer-a',1212.894],[5,'transformer-summer-a',1088.644],[6,'cables-summer-a',905.826],[7,'road-summer-a',1015.642],[8,'regulations-summer-a',1414.722]]){
+for(const [n,name,end] of [[1,'neutral-summer-a',800.510],[2,'dual-feed-summer-a',1679.499],[3,'breakers-summer-a',1013.265],[4,'line-t-summer-a',1212.894],[5,'transformer-summer-a',1088.644],[6,'cables-summer-a',905.826],[7,'road-summer-a',1015.642],[8,'regulations-summer-a',1414.722]]){
  test('Summer A 2026 narration · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-summer-a-'+n).length,1);
  assert.ok(existsSync(file('audio/exams/2026-summer-a-'+n+'.m4a')));
- if(n===3){
-  const id='2026-summer-a-3';
+ if(n===1||n===3){
+  const id='2026-summer-a-'+n;
   assert.equal(catalog.examLessons.find(x=>x.id===id).revision,2);
   const mp4=readFileSync(file('audio/exams/'+id+'.m4a')), header=mp4.indexOf('mvhd');
   assert.ok(header>0&&header<mp4.indexOf('mdat'));
@@ -119,4 +119,38 @@ test('Summer A Q3 · all three boards use the complete shared work and correct b
  }
  assert.deepEqual(printed,new Set([lineVoltage,...Array.from(originalLines,i=>lines[i])]));
  assert.deepEqual([...covered].sort((a,b)=>a-b),lines.map((_,i)=>i));
+});
+
+test('2026 summer A Q1 · the player reads the same printed formulas and numbered substitutions as the solution',async()=>{
+ const {rows,originalLines}=await import('../assets/podcast/s26/neutral-summer-a.mjs');
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const lines=Object.values(neutralParts).flatMap(part=>part.lines);
+ const shown=new Set();
+ for(const [,id,,,range,page] of rows){
+  if(range==null)continue;
+  assert.match(range,/^\d+(:\d+)?$/,id);
+  const [start,end=start]=range.split(':').map(Number);
+  assert.ok(start<=end && end<lines.length,id);
+  const ref=bookletStep('2026-summer-a-1',id);
+  if(page!=null)assert.equal(ref?.page,Number(page),id);
+  if(originalLines.has(start)){
+   assert.equal(ref?.tex,lines[start],id);
+   shown.add(start);
+  }
+ }
+ assert.deepEqual(shown,originalLines);
+ for(const [at,key] of [[391.2,'millman'],[498.4,'conjugate'],[550.1,'compensation'],[571,'cap-formula'],[640.1,'delta-sub']]){
+  assert.equal(rows.find(r=>r[1]===key)?.[0],at,key);
+ }
+});
+
+test('2026 summer A Q1 · each power triangle follows its own branch before summing the load',async()=>{
+ const {draw}=await import('../assets/podcast/s26/neutral-summer-a.mjs');
+ const frame=id=>draw(id,5,[],models[0]);
+ assert.match(frame('conjugate'),/I₁\*/);
+ for(const [id,p,q] of [['first-power','44.00','33.00'],['next-power','67.20','43.41'],['last-power','26.25','23.15'],['pq','137.45','99.56']]){
+  const svg=frame(id);
+  assert.ok(svg.includes(p+' kW') && svg.includes(q+' kvar'),id);
+  if(id!=='pq')assert.ok(!svg.includes('137.45 kW'),id);
+ }
 });
