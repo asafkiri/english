@@ -15,7 +15,7 @@ import * as mixed from '../assets/podcast/s26/mixed-summer-b.mjs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
 const lessons=JSON.parse(read('content/catalog.json')).examLessons;
-for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,1016.920],[4,short,816.019],[5,payback,974.964],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1341.616],[3,ring,1016.920],[4,short,816.019],[5,payback,974.964],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
  test('Summer B 2026 · recorded walkthrough '+n,()=>{
   const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
   const {original,solution}=bank[n-1];
@@ -66,10 +66,10 @@ test('Summer B narration keeps the positive shunt and distinguishes the two pola
  const at=(track,t)=>track.rows.findLast(row=>row[0]<=t);
  assert.equal(at(pi,451.6)[1],'icr');
  assert.ok(bank[0].solution.includes('=j8.434'));
- assert.equal(at(hall,843)[6],'bank52');
- assert.equal(at(hall,908)[4],'14');
- assert.equal(at(hall,999)[4],'18');
- assert.equal(at(hall,1227)[6],'command');
+ assert.equal(at(hall,784)[6],'bank52');
+ assert.equal(at(hall,845)[4],'33');
+ assert.equal(at(hall,930)[4],'44:45');
+ assert.equal(at(hall,1133)[6],'command');
 });
 
 test('ring reversal and signed instantaneous current remain synced with their narration',()=>{
@@ -242,4 +242,39 @@ test('Summer B Q5 · full February 2026 formulas precede the direct substitution
  assert.match(lines[90],/0\.911/);
  assert.match(bank[4].solution,/המתח השלוב חסר/);
  assert.match(bank[4].solution,/אופן המיתוג לא צוין/);
+});
+
+test('Summer B Q2 · original lighting and phase equations stay above the substitutions after audio edits',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const id='2026-summer-b-2';
+ const lines=[...bank[1].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
+ const printed=new Map([[0,19],[4,18],[7,18],[10,18],[15,19],[34,19],[49,3]]);
+ assert.deepEqual(hall.originalLines,new Set(printed.keys()));
+ const covered=new Set();
+ for(const [,phase,,,range,page] of hall.rows){
+  if(!range)continue;
+  assert.match(range,/^\d+(:\d+)?$/);
+  const start=Number(range.split(':')[0]);
+  const reference=bookletStep(id,phase);
+  if(!reference){
+   assert.ok(!hall.originalLines.has(start)&&!page,phase);
+   continue;
+  }
+  const origin=lines.indexOf(reference.tex);
+  assert.equal(printed.get(origin),reference.page,phase);
+  assert.equal(reference.page,Number(page),phase);
+  if(hall.originalLines.has(start))assert.equal(origin,start,phase);
+  covered.add(origin);
+ }
+ assert.deepEqual(covered,hall.originalLines);
+ const at=time=>hall.rows.findLast(r=>r[0]<=time);
+ for(const [t,original,range] of [[244,0,'2'],[381,4,'5'],[422,7,'8'],[428,10,'11:12'],
+  [438,7,'9'],[443,10,'13:14'],[864,34,'35'],[931,34,'44:45'],[1176,49,'52:53'],[1184,49,'50:51']]){
+  const [,phase,,,formula]=at(t);
+  assert.equal(bookletStep(id,phase).tex,lines[original],phase);
+  assert.equal(formula,range,phase);
+ }
+ assert.equal(lines[5],String.raw`n=\frac{600\cdot24\cdot48\cdot100}{0.85\cdot66\cdot25000}`);
+ assert.equal(lines[49],String.raw`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`);
+ assert.equal(lessons.find(l=>l.id===id).revision,2);
 });

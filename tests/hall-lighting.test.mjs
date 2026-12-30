@@ -83,7 +83,7 @@ test('percent convention, layout, both polar scales and phase currents agree bef
   const h=7-1.5,alpha=Math.atan((7/2)/h),absolute=315*Math.cos(alpha)**3/h**2;
   const relative=absolute*flux/1000;
   for(const [v,places] of [[n,2],[49*use/area,2],[50*use/area,2],[gap,1],[gap/2,1],[alpha*180/Math.PI,2],
-    [absolute,2],[absolute*2,1],[relative,1],[relative*2,1],[relative*2*.85,0],[9*200/230,2],[18*200/230,2]]){
+    [absolute,5],[absolute*2,2],[relative,5],[relative*2,2],[relative*2*.85,2],[9*200/230,2],[18*200/230,2]]){
     assert.ok(math.includes(v.toFixed(places)),String(v));
   }
   const phases=[9+8,8+8+1,9+8+1];

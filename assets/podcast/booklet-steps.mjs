@@ -181,13 +181,18 @@ link(cu800,'time tmax constant day year',20,r`T_{\max}=\frac{\sum I_i^2\cdot t_i
 link(cu800,'tv',20,r`T_V=\frac{W_{ya}}{P_{\max}}`,'זמן ניצול העומס נקבע לפי האנרגיה הפעילה. כאן העומס קבוע ולכן גם הוא שווה ל־8,760 שעות.');
 link(cu800,'original energyLink km units kwh kwhHot',20,r`\Delta W=3\cdot I_{\max}^2\cdot\rho\cdot\frac{l}{A}\cdot T_{\max}`,'האיברים שלפני הזמן נותנים את הפסד ההספק בעומס מלא. עם אורך בקילומטרים מתקבלת כאן אנרגיה בקוט״ש.');
 link(cu800,'price costCold costHot',20,r`C_w=\Delta W\cdot M`,'מציבים מחיר בשקלים לקוט״ש. בסוף מוסיפים ריבית ופחת פעם אחת.');
-link('2026-summer-b-2','percent decimal calc',18,r`n=\frac{E\,a\,b\,100}{k\,\eta_{\%}\,\phi_0}`,'שטח האולם הוא אורך כפול רוחב. 100 חלקי 66 שווה ל־1 חלקי 0.66.');
+link('2026-summer-b-2','efficacy isolate lampData product flux',19,r`\eta_E=\frac{\phi}{P}`,'הנצילות האורית נתונה בלומן לוואט. כופלים בהספק כדי למצוא את שטף האור של גוף אחד.');
+link('2026-summer-b-2','count percent numerator hundred decimal denominator calc partial round',18,r`n=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_{\%}\cdot\phi_0}`,'מציבים את הניצולת באחוזים. ה־100 במונה מתאים ל־66 במכנה.');
+link('2026-summer-b-2','total total49 total50',18,r`\phi_T=n\cdot\phi_0`,'השטף הכולל הוא סכום השטפים של כל הגופים הזהים.');
+link('2026-summer-b-2','reaching maintain average49 below average50 enough result-a',18,r`E=\frac{k\cdot\eta_{\%}\cdot\phi_T}{100\cdot a\cdot b}`,'מציבים שטף כולל בלומן וניצולת באחוזים. התוצאה היא ממוצע על כל השטח.');
+link('2026-summer-b-2','lux area',19,r`E_A=\frac{\phi}{A}`,'מחלקים את השטף המגיע למשטח בשטח במטרים רבועים.');
+link('2026-summer-b-2','point single oneLight twin pairResult direct absolute absolutePair',19,r`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`,'בתרגיל הנקודה P היא A. משתמשים בעוצמת האור בכיוון הקרן ובגובה מעל המישור.');
+link('2026-summer-b-2','phaseLaw assume model max maxCurrent choice branchExample',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בהזנה בין מופע לאפס מציבים את ההספק והמתח של אותו מופע. הערכים בדוגמה משמשים לאומדן בלבד.');
 link('2026-spring-b-6','534 542',18,r`\phi_T=\frac{E\,a\,b\,100}{k\,\eta_{\%}}`,'מציבים את מקדם הניצול באחוזים. לכן שומרים את הכפל ב־100.');
 const light=r`E_P=\frac{I_{\alpha}\,(\cos\alpha)^3}{h^2}`;
 link('2025-summer-b-8','alpha',19,light,'כופלים בגובה בריבוע ומחלקים בעוצמת האור. נשאר קוסינוס בשלישית.');
 link('2026-summer-a-7','height',19,light,'מתחת לגוף הזווית היא אפס, ולכן הקוסינוס שווה ל־1. מבודדים את הגובה בריבוע.');
 link('2026-spring-a-1','cos cube',19,light,'הזווית α מהאנך מסומנת כאן γ. הגובה h מסומן H.');
-link('2026-summer-b-2','point single',19,light,'זווית הקרן מהאנך מסומנת כאן θ. העוצמה שייכת לאותה זווית.');
 
 // Spring B 2026, question 7. Keep the printed equation visible beside each substitution.
 link('2026-spring-b-7','267 274 281 286 292 297 300 304 307 311 315 318 341 348',20,r`W_{ya}=\sum P_i\cdot t_i`,'ליום אחד מציבים את שעות העבודה ביום. לשנה מציבים את משכי הפעולה השנתיים.');

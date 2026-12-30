@@ -57,52 +57,41 @@ function one(part,prefix){
 export function lessonRows(chapter,parts){
   const {א:a,ב:b,ג:c,ד:d}=parts;
   const area=one(a,'A=');
-  const [length,width,surface]=area.match(/=(\d+)\\cdot(\d+)=(\d+)/).slice(1);
-  const [power,eff,flux]=one(a,t`\Phi=`).match(/=(\d+)\\cdot(\d+)=(\d+)/).slice(1);
-  const [cu,k,use]=one(a,'='+flux).match(/\\cdot([\d.]+)\\cdot([\d.]+)=(\d+)/).slice(1);
-  const percent=Number(cu)*100;
-  const [target,count]=one(a,'N=').match(/=\\frac\{(\d+)\\cdot\d+\}\{\d+\}=([\d.]+)/).slice(1);
-  const n=Math.ceil(Number(count));
-  const [h,offset]=one(c,'h=').split(t`,\quad `);
-  const [reading,klm,intensity]=one(c,t`I_\theta=`).match(/=(\d+)\\cdot(\d+)=(\d+)/).slice(1);
-  const thetaLine=one(c,t`\theta=`);
-  const angle=c.lines[c.lines.indexOf(thetaLine)+1];
-  const height=parseFloat(h.split('=').at(-1)),distance=parseFloat(offset.split('=').at(-1));
-  const pointFactor=Math.cos(Math.atan(distance/height))**3/height**2;
-  const initial=2*intensity*pointFactor;
-  const watts=one(d,t`P_\Sigma=`), total=parseFloat(watts.split('=').at(-1));
-  const eFormula=t`E=\frac{k\cdot\eta_\%\cdot\phi_T}{100\cdot a\cdot b}`;
-  const verify=m=>[
-    t`\phi_T=${m}\cdot${flux}=${m*flux}\ \mathrm{lm}`,
-    t`E_{${m}}=\frac{${k}\cdot${percent}\cdot${m*flux}}{100\cdot${width}\cdot${length}}`,
-    t`\approx ${one(a,'E_{'+m+'}=').split('=').at(-1)}`
-  ];
+  const [length,width]=area.match(/=(\d+)\\cdot(\d+)=/).slice(1);
+  const [eff,power]=one(a,t`\phi_0=`).match(/=(\d+)\\cdot(\d+)/).slice(1);
+  const count=a.lines.find(line=>/^n=\\frac\{\d/.test(line));
+  const [k,percent]=count.match(/\}\{([\d.]+)\\cdot(\d+)/).slice(1);
+  const n=Math.ceil(parseFloat(one(a,t`n\approx`).split(t`\approx`)[1]));
+  const [reading]=one(c,t`I_\alpha`).match(/approx(\d+)\\cdot(\d+)/).slice(1);
+  const watts=one(d,t`P_\Sigma=`+String(n+2)), total=parseFloat(watts.split('=').at(-1));
+  // Each expression is the corresponding line from the shared exam solution.
+  const verify=m=>[one(a,'\\phi_{T,'+m+'}'),one(a,'E_{'+m+'}='),one(a,'E_{'+m+'}\\approx')];
   switch(chapter.key){
     case 'flux':return finish([
       step('scanPower','מפרידים בין שני הנתונים של הנורה','סמנו בדף את ההספק החשמלי של נורה אחת ואת כמות האור שהיא נותנת לכל ואט. בפתרון מניחים נורת לד אחת בכל גוף.',
         [t`P=${power}\ \mathrm W`,t`\eta_E=${eff}\ \mathrm{lm/W}`]),
       step('lamp','עוברים מוואט ללומן','בנוסחאון הנצילות האורית היא השטף חלקי ההספק. כופלים את שני האגפים בהספק. הסימון <bdi>φ₀</bdi> אומר שהשטף שייך לגוף אחד.',
-        [t`\eta_E=\frac{\phi}{P}`,t`\phi_0=\eta_E\cdot P`,t`=${eff}\cdot${power}=${flux}\ \mathrm{lm}`],book(19)),
+        [one(a,t`\eta_E=`), one(a,t`\eta_E\cdot`), one(a,t`\phi_0=125`), one(a,t`\phi_0=25000`)],book(19)),
       step('scanFactors','שמים לב ליחידות של הניצולת','הפעם הניצולת מתארת איזה חלק מהאור מגיע למישור החישוב. היא נתונה באחוזים, ולכן אפשר לדלג על חיפוש בטבלת ניצולת. מקדם ההפחתה <bdi>k</bdi> כבר כתוב כשבר עשרוני.',
         [t`\eta_\%=${percent},\qquad k=${k}`],source+' · סעיף א׳'),
       step('reaching','כמה אור מגיע למישור בהתחלה?','מתוך כל מאה לומן מגיעים למישור 66. מחלקים במאה פעם אחת.',
-        [t`\phi_0\cdot\frac{\eta_\%}{100}`,t`=${flux}\cdot\frac{${percent}}{100}=${flux*percent/100}\ \mathrm{lm}`],book(18)),
+        [one(a,t`E=\frac`), one(a,t`E_{1}\cdot`), one(a,t`25000\cdot`)],book(18)),
       step('bank00','מביאים בחשבון ירידה בתפוקת האור','ההפחתה פועלת על האור שהגיע למישור. קיבלנו את התרומה של גוף אחד לאורך זמן. בשלב הבא נציב בנוסחת מספר הגופים את השטף המקורי ואת שני המקדמים בנפרד.',
-        [t`${flux*percent/100}\cdot${k}=${use}\ \mathrm{lm}`],book('18 · משמעות המקדמים'))
+        [one(a,t`16500\cdot`)],book('18 · משמעות המקדמים'))
     ],'שמרו בנפרד את שטף הנורה ואת התרומה אחרי ההפחתות.');
     case 'count':return finish([
       step('scanArea','מסמנים את השטח ואת היעד','המטרה היא ממוצע של 600 לוקס על פני המישור בגובה 1.5 מטר. לשטח דרושות שתי המידות האופקיות. את הגובה נשמור לסעיף ג׳.',
         [t`a=${width}\ \mathrm m,\quad b=${length}\ \mathrm m`,area],source+' · נתוני האולם'),
       step('surface','כמה לומן דרושים על כל השטח?','לוקס אחד פירושו לומן למטר רבוע. נכפיל את היעד בשטח. זה מה שצריך להגיע למישור אחרי ההפחתות.',
-        [t`E_A=\frac{\phi}{A}`,t`\phi=E_A\cdot A`,t`=${target}\cdot${surface}=${target*surface}\ \mathrm{lm}`],book(19)),
+        [one(a,t`E_A=`), one(a,t`\phi=E`), one(a,t`\phi=600`)],book(19)),
       step('fraction','מזהים את המונה ואת המכנה','במונה נמצאת דרישת האולם. במכנה מופיעים השטף של נורה אחת ושני המקדמים. ה־100 במונה מאפשר להציב 66 באחוזים. הצבה של 0.66 כאן תגדיל את הכמות פי מאה.',
-        [t`n=\frac{E\cdot a\cdot b\cdot100}{k\cdot\eta_\%\cdot\phi_0}`],book('18 · תאורת פנים')),
+        [one(a,t`n=\frac{E`)],book('18 · תאורת פנים')),
       step('partial','מציבים פעם אחת את כל הנתונים','משאירים את כל המכנה בסוגריים במחשבון. השבר בתוצאה אומר שחסרה עוד קצת תרומה מעל 49 גופים שלמים.',
-        [t`n=\frac{${target}\cdot${width}\cdot${length}\cdot100}{${k}\cdot${percent}\cdot${flux}}`,t`n\approx ${count}`],book(18))
+        [count, one(a,t`n\approx`)],book(18))
     ],'עכשיו נבדוק איזו כמות שלמה עומדת ביעד.');
     case 'verify':return finish([
       step('total','הופכים את כיוון הבדיקה','כעת מספר הגופים בידינו. כופלים אותו בשטף של גוף אחד כדי לקבל את השטף הכולל, וממנו מוצאים את ההארה הממוצעת.',
-        [t`\phi_T=n\cdot\phi_0`,eFormula],book('18 · בדיקת ההארה')),
+        [one(a,t`\phi_T=`), one(a,t`E=\frac`)],book('18 · בדיקת ההארה')),
       step('below','בודקים 49 גופים','נתחיל במספר השלם הנמוך. התוצאה מתחת לדרישה, גם אם ההפרש קטן.',verify(n-1),book(18)),
       step('bank01','מוסיפים גוף ובודקים שוב','הקו האדום מסמן את היעד. רק העמודה של 50 גופים עוברת אותו. זהו ממוצע מתוחזק, וייתכנו נקודות חשוכות יותר.',verify(n),book(18))
     ]);
@@ -126,15 +115,15 @@ export function lessonRows(chapter,parts){
     case 'distance':return finish([
       step('scanPair','מוצאים את הזוג הנוסף בתוכנית','עוברים מהממוצע בכל האולם לנקודה אחת. לפי הסימון באיור נניח שהנקודה <bdi>A</bdi> נמצאת באמצע בין ההיטלים של <bdi>L₁</bdi> ו־<bdi>L₂</bdi>. אלה שני גופים שנוספו לפריסה.',[],plan),
       step('bank20','חוצים את המרחק בין הגופים','המרחק האופקי בין שני הגופים הוא שבעה מטרים. לכל גוף בנפרד דרושה רק הדרך מההיטל שלו עד האמצע. בפתרון קראו למרחק הזה <bdi>d</bdi> ובעמ׳ 19 הוא מסומן <bdi>l</bdi>.',
-        [offset,t`l=d`],source+' · סעיף ג׳ ואיור 1'),
+        [one(c,t`l=`)],source+' · סעיף ג׳ ואיור 1'),
       step('height','מחסרים את גובה המישור','שבעת המטרים שמופיעים במידות האולם הם גובה התקרה. מניחים שהגופים צמודים לתקרה. האור מגיע למישור שנמצא מטר וחצי מעל הרצפה ולכן מקצרים את הגובה במטר וחצי.',
-        [h],source+' · מידות האולם וגובה הנקודה')
+        [one(c,t`h=`)],source+' · מידות האולם וגובה הנקודה')
     ],'בדף צריכים להופיע מרחק אופקי אחד וגובה אנכי אחד.');
     case 'angle':return finish([
-      step('triangle','מסמנים את הזווית ליד הנורה','מורידים אנך מהגוף ומחברים את הגוף לנקודה. הזווית שביניהם נקראת <bdi>α</bdi> בנוסחאון ו־<bdi>θ</bdi> בפתרון. אם תמדדו ליד הרצפה תקבלו את הזווית המשלימה.',
-        [t`\tan\alpha=\frac{l}{h}=\frac{${distance}}{${height}}`],book('19 · מבט מהצד')),
-      step('bank22','מחזירים את היחס לזווית','במצב מעלות <bdi>DEG</bdi> מפעילים טנגנס הפוך על כל המנה. הזווית מסומנת כאן <bdi>γ</bdi>. שמרו את הערך במחשבון. המרחק האופקי קטן מהגובה, ולכן הגיוני שהזווית קטנה מ־45 מעלות.',
-        [t`\theta=${thetaLine.split('=').at(-1)}`,angle],book(19)),
+      step('triangle','מסמנים את הזווית ליד הנורה','מורידים אנך מהגוף ומחברים את הגוף לנקודה. הזווית שביניהם נקראת <bdi>α</bdi> בנוסחאון ובפתרון. אם תמדדו ליד הרצפה תקבלו את הזווית המשלימה.',
+        [one(c,t`\tan\alpha`)],book('19 · מבט מהצד')),
+      step('bank22','מחזירים את היחס לזווית','במצב מעלות <bdi>DEG</bdi> מפעילים טנגנס הפוך על כל המנה. הזווית מסומנת כאן <bdi>α</bdi>. שמרו את הערך במחשבון. המרחק האופקי קטן מהגובה, ולכן הגיוני שהזווית קטנה מ־45 מעלות.',
+        [one(c,t`\alpha=`), one(c,t`\alpha\approx`)],book(19)),
       step('bank21','משקפים את הקרן לצד השני','שתי הקרניים הן תמונת ראי. לשני הגופים אותה עקומה, אותו גובה ואותה זווית מהאנך. לכן נוכל לחשב תרומה של גוף אחד ואז לצרף תרומה שווה.',[],plan)
     ],'עם הזווית מהאנך עוברים לעקומת האור.');
     case 'curve':return finish([
@@ -147,24 +136,24 @@ export function lessonRows(chapter,parts){
     case 'scale':return finish([
       step('scanScale','בודקים מה כתוב ליד המספרים','באיור יש מספרים בלי יחידת עוצמה. נכתוב במפורש את ההנחה ונפתור תחילה לפי סולם יחסי של קנדלה לכל אלף לומן. אחר כך נבדוק גם סולם בקנדלה ישירה.',[],graph),
       step('thousands','ממירים את שטף הנורה לקילו־לומן','נניח שלשני הגופים החדשים אותה תפוקה אורית כמו לגופים הכלליים. משתמשים בשטף המקורי של גוף אחד. כמה קבוצות של אלף לומן יש בו?',
-        [t`1\ \mathrm{klm}=1000\ \mathrm{lm}`,one(c,t`\Phi/1000=`)],source+' · נתוני הנורה וסעיף ג׳'),
+        [one(c,t`\phi_0=`)],source+' · נתוני הנורה וסעיף ג׳'),
       step('relative','אם הסולם יחסי, כופלים בשטף','על כל קילו־לומן מקבלים את הערך שקראנו בכיוון הנקודה. אחרי הכפל היחידה שנשארת היא קנדלה. האות <bdi>I</bdi> כאן היא עוצמת אור.',
-        [t`I_\alpha=${reading}\ \frac{\mathrm{cd}}{\mathrm{klm}}\cdot${klm}\ \mathrm{klm}`,one(c,t`I_\theta=`)],graph+' · הנחת סולם יחסי'),
+        [one(c,t`I_\alpha`)],graph+' · הנחת סולם יחסי'),
       step('absolute','אם הסולם מוחלט, קוראים ישירות','אם המספר כבר נמדד בקנדלה, הוא עצמו עוצמת האור. רושמים את שתי האפשרויות בנפרד כדי לשמור על היחידות.',
         [t`I_\alpha\approx ${reading}\ \mathrm{cd}`],graph+' · חלופת סולם מוחלט')
     ],'בשתי האפשרויות מציבים בנוסחת ההארה עוצמה בקנדלה.');
     case 'point':return finish([
       step('ray','בוחרים נוסחה למישור אופקי','בעמ׳ 19 מתחת לכותרת ״תאורת חוץ״ יש בדיוק את הגאומטריה שלנו. מציבים את הגובה האנכי ואת הזווית מהאנך. החזקה השלישית חלה על תוצאת הקוסינוס. אין כאן צורך בניצולת הממוצעת של כל האולם.',
-        [t`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`],book('19 · רמת הארה בנקודה מסוימת')),
+        [one(c,t`E_P=`)],book('19 · רמת הארה בנקודה מסוימת')),
       step('single','מחשבים גוף אחד לפי הסולם היחסי','מציבים את העוצמה שקיבלנו אחרי הכפל. במחשבון סוגרים את הסוגריים של הקוסינוס ורק אז מעלים בחזקת שלוש. שמרו את התוצאה המלאה לקראת החיבור.',
-        [one(c,'E_1='),one(c,t`=\frac{`+intensity)],book(19)),
+        [one(c,t`E_1\approx\frac`), one(c,t`E_1\approx156`)],book(19)),
       step('twin','מצרפים את התרומה מהצד השני','מחברים שתי הארות באותה נקודה. הכפילו את התוצאה השמורה במחשבון פי שניים. עיגול מוקדם ל־156.3 היה משנה את הספרה האחרונה. זו התוספת ההתחלתית, בלי להוסיף את ממוצע האולם.',
-        [t`\Delta E_A=E_1+E_2`,t`=2\cdot${(initial/2).toFixed(4)}\ldots\ \mathrm{lx}`,one(c,t`\Delta E_A=2E`)],book('19 · סולם יחסי')),
+        [one(c,t`\Delta E_A=`), one(c,t`\Delta E_A\approx`)],book('19 · סולם יחסי')),
       step('bothRays','בודקים מה משתנה כשמדליקים את הזוג','לחצו על ״גוף אחד״ ואחר כך על ״שני גופים״. הזווית נשארת קבועה. מה שמוכפל הוא מספר התרומות בנקודה. אילו הנקודה הייתה קרובה יותר לאחד הגופים, היינו מחשבים כל צד בנפרד.',[],plan+' · סולם יחסי'),
       step('bank31','בודקים את החלופה המוחלטת','אם הקריאה כבר בקנדלה, מחליפים רק את העוצמה. מציבים תחילה עבור גוף אחד, ואז מחברים את שתי התרומות.',
-        [t`E_1=\frac{${reading}\cdot(\cos ${angle.slice(1)})^3}{${height}^2}`,t`\approx ${(reading*pointFactor).toFixed(2)}\ \mathrm{lx}`,one(c,t`\Delta E_A=2\frac`)],book('19 · סולם מוחלט')),
+        [one(c,t`E_{1,\mathrm{abs}}\approx\frac`), one(c,t`E_{1,\mathrm{abs}}\approx6`), one(c,t`\Delta E_{A,\mathrm{abs}}\approx2`), one(c,t`\Delta E_{A,\mathrm{abs}}\approx12`)],book('19 · סולם מוחלט')),
       step('maintained','מפרידים בין ערך התחלתי לערך מתוחזק','השלמה למקרה שמבקשים תוספת לאחר הפחתה. אם מניחים אותו מקדם תחזוקה גם לזוג החדש, כופלים בו פעם אחת. כאן מודגמת החלופה היחסית בלבד.',
-        [t`\Delta E_{maint}=k\cdot\Delta E_A`,t`\approx ${k}\cdot${initial.toFixed(2)}\approx${Math.round(k*initial)}\ \mathrm{lx}`],book('18 · מקדם הפחתה')),
+        [one(c,t`\Delta E_{\mathrm{maint}}=`), one(c,t`\Delta E_{\mathrm{maint}}\approx0`), one(c,t`\Delta E_{\mathrm{maint}}\approx265`)],book('18 · מקדם הפחתה')),
       step('bank53','מה נרשום בבחינה?','ציינו באיזו יחידה פירשתם את הגרף. שתי התוצאות מתארות את אותו זוג בשתי הנחות שונות. אין לחבר ביניהן.',[],graph)
     ]);
     case 'circuits':return finish([
@@ -184,11 +173,11 @@ export function lessonRows(chapter,parts){
     ],'בשרטוט לבחינה ציינו גם את המבטחים, המגענים והבוררים.');
     case 'current':return finish([
       step('phase','קובעים את ההנחות לאומדן','להשלמה נניח רשת תלת־מופעית וגופים חד־מופעיים עם מקדם הספק 1. אלה הנחות הפתרון. בשלב הזה <bdi>I</bdi> מייצג זרם באמפר. חלוקת ההספק במתח ובמקדם ההספק נותנת זרם למעגל.',
-        [t`U_{ph}=230\ \mathrm V,\quad PF=1`,t`P_{group}=n\cdot P`,one(d,'I=')],book('3 ו־6 · הספק חד־מופעי')),
+        [one(d,t`I_{ph}=`)],book('3 · הספק חד־מופעי')),
       step('nine','ממקדים את המבט במעגל הגדול','במעגל כללי אחד יש לכל היותר תשעה גופים. נחשב את זרם העבודה שלהם בלבד.',
-        [one(d,'I_9=')],book('3 ו־6 · אומדן למעגל')),
+        [one(d,t`P_{ph,9}`), one(d,t`I_9=`)],book('3 · אומדן למעגל')),
       step('eighteen','מתקדמים אחורה עד למופע העמוס','על מופע T מחוברים שני מעגלים כלליים ועוד גוף במרכז. סופרים את כולם כי בודקים את הזרם לפני הפיצול. משתמשים שוב במתח מופע.',
-        [t`n_T=9+8+1=18`,one(d,'I_{18}=')],book('3 ו־6 · אומדן במופע')),
+        [one(d,t`P_{ph,18}`), one(d,t`I_{18}=`)],book('3 · אומדן במופע')),
       step('rating','מבדילים בין זרם עבודה לדירוג מבטח','זרם העבודה עוזר לבחון מועמד למעגל. לבחירה סופית חסרים מקדם ההספק האמיתי, זרמי התנעה של הדרייברים, מגבלות היצרן, חתך המוליכים, תנאי ההתקנה ונתוני הקצר. בדקו שהצעתכם כוללת גם את דרך ההדלקה.',
         [],'תקנות החשמל (העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך), התשע״ד–2014 · תקנה 6, עמ׳ 372–373 · תקנות 9–10, עמ׳ 375–376')
     ]);
