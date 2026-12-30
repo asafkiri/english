@@ -416,8 +416,8 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=65')).guide(article,n,season,term,Number(year),id);
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=45');
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=66')).guide(article,n,season,term,Number(year),id);
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=46');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;
   }
