@@ -10,15 +10,44 @@ async function lesson(n){
  const frame=t=>draw(at(t)[1],60,['original.webp']);
  return {rows,at,frame};
 }
-test('97162 אביב ב׳ • העמדה, הדוגמה האומית וההמרה במחשבון',async()=>{
- const {at,frame}=await lesson(1);
- for(const [second,phase] of [[169,'power'],[187,'va'],[237,'cosZero'],[265,'route'],[283,'heat'],[377,'polar'],[380,'xy'],[385,'sumXY'],[403,'menu'],[405,'convert'],[417,'convert'],[432,'b']]){
-  assert.equal(at(second)[1],phase,'time '+second);
+test('97162 אביב ב׳ • שאלה 1 לפי הקלטה שנייה והנוסחאון המלא',async()=>{
+ const {rows,at,frame}=await lesson(1);
+ for(const [second,id] of [[2,'intro'],[104,'a'],[127,'power'],[145,'va'],[182,'keystrokes'],[187,'actual'],[211,'breaker'],[230,'temp'],[249.6,'choose'],[309,'size'],[319,'b'],[331,'neutral'],[345,'copper'],[355,'c'],[381,'phase'],[444,'d'],[533,'house'],[576,'e'],[690,'summary'],[727,'end']]){
+  assert.equal(at(second)[1],id,'time '+second);
  }
- assert.match(at(237)[4],/cos.*0.*=1/);
- assert.match(frame(406),/r ∠ θ/);
- assert.match(frame(406),/CMPLX/);
- assert.equal(bookletStep('2025-spring-b-reform-1','xy').page,6);
+ assert.doesNotMatch(rows.flat().join(' '),/תיקון לקריינות|מדיח|CMPLX/);
+ assert.doesNotMatch(frame(182),/16\.71/);
+ assert.match(frame(187),/16\.71 A/);
+ assert.match(frame(249.6),/90\.6/);
+ assert.match(frame(309),/>PE</);
+ assert.match(frame(533),/31\.83 A/);
+ assert.equal(rows.filter(([,id,,,,,view])=>/^sum[1-7]$/.test(view)&&id!=='total'&&id!=='count'&&id!=='sumW').length,7);
+ for(const [phase,page] of [['power',20],['calc',20],['phase',3],['formula',11],['limit',11]]){
+  assert.equal(bookletStep('2025-spring-b-reform-1',phase).page,page);
+ }
+});
+test('97162 אביב ב׳ • שבע השורות נצברות באותו סדר גם בדילוג לאחור',async()=>{
+ const {at,frame}=await lesson(1);
+ for(const [time,id,sum] of [[498,'lights',20.95],[460,'water',3],[465,'oven',6],[469,'wash',8],[473,'ac',13],[482,'actualEV',15.2],[491,'outlets',18.95],[498,'lights',20.95]]){
+  assert.equal(at(time)[1],id);
+  assert.ok(frame(time).includes('>'+sum+' kW<'));
+ }
+ assert.doesNotMatch(frame(473),/11 × 0\.2/);
+ assert.match(frame(482),/1 × 11 × 0\.2/);
+ assert.match(frame(491),/15 × 2\.5 × 0\.1/);
+ assert.doesNotMatch(frame(491),/10 × 0\.2 × 1/);
+ assert.match(frame(498),/10 × 0\.2 × 1/);
+});
+test('97162 אביב ב׳ • עקומות ושתי עכבות בנתיב התקלה',async()=>{
+ const {at,frame}=await lesson(1);
+ assert.equal(at(604)[1],'trace');
+ assert.doesNotMatch(frame(604),/≈ 200 A/);
+ assert.match(frame(609),/original\.webp.*≈ 200 A/);
+ assert.match(frame(626),/>עומס</);
+ assert.match(bookletStep('2025-spring-b-reform-1','formula').tex,/Z_L\+Z_E/);
+ assert.equal(at(640)[4],'21');
+ assert.match(at(665)[3],/מלמטה/);
+ assert.match(at(670)[3],/המזערי/);
 });
 test('97162 אביב ב׳ • משולש ההספק נבנה לפני חשיפת התוצאה',async()=>{
  const ring=await lesson(2), tap=await lesson(3);

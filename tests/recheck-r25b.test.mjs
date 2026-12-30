@@ -12,16 +12,18 @@ async function at(n) {
 }
 test('Reform 2025 B · demand follows the table and the graph follows the change of scale',async()=>{
  const show=await at(1);
- assert.doesNotMatch(show(814),/20\.95|31\.83/);
- assert.match(show(838),/בתי תקע/);
- assert.match(show(862),/מדיח/);
- assert.match(show(871),/0\.2/);
- assert.match(show(879),/25 אמפר/);
- assert.match(show(905),/8\.29/);
- assert.match(show(921),/20\.95/);
- assert.match(show(1200),/× 10/);
- assert.doesNotMatch(show(1236),/1\.15|2\.30/);
- assert.match(show(1257),/1\.15/);
+ assert.doesNotMatch(show(458),/20\.95|31\.83|מדיח/);
+ assert.match(show(482),/11 × 0\.2/);
+ assert.match(show(491),/בתי תקע/);
+ assert.doesNotMatch(show(491),/10 × 0\.2 × 1/);
+ assert.match(show(498),/10 × 0\.2 × 1/);
+ assert.match(show(508),/20\.95/);
+ assert.doesNotMatch(show(527),/31\.83/);
+ assert.match(show(535),/31\.83/);
+ assert.match(show(597),/× 10/);
+ assert.doesNotMatch(show(604),/1\.15|2\.30/);
+ assert.match(show(610),/≈ 200 A/);
+ assert.match(show(640),/1\.15/);
 });
 test('Reform 2025 B · segment direction, delayed drop calculation and the corrected D limit',async()=>{
  const show=await at(2);
