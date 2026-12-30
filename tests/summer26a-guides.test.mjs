@@ -19,12 +19,12 @@ for(const piece of bank[0].solution.split('<details class="worked-part">').slice
  };
 }
 const models=[modelForParts(neutralParts),readNetwork(dualParts)];
-for(const [n,name,end] of [[1,'neutral-summer-a',800.510],[2,'dual-feed-summer-a',1679.499],[3,'breakers-summer-a',1013.265],[4,'line-t-summer-a',1212.894],[5,'transformer-summer-a',1088.644],[6,'cables-summer-a',905.826],[7,'road-summer-a',1015.642],[8,'regulations-summer-a',1414.722]]){
+for(const [n,name,end] of [[1,'neutral-summer-a',800.510],[2,'dual-feed-summer-a',1562.396],[3,'breakers-summer-a',1013.265],[4,'line-t-summer-a',1212.894],[5,'transformer-summer-a',1088.644],[6,'cables-summer-a',905.826],[7,'road-summer-a',1015.642],[8,'regulations-summer-a',1414.722]]){
  test('Summer A 2026 narration · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-summer-a-'+n).length,1);
  assert.ok(existsSync(file('audio/exams/2026-summer-a-'+n+'.m4a')));
- if(n===1||n===3){
+ if(n===1||n===2||n===3){
   const id='2026-summer-a-'+n;
   assert.equal(catalog.examLessons.find(x=>x.id===id).revision,2);
   const mp4=readFileSync(file('audio/exams/'+id+'.m4a')), header=mp4.indexOf('mvhd');
@@ -152,5 +152,33 @@ test('2026 summer A Q1 · each power triangle follows its own branch before summ
   const svg=frame(id);
   assert.ok(svg.includes(p+' kW') && svg.includes(q+' kvar'),id);
   if(id!=='pq')assert.ok(!svg.includes('137.45 kW'),id);
+ }
+});
+
+test('Summer A Q2 · every worked line, source formula and current change follows the edited audio',async()=>{
+ const {rows,originalLines}=await import('../assets/podcast/s26/dual-feed-summer-a.mjs');
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const {withConcepts}=await import('../assets/exam-concepts.mjs');
+ const id='2026-summer-a-2',html=bank[1].solution;
+ const lines=[...html.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>clean(m[1]).replaceAll('&gt;','>'));
+ assert.equal(withConcepts(html,id).match(/class="concept-slot"/g)?.length,4);
+ const covered=new Set(),shown=new Set();
+ for(const [,key,,,range,page] of rows){
+  const ref=bookletStep(id,key);
+  if(page!=null)assert.equal(ref?.page,Number(page),key);
+  if(!range)continue;
+  assert.match(range,/^\d+(:\d+)?$/,key);
+  const [start,end=start]=range.split(':').map(Number);
+  assert.ok(start<=end&&end<lines.length,key);
+  for(let i=start;i<=end;i++)covered.add(i);
+  if(originalLines.has(start)){
+   assert.equal(ref?.tex,lines[start],key);
+   shown.add(start);
+  }
+ }
+ assert.deepEqual(shown,originalLines);
+ assert.deepEqual([...covered].sort((a,b)=>a-b),lines.map((_,i)=>i));
+ for(const [second,key] of [[645,'budget'],[1154,'weights'],[1236,'h-read'],[1286,'new-ab'],[1294,'new-bc'],[1301,'new-cd'],[1307,'new-de'],[1410,'profile']]){
+  assert.equal(rows.findLast(([start])=>start<=second)[1],key);
  }
 });

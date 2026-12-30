@@ -299,7 +299,7 @@ const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}
 for(const [id,cues] of [
  ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],
  ['2026-spring-b-4','193 241'],
- ['2026-summer-a-2','three-phase formula ic id ie'],['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
+ ['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
  ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']
 ]){
  link(id,cues,20,current,'משתמשים בקשר התלת־מופעי לעומס שבשאלה. בהספק פעיל מציבים גם מקדם הספק. בהספק מדומה הוא כבר כלול.');
@@ -359,12 +359,27 @@ link(feeders,'equiv half',13,r`Z_l=R_l+jX_l`,'בשני כבלים זהים במ�
 link(feeders,'qEach',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'משווים גדלים וכופלים בסינוס הזווית כדי למצוא את ההספק העיוור.');
 link(feeders,'stepCurrent',16,r`I_c=\frac{Q}{\sqrt3\cdot U}`,'הספק של דרגה אחת בוואר ומתח שלוב בוולט.');
 link('2026-spring-a-2','total-i',6,drop,'סעיף 2.1 · שורת הרשת התלת־מופעית. מציבים את הזרם הכולל ואת ההתנגדות וההיגב השקולים.');
-link('2026-summer-a-2','budget',6,r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`,'שלושה אחוזים מהמתח השלוב הם 12 וולט לכל המסלול.');
-link('2026-summer-a-2','reactive-budget valley profile',6,drop,'סעיף 2.1 · מחשבים את המפל בכל קטע לפי זרם הקטע. בסעיף ד׳ מזניחים היגב ושומרים על סימן הרכיב הפעיל.');
-link('2026-summer-a-2','drop-formula minus moment x-drop',7,r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`,'מפל מתח בוולטים · רשת תלת־מופעית, זרמי קטעים. הופכים את סימן הרכיב המדומה לפי ההערה בתחתית העמוד. כאן כל ארבעת הקטעים השראיים.');
-link('2026-summer-a-2','r-drop',6,r`\Delta U_{a\%}=\Delta U_{\%}-\Delta U_{r\%}`,'מחסרים אחוזים מאחוזים. את המפל התגובתי בוולטים מחלקים ב־400 וכופלים במאה.');
-link('2026-summer-a-2','answer-a',10,r`A_i=\frac{I_i}{j}`,'מחלקים את גודל זרם הקטע בצפיפות הזרם האחידה. התוצאה היא שטח חתך בממ״ר לפני עיגול לחתך תקני.');
-link('2026-summer-a-2','density percent-formula j',10,r`j=\frac{\Delta U_{a\%}\,U_n}{\sqrt3\,100\,\rho\sum(l_i\cos\varphi_i)}`,'מפל המתח הפעיל באחוזים כפול המתח הנקוב חלקי 100 נותן 11.314 וולט.');
+link('2026-summer-a-2','resistivity',6,r`\rho_{cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'בעמ׳ 6 מוצג ערך ייחוס לנחושת. כאן מציבים את הנתון המפורש בשאלה, 1 חלקי 58.');
+link('2026-summer-a-2','rated formula calc ic id ie ie-power',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'משתמשים בקשר התלת־מופעי של שורת הזרם המרבי בנקודת העבודה הנתונה. ההספק הכולל של שלושת המופעים הוא P בוואט או S בוולט־אמפר. מקדם ההספק מופיע רק בשבר של P.');
+link('2026-summer-a-2','phasors degrees sign ib b-angle ib-rect c-angle ic-rect id-rect ie-rect real-imag',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'בוחרים במחשבון מצב מרוכבים ומעלות. זווית מתח המופע היא אפס. הזרם מפגר בעומס השראי L ומקדים בעומס קיבולי C. קוסינוס הפוך נותן את גודל הזווית.');
+link('2026-summer-a-2','budget max-v down-pct',6,r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`,'שלושת האחוזים מותרים לכל הדרך מ־A עד E. כופלים את שני האגפים במתח ומחלקים ב־100.');
+link('2026-summer-a-2','reactive-budget',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'בכל קטע מציבים את זרם הקטע. ההתנגדות וההיגב הם של מוליך מופע אחד. פותחים את הסוגריים ומזהים את שני רכיבי הזרם.');
+link('2026-summer-a-2','separate r-drop verify',7,r`\Delta U=\Delta U_a+\Delta U_r`,'ההיגב ליחידת אורך נתון לפני בחירת החתכים. מחשבים את תרומתו ומחסרים אותה מהמפל המותר.');
+link('2026-summer-a-2','drop-formula inductive moment per-metre sub-x x-drop',7,r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`,'האורכים במטרים וההיגב באוהם לקילומטר. מציבים 0.1 בנוסחה המלאה. בכל ארבעת הקטעים הרכיב המדומה שלילי.');
+link('2026-summer-a-2','minus pf-section',6,r`I_a=I\cdot\cos\varphi,\quad I_r=I\cdot\sin\varphi`,'בעמ׳ 7 מופיעה הוראת סימן למפל הריאקטיבי. אם רושמים את הזרם בצורה a+jb, לתוך טבלת המפל מציבים את b בסימן הפוך פעם אחת. ב־AB לדוגמה מציבים 31.96055 אמפר חיוביים.');
+link('2026-summer-a-2','x-percent',7,r`\Delta U_{r\%}=\frac{\sqrt3\cdot X_0}{10\cdot U_n}\cdot\sum_{1}^{n} I_{ri}\cdot l_i`,'משתמשים באותו סכום משוקלל. בטבלת האחוזים גורם ההמרה הוא 10 במכנה. בדיקה חלופית היא חלוקת המפל בוולטים ב־400 וכפל במאה.');
+link('2026-summer-a-2','r-percent',6,r`\Delta U_{a\%}=\Delta U_\%-\Delta U_{r\%}`,'מחסרים אחוזים מאחוזים. בהצבה הבאה משתמשים בערך המספרי של האחוז.');
+link('2026-summer-a-2','density pf-trap pf-ab weighted percent-formula j summary',10,r`j=\frac{\Delta U_{a\%}\cdot U_n}{\sqrt3\cdot100\cdot\rho\cdot\sum(l_i\cdot\cos\varphi_i)}`,'צפיפות הזרם j נמדדת באמפר לממ״ר. נסמן אותה גם ב־J כדי להבדיל מהיחידה המדומה. במכנה מופיע מקדם ההספק של זרם הקטע כולו.');
+link('2026-summer-a-2','divide answer-a area-AB area-BC area-CD area-DE choose-ab choose-bc round-up choose-cd choose-de',10,r`A_i=\frac{I_i}{j}`,'מחלקים את גודל הזרם של כל קטע בצפיפות המשותפת. A בנוסחאון ו־F בטבלת הבחירה מסמנים שטח חתך של מוליך יחיד.');
+link('2026-summer-a-2','down resistance ab-bc-r cd-de-r same-r',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`,'כל קטע בפני עצמו אחיד. לכן בסכום האורכים נשאר באותו חישוב אורך אחד. כופלים באורך ובהתנגדות הסגולית ומחלקים בשטח החתך.');
+link('2026-summer-a-2','down-check verify-areas verify-sum',7,r`\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\cdot\sum_1^n I_{ai}\cdot l_i`,'מיישמים את שורת החתך האחיד על כל קטע בנפרד ומחברים. מציבים את הרכיב הפעיל של זרם הקטע. ההיגב נשאר כפי שהיה בסעיף א׳.');
+link('2026-summer-a-2','unequal factor answer-b summary-b',10,r`\Delta P=3\cdot\rho\cdot\sum_1^n\frac{I_i^2\cdot l_i}{A_i}`,'בשורת החתכים השונים לכל קטע מכנה משלו. מציבים שני איברים בלבד ובודקים את סכום ההפסדים.');
+link('2026-summer-a-2','loss-formula loss-ab loss-bc',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'המסלול AC כולל רק את AB ואת BC. זרמי הצרכנים שמעבר ל־C כבר נכללים בזרמים האלה. מציבים את גודל הזרם כולו בריבוע וסופרים שלושה מוליכי מופע.');
+link('2026-summer-a-2','weights',8,r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(Z_{AB}+Z_{BC}+Z_{CU2})\\{}+\overline I_B\cdot(Z_{BC}+Z_{CU2})\\{}+\overline I_C\cdot(Z_{CU2})\end{gathered}}{Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2}}\pm I_0`,'בשבר המודפס כל זרם צרכן מוכפל בעכבה ממנו עד המקור הנגדי. במכנה נמצאת העכבה של כל הקו. העמוד עוסק בחתך אחיד. כאן נפתח את שיטת העכבות לקטעים בעלי חתכים שונים ונבדוק אותה לפי חוק המתחים.');
+link('2026-summer-a-2','z-to-r',8,r`Z_\Sigma=R_\Sigma+jX_\Sigma`,'החתכים שונים ולכן ההתנגדות למטר משתנה. מציבים לכל קטע את התנגדותו מסעיף ב׳. בסכום מופיעות כל ארבע ההתנגדויות פעם אחת.');
+link('2026-summer-a-2','equal extension vary shift',8,r`\begin{gathered}I_0=\frac{U_{high}-U_{low}}{\sqrt3\cdot(Z_{U1A}\!+Z_{AB}\!+Z_{BC}\!+Z_{CU2})}\\{}=\frac{U_{high}-U_{low}}{\sqrt3\cdot Z_\Sigma}\end{gathered}`,'שני המקורות מסומנים 400 וולט. מניחים שהם שווים גם בזווית. הזרם המשלים בגלל הפרש המתחים מתאפס. המקור הימני עדיין משתתף בהזנת הצרכנים.');
+link('2026-summer-a-2','balance',8,r`I_{U1}+I_{U2}=I_A+I_B+I_C`,'מאזן הזרמים בנוסחאון כולל שלושה צרכנים. מוסיפים את E למשוואה בשאלון. זרם המקור השמאלי קטן ב־H לעומת המצב הפתוח. אחרי כל הסתעפות מחסרים את אותו זרם צרכן בשני המצבים ולכן נשאר אותו הפרש.');
+link('2026-summer-a-2','signs left-power right-power valley',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'משווים את שני המצבים באותו קירוב של סעיף ג׳, ללא היגב הקו. מציבים אפס רק במקום ההיגב. לפי עמ׳ 6 מכפלת גודל הזרם בקוסינוס היא הרכיב הממשי עם סימנו.');
 link('2026-spring-a-1','uph-val reference20',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'לחיבור בין פאזה לאפס מחלקים את המתח השלוב בשורש שלוש.');
 link('2026-spring-a-1','i-lamp seven ib ib-val unity ib-use back-ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בביטוי הראשון המתח הוא מתח הפנס. למציאת זרם הפאזה כופלים במספר הפנסים שלה.');
 link('2026-spring-a-1','moments sigma power-distance',7,r`A=\frac{100\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i`,'בסכום לפי קטעים מחברים את ההספק בכל קטע כפול אורכו. אפשר לאסוף את חלקו של כל פנס לאורך הדרך מהלוח.');

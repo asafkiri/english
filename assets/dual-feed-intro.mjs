@@ -1,4 +1,4 @@
-import {dualFeedPrecision as digits} from './formula-summer-a-2026-networks.mjs?v=dual1';
+import {dualFeedPrecision as digits} from './formula-summer-a-2026-networks.mjs?v=feed26a2';
 
 export const exercises=[{id:'2026-summer-a-2',number:2,name:'קיץ 2026 · מועד א׳ · שאלה 2'}];
 const outline=[
@@ -41,7 +41,7 @@ const book=p=>'נוסחאון מה״ט · פברואר 2026 · עמ׳ '+p;
 const supply=book('6 ו־20 · סעיף 7, קשר הספק–זרם');
 const volts=book('7 · תלת־פאזית, זרמי קטעים');
 const density=book('10 · סעיף 2.4, רשת תלת־מופעית');
-const resistance=book('9 · סעיף 2.2, התנגדות מוליך');
+const resistance=book('8 · התנגדות כוללת, מציבים קטע אחד');
 const heat=book('9–10 · הפסדי הספק בחתכים שונים');
 const dual=book('8 · התאמה לשני מקורות ולחתכים שונים');
 const row=(view,label,note,math=[],source=scan,data)=>({view,label,note,math,source,data});
@@ -85,10 +85,10 @@ const real=s=>s.match(/^-?[\d.]+/)[0];
 export function readNetwork({א:a,ב:b,ג:c,ד:d}){
   const demand=table(a),open=table(a,1),areas=table(a,2),chosen=table(b);
   const weighted=table(c),after=table(c,1),drop=table(d);
-  const [,fraction,u,limit]=line(a,t`\Delta U_{lim}`).match(/=([\d.]+)\\cdot(\d+)=(\d+)/);
+  const [,fraction,u,limit]=line(a,t`\Delta U_{lim}=0.`).match(/=([\d.]+)\\cdot(\d+)=(\d+)/);
   const [,xm,moment]=line(a,t`\Delta U_X`).match(/\\cdot([\d.]+)\\cdot(\d+)/);
   const [,x,active]=line(a,t`\Delta U_R=`).match(/-([\d.]+)=([\d.]+)/);
-  const [,conductivity,weightedLength]=line(a,'J=').match(/\(1\/(\d+)\)([\d.]+)/);
+  const [,conductivity,weightedLength]=line(a,'J=').match(/\(1\/(\d+)\)\\cdot([\d.]+)/);
   const [,sumRI,sumR]=c.lines.find(s=>/^H=\\frac\{\d/.test(s)).match(/\\frac\{([^}]+)\}\{([\d.]+)\}/);
   const h=line(c,'=').split('\\')[0].slice(1);
   const loads=Object.entries(demand).map(([name,[rect]])=>{
@@ -106,7 +106,7 @@ export function readNetwork({א:a,ב:b,ג:c,ד:d}){
       rect,mag,deg,step,total,vector:precise(old,digits.open[name]),closed:components(rect)};
   });
   const dc=+x/+u*100;
-  const currentDensity=a.lines.find(s=>s.endsWith('A/mm^2')).match(/=([\d.]+)/)[1];
+  const currentDensity=a.lines.find(s=>s.endsWith('A/mm^2')).match(/\\approx([\d.]+)/)[1];
   const [,ua,ur,actual]=line(b,t`\Delta U=`).match(/=([\d.]+)\+([\d.]+)\\approx([\d.]+)/);
   const percent=line(b,'100').match(/\\approx([\d.]+)/)[1];
   const pct=+fraction*100;
@@ -266,7 +266,7 @@ export function lessonRows(chapter,parts){
     case 'heat':return finish([
       row('scanRoute','מסמנים את הדרך מ־A עד C','כאן AC הוא שם המסלול בין שתי נקודות. מסמנים בעיפרון את AB ואת BC. הצרכנים שמעבר ל־C כבר כלולים בזרמים שמצאנו.'),
       row('scanRoute','מה נכנס בריבוע?','לחימום משתמשים בגודל הזרם המלא. הגורם 3 סופר את שלושת המופעים. כששטחי החתך שונים מחשבים לכל קטע בנפרד, כפי שרואים גם בראש עמ׳ 10.',
-        [t`\Delta P=3\cdot I^2\cdot R`,t`\Delta P=3\cdot\rho\cdot\sum_i\frac{I_i^2\cdot l_i}{A_i}`],heat),
+        [line(b,t`\Delta P=3\cdot I`),line(b,t`\Delta P=3\cdot\rho`)],heat),
       ...wires.slice(0,2).map((w,i)=>{
         const k=b.lines.findIndex(s=>s.startsWith(t`\Delta P_{${w.name}}=`));
         const answer=b.lines[k+1];
@@ -283,17 +283,17 @@ export function lessonRows(chapter,parts){
     case 'ends':return finish([
       row('scanClosed','מחברים את המקור הימני','סעיף ג׳ מתיר להזניח את ההיגב. מעכשיו משתמשים בהתנגדויות מסעיף ב׳. סמנו על הדף את הכיוון החיובי של כל ארבעת זרמי הקטעים מ־A ל־E.',[],scan+' · סעיף ג׳'),
       row('scanClosed','שני מקורות באותו מתח','באיור רשומים שני מתחים שווים בגודלם. מניחים שגם הזוויות שוות. בעמ׳ 8 הזרם המשלים הנובע מהפרש מתחי המקורות מסומן באפס תחתי. הוא מתאפס כאן.',
-        [t`I_0=\frac{U_{\mathrm{high}}-U_{\mathrm{low}}}{\sqrt3\cdot Z_\Sigma}`,t`I_0=\frac{${u}-${u}}{\sqrt3\cdot R_\Sigma}=0${amp}`],book('8 · זרם משלים ברשת תלת־מופעית')),
+        [line(c,t`\begin{gathered}I_0=`),line(c,'I_0=')],book('8 · זרם משלים ברשת תלת־מופעית')),
       row('bank20','אז מהו H?','זהו סימון עזר בפתרון המלא לזרם שהמקור בימין מספק לצרכנים. כיוון ההזנה מימין מנוגד לכיוון שבחרנו. כדי לעדכן את זרמי הקטעים נחסר מהם את H.',
-        [line(c,'I_{new}')],dual),
+        [line(c,t`\overline I_{U1}`),line(c,'I_{new}')],dual),
       row('bank20','למה מחסרים אותו זרם בכל קטע?','בדקו את B. הצרכן לוקח את ההפרש בין מה שנכנס ל־B למה שיוצא ממנו. אם מחסרים H משני הזרמים, ההפרש נשאר בדיוק כפי שהיה. אותו הסבר תקף גם ל־C ול־D.',
         [t`\overline I_B=\overline I_{AB}-\overline I_{BC}`,t`(\overline I_{AB}-H)-(\overline I_{BC}-H)`,t`= \overline I_{AB}-\overline I_{BC}`],dual),
       row('scanClosed','ממה מוצאים את H?','מתח הקצה השמאלי שווה למתח הקצה הימני. לכן מפלי המתח המרוכבים עם הסימנים שלהם מסתכמים לאפס. מציבים בכל קטע את הזרם הישן פחות H ומוציאים את H המשותף.',
         [line(c,t`\sum R`),t`\sum R I_{\mathrm{open}}=H\cdot\sum R`,line(c,t`H=\frac{\sum`)],dual)
     ],'במונה יהיו ארבע מכפלות של התנגדות בזרם מרוכב. במכנה ארבע התנגדויות.');
     case 'right':return finish([
-      row('scanClosed','באיזו שורה בעמ׳ 8 נעזרים?','בראש העמוד משקללים לפי עכבות. המעבר לאורכים בלבד מתאים למוליכים מאותו חומר ובחתך אחיד. כאן החתכים שונים, ולכן מתאימים את השיטה ומשאירים את ההתנגדויות. הסימון H שייך לפתרון שלנו.',
-        [line(c,t`H=\frac{\sum`)],dual),
+      row('scanClosed','באיזו שורה בעמ׳ 8 נעזרים?','בראש העמוד משקללים לפי עכבות. המעבר לאורכים בלבד מתאים למוליכים מאותו חומר ובחתך אחיד. כאן החתכים שונים, ולכן מתאימים את השיטה ומשאירים את ההתנגדויות. קוראים את השבר מימין לשמאל. הצרכנים הפנימיים הם D, C, B. מוסיפים את זרם E המקומי במלואו.',
+        [line(c,t`H=\overline I_E`),line(c,t`H=\frac{\sum`)],dual),
       row('bank20','המכנה · כל הדרך בין המקורות','חברו את כל ארבע ההתנגדויות של מוליך אחד. בהפסדי ההספק ספרנו שלושה מופעים. כאן מחשבים את חלוקת הזרם במופע אחד.',
         [t`R_\Sigma=R_{AB}+R_{BC}+R_{CD}+R_{DE}`,...twoLines(wires.map(w=>w.R)).map((s,i)=>i?s:t`\approx ${s}`),t`R_\Sigma\approx ${sumR}\ \Omega`],dual),
       ...wires.map((w,i)=>segment(w,w.ri+' V','המונה · קטע '+w.name,[
@@ -332,7 +332,7 @@ export function lessonRows(chapter,parts){
       row('bank11','למה קיבלנו קודם מספר אחר?','בבדיקת החתכים בסעיף ב׳ כללנו גם את תרומת ההיגב. לצורך ההשוואה עכשיו משאירים בשני המצבים את התרומה הפעילה בלבד.',
         [t`\Delta U_{\mathrm{open}}\approx ${ua}+${x}\approx ${actual}${v}`,t`\Delta U_{\mathrm{open},X=0}\approx ${ua}${v}`],volts),
       row('bank21','לאן מגיע ההספק הפעיל מכל צד?','לאחר הסגירה ההספק מגיע משמאל עד C וגם מימין עד C. הזרם הפעיל בדרך מ־A קטן, והמתח מתחיל לעלות אחרי C. לכן המפל המרבי קטן. זה הנימוק המבוקש.',
-        [line(d,t`\Delta U_k`)],volts),
+        [d.lines[0],line(d,t`\Delta U_k`)],volts),
       ...wires.map((w,i)=>{
         const re=i===1?line(d,t`\Delta U_{BC}=`).split('\\cdot').at(-1):real(w.rect);
         const term=w.step.startsWith('-')?'('+w.step+')':w.step;
