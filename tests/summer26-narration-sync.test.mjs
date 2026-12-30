@@ -6,14 +6,14 @@ import assert from 'node:assert/strict';
 const checkpoints = {
  'neutral-summer-a': [[89,'plan'],[94,'calculator'],[108,'imaginary'],[117,'polar-keys']],
  'breakers-summer-a': [
-  [139,'ask-a'],[320,'ab'],[335,'ab-r'],[345,'ab-x'],[349,'ab-one'],[352,'ab-pair'],
-  [361,'ab-pair'],[365,'ab-half'],[372,'ab-half'],[376,'ab-equiv'],[382,'zb'],[392,'zb-value'],
-  [403,'bc-data'],[430,'bc-why'],[450,'zc-value'],[470,'nominal-c'],[478,'nominal-value'],
-  [481,'max-c'],[490,'max-result'],[501,'bc-current'],[511,'per-cable'],[519,'recap-current'],
-  [528,'split'],[533,'ask-b'],[570,'compare'],[605,'a-check'],[628,'b-check'],[644,'b-result'],
-  [661,'c-result'],[718,'ask-c'],[740,'limit'],[840,'endpoints'],[849,'coefficient'],
-  [865,'rounded'],[871,'peak-sub'],[905,'supports'],[925,'denominator'],[950,'lying'],
-  [956,'edge'],[990,'w-sub'],[1005,'stress-sub'],[1056,'summary']
+  [103.782,'ask-a'],[226.47,'phase'],[252.47,'rect'],[258.47,'rect-x'],[266.47,'ab'],[281.47,'ab-r'],[291.47,'ab-x'],[295.47,'ab-one'],[298.47,'ab-pair'],
+  [307.47,'ab-parallel'],[311.47,'ab-half'],[313.47,'ab-half'],[315.47,'ab-equiv'],[319.51,'zb'],[329.51,'zb-value'],
+  [340.51,'bc-data'],[367.502,'bc-why'],[387.502,'zc-value'],[394.607,'zc-mag'],[398.718,'zc-angle'],[407.718,'nominal-c'],[415.718,'nominal-value'],
+  [418.718,'max-c'],[427.718,'max-result'],[438.894,'bc-current'],[449.105,'per-cable'],[457.105,'recap-current'],
+  [466.429,'split'],[471.429,'ask-b'],[508.429,'compare'],[541.703,'a-check'],[563.505,'b-check'],[579.505,'b-result'],
+  [596.505,'c-result'],[653.505,'ask-c'],[675.505,'limit'],[775.232,'endpoints'],[779.232,'fraction'],[781.032,'coefficient'],[784.098,'round-up'],
+  [789.241,'rounded'],[795.241,'peak-sub'],[829.241,'supports'],[849.014,'denominator'],[872.111,'lying'],
+  [878.111,'edge'],[908.117,'w-sub'],[923.117,'stress-sub'],[968.091,'summary']
  ],
  'line-t-summer-a': [[296,'resistance'],[306,'reactance'],[323,'capacitance'],[350,'halves'],[372,'admittance'],[387,'admittance-result'],[400,'check-t'],[415,'check-t'],[418,'ask-b'],[456,'load-voltage'],[465,'load-current']],
  'transformer-summer-a': [[557,'reserve'],[564,'ask-b'],[628,'current-keys'],[637,'current-result'],[646,'feed'],[656,'feed'],[659,'installation'],[665,'method'],[675,'base'],[682,'spacing'],[695,'temperature'],[708,'nominal-pair'],[714,'temp'],[721,'two-heat'],[731,'two'],[740,'try-three'],[753,'three-factor'],[762,'one-cable'],[768,'three'],[868,'reject'],[874,'ask-d']],
@@ -100,23 +100,23 @@ test('Summer A Q3 · pauses and seeks never reveal the next calculation',async()
    const [start,id]=active(lesson,time);
    return lesson.draw(id,paused?60:time-start,[],{}).replace(/<[^>]+>/g,' ');
   };
-  const pair=labels(352);
+  const pair=labels(298.47);
   assert.equal(pair.match(/70 m/g)?.length,2);
   assert.match(pair,/Z₁ = Z₂/);
   assert.doesNotMatch(pair,/5\.029|2\.800|ZC|ZAB/);
-  assert.match(labels(365),/Z₁ \/ 2/);
-  assert.doesNotMatch(labels(365),/5\.029/);
-  assert.match(labels(376),/5\.029/);
-  assert.match(labels(392),/5\.766/);
-  assert.doesNotMatch(labels(392),/ZC|16\.111/);
-  assert.match(labels(478),/10\.94/);
-  assert.doesNotMatch(labels(478),/12\.04/);
-  assert.match(labels(490),/12\.04/);
-  assert.match(labels(615),/30\.03/);
-  assert.doesNotMatch(labels(615),/20\.13|12\.04/);
-  assert.match(labels(646),/20\.13/);
-  assert.doesNotMatch(labels(646),/12\.04/);
-  assert.match(labels(660),/12\.04/);
-  assert.match(labels(925),/100 × 10 = 1,000/);
+  assert.match(labels(311.47),/Z₁ \/ 2/);
+  assert.doesNotMatch(labels(311.47),/5\.029/);
+  assert.match(labels(315.47),/5\.029/);
+  assert.match(labels(329.51),/5\.766/);
+  assert.doesNotMatch(labels(329.51),/ZC|16\.111/);
+  assert.match(labels(415.718),/10\.94/);
+  assert.doesNotMatch(labels(415.718),/12\.04/);
+  assert.match(labels(427.718),/12\.04/);
+  assert.match(labels(551.703),/30\.03/);
+  assert.doesNotMatch(labels(551.703),/20\.13|12\.04/);
+  assert.match(labels(581.505),/20\.13/);
+  assert.doesNotMatch(labels(581.505),/12\.04/);
+  assert.match(labels(595.505),/12\.04/);
+  assert.match(labels(849.014),/100 × 10 = 1,000/);
  }
 });

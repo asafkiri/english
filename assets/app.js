@@ -416,8 +416,8 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=fault26a6')).guide(article,n,season,term,Number(year),id);
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=fault26a6');
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=panels3')).guide(article,n,season,term,Number(year),id);
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=panels3');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;
   }
@@ -680,7 +680,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=fault26a6');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=panels3');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -787,7 +787,7 @@
             : intro?.hasAttribute('data-instant-intro')
             ? (await import('./instant-intro.mjs?v=1')).openInstantIntro
             : intro?.hasAttribute('data-busbar-intro')
-            ? (await import('./busbar-intro.mjs?v=1')).openBusbarIntro
+            ? (await import('./busbar-intro.mjs?v=panels3')).openBusbarIntro
             : (await import('./fault-intro.mjs?v=23')).openFaultIntro;
           if (root.isConnected && location.hash === startingHash && !root.querySelector('.fault-intro[open]')) {
             openIntro(root, launch, tex, questionLoads, setupDiagramViews, setupFaultLoop);
@@ -1551,7 +1551,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=shop26b');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=panels3');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {
@@ -1756,7 +1756,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=fault26a6').then(m => m.examCatalog())
+    return import('./exams.mjs?v=panels3').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1936,7 +1936,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=fault26a6').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=panels3').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;

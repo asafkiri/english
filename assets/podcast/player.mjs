@@ -14,7 +14,7 @@ const tracks = {
   theory10: () => import('./theory10.mjs'),
   bus09: () => import('./bus09.mjs?v=2'),
   office09: () => import('./office09.mjs'),
-  panels09: () => import('./panels09.mjs'),
+  panels09: () => import('./panels09.mjs?v=panels3'),
   station: () => import('./station.mjs?v=4').then(m => m.station()),
   lighting: () => import('./lighting.mjs?v=shop26b'),
   protection: () => import('./protection.mjs'),

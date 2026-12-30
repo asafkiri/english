@@ -12,7 +12,7 @@ const scenes={
   א:{
     start:'scanFault scanSource bank00 bank01',
     source:'phasor scanSource phasor phasor phasor',
-    ab:'scanAB scanMetal scanAB bank00 parallel scanMetal parallel bank01',
+    ab:'scanAB scanMetal scanAB bank00 scanMetal bank01 parallel parallel',
     bc:'add scanBC scanBC scanBC add',
     current:'scanFault scanSource add phasor split'
   },
@@ -100,11 +100,29 @@ test('Q3 distinguishes phase and cable currents, local breaker duties, RMS and p
     assert.ok(all.find(r=>r.view==='scan'+b.name).note.includes(label.split(',').at(-1).trim()));
   assert.equal(byKey.ratio.at(-1).data.k,1.042);
   assert.equal(byKey.peak[2].data.k,1.05);
-  assert.deepEqual(byKey.peak.at(-1).data,{rms:12.0389,k:1.05,peak:17.8768});
-  assert.ok(math('force').includes(String.raw`\frac{1.76\cdot 17.8768^2\cdot 50}{10\cdot 100}`));
+  assert.deepEqual(byKey.peak.at(-1).data,{rms:12.038874,k:1.05,peak:17.876816});
+  assert.ok(math('force').includes(String.raw`\frac{1.76\cdot17.876816^2\cdot50}{10\cdot100}`));
   assert.ok(math('section').includes('1^2\\cdot6'));
-  assert.ok(math('stress').includes('28.1231\\cdot50'));
+  assert.ok(math('stress').includes('28.123090\\cdot50'));
   assert.deepEqual(byKey.stress.at(-1).data,{actual:117.18,limit:1250});
+});
+
+test('Q3 carries every bank step into the guide with original expressions and citations',()=>{
+  const math=all.flatMap(r=>r.math);
+  for(const part of Object.values(parts)) for(const expression of part.lines)
+    assert.ok(math.includes(expression),expression);
+  for(const [key,expression,page] of [
+    ['ab',String.raw`R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i`,8],
+    ['bc',String.raw`R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i`,8],
+    ['ab',String.raw`X_l=x_0\cdot l`,13],
+    ['bc',String.raw`Z_l=R_l+jX_l`,13],
+    ['boardA',String.raw`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,11],
+    ['peak',String.raw`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,13],
+    ['force',String.raw`F_{3ph}=\frac{1.76\cdot I_{sh}^2\cdot l}{d\cdot100}`,14]
+  ]){
+    const step=byKey[key].find(r=>r.math.includes(expression));
+    assert.ok(step?.source.includes('פברואר 2026 · עמ׳ '+page),key+' '+expression);
+  }
 });
 
 test('changes to the shared calculation propagate to instruction and visuals',()=>{

@@ -41,7 +41,8 @@ const scan='מה״ט · שאלון 90624 · עמ׳ 4 · איור 3';
 const book=p=>'נוסחאון מה״ט · פברואר 2026 · עמ׳ '+p;
 const short=book('11 · זרם קצר תמידי, קצר תלת־מופעי');
 const maximum=book('11 · זרם קצר מקסימלי');
-const cable=book('9 ו־13 · התנגדות מוליך ועכבת קו הולכה');
+const cable=book('8 · התנגדות ועכבה כוללת');
+const lineZ=book('13 · היגב ועכבת קו הולכה');
 const shock=book('13 · זרם הלם וטבלת מקדם הלם');
 const bar=book('14 · פסי צבירה');
 const law='תקנות החשמל (העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך), התשע״ד–2014 · תקנה 9(ב) · עמ׳ 375 בספר חוק ותקנות החשמל';
@@ -52,29 +53,53 @@ function finish(rows,summary){
   return {rows,reference:''};
 }
 
-const compact=s=>s.replaceAll('−','-').replace(/\s/g,'');
-const nums=s=>compact(s).match(/\d+(?:\.\d+)?/g).map(Number);
-const last=s=>nums(s).at(-1);
-const rect=([r,x])=>t`${r}+j${x}`;
-const ph=(v,deg)=>t`${v}\angle ${deg}^\circ`;
-const line=(part,prefix)=>part.lines.find(s=>s.startsWith(prefix));
-const after=(part,prefix,index=1)=>part.lines[part.lines.indexOf(line(part,prefix))+index];
+// Both guides use the same bank. Check the beginning and length of each
+// calculation so an inserted step cannot silently shift later substitutions.
+export function panelWork(parts){
+  const work={};
+  function read(letter,groups){
+    const {lines}=parts[letter];
+    let start=0;
+    for(const [name,prefix,count] of groups){
+      if(!lines[start]?.startsWith(prefix))throw Error('Changed Q3 calculation '+name);
+      work[name]=lines.slice(start,start+count);
+      start+=count;
+    }
+    if(start!==lines.length)throw Error('Changed Q3 part '+letter);
+  }
+  read('א',[
+    ['za','I_{K3ph}=',11],['rab','R_{\\Sigma}=',5],['xab','X_l=',4],
+    ['pair','Z_l=',7],['zb','Z_{\\Sigma}=',8],['rbc','R_{\\Sigma}=',5],
+    ['xbc','X_l=',6],['zc','Z_{\\Sigma}=',11],['nom','I_{K3ph}=',3],
+    ['maxc','I_{kmax}=',4],['split','I_{AB,1}+',4]
+  ]);
+  read('ב',[['maxa','I_{kmax}=',4],['maxb','I_{kmax}=',5]]);
+  read('ג',[
+    ['ratio','\\frac{R_K}',8],['peak','I_{shok}=',4],['force','F_{3ph}=',6],
+    ['w','W=',5],['stress','\\sigma=',4]
+  ]);
+  return work;
+}
 
-// Use the shared worked expressions and the local-fault table. Keep the
-// digits supplied for the peak calculation, even when the display rounds.
-export function readChain({א:a,ב:b,ג:c}){
-  const u=line(a,'U_f='),[volts,,phase]=nums(u);
-  const [[zaPolar,zaRect],[,icPolar]]=a.calc;
-  const [z,angle]=nums(zaPolar),za=nums(zaRect);
-  const [total,deg]=compact(icPolar).split('∠').map(parseFloat);
-  const segments=['AB','BC'].map(key=>{
-    const r=line(a,'R_{'+key+'}='),x=line(a,'X_{'+key+'}=');
-    const [scale,length,rho,...rest]=nums(r);
-    const [area,R]=rest.slice(-2),n=rest.length===3?rest[0]:1,x0=nums(x)[0],X=last(x);
-    return {r,x,scale,length,rho,n,area,x0,R,X,extra:[R,X],
-      oneR:scale*length/(rho*area),oneX:x0*length};
+const nums=s=>s.match(/\d+(?:\.\d+)?/g).map(Number);
+const last=s=>nums(s).at(-1);
+const ph=(v,deg)=>t`${v}\angle ${deg}^\circ`;
+const components=s=>nums(s.split('(').at(-1));
+
+// Use the unrounded display lines for calculations. Round only labels on
+// the compact diagrams, separately from the equations below each diagram.
+export function readChain(parts){
+  const b=parts.ב,work=panelWork(parts);
+  const [volts]=nums(work.za[3]),[z,angle]=nums(work.za[5]);
+  const nominal=nums(work.za[4]).at(-2),total=last(work.maxc[3]),deg=-last(work.maxc[2]);
+  const za=components(work.za[10]),zb=components(work.zb[4]);
+  const segments=[work.rab,work.rbc].map((r,i)=>{
+    const [rho,area,length]=nums(r[2]).slice(-3);
+    const x=i?work.xbc:work.xab;
+    const extra=components(i?work.xbc[5]:work.pair[6]);
+    return {length,rho,area,n:i?1:last(work.pair[4]),x0:nums(x[2]).at(-3),
+      extra,oneR:last(r[4]),oneX:last(x[3])};
   });
-  const zb=nums(after(a,'Z_B=',2)),zc=nums(after(a,'Z_C=',2));
   const limit=last(b.node.querySelector('summary').textContent);
   const table=[...b.node.querySelectorAll('table tbody')[0].rows].map(tr=>
     [...tr.cells].map(td=>td.textContent.trim()));
@@ -85,36 +110,31 @@ export function readChain({א:a,ב:b,ג:c}){
     const end=table.findIndex(([text],j)=>j>i&&text.startsWith('כניסה'));
     return [[name,{name,maximum,limit,places:table.slice(i,end<0?undefined:end).map(r=>r[0])}]];
   }));
-  // Only A is supplied at nominal voltage. B and C already have 1.1 in their numerators.
-  const [factor,nominal]=nums(table[0][1]);
-  const ratio=last(line(c,'R_C/')),peakLine=after(c,'I_{sh}='),
-    [,rms,k,peak]=nums(peakLine),forceLine=after(c,'F='),
-    [,,,l,,d,force]=nums(forceLine),[bWidth,,h]=nums(line(c,'W=').split('=')[2]),
-    [actual,,allowed]=nums(c.lines.at(-1));
-  return {u,volts,phase,za,z,angle,total,deg,zb,zc,segments,boards,ratio,k,rms,peak,
-    peakLine,l,d,force,bWidth,h,factor,nominal,actual,allowed};
+  const ratio=last(work.ratio[2]),k=last(work.ratio[7]);
+  const rms=last(work.peak[1]),peak=last(work.peak[3]);
+  const d=last(work.force[1]),l=last(work.force[2]),force=last(work.force[5]);
+  const bWidth=last(work.w[1]),h=last(work.w[2]);
+  const [actual,,allowed]=nums(work.stress[3]);
+  return {work,volts,za,z,angle,total,deg,zb,segments,boards,ratio,k,rms,peak,
+    l,d,force,bWidth,h,nominal,actual,allowed};
 }
 
 export function lessonRows(chapter,parts){
-  const {א:a,ב:b,ג:c}=parts;
-  const {u,volts,phase,za,z,angle,total,deg,zb,zc,segments:[ab,bc],boards:{A,B,C},
-    ratio,k,rms,peak,peakLine,l,d,force,bWidth,h,factor,nominal,actual,allowed}=readChain(parts);
+  const {work:w,volts,za,z,angle,total,deg,zb,segments:[ab,bc],boards:{A,B,C},
+    ratio,k,rms,peak,l,d,force,bWidth,h,nominal,actual,allowed}=readChain(parts);
   const sourceI={name:'I(A)',label:nominal+' kA',deg:-angle};
-  const sourceZ={name:'Z(A)',label:z+' mΩ',deg:angle};
+  const sourceZ={name:'Z(A)',label:+z.toFixed(3)+' mΩ',deg:angle};
   const addB={name:'B',start:za,extra:ab.extra},addC={name:'C',start:zb,extra:bc.extra};
-  const split={total,each:+(rms/ab.n).toFixed(2)};
-  const atC={name:'I(C)',label:total+' kA',deg};
-  const scale={lower:1,upper:1.2,left:1.06,right:1.04,ratio};
-  const fraction=(ratio-scale.lower)/(scale.upper-scale.lower);
-  const lookup={...scale,k:+(scale.left+fraction*(scale.right-scale.left)).toFixed(3)};
+  const split={total,each:+(last(w.split[3])).toFixed(2)};
+  const atC={name:'I(C)',label:total+' kA',deg:+deg.toFixed(2)};
+  const scale={lower:1,upper:1.2,left:1.06,right:1.04,ratio:+ratio.toFixed(4)};
+  const lookup={...scale,k:+last(w.ratio[6]).toFixed(3)};
   const g={l,d,force},p={rms,k,peak};
   const compare=(board,explanation)=>{
-    const {name,maximum:value,limit}=board;
-    return row('compare','קצר מרבי בלוח '+name,explanation,[
-      name==='A' ? t`I_{kA,\max}=${factor}\cdot ${nominal}=${value}${kA}` :
-        t`|I_{k${name}}|\approx ${value}${kA}`,
-      t`${limit}${kA}${limit>value?'>':'<'}${value}${kA}`
-    ],maximum+' · תקנה 9(ב)',{...board,ceiling:A.maximum});
+    const {name}=board;
+    const math={A:w.maxa,B:w.maxb.slice(2,4),C:[w.maxc[3],w.maxb[4]]};
+    return row('compare','קצר מרבי בלוח '+name,explanation,math[name],
+      maximum+' · תקנה 9(ב) · עמ׳ 375',{...board,ceiling:A.maximum});
   };
   const places=(board,note)=>row('scan'+board.name,'מסמנים כל מפסק בלוח '+board.name,
     '<b>'+board.places.join(' · ')+'</b><br>'+note,
@@ -126,62 +146,61 @@ export function lessonRows(chapter,parts){
         [t`U_n=${volts}\,\mathrm V`,t`I_{kA}=${ph(nominal,-angle)}${kA}`,t`I_{kC}=\ ?`]),
       row('bank00','עובדים על מופע אחד','בקצר תלת־מופעי סימטרי שלושת זרמי המופעים שווים בגודלם. לכל מופע יש שני מסלולים בקטע הראשון ואחד בשני. אין זרם חוזר באפס, ולכן לוקחים את האורך בכיוון אחד.',[],short),
       row('bank01','מכינים מקום לשלוש עכבות בדף','עכבה היא היחס בין המתח לזרם. כדי לדעת כמה זרם יזרום עד C נחבר את עכבת המקור ואת העכבה השקולה של כל קטע.',
-        [t`Z_C=Z_A+Z_{AB}+Z_{BC}`],cable)
+        [w.zb[0],w.zb[1],w.zc[1]],cable)
     ],'נתחיל מהעכבה שהייתה במעגל עוד לפני שהוספנו את הכבלים.');
     case 'source':return finish([
       row('phasor','בוחרים את מתח המופע ככיוון האפס','החץ הכחול מייצג את הזרם הנתון במוצא השנאי. סימן המינוס בזווית אומר שהזרם מפגר אחרי המתח.',
         [t`I_{kA}=${ph(nominal,-angle)}${kA}`],scan,sourceI),
       row('scanSource','ממתח בין מופעים למתח של מופע','בשורה המודגשת בשאלה רואים איך חושב הזרם במוצא השנאי. כדי לחזור ממנו לעכבה נשתמש באותו מתח נקוב, ללא הכפלה ב־1.1.',
-        [t`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,t`U_f=\frac{U_n}{\sqrt3}`,u],short),
-      row('phasor','מבודדים את העכבה','כופלים את שני האגפים בעכבה ומחלקים בזרם. במחשבון עובדים במצב מרוכבים ובמעלות. וולט חלקי קילו־אמפר נותן מיליאוהם.',
-        [t`I_{kA}\cdot Z_A=U_f`,t`Z_A=\frac{U_f}{I_{kA}}`,
-          t`Z_A=\frac{${ph(phase,0)}}{${ph(nominal,-angle)}}`],short,sourceI),
+        [w.za[0],w.za[3]],short),
+      row('phasor','מבודדים את העכבה','כופלים את שני האגפים בשורש שלוש ובעכבה. מחלקים בשורש שלוש ובזרם. במחשבון עובדים במצב מרוכבים ובמעלות. וולט חלקי קילו־אמפר נותן מיליאוהם.',
+        [w.za[1],w.za[2],w.za[4]],short,sourceI),
       row('phasor','למה החץ עכשיו מעל הציר?','מחלקים גדלים ומחסרים זוויות. חיסור של מספר שלילי הופך לחיבור. החץ מראה כעת את העכבה במישור המרוכב.',
-        [t`0^\circ-(-${angle}^\circ)=${angle}^\circ`,t`Z_A\approx ${ph(z,angle)}${mOhm}`],short,sourceZ),
+        [t`0^\circ-(-${angle}^\circ)=${angle}^\circ`,w.za[5]],short,sourceZ),
       row('phasor','שומרים את התוצאה לחיבור','עברו להצגה מלבנית. בדגמים מתאימים <bdi dir="ltr">SHIFT → 2 → 4 → =</bdi>. האות i במחשבון היא j בפתרון. האיבר הממשי הוא ההתנגדות והאיבר עם j מייצג את ההיגב.',
-        [t`Z_A=R_A+jX_A`,t`Z_A\approx ${rect(za)}${mOhm}`],cable,sourceZ)
+        w.za.slice(6),short+' · מעבר להצגה מלבנית',sourceZ)
     ],'שמרו בזיכרון המחשבון את הערך המלא. נשתמש בו בחיבור העכבות.');
     case 'ab':return finish([
       row('scanAB','קוראים את הסימון מבחוץ פנימה','המספר שלפני הסוגריים סופר כבלים. בתוך הסוגריים מופיעים מספר הגידים בכל כבל וחתך של גיד אחד.',
         [t`${ab.n}\times(4\times ${ab.area}\,\mathrm{mm^2}),\quad l=${ab.length}\,\mathrm m`]),
       row('scanMetal','שני נתונים שונים לנחושת ולקו','את ההתנגדות הסגולית ρ מציבים עם אורך במטרים וחתך בממ״ר. ההיגב ליחידת אורך נתון לכל קילומטר. נחשב תחילה גיד אחד.',
         [t`\rho=\frac{1}{${ab.rho}}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,t`x_0=${ab.x0}\,\frac{\Omega}{\mathrm{km}}`]),
-      row('scanAB','התנגדות של גיד אחד','בנוסחאון A הוא שטח החתך. בפתרון קוראים לו F כדי להבדיל בינו לבין שם הלוח. מציבים את אורך הגיד פעם אחת.',
-        [t`R_1=\frac{\rho\cdot l}{A}`,t`R_1=\frac{(1/${ab.rho})\cdot ${ab.length}}{${ab.area}}`,t`R_1\approx ${(ab.oneR/ab.scale).toFixed(8)}\,\Omega`],cable),
+      row('scanAB','התנגדות של גיד אחד','בנוסחאון A הוא שטח החתך. לגיד בודד יש קטע אחד בסכום האורכים. מציבים את ההתנגדות הסגולית מנתוני השאלה.',
+        w.rab.slice(0,4),cable),
       row('bank00','עוברים למיליאוהם','כדי לחבר בהמשך את הכבל לעכבת המקור צריך ששניהם יהיו באותה יחידה. כופלים באלף פעם אחת.',
-        [t`1\,\Omega=1000${mOhm}`,t`R_1=\frac{1000\cdot ${ab.length}}{${ab.rho}\cdot ${ab.area}}\approx ${ab.oneR.toFixed(5)}${mOhm}`],cable),
-      row('parallel','מחלקים במספר הכבלים הזהים','בין A ל־B אותו מתח על שני המסלולים והזרמים מצטרפים. ההתנגדות השקולה שווה למחצית ההתנגדות של גיד אחד.',
-        [t`R_{AB}=\frac{R_1}{${ab.n}}`,ab.r+mOhm],cable,{component:'R',one:+ab.oneR.toFixed(5),pair:ab.R}),
-      row('scanMetal','מתאימים גם את יחידת ההיגב','ממירים גם את האוהם במונה וגם את הקילומטר במכנה. לכן הערך המספרי נשאר זהה. כעת נציב את האורך במטרים.',
-        [t`${ab.x0}\frac{\Omega}{\mathrm{km}}=${ab.x0}\frac{1000\,\mathrm{m}\Omega}{1000\,\mathrm m}`,t`x_0=${ab.x0}\frac{\mathrm{m}\Omega}{\mathrm m}`],cable),
-      row('parallel','גם ההיגב מתחלק בשניים','קודם מחשבים את ההיגב של מסלול אחד. שני מסלולים זהים במקביל מקטינים באותו יחס את שני חלקי העכבה.',
-        [t`X_l=x_0\cdot l`,t`X_1=${ab.x0}\cdot ${ab.length}=${+ab.oneX.toFixed(3)}${mOhm}`,t`X_{AB}=\frac{X_1}{${ab.n}}=\frac{${+ab.oneX.toFixed(3)}}{${ab.n}}=${ab.X}${mOhm}`],cable,{component:'X',one:+ab.oneX.toFixed(3),pair:ab.X}),
-      row('bank01','עוברים לכבל השקול','כותבים מספר מרוכב אחד לקטע כולו. כבר הבאנו בחשבון את שני הכבלים. מכאן מוסיפים את העכבה הזו פעם אחת.',
-        [t`Z_l=R_l+jX_l`,t`Z_{AB}=${rect(ab.extra)}${mOhm}`],cable)
+        [t`1\,\Omega=1000${mOhm}`,w.rab[4]],cable),
+      row('scanMetal','מתאימים את יחידת האורך להיגב','ההיגב נתון באוהם לקילומטר. מחלקים את האורך במטרים באלף, מציבים וממירים את התוצאה למיליאוהם.',
+        w.xab,lineZ),
+      row('bank01','מרכיבים את עכבת הכבל','ההתנגדות היא החלק הממשי. ההיגב הוא המקדם של j. שני הכבלים זהים ולכן עכבותיהם שוות.',
+        w.pair.slice(0,2),lineZ),
+      row('parallel','מחברים את שני המסלולים במקביל','בין A ל־B אותו מתח על שני המסלולים והזרמים מצטרפים. לכן מחברים את הערכים ההופכיים של העכבות. שני המחוברים שווים.',
+        w.pair.slice(2,5),lineZ+' · פיתוח לחיבור במקביל',{component:'R',one:ab.oneR,pair:+ab.extra[0].toFixed(3)}),
+      row('parallel','גם ההיגב מתחלק בשניים','מחלקים את המספר המרוכב כולו בשניים, פעם אחת. נשמור את שני הרכיבים של העכבה השקולה להמשך.',
+        w.pair.slice(5),lineZ+' · חיבור במקביל',{component:'X',one:ab.oneX,pair:ab.extra[1]})
     ],'כעת אפשר לחבר את עכבת המקור עם העכבה השקולה של הקטע הראשון.');
     case 'bc':return finish([
       row('add','עוצרים רגע בלוח B','במחשבון חברו את שני המספרים המרוכבים בסוגריים. החץ הראשון הוא עכבת המקור. מקצהו מוסיפים את עכבת הכבלים עד B.',
-        [line(a,'Z_B='),t`(${rect(za)})+(${rect(ab.extra)})`,t`Z_B${after(a,'Z_B=',2)}`],cable,addB),
+        w.zb.slice(0,5),cable,addB),
       row('scanBC','מזהים מה השתנה בכבל הבא','בין B ל־C אין מכפיל חיצוני. יש רק כבל אחד, ולכן גיד אחד לכל מופע. המספר 4 עדיין מציין את כלל הגידים.',
         [t`n=${bc.n},\quad l=${bc.length}\,\mathrm m,\quad A=${bc.area}\,\mathrm{mm}^2`]),
       row('scanBC','התנגדות הגיד בקטע BC','הגיד קצר יותר אך גם דק יותר. כאן אין מסלול מקביל. המירו את האוהם למיליאוהם כמו בקטע הקודם.',
-        [t`R_{BC}=\frac{(1/${bc.rho})\cdot ${bc.length}}{${bc.area}}\,\Omega`,bc.r+mOhm],cable),
-      row('scanBC','ההיגב ועכבת הקטע','משתמשים בהיגב למטר שכבר המרנו. מכפילים באורך וכותבים את ההיגב ליד j.',
-        [t`X_l=x_0\cdot l`,bc.x+mOhm,t`Z_{BC}=${rect(bc.extra)}${mOhm}`],cable),
+        w.rbc,cable),
+      row('scanBC','ההיגב ועכבת הקטע','ממירים את האורך לקילומטרים כדי להציב את ההיגב לקילומטר. מכפילים באורך וכותבים את ההיגב ליד j.',
+        w.xbc,lineZ),
       row('add','מחברים את הקטע האחרון','החץ הראשון כאן כבר כולל את המקור ואת AB. הוסיפו לו את BC במחשבון. שמרו את המספר המרוכב גם לסעיף ג׳.',
-        [line(a,'Z_C='),t`(${rect(zb)})+(${rect(bc.extra)})`,t`Z_C${after(a,'Z_C=',2)}`],cable,addC)
+        w.zc.slice(0,5),cable,addC)
     ],'יש לנו עכבה עד B ועכבה עד C. לכל נקודת קצר בוחרים את העכבה שמגיעה עד אליה.');
     case 'current':return finish([
-      row('scanFault','חוזרים לנקודת הקצר שביקשו','ב־C מבקשים זרם תלת־מופעי מתמיד. ״מתמיד״ מתאר את הזרם לאחר דעיכת רכיב המעבר. לפי שיטת הקורס, כשאין הנחיה אחרת משתמשים בשורת הזרם המרבי בעמ׳ 11.',
-        [line(a,'I_{kmax}=')],maximum),
-      row('scanSource','מה משתנה בין הנתון ב־A לחישוב ב־C?','הנוסחה המסומנת בשאלה מתארת את הזרם הנתון ב־A. עכשיו מחפשים זרם חדש ב־C. נכפול ב־1.1 רק את המתח במונה. עכבת המקור והכבלים נשארת כפי שחישבנו.',
-        [t`${factor}\cdot U_n=${factor}\cdot${volts}=${Math.round(factor*volts)}\,\mathrm V`],maximum),
-      row('add','כל העכבה בתוך הסוגריים','הקלידו במצב מרוכבים <bdi dir="ltr">'+a.calc[1][0]+'</bdi>. אם שמרתם את העכבה, השתמשו בערך השמור.',
-        [line(a,'I_{kC}='),t`\frac{\mathrm V}{\mathrm{m}\Omega}=\mathrm{kA}`],maximum,addC),
+      row('scanFault','חוזרים לנקודת הקצר שביקשו','ב־C מבקשים זרם תלת־מופעי מתמיד. ״מתמיד״ מתאר את הזרם לאחר דעיכת רכיב המעבר. תחילה מוצאים את גודל העכבה ואת זרם הקצר במתח נקוב להשוואה.',
+        [...w.zc.slice(5,8),...w.nom],short),
+      row('scanSource','מה משתנה בין הנתון ב־A לחישוב ב־C?','ב־A נתון זרם במתח נקוב. ב־C לפי שיטת הקורס נחשב את הזרם המרבי. נכפול ב־1.1 רק את המתח במונה. עכבת המקור והכבלים נשארת כפי שחישבנו.',
+        [w.maxc[0]],maximum),
+      row('add','כל העכבה בתוך הסוגריים','במצב CMPLX מציבים במכנה שורש שלוש כפול העכבה השמורה. במחשבון כותבים i במקום j. וולט חלקי מיליאוהם נותן קילו־אמפר.',
+        [w.maxc[1]],maximum,addC),
       row('phasor','קוראים את גודל הזרם','עברו להצגה קוטבית. בדגמים מתאימים <bdi dir="ltr">SHIFT → 2 → 3 → =</bdi>. המספר שמשמאל לזווית הוא עוצמת הזרם המבוקשת. הזווית השלילית מראה פיגור.',
-        [t`I_{kC}\approx ${ph(total,deg)}${kA}`],maximum,atC),
+        [...w.zc.slice(8),...w.maxc.slice(2)],maximum,atC),
       row('split','עוקבים אחרי אותו מופע משמאל לימין','בכל כבל של AB זורמת מחצית מהזרם של אותו מופע. ב־B שני הזרמים מתחברים, ובגיד המופע היחיד של BC זורם הזרם במלואו. אין חלוקה נוספת בשלושה.',
-        [t`|I_{AB,1}|=|I_{AB,2}|=\frac{${rms}}{${ab.n}}\approx ${split.each}${kA}`,t`|I_{BC}|=|I_{kC}|\approx ${total}${kA}`],scan+' · סעיף א׳',split)
+        w.split,scan+' · סעיף א׳ · חלוקת זרם',split)
     ]);
 
     case 'rule':return finish([
@@ -191,77 +210,77 @@ export function lessonRows(chapter,parts){
         [],law),
       row('scanLimit','האם אפשר להסתמך על מפסק במעלה המעגל?','לחריג בתקנה דרושים שני תנאים יחד. מבטח מתאים במעלה המעגל יפעל קודם, והחלש יעמוד בזרם עד אז בלי לגרום נזק. אין בשאלה נתונים שמוכיחים זאת, ולכן בודקים כל מפסק בפני עצמו.',
         [],law+'(1)–(2)'),
-      row('bank11','מפעילים את מקדם המתח פעם אחת','ב־A כופלים את הזרם הנתון במקדם המתח כי הוא חושב לפי המתח הנקוב. כשמציבים את המקדם במונה כמו שעשינו ב־C, מתקבל כבר הזרם המרבי.',
-        [line(a,'I_{kmax}='),line(b,'I_{kA,')],maximum)
+      row('bank11','מפעילים את מקדם המתח פעם אחת','בכל לוח מציבים במכנה את העכבה עד אליו. במונה כופלים את המתח הנקוב במקדם 1.1 פעם אחת.',
+        [w.maxa[0]],maximum)
     ],'כושר ההפסקה הוא נתון של הציוד. את הזרם המרבי הצפוי נחשב בנפרד בכל לוח.');
     case 'boardA':return finish([
-      row('toggleA','בודקים קצר סמוך למקור','בחרו A באיור. הכבלים המוליכים ללוחות האחרים נמצאים אחרי נקודת הקצר. לפי הנחת ההצמדה לשנאי אפשר להשתמש ישירות בזרם הנתון.',
-        [t`|I_{kA}|=${nominal}${kA}`],scan+' · מוצא השנאי'),
+      row('toggleA','בודקים קצר סמוך למקור','בחרו A באיור. הכבלים המוליכים ללוחות האחרים נמצאים אחרי נקודת הקצר. לפי הנחת ההצמדה לשנאי אפשר להשתמש בעכבה שמצאנו מהזרם הנתון.',
+        [w.za[5]],short+' · סעיף א׳'),
       compare(A,'כבר במתח הנקוב הזרם גדול מהדירוג. חישוב המקסימום מראה מה נדרש בבדיקה לפי התקנה.'),
       places(A,'בכל אחת מהיציאות ייתכן קצר בצמוד למפסק שלה. אותו דירוג אינו מספיק למפסק הכניסה ולכל ארבע היציאות.')
     ],'בלוח A כל חמשת המפסקים נכשלים בבדיקת כושר ההפסקה העצמאי.');
     case 'boardB':return finish([
       row('toggleB','מזיזים את נקודת הקצר ל־B','עד B הזרם עובר בעכבת המקור ובשני הכבלים המקבילים. בכבל היוצא ל־C הוא עדיין לא עבר. קחו את העכבה ששמרנו ב־B.',
-        [t`Z_B=${rect(zb)}${mOhm}`],cable),
-      row('add','מוצאים את הזרם המרבי ב־B','כופלים את מתח הקו ב־1.1 במונה. במכנה שמים רק את העכבה עד B כפול שורש שלוש. מהתוצאה המרוכבת לוקחים את הגודל להשוואה.',
-        [line(a,'I_{kmax}='),line(b,'I_{kB}='),line(b,t`\lvert`)],maximum,addB),
+        w.zb.slice(4),cable),
+      row('add','מוצאים את הזרם המרבי ב־B','כופלים את מתח הקו ב־1.1 במונה. במכנה שמים רק את העכבה עד B כפול שורש שלוש. לחישוב הגודל מציבים את גודל העכבה.',
+        w.maxb.slice(0,3),maximum,addB),
       compare(B,'העכבה הנוספת של AB הקטינה את זרם הקצר. כעת הדירוג הנתון גדול מהזרם המרבי הצפוי.'),
       places(B,'הספרה 4 נראית מעל היציאה לכיוון C. הכניסה ושלוש היציאות עומדות בדרישה.')
     ],'בלוח B בדקנו את ארבעת המפסקים מול הקצר המקומי.');
     case 'boardC':return finish([
       row('toggleC','משתמשים בתוצאה מסעיף א׳','ב־C כל המסלול מגביל את הזרם. קחו את גודל הזרם מסעיף א׳ עם הספרות ששמרתם. הזרם בכבל מקביל יחיד קטן ממנו ואינו מתאים לבדיקה כאן.',
-        [t`|I_{kC}|\approx ${rms}${kA}`],maximum),
+        w.maxc.slice(2),maximum),
       compare(C,'מקדם המתח כבר כלול בתוצאה מסעיף א׳. לכן משווים אותה ישירות לכושר ההפסקה ושומרים אותה גם לבדיקת הפסים.'),
       places(C,'המפסק בכניסה ושלוש היציאות עומדים בבדיקה. כל יציאה נבדקת לתקלה ממש אחריה גם אם היא לא השתתפה בקצר של סעיף א׳.'),
       row('bank11','מסכמים לפי מיקום','השוו כל עמודה לקו הדירוג. ליד A העכבה קטנה ולכן הקצר גדול במיוחד. עד B ועד C נוספות עכבות והזרם קטן. ציינו בתשובה גם את מספר התקנה.',
-        [t`A:\quad ${A.maximum}>${A.limit}${kA}`,t`B:\quad ${B.maximum}<${B.limit}${kA}`,t`C:\quad ${C.maximum}<${C.limit}${kA}`],law)
+        [w.maxa[3],w.maxb[3],w.maxb[4]],law)
     ]);
     case 'ratio':return finish([
       row('add','בוחרים את העכבה במקום הפסים','פסי הצבירה נמצאים ב־C. מהמספר המרוכב השמור קוראים את R משמאל לסימן החיבור ואת X כמקדם של j. היחידות זהות ולכן היחס חסר יחידות.',
-        [t`Z_C=${rect(zc)}${mOhm}`],cable,addC),
+        [w.zc[4]],cable,addC),
       row('ratio','קוראים את השורה העליונה','בטבלה בתחתית עמ׳ 13 מחלקים התנגדות בהיגב, בסדר הזה. מצאו את שני הערכים שסוגרים על התוצאה.',
-        [line(c,'R_C/'),t`${scale.lower}<${ratio}<${scale.upper}`],shock,{...lookup,stage:'bracket'}),
+        w.ratio.slice(0,3),shock,{...lookup,stage:'bracket'}),
       row('ratio','יורדים לאותה עמודה בשורה התחתונה','מתחת ל־1 קוראים 1.06 ומתחת ל־1.2 קוראים 1.04. אנחנו קרובים מאוד לעמודה השנייה. נחשב איזה חלק מהמרווח עברנו.',
-        [t`\frac{${ratio}-1}{1.2-1}\approx ${+fraction.toFixed(2)}`],shock,{...lookup,stage:'bracket'}),
+        w.ratio.slice(3,5),shock+' · אינטרפולציה',{...lookup,stage:'bracket'}),
       row('ratio','עוברים את אותו חלק גם בשורת המקדם','המקדם יורד, לכן ההפרש בסוגריים שלילי. בפתרון מעגלים את התוצאה כלפי מעלה למאית כדי להחמיר מעט בבדיקת הכוח. זו בחירת עיגול.',
-        [t`K_{sh}\approx 1.06+${+fraction.toFixed(2)}\cdot(1.04-1.06)`,t`K_{sh}\approx ${lookup.k}\quad\Longrightarrow\quad ${k}`],shock+' · אינטרפולציה ועיגול לפי הפתרון',{...lookup,stage:'interpolate'})
+        w.ratio.slice(5),shock+' · אינטרפולציה ועיגול לפי הפתרון',{...lookup,stage:'interpolate'})
     ],'המקדם שמציבים בחישוב ההלם הוא '+k+'. אין להחליף אותו במקדם המתח.');
     case 'peak':return finish([
       row('scanBars','עוברים מהפסקת הזרם לכוח על הפסים','בסעיף הזה בודקים אם הפסים יתכופפו מעבר למותר. הרגע הקריטי הוא שיא הזרם בתחילת הקצר. נתחיל באותו קצר ב־C שחישבנו בסעיף א׳.',[],scan+' · סעיף ג׳'),
       row('phasor','חוזרים לערך היעיל','בגרף הזרם בעמ׳ 11 רואים שרכיב זמני מצטרף לסינוס. תחילה ממירים את הערך היעיל לשיא הסינוס. לחישוב הגודל אין צורך בזווית.',
-        [t`|I_{kC}|\approx ${rms}${kA}`,t`\sqrt2\cdot ${rms}\approx ${(Math.SQRT2*rms).toFixed(2)}${kA}`],book('11 · רכיב מחזורי ורכיב ישר זמני'),atC),
-      row('peak','מוסיפים את השפעת הרכיב הזמני','בנוסחאון הזרם הכולל מסומן באות K עם Σ. בשאלה אין תרומת מנועים נוספת. הזרם מסעיף א׳ כבר כולל את 1.1. כופלים רק בשורש שתיים ובמקדם ההלם. בסימון המקוצר של הפתרון שיא זה נקרא <bdi>I<sub>sh</sub></bdi>.',
-        [t`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,t`I_{K\Sigma}=|I_{kC}|`,t`I_{sh}${peakLine}`],shock,p)
+        [w.maxc[2],w.peak[1]],book('11 · זרם קצר מרבי'),atC),
+      row('peak','מוסיפים את השפעת הרכיב הזמני','בנוסחאון הזרם הכולל מסומן באות K עם Σ. בשאלה אין תרומת מנועים נוספת. הזרם מסעיף א׳ כבר כולל את 1.1. כופלים רק בשורש שתיים ובמקדם ההלם. בנוסחת הכוח בעמ׳ 14 שיא זה נקרא <bdi>I<sub>sh</sub></bdi>.',
+        w.peak,shock,p)
     ],'נעביר את שיא הזרם ישירות לנוסחת הכוח.');
     case 'force':return finish([
       row('bank30','המרחק לרוחב בין פסים','במבט על החתכים מודדים ממרכז פס אחד למרכז הפס הסמוך. המרווח הזה מסומן d ונמצא במכנה.',
-        [t`d=${d}\,\mathrm{cm}`],bar+' · שיטות התקנה'),
+        [w.force[1]],bar+' · שיטות התקנה'),
       row('bank31','המרחק לאורך אותו פס','שני מבודדים תומכים בפס. האורך החופשי ביניהם מסומן באות הקטנה l. ככל שהקטע ארוך יותר פועל עליו כוח כולל גדול יותר.',
-        [t`l=${l}\,\mathrm{cm}`],bar+' · מרחק בין מבודדים'),
-      row('toggleLength','מחליפים בין שני המבטים','עברו מ״לאורך הפס״ ל״חתך״ וחזרה. בכל מבט מצאו את המרחק המתאים. בנוסחה הזו F מסמן כוח, ובסעיף א׳ אותה אות שימשה בפתרון לשטח חתך.',
-        [t`F_{3ph}=\frac{1.76\cdot I_{sh}^2\cdot l}{d\cdot 100}`],bar+' · כוח על הפס'),
+        [w.force[2]],bar+' · מרחק בין מבודדים'),
+      row('toggleLength','מחליפים בין שני המבטים','עברו מ״לאורך הפס״ ל״חתך״ וחזרה. בכל מבט מצאו את המרחק המתאים. בנוסחה הזו F מסמן את הכוח על הפס.',
+        [w.force[0]],bar+' · כוח על הפס'),
       row('force','מציבים שיא בקילו־אמפר ומידות בס״מ','מציבים את זרם ההלם שחישבנו מהזרם המרבי, מעלים רק אותו בריבוע ומשאירים את 100 במכנה. היחידה המתקבלת היא קילוגרם־כוח. שמרו את התוצאה המלאה במחשבון.',
-        [t`F_{3ph}=\frac{1.76\cdot ${peak}^2\cdot ${l}}{${d}\cdot 100}`,t`F_{3ph}\approx ${force}\,\mathrm{kgf}`],bar+' · כוח בין שתי תמיכות',g)
+        w.force.slice(3),bar+' · כוח בין שתי תמיכות',g)
     ],'מצאנו כוח. כדי לדעת אם הפס מתאים צריך להביא בחשבון גם את צורת החתך.');
     case 'section':return finish([
       row('scanBars','מתרגמים את מידות הפס לסנטימטרים','בפתרון מפרשים את מידות החתך כמילימטרים. הפס מותקן במאונך. המידה הארוכה היא גובה h והקצרה היא רוחב b. מחלקים כל מידה בעשר.',
-        [t`h=\frac{${10*h}}{10}=${h}\,\mathrm{cm}`,t`b=\frac{${10*bWidth}}{10}=${bWidth}\,\mathrm{cm}`],scan+' · סעיף ג׳'),
+        w.w.slice(1,3),scan+' · סעיף ג׳'),
       row('toggleCross','מסתכלים בכיוון הכוח','עברו למבט ״חתך״. הכוח פועל אופקית על הפס העומד. לפי השרטוט בעמ׳ 14 המידה האופקית b נכנסת בריבוע. W נקרא מומנט ההתנגדות של החתך ומבטא את התנגדותו לכפיפה.',
-        [t`W=\frac{b^2\cdot h}{6}`],bar+' · התקנה במצב מאונך'),
+        [w.w[0]],bar+' · התקנה במצב מאונך'),
       row('bank21','להמחשה בלבד, מה יקרה אם נשכיב את הפס?','כשהפס שוכב המידה הארוכה היא בכיוון הכוח. שטח החתך נשאר זהה, אך מומנט ההתנגדות גדל. זו הסיבה שכיוון ההתקנה משנה את התשובה.',
         [t`W_{\mathrm{horizontal}}=\frac{h^2\cdot b}{6}=\frac{${h}^2\cdot ${bWidth}}{6}=${h*h*bWidth/6}\,\mathrm{cm^3}`],bar+' · השוואה להתקנה במצב מאוזן'),
       row('bank20','חוזרים למצב המבוקש בשאלה','הפס עומד. מציבים את הרוחב הצר בריבוע ואת הגובה בחזקה ראשונה. התוצאה בסמ״ק כי כפלנו שלוש מידות אורך.',
-        [line(c,'W=')],bar+' · התקנה במצב מאונך')
+        [w.w[0],...w.w.slice(3)],bar+' · התקנה במצב מאונך')
     ],'לחישוב הכפיפה משתמשים בחתך המאונך שבשאלה.');
     case 'stress':return finish([
       row('scanStress','מזהים את הערך המותר','המספר בשאלה הוא גבול המאמץ לנחושת בתרגיל. נשווה אליו את מאמץ הכפיפה המחושב. בפתרון מציינים במפורש קילוגרם־כוח לסמ״ר.',
         [t`\sigma_{\max}=${allowed}${stressUnit}`],scan+' · סעיף ג׳'),
       row('force','מכוח למאמץ כפיפה','כופלים את הכוח במרחק בין המבודדים ומחלקים ב־12 ובמומנט ההתנגדות. האורך מופיע שוב כי כוח על קטע ארוך יותר גם מכופף אותו יותר. הערכים בהצבה מוצגים בעיגול.',
-        [t`\sigma=\frac{F\cdot l}{12\cdot W}`,t`\sigma=${line(c,t`\sigma=`).split('=').at(-1)}`,t`\sigma\approx ${actual}${stressUnit}`],bar+' · מאמץ כפיפה',g),
+        w.stress.slice(0,3),bar+' · מאמץ כפיפה',g),
       row('bank32','למה לא כופלים שוב במקדם המתח?','זרם ההלם חושב מהזרם המרבי. העלינו אותו בריבוע בנוסחת הכוח ולכן השפעת מקדם המתח כבר כלולה גם במאמץ הכפיפה.',
         [],book('11 ו־13–14 · זרם מרבי, זרם הלם וכפיפה')),
       row('stress','משווים באותן יחידות','המאמץ המחושב קטן מהמותר. הפסים עומדים בבדיקת הכפיפה. לבדיקת התחממות בזמן קצר נדרש גם זמן ניתוק המבטח, שאינו נתון בשאלה.',
-        [t`${actual}${stressUnit}<${allowed}${stressUnit}`],bar+' · כפיפה לעומת עמידות תרמית',{actual,limit:allowed})
+        [w.stress[3]],bar+' · כפיפה לעומת עמידות תרמית',{actual,limit:allowed})
     ]);
     default:throw Error('Unknown fault chain chapter');
   }
