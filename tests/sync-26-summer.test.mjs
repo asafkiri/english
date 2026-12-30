@@ -37,6 +37,11 @@ test('Summer 2026 B7 reuses one complete TN-C-S circuit at the existing cues', (
     assert.ok(circuit.includes('>'+label+'</text>'), label);
   }
   for (const [,id] of cues) assert.equal(protection.draw(id, 60, []), circuit);
+  for (const id of ['four','pes']) {
+    const scan = protection.draw(id, 0, ['source.webp']);
+    assert.match(scan, /גם לצרכן 4 מחובר מוליך אפס/);
+    assert.match(scan, /M733 585V447H919/);
+  }
 });
 
 test('Summer 2026 A8 ties the six section tabs, tap changer and recap to the recorded speech', () => {

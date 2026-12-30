@@ -8,6 +8,18 @@ Object.assign(regions,{all:region(0,[75,178,921,560]),a:region(0,[16,790,1042,48
 // Both bars are named together before the individual close-ups.
 regions.bars=region(0,[360,430,564,252],...regions.part5.marks,...regions.part6.marks);
 regions.bars.art=regions.part5.art+regions.part6.art;
+// The fourth terminal on load 4 goes to N on the original page. Keep the
+// correction on the two existing close-ups that span the spoken description.
+for(const view of [regions.part4,regions.scanPE]){
+ const [x,y,w]=view.area;
+ view.area=[x,y,w,728-y];
+ view.art+=path('M733 585V447H919','#205ca3',5)+dot(733,447,'#205ca3',6)
+  +path('M745 619H757V472H919','#00735d',5)
+  +box(770,492,30,28,'#205ca3','none',4)+text(785,513,'N','white',21)
+  +path('M770 506H733','#205ca3',2,'stroke-dasharray="3 5"')
+  +box(x+8,687,w-16,35,'#e4efff','none',6)
+  +text(x+w/2,712,'גם לצרכן 4 מחובר מוליך אפס','#17334f',22);
+}
 const law=(detail)=>({topic:'תקנות הארקות ואמצעי הגנה בפני חישמול עד 1,000 וולט',detail});
 const tn=law('תקנות 36, 39–42 · עמ׳ 135–137'), earth=law('תקנה 39(ג) · עמ׳ 136'),tt=law('תקנות 42, 49 · עמ׳ 137, 141'),rcd=law('תקנות 68–72 · עמ׳ 146–147');
 export const rows=[
