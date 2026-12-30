@@ -83,3 +83,44 @@ test('Peak-current solutions show both sine terms before substitution and keep t
   assert.match(cue('closedShock'),/24\.3242.*1\.68780.*58\.06/);
   assert.match(cue('force'),/58\.059576.*533\.95/);
 });
+
+test('Summer B 2025 Q6 uses the printed steps before the working in both views',async()=>{
+  const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+  const {rows,originalLines}=await import('../assets/podcast/s25b/short.mjs');
+  const id='2025-summer-b-6', {part,cue,help}=bank(2025,'summer-b',6,rows);
+  const lines=['א','ב','ג','ד','ה'].flatMap(part);
+  for(const [,key,,,range,page] of rows){
+    const source=bookletStep(id,key);
+    if(page){
+      assert.equal(source.page,Number(page),key);
+      assert.ok(lines.includes(source.tex),key);
+      assert.ok(help(source.tex).includes('פברואר 2026, עמ׳ '+page),key);
+    }
+    if(!range)continue;
+    const [first,last=first]=range.split(':').map(Number);
+    assert.ok(first<=last&&last<lines.length,key);
+    if(originalLines.has(first))assert.equal(lines[first],source.tex,key);
+    if(source)assert.ok(lines.indexOf(source.tex)<=first,key);
+  }
+  const current=tex`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`;
+  const steps=[bookletStep(id,'t1').tex,bookletStep(id,'reactive').tex, cue('reactive'),
+    cue('t1va'),cue('milli'),cue('t2'),bookletStep(id,'cable').tex,cue('r0'),cue('x0'),cue('cableZ'),
+    current,cue('amps1'),cue('usePf'),bookletStep(id,'angle').tex,bookletStep(id,'ohm').tex];
+  const positions=steps.map(line=>part('א').indexOf(line));
+  assert.ok(positions.every((n,i)=>n>=0&&(!i||n>positions[i-1])),positions);
+  assert.ok(cue('t1va').includes('{6\\cdot400^2}{100\\cdot630000}'));
+  assert.ok(cue('t2').includes('{6.5\\cdot400^2}{100\\cdot800000}'));
+  assert.match(cue('r0'),/0\.05.*0\.020.*0\.001/);
+  assert.match(cue('x0'),/0\.1.*0\.020.*0\.002/);
+  assert.match(cue('cableTwo'),/0\.05.*0\.100.*0\.005.*0\.1.*0\.100.*0\.010.*5\+j10/);
+  assert.match(cue('amps1'),/520000.*400.*750\.555/);
+  assert.match(cue('ohm'),/\\frac.*\\Delta.*\\cdot Z.*\\Delta.*\\underline I/);
+  assert.match(cue('ratedResult'),/400.*10\.44368.*22\.11/);
+  assert.match(cue('closed'),/1\.1.*400.*10\.44368.*24\.32/);
+  const all=lines.map(line=>line+help(line)).join('\n');
+  assert.doesNotMatch(all,/0\.06(?:5)?\\frac|\(r_0\+jx_0\)|K_\{shok\}=1\+e|איך מתקבל הקיצור/);
+  const a=520000/(Math.sqrt(3)*400), b=600000/(Math.sqrt(3)*400*.9);
+  const t1=6*400**2/(100*630000), t2=6.5*400**2/(100*800000);
+  const meter=Math.hypot(b*.005-a*.001,b*(t2+.010)-a*(t1+.002));
+  assert.ok(cue('resultA').includes(meter.toFixed(2)));
+});

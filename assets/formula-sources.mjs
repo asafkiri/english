@@ -20,7 +20,7 @@ import { summerB26Proofs } from './formula-summer-b-2026.mjs?v=ring26';
 import { summerA26Proofs } from './formula-summer-a-2026.mjs?v=mahat13';
 import { springB26Proofs } from './formula-spring-b-2026.mjs?v=booklet1';
 import { spring26Proofs } from './formula-spring-a-2026.mjs?v=cable92';
-import { summerBProofs } from './formula-summer-b-2025.mjs?v=mahat13';
+import { summerBProofs } from './formula-summer-b-2025.mjs?v=q6direct';
 import { summerAProofs } from "./formula-summer-a-2025.mjs?v=a25";
 import { springBProofs } from './formula-spring-b-2025.mjs?v=or80';
 import { enableFormulaWindows } from './formula-window.mjs';
