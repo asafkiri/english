@@ -324,11 +324,12 @@ link('2026-summer-a-2','r-drop',6,r`\Delta U_{a\%}=\Delta U_{\%}-\Delta U_{r\%}`
 link('2026-summer-a-2','answer-a',10,r`A_i=\frac{I_i}{j}`,'מחלקים את גודל זרם הקטע בצפיפות הזרם האחידה. התוצאה היא שטח חתך בממ״ר לפני עיגול לחתך תקני.');
 link('2026-summer-a-2','density percent-formula j',10,r`j=\frac{\Delta U_{a\%}\,U_n}{\sqrt3\,100\,\rho\sum(l_i\cos\varphi_i)}`,'מפל המתח הפעיל באחוזים כפול המתח הנקוב חלקי 100 נותן 11.314 וולט.');
 link('2026-spring-a-1','uph-val reference20',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'לחיבור בין פאזה לאפס מחלקים את המתח השלוב בשורש שלוש.');
-link('2026-spring-a-1','i-lamp seven ib ib-val unity ib-use warning back-ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בביטוי הראשון המתח הוא מתח הפנס. למציאת זרם הפאזה כופלים במספר הפנסים שלה.');
-link('2026-spring-a-1','balanced-val',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'זרם קו בחלוקה מאוזנת. בשאלה העומס הפעיל הכולל הוא 2,000 ואט.');
-link('2026-spring-a-1','v15 v25 v4 cos-product cos-equal cos-condition',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · ההיגב מוזנח. כופלים בשורש שלוש גם כאשר האיבר השני מתאפס.');
-link('2026-spring-a-1','w15 w25 w4 passed-four limit drop-15 ratio-25 choose save phase-percent answer-b',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'למפל שלוב מציבים 400 וולט. למפל בין פאזה לאפס מציבים את מתח המופע.');
-link('2026-spring-a-1','r15 r25 r4 lamp20',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum_i\ell_i`,'התנגדות בחתך אחיד. ההתנגדות הסגולית נתונה בשאלון.');
+link('2026-spring-a-1','i-lamp seven ib ib-val unity ib-use back-ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בביטוי הראשון המתח הוא מתח הפנס. למציאת זרם הפאזה כופלים במספר הפנסים שלה.');
+link('2026-spring-a-1','moments sigma power-distance',7,r`A=\frac{100\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i`,'בסכום לפי קטעים מחברים את ההספק בכל קטע כפול אורכו. אפשר לאסוף את חלקו של כל פנס לאורך הדרך מהלוח.');
+link('2026-spring-a-1','insert-u equals fmin',7,r`A=\frac{100\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i`,'רשת תלת־מופעית · חישוב שטח חתך אחיד. מציבים את המפל באחוזים ואת המתח השלוב בוולטים.');
+link('2026-spring-a-1','check-v',7,r`\Delta U=\Delta U_a+\Delta U_r`,'בטבלת המפל בוולטים, הרכיב ההיגבי מתאפס לפי נתוני השאלה.');
+link('2026-spring-a-1','balanced-pct phase-percent answer-b',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'עבור מפל שלוב מציבים 400 וולט. עבור הפנס הבודד מציבים את מתח המופע.');
+link('2026-spring-a-1','lamp20',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum_i\ell_i`,'התנגדות בחתך אחיד. ההתנגדות הסגולית נתונה בשאלון.');
 link('2025-summer-b-3','loss',9,r`A=\frac{300\,\rho}{\Delta P_{\%}P_\Sigma}\sum I_i^2 l_i`,'ההפסד המותר כבר הומר מאחוזים לוואטים. אחרי החלוקה ב־100 נותר הגורם 3 לשלושת המופעים.');
 link('2025-summer-b-7','loss',23,r`\Delta P_L=3I^2 R_0 L`,'מחברים את ההפסדים בקטעים לפי הזרמים והאורכים שלהם. מחלקים במיליון כדי לעבור מוואט למגה־ואט.');
 link('2026-spring-b-1','785 836 856',9,r`\Delta P=3I^2R=3I^2\frac{\rho\,l}{A}`,'לוקחים את גודל הזרם המרוכב. ההתנגדות הסגולית היא ההופכי של המוליכות.');
