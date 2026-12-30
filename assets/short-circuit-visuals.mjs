@@ -1,4 +1,4 @@
-import {summerB26} from './concepts-summer-b-2026.mjs?v=q4steps2';
+import {summerB26} from './concepts-summer-b-2026.mjs?v=gen4b';
 import {svg,wire,box,t,dot,ink,muted,green,blue,red,mint,pale,dash,tag,vec,arrow,bars} from './concepts-summer-2026.mjs';
 
 // All crops use original page 5 coordinates (1021 × 1366).
@@ -39,13 +39,13 @@ const strip=(label,left,middle,right,from,to,hint)=>svg(182,label,
   trace('M153 62H204',green)+arrow(204,62,0,green)+center(114,middle)+center(155,hint,muted));
 
 function series(view,label){
-  const items=view==='addThird'?[['C','2.1 + j8.3075',blue],['T3','j5.5757',green]]:
-    [['G1′','j1.6727',blue],['T1','j3.4848',green]];
+  const items=view==='addThird'?[['C','2.1+j8.307504',blue],['T3','j5.57568',green]]:
+    [['G1′','j1.672704',blue],['T1','j3.4848',green]];
   const end=view==='addThird'?'D′':'A';
   return svg(157,label,wire('M12 73H342')+
     items.map(([key,val,col],i)=>t(103+151*i,39,key,col)+tag(37+151*i,56,132,val,col)).join('')+
     dot(342,73)+t(342,50,end)+trace('M37 99v10h283V99')+
-    center(140,view==='addThird'?'2.1 + j13.8832 Ω':'j5.1575 Ω'));
+    center(140,view==='addThird'?'2.1 + j13.883184 Ω':'j5.157504 Ω'));
 }
 
 // Draw impedances to scale in the complex plane, using one scale for all three views.
@@ -54,9 +54,9 @@ function impedance(view,label){
   const polar=view==='polar';
   const axes=wire('M28 175H336M88 191V15',muted,1.5)+t(304,199,'R (Ω)',muted)+t(45,25,'jX (Ω)',muted);
   const first=vec(ax,ay,bx,by,blue)+t(228,126,'2.1 + j3.15 Ω',blue);
-  const extra=vec(bx,by,bx,cy,green)+t(227,73,'+ j5.1575 Ω',green);
+  const extra=vec(bx,by,bx,cy,green)+t(227,73,'+ j5.157504 Ω',green);
   const sum=trace(`M${ax} ${ay}L${bx} ${cy}`,ink,4)+dot(bx,cy)+wire(`M88 ${cy}H${bx}V175`,muted,1,dash)+
-    t(208,38,'8.5688 Ω')+wire('M134 175A46 46 0 0 0 99.3 130.4',red,3)+t(187,151,'75.814°',red);
+    t(208,38,'8.568817 Ω')+wire('M134 175A46 46 0 0 0 99.3 130.4',red,3)+t(187,151,'75.814°',red);
   return svg(210,label,axes+(polar?sum:first+(view==='lineZ'?wire('M88 121.45H123.7V175',muted,1.5,dash):extra)));
 }
 
@@ -95,9 +95,19 @@ function phase(view,label,part){
 export function components(part){
   const formula=part.lines.findIndex(s=>s.startsWith('i(t)'));
   const [amp,speed,start,dc,tau]=part.lines.slice(formula,formula+2).join('').match(/\d+(?:\.\d+)?/g).map(Number);
-  // The bank rounds the two coefficients independently. At inception they cancel.
-  const p=ms=>ms===0?-dc:amp*Math.sin((speed*ms/1000-start)*Math.PI/180);
-  const a=ms=>dc*Math.exp(-ms/1000/tau);
+  // The answer rounds each term independently. Plot from the bank's
+  // substitutions so the two components cancel continuously at t = 0.
+  const value=(prefix,last=false)=>{
+    const matches=s=>s.startsWith(prefix);
+    const line=last?part.lines.findLast(matches):part.lines.find(matches);
+    return Number(line.slice(prefix.length).match(/-?\d+(?:\.\d+)?/)[0]);
+  };
+  const rms=value('i_p(t)\\approx');
+  const initial=value('\\alpha-\\varphi_K\\approx',true);
+  const tauSeconds=value('\\tau\\approx');
+  const p=ms=>Math.SQRT2*rms*Math.sin((speed*ms/1000+initial)*Math.PI/180);
+  const offset=-p(0);
+  const a=ms=>offset*Math.exp(-ms/1000/tauSeconds);
   return {p,a,tau,amp,speed,start,dc};
 }
 const pathOf=(fn,x,y)=>Array.from({length:161},(_,n)=>
@@ -156,8 +166,8 @@ function waveform(view,label,b){
 function twins(view,label){
   const one=view==='single',prod=view==='product';
   const branch=(x,name,col)=>t(x,23,name,col)+wire(`M${x} 31V170H180`,col,3)+
-    tag(x-68,47,136,prod?'j5.1575 Ω':'G + T',col)+tag(x-68,109,136,prod?'3 + j4.5 Ω':'15 km',col);
-  const feed=one?branch(98,'G1 + T1',blue)+t(259,71,'j5.1575 Ω',blue)+t(259,132,'3 + j4.5 Ω',green):
+    tag(x-68,47,136,prod?'j5.157504 Ω':'G + T',col)+tag(x-68,109,136,prod?'3 + j4.5 Ω':'15 km',col);
+  const feed=one?branch(98,'G1 + T1',blue)+t(259,71,'j5.157504 Ω',blue)+t(259,132,'3 + j4.5 Ω',green):
     branch(92,prod?'Z₁':'G1 + T1',blue)+branch(268,prod?'Z₂':'G2 + T2',green);
   return svg(212,label,feed+dot(180,170,red)+center(198,'C · K1',red));
 }
@@ -221,20 +231,20 @@ function diagram(view,label,parts){
       [ ['6 kV','× 1,000','6,000 V'],['12.5 MVA','× 1,000,000','12,500,000 VA'] ].map(([a,n,b],i)=>
         tag(4,32+78*i,95,a,blue)+trace('M106 '+(49+78*i)+'H199',green)+arrow(199,49+78*i,0,green)+
         t(154,35+78*i,n)+tag(211,32+78*i,146,b,green)).join(''));
-    case 'generatorX':return strip(label,'G1','Uk = 12%','6 kV','12.5 MVA','j0.3456 Ω','12 / 100 = 0.12');
+    case 'generatorX':return strip(label,'G1','Uᵣ% ≈ Uₖ% = 12%','6 kV','12.5 MVA','j0.3456 Ω','R ≈ 0 Ω');
     case 'ratioG':return strip(label,'G1','U × 2.2','A','6 kV','13.2 kV','I ÷ 2.2');
-    case 'reflect':return strip(label,'G1','2.2 × 2.2 = 4.84','A','j0.3456 Ω','j1.6727 Ω','X′ = 4.84 × X');
-    case 'firstX':return strip(label,'T1','Uk = 10%','13.2 kV','5 MVA','j3.4848 Ω','6 kV  →  13.2 kV');
+    case 'reflect':return strip(label,'G1','2.2 × 2.2 = 4.84','A','j0.3456 Ω','j1.672704 Ω','X′ = 4.84 × X');
+    case 'firstX':return strip(label,'T1','Uₖ% = 10%','13.2 kV','5 MVA','j3.4848 Ω','6 kV  →  13.2 kV');
     case 'series':case 'addThird':return series(view,label);
     case 'lineZ':case 'totalZ':case 'polar':return impedance(view,label);
-    case 'current':return strip(label,'1.1 × Uₙ','|Z| = 8.5688 Ω','Iₖ,max','14,520 V','978.33 A','1.1 × 13,200 ÷ √3 ÷ |Z|');
+    case 'current':return strip(label,'1.1 × Uₙ','|Z| ≈ 8.568817 Ω','Iₖ,max','14,520 V','978.33 A','1.1 × 13,200 ÷ (√3 × |Z|)');
     case 'table':case 'locate':case 'fraction':case 'interpolate':return lookup(view,label);
     case 'splitB':case 'joined':return waveSum(view,label,parts.ב);
     case 'savedB':{
-      const rms=parts.א.lines.find(line=>line.startsWith('I_k=')).split('=').at(-1).match(/[\d.]+/)[0];
-      const shock=parts.א.lines.findIndex(line=>line.startsWith('i_{shock}'));
-      const peak=parts.א.lines[shock+1].split('approx').at(-1).match(/[\d.]+/)[0];
-      return svg(128,label,tag(9,11,151,'Iₖ = '+rms+' A',blue)+tag(199,11,151,'≈ '+peak+' A',muted)+
+      const values=prefix=>parts.א.lines.findLast(line=>line.startsWith(prefix)).match(/\d+(?:\.\d+)?/g).map(Number);
+      const rms=values('I_{k,C}').at(-1);
+      const peak=values('I_{shok}')[0].toFixed(2);
+      return svg(128,label,tag(9,11,151,'Iₖ ≈ '+rms+' A',blue)+tag(199,11,151,'≈ '+peak+' A',muted)+
         t(84,69,'זרם יעיל',blue)+t(274,69,'שיא ההלם',muted)+
         vec(85,78,85,94,blue)+t(85,118,'לשני הרכיבים',blue)+t(274,118,'לסעיף א׳',muted));
     }
@@ -243,10 +253,10 @@ function diagram(view,label,parts){
       Array.from({length:4},(_,i)=>box(28+76*i,61,76,32,i<3?pale:'white',blue,1)).join('')+
       trace('M28 101H256',red,4)+t(142,129,'15 ms',red)+t(294,129,'5 ms',muted));
     case 'periodic':case 'pExpression':case 'tau':case 'transient':case 'aExpression':case 'readP':case 'readA':return waveform(view,label,parts.ב);
-    case 'thirdX':return strip(label,'T3','Uk = 8%','13.2 kV','2.5 MVA','j5.57568 Ω','13.2 kV  →  0.4 kV');
+    case 'thirdX':return strip(label,'T3','Uₖ% = 8%','13.2 kV','2.5 MVA','j5.57568 Ω','13.2 kV  →  0.4 kV');
     case 'high':return svg(146,label,bars([['C',978.33,'978.33 A'],['D′',597.04,'597.04 A']],1000)+center(136,'13.2 kV'));
     case 'ratioD':return strip(label,'C','13,200 ÷ 400','D','13.2 kV','0.4 kV','K = 33');
-    case 'low':return strip(label,'13.2 kV','I × 33','400 V','597.04 A','19,702 A','597.04 × 33 ≈ 19,702');
+    case 'low':return strip(label,'13.2 kV','I × 33','400 V','597.04 A','19,702 A','597.041496 × 33 ≈ 19,702.37');
     case 'maximum':return strip(label,'A','D  ·  400 V','kA','19,702 A','19.70 kA','19,702 ÷ 1,000 ≈ 19.70');
     case 'rating':return svg(160,label,bars([['צפוי',19.702,'19.70 kA'],['דירוג',25,'25 kA']],25,19.702)+center(139,'400 V  ·  25 kA > 19.70 kA'));
     case 'single':case 'twins':case 'product':return twins(view,label);

@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import '../assets/search.js';
 import {chapters,exercises,lessonRows} from '../assets/short-circuit-intro.mjs';
-import {summerB26} from '../assets/concepts-summer-b-2026.mjs?v=q4steps2';
+import {summerB26} from '../assets/concepts-summer-b-2026.mjs?v=gen4b';
 
-import {components} from '../assets/short-circuit-visuals.mjs?v=steps2';
+import {components} from '../assets/short-circuit-visuals.mjs?v=gen4b';
 
 const katex=createRequire(import.meta.url)('../assets/katex/katex.min.js');
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
@@ -63,7 +63,7 @@ test('four worked parts, original switch and waveform, every concept drawing and
     for(const {view,label,note,math,source} of items){
       assert.ok(label && note && source && view);
       for(const expression of math){
-        assert.doesNotMatch(expression,/undefined|NaN|textcolor|\\sqrt\{[\d.]+\^2\+/);
+        assert.doesNotMatch(expression,/undefined|NaN|textcolor|U_\{k\d*,ph\}|I_\{n[13]\}/);
         katex.renderToString(expression,{throwOnError:true,displayMode:true});
       }
     }
@@ -84,6 +84,31 @@ test('four worked parts, original switch and waveform, every concept drawing and
   }
 });
 
+test('guide uses the original February 2026 equations and the shared numerical substitutions',()=>{
+  const all=chapters.flatMap(rows);
+  for(const [view,letter,prefix,page,count] of [
+    ['power','א','S=',6,3],['generatorX','א','X_G=',12,3],['reflect','א',"Z'_k=",13,3],
+    ['firstX','א','Z_{TR}=',12,4],['bank00','א','R_l=',13,3],['bank01','א','R_l=',13,3],
+    ['current','א','I_{kmax}=',11,3],['bank10','א','I_{shok}=',13,3],
+    ['periodic','ב','i_p=',11,1],['transient','ב','i_a=',11,1],
+    ['tau','ב',String.raw`\tau=`,11,1],['thirdX','ג','Z_{TR}=',12,4],
+    ['high','ג','I_{kmax}=',11,3],['ratioD','ג','K=',21,2],
+    ['low','ג',String.raw`I_{\max}=`,20,3],['both','ד','I_{kmax}=',11,3]
+  ]){
+    const item=all.find(s=>s.view===view);
+    const lines=parts[letter].lines;
+    const i=lines.findIndex(l=>l.startsWith(prefix));
+    assert.ok(i>=0 && i+count<=lines.length,view);
+    for(const l of lines.slice(i,i+count))assert.ok(item.math.includes(l),view);
+    assert.ok(item.source.includes('פברואר 2026 · עמ׳ '+page),view);
+  }
+  const math=view=>all.find(s=>s.view===view).math.join(' ');
+  assert.match(math('polar'),/\\sqrt\{2\.1\^2\+8\.307504\^2\}/);
+  assert.match(math('scanLine'),/\\frac\{1\}\{Z_L\}.*3\+j4\.5.*7\+j10\.5/);
+  assert.match(math('bank02'),/15z_0.*35z_0.*10\.5/);
+  assert.match(math('low'),/S_\{\\max\}.*U_1.*U_2.*597\.041496/);
+});
+
 test('fault paths, peak interpolation, time response, reflection and symmetrical branches before rounding',()=>{
   const root=Math.sqrt(3),u=13200;
   const g=.12*6000**2/(10e6/.8),xg=g*(u/6000)**2,xt=.1*u**2/5e6,xs=xg+xt;
@@ -98,12 +123,12 @@ test('fault paths, peak interpolation, time response, reflection and symmetrical
   const instant=p(.015)+a(.015);
   const x3=.08*u**2/2.5e6,zd=Math.hypot(r,x+x3),hv=1.1*u/(root*zd),lv=hv*u/400;
   const branch=Math.hypot(.2*15,xs+.3*15),total=1.1*u/(root*(branch/2));
-  // The plotted coefficients come from the rounded i(t) in the common solution.
+  // The plot uses the higher-precision substitutions before the final rounding.
   const plot=components(parts.ב);
   assert.equal(plot.p(0)+plot.a(0),0);
-  for(const ms of [0,5,15,20]){
-    assert.ok(Math.abs(plot.p(ms)-p(ms/1000))<.01);
-    assert.ok(Math.abs(plot.a(ms)-a(ms/1000))<.01);
+  for(const ms of [0,0.001,5,15,20]){
+    assert.ok(Math.abs(plot.p(ms)-p(ms/1000))<.0001);
+    assert.ok(Math.abs(plot.a(ms)-a(ms/1000))<.0001);
   }
   const all=chapters.flatMap(rows);
   const math=all.flatMap(s=>s.math).join(' ');
@@ -117,9 +142,9 @@ test('fault paths, peak interpolation, time response, reflection and symmetrical
   assert.equal(question.solution.split(String.raw`\frac{1.1\cdot13200}`).length-1,3);
   assert.ok(question.solution.includes('i ≈ '+(p(.005)+a(.005)).toFixed(1)+' A'));
   assert.ok(question.solution.includes('i ≈ '+instant.toFixed(1)+' A'));
-  for(const [v,n] of [[g,4],[xg,4],[xt,4],[xs,4],[km,1],[x,4],[ik,2],[r/x,4],[k,4],[peak,0],
+  for(const [v,n] of [[g,4],[xg,4],[xt,4],[xs,4],[km,1],[x,4],[ik,2],[r/x,6],[k,4],[peak,0],
     [phi*180/Math.PI,3],[tau,6],[p(.015),2],[a(.015),2],[instant,1],[x3,5],[zd,4],[hv,2],[lv,0],
-    [lv/1000,2],[branch/2,5],[total,2],[total/2,1]]){
+    [lv/1000,2],[branch/2,6],[total,2],[total/2,1]]){
     assert.ok(math.includes(v.toFixed(n)),String(v));
   }
   assert.ok(math.includes(String.raw`\frac{12\cdot6000^2}{100\cdot12.5\cdot10^6}`));
@@ -142,11 +167,15 @@ test('part B follows the two lines on p. 11 in order, then adds at a single inst
     assert.doesNotMatch(row.math.join(' '),/\\delta|\\theta|1\.1\\cdot/);
   }
   assert.match(equations('savedB'),/I_K.*978\.33/);
-  assert.equal(equations('splitB'),String.raw`i_k=i_p+i_a`);
+  assert.equal(equations('splitB'),parts.ב.lines[0].replaceAll('&amp;','&'));
+  assert.equal(equations('splitB').match(/\\sin/g).length,2);
+  assert.match(equations('splitB'),/i_k&=i_p\+i_a.*\\omega.*\\alpha.*\\varphi_K.*\\tau/);
   assert.ok(equations('periodic').includes(String.raw`\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K`));
   assert.match(equations('rotation'),/270.*-30\.814.*239\.186/);
   assert.ok(equations('transient').includes(String.raw`\sin(\alpha-\varphi_K)`));
-  assert.ok(equations('tau').includes(String.raw`\frac{X_K}{\omega R_K}`));
+  assert.ok(equations('tau').includes(String.raw`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`));
+  assert.match(equations('bank40'),/978\.32945.*-30\.813753/);
+  assert.match(equations('aExpression'),/0\.015.*0\.012592194/);
   assert.doesNotMatch(group('periodic').flatMap(row=>row.math).join(' '),/i_a|\\tau/);
   assert.doesNotMatch(group('decay').flatMap(row=>row.math).join(' '),/i_p|270|239\.18/);
   assert.match(equations('joined'),/i_k\(t\).*1383\.567.*708\.731/);
