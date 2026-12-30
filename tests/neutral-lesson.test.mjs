@@ -111,7 +111,19 @@ for (const [i,id] of ids.entries()) {
         assert.equal(rows[0].vector.conjugate,true);
         assert.match(formulas,/I_\{phA\}\^\*/);
       }
-      if(chapter.key==='2c') assert.match(formulas,/3\\cdot2\\pi\\cdot 50\\cdot \(400\/\\sqrt3\)\^2/);
+      if (chapter.number===2) {
+        // The optional voltage sanity check in 2b lives in the full solution.
+        const shared=parts[chapter.letter].lines;
+        const required=chapter.key==='2b' ? shared.slice(0,shared.findIndex(eq=>eq.includes('I_{l2}'))) : shared;
+        const rendered=rows.flatMap(r=>r.math);
+        let pos=0;
+        for (const eq of required) {
+          const at=rendered.indexOf(eq,pos);
+          assert.ok(at>=pos,chapter.key+' missing bank line '+eq);
+          pos=at+1;
+        }
+      }
+      if(chapter.key==='2c') assert.match(formulas,/3\\cdot2\\pi\\cdot50\\cdot\(400\/\\sqrt3\)\^2/);
       if(chapter.key==='2b') assert.doesNotMatch(formulas,/U_\{Z_1\}/);
       if(chapter.key==='3e') assert.match(formulas,/U_\{Z_1\}=U_1-U_N/);
     }

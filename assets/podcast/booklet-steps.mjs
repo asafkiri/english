@@ -169,9 +169,21 @@ const discharge=r`R=-\frac{t}{C\ln\left(\frac{U_C}{U_0}\right)}`;
 link('2026-spring-a-2','log resistor',16,discharge,'בתוך הלוגריתם הטבעי מחלקים את מתח הסיום במתח ההתחלתי. המינוס נשאר לפני השבר.');
 link('2026-summer-b-8','formula sub max',16,discharge,'מתח הסיום המסומן בנוסחאון באות C מסומן בפתרון באות f. שניהם מתייחסים ל־50 וולט.');
 link('2025-summer-b-5','rated',16,r`Q'_C=Q_C\left(\frac{U'}{U_n}\right)^2`,'נתון ההספק הדרוש במתח העבודה. מבודדים את ההספק הנקוב ולכן הופכים את היחס בריבוע.');
-link('2026-summer-a-1','ratio over',16,r`Q_C=3U_{ph}^2\,\omega C`,'לאותו קיבול ותדר, היחס בין ההספקים הוא ריבוע היחס בין המתחים על כל קבל.');
+link('2026-summer-a-1','voltage line phase',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מתח המקור סימטרי. מבודדים את מתח המופע על ידי חלוקה בשורש שלוש.');
+link('2026-summer-a-1','angles',3,r`U_{phA}\angle0^\circ,\ U_{phB}\angle{-120^\circ},\ U_{phC}\angle120^\circ`,'הסדר החיובי מתחיל במופע הראשון בזווית אפס.');
+link('2026-summer-a-1','formula current1 current2 current3 impedance z1 z2 z3',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בעמ׳ 3 המנה האמצעית נותנת את גודל הזרם מהספק מדומה. בשוויון האחרון מבודדים את העכבה ומשתמשים גם בזוויות.');
+link('2026-summer-a-1','pf-angle lagging angle1 angle2 angle3 lag',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'הפיגור נמדד ביחס למתח של כל ענף. כדי לעבור לייחוס המשותף מחסרים את הפיגור מזווית המופע.');
+link('2026-summer-a-1','sum sum-rect answer-a',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'החץ החוזר מ־N2 אל N1 שווה לסכום המרוכב של שלושת זרמי המופעים.');
+link('2026-summer-a-1','millman sub-u numerator numerator-sum denominator denominator-value neutral neutral-result meaning answer-b',4,r`\overline U_N=\frac{\frac{U_{phA}}{Z_A}+\frac{U_{phB}}{Z_B}+\frac{U_{phC}}{Z_C}}{\frac1{\overline Z_A}+\frac1{\overline Z_B}+\frac1{\overline Z_C}}`,'סעיף 1.2. במונה ובמכנה מציבים ערכים מרוכבים. כל מנה במונה היא זרם מהמצב התקין.');
+link('2026-summer-a-1','shift shift2 shift3',4,r`\begin{aligned}I_{l2}=I_{phB}&=\frac{\overline U_{phB}-\overline U_N}{Z_B}\\ I_{l3}=I_{phC}&=\frac{\overline U_{phC}-\overline U_N}{Z_C}\end{aligned}`,'המונה בנוסחת הזרם נותן את המתח על העומס לאחר הנתק.');
+link('2026-summer-a-1','conjugate first-power next-power last-power',6,r`S=U\cdot I^*`,'מצמידים את הזרם בלבד. כופלים וממירים לקילו־וולט־אמפר.');
+link('2026-summer-a-1','power pq',4,r`\begin{aligned}S&=U_{phA}\cdot I_{phA}^*+U_{phB}\cdot I_{phB}^*\\&\quad+U_{phC}\cdot I_{phC}^*\end{aligned}`,'כל אחד מהאיברים הוא הספק מרוכב של מופע אחד.');
+link('2026-summer-a-1','target second-term compensation per-cap',16,r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'בוחרים את הזווית של כלל העומסים ואת הזווית המתאימה ליעד 0.93.');
+link('2026-summer-a-1','cap-formula cap-units cap-sub answer-c',16,r`C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^2}`,'במונה הספק הסוללה כולה בוואר. בכוכב מציבים את מתח המופע על כל קבל.');
+link('2026-summer-a-1','connections ratio delta-sub delta-answer over compare answer-d ask-e',16,r`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`,'מציבים מתח שלוב במשולש. את גודל ההספק שמספקת הסוללה מחסרים מזה של העומסים.');
+link('2026-summer-a-1','present new-power s-new pf check-pf answer-e',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'זווית ההספק מתקבלת בהמרה להצגה קוטבית. הקוסינוס קובע את הגודל וסימן Q קובע את האופי.');
 const compensation=r`Q_C=P(\tan\varphi_1-\tan\varphi_2)`;
-for(const [id,cue] of [['2025-summer-b-5','cap'],['2026-summer-a-1','target compensation']]){
+for(const [id,cue] of [['2025-summer-b-5','cap']]){
  link(id,cue,16,compensation,'1 מסמן את המצב הקיים ו־2 את הרצוי. ההספק הפעיל כפול כל טנגנס נותן את ההספק התגובתי המתאים.');
 }
 link('2026-spring-b-8','314',16,r`I_C=\frac Q{\sqrt3\,U}`,'מציבים הספק תגובתי בוַאר ומתח שלוב בוולטים לקבלת זרם באמפר.');
@@ -294,9 +306,7 @@ for(const [id,cues] of [
  link(id,cues,20,current,'משתמשים בקשר התלת־מופעי לעומס שבשאלה. בהספק פעיל מציבים גם מקדם הספק. בהספק מדומה הוא כבר כלול.');
 }
 link('2025-summer-b-2','sum',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'בתרחיש הזה נשארים שני זרמים. למופע השלישי אין תרומה לסכום.');
-link('2026-summer-a-1','sum',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'האפס עדיין מחובר. מצרפים זרמים עם הזוויות שלהם.');
-link('2026-summer-a-1','millman numerator denominator neutral',4,r`\overline U_N=\frac{\frac{\overline U_{phA}}{Z_A}+\frac{\overline U_{phB}}{Z_B}+\frac{\overline U_{phC}}{Z_C}}{\frac1{Z_A}+\frac1{Z_B}+\frac1{Z_C}}`,'לאחר נתק באפס המונה הוא סכום מתחי המופעים חלקי העכבות המתאימות. המכנה הוא סכום ההופכיים של העכבות.');
-for(const [id,cues] of [['2026-summer-a-1','conjugate'],['2026-summer-a-4','complex-power']]){
+for(const [id,cues] of [['2026-summer-a-4','complex-power']]){
  link(id,cues,4,r`\begin{gathered}\overline S=\overline U_{phA}\overline I_{phA}^{*}+\overline U_{phB}\overline I_{phB}^{*}\\{}+\overline U_{phC}\overline I_{phC}^{*}\end{gathered}`,'מצמידים את הזרם בכל מופע. כאשר שלוש התרומות שוות, מכפילים את ההספק של מופע אחד בשלוש.');
 }
 link('2025-summer-b-7','cap',16,r`Q_C=3\,U_{ph}^2\,\omega C`,'מתח המופע שווה למתח השלוב חלקי √3. כשמעלים בריבוע מתקבל במכנה 3, שמצטמצם עם הגורם 3.');

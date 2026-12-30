@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 // Sample both sides of the spoken transitions in the existing M4A files.
 // In particular, a final answer or disclaimer is still part of the previous cue.
 const checkpoints = {
- 'neutral-summer-a': [[89,'plan'],[94,'calculator'],[108,'imaginary'],[117,'polar-keys']],
+ 'neutral-summer-a': [[60,'plan'],[76,'tools'],[79,'direction'],[84,'star-node'],[89,'plan2'],[94,'calculator'],[108,'imaginary'],[117,'polar-keys']],
  'breakers-summer-a': [
   [103.782,'ask-a'],[226.47,'phase'],[252.47,'rect'],[258.47,'rect-x'],[266.47,'ab'],[281.47,'ab-r'],[291.47,'ab-x'],[295.47,'ab-one'],[298.47,'ab-pair'],
   [307.47,'ab-parallel'],[311.47,'ab-half'],[313.47,'ab-half'],[315.47,'ab-equiv'],[319.51,'zb'],[329.51,'zb-value'],

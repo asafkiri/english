@@ -34,224 +34,402 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
     '<text direction="ltr" x="107" y="15">Z₁</text><text direction="ltr" x="107" y="66">Z₂</text><text direction="ltr" x="107" y="119">Z₃</text>' +
     '<text direction="ltr" x="246" y="60">N2</text><text direction="ltr" x="281" y="110">Iₙ = 0</text></svg>';
 
-  add([[1, r`U_f=400/\sqrt3=230.94\,V`]], phase);
-
-  add([[1, r`\theta_k=0^\circ,-120^\circ,+120^\circ`]],
-    card(book + '3–4 · מתחי מופע במקור סימטרי; בחירת הייחוס בסעיף א׳',
-      step('קובעים מאיפה מודדים זוויות',
-        'בפתרון נבחר מתח המופע הראשון כייחוס בזווית אפס. במקור תלת־מופעי סימטרי מפרידות 120 מעלות בין המופעים. זו בחירת צירים; היא אינה משנה את גודל הזרמים או המתחים.',
-        r`\theta_1=0^\circ`,
-        r`\theta_2=-120^\circ`) +
-      step('למה המופע השלישי חיובי?',
-        'בסדר המופעים שנבחר, המופע השלישי נמצא עוד 120 מעלות אחרי השני. זוויות שנבדלות בסיבוב מלא מצביעות לאותו כיוון.',
-        r`\theta_3=-240^\circ`,
-        r`-240^\circ+360^\circ=120^\circ`)));
-
-  add([[1, r`I_k=\frac{\textcolor{#1d4e89}{S_k}}{U_f}\angle(\theta_k-\cos^{-1}\textcolor{#087066}{\mathrm{pf}_k})`]],
-    card(book + '3–4 ו־6 · הספק חד־מופעי וזווית זרם בעומס השראתי',
-      step('כל שורה בטבלה היא ענף אחד',
-        'ההספק המדומה הנתון הוא גודל ההספק של עומס חד־מופעי. במצב האפס המחובר כל ענף מקבל את מתח המופע. לכן מחלקים במתח המופע בלבד.',
-        r`S_k=U_f|I_k|`,
-        r`|I_k|=\frac{S_k}{U_f}`) +
-      step('מוצאים כמה הזרם מפגר',
-        'מקדם ההספק נותן את הקוסינוס של ההפרש בין מתח הענף לזרם שלו. קוסינוס הפוך מחזיר את ההפרש. בעומס השראתי מחסרים אותו מזווית מתח הענף.',
-        r`\varphi_k=\arccos(\mathrm{pf}_k)`,
-        r`\angle I_k=\theta_k-\varphi_k`) +
-      step('מחברים גודל וזווית',
-        'מקבלים מספר מרוכב בצורה קוטבית. בסימן S ללא קו משתמשים כאן בגודל ההספק המדומה, ולכן אין להצמיד אותו בשורה הזאת.',
-        r`\underline I_k=\frac{S_k}{U_f}\angle(\theta_k-\varphi_k)`)));
-
-  for (const [tex, S, pf, theta, magnitude, angle, rect] of [
-    [r`I_1=\frac{\textcolor{#1d4e89}{55000}}{230.94}\angle(0^\circ-\cos^{-1}\textcolor{#087066}{0.8})`, 55000, 0.8, 0, '238.1570', '-36.8699', '190.5256-j142.8942'],
-    [r`I_2=\frac{\textcolor{#1d4e89}{80000}}{230.94}\angle(-120^\circ-\cos^{-1}\textcolor{#087066}{0.84})`, 80000, 0.84, -120, '346.4102', '-152.8599', '-308.2682-j158.0213'],
-    [r`I_3=\frac{\textcolor{#1d4e89}{35000}}{230.94}\angle(120^\circ-\cos^{-1}\textcolor{#087066}{0.75})`, 35000, 0.75, 120, '151.5544', '78.5904', '29.9808+j148.5594']
-  ]) add([[1, tex]], card(book + '3–4 ו־6 · הצבת נתוני ענף חד־מופעי משאלה 1',
-    step('קודם גודל הזרם',
-      'ההספק בטבלה נתון בקילו־וולט־אמפר, לכן ממירים לוולט־אמפר. מציבים את מתח המופע המלא כדי לא לאבד דיוק.',
-      r`|I|=\frac{S}{U_f}`,
-      r`|I|=\frac{` + S + r`}{400/\sqrt3}\approx` + magnitude + r`\,\mathrm A`) +
-    step('אחר כך הזווית ביחס לאותו ייחוס',
-      'מחסרים את זווית ההספק מזווית המתח של הענף. בהמרה למלבנית הרכיב הממשי הוא גודל כפול קוסינוס והרכיב המדומה הוא גודל כפול סינוס של הזווית הכוללת.',
-      r`\angle I=` + theta + r`^\circ-\arccos(` + pf + r`)\approx` + angle + r`^\circ`,
-      r`\underline I=|I|(\cos\theta_I+j\sin\theta_I)`,
-      r`\underline I\approx` + rect + r`\,\mathrm A`)));
-
-  add([[1, r`I_N=I_1+I_2+I_3`]], card('חוק הזרמים של קירכהוף · צומת העומסים N2 וכיוון זרם האפס שנבחר בפתרון',
-    step('סוכמים זרמים בצומת',
-      'שלושת זרמי המופעים נכנסים לנקודת הכוכב של העומסים. זרם האפס מוגדר בפתרון כיוצא ממנה אל מקור N1, ולכן הוא שווה לסכום שלהם.',
-      r`\underline I_1+\underline I_2+\underline I_3-\underline I_N=0`,
-      r`\underline I_N=\underline I_1+\underline I_2+\underline I_3`) +
-    step('מחברים רכיבים, לא רק גדלים',
-      'זוויות הזרמים שונות. מחברים את החלקים הממשיים ביניהם ואת המדומים ביניהם, ורק אז מוצאים גודל וזווית.',
-      r`\operatorname{Re}(I_N)\approx190.5256-308.2682+29.9808`,
-      r`\operatorname{Im}(I_N)\approx-142.8942-158.0213+148.5594`,
-      r`\underline I_N\approx-87.7618-j152.3560\,\mathrm A`,
-      r`\underline I_N\approx175.8252\angle(-119.9433^\circ)\,\mathrm A`) +
-    step('היפוך חץ משנה רק את הזווית',
-      'אם מגדירים את הזרם ממקור N1 אל העומסים, לוקחים את הנגדי של כל המספר המרוכב. הגודל נשאר זהה והזווית מתווספת במאה ושמונים מעלות.',
-      r`-\underline I_N\approx175.8252\angle60.0567^\circ\,\mathrm A`)));
+  add([
+    [1, r`U_{line}=\sqrt3\cdot U_{ph}`],
+    [1, r`U_{ph}=\frac{U_{line}}{\sqrt3}`],
+    [1, r`U_{ph}=\frac{400}{\sqrt3}\approx230.9401\,\mathrm V`]
+  ], card(book + '3 · סעיף 1.1, מתח שלוב ומתח מופעי',
+    step('איזה מתח מחובר לעומס?',
+      'בפתיח נתון מתח שלוב של 400 וולט. במצב התקין מוליך האפס מחבר את N2 אל N1 המוארקת. כל עומס מחובר בין מופע לאפס ומקבל מתח מופעי.',
+      r`U_{line}=\sqrt3\cdot U_{ph}`) +
+    step('מבודדים את מתח המופע',
+      'המקור סימטרי גם כשהעומסים שונים. מחלקים את שני האגפים בשורש שלוש ושומרים את התוצאה המלאה במחשבון.',
+      r`U_{ph}=\frac{U_{line}}{\sqrt3}`,
+      r`U_{ph}=\frac{400}{\sqrt3}\approx230.9401\,\mathrm V`)));
 
   add([
-    [1, r`Z_k=V_k/I_k`],
-    [1, r`Z_1=\frac{230.94\mathopen{\angle}\underline{\quad 0^\circ\,}}{238.16\mathopen{\angle}\underline{\quad -36.87^\circ\,}}`],
-    [1, r`Z_2=\frac{230.94\mathopen{\angle}\underline{\quad -120^\circ\,}}{346.41\mathopen{\angle}\underline{\quad -152.86^\circ\,}}`],
-    [1, r`Z_3=\frac{230.94\mathopen{\angle}\underline{\quad 120^\circ\,}}{151.55\mathopen{\angle}\underline{\quad 78.59^\circ\,}}`]
-  ], card('חוק אוהם במספרים מרוכבים · נתוני המצב המחובר משאלה 1; נוסחאון מה״ט, פברואר 2026, עמ׳ 4',
-    step('משתמשים בזרם שכבר נמצא',
-      'קודם מצאנו את זרם כל עומס ממתח המופע ומהספקו. כעת מחלקים את מתח אותו ענף בזרם שלו במצב התקין. כך מתקבלת העכבה שנשמרת במודל אחרי ניתוק האפס.',
-      r`\underline V_k=\underline Z_k\underline I_k`,
-      r`\underline Z_k=\frac{\underline V_k}{\underline I_k}`) +
-    step('בחילוק מחלקים גדלים ומחסרים זוויות',
-      'זוויות המתח והזרם נמדדות ביחס לאותו ייחוס. הפרש הזוויות הוא זווית העומס, ולכן העכבה ההשראתית בעלת חלק מדומה חיובי.',
-      r`|Z_k|=\frac{|V_k|}{|I_k|}`,
-      r`\angle Z_k=\theta_k-(\theta_k-\varphi_k)=\varphi_k`,
-      r`Z_1=\frac{400/\sqrt3}{238.156986}\angle36.8699^\circ`) +
-    step('ממירים לרכיבים שאפשר להשתמש בהם בהמשך',
-      'החלק הממשי הוא התנגדות והחלק המדומה הוא היגב. היחידה היא אוהם. שומרים את הערכים המלאים במחשבון בחישוב הצומת.',
-      r`\underline Z_1\approx0.7757576+j0.5818182\,\Omega`,
-      r`\underline Z_2\approx0.5600000+j0.3617243\,\Omega`,
-      r`\underline Z_3\approx1.1428571+j1.0079053\,\Omega`)));
+    [1, r`U_{phA}\angle0^\circ,\ U_{phB}\angle{-120^\circ},\ U_{phC}\angle120^\circ`],
+    [1, r`\overline U_{phA}\approx230.94\angle0^\circ\,\mathrm V`],
+    [1, r`\overline U_{phB}\approx230.94\angle{-120^\circ}\,\mathrm V`],
+    [1, r`\overline U_{phC}\approx230.94\angle120^\circ\,\mathrm V`]
+  ], card(book + '3 · מתחים פאזיים',
+    step('מזהים את סימוני השאלה',
+      'בנוסחאון A, B, C מסמנים את המופעים L1, L2, L3 בהתאמה. באיור הבחינה הנקודה A מסמנת מקום על מוליך האפס.',
+      r`U_{phA}\angle0^\circ,\ U_{phB}\angle{-120^\circ},\ U_{phC}\angle120^\circ`) +
+    step('קובעים ייחוס משותף',
+      'בוחרים את L1 כייחוס. בסדר מופעים חיובי כל מתח מפגר אחרי הקודם ב־120°. מינוס 240° שווה לפלוס 120°.',
+      r`\overline U_{phA}\approx230.94\angle0^\circ\,\mathrm V`,
+      r`\overline U_{phB}\approx230.94\angle{-120^\circ}\,\mathrm V`,
+      r`\overline U_{phC}\approx230.94\angle120^\circ\,\mathrm V`)));
 
   add([
-    [1, r`\sum_{k=1}^3\frac{V_k-V}{Z_k}=0`],
-    [1, r`V=\frac{\sum V_k/Z_k}{\sum 1/Z_k}`],
-    [1, r`V=\frac{-87.76-j152.36}{2.57719-j1.86670}`]
-  ], card(book + '4 · סעיף 1.2, חיבור כוכב ללא מוליך אפס; פיתוח משוואת הצומת',
-    step('מתח העומס הוא הפרש בין שני הדקים',
-      'N1 מוארקת ולכן היא נקודת האפס של המתחים. נסמן את מתח N2 באות V. בכל ענף המתח על העכבה הוא מתח המופע במקור פחות מתח N2. האפס פתוח, ולכן אין מסלול זרם רביעי.' + floating,
-      r`\underline I'_k=\frac{\underline V_k-\underline V}{\underline Z_k}`,
-      r`\underline I'_1+\underline I'_2+\underline I'_3=0`) +
-    step('פותחים סוגריים ומוציאים את מתח הצומת',
-      'המתח V זהה בכל שלושת האיברים. מפרידים בכל שבר את מתח המקור ואת מתח הצומת, ומוציאים את V כגורם משותף.',
-      r`\sum_k\frac{\underline V_k-\underline V}{\underline Z_k}=0`,
-      r`\sum_k\frac{\underline V_k}{\underline Z_k}-\underline V\sum_k\frac1{\underline Z_k}=0`,
-      r`\underline V\sum_k\frac1{\underline Z_k}=\sum_k\frac{\underline V_k}{\underline Z_k}`) +
-    step('מבודדים את מתח הצומת',
-      'מחלקים בסכום המוליכויות המרוכבות. המונה הוא סכום הזרמים במצב המחובר שחושב קודם. הוא אינו זרם באפס אחרי הנתק — אחרי הנתק זרם האפס אפס.',
-      r`\underline V=\frac{\sum_k\underline V_k/\underline Z_k}{\sum_k1/\underline Z_k}`,
-      r`\underline V\approx\frac{-87.7618-j152.3560}{2.5771875-j1.8666982}`,
-      r`\underline V\approx5.7497-j54.9526\,\mathrm V`,
-      r`\underline V\approx55.2526\angle(-84.0269^\circ)\,\mathrm V`)));
-
-  add([[1, r`Y=1/Z_1+1/Z_2+1/Z_3`]],
-    card(book + '4 · מכנה משוואת הכוכב ללא מוליך אפס; הגדרת מוליכות מרוכבת',
-      step('מוליכות היא ההופכי של עכבה',
-        'כדי לכתוב זרם כמתח כפול מקדם, מגדירים Y כשווה אחד חלקי Z. יחידת המוליכות היא סימנס. כשיש מספר מרוכב צריך לחשב את ההופכי של כולו.',
-        r`\underline Y_k=\frac1{\underline Z_k}`,
-        r`\frac1{R+jX}=\frac{R-jX}{R^2+X^2}`) +
-      step('מחברים את שלושת ההופכיים',
-        'בעומסים ההשראתיים ההופכי בעל חלק מדומה שלילי. מחברים את הרכיבים הממשיים ואת המדומים בנפרד. לא מחברים קודם עכבות ולא הופכים את הסכום שלהן.',
-        r`\underline Y_\Sigma=\frac1{\underline Z_1}+\frac1{\underline Z_2}+\frac1{\underline Z_3}`,
-        r`\underline Y_\Sigma\approx2.5771875-j1.8666982\,\mathrm S`)));
-
-  add([[1, r`\underline S=S\angle(\cos^{-1}\mathrm{pf})=P+jQ`]],
-    card(book + '4 ו־6 · הספק מרוכב וצמוד הזרם',
-      step('זווית ההספק היא הפרש הזוויות',
-        'בהספק מרוכב כופלים מתח בצמוד של הזרם. ההצמדה הופכת את סימן זווית הזרם, ולכן מתקבל ההפרש בין זווית המתח לזווית הזרם.',
-        r`\underline S=\underline V\underline I^*`,
-        r`\angle S=\theta_V-\theta_I=\varphi`) +
-      step('עוברים מגודל וזווית לשני רכיבים',
-        'גודל ההספק נתון בטבלה. זווית ההספק היא קוסינוס הפוך של מקדם ההספק. כל העומסים השראתיים ולכן ההספק התגובתי חיובי, גם כשזרם מופע מסוים נמצא בזווית שלילית.',
-        r`\underline S=S(\cos\varphi+j\sin\varphi)`,
-        r`P=S\cos\varphi`,
-        r`Q=S\sin\varphi`,
-        r`55\angle36.8699^\circ=44+j33\,\mathrm{kVA}`)));
+    [1, r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`],
+    [1, r`1\,\mathrm{kVA}=1000\,\mathrm{VA}`]
+  ], card(book + '3 · הזרם בפאזה, בתחתית העמוד',
+    step('בוחרים את המנה המתאימה לטבלה',
+      'בכל שורה בטבלה מופיע הספק מדומה של עומס יחיד. לכן בוחרים בשוויון האמצעי ומחלקים את ההספק המדומה במתח המופע. כך מתקבל גודל הזרם באמפר.',
+      r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`) +
+    step('מתאימים את היחידות',
+      'ערכי הטבלה הם בקילו־וולט־אמפר. כופלים באלף לפני החלוקה בוולטים. מקדם ההספק ישמש למציאת הזווית.',
+      r`1\,\mathrm{kVA}=1000\,\mathrm{VA}`)));
 
   add([
-    [1, r`\textcolor{#1d4e89}{P}=44+67.2+26.25=\textcolor{#1d4e89}{137.45}`],
-    [1, r`\textcolor{#087066}{Q}=33+43.41+23.15=\textcolor{#087066}{99.56}`]
-  ], card(book + '4 ו־6 · חיבור הספקים מרוכבים של שלושת הענפים',
-    step('כל הרכיבים הפעילים מצטרפים',
-      'ההספק הכולל הוא סכום ההספקים המרוכבים. מחברים קילוואט עם קילוואט וקילו־וואר עם קילו־וואר. כאן ההספק התגובתי של כל ענף חיובי.',
-      r`\underline S_\Sigma=\sum_k(P_k+jQ_k)`,
-      r`P_\Sigma=44+67.2+26.25=137.45\,\mathrm{kW}`) +
-    step('שומרים דיוק לפני חיבור',
-      'הערכים 43.41 ו־23.15 שבטבלה מעוגלים להצגה. סכום ההספקים התגובתיים מחושב מהערכים המלאים של סינוס הזווית.',
-      r`Q_\Sigma=55\sqrt{1-0.8^2}+80\sqrt{1-0.84^2}`,
-      r`\qquad+35\sqrt{1-0.75^2}`,
-      r`Q_\Sigma\approx99.557236\,\mathrm{kvar}`)));
-
-  add([[1, r`Q_t=\textcolor{#1d4e89}{P}\tan(\cos^{-1}0.93)`]],
-    card(book + '6 ו־16 · משולש ההספקים ותיקון מקדם הספק',
-      step('קובעים את זווית היעד',
-        'היעד 0.93 הוא קוסינוס זווית ההספק החדשה. זווית היעד קטנה מזווית המצב ההשראתי הקודם.',
-        r`\varphi_t=\arccos(0.93)\approx21.5652^\circ`) +
-      step('טנגנס הוא תגובתי חלקי פעיל',
-        'במשולש ההספקים ההספק התגובתי מול הזווית וההספק הפעיל צמוד לה. כופלים ב־P כדי לבודד את ההספק התגובתי שרוצים להשאיר ברשת.',
-        r`\tan\varphi_t=\frac{Q_t}{P}`,
-        r`Q_t=P\tan\varphi_t`,
-        r`Q_t=137.45\tan(\arccos0.93)`,
-        r`Q_t\approx54.323716\,\mathrm{kvar}`)));
-
-  add([[1, r`Q_C=\textcolor{#087066}{Q}-Q_t`]],
-    card(book + '16 · ההספק התגובתי הדרוש מסוללת קבלים',
-      step('הקבלים מפחיתים את הדרישה ההשראתית',
-        'נשתמש ב־Q עם C כגודל חיובי של הפיצוי הקיבולי. ההספק התגובתי החדש של הרשת הוא ההספק ההשראתי הקיים פחות גודל הפיצוי.',
-        r`Q_t=Q-Q_C`) +
-      step('מבודדים את גודל הסוללה',
-        'מעבירים אגפים ומחסרים את מה שרוצים להשאיר ממה שהיה בהתחלה. זו התוצאה לכל הסוללה, לפני חלוקה לשלושת הענפים.',
-        r`Q_C=Q-Q_t`,
-        r`Q_C\approx99.557236-54.323716`,
-        r`Q_C\approx45.233520\,\mathrm{kvar}`)));
+    [1, r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`],
+    [1, r`\varphi=\cos^{-1}(\mathrm{pf})`],
+    [1, r`\angle\overline I_k=\angle\overline U_k-\varphi_k`]
+  ], card(book + '6 · זרם מרוכב, ובחירת הייחוס לפי עמ׳ 3',
+    step('מפרידים בין פיגור לזווית מוחלטת',
+      'בעמ׳ 6 המתח של אותו ענף משמש ייחוס. כל העומסים השראיים ולכן בוחרים בסימן מינוס. הפיגור נמדד מהמתח של הענף עצמו.',
+      r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`) +
+    step('עוברים לייחוס של L1',
+      'במצב DEG מקישים SHIFT ואז cos על מקדם ההספק המסומן כאן pf. מחסרים את זווית הפיגור מזווית מתח הענף. השורה האחרונה היא התאמה לייחוס המשותף.',
+      r`\varphi=\cos^{-1}(\mathrm{pf})`,
+      r`\angle\overline I_k=\angle\overline U_k-\varphi_k`)));
 
   add([
-    [1, r`Q_C=3(2\pi f)CU_f^2`],
-    [1, r`C=\frac{45233}{3\cdot2\pi\cdot50\cdot230.94^2}`]
-  ], card(book + '16 · קיבול סוללה בחיבור כוכב; פיתוח מהספק וזרם של קבל',
-    step('מתחילים מקבל אחד',
-      'בקבל אידיאלי גודל הזרם שווה לאומגה כפול קיבול כפול מתח. גודל ההספק התגובתי הוא מתח כפול זרם, ולכן מופיע ריבוע המתח.',
-      r`I_C=\omega C U_f`,
-      r`Q_{C,1}=U_f I_C=\omega C U_f^2`,
-      r`\omega=2\pi f`) +
-    step('סופרים שלושה ענפים בכוכב',
-      'הסוללה מורכבת משלושה קבלים שווים. במצב התקין שמניחים בסעיף ג׳ כל אחד מהם מקבל מתח מופעי של 400 חלקי שורש שלוש. כופלים את הספקו של קבל אחד בשלוש.',
-      r`Q_C=3\omega C U_f^2`,
-      r`C=\frac{Q_C}{3\omega U_f^2}`) +
-    step('מציבים וואר, וולט והרץ',
-      'ממירים את 45.23352 הקילו־וואר לוואר. התוצאה בפאראד; כדי לקבל מיקרופאראד מכפילים במיליון. זהו הקיבול של כל קבל.',
-      r`C=\frac{45233.5199}{3\cdot2\pi\cdot50\cdot(400/\sqrt3)^2}`,
-      r`C\approx0.0008998923\,\mathrm F`,
-      r`C\approx899.89\,\mathrm{\mu F}\approx900\,\mathrm{\mu F}`)));
+    [1, r`S_1=55\cdot1000=55000\,\mathrm{VA}`],
+    [1, r`I_1=\frac{55000}{400/\sqrt3}\approx238.15699\,\mathrm A`],
+    [1, r`\varphi_1=\cos^{-1}(0.8)\approx36.86990^\circ`],
+    [1, r`\angle\overline I_1\approx 0^\circ-36.86990^\circ=-36.86990^\circ`],
+    [1, r`\overline I_1\approx 238.15699\angle{-36.86990^\circ}\,\mathrm A`],
+    [1, r`\overline I_1\approx(190.52559-j142.89419)\,\mathrm A`]
+  ], card(book + '3 ו־6 · מופע L1 לפי הטבלה בעמ׳ 2 בשאלון',
+    step('מוצאים את גודל הזרם',
+      'ממירים את ההספק המדומה לוולט־אמפר ומחלקים במתח המופע. שומרים את המנה בזיכרון.',
+      r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,
+      r`S_1=55\cdot1000=55000\,\mathrm{VA}`,
+      r`I_1=\frac{55000}{400/\sqrt3}\approx238.15699\,\mathrm A`) +
+    step('מחשבים את הזווית וממירים להצגה מלבנית',
+      'מתח המופע הראשון הוא הייחוס. הפיגור הופך את זווית הזרם לשלילית.',
+      r`\varphi_1=\cos^{-1}(0.8)\approx36.86990^\circ`,
+      r`\angle\overline I_1\approx 0^\circ-36.86990^\circ=-36.86990^\circ`,
+      r`\overline I_1\approx 238.15699\angle{-36.86990^\circ}\,\mathrm A`,
+      r`\overline I_1\approx(190.52559-j142.89419)\,\mathrm A`)));
 
   add([
-    [1, r`\frac{Q_{C\Delta}}{Q_{CY}}=\left(\frac{400}{400/\sqrt3}\right)^2=3`],
-    [1, r`Q_{C\Delta}=3\cdot45.2335=135.70\,kvar`]
-  ], card(book + '16 · השוואת אותם קבלים בכוכב ובמשולש',
-    step('מה נשאר קבוע ומה משתנה?',
-      'מספר הקבלים, הקיבול והתדר נשארים קבועים. בכוכב כל קבל מקבל מתח מופעי; במשולש הוא מחובר בין שני מופעים ומקבל 400 וולט. זו חלופה לאותם קבלים, בהנחה שהם מתאימים למתח החדש.',
-      r`Q_{CY}=3\omega C(400/\sqrt3)^2`,
-      r`Q_{C\Delta}=3\omega C\cdot400^2`) +
-    step('מחלקים ומצמצמים את המשותף',
-      'שלוש, אומגה והקיבול מצטמצמים. מתח הקבל גדל פי שורש שלוש, ולכן ריבועו גדל פי שלוש.',
-      r`\frac{Q_{C\Delta}}{Q_{CY}}=\frac{400^2}{(400/\sqrt3)^2}=3`,
-      r`Q_{C\Delta}\approx3\cdot45.233520`,
-      r`Q_{C\Delta}\approx135.700560\,\mathrm{kvar}`)));
+    [1, r`S_2=80\cdot1000=80000\,\mathrm{VA}`],
+    [1, r`I_2=\frac{80000}{400/\sqrt3}\approx346.41016\,\mathrm A`],
+    [1, r`\varphi_2=\cos^{-1}(0.84)\approx32.85988^\circ`],
+    [1, r`\angle\overline I_2\approx -120^\circ-32.85988^\circ=-152.85988^\circ`],
+    [1, r`\overline I_2\approx 346.41016\angle{-152.85988^\circ}\,\mathrm A`],
+    [1, r`\overline I_2\approx(-308.26819-j158.02128)\,\mathrm A`]
+  ], card(book + '3 ו־6 · מופע L2 לפי הטבלה בעמ׳ 2 בשאלון',
+    step('מוצאים את גודל הזרם',
+      'ממירים את ההספק המדומה לוולט־אמפר ומחלקים במתח המופע. שומרים את המנה בזיכרון.',
+      r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,
+      r`S_2=80\cdot1000=80000\,\mathrm{VA}`,
+      r`I_2=\frac{80000}{400/\sqrt3}\approx346.41016\,\mathrm A`) +
+    step('מחשבים את הזווית וממירים להצגה מלבנית',
+      'מחסרים את הפיגור ממינוס 120°. מקבלים זווית שלילית יותר מזווית המתח.',
+      r`\varphi_2=\cos^{-1}(0.84)\approx32.85988^\circ`,
+      r`\angle\overline I_2\approx -120^\circ-32.85988^\circ=-152.85988^\circ`,
+      r`\overline I_2\approx 346.41016\angle{-152.85988^\circ}\,\mathrm A`,
+      r`\overline I_2\approx(-308.26819-j158.02128)\,\mathrm A`)));
 
-  add([[1, r`Q_{net}=99.56-135.70=-36.14\,kvar`]],
-    card(book + '6 ו־16 · מאזן ההספק התגובתי לאחר מעבר למשולש',
-      step('שומרים את סימן ההספק',
-        'העומסים דורשים הספק תגובתי השראתי חיובי. הקבלים מספקים פיצוי קיבולי, ולכן מחסרים את גודלו. במעבר למשולש הפיצוי גדול מהדרישה.',
-        r`Q_{\rm net}=Q_{\rm loads}-Q_{C\Delta}`,
-        r`Q_{\rm net}\approx99.557236-135.700560`,
-        r`Q_{\rm net}\approx-36.143324\,\mathrm{kvar}`) +
-      step('מפרשים את המינוס',
-        'תוצאה שלילית מסמנת אופי קיבולי. ההספק הפעיל של העומסים נשמר במודל הקבלים האידיאליים; הסימן אינו הופך את גודל מקדם ההספק לשלילי.',
-        r`P_{\rm net}=137.45\,\mathrm{kW}`,
-        r`\underline S_{\rm net}=137.45-j36.143324\,\mathrm{kVA}`)));
+  add([
+    [1, r`S_3=35\cdot1000=35000\,\mathrm{VA}`],
+    [1, r`I_3=\frac{35000}{400/\sqrt3}\approx151.55445\,\mathrm A`],
+    [1, r`\varphi_3=\cos^{-1}(0.75)\approx41.40962^\circ`],
+    [1, r`\angle\overline I_3\approx 120^\circ-41.40962^\circ=78.59038^\circ`],
+    [1, r`\overline I_3\approx 151.55445\angle{78.59038^\circ}\,\mathrm A`],
+    [1, r`\overline I_3\approx(29.98080+j148.55942)\,\mathrm A`]
+  ], card(book + '3 ו־6 · מופע L3 לפי הטבלה בעמ׳ 2 בשאלון',
+    step('מוצאים את גודל הזרם',
+      'ממירים את ההספק המדומה לוולט־אמפר ומחלקים במתח המופע. שומרים את המנה בזיכרון.',
+      r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,
+      r`S_3=35\cdot1000=35000\,\mathrm{VA}`,
+      r`I_3=\frac{35000}{400/\sqrt3}\approx151.55445\,\mathrm A`) +
+    step('מחשבים את הזווית וממירים להצגה מלבנית',
+      'המופע השלישי מתחיל ב־120°. גם אחרי חיסור הפיגור הזווית חיובית. הזרם עדיין מפגר אחרי המתח שלו.',
+      r`\varphi_3=\cos^{-1}(0.75)\approx41.40962^\circ`,
+      r`\angle\overline I_3\approx 120^\circ-41.40962^\circ=78.59038^\circ`,
+      r`\overline I_3\approx 151.55445\angle{78.59038^\circ}\,\mathrm A`,
+      r`\overline I_3\approx(29.98080+j148.55942)\,\mathrm A`)));
 
-  add([[1, r`\mathrm{pf}=\frac{P}{\sqrt{P^2+Q_{net}^2}}`]],
-    card(book + '6 · מקדם הספק מתוך משולש ההספקים הכולל',
-      step('מוצאים את היתר במשולש',
-        'ההספק הפעיל והתגובתי הם שני רכיבים מאונכים. גודל ההספק המדומה מתקבל מפיתגורס. גם Q שלילי תורם ריבוע חיובי.',
-        r`S=\sqrt{P^2+Q_{\rm net}^2}`) +
-      step('קוסינוס הוא הצמוד חלקי היתר',
-        'לכן מחלקים את ההספק הפעיל בגודל ההספק המדומה. כיוון ההקדמה או הפיגור נקבע מסימן Q, שנבדק בנפרד.',
-        r`\mathrm{pf}=\cos\varphi=\frac P{S}`,
-        r`\mathrm{pf}=\frac{137.45}{\sqrt{137.45^2+(-36.143324)^2}}`,
-        r`\mathrm{pf}\approx0.9671225`) +
-      step('משווים לאותו הספק פעיל',
-        'אחרי הפיצוי בכוכב נשארו כ־54.32 קילו־וואר השראתיים, ואחרי המעבר למשולש נשארו כ־36.14 קילו־וואר קיבוליים. הערך המוחלט קטן יותר ולכן גודל המקדם גבוה יותר, וכעת אופיו מקדים.',
-        r`|Q_{\rm net}|\approx36.14<54.32\,\mathrm{kvar}`)));
+  add([
+    [1, r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`],
+    [1, r`\begin{aligned}\overline I_N&\approx(190.52559-j142.89419)\\&+(-308.26819-j158.02128)\\&+(29.98080+j148.55942)\end{aligned}`],
+    [1, r`\overline I_N\approx(-87.76180-j152.35605)\,\mathrm A`],
+    [1, r`\overline I_N\approx175.83\angle{-119.94^\circ}\,\mathrm A`]
+  ], card(book + '3 · סעיף 1.1, זרם האפס',
+    step('מגדירים חץ חזרה',
+      'שלושת זרמי המופעים נכנסים ל־N2. החץ באפס יוצא מ־N2 אל N1. הקו מעל אות מציין גודל מרוכב, ולכן מחברים את הרכיבים הממשיים לחוד ואת המדומים לחוד.',
+      r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,
+      r`\begin{aligned}\overline I_N&\approx(190.52559-j142.89419)\\&+(-308.26819-j158.02128)\\&+(29.98080+j148.55942)\end{aligned}`) +
+    step('בודקים את הרביע',
+      'שני הרכיבים שליליים, ולכן החץ פונה שמאלה ולמטה. בהמרה להצגה קוטבית במחשבון מתקבלת זווית בין מינוס 180° למינוס 90°.',
+      r`\overline I_N\approx(-87.76180-j152.35605)\,\mathrm A`,
+      r`\overline I_N\approx175.83\angle{-119.94^\circ}\,\mathrm A`)));
+
+  add([
+    [1, r`I_{ph}=\frac{U_{ph}}{Z_{ph}}`],
+    [1, r`I_{ph}\cdot Z_{ph}=U_{ph}`],
+    [1, r`Z_{ph}=\frac{U_{ph}}{I_{ph}}`],
+    [1, r`\overline Z_k=\frac{\overline U_k}{\overline I_k}`]
+  ], card(book + '3 · בידוד העכבה מהשוויון האחרון בשורת הזרם בפאזה',
+    step('חוזרים למצב שלפני הנתק',
+      'מניחים שהעכבה של כל עומס נשארת קבועה. משתמשים בזרמים שמצאנו בסעיף א׳ ובמתחי המקור הידועים לפני הנתק.',
+      r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,
+      r`I_{ph}=\frac{U_{ph}}{Z_{ph}}`) +
+    step('שומרים גם את הזווית',
+      'כופלים בעכבה ומחלקים בזרם. כדי לחשב גם את זווית העכבה מפעילים את חוק אוהם על הפאזורים. בחלוקה מחלקים גדלים ומחסרים זוויות.',
+      r`I_{ph}\cdot Z_{ph}=U_{ph}`,
+      r`Z_{ph}=\frac{U_{ph}}{I_{ph}}`,
+      r`\overline Z_k=\frac{\overline U_k}{\overline I_k}`)));
+
+  add([
+    [1, r`Z_1=\frac{(400/\sqrt3)\angle{0^\circ}}{238.15699\angle{-36.86990^\circ}}`],
+    [1, r`\approx(0.775758+j0.581818)\,\Omega`]
+  ], card(book + '3 · חוק אוהם לעומס L1',
+    step('משתמשים בנתונים מסעיף א׳',
+      'המונה הוא מתח המופע לפני הנתק. המכנה הוא הזרם באותו ענף. בחילוק מורידים את זווית המכנה מזווית המונה.',
+      r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,
+      r`Z_1=\frac{(400/\sqrt3)\angle{0^\circ}}{238.15699\angle{-36.86990^\circ}}`) +
+    step('ממירים לצורה מלבנית',
+      'במצב מרוכבים מקיפים את כל המכנה בסוגריים. היגב חיובי מתאים לעומס השראי. שומרים את העכבה המלאה לחישוב מתח נקודת הכוכב.',
+      r`\approx(0.775758+j0.581818)\,\Omega`)));
+
+  add([
+    [1, r`Z_2=\frac{(400/\sqrt3)\angle{-120^\circ}}{346.41016\angle{-152.85988^\circ}}`],
+    [1, r`\approx(0.560000+j0.361724)\,\Omega`]
+  ], card(book + '3 · חוק אוהם לעומס L2',
+    step('משתמשים בנתונים מסעיף א׳',
+      'המונה הוא מתח המופע לפני הנתק. המכנה הוא הזרם באותו ענף. בחילוק מורידים את זווית המכנה מזווית המונה.',
+      r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,
+      r`Z_2=\frac{(400/\sqrt3)\angle{-120^\circ}}{346.41016\angle{-152.85988^\circ}}`) +
+    step('ממירים לצורה מלבנית',
+      'במצב מרוכבים מקיפים את כל המכנה בסוגריים. היגב חיובי מתאים לעומס השראי. שומרים את העכבה המלאה לחישוב מתח נקודת הכוכב.',
+      r`\approx(0.560000+j0.361724)\,\Omega`)));
+
+  add([
+    [1, r`Z_3=\frac{(400/\sqrt3)\angle{120^\circ}}{151.55445\angle{78.59038^\circ}}`],
+    [1, r`\approx(1.142857+j1.007905)\,\Omega`]
+  ], card(book + '3 · חוק אוהם לעומס L3',
+    step('משתמשים בנתונים מסעיף א׳',
+      'המונה הוא מתח המופע לפני הנתק. המכנה הוא הזרם באותו ענף. בחילוק מורידים את זווית המכנה מזווית המונה.',
+      r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,
+      r`Z_3=\frac{(400/\sqrt3)\angle{120^\circ}}{151.55445\angle{78.59038^\circ}}`) +
+    step('ממירים לצורה מלבנית',
+      'במצב מרוכבים מקיפים את כל המכנה בסוגריים. היגב חיובי מתאים לעומס השראי. שומרים את העכבה המלאה לחישוב מתח נקודת הכוכב.',
+      r`\approx(1.142857+j1.007905)\,\Omega`)));
+
+  add([
+    [1, r`\overline U_N=\frac{\frac{U_{phA}}{Z_A}+\frac{U_{phB}}{Z_B}+\frac{U_{phC}}{Z_C}}{\frac1{\overline Z_A}+\frac1{\overline Z_B}+\frac1{\overline Z_C}}`],
+    [1, r`\begin{aligned}\text{מונה}&\approx\frac{(400/\sqrt3)\angle0^\circ}{0.775758+j0.581818}\\&+\frac{(400/\sqrt3)\angle{-120^\circ}}{0.560000+j0.361724}\\&+\frac{(400/\sqrt3)\angle120^\circ}{1.142857+j1.007905}\end{aligned}`],
+    [1, r`\text{מונה}=\overline I_1+\overline I_2+\overline I_3`],
+    [1, r`\text{מונה}\approx(-87.76180-j152.35605)\,\mathrm A`]
+  ], card(book + '4 · סעיף 1.2, חיבור כוכב ללא מוליך אפס',
+    step('מזהים את נקודת הכוכב',
+      'הנוסחה נותנת ישירות את מתח N2 ביחס ל־N1. כיוון ש־N1 מוארקת זה גם המתח ביחס לאדמה. מציבים מתחים ועכבות מרוכבים בכל המנות, גם כאשר סימון הקו מעל האות חסר בדפוס.',
+      r`\overline U_N=\frac{\frac{U_{phA}}{Z_A}+\frac{U_{phB}}{Z_B}+\frac{U_{phC}}{Z_C}}{\frac1{\overline Z_A}+\frac1{\overline Z_B}+\frac1{\overline Z_C}}`) +
+    step('מחשבים את המונה',
+      'כל מנה במונה היא זרם ענף במצב התקין. לכן אפשר להשתמש בסכום מסעיף א׳ עם הזווית שלו. במוליך הפתוח עצמו הזרם כעת אפס.',
+      r`\begin{aligned}\text{מונה}&\approx\frac{(400/\sqrt3)\angle0^\circ}{0.775758+j0.581818}\\&+\frac{(400/\sqrt3)\angle{-120^\circ}}{0.560000+j0.361724}\\&+\frac{(400/\sqrt3)\angle120^\circ}{1.142857+j1.007905}\end{aligned}`,
+      r`\text{מונה}=\overline I_1+\overline I_2+\overline I_3`,
+      r`\text{מונה}\approx(-87.76180-j152.35605)\,\mathrm A`), floating));
+
+  add([
+    [1, r`\text{מכנה}=\frac1{\overline Z_A}+\frac1{\overline Z_B}+\frac1{\overline Z_C}`],
+    [1, r`\begin{aligned}\text{מכנה}&\approx\frac1{0.775758+j0.581818}\\&+\frac1{0.560000+j0.361724}\\&+\frac1{1.142857+j1.007905}\end{aligned}`],
+    [1, r`\text{מכנה}\approx(2.5771875-j1.8666982)\,\mathrm S`]
+  ], card(book + '4 · המכנה בשורת מתח נקודת הכוכב',
+    step('הופכים כל עכבה בנפרד',
+      'מחשבים את ההופכי של כל אחת משלוש העכבות. התוצאה היא מוליכות מרוכבת בסימנס.',
+      r`\overline U_N=\frac{\frac{U_{phA}}{Z_A}+\frac{U_{phB}}{Z_B}+\frac{U_{phC}}{Z_C}}{\frac1{\overline Z_A}+\frac1{\overline Z_B}+\frac1{\overline Z_C}}`,
+      r`\text{מכנה}=\frac1{\overline Z_A}+\frac1{\overline Z_B}+\frac1{\overline Z_C}`) +
+    step('סוגריים במחשבון',
+      'לכל ענף מקישים אחת חלקי סוגריים המכילים את כל העכבה. רק לאחר מכן מחברים את שלוש המנות. הסימן השלילי ברכיב המדומה מתאים להופכי של עכבה השראית.',
+      r`\begin{aligned}\text{מכנה}&\approx\frac1{0.775758+j0.581818}\\&+\frac1{0.560000+j0.361724}\\&+\frac1{1.142857+j1.007905}\end{aligned}`,
+      r`\text{מכנה}\approx(2.5771875-j1.8666982)\,\mathrm S`)));
+
+  add([
+    [1, r`\overline U_N\approx\frac{-87.76180-j152.35605}{2.5771875-j1.8666982}`],
+    [1, r`\overline U_N\approx(5.74970-j54.95257)\,\mathrm V`],
+    [1, r`\overline U_N\approx55.25\angle{-84.03^\circ}\,\mathrm V`]
+  ], card(book + '4 · הצבה בנוסחת מתח נקודת הכוכב',
+    step('מחלקים בין שני מספרים מרוכבים',
+      'מקיפים גם את המונה וגם את המכנה בסוגריים. היחידות הן אמפר חלקי סימנס, כלומר וולט.',
+      r`\overline U_N=\frac{\frac{U_{phA}}{Z_A}+\frac{U_{phB}}{Z_B}+\frac{U_{phC}}{Z_C}}{\frac1{\overline Z_A}+\frac1{\overline Z_B}+\frac1{\overline Z_C}}`,
+      r`\overline U_N\approx\frac{-87.76180-j152.35605}{2.5771875-j1.8666982}`) +
+    step('בודקים את הסימנים',
+      'הרכיב הממשי חיובי והמדומה שלילי. הכיוון נמצא ברביע הרביעי. זוהי תזוזה של הפוטנציאל החשמלי בנקודת הכוכב.',
+      r`\overline U_N\approx(5.74970-j54.95257)\,\mathrm V`,
+      r`\overline U_N\approx55.25\angle{-84.03^\circ}\,\mathrm V`), floating));
+
+  add([
+    [1, r`\begin{aligned}I_{l2}=I_{phB}&=\frac{\overline U_{phB}-\overline U_N}{Z_B}\\ I_{l3}=I_{phC}&=\frac{\overline U_{phC}-\overline U_N}{Z_C}\end{aligned}`],
+    [1, r`\overline U_{Z_2}=\overline U_{phB}-\overline U_N`],
+    [1, r`\begin{aligned}\overline U_{Z_2}&\approx(-115.47005-j200)\\&-(5.74970-j54.95257)\end{aligned}`],
+    [1, r`|\overline U_{Z_2}|\approx189.03\,\mathrm V`],
+    [1, r`\overline U_{Z_3}=\overline U_{phC}-\overline U_N`],
+    [1, r`\begin{aligned}\overline U_{Z_3}&\approx(-115.47005+j200)\\&-(5.74970-j54.95257)\end{aligned}`],
+    [1, r`|\overline U_{Z_3}|\approx282.30\,\mathrm V`]
+  ], card(book + '4 · סעיף 1.2, מציאת הזרמים לאחר נתק',
+    step('קוראים את המונה של זרם המופע',
+      'המונה הוא המתח בפועל על העומס. לשם בדיקה מחסרים מכל מתח מקור את אותו מתח כוכב.',
+      r`\begin{aligned}I_{l2}=I_{phB}&=\frac{\overline U_{phB}-\overline U_N}{Z_B}\\ I_{l3}=I_{phC}&=\frac{\overline U_{phC}-\overline U_N}{Z_C}\end{aligned}`,
+      r`\overline U_{Z_2}=\overline U_{phB}-\overline U_N`,
+      r`\begin{aligned}\overline U_{Z_2}&\approx(-115.47005-j200)\\&-(5.74970-j54.95257)\end{aligned}`,
+      r`|\overline U_{Z_2}|\approx189.03\,\mathrm V`) +
+    step('משווים גדלים לאחר החיסור',
+      'בענף השני הרכיב המדומה קטן בגודלו. בענף השלישי הוא גדל. המופעים של המקור נשארו סימטריים, אבל המתחים על העומסים שונים.',
+      r`\overline U_{Z_3}=\overline U_{phC}-\overline U_N`,
+      r`\begin{aligned}\overline U_{Z_3}&\approx(-115.47005+j200)\\&-(5.74970-j54.95257)\end{aligned}`,
+      r`|\overline U_{Z_3}|\approx282.30\,\mathrm V`)));
+
+  add([
+    [1, r`S=U\cdot I^*`],
+    [1, r`\begin{aligned}S_1&\approx230.9401\angle0^\circ\\&\quad\cdot238.15699\angle36.86990^\circ\end{aligned}`],
+    [1, r`S_1\approx(44000+j33000)\,\mathrm{VA}`],
+    [1, r`S_1=(44+j33)\,\mathrm{kVA}`],
+    [1, r`\begin{aligned}S_2&\approx230.9401\angle{-120^\circ}\\&\quad\cdot346.41016\angle152.85988^\circ\end{aligned}`],
+    [1, r`S_2\approx(67.2+j43.40691)\,\mathrm{kVA}`],
+    [1, r`\begin{aligned}S_3&\approx230.9401\angle120^\circ\\&\quad\cdot151.55445\angle{-78.59038^\circ}\end{aligned}`],
+    [1, r`S_3\approx(26.25+j23.15032)\,\mathrm{kVA}`]
+  ], card(book + '6 · הספק מרוכב בענף יחיד',
+    step('מצמידים את הזרם',
+      'בטבלה נתונים גדלי ההספקים. כאן S מסמן הספק מרוכב. הכוכבית הופכת את סימן זווית הזרם. בכפל מחברים את זוויות המתח והזרם הצמוד. כך מקבלים את זווית ההספק של אותו עומס.',
+      r`S=U\cdot I^*`,
+      r`\begin{aligned}S_1&\approx230.9401\angle0^\circ\\&\quad\cdot238.15699\angle36.86990^\circ\end{aligned}`,
+      r`S_1\approx(44000+j33000)\,\mathrm{VA}`) +
+    step('ממירים לקילו־וולט־אמפר',
+      'מכפלה של וולט באמפר נותנת וולט־אמפר. מחלקים באלף. לדוגמה, בענף השני מחברים מינוס 120° ופלוס 152.85988° ומקבלים פיגור של 32.85988°.',
+      r`S_1=(44+j33)\,\mathrm{kVA}`,
+      r`\begin{aligned}S_2&\approx230.9401\angle{-120^\circ}\\&\quad\cdot346.41016\angle152.85988^\circ\end{aligned}`,
+      r`S_2\approx(67.2+j43.40691)\,\mathrm{kVA}`,
+      r`\begin{aligned}S_3&\approx230.9401\angle120^\circ\\&\quad\cdot151.55445\angle{-78.59038^\circ}\end{aligned}`,
+      r`S_3\approx(26.25+j23.15032)\,\mathrm{kVA}`)));
+
+  add([
+    [1, r`\begin{aligned}S&=U_{phA}\cdot I_{phA}^*+U_{phB}\cdot I_{phB}^*\\&\quad+U_{phC}\cdot I_{phC}^*\end{aligned}`],
+    [1, r`\begin{aligned}S&\approx(44+j33)\\&+(67.2+j43.40691)\\&+(26.25+j23.15032)\end{aligned}`],
+    [1, r`P=44+67.2+26.25=137.45\,\mathrm{kW}`],
+    [1, r`Q\approx33+43.40691+23.15032`],
+    [1, r`Q\approx99.557236\,\mathrm{kvar}`],
+    [1, r`S\approx(137.45+j99.557236)\,\mathrm{kVA}`],
+    [1, r`S\approx169.71784\angle35.916416^\circ\,\mathrm{kVA}`],
+    [1, r`\cos\varphi_{\text{קיים}}\approx\cos35.916416^\circ\approx0.810`]
+  ], card(book + '4 · שורת ההספק הכולל בתחתית העמוד, ועמ׳ 6',
+    step('מחברים את ההספקים המרוכבים',
+      'כל מכפלה בשורה המלאה היא הספק של ענף. מחברים בנפרד את הרכיבים הממשיים ואת המקדמים של j. כל שלושת ההספקים התגובתיים חיוביים.',
+      r`\begin{aligned}S&=U_{phA}\cdot I_{phA}^*+U_{phB}\cdot I_{phB}^*\\&\quad+U_{phC}\cdot I_{phC}^*\end{aligned}`,
+      r`\begin{aligned}S&\approx(44+j33)\\&+(67.2+j43.40691)\\&+(26.25+j23.15032)\end{aligned}`,
+      r`P=44+67.2+26.25=137.45\,\mathrm{kW}`,
+      r`Q\approx33+43.40691+23.15032`,
+      r`Q\approx99.557236\,\mathrm{kvar}`) +
+    step('מוצאים את הזווית הקיימת',
+      'ממירים את הסכום לצורה קוטבית. זווית הסכום תשמש בנוסחת השיפור. ממוצע של שלושת מקדמי ההספק אינו מתחשב בגודל העומסים.',
+      r`S\approx(137.45+j99.557236)\,\mathrm{kVA}`,
+      r`S\approx169.71784\angle35.916416^\circ\,\mathrm{kVA}`,
+      r`\cos\varphi_{\text{קיים}}\approx\cos35.916416^\circ\approx0.810`)));
+
+  add([
+    [1, r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`],
+    [1, r`\varphi_{\text{קיים}}\approx35.916416^\circ`],
+    [1, r`\varphi_{\text{רצוי}}=\cos^{-1}(0.93)\approx21.565185^\circ`],
+    [1, r`P\cdot\tan\varphi_{\text{רצוי}}\approx137.45\cdot\tan21.565185^\circ`],
+    [1, r`Q_Y\approx54.323716\,\mathrm{kvar}`],
+    [1, r`\begin{aligned}Q_C&\approx137.45\cdot(\tan35.916416^\circ\\&\qquad-\tan21.565185^\circ)\end{aligned}`],
+    [1, r`Q_C\approx45.233520\,\mathrm{kvar}`],
+    [1, r`Q_{C,1}=\frac{Q_C}{3}\approx\frac{45.233520}{3}`],
+    [1, r`Q_{C,1}\approx15.078\,\mathrm{kvar}`]
+  ], card(book + '16 · סעיף 5, הספק הקבל',
+    step('מציבים את שתי הזוויות',
+      'הזווית הקיימת שייכת להספק הכולל. את הזווית הרצויה מחשבים מהיעד 0.93 בסעיף ג׳. ההספק הפעיל נשאר קבוע.',
+      r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,
+      r`\varphi_{\text{קיים}}\approx35.916416^\circ`,
+      r`\varphi_{\text{רצוי}}=\cos^{-1}(0.93)\approx21.565185^\circ`) +
+    step('מבדילים בין ההספק שנותר להספק הסוללה',
+      'המכפלה השנייה בנוסחה היא ההספק התגובתי שיישאר ברשת בכוכב. ההפרש בין האיברים הוא הספק הסוללה כולה. מחלקים בשלוש רק כדי לדעת כמה מספק קבל יחיד.',
+      r`P\cdot\tan\varphi_{\text{רצוי}}\approx137.45\cdot\tan21.565185^\circ`,
+      r`Q_Y\approx54.323716\,\mathrm{kvar}`,
+      r`\begin{aligned}Q_C&\approx137.45\cdot(\tan35.916416^\circ\\&\qquad-\tan21.565185^\circ)\end{aligned}`,
+      r`Q_C\approx45.233520\,\mathrm{kvar}`,
+      r`Q_{C,1}=\frac{Q_C}{3}\approx\frac{45.233520}{3}`,
+      r`Q_{C,1}\approx15.078\,\mathrm{kvar}`)));
+
+  add([
+    [1, r`C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^2}`],
+    [1, r`Q_C\approx45.233520\cdot1000=45233.520\,\mathrm{var}`],
+    [1, r`U_{ph,Y}=\frac{400}{\sqrt3}\,\mathrm V`],
+    [1, r`C\approx\frac{45233.520}{3\cdot2\pi\cdot50\cdot(400/\sqrt3)^2}`],
+    [1, r`C\approx0.000899892285\,\mathrm F`],
+    [1, r`C\approx0.000899892285\cdot10^6\,\mu\mathrm F`],
+    [1, r`C\approx899.8923\,\mu\mathrm F\approx900\,\mu\mathrm F`]
+  ], card(book + '16 · קיבול כל קבל בסוללה תלת־מופעית',
+    step('בוחרים את מתח הקבל',
+      'בכוכב כל קבל מקבל מתח מופעי. עמ׳ 16 מציג ערך מקורב של 230 וולט. כאן משתמשים במתח השלוב הנתון חלקי שורש שלוש ושומרים את התוצאה המדויקת.',
+      r`C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^2}`,
+      r`Q_C\approx45.233520\cdot1000=45233.520\,\mathrm{var}`,
+      r`U_{ph,Y}=\frac{400}{\sqrt3}\,\mathrm V`) +
+    step('הגורם 3 כבר במכנה',
+      'במונה מציבים את הספק הסוללה כולה בוואר. התדר 50 הרץ נתון בפתיח. מעלים בריבוע את מתח הקבל כולו ומכפילים את התוצאה בפרד במיליון לקבלת מיקרו־פרד.',
+      r`C\approx\frac{45233.520}{3\cdot2\pi\cdot50\cdot(400/\sqrt3)^2}`,
+      r`C\approx0.000899892285\,\mathrm F`,
+      r`C\approx0.000899892285\cdot10^6\,\mu\mathrm F`,
+      r`C\approx899.8923\,\mu\mathrm F\approx900\,\mu\mathrm F`)));
+
+  add([
+    [1, r`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`],
+    [1, r`U_{ph,\Delta}=400\,\mathrm V`],
+    [1, r`\omega=2\pi\cdot f=2\pi\cdot50\,\mathrm{rad/s}`],
+    [1, r`\begin{aligned}Q_{C\Delta}&\approx3\cdot400^2\cdot(2\pi\cdot50)\\&\quad\cdot0.000899892285\end{aligned}`],
+    [1, r`Q_{C\Delta}\approx135700.56\,\mathrm{var}`],
+    [1, r`Q_{C\Delta}\approx135.700560\,\mathrm{kvar}`],
+    [1, r`3\cdot45.233520\approx135.70\,\mathrm{kvar}`]
+  ], card(book + '16 · ההספק הקיבולי של סוללת הקבלים',
+    step('משנים רק את החיבור',
+      'במשולש כל קבל מחובר בין שני מופעים ומקבל 400 וולט. הקיבול והתדר נשארים כפי שהיו. מניחים לצורך השאלה שהקבלים מתאימים למתח הזה.',
+      r`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`,
+      r`U_{ph,\Delta}=400\,\mathrm V`,
+      r`\omega=2\pi\cdot f=2\pi\cdot50\,\mathrm{rad/s}`) +
+    step('בודקים את היחס אחרי ההצבה',
+      'מציבים את הקיבול בפרד לפני עיגול. המתח גדל פי שורש שלוש ובנוסחה הוא בריבוע. התוצאה אמורה להיות פי שלושה מהספק הסוללה בכוכב.',
+      r`\begin{aligned}Q_{C\Delta}&\approx3\cdot400^2\cdot(2\pi\cdot50)\\&\quad\cdot0.000899892285\end{aligned}`,
+      r`Q_{C\Delta}\approx135700.56\,\mathrm{var}`,
+      r`Q_{C\Delta}\approx135.700560\,\mathrm{kvar}`,
+      r`3\cdot45.233520\approx135.70\,\mathrm{kvar}`)));
+
+  add([
+    [1, r`Q_{\Delta}=Q-Q_{C\Delta}`],
+    [1, r`Q_{\Delta}\approx99.557236-135.700560`],
+    [1, r`Q_{\Delta}\approx-36.143324\,\mathrm{kvar}`],
+    [1, r`|Q_{\Delta}|\approx36.14<54.32\approx|Q_Y|`]
+  ], card(book + '6 ו־16 · מאזן ההספק התגובתי לאחר שינוי החיבור',
+    step('בוחרים סימן',
+      'העומסים השראיים ולכן ההספק התגובתי שלהם חיובי. הסוללה קיבולית. מחסרים את גודל ההספק שלה מההספק של העומסים המקוריים. הסוללה במשולש מחליפה את הסוללה בכוכב.',
+      r`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`,
+      r`Q_{\Delta}=Q-Q_{C\Delta}`,
+      r`Q_{\Delta}\approx99.557236-135.700560`,
+      r`Q_{\Delta}\approx-36.143324\,\mathrm{kvar}`) +
+    step('משווים את אורכי הצלעות',
+      'באותו הספק פעיל, הקטנת הערך המוחלט של ההספק התגובתי מקרבת את הזווית לאפס. במקרה הזה המקדם עולה, והסימן השלילי מעיד שהוא מקדים.',
+      r`|Q_{\Delta}|\approx36.14<54.32\approx|Q_Y|`)));
+
+  add([
+    [1, r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`],
+    [1, r`S_{\Delta}=P+jQ_{\Delta}`],
+    [1, r`S_{\Delta}\approx(137.45-j36.143324)\,\mathrm{kVA}`],
+    [1, r`S_{\Delta}\approx142.12263\angle{-14.73275^\circ}\,\mathrm{kVA}`],
+    [1, r`\cos\varphi_{\Delta}\approx\cos(-14.73275^\circ)`],
+    [1, r`\cos\varphi_{\Delta}\approx0.96712`],
+    [1, r`|S_{\Delta}|\cdot\cos\varphi_{\Delta}=P`],
+    [1, r`\cos\varphi_{\Delta}=\frac{P}{|S_{\Delta}|}`],
+    [1, r`\cos\varphi_{\Delta}\approx\frac{137.45}{142.12263}\approx0.967`]
+  ], card(book + '6 · נוסחאות כלליות, הספקים',
+    step('קוראים את הזווית מההספק המרוכב',
+      'מחברים את ההספק הפעיל לרכיב התגובתי עם הסימן שמצאנו. בהמרה מגודל מלבני לצורה קוטבית קוראים את הזווית ומחשבים את הקוסינוס שלה.',
+      r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
+      r`S_{\Delta}=P+jQ_{\Delta}`,
+      r`S_{\Delta}\approx(137.45-j36.143324)\,\mathrm{kVA}`,
+      r`S_{\Delta}\approx142.12263\angle{-14.73275^\circ}\,\mathrm{kVA}`,
+      r`\cos\varphi_{\Delta}\approx\cos(-14.73275^\circ)`,
+      r`\cos\varphi_{\Delta}\approx0.96712`) +
+    step('בודקים את הגודל ואת האופי',
+      'בנוסחה המקורית גודל ההספק המדומה הוא הספק פעיל חלקי מקדם ההספק. כופלים בקוסינוס ומחלקים בגודל ההספק המדומה. הקוסינוס זהה לשתי זוויות מנוגדות. הסימן של Q קובע את האופי.',
+      r`|S_{\Delta}|\cdot\cos\varphi_{\Delta}=P`,
+      r`\cos\varphi_{\Delta}=\frac{P}{|S_{\Delta}|}`,
+      r`\cos\varphi_{\Delta}\approx\frac{137.45}{142.12263}\approx0.967`)));
 
   add([
     [2, r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`]
