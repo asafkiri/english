@@ -125,7 +125,7 @@ for (const [year, paperName, counts, examples] of [
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
   [2026,'spring-b',[27,20,96,18,126,71,74,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
-  [2026,'spring-a',[71,87,28,28,58,106,50,6],
+  [2026,'spring-a',[71,87,28,81,58,106,50,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
@@ -418,6 +418,47 @@ test('spring 2026 A ties the discharge limit and tap setting to the correct ques
   assert.match(taps,/3\.095/);
   const atLoad=n=>161.37*22/161/(1-.025*n)-1.900;
   assert.ok(atLoad(3)<22 && atLoad(4)>=22);
+});
+
+test('spring 2026 A Q4 follows the printed voltage, fault and Petersen coil rows and explains the inductive residual',()=>{
+  const id='2026-spring-a-4';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-a.json',import.meta.url)))[3];
+  const lines=Array.from(solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+  const proofs=lines.map(tex=>formulaHelp(tex,id));
+  assert.equal(lines.length,81);
+  assert.equal(new Set(lines).size,76);
+  assert.equal(readingFormulas(solution,id).match(/class="formula-help"/g)?.length,lines.length);
+  for(const [i,proof] of proofs.entries())assert.ok(proof,lines[i]);
+  const coil=raw`L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}`;
+  for(const [page,formula,sub] of [
+    [22,raw`B=\frac{1}{X_C}=\omega\cdot C_0\cdot l`,raw`B=2\pi\cdot50\cdot0.16\cdot10^{-6}\cdot60`],
+    [3,raw`U_{line}=\sqrt3\cdot U_{ph}`,raw`U_{ph}=\frac{36000}{\sqrt3}`],
+    [3,raw`U_{AB}=U_A-U_B\qquad(\angle30^\circ)`,raw`U_{1g}=E_1-E_2`],
+    [3,raw`U_{BC}=U_B-U_C\qquad(\angle{-90^\circ})`,raw`U_{3g}=E_3-E_2=-U_{BC}`],
+    [22,raw`I_C=\frac{U_{ph}}{X_C}`,raw`I_C\approx\frac{20784.609691}{331.572798}`],
+    [22,raw`I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C`,raw`I_{Ck,\text{תקינות}}\approx\sqrt3\cdot62.684906`],
+    [22,raw`I_{CK}=3\cdot I_C`,raw`I_{CK}\approx3\cdot62.684906`],
+    [22,raw`I_L=I_{CK}`,raw`I_L=I_{CK}+10\,\mathrm A`],
+    [22,coil,raw`L_P\approx\frac{36000/\sqrt3}{2\pi\cdot50\cdot198.054718}`],
+    [22,coil,raw`I_L=\frac{U_{ph}}{2\pi\cdot f\cdot L_P}`]
+  ]){
+    const index=lines.findIndex(tex=>tex.startsWith(sub));
+    assert.ok(index>0&&lines.slice(0,index).includes(formula),sub);
+    const proof=proofs[index];
+    assert.ok(proof.includes('פברואר 2026, עמ׳ '+page+' ·'),sub);
+    assert.ok(proof.includes(formula)&&proof.indexOf(sub)>proof.indexOf(formula),sub);
+  }
+  const omega=formulaHelp(raw`\omega=2\pi\cdot f`,id);
+  assert.ok(omega.includes(raw`X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P`));
+  assert.match(formulaHelp(raw`I_L=I_{CK}+10\,\mathrm A`,id),/קיזוז מלא.*זרם שיורי השראי/);
+  const U=36000/Math.sqrt(3),w=2*Math.PI*50,X=1/(w*.16e-6*60);
+  const healthy=36000/X,re=1.5*healthy,im=-Math.sqrt(3)*healthy/2;
+  const fault=Math.hypot(re,im),inductance=U/(w*(fault+10));
+  assert.equal(Math.round(Math.atan2(im,re)*180/Math.PI),-30);
+  for(const value of [X.toFixed(6),healthy.toFixed(6),fault.toFixed(6),(fault+10).toFixed(6),inductance.toFixed(9)]){
+    assert.ok(lines.some(tex=>tex.includes(value))&&proofs.some(proof=>proof.includes(value)),value);
+  }
+  assert.doesNotMatch(proofs.join(''),/104\.95|3\\omega C E_f/);
 });
 
 test('spring 2026 A Q5 separates page 6 line current from the two page 21 transformer expressions',()=>{
