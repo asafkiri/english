@@ -15,7 +15,7 @@ import * as mixed from '../assets/podcast/s26/mixed-summer-b.mjs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
 const lessons=JSON.parse(read('content/catalog.json')).examLessons;
-for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,1016.920],[4,short,816.019],[5,payback,1133.97],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,1016.920],[4,short,816.019],[5,payback,974.964],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
  test('Summer B 2026 · recorded walkthrough '+n,()=>{
   const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
   const {original,solution}=bank[n-1];
@@ -85,11 +85,20 @@ test('ring reversal and signed instantaneous current remain synced with their na
 
 test('Summer B Q5–6 maintain the distinctions emphasized by the recording',()=>{
  const at=(track,t)=>track.rows.findLast(row=>row[0]<=t);
- assert.equal(at(payback,305.616)[1],'tvcalc');
- assert.equal(at(payback,401.616)[1],'lossTotal');
- assert.match(payback.draw('lossTotal',60,[],{}),/25%/);
- assert.equal(at(payback,815.153)[4],'60');
- assert.equal(at(payback,1049.32)[4],'89:90');
+ assert.equal(at(payback,149)[1],'subtract');
+ assert.equal(at(payback,151)[1],'secondResult');
+ assert.equal(at(payback,283.8)[4],'9');
+ assert.equal(at(payback,284)[4],'10');
+ assert.equal(at(payback,348.2)[4],'13');
+ assert.equal(at(payback,348.5)[4],'14');
+ assert.match(payback.draw('lowShare',60,[],{}),/815/);
+ assert.equal(at(payback,393)[1],'quarter');
+ assert.match(payback.draw('quarter',60,[],{}),/25%/);
+ assert.equal(at(payback,692.3)[4],'60');
+ assert.equal(at(payback,692.6)[4],'61');
+ assert.equal(at(payback,736.4)[4],'68');
+ assert.equal(at(payback,888.3)[4],'89:90');
+ assert.equal(at(payback,890.7)[1],'summary');
  assert.match(feeders.draw('three',60,[],{}),/0.79/);
  assert.match(feeders.draw('regroup',60,[],{}),/0.75/);
  assert.equal(at(feeders,467)[1],'voltage');
