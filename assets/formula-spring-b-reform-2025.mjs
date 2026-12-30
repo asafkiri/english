@@ -25,7 +25,7 @@ export function reformProofs({register, book, rules, card, step, phase, current,
   ], current);
 
   add([
-    [2, r`\Delta U_{\rm lim}=0.03\cdot400=12\ \mathrm V`],
+    [2, r`\begin{gathered}\Delta U_\%=\frac{\Delta U}{U}\cdot100\\\Delta U_{\rm lim}=\frac{3}{100}\cdot U\\\Delta U_{\rm lim}=0.03\cdot400=12\ \mathrm V\end{gathered}`],
     [2, r`\Delta U_{\max,\%}=100\frac{10.786}{400}\approx2.70\%<3\%`],
     [6, r`\Delta U_{\max}=\frac{1.5}{100}\cdot400=6\ \mathrm V`],
     [6, r`\Delta U_{R,\%}=100\frac{5.54416}{400}=1.38604\%`],
@@ -141,9 +141,22 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`I_{\rm full}\approx45.20\ \mathrm A`)));
 
   add([
-    [2, r`Q_A=P_A\tan\varphi_A`],
+    [2, r`\begin{gathered}\underline S=\frac{P}{\cos\varphi}\angle\varphi=\frac{Q}{\sin\varphi}\angle\varphi\\P=S\cos\varphi,\quad Q=S\sin\varphi\\\frac{Q}{P}=\frac{\sin\varphi}{\cos\varphi}=\tan\varphi\\Q_A=P_A\tan\varphi_A\end{gathered}`],
     [2, r`\tan\varphi_B=\frac{Q_B}{P_B}`],
     [2, r`P_B=\frac{Q_B}{\tan\varphi_B}=\frac{21}{0.6}=35`],
+    [2, r`P=S\cos\varphi,\quad Q=S\sin\varphi`]
+  ], card(book + "6 · הספקים",
+    step("מפרקים את ההספק",
+      "מזהים את גודל ההספק המדומה משני צדי השוויון. מכפילים בקוסינוס לקבלת הרכיב הפעיל ובסינוס לקבלת הרכיב ההיגבי.",
+      r`\underline S=\frac{P}{\cos\varphi}\angle\varphi=\frac{Q}{\sin\varphi}\angle\varphi`,
+      r`P=S\cos\varphi,\quad Q=S\sin\varphi`) +
+    step("מחלקים את הרכיב ההיגבי ברכיב הפעיל",
+      "הגודל המשותף מצטמצם. עבור הצרכן הראשון כופלים בטנגנס, ועבור השני מחלקים בו.",
+      r`\frac{Q}{P}=\frac{\sin\varphi}{\cos\varphi}=\tan\varphi`,
+      r`Q_A=77\tan(\cos^{-1}0.85)\approx47.72\,\mathrm{kvar}`,
+      r`P_B=\frac{21}{0.6}=35\,\mathrm{kW}`)));
+
+  add([
     [3, r`Q=P\tan\varphi,\quad\varphi=\cos^{-1}(\mathrm{PF})`]
   ], card(book + "6 · משולש ההספקים",
     step("קוראים את שני הניצבים",
@@ -155,19 +168,25 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`P=\frac{Q}{\tan\varphi}`)));
 
   add([
-    [2, r`S_C=\sqrt3\,UI_C`]
-  ], card(book + "3 · הספק מדומה של עומס מאוזן",
-    step("מחברים שלושה מופעים זהים",
-      "בכוכב השקול כל מופע מקבל את המתח הקווי חלקי שורש שלוש. כופלים בזרם ובמספר המופעים.",
-      r`S=3U_{ph}I=3\frac{U}{\sqrt3}I`) +
+    [2, r`\begin{gathered}` + peak + r`\\I_C=\frac{S_C}{\sqrt3\cdot U}\\S_C=\sqrt3\,UI_C\end{gathered}`]
+  ], card(book + "20 · הספק מדומה של עומס מאוזן",
+    step("בוחרים באגף של ההספק המדומה",
+      "לעומס ברגע הנתון מציבים את הזרם ואת המתח בין המופעים. כופלים את שני האגפים בשורש שלוש ובמתח.",
+      peak,
+      r`I_C=\frac{S_C}{\sqrt3 U}`,
+      r`S_C=\sqrt3 U I_C`) +
     step("מציבים ביחידות מתאימות",
       "קילו־וולט כפול אמפר נותן קילו־וולט־אמפר. מקדם ההספק יידרש רק לפירוק לרכיבים.",
       r`S_C=\sqrt3\cdot0.400\cdot78\approx54.04\,\mathrm{kVA}`)));
 
   add([
-    [2, r`P_{OA}=\frac{4P_A+3P_B+2P_C+P_D}{5}`],
+    [2, r`\begin{gathered}\overline I_{U1}=\frac{\begin{gathered}\overline I_A(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B(l_{BC}+l_{CU2})\\{}+\overline I_C l_{CU2}\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0\\U_1=U_2\quad\Rightarrow\quad I_0=0\,\mathrm A\\P_{OA}=\frac{4P_A+3P_B+2P_C+P_D}{5}\end{gathered}`],
     [2, r`Q_{OA}=\frac{4Q_A+3Q_B+2Q_C+Q_D}{5}`]
   ], card(book + "8 · שתי הזנות במתח שווה ובחתך אחיד, בהתאמה לטבעת באיור 2",
+    step("מתחילים בשלושה צרכנים",
+      "זו השורה המתאימה למוליכים מאותו חומר ובחתך אחיד. שני הקצוות מחוברים לאותו מקור, לכן אין זרם משווה.",
+      r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B(l_{BC}+l_{CU2})\\{}+\overline I_C l_{CU2}\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0`,
+      r`U_1=U_2\quad\Rightarrow\quad I_0=0\,\mathrm A`) +
     step("למה מופיע דווקא ארבע חלקי חמש?",
       "פורשים את הטבעת. שני הקצוות הם אותה נקודה. לעומס הראשון מגיעים משמאל דרך קטע אחד ומימין דרך ארבעה. כל קטע באורך 70 מטר." + ring,
       r`L_l=70,\quad L_r=280,\quad L=350\,\mathrm m`) +
@@ -197,11 +216,15 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`Q=48.27+33.58=81.85\,\mathrm{kvar}`)));
 
   add([
-    [2, r`R=\frac{\rho L}{a}=\frac{70}{58a}\ \Omega`],
+    [2, r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\\R=\frac{\rho L}{a}=\frac{70}{58a}\ \Omega\end{gathered}`],
     [2, r`X=x_0 L=0.1\cdot0.070=0.007\ \Omega`],
-    [2, r`R_k=\frac{56}{58\cdot50}=0.01931\ \Omega`],
+    [2, r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\\R_k=\frac{56}{58\cdot50}=0.01931\ \Omega\end{gathered}`],
     [2, r`X_k=0.1\cdot0.056=0.00560\ \Omega`]
   ], card(book + "7, 13 · עכבת מוליך לפי נתוני שאלה 2",
+    step("קוראים את עכבת הקו",
+      "בעמ׳ 13 שתי התכונות נתונות ליחידת אורך. בעמ׳ 7 מזהים את ההתנגדות מתוך המכפלה של ההתנגדות הסגולית באורך, חלקי החתך.",
+      r`Z_l=R_l+jX_l`,
+      r`R_l=r_0\cdot l,\quad X_l=x_0\cdot l`) +
     step("התנגדות לפי מטרים",
       "ההתנגדות גדלה עם האורך וקטנה עם החתך. משתמשים בערך הנחושת שבשאלה ובחתך בממ״ר.",
       r`R=\frac{\rho L}{a}=\frac{L_{\rm m}}{58a}`) +
@@ -211,13 +234,18 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`X_{70}=0.007\,\Omega,\quad X_{56}=0.0056\,\Omega`)));
 
   add([
-    [2, r`\Delta U_i\simeq\frac{1000}{U}(P_iR+Q_iX)`],
+    [2, r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{1}^{n}P_i\cdot l_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{1}^{n}Q_i\cdot l_i\\\Delta U_i\simeq\frac{1000}{U}(P_iR+Q_iX)\end{gathered}`],
     [2, r`\Delta U_{O\to n}=\sum_i\Delta U_i`],
     [2, r`\simeq2.5\left(\frac{70P_\Sigma}{58a}+0.007Q_\Sigma\right)`],
     [2, r`P_\Sigma\approx119.838+42.838+7.838`],
     [2, r`Q_\Sigma\approx48.269+0.549-20.451`],
     [2, r`\Delta U_C\simeq\frac{1000}{400}\left(\begin{aligned}&170.514\cdot0.024138\\&+28.367\cdot0.007\end{aligned}\right)`]
   ], card(book + "7 · מפל מתח בוולטים במעגל תלת־מופעי לפי הספקי קטעים",
+    step("בוחרים בשורה התלת־מופעית לפי הספקי קטעים",
+      "בטבלת מפל מתח בוולטים מחברים את העמודה האקטיבית לעמודה הריאקטיבית. האורכים במטרים וההספקים בוואט ובוואר.",
+      r`\Delta U=\Delta U_a+\Delta U_r`,
+      r`\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{1}^{n}P_i\cdot l_i`,
+      r`\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{1}^{n}Q_i\cdot l_i`) +
     step("מתחילים בקטע אחד",
       "מחברים את תרומת ההתנגדות ואת תרומת ההיגב. ההספקים בטבלה באלפים ולכן כופלים באלף. המתח הקווי הוא 400 וולט.",
       r`\Delta U_i\simeq\frac{1000(P_iR_i+Q_iX_i)}{400}`,
@@ -235,6 +263,11 @@ export function reformProofs({register, book, rules, card, step, phase, current,
     [2, r`\frac{70P_\Sigma}{58a}\le4.8-0.007Q_\Sigma`],
     [2, r`a\ge\frac{70P_\Sigma}{58(4.8-0.007Q_\Sigma)}`]
   ], card(book + "7 · בידוד החתך מתוך מגבלת מפל המתח בשאלה 2",
+    step("מחשבים את המפל הכולל",
+      "בשורה של הספקי קטעים לרשת תלת־מופעית מציבים את אורכי הקטעים במטרים. לכל הקטעים כאן אותו אורך של 70 מטר ואותו חתך.",
+      r`\Delta U=\Delta U_a+\Delta U_r`,
+      r`\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{1}^{n}P_i\cdot l_i`,
+      r`\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{1}^{n}Q_i\cdot l_i`) +
     step("מאיפה הגיע 4.8?",
       "שלושה אחוזים מ־400 וולט הם 12 וולט. מחלקים את שני האגפים במקדם ההמרה של ההספקים.",
       r`2.5\left(\frac{70P_\Sigma}{58a}+0.007Q_\Sigma\right)\le12`,
@@ -247,7 +280,13 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`a\ge\frac{70P_\Sigma}{58D}`) +
     step("בודקים את כל הנקודות",
       "עד הנקודה השלישית מתקבל החסם הבא. לוקחים את החסם הגדול לאורך הטבעת ובודקים שוב את החתך המסחרי.",
-      r`a_C\ge\frac{70\cdot170.514}{58(4.8-0.007\cdot28.367)}\approx44.72\,\mathrm{mm^2}`)));
+      r`a_C\ge\frac{70\cdot170.514}{58(4.8-0.007\cdot28.367)}\approx44.72\,\mathrm{mm^2}`) +
+    step("כיוון החישוב בנקודה D",
+      "עוברים בקטע הישיר מהמקור. הופכים את הסימנים בשני הרכיבים של ההספק בטבלה, מפני שהכיוון שנבחר שם הוא אל המקור. החסם כאן נמוך מזה שבנקודה C.",
+      r`\underline S_{OD}=-\underline S_{DO}`,
+      r`\underline S_{OD}\approx130.797+j33.583\,\mathrm{kVA}`,
+      r`a_D\ge\frac{70\cdot130.797}{58(4.8-0.007\cdot33.583)}`,
+      r`a_{D,\min}\approx34.58\,\mathrm{mm^2}`)));
 
   add([
     [2, r`U_C=U_O-\Delta U_C`]
@@ -263,7 +302,7 @@ export function reformProofs({register, book, rules, card, step, phase, current,
     [2, r`L_{\rm eq}=\frac{L_1L_2}{L_1+L_2}`]
   ], card("חיבור עכבות במקביל · איור 2 · קו אחיד בשני נתיבי הטבעת",
     step("כותבים את שני הנתיבים",
-      "בשני הנתיבים אותו מתח עד נקודת הקצר והזרמים מתחברים. נסמן את העכבה המורכבת למטר באות קטנה.",
+      "בכל פעם מניחים תקלה אחת. בשני הנתיבים אותו מתח עד נקודת הקצר והזרמים מתחברים. נסמן את העכבה המורכבת למטר באות קטנה.",
       r`Z_1=zL_1,\qquad Z_2=zL_2`,
       r`\frac1{Z_{\rm eq}}=\frac1{Z_1}+\frac1{Z_2}`) +
     step("מצמצמים את העכבה למטר",

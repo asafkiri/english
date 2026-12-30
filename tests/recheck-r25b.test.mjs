@@ -27,14 +27,18 @@ test('Reform 2025 B · demand follows the table and the graph follows the change
 });
 test('Reform 2025 B · segment direction, delayed drop calculation and the corrected D limit',async()=>{
  const show=await at(2);
- for(const time of [488,518,539,547])assert.doesNotMatch(show(time),/4\.60143|44\.72/);
- assert.match(show(488),/1000 Pᵢ R .*1000 Qᵢ X/);
- assert.match(show(547),/−20\.451/);
- assert.match(show(555),/4\.60143/);
+ for(const time of [452,495,510,516,521])assert.doesNotMatch(show(time),/4\.60143|44\.72/);
+ assert.match(show(454),/1000 Pᵢ R .*1000 Qᵢ X/);
+ assert.match(show(519),/−20\.451/);
+ assert.match(show(523),/4\.60143/);
+ assert.match(show(421),/−130\.797.*−33\.583.*\+130\.797.*\+33\.583/);
  const d=70*130.797/(58*(4.8-.007*33.583));
- assert.ok(show(586).includes(d.toFixed(2)));
- assert.match(show(586),/תיקון לקריינות/);
- assert.match(show(594),/50 ממ״ר/);
+ assert.ok(show(549).includes(d.toFixed(2)));
+ assert.doesNotMatch(show(549),/תיקון לקריינות|17\.5/);
+ assert.match(show(565),/50 ממ״ר/);
+ assert.doesNotMatch(show(580),/4\.60143|10\.786/);
+ assert.match(show(584),/10\.786/);
+ assert.match(show(588),/10\.79 V/);
 });
 test('Reform 2025 B · voltage drop, density and capacitor branches stay on the current step',async()=>{
  const four=await at(4),six=await at(6),nine=await at(9);
