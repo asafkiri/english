@@ -40,24 +40,26 @@ const checkpoints = {
   [925,'toD'],[932,'toC'],[938,'toB'],[943,'summary'],[971,'trap'],[1001,'lower']
  ],
  'short-summer-b': [
-  [160,'s'],[166,'ssub'],[168,'sresult'],[180,'a'],[220,'via'],[231,'parallel'],
+  [19.1,'trace'],[27,'paths'],[54,'exam'],[64.3,'gen'],[95,'t3'],[113,'line'],
+  [160,'s'],[166,'ssub'],[168,'sresult'],[178.2,'a'],[190,'diagram'],[193,'off'],[204,'feed'],
+  [210,'direct'],[220,'via'],[230,'via'],[231,'parallel'],
   [238,'fault-side'],[245,'xg'],[251,'xgsub'],[253,'xgresult'],[257,'reflect'],[261,'reflectsub'],
   [270,'reflectresult'],[273,'xt1'],[277,'xt1result'],[283,'pure'],[285,'source'],
   [298,'factor'],[300,'length'],[305,'parallelZ'],[307,'zeq'],[313,'zk'],[314,'modulus'],
-  [318,'max'],[325,'iksub'],[326,'ik'],[340,'decay'],[381,'k'],[386,'bounds'],[390,'interp'],
+  [318,'max'],[325,'iksub'],[326,'ik'],[340,'decay'],[373,'table'],[373.2,'k'],[381,'k'],[386,'bounds'],[390,'interp'],
   [392,'kresult'],[395,'peak'],[402,'peaksub'],[403,'shock'],[412,'shock'],[413,'b'],
-  [430,'freeze'],[435,'time'],[447,'phi'],[461,'phisub'],[464,'phiresult'],[466,'delta'],
+  [430,'freeze'],[435,'freeze'],[435.3,'time'],[447,'phi'],[464,'phisub'],[466,'phiresult'],[467.5,'delta'],
   [469,'full'],[474,'periodic'],[476,'omega'],[478,'expand'],[479,'turn'],
   [482,'periodiccalculate'],[483,'periodicresult'],[487,'aperiodic'],[488,'tau'],[490,'tausub'],
   [494,'decaycalc'],[496,'aperiodicresult'],[499,'add'],[501,'instant'],[506,'expression'],
-  [513,'zero'],[517,'atzero'],[525,'cancel'],[527,'answer-b'],[530,'c'],
-  [536,'k2'],[550,'expected'],[553,'capacity'],[560,'xt3'],[562,'xt3sub'],[563,'xt3result'],
+  [513,'zero'],[517,'atzero'],[525,'cancel'],[528.95,'answer-b'],[528.97,'c'],[534.7,'c'],
+  [535,'k2'],[538,'compare'],[548,'compare'],[550,'expected'],[553,'capacity'],[560,'xt3'],[562.5,'xt3sub'],[564,'xt3result'],
   [565,'zd'],[568,'hv'],[571,'hvresult'],[584,'low'],[590,'ratio'],[594,'ratioresult'],
   [595,'convert'],[596,'convert2'],[597.5,'id'],[598,'idresult'],[604,'select'],[615,'law'],
   [624,'breaker'],[630,'d'],[638,'switchon'],[645,'symmetric'],[651,'link'],[653,'zeroab'],
   [678,'branch'],[683,'branchsum'],[689,'parallel2'],[691,'halve'],[693.7,'eqresult'],
-  [694.5,'maxclosed'],[696,'ikclosed'],[701,'summary'],[707,'sumB'],[714,'sumC'],[720,'sumD'],
-  [726,'extension'],[742,'extz'],[747,'extreflect'],[750,'extcurrent'],[753,'extresult'],[756,'rules']
+  [694.5,'maxclosed'],[696,'ikclosed'],[701,'summary'],[707,'sumB'],[714,'sumC'],[717,'sumC'],[720,'sumD'],
+  [726,'extension'],[734,'recall-open'],[742,'extz'],[747,'extreflect'],[750,'extcurrent'],[753,'extresult'],[756,'rules']
  ],
  'mixed-summer-b': [[69,'overview'],[75,'a'],[85,'a'],[89,'half'],[95,'options'],[108,'axis']]
 };
@@ -90,7 +92,7 @@ test('Summer B · lengths, cross-sections and signed current stay distinct',asyn
  const units=await frame('ring-summer-b',130);
  assert.match(units,/>35 m</);
  assert.match(units,/>35 mm²</);
- assert.match(await frame('short-summer-b',527),/−972\.9 A/);
+ assert.match(await frame('short-summer-b',504),/−972\.9 A/);
  assert.match(await frame('mixed-summer-b',68),/בחירה עצמית/);
 });
 test('Summer A Q3 · pauses and seeks never reveal the next calculation',async()=>{
