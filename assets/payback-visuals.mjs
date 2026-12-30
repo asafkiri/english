@@ -63,7 +63,7 @@ function area(view,label,year){
   });
   body+=center(20,initial?'זרם בכל מדרגה':scaled?'זרם אחרי הקטנה לדוגמה':'אותו משך · ריבוע הגובה',muted);
   body+=initial?center(196,'I (A)  ·  8,760 h',blue):scaled?center(196,'153 / 180 = 170 / 200',green):
-    center(196,view==='secondLoss'?'0.85² × 1,000 = 722.5 h':'0.50² = 0.25',green);
+    center(196,view==='secondLoss'?'170² × 1000 / 200² = 722.5 h':'100² / 200² = 0.25',green);
   return svg(211,label,body);
 }
 function oneHour(scene,year){
@@ -94,10 +94,12 @@ function oneHour(scene,year){
 // Only the side settings are hypothetical. Use the bank's full precision
 // at the break-even point, so a rounded ampere value cannot change the verdict.
 export function cashExample(year,parts){
-  const rLine=parts.ב.lines.find(s=>s.startsWith('R='));
-  const [length,gamma,area]=rLine.split('=')[2].match(/[\d.]+/g).map(Number);
-  const [price,annual]=parts.ג.lines.find(s=>s.startsWith('C=')).match(/[\d.]+/g).map(Number);
-  const [target,tariff]=parts.ג.lines.find(s=>s.startsWith('W_{save}')).match(/[\d.]+/g).map(Number);
+  const numberFields=(part,prefix)=>part.lines.find(line=>line.startsWith(prefix))
+    .split('=')[1].match(/[\d.]+/g).map(Number);
+  const [length,gamma,area]=numberFields(parts.ב,'R=\\frac{200}');
+  const [price,percent,base]=numberFields(parts.ג,'C_{Q1}=');
+  const annual=percent/base;
+  const [target,tariff]=numberFields(parts.ג,'W_{\\rm save}=\\frac');
   const peak=year[0].current;
   const hours=year.reduce((total,p)=>total+p.duration*(p.current/peak)**2,0);
   const factor=3*length/(gamma*area)*hours*tariff/1000;
@@ -140,7 +142,7 @@ function lineDiagram(view,label){
   }).join('');
   return svg(214,label,center(24,all?'שלושה מוליכי מופע':'מוליך מופע אחד')+
     leads+
-    center(201,view==='annualHeat'?'10.084 kW × 4,762.5 h':hot?'3 × I² × R':'200 m',hot?red:blue));
+    center(201,view==='annualHeat'?'10.08403 kW × 4,762.5 h':hot?'3 × I² × R':'200 m',hot?red:blue));
 }
 function strip(label,from,action,to,note){
   return svg(165,label,tag(6,40,143,from,blue)+tag(211,40,143,to,green)+
@@ -153,7 +155,7 @@ function flow(view,label){
   return svg(178,label,tag(8,23,112,source,blue)+tag(240,23,112,load,green)+
     trace('M120 40H231',blue)+arrow(231,40,0,blue)+dot(180,40)+
     trace('M180 45V95',red)+arrow(180,95,90,red)+tag(83,105,194,heating?'חימום קטן יותר':'חימום הקו',red)+
-    center(165,heating?'ΔW₁ − ΔW₂ = Wsave':'Win = WL + ΔW'));
+    center(165,heating?'ΔW₁ − ΔW₂ = Wsave':'Win = Wya + ΔW₁'));
 }
 function supply(view,label){
   const cap=view==='fixed',hasCap=view!=='active';
@@ -177,7 +179,7 @@ function phasors(label,fixed=false){
 function profiles(label,year,parts){
   const {options}=cashExample(year,parts);
   const ratio=options[1].current/year[0].current;
-  const fixed=Number(parts.ד.lines.find(l=>l.startsWith('I_{2,peak}')).match(/120-([\d.]+)/)[1]);
+  const fixed=Number(parts.ד.lines.find(l=>l.startsWith('x_1\\approx')).match(/approx([\d.]+)/)[1]);
   const header=['מקורי','מדורג','קבוע'].map((s,i)=>t(58+121*i,24,s,[ink,blue,green][i])).join('');
   return svg(221,label,header+year.map(({current},i)=>{
     const y=40+i*39;
@@ -189,18 +191,19 @@ function profiles(label,year,parts){
   }).join('')+center(214,'כל שורה היא אותה מדרגה',muted));
 }
 function equation(view,label){
-  const info={
-    equation:['ΔW₂','3 × R × I₂² × Tmax','÷ 1,000'],
-    multiply:['1,000 × ΔW₂','3 × R × I₂² × Tmax','× 1,000'],
-    divide:['1,000 × ΔW₂','I₂²','÷ (3 × R × Tmax)'],
-    root:['I₂²','I₂','√']
-  }[view];
-  const [left,right,op]=info,div=view==='divide',root=view==='root';
-  return svg(176,label,
-    tag(5,41,144,left,blue)+tag(182,41,174,right,green)+t(165,65,root?'→':'=')+
-    (div?wire('M14 81H140',blue)+t(77,103,'3 × R × Tmax',blue):
-      view==='equation'?wire('M198 81H342',green)+t(270,103,'1,000',green):'')+
-    center(136,root?'שורש חיובי':view==='equation'?'מעבר לקוט״ש':'אותה פעולה בשני האגפים',muted)+center(162,op,blue));
+  const root=view==='root',div=view==='divide';
+  if(div||root)return svg(167,label,
+    tag(20,44,80,root?'I₂':'I₂²',blue)+t(119,67,'=')+
+    t(236,42,'ΔW₂',green)+wire('M145 57H331',green,2)+
+    t(238,81,'3 × ρ × (l / A) × Tmax',green)+
+    (root?trace('M129 58h5l5 34 8-77H337',blue,2.5):'')+
+    center(133,root?'שורש חיובי של כל השבר':'מחלקים באותה מכפלה בשני האגפים',blue));
+  const values=view==='multiply';
+  return svg(172,label,
+    tag(7,42,111,values?'35,084.03':'ΔW₂',blue)+t(137,65,values?'≈':'=')+
+    tag(157,42,198,'3 × I₂² × ρ × l/A × Tmax',green)+
+    center(111,values?'ρ = 1 / 34   ·   A = 70 mm²':'אורך בקילומטרים · תוצאה בקוט״ש',muted)+
+    center(146,values?'l = 0.200 km   ·   Tmax = 4,762.5 h':'I₂ = I₂,max',blue));
 }
 function diagram(view,label,year,parts){
   switch(view){
@@ -213,12 +216,12 @@ function diagram(view,label,year,parts){
     case 'pair':return svg(212,label,bars([['שנה',8760,'8,760 h'],['עומס',6230,'6,230 h'],['חימום',4762.5,'4,762.5 h']],8760)+center(195,'Tmax < TV < 8,760 h'));
     case 'resistivity':return strip(label,'γ = 34','הופכי','ρ = 1 / 34','ρ × γ = 1');
     case 'wireR':case 'three':case 'peakHeat':case 'annualHeat':return lineDiagram(view,label);
-    case 'convert':return strip(label,'10,084.03 W','÷ 1,000','10.084 kW','W → kW');
+    case 'convert':return strip(label,'10,084.03 W','÷ 1,000','10.08403 kW','W → kW');
     case 'lossHours':return strip(label,'ΔPmax','× Tmax','ΔW','kW × h = kWh');
     case 'flow':case 'unknown':case 'savingFlow':return flow(view,label);
     case 'volts':return strip(label,'400 V','÷ 1,000','0.4 kV','הנחה לצורך הדוגמה');
-    case 'peakLoad':return strip(label,'200 A','× √3 × 0.4 × 0.8','110.851 kW','בהנחת מתח שלוב של 400 וולט');
-    case 'loadEnergy':return strip(label,'110.851 kW','× 6,230 h','690,603.3 kWh','WL = Pmax × TV');
+    case 'peakLoad':return strip(label,'200 A','× √3 × 0.4 × 0.8','110.85125 kW','בהנחת מתח שלוב של 400 וולט');
+    case 'loadEnergy':return strip(label,'110.85125 kW','× 6,230 h','690,603.3 kWh','Wya = Pmax × TV');
     case 'expenses':return svg(138,label,center(25,'עשרה חלקים שווים של ההשקעה')+
       Array.from({length:10},(_,i)=>box(10+34*i,43,32,42,i===0?mint:pale,i===0?green:blue,2)).join('')+
       center(119,'10% × 10,000 = 1,000',green));
@@ -230,7 +233,7 @@ function diagram(view,label,year,parts){
     case 'supply':case 'active':case 'fixed':return supply(view,label);
     case 'cancel':return phasors(label);
     case 'limit':return svg(204,label,bars([['פעיל',160,'160 A'],['אחרי',170.94,'170.94 A'],['לפני',200,'200 A']],200,160)+center(190,'160 A < 170.94 A < 200 A'));
-    case 'isolate':return strip(label,'IP = I₂ × PF₂','÷ I₂','PF₂ = IP / I₂','160 / 170.94');
+    case 'isolate':return strip(label,'Ia₂ = I₂ × cos φ₂','÷ I₂','cos φ₂ = Ia₂ / I₂','160 / 170.942526');
     case 'profiles':return profiles(label,year,parts);
     default:throw Error('Missing payback view '+view);
   }
