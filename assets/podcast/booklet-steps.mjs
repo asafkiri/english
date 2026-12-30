@@ -298,7 +298,7 @@ link('2026-spring-b-7','1077 1081 1085 1089 1094 1096 1099 1103 1108 1114 1118 1
 const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`;
 for(const [id,cues] of [
  ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],
- ['2026-spring-b-1','251 303'],['2026-spring-b-4','193 241'],
+ ['2026-spring-b-4','193 241'],
  ['2026-summer-a-2','three-phase formula ic id ie'],['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
  ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']
 ]){
@@ -309,7 +309,26 @@ for(const [id,cues] of [['2026-summer-a-4','complex-power']]){
  link(id,cues,4,r`\begin{gathered}\overline S=\overline U_{phA}\overline I_{phA}^{*}+\overline U_{phB}\overline I_{phB}^{*}\\{}+\overline U_{phC}\overline I_{phC}^{*}\end{gathered}`,'מצמידים את הזרם בכל מופע. כאשר שלוש התרומות שוות, מכפילים את ההספק של מופע אחד בשלוש.');
 }
 link('2025-summer-b-7','cap',16,r`Q_C=3\,U_{ph}^2\,\omega C`,'מתח המופע שווה למתח השלוב חלקי √3. כשמעלים בריבוע מתקבל במכנה 3, שמצטמצם עם הגורם 3.');
-link('2026-spring-b-1','497 514',8,r`I_0=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\,Z_\Sigma}`,'המתח הגבוה ב־A. תחילה מחלקים את הפרש המתחים השלובים ב־√3 ואז בעכבה הכוללת.');
+const branch26='2026-spring-b-1';
+link(branch26,'140',6,r`\rho_{cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'ערך אופייני לנחושת. בשאלון עצמו נתון 1/58.');
+link(branch26,'175 245 266 273 280 312 320 328 347 353 365 395 407',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'זווית חיובית לזרם מקדים ושלילית לזרם מפגר ביחס למתח המופע.');
+link(branch26,'202',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'בייצוג כוכב מאוזן המתח השלוב גדול פי שורש שלוש ממתח המופע.');
+link(branch26,'211',6,r`S=U\cdot I^{*}`,'הכוכבית מציינת את הצמוד המרוכב של הזרם. לגודל זרם הקו נשתמש בעמ׳ 20.');
+link(branch26,'215 225 251 262 291 303',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'השבר עם ההספק הפעיל כולל את מקדם ההספק במכנה. משתמשים בקשר בעומס הנתון.');
+link(branch26,'237',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'הגודל לפני סימן הזווית מתקבל מחלוקת ההספק הפעיל במקדם ההספק.');
+link(branch26,'377 386 423 531 537 540 543 550 578',8,r`I_{U1}+I_{U2}=I_A+I_B+I_C`,'מאזן זרמים ברשת. בכל צומת מיישמים את חוק הזרמים עם כיווני החצים שבאיור.');
+link(branch26,'437 449 466 469 478 481 490 520 523',8,r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B\cdot(l_{BC}+l_{CU2})\\{}+\overline I_C\cdot(l_{CU2})\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0`,'העומסים A, B, C בנוסחאון הם B, הענף ב־C ו־D בשאלה. בוחרים פלוס כי A גבוה מ־E.');
+link(branch26,'497 503 514',8,r`\begin{aligned}I_0&=\frac{U_{high}-U_{low}}{\sqrt3\cdot(Z_{U1A}\!+\!Z_{AB}\!+\!Z_{BC}\!+\!Z_{CU2})}\\&=\frac{U_{high}-U_{low}}{\sqrt3\cdot Z_\Sigma}\end{aligned}`,'שורה תלת־פאזית. מציבים 402 פחות 400. הזרם המשלים זורם מ־A לכיוון E.');
+link(branch26,'507',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`,'מחשבים התנגדות למופע בשטח חתך 16 ממ״ר.');
+link(branch26,'511',8,r`Z_\Sigma=R_\Sigma+jX_\Sigma`,'ההיגב זניח לפי השאלה, ולכן עכבת הקו ממשית.');
+link(branch26,'604',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1, מפל אורכי לקטע תלת־מופעי.');
+link(branch26,'610 666 671 682 693 709 724 731 753 919',7,r`\Delta U=\Delta U_a+\Delta U_r`,'מפל מתח בוולטים. מחסרים את המפל מהמתח בתחילת כל קטע.');
+link(branch26,'615 655 670 678 688 702 716 742 949',7,r`\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\cdot\sum_{1}^{n}I_{ai}\cdot l_i`,'רשת תלת־פאזית, זרמי קטעים, מפל מתח אקטיבי. מסכמים באותו חתך.');
+link(branch26,'620',7,r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`,'ברשת זו היגב המוליכים זניח, ולכן המפל הריאקטיבי מתאפס.');
+link(branch26,'627 635',6,r`I_a=I\cdot\cos\varphi^\circ`,'לוקחים את החלק הממשי של הזרם בכיוון החישוב שבחרנו.');
+link(branch26,'785 802 828 836 844 856 886',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'סעיף 2.2, הפסד בקטע אחד בתלת־מופעי. מציבים את גודל הזרם כולו.');
+link(branch26,'768 864 873 933',9,r`\Delta P=\frac{3\cdot\rho}{A}\cdot\sum_{1}^{n}I_i^2\cdot l_i`,'טבלת הפסדי הספק של קו. בוחרים תלת־פאזית, זרמי קטעים, עמודת הוואטים.');
+
 const twoSources26='2026-spring-a-3';
 link(twoSources26,'phasor-mode calculator angle-b input-b rect-b pf-c rect-c angle-d rect-d lag active',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'הסימן השלילי מתאים לעומס השראי. בוחרים במתח המופע כייחוס.');
 link(twoSources26,'load-c magnitude-c load-d magnitude-d',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'משתמשים בקשר בין זרם להספק בנקודת העבודה הנתונה. הסימון max שייך ליישום שבעמוד.');
@@ -355,7 +374,6 @@ link('2026-spring-a-1','balanced-pct phase-percent answer-b',6,r`\Delta U_{\%}=\
 link('2026-spring-a-1','lamp20',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum_i\ell_i`,'התנגדות בחתך אחיד. ההתנגדות הסגולית נתונה בשאלון.');
 link('2025-summer-b-3','loss',9,r`A=\frac{300\,\rho}{\Delta P_{\%}P_\Sigma}\sum I_i^2 l_i`,'ההפסד המותר כבר הומר מאחוזים לוואטים. אחרי החלוקה ב־100 נותר הגורם 3 לשלושת המופעים.');
 link('2025-summer-b-7','loss',23,r`\Delta P_L=3I^2 R_0 L`,'מחברים את ההפסדים בקטעים לפי הזרמים והאורכים שלהם. מחלקים במיליון כדי לעבור מוואט למגה־ואט.');
-link('2026-spring-b-1','785 836 856',9,r`\Delta P=3I^2R=3I^2\frac{\rho\,l}{A}`,'לוקחים את גודל הזרם המרוכב. ההתנגדות הסגולית היא ההופכי של המוליכות.');
 const panels26='2026-summer-a-3';
 link(panels26,'nominal source-voltage za phasor units rect rect-x nominal-c nominal-sub nominal-value',11,r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,'בידוד העכבה נעשה לפי הזרם שניתן במתח נקוב.');
 link(panels26,'ab-data ab-r ab-r-value bc-data bc',8,r`R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i`,'בחתך אחיד מסכמים את האורכים במסלול יחיד ומציבים את ההתנגדות הסגולית שבשאלה.');

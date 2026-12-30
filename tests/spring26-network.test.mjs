@@ -11,7 +11,7 @@ test('Narrated exam has ordered cues and deterministic SVG at each seek',()=>{
  assert.equal(starts[0],0);
  for(const [i,[phase]] of script.entries()){
   assert.ok(!i||starts[i]>starts[i-1]);
-  assert.ok(starts[i]<971);
+  assert.ok(starts[i]<943.701);
   const frame=t=>diagram(phase,t,['A'],{A:402,B:398,C:396,D:395,E:400,G:394,H:391},[68,97,165],'scan.webp');
   for(const t of [0,1.4,6,60]){
    assert.doesNotMatch(frame(t),/NaN|undefined/);
@@ -211,4 +211,57 @@ test('Exam controls skip media seconds, follow native playback and keep the ques
  audio.play=()=>Promise.reject(new Error('Playback blocked'));
  await toggle.onclick();
  assert.equal(toggle.textContent,'הפעל');
+});
+
+test('Spring B Q1 uses the original equations and the displayed bank lines after a seek',async()=>{
+ const {bookletStep,bookletKeys}=await import('../assets/podcast/booklet-steps.mjs');
+ const {workedStep}=await import('../assets/podcast/worked-step.mjs');
+ const {formulaHelp}=await import('../assets/formula-sources.mjs');
+ const id='2026-spring-b-1';
+ const {solution}=JSON.parse(read('content/exams/2026/spring-b.json'))[0];
+ const lines=[...solution.matchAll(/<div class="tex-block">(.*?)<\/div>/gs)].map(m=>m[1].replaceAll('&amp;','&').replaceAll('&lt;','<'));
+ const ids=new Set(script.map(r=>String(r[0])));
+ for(const key of bookletKeys())if(key.startsWith(id+'/'))assert.ok(ids.has(key.split('/')[1]),key);
+ assert.equal(JSON.parse(read('content/catalog.json')).examLessons.find(l=>l.id===id).revision,2);
+ assert.equal(starts.length,95);
+ assert.equal(starts[script.findIndex(r=>r[0]===590)],577.96);
+ assert.equal(starts[script.findIndex(r=>r[0]===764)],743.65);
+ assert.equal(starts.at(-1),936.45);
+ const sub=phase=>{
+  const [,name,,range,page]=script.find(row=>row[0]===phase);
+  const source=bookletStep(id,phase);
+  assert.equal(source?.page,page,name);
+  if(!range)return '';
+  assert.match(range,/^\d+(:\d+)?$/);
+  const [a,b=a]=range.split(':').map(Number);
+  assert.ok(a<=b&&b<lines.length&&source,name);
+  for(const line of lines.slice(a,b+1))assert.ok(formulaHelp(line,id),name);
+  return workedStep(lines,a,b);
+ };
+ for(const [phase] of script)sub(phase);
+ const printed=k=>bookletStep(id,k).tex;
+ for(const [key,line] of [[202,2],[251,4],[303,4],[437,41],[481,41],[497,57],[514,57],[604,79],[615,82],[620,83],[785,114],[864,123],[933,123],[949,82]]){
+  assert.equal(printed(key),lines[line],String(key));
+ }
+ assert.match(printed(437),/l_\{U1A\}.*\\pm I_0/);
+ assert.match(sub(481),/140.*115.*80.*170.*\+I_0/);
+ assert.match(sub(514),/402-400.*170.*6\.30331/);
+ assert.match(sub(688),/31\.79539.*395\.252480/);
+ assert.match(sub(731),/391\.31.*395\.25/);
+ assert.match(sub(864),/393\.52064.*20.*15\^2.*50.*164\.83/);
+ assert.match(sub(873),/67\.85\+96\.98=164\.83/);
+ assert.match(sub(949),/16.*394\.53/);
+});
+test('Spring B Q1 source balance, both routes to D and the branch minimum with unrounded currents',()=>{
+ const root=Math.sqrt(3),u=400;
+ const b=20000/(root*u),c=10*.707+15*.85,d=40000*.87/(root*u);
+ const r=170/(58*16), i0=(402-400)/(root*r);
+ const ab=(140*b+115*c+80*d)/170+i0, bc=ab-b, cd=bc-c, ed=d-cd;
+ assert.deepEqual([i0,ab,bc,cd,-ed].map(x=>x.toFixed(2)),['6.30','67.12','38.25','18.43','-31.80']);
+ const uc=402-root/(58*16)*(ab*30+bc*25),ud=uc-root/(58*16)*cd*35;
+ assert.ok(Math.abs(ud-(400-root/(58*16)*ed*80))<1e-10);
+ assert.equal(ud.toFixed(3),'395.252');
+ const uh=uc-root/(58*6)*(20*c+50*15*.85);
+ assert.equal(uh.toFixed(2),'391.31');
+ assert.ok(uh<ud);
 });
