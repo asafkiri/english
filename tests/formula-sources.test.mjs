@@ -123,7 +123,7 @@ for (const [year, paperName, counts, examples] of [
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
   [2026,'summer-a',[26,52,104,30,24,106,65,5],
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
-  [2026,'spring-b',[27,20,96,18,126,71,74,6],
+  [2026,'spring-b',[27,86,96,18,126,71,74,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[71,87,28,81,58,106,50,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
@@ -547,6 +547,51 @@ test('spring 2026 A distinguishes equivalent loss hours from energy consumption 
     assert.ok(lines.some(line=>line.includes(value)),value);
   }
 });
+
+test('spring 2026 B Q2 uses the printed cable current, coil inductance and healthy phase rows',()=>{
+  const id='2026-spring-b-2';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-b.json',import.meta.url)))[1];
+  const lines=Array.from(solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+  const proofs=lines.map(tex=>formulaHelp(tex,id));
+  assert.equal(lines.length,86);
+  assert.equal(new Set(lines).size,81);
+  assert.equal(readingFormulas(solution,id).match(/class="formula-help"/g)?.length,lines.length);
+  for(const [i,proof] of proofs.entries()){
+    assert.ok(proof.replaceAll(raw`\!`,'').includes(lines[i]),lines[i]);
+  }
+  const cable=raw`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`;
+  const coil=raw`L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}`;
+  for(const [page,formula,sub] of [
+    [23,raw`\Delta Q_C=\sqrt3\times I_c\times U`,raw`I_c=\frac{750000}{\sqrt3\times24000}`],
+    [3,raw`U_{line}=\sqrt3\cdot U_{ph}`,raw`U_{ph}=\frac{24000}{\sqrt3}`],
+    [23,cable,raw`L_{AB}\approx\frac{18.042196}{(24000/\sqrt3)\times0.2\times2\pi\times50\times10^{-6}}`],
+    [22,raw`I_{CK}=3\cdot I_C`,raw`I_{CK}\approx3\cdot18.042196`],
+    [22,raw`I_L=I_{CK}`,raw`I_L\approx1.10\cdot54.126588`],
+    [22,coil,raw`L_P\approx\frac{13856.406}{2\pi\cdot50\cdot59.539247}`],
+    [3,raw`U_{CA}=U_C-U_A\qquad(\angle150^\circ)`,raw`U_{RE}=U_{RN}-U_{TN}=-U_{CA}`],
+    [3,raw`U_{BC}=U_B-U_C\qquad(\angle{-90^\circ})`,raw`U_{SE}=U_{SN}-U_{TN}=U_{BC}`],
+    [22,raw`I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C`,raw`I_{Ck,\text{תקינות}}\approx\sqrt3\cdot18.042196`]
+  ]){
+    const i=lines.findIndex(tex=>tex.startsWith(sub));
+    assert.ok(i>0&&lines.slice(0,i).includes(formula),sub);
+    const proof=proofs[i].replaceAll(raw`\!`,'');
+    assert.ok(proof.includes('פברואר 2026, עמ׳ '+page+' ·'),sub);
+    assert.ok(proof.includes(formula)&&proof.indexOf(sub)>proof.indexOf(formula),sub);
+  }
+  assert.match(formulaHelp(coil,id),/קיזוז יתר/);
+  assert.doesNotMatch(formulaHelp(coil,id),/232\.73|198\.05|0\.334/);
+  const u=24000/Math.sqrt(3), w=2*Math.PI*50, i=750000/(Math.sqrt(3)*24000);
+  const km=i/(u*w*.2e-6), cap=km*.2, fault=3*i, coilCurrent=1.1*fault;
+  const L=u/(w*coilCurrent), residual=coilCurrent-fault, healthy=24000*w*cap*1e-6;
+  for(const result of [km.toFixed(6),cap.toFixed(5),i.toFixed(6),fault.toFixed(4),coilCurrent.toFixed(4),
+                      L.toFixed(6),residual.toFixed(4),healthy.toFixed(2)]){
+    assert.ok(lines.some(tex=>tex.includes(result)),result);
+  }
+  const arrow=formulaHelp(raw`\underline I_T=-(\underline I_{CK}+\underline I_L)`,id);
+  assert.match(arrow,/חוק הזרמים/);
+  assert.ok(arrow.includes(raw`\underline I_T\approx5.41\angle120^\circ\,\mathrm A`));
+});
+
 
 test('spring 2026 B uses the printed supply and transformer equations before each direct substitution',()=>{
   const id='2026-spring-b-5';

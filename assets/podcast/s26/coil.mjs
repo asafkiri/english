@@ -1,9 +1,16 @@
 import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,vec,bars,ground} from './board.mjs';
 import {reading,excerpt} from './coil-paper.mjs';
-import {faultScene} from './coil-fault.mjs';
-import rows from './times2.mjs?v=read2';
+import {faultScene} from './coil-fault.mjs?v=coilb2';
+import rows from './times2.mjs?v=coilb2';
 export {marks,sizes} from './coil-paper.mjs';
 export {rows};
+export const originalLines=new Set([0,7,8,15,25,30,34,39,60,67,73]);
+// Only adjust spacing or line breaks. The source and substitutions stay in the bank.
+export function layoutLine(line,index){
+ if(index===17)return line.replace(/\\times/g,'\\!\\times\\!');
+ if([50,64,71,82].includes(index))return line.replace('\\approx','\\\\\\approx ').replace(/^([^=]+)=/,'$1\\\\=');
+ return line;
+}
 export const sections=[[0,'פתיחה'],[184,'א׳'],[390,'ב׳'],[662,'ג׳'],[894,'ד׳'],[999,'סיכום']];
 
 // Draw successive components by cue, not by adding elapsed time to an ID.
@@ -16,13 +23,14 @@ function network(s,t,src){
  if(s===98||s===104||s===107||s===149)out=excerpt(src,[382,345,815,73],s);
  if(s===114||s===121||s===76)return excerpt(src,[312,869,945,365],s,12)
   +text(360,369,s===114?'A ⟶ B   ·   Lᴀʙ   [km]':s===121?'N ⟶ E   ·   Lₚ   [H]':'הסליל מחובר בענף נפרד מהקו',gold,36);
- out+=path('M26 167H78 M214 167H250',dim)+[123,169].map(x=>
+ out+=path('M26 131V203 M26 167H78 M214 167H250',dim)+[123,169].map(x=>
   `<circle cx="${x}" cy="167" r="46" fill="none" stroke="${pale}" stroke-width="5"/>`).join('')
   +path('M169 139V167L147 187 M169 167L191 187',pale,4);
  if(s>=33)out+=line(250,128,250,206,sky)+text(250,246,'A',sky,34);
  if(s>=35)out+=line(250,167,s===949?474:250+391*(s===35?lerp(t,0,2.4):1),167,pale);
  if(s>=38)out+=line(641,128,641,206,sky)+text(641,246,'B',sky,34);
- if(s>=40)out+=path('M303 183l22 -32m-6 32l22 -32m-6 32l22 -32',s===40?gold:pale,5);
+ if(s>=38&&s<184)out+=arrow(641,167,704,167,pale);
+ if(s>=40)out+=path('M270 183l22 -32m-6 32l22 -32m-6 32l22 -32',s===40?gold:pale,5);
  if(s>=49)out+=dot(169,167,gold)+text(114,255,'N',gold);
  if(s>=54)out+=path('M169 167V249M169 347V377',gold)+ground(169,377)+text(108,395,'E',sky);
  if(s>=64)out+=path('M169 249'+'c42 0 42 24.5 0 24.5'.repeat(4),gold,6)+text(105,312,'Lₚ',gold);
@@ -33,15 +41,17 @@ function network(s,t,src){
  }
  if(s===133)return out+text(461,300,'ערכים יעילים',sky,34)+text(461,376,'RMS',mint,39);
  // Model one phase of a cable as distributed capacitance to earth.
- const short=s===949, n=short?2:4;
- if(short)out+=line(526,167,641,167,dim,5)+dot(526,167,dim)+line(474,167,517,129,pink,5)+dot(474,167,gold);
- for(let i=0;i<n;i++){
-  const x=319+i*82, a=s===236?lerp(t,i*.68,.38):1;
+ const short=s===949;
+ if(short)out+=line(525,167,641,167,dim,5)+dot(525,167,dim)+line(474,167,517,129,pink,5)+dot(474,167,gold);
+ for(let i=0;i<4;i++){
+  const x=[349,426,543,605][i], connected=!short||i<2;
+  const a=connected?(s===236?lerp(t,i*.68,.38):1):.28;
   const charge=12+11*Math.sin(t*2.6);
   out+='<g opacity="'+a+'">'+path('M'+x+' 167V273m-24 0h48m-48 24h48m-24 0V377',sky,4)
-   +ground(x,377)+box(x-23,273-charge,46,charge,mint,'none',1)+'</g>';
+   +ground(x,377)+dot(x,167,sky,6)
+   +(connected?flow('M'+x+' 174V267',1.7*Math.sin(t*2.6))
+     +box(x-23,273-charge,46,charge,mint,'none',1):'')+'</g>';
  }
- out+=flow('M250 167H319V267',1.7*Math.sin(t*2.6));
  const label=s===236?'C = C₀ × Lᴀʙ':s===941?'Lᴀʙ':short?'הקיבול הכולל קטן':s===999?'750 kvar':s>=361?'20.72 km':'קו פתוח בקצה';
  return out+text(444,95,label,gold,35);
 }
@@ -67,10 +77,10 @@ function angles(s,t,src){
 function charging(s,t,src){
  // The original givens remain accessible on the calculation board.
  const printed=s===314?[430,101,207,66]:s===322?[27,100,158,69]:s===328?[904,345,292,72]:null;
- if(printed)return excerpt(src,printed,s,16,372)+text(360,273,s===314?'U ÷ √3':s===322?'2π × f':'μF ⟶ F',gold,45)
-   +text(360,379,s===314?'מתח בין מופע לאדמה':s===322?'תדירות זוויתית':'המרה אחת בלבד',pale,34);
+ if(printed)return excerpt(src,printed,s,16,372)+text(360,273,s===314?'U = 24,000 V':s===322?'f = 50 Hz':'μF ⟶ F',gold,45)
+   +text(360,379,s===314?'הנתון הוא מתח שלוב':s===322?'תדירות זוויתית':'המרה אחת בלבד',pale,34);
  const length=s>=297, done=s>=361;
- const unknown=length?'Lᴀʙ':'Iᴄ₀';
+ const unknown=length?'Lᴀʙ':'Iᴄ';
  const value=length?(done?'20.7233 km':'?'):(s>=287?'18.0422 A':'?');
  let out=text(360,56,length?'מהזרם לאורך הקו':'מההספק לזרם הטעינה',gold,35)
   +line(93,175,627,175,sky,5)+dot(93,175,mint)+dot(627,175,mint)
@@ -78,10 +88,11 @@ function charging(s,t,src){
   +text(360,138,unknown+' = '+value,done||s===287?mint:pale,39);
  for(let i=0;i<4;i++){
   const x=159+i*134;
-  out+=path('M'+x+' 175v69m-26 0h52m-52 21h52m-26 0v47',sky,4)+ground(x,312);
+  out+=path('M'+x+' 175v69m-26 0h52m-52 21h52m-26 0v47',sky,4)+ground(x,312)
+   +dot(x,175,sky,6)+flow('M'+x+' 181V238',Math.sin(t*2.6)*1.5);
  }
- out+=flow('M93 175H159V238',Math.sin(t*2.6)*1.5);
- const footer=s===248?'750 kvar   ·   24 kV':s===268?'750 000 var   ·   24 000 V':s<297?'√3 × 24 000':s===368?'C = C₀ × Lᴀʙ':s===375?'C ≈ 4.14466 μF':s===384?'Lᴀʙ ≈ 20.72 km':'C₀ = 0.2 μF/km';
+ out+=flow('M93 175H561',Math.sin(t*2.6)*1.5);
+ const footer=s===248?'750 kvar   ·   24 kV':s===268?'750 000 var   ·   24 000 V':s<297?'U = 24,000 V':s===340?'Iᴄ ≈ 18.0422 A':s===346?'C₀ = 0.2 μF/km   ·   f = 50 Hz':s===368?'C = C₀ × Lᴀʙ':s===375?'C ≈ 4.14466 μF':s===384?'Lᴀʙ ≈ 20.72 km':'C₀ = 0.2 μF/km';
  return out+text(360,404,footer,gold,33);
 }
 
@@ -97,7 +108,7 @@ function tradeoffs(s,t,src){
  if(s===930)return text(360,48,'איזה קו תקול?',pale,36)+line(87,94,87,368,sky,6)
   +[0,1,2].map(i=>{
     const y=130+100*i;
-    return line(87,y,587,y,dim,6)+dot(87,y,sky)+text(637,y+10,['A','B','C'][i],pale)
+    return line(87,y,587,y,dim,6)+dot(87,y,sky)+text(637,y+10,['1','2','3'][i],pale)
      +(i===1?flow('M87 230H456V281',t,pink)+ground(456,281)+text(331,214,'5.41 A',pink):'');
    }).join('');
  if(s===907)return bars([['לפני קיזוז','54.13 A',54.13,sky],['אחרי קיזוז','5.41 A',5.41,mint]],t,55);

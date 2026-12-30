@@ -73,7 +73,7 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
   id==='2026-spring-b-7'?await import('./saving.mjs?v=voice2'):
   id==='2026-spring-b-5'?await import('./short.mjs?v=tie26b'):
   id==='2026-spring-b-6'?await import('./light.mjs?v=shop26b'):
-  id==='2026-spring-b-2'?await import('./coil.mjs?v=5'):
+  id==='2026-spring-b-2'?await import('./coil.mjs?v=coilb2'):
   id==='2026-spring-b-3'?await import('./taps.mjs?v=tap26b'):
   id==='2026-summer-a-3'?await import('./breakers-summer-a.mjs?v=panels3'):
   summer25A?await import('../s25a/'+['workshop','star','charging','transformers','tie','motors','core','court'][n-1]+'.mjs?v=pages1'):

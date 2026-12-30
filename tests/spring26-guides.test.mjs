@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const json=name=>JSON.parse(readFileSync(new URL('../content/'+name+'.json',import.meta.url)));
 const bank=json('exams/2026/spring-b'),catalog=json('catalog').examLessons;
-for(const [n,name,end] of [[2,'coil',1063.45],[3,'taps',821.675],[4,'breakers',1044.36],[5,'short',1063.142],[6,'light',1124.772],[7,'saving',1342.35],[8,'switching',960.01]]){
+for(const [n,name,end] of [[2,'coil',976.983],[3,'taps',821.675],[4,'breakers',1044.36],[5,'short',1063.142],[6,'light',1124.772],[7,'saving',1342.35],[8,'switching',960.01]]){
  test('Spring B 2026 · '+name,async()=>{
   const {rows,sections,marks,sizes,draw}=await import('../assets/podcast/s26/'+name+'.mjs');
   assert.equal(catalog.filter(i=>i.id==='2026-spring-b-'+n).length,1);
-  if(n===3||n===5)assert.equal(catalog.find(item=>item.id==='2026-spring-b-'+n).revision,2);
+  if(n===2||n===3||n===5)assert.equal(catalog.find(item=>item.id==='2026-spring-b-'+n).revision,2);
   const count=bank[n-1].solution.match(/class="tex-block"/g).length;
   assert.equal(rows[0][0],0);
   for(const [id] of sections)assert.ok(rows.some(r=>r[1]===id));
