@@ -116,7 +116,18 @@ link('2026-summer-b-4','convert convert2 id idresult',20,r`I_{\max}=\frac{P_{\ma
 // Instantaneous current. The angle in the sine is expressed in degrees.
 const tau=r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`;
 const fault='2026-spring-b-5';
-link(fault,'869',11,tau,'מחליפים את התדירות הזוויתית במכפלה של 2π בתדר.');
+link(fault,'192 207 216 226',12,r`X_s=\frac{U_n^2}{S_k}`,'מציבים את המתח השלוב בצד הנמוך ואת הספק הקצר של הרשת בוולט־אמפר.');
+link(fault,'237 244 254 258',12,r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,'במונה מציבים 6. הגורם 100 שבמכנה ממיר אחוזים לשבר.');
+link(fault,'261 264',12,r`R_{TR}=\frac{U_{a\%}\cdot U_n^2}{100\cdot S_n}`,'הרכיב הפעיל של מתח הקצר הוא אחוז אחד. מציבים 1 במונה.');
+link(fault,'267 276 285',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'גודל העכבה הוא היתר במשולש העכבות. שני הריבועים נמצאים תחת השורש.');
+link(fault,'288 362 367 463 466',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'רכיב ההתנגדות ממשי וההיגב מוכפל ביחידה המדומה.');
+link(fault,'81 291 296 303 373 381 452 470 473 1043',13,r`Z_l=R_l+jX_l`,'היגב קו אחד נתון ישירות. התנגדות הקו נמצאת בעזרת נתוני המסלול.');
+link(fault,'506 514 527 539 650 1007',11,r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,'במכנה מציבים את גודל עכבת המסלול. מקדם המתח מופיע פעם אחת במונה.');
+link(fault,'602 610 621 1054',13,r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,'לא נתונה תרומת מנועים. משתמשים בזרם היעיל ובמקדם ההלם של המסלול הסגור.');
+link(fault,'835 977 989 1021 1079',11,r`\begin{aligned}i_k&=i_p+i_a\\&=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)\\&\quad-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}\end{aligned}`,'שני הרכיבים שייכים לאותו מופע ולאותו רגע. מחברים אותם עם הסימנים שלהם.');
+link(fault,'869 872 1011',11,r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`,'מציבים את ההיגב וההתנגדות של אותו מסלול, באותה יחידת מידה.');
+link(fault,'840 876 882 888 897 1013',11,r`i_p=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`,'ממירים את זווית הזמן למעלות לפני חיבור זווית ההתחלה וחיסור זווית העכבה.');
+link(fault,'845 904 912 921 935 941 947 960 969 1015',11,r`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}`,'הסימן שלפני השורש והסימן של המעריך ממלאים תפקידים שונים.');
 const zt=r`Z_{TR}=\frac{U_{k\%}\,U_n^2}{100\,S_n}`;
 const rt=r`R_{TR}=\frac{\Delta P_{\rm Cu}\,U_n^2}{S_n^2}`;
 link('2026-spring-a-6','tx-z',12,zt,'הספק נקוב הוא √3 כפול מתח שלוב וזרם נקוב. 6 חלקי 100 הם 0.06.');
@@ -135,12 +146,10 @@ link('2026-spring-b-3','712',6,r`I_a=I\cdot\cos\varphi^\circ`,'מקדם ההספ
 link('2026-spring-b-3','717 720',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מציבים את ההספק הפעיל ואת המתח המתאים לכל מצב ומשווים את הזרמים.');
 link('2026-spring-b-3','724 731 736 740 744 754 763 774 799 803',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'מחשבים את היחס בין הפסדי אותם מוליכים בשני מצבים. ההתנגדות נשארת קבועה.');
 link('2026-spring-b-3','749',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בעכבה קבועה משתמשים בביטוי הימני. הזרם משתנה ביחס ישר למתח.');
-link(fault,'254',12,zt,'הכפל באלף בסיום ממיר אוהם למילי־אוהם.');
-link(fault,'261',12,r`R_{TR}=\frac{U_{a\%}\,U_n^2}{100\,S_n}`,'כאן נדרש הרכיב הפעיל של מתח הקצר, 1%.');
 link('2026-spring-a-6','losses rt',12,rt,'מציבים את ההספק הנקוב בריבוע כמכפלה של 3, המתח בריבוע והזרם בריבוע. המתח בריבוע מצטמצם.');
 link('2026-spring-a-8','thermal thermal-sub',14,r`A=\sqrt{\frac{I_K^2\,t}{k^2}}`,'מוציאים את גודל הזרם ואת מקדם החומר מחוץ לשורש. בפתרון שטח החתך מסומן S.');
 const shock=r`I_{\rm shok}=\sqrt2\,I_{K\Sigma}\,K_{\rm shok}`;
-for(const [id,cue] of [['2026-spring-b-5','610'],['2026-summer-a-3','peak']]){
+for(const [id,cue] of [['2026-summer-a-3','peak']]){
  link(id,cue,13,shock,'מתחילים בזרם הקצר היעיל הכולל. השורש ומקדם ההלם ממירים אותו לזרם שיא.');
 }
 

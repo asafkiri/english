@@ -33,20 +33,53 @@ test('distinguish energy and squared loss hours, retain percentages and the loga
   assert.match(bookletStep('2026-spring-a-2','log').tex,/R=-.*\\ln.*U_C.*U_0/);
 });
 
-test('spring B Q5 shows the booklet form before abbreviating either current component',()=>{
+test('spring B Q5 keeps each printed current equation with its substitution after a seek',()=>{
+  const id='2026-spring-b-5';
   const question=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-b.json',import.meta.url)))[4];
-  const lines=[...question.solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
-  const show=t=>{
-    const [a,b=a]=rows.findLast(r=>r[0]<=t)[4].split(':').map(Number);
+  const lines=[...question.solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replaceAll('&amp;','&'));
+  const phases=new Map(rows.map(row=>[row[1],row]));
+  assert.equal(phases.size,rows.length);
+  assert.ok(!phases.has(995));
+  const pages=new Map([[0,12],[4,12],[8,12],[11,12],[14,12],[16,13],[47,11],[56,13],[72,11],[79,11],[84,11],[91,11]]);
+  const seen=new Set();
+  for(const [,phase,,,,page] of rows){
+    const printed=bookletStep(id,phase);
+    if(!printed)continue;
+    const index=lines.indexOf(printed.tex);
+    assert.equal(printed.page,pages.get(index),phase);
+    assert.equal(Number(page),printed.page,phase);
+    seen.add(index);
+  }
+  assert.deepEqual(seen,new Set(pages.keys()));
+  const show=(phase,source)=>{
+    const [time]=phases.get(phase);
+    const [,key,,,range,page]=rows.findLast(r=>r[0]<=time+.01);
+    assert.equal(key,phase);
+    if(source!==undefined){
+      const printed=bookletStep(id,key);
+      assert.equal(printed?.page,11,phase);
+      assert.equal(Number(page),printed.page);
+      assert.equal(printed.tex,lines[source]);
+      assert.ok(formulaHelp(printed.tex,id).includes('עמ׳ 11'));
+    }
+    assert.match(range,/^\d+(:\d+)?$/);
+    const [a,b=a]=range.split(':').map(Number);
     return workedStep(lines,a,b);
   };
-  assert.ok(show(862).includes('\\tan^{-1}(X/R)'));
-  assert.ok(show(862).includes((Math.atan(9.473/2.286)*180/Math.PI).toFixed(2)));
-  assert.match(show(876),/\\omega=2\\pi f.*360.*126/);
-  assert.match(show(888),/\\omega t\\frac\{360\}\{2\\pi\}\+\\alpha-\\varphi_K.*\\theta-\\varphi.*26\.0695/);
-  assert.ok(!show(888).includes('28.063'));
-  assert.match(show(897),/28\.063/);
-  assert.match(show(970),/i_a=-I_K.*\\alpha-\\varphi_K.*e\^\{-t\/\\tau\}.*21\.081/);
-  assert.match(show(989),/49\.14/);
-  assert.ok(formulaHelp(lines[41],'2026-spring-b-5').includes('עמ׳ 11'));
+  const sourceAndTransformer=.4+Math.sqrt(7.68**2-1.28**2);
+  const x=sourceAndTransformer+3/2;
+  const r=1.28+(.3*(sourceAndTransformer+3)-1.28)/2;
+  assert.match(show(862),/\\tan\^\{-1\}.*9\.472582.*2\.285887/);
+  assert.ok(show(862).includes((Math.atan2(x,r)*180/Math.PI).toFixed(6)));
+  assert.match(show(869,79),/\\omega=2\\pi f.*100\\pi.*\\tau.*9\.472582.*2\.285887/);
+  assert.match(show(876,84),/\\omega t.*360.*2\\pi ft.*360.*0\.007.*126/);
+  assert.equal(show(888,84),workedStep(lines,87,89));
+  assert.match(show(888),/26\.069513.*126.*76\.432984.*49\.567016/);
+  assert.doesNotMatch(show(888),/28\.062527/);
+  assert.match(show(897,84),/26\.069513.*49\.567016.*28\.062527/);
+  assert.match(lines[91],/i_a=-\\sqrt2.*\\alpha-\\varphi_K.*e\^\{-\\frac\{t\}\{\\tau\}\}/);
+  assert.doesNotMatch(show(960),/21\.080694/);
+  assert.match(show(969,91),/36\.867859.*76\.432984.*0\.588204.*21\.080694/);
+  assert.doesNotMatch(show(969),/49\.14/);
+  assert.match(show(989,72),/i_R.*28\.062527.*21\.080694.*49\.14/);
 });
