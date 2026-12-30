@@ -123,7 +123,7 @@ for (const [year, paperName, counts, examples] of [
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
   [2026,'summer-a',[26,52,18,30,24,106,65,5],
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
-  [2026,'spring-b',[27,20,96,18,33,71,74,6],
+  [2026,'spring-b',[27,20,96,18,126,71,74,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[71,87,28,28,58,27,50,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
@@ -472,33 +472,60 @@ test('spring 2026 A distinguishes equivalent loss hours from energy consumption 
   }
 });
 
-test('spring 2026 B derives a source impedance through current and keeps peak and instantaneous fault currents separate',()=>{
+test('spring 2026 B uses the printed supply and transformer equations before each direct substitution',()=>{
   const id='2026-spring-b-5';
-  const source=formulaHelp(raw`X_Q=\frac{U^2}{S_k}=\frac{400^2}{400\cdot10^6}=0.400\,\mathrm{m}\Omega`,id);
-  assert.ok(source.includes(raw`I_{k,Q}=\frac{S_k}{\sqrt3\,U}`));
-  assert.ok(source.includes(raw`Z_Q=\frac{U_f}{I_{k,Q}}`));
-  const active=formulaHelp(raw`R_T=\frac{0.01\cdot400/\sqrt3}{1804.22}\cdot1000=1.280`,id);
-  assert.ok(active.includes('U_{a,f}'));
-  assert.ok(!active.includes('U_{r,f}'));
-  const transient=raw`i_a=\sqrt2 I_k\sin\varphi\cdot e^{-t/\tau}`;
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-b.json',import.meta.url)))[4];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1].replaceAll('&amp;','&'));
+  assert.equal(lines.length,126);
+  for(const tex of lines)assert.ok(formulaHelp(tex,id),tex);
+  assert.equal(readingFormulas(solution,id).match(/class="formula-help"/g)?.length,126);
+  for(const [formula,sub] of [
+    [raw`X_s=\frac{U_n^2}{S_k}`,raw`X_s=\frac{400^2}{400\cdot10^6}`],
+    [raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,raw`Z_{TR}=\frac{6\cdot400^2}{100\cdot1250\cdot10^3}`],
+    [raw`R_{TR}=\frac{U_{a\%}\cdot U_n^2}{100\cdot S_n}`,raw`R_{TR}=\frac{1\cdot400^2}{100\cdot1250\cdot10^3}`],
+    [raw`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,raw`X_{TR}=\sqrt{7.680^2-1.280^2}`]
+  ]){
+    const i=lines.indexOf(formula), j=lines.findIndex(tex=>tex.startsWith(sub));
+    assert.ok(i>=0 && j>i,formula);
+    const proof=formulaHelp(lines[j],id);
+    assert.match(proof,/עמ׳ 12/);
+    assert.ok(proof.includes(formula)&&proof.indexOf(formula)<proof.indexOf(sub));
+    assert.doesNotMatch(proof,/1804\.22|U_\{a,f\}|I_\{k,Q\}/);
+  }
+  const interp=formulaHelp(lines.find(tex=>tex.includes('1.458684')),id);
+  assert.match(interp,/עמ׳ 13.*אינטרפולציה.*0\.20.*0\.30.*1\.50.*1\.40/);
+  const rating=formulaHelp(lines.find(tex=>tex.startsWith('I_{break,A}')),id);
+  assert.match(rating,/תקנה 9\(ב\).*375.*גדול מהזרם.*לדוגמה/);
+  assert.ok(rating.includes(raw`16\,\mathrm{kA}\gt13.035`));
+  assert.ok(rating.includes(raw`36\,\mathrm{kA}\gt26.07`));
+});
+
+test('spring 2026 B keeps the prospective current, peak and instantaneous components separate in both switch states',()=>{
+  const id='2026-spring-b-5';
+  const transient=raw`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}`;
   const proof=formulaHelp(transient,id);
-  assert.ok(proof.includes(raw`\sin(-\varphi)=-\sin\varphi`));
+  assert.ok(proof.includes(raw`\sin(-\varphi_K)=-\sin\varphi_K`));
   assert.equal(formulaHelp(transient,'2026-spring-b-4'),'');
   const xt=Math.sqrt(7.68**2-1.28**2);
   const r=1.28+(.3*(.4+xt+3)-1.28)/2;
   const x=.4+xt+1.5;
   const ik=1.1*400/(Math.sqrt(3)*Math.hypot(r,x));
   const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-b.json',import.meta.url)))[4];
-  const currents=[...solution.matchAll(/<div class="tex-block">(I_k=\\frac[^<]+)<\/div>/g)];
+  const currents=[...solution.matchAll(/<div class="tex-block">(I_(?:K|\{K,o\})\\approx\\frac[^<]+)<\/div>/g)];
   assert.equal(currents.length,2);
   for(const [,tex] of currents) {
     assert.ok(tex.includes(raw`\frac{1.1\cdot400}`));
-    assert.ok(formulaHelp(tex,id).includes('1.1'));
+    assert.ok(formulaHelp(tex,id).includes(raw`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`));
   }
-  assert.ok(solution.includes(ik.toFixed(4)));
+  assert.ok(solution.includes(ik.toFixed(6)));
   assert.ok(solution.includes((ik/2).toFixed(3)));
   const open=1.1*400/(Math.sqrt(3)*Math.hypot(.3,1)*(.4+xt+3));
-  assert.ok(solution.includes(open.toFixed(2)+' kA'));
+  assert.ok(solution.includes(open.toFixed(6)));
+  const phiOpen=Math.atan2(1,.3), tauOpen=1/(2*Math.PI*50*.3);
+  const pOpen=Math.SQRT2*open*Math.sin(2*Math.PI*50*.007-phiOpen);
+  const aOpen=Math.SQRT2*open*Math.sin(phiOpen)*Math.exp(-.007/tauOpen);
+  assert.ok(solution.includes((pOpen+aOpen).toFixed(2)));
+  for(const value of [pOpen,aOpen])assert.ok(solution.includes(value.toFixed(6)));
   const phi=Math.atan2(x,r), tau=x/(2*Math.PI*50*r);
   const periodic=t=>Math.SQRT2*ik*Math.sin(2*Math.PI*50*t-phi);
   const decaying=t=>Math.SQRT2*ik*Math.sin(phi)*Math.exp(-t/tau);
@@ -510,6 +537,7 @@ test('spring 2026 B derives a source impedance through current and keeps peak an
     assert.ok(solution.includes('cx="112" cy="'+y+'"'));
   }
   assert.equal(total(.007).toFixed(2),'49.14');
+  for(const fn of [periodic,decaying])assert.ok(solution.includes(fn(.007).toFixed(6)));
   const k=1.5+(r/x-.2)/(.3-.2)*(1.4-1.5);
   const peak=Math.SQRT2*k*ik;
   assert.equal(peak.toFixed(2),'53.78');
