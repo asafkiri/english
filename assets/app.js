@@ -416,7 +416,7 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=dual26a3')).guide(article,n,season,term,Number(year),id);
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=sync26b4')).guide(article,n,season,term,Number(year),id);
     const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=dual26a3');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;

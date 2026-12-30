@@ -64,7 +64,7 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
   id==='2026-summer-a-6'?await import('./cables-summer-a.mjs?v=cu800'):
   id==='2026-summer-b-2'?await import('./hall-summer-b.mjs?v=hall26b'):
   id==='2026-summer-b-3'?await import('./ring-summer-b.mjs?v=ring26'):
-  id==='2026-summer-b-4'?await import('./short-summer-b.mjs?v=gen4b'):
+  id==='2026-summer-b-4'?await import('./short-summer-b.mjs?v=sync26b4'):
   id==='2026-summer-b-5'?await import('./payback-summer-b.mjs?v=pay5rec3'):
   id==='2026-summer-b-6'?await import('./feeders-summer-b.mjs?v=knapp6'):
   id==='2026-spring-a-4'?await import('./earth-coil-a.mjs?v=coil4'):
@@ -86,6 +86,7 @@ export async function guide(card,n,season='b',term='spring',year=2026,id=''){
  const images=[...card.querySelectorAll('.bank-original .bank-page img')].map(img=>img.src);
  const lines=workedLines(card.querySelector('.worked-example')).map(l=>l.replace(/\\textcolor\{#\w+\}/g,''));
  return {
+  tools:content.tools,
   review:(stage,audio,track,index)=>review(stage,audio,track,n,index,content.quizzes,content.notes),
   sections:sections.map(([id,h])=>[rows.find(r=>r[1]===id)[0],h]),
   chapters:rows.map(([s,,h])=>[s,h]),

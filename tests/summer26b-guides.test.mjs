@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import katex from '../assets/katex/katex.min.js';
@@ -195,9 +196,9 @@ test('Summer B Q4 · impedance triangle reveals the inverse tangent before the a
  assert.ok(lines[51].includes(angle.toFixed(6)));
  const at=t=>short.rows.findLast(row=>row[0]<=t);
  for(const [t,range,substituted,solved] of [
-  [435,null,false,false],[447,null,false,false],[460.4,null,false,false],
-  [460.5,'49:50',true,false],[463.4,'49:50',true,false],
-  [463.5,'50:51',true,true],[465.8,'52:53',true,true]
+  [435.2,null,false,false],[447,null,false,false],[460.4,null,false,false],
+  [460.5,'49:50',true,false],[465.2,'49:50',true,false],
+  [465.4,'50:51',true,true],[467.2,'52:53',true,true]
  ]){
   const [,key,,,formula,,view]=at(t);
   assert.equal(view,'angle');
@@ -227,7 +228,7 @@ test('Summer B Q4 · seeking keeps the printed formula above the current calcula
   [469,48,'48'],[474,58,'58'],[476,58,'55'],[478,58,'59:61'],[479,58,'69:70'],
   [482,58,'71'],[483,58,'71:72'],[487,63,'63'],[489,54,'54'],[490,54,'55:57'],
   [493,63,'73:74'],[495,63,'73:75'],[498,48,'76:77'],[501,48,'77:78'],[506,48,'67:68'],
-  [514,48,'48'],[527,48,'78'],[559,9,'79'],[562,9,'80'],[563,11,'81:82'],
+  [514,48,'48'],[527,48,'48'],[560,9,'79'],[562.5,9,'80'],[564,11,'81:82'],
   [568,38,'86:87'],[571,38,'87:88'],[590,89,'89'],[594,89,'90'],[595,91,'91:92'],
   [596,91,'93:94'],[597.5,91,'95'],[598,91,'95:96'],[694.5,38,'104:105'],[696,38,'105:106'],
   [718,38,'106'],[747,6,'109:111'],[750,38,'112:113'],[753,38,'113:114']
@@ -353,4 +354,47 @@ test('Summer B Q2 · original lighting and phase equations stay above the substi
  assert.equal(lines[5],String.raw`n=\frac{600\cdot24\cdot48\cdot100}{0.85\cdot66\cdot25000}`);
  assert.equal(lines[49],String.raw`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`);
  assert.equal(lessons.find(l=>l.id===id).revision,2);
+});
+
+test('Summer B Q4 · an old audio map cannot pair the previous recording with the new cues',async()=>{
+ const id='2026-summer-b-4';
+ const {guide}=await import('../assets/podcast/s26/lesson.mjs');
+ const {locate}=await import('../assets/podcast/player.mjs');
+ const card={querySelector(){return this},querySelectorAll(){return []}};
+ const track=await guide(card,4,'b','summer',2026,id);
+ const hash=createHash('sha256').update(read('audio/exams/'+id+'.m4a')).digest('hex');
+ const old='f62e6fb5a44864528d55c8925273842fbb02c2fa8130e57ceeb766610ca486bf';
+ const url='https://audio.example.com/audio/exams/'+id+'.'+hash+'.m4a?v=2';
+ for(const paused of [true,false]){
+  let plays=0,writes=0,current=url.replace(hash,old);
+  const audio={paused,get src(){return current},set src(value){current=value;writes++},async play(){plays++}};
+  track.tools(null,audio);
+  assert.equal(current,url);
+  assert.equal(plays,paused?0:1);
+  for(current of [url,url.replace('.'+hash,''),url.replace(id,'2026-summer-b-3').replace(hash,old)]){
+   track.tools(null,audio);
+   assert.equal(writes,1,'leave current, local and other recordings alone');
+  }
+ }
+ for(const time of [528.963,528.962,530,523,538,528.963]){
+  const c=time>=528.963;
+  assert.equal(track.sections[locate(track.sections,time)][1],c?'ג׳':'ב׳');
+  assert.equal(track.chapters[locate(track.chapters,time)][1],track.cues[locate(track.cues,time)][3]);
+ }
+});
+
+test('Summer B Q4 · partial paths and the original part C prompt survive a paused seek',()=>{
+ for(const t of [1.8,60]){
+  const arrows=key=>short.draw(key,t,['q4-p5.webp'],{}).match(/rotate\(/g)?.length??0;
+  assert.equal(arrows('feed'),1);
+  assert.equal(arrows('direct'),1);
+  assert.equal(arrows('via'),3);
+  const prompt=short.draw('c',t,['q4-p5.webp'],{});
+  for(const label of ['q4-p5.webp','SW','T3','k2','400 V'])assert.ok(prompt.includes(label),label);
+  assert.doesNotMatch(prompt,/k1|33:1|19\.70|25 kA/);
+ }
+ const formula=[...bank[3].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)][10][1];
+ const substitution=short.layoutLine(formula,10);
+ assert.match(substitution,/13200/);
+ assert.doesNotMatch(substitution,/3\.4848/);
 });
