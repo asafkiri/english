@@ -2075,6 +2075,21 @@ html:has(.origin-dialog[open]) { overflow: hidden; }
     font-size: 1.35rem;
   }
 }
+/* The workshop has shared equation groups between the zoom control and each proof. */
+@container (max-width: 34rem) {
+  .worked-example:has([data-class-work="light"]) .worked-substitution:has(.worked-zoom input:checked) [data-load-eq] .formula-trigger .katex {
+    font-size: 1.35rem;
+  }
+  .worked-example:has([data-class-work="light"]) .worked-substitution:not(:has(.worked-zoom input:checked)) [data-load-eq] .formula-trigger .katex-display > .katex > .katex-html {
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+@media print {
+  .worked-example:has([data-class-work="light"]) :is(.worked-substitution, .worked-result, figure) { break-inside: avoid; }
+  .worked-example:has([data-class-work="light"]) :is(h4, .worked-ref) { break-after: avoid; }
+}
 html:has(.formula-window[open]) { overflow: hidden; }
 .formula-window {
   width: min(94vw, 34rem); max-width: 96vw; max-height: 86vh; max-height: 86dvh;

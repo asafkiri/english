@@ -1,6 +1,6 @@
 import {workedLines} from './fault-work.mjs?v=6';
-import {chapters as loads, checks as loadChecks, makeRows as workshopRows} from './load-intro.mjs?v=1';
-import {renderVisual} from './lighting-visuals.mjs?v=1';
+import {chapters as loads, checks as loadChecks, makeRows as workshopRows} from './load-intro.mjs?v=shop26b';
+import {renderVisual} from './lighting-visuals.mjs?v=shop26b';
 
 const r=String.raw;
 const book=n=>'נוסחאון מה״ט · פברואר 2026 · עמ׳ '+n;
@@ -92,7 +92,10 @@ function short(lines){
 export function makeRows(c,eq,v={},result=''){
   if(c.shared){
     const {rows}=workshopRows(c.shared,eq,result);
-    for(const row of rows)row.math=short(row.math);
+    // Keep the booklet's equivalent forms together for both current calculations.
+    for(const row of rows){
+      if(row.view!=='branchI'&&row.view!=='main')row.math=short(row.math);
+    }
     if(c.key==='1a'){
       rows.splice(1,0,{view:'proportion',label:'מה מתאים לצורת החדר?',note:'בשיטת הכיתה מחפשים שני מספרים שמכפלתם היא מספר הגופים ושהיחס ביניהם מתאים לצלעות החדר. הכיוון הארוך יקבל יותר גופים. נבדוק בהמשך את הבחירה בעזרת שטח של תא.',math:[r`\frac{a}{b}=\frac{25}{45}=\frac{5}{9}`,r`9\cdot5=45`],eq});
       const layout=rows.find(x=>x.view==='layout');

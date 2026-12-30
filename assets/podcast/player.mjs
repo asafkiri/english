@@ -16,7 +16,7 @@ const tracks = {
   office09: () => import('./office09.mjs'),
   panels09: () => import('./panels09.mjs'),
   station: () => import('./station.mjs?v=4').then(m => m.station()),
-  lighting: () => import('./lighting.mjs'),
+  lighting: () => import('./lighting.mjs?v=shop26b'),
   protection: () => import('./protection.mjs'),
   powerfactor: () => import('./powerfactor.mjs'),
   compensation: () => import('./compensation.mjs?v=2'),

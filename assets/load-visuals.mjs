@@ -232,7 +232,8 @@ function lighting(v,eq){
     return svg(207,'חלוקה לתאים והארה במבט על',
       rect(30,28,270,150,blue,.06)+p('M30 28H300V178H30Z',blue,2)+t(165,19,nx*distance+' m',blue)+'<g transform="translate(21 103) rotate(-90)">'+t(0,0,ny*distance+' m',blue)+'</g>'
       +seq(n,i=>{
-        const x=30+(i%nx)*30,y=28+Math.floor(i/nx)*30,phase=i%3;
+        const col=i%nx,row=Math.floor(i/nx);
+        const x=30+col*30,y=28+row*30,phase=(col+row)%3;
         const c=circuits?first&&phase!==0?grey:phases[phase]:green;
         return p('M'+x+' '+y+'h30v30h-30Z',grey,.6)
           +(v==='cell'?rect(x,y,30,30,green,.35):circuits?dot(x+15,y+15,c,11)+t(x+15,y+20,phase+1,'var(--surface)',14):dot(x+15,y+15,c,5));

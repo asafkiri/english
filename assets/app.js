@@ -416,8 +416,8 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=70')).guide(article,n,season,term,Number(year),id);
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=50');
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=shop26b')).guide(article,n,season,term,Number(year),id);
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=shop26b');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;
   }
@@ -680,7 +680,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=hall26b');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=shop26b');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -773,11 +773,11 @@
           const openIntro = intro?.dataset.lightingIntro === 'outdoor'
             ? (await import('./outdoor-intro.mjs?v=1')).openOutdoorIntro
             : intro?.hasAttribute('data-lighting-intro')
-            ? (await import('./lighting-intro.mjs?v=1')).openLightingIntro
+            ? (await import('./lighting-intro.mjs?v=shop26b')).openLightingIntro
             : intro?.hasAttribute('data-demand-intro')
             ? (await import('./demand-intro.mjs?v=1')).openDemandIntro
             : intro?.hasAttribute('data-load-intro')
-            ? (await import('./load-intro.mjs?v=cold1')).openLoadIntro
+            ? (await import('./load-intro.mjs?v=shop26b')).openLoadIntro
             : intro?.hasAttribute('data-power-factor-intro')
             ? (await import('./power-factor-intro.mjs?v=1')).openPowerFactorIntro
             : intro?.hasAttribute('data-energy-intro')
@@ -1495,7 +1495,9 @@
     // is shown in full under them for the part that is on
     return [].concat(lesson.audio).map((p, i) => typeof p === 'string'
       ? { label: `חלק ${i + 1}`, title: '', file: audioUrl(p) }
-      : { label: p.label || `חלק ${i + 1}`, title: p.title || '', file: audioUrl(p.file), art: lesson.illustrations?.[i], question: p.question, revision: p.revision });
+      : { label: p.label || `חלק ${i + 1}`, title: p.title || '',
+          file: audioUrl(p.question && p.revision ? p.file + '?v=' + p.revision : p.file),
+          art: lesson.illustrations?.[i], question: p.question, revision: p.revision });
   }
   function podcastHtml(parts, id = "podcast", title = "פודקאסט השיעור") {
     const series = parts.some(part => part.question);
@@ -1549,7 +1551,7 @@
       drawing = null;
       panel.textContent = 'טוען את ההמחשה…';
       try {
-        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=29');
+        const { mount, timeline, locate } = await import('./podcast/player.mjs?v=shop26b');
         if (revision !== request) return;
         const active = parts[part];
         if (active.question) {
@@ -1754,7 +1756,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=hall26b').then(m => m.examCatalog())
+    return import('./exams.mjs?v=shop26b').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1934,7 +1936,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=hall26b').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=shop26b').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;

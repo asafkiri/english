@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const json=name=>JSON.parse(readFileSync(new URL('../content/'+name+'.json',import.meta.url)));
 const bank=json('exams/2026/spring-b'),catalog=json('catalog').examLessons;
-for(const [n,name,end] of [[2,'coil',1063.45],[3,'taps',834.76],[4,'breakers',1044.36],[5,'short',1108.40],[6,'light',1148.16],[7,'saving',1342.35],[8,'switching',960.01]]){
+for(const [n,name,end] of [[2,'coil',1063.45],[3,'taps',834.76],[4,'breakers',1044.36],[5,'short',1108.40],[6,'light',1124.772],[7,'saving',1342.35],[8,'switching',960.01]]){
  test('Spring B 2026 · '+name,async()=>{
   const {rows,sections,marks,sizes,draw}=await import('../assets/podcast/s26/'+name+'.mjs');
   assert.equal(catalog.filter(i=>i.id==='2026-spring-b-'+n).length,1);
@@ -103,4 +103,35 @@ test('Spring B Q7 keeps precision across all three loads and both power factors'
  for(const x of [cost,yearly,yearly*.6,cost/(yearly*.6),threshold,threshold*.85,threshold*.92])
   assert.ok(solution.includes(x.toFixed(2)),x);
  assert.ok(solution.includes('06:00')&&solution.includes('18:00'));
+});
+
+test('Spring B Q6 · the recorded solution follows the printed equations through the panel checks',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const {originalLines,rows}=await import('../assets/podcast/s26/light.mjs');
+ const id='2026-spring-b-6';
+ const {solution}=bank.find(q=>q.number===6);
+ const lines=Array.from(solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+ const seen=new Set(),at=t=>rows.findLast(r=>r[0]<=t);
+ assert.equal(new Set(rows.map(r=>r[1])).size,rows.length);
+ assert.equal(catalog.find(item=>item.id===id).revision,2);
+ for(const [,key,,,f,page] of rows){
+  const ref=bookletStep(id,key);
+  if(!ref){
+   if(/^\d+(:\d+)?$/.test(f))assert.ok(!originalLines.has(parseInt(f,10)),key);
+   continue;
+  }
+  const index=lines.indexOf(ref.tex);
+  assert.equal(Number(page),ref.page);
+  assert.ok(originalLines.has(index),key);
+  if(/^\d+(:\d+)?$/.test(f)&&originalLines.has(parseInt(f,10)))assert.equal(index,parseInt(f,10),key);
+  seen.add(index);
+ }
+ assert.deepEqual(seen,originalLines);
+ assert.equal(seen.size,10);
+ for(const [t,key,page] of [[378,378],[421.5,427,18],[527,534,18],[533,542,18],[553,558,18],
+  [559,563,18],[599,608,19],[612,623,19],[620,630,19],[694,707,19],[829,847,3],[922,943,20],[934,950,3]]){
+  const [,phase]=at(t);
+  assert.equal(phase,key);
+  assert.equal(bookletStep(id,phase)?.page,page);
+ }
 });
