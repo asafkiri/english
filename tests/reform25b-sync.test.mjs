@@ -51,15 +51,15 @@ test('97162 אביב ב׳ • עקומות ושתי עכבות בנתיב התק
 });
 test('97162 אביב ב׳ • משולש ההספק נבנה לפני חשיפת התוצאה',async()=>{
  const ring=await lesson(2), tap=await lesson(3);
- for(const frame of [ring.frame(171),tap.frame(212)]){
+ for(const frame of [ring.frame(171),tap.frame(210)]){
   assert.match(frame,/P · kW/);
   assert.match(frame,/Q · kvar/);
   assert.match(frame,/S · kVA/);
   assert.doesNotMatch(frame,/350 m|1017\.88/);
  }
- assert.equal(tap.at(355)[4],'8');
- assert.doesNotMatch(tap.frame(355),/1017\.88/);
- assert.match(tap.frame(360),/1017\.88/);
+ assert.equal(tap.at(316)[4],'8');
+ assert.doesNotMatch(tap.frame(316),/1017\.88/);
+ assert.match(tap.frame(323),/1017\.88/);
 });
 test('97162 אביב ב׳ • מפרידים את הפיצוי הנדרש מהדירוג הנקוב',async()=>{
  const {frame,at}=await lesson(6);
@@ -103,4 +103,49 @@ test('97162 אביב ב׳ • החתכים בטבעת נחשפים עם הקרי
  }
  assert.doesNotMatch(bookletStep('2025-spring-b-reform-2','steady').tex,/1\.1/);
  assert.match(bookletStep('2025-spring-b-reform-2','max').tex,/1\.1/);
+});
+
+test('97162 אביב ב׳ • דרגות השנאי לפי סדר ההקלטה הערוכה',async()=>{
+ const {rows,at,frame}=await lesson(3);
+ assert.doesNotMatch(rows.map(r=>r.slice(1).join(' ')).join(' '),/411\.35|תיקון לקריינות/);
+ for(const [second,id] of [[349,'r'],[403,'zt'],[429,'xResult'],[484,'dropTotal'],[571,'oneIdle'],[573,'one'],[582,'twoIdle'],[590,'nameplate'],[597,'two'],[571,'oneIdle']]){
+  assert.equal(at(second)[1],id);
+ }
+ assert.match(frame(571),/410\.26 V/);
+ assert.doesNotMatch(frame(571),/392\.96 V|403\.75 V/);
+ assert.match(frame(573),/392\.96 V/);
+ assert.match(frame(590),/20\.9 kV/);
+ assert.doesNotMatch(frame(590),/403\.75 V/);
+ assert.match(frame(597),/403\.75 V/);
+ assert.equal(bookletStep('2025-spring-b-reform-3','oneIdle').page,21);
+});
+test('97162 אביב ב׳ • מתמיד במתח נקוב, מתמיד מרבי ומעבר ללוח 1',async()=>{
+ const {at,frame}=await lesson(3);
+ const book=id=>bookletStep('2025-spring-b-reform-3',id);
+ assert.equal(at(612)[1],'b');
+ assert.match(at(612)[2],/מתמיד/);
+ assert.doesNotMatch(frame(777),/18\.56 kA/);
+ assert.match(frame(784),/18\.56 kA/);
+ assert.doesNotMatch(frame(784),/16\.88 kA/);
+ assert.match(frame(794),/18\.56 kA.*16\.88 kA/);
+ assert.equal(book('nominal').page,11);
+ assert.doesNotMatch(book('nominal').tex,/1\.1/);
+ assert.match(book('max').tex,/1\.1/);
+ assert.match(book('result').tex,/1\.1/);
+ assert.doesNotMatch(frame(868),/11\.50 kA/);
+ assert.match(frame(873),/11\.50 kA/);
+ assert.match(frame(794),/16\.88 kA/);
+});
+test('97162 אביב ב׳ • המרווח מקצה המגירה ורציפות המוליכים בהחלפה',async()=>{
+ const {at,frame}=await lesson(3);
+ assert.match(frame(925),/0\.80 m.*1\.00 m/);
+ assert.doesNotMatch(frame(939),/0\.60 m/);
+ assert.match(frame(947),/0\.60 m/);
+ assert.match(frame(987),/PEN.*TN-C-S/);
+ assert.match(frame(1012),/TN-S/);
+ for(const t of [1029,1038,1044]){
+  assert.match(frame(t),/>N<.*>PE</);
+ }
+ assert.equal(at(1038)[1],'move');
+ assert.match(frame(1044),/3 קטבים/);
 });

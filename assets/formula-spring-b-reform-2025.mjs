@@ -19,7 +19,6 @@ export function reformProofs({register, book, rules, card, step, phase, current,
   ], phase);
 
   add([
-    [3, r`I_n=\frac{S_n}{\sqrt3\,U_n}`],
     [7, r`S_n=\sqrt3\,U_L I_n\quad\Rightarrow\quad I_n=\frac{S_n}{\sqrt3\,U_L}`],
     [9, r`I_n=\frac{S_n}{\sqrt3\,U}=\frac{1\,600\,000}{\sqrt3\cdot400}`]
   ], current);
@@ -323,6 +322,85 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       "משתמשים באותה יחידה לשני הרכיבים ומקבלים את הגודל שייכנס למכנה בחוק אוהם.",
       r`|Z_k|=\sqrt{R_k^2+X_k^2}\approx0.020106\,\Omega`)));
 
+  // 97162 · שאלה 3. מתח היעד נמדד בהדקי השנאי, והקצר בנקודה A נמצא אחרי הקו המשותף.
+  add([
+    [3, r`\begin{gathered}S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ\\P=S\cos\varphi,\qquad Q=S\sin\varphi\end{gathered}`],
+    [3, r`\begin{gathered}\frac{Q}{P}=\frac{\sin\varphi}{\cos\varphi}=\tan\varphi\\Q=P\tan\varphi,\quad\varphi=\cos^{-1}(\mathrm{PF})\end{gathered}`]
+  ], card(book + "6 · הקשר בין ההספקים למקדם ההספק",
+    step("מזהים את גודל ההספק המדומה",
+      "החלק שלפני סימן הזווית הוא גודל ההספק המדומה. כופלים אותו בקוסינוס לקבלת הרכיב הפעיל ובסינוס לקבלת הרכיב התגובתי.",
+      r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
+      r`P=S\cos\varphi,\qquad Q=S\sin\varphi`) +
+    step("מה עושים כשנתון ההספק הפעיל?",
+      "בלוח 2 מחלקים את הרכיב התגובתי ברכיב הפעיל. ההספק המדומה מצטמצם ונשאר טנגנס הזווית. כופלים בהספק הפעיל ומוצאים את ההספק התגובתי.",
+      r`\frac{Q}{P}=\frac{S\sin\varphi}{S\cos\varphi}=\tan\varphi`,
+      r`Q_2=406\tan(\cos^{-1}0.95)\approx133.45\,\mathrm{kvar}`)));
+
+  add([
+    [3, r`\begin{gathered}I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}\\I_n=\frac{S_n}{\sqrt3\,U_n}\end{gathered}`]
+  ], card(book + "20 · זרם קו בעומס תלת־מופעי מאוזן",
+    step("מתי משתמשים בהספק המדומה?",
+      "לוחית השנאי מציינת הספק מדומה. בוחרים בשבר הימני, שבו אין צורך במקדם ההספק.",
+      peak) +
+    step("מהו הזרם בניסוי הקצר?",
+      "עובדים בנקודה הנקובה של השנאי. מציבים מיליון וולט־אמפר ומתח קווי של 400 וולט. הזרם שיתקבל משמש לבדיקת העכבה.",
+      r`I_n=\frac{S_n}{\sqrt3\cdot U_n}`,
+      r`I_n=\frac{10^6}{\sqrt3\cdot400}\approx1443.38\,\mathrm A`)));
+
+  add([
+    [3, r`\begin{gathered}Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}\\Z_T=\frac{7.5\cdot400^2}{100\cdot10^6}\end{gathered}`]
+  ], card(book + "12 · גודל עכבת השנאי במתח הנמוך",
+    step("מה מציבים במונה?",
+      "בוחרים את המתח הקווי הנקוב בצד הנמוך ומעלים אותו בריבוע. מתח הקצר מופיע באחוזים ולכן מחלקים במאה פעם אחת.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
+      r`Z_T=\frac{7.5\cdot400^2}{100\cdot10^6}=0.012\,\Omega`) +
+    step("בודקים בחוק אוהם",
+      "בניסוי קצר מתח קווי של 30 וולט יוצר את הזרם הנקוב. במעגל השקול למופע מחלקים את מתח המופע בזרם.",
+      r`Z_T=\frac{U_{k,ph}}{I_n}=\frac{30/\sqrt3}{10^6/(\sqrt3\cdot400)}`,
+      r`Z_T=0.012\,\Omega`)));
+
+  add([
+    [3, r`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`],
+    [3, r`R_T=\frac{14700\cdot400^2}{(10^6)^2}`]
+  ], card(book + "12 · התנגדות השנאי מהפסדי הנחושת",
+    step("באילו יחידות מציבים?",
+      "ממירים את הפסדי הנחושת בזרם הנקוב לוואטים ואת ההספק המדומה הנקוב לוולט־אמפר. במכנה מעלים את כל ההספק בריבוע.",
+      r`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`,
+      r`R_T=\frac{14700\cdot400^2}{(10^6)^2}=0.002352\,\Omega`) +
+    step("בודקים בעזרת הזרם הנקוב",
+      "הפסדי הנחושת שייכים לשלושת המופעים יחד. סכום ההפסדים המחושב מחזיר את הנתון מהשאלה.",
+      r`\Delta P_{cu}=3I_n^2R_T`,
+      r`3\left(\frac{10^6}{\sqrt3\cdot400}\right)^2\cdot0.002352=14700\,\mathrm W`)));
+
+  add([
+    [3, r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`],
+    [3, r`\begin{gathered}X_A\approx0.000457143\\{}+0.011767247+0.00120\end{gathered}`],
+    [3, r`Z_1\approx\sqrt{0.004692^2+0.02158439^2}`]
+  ], card(book + "12–13 · משולש העכבה ועכבות בטור",
+    step("איך מוצאים את היגב השנאי?",
+      "ההתנגדות וההיגב הם ניצבי משולש העכבה. כאשר ידועים היתר וההתנגדות מחסרים את ריבוע ההתנגדות מריבוע היתר ומוציאים שורש חיובי, כי ההיגב השראתי." + impedance,
+      r`Z_{TR}=R_{TR}+jX_{TR}`,
+      r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,
+      r`X_{TR}=\sqrt{0.012^2-0.002352^2}\approx0.011767247\,\Omega`) +
+    step("איך מגיעים מהשנאי ללוח?",
+      "בנקודה A מחברים בטור את היגבי הרשת, השנאי והקו המשותף. כדי להגיע ללוח 1 מוסיפים את ההיגב של 68 מטרי הקו שלו. רק אחרי חיבור הרכיבים מחשבים את הגודל.",
+      r`X_A=X_s+X_{TR}+X_0\approx0.01342439\,\Omega`,
+      r`X_1=X_A+0.068\cdot0.12\approx0.02158439\,\Omega`,
+      r`Z_1=\sqrt{R_1^2+X_1^2}\approx0.022088475\,\Omega`)));
+
+  add([
+    [3, r`U_{k,LL}=\frac{7.5}{100}\cdot400=30\ \mathrm V`],
+    [3, r`U_{k,ph}=\frac{30}{\sqrt3}\approx17.32\ \mathrm V`]
+  ], card(book + "3, 12 · בדיקת עכבת השנאי באמצעות מתח הקצר",
+    step("לאיזה מתח מתייחס האחוז?",
+      "המתח הקווי בניסוי הקצר הוא 7.5 אחוזים ממתח הקו הנקוב. כדי לקבל וולטים מחלקים את האחוז במאה וכופלים במתח הנקוב בצד הנמוך.",
+      r`U_{k,LL}=\frac{U_{k\%}}{100}\cdot U_n`,
+      r`U_{k,LL}=\frac{7.5}{100}\cdot400=30\ \mathrm V`) +
+    step("מהו מתח המופע?",
+      "בכוכב סימטרי מחלקים את המתח בין המופעים בשורש שלוש. זה המתח שיחולק בזרם הנקוב לבדיקת גודל העכבה.",
+      r`U_{line}=\sqrt3\cdot U_{ph}`,
+      r`U_{k,ph}=\frac{30}{\sqrt3}\approx17.32\ \mathrm V`)));
+
   add([
     [3, r`P=312.80+406+216.75`],
     [3, r`Q\approx133.25+133.45+134.33`],
@@ -340,27 +418,29 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`|\underline S|=\sqrt{P^2+Q^2}`)));
 
   add([
-    [3, r`\Delta U_T\simeq\frac{PR_T+QX_T}{U_2}`]
-  ], card(book + "21 · ויסות מתח בשנאי, בשילוב הגדרות ההספק בעמ׳ 3, 6",
-    step("מפרידים בין התנגדות להיגב",
-      "בקירוב למפל מתח קווי מצרפים את רכיבי המפל בכיוון המתח. הזרם והעכבות מיוחסים לצד המשני.",
-      r`\Delta U_T\simeq\sqrt3 I(R_T\cos\varphi+X_T\sin\varphi)`) +
-    step("מזהים שני הספקים",
-      "מחלקים כל אחת מהגדרות ההספק במתח הקווי. כך אפשר להשתמש ישירות בסכומי העומסים.",
-      r`\sqrt3 I\cos\varphi=P/U_2`,
-      r`\sqrt3 I\sin\varphi=Q/U_2`) +
+    [3, r`\begin{gathered}\Delta U_{TR}=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\{}=\sqrt3\cdot I\cdot(R_{TR}\cdot\cos(\varphi)+X_{TR}\cdot\sin(\varphi))\end{gathered}`]
+  ], card(book + "21 · מפל המתח בשנאי",
+    step("איזו צורה מתאימה לנתונים?",
+      "בשורה הראשונה משתמשים בהספקים. בשורה השנייה משתמשים בזרם ובזווית. כבר חישבנו את ההספק הפעיל ואת ההספק התגובתי הכולל ולכן מציבים בשורה הראשונה.",
+      r`\begin{gathered}\Delta U_{TR}=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\{}=\sqrt3\cdot I\cdot(R_{TR}\cdot\cos(\varphi)+X_{TR}\cdot\sin(\varphi))\end{gathered}`) +
     step("מציבים בוואט ובוואר",
-      "במכנה משתמשים בקירוב במתח היעד. המפל מחושב עד הדקי השנאי, לפני הקו היוצא.",
-      r`\Delta U_T\simeq\frac{PR_T+QX_T}{U_2}\approx17.30\,V`)));
+      "המפל מחושב עד הדקי השנאי, לפני הקו היוצא. במכנה מציבים את מתח היעד. שומרים במחשבון את הערכים לפני עיגול.",
+      r`\Delta U_{TR}\approx\frac{\begin{gathered}935550\cdot0.002352\\{}+401027.57\cdot0.011767247\end{gathered}}{400}`,
+      r`\Delta U_{TR}\approx17.30\,\mathrm V`)));
 
   add([
     [3, r`U_{20,\rm target}\approx400+17.30=417.30\ \mathrm V`],
-    [3, r`K_n=\frac{22000(1+0.025n)}{400}`],
+    [3, r`\begin{gathered}K=\frac{U_1}{U_2}=\frac{22000}{400}=55\\K_x=\frac{U_1\cdot(1\pm\frac{n\cdot a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}\\K_x=\frac{22000}{400+17.30}\approx52.72\\K_n=\frac{22000(1+0.025n)}{400}\end{gathered}`],
     [3, r`U_{20}=\frac{22000}{K_n}=\frac{400}{1+0.025n}`],
     [3, r`U_{2,\rm load}\approx U_{20}-17.30`],
     [3, r`U_{2,(-2)}\approx\frac{400}{1-2\cdot0.025}-17.30`],
     [3, r`U_{1,\rm tap}=22(1-2\cdot0.025)=20.9\ \mathrm{kV}`]
   ], card(book + "21 · בחירת דרגת השנאה לפי נתוני שאלה 3",
+    step("מוצאים את יחס ההשנאה הרצוי",
+      "היחס הנקוב הוא 55. בעומס יש לפצות על המפל באמצעות יחס קטן יותר. מחלקים את מתח הכניסה במתח הרצוי בתוספת המפל.",
+      r`K=\frac{U_1}{U_2}=\frac{22000}{400}=55`,
+      r`K_x=\frac{U_1\cdot(1\pm\frac{n\cdot a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`,
+      r`K_x=\frac{22000}{400+17.30}\approx52.72`) +
     step("מתחילים מהמתח שרוצים בעומס",
       "המפל בשנאי מוריד כ־17.30 וולט. כדי לקבל 400 וולט בעומס צריך להתחיל במתח גבוה יותר בריקם.",
       r`U_{2,\rm load}\simeq U_{20}-\Delta U_T`,
@@ -380,24 +460,32 @@ export function reformProofs({register, book, rules, card, step, phase, current,
 
   add([
     [3, r`X_s=\frac{U_n^2}{S_k}=\frac{400^2}{350\cdot10^6}`]
-  ], card(book + "11–13 · הספק קצר ושיקוף עכבת הרשת",
+  ], card(book + "12–13 · הספק קצר ושיקוף עכבת הרשת",
+    step("מחשבים ישירות לפי עמ׳ 12",
+      "בנוסחת היגב ההזנה מציבים את מתח הצד המשני בוולט ואת הספק הקצר בוולט־אמפר. מתקבל היגב באוהם, מיוחס כבר לצד הנמוך.",
+      r`X_s=\frac{U_n^2}{S_k}`,
+      r`X_s=\frac{400^2}{350\cdot10^6}\approx0.000457143\,\Omega`) +
     step("מתחילים בצד הרשת",
       "מוצאים זרם מהספק הקצר ואז מחלקים מתח מופעי בזרם. בקירוב הרשת השראתית. שורשי השלוש מצטמצמים.",
+      r`S_K=\sqrt3\cdot U_K\cdot I_K`,
       r`I_k=\frac{S_k}{\sqrt3 U_H}`,
       r`X_H\simeq\frac{U_H/\sqrt3}{I_k}=\frac{U_H^2}{S_k}`) +
     step("למה מציבים 400 וולט?",
       "כדי לחבר עם עכבת השנאי בצד הנמוך משקפים ביחס המתחים בריבוע. מתח הצד הגבוה מצטמצם. ממירים מגה־וולט־אמפר לוולט־אמפר.",
+      r`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`,
       r`X_s=X_H\left(\frac{U_L}{U_H}\right)^2=\frac{U_L^2}{S_k}`,
-      r`X_s=\frac{400^2}{350\cdot10^6}\approx0.000457\,\Omega`)));
+      r`X_s=\frac{400^2}{350\cdot10^6}\approx0.000457143\,\Omega`)));
 
   add([
-    [3, r`\underline Z_0=L_0(r_0+jx_0)`],
+    [3, r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\\\underline Z_0=L_0(r_0+jx_0)\end{gathered}`],
     [3, r`\underline Z_1=\underline Z_A+0.068(0.03+j0.12)`],
     [3, r`R_1=0.002652+0.068\cdot0.03`],
-    [3, r`X_1=0.013424+0.068\cdot0.12`]
+    [3, r`X_1\approx0.01342439+0.068\cdot0.12`]
   ], card(book + "13 · עכבת קו ליחידת אורך וחיבור בטור",
     step("מתאימים את האורך",
       "שני רכיבי העכבה נתונים לקילומטר. מחלקים את המטרים באלף וכופלים כל רכיב באורך הקטע.",
+      r`Z_l=R_l+jX_l`,
+      r`R_l=r_0\cdot l,\quad X_l=x_0\cdot l`,
       r`\underline Z_{\rm line}=L_{\rm km}(r+jx)`,
       r`\underline Z_0=0.010(0.03+j0.12)\,\Omega`) +
     step("עד היכן מגיעים?",
@@ -406,19 +494,34 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`X_1=X_A+0.068\cdot0.12`)));
 
   add([
-    [3, r`R_1/X_1=0.004692/0.021584\approx0.217`],
+    [3, r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`]
+  ], card(book + "11 · קצר תלת־מופעי מתמיד וזרם קצר מרבי",
+    step("איזה מתח מציבים בנקודה A?",
+      "מתמיד מתאר את הזרם לאחר דעיכת הרכיב החולף. במתח הנקוב משתמשים בשורת הקצר התלת־מופעי. את גודל העכבה מציבים באוהם.",
+      r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,
+      r`I_{K3ph,A}=\frac{400}{\sqrt3\cdot0.013683835}\approx16.88\,\mathrm{kA}`) +
+    step("מה משתנה בחישוב המרבי?",
+      "לפי שיטת הקורס משתמשים במקדם המתח פעם אחת במונה. בסעיף ג׳ מבקשים במפורש ערך מרבי. ללוח 1 מוסיפים את עכבת קו היציאה, ולכן הזרם קטן.",
+      r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,
+      r`I_{k\max,A}=\frac{1.1\cdot400}{\sqrt3\cdot0.013683835}\approx18.56\,\mathrm{kA}`,
+      r`I_{k\max,1}=\frac{1.1\cdot400}{\sqrt3\cdot0.022088475}\approx11.50\,\mathrm{kA}`)));
+
+  add([
+    [3, r`\frac{R_1}{X_1}\approx\frac{0.004692}{0.02158439}\approx0.217`],
     [3, r`K\approx1.5-\frac{0.217-0.20}{0.30-0.20}\cdot0.1\approx1.48`],
-    [3, r`i_{\rm shock}=\sqrt2\,K I_{k3,\max}`]
+    [3, r`\begin{gathered}I_{K\Sigma}=I_k+I_{st}\\I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}\\i_{\rm shock}=\sqrt2\,K I_{k3,\max}\end{gathered}`]
   ], card(book + "13 · טבלת מקדם ההלם מתחת לגרף ונוסחת זרם ההלם",
     step("מה מחפשים בטבלה?",
       "מחלקים את ההתנגדות הכוללת בהיגב הכולל עד אותה נקודת קצר. היחס נמצא בין שתי עמודות. כשעוברים מ־0.20 ל־0.30 המקדם יורד מ־1.5 ל־1.4.",
-      r`R_1/X_1=0.004692/0.021584\approx0.217`) +
+      r`\frac{R_1}{X_1}\approx\frac{0.004692}{0.02158439}\approx0.217`) +
     step("כמה מהדרך עברנו?",
       "מחלקים את המרחק מהערך התחתון ברוחב המרווח. עברנו כ־17 אחוז מהדרך ולכן מחסרים כ־17 אחוז מהירידה במקדם. זו אינטרפולציה ליניארית.",
       r`t=\frac{0.217-0.20}{0.30-0.20}=0.17`,
       r`K\simeq1.5+t(1.4-1.5)\approx1.48`) +
     step("עוברים מערך אפקטיבי לשיא",
       "שורש שתיים נותן את שיא הרכיב הסינוסי. מקדם ההלם מביא בחשבון את הרכיב החולף. מתחילים בזרם המרבי שכבר כולל את מקדם המתח.",
+      r`I_{K\Sigma}=I_k+I_{st},\qquad I_{st}=0`,
+      r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,
       r`i_{\rm shock}=\sqrt2\,K I_{k3,\max}\approx24.1\,\mathrm{kA}`)));
 
   // 97162 · שאלה 4. כל קו מסוגל לשאת את הביקוש. שלושת הכבלים שבתוכו חולקים את הזרם.
