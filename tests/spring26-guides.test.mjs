@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const json=name=>JSON.parse(readFileSync(new URL('../content/'+name+'.json',import.meta.url)));
 const bank=json('exams/2026/spring-b'),catalog=json('catalog').examLessons;
-for(const [n,name,end] of [[2,'coil',1063.45],[3,'taps',834.76],[4,'breakers',1044.36],[5,'short',1108.40],[6,'light',1148.16],[7,'saving',1291.96],[8,'switching',960.01]]){
+for(const [n,name,end] of [[2,'coil',1063.45],[3,'taps',834.76],[4,'breakers',1044.36],[5,'short',1108.40],[6,'light',1148.16],[7,'saving',1342.35],[8,'switching',960.01]]){
  test('Spring B 2026 · '+name,async()=>{
   const {rows,sections,marks,sizes,draw}=await import('../assets/podcast/s26/'+name+'.mjs');
   assert.equal(catalog.filter(i=>i.id==='2026-spring-b-'+n).length,1);
@@ -64,14 +64,20 @@ test('Spring B Q7 uses the booklet before substitution, including after a seek',
  }
  const beta=String.raw`\beta=\sqrt{\frac{N\cdot(N+1)\cdot\Delta P_{fe}}{\Delta P_{cun}}}`;
  assert.ok(solution.indexOf(beta)>0&&solution.indexOf(beta)<solution.indexOf('0.53452'));
- for(const t of [982,988,1001]){
-  const [,phase,title]=at(t);
-  assert.match(title,/תיקון/);
+ assert.equal(catalog.find(item=>item.id===id).revision,2);
+ assert.ok(rows.length>250);
+ assert.equal(new Set(rows.map(row=>row[1])).size,rows.length);
+ assert.ok(rows.every(row=>!row[2].includes('תיקון')));
+ for(const t of [1100,1107,1124]){
+  const [,phase]=at(t);
   assert.deepEqual([bookletStep(id,phase).page,bookletStep(id,phase).tex],[21,beta]);
  }
- assert.ok(lines[at(982)[4]].includes('1\\cdot(1+1)\\cdot2'));
- assert.ok(lines[at(988)[4]].includes('0.53452'));
- assert.equal(bookletStep(id,at(834)[1]).page,17);
+ assert.ok(lines[at(1100)[4]].includes('1\\cdot(1+1)\\cdot2'));
+ assert.ok(lines[at(1107)[4]].includes('0.53452'));
+ assert.ok(lines[at(1124)[4]].includes('855.24'));
+ for(const [t,page] of [[297,20],[530,16],[560,17],[608,6],[627,9],[700,20],[853,16],[903,16],[940,17],[1191,24],[1228,6]]){
+  assert.equal(bookletStep(id,at(t)[1])?.page,page,'booklet page at '+t);
+ }
  assert.ok(solution.indexOf('C_{Qn}=b')<solution.indexOf('C_{Wn}=C_{Qn}'));
  assert.ok(solution.indexOf('C_{Wn}=C_{Qn}')<solution.indexOf('n\\approx\\frac{30999.38}'));
  assert.doesNotMatch(solution,/0\.37\b|7\\beta\^2=2|T=\\frac\{C_0\}/);
