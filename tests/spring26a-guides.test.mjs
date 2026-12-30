@@ -5,7 +5,9 @@ import katex from '../assets/katex/katex.min.js';
 const file=p=>new URL('../'+p,import.meta.url);
 const bank=JSON.parse(readFileSync(file('content/exams/2026/spring-a.json')));
 const catalog=JSON.parse(readFileSync(file('content/catalog.json')));
-for(const [n,name,end] of [[1,'road-a',1930.69],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',954.39],[6,'short-a',1110.657],[7,'kelvin-a',1560.636],[8,'regulations-a',1178.296]]){
+const kelvinSeconds=1533.863;
+const kelvinLines=Array.from(bank[6].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+for(const [n,name,end] of [[1,'road-a',1930.69],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',954.39],[6,'short-a',1110.657],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1178.296]]){
  test('Spring A 2026 · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-spring-a-'+n).length,1);
@@ -73,12 +75,17 @@ test('Spring A questions 3–6 · independent numeric checkpoints',()=>{
 test('Spring A questions 7–8 · independent numeric checkpoints',()=>{
  const hours=[6*312,9*312,9*312,24*52],S=[3,10,1.5,.5],I=10000/(Math.sqrt(3)*24);
  assert.equal(hours.reduce((a,b)=>a+b),8736);
- const T=hours.reduce((v,h,i)=>v+h*(S[i]/10)**2,0),W=hours.reduce((v,h,i)=>v+h*S[i],0);
+ const sumSquares=hours.reduce((v,h,i)=>v+S[i]**2*h,0),W=hours.reduce((v,h,i)=>v+S[i]*h,0);
+ const T=sumSquares/Math.max(...S)**2;
+ assert.equal(sumSquares,304278);
  assert.equal(T.toFixed(2),'3042.78');
- const A=Math.sqrt(3*I**2*T*.64/(34*.13*1050));
+ const A=Math.sqrt(3*I**2*100*(1/34)*T*.64/(13*1050));
  assert.equal(A.toFixed(1),'269.9');
  assert.equal((I/A).toFixed(3),'0.891');
  assert.equal(W,38532);assert.equal(W*1000*.64,24660480);assert.equal(W/10,3853.2);
+ const written=kelvinLines.join('\n');
+ for(const value of [I.toFixed(2),T.toFixed(2),A.toFixed(2),(I/A).toFixed(3),W,W*1000*.64,W/10,15*1050])
+  assert.ok(written.includes(String(value)),String(value));
  assert.equal(15*1050*(300-240),945000);
  const min=5000*Math.sqrt(3)/76;
  assert.equal(min.toFixed(2),'113.95');
@@ -131,5 +138,68 @@ test('Road lighting · revised audio, reference lines, minimum and neutral proje
   },0));
   assert.equal(drop.indexOf(Math.max(...drop)),19);
   assert.equal((drop[19]*100/U).toFixed(2),pct);
+ }
+});
+
+test('Spring A Q7 · the player uses the full printed equations from the written solution',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const {rows,originalLines}=await import('../assets/podcast/s26/kelvin-a.mjs');
+ const id='2026-spring-a-7',r=String.raw;
+ const printed=[
+  ['current',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`],
+  ['equivalent',20,r`T_{\max}=\frac{\sum I_i^2\cdot t_i}{I_{\max}^2}=\frac{\sum S_i^2\cdot t_i}{S_{\max}^2}`],
+  ['kelvin-calc',20,r`A=\sqrt{\frac{3\cdot I_{\max}^2\cdot100\cdot\rho\cdot T_{\max}\cdot M}{K\%\cdot x}}`],
+  ['density',20,r`j_{ec}=\frac{I_{\max}}{A}`],
+  ['active',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`],
+  ['tv',20,r`T_V=\frac{W_{ya}}{P_{\max}}`],
+  ['loss-square',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`],
+  ['energy-day',20,r`W_{ya}=\sum P_i\cdot t_i`],
+  ['rho',6,r`\rho_{AL}=34^{-1}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`]
+ ];
+ for(const [phase,page,tex] of printed){
+  assert.ok(rows.some(row=>row[1]===phase),phase);
+  const ref=bookletStep(id,phase);
+  assert.equal(ref?.page,page,phase);
+  assert.equal(ref.tex,tex,phase);
+  assert.ok(originalLines.has(kelvinLines.indexOf(tex)),tex);
+ }
+ for(const [,phase,title,caption,source,page] of rows){
+  assert.doesNotMatch([title,caption,source].join(' '),/\b0\.13\b/,phase);
+  const ref=bookletStep(id,phase);
+  if(!ref)continue;
+  assert.equal(Number(page?.page??page),ref.page,phase);
+  assert.ok(kelvinLines.includes(ref.tex),phase);
+  assert.doesNotMatch(ref.detail,/\b0\.13\b/);
+  if(!source)continue;
+  assert.match(source,/^\d+(:\d+)?$/,phase);
+  const index=Number(source.split(':')[0]);
+  if(originalLines.has(index))assert.equal(kelvinLines[index],ref.tex,phase);
+ }
+});
+
+test('Spring A Q7 · Kelvin result and section transitions follow the edited recording',async()=>{
+ const {rows,draw}=await import('../assets/podcast/s26/kelvin-a.mjs');
+ const id='2026-spring-a-7',at=t=>rows.findLast(row=>row[0]<=t);
+ assert.equal(catalog.examLessons.find(e=>e.id===id).revision,3);
+ const mp4=readFileSync(file('audio/exams/'+id+'.m4a'));
+ const header=mp4.indexOf('mvhd');
+ assert.ok(header>0&&header<mp4.indexOf('mdat'));
+ const seconds=mp4.readUInt32BE(header+20)/mp4.readUInt32BE(header+16);
+ assert.ok(Math.abs(seconds-kelvinSeconds)<.05);
+ assert.equal(at(443.2)[1],'hours-total');
+ assert.equal(at(525.3)[1],'kelvin-min');
+ const frame=t=>{
+  const [,key,title,caption,source]=at(t);
+  const [lo,hi=lo]=source?source.split(':').map(Number):[];
+  const math=Number.isInteger(lo)?kelvinLines.slice(lo,hi+1).join(''):source;
+  return [title,caption,math,draw(key,60,['paper.webp'])].join(' ');
+ };
+ assert.doesNotMatch(frame(922.6),/269\.9/);
+ assert.match(frame(922.8),/269\.9/);
+ assert.doesNotMatch(frame(922.8),/0\.891/);
+ // The four cuts shift the peak utilisation time, installation cost and closing cues.
+ for(const [key,time] of [['tv',1221.1],['ask-c',1276.5],['end',1530.2]]){
+  const cue=rows.find(row=>row[1]===key);
+  assert.ok(cue&&Math.abs(cue[0]-time)<1.5,key);
  }
 });

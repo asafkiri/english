@@ -125,7 +125,7 @@ for (const [year, paperName, counts, examples] of [
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
   [2026,'spring-b',[27,20,31,18,33,19,74,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
-  [2026,'spring-a',[71,87,28,28,58,27,13,6],
+  [2026,'spring-a',[71,87,28,28,58,27,50,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
@@ -450,12 +450,25 @@ test('spring 2026 A Q5 separates page 6 line current from the two page 21 transf
 });
 
 test('spring 2026 A distinguishes equivalent loss hours from energy consumption hours',()=>{
-  const eq='T_{\\max}=\\sum_i\\left(\\frac{S_i}{S_{\\max}}\\right)^2t_i';
-  const proof=formulaHelp(eq,'2026-spring-a-7');
+  const id='2026-spring-a-7';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-a.json',import.meta.url))).find(q=>q.number===7);
+  const lines=Array.from(solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+  const eq=raw`T_{\max}=\frac{\sum I_i^2\cdot t_i}{I_{\max}^2}=\frac{\sum S_i^2\cdot t_i}{S_{\max}^2}`;
+  assert.ok(lines.includes(eq));
+  const proof=formulaHelp(eq,id);
+  assert.match(proof,/עמ׳ 20\b/);
+  for(const line of lines)assert.ok(formulaHelp(line,id),line);
+  const reading=readingFormulas(solution,id);
+  assert.equal((reading.match(/class="formula-help"/g)||[]).length,lines.length);
+  assert.doesNotMatch(reading.replace(/<[^>]+>/g,''),/\b0\.13\b|T_\{\\max\}=\\sum_i\\left/);
+  const area=lines.find(line=>line.includes('240.56^2'));
+  assert.match(area,/100.*3042\.78.*0\.64.*\{13\\cdot1050\}/);
   const weights=[[3,1872],[10,2808],[1.5,2808],[.5,1248]];
   for(const exponent of [1,2]){
-    const hours=weights.reduce((sum,[load,time])=>sum+(load/10)**exponent*time,0);
-    assert.ok(proof.includes(String(+hours.toFixed(2))));
+    const hours=weights.reduce((sum,[load,time])=>sum+load**exponent*time,0)/10**exponent;
+    const value=String(+hours.toFixed(2));
+    assert.ok(proof.includes(value),value);
+    assert.ok(lines.some(line=>line.includes(value)),value);
   }
 });
 
