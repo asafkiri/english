@@ -1,7 +1,7 @@
 // The common board uses local media time, including when the user seeks.
 import {mint,sky,gold,pale,pink,dim,lerp,text,dot,path,line,box,arrow,flow,bars,lens,highlight} from './board.mjs';
 import {currentScene} from './road-current.mjs';
-import {pairScene} from './road-pairs.mjs';
+import {distanceScene} from './road-pairs.mjs?v=distance3';
 const caption=(x,y,s,c=pale,n=28)=>text(x,y,s,c,n);
 const heading=s=>caption(360,42,s,pale,32);
 const note=(s,c=mint)=>box(24,349,672,67,'#122e45',c)+caption(360,393,s,c,29);
@@ -67,85 +67,41 @@ function factor(id,t){
  return out+arrow(260,195,460,195,c,t)+caption(360,164,back?'÷ 0.91':'× 0.91',c,32)+caption(360,303,back?'Iz ≥ In ÷ C':'Iz′ = Iz × C',pale,33)+note(back?'מחלקים כדי לקרוא מהטבלה':'כופלים כדי לחזור לתנאי ההתקנה');
 }
 function road(id,t){
- const classroom=id==='class',all=['worst','sufficient','total'].includes(id);
- let out=heading(classroom?'שיעור 6 · הזנה ללוח אחד':all?'בדיקה מחמירה · כל העומס בקצה':'הזנה לפנסים לאורך הדרך');
+ const classroom=id==='class';
+ let out=heading(classroom?'שיעור 6 · הזנה ללוח אחד':'הזנה לפנסים לאורך הדרך');
  out+=box(13,165,85,105,rail,sky)+caption(55,228,'לוח',sky,29);
  if(classroom)out+=flow('M98 217H579',t,mint)+box(580,151,123,132,rail,gold)+caption(641,207,'לוח',gold)+caption(641,242,'בקצה',gold);
  else for(let i=1;i<=20;i++){
   const x=98+29*i;
-  out+=line(x-29,217,x,217,all?pink:mint,all?10:2+(20-i)*.45);
-  const where=all?x+(678-x)*lerp(t,0,id==='worst'?2:.01):x;
-  out+=line(where,217,where,154,gold,3)+dot(where,154,gold,8);
-  if(!all&&[1,5,10,15,20].includes(i))out+=caption(x,123,i,gold,24);
+  out+=line(x-29,217,x,217,mint,2+(20-i)*.45);
+  out+=line(x,217,x,154,gold,3)+dot(x,154,gold,8);
+  if([1,5,10,15,20].includes(i))out+=caption(x,123,i,gold,24);
  }
  const end=classroom?579:678;
  out+=line(98,283,end,283,dim,3)+line(98,268,98,297,dim,3)+line(end,268,end,297,dim,3);
- if(all)out+=fade(t,id==='worst'?1.8:0,caption(550,112,'20 × 100 W',gold,28));
- return out+caption(360,324,classroom?'115 m':'300 m',sky,32)+note(classroom?'אותו זרם לכל אורך הכבל':all?'כל 2,000 הוואט בקצה':'הזרם מתפצל בדרך אל הפנסים');
-}
-function knapp(id,t){
- const zero=['no-x','root'].includes(id);
- const split=zero?['√3','× I ×','( R × cos φ','+ 0 × sin φ )']:['√3','× I ×','( R × cos φ','+ X × sin φ )'];
- let out=heading('קנאפ · מפל מתח שלוב')+caption(360,105,'ΔU',mint,36);
- split.forEach((s,i)=>{
-  const x=[72,166,340,570][i],w=[80,94,224,224][i];
-  const c=i===0&&zero?gold:i===3&&zero?pink:i<2?sky:mint;
-  out+=box(x-w/2,152,w,92,rail,c)+caption(x,209,s,c,29);
-  if(i===3&&zero)out+=line(474,226,474+188*lerp(t,.15),173,pink,5);
- });
- return out+caption(360,309,zero?'X = 0 Ω':'R, X   ·   Ω',gold,32)+note(zero?'ΔU = √3 × I × R × cos φ':'שורש שלוש מכפיל את כל הסוגריים',zero?gold:mint);
-}
-function currentCheck(id,t){
- if(id==='warning')return bars([['פאזה עמוסה','3.29 A',3.295,sky],['קירוב מאוזן','3.138 A',3.138,gold],['רכיב פעיל','2.887 A',2.887,mint]],t,3.5);
- if(id.startsWith('balanced'))return heading('זרם קו בקירוב מאוזן')+box(35,75,650,161,rail,sky)+caption(360,128,'2,000 W',sky,34)+line(124,151,596,151,pale,3)+caption(360,203,'√3 × 400 × 0.92',gold,36)+fade(t,.28,caption(360,295,'2,000 ÷ (√3 × 400 × 0.92)',pale,32))+note(id==='balanced-val'?'I ≈ 3.138 A':'כל המכנה בסוגריים');
- const k=lerp(t,.12,1.7);
- let out=heading('כופלים את הזרם במקדם ההספק');
- for(let i=0;i<2;i++){
-  const y=113+133*i;
-  out+=caption(360,y,i?'2.886751 × 1':'3.137773 × 0.92',i?sky:gold,32);
-  out+=box(85,y+23,550,28,rail)+box(85,y+23,550*(i?.92:1-.08*k),28,i?sky:gold);
- }
- return out+line(591,132,591,314,pale,2,'stroke-dasharray="6 7"')+note('I × cos φ ≈ 2.887 A');
-}
-function checkDrop(id,t){
- if(id==='pct'||id==='limit')return heading('מפל המתח המותר')+caption(360,125,'400 V',sky,40)+box(45,166,630,50,rail)+box(45,166,617.4,50,mint)+box(662.4,166,12.6,50,gold)+arrow(570,284,665,223,gold,t)+caption(519,309,'2%',gold,34)+note(id==='limit'?'400 × 2 ÷ 100 = 8 V':'100% = 400 V');
- const stage=id.endsWith('4')?2:id.endsWith('25')?1:0;
- if(id.startsWith('w')){
-  let out=heading('כל העומס בקצה · תקרת המפל 2%');
-  for(let i=0;i<3;i++){
-   let x=205,y=108+91*i,c=i===2?mint:pink;
-   out+=caption(102,y+10,['1.5','2.5','4'][i]+' mm²',pale,27)+box(x,y-20,448,40,rail);
-   if(i<=stage)out+=box(x,y-20,99*[4.31,2.59,1.62][i]*(i===stage?lerp(t,0,.9):1),40,c)+caption(277,y+10,['4.31%','2.59%','1.62%'][i],dark,26);
-  }
-  return out+line(403,67,403,329,gold,3,'stroke-dasharray="6 5"')+note(stage===2?'עובר בהחמרה':'חורג בהחמרה',stage===2?mint:pink);
- }
- const r=[40,52,65][stage],v=id.startsWith('v');
- return heading('התנגדות מוליך נחושת')+box(68,122,486,2*r,'#be713e')+dot(554,122+r,pale,r+6)+dot(554,122+r,'#ec9c56',r)+
- line(68,86,554,86,sky,3)+caption(310,77,'300 m',sky)+flow('M100 '+(122+r)+'h348',t,gold)+
- caption(360,303,id==='resist'||id==='rho'?'ρ = 1/58 Ω·mm²/m':['1.5 mm²','2.5 mm²','4 mm²'][stage],gold,33)+
- note(id==='resist'||id==='rho'?'R = ρ × L ÷ A':v?['17.241 V','10.345 V','6.466 V'][stage]:['3.4483 Ω','2.0690 Ω','1.2931 Ω'][stage]);
+ return out+caption(360,324,classroom?'L':'300 m',sky,32)+note(classroom?'אותו זרם לכל אורך הכבל':'הזרם מתפצל בדרך אל הפנסים');
 }
 export function cableScene(id,t,images,size){
  if(id==='ask-b'||id==='missing')return lens(images[0],...size,id==='ask-b'?[0,252,700,186]:[2,55,695,156],cableMark(id));
  const early=currentScene(id,t);
  if(early)return early;
- const pair=pairScene(id,t);
- if(pair)return pair;
+ const distance=distanceScene(id,t);
+ if(distance)return distance;
  if(['protection','in','regulation','range','i2','i2-val','iz-val','pass','compare','back-ib'].includes(id))return protection(id,t);
  if(['heat','thermal','soil','soil-ref'].includes(id))return conduit(id,t);
  if(['temp-table','temp-cell','table','iz','iz-compare','table25'].includes(id))return lookup(id,t);
  if(['factor','divide','divide-law','divide-key','threshold','correct','apply','correct25'].includes(id))return factor(id,t);
- if(['length','length-total','class','branches','worst','sufficient','total'].includes(id))return road(id,t);
- if(['knapp','knapp-i','knapp-rx','no-x','root'].includes(id))return knapp(id,t);
- if(['balanced','balanced-val','cos-product','cos-equal','cos-condition','warning'].includes(id))return currentCheck(id,t);
+ if(['length','length-total','class','branches'].includes(id))return road(id,t);
  if(id==='answer-b')return bars([['1.5 mm²','2.91%',2.91,pink],['2.5 mm²','1.75%',1.75,mint],['גבול','2%',2,gold]],t,3);
- return checkDrop(id,t);
+ return "";
 }
 export function cableMark(id){
  if(['missing','led','driver','lamp','assume','iph','i-lamp','lamp-key','close-key'].includes(id))return highlight([8,86,670,29]);
  if(['heat','temp-table','temp-cell','soil','soil-ref','factor'].includes(id))return highlight([13,294,655,55]);
- if(['knapp','no-x','root','resist','rho','r15'].includes(id))return highlight([0,256,663,39]);
+ if(['rho','substitute','reactive','check-x','insert-u'].includes(id))return highlight([0,256,663,39]);
  if(['table','thermal','table25','iz','counts','cycle','unbalanced','phase-data','split'].includes(id))return highlight([46,396,621,32]);
- if(['pct','limit','budget','drop','choose','phase-percent'].includes(id))return highlight([102,322,320,29]);
+ if(['percent','allowed','fraction','twice','hundred','two','insert-two','budget','drop','choose','phase-percent','balanced-pct'].includes(id))return highlight([102,322,320,29]);
+ if(['distance1','distance2','distance20','sequence','twenty','ends','sum-key','sum-distance','each-lamp','multiply','common','uniform','distributed','sigma','moments','power-distance','moment-slot'].includes(id))
+  return highlight([392,107,289,33])+highlight([13,346,655,49]);
  return highlight([5,258,660,167]);
 }

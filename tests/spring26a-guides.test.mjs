@@ -7,7 +7,7 @@ const bank=JSON.parse(readFileSync(file('content/exams/2026/spring-a.json')));
 const catalog=JSON.parse(readFileSync(file('content/catalog.json')));
 const kelvinSeconds=1533.863;
 const kelvinLines=Array.from(bank[6].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
-for(const [n,name,end] of [[1,'road-a',1930.69],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',647.130],[5,'transformers-a',954.39],[6,'short-a',1047.710],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1178.296]]){
+for(const [n,name,end] of [[1,'road-a',1807.147],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',647.130],[5,'transformers-a',954.39],[6,'short-a',1047.710],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1178.296]]){
  test('Spring A 2026 · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-spring-a-'+n).length,1);
@@ -141,21 +141,28 @@ test('Road lighting · revised audio, reference lines, minimum and neutral proje
  const {rows}=await import('../assets/podcast/s26/road-a.mjs');
  const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
  const q='2026-spring-a-1',at=s=>rows.findLast(row=>row[0]<=s);
- assert.equal(catalog.examLessons.find(e=>e.id===q).revision,2);
- for(const [time,id] of [[809.99,'answer-a'],[810,'ask-b'],[1031,'in'],[1135,'iz'],[1240,'root'],[1369,'pair1'],[1442,'choose'],[1508,'neutral'],[1557,'answer-b'],[1559.2,'ask-c'],[1812.4,'summary'],[1930,'end']])assert.equal(at(time)[1],id);
+ assert.equal(catalog.examLessons.find(e=>e.id===q).revision,3);
+ for(const [time,id] of [[809.99,'answer-a'],[810,'ask-b'],[1031,'in'],[1135,'iz'],[1180.62,'branches'],[1180.63,'uniform'],[1202,'distance2'],[1227,'sum-distance'],[1232,'power-distance'],[1292,'fmin'],[1305,'choose'],[1324,'balanced-pct'],[1328,'unbalanced'],[1384,'neutral'],[1434,'answer-b'],[1435.63,'ask-c'],[1693,'summary'],[1806,'end']])assert.equal(at(time)[1],id);
  const formulas=[...bank[0].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
- for(const [phase,expected] of Object.entries({'ib-val':'3.29466',threshold:'6.593',root:'sqrt3',w15:'4.31',w25:'2.59',w4:'1.62',choose:'1.36',neutral:'0.586','phase-percent':'1.75',correct25:'24.57'})){
-  const f=rows.find(row=>row[1]===phase)[4];
+ for(const [phase,expected] of Object.entries({'ib-val':'3.29466',threshold:'6.593','sum-distance':'3150','power-distance':'315000',fmin:'1.6972',choose:'2.5','balanced-pct':'1.36',neutral:'0.586','phase-percent':'1.75',correct25:'24.57'})){
+  const f=rows.find(row=>row[1]===phase)[4].split(':').at(-1);
   assert.ok(formulas[Number(f)].includes(expected),phase);
  }
- assert.equal(bookletStep(q,'v25').page,6);
+ const original=String.raw`A=\frac{100\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i`;
+ assert.equal(formulas[Number(at(1181)[4])],original);
+ assert.equal(bookletStep(q,'insert-u').page,7);
+ assert.equal(bookletStep(q,'insert-u').tex,original);
  const U=400/Math.sqrt(3),pf=.92,phi=Math.acos(pf),lamp=100/U/pf;
  assert.equal((7*lamp).toFixed(2),'3.29');
- for(const [a,worst,balanced,pct] of [[1.5,'4.31','2.26','2.91'],[2.5,'2.59','1.36','1.75']]){
-  const r=300/(58*a),full=Math.sqrt(3)*2000/(Math.sqrt(3)*400*pf)*r*pf;
-  assert.equal((full/4).toFixed(2),worst);
-  assert.equal((full/4*315/600).toFixed(2),balanced);
-  const lamps=Array.from({length:20},(_,i)=>i);
+ const lamps=Array.from({length:20},(_,i)=>i);
+ const distance=lamps.reduce((total,i)=>total+15*(i+1),0);
+ const moment=lamps.reduce((total,i)=>total+15*100*(20-i),0);
+ assert.equal(distance,3150);
+ assert.equal(moment,100*distance);
+ assert.equal((100/58/(2*400**2)*moment).toFixed(4),'1.6972');
+ for(const [a,balanced,pct] of [[1.5,'2.26','2.91'],[2.5,'1.36','1.75']]){
+  const r=300/(58*a);
+  assert.equal((100*moment/(58*a*400**2)).toFixed(2),balanced);
   const drop=lamps.map(n=>lamps.reduce((sum,j)=>{
    const d=lamp*r*(Math.min(j,n)+1)/20;
    return sum+d*(Math.cos((n-j)*2*Math.PI/3-phi)+(j%3===n%3?pf:0));

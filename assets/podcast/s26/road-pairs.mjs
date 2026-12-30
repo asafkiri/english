@@ -7,107 +7,147 @@ const label=(x,y,v,c=pale,size=28)=>text(x,y,v,c,size);
 const title=v=>label(360,39,v,pale,31);
 const reveal=(t,d,svg)=>'<g opacity="'+lerp(t,d,.35)+'">'+svg+'</g>';
 const flag=(v,c=mint)=>box(38,354,644,62,'#112e43',c)+label(360,395,v,c,30);
-const pole=(x,y,c,h=36)=>line(x,y,x,y-h,c,4)+dot(x,y-h,c,8);
-const fromMetres=m=>62+1.98*m;
 const groups=[sky,mint,gold];
 
-function road(y,selected){
-  let s=line(62,y,656,y,dim,4)+box(11,y-31,50,45,rail,sky)+label(36,y-1,'לוח',pale,24);
-  for(let k=1;k<=20;k++){
-    const c=selected(k),x=fromMetres(15*k);
-    s+=pole(x,y,c||dim,c?45:23);
-    if(c)s+=label(x+(k===10?-10:k===11?10:0),y-64,k,c,26);
-  }
-  return s;
-}
-
-function fullLength(id,t){
-  const compare=id==='passed-four'||id==='not-min';
-  if(compare){
-    const check=id==='not-min';
-    let s=title('כל הפנסים בקצה הקו')+
-      line(60,123,660,123,dim,5)+label(347,100,'300 m',pale)+
-      box(15,95,61,56,rail,sky)+label(45,131,'לוח',pale,25)+
-      line(76,123,76+584*lerp(t,0,1.3),123,sky,7)+pole(660,123,gold,45)+label(567,81,'20 × 100 W',gold,25);
-    const x=190,ratio=139,limit=x+2*ratio;
-    for(const [y,size,pct,c] of [[213,2.5,2.59,pink],[296,4,1.62,mint]]){
-      const k=lerp(t,y===213?0:.3,1.15);
-      s+=label(93,y+9,size+' mm²',c)+box(x,y-14,375,28,rail)+box(x,y-14,pct*ratio*k,28,c)+label(633,y+10,pct+'%',c,29);
+// Every distance starts at the same switchboard. First zoom in on two
+// spans, then zoom out to see the twenty equal loads on the whole line.
+const order=['uniform','distributed','moments','sigma','each-lamp','distance1','distance2','distance20'];
+function lineOfLamps(id,t){
+  const stage=order.indexOf(id),wide=stage===0||stage===7;
+  const end=wide?20:3,dx=wide?29:186,x0=90,y=181;
+  const n=stage===5?1:stage===6?2:stage===7?Math.min(20,2+Math.floor(18*lerp(t,.15,2.9))):0;
+  const showPower=stage>0&&stage<4;
+  let s=title(stage===0?'חתך אחיד לאורך כל הקו':showPower?'ההספק שעובר בכל קטע':'הדרך מהלוח לפנס')+
+    box(9,130,81,98,rail,sky)+label(49,189,'לוח',sky);
+  for(let i=1;i<=end;i++){
+    const x=x0+i*dx,selected=i===n;
+    s+=line(x-dx,y,x,y,dim,7);
+    if(showPower){
+      const p=2100-100*i;
+      s+=reveal(t,(i-1)*.36,line(x-dx,y,x,y,sky,12-i*1.5)+label(x-dx/2,y+51,p.toLocaleString('en-US')+' W',sky,27));
     }
-    return s+line(limit,184,limit,325,gold,3,dashed)+label(limit,175,'2%',gold,25)+
-      flag(check?'האם אפשר להסתפק בחתך קטן יותר?':'חתך של 4 ממ״ר עומד גם בהחמרה',check?gold:mint);
+    const c=selected?mint:wide&&i>n&&stage===7?dim:gold;
+    s+=line(x,y,x,111,c,4)+dot(x,111,c,wide?8:14);
+    if(selected)s+=dot(x,111,mint,wide?11:16);
+    if(!wide||[1,5,10,15,20].includes(i))s+=label(x,79,i,c,26);
   }
-  const first=id==='first-lamp';
-  let s=title('הזרם לכל פנס עובר עד נקודת החיבור שלו');
-  for(const [y,k,c] of [[148,20,sky],[284,1,mint]]){
-    const x=fromMetres(15*k);
-    s+=road(y,n=>n===k&&c)+line(62,y,62+(x-62)*lerp(t,k===1 ? .2 : 0,1.3),y,c,8)+
-      label(363,y+40,15*k+' m',c,29);
+  if(n){
+    const X=x0+n*dx;
+    s+=line(x0,y,x0+(X-x0)*lerp(t,0,wide?.35:1.05),y,mint,8)+
+       line(x0,273,X,273,sky,4)+line(x0,254,x0,288,sky,4)+line(X,254,X,288,sky,4)+
+       label((X+x0)/2,322,15*n+' m',mint,32);
+    if(n===2)s+=label(x0+dx/2,234,'15 m',gold)+label(x0+dx*1.5,234,'15 m',gold);
+    return s+flag(n===2?'15 + 15 = 30 m':n+' × 15 = '+15*n+' m');
   }
-  return s+flag(first?'לפנס 1 רק 15 מטר מתוך 300':'אותו זרם לפנס, מרחק שונה',gold);
+  if(showPower){
+    if(stage===3)s+=line(x0,181,x0+372*lerp(t,0,1.1),181,mint,6)+line(462,181,462,111,mint,5);
+    s+=label(360,302,stage===3?'100 × 15 + 100 × 15 = 100 × 30':'15 m     +     15 m     +     15 m',pale,30);
+    return s+flag(stage===3?'תרומת הפנס השני בשני הקטעים':'אחרי כל פנס עוברים 100 ואט פחות');
+  }
+  if(!wide)for(let j=1;j<=3;j++)s+=reveal(t,j*.18,label(90+j*dx,234,'100 W',gold,29));
+  else s+=line(90,273,90+580*lerp(t,0,1.7),273,mint,6)+label(380,325,'300 m',mint,30);
+  return s+flag(wide?'רשת תלת־מופעית · 20 פנסים':'הספק פעיל זהה לכל הפנסים');
 }
 
-function twoLamps(id,t){
-  if(id==='pairs'){
-    let s=title('עשרים פנסים בעשרה זוגות')+road(274,()=>null);
-    for(let j=1;j<=10;j++){
-      const a=fromMetres(15*j),b=fromMetres(15*(21-j)),h=18+22*(10-j);
-      const d='M'+a+' 251 Q'+(a+(b-a)/2)+' '+(251-h*1.64)+' '+b+' 251';
-      const c=[mint,sky,gold,violet][(j-1)%4];
-      s+=reveal(t,(j-1)*.19,path(d,c,3)+dot(a,251,c,8)+dot(b,251,c,8));
-    }
-    return s+label(fromMetres(15),316,'1',mint)+label(fromMetres(300),316,'20',mint)+flag('מתחילים משני הקצוות ומתקרבים למרכז');
+function distanceSum(id,t){
+  const sum=id==='sum-distance',key=id==='sum-key';
+  if(id==='common'||id==='sequence'){
+    let s=title(id==='common'?'אותו הספק, מרחק אחר':'המרחק גדל בקפיצות של 15 מטר');
+    [15,30,45,60].forEach((m,i)=>{
+      const y=97+i*64;
+      s+=label(90,y+9,'100 W',gold,28)+label(169,y+9,'×',pale,30)+
+        box(203,y-9,m*5.6*lerp(t,i*.25,.6),18,sky,'none',5)+label(263+m*5.6,y+9,m+' m',sky);
+    });
+    return s+flag('100 × (15 + 30 + 45 + … + 300)');
   }
-  const middle=id==='pair10',second=id==='pair2'||id==='sum2';
-  const n=middle?10:second?2:1, m=21-n;
-  const solved=id==='sum1'||id==='sum2'||middle;
-  const showB=id==='pair1'?2.65:middle ? .85 : 0;
-  const sumTime=id==='sum2'?2.55:middle?3.25:0;
-  let s=title('המרחק מהלוח לכל פנס בזוג')+road(151,k=>k===n?mint:k===m?sky:null);
-  // The two lengths are laid end to end below the road, on a common 315 m scale.
-  const x=59,w=602,cut=w*n/21;
-  for(const [i,c,k] of [[0,mint,n],[1,sky,m]]){
-    const y=i?195:170;
-    const f=lerp(t,i?showB:0,1.25);
-    s+=line(62,y,62+(fromMetres(k*15)-62)*f,y,c,6);
-    s+=reveal(t,i?showB:0,label(i?519:201,252,'פנס '+k,c,26)+label(i?519:201,291,k*15+' m',c,32));
-  }
-  s+=box(x,313,w,20,rail)+box(x,313,cut*lerp(t,0,1.2),20,mint,'none',3)+
-    box(x+cut,313,(w-cut)*lerp(t,showB,1.2),20,sky,'none',3);
-  return s+(solved?reveal(t,sumTime,flag(n*15+' + '+m*15+' = 315 m',gold)):flag('מה סכום שני המרחקים?',gold));
-}
-
-function ratio(id,t){
-  const full=id==='pair-end',result=id==='ratio-value';
-  let s=title('אותם שני פנסים בשתי פריסות');
-  for(const [y,a,b,name] of [[110,300,300,'שניהם בקצה'],[234,15,300,'פנס ראשון ופנס אחרון']]){
-    const start=y===110?0:.45, x=48, mul=1.02;
-    s+=label(360,y-19,name,pale,27)+box(x,y,600*mul,25,rail)+
-      box(x,y,a*mul*lerp(t,start,.8),25,mint,'none',4)+
-      box(x+a*mul,y,b*mul*lerp(t,start+.6,.8),25,sky,'none',4)+
-      label(360,y+66,a+' + '+b+' = '+(a+b)+' m',y===110?sky:mint,30);
-  }
-  return s+flag(full?'בהחמרה שני הפנסים במרחק 300 מטר':result?'315 / 600 = 0.525':'לכל עשרת הזוגות אותו יחס',gold);
-}
-
-function dropCheck(id,t){
-  const small=id==='ratio-15'||id==='drop-15',both=id==='save';
-  const old=small?4.31:2.59,actual=small?2.26:1.36;
-  const pending=id==='ratio-15'||id==='ratio-25';
-  const progress=id==='drop-15'?lerp(t,.25,2.2):id==='apply-25'?lerp(t,0,3.3):
-    id==='choose'||both?1:0;
-  const reveal=progress===1&&id!=='apply-25';
-  const x=45,w=620/4.6,lim=x+w*2,accent=small?pink:mint;
-  let s=title(both?'מפל המתח בפריסה שבשאלה':'חתך של '+(small?'1.5':'2.5')+' ממ״ר');
-  const rows=both?[[1.5,2.26,pink],[2.5,1.36,mint]]:[['כל הפנסים בקצה',old,sky],['פנסים לאורך הכביש',old+(actual-old)*progress,!reveal?gold:accent]];
-  rows.forEach(([name,amount,c],j)=>{
-    const y=133+125*j;
-    s+=label(184,y-27,both?name+' mm²':name,pale,26)+
-      label(609,y-27,j&&!both&&!reveal?'× 0.525':amount.toFixed(2)+'%',c,30)+
-      box(x,y,620,34,rail)+box(x,y,amount*w*(j&&pending?0:pending?lerp(t,0,.95):1),34,c);
+  let s=title('20 פנסים · 10 זוגות');
+  [1,2,10].forEach((i,j)=>{
+    const y=77+j*96,x=204,scale=1.48,k=lerp(t,j*.31,.7);
+    const l=15*i,r=315-l;
+    s+=label(101,y+20,'פנסים '+i+' ו־'+(21-i),pale,25)+
+      box(x,y,315*scale,24,rail,'none',3)+box(x,y,k*l*scale,24,mint,'none',3)+
+      box(x+(315-k*r)*scale,y,k*r*scale,24,sky,'none',3)+
+      label(325,y+59,l+' m',mint,26)+label(426,y+59,'+',pale,27)+label(526,y+59,r+' m',sky,26);
   });
-  s+=line(lim,119,lim,309,gold,3,dashed)+label(lim,339,'2%',gold,26);
-  return s+flag(both?'חתך של 2.5 ממ״ר עומד בדרישה':!reveal?'מכפילים ביחס שבין המרחקים':small?'המפל עדיין גדול מ־2%':'המפל קטן מ־2%',!reveal?sky:accent);
+  return s+flag(sum?'10 × 315 = 3,150 m':key?'20 × (15 + 300) ÷ 2':id==='ends'?'15 + 300 = 315 m':'בכל זוג מחברים מרחק קרוב ורחוק');
+}
+
+function product(id,t){
+  const result=id!=='multiply';
+  let s=title('מחברים מרחקים וכופלים בהספק לפנס');
+  for(let j=0;j<2;j++){
+    const x=j?531:189,c=j?sky:gold;
+    s+=box(x-126,80,252,104,rail,c)+label(x,118,j?'סכום המרחקים':'פנס אחד',pale,26)+label(x,161,j?'3,150 m':'100 W',c,33)+
+      arrow(x,196,360+(j?65:-65),273,c,t,j*.1,5);
+  }
+  return s+label(360,143,'×',pale,40)+label(360,321,result?'315,000 W·m':'?',mint,37)+
+    flag(id==='moment-slot'?'הסכום מחליף את הסיגמה בנוסחה':'ואט כפול מטר');
+}
+
+function percent(id,t){
+  if(id==='reactive'||id==='allowed'){
+    const k=lerp(t,0,1.35);
+    return title('הגבול הכולל של מפל המתח')+label(360,103,'2%',gold,38)+
+      box(63,136,594,62,rail)+box(63,136,594*k,62,mint)+
+      label(360,179,'רכיב פעיל',ink,31)+line(360,210,360,253,dim,3)+
+      label(360,294,'X₀ = 0',sky,36)+flag(id==='reactive'?'מזניחים את היגב הכבל':'2 − 0 = 2');
+  }
+  const wrong=id==='fraction'||id==='twice',done=id==='two',factor=done||id==='hundred';
+  let s=title('שני אחוזים · שתי צורות כתיבה')+
+    box(47,80,268,109,rail,gold)+label(181,119,'באחוזים',pale,25)+label(181,168,'2%',gold,39)+
+    box(405,80,268,109,rail,wrong?pink:sky)+label(539,119,'כשבר עשרוני',pale,25)+label(539,168,'0.02',sky,39)+
+    label(360,148,'=',pale,39);
+  if(wrong){
+    s+=arrow(539,198,539,243,pink,t,0,4)+label(539,296,'0.02',pink,34);
+    if(id==='twice')s+=line(492,301,492+94*lerp(t,0,.62),265,pink,6);
+  }
+  if(factor)s+=arrow(181,198,181,242,mint,t,0,4)+label(181,293,done?'2':'?',mint,39)+label(500,287,'× 100',gold,38);
+  return s+flag(done?'במכנה מציבים 2':factor?'מקדם האחוזים כבר נמצא במונה':id==='twice'?'המרה כפולה':'מה דורשת נוסחת החתך?',id==='twice'?pink:mint);
+}
+
+const keys=['substitute','rho','insert-sum','insert-two','insert-u','equals','fmin'];
+function calculator(id,t){
+  const phase=keys.indexOf(id);
+  const values=['100','(1 ÷ 58)','315000','2','400²'];
+  const ops=['','×','×','÷ (','×'];
+  let s=title('הצבה במחשבון · שטח חתך אחיד')+
+    box(28,67,664,246,'#0c2436',dim)+box(48,83,624,73,'#d6f7e6',mint);
+  const display=['100','100 × (1 ÷ 58)','100 × (1 ÷ 58) × 315000','100 × (1 ÷ 58) × 315000 ÷ (2','100 × (1 ÷ 58) × 315000 ÷ (2 × 400²)','100 × (1 ÷ 58) × 315000 ÷ (2 × 400²)','1.697198276'];
+  s+=label(360,131,display[phase],ink,phase===6?36:28);
+  [95,218,376,488,579,649].forEach((x,i)=>{
+    const w=[72,132,123,52,75,35][i],active=i===phase;
+    const c=active?gold:i<phase?mint:dim;
+    if(i>0&&i<5)s+=label(i===1?141:i===2?299:i===3?450:528,239,ops[i],pale,i===3?18:22);
+    s+=box(x-w/2,195,w,69,active?'#513924':rail,c,7)+label(x,238,values[i]||'=',c,24);
+    if(active)s+=dot(x,282+5*Math.sin(4*t),gold,6);
+  });
+  return s+flag(['מקדם האחוזים','התנגדות סגולית של נחושת','הספק כפול מרחק','פותחים סוגריים למכנה','סוגרים אחרי המתח בריבוע','בודקים את הסוגריים','A ≈ 1.6972 mm²'][phase]);
+}
+
+function conductor(id,t){
+  const next=id==='round-up'||id==='choose',chosen=id==='choose';
+  let s=title('השוואת שטחי חתך בנחושת');
+  [1.5,1.697198,2.5].forEach((a,i)=>{
+    const x=131+i*229,c=i===1?sky:i===2?mint:pink;
+    if(i===2&&!next)return;
+    const r=Math.sqrt(a)*52*lerp(t,i*.07,.55);
+    s+=label(x,96,['קטן מדי','נדרש',chosen?'נבחר':'הבא בטבלה'][i],c,27)+
+      dot(x,202,c,r+4)+dot(x,202,'#c68043',r)+dot(x,202,'#efb273',r*.84)+
+      label(x,327,i===1?'1.6972 mm²':a+' mm²',c,28);
+  });
+  if(next)s+=arrow(451,202,493,202,mint,t,.35,5);
+  return s+flag(chosen?'נבחר כבל נחושת בחתך 2.5 ממ״ר':'החתך התקני צריך להספיק למפל המותר');
+}
+
+function verify(id,t){
+  const pct=id==='balanced-pct',volts=pct||id==='check-v';
+  const value=volts?(pct?'1.36%':'5.431 V'):'?',c=volts?mint:sky;
+  const k=volts?lerp(t,0,.9):0;
+  const x=65+590*(5.431/8)*k;
+  return title('בדיקת מפל מתח · קירוב מאוזן')+label(360,102,'2.5 mm²',gold,34)+
+    box(65,193,590,41,rail)+box(65,193,x-65,41,c)+line(655,162,655,252,gold,4,dashed)+
+    label(639,147,pct?'2%':'8 V',gold,32)+label(68,275,'0',pale,27)+
+    label(360,303,value,c,39)+flag(id==='check-x'?'הרכיב ההיגבי מתאפס':pct?'עומד בגבול של 2%':'משווים למפל המותר בקו התלת־מופעי');
 }
 
 const counts=[7,7,6];
@@ -200,11 +240,14 @@ function lastDrop(id,t){
   return s+flag(pct?'1.75%  &lt;  2%':ref?'4.035 V  /  230.94 V':sum?'3.449 V + 0.586 V = 4.035 V':'מחברים את שתי התרומות',sum?mint:pale);
 }
 
-export function pairScene(id,t){
-  if(['passed-four','not-min','distance','first-lamp'].includes(id))return fullLength(id,t);
-  if(['pairs','pair1','sum1','pair2','sum2','pair10'].includes(id))return twoLamps(id,t);
-  if(['pair-end','ratio','ratio-value'].includes(id))return ratio(id,t);
-  if(['ratio-15','drop-15','ratio-25','apply-25','choose','save'].includes(id))return dropCheck(id,t);
+export function distanceScene(id,t){
+  if(order.includes(id))return lineOfLamps(id,t);
+  if(['common','sequence','twenty','ends','sum-key','sum-distance'].includes(id))return distanceSum(id,t);
+  if(['multiply','power-distance','moment-slot'].includes(id))return product(id,t);
+  if(['reactive','allowed','percent','fraction','twice','hundred','two'].includes(id))return percent(id,t);
+  if(keys.includes(id))return calculator(id,t);
+  if(['section','too-small','round-up','choose'].includes(id))return conductor(id,t);
+  if(['check-volts','check-x','check-a','check-v','balanced-pct'].includes(id))return verify(id,t);
   if(['unbalanced','phase-data','phase-dist','l1','l2','l3','lamp20'].includes(id))return byPhase(id,t);
   if(['angle','angle-val','projection','components','neutral'].includes(id))return vectors(id,t);
   if(['phase-v','voltage20','reference20','phase-percent'].includes(id))return lastDrop(id,t);
