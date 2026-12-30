@@ -298,7 +298,6 @@ link('2026-spring-b-7','1077 1081 1085 1089 1094 1096 1099 1103 1108 1114 1118 1
 const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`;
 for(const [id,cues] of [
  ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],
- ['2026-spring-a-3','load-c load-d'],
  ['2026-spring-b-1','251 303'],['2026-spring-b-4','193 241'],
  ['2026-summer-a-2','three-phase formula ic id ie'],['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
  ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']
@@ -311,7 +310,21 @@ for(const [id,cues] of [['2026-summer-a-4','complex-power']]){
 }
 link('2025-summer-b-7','cap',16,r`Q_C=3\,U_{ph}^2\,\omega C`,'מתח המופע שווה למתח השלוב חלקי √3. כשמעלים בריבוע מתקבל במכנה 3, שמצטמצם עם הגורם 3.');
 link('2026-spring-b-1','497 514',8,r`I_0=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\,Z_\Sigma}`,'המתח הגבוה ב־A. תחילה מחלקים את הפרש המתחים השלובים ב־√3 ואז בעכבה הכוללת.');
-link('2026-spring-a-3','phase-diff balance',8,r`I_0=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\,Z_\Sigma}`,'הנוסחאון נותן גודל מהמתח הגבוה לנמוך. בפתרון נבחר כיוון מ־A אל E והמתח הגבוה ב־E, ולכן התוצאה שלילית.');
+const twoSources26='2026-spring-a-3';
+link(twoSources26,'phasor-mode calculator angle-b input-b rect-b pf-c rect-c angle-d rect-d lag active',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'הסימן השלילי מתאים לעומס השראי. בוחרים במתח המופע כייחוס.');
+link(twoSources26,'load-c magnitude-c load-d magnitude-d',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'משתמשים בקשר בין זרם להספק בנקודת העבודה הנתונה. הסימון max שייך ליישום שבעמוד.');
+link(twoSources26,'weights map-ends dist-b opposite term-b dist-c dist-d current-a answer-a1 combine segment-ab ab-val imaginary check-e',8,r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B\cdot(l_{BC}+l_{CU2})\\{}+\overline I_C\cdot(l_{CU2})\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0`,'באותו חומר וחתך משתמשים בנוסחה לפי אורכים. הזרם המשלים נכנס פעם אחת.');
+link(twoSources26,'sum-rule sum-load subtract-a current-e node subtract-b segment-bc segment-cd segment-de reverse',8,r`I_{U1}+I_{U2}=I_A+I_B+I_C`,'מחברים זרמים מרוכבים. יש להתאים את אותיות העומסים לאיור בשאלה.');
+link(twoSources26,'copper',6,r`\rho_{cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'חזקה שלילית אחת מציינת ערך הופכי. המוליכות היא 57.');
+link(twoSources26,'lengths resistance',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`,'A במכנה הוא שטח החתך בממ״ר. מסמנים אותו גם F.');
+link(twoSources26,'reactance-zero',8,r`X_\Sigma=X_0\cdot\sum l_i`,'היגב הקו ליחידת אורך זניח לפי השאלה.');
+link(twoSources26,'impedance',8,r`Z_\Sigma=R_\Sigma+jX_\Sigma`,'מצרפים את ההיגב כחלק המדומה של העכבה.');
+link(twoSources26,'balance-rule phase-diff denominator balance signed once review-zero',8,r`\begin{aligned}I_0&=\frac{U_{high}-U_{low}}{\sqrt3\cdot(Z_{U1A}\!+\!Z_{AB}\!+\!Z_{BC}\!+\!Z_{CU2})}\\&=\frac{U_{high}-U_{low}}{\sqrt3\cdot Z_\Sigma}\end{aligned}`,'בשורת הרשת התלת־פאזית מציבים את הגבוה פחות הנמוך. המתח הנתון שלוב.');
+link(twoSources26,'drop-formula value-b compare answer-b',7,r`\Delta U=\Delta U_a+\Delta U_r`,'בטבלה העליונה בוחרים רשת תלת־פאזית, זרמי קטעים. יש שני רכיבים למפל.');
+link(twoSources26,'watch-sign sign-ab sign-bc sign-cd sign-de keep-digits bc-drop value-d value-e min-drop',7,r`\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\cdot\sum_{1}^{n}I_{ai}\cdot l_i`,'עמודת המפל האקטיבי. שטח החתך הוא 50 ממ״ר והאורכים במטרים.');
+link(twoSources26,'drop-reactive',7,r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`,'עמודת המפל הריאקטיבי. X₀ זניח ולכן גם המפל הזה זניח.');
+link(twoSources26,'heat loss-formula square abs section-ab heat-AB heat-BC heat-CD largest-loss',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'בראש העמוד מחשבים את ההפסד בקטע יחיד. ריבוע הזרם הוא ריבוע הגודל.');
+link(twoSources26,'whole-line line-sub answer-c check-c',9,r`\Delta P=\frac{3\cdot\rho}{A}\cdot\sum_{1}^{n}I_i^2\cdot l_i`,'בטבלת הפסדי הספק של קו בוחרים בתלת־פאזית, זרמי קטעים ועמודת הוואטים.');
 const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
 link('2025-summer-b-1','balanced drop',6,drop,'בדרך הפתרון מזניחים את היגב הקו. נשאר האיבר הכולל את ההתנגדות ואת קוסינוס הזווית.');
 const feeders='2026-summer-b-6';
