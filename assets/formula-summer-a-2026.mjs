@@ -1,5 +1,5 @@
 import { addSummerA26Networks } from './formula-summer-a-2026-networks.mjs?v=dual6';
-import { addSummerA26LightingEconomics } from './formula-summer-a-2026-lighting-economics.mjs?v=cu800';
+import { addSummerA26LightingEconomics } from './formula-summer-a-2026-lighting-economics.mjs?v=road26a7';
 
 // Exact question/equation pairs share one reviewed explanation between the
 // interactive formula window and the generated, no-JavaScript reading pages.

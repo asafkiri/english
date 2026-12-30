@@ -211,7 +211,19 @@ link('2026-spring-b-6','914 929 936 943',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cd
 link('2026-spring-b-6','950',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים את המתח השלוב בשורש שלוש לקבלת מתח המופע במערכת מאוזנת.');
 const light=r`E_P=\frac{I_{\alpha}\,(\cos\alpha)^3}{h^2}`;
 link('2025-summer-b-8','alpha',19,light,'כופלים בגובה בריבוע ומחלקים בעוצמת האור. נשאר קוסינוס בשלישית.');
-link('2026-summer-a-7','height',19,light,'מתחת לגוף הזווית היא אפס, ולכן הקוסינוס שווה ל־1. מבודדים את הגובה בריבוע.');
+link('2026-summer-a-7','lux axis-angle lux-sub height height-root height-result',19,r`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`,'מחשבים הארה בנקודה שמתחת לפנס. הזווית נמדדת ביחס לאנך.');
+link('2026-summer-a-7','cos3 distance projection compare e1-sub cube e1 e2-sub e2',19,r`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`,'מציבים את הזווית ואת העוצמה המתאימה לה, בנפרד לכל פנס.');
+link('2026-summer-a-7','lamp lamp-sub lamp-result',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'פנס אחד הוא עומס חד־מופעי. המתח U כאן הוא בין המופע לאפס.');
+link('2026-summer-a-7','active',6,r`I_a=I\cdot\cos\varphi^\circ`,'כדי לקבל את הרכיב הפעיל כופלים את זרם הפנס במקדם ההספק.');
+link('2026-summer-a-7','linear sum-linear by-u linear-sum f-drop u-result',7,r`A=\frac{200\cdot\rho}{\Delta U_{a\%}\cdot U_n}\cdot\sum_{1}^{n} I_{ai}\cdot l_i`,'חתך אחיד במעגל חד־מופעי לפי זרמים בקטעים. מציבים את המפל הפעיל באחוזים.');
+link('2026-summer-a-7','squared squares by-p square-sum f-loss p-result',9,r`A=\frac{200\cdot\rho}{\Delta P_{\%}\cdot P_\Sigma}\cdot\sum_{1}^{n} I_i^2\cdot l_i`,'חתך אחיד במעגל חד־מופעי לפי הפסדי הספק. לכל קטע מציבים את ריבוע הזרם המלא שלו.');
+link('2026-summer-a-7','conditions',6,r`\Delta U_{a\%}=\Delta U_{\%}-\Delta U_{r\%}`,'מחסרים את החלק ההיגבי מהמפל המותר.');
+link('2026-summer-a-7','limit-u volts check-u',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'אחוז מפל המתח נמדד ביחס למתח ההזנה.');
+link('2026-summer-a-7','power power-result',9,r`P_\Sigma=P_{l1}=U\cdot I_{a1}`,'הזרם הפעיל בקטע הראשון הוא סכום הזרמים הפעילים של חמשת הפנסים.');
+link('2026-summer-a-7','limit-p watts verified',9,r`\Delta P_{\%}=\frac{\Delta P}{P_\Sigma}\cdot100`,'אחוז ההפסד נמדד ביחס להספק הפעיל של המעגל.');
+link('2026-summer-a-7','verify',7,r`\Delta U=\Delta U_a+\Delta U_r`,'מחברים את המפל הפעיל ואת המפל ההיגבי.');
+link('2026-summer-a-7','drop-v',7,r`\Delta U_a=\frac{2\cdot\rho}{A}\cdot\sum_{1}^{n} I_{ai}\cdot l_i`,'לבדיקת המפל במעגל חד־מופעי מציבים את החתך שנבחר.');
+link('2026-summer-a-7','check-p',9,r`\Delta P=\frac{2\cdot\rho}{A}\cdot\sum_{1}^{n} I_i^2\cdot l_i`,'מחשבים את הפסד ההספק במוליכי המופע והאפס של מעגל אחד.');
 link('2026-spring-a-1','cos cube',19,light,'הזווית α מהאנך מסומנת כאן γ. הגובה h מסומן H.');
 
 // Spring B 2026, question 7. Keep the printed equation visible beside each substitution.
@@ -277,8 +289,6 @@ link('2026-spring-a-1','balanced-val',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot 
 link('2026-spring-a-1','v15 v25 v4 cos-product cos-equal cos-condition',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · ההיגב מוזנח. כופלים בשורש שלוש גם כאשר האיבר השני מתאפס.');
 link('2026-spring-a-1','w15 w25 w4 passed-four limit drop-15 ratio-25 choose save phase-percent answer-b',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'למפל שלוב מציבים 400 וולט. למפל בין פאזה לאפס מציבים את מתח המופע.');
 link('2026-spring-a-1','r15 r25 r4 lamp20',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum_i\ell_i`,'התנגדות בחתך אחיד. ההתנגדות הסגולית נתונה בשאלון.');
-link('2026-summer-a-7','f-drop',7,r`A=\frac{200\,\rho\sum I_{ai}\,l_i}{\Delta U_{a\%}\,U_n}`,'ממירים אחוזים לוולטים. הגורם 200 הוא 2 כפול 100, ואחרי ההמרה נותר 2 עבור הלוך וחזור.');
-link('2026-summer-a-7','f-loss',9,r`\Delta P=\frac{2\,\rho}{A}\sum I_i^2 l_i`,'מבודדים את שטח החתך, המסומן בפתרון באות F. מעלים את הזרם של כל קטע בריבוע לפני הסכימה.');
 link('2025-summer-b-3','loss',9,r`A=\frac{300\,\rho}{\Delta P_{\%}P_\Sigma}\sum I_i^2 l_i`,'ההפסד המותר כבר הומר מאחוזים לוואטים. אחרי החלוקה ב־100 נותר הגורם 3 לשלושת המופעים.');
 link('2025-summer-b-7','loss',23,r`\Delta P_L=3I^2 R_0 L`,'מחברים את ההפסדים בקטעים לפי הזרמים והאורכים שלהם. מחלקים במיליון כדי לעבור מוואט למגה־ואט.');
 link('2026-spring-b-1','785 836 856',9,r`\Delta P=3I^2R=3I^2\frac{\rho\,l}{A}`,'לוקחים את גודל הזרם המרוכב. ההתנגדות הסגולית היא ההופכי של המוליכות.');

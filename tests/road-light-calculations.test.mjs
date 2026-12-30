@@ -113,6 +113,30 @@ test('Q7 compares each circuit and verifies both limits at a common standard sec
     (drop/common).toFixed(2)+'V',(100*drop/common/volts).toFixed(2)+'\\%<3\\%',
     (loss/common).toFixed(2)+'W',(100*loss/common/load).toFixed(2)+'\\%<2\\%');
   check(summary,common+'ממ״ר');
-  check(proof('\\Delta U=\\frac{2\\rho\\sum l_i I_i\\cos\\varphi}{F}'),areaU.toFixed(6),(drop/common).toFixed(6));
-  check(proof('\\Delta P=\\frac{2\\rho\\sum l_i I_i^2}{F}'),areaP.toFixed(6),(loss/common).toFixed(6));
+  const byU=String.raw`A=\frac{200\cdot\rho}{\Delta U_{a\%}\cdot U_n}\cdot\sum_{1}^{n} I_{ai}\cdot l_i`;
+  const byP=String.raw`A=\frac{200\cdot\rho}{\Delta P_{\%}\cdot P_\Sigma}\cdot\sum_{1}^{n} I_i^2\cdot l_i`;
+  check(proof(byU),areaU.toFixed(6),'עמ׳7');
+  check(proof(byP),areaP.toFixed(6),'עמ׳9');
+  check(cables,(drop/common).toFixed(6),(loss/common).toFixed(6));
+  for (const source of [byU,byP]) assert.ok(q.solution.includes(source));
+  assert.doesNotMatch(q.solution,/F_[UP]|בידוד החתך/);
+});
+
+test('Summer A Q7 keeps printed formulas above their own substitutions after a seek',async()=>{
+  const {rows,originalLines}=await import('../assets/podcast/s26/road-summer-a.mjs');
+  const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+  const lines=[...q.solution.matchAll(/<div class="tex-block">(.+?)<\/div>/gs)].map(m=>m[1]);
+  const pages=new Map([[2,19],[15,19],[21,3],[24,6],[27,6],[29,7],[36,9],[39,9],[46,6],[49,9],[52,7],[53,7],[58,9]]);
+  assert.deepEqual([...originalLines],[...pages.keys()]);
+  for(const [,key,,,source,page] of rows){
+    const original=bookletStep(id,key);
+    assert.equal(original?.page,page?Number(page):undefined,key);
+    if(original) assert.ok([...pages].some(([n,p])=>original.tex===lines[n]&&original.page===p),key);
+    const index=Number(source?.split(':')[0]);
+    if(originalLines.has(index)) assert.equal(original?.tex,lines[index],key);
+  }
+  for(const [key,line,start] of [['lux-sub',2,3],['e1-sub',15,16],['e2-sub',15,18],['lamp-sub',21,22],['f-drop',29,34],['f-loss',39,44]]){
+    assert.equal(bookletStep(id,key).tex,lines[line]);
+    assert.equal(rows.find(r=>r[1]===key)[4].split(':')[0],String(start));
+  }
 });
