@@ -15,7 +15,7 @@ import * as mixed from '../assets/podcast/s26/mixed-summer-b.mjs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
 const lessons=JSON.parse(read('content/catalog.json')).examLessons;
-for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1341.616],[3,ring,1016.920],[4,short,771.638],[5,payback,974.964],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1341.616],[3,ring,1016.920],[4,short,771.638],[5,payback,974.964],[6,feeders,707.975],[7,earthing,1084.905],[8,mixed,924.247]]){
  test('Summer B 2026 · recorded walkthrough '+n,()=>{
   const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
   const {original,solution}=bank[n-1];
@@ -109,8 +109,8 @@ test('Summer B Q5–6 maintain the distinctions emphasized by the recording',()=
 
 test('Last Summer B recordings preserve the earthing and capacitor qualifications',()=>{
   const at=(track,t)=>track.rows.findLast(row=>row[0]<=t);
-  assert.equal(at(earthing,794.1)[4],'8');
-  assert.equal(at(earthing,819.1)[4],'9');
+  assert.equal(at(earthing,788.2)[4],'8');
+  assert.equal(at(earthing,813.2)[4],'9');
   assert.match(earthing.rows.find(r=>r[1]==='bound')[3],/השוויון/);
   assert.match(earthing.rows.find(r=>r[1]==='open')[3],/האפס/);
   assert.match(mixed.rows.find(r=>r[1]==='rounding')[3],/50.09 V/);

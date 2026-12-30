@@ -17,11 +17,12 @@ function check(track, samples) {
 
 test('Summer 2026 B7 follows the spoken diagram numbers and finishes C before the break at A', () => {
   check(protection, [
-    [413,'four'], [420,'pes'], [430,'bars'], [454,'bars'], [456,'five'],
-    [464,'six'], [478,'seven'], [485,'eight'], [492,'nine'],
-    [501,'nine'], [502,'c'], [595,'current'], [598,'touch'],
-    [733,'earthRule'], [738.5,'earthRule'], [739,'d'], [754,'open'],
-    [885,'ttLimit'], [1012,'answerD'], [1014,'summary']
+    [405.9,'three'], [406.6,'four'], [410.9,'four'], [411.4,'pes'], [417.4,'pes'],
+    [423.7,'bars'], [448,'bars'], [450,'five'], [458,'six'], [472,'seven'],
+    [479,'eight'], [486,'nine'], [495,'nine'], [496.1,'c'], [589,'current'], [592,'touch'],
+    [727,'earthRule'], [732.6,'earthRule'], [733.1,'d'], [748,'open'],
+    [877.2,'tt'], [877.8,'ttLimit'], [880.7,'ttLimit'], [885.9,'rcd'],
+    [997,'answerD'], [998.1,'summary'], [1043.2,'end']
   ]);
   const art = protection.draw('bars', 1, ['source.webp']);
   for (const part of ['five', 'six']) {
@@ -30,7 +31,7 @@ test('Summer 2026 B7 follows the spoken diagram numbers and finishes C before th
 });
 
 test('Summer 2026 B7 reuses one complete TN-C-S circuit at the existing cues', () => {
-  const cues = [[212.9,'tncs'], [315.4,'tnLaw'], [327,'tnLaw'], [338.3,'answerA'], [859.9,'noBond']];
+  const cues = [[212.9,'tncs'], [315.4,'tnLaw'], [327,'tnLaw'], [338.3,'answerA'], [854,'noBond']];
   check(protection, cues);
   const circuit = protection.draw('tnLaw', 0, []);
   for (const label of ['L1','L2','L3','צרכן 3','צרכן 4','9 · PEN','N','PE','A']) {
@@ -42,6 +43,18 @@ test('Summer 2026 B7 reuses one complete TN-C-S circuit at the existing cues', (
     assert.match(scan, /גם לצרכן 4 מחובר מוליך אפס/);
     assert.match(scan, /M733 585V447H919/);
   }
+});
+
+test('Summer 2026 B7 shares the corrected audio revision with class 6 part 3', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../content/catalog.json',import.meta.url)));
+  const id = '2026-summer-b-7';
+  const q = catalog.examLessons.find(e => e.id===id);
+  const part = catalog.topics.find(t=>t.id==='power-systems').lessons.find(l=>l.n===6).audio[2];
+  assert.equal(q.revision,2);
+  assert.equal(part.question,id);
+  assert.equal(part.revision,q.revision);
+  assert.match(protection.rows.find(r=>r[1]==='four')[3],/שלושת המופעים והאפס/);
+  assert.match(protection.rows.find(r=>r[1]==='ttLimit')[3],/5 Ω.*בגבול.*49.*42/);
 });
 
 test('Summer 2026 A8 ties the six section tabs, tap changer and recap to the recorded speech', () => {
