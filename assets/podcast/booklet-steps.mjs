@@ -130,7 +130,20 @@ link(fault,'840 876 882 888 897 1013',11,r`i_p=I_K\cdot\sqrt2\cdot\sin\!\left(\o
 link(fault,'845 904 912 921 935 941 947 960 969 1015',11,r`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}`,'הסימן שלפני השורש והסימן של המעריך ממלאים תפקידים שונים.');
 const zt=r`Z_{TR}=\frac{U_{k\%}\,U_n^2}{100\,S_n}`;
 const rt=r`R_{TR}=\frac{\Delta P_{\rm Cu}\,U_n^2}{S_n^2}`;
-link('2026-spring-a-6','tx-z',12,zt,'הספק נקוב הוא √3 כפול מתח שלוב וזרם נקוב. 6 חלקי 100 הם 0.06.');
+link('2026-spring-a-6','i-load i-sub i-total',20,r`I_{max}=\frac{P_{max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt3\cdot U_n}`,'כשידוע ההספק המדומה, מציבים אותו בביטוי הימני.');
+link('2026-spring-a-6','sk sk-sub sk-result',12,r`S_K=\sqrt3\cdot U_K\cdot I_K`,'כדי למצוא זרם מחלקים את הספק הקצר בשורש שלוש ובמתח השלוב.');
+link('2026-spring-a-6','xa grid-z grid-sub grid-result',12,r`X_s=\frac{U_n^2}{S_k}`,'משתמשים במתח הנקוב של הצד שאליו מיוחסת העכבה.');
+link('2026-spring-a-6','maximum ia-sub ia-result ikb ib-sub ib-value ikc ic-value',11,r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,'במכנה מציבים את גודל עכבת המסלול. מקדם המתח מופיע פעם אחת במונה.');
+link('2026-spring-a-6','tx-z tx-sub tx-result',12,r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,'מציבים 6 במונה לפי מתח הקצר באחוזים. במכנה 100 וההספק הנקוב בוולט־אמפר.');
+link('2026-spring-a-6','losses copper rt rt-result',12,r`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`,'הפסדי הנחושת בוואט. מעלים את מלוא ההספק הנקוב בריבוע.');
+link('2026-spring-a-6','xt-setup xt-sub xt',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'שני הערכים באותן יחידות. כל ההפרש מתחת לשורש.');
+link('2026-spring-a-6','tx-complex',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'מציבים את ההתנגדות וההיגב בנפרד.');
+link('2026-spring-a-6','rc rc-one rc-sub rc-value',8,r`R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i`,'במוליך אחד יש קטע יחיד באורך 85 מטר, והחתך קבוע.');
+link('2026-spring-a-6','xc xc-units xc-value',13,r`X_l=x_0\cdot l`,'ההיגב נתון לקילומטר. מציבים אורך בקילומטרים.');
+link('2026-spring-a-6','cable-one parallel-z parallel-sub cable-value',13,r`Z_l=R_l+jX_l`,'מתחילים מעכבת כבל אחד ואז משלבים את המסלולים לפי חוקי החיבור במקביל.');
+link('2026-spring-a-6','zb zb-components zb-abs zb-result sum-z sum-components zc',8,r`Z_{\Sigma}=R_{\Sigma}+jX_{\Sigma}`,'סוכמים בנפרד התנגדויות והיגבים לאורך המסלול.');
+link('2026-spring-a-6','shock shock-sub shock-round shock-result peak-full recap-peak',13,r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,'הזרם היעיל מחושב בנקודת הקצר. מקדם ההלם נלקח מהטבלה באותו עמוד.');
+link('2026-spring-a-6','force-formula length force-sub force answer-d',14,r`F_{3ph}=\frac{1.76\cdot I_{sh}^2\cdot l}{d\cdot100}`,'מציבים זרם הלם בקילו־אמפר ואורכים בסנטימטרים.');
 link('2026-spring-b-3','196',6,r`\rho_{cu}=57^{-1}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'בקטע CD מצוינת נחושת בצילום. המעריך מינוס אחת מסמן ערך הופכי.');
 link('2026-spring-b-3','205',6,r`\rho_{AL}=34^{-1}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'ההתנגדות הסגולית הנתונה בשאלון מתאימה לחמרן. לפיה מניחים את החומר של BC.');
 link('2026-spring-b-3','268 282 293 310 314 320 323 625',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`,'בכל קטע יש אורך אחד במטרים. משתמשים בחתך הכולל של גידי אותו מופע.');
@@ -146,7 +159,6 @@ link('2026-spring-b-3','712',6,r`I_a=I\cdot\cos\varphi^\circ`,'מקדם ההספ
 link('2026-spring-b-3','717 720',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מציבים את ההספק הפעיל ואת המתח המתאים לכל מצב ומשווים את הזרמים.');
 link('2026-spring-b-3','724 731 736 740 744 754 763 774 799 803',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'מחשבים את היחס בין הפסדי אותם מוליכים בשני מצבים. ההתנגדות נשארת קבועה.');
 link('2026-spring-b-3','749',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בעכבה קבועה משתמשים בביטוי הימני. הזרם משתנה ביחס ישר למתח.');
-link('2026-spring-a-6','losses rt',12,rt,'מציבים את ההספק הנקוב בריבוע כמכפלה של 3, המתח בריבוע והזרם בריבוע. המתח בריבוע מצטמצם.');
 link('2026-spring-a-8','thermal thermal-sub',14,r`A=\sqrt{\frac{I_K^2\,t}{k^2}}`,'מוציאים את גודל הזרם ואת מקדם החומר מחוץ לשורש. בפתרון שטח החתך מסומן S.');
 const shock=r`I_{\rm shok}=\sqrt2\,I_{K\Sigma}\,K_{\rm shok}`;
 for(const [id,cue] of [['2026-summer-a-3','peak']]){
@@ -268,7 +280,7 @@ link('2026-spring-b-7','1077 1081 1085 1089 1094 1096 1099 1103 1108 1114 1118 1
 const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`;
 for(const [id,cues] of [
  ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],
- ['2026-spring-a-3','load-c load-d'],['2026-spring-a-6','i-load'],
+ ['2026-spring-a-3','load-c load-d'],
  ['2026-spring-b-1','251 303'],['2026-spring-b-4','193 241'],
  ['2026-summer-a-2','three-phase formula ic id ie'],['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
  ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']

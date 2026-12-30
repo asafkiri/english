@@ -125,7 +125,7 @@ for (const [year, paperName, counts, examples] of [
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
   [2026,'spring-b',[27,20,96,18,126,71,74,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
-  [2026,'spring-a',[71,87,28,28,58,27,50,6],
+  [2026,'spring-a',[71,87,28,28,58,106,50,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
@@ -447,6 +447,41 @@ test('spring 2026 A Q5 separates page 6 line current from the two page 21 transf
     assert.ok(taps.includes(atD.toFixed(2)));
     assert.equal(atD>=22,n===4);
   }
+});
+
+test('spring 2026 A Q6 shows the full original formula before each direct substitution in both views',()=>{
+  const id='2026-spring-a-6';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-a.json',import.meta.url)))[5];
+  const lines=Array.from(solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1].replaceAll('&amp;','&'));
+  assert.equal(lines.length,106);
+  for(const tex of lines)assert.ok(formulaHelp(tex,id),tex);
+  assert.equal(readingFormulas(solution,id).match(/class="formula-help"/g)?.length,lines.length);
+  const supply=raw`X_s=\frac{U_n^2}{S_k}`,maximum=raw`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`;
+  assert.equal(lines.filter(tex=>tex===supply).length,2);
+  assert.equal(lines.filter(tex=>tex===maximum).length,3);
+  for(const [page,formula,sub] of [
+    [20,raw`I_{max}=\frac{P_{max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt3\cdot U_n}`,raw`I_{max}=\frac{960}{\sqrt3\cdot0.4}`],
+    [12,raw`S_K=\sqrt3\cdot U_K\cdot I_K`,raw`I_{K,A}=\frac{400}{\sqrt3\cdot22}`],
+    [12,supply,raw`X_{s,A}=\frac{22000^2}{400\cdot10^6}`],
+    [11,maximum,raw`I_{kmax,A}=\frac{1.1\cdot22000}{\sqrt3\cdot1.21}`],
+    [12,supply,raw`X_{s,B}=\frac{400^2}{400\cdot10^6}`],
+    [12,raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,raw`Z_{TR}=\frac{6\cdot400^2}{100\cdot1600\cdot10^3}`],
+    [12,raw`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`,raw`R_{TR}=\frac{15000\cdot400^2}{(1600\cdot10^3)^2}`],
+    [12,raw`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,raw`X_{TR}=\sqrt{6^2-0.9375^2}`],
+    [11,maximum,raw`I_{kmax,B}\approx\frac{1.1\cdot400}{\sqrt3\cdot6.395392}`],
+    [8,raw`R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i`,raw`R_l=\frac{1/57}{150}\cdot85`],
+    [13,raw`X_l=x_0\cdot l`,raw`X_l=0.077\cdot0.085`],
+    [11,maximum,raw`I_{kmax,C}\approx\frac{1.1\cdot400}{\sqrt3\cdot7.857796}`],
+    [13,raw`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,raw`I_{shok}\approx\sqrt2\cdot32.328927\cdot1.350212807`],
+    [14,raw`F_{3ph}=\frac{1.76\cdot I_{sh}^2\cdot l}{d\cdot100}`,raw`F_{3ph}\approx\frac{1.76\cdot61.731739^2\cdot100}{15\cdot100}`]
+  ]){
+    const j=lines.findIndex(tex=>tex.startsWith(sub));
+    assert.ok(j>=0&&lines.slice(Math.max(0,j-3),j).includes(formula),sub);
+    const proof=formulaHelp(lines[j],id);
+    assert.ok(proof.includes('פברואר 2026, עמ׳ '+page+' '),sub);
+    assert.ok(proof.includes(formula)&&proof.indexOf(sub)>proof.indexOf(formula),sub);
+  }
+  assert.doesNotMatch(lines.join('\n'),/2309\.4|3I_n\^2|0\.06\\cdot400/);
 });
 
 test('spring 2026 A distinguishes equivalent loss hours from energy consumption hours',()=>{
