@@ -16,7 +16,7 @@ const checkpoints = {
   [878.111,'edge'],[908.117,'w-sub'],[923.117,'stress-sub'],[968.091,'summary']
  ],
  'line-t-summer-a': [[296,'resistance'],[306,'reactance'],[323,'capacitance'],[350,'halves'],[372,'admittance'],[387,'admittance-result'],[400,'check-t'],[415,'check-t'],[418,'ask-b'],[456,'load-voltage'],[465,'load-current']],
- 'transformer-summer-a': [[557,'reserve'],[564,'ask-b'],[628,'current-keys'],[637,'current-result'],[646,'feed'],[656,'feed'],[659,'installation'],[665,'method'],[675,'base'],[682,'spacing'],[695,'temperature'],[708,'nominal-pair'],[714,'temp'],[721,'two-heat'],[731,'two'],[740,'try-three'],[753,'three-factor'],[762,'one-cable'],[768,'three'],[868,'reject'],[874,'ask-d']],
+ 'transformer-summer-a': [[547.1,'reserve'],[554.1,'ask-b'],[618.1,'current-keys'],[627.1,'current-result'],[636.1,'feed'],[646.1,'feed'],[649.1,'installation'],[655.1,'method'],[665.1,'base'],[672.1,'spacing'],[685.1,'temperature'],[698.1,'nominal-pair'],[704.1,'temp'],[711.1,'two-heat'],[721.1,'two'],[730.1,'try-three'],[743.1,'three-factor'],[752.1,'one-cable'],[758.1,'three'],[858.1,'reject'],[864.1,'ask-d']],
  'cables-summer-a': [
   [52,'perPhase'],[88.2,'ask-a'],[128,'rating'],[235,'fourFactor'],[255,'keys'],[316,'split'],
   [340,'equivalent'],[380,'rKeys'],[398,'xEq'],[427,'hotKeys'],[437,'r90'],[455,'readI'],
@@ -82,11 +82,11 @@ test('Summer A · the T model and cable sketch only reveal the narrated stage',a
  const summary=await frame(line,414);
  assert.equal(summary.match(/0\.919 \+ j2\.625 Ω/g).length,2);
  for(const item of ['3.75 μF','Iₛ','Iᵣ','I꜀'])assert.ok(summary.includes(item));
- assert.doesNotMatch(await frame(transformer,628),/909\.33|784\.78/);
- const phases=await frame(transformer,654);
+ assert.doesNotMatch(await frame(transformer,618.1),/909\.33|784\.78/);
+ const phases=await frame(transformer,644.1);
  for(const item of ['שנאי','לוח','L1','L2','L3','909.33 A'])assert.ok(phases.includes(item));
  assert.doesNotMatch(phases,/784\.78|1096\.91|ט״ו/);
- assert.doesNotMatch(await frame(transformer,715),/784\.78/);
+ assert.doesNotMatch(await frame(transformer,705.1),/784\.78/);
 });
 test('Summer B · lengths, cross-sections and signed current stay distinct',async()=>{
  const units=await frame('ring-summer-b',130);

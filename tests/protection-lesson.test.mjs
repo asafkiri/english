@@ -131,6 +131,9 @@ test('Q8 checks every possible bridge at constant supply against the nameplate, 
   assert.deepEqual(predictions.filter(([,v])=>Math.abs(v-400)<.01),[['4–6',400]]);
   assert.equal(d.nextLink,byView.rowNew.check.options[byView.rowNew.check.correct]);
   assert.equal((410*22e3/d.lower).toFixed(2),'420.51');
-  assert.match(byView.change.math[0],/n\\cdot a\\%\}\{100\}/);
+  assert.equal(byView.change.math[0],String.raw`K_x=\frac{U_1(1\pm\frac{n\,a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`);
+  assert.equal(byView.turns.math[0],byView.change.math[0]);
+  assert.deepEqual(byView.bank50.math,parts.ו.lines.slice(1,3));
+  assert.deepEqual(byView.ratio.math,parts.ו.lines.slice(3,5));
   assert.ok(parts.ו.lines.every(eq=>rows.some(r=>r.math.includes(eq))));
 });

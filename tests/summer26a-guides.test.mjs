@@ -1,3 +1,4 @@
+import {bookletStep} from '../assets/podcast/booklet-steps.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -19,12 +20,12 @@ for(const piece of bank[0].solution.split('<details class="worked-part">').slice
  };
 }
 const models=[modelForParts(neutralParts),readNetwork(dualParts)];
-for(const [n,name,end] of [[1,'neutral-summer-a',800.510],[2,'dual-feed-summer-a',1562.396],[3,'breakers-summer-a',1013.265],[4,'line-t-summer-a',1212.894],[5,'transformer-summer-a',1088.644],[6,'cables-summer-a',905.826],[7,'road-summer-a',1015.642],[8,'regulations-summer-a',1414.722]]){
+for(const [n,name,end] of [[1,'neutral-summer-a',800.510],[2,'dual-feed-summer-a',1562.396],[3,'breakers-summer-a',1013.265],[4,'line-t-summer-a',1212.894],[5,'transformer-summer-a',1075.804],[6,'cables-summer-a',905.826],[7,'road-summer-a',1015.642],[8,'regulations-summer-a',1414.722]]){
  test('Summer A 2026 narration · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-summer-a-'+n).length,1);
  assert.ok(existsSync(file('audio/exams/2026-summer-a-'+n+'.m4a')));
- if(n===1||n===2||n===3){
+ if(n===1||n===2||n===3||n===5){
   const id='2026-summer-a-'+n;
   assert.equal(catalog.examLessons.find(x=>x.id===id).revision,2);
   const mp4=readFileSync(file('audio/exams/'+id+'.m4a')), header=mp4.indexOf('mvhd');
@@ -46,6 +47,38 @@ for(const [n,name,end] of [[1,'neutral-summer-a',800.510],[2,'dual-feed-summer-a
  }
  });
 }
+test('Summer A Q5 · derive reactive power from the two polar forms before using the exam reserve',async()=>{
+ const {rows,originalLines}=await import('../assets/podcast/s26/transformer-summer-a.mjs');
+ const {formulaHelp}=await import('../assets/formula-sources.mjs');
+ const eq=[...bank[4].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
+ const cue=id=>rows.find(r=>r[1]===id);
+ const working=id=>{
+  const [lo,hi=lo]=cue(id)[4].split(':').map(Number);
+  return eq.slice(lo,hi+1);
+ };
+ assert.equal(working('polar')[0],String.raw`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`);
+ assert.ok(originalLines.has(2));
+ for(const key of ['polar','equal','angle','tangent','q-keys','q-row1']){
+  const source=bookletStep('2026-summer-a-5',key);
+  assert.equal(source.tex,working('polar')[0]);
+  assert.equal(source.page,6);
+ }
+ assert.deepEqual(working('equal'),[...working('polar'),String.raw`\frac{P}{\cos\varphi}=\frac{Q}{\sin\varphi}`,String.raw`P\cdot\sin\varphi=Q\cdot\cos\varphi`]);
+ assert.deepEqual(working('tangent'),[working('equal').at(-1),String.raw`Q=P\cdot\frac{\sin\varphi}{\cos\varphi}`]);
+ assert.equal(working('q-keys')[0],String.raw`Q=P\tan\varphi`);
+ for(const line of [...working('equal'),...working('tangent')]){
+  assert.match(formulaHelp(line,'2026-summer-a-5'),/הספק בזווית/);
+ }
+ for(const key of ['add-reserve','required','reserve']){
+  const source=cue(key)[5];
+  assert.match(source.topic,/שאלון מה״ט 90624/);
+  assert.match(source.detail,/עמ׳ 6.*שאלה 5 סעיף א׳.*10%/);
+ }
+ assert.match(working('reserve').join(' '),/10.*100.*1\.10.*526\.69.*579\.36/);
+ assert.match(working('current-result').join(' '),/630000.*400.*909\.33/);
+ assert.match(working('ll-current').join(' '),/400.*6\.67/);
+});
+
 test('original-bank checkpoints for neutral displacement and double-ended feed',()=>{
  const [neutral,network]=models;
  assert.equal(neutral.currents.total.r.toFixed(2),'175.83');

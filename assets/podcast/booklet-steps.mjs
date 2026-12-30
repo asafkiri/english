@@ -159,12 +159,12 @@ link('2026-spring-b-3','712',6,r`I_a=I\cdot\cos\varphi^\circ`,'מקדם ההספ
 link('2026-spring-b-3','717 720',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מציבים את ההספק הפעיל ואת המתח המתאים לכל מצב ומשווים את הזרמים.');
 link('2026-spring-b-3','724 731 736 740 744 754 763 774 799 803',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'מחשבים את היחס בין הפסדי אותם מוליכים בשני מצבים. ההתנגדות נשארת קבועה.');
 link('2026-spring-b-3','749',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בעכבה קבועה משתמשים בביטוי הימני. הזרם משתנה ביחס ישר למתח.');
-link('2026-spring-a-8','thermal thermal-sub',14,r`A=\sqrt{\frac{I_K^2\,t}{k^2}}`,'מוציאים את גודל הזרם ואת מקדם החומר מחוץ לשורש. בפתרון שטח החתך מסומן S.');
+link('2026-spring-a-8','thermal thermal-sub',14,r`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`,'הקשר התרמי בעמ׳ 14 מופיע בפרק פסי צבירה. לכבל משתמשים בתקנה 10(א), עמ׳ 375–376, גם לבחירת מקדם החומר והבידוד. שטח החתך מסומן כאן S.');
 const shock=r`I_{\rm shok}=\sqrt2\,I_{K\Sigma}\,K_{\rm shok}`;
 // Transformer ratio and correction of the power factor.
 const tap=r`K_x=\frac{U_1(1\pm\frac{n\,a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`;
 link('2025-summer-b-5','add primary tap5',21,tap,'תחילה מחשבים את היחס הנדרש מהצד הימני. כפל במתח המשני הנקוב נותן את דרגת הראשוני המבוקשת.');
-link('2026-summer-a-8','ratio selection',21,tap,'במתח הזנה קבוע, הגדלת מתח הדרגה הנקוב בצד הראשוני מקטינה את המתח המשני.');
+link('2026-summer-a-8','ratio divide calculate selection',21,tap,'בהנחה שמתח ההזנה בפועל קבוע ומזניחים את מפל המתח בשנאי, הגדלת מתח הדרגה הנקוב בצד הראשוני מקטינה את המתח המשני.');
 const discharge=r`R=-\frac{t}{C\ln\left(\frac{U_C}{U_0}\right)}`;
 link('2026-spring-a-2','log resistor',16,discharge,'בתוך הלוגריתם הטבעי מחלקים את מתח הסיום במתח ההתחלתי. המינוס נשאר לפני השבר.');
 link('2026-summer-b-8','formula sub max',16,discharge,'מתח הסיום המסומן בנוסחאון באות C מסומן בפתרון באות f. שניהם מתייחסים ל־50 וולט.');
@@ -181,6 +181,7 @@ link('2026-summer-a-1','power pq',4,r`\begin{aligned}S&=U_{phA}\cdot I_{phA}^*+U
 link('2026-summer-a-1','target second-term compensation per-cap',16,r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'בוחרים את הזווית של כלל העומסים ואת הזווית המתאימה ליעד 0.93.');
 link('2026-summer-a-1','cap-formula cap-units cap-sub answer-c',16,r`C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^2}`,'במונה הספק הסוללה כולה בוואר. בכוכב מציבים את מתח המופע על כל קבל.');
 link('2026-summer-a-1','connections ratio delta-sub delta-answer over compare answer-d ask-e',16,r`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`,'מציבים מתח שלוב במשולש. את גודל ההספק שמספקת הסוללה מחסרים מזה של העומסים.');
+link('2026-summer-a-5','polar equal angle tangent q-keys q-row1',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'הזווית זהה בשני האגפים. כאן הסינוס והקוסינוס שונים מאפס, ולכן אפשר להשתמש בשני השברים.');
 link('2026-summer-a-1','present new-power s-new pf check-pf answer-e',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'זווית ההספק מתקבלת בהמרה להצגה קוטבית. הקוסינוס קובע את הגודל וסימן Q קובע את האופי.');
 const compensation=r`Q_C=P(\tan\varphi_1-\tan\varphi_2)`;
 for(const [id,cue] of [['2025-summer-b-5','cap']]){
@@ -298,16 +299,34 @@ link('2026-spring-b-7','1077 1081 1085 1089 1094 1096 1099 1103 1108 1114 1118 1
 const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`;
 for(const [id,cues] of [
  ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],
- ['2026-spring-b-4','193 241'],
- ['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
+ ['2026-spring-b-4','193 208 220 241'],
  ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']
 ]){
  link(id,cues,20,current,'משתמשים בקשר התלת־מופעי לעומס שבשאלה. בהספק פעיל מציבים גם מקדם הספק. בהספק מדומה הוא כבר כלול.');
 }
 link('2025-summer-b-2','sum',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'בתרחיש הזה נשארים שני זרמים. למופע השלישי אין תרומה לסכום.');
-for(const [id,cues] of [['2026-summer-a-4','complex-power']]){
- link(id,cues,4,r`\begin{gathered}\overline S=\overline U_{phA}\overline I_{phA}^{*}+\overline U_{phB}\overline I_{phB}^{*}\\{}+\overline U_{phC}\overline I_{phC}^{*}\end{gathered}`,'מצמידים את הזרם בכל מופע. כאשר שלוש התרומות שוות, מכפילים את ההספק של מופע אחד בשלוש.');
-}
+link('2026-summer-a-4','load-voltage source-line ref-vector drop-vector source-vector',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'הקשר בין גדלי מתח שלוב ומתח מופע תקף במערכת מאוזנת.');
+link('2026-summer-a-4','load-current',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מציבים את ההספק הפעיל ומקדם ההספק של העומס.');
+link('2026-summer-a-4','load-angle load-rect',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'אם העומס השראי הזרם מפגר אחרי מתח המופע. בוחרים את הסימן השלילי.');
+link('2026-summer-a-4','s',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מבודדים את ההספק המדומה מהשוויון הימני לפי המתח השלוב והזרם בצד המקור.');
+link('2026-summer-a-4','admittance admittance-result ic',23,r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,'מציבים את מתח המופע במרכז ואת מלוא הקיבול. הזרם מקדים ב־90°.');
+link('2026-summer-a-4','reactance',13,r`X_l=x_0\cdot l`,'ההיגב נתון באוהם לקילומטר, לכן האורך בקילומטרים.');
+link('2026-summer-a-4','angle',6,r`S=U\cdot I^*`,'הצמדת הזרם הופכת את סימן זוויתו. זווית ההספק היא הפרש הזוויות באותו קצה.');
+link('2026-summer-a-4','resistance',9,r`\Delta P =3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'מחלקים את שני הביטויים בגורם המשותף ומקבלים את התנגדות המוליך.');
+link('2026-summer-a-4','halves',23,r`\frac{R}{2}+j\frac{X}{2}`,'לפי שרטוט T בעמ׳ 23 מחלקים גם את ההתנגדות וגם את ההיגב לשניים.');
+link('2026-summer-a-4','complex-power',4,r`\begin{gathered}S=U_{phA}\cdot I_{phA}^*+U_{phB}\cdot I_{phB}^*\\{}+U_{phC}\cdot I_{phC}^*\end{gathered}`,'שלושת המופעים מאוזנים. כופלים את המכפלה של מתח המופע בזרם הצמוד בשלוש.');
+link('2026-summer-a-4','loss',9,r`\Delta P =3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'בכל חצי מציבים את גודל הזרם בו ואת מחצית התנגדות המוליך.');
+link('2026-summer-b-1','reference us',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'הקשר בין גדלי מתח שלוב ומתח מופע תקף במערכת מאוזנת.');
+link('2026-summer-b-1','magnitude',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'ההספק המדומה נתון. בוחרים את השוויון הימני עם המתח השלוב בקבלה.');
+link('2026-summer-b-1','angle rect',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'אם העומס השראי הזרם מפגר אחרי מתח המופע. בוחרים את הסימן השלילי.');
+link('2026-summer-b-1','supply',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מבודדים את ההספק המדומה מהשוויון הימני לפי המתח השלוב והזרם בצד המקור.');
+link('2026-summer-b-1','admittance right icr ics',23,r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,'בכל קצה משתמשים במחצית הקיבול ובמתח המופע המקומי. הזרם מקדים ב־90°.');
+link('2026-summer-b-1','reactance',13,r`X_l=x_0\cdot l`,'ההיגב נתון באוהם לקילומטר, לכן האורך בקילומטרים.');
+link('2026-summer-b-1','axis pf',6,r`S=U\cdot I^*`,'הצמדת הזרם הופכת את סימן זוויתו. זווית ההספק היא הפרש הזוויות באותו קצה.');
+link('2026-summer-b-1','resistance section',13,r`R_l=r_0\cdot l`,'מכפילים את ההתנגדות לקילומטר באורך בקילומטרים.');
+link('2026-summer-b-1','impedance',13,r`Z_l=R_l+jX_l`,'במודל π מציבים את כל העכבה בענף הטורי.');
+link('2026-summer-b-1','active',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'משווים את שני השברים ומצמצמים את הגורמים המשותפים. כך מוצאים את ההספק הפעיל.');
+link('2026-summer-b-1','heat',9,r`\Delta P =3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'רק זרם הענף הטורי עובר דרך ההתנגדות ומחמם אותה.');
 link('2025-summer-b-7','cap',16,r`Q_C=3\,U_{ph}^2\,\omega C`,'מתח המופע שווה למתח השלוב חלקי √3. כשמעלים בריבוע מתקבל במכנה 3, שמצטמצם עם הגורם 3.');
 const branch26='2026-spring-b-1';
 link(branch26,'140',6,r`\rho_{cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'ערך אופייני לנחושת. בשאלון עצמו נתון 1/58.');

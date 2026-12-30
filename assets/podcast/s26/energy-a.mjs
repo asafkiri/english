@@ -4,7 +4,7 @@ import {lens,highlight,text,mint,gold,pale,box} from './board.mjs';
 import {loadScene} from './energy-loads-a.mjs';
 import {heatScene} from './energy-heat-a.mjs';
 import {lineScene} from './energy-line-a.mjs';
-import {bankScene} from './energy-bank-a.mjs';
+import {bankScene} from './energy-bank-a.mjs?v=exam26fix';
 export const sizes=[[700,1866*700/1736]];
 const ref=detail=>({topic:'העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך',detail});
 const final=detail=>({topic:'מעגלים סופיים עד 1,000 וולט',detail});
@@ -147,7 +147,9 @@ export const rows=[
 [836.88,'peak','בודקים ניתוק בשיא הגל','400 וולט הוא הערך היעיל. מתח השיא ההתחלתי הוא כ־565.69 וולט.','92'],
 [839.98,'sign','מדוע ההתנגדות חיובית?','יחס המתחים קטן מאחת, לכן הלוגריתם שלילי. גם המונה שלילי.','94','16'],
 [843.28,'resistor','גבול עליון להתנגדות','נגד גדול יותר מאט את הפריקה. מתקבל ערך מרבי של כ־186.47 קילו־אוהם.','95'],
-[846.78,'r-choice','בודקים נגד של 180 קילו־אוהם','אחרי דקה נשארים כ־45.82 וולט. ההספק הרציף בנגד כ־0.89 ואט. זו דוגמת בחירה לכל צלע.','102:103',final('תקנה 47 · עמ׳ 193')],
+[846.78,'r-choice','נגד לדוגמה של 180 קילו־אוהם','מבודדים את מתח הקבל בעזרת הפעולה ההפוכה ללוגריתם הטבעי. קבוע הזמן הוא מכפלת ההתנגדות בקיבול.','96:99','16'],
+[848.76,'r-voltage','בדיקת המתח אחרי דקה','מציבים 60 שניות וקבוע זמן של כ־23.87 שניות. המתח שנותר נמוך מ־50 וולט.','99:103',final('תקנה 47 · עמ׳ 193')],
+[850.45,'r-power','השלמה · הספק הנגד בזמן החיבור','בכל צלע הנגד מקבל 400 וולט יעילים. מציבים את הזרם לפי חוק אוהם ומקבלים את ההספק הרציף בנגד אחד.','104:105',{topic:'הספק פעיל בנגד',detail:'חוק אוהם · מתח יעיל בצלע המשולש'}],
 [852.68,'feeds','מבטח לדרגה ומבטח ללוח','תחילה מחשבים זרם נקוב, ורק אחר כך מתאימים מבטח לכל מעגל.','106','16'],
 [855.48,'step-setup','זרם דרגה אחת','לדרגה אחת מציבים 20,000 ואר.','106','16'],
 [857.28,'step-current','זרם דרגה אחת','מציבים 20,000 ואר ומתח שלוב של 400 וולט. זרם הדרגה הוא כ־28.87 אמפר.','106:107','16'],
@@ -234,7 +236,7 @@ const scans={paper:[4,19,690,145],electrical:[151,194,390,159],heading:[185,199,
 // Keep the completed illustration when a new caption continues the same step.
 const holds={'compute-angle':'complex',which:'distinction','tan-diff':'goal',desired:'goal',stages:'target','pf-check':'three',
  'no-round':'steps3','cap-var':'cap-setup','cap-sub':'cap-setup',numerator:'log-values',
- denominator:'log-values',sign:'log-sign',feeds:'count','bank-feed':'controller','recall-i':'which-i',
+ denominator:'log-values',sign:'log-sign','r-voltage':'r-choice',feeds:'count','bank-feed':'controller','recall-i':'which-i',
  'recall-four':'where-four','recall-bank':'three','remember-three':'steps3','remember-bank':'steps4',
  connections:'detail',measure:'wrong-ct',feedback:'controller'};
 function recap(id){

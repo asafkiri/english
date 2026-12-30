@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const json=name=>JSON.parse(readFileSync(new URL('../content/'+name+'.json',import.meta.url)));
 const bank=json('exams/2026/spring-b'),catalog=json('catalog').examLessons;
-for(const [n,name,end] of [[2,'coil',976.983],[3,'taps',821.675],[4,'breakers',1044.36],[5,'short',1063.142],[6,'light',1124.772],[7,'saving',1342.35],[8,'switching',960.01]]){
+for(const [n,name,end] of [[2,'coil',976.983],[3,'taps',821.675],[4,'breakers',1029.578],[5,'short',1063.142],[6,'light',1124.772],[7,'saving',1342.35],[8,'switching',960.01]]){
  test('Spring B 2026 · '+name,async()=>{
   const {rows,sections,marks,sizes,draw}=await import('../assets/podcast/s26/'+name+'.mjs');
   assert.equal(catalog.filter(i=>i.id==='2026-spring-b-'+n).length,1);
-  if(n===2||n===3||n===5)assert.equal(catalog.find(item=>item.id==='2026-spring-b-'+n).revision,2);
+  if(n===2||n===3||n===4||n===5)assert.equal(catalog.find(item=>item.id==='2026-spring-b-'+n).revision,2);
   const count=bank[n-1].solution.match(/class="tex-block"/g).length;
   assert.equal(rows[0][0],0);
   for(const [id] of sections)assert.ok(rows.some(r=>r[1]===id));
@@ -135,4 +135,36 @@ test('Spring B Q6 · the recorded solution follows the printed equations through
   assert.equal(phase,key);
   assert.equal(bookletStep(id,phase)?.page,page);
  }
+});
+
+test('Spring B Q4 · motor current, two independent overload checks and the actual Ir axis',async()=>{
+ const id='2026-spring-b-4';
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const {formulaHelp}=await import('../assets/formula-sources.mjs');
+ const {rows,originalLines,marks}=await import('../assets/podcast/s26/breakers.mjs');
+ const lines=[...bank[3].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)]
+  .map(m=>m[1].replaceAll('&lt;','<').replaceAll('&gt;','>'));
+ assert.equal(lines.length,35);
+ const shown=new Set();
+ for(const [,key,,,index,page] of rows){
+  if(!/^\d+(:\d+)?$/.test(index))continue;
+  const [a,b=a]=index.split(':').map(Number);
+  for(let i=a;i<=b;i++)shown.add(i);
+  if(originalLines.has(a)){
+   const ref=bookletStep(id,key);
+   assert.equal(+page,20);
+   assert.equal(ref.page,20);
+   assert.equal(ref.tex,lines[a]);
+  }
+ }
+ lines.forEach((line,i)=>assert.ok(shown.has(i)&&formulaHelp(line,id),line));
+ const ib=32000/.84/(Math.sqrt(3)*400*.81);
+ assert.equal((ib*3).toFixed(2),'203.65');
+ assert.ok(ib*3>200&&1.3*200<1.45*286*.85);
+ for(const [t,key] of [[196,193],[210,208],[225,220],[242,241],[694,702],[697,705],[776,790],[896,906]])
+  assert.equal(rows.findLast(r=>r[0]<=t)[1],key);
+ assert.deepEqual(marks(790),marks(780));
+ const file=readFileSync(new URL('../audio/exams/'+id+'.m4a',import.meta.url)),mvhd=file.indexOf('mvhd');
+ assert.ok(mvhd>0&&mvhd<file.indexOf('mdat'));
+ assert.ok(Math.abs(file.readUInt32BE(mvhd+20)/file.readUInt32BE(mvhd+16)-1029.578)<.05);
 });

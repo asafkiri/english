@@ -48,7 +48,7 @@ test('class exercises: the narration points to the right load row and the height
   const at=(list,t)=>list[locate(list,t)];
   assert.equal(at(coldStore,131)[7],'r2');
   assert.equal(at(coldStore,160)[7],'r3');
-  assert.match(at(coldStore,975)[3],/6\.67.*3\.83/);
+  assert.match(at(coldStore,962.16)[3],/6\.67.*3\.83/);
   assert.match(at(lighting,378)[3],/התלייה.*השולחן/);
   assert.match(at(lighting,452)[3],/אינטרפולציה/);
 });

@@ -164,9 +164,9 @@ function decay(id,t){
   const final=id==='r-choice',r=final?chosenR:limitR;
   const x=85,y=331,w=551,h=226;
   const point=k=>[x+w*k,y-h*Math.exp(-60*k/(r*C))];
-  const k=lerp(t,0,final?2.4:2.8),limitY=y-h*50/peak;
+  const k=lerp(t,0,final?1.8:2.8),limitY=y-h*50/peak;
   const symbolic=id==='log',limits=id==='log-values',sign=id==='log-sign';
-  const caption=symbolic?'ln(Uc / U₀)':limits?'ln(50 / U₀)':sign?'ln(50 / 565.69) &lt; 0':final?'R = 180 kΩ  ·  P = 0.89 W':'R ≤ 186.47 kΩ';
+  const caption=symbolic?'ln(Uc / U₀)':limits?'ln(50 / U₀)':sign?'ln(50 / 565.69) &lt; 0':final?'R = 180 kΩ  ·  RC ≈ 23.87 s':'R ≤ 186.47 kΩ';
   let out=text(360,42,caption,gold,32)+path(`M${x} 97V${y}H680`,dim,3)
     +text(92,84,symbolic||limits?'U₀':'565.69 V',sky,25)+text(78,373,'0',sky,25)+text(636,373,symbolic?'t':'60 s',sky,26)
     +line(x,limitY,660,limitY,gold,3,dash)+text(42,limitY+7,symbolic?'Uc':'50 V',gold,25)

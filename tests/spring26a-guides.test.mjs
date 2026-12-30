@@ -7,12 +7,12 @@ const bank=JSON.parse(readFileSync(file('content/exams/2026/spring-a.json')));
 const catalog=JSON.parse(readFileSync(file('content/catalog.json')));
 const kelvinSeconds=1533.863;
 const kelvinLines=Array.from(bank[6].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
-for(const [n,name,end] of [[1,'road-a',1807.147],[2,'energy-a',1014.577],[3,'network-a',864.989],[4,'earth-coil-a',647.130],[5,'transformers-a',954.39],[6,'short-a',1047.710],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1178.296]]){
+for(const [n,name,end] of [[1,'road-a',1807.147],[2,'energy-a',1014.577],[3,'network-a',864.989],[4,'earth-coil-a',647.130],[5,'transformers-a',954.39],[6,'short-a',1047.710],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1177.669]]){
  test('Spring A 2026 · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-spring-a-'+n).length,1);
  assert.ok(existsSync(file('audio/exams/2026-spring-a-'+n+'.m4a')));
- if(n===3||n===4||n===6){
+ if(n===3||n===4||n===6||n===8){
   const id='2026-spring-a-'+n;
   assert.equal(catalog.examLessons.find(x=>x.id===id).revision,n===4?3:2);
   const mp4=readFileSync(file('audio/exams/'+id+'.m4a')),header=mp4.indexOf('mvhd');
@@ -134,6 +134,17 @@ test('Spring A Q2 · recorded total line current and equivalent impedances stay 
  assert.match(expression('close'),/435\.4714.*0\.00457075.*cos.*0\.002875.*sin/);
  assert.match(expression('result'),/1\.02/);
  assert.ok(cue('close')[0]<cue('drop')[0]&&cue('drop')[0]<cue('result')[0]);
+ const {draw}=await import('../assets/podcast/s26/energy-a.mjs');
+ const at=t=>rows.findLast(row=>row[0]<=t)[1];
+ assert.equal(at(846.8),'r-choice');
+ assert.equal(at(849),'r-voltage');
+ assert.equal(at(851),'r-power');
+ assert.match(expression('r-choice'),/RC.*ln.*=-t.*U_C=U_0.*e\^\{-t\/\(RC\)\}/);
+ assert.match(expression('r-voltage'),/180000.*132\.629.*23\.8732.*565\.685.*45\.82.*50/);
+ assert.match(expression('r-power'),/P_R=U_.*I_R.*400\^2.*180000.*0\.89/);
+ assert.match(draw('r-voltage',0,[]),/45\.82 V/);
+ assert.match(draw('r-power',1,[]),/400 V.*180 kΩ.*0\.89 W/);
+ assert.equal((400**2/180000).toFixed(2),'0.89');
  assert.ok(rows.every(row=>row[1]!=='full-pq'));
 });
 
