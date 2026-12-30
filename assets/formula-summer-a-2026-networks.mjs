@@ -25,7 +25,6 @@ export const tLinePrecision={
 
 export function addSummerA26Networks({add, book, card, step, phase}) {
   const r = String.raw;
-  const {open,right,closedDE,toC,density}=dualFeedPrecision;
   const floating = '<svg role="img" aria-label="שלוש עכבות מחברות שלושה מתחי מקור לנקודת הכוכב N2. מוליך האפס פתוח ולכן אין מסלול זרם רביעי מהצומת." viewBox="0 0 320 166" style="display:block;width:100%;max-width:21rem;margin:.7rem auto" fill="currentColor" text-anchor="middle" font-size="16">' +
     '<path d="M42 30H87M127 30H245V135H127M87 135H42M42 82H87M127 82H245" fill="none" stroke="currentColor" stroke-width="2"/>' +
     '<path d="M87 20H127V40H87ZM87 72H127V92H87ZM87 125H127V145H87Z" fill="none" stroke="var(--teal)" stroke-width="2"/>' +
@@ -432,294 +431,730 @@ export function addSummerA26Networks({add, book, card, step, phase}) {
       r`\cos\varphi_{\Delta}\approx\frac{137.45}{142.12263}\approx0.967`)));
 
   add([
+    [2, r`\rho_{cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`],
+    [2, r`\rho=\frac{1}{58}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`],
+    [2, r`X_0=0.1\,\Omega/\mathrm{km}`]
+  ], card(book + '6 · התנגדות סגולית מול הנתון בשאלון',
+    step('באיזה ערך של ρ משתמשים?',
+      'בעמ׳ 6 מוצג ערך ייחוס לנחושת. כאן מציבים את הנתון המפורש בשאלה, 1 חלקי 58.',
+      r`\rho_{cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`) +
+    step('הצבה ובדיקה',
+      'שומרים את ההיגב באוהם לקילומטר. בנוסחה בעמוד 7 כבר כלולה המרת האורך.',
+      r`\rho=\frac{1}{58}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,
+      r`X_0=0.1\,\Omega/\mathrm{km}`)));
+
+  add([
     [2, r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`]
-  ], card(book + '20 · סעיף 7, זרם תלת־מופעי · עמ׳ 6, זרם מרוכב',
-    step('מזהים את ההספק הנתון',
-      'בשורה הראשונה בעמ׳ 20 מופיע הקשר בין זרם הקו להספקי שלושת המופעים. משתמשים בו בכל נקודה עם העומס הנתון ומתח שלוב של 400 וולט.',
+  ], card(book + '20 · סעיף 7, השורה הראשונה',
+    step('מתי מחלקים במקדם ההספק?',
+      'משתמשים בקשר התלת־מופעי של שורת הזרם המרבי בנקודת העבודה הנתונה. ההספק הכולל של שלושת המופעים הוא P בוואט או S בוולט־אמפר. מקדם ההספק מופיע רק בשבר של P.',
       r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`) +
-    step('עוברים מגודל הזרם לזווית',
-      'עבור C ו־D נתון הספק פעיל ומחלקים גם במקדם ההספק. עבור E נתון הספק מדומה. את גודל הזרם שקיבלנו מצרפים לזווית חיובית בעומס קיבולי או שלילית בעומס השראי.',
-      r`\bar I=I\angle\pm\varphi^\circ=I_a\pm j I_r`,
-      r`\varphi=\cos^{-1}(\mathrm{PF})`)));
+    step('יישום בשאלה',
+      'השורש של שלוש מתאים למתח השלוב. ב־B הגודל נתון ישירות באמפר.')));
+
+  add([
+    [2, r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`],
+    [2, r`\varphi=\cos^{-1}(\mathrm{pf})`]
+  ], card(book + '6 · זרמים, הצגה מרוכבת',
+    step('איך קובעים את הזווית?',
+      'בוחרים במחשבון מצב מרוכבים ומעלות. זווית מתח המופע היא אפס. הזרם מפגר בעומס השראי L ומקדים בעומס קיבולי C. קוסינוס הפוך נותן את גודל הזווית.',
+      r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`) +
+    step('הצבה ובדיקה',
+      'בכתיב המלבני a הוא הרכיב הממשי ו־b הוא הרכיב המדומה עם הסימן. האות i במחשבון מייצגת את j.',
+      r`\varphi=\cos^{-1}(\mathrm{pf})`)));
 
   add([
     [2, r`I_B=50\angle(-\cos^{-1}0.8)`],
+    [2, r`\overline I_B\approx 50.00\angle -36.87^\circ\,\mathrm A`],
+    [2, r`\overline I_B\approx(40-j30)\,\mathrm A`]
+  ], card(book + '6 · זרם מרוכב',
+    step('זרם הצרכן B',
+      'ב־B נתונים 50 אמפר ומקדם הספק 0.8 השראי.',
+      r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`) +
+    step('הצבה ובדיקה',
+      'במצב מעלות מקלידים את הגודל ואת הזווית עם הסימן המתאים. שומרים את התוצאה המלאה וממירים להצגה מלבנית לחיבור הזרמים.',
+      r`I_B=50\angle(-\cos^{-1}0.8)`,
+      r`\overline I_B\approx 50.00\angle -36.87^\circ\,\mathrm A`,
+      r`\overline I_B\approx(40-j30)\,\mathrm A`)));
+
+  add([
+    [2, r`P_C=7.5\cdot1000=7500\,\mathrm{W}`],
     [2, r`I_C=\frac{7500\angle(\cos^{-1}0.6)}{\sqrt3\cdot400\cdot0.6}`],
+    [2, r`\overline I_C\approx 18.04\angle 53.13^\circ\,\mathrm A`],
+    [2, r`\overline I_C\approx(10.82532+j14.43376)\,\mathrm A`]
+  ], card(book + '6 · זרם מרוכב ועמ׳ 20 · הספק תלת־מופעי',
+    step('זרם הצרכן C',
+      'ב־C נתונים 7.5 קילוואט ומקדם הספק 0.6 קיבולי. קודם ממירים לוואט.',
+      r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`) +
+    step('הצבה ובדיקה',
+      'במצב מעלות מקלידים את הגודל ואת הזווית עם הסימן המתאים. שומרים את התוצאה המלאה וממירים להצגה מלבנית לחיבור הזרמים.',
+      r`P_C=7.5\cdot1000=7500\,\mathrm{W}`,
+      r`I_C=\frac{7500\angle(\cos^{-1}0.6)}{\sqrt3\cdot400\cdot0.6}`,
+      r`\overline I_C\approx 18.04\angle 53.13^\circ\,\mathrm A`,
+      r`\overline I_C\approx(10.82532+j14.43376)\,\mathrm A`)));
+
+  add([
+    [2, r`P_D=10.5\cdot1000=10500\,\mathrm{W}`],
     [2, r`I_D=\frac{10500\angle(\cos^{-1}0.707)}{\sqrt3\cdot400\cdot0.707}`],
-    [2, r`I_E=\frac{41500\angle(-\cos^{-1}0.85)}{\sqrt3\cdot400}`]
-  ], card(book + '3 ו־6 · זווית הזרם מתוך מקדם הספק; נתוני הצרכנים באיור שאלה 2',
-    step('קובעים את הגודל לפי סוג הנתון',
-      'ב־B זרם הקו נתון ישירות. ב־C וב־D נתון הספק פעיל ולכן מחלקים גם במקדם ההספק. ב־E נתון הספק מדומה, ולכן אין חלוקה נוספת במקדם.',
-      r`|I_B|=50\,\mathrm A`,
-      r`|I_C|=\frac{7500}{\sqrt3\cdot400\cdot0.6}`,
-      r`|I_D|=\frac{10500}{\sqrt3\cdot400\cdot0.707}`,
-      r`|I_E|=\frac{41500}{\sqrt3\cdot400}`) +
-    step('קובעים את סימן הזווית',
-      'מתח המופע הוא הייחוס. L מסמן עומס השראתי, שהזרם בו מפגר ולכן הזווית שלילית. C מסמן עומס קיבולי, שהזרם בו מקדים ולכן הזווית חיובית.',
-      r`\theta_I=\begin{cases}-\arccos(\mathrm{pf})&L\\+\arccos(\mathrm{pf})&C\end{cases}`,
-      r`\underline I=|I|(\cos\theta_I+j\sin\theta_I)`) +
-    step('דוגמה לצרכן הקיבולי C',
-      'מציבים את גודל הזרם ואת הזווית שלו. שני הרכיבים חיוביים בדוגמה הזאת. בהמשך מחברים רכיבים בין צרכנים, ולא גדלים בלבד.',
-      r`|I_C|\approx18.0422\,\mathrm A`,
-      r`\theta_C=\arccos0.6\approx53.1301^\circ`,
-      r`\underline I_C\approx10.8253+j14.4338\,\mathrm A`)));
+    [2, r`\overline I_D\approx 21.44\angle 45.01^\circ\,\mathrm A`],
+    [2, r`\overline I_D\approx(15.15544+j15.16002)\,\mathrm A`]
+  ], card(book + '6 · זרם מרוכב ועמ׳ 20 · הספק תלת־מופעי',
+    step('זרם הצרכן D',
+      'ב־D מציבים 0.707 כפי שנדפס. שומרים את זווית הזרם בלי לעגל אותה ל־45 מעלות.',
+      r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`) +
+    step('הצבה ובדיקה',
+      'במצב מעלות מקלידים את הגודל ואת הזווית עם הסימן המתאים. שומרים את התוצאה המלאה וממירים להצגה מלבנית לחיבור הזרמים.',
+      r`P_D=10.5\cdot1000=10500\,\mathrm{W}`,
+      r`I_D=\frac{10500\angle(\cos^{-1}0.707)}{\sqrt3\cdot400\cdot0.707}`,
+      r`\overline I_D\approx 21.44\angle 45.01^\circ\,\mathrm A`,
+      r`\overline I_D\approx(15.15544+j15.16002)\,\mathrm A`)));
+
+  add([
+    [2, r`S_E=41.5\cdot1000=41500\,\mathrm{VA}`],
+    [2, r`I_E=\frac{41500\angle(-\cos^{-1}0.85)}{\sqrt3\cdot400}`],
+    [2, r`\overline I_E\approx 59.90\angle -31.79^\circ\,\mathrm A`],
+    [2, r`\overline I_E\approx(50.91508-j31.55433)\,\mathrm A`]
+  ], card(book + '6 · זרם מרוכב ועמ׳ 20 · הספק תלת־מופעי',
+    step('זרם הצרכן E',
+      'ב־E נתון הספק מדומה של 41.5 קו״א. מקדם ההספק 0.85 קובע את הזווית בלבד.',
+      r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`) +
+    step('הצבה ובדיקה',
+      'במצב מעלות מקלידים את הגודל ואת הזווית עם הסימן המתאים. שומרים את התוצאה המלאה וממירים להצגה מלבנית לחיבור הזרמים.',
+      r`S_E=41.5\cdot1000=41500\,\mathrm{VA}`,
+      r`I_E=\frac{41500\angle(-\cos^{-1}0.85)}{\sqrt3\cdot400}`,
+      r`\overline I_E\approx 59.90\angle -31.79^\circ\,\mathrm A`,
+      r`\overline I_E\approx(50.91508-j31.55433)\,\mathrm A`)));
 
   add([
     [2, r`I_{DE}=I_E`],
+    [2, r`\overline I_{DE}\approx(50.91508-j31.55433)\,\mathrm A`],
+    [2, r`I_{DE}\approx59.90009\,\mathrm A`]
+  ], card(book + '6 · מבנה הרשת וחוק הזרמים בצומת',
+    step('הזרם בקטע DE',
+      'כש־CB1 פתוח, בקטע DE עובר רק זרם הצרכן E. בכל צעד שמאלה מוסיפים את זרם הצרכן שהסתעף.',
+      r`I_{DE}=I_E`) +
+    step('הצבה ובדיקה',
+      'מחשבים את הגודל אחרי החיבור המרוכב. לצורך הבדיקה אפשר להעביר את הסכום להצגה קוטבית.',
+      r`\overline I_{DE}\approx(50.91508-j31.55433)\,\mathrm A`,
+      r`I_{DE}\approx59.90009\,\mathrm A`)));
+
+  add([
     [2, r`I_{CD}=I_D+I_{DE}`],
+    [2, r`\approx(15.15544+j15.16002)`],
+    [2, r`\quad+(50.91508-j31.55433)`],
+    [2, r`\overline I_{CD}\approx(66.07052-j16.39431)\,\mathrm A`],
+    [2, r`I_{CD}\approx68.07413\,\mathrm A`]
+  ], card(book + '6 · מבנה הרשת וחוק הזרמים בצומת',
+    step('הזרם בקטע CD',
+      'בצומת D מחברים בנפרד את הרכיבים הממשיים ואת הרכיבים המדומים. הרכיבים המדומים של D ושל E מנוגדים בסימנם.',
+      r`I_{CD}=I_D+I_{DE}`) +
+    step('הצבה ובדיקה',
+      'מחשבים את הגודל אחרי החיבור המרוכב. לצורך הבדיקה אפשר להעביר את הסכום להצגה קוטבית.',
+      r`\approx(15.15544+j15.16002)`,
+      r`\quad+(50.91508-j31.55433)`,
+      r`\overline I_{CD}\approx(66.07052-j16.39431)\,\mathrm A`,
+      r`I_{CD}\approx68.07413\,\mathrm A`)));
+
+  add([
     [2, r`I_{BC}=I_C+I_{CD}`],
-    [2, r`I_{AB}=I_B+I_{BC}`]
-  ], card('חוק הזרמים של קירכהוף · המפסק הימני פתוח באיור שאלה 2',
-    step('סופרים צרכנים הנמצאים אחרי כל קטע',
-      'כאשר רק A מזין, הקטע האחרון מספק את E. קטע CD מספק את D וגם את E. כך ממשיכים שמאלה, ובכל צומת מוסיפים את הצרכן המקומי.',
-      r`\underline I_{DE}=\underline I_E`,
-      r`\underline I_{CD}=\underline I_D+\underline I_E`,
-      r`\underline I_{BC}=\underline I_C+\underline I_D+\underline I_E`,
-      r`\underline I_{AB}=\underline I_B+\underline I_C+\underline I_D+\underline I_E`) +
-    step('גם ההספקים הקיבוליים משפיעים על הסכום',
-      'הרכיבים המדומים של זרמי העומסים הקיבוליים חיוביים, ושל ההשראתיים שליליים. לכן הם מתקזזים חלקית. מחשבים גודל רק אחרי שסוכמו שני הרכיבים.',
-      r`\underline I_{CD}\approx${open.CD[0].toFixed(4)}-j${(-open.CD[1]).toFixed(4)}\,\mathrm A`,
-      r`|I_{CD}|=\sqrt{${open.CD[0].toFixed(4)}^2+(${open.CD[1].toFixed(4)})^2}`,
-      r`|I_{CD}|\approx68.0741\,\mathrm A`)));
+    [2, r`\approx(10.82532+j14.43376)`],
+    [2, r`\quad+(66.07052-j16.39431)`],
+    [2, r`\overline I_{BC}\approx(76.89584-j1.96055)\,\mathrm A`],
+    [2, r`I_{BC}\approx76.92083\,\mathrm A`]
+  ], card(book + '6 · מבנה הרשת וחוק הזרמים בצומת',
+    step('הזרם בקטע BC',
+      'מוסיפים את הזרם הקיבולי של C. הרכיב המדומה של הסכום קרוב לאפס.',
+      r`I_{BC}=I_C+I_{CD}`) +
+    step('הצבה ובדיקה',
+      'מחשבים את הגודל אחרי החיבור המרוכב. לצורך הבדיקה אפשר להעביר את הסכום להצגה קוטבית.',
+      r`\approx(10.82532+j14.43376)`,
+      r`\quad+(66.07052-j16.39431)`,
+      r`\overline I_{BC}\approx(76.89584-j1.96055)\,\mathrm A`,
+      r`I_{BC}\approx76.92083\,\mathrm A`)));
+
+  add([
+    [2, r`I_{AB}=I_B+I_{BC}`],
+    [2, r`\approx(40.00000-j30.00000)`],
+    [2, r`\quad+(76.89584-j1.96055)`],
+    [2, r`\overline I_{AB}\approx(116.89584-j31.96055)\,\mathrm A`],
+    [2, r`I_{AB}\approx121.18628\,\mathrm A`]
+  ], card(book + '6 · מבנה הרשת וחוק הזרמים בצומת',
+    step('הזרם בקטע AB',
+      'ב־AB עוברים הזרמים של כל ארבעת הצרכנים. מוסיפים את זרם B לזרם BC.',
+      r`I_{AB}=I_B+I_{BC}`) +
+    step('הצבה ובדיקה',
+      'מחשבים את הגודל אחרי החיבור המרוכב. לצורך הבדיקה אפשר להעביר את הסכום להצגה קוטבית.',
+      r`\approx(40.00000-j30.00000)`,
+      r`\quad+(76.89584-j1.96055)`,
+      r`\overline I_{AB}\approx(116.89584-j31.96055)\,\mathrm A`,
+      r`I_{AB}\approx121.18628\,\mathrm A`)));
 
   add([
     [2, r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`],
+    [2, r`\Delta U_{lim}=\frac{3\cdot400}{100}`],
     [2, r`\Delta U_{lim}=0.03\cdot400=12\,V`]
   ], card(book + '6 · סעיף 2.1, מפל מתח באחוזים',
-    step('מזהים את המתח הקובע',
-      'הרשת תלת־מופעית ומגבלת המפל חלה על המתח השלוב לכל אורך הקו.',
+    step('ממירים 3% למתח',
+      'שלושת האחוזים מותרים לכל הדרך מ־A עד E. כופלים את שני האגפים במתח ומחלקים ב־100.',
       r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`) +
-    step('מבודדים את המפל המותר',
-      'כופלים במתח ומחלקים במאה. את שלושת האחוזים מציבים כשבר רק אחרי החלוקה במאה.',
-      r`\Delta U_{\rm lim}=\frac{3}{100}\cdot400`,
+    step('הצבה ובדיקה',
+      'הגבול מחושב בוולטים של מתח קווי.',
+      r`\Delta U_{lim}=\frac{3\cdot400}{100}`,
       r`\Delta U_{lim}=0.03\cdot400=12\,V`)));
 
   add([
     [2, r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`],
+    [2, r`\Delta U=\sqrt3\cdot(R_L I\cos\varphi+X_L I\sin\varphi)`]
+  ], card(book + '6 · סעיף 2.1, קנאפ ברשת תלת־מופעית',
+    step('מפרידים את תרומת ההיגב',
+      'בכל קטע מציבים את זרם הקטע. ההתנגדות וההיגב הם של מוליך מופע אחד. פותחים את הסוגריים ומזהים את שני רכיבי הזרם.',
+      r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`) +
+    step('הצבה ובדיקה',
+      'אחרי הכפל מתקבל חיבור של התרומה הפעילה והתרומה ההיגבית.',
+      r`\Delta U=\sqrt3\cdot(R_L I\cos\varphi+X_L I\sin\varphi)`)));
+
+  add([
     [2, r`I_a=I\cdot\cos\varphi,\quad I_r=I\cdot\sin\varphi`],
     [2, r`I_a=a,\qquad I_r=-b`],
     [2, r`\Delta U_k=\sqrt3\cdot(R_k a_k-X_k b_k)`]
-  ], card(book + '6 · סעיף 2.1, קנאפ לרשת תלת־מופעית · עמ׳ 7, הערת הסימן בתחתית העמוד',
-    step('מתחילים מקטע אחד',
-      'מציבים את גודל הזרם בקטע ואת ההתנגדות וההיגב של מוליך מופע אחד לאורכו. מכפילים את גודל הזרם בקוסינוס ובסינוס כדי לזהות את שני הרכיבים.',
-      r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,
+  ], card(book + '6 · החלק האקטיבי והריאקטיבי של הזרם',
+    step('איך מתקבל הסימן?',
+      'בעמ׳ 7 מופיעה הוראת סימן למפל הריאקטיבי. אם רושמים את הזרם בצורה a+jb, לתוך טבלת המפל מציבים את b בסימן הפוך פעם אחת. ב־AB לדוגמה מציבים 31.96055 אמפר חיוביים.',
       r`I_a=I\cdot\cos\varphi,\quad I_r=I\cdot\sin\varphi`) +
-    step('מתרגמים לזרמים מהטבלה',
-      'בכתיב של זרם הקטע בפתרון, הרכיב המדומה של זרם מפגר שלילי. לפי ההערה בעמ׳ 7 הופכים את סימנו פעם אחת. ברכיב קיבולי נקבל תרומה שלילית למפל.',
-      r`\underline I=a+jb`,
+    step('הצבה ובדיקה',
+      'הגדלים בטבלה מתייחסים לזרם הכולל בקטע. הרכיב המדומה ב־AB הוא שלילי ולכן ההיגב מגדיל את המפל.',
       r`I_a=a,\qquad I_r=-b`,
-      r`\Delta U_k=\sqrt3\cdot(R_k a_k-X_k b_k)`) +
-    step('בודקים את שני המצבים',
-      'עם מפסק פתוח כוללים את ההיגב. אחרי סגירתו משווים את המצבים בהזנחת היגב לפי סעיף ג׳, ולכן נשאר הרכיב הפעיל עם סימנו.',
-      r`X_k=0\Rightarrow\Delta U_k=\sqrt3 R_k a_k`)));
+      r`\Delta U_k=\sqrt3\cdot(R_k a_k-X_k b_k)`)));
 
   add([
-    [2, r`\Delta U=\Delta U_a+\Delta U_r`],
+    [2, r`\Delta U=\Delta U_a+\Delta U_r`]
+  ], card(book + '7 · מפל מתח בוולטים',
+    step('מפל פעיל ומפל היגבי',
+      'ההיגב ליחידת אורך נתון לפני בחירת החתכים. מחשבים את תרומתו ומחסרים אותה מהמפל המותר.',
+      r`\Delta U=\Delta U_a+\Delta U_r`) +
+    step('יישום בשאלה',
+      'אותו מתח נקוב משמש את שתי התרומות. בסעיף ב׳ מחשבים מחדש רק את התרומה שמשתנה בבחירת החתכים.')));
+
+  add([
     [2, r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`],
     [2, r`\sum_{1}^{n}I_{ri}\cdot l_i=-\sum_{1}^{n}b_i\cdot l_i`],
-    [2, r`-\sum lb\approx60(31.96)+25(1.96)`],
-    [2, r`\Delta U_r\approx\frac{\sqrt3\cdot0.1}{1000}\cdot3960`],
-    [2, r`\Delta U_X=\sqrt3\cdot0.0001\cdot3960`]
-  ], card(book + '7 · מפל מתח בוולטים, תלת־פאזית, זרמי קטעים, עמודת המפל הריאקטיבי',
-    step('מפרידים בין התרומות',
-      'הרכיב ההיגבי ידוע עוד לפני שבוחרים חתכי כבל. בנוסחאון מציבים היגב באוהם לקילומטר ואורכי קטעים במטרים.',
-      r`\Delta U=\Delta U_a+\Delta U_r`,
+    [2, r`-\sum lb\approx60(31.96055)+25(1.96055)`],
+    [2, r`\quad+35(16.39431)+45(31.55433)`],
+    [2, r`\approx3960.39257\,\mathrm{A\cdot m}`],
+    [2, r`\Delta U_r\approx\frac{\sqrt3\cdot0.1}{1000}\cdot3960.39257`],
+    [2, r`\Delta U_X=\sqrt3\cdot0.0001\cdot3960.39257`],
+    [2, r`\approx0.68596\,\mathrm V\approx0.686\,\mathrm V`]
+  ], card(book + '7 · מפל מתח בוולטים, תלת־פאזית, זרמי קטעים, עמודה ריאקטיבית',
+    step('למה מופיע 1,000 במכנה?',
+      'האורכים במטרים וההיגב באוהם לקילומטר. מציבים 0.1 בנוסחה המלאה. בכל ארבעת הקטעים הרכיב המדומה שלילי.',
       r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`) +
-    step('מוצאים את הסכום המשוקלל',
-      'בסעיף א׳ כל ארבעת הרכיבים המדומים של זרמי הקטעים שליליים. הופכים את סימנם וכופלים כל אחד באורך שלו. שומרים במחשבון את הרכיבים המלאים.',
+    step('הצבה ובדיקה',
+      'ΔUX מסמן כאן את ΔUr. הכפל ב־0.0001 מדגים את ההמרה לאוהם למטר שכבר נכללת בנוסחה.',
       r`\sum_{1}^{n}I_{ri}\cdot l_i=-\sum_{1}^{n}b_i\cdot l_i`,
-      r`-\sum lb\approx60(31.96)+25(1.96)`,
-      r`\quad+35(16.39)+45(31.55)`,
-      r`\approx3960.3926\,\mathrm{A\cdot m}`) +
-    step('מציבים את היגב הקו',
-      'חלוקה באלף ממירה את ההיגב ליחידת אורך מאוהם לקילומטר לאוהם למטר. התוצאה בוולטים היא המפל ההיגבי.',
-      r`\Delta U_r\approx\frac{\sqrt3\cdot0.1}{1000}\cdot3960.3926`,
-      r`\Delta U_X\approx0.685960\,\mathrm V`)));
+      r`-\sum lb\approx60(31.96055)+25(1.96055)`,
+      r`\quad+35(16.39431)+45(31.55433)`,
+      r`\approx3960.39257\,\mathrm{A\cdot m}`,
+      r`\Delta U_r\approx\frac{\sqrt3\cdot0.1}{1000}\cdot3960.39257`,
+      r`\Delta U_X=\sqrt3\cdot0.0001\cdot3960.39257`,
+      r`\approx0.68596\,\mathrm V\approx0.686\,\mathrm V`)));
 
   add([
-    [2, r`\Delta U_R=12-0.686=11.314\,V`],
-    [2, r`\Delta U_{r\%}\approx\frac{0.686}{400}\cdot100=0.1715`],
+    [2, r`\Delta U_a=\Delta U-\Delta U_r`],
+    [2, r`\Delta U_R=12-0.686=11.314\,V`]
+  ], card(book + '7 · סכום המפלים בוולטים',
+    step('החלק שנשאר להתנגדות',
+      'מבודדים את המפל הפעיל. בפתרון מסמנים אותו גם באינדקס R.',
+      r`\Delta U=\Delta U_a+\Delta U_r`) +
+    step('הצבה ובדיקה',
+      'החלק הפעיל מקבל את היתרה לאחר חיסור המפל הריאקטיבי. שני הערכים בוולטים.',
+      r`\Delta U_a=\Delta U-\Delta U_r`,
+      r`\Delta U_R=12-0.686=11.314\,V`)));
+
+  add([
+    [2, r`\Delta U_{r\%}=\frac{\sqrt3\cdot X_0}{10\cdot U_n}\cdot\sum_{1}^{n} I_{ri}\cdot l_i`],
+    [2, r`\Delta U_{r\%}\approx\frac{\sqrt3\cdot0.1}{10\cdot400}\cdot3960.39257`],
+    [2, r`\approx0.17149\%`]
+  ], card(book + '7 · מפל מתח באחוזים, תלת־פאזית, זרמי קטעים',
+    step('מחשבים ישירות באחוזים',
+      'משתמשים באותו סכום משוקלל. בטבלת האחוזים גורם ההמרה הוא 10 במכנה. בדיקה חלופית היא חלוקת המפל בוולטים ב־400 וכפל במאה.',
+      r`\Delta U_{r\%}=\frac{\sqrt3\cdot X_0}{10\cdot U_n}\cdot\sum_{1}^{n} I_{ri}\cdot l_i`) +
+    step('הצבה ובדיקה',
+      'מתקבל החלק ההיגבי באחוזים. נחסר אותו מהגבול המותר.',
+      r`\Delta U_{r\%}\approx\frac{\sqrt3\cdot0.1}{10\cdot400}\cdot3960.39257`,
+      r`\approx0.17149\%`)));
+
+  add([
     [2, r`\Delta U_{a\%}=\Delta U_\%-\Delta U_{r\%}`],
-    [2, r`\Delta U_{a\%}\approx3-0.1715=2.8285`]
-  ], card(book + '7 · מפל מתח בוולטים · עמ׳ 6, סעיף 2.1, מפל מתח אקטיבי באחוזים',
-    step('מחשבים את החלק הפעיל בוולטים',
-      'מהמפל המרבי המותר של 12 וולט מחסרים את מה שנפל על ההיגב. הרכיב הפעיל מסומן בפתרון גם באות R.',
-      r`\Delta U=\Delta U_a+\Delta U_r`,
-      r`\Delta U_R=12-0.686=11.314\,V`) +
-    step('עוברים לאחוזים',
-      'מחלקים את הרכיב ההיגבי במתח הייחוס ומכפילים במאה. מחסרים מהגבול של שלושה אחוזים כדי לקבל את הערך להצבה בעמ׳ 10.',
-      r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`,
-      r`\Delta U_{r\%}\approx\frac{0.686}{400}\cdot100=0.1715`,
-      r`\Delta U_{a\%}=\Delta U_\%-\Delta U_{r\%}`,
-      r`\Delta U_{a\%}\approx3-0.1715=2.8285`)));
+    [2, r`\Delta U_{a\%}\approx3-0.17149=2.82851\%`]
+  ], card(book + '6 · סעיף 2.1, מפל מתח אקטיבי',
+    step('מה נכנס לחישוב הצפיפות?',
+      'מחסרים אחוזים מאחוזים. בהצבה הבאה משתמשים בערך המספרי של האחוז.',
+      r`\Delta U_{a\%}=\Delta U_\%-\Delta U_{r\%}`) +
+    step('הצבה ובדיקה',
+      'באחוזים המפל הכולל שווה לסכום שתי התרומות.',
+      r`\Delta U_{a\%}\approx3-0.17149=2.82851\%`)));
 
   add([
-    [2, r`j=\frac{\Delta U_{a\%}\cdot U_n}{\sqrt3\cdot100\cdot\rho\cdot\sum(l_i\cdot\cos\varphi_i)}`],
-    [2, r`A_i=\frac{I_i}{j}`],
+    [2, r`j=\frac{\Delta U_{a\%}\cdot U_n}{\sqrt3\cdot100\cdot\rho\cdot\sum(l_i\cdot\cos\varphi_i)}`]
+  ], card(book + '10 · סעיף 2.4, צפיפות זרם אחידה ברשת תלת־מופעית',
+    step('למה צריך את המקדם של כל קטע?',
+      'צפיפות הזרם j נמדדת באמפר לממ״ר. נסמן אותה גם ב־J כדי להבדיל מהיחידה המדומה. במכנה מופיע מקדם ההספק של זרם הקטע כולו.',
+      r`j=\frac{\Delta U_{a\%}\cdot U_n}{\sqrt3\cdot100\cdot\rho\cdot\sum(l_i\cdot\cos\varphi_i)}`) +
+    step('יישום בשאלה',
+      'בסעיף הזה כל מילימטר רבוע מעביר אותו מספר אמפר. הגורם 100 במכנה מתאים להצבת אחוזים במונה.')));
+
+  add([
+    [2, r`I_{ai}=I_i\cdot\cos\varphi_i`],
     [2, r`\cos\varphi_i=\frac{I_{ai}}{I_i}=\frac{a_i}{\lvert I_i\rvert}`],
     [2, r`\sum(l_i\cdot\cos\varphi_i)\approx`],
-    [2, r`60\frac{116.90}{121.19}+25\frac{76.90}{76.92}`],
-    [2, r`\textcolor{#1d4e89}{J}=\frac{2.8285\cdot400}{\sqrt3\cdot100\cdot(1/58)155.09}`],
-    [2, r`A_{AB}\approx\frac{121.19}{2.443}\approx49.61\,\mathrm{mm^2}`]
-  ], card(book + '10 · סעיף 2.4, צפיפות זרם אחידה, רשת תלת־מופעית · עמ׳ 6, רכיב זרם פעיל',
-    step('קוראים את נוסחת הצפיפות',
-      'מציבים במונה את המפל הפעיל באחוזים כפול המתח השלוב. במכנה מכפילים כל אורך בקוסינוס של זרם הקטע. הזרם לחישוב החתך הוא גודל הזרם ללא זווית.',
-      r`j=\frac{\Delta U_{a\%}\cdot U_n}{\sqrt3\cdot100\cdot\rho\cdot\sum(l_i\cdot\cos\varphi_i)}`,
-      r`A_i=\frac{I_i}{j}`) +
-    step('מוצאים את הקוסינוס בכל קטע',
-      'נעזרים בהגדרת הרכיב הפעיל בעמ׳ 6. לאחר חלוקה בגודל הזרם מתקבל הקוסינוס, גם אם הזרם מורכב מכמה זרמי צרכנים.',
-      r`I_a=I\cdot\cos\varphi`,
+    [2, r`60\frac{116.89584}{121.18628}+25\frac{76.89584}{76.92083}`],
+    [2, r`\quad+35\frac{66.07052}{68.07413}+45\frac{50.91508}{59.90009}`],
+    [2, r`\approx155.09\,\mathrm m`]
+  ], card(book + '6 · הזרם הפעיל ועמ׳ 10 · מכנה הצפיפות',
+    step('משקללים את אורכי הקטעים',
+      'מחלקים את הרכיב הממשי בגודל זרם הקטע. מציבים לפני העיגול ומכפילים באורך המתאים.',
+      r`I_a=I\cdot\cos\varphi,\quad I_r=I\cdot\sin\varphi`) +
+    step('הצבה ובדיקה',
+      'לדוגמה ב־AB מקדם ההספק הוא כ־0.965. המקדם 0.8 שנתון לצרכן B לבדו אינו מתאר את שאר הצרכנים.',
+      r`I_{ai}=I_i\cdot\cos\varphi_i`,
       r`\cos\varphi_i=\frac{I_{ai}}{I_i}=\frac{a_i}{\lvert I_i\rvert}`,
       r`\sum(l_i\cdot\cos\varphi_i)\approx`,
-      r`60\frac{116.90}{121.19}+25\frac{76.90}{76.92}`,
-      r`\quad+35\frac{66.07}{68.07}+45\frac{50.92}{59.90}`,
-      r`\approx155.0875119\,\mathrm m`) +
-    step('מציבים בלי לעגל את תוצאות הביניים',
-      'הצפיפות זהה לכל הקטעים. מחלקים בה כל גודל זרם בנפרד וכך מתקבל החתך הנדרש בכל קטע.',
-      r`\textcolor{#1d4e89}{J}=\frac{2.8285\cdot400}{\sqrt3\cdot100\cdot(1/58)155.09}`,
-      r`J\approx${density}\,\mathrm{A/mm^2}`,
-      r`A_{AB}\approx\frac{121.19}{2.443}\approx49.61\,\mathrm{mm^2}`)));
+      r`60\frac{116.89584}{121.18628}+25\frac{76.89584}{76.92083}`,
+      r`\quad+35\frac{66.07052}{68.07413}+45\frac{50.91508}{59.90009}`,
+      r`\approx155.09\,\mathrm m`)));
 
-  add([[2, r`R=\frac{l}{58F},\quad R_{AB}=\frac{60}{58\cdot50}`]],
-    card(book + '6–7 · התנגדות המוליך לאחר בחירת חתך תקני',
-      step('חוזרים מהחתך המחושב לכבל שנבחר',
-        'נוסחת ההתנגדות משתמשת בחתך התקני בפועל. אחרי העיגול כלפי מעלה צפיפות הזרם כבר אינה חייבת להיות זהה בכל הקטעים.',
-        r`R=\frac{\rho l}{F}`,
-        r`\rho=\frac1{58}`,
-        r`R=\frac{l}{58F}`) +
-      step('מחשבים כל קטע בנפרד',
-        'R הוא ההתנגדות של מוליך מופע יחיד, והאורך הוא אורך הקטע במטרים. שלושת המופעים יובאו בחשבון בנוסחת ההספק או מפל המתח.',
-        r`R_{AB}=\frac{60}{58\cdot50}\approx0.020689655\,\Omega`,
-        r`R_{BC}=\frac{25}{58\cdot35}\approx0.012315271\,\Omega`)));
+  add([
+    [2, r`J=\frac{2.8285\cdot400}{\sqrt3\cdot100\cdot(1/58)\cdot155.09}`],
+    [2, r`\approx2.442914\,\mathrm{A/mm^2}`],
+    [2, r`\approx2.443\,A/mm^2`]
+  ], card(book + '10 · סעיף 2.4, רשת תלת־מופעית',
+    step('הצבה לצפיפות הזרם',
+      'הגורם 100 כבר מופיע במכנה. מקלידים את המכנה כולו בסוגריים ושומרים את הצפיפות המלאה במחשבון.',
+      r`j=\frac{\Delta U_{a\%}\cdot U_n}{\sqrt3\cdot100\cdot\rho\cdot\sum(l_i\cdot\cos\varphi_i)}`) +
+    step('הצבה ובדיקה',
+      'מציבים את הסכום המשוקלל במטרים ואת החלק הפעיל באחוזים. את החתכים מחשבים עם מלוא הדיוק.',
+      r`J=\frac{2.8285\cdot400}{\sqrt3\cdot100\cdot(1/58)\cdot155.09}`,
+      r`\approx2.442914\,\mathrm{A/mm^2}`,
+      r`\approx2.443\,A/mm^2`)));
 
-  add([[2, r`\Delta U_R=\sqrt3(2.419+0.947`]],
-    card(book + '7 · סכום המפלים האקטיביים אחרי עיגול החתכים',
-      step('לכל קטע מחשבים התנגדות כפול זרם פעיל',
-        'המספרים בתוך הסוגריים הם מפלי מתח למופע, R כפול הרכיב הממשי a. לדוגמה, ב־AB משתמשים בחתך 50 ממ״ר ובזרם הממשי של כל הצרכנים יחד.',
-        r`R_{AB}a_{AB}=\frac{60}{58\cdot50}\cdot${open.AB[0]}`,
-        r`R_{AB}a_{AB}\approx2.4185346\,\mathrm V`) +
-      step('מחברים ומעבירים למתח קווי',
-        'מחברים את ארבעת הקטעים ואז כופלים בשורש שלוש. החלק ההיגבי נוסף רק לאחר הסכום הזה.',
-        r`\Delta U_R=\sqrt3\sum_kR_ka_k`,
-        r`\Delta U_R\approx10.539179\,\mathrm V`)));
+  add([
+    [2, r`A_i=\frac{I_i}{j}`],
+    [2, r`A_{AB}\approx\frac{121.18628}{2.442914}\approx49.61\,\mathrm{mm^2}`],
+    [2, r`A_{BC}\approx\frac{76.92083}{2.442914}\approx31.49\,\mathrm{mm^2}`],
+    [2, r`A_{CD}\approx\frac{68.07413}{2.442914}\approx27.87\,\mathrm{mm^2}`],
+    [2, r`A_{DE}\approx\frac{59.90009}{2.442914}\approx24.52\,\mathrm{mm^2}`]
+  ], card(book + '10 · סעיף 2.4, שטח החתך של כל קטע',
+    step('שטחי החתך המחושבים',
+      'מחלקים את גודל הזרם של כל קטע בצפיפות המשותפת. A בנוסחאון ו־F בטבלת הבחירה מסמנים שטח חתך של מוליך יחיד.',
+      r`A_i=\frac{I_i}{j}`) +
+    step('הצבה ובדיקה',
+      'כאשר הצפיפות קבועה, הקטע בעל הזרם הגבוה ביותר דורש את שטח החתך הגדול ביותר.',
+      r`A_{AB}\approx\frac{121.18628}{2.442914}\approx49.61\,\mathrm{mm^2}`,
+      r`A_{BC}\approx\frac{76.92083}{2.442914}\approx31.49\,\mathrm{mm^2}`,
+      r`A_{CD}\approx\frac{68.07413}{2.442914}\approx27.87\,\mathrm{mm^2}`,
+      r`A_{DE}\approx\frac{59.90009}{2.442914}\approx24.52\,\mathrm{mm^2}`)));
+
+  add([
+    [2, r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`],
+    [2, r`R_i=\frac{\rho}{A_i}\cdot l_i`],
+    [2, r`R_{AB}=\frac{1/58}{50}\cdot60\approx0.020690\,\Omega`],
+    [2, r`R_{BC}=\frac{1/58}{35}\cdot25\approx0.012315\,\Omega`],
+    [2, r`R_{CD}=\frac{1/58}{35}\cdot35\approx0.017241\,\Omega`],
+    [2, r`R_{DE}=\frac{1/58}{25}\cdot45\approx0.031034\,\Omega`]
+  ], card(book + '8 · התנגדות כוללת בחתך אחיד',
+    step('מציבים קטע אחד בכל פעם',
+      'כל קטע בפני עצמו אחיד. לכן בסכום האורכים נשאר באותו חישוב אורך אחד. כופלים באורך ובהתנגדות הסגולית ומחלקים בשטח החתך.',
+      r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`) +
+    step('הצבה ובדיקה',
+      'ב־BC וב־CD נבחר אותו חתך. ההתנגדות ב־CD גדולה יותר מפני שהוא ארוך יותר.',
+      r`R_i=\frac{\rho}{A_i}\cdot l_i`,
+      r`R_{AB}=\frac{1/58}{50}\cdot60\approx0.020690\,\Omega`,
+      r`R_{BC}=\frac{1/58}{35}\cdot25\approx0.012315\,\Omega`,
+      r`R_{CD}=\frac{1/58}{35}\cdot35\approx0.017241\,\Omega`,
+      r`R_{DE}=\frac{1/58}{25}\cdot45\approx0.031034\,\Omega`)));
+
+  add([
+    [2, r`\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\cdot\sum_1^n I_{ai}\cdot l_i`],
+    [2, r`\Delta U_{a,i}=\frac{\sqrt3\cdot\rho}{A_i}\cdot I_{ai}\cdot l_i`],
+    [2, r`\Delta U_a=\sqrt3\sum_i R_i I_{ai}`],
+    [2, r`\Delta U_a\approx\frac{\sqrt3}{58}\left(\frac{60\cdot116.89584}{50}+\frac{25\cdot76.89584}{35}\right.`],
+    [2, r`{}+\left.\frac{35\cdot66.07052}{35}+\frac{45\cdot50.91508}{25}\right)`],
+    [2, r`\Delta U_R=\sqrt3(2.419+0.947`],
+    [2, r` \quad+1.139+1.580)=10.54\,V`]
+  ], card(book + '7 · מפל מתח בוולטים, תלת־פאזית, זרמי קטעים, עמודה אקטיבית',
+    step('איך בודקים ארבעה חתכים שונים?',
+      'מיישמים את שורת החתך האחיד על כל קטע בנפרד ומחברים. מציבים את הרכיב הפעיל של זרם הקטע. ההיגב נשאר כפי שהיה בסעיף א׳.',
+      r`\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\cdot\sum_1^n I_{ai}\cdot l_i`) +
+    step('הצבה ובדיקה',
+      'בכל אחד מארבעת האיברים משתנה שטח החתך לפי הטבלה. בתוצאה האחרונה R מסמן את התרומה הפעילה.',
+      r`\Delta U_{a,i}=\frac{\sqrt3\cdot\rho}{A_i}\cdot I_{ai}\cdot l_i`,
+      r`\Delta U_a=\sqrt3\sum_i R_i I_{ai}`,
+      r`\Delta U_a\approx\frac{\sqrt3}{58}\left(\frac{60\cdot116.89584}{50}+\frac{25\cdot76.89584}{35}\right.`,
+      r`{}+\left.\frac{35\cdot66.07052}{35}+\frac{45\cdot50.91508}{25}\right)`,
+      r`\Delta U_R=\sqrt3(2.419+0.947`,
+      r` \quad+1.139+1.580)=10.54\,V`)));
 
   add([
     [2, r`\Delta U=10.54+0.686\approx11.23\,V`],
     [2, r`100\cdot11.23/400\approx2.81\%<3\%`]
-  ], card(book + '6–7 · חיבור רכיבי המפל ובדיקה מול מגבלת השאלה',
-    step('מצרפים את שני חלקי המפל',
-      'החתכים התקניים שינו את ההתנגדויות. החלק ההיגבי נשאר כפי שחושב בהנחת הזרמים הקבועים. הסכום צריך להיות לכל היותר 12 וולט.',
-      r`\Delta U=\Delta U_R+\Delta U_X`,
-      r`\Delta U\approx10.539179+0.685960`,
-      r`\Delta U\approx11.225139\,\mathrm V`) +
-    step('מחלקים באותו מתח ייחוס',
-      'מפל קווי בוולט מחולק במתח קווי של 400 וולט. מכפילים במאה כדי לקבל אחוזים ומשווים לשלושה אחוזים.',
-      r`\Delta U_\%=100\frac{11.225139}{400}`,
-      r`\Delta U_\%\approx2.8063\%<3\%`)));
+  ], card(book + '7 · סכום המפלים ועמ׳ 6 · מפל באחוזים',
+    step('בדיקת 3%',
+      'לאחר הוספת הרכיב ההיגבי משווים את המפל לגבול שנקבע בסעיף א׳.',
+      r`\Delta U=\Delta U_a+\Delta U_r`,
+      r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`) +
+    step('הצבה ובדיקה',
+      'מחלקים במתח הנקוב ומשווים עם נתון השאלה. התוצאה מקיימת את המגבלה.',
+      r`\Delta U=10.54+0.686\approx11.23\,V`,
+      r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`,
+      r`100\cdot11.23/400\approx2.81\%<3\%`)));
 
   add([
-    [2, r`\Delta P=3\lvert I\rvert^2R`],
-    [2, r`\Delta P_{AB}=3\cdot121.19^2\cdot0.020690`],
-    [2, r`\Delta P_{BC}=3\cdot76.92^2\cdot0.012315`],
-    [2, r`\Delta P_{AC}=911.55+218.60\approx1130.15\,W`]
-  ], card(book + '9 · הפסדי הספק בקו תלת־מופעי; המסלול A–C בשאלה 2',
-    step('מוצאים חימום של מוליך אחד',
-      'הפסד החימום הוא R כפול ריבוע גודל הזרם היעיל. גם הרכיב התגובתי של הזרם מחמם. המספר המרוכב עצמו אינו מועלה בריבוע.',
-      r`\Delta P_{\rm phase}=R|\underline I|^2`,
-      r`|\underline I|^2=a^2+b^2`) +
-    step('מכפילים בשלושה מופעים',
-      'כל צרכן בשאלה תלת־מופעי מאוזן, ולכן שלושת מוליכי המופע של קטע נתון מאבדים אותו הספק. המסלול עד C כולל את AB ואת BC בלבד.',
-      r`\Delta P_{AC}=3R_{AB}|I_{AB}|^2+3R_{BC}|I_{BC}|^2`) +
-    step('מחברים לפני העיגול הסופי',
-      'שומרים את הרכיבים ואת ההתנגדויות המלאים בחישוב. ההפסדים מתקבלים בוואט; בחלוקה באלף מתקבלים קילוואט.',
-      r`\Delta P_{AB}\approx911.551906\,\mathrm W`,
-      r`\Delta P_{BC}\approx218.601496\,\mathrm W`,
-      r`\Delta P_{AC}\approx1130.153401\,\mathrm W`,
+    [2, r`\Delta U_{25}=\Delta U_{35}+\sqrt3\cdot\rho\cdot l_{CD}`],
+    [2, r`\quad\cdot I_{a,CD}\left(\frac1{25}-\frac1{35}\right)`],
+    [2, r`\approx11.22514+\frac{\sqrt3}{58}\cdot35\cdot66.07052`],
+    [2, r`\quad\cdot\left(\frac1{25}-\frac1{35}\right)\approx12.01436\,\mathrm V`],
+    [2, r`\Delta U_{25\%}\approx\frac{12.01436}{400}\cdot100`],
+    [2, r`\approx3.00359\%>3\%`]
+  ], card(book + '7 · מפל פעיל לפי זרמי קטעים',
+    step('למה 25 ממ״ר ב־CD אינם מספיקים?',
+      'לבדיקה בלבד מחליפים את 35 ב־25 רק במכנה של CD. ההיגב נשאר זהה. מחשבים לפני עיגול.',
+      r`\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\cdot\sum_1^n I_{ai}\cdot l_i`) +
+    step('הצבה ובדיקה',
+      'ההפרש הוא כ־14 מיליוולט מעבר ל־12 וולט. עיגול לשתי ספרות באחוזים עלול להסתיר את החריגה.',
+      r`\Delta U_{25}=\Delta U_{35}+\sqrt3\cdot\rho\cdot l_{CD}`,
+      r`\quad\cdot I_{a,CD}\left(\frac1{25}-\frac1{35}\right)`,
+      r`\approx11.22514+\frac{\sqrt3}{58}\cdot35\cdot66.07052`,
+      r`\quad\cdot\left(\frac1{25}-\frac1{35}\right)\approx12.01436\,\mathrm V`,
+      r`\Delta U_{25\%}\approx\frac{12.01436}{400}\cdot100`,
+      r`\approx3.00359\%>3\%`)));
+
+  add([
+    [2, r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`]
+  ], card(book + '9 · סעיף 2.2, הפסדי הספק ברשת תלת־מופעית',
+    step('איזה זרם מחמם את המוליך?',
+      'המסלול AC כולל רק את AB ואת BC. זרמי הצרכנים שמעבר ל־C כבר נכללים בזרמים האלה. מציבים את גודל הזרם כולו בריבוע וסופרים שלושה מוליכי מופע.',
+      r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`) +
+    step('יישום בשאלה',
+      'בביטוי הימני מציבים ישירות את האורך ואת החתך התקני. התוצאה בוואט.')));
+
+  add([
+    [2, r`\Delta P_{AB}=3\cdot121.186278^2\cdot\frac{(1/58)\cdot60}{50}`],
+    [2, r`\approx911.55\,W`]
+  ], card(book + '9 · סעיף 2.2, רשת תלת־מופעית',
+    step('הפסד בקטע AB',
+      'גודל הזרם מגיע מהסכום המרוכב של סעיף א׳. המכנה כולל את החתך התקני של AB.',
+      r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`) +
+    step('הצבה ובדיקה',
+      'הגורם 3 סופר את שלושת המופעים.',
+      r`\Delta P_{AB}=3\cdot121.186278^2\cdot\frac{(1/58)\cdot60}{50}`,
+      r`\approx911.55\,W`)));
+
+  add([
+    [2, r`\Delta P_{BC}=3\cdot76.920828^2\cdot\frac{(1/58)\cdot25}{35}`],
+    [2, r`\approx218.60\,W`]
+  ], card(book + '9 · סעיף 2.2, רשת תלת־מופעית',
+    step('הפסד בקטע BC',
+      'גודל הזרם מגיע מהסכום המרוכב של סעיף א׳. המכנה כולל את החתך התקני של BC.',
+      r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`) +
+    step('הצבה ובדיקה',
+      'בקטע השני הגודל וההתנגדות קטנים יותר ולכן מתקבל הפסד קטן יותר.',
+      r`\Delta P_{BC}=3\cdot76.920828^2\cdot\frac{(1/58)\cdot25}{35}`,
+      r`\approx218.60\,W`)));
+
+  add([
+    [2, r`\Delta P=3\cdot\rho\cdot\sum_1^n\frac{I_i^2\cdot l_i}{A_i}`],
+    [2, r`\Delta P_{AC}\approx3\cdot\frac1{58}\cdot\left(\frac{121.186278^2\cdot60}{50}\right.`],
+    [2, r`{}\left.+\frac{76.920828^2\cdot25}{35}\right)`],
+    [2, r`\Delta P_{AC}=911.55+218.60\approx1130.15\,W`],
+    [2, r`\Delta P_{AC}\approx1.13\,\mathrm{kW}`]
+  ], card(book + '10 · שטחי חתך לא אחידים, רשת תלת־מופעית',
+    step('הפסד כולל עד C',
+      'בשורת החתכים השונים לכל קטע מכנה משלו. מציבים שני איברים בלבד ובודקים את סכום ההפסדים.',
+      r`\Delta P=3\cdot\rho\cdot\sum_1^n\frac{I_i^2\cdot l_i}{A_i}`) +
+    step('הצבה ובדיקה',
+      'מחלקים את התוצאה ב־1,000 כדי לעבור מוואט לקילוואט.',
+      r`\Delta P_{AC}\approx3\cdot\frac1{58}\cdot\left(\frac{121.186278^2\cdot60}{50}\right.`,
+      r`{}\left.+\frac{76.920828^2\cdot25}{35}\right)`,
+      r`\Delta P_{AC}=911.55+218.60\approx1130.15\,W`,
       r`\Delta P_{AC}\approx1.13\,\mathrm{kW}`)));
 
-  add([[2, r`I_{new}=I_{open}-H`]],
-    card('חוק הזרמים של קירכהוף · הוספת המקור הימני בשאלה 2; נוסחאון מה״ט, פברואר 2026, עמ׳ 8',
-      step('מגדירים כיוונים לפני החישוב',
-        'כל זרמי הקטעים מוגדרים חיוביים משמאל לימין. H הוא הזרם שהמקור הימני מוסיף אל נקודה E. בפתרון שומרים את זרמי העומסים שחושבו במתח הנקוב.',
-        r`\underline I_{\rm open}-\underline I_{\rm new}=\underline H`) +
-      step('אותו שינוי עובר בכל קטע',
-        'זרם הצרכן בכל צומת נשאר קבוע, ולכן גם ההפרש בין שני זרמי קטעים סמוכים נשמר. כל אמפר שמגיע מהמקור הימני מפחית אמפר מהזרם החתום שהגיע קודם משמאל לאורך כל הקו.',
-        r`\underline I_{{\rm new},k}=\underline I_{{\rm open},k}-\underline H`,
-        r`\underline I_{AB,\rm new}-\underline I_{BC,\rm new}=\underline I_B`)));
+  add([
+    [2, r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(Z_{AB}+Z_{BC}+Z_{CU2})\\{}+\overline I_B\cdot(Z_{BC}+Z_{CU2})\\{}+\overline I_C\cdot(Z_{CU2})\end{gathered}}{Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2}}\pm I_0`]
+  ], card(book + '8 · שני מקורות מתח, השבר הראשון לפי עכבות',
+    step('מה נכנס למונה?',
+      'בשבר המודפס כל זרם צרכן מוכפל בעכבה ממנו עד המקור הנגדי. במכנה נמצאת העכבה של כל הקו. העמוד עוסק בחתך אחיד. כאן נפתח את שיטת העכבות לקטעים בעלי חתכים שונים ונבדוק אותה לפי חוק המתחים.',
+      r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(Z_{AB}+Z_{BC}+Z_{CU2})\\{}+\overline I_B\cdot(Z_{BC}+Z_{CU2})\\{}+\overline I_C\cdot(Z_{CU2})\end{gathered}}{Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2}}\pm I_0`) +
+    step('יישום בשאלה',
+      'מעמידים את U₁ בימין ואת U₂ בשמאל. שלושת צרכני הביניים A, B, C באיור הנוסחאון מתאימים לפי הסדר ל־D, C, B בשאלון. הצרכן E יושב ישירות על המקור הימני.')));
 
   add([
+    [2, r`Z_\Sigma=R_\Sigma+jX_\Sigma`],
+    [2, r`X_\Sigma=0\quad\Rightarrow\quad Z_\Sigma=R_\Sigma`],
+    [2, r`R_\Sigma=R_{DE}+R_{CD}+R_{BC}+R_{AB}`],
+    [2, r`R_\Sigma\approx0.03103448+0.01724138`],
+    [2, r`\quad+0.01231527+0.02068966`],
+    [2, r`\approx0.08128079\,\Omega`]
+  ], card(book + '8 · עכבת הקו בין המקורות',
+    step('למה לא משתמשים רק באורכים?',
+      'החתכים שונים ולכן ההתנגדות למטר משתנה. מציבים לכל קטע את התנגדותו מסעיף ב׳. בסכום מופיעות כל ארבע ההתנגדויות פעם אחת.',
+      r`Z_\Sigma=R_\Sigma+jX_\Sigma`) +
+    step('הצבה ובדיקה',
+      'הסכום הוא של התנגדויות למופע יחיד. שומרים במחשבון את כל הספרות.',
+      r`X_\Sigma=0\quad\Rightarrow\quad Z_\Sigma=R_\Sigma`,
+      r`R_\Sigma=R_{DE}+R_{CD}+R_{BC}+R_{AB}`,
+      r`R_\Sigma\approx0.03103448+0.01724138`,
+      r`\quad+0.01231527+0.02068966`,
+      r`\approx0.08128079\,\Omega`)));
+
+  add([
+    [2, r`\begin{gathered}I_0=\frac{U_{high}-U_{low}}{\sqrt3\cdot(Z_{U1A}\!+Z_{AB}\!+Z_{BC}\!+Z_{CU2})}\\{}=\frac{U_{high}-U_{low}}{\sqrt3\cdot Z_\Sigma}\end{gathered}`],
+    [2, r`I_0=\frac{400-400}{\sqrt3\cdot0.08128079}=0\,\mathrm A`]
+  ], card(book + '8 · זרם משלים, רשת תלת־מופעית',
+    step('מה מתאפס כשהמתחים שווים?',
+      'שני המקורות מסומנים 400 וולט. מניחים שהם שווים גם בזווית. הזרם המשלים בגלל הפרש המתחים מתאפס. המקור הימני עדיין משתתף בהזנת הצרכנים.',
+      r`\begin{gathered}I_0=\frac{U_{high}-U_{low}}{\sqrt3\cdot(Z_{U1A}\!+Z_{AB}\!+Z_{BC}\!+Z_{CU2})}\\{}=\frac{U_{high}-U_{low}}{\sqrt3\cdot Z_\Sigma}\end{gathered}`) +
+    step('הצבה ובדיקה',
+      'I₀ הוא הזרם המשלים. H יסמן את כל הזרם שיוצא מהמקור הימני לאחר הסגירה.',
+      r`I_0=\frac{400-400}{\sqrt3\cdot0.08128079}=0\,\mathrm A`)));
+
+  add([
+    [2, r`R_{DA}=R_{CD}+R_{BC}+R_{AB}`],
+    [2, r`R_{DA}\approx0.05024631\,\Omega`],
+    [2, r`R_{CA}=R_{BC}+R_{AB}\approx0.03300493\,\Omega`],
+    [2, r`R_{BA}=R_{AB}\approx0.02068966\,\Omega`]
+  ], card(book + '8 · התאמת השבר לפי עכבות',
+    step('איזו התנגדות מתאימה לכל עומס?',
+      'המקור הימני הוא U₁. הקצה הנגדי הוא A. נעקוב אחר המסלול מכל צרכן ל־A. האותיות A, B, C של עומסי הנוסחאון הן כאן D, C, B לפי הסדר.',
+      r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(Z_{AB}+Z_{BC}+Z_{CU2})\\{}+\overline I_B\cdot(Z_{BC}+Z_{CU2})\\{}+\overline I_C\cdot(Z_{CU2})\end{gathered}}{Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2}}\pm I_0`) +
+    step('הצבה ובדיקה',
+      'לצרכן E שמחובר ישירות לימין ההתנגדות הנגדית היא כל התנגדות הקו, ולכן המשקל שלו הוא 1.',
+      r`R_{DA}=R_{CD}+R_{BC}+R_{AB}`,
+      r`R_{DA}\approx0.05024631\,\Omega`,
+      r`R_{CA}=R_{BC}+R_{AB}\approx0.03300493\,\Omega`,
+      r`R_{BA}=R_{AB}\approx0.02068966\,\Omega`)));
+
+  add([
+    [2, r`H=\overline I_E+\frac{\begin{gathered}\overline I_D(R_{CD}+R_{BC}+R_{AB})\\{}+\overline I_C(R_{BC}+R_{AB})\\{}+\overline I_B R_{AB}\end{gathered}}{R_{DE}+R_{CD}+R_{BC}+R_{AB}}`],
+    [2, r`N_D\approx(15.15544+j15.16002)\cdot0.05024631`],
+    [2, r`N_C\approx(10.82532+j14.43376)\cdot0.03300493`],
+    [2, r`N_B\approx(40-j30)\cdot0.02068966`],
+    [2, r`N_D+N_C+N_B\approx1.94638+j0.61743\,\mathrm V`],
+    [2, r`H\approx(50.91508-j31.55433)`],
+    [2, r`\quad+\frac{1.94638+j0.61743}{0.08128079}`],
+    [2, r`H\approx(74.86145-j23.95806)\,\mathrm A`]
+  ], card(book + '8 · משקל כל צרכן לפי העכבה הנגדית',
+    step('איך כוללים את E?',
+      'נגדיר H כזרם שמספק המקור הימני כולו. מוסיפים את זרם E המקומי לשבר של שלושת צרכני הביניים. הזרם המשלים אפס. נכתוב את המכפלות במונה בנפרד כדי לשמור על הסימנים.',
+      r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(Z_{AB}+Z_{BC}+Z_{CU2})\\{}+\overline I_B\cdot(Z_{BC}+Z_{CU2})\\{}+\overline I_C\cdot(Z_{CU2})\end{gathered}}{Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2}}\pm I_0`) +
+    step('הצבה ובדיקה',
+      'כאשר מחלקים וולט באוהם מקבלים אמפר. שומרים את המספר המרוכב במחשבון לפני עיגול.',
+      r`H=\overline I_E+\frac{\begin{gathered}\overline I_D(R_{CD}+R_{BC}+R_{AB})\\{}+\overline I_C(R_{BC}+R_{AB})\\{}+\overline I_B R_{AB}\end{gathered}}{R_{DE}+R_{CD}+R_{BC}+R_{AB}}`,
+      r`N_D\approx(15.15544+j15.16002)\cdot0.05024631`,
+      r`N_C\approx(10.82532+j14.43376)\cdot0.03300493`,
+      r`N_B\approx(40-j30)\cdot0.02068966`,
+      r`N_D+N_C+N_B\approx1.94638+j0.61743\,\mathrm V`,
+      r`H\approx(50.91508-j31.55433)`,
+      r`\quad+\frac{1.94638+j0.61743}{0.08128079}`,
+      r`H\approx(74.86145-j23.95806)\,\mathrm A`)));
+
+  add([
+    [2, r`I_{U1}+I_{U2}=I_A+I_B+I_C`],
+    [2, r`H+\overline I_{AB}^{\,\prime}=\overline I_B+\overline I_C+\overline I_D+\overline I_E`],
+    [2, r`\overline I_{AB}^{\,\prime}=\overline I_{AB}-H`],
+    [2, r`\overline I_{BC}^{\,\prime}=(\overline I_{AB}-H)-\overline I_B`],
+    [2, r`\overline I_{BC}^{\,\prime}=\overline I_{BC}-H`],
+    [2, r`I_{new}=I_{open}-H`]
+  ], card(book + '8 · מאזן זרמים בשני מקורות',
+    step('מיישמים את חוק הזרמים',
+      'מאזן הזרמים בנוסחאון כולל שלושה צרכנים. מוסיפים את E למשוואה בשאלון. זרם המקור השמאלי קטן ב־H לעומת המצב הפתוח. אחרי כל הסתעפות מחסרים את אותו זרם צרכן בשני המצבים ולכן נשאר אותו הפרש.',
+      r`I_{U1}+I_{U2}=I_A+I_B+I_C`) +
+    step('הצבה ובדיקה',
+      'גרש מסמן מצב סגור. הזרמים בהצבות הם מספרים מרוכבים אף כאשר בנוסחת המאזן אין קו עליון.',
+      r`I_{U1}+I_{U2}=I_A+I_B+I_C`,
+      r`H+\overline I_{AB}^{\,\prime}=\overline I_B+\overline I_C+\overline I_D+\overline I_E`,
+      r`\overline I_{AB}^{\,\prime}=\overline I_{AB}-H`,
+      r`\overline I_{BC}^{\,\prime}=(\overline I_{AB}-H)-\overline I_B`,
+      r`\overline I_{BC}^{\,\prime}=\overline I_{BC}-H`,
+      r`I_{new}=I_{open}-H`)));
+
+  add([
+    [2, r`\sum_i R_i\overline I_i^{\,\prime}=0`],
     [2, r`\sum R(I_{open}-H)=0`],
-    [2, r`H=\frac{\sum RI_{open}}{\sum R}`],
-    [2, r`H=\frac{6.0848-j1.9473}{0.0812808}`]
-  ], card(book + '8 · רשת עם שני מקורות; פיתוח לפי מפלי המתח והחתכים השונים',
-    step('שני קצוות באותו מתח ובאותה זווית',
-      'בסעיף הזה מזניחים את ההיגב. הפרש המתחים המרוכבים בין A ל־E הוא אפס, ולכן סכום R כפול הזרמים החדשים לאורך המסלול הוא אפס. ההתנגדויות שונות, כי נבחרו חתכים שונים.',
-      r`\underline V_A-\underline V_E=0`,
-      r`\sum_kR_k\underline I_{{\rm new},k}=0`) +
-    step('מציבים את השינוי המשותף',
-      'מחליפים כל זרם חדש בזרם הישן פחות H. פותחים סוגריים ומוציאים את H מחוץ לסכום, כי הוא זהה בכל קטע.',
-      r`\sum_kR_k(\underline I_{{\rm open},k}-\underline H)=0`,
-      r`\sum_kR_k\underline I_{{\rm open},k}-\underline H\sum_kR_k=0`) +
-    step('מבודדים את זרם המקור הימני',
-      'מעבירים את האיבר של H ומחלקים בסכום ההתנגדויות. משקללים לפי התנגדויות בפועל; אי אפשר להחליף אותן באורכים בלבד כששטחי החתך שונים.',
-      r`\underline H=\frac{\sum_kR_k\underline I_{{\rm open},k}}{\sum_kR_k}`,
-      r`\underline H\approx\frac{6.0847977-j1.9473303}{0.081280788}`,
-      r`\underline H\approx${right[0].toFixed(5)}-j${(-right[1]).toFixed(5)}\,\mathrm A`)));
+    [2, r`\sum R I_{open}-H\sum R=0`],
+    [2, r`H\sum R=\sum R I_{open}`],
+    [2, r`H=\frac{\sum RI_{open}}{\sum R}`]
+  ], card(book + '8 · בדיקת ההתאמה לפי חוק המתחים',
+    step('הקשר לחישוב שבהקלטה',
+      'מתחי המקורות שווים. סכום מפלי המתח המרוכבים למופע בין הקצוות הוא אפס. מציבים את הזרם החדש בכל קטע, פותחים סוגריים ומוציאים את H מחוץ לסכום. כך מקבלים את אותה חלוקה גם בחתכים שונים.',
+      r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(Z_{AB}+Z_{BC}+Z_{CU2})\\{}+\overline I_B\cdot(Z_{BC}+Z_{CU2})\\{}+\overline I_C\cdot(Z_{CU2})\end{gathered}}{Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2}}\pm I_0`) +
+    step('הצבה ובדיקה',
+      'בכל איבר מופיע זרם הקטע לפני הסגירה, כולל החלק המדומה. אלו מכפלות מרוכבות למופע. לא מחברים כאן את גדלי מפלי המתח השלובים.',
+      r`\sum_i R_i\overline I_i^{\,\prime}=0`,
+      r`\sum R(I_{open}-H)=0`,
+      r`\sum R I_{open}-H\sum R=0`,
+      r`H\sum R=\sum R I_{open}`,
+      r`H=\frac{\sum RI_{open}}{\sum R}`)));
 
-  add([[2, r`I_{AB}=(116.90-j31.96)`]],
-    card('חיסור זרמים מרוכבים לאחר חיבור המקור הימני · שאלה 2',
-      step('מחסרים את הזרם שסיפק המקור החדש',
-        'עבור AB מציבים את הזרם במצב הפתוח ואת H. הכיוון החיובי משמאל לימין נשמר.',
-        r`\underline I_{AB,\rm new}=\underline I_{AB,\rm open}-\underline H`) +
-      step('סימן המינוס חל גם על הרכיב המדומה',
-        'בחיסור מספר מרוכב עם חלק מדומה שלילי מתקבלת תוספת חיובית לחלק המדומה. שומרים את הערכים המלאים לפני עיגול.',
-        r`\operatorname{Re}(I_{AB})\approx${open.AB[0]}-${right[0].toFixed(6)}`,
-        r`\operatorname{Im}(I_{AB})\approx${open.AB[1]}-(${right[1]})`,
-        r`\underline I_{AB}\approx42.03439-j8.00249\,\mathrm A`)));
+  add([
+    [2, r`\sum R I_{open}\approx(6.08480-j1.94733)\,\mathrm V`],
+    [2, r`H=\frac{6.0848-j1.9473}{0.0812808}`],
+    [2, r`=74.86-j23.96\,A`]
+  ], card(book + '8 · הצבת זרמי הקטעים',
+    step('בדיקה מספרית של H',
+      'מחברים את המכפלות מהטבלה לפני עיגול. מחלקים את כל המונה בסכום ההתנגדויות. מתקבלת אותה תוצאה כמו בשקלול הצרכנים.',
+      r`H=\frac{\sum RI_{open}}{\sum R}`) +
+    step('הצבה ובדיקה',
+      'במונה נשמר הסימן של הרכיב המדומה. המכנה ממשי כי הוזנח היגב הקו.',
+      r`\sum R I_{open}\approx(6.08480-j1.94733)\,\mathrm V`,
+      r`H=\frac{6.0848-j1.9473}{0.0812808}`,
+      r`=74.86-j23.96\,A`)));
 
-  add([[2, r`H+I_{DE}=50.92-j31.55\,A`]],
-    card('בדיקת חוק הזרמים בצומת E · המקור הימני והצרכן המקומי בשאלה 2',
-      step('המקור הימני מזין גם את E עצמו',
-        'H נכנס לצומת E מן המקור. זרם DE הוגדר משמאל לימין ולכן גם הוא נחשב כנכנס לצומת, עם סימנו המחושב. סכומם צריך להיות זרם הצרכן E.',
-        r`\underline H+\underline I_{DE}=\underline I_E`) +
-      step('מציבים מספרים חתומים',
-        'הרכיב הממשי של DE שלילי כי חלק מההספק זורם בפועל מ־E שמאלה. זה אינו סותר את המאזן: הסימן כבר מתאר את היפוך הכיוון.',
-        r`\underline H\approx${right[0].toFixed(5)}-j${(-right[1]).toFixed(5)}`,
-        r`\underline I_{DE}\approx${closedDE[0]}-j${-closedDE[1]}`,
-        r`\underline H+\underline I_{DE}\approx${open.DE[0].toFixed(5)}-j${(-open.DE[1]).toFixed(5)}\,\mathrm A`)));
+  add([
+    [2, r`\overline I'_{AB}\approx(116.89584-j31.96055)`],
+    [2, r`\quad-(74.86145-j23.95806)`],
+    [2, r`\approx42.03-j8.00\,A`],
+    [2, r`\overline I'_{AB}\approx 42.79\angle -10.78^\circ\,\mathrm A`]
+  ], card(book + '8 · חלוקת זרמים וחוק הזרמים בצומת',
+    step('זרם הקטע AB אחרי הסגירה',
+      'מחסרים את המספר המרוכב בסוגריים. הסימן של הרכיב המדומה של H מתהפך בחיסור.',
+      r`I_{new}=I_{open}-H`) +
+    step('הצבה ובדיקה',
+      'כיוון הייחוס לכל הזרמים הוא מ־A ל־E. במצב מרוכבים ומעלות עוברים לתצוגת גודל וזווית.',
+      r`\overline I'_{AB}\approx(116.89584-j31.96055)`,
+      r`\quad-(74.86145-j23.95806)`,
+      r`\approx42.03-j8.00\,A`,
+      r`\overline I'_{AB}\approx 42.79\angle -10.78^\circ\,\mathrm A`)));
+
+  add([
+    [2, r`\overline I'_{BC}\approx(76.89584-j1.96055)`],
+    [2, r`\approx2.03+j22.00\,A`],
+    [2, r`\overline I'_{BC}\approx 22.09\angle 84.72^\circ\,\mathrm A`]
+  ], card(book + '8 · חלוקת זרמים וחוק הזרמים בצומת',
+    step('זרם הקטע BC אחרי הסגירה',
+      'ב־BC הרכיב הפעיל חיובי וקטן. הגודל כולל גם את הרכיב המדומה.',
+      r`I_{new}=I_{open}-H`) +
+    step('הצבה ובדיקה',
+      'כיוון הייחוס לכל הזרמים הוא מ־A ל־E. במצב מרוכבים ומעלות עוברים לתצוגת גודל וזווית.',
+      r`\overline I'_{BC}\approx(76.89584-j1.96055)`,
+      r`\quad-(74.86145-j23.95806)`,
+      r`\approx2.03+j22.00\,A`,
+      r`\overline I'_{BC}\approx 22.09\angle 84.72^\circ\,\mathrm A`)));
+
+  add([
+    [2, r`\overline I'_{CD}\approx(66.07052-j16.39431)`],
+    [2, r`\approx-8.79+j7.56\,A`],
+    [2, r`\overline I'_{CD}\approx 11.60\angle 139.29^\circ\,\mathrm A`]
+  ], card(book + '8 · חלוקת זרמים וחוק הזרמים בצומת',
+    step('זרם הקטע CD אחרי הסגירה',
+      'הרכיב הפעיל נעשה שלילי. ביחס לכיוון שנבחר, ההספק הפעיל מגיע מ־D ל־C.',
+      r`I_{new}=I_{open}-H`) +
+    step('הצבה ובדיקה',
+      'כיוון הייחוס לכל הזרמים הוא מ־A ל־E. במצב מרוכבים ומעלות עוברים לתצוגת גודל וזווית.',
+      r`\overline I'_{CD}\approx(66.07052-j16.39431)`,
+      r`\quad-(74.86145-j23.95806)`,
+      r`\approx-8.79+j7.56\,A`,
+      r`\overline I'_{CD}\approx 11.60\angle 139.29^\circ\,\mathrm A`)));
+
+  add([
+    [2, r`\overline I'_{DE}\approx(50.91508-j31.55433)`],
+    [2, r`\approx-23.95-j7.60\,A`],
+    [2, r`\overline I'_{DE}\approx 25.12\angle -162.40^\circ\,\mathrm A`]
+  ], card(book + '8 · חלוקת זרמים וחוק הזרמים בצומת',
+    step('זרם הקטע DE אחרי הסגירה',
+      'שני הרכיבים שליליים. בהמרה לקוטבי במחשבון שומרים את שני הסימנים.',
+      r`I_{new}=I_{open}-H`) +
+    step('הצבה ובדיקה',
+      'כיוון הייחוס לכל הזרמים הוא מ־A ל־E. במצב מרוכבים ומעלות עוברים לתצוגת גודל וזווית.',
+      r`\overline I'_{DE}\approx(50.91508-j31.55433)`,
+      r`\quad-(74.86145-j23.95806)`,
+      r`\approx-23.95-j7.60\,A`,
+      r`\overline I'_{DE}\approx 25.12\angle -162.40^\circ\,\mathrm A`)));
+
+  add([
+    [2, r`H+\overline I'_{DE}=\overline I_E`],
+    [2, r`(74.86145-j23.95806)+(-23.94637-j7.59627)`],
+    [2, r`\approx(50.91508-j31.55433)\,\mathrm A`]
+  ], card(book + '8 · מאזן הזרמים בצומת E',
+    step('מה ההבדל בין H לבין הזרם ב־DE?',
+      'המקור הימני מזין גם את E. בכיוון הייחוס שלנו זרם DE נכנס ל־E ולכן מחברים אותו ל־H כדי לשחזר את זרם הצרכן.',
+      r`I_{new}=I_{open}-H`) +
+    step('הצבה ובדיקה',
+      'זו בדיקה לחישוב הזרמים ולכיוון הייחוס.',
+      r`H+\overline I'_{DE}=\overline I_E`,
+      r`(74.86145-j23.95806)+(-23.94637-j7.59627)`,
+      r`\approx(50.91508-j31.55433)\,\mathrm A`)));
 
   add([
     [2, r`\begin{aligned}\Delta U_k&=\sqrt3\cdot I_k\\&\cdot(R_k\cos\varphi_k+0\cdot\sin\varphi_k)\end{aligned}`],
-    [2, r`\Delta U_k=\sqrt3 R_k\,\Re(I_k)`],
-    [2, r`\Delta U_{BC}=\sqrt3\cdot0.012315\cdot2.034`],
-    [2, r`\Delta U_{AC}\approx1.5063248+0.0433949`]
-  ], card(book + '6 · סעיף 2.1, קנאפ לרשת תלת־מופעית · סעיפים ג׳–ד׳ בהזנחת היגב',
-    step('מציבים אפס רק בהיגב',
-      'בכיוון הייחוס מ־A ל־E שומרים על סימן הרכיב הממשי של הזרם. גם כאשר הרכיב המדומה גדול, בהזנחת ההיגב נשארת רק התרומה הפעילה.',
-      r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,
+    [2, r`\Delta U_k=\sqrt3 R_k\,\Re(I_k)`]
+  ], card(book + '6 · סעיף 2.1, קנאפ ברשת תלת־מופעית',
+    step('כיצד משתנה המתח בכל קטע?',
+      'משווים את שני המצבים באותו קירוב של סעיף ג׳, ללא היגב הקו. מציבים אפס רק במקום ההיגב. לפי עמ׳ 6 מכפלת גודל הזרם בקוסינוס היא הרכיב הממשי עם סימנו.',
+      r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`) +
+    step('הצבה ובדיקה',
+      'לאחר הסגירה ההספק הפעיל מגיע ל־C משני הצדדים. מ־A עד C הרכיב הממשי חיובי, ואחרי C הוא שלילי.',
       r`\begin{aligned}\Delta U_k&=\sqrt3\cdot I_k\\&\cdot(R_k\cos\varphi_k+0\cdot\sin\varphi_k)\end{aligned}`,
-      r`I_a=I\cdot\cos\varphi`,
-      r`\Delta U_k=\sqrt3 R_k\,\Re(I_k)`) +
-    step('מצטברים עד המתח הנמוך ביותר',
-      'המפל בקטע BC מצטרף לזה של AB. בהמשך מ־C ל־D הרכיב הממשי מתהפך, המפל שלילי והמתח מתחיל לעלות.',
-      r`\Delta U_{BC}=\sqrt3\cdot0.012315\cdot2.034`,
-      r`\Delta U_{BC}\approx0.043395\,\mathrm V`,
+      r`\Delta U_k=\sqrt3 R_k\,\Re(I_k)`)));
+
+  add([
+    [2, r`\Delta U_{AB}=\sqrt3\cdot0.02068966\cdot42.03439`],
+    [2, r`\approx1.5063248\,\mathrm V`],
+    [2, r`U_B\approx400-1.50632=398.49\,\mathrm V`]
+  ], card(book + '6 · קנאפ בהזנחת היגב',
+    step('המתח בנקודה B',
+      'מחסרים את המפל בקטע AB ממתח המקור.',
+      r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`) +
+    step('הצבה ובדיקה',
+      'המפל חיובי בכיוון משמאל לימין.',
+      r`\Delta U_{AB}=\sqrt3\cdot0.02068966\cdot42.03439`,
+      r`\approx1.5063248\,\mathrm V`,
+      r`U_B\approx400-1.50632=398.49\,\mathrm V`)));
+
+  add([
+    [2, r`\Delta U_{BC}=\sqrt3\cdot0.01231527\cdot2.03439`],
+    [2, r`\approx0.0433949\,\mathrm V`],
+    [2, r`\Delta U_{AC}\approx1.5063248+0.0433949`],
+    [2, r`\approx1.550\,V`],
+    [2, r`U_{C}\approx400-1.55=398.45\,V`]
+  ], card(book + '6 · קנאפ בהזנחת היגב',
+    step('המתח בנקודה C',
+      'ב־BC מציבים את הרכיב הממשי 2.03439 אמפר. הוא גורם למפל נוסף קטן עד C.',
+      r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`) +
+    step('הצבה ובדיקה',
+      'הסכום עד C הוא המפל המרבי.',
+      r`\Delta U_{BC}=\sqrt3\cdot0.01231527\cdot2.03439`,
+      r`\approx0.0433949\,\mathrm V`,
       r`\Delta U_{AC}\approx1.5063248+0.0433949`,
       r`\approx1.550\,V`,
-      r`\Delta U_{CD}\approx-0.262523\,\mathrm V`)));
+      r`U_{C}\approx400-1.55=398.45\,V`)));
 
-  add([[2, r`U_{C}\approx400-1.55=398.45\,V`]],
-    card('מפל מתח מצטבר ומתח הצומת · שאלה 2 לאחר סגירת המפסק',
-      step('מחפשים את הסכום המצטבר הגדול ביותר',
-        'עד B המפל חיובי, וגם ב־BC הוא עדיין חיובי. החל מ־CD התרומה שלילית והמתח מתחיל לעלות. לכן נקודת המתח הנמוך ביותר היא C.',
-        r`\Delta U_{AC}=\Delta U_{AB}+\Delta U_{BC}`,
-        r`\Delta U_{AC}\approx${toC[0]}+${toC[1]}`,
-        r`\Delta U_{AC}\approx1.549720\,\mathrm V`) +
-      step('מחסרים ממתח המקור',
-        'המקור ב־A הוא 400 וולט. זהו גם המתח שאליו חוזרים בקצה E, ובדיקה של סכום כל ארבעת המפלים נותנת אפס.',
-        r`U_C\simeq U_A-\Delta U_{AC}`,
-        r`U_C\approx400-1.549720=398.450280\,\mathrm V`,
-        r`\sum_k\Delta U_k\approx0`)));
+  add([
+    [2, r`\Delta U_{CD}=\sqrt3\cdot0.01724138\cdot(-8.79093)`],
+    [2, r`\approx-0.2625230\,\mathrm V`],
+    [2, r`U_D\approx398.45028+0.26252\approx398.71\,\mathrm V`]
+  ], card(book + '6 · קנאפ בהזנחת היגב',
+    step('המתח בנקודה D',
+      'מפל שלילי ב־CD פירושו עלייה במתח כשמתקדמים ימינה.',
+      r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`) +
+    step('הצבה ובדיקה',
+      'התוספת השלילית מקטינה את המפל המצטבר.',
+      r`\Delta U_{CD}=\sqrt3\cdot0.01724138\cdot(-8.79093)`,
+      r`\approx-0.2625230\,\mathrm V`,
+      r`U_D\approx398.45028+0.26252\approx398.71\,\mathrm V`)));
+
+  add([
+    [2, r`\Delta U_{DE}=\sqrt3\cdot0.03103448\cdot(-23.94637)`],
+    [2, r`\approx-1.2871966\,\mathrm V`],
+    [2, r`U_E\approx398.71280+1.28720=400\,\mathrm V`]
+  ], card(book + '6 · קנאפ בהזנחת היגב',
+    step('המתח בנקודה E',
+      'בקצה E חוזרים למתח המקור הימני. סכום כל המפלים החתומים הוא אפס.',
+      r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`) +
+    step('הצבה ובדיקה',
+      'זהו המקור השני ולכן המתח צריך לחזור ל־400 וולט.',
+      r`\Delta U_{DE}=\sqrt3\cdot0.03103448\cdot(-23.94637)`,
+      r`\approx-1.2871966\,\mathrm V`,
+      r`U_E\approx398.71280+1.28720=400\,\mathrm V`)));
 
   const digits=tLinePrecision;
   add([
