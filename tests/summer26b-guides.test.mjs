@@ -15,7 +15,7 @@ import * as mixed from '../assets/podcast/s26/mixed-summer-b.mjs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
 const lessons=JSON.parse(read('content/catalog.json')).examLessons;
-for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1341.616],[3,ring,1016.920],[4,short,816.019],[5,payback,974.964],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1341.616],[3,ring,1016.920],[4,short,771.638],[5,payback,974.964],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
  test('Summer B 2026 · recorded walkthrough '+n,()=>{
   const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
   const {original,solution}=bank[n-1];
@@ -77,10 +77,10 @@ test('ring reversal and signed instantaneous current remain synced with their na
  assert.equal(at(ring,904)[1],'neg');
  assert.match(ring.draw('neg',60,[],{}),/1.491 A/);
  assert.match(ring.draw('neg',60,[],{}),/85.727 A/);
- assert.equal(at(short,530)[1],'instant');
- assert.match(short.draw('instant',60,[],{}),/−972.9 A/);
- assert.equal(at(short,790)[1],'extresult');
- assert.match(short.draw('extresult',60,[],{}),/26.3 kA/);
+ assert.equal(at(short,503)[1],'instant');
+ assert.match(short.draw('instant',60,[],{}),/−972\.9 A/);
+ assert.equal(at(short,753)[1],'extresult');
+ assert.match(short.draw('extresult',60,[],{}),/26\.3 kA/);
 });
 
 test('Summer B Q5–6 maintain the distinctions emphasized by the recording',()=>{
@@ -119,47 +119,123 @@ test('Last Summer B recordings preserve the earthing and capacitor qualification
   assert.deepEqual(mixed.marks('answerD').map(([p])=>p),[1]);
 });
 
-test('Short-circuit angle shows the origin and inverse tangent throughout the spoken explanation',()=>{
- const lines=[...bank[3].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
- assert.match(lines[13],/2\.1\+j8\.3075/);
- assert.match(lines[22],/tan\^\{-1\}\(X\/R\)=.*8\.3075\/2\.1/);
- assert.equal((Math.atan2(8.3075,2.1)*180/Math.PI).toFixed(2),'75.81');
- const at=t=>short.rows.findLast(row=>row[0]<=t);
- for(const t of [434.5,450,462.8,480,492]){
-  const row=at(t);
-  assert.equal(row[6],'angle');
-  for(const elapsed of [0,1,60]){
-   const frame=short.draw(row[1],elapsed,[],{});
-   for(const v of ['R = 2.1 Ω','X = 8.3075 Ω','tan φ = X / R','φ = tan⁻¹(8.3075 / 2.1)','φ ≈ 75.81°','SHIFT → TAN · DEG']) assert.ok(frame.includes(v),v);
+test('Summer B Q4 · calculate generator and transformer impedances with the complete printed equations',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const id='2026-summer-b-4';
+ const lines=[...bank[3].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replaceAll('&amp;','&'));
+ assert.equal(lessons.find(l=>l.id===id).revision,2);
+ const printed=new Map([
+  [0,6],[3,12],[6,13],[9,12],[11,12],[15,13],[16,13],[17,13],[38,11],[45,13],[48,11],
+  [54,11],[58,11],[63,11],[79,12],[81,12],[86,11],[89,21],[91,20],[104,11],[109,13],[112,11],[115,11]
+ ]);
+ for(const [,key,,,range,source] of short.rows){
+  const reference=bookletStep(id,key);
+  const page=Number(source?.page??source);
+  const start=Number(range?.split(':')[0]);
+  if(reference){
+   assert.equal(page,reference.page,key);
+   assert.ok([...printed].some(([i,p])=>p===page&&lines[i]===reference.tex),key);
+  }
+  if(short.originalLines.has(start)){
+   assert.equal(reference?.tex,lines[start],key);
+   assert.equal(printed.get(start),page,key);
   }
  }
- assert.equal(at(434.5)[4],'22:23');
- for(const t of [462.8,475.1,480,483.5]){
-  assert.equal(at(t)[4],'22:23');
-  assert.ok(short.draw(at(t)[1],60,[],{}).includes('tan φ ≈ 3.956'));
- }
- assert.equal(at(483.6)[4],'24:25');
- assert.equal(at(483.6)[5],'11');
- assert.equal(at(492.1)[6],'periodic');
+ for(const [index,tex] of [
+  [3,String.raw`X_G=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}`],
+  [6,String.raw`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`],
+  [9,String.raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`],
+  [38,String.raw`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`],
+  [45,String.raw`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`],
+  [54,String.raw`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`],
+  [58,String.raw`i_p=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`],
+  [63,String.raw`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}`],
+  [89,String.raw`K=\frac{U_1}{U_2}`]
+ ])assert.equal(lines[index],tex);
+ assert.equal(lines[79],lines[9]);
+ assert.equal(lines[11],lines[81]);
+ assert.match(lines[4],/12.*6000\^2.*100.*12\.5.*10\^6/);
+ assert.match(lines[10],/10.*13200\^2.*100.*5.*10\^6.*3\.4848/);
+ assert.match(lines[80],/8.*13200\^2.*100.*2\.5.*10\^6.*5\.57568/);
+ assert.doesNotMatch(lines.join(' '),/U_\{k\d?,ph\}/);
+ assert.match(lines[96],/19702\.37.*19\.70/);
+ assert.match(lines[106],/1657\.93.*1\.658/);
+ assert.match(lines[114],/26317.*26\.3/);
+ assert.match(lines[117],/1507\.21.*1\.507/);
 });
 
-test('Summer B Q4 uses the page 11 periodic current before simplification and keeps later cues aligned',()=>{
+test('Summer B Q4 · both signed terms stay intact before substitution at 15 ms',()=>{
+ const lines=[...bank[3].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replaceAll('&amp;','&'));
+ assert.equal(lines[48].match(/\\sin/g).length,2);
+ assert.ok(lines[48].includes(lines[58].slice(4))&&lines[48].includes(lines[63].slice(4)));
+ assert.ok(lines[61].includes(String.raw`2\pi ft\cdot\frac{360}{2\pi}=360^\circ ft`));
+ assert.match(lines[60],/100\\pi t.*360.*45.*75\.813753/);
+ assert.match(lines[69],/50.*0\.015.*270/);
+ assert.match(lines[70],/270.*45.*75\.813753.*239\.186247/);
+ assert.doesNotMatch(lines.slice(58,63).join(' '),/\\theta|\\delta|i_a/);
+ assert.match(lines[71],/978\.32945.*239\.186247/);
+ assert.match(lines[73]+lines[74],/-\\sqrt2.*978\.32945.*-30\.813753.*-0\.015\/0\.012592194/);
+ assert.match(lines[76],/i_p\(0\.015\)\+i_a\(0\.015\)/);
+ const angle=45*Math.PI/180-Math.atan2(8.307504,2.1);
+ const peak=1.1*13200*Math.sqrt(2/3)/Math.hypot(8.307504,2.1);
+ const tau=8.307504/(2*Math.PI*50*2.1);
+ const periodic=peak*Math.sin(2*Math.PI*50*.015+angle);
+ const transient=-peak*Math.sin(angle)*Math.exp(-.015/tau);
+ assert.ok(lines[72].includes(periodic.toFixed(4)));
+ assert.ok(lines[75].includes('+'+transient.toFixed(4)));
+ assert.ok(lines[78].includes((periodic+transient).toFixed(3)));
+});
+
+test('Summer B Q4 · impedance triangle reveals the inverse tangent before the angle',()=>{
  const lines=[...bank[3].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
- const shown=t=>{
-  const [, , , ,range,page]=short.rows.findLast(row=>row[0]<=t);
-  const [lo,hi=lo]=range.split(':').map(Number);
-  return {math:lines.slice(lo,hi+1).join('\n'),page};
- };
- const {math,page}=shown(501);
- assert.equal(page,'11');
- assert.ok(math.startsWith(String.raw`i_p=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`));
- assert.ok(math.includes(String.raw`2\pi ft\cdot\frac{360}{2\pi}=360^\circ ft`));
- assert.match(math,/50.*0\.015.*270.*\n.*45.*75\.81.*30\.81.*\n.*978\.33.*270.*30\.81.*\n.*-1188\.3/);
- assert.doesNotMatch(math,/\\theta|\\delta|i_a/);
- assert.match(shown(507.4).math,/^i_a=.*\n.*\n.*215\.3/);
- assert.match(shown(520.5).math,/^i=i_p\+i_a.*-972\.9/);
- assert.match(shown(573.2).math,/X_\{?T3/);
- assert.match(shown(737).math,/1657\.93/);
+ const angle=Math.atan2(8.307504,2.1)*180/Math.PI;
+ assert.match(lines[35],/2\.1\+j8\.307504/);
+ assert.ok(lines[49].includes(String.raw`\frac{X_K}{R_K}=\frac{8.307504}{2.1}`));
+ assert.ok(lines[50].includes(String.raw`\tan^{-1}\!\left(\frac{8.307504}{2.1}\right)`));
+ assert.ok(lines[51].includes(angle.toFixed(6)));
+ const at=t=>short.rows.findLast(row=>row[0]<=t);
+ for(const [t,range,substituted,solved] of [
+  [435,null,false,false],[447,null,false,false],[460.4,null,false,false],
+  [460.5,'49:50',true,false],[463.4,'49:50',true,false],
+  [463.5,'50:51',true,true],[465.8,'52:53',true,true]
+ ]){
+  const [,key,,,formula,,view]=at(t);
+  assert.equal(view,'angle');
+  assert.equal(formula,range,key);
+  for(const elapsed of [0,1,60]){
+   const frame=short.draw(key,elapsed,[],{});
+   for(const v of ['R = 2.1 Ω','X = 8.307504 Ω','tan φ = X / R','φ = tan⁻¹(X / R)','SHIFT → TAN · DEG']){
+    assert.ok(frame.includes(v),key+' '+v);
+   }
+   assert.equal(frame.includes('tan φ ≈ 3.956'),substituted,key);
+   assert.equal(frame.includes('φ = tan⁻¹(8.307504 / 2.1)'),substituted,key);
+   assert.equal(frame.includes('φ ≈ '+angle.toFixed(3)+'°'),solved,key);
+   // The SVG arrow rotates by this angle before its numeric label is revealed.
+   if(!solved)assert.doesNotMatch(frame.replace(/<[^>]*>/g,''),/75\.81/);
+  }
+ }
+});
+
+test('Summer B Q4 · seeking keeps the printed formula above the current calculation',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const lines=[...bank[3].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replaceAll('&amp;','&'));
+ for(const [time,original,range] of [
+  [163,0,'1'],[168,0,'1:2'],[245,3,'3'],[248,3,'4'],[253,3,'4:5'],
+  [257,6,'6'],[262,6,'7'],[270,6,'8'],[272,9,'9'],[276,9,'10'],[283,11,'11:12'],
+  [289,15,'15'],[291,16,'16'],[293,17,'17'],[301,17,'18:20'],[303,17,'22:24'],
+  [316,38,'38'],[320,38,'39'],[326,38,'39:40'],[395,45,'45'],[399,45,'46'],[404,45,'46:47'],
+  [469,48,'48'],[474,58,'58'],[476,58,'55'],[478,58,'59:61'],[479,58,'69:70'],
+  [482,58,'71'],[483,58,'71:72'],[487,63,'63'],[489,54,'54'],[490,54,'55:57'],
+  [493,63,'73:74'],[495,63,'73:75'],[498,48,'76:77'],[501,48,'77:78'],[506,48,'67:68'],
+  [514,48,'48'],[527,48,'78'],[559,9,'79'],[562,9,'80'],[563,11,'81:82'],
+  [568,38,'86:87'],[571,38,'87:88'],[590,89,'89'],[594,89,'90'],[595,91,'91:92'],
+  [596,91,'93:94'],[597.5,91,'95'],[598,91,'95:96'],[694.5,38,'104:105'],[696,38,'105:106'],
+  [718,38,'106'],[747,6,'109:111'],[750,38,'112:113'],[753,38,'113:114']
+ ]){
+  const [,key,,,f]=short.rows.findLast(row=>row[0]<=time);
+  assert.equal(bookletStep('2026-summer-b-4',key)?.tex,lines[original],key);
+  assert.equal(f,range,key);
+ }
 });
 
 test('Summer B Q6 uses each board current once with the matching equivalent line impedance',async()=>{

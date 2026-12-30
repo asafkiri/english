@@ -1,4 +1,4 @@
-import {components} from './short-circuit-visuals.mjs?v=steps2';
+import {components} from './short-circuit-visuals.mjs?v=gen4b';
 
 export const exercises=[{id:'2026-summer-b-4',number:4,name:'קיץ 2026 · מועד ב׳ · שאלה 4'}];
 const sections=[
@@ -62,100 +62,92 @@ function finish(rows,result){
 function block(part,prefix,n=1){
   const i=part.lines.findIndex(s=>s.startsWith(prefix));
   if(i<0||i+n>part.lines.length)throw Error('Missing short-circuit expression '+prefix);
-  return part.lines.slice(i,i+n);
+  return part.lines.slice(i,i+n).map(line=>line.replaceAll('&amp;','&'));
 }
 const one=(part,prefix)=>block(part,prefix)[0];
-const value=line=>line.split('=').at(-1).match(/^-?[\d.]+/)[0];
-const rms=t`I_{k,\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot |Z_k|}`;
-const tr=t`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`;
-const sweep=t`\omega t\cdot\frac{360}{2\pi}`;
-const decay=t`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{\displaystyle-\frac{t}{\tau}}`;
-const sum=t`i_k=i_p+i_a`;
+const numbers=line=>line.match(/-?\d+(?:\.\d+)?/g).map(Number);
+const lastNumber=line=>numbers(line).at(-1);
+
 function aside(row,title,body){
   row.more='<details class="nt-supplement"><summary>'+title+'</summary><p>'+body+'</p></details>';
   return row;
 }
 const amps=t`\ \mathrm A`;
-const ohm=t`\ \Omega`;
 
 // Keep the two lines of p. 11 separate. The graph, substitutions and
 // assembled answer all use the coefficients in the bank's i(t).
-function instantRows(key,b,ik,r,x,phi){
-  const {p,a:remaining,amp,speed,start,dc,tau}=components(b);
+function instantRows(key,b,ik,z){
+  const {speed,start,dc}=components(b);
   const expression=block(b,'i(t)',2);
-  const ip=expression[0].replace('i(t)','i_p(t)');
+  const [ip0,ip1,ip2,revolution,ip]=block(b,'i_p=',5);
+  const [ia0,ia1,ia2]=block(b,'i_a=',3);
   const ia=expression[1].replace(t`\qquad+`,t`i_a(t)\approx`);
-  const phase=value(one(b,t`\delta=`).split('=')[2]);
-  const rotation=one(b,t`360^\circ ft=`);
-  const [,frequency,seconds]=rotation.split('=')[1].match(/[\d.]+/g);
-  const turn=value(rotation);
-  const ms=+seconds*1000;
-  const w=2*frequency;
-  const angle=(turn-start).toFixed(3);
-  const first=p(ms).toFixed(2), second=remaining(ms).toFixed(2);
+  const [time,omega,sub,constantValue]=block(b,t`\tau=`,4);
+  const tau=numbers(constantValue)[0];
+  const [rotation,angle,readP,resultP]=block(b,t`360^\circ ft=`,4);
+  const [readA,subA,resultA]=block(b,'i_a(0.',3);
+  const [sum,combined,instant]=block(b,'i_k(0.',3);
+  const [,frequency,seconds]=numbers(rotation.split('=')[1]);
+  const turn=lastNumber(rotation);
+  const ms=seconds*1000;
+  const first=lastNumber(resultP).toFixed(2), second=lastNumber(resultA).toFixed(2);
   const at=t`(${seconds})`;
-  const saved=t`I_K\approx${ik}${amps}`;
+  const phase=block(b,t`\tan\varphi_K`,5);
+  const initial=lastNumber(phase.at(-1));
+  const saved=t`I_K\approx${ik}${amps}\approx${ik.toFixed(2)}${amps}`;
   const extras={aExpression:'bank41',bank12:'bank42'};
   const formula=(row,...captions)=>({...row,captions,extra:extras[row.view]});
   switch(key){
     case 'angle':return finish([
       step('scanB','המילה החשובה היא ״ברגע״','הקצר עדיין ב־<bdi>K1</bdi>. מבקשים לכתוב ביטוי לזרם ולחשב את ערכו אחרי <bdi>0.015</bdi> שנייה. פתחו בעמ׳ 11 את <strong>״זרם קצר רגעי״</strong>.'),
-      step('splitB','השורה הארוכה היא חיבור','ממש מתחתיה מופיעות שתי שורות קצרות. <bdi>i<sub>p</sub></bdi> הוא הגל המחזורי. <bdi>i<sub>a</sub></bdi> הוא הזרם הזמני שדועך. נחשב כל אחד באותו רגע ונחבר.',[sum],moment),
+      step('splitB','שורת הזרם הרגעי המלאה','ממש מתחתיה מופיעות שתי שורות קצרות. <bdi>i<sub>p</sub></bdi> הוא הגל המחזורי. <bdi>i<sub>a</sub></bdi> הוא הזרם הזמני שדועך. נחשב כל אחד באותו רגע ונחבר.',[one(b,t`\begin{aligned}i_k`)],moment),
       step('savedB','איזה זרם לוקחים מסעיף א׳?','<bdi>I<sub>K</sub></bdi> באות גדולה הוא הזרם היעיל, לפני חישוב ההלם. הוא כבר כולל את <bdi>1.1</bdi>. נשתמש בערכים השמורים במחשבון ונעגל רק בסוף.',[saved],current+' · תוצאת סעיף א׳'),
-      formula(step('phase','מה מחסרים בשני הסינוסים?','<bdi>α</bdi> היא זווית המתח הנתונה. <bdi>φ<sub>K</sub></bdi> היא זווית העכבה ששמרנו בסעיף א׳. הזרם מפגר אחרי המתח, לכן מחסרים אותה.',[
-        t`\alpha=${phase}^\circ,\quad\varphi_K\approx${phi}^\circ`,
-        t`\alpha-\varphi_K\approx${phase}^\circ-${phi}^\circ`,t`\approx-${start}^\circ`
-      ],moment+' · הגדרות הזוויות'),'מהשאלה ומסעיף א׳','זווית ההתחלה של הגל','')
+      formula(step('phase','מה מחסרים בשני הסינוסים?','<bdi>α</bdi> היא זווית המתח הנתונה, <bdi>45°</bdi>. <bdi>φ<sub>K</sub></bdi> היא זווית העכבה ששמרנו בסעיף א׳. הזרם מפגר אחרי המתח, לכן מחסרים אותה.',phase,moment+' · הגדרות הזוויות וטריגונומטריה'),'מטנגנס לזווית העכבה','','','מחסרים מזווית המתח הנתונה','')
     ],`בשתי השורות נתחיל ב־<bdi>−${start}°</bdi>.`);
     case 'periodic':return finish([
-      formula(step('periodic','מוצאים את השורה ״רכיב זרם קצר מחזורי״','בסינוס מוסיפים לזווית ההתחלה את הסיבוב שעבר בזמן <bdi>t</bdi>. בחרו <bdi>DEG</bdi> במחשבון.',[one(b,'i_p=')],periodic),'בנוסחאון'),
+      formula(step('periodic','מוצאים את השורה ״רכיב זרם קצר מחזורי״','בסינוס מוסיפים לזווית ההתחלה את הסיבוב שעבר בזמן <bdi>t</bdi>. בחרו <bdi>DEG</bdi> במחשבון.',[ip0],periodic),'בנוסחאון'),
       formula(step('time','מה מציבים במקום ω?','התדר חסר בשאלה, לכן נניח <bdi>50 Hz</bdi>. בכל שנייה הגל משלים 50 סיבובים. הגורם בנוסחאון ממיר מרדיאנים למעלות.',[
-        t`\omega=2\pi f=2\pi\cdot${frequency}=${w}\pi\ \mathrm{rad/s}`,
-        t`${sweep}=${w}\pi t\cdot\frac{360}{2\pi}`,t`=${speed}^\circ t`
+        omega,revolution,t`=${speed}^\circ t`
       ],periodic+' · המרה למעלות'),'מהתדר לקצב הזוויתי','החלק שתלוי בזמן, במעלות',''),
       formula(step('pExpression','כותבים את הגל הכחול בלבד','מחוץ לסינוס מחשבים את גובה השיא. בפנים מציבים את הסיבוב ואת זווית ההתחלה.',[
-        t`I_K\cdot\sqrt2\approx${ik}\cdot\sqrt2`,t`\approx${amp}${amps}`,ip
-      ],periodic),'גובה השיא','', 'הביטוי המחזורי כשהזמן בשניות'),
+        ip1,ip2,ip
+      ],periodic),'מציבים את הזרם והזוויות','','הביטוי המחזורי כשהזמן בשניות'),
       formula(step('bank11','עכשיו מציבים את הזמן הנתון','מחזור שלם נמשך 20 אלפיות שנייה. עברו 15 אלפיות שנייה, כלומר שלושה רבעים מסיבוב.',[
         t`T=\frac1f=\frac1{${frequency}}=0.020\ \mathrm s`,
         t`t=${seconds}\ \mathrm s=${ms}\ \mathrm{ms}`,
-        t`${speed}^\circ\cdot${seconds}=${turn}^\circ`
+        rotation
       ],periodic),'זמן של מחזור שלם','הזמן הנתון בשאלה','הזווית שנוספה'),
       step('rotation','איזו זווית נכנסת לסינוס?','הגל התחיל בזווית שלילית. מוסיפים לה את הסיבוב שעבר. החץ מסתיים מתחת לציר, לכן נצפה לזרם שלילי.',[
-        t`${turn}^\circ+(-${start}^\circ)=${angle}^\circ`
+        angle,t`${turn}^\circ+(-${start}^\circ)\approx${(turn-start).toFixed(3)}^\circ`
       ],periodic),
-      formula(step('readP','מחשבים את הרכיב המחזורי','כופלים את שיא הגל בסינוס של הזווית שמצאנו.',[
-        t`i_p${at}\approx${amp}\sin(${angle}^\circ)`,t`i_p${at}\approx${first}${amps}`
+      formula(step('readP','מחשבים את הרכיב המחזורי','כופלים את שיא הגל בסינוס של הזווית שמצאנו. שומרים במחשבון את הערך המלא.',[
+        readP,resultP
       ],periodic),'הצבה במעלות','תוצאה ראשונה')
     ],'שמרו את התוצאה השלילית לחיבור.');
     case 'decay':return finish([
-      formula(step('transient','מוצאים את השורה ״רכיב זרם ישר זמני״',`רק בגל המחזורי מוסיפים <bdi>${turn}°</bdi>. כאן נשארים עם <bdi>−${start}°</bdi> בסינוס. הזמן <bdi>t</bdi> נכנס לחזקה של <bdi>e</bdi>.`,[decay],transient),'בנוסחאון'),
+      formula(step('transient','מוצאים את השורה ״רכיב זרם ישר זמני״',`רק בגל המחזורי מוסיפים <bdi>${turn}°</bdi>. כאן נשארים עם <bdi>−${start}°</bdi> בסינוס. הזמן <bdi>t</bdi> נכנס לחזקה של <bdi>e</bdi>.`,[ia0],transient),'בנוסחאון'),
       formula(step('bank40','למה מתקבל כאן פלוס?','הסינוס שלילי ויש מינוס לפני השורש. לכן מקבלים פלוס. בהנחה שהזרם לפני הקצר זניח, שני הרכיבים מתקזזים ברגע ההתחלה.',[
         t`i_a(0)=-\sqrt2\cdot I_K\sin(\alpha-\varphi_K)`,
-        t`\approx-\sqrt2\cdot${ik}\sin(-${start}^\circ)`,
+        t`\approx-\sqrt2\cdot${ik}\sin(${initial}^\circ)`,
         t`i_a(0)\approx+${dc}${amps}`
       ],transient),'ברגע הקצר החזקה אפס, לכן הגורם שווה ל־1','הצבה','הערך ההתחלתי'),
       formula(step('tau','מה ההבדל בין t לבין τ?','<bdi>t</bdi> הוא הזמן שעבר. <bdi>τ</bdi> הוא קבוע הזמן של הדעיכה. בעכבה של סעיף א׳ המספר הראשון הוא <bdi>R<sub>K</sub></bdi> והמקדם של <bdi>j</bdi> הוא <bdi>X<sub>K</sub></bdi>.',[
-        t`Z_k=${r}+j${x}${ohm}`,
-        t`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`,
-        t`\tau=\frac{${x}}{${w}\pi\cdot${r}}\approx${tau}\ \mathrm s`
-      ],constant),'מסעיף א׳','בנוסחאון','הצבה בשניות'),
+        z,time,sub,constantValue
+      ],constant),'מסעיף א׳','בנוסחאון','הצבה בשניות',''),
       formula(step('aExpression','כמה נשאר מהערך ההתחלתי?','מציבים בשניות גם למעלה וגם למטה. החזקה שלילית, ולכן מתקבל מספר קטן מ־1. אחרי 15 אלפיות שנייה נשארו כ־30% מהערך ההתחלתי.',[
-        ia,t`e^{\displaystyle-\frac{t}{\tau}}=e^{\displaystyle-\frac{${seconds}}{${tau}}}\approx${Math.exp(-seconds/tau).toFixed(3)}`
-      ],transient),'הביטוי לרכיב הדועך','החלק שנשאר'),
+        ia1,ia2,ia,t`e^{\displaystyle-\frac{t}{\tau}}=e^{\displaystyle-\frac{${seconds}}{${tau}}}\approx${Math.exp(-seconds/tau).toFixed(3)}`
+      ],transient),'הצבה בשניות','','הביטוי לרכיב הדועך','החלק שנשאר'),
       formula(step('readA','מחשבים את הרכיב הדועך','כופלים את הערך ההתחלתי בגורם הדעיכה המלא שבמחשבון. התרומה נשארת חיובית וקטנה עם הזמן.',[
-        t`i_a${at}\approx${dc}\cdot e^{\displaystyle-\frac{${seconds}}{${tau}}}`,
-        t`i_a${at}\approx+${second}${amps}`
-      ],transient),'הצבה','תוצאה שנייה')
+        readA,subA,resultA
+      ],transient),'הצבה','','תוצאה שנייה')
     ],'שמרו את התוצאה החיובית לחיבור.');
     case 'instant':return finish([
       formula(step('joined','חלק ראשון · כותבים את הביטוי','מצרפים את הגל המחזורי לרכיב הדועך. הזמן בשניות והזרם באמפר.',[
-        sum,expression[0].replace('i(t)','i_k(t)'),expression[1]
+        t`i_k=i_p+i_a`,expression[0].replace('i(t)','i_k(t)'),expression[1]
       ],moment),'כלל החיבור','הביטוי המבוקש',''),
       formula(step('bank12','חלק שני · מחברים באותו רגע','הרכיב המחזורי שלילי. הרכיב הדועך חיובי וקטן ממנו בגודלו. מחברים עם הסימנים ומעגלים בסוף.',[
-        t`i_k${at}=i_p${at}+i_a${at}`,
-        t`\approx ${first}+(+${second})`,one(b,'i=i_p').replace('i=i_p+i_a',t`i_k${at}`)
-      ],moment),'שני הרכיבים באותו זמן','הצבה באמפר','הזרם הרגעי'),
+        sum,combined,t`i_k${at}\approx ${first}+(+${second})`,instant
+      ],moment),'שני הרכיבים באותו זמן','הצבה באמפר','לבדיקה בקירוב למאיות','הזרם הרגעי לפני ואחרי עיגול'),
       step('cursor','בודקים את הסימן בגרף','ב־<bdi>15 ms</bdi> הסכום שלילי. הזרם הפוך לכיוון הייחוס. גררו לאפס וראו איך הרכיבים מתקזזים.',[],moment)
     ]);
   }
@@ -163,12 +155,17 @@ function instantRows(key,b,ik,r,x,phi){
 
 export function lessonRows(chapter,parts){
   const {א:a,ב:b,ג:c,ד:d}=parts;
-  const ik=value(one(a,'I_k='));
   const [sumZ,zLine]=block(a,'Z_k=',2);
-  const [r,x]=zLine.match(/^=([\d.]+)\+j([\d.]+)/).slice(1);
-  const angle=(Math.atan2(+x,+r)*180/Math.PI).toFixed(3);
-  const [za,zb]=block(c,'Z_D',2);
+  const [r,x]=numbers(zLine);
+  const angle=(Math.atan2(x,r)*180/Math.PI).toFixed(3);
+  const magnitude=block(a,'|Z_k|',2);
+  const ik=numbers(block(a,'I_{k,C}',2)[1])[0];
+  const [maxCurrent,power,conservation]=block(c,t`I_{\max}=`,3);
+  const [low,scaled,ampsD]=block(c,'I_{k,D}=',3);
   const [single,branch]=block(d,'Z_{path}',2);
+  const [product,half,parallel,mag]=block(d,'Z_{eq}',4);
+  const [closed,sub,ampsC]=block(d,'I_{kmax}',3);
+  const total=numbers(ampsC)[0];
   switch(chapter.key){
     case 'switch':return finish([
       step('scanOpen','מציבים אצבע על המגע הפתוח','התחילו ב־B. מימין נמצא המפסק הפתוח, ואחריו השנאי והגנרטור הימניים. חפשו מאיזה צד של המגע יוצא הקו התחתון.'),
@@ -178,54 +175,54 @@ export function lessonRows(chapter,parts){
     ],'מקור אחד מזין את פס C בשני מסלולים.');
     case 'generator':return finish([
       step('scanG','קוראים רק את שורת הגנרטור','על הדף כתבו את מתח הגנרטור, ההספק, מקדם ההספק ואחוז הקצר. שימו לב ליחידה של ההספק.',[],table),
-      step('power','מוצאים את ההספק המדומה','נתון ההספק הפעיל <bdi>P</bdi>. בנוסחת הגנרטור צריך את ההספק המדומה <bdi>S</bdi>, לכן מחלקים במקדם ההספק <bdi>PF</bdi>.',[t`PF=\frac{P}{S_G}`,one(a,'S_G=')],table+' · הגדרת מקדם הספק'),
+      step('power','מוצאים את ההספק המדומה','נתון ההספק הפעיל <bdi>P</bdi> ומקדם ההספק <bdi>cos φ</bdi>. לכן נבחר בביטוי עם <bdi>P</bdi>. לחישוב ההיגב נדרש גודל ההספק בלבד. ההספק הנתון מתייחס לגנרטור אחד.',block(a,'S=',3),book('6 · נוסחאות כלליות, הספקים')),
       step('units','מתאימים יחידות','נשתמש בוולטים ובוולט־אמפר. אחוז הקצר הוא 12 ולכן בנוסחה יישאר במכנה 100.',[t`6\ \mathrm{kV}=6000\ \mathrm V`,t`12.5\ \mathrm{MVA}=12.5\cdot10^6\ \mathrm{VA}`],table),
-      step('generatorX','מחשבים בצד של הגנרטור','בנוסחאון מופיע אחוז המתח ההיגבי. כמו בפתרון, בהיעדר נתוני הפסדים מזניחים את ההתנגדות הפנימית ולכן משתמשים באחוז הקצר הנתון.',[t`X_G=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}`,t`X_G=\frac{12\cdot6000^2}{100\cdot12.5\cdot10^6}=${value(one(a,'X_G\\approx'))}${ohm}`],imp)
+      step('generatorX','מחשבים בצד של הגנרטור','בנוסחאון מופיע רכיב מתח הקצר ההיגבי <bdi>U<sub>r%</sub></bdi>. בטבלה נתון מתח הקצר הכולל <bdi>U<sub>k%</sub></bdi>. בהיעדר נתוני הפסדים נניח שהתנגדות הגנרטור זניחה, ולכן הרכיב ההיגבי הוא בקירוב כל 12 האחוזים.',block(a,'X_G=',3),imp)
     ],'ההיגב שקיבלנו שייך לצד של 6 קילו־וולט.');
     case 'refer':return finish([
-      step('ratioG','עוברים לצד של פס C','דמיינו אותו שנאי משני צדדיו. כשעוברים לצד של הקווים, המתח עולה פי יחס המתחים והזרם יורד באותו יחס.',[t`\frac{13200}{6000}=2.2`],turns),
-      step('reflect','משקפים את היגב הגנרטור','עכבה היא מתח חלקי זרם. כשמכפילים את המונה ומחלקים את המכנה באותו גורם מקבלים את ריבועו. במונה של יחס השיקוף מציבים את מתח היעד.',[t`Z'_k=Z_k\left(\frac{U_k}{U'}\right)^2`,one(a,'X_G^').replace('=1.6727',t`\approx1.6727`)],book('13 · שיקוף עכבות')),
+      step('ratioG','עוברים לצד של פס C','מתח היעד הוא 13.2 קילו־וולט. נבדוק פי כמה הוא גדול מהמתח בהדקי הגנרטור. יחס ההשנאה בדרגה אפס מוגדר כמתח הראשוני חלקי המשני. כדי לעבור מהראשוני למשני צריך את היחס ההפוך.',[one(c,'K='),t`K_1=\frac{6000}{13200}`,t`\frac{1}{K_1}=\frac{13200}{6000}=2.2`],turns),
+      step('reflect','משקפים את היגב הגנרטור','בשורת השיקוף <bdi>U<sub>k</sub></bdi> הוא המתח הנקוב בנקודת הקצר בוולטים. <bdi>U′</bdi> הוא המתח בצד המקורי של הרכיב. המתח עולה פי 2.2 והזרם קטן פי 2.2, לכן העכבה גדלה פי ריבוע היחס.',block(a,"Z'_k=",3),book('13 · שיקוף עכבות')),
       step('scanT1','קוראים את השורה השנייה','הספק השנאי כבר נתון במגה־וולט־אמפר. מחשבים ישר בצד הגבוה שלו ולכן אין צורך לשקף שוב.',[t`S_{n1}=5\cdot10^6\ \mathrm{VA}`],table),
-      step('firstX','מחשבים את היגב השנאי','מזניחים את התנגדות השנאי כי לא נמסרו הפסדי נחושת. גודל העכבה שווה בקירוב להיגב.',[tr,t`X_{T1}\approx\frac{10\cdot13200^2}{100\cdot5\cdot10^6}=${value(one(a,'X_{T1}=').replace('\\approx','='))}${ohm}`],imp),
-      step('series','מחברים פעם אחת בטור','מהגנרטור עד A אין פיצול. נחבר את שני ההיגבים ונשמור במחשבון את הערך המלא. הסימון <bdi>X<sub>s</sub></bdi> הוא סכום ההיגבים שלהם.',[t`X_s=X'_G+X_{T1}`,one(a,'X_s=')],imp+' · חיבור בטור')
+      step('firstX','מחשבים את היגב השנאי','מזניחים את התנגדות השנאי כי לא נמסרו הפסדי נחושת. גודל העכבה שווה בקירוב להיגב.',block(a,'Z_{TR}=',4),imp),
+      step('series','מחברים פעם אחת בטור','מהגנרטור עד A אין פיצול. שתי העכבות דמיוניות חיוביות ומיוחסות כעת לאותו צד. נחבר את ההיגבים ונשמור במחשבון את הערך המלא.',block(a,'Z_s=',2),imp+' · חיבור בטור')
     ],'עד פס A מחברים בטור. עכשיו נבדוק איפה הזרם מתפצל.');
     case 'paths':return finish([
       step('scanPaths','עוצרים ב־A','העבירו אצבע מהגנרטור עד פס A. רק משם יש שתי דרכים להגיע לאותו קצר.'),
-      step('bank00','מודדים את הדרך הישירה','הקו התחתון משמאל מגיע מ־A ישר אל C.',[t`\ell_1=15\ \mathrm{km}`]),
-      step('bank01','מודדים את הדרך דרך B','הקו העליון והקו היורד מ־B מחוברים בטור כשהמפסק פתוח. אין ב־B מקור שמוסיף זרם.',[t`\ell_2=20+15=35\ \mathrm{km}`]),
-      step('scanLine','בודקים שאפשר לעבוד באורכים','לשני המסלולים אותה עכבה לקילומטר. לכן בנוסחת המקביל אפשר להוציא אותה כגורם משותף ולחשב אורך שקול.',[t`z_0=0.2+j0.3\ \Omega/\mathrm{km}`],table),
-      step('bank02','מצמצמים רק את שני הקווים','שני המסלולים מתחילים ב־A ונגמרים ב־C, ולכן הם במקביל. בדקו שהאורך השקול קטן מהדרך הקצרה יותר.',[t`Z_L=\frac{Z_1\cdot Z_2}{Z_1+Z_2}`,...one(a,t`\ell_{eq}`).replace('=\\frac{15','|=\\frac{15').split('|')],line+' · חיבור במקביל')
+      step('bank00','הדרך הישירה','קו AC מגיע מ־A ישר אל C. כופלים את ההתנגדות ואת ההיגב לקילומטר באורך הקו בנפרד. האות <bdi>j</bdi> מציינת את החלק המדומה.',[t`l_{AC}=15\ \mathrm{km}`,...block(a,'R_l=',3),...block(a,'R_{AC}=',3)],line),
+      step('bank01','הדרך דרך B','בהיעדר מקור מחובר ב־B הקו העליון והקו היורד מ־B מחוברים בטור. נחבר את האורכים ונציב באותן נוסחאות קו.',[...block(a,'R_l=',3),...block(a,'l_{ABC}=',4)],line),
+      step('scanLine','שתי עכבות במקביל','שני המסלולים מתחילים ב־A ומסתיימים ב־C. לכן הופכי העכבה השקולה הוא סכום ההופכיים. כופלים במכנה משותף והופכים את השבר. הקלידו במצב מרוכבים עם סוגריים סביב כל מסלול.',block(a,t`\frac{1}{Z_L}`,4),original+' · כלל חיבור עכבות במקביל'),
+      step('bank02','בודקים מדוע מתקבל אורך שקול','כאן לשני המסלולים אותה עכבה לקילומטר. נוציא אותה כגורם משותף במכנה ונצמצם גורם אחד מהמונה. מתקבל אורך שקול הקטן גם מהדרך הקצרה.',block(a,'z_0=',4),line+' · הוצאת גורם משותף בחיבור מקביל')
     ],'האורך השקול מייצג את שני הקווים יחד.');
     case 'rms':return finish([
-      step('lineZ','בונים את עכבת הקווים','מספר הקילומטרים כופל את כל הסוגריים. החלק הממשי הוא ההתנגדות, והמקדם של j הוא ההיגב.',[t`R_L=r_0\ell,\quad X_L=x_0\ell`,t`Z_L=R_L+jX_L`,one(a,'Z_L=')],line),
+      step('lineZ','בודקים את עכבת הקווים','כופלים את האורך השקול בעכבה לקילומטר. בודקים שמקבלים את אותה תוצאה שהתקבלה בחיבור העכבות במקביל.',[one(a,'Z_L=10.5')],line+' · בדיקה לפי האורך השקול'),
       step('totalZ','מוסיפים את החלק המשותף','הקלידו במצב מרוכבים. לעכבת הקווים מוסיפים בטור את היגבי הגנרטור והשנאי כשהם מוכפלים ב־j.',[sumZ,zLine],book('12–13 · חיבור עכבות')),
-      step('polar','שומרים את הגודל ואת הזווית','עברו לתצוגה קוטבית במעלות. הגודל ישמש כעת והזווית תידרש בסעיף ב׳. בדגמים מתאימים לחצו <bdi>SHIFT → 2 → 3 → =</bdi>.',[t`Z_k\approx ${value(one(a,t`\lvert Z_k`))}\angle ${angle}^\circ${ohm}`],current+' · המרה במחשבון'),
-      step('current','מוצאים את הזרם היעיל המרבי','בהיעדר הוראה אחרת משתמשים בקורס בשורת ״זרם קצר מקסימלי״. כופלים את המתח השלוב ב־1.1, מחלקים בשורש שלוש לקבלת מתח מופע ואז בגודל העכבה. את העכבה עצמה לא משנים.',[rms,one(a,'I_k=')],current)
+      step('polar','שומרים את הגודל ואת הזווית','עברו לתצוגה קוטבית במעלות. הגודל מתקבל לפי משפט פיתגורס וישמש כעת. הזווית תידרש בסעיף ב׳. בדגמים מתאימים לחצו <bdi>SHIFT → 2 → 3 → =</bdi>.',[...magnitude,t`Z_k\approx ${lastNumber(magnitude[1])}\angle ${angle}^\circ\ \Omega`],original+' · הצגה קוטבית במחשבון'),
+      step('current','מוצאים את הזרם היעיל המרבי','בהיעדר הוראה אחרת משתמשים בקורס בשורת ״זרם קצר מקסימלי״. כופלים את המתח השלוב ב־1.1, מחלקים בשורש שלוש לקבלת מתח מופע ואז בגודל העכבה. את העכבה עצמה לא משנים.',block(a,'I_{kmax}=',3),current)
     ],'שמרו את <bdi>I<sub>K</sub></bdi>. בסעיף א׳ נחשב ממנו שיא, ובסעיף ב׳ נחשב ממנו זרם ברגע נתון.');
     case 'shock':return finish([
       step('table','קוראים את כותרת הטבלה','פתחו את תחתית עמ׳ 13 בנוסחאון. לפניכם שתי העמודות שנצטרך. חפשו מה כתוב מימין לשורת היחסים.',[],peak),
-      step('locate','ממקמים את היחס בין העמודות','לוקחים את שני המקדמים של העכבה הכוללת, כולל המקור והשנאי. האוהמים מצטמצמים.',[one(a,'R/X=')],peak),
-      step('fraction','מוצאים כמה מהמרווח עברנו','במונה המרחק מהעמודה השמאלית ובמכנה כל המרווח. עברנו מעט יותר ממחציתו.',[t`\frac{0.2528-0.2}{0.3-0.2}=0.528`],peak+' · אינטרפולציה ליניארית'),
-      step('interpolate','יורדים באותו חלק מההפרש','המקדם יורד ככל שהיחס עולה. מתחילים ב־1.5, ולכן השינוי בסוגריים שלילי. בדקו שהתוצאה בין 1.4 ל־1.5.',block(a,'K=',2),peak),
-      step('bank10','מחשבים שיא וממירים לקילו־אמפר','כדי למצוא את השיא כופלים את הזרם היעיל בשורש שתיים ובמקדם ההלם מהטבלה. כאן מסתיים השימוש במקדם ההלם.',[t`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,...block(a,'i_{shock}',2),t`\frac{2002}{1000}=2.002\ \mathrm{kA}`],peak)
+      step('locate','ממקמים את היחס בין העמודות','לוקחים את שני המקדמים של העכבה הכוללת, כולל המקור והשנאי. האוהמים מצטמצמים.',[one(a,t`\frac{R_k}{X_k}`)],peak),
+      step('fraction','מוצאים כמה מהמרווח עברנו','במונה המרחק מהעמודה השמאלית ובמכנה כל המרווח. עברנו מעט יותר ממחציתו.',[one(a,t`\frac{K_{shok}`),t`\frac{0.252784-0.2}{0.3-0.2}\approx0.528`],peak+' · אינטרפולציה ליניארית'),
+      step('interpolate','יורדים באותו חלק מההפרש','המקדם יורד ככל שהיחס עולה. מתחילים ב־1.5, ולכן השינוי בסוגריים שלילי. בדקו שהתוצאה בין 1.4 ל־1.5.',block(a,'K_{shok}',2),peak+' · אינטרפולציה ליניארית'),
+      step('bank10','מחשבים שיא וממירים לקילו־אמפר','כדי למצוא את השיא כופלים את הזרם היעיל בשורש שתיים ובמקדם ההלם מהטבלה. כאן מסתיים השימוש במקדם ההלם.',block(a,'I_{shok}',3),peak)
     ]);
     case 'angle':case 'periodic':case 'decay':case 'instant':
-      return instantRows(chapter.key,b,ik,r,x,angle);
+      return instantRows(chapter.key,b,ik,zLine);
     case 'third':return finish([
       step('scanD','מורידים את האצבע מפס C לפס D','סעיף ג׳ מתאר תקלה חדשה ב־K2. הקצר הקודם הסתיים. עקבו מהפס העליון לתחתון ובדקו איזה שנאי נמצא ביניהם.'),
-      step('bank20','מאריכים את המסלול הקודם','מהמקור עד C הרשת זהה לסעיף א׳. אחריה בא השנאי השלישי בטור. נשמור את העכבה שכבר חישבנו בצד הגבוה.',[t`Z_C${zLine}`]),
+      step('bank20','מאריכים את המסלול הקודם','מהמקור עד C הרשת זהה לסעיף א׳. אחריה בא השנאי השלישי בטור. נשמור את העכבה שכבר חישבנו בצד הגבוה.',[sumZ,zLine],imp+' · תוצאת סעיף א׳'),
       step('scanT3','קוראים את הנתונים של השנאי השלישי','לצורך חיבור העכבות בוחרים תחילה בצד של 13.2 קילו־וולט. הצד של 0.4 קילו־וולט ישמש כשנגיע לציוד ב־D.',[t`S_{n3}=2.5\cdot10^6\ \mathrm{VA}`,t`0.4\ \mathrm{kV}=400\ \mathrm V`],table),
-      step('thirdX','מציבים את שמונת האחוזים','גם כאן אין נתוני הפסדי נחושת. נציב את אחוז הקצר המלא ונשאיר את 100 במכנה.',[tr,t`X_{T3}\approx\frac{8\cdot13200^2}{100\cdot2.5\cdot10^6}`,t`=5.57568${ohm}`],imp),
-      step('addThird','מחברים בטור ועוברים לתצוגה קוטבית','הגרש מציין שחישבנו בצד הגבוה. מוסיפים את היגב השנאי לחלק של <bdi>j</bdi>. ההתנגדות נשארת כפי שהייתה.',[za,zb,t`|Z'_D|\approx14.0411${ohm}`],book('12–13 · חיבור באותה רמת מתח'))
+      step('thirdX','מציבים את שמונת האחוזים','גם כאן אין נתוני הפסדי נחושת. נציב את אחוז הקצר המלא ונשאיר את 100 במכנה.',block(c,'Z_{TR}=',4),imp),
+      step('addThird','מחברים בטור ועוברים לתצוגה קוטבית','כאן הגרש מציין שחישבנו בצד הגבוה. מוסיפים את היגב השנאי לחלק של <bdi>j</bdi>. ההתנגדות נשארת כפי שהייתה.',block(c,"Z'_D=",3),book('12–13 · חיבור באותה רמת מתח'))
     ],'נחלק את מתח המופע בצד הגבוה בגודל העכבה של אותו צד.');
     case 'ratio':return finish([
-      step('high','מחשבים בצד הגבוה','בסעיף ג׳ חוזרים לנוסחת הזרם היעיל המרבי. מציבים את העכבה החדשה שכוללת גם את השנאי השלישי. לכן בצד הגבוה הזרם קטן.',[rms,...block(c,'I_{HV}',2)],current),
-      step('ratioD','מוצאים את יחס ההשנאה','הציוד מותקן אחרי השנאי. נכתוב את שני המתחים בוולטים ונחלק את הגבוה בנמוך.',[t`K=\frac{U_1}{U_2}`,one(c,'k=')],turns),
-      step('low','מעבירים את הזרם לצד הנמוך','בשנאי אידיאלי ההספק המדומה נשמר. המתח ירד פי 33 ולכן הזרם עולה פי 33. משתמשים בערך ששמרנו במחשבון.',[t`I_{k,D}=K\cdot I_{HV}`,one(c,'I_{k,D}')],turns+' · שימור ההספק המדומה')
+      step('high','מחשבים בצד הגבוה','בסעיף ג׳ חוזרים לנוסחת הזרם היעיל המרבי. מציבים את העכבה החדשה שכוללת גם את השנאי השלישי. לכן בצד הגבוה הזרם קטן.',block(c,'I_{kmax}=',3),current),
+      step('ratioD','מוצאים את יחס ההשנאה','הציוד מותקן אחרי השנאי. נכתוב את שני המתחים בוולטים ונחלק את הגבוה בנמוך.',block(c,'K=',2),turns),
+      step('low','מעבירים את הזרם לצד הנמוך','בשנאי אידיאלי ההספק המדומה נשמר. משתמשים בשבר עם ההספק המדומה, כופלים במכנה, משווים את ההספק בשני הצדדים ומצמצמים שורש שלוש. המתח ירד פי 33 ולכן הזרם עולה פי 33.',[maxCurrent,power,conservation,low,scaled],book('20 · זרם תלת־מופעי לפי הספק מדומה ועמ׳ 21 · יחס השנאה')+' · שימור הספק בשנאי אידיאלי')
     ],'בחרנו צד מתח אחד לחישוב. כעת הזרם מתאים לציוד בפס D.');
     case 'rating':return finish([
-      step('maximum','ממירים לקילו־אמפר','את מקדם המתח 1.1 כבר הכנסנו למונה בחישוב בצד הגבוה. בהעברה דרך השנאי קיבלנו את הזרם המרבי בצד הנמוך. עכשיו רק מחלקים באלף.',[one(c,t`I_{k,\max}`)],current),
-      step('bank21','בודקים מה בדיוק קיבלנו','זהו זרם הקצר המרבי שהרשת צפויה להזרים דרך הציוד ב־400 וולט, בערך יעיל. זרם ההלם בסעיף א׳ הוא שיא בנקודה אחרת.',[],book('11, 21 · זרם מרבי ויחס השנאה')),
+      step('maximum','ממירים לקילו־אמפר','את מקדם המתח 1.1 כבר הכנסנו למונה בחישוב בצד הגבוה. בהעברה דרך השנאי קיבלנו את הזרם המרבי בצד הנמוך. עכשיו רק מחלקים באלף.',[ampsD],original+' · המרת אמפר לקילו־אמפר'),
+      step('bank21','בודקים מה בדיוק קיבלנו','זהו זרם הקצר המרבי שהרשת צפויה להזרים דרך הציוד ב־400 וולט, בערך יעיל. זרם ההלם בסעיף א׳ הוא שיא בנקודה אחרת.',[],book('11, 20, 21 · זרם מרבי ויחס השנאה')),
       aside(step('rating','משווים לכושר ההפסקה של הציוד','בשאלה לא נתון גיבוי. לפי התקנה שבספר, כושר ההפסקה של המבטח צריך להיות גדול מהזרם המרבי הצפוי דרכו. בדוגמה בודקים רק את הנתון הזה ב־400 וולט כאשר המפסק פתוח.',[t`25\ \mathrm{kA}>19.70\ \mathrm{kA}`],rules),
         'השלמה · מתי צריך נתונים נוספים?',
         'החריג בתקנה 9(ב) דורש גם מבטח מתאים במעלה המעגל שיפעל קודם וגם יכולת של המבטח שבהמשך לעמוד בזרם עד לניתוק ללא נזק. בשאלה אין נתונים לכך. לבחירת ציוד במתקן שבו תיתכן גם הזנה כפולה צריך לבדוק גם את הקצר ב־D במצב הזה.')
@@ -233,15 +230,15 @@ export function lessonRows(chapter,parts){
     case 'symmetry':return finish([
       step('scanClosed','חוזרים להוראה של סעיף ד׳','הקצר חוזר ל־K1 בפס C. כעת סוגרים את המפסק. מתחילים שוב מהשרטוט ומסמנים איזה מקור מצטרף.'),
       step('toggle1','סוגרים ומשווים ימין לשמאל','בשאלה הגנרטורים זהים וגם שני השנאים זהים. בפתרון מניחים מקורות מסונכרנים ושווים בגודל המתח ובמופע. לכל צד דרך של 15 ק״מ עד C.'),
-      step('bank30','משווים מתחים מרוכבים','אם נחליף ימין ושמאל נקבל אותו מעגל. לכן המתח ב־A שווה בגודל ובזווית למתח ב־B. אין הפרש מתח בין קצות הקו העליון.',[t`\underline U_A=\underline U_B`,t`\underline I_{AB}=\frac{\underline U_A-\underline U_B}{Z_{AB}}`,t`=\frac{0}{20(0.2+j0.3)}=0${amps}`]),
+      step('bank30','משווים מתחים מרוכבים','אם נחליף ימין ושמאל נקבל אותו מעגל. לכן המתח ב־A שווה בגודל ובזווית למתח ב־B. אין הפרש מתח בין קצות הקו העליון.',[one(d,'U_A=')],original+' · חוק אוהם'),
       step('twins','משאירים שני ענפים','הקו העליון מחובר אבל הזרם בו אפס בגלל הסימטריה. אילו אחד הקווים התחתונים היה ארוך יותר, היינו צריכים לבדוק שוב את הפרש המתחים.')
     ],'כל מקור מזין את הקצר דרך שנאי וקו משלו.');
     case 'parallel':return finish([
       step('single','מחשבים ענף אחד','לוקחים את ההיגב של גנרטור ושנאי מסעיף א׳ ומחברים אליו רק קו של 15 ק״מ. הקצר לפני השנאי השלישי.',[single,branch],book('12–13 · עכבות רכיבים וקו')),
-      step('product','מחברים את הענפים במקביל','במעגל התמורה מחליפים כל מקור מתח אידיאלי בקצר ומשאירים את ההיגב שלו. מנקודת הקצר רואים כעת שתי עכבות שוות במקביל.',[t`Z_{eq}=\frac{Z_1\cdot Z_2}{Z_1+Z_2}`,t`=\frac{Z_{path}\cdot Z_{path}}{Z_{path}+Z_{path}}`],original+' · חיבור במקביל'),
-      step('half','רק עכשיו מחלקים בשתיים','במונה יש עכבת ענף בריבוע ובמכנה פעמיים אותה עכבה. מצמצמים גורם משותף. מחלקים את המספר המרוכב כולו בשתיים ומבקשים גודל במחשבון.',[t`Z_{eq}=\frac{Z_{path}^2}{2\cdot Z_{path}}=\frac{Z_{path}}{2}`,t`=\frac{3+j9.6575}{2}`,one(d,'Z_{eq}').split('/2').at(-1),t`|Z_{eq}|\approx5.05637${ohm}`],original+' · שני ענפים זהים'),
-      step('both','מחשבים את הזרם הכולל בפס C','זו אותה נוסחת זרם מרבי מסעיף א׳. הפעם העכבה כוללת את שני המסלולים, ולכן התוצאה היא כבר הזרם הכולל.',[rms,...block(d,'I_k=',2)],current),
-      step('bank31','בודקים מול התרומה של כל מקור','שני הזרמים שווים גם בזווית, ולכן כל אחד מספק חצי מהסכום. הזרם הכולל גדל ביחס לסעיף א׳ אך לא הוכפל, כי השתנה גם מסלול הקווים.',[t`I_1=I_2=\frac{1657.93}{2}\approx829.0${amps}`,t`\frac{1657.93}{1000}\approx1.658\ \mathrm{kA}`],current)
+      step('product','מחברים את הענפים במקביל','במעגל התמורה מחליפים כל מקור מתח אידיאלי בקצר ומשאירים את ההיגב שלו. מנקודת הקצר רואים כעת שתי עכבות שוות במקביל.',[product],original+' · חיבור במקביל'),
+      step('half','רק עכשיו מחלקים בשתיים','במונה יש עכבת ענף בריבוע ובמכנה פעמיים אותה עכבה. מצמצמים גורם משותף. מחלקים את המספר המרוכב כולו בשתיים ומבקשים גודל במחשבון.',[t`Z_{eq}=\frac{Z_{path}^2}{2\cdot Z_{path}}`,half,parallel,mag],original+' · שני ענפים זהים'),
+      step('both','מחשבים את הזרם הכולל בפס C','זו אותה נוסחת זרם מרבי מסעיף א׳. הפעם העכבה כוללת את שני המסלולים, ולכן התוצאה היא כבר הזרם הכולל.',[closed,sub,ampsC],current),
+      step('bank31','בודקים מול התרומה של כל מקור','שני הזרמים שווים גם בזווית, ולכן כל אחד מספק חצי מהסכום. הזרם הכולל גדל ביחס לסעיף א׳ אך לא הוכפל, כי השתנה גם מסלול הקווים.',[t`I_1=I_2=\frac{${total}}{2}\approx${(total/2).toFixed(1)}${amps}`,t`\frac{${total}}{1000}\approx${(total/1000).toFixed(3)}\ \mathrm{kA}`],current)
     ]);
     default:throw Error('Unknown short-circuit chapter');
   }

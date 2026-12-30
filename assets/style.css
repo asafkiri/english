@@ -2873,19 +2873,19 @@ html.pod-open, .pod-open body { overflow:hidden }
 
 /* Allow full transformer and road lighting equations to wrap until the reader selects zoom. */
 @container (max-width: 34rem) {
-  .worked-example:has([data-tap-comparison], [data-road-circuits]) .worked-substitution .formula-trigger .katex {
+  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths]) .worked-substitution .formula-trigger .katex {
     font-size: clamp(.9rem, 5cqi, 1.24rem);
   }
-  .worked-example:has([data-tap-comparison], [data-road-circuits]) .worked-substitution:has(.worked-zoom input:checked) .formula-trigger .katex {
+  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths]) .worked-substitution:has(.worked-zoom input:checked) .formula-trigger .katex {
     font-size: 1.35rem;
   }
-  .worked-example:has([data-tap-comparison], [data-road-circuits]) .worked-substitution:not(:has(.worked-zoom input:checked)) .formula-trigger .katex-display > .katex > .katex-html {
+  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths]) .worked-substitution:not(:has(.worked-zoom input:checked)) .formula-trigger .katex-display > .katex > .katex-html {
     width: fit-content;
     max-width: 100%;
     white-space: normal;
   }
 }
 @media print {
-  .worked-example:has([data-tap-comparison], [data-road-circuits]) :is(.worked-substitution, .worked-result, figure) { break-inside: avoid; }
-  .worked-example:has([data-tap-comparison], [data-road-circuits]) :is(h4, .worked-ref) { break-after: avoid; }
+  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths]) :is(.worked-substitution, .worked-result, figure) { break-inside: avoid; }
+  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths]) :is(h4, .worked-ref) { break-after: avoid; }
 }

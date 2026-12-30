@@ -95,13 +95,28 @@ function link(paper,phases,page,tex,detail){
 export const bookletStep=(id,phase)=>entries.get(id+'/'+phase);
 export const bookletKeys=()=>entries.keys();
 
+// Summer B 2026 Q4 · display the printed line above the shared worked steps.
+link('2026-summer-b-4','s ssub sresult',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'לגודל ההספק המדומה בוחרים בשבר עם ההספק הפעיל.');
+link('2026-summer-b-4','xg xgsub xgresult',12,r`X_G=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}`,'בהזנחת ההתנגדות משתמשים ב־12% כאומדן להיגב באחוזים.');
+link('2026-summer-b-4','reflect reflectsub reflectresult extreflect',13,r`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`,'המתח בצד המבוקש מחולק במתח בצד המקורי. מעלים את כל היחס בריבוע.');
+link('2026-summer-b-4','xt1 xt1result xt3 xt3sub',12,r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,'בוחרים במתח הנקוב בצד החישוב ובהספק הנקוב של השנאי המסוים.');
+link('2026-summer-b-4','pure xt3result',12,r`Z_{TR}=jX_{TR}`,'בהזנחת ההתנגדות נשאר רק הרכיב ההשראתי.');
+link('2026-summer-b-4','lineR',13,r`R_l=r_0\cdot l`,'ההתנגדות לקילומטר מוכפלת באורך בקילומטרים.');
+link('2026-summer-b-4','lineX',13,r`X_l=x_0\cdot l`,'ההיגב לקילומטר מוכפל באורך בקילומטרים.');
+link('2026-summer-b-4','lineZ directvalues viavalues',13,r`Z_l=R_l+jX_l`,'מחברים התנגדות והיגב כמספר מרוכב.');
+link('2026-summer-b-4','max iksub ik hv hvresult maxclosed ikclosed sumD extcurrent extresult',11,r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,'המקדם 1.1 מופיע פעם אחת. במכנה מציבים את גודל העכבה.');
+link('2026-summer-b-4','peak peaksub shock',13,r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,'מקדם ההלם נקבע מטבלת היחס בין ההתנגדות להיגב באותו עמוד.');
+link('2026-summer-b-4','full add instant expression zero atzero cancel answer-b',11,r`\begin{aligned}i_k&=i_p+i_a\\&=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)\\&\quad-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}\end{aligned}`,'שני הרכיבים מחושבים באותו זמן. מניחים זרם זניח לפני הקצר.');
+link('2026-summer-b-4','periodic omega expand turn periodiccalculate periodicresult',11,r`i_p=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`,'הזווית שהצטברה ברדיאנים מוכפלת בגורם ההמרה למעלות.');
+link('2026-summer-b-4','aperiodic decaycalc aperiodicresult',11,r`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}`,'שומרים על סימן המינוס ועל היחידות הזהות של הזמן וקבוע הזמן.');
+link('2026-summer-b-4','tau tausub',11,r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`,'כאשר ההיגב ידוע משתמשים בשוויון האחרון. קבוע הזמן מתקבל בשניות.');
+link('2026-summer-b-4','ratio ratioresult',21,r`K=\frac{U_1}{U_2}`,'יחס המתחים הנקובים בדרגה אפס.');
+link('2026-summer-b-4','convert convert2 id idresult',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מבודדים את גודל ההספק המדומה מתוך השוויון האחרון ומשווים בין שני צדי השנאי האידיאלי.');
+
 // Instantaneous current. The angle in the sine is expressed in degrees.
-const ia=r`i_a=-I_K\sqrt2\sin(\alpha-\varphi_K)\,e^{-t/\tau}`;
 const tau=r`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`;
 const fault='2026-spring-b-5';
 link(fault,'869',11,tau,'מחליפים את התדירות הזוויתית במכפלה של 2π בתדר.');
-link('2026-summer-b-4','tau',11,tau,'בתדר 50 הרץ התדירות הזוויתית היא 2π כפול 50.');
-link('2026-summer-b-4','aperiodic',11,ia,'הסימון δ מייצג את זווית ההתחלה פחות זווית העכבה. כאן ההפרש הוא מינוס 30.81°.');
 const zt=r`Z_{TR}=\frac{U_{k\%}\,U_n^2}{100\,S_n}`;
 const rt=r`R_{TR}=\frac{\Delta P_{\rm Cu}\,U_n^2}{S_n^2}`;
 link('2026-spring-a-6','tx-z',12,zt,'הספק נקוב הוא √3 כפול מתח שלוב וזרם נקוב. 6 חלקי 100 הם 0.06.');
@@ -123,11 +138,9 @@ link('2026-spring-b-3','749',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S
 link(fault,'254',12,zt,'הכפל באלף בסיום ממיר אוהם למילי־אוהם.');
 link(fault,'261',12,r`R_{TR}=\frac{U_{a\%}\,U_n^2}{100\,S_n}`,'כאן נדרש הרכיב הפעיל של מתח הקצר, 1%.');
 link('2026-spring-a-6','losses rt',12,rt,'מציבים את ההספק הנקוב בריבוע כמכפלה של 3, המתח בריבוע והזרם בריבוע. המתח בריבוע מצטמצם.');
-link('2026-summer-b-4','xt1 xt3',12,zt,'כאשר מזניחים את התנגדות השנאי, גודל העכבה שווה בקירוב להיגב. ממירים אחוזים בחלוקה ב־100.');
-link('2026-summer-b-4','xg',12,r`X_G=\frac{U_{r\%}\,U_n^2}{100\,S_n}`,'לגנרטור מציבים את ההיגב באחוזים ואת המתח בצד שלו.');
 link('2026-spring-a-8','thermal thermal-sub',14,r`A=\sqrt{\frac{I_K^2\,t}{k^2}}`,'מוציאים את גודל הזרם ואת מקדם החומר מחוץ לשורש. בפתרון שטח החתך מסומן S.');
 const shock=r`I_{\rm shok}=\sqrt2\,I_{K\Sigma}\,K_{\rm shok}`;
-for(const [id,cue] of [['2026-spring-b-5','610'],['2026-summer-a-3','peak'],['2026-summer-b-4','shock']]){
+for(const [id,cue] of [['2026-spring-b-5','610'],['2026-summer-a-3','peak']]){
  link(id,cue,13,shock,'מתחילים בזרם הקצר היעיל הכולל. השורש ומקדם ההלם ממירים אותו לזרם שיא.');
 }
 

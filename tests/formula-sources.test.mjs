@@ -119,7 +119,7 @@ for (const [year, paperName, counts, examples] of [
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מילמן','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
   [2025,'spring-a',[12,49,33,35,20,30,17,29,21],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
-  [2026,'summer-b',[38,54,143,36,91,82,11,14],
+  [2026,'summer-b',[38,54,143,118,91,82,11,14],
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
   [2026,'summer-a',[26,52,18,30,24,106,65,5],
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
@@ -297,12 +297,12 @@ test('spring 2025 A distinguishes three-phase fault current from an assumed eart
 
 test('summer 2026 B preserves the fault initial condition and distinguishes network switching from halving the old impedance',()=>{
   const id='2026-summer-b-4';
-  const transient=formulaHelp(raw`i_a=-\sqrt2 I_k\sin(\delta)e^{-t/\tau}`,id);
-  assert.ok(transient.includes(raw`C=-\sqrt2 I_k\sin\delta`));
+  const transient=formulaHelp(raw`i_k(0.015)=i_p(0.015)+i_a(0.015)`,id);
+  assert.ok(transient.includes(raw`\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}`));
   assert.match(transient,/זרם זניח לפני הקצר/);
   const r=2.1,x=.3456*(13.2/6)**2+3.4848+3.15;
   const ik=1.1*13200/(Math.sqrt(3)*Math.hypot(r,x));
-  const open=formulaHelp(raw`I_k=\frac{1.1\cdot13200}{\sqrt3\cdot8.5688}=978.33\ \mathrm A`,id);
+  const open=formulaHelp(raw`I_{k,C}\approx\frac{1.1\cdot13200}{\sqrt3\cdot8.568817}`,id);
   assert.ok(open.includes(ik.toFixed(6)));
   const delta=Math.PI/4-Math.atan2(x,r),tau=x/(2*Math.PI*50*r);
   const periodic=t=>Math.SQRT2*ik*Math.sin(2*Math.PI*50*t+delta);
@@ -311,13 +311,13 @@ test('summer 2026 B preserves the fault initial condition and distinguishes netw
   assert.equal(periodic(.015).toFixed(1),'-1188.3');
   assert.equal((periodic(.015)+decaying(.015)).toFixed(1),'-972.9');
   assert.ok(transient.includes((periodic(.015)+decaying(.015)).toFixed(6)));
-  const closed=formulaHelp(raw`Z_{eq}=Z_{path}/2=1.5+j4.82875\ \Omega`,id);
+  const closed=formulaHelp(raw`Z_{eq}=\frac{Z_{path}}{2}=\frac{3+j9.657504}{2}`,id);
   assert.match(closed,/אין לחלק את עכבת המצב הקודם בשתיים/);
   const ic=1.1*13200/(Math.sqrt(3)*Math.hypot(1.5,(x-3.15+4.5)/2));
   assert.equal(ic.toFixed(2),'1657.93');
   assert.ok(open.includes(ic.toFixed(2)));
   assert.ok(ic>ik && ic<2*ik);
-  assert.equal(formulaHelp(raw`i_a=-\sqrt2 I_k\sin(\delta)e^{-t/\tau}`,'2026-summer-a-4'),'');
+  assert.equal(formulaHelp(raw`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}`,'2026-summer-a-4'),'');
 });
 
 test('summer 2026 B changes all cable grouping factors and preserves the capacitor conductor exception',()=>{
