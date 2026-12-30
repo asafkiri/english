@@ -182,7 +182,15 @@ link('2026-spring-b-2','540 550',22,r`L_p=\frac{U_{ph}}{2\pi f I_L}`,'מציבי
 link('2026-spring-b-2','759 768',22,r`I_{CK,\text{תקינות}}=\sqrt3\cdot I_C`,'כאן מחשבים את גודל זרם הקיבול בכל מופע תקין בנפרד.');
 link('2026-spring-b-2','297 338 346',23,r`I_c=\frac{U}{\sqrt3}C_0\,\omega\,10^{-6}\,L`,'מבודדים את אורך הקו. מתח המופע הוא המתח השלוב חלקי √3. קיבול ליחידת אורך נתון במיקרופאראד לקילומטר.');
 link('2026-spring-b-2','507',22,r`L_p=\frac{U_{ph}}{2\pi f I_L}`,'מחליפים בין הזרם להשראות במשוואה. שניהם מופיעים כמכפלה לאחר כפל במכנה.');
-link('2026-spring-a-4','xl l',22,r`X_L=\frac{U_{ph}}{I_L}=\omega L_p=2\pi f L_p`,'מציבים את זרם הסליל הנדרש לאחר הפיצוי. לחישוב ההשראות מחלקים את ההיגב בתדירות הזוויתית.');
+link('2026-spring-a-4','cap cap-unit factor3 cap-total xc xc-invert xc-sub micro xc-amount',22,r`B=\frac{1}{X_C}=\omega\cdot C_0\cdot l`,'הקיבול נתון לכל קילומטר של מופע יחיד. מחברים את אורכי שלושת הקווים, וממירים ממיקרו־פרד לפרד.');
+link('2026-spring-a-4','phase-voltage uph coil-voltage',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מתח הרשת הנתון הוא מתח שלוב. מחלקים בשורש שלוש כדי לקבל מתח מופעי.');
+link('2026-spring-a-4','u1 u1-value voltage-diagram',3,r`U_{AB}=U_A-U_B\qquad(\angle30^\circ)`,'המופע השני מחובר לאדמה. מחסרים את המתח שלו מהמתח הראשון.');
+link('2026-spring-a-4','u3 u3-value voltage-third',3,r`U_{BC}=U_B-U_C\qquad(\angle{-90^\circ})`,'כדי לעבור מהשני פחות השלישי לשלישי פחות השני הופכים את הסימן.');
+link('2026-spring-a-4','ic',22,r`I_C=\frac{U_{ph}}{X_C}`,'במצב תקין מציבים מתח מופעי בוולט והיגב באוהם.');
+link('2026-spring-a-4','current-size current-volts current-value lead',22,r`I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C`,'בקצר ישיר לאדמה מתח כל מופע בריא גדל פי שורש שלוש. גם הזרם בקיבול שלו גדל באותו יחס.');
+link('2026-spring-a-4','size-check compare',22,r`I_{CK}=3\cdot I_C`,'הנוסחה נותנת את גודל זרם הקצר הקיבולי. את הכיוון מוצאים מסכום הפאזורים ומכיוון החץ.');
+link('2026-spring-a-4','comp general',22,r`I_L=I_{CK}`,'השוויון מתאר קיזוז מלא. שארית השראית פירושה שתרומת הסליל גדולה יותר.');
+link('2026-spring-a-4','inductance-law inductance-sub inductance-result check check-sub answer-c recap-c',22,r`L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}`,'מציבים את המתח המופעי בוולט, את התדר בהרץ ואת זרם הסליל בפועל באמפר.');
 
 // Equivalent hours, costs, and percentages. Do not hide the conversion to a fraction.
 link('2026-spring-a-7','peak-unit peak-volts current current-calc current-den current-root current-volts current-eq current-value current-store',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'נתון הספק מדומה. מחלקים קו״א בקילו־וולט ומקבלים אמפר. כל המכפלה של שורש שלוש במתח השלוב נמצאת במכנה.');

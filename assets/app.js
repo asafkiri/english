@@ -416,8 +416,8 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=panels3')).guide(article,n,season,term,Number(year),id);
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=panels3');
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=coil4')).guide(article,n,season,term,Number(year),id);
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=coil4');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;
   }
@@ -433,7 +433,7 @@
     const track = await recordedQuestion(article);
     if (!article.isConnected) return;
     const revision = catalog.examLessons.find(item => item.id === id)?.revision;
-    const audioVersion = revision ? '?v='+revision : ['2025-spring-b-reform-6','2026-spring-a-4'].includes(id) ? '?v=2' : '';
+    const audioVersion = revision ? '?v='+revision : id === '2025-spring-b-reform-6' ? '?v=2' : '';
     const parts = [{file:audioUrl('audio/exams/'+id+'.m4a'+audioVersion), title:(term==='summer'?'קיץ':'אביב')+' '+year+' '+(season==='a'?'א׳':'ב׳')+(id.includes('-reform-')?' · רפורמה':'')+' · שאלה '+n, art:true, track, revision}];
     launch.insertAdjacentHTML('afterend', podcastHtml(parts,'network-listening',parts[0].title));
     const box = launch.nextElementSibling;
@@ -680,7 +680,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=panels3');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=coil4');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -1756,7 +1756,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=panels3').then(m => m.examCatalog())
+    return import('./exams.mjs?v=coil4').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1936,7 +1936,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=panels3').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=coil4').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;

@@ -7,14 +7,14 @@ const bank=JSON.parse(readFileSync(file('content/exams/2026/spring-a.json')));
 const catalog=JSON.parse(readFileSync(file('content/catalog.json')));
 const kelvinSeconds=1533.863;
 const kelvinLines=Array.from(bank[6].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
-for(const [n,name,end] of [[1,'road-a',1930.69],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',954.39],[6,'short-a',1047.710],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1178.296]]){
+for(const [n,name,end] of [[1,'road-a',1930.69],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',647.130],[5,'transformers-a',954.39],[6,'short-a',1047.710],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1178.296]]){
  test('Spring A 2026 · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-spring-a-'+n).length,1);
  assert.ok(existsSync(file('audio/exams/2026-spring-a-'+n+'.m4a')));
- if(n===6){
-  const id='2026-spring-a-6';
-  assert.equal(catalog.examLessons.find(x=>x.id===id).revision,2);
+ if(n===4||n===6){
+  const id='2026-spring-a-'+n;
+  assert.equal(catalog.examLessons.find(x=>x.id===id).revision,n===4?3:2);
   const mp4=readFileSync(file('audio/exams/'+id+'.m4a')),header=mp4.indexOf('mvhd');
   assert.ok(header>0&&header<mp4.indexOf('mdat'));
   const seconds=mp4.readUInt32BE(header+20)/mp4.readUInt32BE(header+16);
@@ -250,4 +250,59 @@ test('Spring A Q6 · the player covers the shared work and pairs each original w
  }
  assert.equal(printed.size,14);
  assert.deepEqual([...covered].sort((a,b)=>a-b),lines.map((_,i)=>i));
+});
+
+test('Spring A Q4 · printed equations and every line of the shared solution follow the narration',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const {rows,originalLines}=await import('../assets/podcast/s26/earth-coil-a.mjs');
+ const id='2026-spring-a-4';
+ const lines=Array.from(bank[3].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+ assert.equal(lines.length,81);
+ const pages={0:22,8:22,15:3,23:3,28:3,34:22,37:22,57:22,60:22,66:3,69:22,74:22};
+ const covered=new Set(),printed=new Set();
+ assert.deepEqual([...originalLines],Object.keys(pages).map(Number));
+ for(const [,phase,,,range,page] of rows){
+  const ref=bookletStep(id,phase);
+  if(ref){
+   assert.equal(ref.page,Number(page?.page??page),phase);
+   assert.equal(pages[lines.indexOf(ref.tex)],ref.page,phase);
+   printed.add(ref.tex);
+  }
+  if(!range)continue;
+  assert.match(range,/^\d+(:\d+)?$/,phase);
+  const [start,end=start]=range.split(':').map(Number);
+  assert.ok(start<=end&&end<lines.length,phase);
+  if(originalLines.has(start))assert.equal(ref?.tex,lines[start],phase);
+  for(let i=start;i<=end;i++)covered.add(i);
+ }
+ assert.deepEqual(printed,new Set([...originalLines].map(i=>lines[i])));
+ assert.deepEqual([...covered].sort((a,b)=>a-b),lines.map((_,i)=>i));
+ assert.equal(bookletStep(id,'inductance-law').tex,String.raw`L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}`);
+ assert.equal(lines[69],lines[74]);
+});
+
+test('Spring A Q4 · L2 fault phasors and inductive residual agree with the printed coil calculation',()=>{
+ const lines=Array.from(bank[3].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+ const U=36000/Math.sqrt(3),omega=2*Math.PI*50,B=omega*.16e-6*(20+20+20);
+ const E=[0,-120,120].map(d=>[U*Math.cos(d*Math.PI/180),U*Math.sin(d*Math.PI/180)]);
+ const phaseToGround=E.map(([x,y])=>[x-E[1][0],y-E[1][1]]);
+ const angle=([x,y])=>Math.atan2(y,x)*180/Math.PI;
+ const currents=phaseToGround.map(([x,y])=>[-B*y,B*x]); // jB times the phase-to-ground voltage
+ assert.deepEqual(phaseToGround.map(v=>Math.round(Math.hypot(...v))),[36000,0,36000]);
+ for(const [i,volts,amps] of [[0,30,120],[2,90,180]]){
+  assert.equal(Math.round(angle(phaseToGround[i])),volts);
+  assert.equal(Math.round(angle(currents[i])),amps);
+ }
+ const fault=currents.reduce(([x,y],[r,s])=>[x-r,y-s],[0,0]);
+ const Ik=Math.hypot(...fault),IL=Ik+10,L=U/(omega*IL);
+ assert.equal(Math.round(angle(fault)),-30);
+ assert.ok(Math.abs(Ik-3*B*U)<1e-10);
+ const recovered=U/(omega*L);
+ const residual=fault.map(x=>x-recovered*x/Ik);
+ assert.ok(Math.abs(Math.hypot(...residual)-10)<1e-10);
+ assert.equal(Math.round(angle(residual)),150);
+ assert.match(lines[56],/188\.05.*-30/);
+ for(const [line,value,places] of [[10,B,12],[14,1/B,6],[36,B*U,6],[39,Math.hypot(...currents[0]),6],[54,fault[0],6],[54,-fault[1],6],[59,Ik,6],[65,IL,6],[71,L,9],[73,1000*L,0],[78,IL,6]]){
+  assert.ok(lines[line].includes(value.toFixed(places)),lines[line]);
+ }
 });

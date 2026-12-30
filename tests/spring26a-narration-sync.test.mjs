@@ -28,16 +28,24 @@ test('Spring A Q3: original equation first, then the three opposite distances in
 
 test('Spring A Q4: capacitance, healthy voltages, current magnitude and direction',()=>{
   assert.match(at(coil,80).caption,/100 פעמים/);
-  assert.equal(at(coil,281.5).id,'current-size');
-  assert.match(at(coil,285).frame,/36,000 V/);
-  assert.doesNotMatch(at(coil,285).paused,/108.57/);
-  assert.match(at(coil,290).frame,/108\.57 A/);
-  assert.equal(at(coil,290).formula,'16');
-  assert.equal(at(coil,307).id,'current1');
-  assert.equal(at(coil,310).id,'current3');
-  assert.match(at(coil,319).caption,/CMPLX.*DEG/);
-  assert.match(at(coil,419).frame,/150°.*−30°/);
-  assert.match(at(coil,606).formula,/2\\pi f/);
+  assert.equal(at(coil,273.505).id,'current-size');
+  assert.equal(at(coil,273.505).formula,'37:38');
+  assert.equal(at(coil,277.005).id,'current-volts');
+  assert.equal(at(coil,277.005).formula,'40:41');
+  assert.match(at(coil,277.005).frame,/36,000 V/);
+  assert.doesNotMatch(at(coil,277.005).paused,/108\.57/);
+  assert.equal(at(coil,282.005).id,'current-value');
+  assert.match(at(coil,282.005).frame,/108\.57 A/);
+  assert.equal(at(coil,282.005).formula,'41:42');
+  assert.equal(at(coil,299.005).id,'current1');
+  assert.equal(at(coil,302.005).id,'current3');
+  assert.match(at(coil,311.005).caption,/CMPLX.*DEG/);
+  assert.match(at(coil,406.373).frame,/150°.*−30°/);
+  assert.equal(at(coil,560.586).id,'inductance-law');
+  assert.equal(at(coil,560.586).formula,'69');
+  assert.equal(at(coil,576.406).formula,'70');
+  assert.equal(at(coil,581.906).formula,'70:71');
+  assert.match(at(coil,597).frame,/10 A ∠150°/);
 });
 
 test('Spring A Q5: the line uses the full current and the three-phase law from §2.1',()=>{
