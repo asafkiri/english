@@ -425,3 +425,36 @@ test('regular hospital source cards follow the total current, parallel impedance
   assert.equal(resolve('100',0,{math:true}),'limit');
   assert.equal(resolve('100',0,{cell:'100',text:'בתי תקע 100 × 3.6'}),'row6');
 });
+
+test('Spring B reform Q3 distinguishes nominal and maximum fault currents and uses the secondary nameplate',()=>{
+  const {resolve,cards}=guideFor('2025-spring-b-reform-3');
+  const question=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-b-reform.json',import.meta.url)))[2];
+  const q=1000*(340*Math.sqrt(1-.92**2)+406*Math.tan(Math.acos(.95))+255*Math.sqrt(1-.85**2));
+  const rt=14700*400**2/1e12, zt=7.5*400**2/(100*1e6), xt=Math.sqrt(zt**2-rt**2);
+  const drop=(935550*rt+q*xt)/400;
+  const xs=400**2/350e6, ra=rt+.010*.03, xa=xs+xt+.010*.12;
+  const za=Math.hypot(ra,xa), x1=xa+.068*.12, z1=Math.hypot(ra+.068*.03,x1);
+  const nominal=400/(Math.sqrt(3)*za), maximum=1.1*nominal, remote=1.1*400/(Math.sqrt(3)*z1);
+  for(const [id,values] of Object.entries({
+    power:[q.toFixed(2)],zt:[zt.toFixed(3),rt.toFixed(6),xt.toFixed(9)],drop:[drop.toFixed(2)],
+    tap:[(22000/400).toFixed(0),(22000/(400+drop)).toFixed(2),(400/.95-drop).toFixed(2)],
+    source:[xs.toFixed(9)],za:[xa.toFixed(8),za.toFixed(9),(Math.atan2(xa,ra)*180/Math.PI).toFixed(2)],
+    nominal:[nominal.toFixed(2),(nominal/1000).toFixed(2)],ik:[maximum.toFixed(2),(maximum/1000).toFixed(2)],
+    line:[x1.toFixed(8),z1.toFixed(9)],max:[remote.toFixed(2),(remote/1000).toFixed(2)]
+  })) for(const value of values){
+    assert.equal(resolve(value,0,{math:true}),id,value);
+    assert.ok(question.solution.includes(value),value);
+    assert.ok(cards[id].lines.some(line=>line.replaceAll(',','').includes(value))||cards[id].label.includes(value),id+' '+value);
+  }
+  assert.match(cards.in.source,/עמ׳ 20/);
+  assert.match(cards.zt.source,/עמ׳ 12/);
+  assert.match(cards.tap.source,/עמ׳ 21/);
+  assert.match(cards.ik.source,/עמ׳ 11/);
+  assert.equal(resolve('1.1',1),'ik');
+  assert.equal(resolve('1.1',2),'max');
+  for(const value of ['0.60','0.80','1.00'])assert.equal(resolve(value,3),'space');
+  assert.equal(resolve('1.00',0),undefined);
+  assert.equal(resolve('22000',0,{text:'U_{20}=22000/K_n',math:true}),'input');
+  assert.equal(resolve('22000',0,{text:'K_n=22000(1+0.025n)/400',math:true}),'plate');
+  assert.equal(guideFor('2025-spring-b-3').resolve('16.88',1),undefined);
+});
