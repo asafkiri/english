@@ -49,7 +49,8 @@ test('the feeder contact closes, parallel impedances combine only on AB and the 
   assert.match(art(2,0,0),/M274 73L301 47/);
   assert.match(art(2,2,1),/M274 73H309/);
   assert.equal(art(3,0,0).split('>Z₁<').length-1,2);
-  assert.match(art(3,0,1),/Z₁ \/ 2 \+ Zbc/);
+  assert.match(art(3,0,1),/>Z₁ \/ 2</);
+  assert.match(art(3,0,1),/Z\(C\) = Z\(B\) \+ Zbc/);
   const model=art(4,0,1);
   assert.equal(model.split('>Z / 2<').length-1,2);
   assert.match(model,/3.75 µF/);

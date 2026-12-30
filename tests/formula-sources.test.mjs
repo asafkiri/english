@@ -121,7 +121,7 @@ for (const [year, paperName, counts, examples] of [
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
   [2026,'summer-b',[38,54,143,118,91,82,11,14],
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
-  [2026,'summer-a',[26,52,18,30,24,106,65,5],
+  [2026,'summer-a',[26,52,104,30,24,106,65,5],
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
   [2026,'spring-b',[27,20,96,18,126,71,74,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
@@ -605,16 +605,61 @@ test('spring 2026 B explains the limiting thermal time and the first transformer
   assert.ok(end(-1)<400 && end(-2)>=400);
 });
 
+test('summer 2026 A Q3 pairs the original equations with substitutions and source pages in both views',()=>{
+  const id='2026-summer-a-3';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/summer-a.json',import.meta.url)))[2];
+  const lines=Array.from(solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1].replaceAll('&amp;','&'));
+  assert.equal(lines.length,104);
+  for (const line of lines) assert.ok(formulaHelp(line,id).includes(line),line);
+  assert.equal(readingFormulas(solution,id).match(/class="formula-help"/g)?.length,lines.length);
+  const resistance=raw`R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i`, maximum=raw`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`;
+  assert.equal(lines.filter(line=>line===resistance).length,2);
+  assert.equal(lines.filter(line=>line===maximum).length,3);
+  for(const [page,original,substitution] of [
+    [11,raw`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,raw`Z_A=\frac{400\angle 0^\circ}{\sqrt3\cdot(27.3\angle(-85^\circ))}`],
+    [8,resistance,raw`R_1=\frac{1/58}{120}\cdot70`],
+    [13,raw`X_l=x_0\cdot l`,raw`X_1=0.08\cdot0.070=0.0056\,\Omega`],
+    [13,raw`Z_l=R_l+jX_l`,raw`Z_1=Z_2\approx(10.057471+j5.600)\,\mathrm{m}\Omega`],
+    [8,raw`Z_{\Sigma}=R_{\Sigma}+jX_{\Sigma}`,raw`Z_B=Z_A+Z_{AB}`],
+    [8,resistance,raw`R_{BC}=\frac{1/58}{50}\cdot30`],
+    [13,raw`X_l=x_0\cdot l`,raw`X_{BC}=0.08\cdot0.030=0.0024\,\Omega`],
+    [13,raw`Z_l=R_l+jX_l`,raw`Z_{BC}\approx(10.344828+j2.400)\,\mathrm{m}\Omega`],
+    [8,raw`Z_{\Sigma}=R_{\Sigma}+jX_{\Sigma}`,raw`Z_C=Z_B+Z_{BC}`],
+    [11,raw`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,raw`|I_{K3ph,C}|\approx\frac{400}{\sqrt3\cdot21.101152}`],
+    [11,maximum,raw`I_{kmax,C}\approx\frac{1.1\cdot400}{\sqrt3\cdot(16.110844+j13.627154)}`],
+    [11,maximum,raw`|I_{kmax,A}|\approx\frac{1.1\cdot400}{\sqrt3\cdot8.459345}`],
+    [11,maximum,raw`|I_{kmax,B}|\approx\frac{1.1\cdot400}{\sqrt3\cdot12.621249}`],
+    [13,raw`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,raw`I_{shok}\approx\sqrt2\cdot12.038874\cdot1.05`],
+    [14,raw`F_{3ph}=\frac{1.76\cdot I_{sh}^2\cdot l}{d\cdot100}`,raw`F_{3ph}\approx\frac{1.76\cdot17.876816^2\cdot50}{10\cdot100}`],
+    [14,raw`W=\frac{b^2\cdot h}{6}`,raw`W=\frac{1^2\cdot6}{6}`],
+    [14,raw`\sigma=\frac{F\cdot l}{12\cdot W}`,raw`\sigma\approx\frac{28.123090\cdot50}{12\cdot1}`]
+  ]){
+    const i=lines.indexOf(substitution);
+    assert.ok(i>0&&lines.slice(Math.max(i-4,0),i).includes(original),substitution);
+    const help=formulaHelp(substitution,id);
+    assert.ok(help.includes('פברואר 2026, עמ׳ '+page+' '),substitution);
+    assert.ok(help.includes(original)&&help.indexOf(substitution)>help.indexOf(original),substitution);
+  }
+  const copper=formulaHelp(resistance,id);
+  assert.ok(copper.includes('1/58')&&copper.includes('1/57'));
+  const ratio=16.110843680468/13.627154243349;
+  const k=1.06+((ratio-1)/(1.2-1))*(1.04-1.06);
+  const interpolation=formulaHelp(raw`K_{shok,\mathrm{design}}=1.05`,id);
+  assert.ok(interpolation.includes(k.toFixed(9)));
+  assert.equal(Math.ceil(k*100)/100,1.05);
+  assert.match(interpolation,/כלפי מעלה/);
+});
+
 test('summer 2026 A separates fault RMS current from the squared mechanical peak effect',()=>{
   const id='2026-summer-a-3';
-  const equation=raw`I_{kA,\max}=1.1\lvert I_{kA}\rvert`;
+  const equation=raw`|I_{kmax,A}|\approx\frac{1.1\cdot400}{\sqrt3\cdot8.459345}`;
   const breaking=formulaHelp(equation,id);
   assert.match(breaking,/תקנה 9\(ב\)/);
   assert.match(breaking,/ערך יעיל/);
-  const eqC=raw`I_{kC}=\frac{1.1\cdot400}{\sqrt3\cdot(16.111+j13.627)}`;
+  const eqC=raw`I_{kmax,C}\approx\frac{1.1\cdot400}{\sqrt3\cdot(16.110844+j13.627154)}`;
   const currents=formulaHelp(eqC,id);
   assert.equal(formulaHelp(eqC,'2026-summer-b-3'),'');
-  const mechanical=formulaHelp(raw`\sigma=\frac{Fl}{12W}=\frac{28.1231\cdot50}{12\cdot1}`,id);
+  const mechanical=formulaHelp(raw`\sigma\approx\frac{28.123090\cdot50}{12\cdot1}`,id);
   assert.match(mechanical,/תנאי תמיכה אחרים/);
   const uf=400/Math.sqrt(3),za=uf/27300;
   const r=za*Math.cos(85*Math.PI/180)+70/(58*2*120)+30/(58*50);

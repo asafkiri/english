@@ -1,7 +1,7 @@
 // Both views use the original question, in coordinates scaled to 850 px wide.
 // The highlight belongs to the walkthrough only. The full-page viewer stays clean.
 import * as office from './podcast/office09.mjs';
-import * as chain from './podcast/panels09.mjs';
+import * as chain from './podcast/panels09.mjs?v=panels3';
 
 const crops={
   demand:[[64,72,717,286],[294,198,359,31],[294,229,106,31]],

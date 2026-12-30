@@ -19,11 +19,19 @@ for(const piece of bank[0].solution.split('<details class="worked-part">').slice
  };
 }
 const models=[modelForParts(neutralParts),readNetwork(dualParts)];
-for(const [n,name,end] of [[1,'neutral-summer-a',890.972],[2,'dual-feed-summer-a',1679.499],[3,'breakers-summer-a',1134.457],[4,'line-t-summer-a',1212.894],[5,'transformer-summer-a',1088.644],[6,'cables-summer-a',905.826],[7,'road-summer-a',1015.642],[8,'regulations-summer-a',1414.722]]){
+for(const [n,name,end] of [[1,'neutral-summer-a',890.972],[2,'dual-feed-summer-a',1679.499],[3,'breakers-summer-a',1013.265],[4,'line-t-summer-a',1212.894],[5,'transformer-summer-a',1088.644],[6,'cables-summer-a',905.826],[7,'road-summer-a',1015.642],[8,'regulations-summer-a',1414.722]]){
  test('Summer A 2026 narration · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-summer-a-'+n).length,1);
  assert.ok(existsSync(file('audio/exams/2026-summer-a-'+n+'.m4a')));
+ if(n===3){
+  const id='2026-summer-a-3';
+  assert.equal(catalog.examLessons.find(x=>x.id===id).revision,2);
+  const mp4=readFileSync(file('audio/exams/'+id+'.m4a')), header=mp4.indexOf('mvhd');
+  assert.ok(header>0&&header<mp4.indexOf('mdat'));
+  const seconds=mp4.readUInt32BE(header+20)/mp4.readUInt32BE(header+16);
+  assert.ok(Math.abs(seconds-end)<.05);
+ }
  const formulas=[...bank[n-1].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'));
  assert.equal(rows[0][0],0);
  assert.equal(notes.length,sections.length-2);
@@ -81,4 +89,34 @@ test('Summer A 2026 · cable lesson uses the same line current, copper value and
  assert.match(selection('annualHot'),/77516/);
  assert.ok(at('original')[0]<at('energyLink')[0]);
  assert.doesNotMatch(JSON.stringify(rows),/1\/58|72,124|77,110|5\.20 V/);
+});
+
+test('Summer A Q3 · all three boards use the complete shared work and correct booklet pages',async()=>{
+ const id='2026-summer-a-3';
+ const {rows,originalLines}=await import('../assets/podcast/s26/breakers-summer-a.mjs');
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const lines=Array.from(bank[2].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>clean(m[1]));
+ assert.equal(lines.length,104);
+ const pages={0:11,11:8,16:13,20:13,27:8,35:8,40:13,44:13,46:8,57:11,60:11,68:11,72:11,85:13,89:14,95:14,100:14};
+ const lineVoltage=String.raw`U_{line}=\sqrt3\cdot U_{ph}`;
+ assert.ok(bank[2].solution.includes('<span class="tex">'+lineVoltage+'</span>'));
+ assert.equal(bookletStep(id,'phase')?.tex,lineVoltage);
+ const covered=new Set(),printed=new Set();
+ assert.deepEqual([...originalLines],Object.keys(pages).map(Number));
+ for(const [,phase,,,range,page] of rows){
+  const ref=bookletStep(id,phase);
+  if(ref){
+   assert.equal(ref.page,Number(page),phase);
+   assert.equal(phase==='phase'?3:pages[lines.indexOf(ref.tex)],ref.page,phase);
+   printed.add(ref.tex);
+  }
+  if(!range)continue;
+  assert.match(range,/^\d+(:\d+)?$/,phase);
+  const [start,end=start]=range.split(':').map(Number);
+  assert.ok(start<=end&&end<lines.length,phase);
+  if(originalLines.has(start))assert.equal(ref?.tex,lines[start],phase);
+  for(let i=start;i<=end;i++)covered.add(i);
+ }
+ assert.deepEqual(printed,new Set([lineVoltage,...Array.from(originalLines,i=>lines[i])]));
+ assert.deepEqual([...covered].sort((a,b)=>a-b),lines.map((_,i)=>i));
 });

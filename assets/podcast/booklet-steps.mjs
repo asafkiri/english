@@ -161,10 +161,6 @@ link('2026-spring-b-3','724 731 736 740 744 754 763 774 799 803',9,r`\Delta P=3\
 link('2026-spring-b-3','749',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בעכבה קבועה משתמשים בביטוי הימני. הזרם משתנה ביחס ישר למתח.');
 link('2026-spring-a-8','thermal thermal-sub',14,r`A=\sqrt{\frac{I_K^2\,t}{k^2}}`,'מוציאים את גודל הזרם ואת מקדם החומר מחוץ לשורש. בפתרון שטח החתך מסומן S.');
 const shock=r`I_{\rm shok}=\sqrt2\,I_{K\Sigma}\,K_{\rm shok}`;
-for(const [id,cue] of [['2026-summer-a-3','peak']]){
- link(id,cue,13,shock,'מתחילים בזרם הקצר היעיל הכולל. השורש ומקדם ההלם ממירים אותו לזרם שיא.');
-}
-
 // Transformer ratio and correction of the power factor.
 const tap=r`K_x=\frac{U_1(1\pm\frac{n\,a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`;
 link('2025-summer-b-5','add primary tap5',21,tap,'תחילה מחשבים את היחס הנדרש מהצד הימני. כפל במתח המשני הנקוב נותן את דרגת הראשוני המבוקשת.');
@@ -327,10 +323,17 @@ link('2025-summer-b-3','loss',9,r`A=\frac{300\,\rho}{\Delta P_{\%}P_\Sigma}\sum 
 link('2025-summer-b-7','loss',23,r`\Delta P_L=3I^2 R_0 L`,'מחברים את ההפסדים בקטעים לפי הזרמים והאורכים שלהם. מחלקים במיליון כדי לעבור מוואט למגה־ואט.');
 link('2026-spring-b-1','785 836 856',9,r`\Delta P=3I^2R=3I^2\frac{\rho\,l}{A}`,'לוקחים את גודל הזרם המרוכב. ההתנגדות הסגולית היא ההופכי של המוליכות.');
 const panels26='2026-summer-a-3';
-link(panels26,'ab ab-data ab-r ab-r-value ab-x ab-one bc-data bc bc-x',13,r`R_l=r_0\,l,\qquad X_l=x_0\,l`,'מתאימים את יחידות האורך. בחישוב לכבל יחיד מציבים כבל אחד.');
-link(panels26,'ab-pair ab-half ab-equiv',13,r`Z_l=R_l+jX_l`,'מחשבים עכבה לכל כבל לפני חיבור הכבלים במקביל.');
-link(panels26,'za phase phasor units rect nominal-sub nominal-value',11,r`I_{K3ph}=\frac{U_n}{\sqrt{3}\cdot Z_K}`,'משתמשים במתח הנקוב כדי לשחזר את נתון השאלה או לבדוק את התוצאה במתח זה.');
-link(panels26,'a-max a-result b-max b-result',11,r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt{3}\cdot Z_k}`,'מציבים את עכבת המסלול עד ללוח שבודקים. מקדם המתח נכלל פעם אחת.');
+link(panels26,'nominal source-voltage za phasor units rect rect-x nominal-c nominal-sub nominal-value',11,r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,'בידוד העכבה נעשה לפי הזרם שניתן במתח נקוב.');
+link(panels26,'ab-data ab-r ab-r-value bc-data bc',8,r`R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i`,'בחתך אחיד מסכמים את האורכים במסלול יחיד ומציבים את ההתנגדות הסגולית שבשאלה.');
+link(panels26,'ab-x ab-one bc-x',13,r`X_l=x_0\cdot l`,'ההיגב ליחידת אורך נתון באוהם לקילומטר. מציבים בקילומטרים.');
+link(panels26,'ab ab-pair ab-parallel ab-half ab-equiv bc-why',13,r`Z_l=R_l+jX_l`,'מחברים את רכיבי עכבת כבל אחד לפני חיבור הענפים במקביל.');
+link(panels26,'zb zb-sum zb-value zc zc-value zc-mag zc-angle b-check',8,r`Z_{\Sigma}=R_{\Sigma}+jX_{\Sigma}`,'מחברים בנפרד את רכיבי העכבות שבטור עד נקודת התקלה.');
+link(panels26,'two-levels course max-c max-result bc-current recap-current a-max a-result b-max b-result c-check c-result',11,r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,'מציבים את עכבת המסלול עד ללוח שבודקים. מקדם המתח נכלל פעם אחת.');
+link(panels26,'first-wave peak peak-sub peak-result recap-c',13,r`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`,'בקצר בלוח C משתמשים בזרם היעיל המרבי שמצאנו בסעיף א׳.');
+link(panels26,'spacing center-spacing supports force denominator force-result',14,r`F_{3ph}=\frac{1.76\cdot I_{sh}^2\cdot l}{d\cdot100}`,'מציבים את זרם ההלם בקילו־אמפר ואת שני המרחקים בסנטימטרים.');
+link(panels26,'resistance-c side-force square-b convert-c w w-sub w-result recap-w',14,r`W=\frac{b^2\cdot h}{6}`,'בפס מאונך בכפיפה אופקית העובי הוא המידה שמעלים בריבוע.');
+link(panels26,'stress stress-sub stress-result check-c recap-stress review-c margin',14,r`\sigma=\frac{F\cdot l}{12\cdot W}`,'מציבים את הכוח, את המרחק בין המבודדים ואת מודול החתך בכיוון הכפיפה.');
+link(panels26,'phase',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים את המתח השלוב בשורש שלוש כדי לקבל את מתח המופע.');
 
 // Summer 2025 A. Keep the degree conversion inside the sine, even at 50 Hz.
 const a25='2025-summer-a-';
