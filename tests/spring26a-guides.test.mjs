@@ -7,12 +7,12 @@ const bank=JSON.parse(readFileSync(file('content/exams/2026/spring-a.json')));
 const catalog=JSON.parse(readFileSync(file('content/catalog.json')));
 const kelvinSeconds=1533.863;
 const kelvinLines=Array.from(bank[6].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
-for(const [n,name,end] of [[1,'road-a',1807.147],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',647.130],[5,'transformers-a',954.39],[6,'short-a',1047.710],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1178.296]]){
+for(const [n,name,end] of [[1,'road-a',1807.147],[2,'energy-a',1014.577],[3,'network-a',864.989],[4,'earth-coil-a',647.130],[5,'transformers-a',954.39],[6,'short-a',1047.710],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1178.296]]){
  test('Spring A 2026 · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-spring-a-'+n).length,1);
  assert.ok(existsSync(file('audio/exams/2026-spring-a-'+n+'.m4a')));
- if(n===4||n===6){
+ if(n===3||n===4||n===6){
   const id='2026-spring-a-'+n;
   assert.equal(catalog.examLessons.find(x=>x.id===id).revision,n===4?3:2);
   const mp4=readFileSync(file('audio/exams/'+id+'.m4a')),header=mp4.indexOf('mvhd');
@@ -59,9 +59,9 @@ test('independent optical and electrical calculations',()=>{
 test('Spring A questions 3–6 · independent numeric checkpoints',()=>{
  const I=[[65*.707,-65*Math.sqrt(1-.707**2)],[55000/(Math.sqrt(3)*400),-55000/(Math.sqrt(3)*400*.84)*Math.sqrt(1-.84**2)],[45000/(Math.sqrt(3)*400)*.82,-45000/(Math.sqrt(3)*400)*Math.sqrt(1-.82**2)]];
  const A=[0,1].map(k=>I.reduce((s,v,j)=>s+v[k]*[125,95,75][j]/190,0));
- const i0=(400-405)/Math.sqrt(3)/(190/(57*50));
- assert.equal(i0.toFixed(2),'-43.30');
- const seg=[[A[0]+i0,A[1]]];for(const i of I)seg.push(seg.at(-1).map((v,k)=>v-i[k]));
+ const i0=(405-400)/(Math.sqrt(3)*(190/(57*50)));
+ assert.equal(i0.toFixed(2),'43.30');
+ const seg=[[A[0]-i0,A[1]]];for(const i of I)seg.push(seg.at(-1).map((v,k)=>v-i[k]));
  const L=[65,30,20,75],u=[400];seg.forEach((i,k)=>u.push(u.at(-1)-Math.sqrt(3)*L[k]*i[0]/(57*50)));
  assert.equal(u.indexOf(Math.min(...u)),2);assert.equal(u[2].toFixed(2),'398.09');assert.ok(Math.abs(u[4]-405)<.0001);
  assert.equal((seg.reduce((v,i,k)=>v+3*(i[0]**2+i[1]**2)*L[k]/2850,0)/1000).toFixed(2),'2.33');

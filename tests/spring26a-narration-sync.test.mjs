@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {bookletStep} from '../assets/podcast/booklet-steps.mjs';
 import * as net from '../assets/podcast/s26/network-a.mjs';
 import * as coil from '../assets/podcast/s26/earth-coil-a.mjs';
 import * as taps from '../assets/podcast/s26/transformers-a.mjs';
@@ -17,13 +19,36 @@ function at(track, seconds) {
 }
 
 test('Spring A Q3: original equation first, then the three opposite distances in spoken order',()=>{
-  assert.match(at(net,305).formula,/l_\{CU2\}/);
-  assert.doesNotMatch(at(net,343).paused,/>95 m</);
-  assert.match(at(net,356).frame,/>125 m</);
-  assert.match(at(net,360).frame,/>95 m</);
-  assert.match(at(net,362).frame,/>75 m</);
-  assert.equal(at(net,364).formula,'6');
-  assert.match(at(net,365).frame,/>190 m</);
+  const id='2026-spring-a-3';
+  const solution=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-a.json',import.meta.url)))[2].solution;
+  const lines=Array.from(solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1].replaceAll('&amp;','&'));
+  const shown=new Set();
+  for(const [,key,,,range,page] of net.rows){
+    if(!range)continue;
+    assert.match(range,/^\d+(:\d+)?$/,key);
+    const [start,end=start]=range.split(':').map(Number);
+    assert.ok(start<=end&&end<lines.length,key);
+    const ref=bookletStep(id,key);
+    assert.equal(ref?.page,Number(page),key);
+    if(net.originalLines.has(start)){
+      assert.equal(ref.tex,lines[start],key);
+      shown.add(start);
+    }
+  }
+  assert.deepEqual(shown,net.originalLines);
+  assert.match(lines[at(net,297).formula],/l_\{CU2\}/);
+  assert.doesNotMatch(at(net,335).paused,/>95 m</);
+  assert.match(at(net,348).frame,/>125 m</);
+  assert.match(at(net,352).frame,/>95 m</);
+  assert.match(at(net,354).frame,/>75 m</);
+  assert.match(lines[at(net,356).formula],/45\.955-j45\.969/);
+  assert.match(at(net,357).frame,/>190 m</);
+  assert.match(lines[at(net,445).formula],/405-400=5/);
+  assert.match(at(net,455).frame,/I₀ ≈ 43\.30 A/);
+  assert.match(at(net,470).frame,/−I₀ ≈ −43\.30 A/);
+  assert.match(lines[at(net,641).formula],/I_\{ai\}/);
+  assert.match(lines[at(net,816).formula],/I_i\^2/);
+  assert.match(at(net,824).frame,/1,675\.85 W/);
 });
 
 test('Spring A Q4: capacitance, healthy voltages, current magnitude and direction',()=>{
