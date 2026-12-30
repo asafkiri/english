@@ -124,8 +124,6 @@ link('2026-spring-b-3','546 558 607',21,tap,'מתח הדרגה הוא המונה
 link('2025-summer-b-5','add primary tap5',21,tap,'תחילה מחשבים את היחס הנדרש מהצד הימני. כפל במתח המשני הנקוב נותן את דרגת הראשוני המבוקשת.');
 link('2026-summer-a-8','ratio selection',21,tap,'במתח הזנה קבוע, הגדלת מתח הדרגה הנקוב בצד הראשוני מקטינה את המתח המשני.');
 link('2026-spring-b-3','515 530',21,r`\begin{gathered}\Delta U_{TR}=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\=\sqrt3\cdot I\cdot(R_{TR}\cos\varphi+X_{TR}\sin\varphi)\end{gathered}`,'משתמשים בצורה עם הזרם בפועל ומקדם ההספק.');
-link('2026-spring-b-7','981 990',21,r`\beta=\sqrt{\frac{N(N+1)\Delta P_{fe}}{\Delta P_{cun}}}`,'לפני התוספת פועל שנאי אחד. במונה יש מכפלה של 1, 2 והפסדי הברזל.');
-link('2026-spring-b-7','898',24,r`\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{\rm Cu}`,'הפסדי הברזל קבועים במודל. רק הפסדי הנחושת מוכפלים בריבוע מקדם העומס.');
 const discharge=r`R=-\frac{t}{C\ln\left(\frac{U_C}{U_0}\right)}`;
 link('2026-spring-a-2','log resistor',16,discharge,'בתוך הלוגריתם הטבעי מחלקים את מתח הסיום במתח ההתחלתי. המינוס נשאר לפני השבר.');
 link('2026-summer-b-8','formula sub max',16,discharge,'מתח הסיום המסומן בנוסחאון באות C מסומן בפתרון באות f. שניהם מתייחסים ל־50 וולט.');
@@ -154,7 +152,6 @@ link('2026-summer-b-5','tmax square secondLoss lossTotal',20,r`T_{\max}=\frac{\s
 link('2026-summer-b-5','annualHeat ratio root newCurrent',20,r`\Delta W=3I_{\max}^2\,\rho\,\frac{l}{A}\,T_{\max}`,'התנגדות המוליך מחליפה את מכפלת ההתנגדות הסגולית באורך חלקי שטח החתך. מחלקים ואט־שעה באלף לקבלת קוט״ש.');
 link('2026-summer-b-5','payback',17,r`C_{Qn}=b\,Q_C\left(1+\frac{K\%}{100}n\right)`,'ההשקעה היא 10,000 שקלים. לשנה אחת מציבים 10 חלקי 100 כתוספת.');
 link('2026-summer-b-5','saving',16,r`C_W=\Delta W\cdot M`,'כדי לעבור מחיסכון כספי לאנרגיה מחלקים במחיר לקוט״ש.');
-link('2026-spring-b-7','833',17,r`C_{Wn}=\Delta W\,M\,n,\quad C_{Wn}=C_{Qn}`,'בחישוב ההחזר הפשוט משווים את החיסכון המצטבר להשקעה ומחלקים בחיסכון השנתי.');
 const cu800='2026-summer-a-6';
 link(cu800,'copper rho',6,r`\rho_{\mathrm{Cu}}=57^{-1}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'עמ׳ 6 · נתוני עזר לנחושת. מעריך שלילי פירושו ההופכי של 57.');
 link(cu800,'resistance rKeys r20 counted',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`,'מחשבים התנגדות לגיד באורך 150 מטר. ארבעה גידים זהים במקביל מקטינים את ההתנגדות פי ארבעה.');
@@ -174,12 +171,28 @@ link('2026-summer-a-7','height',19,light,'מתחת לגוף הזווית היא 
 link('2026-spring-a-1','cos cube',19,light,'הזווית α מהאנך מסומנת כאן γ. הגובה h מסומן H.');
 link('2026-summer-b-2','point single',19,light,'זווית הקרן מהאנך מסומנת כאן θ. העוצמה שייכת לאותה זווית.');
 
+// Spring B 2026, question 7. Keep the printed equation visible beside each substitution.
+link('2026-spring-b-7','295 323 333',20,r`W_{ya}=\sum P_i\cdot t_i`,'כאן מציבים את שעות העבודה ביום יחיד.');
+link('2026-spring-b-7','399 833 1204',17,r`C_{Wn}=C_{Qn}`,'ברגע ההחזר החיסכון המצטבר שווה למחיר ההשקעה.');
+link('2026-spring-b-7','424 443 451 1031 1044 1073 1115 1125 1135',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'להשוואת הספקים משתמשים בגודל. ההספק הפעיל נתון.');
+link('2026-spring-b-7','514 530 543 555 563 571',16,r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'הסוללה מתוכננת לפי השיא. הבקר משנה את הפיצוי בכל מדרגה.');
+link('2026-spring-b-7','577 586 808',17,r`B=b\cdot Q_C`,'המחיר בשקלים לקילו־ואר מוכפל בהספק הסוללה.');
+link('2026-spring-b-7','609 623',6,r`\rho_{AL}=34^{-1}\,\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'שטח החתך הנתון מתייחס לגיד בודד.');
+link('2026-spring-b-7','635 642 679 706 715 736 760',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'ההתנגדות היא למופע אחד. ההפסד בוואט לשלושת המופעים.');
+link('2026-spring-b-7','480 668 702 710 725 754',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'ההספק קבוע בכל מדרגה. הזרם מחושב עבור אותה מדרגה.');
+link('2026-spring-b-7','719 745 765 774 788',16,r`\Delta W=(\Delta P_1-\Delta P_2)\cdot t`,'מחסרים את ההפסד אחרי הפיצוי מההפסד לפניו ומכפילים בזמן.');
+link('2026-spring-b-7','800',16,r`C_W=\Delta W\cdot M`,'מציבים את החיסכון השנתי בקוט״ש ואת התעריף בשקלים לקוט״ש.');
+link('2026-spring-b-7','815',17,r`C_{Qn}=b\cdot Q_C\cdot\left(1+\frac{K\%}{100}\cdot n\right)`,'מזניחים ריבית ופחת ולכן מחיר ההשקעה נשאר קבוע.');
+link('2026-spring-b-7','820',17,r`C_{Wn}=\Delta W\cdot M\cdot n`,'החיסכון גדל לפי מספר השנים.');
+link('2026-spring-b-7','874 898 906 914 921 927 936',24,r`\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{CU}`,'רק הפסדי הנחושת תלויים בריבוע מקדם ההעמסה.');
+link('2026-spring-b-7','947 957 974 981 990 997 1006',21,r`\beta=\sqrt{\frac{N\cdot(N+1)\cdot\Delta P_{fe}}{\Delta P_{cun}}}`,'N הוא מספר השנאים לפני התוספת. אחרי החיבור יהיו שניים.');
+
 // Line and phase quantities, single runs, parallel cables and voltage drop.
 const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`;
 for(const [id,cues] of [
  ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],
  ['2026-spring-a-3','load-c load-d'],['2026-spring-a-6','i-load'],
- ['2026-spring-b-1','251 303'],['2026-spring-b-4','193 241'],['2026-spring-b-7','668'],
+ ['2026-spring-b-1','251 303'],['2026-spring-b-4','193 241'],
  ['2026-summer-a-2','three-phase formula ic id ie'],['2026-summer-a-4','load-current'],['2026-summer-b-1','magnitude'],
  ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']
 ]){
