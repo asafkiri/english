@@ -62,5 +62,10 @@ test('Summer B · full recording gives the branch current directly before the vo
  assert.equal(rows[locate(rows,419)][1],'ohm');
  assert.doesNotMatch(JSON.stringify(rows),/תיקון לקריינות|ההקלטה מקוצרת/);
  assert.ok(row[3].includes((600000/(Math.sqrt(3)*400*.9)).toFixed(2)));
- assert.equal(row[4],'11:12');
+ const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[5];
+ const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+ const [start,end]=row[4].split(':').map(Number);
+ assert.equal(end,start+1);
+ assert.ok(lines[start].includes('\\frac{600000}{\\sqrt3\\cdot400\\cdot0.9}'));
+ assert.match(lines[end],/962\.25/);
 });

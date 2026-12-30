@@ -1,6 +1,6 @@
 // Original scan geometry, bank illustrations and shared player controls.
 // Regions are fractions of the verified question image; no copied question text.
-import {summerB} from '../../concepts-summer-b-2025.mjs?v=review25';
+import {summerB} from '../../concepts-summer-b-2025.mjs?v=q6direct';
 import {box,text,lerp,pale,sky,mint,gold,pink,dim,line,path,arrow,dot,ground,vec,polar} from '../s26/board.mjs';
 export {box,text,lerp,pale,sky,mint,gold,pink,dim,line,path,arrow,dot,ground,vec,polar};
 export const dimensions=[[1709,1142],[1713,2390],[1685,1975],[1706,1607],[1734,2060],[1709,2369],[1709,2400],[1699,1424]];
@@ -23,7 +23,6 @@ export function makeTrack(n,...args){
    if(n===2&&i===7)return line.replace(/\\mathopen\{\\angle\}\\underline\{\\quad (.*?)\\,\}/g,'\\angle $1').replace('=','=\\\\').replace('+','\\\\+');
    if(n===3&&i===14)return line.replace('}-(','}\\\\-(');
    if(n===4&&(i===8||i===9))return line.slice(0,line.lastIndexOf('='))+'\\\\'+line.slice(line.lastIndexOf('='));
-   if(n===6&&i===39)return line.replace('=j0.45714+','=j0.45714\\\\+');
    if(n===8&&[9,20,21].includes(i))return line.replace('\\approx','\\\\\\approx');
    if(line.length>86&&!line.includes('\\begin{')&&line.includes('\\qquad'))return line.replace('\\qquad','\\\\');
    if(line.length>120&&!line.includes('\\begin{')&&line.lastIndexOf('=')>0){const j=line.lastIndexOf('=');return line.slice(0,j)+'\\\\'+line.slice(j)}
