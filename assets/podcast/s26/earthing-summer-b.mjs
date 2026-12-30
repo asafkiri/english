@@ -1,5 +1,5 @@
 import {narrationCrop,crops} from '../../earthing-visuals.mjs';
-import {board,cue as r,cards,region,scanRegion} from './final-summer-b-board.mjs';
+import {board,cue as r,cards,region,scanRegion} from './final-summer-b-board.mjs?v=tncs7';
 import {text,line,path,dot,box,lerp,pale,sky,mint,gold,pink,dim} from './board.mjs';
 export const sections=[['intro','פתיחה'],['a','א׳'],['b','ב׳'],['c','ג׳'],['d','ד׳'],['summary','סיכום']];
 export const sizes=[[1080,1021]];

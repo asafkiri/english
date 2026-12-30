@@ -29,6 +29,16 @@ test('Summer 2026 B7 follows the spoken diagram numbers and finishes C before th
   }
 });
 
+test('Summer 2026 B7 reuses one complete TN-C-S circuit at the existing cues', () => {
+  const cues = [[212.9,'tncs'], [315.4,'tnLaw'], [327,'tnLaw'], [338.3,'answerA'], [859.9,'noBond']];
+  check(protection, cues);
+  const circuit = protection.draw('tnLaw', 0, []);
+  for (const label of ['L1','L2','L3','צרכן 3','צרכן 4','9 · PEN','N','PE','A']) {
+    assert.ok(circuit.includes('>'+label+'</text>'), label);
+  }
+  for (const [,id] of cues) assert.equal(protection.draw(id, 60, []), circuit);
+});
+
 test('Summer 2026 A8 ties the six section tabs, tap changer and recap to the recorded speech', () => {
   check(regulations, [
     [81,'references'], [82,'ask-a'], [357,'options-a'], [359,'tt'],

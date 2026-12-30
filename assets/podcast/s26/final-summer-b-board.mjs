@@ -1,4 +1,4 @@
-import {summerB26} from '../../concepts-summer-b-2026.mjs?v=review26';
+import {summerB26} from '../../concepts-summer-b-2026.mjs?v=tncs7';
 import {highlight,lens,pale,sky,mint,gold,pink,lerp,box} from './board.mjs';
 export {cue,cards} from './summer-b-board.mjs';
 const colors={'#17334f':pale,'#205ca3':sky,'#00735d':mint,'#aa3320':pink,'#bd3721':pink,'#e4efff':'#234866','#dff4ed':'#20554e','#526981':'#95aec3','#e6effa':'#183347','#c57b15':gold,'--text':pale,'--blue':sky,'--teal':mint,'--muted':gold};
