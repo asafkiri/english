@@ -20,7 +20,7 @@ test('Spring B Q3 · each spoken material and the supply voltage point to their 
   // Anchor points in the original 670 × 813 source coordinates, independent of zoom.
   for(const [time,id,px,py] of [
     [44,43,602,437],[194,192,530,107],[197,196,530,107],[201,199,156,78],
-    [212,205,411,145],[220,218,109,107],[445,441,385,748]
+    [212,205,411,145],[220,218,109,107],[443.69,441,385,748]
   ]){
     assert.equal(at(time)[1],id);
     const [[page,mark]]=marks(id);
@@ -59,14 +59,14 @@ test('Spring B Q3 · no diagram labels overlap the scanned question',()=>{
 test('Spring B Q3 · substitutions precede results even on backwards seeks and paused frames',()=>{
   // Use real media seconds. Check every intervening cue including shared solution lines.
   for(const [start,reveal,value] of [
-    [309.14,314.58,/6\.127 mΩ|0\.006127/],[309.14,323.56,/3\.655 mΩ|0\.003655/],
-    [328.18,338.68,/4 mΩ|0\.004/],[376.78,379.72,/2\.747/],[376.78,387.50,/7\.601/],
-    [390.26,401.10,/402\.7/],[390.26,408.56,/410\.3/],[494.02,503.04,/9\.6 mΩ|0\.0096/],
-    [494.02,510.22,/9\.446 mΩ|0\.009446/],[514.34,529.04,/11\.796/],
-    [535.16,540.82,/422\.14/],[588.06,600.16,/394\.08/],[588.06,613.72,/405\.03/],
-    [620.78,631.34,/3\.800/],[620.78,634.66,/411\.40/],[620.78,642,/403\.98/],
-    [708.04,719.90,/97\.56%/],[708.04,730.74,/95\.18%/],[708.04,735.78,/4\.82/],
-    [748.48,753.64,/105\.06%/]
+    [307.83,313.27,/6\.127 mΩ|0\.006127/],[307.83,322.25,/3\.655 mΩ|0\.00365497/],
+    [326.87,337.37,/4 mΩ|0\.004/],[375.47,378.41,/2\.747/],[375.47,386.19,/7\.601/],
+    [388.95,399.79,/402\.7/],[388.95,407.25,/410\.3/],[492.71,501.73,/9\.6 mΩ|0\.0096/],
+    [492.71,508.91,/9\.446 mΩ|0\.009446/],[513.03,525.997,/11\.796/],
+    [532.117,537.777,/422\.14/],[579.842,591.942,/394\.08/],[579.842,605.502,/405\.03/],
+    [612.562,623.122,/3\.800/],[612.562,626.442,/411\.40/],[612.562,633.782,/403\.98/],
+    [699.822,711.682,/97\.56%/],[699.822,722.522,/95\.18%/],[699.822,727.562,/4\.82/],
+    [740.262,745.422,/105\.06%/]
   ]){
     const result=at(reveal);
     for(const elapsed of [0,0.6,60]){
@@ -79,14 +79,24 @@ test('Spring B Q3 · substitutions precede results even on backwards seeks and p
   }
 });
 
-test('Spring B Q3 · original equations and the spoken sine correction remain available',()=>{
+test('Spring B Q3 · the corrected audio uses the full calculator value and the printed equations',()=>{
   assert.equal(at(197)[5],'6');
   assert.equal(at(212)[5],'6');
-  assert.match(at(255)[3],/קריינות/);
-  assert.ok(at(255)[3].includes(Math.sqrt(1-.82**2).toFixed(8)));
-  assert.equal(at(272)[5],'8');
-  assert.equal(at(276)[5],'13');
+  assert.equal(at(255)[1],255);
+  assert.doesNotMatch(frame(at(255)),/קריינות|התחלפו|0\.57236532/);
+  assert.ok(frame(at(255)).includes(Math.sqrt(1-.82**2).toFixed(8)));
+  assert.equal(at(270.69)[5],'8');
+  assert.equal(at(274.69)[5],'13');
   const ref=id=>bookletStep('2026-spring-b-3',id);
+  const seen=new Set();
+  for (const [,id,,,,page] of rows){
+    const original=ref(id);
+    if(!original)continue;
+    assert.equal(Number(page),original.page,id);
+    assert.ok(lines.includes(original.tex),'missing source equation at '+id);
+    seen.add(original.page);
+  }
+  for(const page of [6,9,12,21]) assert.ok(seen.has(page),'missing booklet page '+page);
   assert.equal(ref(503).page,12);
   assert.match(ref(503).tex,/100/);
   for(const id of [515,530]){
@@ -100,12 +110,32 @@ test('Spring B Q3 · section C switches with the narration and compares both los
   const baseline=value=>Number([...chart.matchAll(/<text [^>]*y="([\d.]+)"[^>]*>([^<]+)<\/text>/g)]
     .find(m=>m[2]===value)[1]);
   assert.ok(Math.abs(baseline('100%')-baseline('102.50%'))>=32);
-  assert.equal(at(794.55)[1],790);
-  assert.equal(at(794.56)[1],798);
+  assert.equal(at(784.562)[1],790);
+  assert.equal(at(784.572)[1],798);
   assert.doesNotMatch(svg(798),/405\.03|4\.82|ללא שינוי/);
-  assert.match(svg(at(799.62)[1]),/4\.82%/);
-  assert.doesNotMatch(svg(at(802.61)[1]),/ללא שינוי/);
-  assert.match(svg(at(802.62)[1]),/4\.82%.*ללא שינוי/);
-  assert.match(svg(at(814)[1]),/Cu.*Al/);
-  assert.match(svg(at(819)[1]),/זרם קבוע/);
+  assert.match(svg(at(789.632)[1]),/4\.82%/);
+  assert.doesNotMatch(svg(at(792.622)[1]),/ללא שינוי/);
+  assert.match(svg(at(792.632)[1]),/4\.82%.*ללא שינוי/);
+  assert.match(svg(at(804.012)[1]),/Cu.*Al/);
+  assert.match(svg(at(805.918)[1]),/זרם קבוע/);
+});
+
+test('Spring B Q3 · tap checks keep the printed copper section separate from the all-aluminium case',()=>{
+  const cos=.82, sin=Math.sqrt(1-cos**2);
+  const drop=(amps,r,x)=>Math.sqrt(3)*amps*(r*cos+x*sin);
+  const bc=drop(600,200/(34*4*240),.08*.2/4);
+  const r=10700*400**2/1e12, z=6*400**2/(100*1e6);
+  const transformer=drop(1000,r,Math.sqrt(z**2-r**2));
+  const byTap=n=>22320*400/(22000*(1+n*2.5/100));
+  for(const [conductivity,atB,atD] of [[57,408,613],[34,635,640]]){
+    const cd=drop(300,100/(conductivity*2*240),.08*.1/2);
+    const min=400+bc+cd;
+    const end=n=>byTap(n)-transformer-bc-cd;
+    assert.ok(end(-1)<400&&end(-2)>400);
+    for (const [phase,v] of [[atB,min],[atD,end(-2)]]){
+      const expected=v.toFixed(2);
+      assert.ok(lines.some(tex=>tex.includes(expected)),expected);
+      assert.ok(frame(rows.find(row=>row[1]===phase)).includes(expected),phase);
+    }
+  }
 });

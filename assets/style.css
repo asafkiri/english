@@ -2870,3 +2870,22 @@ html.pod-open, .pod-open body { overflow:hidden }
 [data-iw-note] {margin:.6rem 0 .25rem;font-weight:600;color:var(--teal);}
 @media print { [data-fault-wave] .iw-actions, [data-fault-wave] input {display:none;} }
 .pod-series .pod-parts:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+/* Allow full transformer equations to wrap until the reader selects zoom. */
+@container (max-width: 34rem) {
+  .worked-example:has([data-tap-comparison]) .worked-substitution .formula-trigger .katex {
+    font-size: clamp(.9rem, 5cqi, 1.24rem);
+  }
+  .worked-example:has([data-tap-comparison]) .worked-substitution:has(.worked-zoom input:checked) .formula-trigger .katex {
+    font-size: 1.35rem;
+  }
+  .worked-example:has([data-tap-comparison]) .worked-substitution:not(:has(.worked-zoom input:checked)) .formula-trigger .katex-display > .katex > .katex-html {
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+@media print {
+  .worked-example:has([data-tap-comparison]) :is(.worked-substitution, .worked-result, figure) { break-inside: avoid; }
+  .worked-example:has([data-tap-comparison]) :is(h4, .worked-ref) { break-after: avoid; }
+}

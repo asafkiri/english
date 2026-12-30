@@ -123,7 +123,7 @@ for (const [year, paperName, counts, examples] of [
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
   [2026,'summer-a',[26,52,18,30,24,106,31,5],
     ['משוואת הצומת','צפיפות','מודול החתך','מודל T','תקנה 8(א)','90.6','החתך','4–6']],
-  [2026,'spring-b',[27,20,31,18,33,71,74,6],
+  [2026,'spring-b',[27,20,96,18,33,71,74,6],
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[71,87,28,28,58,27,50,6],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
@@ -525,9 +525,11 @@ test('spring 2026 B explains the limiting thermal time and the first transformer
   const fast=formulaHelp(raw`\int i^2dt<k^2S^2`,'2026-spring-b-4');
   assert.match(fast,/תקנה 10\(ב\)/);
   assert.match(fast,/0\.1/);
-  const tap=formulaHelp(raw`U_0=400\frac{22.32}{U_{1,tap}}\ge423.197`,'2026-spring-b-3');
-  assert.ok(tap.includes('21.10'));
-  assert.equal(formulaHelp(raw`U_0=400\frac{22.32}{U_{1,tap}}\ge423.197`,'2026-spring-b-5'),'');
+  const ratio=raw`K_x=\frac{U_1\cdot(1\pm\frac{n\cdot a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`;
+  const tap=formulaHelp(ratio,'2026-spring-b-3');
+  assert.match(tap,/עמ׳ 21/);
+  assert.match(tap,/422\.144/);
+  assert.equal(formulaHelp(ratio,'2026-spring-b-5'),'');
   const sin=Math.sqrt(1-.82**2);
   const rn=200/(34*4*240),xn=.2*.08/4;
   const inRated=1e6/(Math.sqrt(3)*400);

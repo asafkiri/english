@@ -1,4 +1,4 @@
-import { addSpringB26Networks } from './formula-spring-b-2026-networks.mjs';
+import { addSpringB26Networks } from './formula-spring-b-2026-networks.mjs?v=tap26b';
 import { addSpringB26LightingEconomics } from './formula-spring-b-2026-lighting-economics.mjs?v=shop26b';
 
 // Each derivation belongs to an exact equation in this paper. The app and
