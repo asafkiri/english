@@ -1,6 +1,8 @@
 import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,vec,bars,ground,lens,highlight} from './board.mjs';
-import rows from './times7.mjs?v=booklet2';
+import rows from './times7.mjs?v=direct7';
 export {rows};
+// The player displays these complete expressions above the working.
+export const originalLines=new Set([2, 5, 10, 12, 13, 15, 53, 56, 62, 71]);
 export const sections=[[0,'פתיחה'],[95,'א׳'],[374,'ב׳'],[854,'ג׳'],[1196,'סיכום']];
 export const sizes=[[670,596]];
 export function marks(s){
@@ -22,7 +24,7 @@ function daily(s,t){
  });
  if(threshold){
  const v=y(s===1073?727:787);
- out+=line(102,v,680,v,pink,4,'stroke-dasharray="11 8"')+text(59,v+6,s===1073?'727':'787',pink,22);
+ out+=line(102,v,680,v,pink,4,'stroke-dasharray="11 8"')+text(59,v-3,s===1073?'727':'787',pink,22);
  }
  return out;
 }
@@ -37,14 +39,14 @@ function ledger(s,t){
  let out=['kW','h','0.85','0.92','Δ kWh'].map((v,i)=>text([76,188,312,463,617][i],48,v,sky,29)).join('');
  data.forEach((r,j)=>{
  const y=73+j*91;
- out+=box(14,y,692,79,j===idx?'#184650':'#112b40')+r.map((v,i)=>i>=2&&s<[[706,715,719],[736,736,745],[754,754,765]][j][i-2]?'':text([76,188,312,463,617][i],y+51,v,i===4?mint:i===2?gold:pale,30)).join('');
+ out+=box(14,y,692,79,j===idx?'#184650':'#112b40')+r.map((v,i)=>i>=2&&s<[[706,715,719],[736,736,745],[760,760,765]][j][i-2]?'':text([76,188,312,463,617][i],y+51,v,i===4?mint:i===2?gold:pale,30)).join('');
  });
  return out+text(360,397,s<774?'הפסדים בקילוואט · חיסכון בקוט״ש':'Σ = 23.9024 kWh',mint,30);
 }
 function payback(s,t){
  const cost=30999.38,year=3585.35;
- let out=text(364,47,'השקעה מול חיסכון מצטבר',gold)+path('M87 81V343H681',sky,4)+line(87,136,674,136,gold,4)+text(205,118,s>=586?'₪ 30,999':'C₀ = ?',gold,28);
- if(s>=800)out+=arrow(87,343,637,343-207*year*10/cost,mint,t)+text(257,244,'₪ 3,585 / שנה',mint,25);
+ let out=text(364,47,'השקעה מול חיסכון מצטבר',gold)+path('M87 81V343H681',sky,4)+line(87,136,674,136,gold,4)+text(205,118,s>=586?'₪ 30,999':'B = ?',gold,28);
+ if(s>=800)out+=arrow(87,343,637,343-207*year*10/cost,mint,t)+text(228,222,'₪ 3,585 / שנה',mint,25);
  if(s>=833)out+=dot(563,136,pale)+line(563,136,563,344,pale,3,'stroke-dasharray="8 8"')+text(562,389,'8.65',mint);
  return out+text(110,390,'שנים',sky,25);
 }
@@ -61,8 +63,8 @@ function losses(s,t){
  }
  const x=b=>95+536*b,y=p=>355-18*p;
  const curve=(a,b,c)=>path(Array.from({length:101},(_,i)=>(i?'L':'M')+x(i/100)+' '+y(a+b*(i/100)**2)).join(''),c,6);
- const v=x(Math.sqrt(2/7));
- return text(125,38,'kW',sky,23)+path('M95 62V355H668',sky,3)+curve(2,14,gold)+curve(4,7,mint)+text(602,48,'T1',gold)+text(616,132,'T1+T2',mint,26)+dot(v,y(6),pale)+line(v,247,v,355,pale,3,'stroke-dasharray="8 9"')+text(v,399,s>=990?'β = 0.53452':'β = ?',pale)+text(240,105,s>=997?'855.24 kVA':'S = ?',sky,32);
+ const v=x(Math.sqrt(1*(1+1)*2/14));
+ return text(125,38,'kW',sky,23)+path('M95 62V355H668',sky,3)+curve(2,14,gold)+curve(4,7,mint)+text(602,48,'T1',gold)+text(616,132,'T1+T2',mint,26)+dot(v,y(6),pale)+line(v,247,v,355,pale,3,'stroke-dasharray="8 9"')+text(v,399,s>=990?'β = 0.53452':'β = ?',pale)+text(240,105,s>=997?'855.24 kVA':s>=981?'1 × (1 + 1) × 2':'S = ?',sky,32);
 }
 export function draw(s,t,images){
  if(s===0)return lens(images[0],670,596,[140,96,524,219],marks(s)[0][1]);
@@ -73,7 +75,7 @@ export function draw(s,t,images){
  if(s>=652&&s<783)return ledger(s,t);
  if(s>=854&&s<1044)return losses(s,t);
  if(s>=598&&s<652||s===361){
- return text(360,60,'500 m   ·   Al   ·   25 mm²',sky)+[0,1,2].map(i=>text(68,148+i*90,'L'+(i+1),gold)+flow('M120 '+(141+i*90)+'H630',t,i===0?mint:dim)).join('')+text(360,398,'R = 500 / (34 × 25) Ω',mint);
+ return text(360,60,'500 m   ·   Al   ·   25 mm²',sky)+[0,1,2].map(i=>text(68,148+i*90,'L'+(i+1),gold)+flow('M120 '+(141+i*90)+'H630',t,i===0?mint:dim)).join('')+text(360,398,'R = (1/34) × 500 / 25 Ω',mint);
  }
  return payback(s,t);
 }

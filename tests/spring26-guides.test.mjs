@@ -43,3 +43,58 @@ test('Lighting, transformer threshold, capacitor contactor and supply limits',()
  assert.equal([25,32,40,50].find(v=>v>=min),40);
  assert.equal((22*1.1).toFixed(1),'24.2');
 });
+
+test('Spring B Q7 uses the booklet before substitution, including after a seek',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const {formulaHelp}=await import('../assets/formula-sources.mjs');
+ const {rows,originalLines}=await import('../assets/podcast/s26/saving.mjs');
+ const id='2026-spring-b-7';
+ const {solution}=bank.find(q=>q.number===7);
+ const lines=Array.from(solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+ const at=seconds=>rows.filter(row=>row[0]<=seconds).at(-1);
+ for(const line of lines)assert.ok(formulaHelp(line,id),line);
+ for(const [,phase,,,source,page] of rows){
+  const ref=bookletStep(id,phase);
+  if(!ref)continue;
+  assert.equal(+page,ref.page);
+  assert.ok(lines.includes(ref.tex),ref.tex);
+  if(!/^\d+(:\d+)?$/.test(source))continue;
+  const i=Number(source.split(':')[0]);
+  if(originalLines.has(i))assert.equal(ref.tex,lines[i]);
+ }
+ const beta=String.raw`\beta=\sqrt{\frac{N\cdot(N+1)\cdot\Delta P_{fe}}{\Delta P_{cun}}}`;
+ assert.ok(solution.indexOf(beta)>0&&solution.indexOf(beta)<solution.indexOf('0.53452'));
+ for(const t of [982,988,1001]){
+  const [,phase,title]=at(t);
+  assert.match(title,/תיקון/);
+  assert.deepEqual([bookletStep(id,phase).page,bookletStep(id,phase).tex],[21,beta]);
+ }
+ assert.ok(lines[at(982)[4]].includes('1\\cdot(1+1)\\cdot2'));
+ assert.ok(lines[at(988)[4]].includes('0.53452'));
+ assert.equal(bookletStep(id,at(834)[1]).page,17);
+ assert.ok(solution.indexOf('C_{Qn}=b')<solution.indexOf('C_{Wn}=C_{Qn}'));
+ assert.ok(solution.indexOf('C_{Wn}=C_{Qn}')<solution.indexOf('n\\approx\\frac{30999.38}'));
+ assert.doesNotMatch(solution,/0\.37\b|7\\beta\^2=2|T=\\frac\{C_0\}/);
+});
+
+test('Spring B Q7 keeps precision across all three loads and both power factors',()=>{
+ const {solution}=bank.find(q=>q.number===7);
+ const tan=c=>Math.tan(Math.acos(c));
+ const cost=80*2000*(tan(.85)-tan(.92));
+ const threshold=1600*Math.sqrt(1*(1+1)*2/14);
+ let saving=0;
+ for(const [p,h] of [[600,12],[1200,8],[2000,4]]){
+  const loss=cos=>{
+   const i=p/(Math.sqrt(3)*12.6*cos);
+   const kw=3*i**2*500/(34*25*1000);
+   for(const x of [i,kw])assert.ok(solution.includes(x.toFixed(6)));
+   assert.equal(p/cos>threshold,p!==600);
+   return kw;
+  };
+  saving+=(loss(.85)-loss(.92))*h;
+ }
+ const yearly=saving*5*50;
+ for(const x of [cost,yearly,yearly*.6,cost/(yearly*.6),threshold,threshold*.85,threshold*.92])
+  assert.ok(solution.includes(x.toFixed(2)),x);
+ assert.ok(solution.includes('06:00')&&solution.includes('18:00'));
+});
