@@ -1,5 +1,5 @@
 import {borrow} from './energy-visuals.mjs?v=pf5';
-import {renderVisual as workshop,ink,grey,blue,green,gold,violet,seq,svg,t,p,l,dot,rect,tag,meter,table} from './load-visuals.mjs?v=1';
+import {renderVisual as workshop,ink,grey,blue,green,gold,violet,seq,svg,t,p,l,dot,rect,tag,meter,table} from './load-visuals.mjs?v=shop26b';
 
 // Crops in the coordinate system of a 900 px wide scan. These annotations
 // never modify the image used by the full-question viewer.

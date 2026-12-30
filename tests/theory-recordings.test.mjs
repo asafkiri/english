@@ -5,15 +5,21 @@ import katex from '../assets/katex/katex.min.js';
 import {timeline,locate} from '../assets/podcast/player.mjs';
 import {peak,periodic,total,transient} from '../assets/podcast/instant08.mjs';
 
-const {topics}=JSON.parse(readFileSync(new URL('../content/catalog.json',import.meta.url)));
+const {topics,examLessons}=JSON.parse(readFileSync(new URL('../content/catalog.json',import.meta.url)));
 const {lessons}=topics.find(c=>c.id==='power-systems');
 const at=(track,t)=>track.cues[locate(track.cues,t)];
 
-test('the new cuts have independent bookmarks and valid equations, without replacing practice audio',async()=>{
+test('the new cuts have independent bookmarks and valid equations, with shared revisions for practice audio',async()=>{
   for (const n of [1,4,6,7,8]) {
     const {audio,illustrations}=lessons.find(l=>l.n===n);
     assert.equal(audio[0].revision,2);
-    assert.ok(audio.slice(1).every(p=>p.question&&!p.revision&&!p.stops));
+    for (const part of audio.slice(1)) {
+      assert.ok(part.question && !part.stops);
+      if (part.question === '2026-spring-b-6') {
+        assert.equal(part.revision, 2);
+        assert.equal(part.revision, examLessons.find(q => q.id === part.question).revision);
+      } else assert.ok(!part.revision);
+    }
     const track=await timeline(illustrations[0]);
     for(const [, , , , ,tex] of track.cues) {
       if(tex)katex.renderToString(tex,{throwOnError:true,displayMode:true});
