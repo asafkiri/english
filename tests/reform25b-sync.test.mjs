@@ -51,7 +51,7 @@ test('97162 אביב ב׳ • עקומות ושתי עכבות בנתיב התק
 });
 test('97162 אביב ב׳ • משולש ההספק נבנה לפני חשיפת התוצאה',async()=>{
  const ring=await lesson(2), tap=await lesson(3);
- for(const frame of [ring.frame(187),tap.frame(212)]){
+ for(const frame of [ring.frame(171),tap.frame(212)]){
   assert.match(frame,/P · kW/);
   assert.match(frame,/Q · kvar/);
   assert.match(frame,/S · kVA/);
@@ -84,4 +84,23 @@ test('97162 אביב ב׳ • מרחקי הבריכה והזוויות לפי ס
  assert.match(frame(373),/45°/);
  assert.equal(at(383)[4],'6');
  assert.match(frame(388),/56\.94/);
+});
+
+test('97162 אביב ב׳ • החתכים בטבעת נחשפים עם הקריינות ומתאפסים בחזרה לאחור',async()=>{
+ const {rows,at,frame}=await lesson(2);
+ assert.doesNotMatch(rows.map(row=>row.slice(1).join(' ')).join(' '),/17\.5\b|תיקון לקריינות/);
+ const values=['32.41','44.04','44.72','34.58'];
+ for(const [time,id,shown] of [[536,'cutA',1],[540,'cutB',2],[545,'cutC',3],[549,'sizeD',4],[536,'cutA',1],[565,'select',4]]){
+  assert.equal(at(time)[1],id);
+  const svg=frame(time);
+  values.forEach((n,i)=>assert.equal(svg.includes(n+' mm²'),i<shown,id+' '+n));
+ }
+ assert.equal(bookletStep('2025-spring-b-reform-2','sizeD').page,7);
+ assert.match(at(549)[4],/34\.58/);
+ assert.match(frame(565),/50 mm²/);
+ for(const [time,id] of [[584,'sub'],[587,'minimum'],[708,'steady'],[721,'max'],[750,'amps']]){
+  assert.equal(at(time)[1],id);
+ }
+ assert.doesNotMatch(bookletStep('2025-spring-b-reform-2','steady').tex,/1\.1/);
+ assert.match(bookletStep('2025-spring-b-reform-2','max').tex,/1\.1/);
 });

@@ -531,14 +531,15 @@ link(reform25+1,'formula both invert nominal limit word inverse ratio bound time
 const lineZ25=r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\end{gathered}`;
 const volt25=r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{1}^{n}P_i\cdot l_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{1}^{n}Q_i\cdot l_i\end{gathered}`;
 const percent25=r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`;
-link(reform25+2,'triangle phi qa pb capacitive pc pd',6,angle25,'מפרקים לצירים לפי הקוסינוס והסינוס של זווית ההספק.')
-link(reform25+2,'sc kva',20,current,'מכפילים בשורש שלוש ובמתח כדי לבודד את ההספק המדומה.')
+link(reform25+2,'triangle givenA phi tangent qa pb capacitive pc pd',6,angle25,'מפרקים לצירים לפי הקוסינוס והסינוס של זווית ההספק.')
+link(reform25+2,'current sc kva',20,current,'מכפילים בשורש שלוש ובמתח כדי לבודד את ההספק המדומה.')
 link(reform25+2,'weighted weights oa reactive',8,lengths25,'מוסיפים את הצרכן הרביעי ואת הקטע הנוסף. ההספק מקבל אותם משקלים ממשיים.')
-link(reform25+2,'zero',8,r`\begin{gathered}I_0=\frac{U_{high}-U_{low}}{\sqrt3\cdot(Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2})}\\{}=\frac{U_{high}-U_{low}}{\sqrt3\cdot Z_\Sigma}\end{gathered}`,'הקצוות שייכים לאותו מקור.')
-link(reform25+2,'b minimum',6,percent25,'מפל באחוזים מתוך מתח ההזנה.')
-link(reform25+2,'rx c z abs',13,lineZ25,'מכפילים את האורך ביחידות המתאימות לכל נתון.')
-link(reform25+2,'drop factor ps qs solve plug sub cancel end',7,volt25,'שורה תלת־מופעית לפי הספקי קטעים. הסימן הקיבולי כבר בתוך Q.')
-link(reform25+2,'max amps',11,max25,'עכבת הקצר היא גודל העכבה השקולה לשתי הדרכים במקביל.')
+link(reform25+2,'zero equal',8,r`\begin{gathered}I_0=\frac{U_{high}-U_{low}}{\sqrt3\cdot(Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2})}\\{}=\frac{U_{high}-U_{low}}{\sqrt3\cdot Z_\Sigma}\end{gathered}`,'הקצוות שייכים לאותו מקור.')
+link(reform25+2,'b budget minimum',6,percent25,'מפל באחוזים מתוך מתח ההזנה.')
+link(reform25+2,'rx c resistance root z abs',13,lineZ25,'מכפילים את האורך ביחידות המתאימות לכל נתון.')
+link(reform25+2,'drop active inductive units factor ps qs solve plug cutA cutB cutC sizeD critical subStart sub cancel end',7,volt25,'שורה תלת־מופעית לפי הספקי קטעים. הסימן הקיבולי כבר בתוך Q.')
+link(reform25+2,'steady',11,r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,'זוהי שורת הקצר התלת־מופעי במתח נקוב. לחישוב המרבי עוברים לשורה הבאה.')
+link(reform25+2,'max coefficient plugCurrent amps',11,max25,'עכבת הקצר היא גודל העכבה השקולה לשתי הדרכים במקביל.')
 link(reform25+3,'source angle first second third',6,angle25,'עבור הספק פעיל נתון מחלקים סינוס בקוסינוס ומקבלים טנגנס.')
 link(reform25+3,'r rt',12,rt,'הספק נחושת בוואט, מתח משני בוולט והספק נקוב בוולט־אמפר.')
 link(reform25+3,'z zt',12,zt,'הערך 7.5 הוא באחוזים ולכן מחלקים במאה.')
