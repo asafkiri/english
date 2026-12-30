@@ -1,19 +1,6 @@
 import {cue as r,board,cards} from './summer-b-board.mjs';
 import {line,box,path,text,arrow,dot,lerp,lens,highlight,sky,pale,mint,gold,pink,dim} from './board.mjs';
 export {sections} from './summer-b-board.mjs';
-// An open tab can load these cues after a deployment while its app.js still
-// points at the previous cut. Keep the origin and query of the published URL.
-const recordingHash='edf1653d82a2086c6ba3468d871d81f6af99a97f7b0cf11a3f79749bcfb628d4';
-export function tools(panel,audio){
- const src=new URL(audio.src);
- const file=/\/audio\/exams\/2026-summer-b-4\.([a-f0-9]{64})\.m4a$/;
- const hash=src.pathname.match(file)?.[1];
- if(!hash||hash===recordingHash)return;
- const playing=!audio.paused;
- src.pathname=src.pathname.replace(hash,recordingHash);
- audio.src=src.href;
- if(playing)audio.play().catch(()=>{}); // A browser may require a new tap.
-}
 export const sizes=[[1021,1366]];
 const shortImpedance={r:2.1,x:8.307504};
 const areas={intro:[99,65,899,35],table:[22,120,900,401],g:[22,229,898,85],t1:[22,312,898,104],t3:[22,413,898,55],line:[22,468,898,51],diagram:[35,582,900,350],sw:[696,638,100,88],C:[373,711,186,60],D:[371,839,213,58],a:[268,1024,731,80],b:[338,1108,659,112],c:[109,1227,890,33],d:[104,1268,896,81]};

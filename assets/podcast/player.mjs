@@ -1,4 +1,6 @@
 import {createWindow} from '../formula-window.mjs?v=2';
+import {pairRecording} from './recording.mjs';
+export {pairedSource} from './recording.mjs';
 // One media clock, including on seek, playback-rate changes and tab restoration.
 const tracks = {
   theory01: () => import('./theory01.mjs?v=voice2'),
@@ -7,7 +9,7 @@ const tracks = {
   theory04: () => import('./theory04.mjs?v=voice2'),
   theory05: () => import('./theory05.mjs'),
   capacitors05: () => import('./capacitors05.mjs'),
-  theory06: () => import('./theory06.mjs?v=voice2'),
+  theory06: () => import('./theory06.mjs?v=audio3'),
   theory07: () => import('./theory07.mjs?v=it4'),
   theory08: () => import('./theory08.mjs?v=voice2'),
   theory09: () => import('./theory09.mjs'),
@@ -15,7 +17,7 @@ const tracks = {
   bus09: () => import('./bus09.mjs?v=2'),
   office09: () => import('./office09.mjs'),
   panels09: () => import('./panels09.mjs?v=panels3'),
-  station: () => import('./station.mjs?v=4').then(m => m.station()),
+  station: () => import('./station.mjs?v=4').then(m => ({...m.station(), recording:m.recording})),
   lighting: () => import('./lighting.mjs?v=shop26b'),
   protection: () => import('./protection.mjs'),
   powerfactor: () => import('./powerfactor.mjs'),
@@ -46,7 +48,7 @@ const drawings = {
 export async function timeline(name) {
   if (name === 'capacitors05') {
     const [track,review] = await Promise.all([tracks[name](),timeline('factorreview')]);
-    return track.exercise(review);
+    return {...track.exercise(review), recording:track.recording};
   }
   if (/^theory\d+$/.test(name)) return { ...await tracks[name](), isTheory:true };
   if (['origin', 'design', 'physics'].includes(name)) {
@@ -176,6 +178,8 @@ export function mount(panel, audio, track, label, initiallyWide = false, isolate
   chapters.forEach(([start, topic]) => menu.add(new Option(timestamp(start) + ' · ' + topic, start)));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController();
+  // A class may be opened by a tab that still runs an earlier app.js.
+  if (track.recording) pairRecording(track.recording)(panel, audio);
   track.tools?.(panel, audio, events.signal, isolateNumbers);
   const on = (el, type, call) => el.addEventListener(type, call, { signal: events.signal });
   const original = get('original'), booklet = get('booklet'), proofButton = get('proof');

@@ -1,5 +1,4 @@
 import test from 'node:test';
-import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import katex from '../assets/katex/katex.min.js';
@@ -356,26 +355,12 @@ test('Summer B Q2 · original lighting and phase equations stay above the substi
  assert.equal(lessons.find(l=>l.id===id).revision,2);
 });
 
-test('Summer B Q4 · an old audio map cannot pair the previous recording with the new cues',async()=>{
+test('Summer B Q4 · the section and caption switch together when seeking across K2',async()=>{
  const id='2026-summer-b-4';
  const {guide}=await import('../assets/podcast/s26/lesson.mjs');
  const {locate}=await import('../assets/podcast/player.mjs');
  const card={querySelector(){return this},querySelectorAll(){return []}};
  const track=await guide(card,4,'b','summer',2026,id);
- const hash=createHash('sha256').update(read('audio/exams/'+id+'.m4a')).digest('hex');
- const old='f62e6fb5a44864528d55c8925273842fbb02c2fa8130e57ceeb766610ca486bf';
- const url='https://audio.example.com/audio/exams/'+id+'.'+hash+'.m4a?v=2';
- for(const paused of [true,false]){
-  let plays=0,writes=0,current=url.replace(hash,old);
-  const audio={paused,get src(){return current},set src(value){current=value;writes++},async play(){plays++}};
-  track.tools(null,audio);
-  assert.equal(current,url);
-  assert.equal(plays,paused?0:1);
-  for(current of [url,url.replace('.'+hash,''),url.replace(id,'2026-summer-b-3').replace(hash,old)]){
-   track.tools(null,audio);
-   assert.equal(writes,1,'leave current, local and other recordings alone');
-  }
- }
  for(const time of [528.963,528.962,530,523,538,528.963]){
   const c=time>=528.963;
   assert.equal(track.sections[locate(track.sections,time)][1],c?'ג׳':'ב׳');

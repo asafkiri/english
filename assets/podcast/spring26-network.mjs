@@ -2,7 +2,9 @@ import {playbackControls} from './playback.mjs?v=1';
 import {workedStep,workedHelp} from './worked-step.mjs';
 import {workedLines} from '../fault-work.mjs?v=6';
 import {openQuestion} from '../private-question.mjs?v=4';
-import {locate} from './player.mjs?v=12';
+import {locate} from './player.mjs?v=audio3';
+import {pairRecording} from './recording.mjs';
+const recording = null; // Pinned alongside the script by the Pages build.
 
 const sections=[[0,'פתיחה'],[175,'א׳'],[590,'ב׳'],[764,'ג׳'],[902,'סיכום']];
 // Stable drawing IDs, titles, captions, inclusive bank line ranges and booklet pages.
@@ -318,7 +320,7 @@ export function networkLesson(card){
  for(const n of 'BCDGH')volts[n]=result('\\begin{aligned}U_'+n+'&','\\mathrm V\\end{aligned}');
  const losses=['CG','GH','CGH'].map(n=>Number(result('\\Delta P_{'+n+'}\\approx','\\mathrm W')));
  const src=card.querySelector('.bank-page img').src;
- return {sections:sections.map(([s,h])=>[at(s),h]),chapters:script.map(([s,h])=>[at(s),h]),
+ return {recording, tools:pairRecording(recording), sections:sections.map(([s,h])=>[at(s),h]),chapters:script.map(([s,h])=>[at(s),h]),
  cues:script.map(([s,h,d,f,page])=>[at(s),'network26',s,h,d,f,page?{page}:null]),
  formulaHelp:workedHelp(card,lines),
  lessonFormula(f){
