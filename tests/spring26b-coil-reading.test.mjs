@@ -30,12 +30,12 @@ test('Spring B Q2 · the reading board and full question use the same page and h
     vectors:[1053,701],quantities:[820,701],condition:[175,701],pros:[1210,765],cons:[1053,765],earthing:[231,765]
   };
   for(const [time,expected] of [
-    [1,['title']],[69,['neutral']],[90,['volts']],[93,['power']],[95,['frequency']],
-    [101,['resistance']],[105,['reactance']],[108,['capacitance']],
-    [161,['R']],[163,['S']],[165,['T']],
-    [186,['length']],[198,['meter','var']],[204,['open']],[212,['meter','var']],
-    [392,['fault']],[396,['current']],[400,['coil']],[402,['percent']],
-    [666,['vectors','quantities']],[669,['condition']],[897,['pros','cons']],[900,['earthing']]
+    [1,['title']],[66.57,['neutral']],[82.92,['volts']],[85.92,['power']],[87.92,['frequency']],
+    [93.92,['resistance']],[97.92,['reactance']],[100.92,['capacitance']],
+    [153.92,['R']],[155.92,['S']],[157.92,['T']],
+    [178.92,['length']],[190.92,['meter','var']],[196.92,['open']],[204.92,['meter','var']],
+    [384.92,['fault']],[388.92,['current']],[392.92,['coil']],[394.92,['percent']],
+    [657.13,['vectors','quantities']],[660.13,['condition']],[860.883,['pros','cons']],[863.883,['earthing']]
   ]){
     const [,id]=at(time),[[page,mark]]=marks(id);
     assert.equal(page,0);
@@ -83,10 +83,10 @@ function visible([,id,title,caption,f=''],elapsed){
 }
 test('Spring B Q2 · seeking to the calculation does not skip to the answer',()=>{
   for(const [from,reveal,value] of [
-    [248,288.42,/18\.04/],[297,362.74,/20\.72/],[362.74,375.06,/4\.144/],
-    [460.2,472.48,/18\.0422/],[456,478.78,/54\.1[23]/],[486.14,490.60,/110%/],
-    [487,499.28,/59\.5[34]/],[507,550.12,/0\.74/],
-    [560.24,622.93,/5\.41/],[681,746.82,/\b24\b/],[758,766.60,/31\.25/]
+    [240.92,281.34,/18\.04/],[289.92,355.66,/20\.72/],[355.66,367.98,/4\.144/],
+    [453.12,465.4,/18\.0422/],[448.92,471.7,/54\.1[23]/],[479.06,483.52,/110%/],
+    [479.92,492.2,/59\.5[34]/],[499.92,541.25,/0\.74/],
+    [551.37,614.06,/5\.41/],[672.13,734.45,/\b24\b/],[745.63,754.23,/31\.25/]
   ]){
     const result=at(reveal);
     assert.equal(result[0],reveal);
@@ -100,10 +100,51 @@ test('Spring B Q2 · seeking to the calculation does not skip to the answer',()=
 });
 
 test('Spring B Q2 · the summary moves from vectors to pros and cons when narrated',()=>{
-  assert.equal(at(1028.02)[1],1021);
-  const step=at(1028.03);
-  assert.equal(step[0],1028.03);
+  assert.equal(at(969.062)[1],1021);
+  const step=at(969.063);
+  assert.equal(step[0],969.063);
   assert.match(art(step[1]),/יתרונות וחסרונות/);
   assert.match(art(step[1]),/כיבוי קשת/);
   assert.match(art(step[1]),/איתור/);
+});
+
+test('Spring B Q2 · use the full February equations before the workings for all 4 parts',async()=>{
+  const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+  const {originalLines}=await import('../assets/podcast/s26/coil.mjs');
+  const pages={0:23,7:23,8:3,15:23,25:3,30:22,34:22,39:22,60:3,67:3,73:22};
+  const covered=new Set();
+  assert.equal(lines.length,86);
+  assert.equal(rows.length,128);
+  assert.deepEqual([...originalLines],Object.keys(pages).map(Number));
+  for(const [,id,,,range,page] of rows){
+    const ref=bookletStep('2026-spring-b-2',id);
+    if(ref){
+      assert.equal(ref.page,+page,id);
+      assert.equal(pages[lines.indexOf(ref.tex)],ref.page,id);
+    }
+    if(!range)continue;
+    assert.match(range,/^\d+(:\d+)?$/,String(id));
+    const [first,last=first]=range.split(':').map(Number);
+    if(originalLines.has(first))assert.equal(lines[first],ref?.tex,id);
+    assert.ok(first<=last&&last<lines.length);
+    for(let i=first;i<=last;i++)covered.add(i);
+  }
+  assert.deepEqual([...covered].sort((a,b)=>a-b),lines.map((_,i)=>i));
+  for(const id of [507,521,531,535,540,550,641,1014])
+    assert.equal(bookletStep('2026-spring-b-2',id).tex,String.raw`L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}`);
+});
+
+test('Spring B Q2 · solve the printed line formula and close the current polygon at earth',()=>{
+  const U=24000,w=2*Math.PI*50,I=750000/(Math.sqrt(3)*U);
+  const length=I/((U/Math.sqrt(3))*.2*w*1e-6);
+  const healthy=Math.sqrt(3)*I,coil=1.1*3*I;
+  assert.equal(length.toFixed(6),'20.723300');
+  assert.equal((length*.2).toFixed(5),'4.14466');
+  assert.equal((U/Math.sqrt(3)/(w*coil)).toFixed(6),'0.740794');
+  assert.equal(healthy.toFixed(2),'31.25');
+  const rad=x=>Math.PI*x/180;
+  const component=fn=>-(healthy*(fn(rad(150))+fn(rad(90)))+coil*fn(rad(-60)));
+  const x=component(Math.cos),y=component(Math.sin);
+  assert.equal(Math.hypot(x,y).toFixed(6),'5.412659');
+  assert.equal(Math.round(Math.atan2(y,x)*180/Math.PI),120);
 });
