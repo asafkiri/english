@@ -15,7 +15,7 @@ import * as mixed from '../assets/podcast/s26/mixed-summer-b.mjs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const bank=JSON.parse(read('content/exams/2026/summer-b.json'));
 const lessons=JSON.parse(read('content/catalog.json')).examLessons;
-for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,1016.920],[4,short,816.019],[5,payback,1255.178],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
+for(const [n,track,duration] of [[1,pi,977.815],[2,hall,1440.217],[3,ring,1016.920],[4,short,816.019],[5,payback,1133.97],[6,feeders,707.975],[7,earthing,1099.766],[8,mixed,924.247]]){
  test('Summer B 2026 · recorded walkthrough '+n,()=>{
   const {rows,sections,notes,quizzes,marks,sizes,draw}=track;
   const {original,solution}=bank[n-1];
@@ -85,11 +85,11 @@ test('ring reversal and signed instantaneous current remain synced with their na
 
 test('Summer B Q5–6 maintain the distinctions emphasized by the recording',()=>{
  const at=(track,t)=>track.rows.findLast(row=>row[0]<=t);
- assert.equal(at(payback,313)[1],'tvcalc');
- assert.equal(at(payback,409)[1],'lossTotal');
+ assert.equal(at(payback,305.616)[1],'tvcalc');
+ assert.equal(at(payback,401.616)[1],'lossTotal');
  assert.match(payback.draw('lossTotal',60,[],{}),/25%/);
- assert.equal(at(payback,877)[4],'27');
- assert.equal(at(payback,1150)[4],'37:39');
+ assert.equal(at(payback,815.153)[4],'60');
+ assert.equal(at(payback,1049.32)[4],'89:90');
  assert.match(feeders.draw('three',60,[],{}),/0.79/);
  assert.match(feeders.draw('regroup',60,[],{}),/0.75/);
  assert.equal(at(feeders,467)[1],'voltage');
@@ -199,4 +199,38 @@ test('Summer B Q3 · narrated substitutions stay tied to the booklet and the cor
  assert.doesNotMatch(ring.draw(at(114)[1],60,[],{}),/stroke-dashoffset/);
  assert.doesNotMatch(ring.draw(at(891)[1],60,[],{}),/rotate\(180\)/);
  assert.match(ring.draw(at(898)[1],60,[],{}),/rotate\(180\)/);
+});
+
+test('Summer B Q5 · full February 2026 formulas precede the direct substitutions in both views',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const id='2026-summer-b-5';
+ const lines=[...bank[4].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+ const printed=new Set();
+ for(const [,phase,,,formula,page] of payback.rows){
+  if(!formula)continue;
+  const reference=bookletStep(id,phase);
+  assert.equal(reference.page,Number(page),phase);
+  const start=Number(formula.split(':')[0]);
+  const original=lines.indexOf(reference.tex);
+  assert.ok(payback.originalLines.has(original),phase);
+  if(payback.originalLines.has(start))assert.equal(start,original,phase);
+  printed.add(original);
+ }
+ assert.deepEqual(printed,payback.originalLines);
+ assert.equal(lines[0],String.raw`W_{ya}=\sum P_i\cdot t_i`);
+ assert.equal(lines[6],String.raw`T_V=\frac{W_{ya}}{P_{\max}}`);
+ assert.equal(lines[11],String.raw`T_{\max}=\frac{\sum I_i^2\cdot t_i}{I_{\max}^2}=\frac{\sum S_i^2\cdot t_i}{S_{\max}^2}`);
+ for(const [i,pow] of [[9,''],[12,'^2']]){
+  for(const [current,hours] of [[200,2000],[170,1000],[140,2500],[100,3260]]){
+   assert.ok(lines[i].includes(current+pow+'\\cdot'+hours));
+  }
+  assert.ok(lines[i].endsWith('{200'+pow+'}'));
+ }
+ assert.match(lines[19],/0\.200\}\{70/);
+ assert.ok(lines[42].includes(String.raw`\frac{10}{100}\cdot1`));
+ assert.match(lines[60],/sqrt/);
+ assert.match(lines[68],/0\.936/);
+ assert.match(lines[90],/0\.911/);
+ assert.match(bank[4].solution,/המתח השלוב חסר/);
+ assert.match(bank[4].solution,/אופן המיתוג לא צוין/);
 });
