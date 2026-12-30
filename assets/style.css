@@ -2056,6 +2056,13 @@ html:has(.origin-dialog[open]) { overflow: hidden; }
 .formula-open:focus-visible, .formula-bar button:focus-visible { outline: 2px solid var(--blue); border-radius: 8px; }
 @container (max-width: 34rem) {
   .worked-wide > .formula-row:first-child .formula-trigger .katex { font-size: min(1.28rem, 5cqi); }
+  /* Linked steps have less space than plain formulas because of the proof button. */
+  .worked-substitution[data-fit-steps]:not(:has(.worked-zoom input:checked)) .formula-trigger .katex-display > .katex {
+    font-size: min(1.28rem, 4.55cqi);
+  }
+  .worked-substitution[data-fit-steps]:has(.worked-zoom input:checked) .formula-trigger .katex-display > .katex {
+    font-size: 1.35rem;
+  }
   .worked-substitution > .formula-row + .tex-block .katex { font-size: min(1.28rem, var(--fit, 3.88cqi)); }
   .worked-substitution:has(.worked-zoom input:checked) > .formula-row + .tex-block .katex,
   .worked-wide:has(.worked-zoom input:checked) > .formula-row:first-child .formula-trigger .katex { font-size: 1.35rem; }
@@ -2873,25 +2880,25 @@ html.pod-open, .pod-open body { overflow:hidden }
 
 /* Allow full transformer and road lighting equations to wrap until the reader selects zoom. */
 @container (max-width: 34rem) {
-  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths], [data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2]) .worked-substitution .formula-trigger .katex {
+  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths], [data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2], [data-motors-b4]) .worked-substitution .formula-trigger .katex {
     font-size: clamp(.9rem, 5cqi, 1.24rem);
   }
-  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths], [data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2]) .worked-substitution:has(.worked-zoom input:checked) .formula-trigger .katex {
+  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths], [data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2], [data-motors-b4]) .worked-substitution:has(.worked-zoom input:checked) .formula-trigger .katex {
     font-size: 1.35rem;
   }
-  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths], [data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2]) .worked-substitution:not(:has(.worked-zoom input:checked)) .formula-trigger .katex-display > .katex > .katex-html {
+  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths], [data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2], [data-motors-b4]) .worked-substitution:not(:has(.worked-zoom input:checked)) .formula-trigger .katex-display > .katex > .katex-html {
     width: fit-content;
     max-width: 100%;
     white-space: normal;
   }
 }
 @media print {
-  .worked-example:has([data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2]) .formula-row { margin-block: .45rem; }
-  .worked-example:has([data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2]) .katex-display { margin-block: .2em; }
-  .worked-example:has([data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2]) .worked-result { display: inline-block; width: 100%; }
+  .worked-example:has([data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2], [data-motors-b4]) .formula-row { margin-block: .45rem; }
+  .worked-example:has([data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2], [data-motors-b4]) .katex-display { margin-block: .2em; }
+  .worked-example:has([data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2], [data-motors-b4]) .worked-result { display: inline-block; width: 100%; }
 
-  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths], [data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2]) :is(.worked-substitution, .worked-result, figure) { break-inside: avoid; }
-  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths], [data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2]) :is(h4, .worked-ref) { break-after: avoid; }
+  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths], [data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2], [data-motors-b4]) :is(.worked-substitution, .worked-result, figure) { break-inside: avoid; }
+  .worked-example:has([data-tap-comparison], [data-road-circuits], [data-generator-paths], [data-tie-current], [data-short-a6], [data-panels3], [data-coil-a4], [data-coil-b2], [data-star-a1], [data-line-a3], [data-line-b1], [data-dual-a2], [data-motors-b4]) :is(h4, .worked-ref) { break-after: avoid; }
 }
 
 .dual-a2-print { display: none; }

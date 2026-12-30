@@ -1,11 +1,12 @@
 import {mint,sky,gold,pink,pale,dim,lerp,text,dot,path,line,box,arrow,flow,bars,lens,highlight} from './board.mjs';
-import rows from './times4.mjs?v=booklet2';
+import rows from './times4.mjs?v=motor26';
 export {rows};
+export const originalLines=new Set([2]);
 export const sections=[[0,'פתיחה'],[104,'א׳'],[394,'ב׳'],[625,'ג׳'],[831,'ד׳'],[927,'סיכום']];
 export const sizes=[[670,843],[670,815]];
 export function marks(s){
  if(s===96||s>=755&&s<808){
-  const x=s>=790?310:327;
+  const x=327; // The horizontal axis is I / Ir, including when In is discussed.
   return [[1,(s<765?highlight([83,110,506,635]):'')+(s>=765?line(x,744,x,345,'#cd6900',3)+line(104,411,582,411,'#007962',3,'stroke-dasharray="6 3"'):'')+(s>=780?highlight([334,540,179,42]):'')]];
  }
  const r=s<25?[186,460,173,72]:s<57?[280,528,148,62]:s<67?[235,583,204,29]:s<96?[261,600,54,239]:s<264?[222,52,439,33]:s<284?[285,408,80,36]:s<394?[260,600,53,235]:s<625?[6,85,656,51]:s<710?[131,130,530,25]:s<831?[181,461,248,130]:[254,529,156,224];
@@ -27,8 +28,26 @@ function selectivity(s,t){
  const band=(x,y,c,id)=>path('M'+x+' '+y+'q35 138 177 165h136',c,32)+text(x+140,y+98,id,c);
  return path('M84 39V365H668',sky)+text(55,48,'t')+text(660,402,'I')+
  (s>=875?band(136,146,mint,'CB1'):'')+(s>=880?band(294,41,gold,'CB0'):'')+
- (s>=887?line(391,364,391,365-320*lerp(t),pale,4,'stroke-dasharray="9 6"')+text(391,401,'Iₖ'):'')+
- (s>=898?dot(391,295,pink)+dot(391,205,pink)+arrow(391,289,391,214,pink,t)+text(543,273,'Δt > 0',pink):'')+text(560,47,'עקרוני בלבד',sky,24);
+ (s>=887?line(415,364,415,365-320*lerp(t),pale,4,'stroke-dasharray="9 6"')+text(415,401,'Iₖ'):'')+
+ (s>=898?dot(415,310,pink)+dot(415,204,pink)+arrow(415,304,415,210,pink,t)+text(543,273,'Δt > 0',pink):'')+text(560,47,'עקרוני בלבד',sky,24);
+}
+function motor(s,t){
+ const fraction=arrow(360,103,360,154,sky,t)+text(360,73,'P in = 32 000 ÷ 0.84',sky,35)+
+  box(60,166,600,80,'#18354b',sky)+text(360,220,'38 095.24 W',sky,39)+
+  line(56,265,664,265,pale,4)+text(360,313,'√3   ×   400   ×   0.81',mint,37);
+ if(s===208)return fraction+text(360,399,'מתח שלוב ומקדם הספק במכנה',gold,29);
+ const steps=['32 000 ÷ 0.84','÷ ( √3 × 400 × 0.81 )','= 67.88 A'];
+ return fraction+text(360,397,steps[s===241?2:t<7?0:t<20?1:2],gold,36);
+}
+function mainChecks(s,t){
+ const checks=[['Ib','203.65 A',203.65,pink],['Ir','200 A',200,gold]];
+ if(s>=698&&s<710)checks.push(['Iz′ · L0','243.1 A',243.1,mint]);
+ if(s===702||s===705)return bars([
+  ['Ib > Ir','203.65 > 200 A',203.65,pink],
+  ['I₂ = 1.3 × Ir','260 A',260,sky],
+  ['1.45 × Iz′',s===705?'352.495 A':'1.45 × 243.1 A',352.495,mint]
+ ],t,360);
+ return bars([...checks,['In','250 A',250,sky]],t,250);
 }
 export function draw(s,t,images){
  if(s===96||s>=755&&s<808)return lens(images[1],670,815,s<765?[10,89,600,720]:[14,320,560,491],marks(s)[0][1]);
@@ -38,8 +57,9 @@ export function draw(s,t,images){
  if(s<104||s>=808&&s<864||s>=963)return panel(s,t);
  if(s>=864&&s<927)return selectivity(s,t);
  if(s>=145&&s<=193)return text(360,48,'מאזן ההספק במנוע',gold)+arrow(32,198,268,198,sky,t,0,26)+box(273,133,167,129,'#18354b',pale)+text(356,210,'84%')+arrow(442,198,685,198,mint,t,.4,22)+arrow(356,263,356,360,pink,t,.6,6)+text(141,145,s<181?'P in':'38.10 kW',sky)+text(562,145,'32 kW',mint)+text(360,405,s<181?'הפסדים':'6.10 kW',pink);
+ if(s===208||s===220||s===241)return motor(s,t);
  if(s<394||s===927){
- if(s>=324||s===927)return bars([['Motor','67.88 A',68,sky],['CB1','80 A',80,mint],['Start','441.24 A',441,gold],...(s>=353?[[ 'D80 · example','800 A',800,pink]]:[])],t,s>=353?800:460);
+ if(s>=324||s===927)return bars([['Motor','67.88 A',68,sky],['CB1','80 A',80,mint],['Start','441.24 A',441,gold],...(s>=353&&s<394?[[ 'D80 · example','800 A',800,pink]]:[])],t,s>=353?800:460);
  return s<249?lens(images[0],670,843,[196,24,474,110],highlight([223,56,433,29])):bars([['Ib','67.88 A',67.88,sky],['CB1','80 A',80,gold],['Motor · Ir','≈ 68 A',68,mint]],t,85);
  }
  if(s<424||s===459||s===471||s===483){
@@ -65,6 +85,8 @@ export function draw(s,t,images){
  return bars([['16 mm²','96 A → 66.91 A',66.91,pink],['In','80 A',80,gold],...(s>=560?[['25 mm²','122 A → 85.03 A',85.03,mint]]:[])],t,100);
  }
  if(s===638)return lens(images[0],670,843,[13,235,650,137],highlight([249,274,49,25]));
- if(s<710||s===954)return bars([['3 × Ib','203.65 A',203.65,pink],['Ir','200 A',200,gold],['In','250 A',250,sky],...(s>=690&&s<710?[['Iz′ · L0','243.1 A',243.1,mint]]:[])],t,250);
- return s<731?lens(images[0],670,843,[115,438,376,212],marks(s)[0][1]):bars([['(kS / Ik)²','46.14 s',46.14,sky],['t max','5 s',5,gold]],t,47);
+ if(s<710||s===954)return mainChecks(s,t);
+ if(s<731)return lens(images[0],670,843,[115,438,376,212],marks(s)[0][1]);
+ if(s===731)return text(360,78,'k × S',sky,38)+text(360,143,'143 × 95',sky,45)+line(166,185,554,185,pale,4)+text(360,252,'2 000',mint,45)+arrow(360,276,360,334,gold,t)+text(360,398,'(6.7925)²',gold,40);
+ return bars([['(kS / Ik)²','46.14 s',46.14,sky],...(s>=746?[['t max','5 s',5,gold]]:[])],t,47);
 }

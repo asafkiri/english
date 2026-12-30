@@ -141,3 +141,20 @@ test('Spring A Q8: move to protective separation after eliminating options 3 and
   assert.equal(at(law,216).id,'dc-rule');
   assert.equal(at(law,234).id,'dc-corrosion');
 });
+
+test('Spring A Q8 uses the booklet for the thermal relationship and regulation 10 for insulated cable',()=>{
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/spring-a.json',import.meta.url)))[7];
+  const lines=Array.from(solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+  const original=bookletStep('2026-spring-a-8','thermal');
+  assert.equal(original.page,14);
+  assert.equal(lines[at(law,763).formula],original.tex);
+  assert.match(solution,/עמ׳ 14.*פסי צבירה.*תקנה 10\(א\).*375–376/);
+  assert.match(lines[2],/I_\{k,\\min\}/);
+  assert.equal(at(law,770).formula,'2:3');
+  assert.match(lines[at(law,797).formula],/5000.*76/);
+  for(const [time,value] of [[839,/2\.09/],[860,/3\.33/],[1034,/max\(25,70,35,25\)/]]){
+    assert.match(lines[at(law,time).formula],value);
+  }
+  assert.match(at(law,844).caption,/תיקון|דיוק/);
+  assert.doesNotMatch(at(law,990).paused,/N = 70|max\(/);
+});

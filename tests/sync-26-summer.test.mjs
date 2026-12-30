@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from "node:fs";
+import {bookletStep} from "../assets/podcast/booklet-steps.mjs";
 import {locate} from '../assets/podcast/player.mjs';
 import * as protection from '../assets/podcast/s26/earthing-summer-b.mjs';
 import * as regulations from '../assets/podcast/s26/regulations-summer-a.mjs';
@@ -37,4 +39,25 @@ test('Summer 2026 A8 ties the six section tabs, tap changer and recap to the rec
     [1232.2,'ask-f'], [1265,'tap'], [1290,'ratio'], [1317,'selection'],
     [1328,'ans-f'], [1336,'ans-f'], [1337,'summary'], [1350,'summary']
   ]);
+});
+
+test('Summer 2026 A8 corrects the installation definition and derives the tap from page 21 before calculation',()=>{
+  check(regulations, [
+    [692,'definition'],[754,'concealed'],[767,'visible'],[966,'example'],
+    [981,'opposite'],[994,'residual'],[1000,'residual-result'],
+    [1296,'ratio'],[1302,'divide'],[1310,'calculate'],[1317,'selection']
+  ]);
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2026/summer-a.json',import.meta.url)))[7];
+  const lines=Array.from(solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+  assert.match(solution,/התקנה חשיפה.*סמויה.*לחשוף.*התקנה גלויה.*עמ׳ 241/);
+  const original=bookletStep('2026-summer-a-8','ratio');
+  assert.equal(original.page,21);
+  assert.equal(lines[1],original.tex);
+  assert.match(lines[2],/22000.*400.*U_A.*410/);
+  assert.match(lines[3],/tap,new.*400.*U_A.*400/);
+  assert.match(lines[6],/22000.*410.*400/);
+  assert.match(lines[7],/22550/);
+  assert.match(lines[8],/410.*22000.*22550.*400/);
+  for(const id of ['ratio','divide','calculate'])assert.doesNotMatch(regulations.draw(id,60,[]),/22,550|4–6/);
+  assert.match(regulations.draw('selection',60,[]),/4–6/);
 });

@@ -7,10 +7,18 @@ export function addSummerB26Networks({add, book, card, step, more}) {
     '<text direction="ltr" x="24" y="66">Vₛ</text><text direction="ltr" x="297" y="66">Vᵣ</text><text direction="ltr" x="103" y="94">C/2</text><text direction="ltr" x="217" y="94">C/2</text><text direction="ltr" x="160" y="148">N</text></svg>';
 
   add([
+    [1, r`R_l=r_0\cdot l`],
     [1, r`R=r_0\ell=0.234\cdot75=17.55\ \Omega`],
+    [1, r`X_l=x_0\cdot l`],
     [1, r`X=x_0\ell=0.4\cdot75=30\ \Omega`],
+    [1, r`Z_l=R_l+jX_l`],
     [1, r`Z=17.55+j30\ \Omega`]
   ], card(book + '13 ו־23 · עכבת מוליך ומודל π; נתוני קו משאלה 1',
+    step('מציבים את הנתונים ליחידת אורך',
+      'שלוש השורות בעמ׳ 13 מתייחסות למוליך אחד. בעמ׳ 23 רואים את מקומו במודל π.',
+      r`R_l=r_0\cdot l`,
+      r`X_l=x_0\cdot l`,
+      r`Z_l=R_l+jX_l`) +
     step('כל קילומטר מוסיף עכבה בטור',
       'הנתונים r₀ ו־x₀ הם התנגדות והיגב השראי של מוליך אחד לקילומטר. באותו זרם מפלי המתח של הקטעים מצטרפים. לכן כופלים כל נתון באורך הקו בקילומטרים.',
       r`R=r_0\ell`,
@@ -39,10 +47,19 @@ export function addSummerB26Networks({add, book, card, step, more}) {
       r`C_h=0.3\cdot10^{-6}\,\mathrm F`)));
 
   add([
+    [1, r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`],
+    [1, r`C_h=\frac{C_0\cdot10^{-6}\cdot L}2,\quad\omega=2\pi f`],
+    [1, r`\underline I_C=j\omega C_h\underline V,\quad Y_h=\frac{\underline I_C}{\underline V}`],
     [1, r`Y_h=j2\pi fC_h`],
     [1, r`=j2\pi\cdot50\cdot0.3\cdot10^{-6}`],
+    [1, r`=j0.000094248\ \mathrm S`],
     [1, r`Z_h=1/Y_h\approx-j10610\ \Omega`]
-  ], card(book + '22–23 · זרם קיבולי וקיבול קו; הגדרת מתירות ועכבה',
+  ], card(book + '23 · זרם קיבולי וקיבול קו; הגדרת מתירות ועכבה',
+    step('מגודל זרם הטעינה לזרם מרוכב',
+      'מחליפים את המתח השלוב חלקי שורש שלוש במתח המופע המקומי ואת קיבול הקו במחציתו לכל קצה.',
+      r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,
+      r`C_h=\frac{C_0\cdot10^{-6}\cdot L}2,\quad\omega=2\pi f`,
+      r`\underline I_C=j\omega C_h\underline V,\quad Y_h=\frac{\underline I_C}{\underline V}`) +
     step('מתח משתנה יוצר זרם בקבל',
       'בקבל הקשר בזמן הוא זרם שווה קיבול כפול קצב שינוי המתח. במצב סינוסי הנגזרת שקולה לכפל ב־jω. לכן זרם הקבל מקדים את המתח עליו בתשעים מעלות.',
       r`i_C(t)=C_h\frac{dv(t)}{dt}`,
@@ -59,8 +76,14 @@ export function addSummerB26Networks({add, book, card, step, more}) {
       r`\underline Z_h=\frac1{\underline Y_h}=-\frac{j}{2\pi fC_h}`,
       r`\underline Z_h\approx-j10610.33\,\Omega`)));
 
-  add([[1, r`V_R=155000/\sqrt3=89489.29\mathopen{\angle}\underline{\quad 0^\circ\,}\ \mathrm V`]],
-    card(book + '3 · קשר בין מתח שלוב למתח מופע; בחירת הייחוס בשאלה 1',
+  add([
+    [1, r`U_{line}=\sqrt3\cdot U_{ph}`],
+    [1, r`|V_R|=\frac{U_R}{\sqrt3}`],
+    [1, r`V_R=155000/\sqrt3=89489.29\mathopen{\angle}\underline{\quad 0^\circ\,}\ \mathrm V`]
+  ], card(book + '3 · קשר בין מתח שלוב למתח מופע; בחירת הייחוס בשאלה 1',
+    step('הקשר במערכת מאוזנת',
+      'הנוסחה בעמ׳ 3 קושרת את גדלי המתחים. כשבוחרים ייחוס חדש שומרים על הפרשי הזוויות.',
+      r`U_{line}=\sqrt3\cdot U_{ph}`) +
       step('מפרידים בין שני סוגי מתח',
         '155 קילו־וולט נתונים בין שני מוליכי מופע. מעגל π שצויר מתאר מופע אחד כלפי האפס, ולכן צריך את מתח המופע. במערכת מאוזנת גודל המתח השלוב הוא שורש שלוש פעמים גודל מתח המופע.',
         r`U_R=\sqrt3\,|V_R|`,
@@ -70,8 +93,14 @@ export function addSummerB26Networks({add, book, card, step, more}) {
         'הפתרון בוחר את מתח המופע בקבלה כייחוס בזווית אפס. כל שאר הזוויות בחישוב נמדדות ממנו. זו בחירת ציר שאינה משנה את הגדלים.',
         r`\underline V_R=89489.2917\angle0^\circ\,\mathrm V`)));
 
-  add([[1, r`\lvert I_R\rvert=\frac{\textcolor{#1d4e89}{S_R}}{\sqrt3\,\textcolor{#087066}{U_R}}=\frac{\textcolor{#1d4e89}{65\cdot10^6}}{\sqrt3\cdot\textcolor{#087066}{155000}}`]],
-    card(book + '3 ו־6 · הספק מדומה תלת־מופעי מאוזן',
+  add([
+    [1, r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`],
+    [1, r`\lvert I_R\rvert=\frac{\textcolor{#1d4e89}{S_R}}{\sqrt3\,\textcolor{#087066}{U_R}}=\frac{\textcolor{#1d4e89}{65\cdot10^6}}{\sqrt3\cdot\textcolor{#087066}{155000}}`],
+    [1, r`=242.115\ \mathrm A`]
+  ], card(book + '20 ו־6 · הספק מדומה תלת־מופעי מאוזן',
+    step('בוחרים את השוויון המתאים בעמ׳ 20',
+      'ההספק המדומה נתון, ולכן משתמשים בביטוי הימני ישירות.',
+      r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`) +
       step('מתחילים מההספק של שלושת המופעים',
         'בכל מופע ההספק המדומה בגודל הוא מתח המופע כפול הזרם. שלושת המופעים שווים, ולכן הסכום הוא שלוש פעמים אותה מכפלה.',
         r`S_R=3|V_R||I_R|`,
@@ -83,8 +112,15 @@ export function addSummerB26Networks({add, book, card, step, more}) {
         r`|I_R|=\frac{65\cdot10^6}{\sqrt3\cdot155000}`,
         r`|I_R|\approx242.114629\,\mathrm A`)));
 
-  add([[1, r`\angle I_R=-\cos^{-1}(0.86)=-30.683^\circ`]],
-    card(book + '3 ו־6 · מקדם הספק וזווית זרם; הנחת העומס ההשראתי בפתרון',
+  add([
+    [1, r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`],
+    [1, r`\angle I_R=-\cos^{-1}(0.86)=-30.683^\circ`],
+    [1, r`\underline I_R=242.115\angle(-30.683^\circ)\,\mathrm A`],
+    [1, r`\underline I_R\approx208.219-j123.550\,\mathrm A`]
+  ], card(book + '3 ו־6 · מקדם הספק וזווית זרם; הנחת העומס ההשראתי בפתרון',
+    step('זווית שלילית לעומס השראי',
+      'הסימן השלילי מתאים לזרם מפגר כשמתח הקבלה הוא הייחוס.',
+      r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`) +
       step('מקדם ההספק נותן הפרש זוויות',
         'הפעולה cos⁻¹ פירושה קוסינוס הפוך: איזו זווית נותנת קוסינוס 0.86. זו אינה הפעולה אחד חלקי קוסינוס. המחשבון צריך להיות במעלות.',
         r`PF_R=\cos\varphi_R`,
@@ -101,7 +137,12 @@ export function addSummerB26Networks({add, book, card, step, more}) {
   add([
     [1, r`I_{CR}=Y_h V_R`],
     [1, r`=j0.000094248\cdot89489.29=j8.434\ \mathrm A`]
-  ], card(book + '22–23 · זרם הקבל בצד הקבלה של מודל π',
+  ], card(book + '23 · זרם הקבל בצד הקבלה של מודל π',
+    step('מגודל זרם הטעינה לזרם מרוכב',
+      'מחליפים את המתח השלוב חלקי שורש שלוש במתח המופע המקומי ואת קיבול הקו במחציתו לכל קצה.',
+      r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,
+      r`C_h=\frac{C_0\cdot10^{-6}\cdot L}2,\quad\omega=2\pi f`,
+      r`\underline I_C=j\omega C_h\underline V,\quad Y_h=\frac{\underline I_C}{\underline V}`) +
     step('משתמשים במתח שעל הקבל הזה',
       'הקבל הימני מחובר בין המופע בקבלה לאפס. לכן מתחו הוא Vᵣ, ולא המתח השלוב ולא מתח השידור. הכפל במתירות נותן זרם באמפר.',
       r`\underline I_{CR}=\underline Y_h\underline V_R`,
@@ -113,7 +154,9 @@ export function addSummerB26Networks({add, book, card, step, more}) {
 
   add([
     [1, r`I_\ell=\textcolor{#1d4e89}{I_R}+\textcolor{#087066}{I_{CR}}`],
-    [1, r`=\textcolor{#1d4e89}{208.219-j123.550}+\textcolor{#087066}{j8.434}`]
+    [1, r`=\textcolor{#1d4e89}{208.219-j123.550}+\textcolor{#087066}{j8.434}`],
+    [1, r`\approx208.219-j115.115\ \mathrm A`],
+    [1, r`|I_\ell|\approx237.9213\,\mathrm A`]
   ], card(book + '23 · מודל π; חוק הזרמים של קירכהוף בצומת הקבלה',
     step('מסמנים מה נכנס ומה יוצא',
       'הזרם הטורי Iℓ מגיע לצומת הקבלה. שם הוא מתחלק בין העומס לבין הקבל הימני. חוק הזרמים קובע שסכום הזרמים הנכנסים שווה לסכום היוצאים.',
@@ -127,7 +170,8 @@ export function addSummerB26Networks({add, book, card, step, more}) {
 
   add([
     [1, r`\Delta V=\textcolor{#1d4e89}{Z}\textcolor{#087066}{I_\ell}`],
-    [1, r`=\textcolor{#1d4e89}{(17.55+j30)}\textcolor{#087066}{(208.219-j115.115)}`]
+    [1, r`=\textcolor{#1d4e89}{(17.55+j30)}\textcolor{#087066}{(208.219-j115.115)}`],
+    [1, r`=7107.70+j4226.28\ \mathrm V`]
   ], card(book + '6 ו־23 · חוק אוהם בענף הטורי של מודל π',
     step('בוחרים את הזרם שעובר בעכבה',
       'כל התנגדות הקו וההיגב שלו נמצאים בענף הטורי. עובר בהם Iℓ, אחרי הוספת הקבל בצד הקבלה ולפני הוספת הקבל בצד השידור. מפל המתח למופע הוא העכבה כפול הזרם הזה.',
@@ -143,8 +187,12 @@ export function addSummerB26Networks({add, book, card, step, more}) {
       'האיבר האופקי והאיבר האנכי מצטרפים כווקטור. גודלו אינו רק הפרש הגדלים בין מתח השידור למתח הקבלה.',
       r`\Delta\underline V\approx7107.7006+j4226.2807\,\mathrm V`)));
 
-  add([[1, r`V_S=V_R+\Delta V`]],
-    card(book + '23 · מודל π; חוק המתחים של קירכהוף בענף הטורי',
+  add([
+    [1, r`V_S=V_R+\Delta V`],
+    [1, r`=89489.29+7107.70+j4226.28`],
+    [1, r`=96596.99+j4226.28\ \mathrm V`],
+    [1, r`V_S\approx96689.40\angle2.505^\circ\,\mathrm V`]
+  ], card(book + '23 · מודל π; חוק המתחים של קירכהוף בענף הטורי',
       step('חוזרים מהעומס אל המקור',
         'בכיוון הזרם מתקיים מתח שידור פחות המפל שווה למתח קבלה. כשמחפשים את מתח המקור מתוך מתח הקבלה, מעבירים את המפל לאגף השני ומוסיפים אותו.',
         r`\underline V_S-\Delta\underline V=\underline V_R`,
@@ -155,8 +203,12 @@ export function addSummerB26Networks({add, book, card, step, more}) {
         r`\underline V_S\approx96596.9923+j4226.2807\,\mathrm V`,
         r`\underline V_S\approx96689.4016\angle2.505189^\circ\,\mathrm V`)));
 
-  add([[1, r`U_S=\sqrt3\cdot96689.40=167471\ \mathrm V`]],
-    card(book + '3 · גודל מתח שלוב במערכת מאוזנת; מעבר מתוצאת מודל המופע',
+  add([
+    [1, r`U_S=\sqrt3\cdot96689.40=167471\ \mathrm V`]
+  ], card(book + '3 · גודל מתח שלוב במערכת מאוזנת; מעבר מתוצאת מודל המופע',
+    step('הקשר במערכת מאוזנת',
+      'הנוסחה בעמ׳ 3 קושרת את גדלי המתחים. כשבוחרים ייחוס חדש שומרים על הפרשי הזוויות.',
+      r`U_{line}=\sqrt3\cdot U_{ph}`) +
       step('מוצאים תחילה את גודל מתח המופע',
         'המספר המרוכב Vₛ הוא מתח מופע. אורכו הוא שורש סכום ריבועי שני רכיביו.',
         r`|V_S|=\sqrt{(\operatorname{Re}V_S)^2+(\operatorname{Im}V_S)^2}`,
@@ -169,8 +221,15 @@ export function addSummerB26Networks({add, book, card, step, more}) {
 
   add([
     [1, r`I_{CS}=Y_h V_S`],
-    [1, r`=j0.000094248(96596.99+j4226.28)`]
-  ], card(book + '22–23 · זרם הקבל בצד השידור של מודל π',
+    [1, r`=j0.000094248(96596.99+j4226.28)`],
+    [1, r`=-0.398+j9.104\ \mathrm A`],
+    [1, r`I_{CS}\approx9.113\angle92.505^\circ\,\mathrm A`]
+  ], card(book + '23 · זרם הקבל בצד השידור של מודל π',
+    step('מגודל זרם הטעינה לזרם מרוכב',
+      'מחליפים את המתח השלוב חלקי שורש שלוש במתח המופע המקומי ואת קיבול הקו במחציתו לכל קצה.',
+      r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,
+      r`C_h=\frac{C_0\cdot10^{-6}\cdot L}2,\quad\omega=2\pi f`,
+      r`\underline I_C=j\omega C_h\underline V,\quad Y_h=\frac{\underline I_C}{\underline V}`) +
     step('קבל זה מקבל את מתח השידור',
       'ערך הקיבול זהה לחצי שבקבלה, אך מתחו Vₛ שונה בגודל ובזווית. צריך להציב את מתח המופע המרוכב כולו.',
       r`\underline I_{CS}=\underline Y_h\underline V_S`,
@@ -182,8 +241,13 @@ export function addSummerB26Networks({add, book, card, step, more}) {
       r`\angle I_{CS}=\angle V_S+90^\circ`,
       r`\angle I_{CS}\approx92.505189^\circ`)));
 
-  add([[1, r`I_S=\textcolor{#1d4e89}{I_\ell}+\textcolor{#087066}{I_{CS}}`]],
-    card(book + '23 · מודל π; חוק הזרמים של קירכהוף בצומת השידור',
+  add([
+    [1, r`I_S=\textcolor{#1d4e89}{I_\ell}+\textcolor{#087066}{I_{CS}}`],
+    [1, r`=\textcolor{#1d4e89}{(208.219-j115.115)}`],
+    [1, r`\quad+\textcolor{#087066}{(-0.398+j9.104)}`],
+    [1, r`\approx207.820-j106.011\ \mathrm A`],
+    [1, r`I_S\approx233.2974\angle(-27.027^\circ)\,\mathrm A`]
+  ], card(book + '23 · מודל π; חוק הזרמים של קירכהוף בצומת השידור',
       step('זרם המקור מתפצל לפני העכבה הטורית',
         'בצומת השידור חלק מהזרם זורם לקבל השמאלי והשאר ממשיך לאורך הקו. לכן זרם המקור הוא סכום שני זרמי הענפים.',
         r`\underline I_S-\underline I_\ell-\underline I_{CS}=0`,
@@ -196,9 +260,14 @@ export function addSummerB26Networks({add, book, card, step, more}) {
         r`\underline I_S\approx233.297418\angle(-27.026635^\circ)\,\mathrm A`)));
 
   add([
+    [1, r`S=U\cdot I^*`],
+    [1, r`\varphi_S=\angle V_S-\angle I_S`],
     [1, r`PF_S=\cos(\angle V_S-\angle I_S)`],
     [1, r`=\cos[2.505^\circ-(-27.027^\circ)]=0.8701`]
   ], card(book + '3–4 ו־6 · מקדם הספק הוא קוסינוס הפרש הזוויות באותו קצה',
+    step('הזווית של מכפלת המתח בזרם הצמוד',
+      'הצמדה הופכת את סימן זווית הזרם. לכן מחסרים את זווית הזרם מזווית המתח.',
+      r`S=U\cdot I^*`) +
     step('משווים את הזרם למתח המקומי שלו',
       'הזרם והמתח נמדדו ביחס למתח הקבלה, אבל מקדם ההספק בשידור נקבע מההפרש ביניהם בשידור. אין להציב רק את זווית זרם המקור.',
       r`\varphi_S=\angle V_S-\angle I_S`,
@@ -210,9 +279,17 @@ export function addSummerB26Networks({add, book, card, step, more}) {
       r`PF_S\approx0.870082`)));
 
   add([
+    [1, r`|I_S|=\frac{S_S}{\sqrt3\cdot U_S}`],
+    [1, r`\sqrt3\cdot U_S\cdot|I_S|=S_S`],
     [1, r`S_S=\sqrt3\,U_S I_S`],
-    [1, r`=\sqrt3\cdot167.471\cdot233.297/1000`]
-  ], card(book + '3–4 ו־6 · גודל ההספק המדומה והספק מרוכב תלת־מופעי',
+    [1, r`=\sqrt3\cdot167.471\cdot233.297/1000`],
+    [1, r`=67.672\ \mathrm{MVA}`]
+  ], card(book + '20, 4 ו־6 · גודל ההספק המדומה והספק מרוכב תלת־מופעי',
+    step('מבודדים את ההספק המדומה בעמ׳ 20',
+      'משתמשים באגף הימני עם נתוני המקור וכופלים בשורש שלוש ובגודל המתח השלוב.',
+      r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,
+      r`|I_S|=\frac{S_S}{\sqrt3\cdot U_S}`,
+      r`\sqrt3\cdot U_S\cdot|I_S|=S_S`) +
     step('כאן משתמשים בגדלים חיוביים',
       'בסימון Sₛ בשורה הראשית הכוונה לגודל ההספק המדומה. גם Uₛ ו־Iₛ באותה שורה הם גדלים. שלוש פעמים מתח מופע כפול זרם שקול לשורש שלוש פעמים מתח שלוב כפול זרם.',
       r`S_S=3|V_S||I_S|`,
@@ -223,13 +300,15 @@ export function addSummerB26Networks({add, book, card, step, more}) {
       r`S_S\approx67.672163\,\mathrm{MVA}`) +
     step('אם רוצים גם P ו־Q, משתמשים בצמוד',
       'בהספק מרוכב כופלים את מתח המופע בזרם הצמוד. ההצמדה הופכת את סימן החלק המדומה של הזרם, ולכן בחישוב הזווית מתקבל הפרש זוויות המתח והזרם. כאן יש שלושה מופעים.',
+      r`\begin{gathered}S=U_{phA}\cdot I_{phA}^*+U_{phB}\cdot I_{phB}^*\\{}+U_{phC}\cdot I_{phC}^*\end{gathered}`,
       r`\underline S_S=3\underline V_S\underline I_S^*`,
       r`(a+jb)^*=a-jb`,
       r`\underline S_S\approx58.880335+j33.356077\,\mathrm{MVA}`,
       r`|\underline S_S|\approx67.672163\,\mathrm{MVA}`)));
 
-  add([[1, r`\eta_S=100\frac{\textcolor{#1d4e89}{S_R}}{\textcolor{#087066}{S_S}}=100\frac{\textcolor{#1d4e89}{65}}{\textcolor{#087066}{67.672}}=96.05\%`]],
-    card('הגדרת יחס הספקים מדומים שנדרש בשאלה 1, סעיף ד׳ · צילום השאלון, עמ׳ 2',
+  add([
+    [1, r`\eta_S=100\frac{\textcolor{#1d4e89}{S_R}}{\textcolor{#087066}{S_S}}=100\frac{\textcolor{#1d4e89}{65}}{\textcolor{#087066}{67.672}}=96.05\%`]
+  ], card('הגדרת יחס הספקים מדומים שנדרש בשאלה 1, סעיף ד׳ · צילום השאלון, עמ׳ 2',
       step('קוראים איזה יחס השאלון מבקש',
         'בסעיף ד׳ מצוין לחשב באחוזים מההספק המדומה. לכן מחלקים את גודל ההספק המתקבל בעומס בגודל ההספק הנשלח מהמקור. שני הערכים צריכים להיות באותה יחידה.',
         r`\eta_S=\frac{S_R}{S_S}\cdot100`) +
@@ -238,8 +317,14 @@ export function addSummerB26Networks({add, book, card, step, more}) {
         r`\eta_S=\frac{65}{67.6721633263}\cdot100`,
         r`\eta_S\approx96.051311\%\approx96.05\%`)));
 
-  add([[1, r`P_R=65\cdot0.86=55.90\ \mathrm{MW}`]],
-    card(book + '3 ו־6 · הקשר בין הספק פעיל להספק מדומה',
+  add([
+    [1, r`\frac{P_R}{\cos\varphi_R}=S_R,\quad P_R=S_R\cos\varphi_R`],
+    [1, r`P_R=65\cdot0.86=55.90\ \mathrm{MW}`]
+  ], card(book + '20 · הקשר בין הספק פעיל להספק מדומה',
+    step('משווים את שני השברים',
+      'מצמצמים את שורש שלוש ואת המתח המשותפים לשני המכנים.',
+      r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,
+      r`\frac{P_R}{\cos\varphi_R}=S_R,\quad P_R=S_R\cos\varphi_R`) +
       step('מפרידים את הרכיב הפעיל',
         'מקדם ההספק הוא היחס בין הפעיל למדומה. כופלים את שני האגפים בהספק המדומה כדי לבודד את ההספק הפעיל.',
         r`\cos\varphi_R=\frac{P_R}{S_R}\quad\Longrightarrow\quad P_R=S_R\cos\varphi_R`) +
@@ -247,8 +332,14 @@ export function addSummerB26Networks({add, book, card, step, more}) {
         'ההספק נתון במגה־וולט־אמפר, ולכן התוצאה הפעילה במגה־ואט. מאחר שמקדם ההספק קטן מאחת, הפעיל קטן מהמדומה.',
         r`P_R=65\cdot0.86=55.90\,\mathrm{MW}`)));
 
-  add([[1, r`\Delta P=3\cdot237.92^2\cdot17.55\approx2.98\ \mathrm{MW}`]],
-    card(book + '9 · הפסדי הספק פעיל במוליך תלת־מופעי; מודל π בעמ׳ 23',
+  add([
+    [1, r`\Delta P =3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`],
+    [1, r`\Delta P_L=3\cdot|I_\ell|^2\cdot R`],
+    [1, r`\Delta P=\frac{3\cdot237.9213^2\cdot17.55}{10^6}\approx2.98\ \mathrm{MW}`]
+  ], card(book + '9 · הפסדי הספק פעיל במוליך תלת־מופעי; מודל π בעמ׳ 23',
+    step('הנוסחה לרשת תלת־מופעית',
+      'מציבים את גודל הזרם העובר בפועל דרך כל התנגדות.',
+      r`\Delta P =3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`) +
       step('חימום נוצר בהתנגדות הטורית',
         'במופע אחד הפסד החימום הוא ריבוע גודל הזרם שעובר בנגד כפול התנגדותו. כאן זה זרם הקו הטורי Iℓ. הקבלים האידיאליים אינם צורכים הספק פעיל.',
         r`\Delta P_{\mathrm{phase}}=|I_\ell|^2R`,

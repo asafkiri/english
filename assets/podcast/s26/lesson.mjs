@@ -58,9 +58,14 @@ export function questionModule(n,season,term,year,id){
   id==='2025-spring-b-'+n?'../b25/q'+n+'.mjs?v=pages1':
   id==='2025-spring-b-reform-4'?'../r25b/q4.mjs?v=or4':
   id==='2025-spring-b-reform-'+n?'../r25b/q'+n+'.mjs?v=pages1':
+  id==='2026-spring-b-4'?'./breakers.mjs?v=exam26fix':
+  id==='2026-spring-a-8'?'./regulations-a.mjs?v=exam26fix':
+  id==='2026-summer-a-8'?'./regulations-summer-a.mjs?v=exam26fix':
+  id==='2026-summer-a-4'?'./line-t-summer-a.mjs?v=exam26fix':
+  id==='2026-summer-b-1'?'./pi-summer-b.mjs?v=exam26fix':
   id==='2026-spring-a-1'?'./road-a.mjs?v=road7d':
   id==='2026-spring-a-3'?'./network-a.mjs?v=dual26a3':
-  id==='2026-spring-a-2'?'./energy-a.mjs?v=total1':
+  id==='2026-spring-a-2'?'./energy-a.mjs?v=exam26fix':
   id==='2026-summer-a-2'?'./dual-feed-summer-a.mjs?v=feed26a2':
   id==='2026-summer-a-1'?'./neutral-summer-a.mjs?v=star26a1':
   id==='2026-summer-a-7'?'./road-summer-a.mjs?v=road26a7':
@@ -74,7 +79,7 @@ export function questionModule(n,season,term,year,id){
   id==='2026-spring-a-6'?'./short-a.mjs?v=fault26a6':
   id==='2026-spring-a-7'?'./kelvin-a.mjs?v=kelvin7':
   id==='2026-spring-a-5'?'./transformers-a.mjs?v=knapp1':
-  id==='2026-summer-a-5'?'./transformer-summer-a.mjs?v=class4':
+  id==='2026-summer-a-5'?'./transformer-summer-a.mjs?v=exam26fix':
   id==='2026-spring-b-7'?'./saving.mjs?v=voice2':
   id==='2026-spring-b-5'?'./short.mjs?v=tie26b':
   id==='2026-spring-b-6'?'./light.mjs?v=shop26b':

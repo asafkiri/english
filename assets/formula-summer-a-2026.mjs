@@ -1,5 +1,5 @@
-import { addSummerA26Networks } from './formula-summer-a-2026-networks.mjs?v=feed26a2';
-import { addSummerA26LightingEconomics } from './formula-summer-a-2026-lighting-economics.mjs?v=road26a7';
+import { addSummerA26Networks } from './formula-summer-a-2026-networks.mjs?v=exam26fix';
+import { addSummerA26LightingEconomics } from './formula-summer-a-2026-lighting-economics.mjs?v=exam26fix';
 
 // Exact question/equation pairs share one reviewed explanation between the
 // interactive formula window and the generated, no-JavaScript reading pages.
@@ -460,16 +460,26 @@ export function summerA26Proofs(helpers) {
         r`\varphi=\arccos(\mathrm{pf})`,
         r`\varphi_{\rm comp}=\arccos(0.84)\approx32.859880^\circ`)));
 
-  const reactive = (power, factor, symbol, result) => card(book + '6 · משולש ההספקים; טבלת הצרכנים בשאלה 5',
-    step('מזהים את הניצבים במשולש',
-      'P הוא ההספק הפעיל, Q ההספק התגובתי והיתר הוא גודל ההספק המדומה. טנגנס הזווית הוא הניצב שמול הזווית חלקי הניצב שלידה. מכפילים בהספק הפעיל כדי לבודד את Q.',
-      r`\tan\varphi=\frac QP`,r`Q=P\tan\varphi`) +
+  const powerSteps = [
+    r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
+    r`\frac{P}{\cos\varphi}=\frac{Q}{\sin\varphi}`,
+    r`P\cdot\sin\varphi=Q\cdot\cos\varphi`,
+    r`Q=P\cdot\frac{\sin\varphi}{\cos\varphi}`
+  ];
+  const reactive = (power, factor, symbol, result) => card(book + '6 · הספק בזווית · טבלת הצרכנים בשאלה 5',
+    step('משווים את הגדלים באותה זווית',
+      'בצורות הקוטביות של ההספק המרוכב מופיעה אותה זווית. בעומסים שבטבלה הסינוס והקוסינוס שניהם שונים מאפס, ולכן מותר להשוות את השברים ולכפול במכנים.',
+      powerSteps[0],powerSteps[1]) +
+    step('מבודדים את ההספק התגובתי',
+      'כופלים תחילה בסינוס ובקוסינוס. מחלקים בקוסינוס כדי לבודד את Q ומציבים טנגנס במקום סינוס חלקי קוסינוס.',
+      powerSteps[2],powerSteps[3],r`Q=P\tan\varphi`) +
     step('מוצאים את הזווית מנתון הקוסינוס',
       'לכל קבוצת צרכנים משתמשים במקדם ההספק שלה. מציבים את ההספק הפעיל אחרי הבו־זמניות. הוא בקילוואט, ולכן Q מתקבל בקילו־ואר. בהתאם להנחת הפתרון הקבוצות השראיות ו־Q חיובי.',
       r`\varphi=\arccos(\mathrm{pf})`,
       r`Q=P\tan[\arccos(\mathrm{pf})]`,
       symbol+'='+power+r`\tan[\arccos(`+factor+')]'+r`\approx`+result+r`\,\mathrm{kvar}`));
   add([
+    ...powerSteps.map(tex => [5, tex]),
     [5, r`Q=P\tan\varphi`],
     [5, r`Q_{\rm comp}=\textcolor{#1d4e89}{270}\tan(\cos^{-1}\textcolor{#087066}{0.84})`]
   ], reactive('270','0.84',r`Q_{\rm comp}`,'174.402771'));
@@ -502,7 +512,7 @@ export function summerA26Proofs(helpers) {
         r`S=\sqrt{438.2^2+292.206707^2}\approx526.691560\,\mathrm{kVA}`)));
 
   add([[5, r`S_{req}=1.10\cdot526.69=579.36\,kVA`]],
-    card('דרישת העתודה בשאלה 5, סעיף א׳ · תוספת של 10% לעומס החזוי',
+    card('שאלון מה״ט 90624 · קיץ 2026 מועד א׳ · עמ׳ 6 · שאלה 5, סעיף א׳ · תוספת של 10% לעומס החזוי',
       step('מפרקים את המכפיל לאחוזים',
         'תוספת של 10% פירושה לשמור את כל העומס הקיים ולהוסיף עוד עשירית ממנו. 100% ועוד 10% הם 110%, כלומר מכפיל 1.10.',
         r`S_{req}=S+\frac{10}{100}S=(1+0.10)S=1.10S`) +

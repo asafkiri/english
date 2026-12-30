@@ -160,16 +160,18 @@ function motor(key,e,host){
   ];
 }
 
+function tapSteps(lines){
+  const [original,oldRatio,newRatio,relation,substitution,setup,calc,confirm]=lines;
+  if(lines.length!==8||!confirm)throw Error('Missing shared tap calculation');
+  return {original,oldRatio,newRatio,relation,substitution,setup,calc,confirm};
+}
 // Read the five plate rows from the question, the ratio and check from its
 // worked answer. The comparison with a lower tap is derived from these values.
 export function plateValues(f,host){
   const rows=[...host.querySelectorAll('.bank-reading table tbody tr')].map(tr=>({
     bridge:tr.cells[0].textContent.trim(),value:numberOf(tr.cells[1].textContent)
   }));
-  const lines=f.lines;
-  const substitution=lines.find(s=>s.startsWith(t`=\frac`));
-  const calc=lines.find(s=>s.startsWith('U_{tap,new}='));
-  const confirm=lines.find(s=>s.startsWith('U_{2,new}='));
+  const {substitution,calc,confirm}=tapSteps(f.lines);
   const [measured,desired,factor]=substitution.match(/[\d.]+/g).map(Number);
   const [old,,next]=calc.match(/[\d.]+/g).map(Number);
   const verified=numberOf(confirm.split('=').at(-1));
@@ -182,7 +184,7 @@ export function plateValues(f,host){
 }
 function transformer(key,f,host,d){
   const {measured,desired,old,next,lower,oldLink,nextLink,step,pct,factor}=d;
-  const [windings,relation,substitution,calc,confirm]=f.lines;
+  const {original,oldRatio,newRatio,relation,substitution,setup,calc,confirm}=tapSteps(f.lines);
   const plate=paper+'10 · לוחית הדרגות',source=f.ref;
   const bridge=s=>'<bdi dir="ltr">'+s+'</bdi>';
   if(key==='plate')return [
@@ -195,11 +197,9 @@ function transformer(key,f,host,d){
     ])
   ];
   if(key==='direction')return [
-    row('target','באיזה צד רוצים שינוי?',`המתח במשני גבוה מהיעד ב־${shown(measured-desired)}. מחפשים דרך להוריד אותו. כמו בפתרון, מניחים שמתח הרשת והעומס קבועים ושהשינוי במפל הפנימי זניח.`,plate),
-    row('turns','מה קורה כשמוסיפים ליפופים בראשוני?','באותו מתח הזנה, יותר ליפופים בראשוני פירושם פחות וולטים לכל ליפוף. מספר הליפופים במשני נשאר קבוע, לכן המתח בו יורד. בנוסחה <bdi>N</bdi> הוא מספר הליפופים. המספר 1 מציין את הראשוני ו־2 את המשני. היחס כאן מתייחס למתחי הסלילים.',source+' · פירוש יחס הליפופים',[windings]),
-    row('bank50','כמה גדולה המדידה ביחס ליעד?','את המתח שנמדד מחלקים ביעד. מחשבים את היחס הזה כדי לדעת פי כמה צריכה דרגת הראשוני לגדול. חיבורי הסלילים אינם משתנים בין הדרגות, ולכן גורם החיבור מצטמצם בהשוואה.',source+' · השוואה בין שתי דרגות',[
-      t`\frac{U_{2,old}}{U_{2,target}}${substitution}`
-    ]),
+    row('target','באיזה צד רוצים שינוי?',`המתח במשני גבוה מהיעד ב־${shown(measured-desired)}. מחפשים דרך להוריד אותו. כמו בפתרון, מניחים שמתח הרשת והעומס קבועים ושמפל המתח בשנאי זניח.`,plate),
+    row('turns','מה קורה כשמוסיפים ליפופים בראשוני?','במתח הזנה קבוע מתקבלים פחות וולטים לכל ליפוף. מספר הליפופים במשני נשאר קבוע ולכן מתח המשני יורד. בנוסחאון n הוא מספר צעדי הדרגה, לא מספר הליפופים.',source,[original]),
+    row('bank50','מציבים את המצב הנוכחי ואת היעד','מבחינים בין מתח המשני הנקוב בלוחית לבין המתח בפועל. מניחים שמתח ההזנה קבוע ומזניחים את מפל המתח בשנאי בשני המצבים.',source+' · השוואה בין שתי דרגות',[oldRatio,newRatio]),
     row('ratio','רושמים את היחס ההפוך',`בסימון הנוסחה <bdi>tap</bdi> הוא מתח הדרגה, <bdi>old</bdi> הוא המצב ההתחלתי ו־<bdi>target</bdi> הוא היעד. בצד שמאל מחלקים את הדרגה החדשה בישנה. בצד ימין מחלקים את המתח הישן ביעד. אם נכפיל את הדרגה ב־${factor}, המתח במשני יתחלק באותו מספר.`,source+' · יחס הנגזר מהשוואת הדרגות',[relation,substitution])
   ];
   if(key==='tap')return [
@@ -208,15 +208,15 @@ function transformer(key,f,host,d){
       t`a\%=\frac{${step}}{${old}}\cdot100=${pct}\%`
     ]),more:`<details class="nt-supplement"><summary>איך קוראים את סימוני הנוסחאון בעמ׳ 21?</summary><p>בדרגת האפס המתחים הנקובים הם <bdi>U₁</bdi> ו־<bdi>U₂</bdi>. המתח בפועל בראשוני מסומן <bdi>U<sub>A</sub></bdi>, במשני <bdi>U<sub>B</sub></bdi>, ומפל המתח בשנאי <bdi>ΔU<sub>TR</sub></bdi>. השאלה נותנת מדידה ומטרה באותו עומס. לכן אפשר להשוות את שתי הדרגות ישירות בהנחת מפל זניח.</p></details>`},
     row('change','מציבים צעד אחד כלפי מעלה','הגורם שבסוגריים בנוסחאון מתאר את השינוי בדרגת הראשוני. מציבים צעד אחד ואת אחוז הצעד, כולל החלוקה ב־100. קיבלנו בדיוק את הגורם הנדרש. כופלים בו את דרגת ההתחלה.',source,[
-      t`K_x=\frac{U_1\cdot\left(1\pm\frac{n\cdot a\%}{100}\right)}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`,
-      t`1+\frac{1\cdot ${pct}}{100}=${factor}`,calc
+      original,
+      t`1+\frac{1\cdot ${pct}}{100}=${factor}`,setup,calc
     ]),
     {...row('rowNew','קוראים את הטבלה מהמתח אל הגשר',`הפעם חפשו תחילה ${shown(next)} בעמודת המתח. עברו באותה שורה אל זוג המספרים בצד שמאל. זהו מספר הגשר המתאים.`,plate),check:choice('ו',f,host)},
     row('newBridge','משווים את מיקום הגשר בשני המצבים',`עברו בין הלחצנים באיור והשוו את ${bridge(oldLink)} ל־${bridge(nextLink)}. המספר העליון נשאר זהה. השורה בטבלה קובעת את היחס, גם אם מספר ההדק התחתון קטן.`,plate)
   ];
   return [
     row('bank51','מציבים בחזרה את הדרגה שבחרנו','כדי לחשב את המתח החדש במשני הופכים את יחס הדרגות. כופלים את מתח המשני הישן בדרגה הישנה ומחלקים בדרגה החדשה. בדקו שקיבלתם את מתח היעד.',source+' · בדיקת היחס',[
-      t`U_{2,new}=U_{2,old}\cdot\frac{U_{tap,old}}{U_{tap,new}}`,confirm
+      t`U_{B,\rm new}\approx U_{B,\rm old}\cdot\frac{U_{tap,old}}{U_{tap,new}}`,confirm
     ]),
     row('verify','מה היינו מקבלים בכיוון ההפוך?',`לבדיקת היגיון נציב את השורה שמתחת לדרגת האפס, ${shown(lower)}. המתח היה עולה עוד יותר. בגרף רואים שרק הדרגה שבחרנו מביאה את המשני ליעד.`,plate+' · בדיקת כיוון',[
       t`${measured}\cdot\frac{${old}}{${lower}}\approx${(measured*old/lower).toFixed(2)}\,\mathrm V`
