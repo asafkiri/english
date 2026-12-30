@@ -75,6 +75,7 @@ export function questionModule(n,season,term,year,id){
   id==='2026-summer-b-4'?'./short-summer-b.mjs?v=sync26b4':
   id==='2026-summer-b-5'?'./payback-summer-b.mjs?v=pay5rec3':
   id==='2026-summer-b-6'?'./feeders-summer-b.mjs?v=knapp6':
+  id==='2026-summer-b-7'?'./earthing-summer-b.mjs?v=tncs7':
   id==='2026-spring-a-4'?'./earth-coil-a.mjs?v=coil4':
   id==='2026-spring-a-6'?'./short-a.mjs?v=fault26a6':
   id==='2026-spring-a-7'?'./kelvin-a.mjs?v=kelvin7':
