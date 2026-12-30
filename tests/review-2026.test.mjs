@@ -59,7 +59,7 @@ test('both readings of the far lamp propagate through the same illuminance calcu
     assert.ok(answer.includes(lux.toFixed(2)));
     assert.ok(answer.includes((luxAt(525,10)+lux).toFixed(2)));
   }
-  assert.match(content('summer-b',2),/312\.7 lx[\s\S]*12\.5 lx/);
+  assert.match(content('summer-b',2),/312\.65 lx[\s\S]*12\.51 lx/);
 });
 
 test('the decaying component initially cancels the sinusoid and retains its sign at 15 ms',()=>{

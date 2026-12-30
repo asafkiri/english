@@ -1,4 +1,4 @@
-import {summerB26} from './concepts-summer-b-2026.mjs?v=review26';
+import {summerB26} from './concepts-summer-b-2026.mjs?v=hall26b';
 import {svg,wire,box,t,dot,ink,muted,green,blue,red,mint,pale,dash,tag,vec,bars} from './concepts-summer-2026.mjs';
 
 // Page 3 in the bank, 1093 × 1546. The unmarked full page stays in the question dialog.
@@ -21,7 +21,9 @@ const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const trace=(d,c=blue)=>wire(d,c,3,'data-trace');
 const glow=(x,y)=>box(x-13,y-5,26,10,'#ffe58b',ink,3);
 const grid=(rows,cols,fn)=>repeat(rows,r=>repeat(cols,c=>fn(30+30*c,30+30*r,r,c)));
-const hall=box(30,30,300,150,pale,blue,0)+t(180,21,'48 m')+t(180,203,'24 m');
+const plan=box(30,30,300,150,pale,blue,0)+t(180,21,'48 m');
+const hall=plan+t(180,203,'24 m');
+const measuredPlan=plan+"<g transform='translate(20 105) rotate(-90)'>"+t(0,0,'24 m')+'</g>';
 const cells=grid(5,10,(x,y)=>box(x,y,30,30,'none','white',0));
 const unit=(x,y)=>box(x,y,27,20,mint,green,3);
 const top=wire('M28 15H332')+wire('M28 180H332',muted,1.5,dash)+glow(91,20);
@@ -66,7 +68,7 @@ export function diagram(view,label){
     case 'half':return frame(177,box(51,18,130,130,pale,muted,0)+box(181,18,130,130,'white',muted,0)+
       wire('M51 8V158',ink,5)+dot(116,83,blue)+dot(246,83,blue)+trace('M51 83H116',green)+
       t(84,71,'?',green)+t(24,90,'קיר')+t(181,69,'4.8 m')+wire('M121 83H240',muted,1.6,dash)+t(181,170,'שני תאים סמוכים'));
-    case 'dimensions':return frame(222,hall+grid(5,10,(x,y)=>dot(x+15,y+15,blue))+
+    case 'dimensions':return frame(222,measuredPlan+grid(5,10,(x,y)=>dot(x+15,y+15,blue))+
       trace('M30 45H330',green)+wire('M45 30V180',green,2)+
       wire('M30 45H45M315 45H330M45 30V45M45 165V180',red,4)+
       t(186,214,'שני חצאים בקצות כל שורה',red));
@@ -83,11 +85,11 @@ export function diagram(view,label){
     case 'single':case 'twin':return frame(227,top+sides+reach+angle+lower+glow(295,20)+
       t(53,40,'L₁',blue)+t(326,40,'L₂',view==='single'?muted:green)+t(67,113,'5.5 m')+
       (view==='twin'?trace('M295 24L193 180',green)+t(288,111,'E₂',green):t(276,109,'כבוי',muted))+
-      t(182,110,'E₁',blue)+t(192,222,view==='twin'?'E₁ + E₂':'156.3 lx',green));
-    case 'maintained':return frame(142,bars([['בתחילה',312.65],['בתחזוקה',266]],330)+t(180,127,'× 0.85',green));
-    case 'loads':return frame(211,hall+grid(5,10,(x,y)=>dot(x+15,y+15,blue))+
+      t(182,110,'E₁',blue)+t(192,222,view==='twin'?'E₁ + E₂':'156.33 lx',green));
+    case 'maintained':return frame(142,bars([['בתחילה',312.65],['בתחזוקה',265.75]],330)+t(180,127,'× 0.85',green));
+    case 'loads':return frame(211,measuredPlan+grid(5,10,(x,y)=>dot(x+15,y+15,blue))+
       [158,202].map(x=>box(x-5,100,10,10,mint,green,2)).join('')+
-      box(144,186,77,23,'white','white')+t(180,203,'50 + 2',green));
+      t(180,203,'50 + 2',green));
     case 'branch':return frame(182,branches(false));
     case 'paired':return frame(222,branches(true));
     case 'phase':return frame(155,wire('M38 27H325',blue)+wire('M38 127H325',muted)+

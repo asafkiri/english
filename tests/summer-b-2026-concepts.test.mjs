@@ -49,8 +49,8 @@ test('the hall has 50 general fixtures, then two extras, and the unlabelled curv
   const h=7-1.5,d=7/2,g=Math.atan(d/h);
   assert.ok(art(2,2,2).includes((180*g/Math.PI).toFixed(2)+'°'));
   const e=2*315*Math.cos(g)**3/h**2;
-  assert.ok(art(2,3,0).includes(Math.round(25*e)+' lx'));
-  assert.ok(art(2,3,1).includes(e.toFixed(1)+' lx'));
+  assert.ok(art(2,3,0).includes((25*e).toFixed(2)+' lx'));
+  assert.ok(art(2,3,1).includes(e.toFixed(2)+' lx'));
   assert.match(items(2)[3].intro,/יחידת הסולם חסרה/);
 });
 
