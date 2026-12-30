@@ -26,7 +26,7 @@ const checkpoints = {
   [781,'annual'],[789,'annualHot'],[794,'summary'],[804,'examTrap'],[830,'think'],[860,'answerL'],
   [890,'recallHeat'],[904,'finish']
  ],
- 'road-summer-a': [[748,'e2'],[754.8,'ask-c']],
+ 'road-summer-a': [[734.805, 'e2'], [745.905, 'total'], [752.705, 'ask-c'], [926.513, 'f-drop'], [928.513, 'u-result'], [943.513, 'f-loss'], [946.513, 'p-result'], [972.513, 'verified']],
  'regulations-summer-a': [[78,'references'],[82,'ask-a']],
  'ring-summer-b': [
   [52,'tourA'],[54,'tourB'],[55.6,'tourC'],[57,'tour'],[59,'loads'],[97,'pf'],[108,'lengths'],[110,'spanBC'],[114,'spanCD'],[118,'spanDA'],[132,'section'],[151,'a'],

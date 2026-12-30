@@ -100,19 +100,19 @@ function limit(loss,d){
 function moment(loss,d){
   const total=loss?d.sumP:d.sumU,values=d.segments.map(s=>loss?s.square:s.n);
   const c=loss?green:blue,bg=loss?mint:pale;
-  const unit=loss?'I²':'I',factor=loss?'':' × cos φ';
-  return t(180,24,loss?'ריבוע הזרם בכל קטע':'הזרם בכל קטע')+
+  const unit=loss?'I²':'Iₐ';
+  return t(180,24,loss?'ריבוע הזרם בכל קטע':'הרכיב הפעיל בכל קטע')+
     values.map((v,i)=>{
       const x=38+71*i;
       return pill(x,54,57,v+unit,c,bg)+t(x,92,d.step+' m')+
         trace(`M${x} 102v10H180v18`,c,2,i*95);
     }).join('')+arrow(180,130,90,c)+
     t(180,159,values.join(' + ')+' = '+total,c)+
-    pill(180,189,285,`${d.step} × ${unit}${factor} × ${total}`,c,bg);
+    pill(180,189,285,`${d.step} × ${unit} × ${total}`,c,bg);
 }
 
 function minimum(loss,d){
-  // Both constraints vary as 1/F. The crossing defines the minimum area.
+  // Both constraints vary as 1/A. The crossing defines the minimum area.
   const area=loss?d.areaP:d.areaU,limit=loss?d.limitP:d.limitU;
   const unit=loss?' W':' V',c=loss?green:blue;
   const x=f=>70+25*f,y=f=>168-63*area/f;
@@ -125,7 +125,7 @@ function minimum(loss,d){
     t(36,50,loss?'ΔP':'ΔU',c)+t(34,111,limit.toFixed(loss?0:2)+unit,red)+
     wire('M70 105H344',red,2,dash)+trace(curve,c,3.5)+
     wire(`M${x(area)} 105V168`,c,2,dash)+dot(x(area),105,c)+
-    t(114,194,'F (mm²)')+pill(x(area),192,93,area.toFixed(2),c,loss?mint:pale);
+    t(114,194,'A (mm²)')+pill(x(area),192,93,area.toFixed(2),c,loss?mint:pale);
 }
 
 function areas(d,choose){
@@ -135,7 +135,7 @@ function areas(d,choose){
     return t(180,24,'חתך מזערי בממ״ר לפי כל תנאי')+
       bar('מפל מתח',d.areaU,61,blue)+bar('הפסד הספק',d.areaP,102,green)+
       wire('M261 39V126',green,1.4,dash)+
-      pill(180,157,235,'F ≥ '+Math.max(d.areaU,d.areaP).toFixed(2)+' mm²');
+      pill(180,157,235,'A ≥ '+Math.max(d.areaU,d.areaP).toFixed(2)+' mm²');
   }
   const min=Math.max(d.areaU,d.areaP),x=v=>52+256*(v-d.trial)/(d.area-d.trial);
   return t(180,24,'בוחרים חתך תקני מעל הסף')+
@@ -153,7 +153,7 @@ function check(loss,d){
   const amount=loss?d.loss:d.drop,limit=loss?d.limitP:d.limitU;
   const unit=loss?' W':' V',pct=loss?d.lossPct:d.dropPct,max=loss?d.pctP:d.pctU;
   return t(180,23,loss?'הפסדי הספק בחתך שנבחר':'מפל המתח בחתך שנבחר')+
-    t(180,51,'F = '+d.area+' mm²')+
+    t(180,51,'A = '+d.area+' mm²')+
     box(20,73,320,20,track,'none',2)+box(20,73,320*amount/limit,20,green,'none',2)+
     wire('M340 62v40',red,3)+t(25,120,'0')+t(298,120,limit.toFixed(loss?0:2)+unit,red)+
     trace(`M${20+320*amount/limit} 97v27H165v14`,green,2)+
@@ -169,7 +169,7 @@ function both(trial,d){
       box(19,y+13,320,16,track,'none',1)+box(19,y+13,80*value,16,c,'none',1)+
       wire(`M${x} ${y+6}v30`,ink,3);
   };
-  return pill(180,25,168,'F = '+area+' mm²',trial?red:green,trial?'#ffebe4':mint)+
+  return pill(180,25,168,'A = '+area+' mm²',trial?red:green,trial?'#ffebe4':mint)+
     metric('מפל מתח',trial?d.trialU:d.dropPct,d.pctU,73)+
     metric('הפסד הספק',trial?d.trialP:d.lossPct,d.pctP,137)+
     t(180,201,'הקו הכהה מסמן את הגבול המותר',muted);

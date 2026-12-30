@@ -1,6 +1,6 @@
-import {summerA26} from './concepts-summer-a-2026.mjs?v=buried1';
+import {summerA26} from './concepts-summer-a-2026.mjs?v=road26a7';
 import {opticsMarkup} from './road-optics.mjs?v=1';
-import {circuitMarkup} from './road-circuit.mjs?v=1';
+import {circuitMarkup} from './road-circuit.mjs?v=road26a7';
 
 export const exercises=[{id:'2026-summer-a-7',number:7,name:'קיץ 2026 · מועד א׳ · שאלה 7'}];
 const concepts=summerA26.get(exercises[0].id);
@@ -43,7 +43,7 @@ export const checks={
   circuits:['בחלוקה חוזרת של העמודים לשלושה מעגלים, מי בא אחרי עמוד 3 באותו מעגל?','עמוד 6','עמוד 4',0,'עמוד 4 חוזר למעגל 1 ועמוד 5 למעגל 2. רק בעמוד 6 מגיעים שוב למעגל 3.'],
   current:['איזה נתון דרוש לחישוב זרם העבודה של הגוף?','שטף האור בלומן','ההספק בוואט',1,'הספק פעיל, מתח ומקדם הספק מאפשרים לחשב את הזרם החשמלי של הפנס.'],
   segments:['עברנו את ההסתעפות לעמוד 3. כמה פנסים מוזנים דרך הקטע הבא במעגל שלו?','ארבעה','חמישה',0,'הפנס הראשון כבר קיבל את הזרם שלו. בקטע הבא עוברים הזרמים לעמודים 6, 9, 12 ו־15.'],
-  voltage:['מהו מתח הייחוס לשלושת האחוזים?','400 וולט','230 וולט',1,'בחישוב הנחנו מעגלים חד־מופעיים. כל גוף מחובר בין מופע לאפס.'],
+  voltage:['מהו מתח הייחוס לשלושת האחוזים?','400 וולט','230 וולט',1,'בשאלה נתונים מעגלים חד־מופעיים. כל גוף מחובר בין מופע לאפס.'],
   losses:['בקטע אחד עובר פי חמישה זרם מהאחרון. כשהתנגדות הקטעים זהה, פי כמה גדול הספק ההפסדים שלו?','פי 25','פי 5',0,'הספק ההפסדים תלוי בריבוע הזרם. לכן כופלים חמש בחמש.'],
   choose:['לפי איזו דרישה בוחרים חתך משותף?','לפי הממוצע','לפי הגדולה יותר',1,'שתי הדרישות הן גבולות תחתונים. חתך שנמצא ביניהן יעבור רק אחת מהבדיקות.']
 };
@@ -55,9 +55,8 @@ const book=n=>'נוסחאון מה״ט · פברואר 2026 · עמ׳ '+n;
 const light=book('19 · תאורת חוץ, רמת הארה בנקודה מסוימת');
 const angles=book('19 · מבט מהצד')+' · הגדרת טנגנס';
 const wiring=page+' · סעיף ג׳ · החלוקה המחזורית היא הנחת הפתרון';
-const volts=book('6–7 · מפל מתח בוולטים, חד־מופעי, זרמי קטעים');
-const heat=book('9 · הפסדי הספק של קו, חד־מופעי, זרמי קטעים');
-const illumination=t`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`;
+const volts=book('7 · חישוב שטח חתך אחיד, חד־מופעי, לפי זרמי הקטעים');
+const heat=book('9 · שטח חתך אחיד, חד־מופעי, לפי זרמי הקטעים');
 const intensity=t`I_\gamma=i_\gamma\cdot\frac{\Phi}{1000}`;
 const step=(view,label,note,math=[],source=page)=>({view,label,note,math,source});
 const nums=s=>s.match(/\d+(?:\.\d+)?/g).map(Number);
@@ -70,17 +69,20 @@ function readRoad(parts){
     const lines=parts[letter].lines;
     const i=lines.findIndex(s=>s.startsWith(prefix));
     if(i===-1||i+len>lines.length)throw Error('Missing road lighting formula '+prefix);
-    return lines.slice(i,i+len);
+    return lines.slice(i,i+len).map(line=>line.replaceAll('&amp;','&').replaceAll('&lt;','<'));
   };
   const a=block('א'),b=block('ב'),c=block('ג');
   const eq={
-    flux:a(t`\Phi/`),axis:a('I_0='),point:a('E=',2),isolate:a('75h^2='),height:a('h='),
+    flux:a(t`\Phi/`),axis:a('I_0='),point:a('E_P=',3),isolate:a('75h^2=',2),height:a('h='),
     r1:b('r_1='),r2:b('r_2='),tan:b(t`\tan`),g1:b(t`\gamma_1=`),g2:b(t`\gamma_2=`),
     light1:b('I_1='),light2:b('I_2='),lux1:b('E_1=',2),lux2:b('E_2=',2),sum:b('E_A='),
-    current:c('I=',2),sumU:c('5+4+'),sumP:c('5^2+4^2'),limitU:c(t`\Delta U_{lim}`),limitP:c(t`\Delta P_{lim}`),
-    drop:c(t`\Delta U=`,1),loss:c(t`\Delta P=`,1),areaU:c('F_U',2),areaP:c('F_P',2),
-    checkU:c(t`\Delta U=\frac{2\cdot`,2),checkP:c(t`\Delta P=\frac{2\cdot`,2),
-    other:c(t`\sum l_i`,2)
+    illumination:b('E_P='),current:c('I_{ph}=',3),active:c('I_a=',3),react:c(t`\Delta U_{a\%}=`,2),
+    sumU:c('5+4+',4),sumP:c('5^2+4^2',4),load:c(t`P_\Sigma=`,3),
+    areaU:[...c(t`A=\frac{200\cdot\rho}{\Delta U`),...c('A_U',2)],
+    areaP:[...c(t`A=\frac{200\cdot\rho}{\Delta P`),...c('A_P',2)],
+    limitU:c(t`\Delta U_{\%}=`,3),limitP:c(t`\Delta P_{\%}=`,3),
+    checkU:c(t`\Delta U=`,6),checkP:c(t`\Delta P=`,5),
+    other:c(t`\sum_{1}^{5} I_{ai}\cdot l_i=`,2)
   };
   const [flows,sections]=[...parts.ג.node.querySelectorAll('table')].filter(table=>
     !table.closest('.formula-proof,.concept-card,.number-source,.formula-source')
@@ -91,18 +93,20 @@ function readRoad(parts){
   const [,offset,,width]=nums(eq.r1[0]),[,spacing]=nums(eq.r2[0]);
   const E=parseFloat(eq.point[1]),[,flux]=nums(eq.flux[0]);
   const [,j0,klm,I0]=nums(eq.axis[0]),[,j1,,I1]=nums(eq.light1[0]),[,j2,,I2]=nums(eq.light2[0]);
-  const [watts,voltage,pf]=nums(eq.current[0]),current=watts/(voltage*pf);
-  const [drop,dropPct,pctU]=nums(eq.checkU[1]),[loss,lossPct,pctP]=nums(eq.checkP[1]);
-  const [,length]=nums(eq.areaU[0]),k=nums(eq.areaU[0]).at(-2);
+  const [watts,voltage,pf]=nums(eq.current[1]),current=watts/(voltage*pf);
+  const [dropPct,pctU]=nums(eq.checkU.at(-1)),[lossPct,pctP]=nums(eq.checkP.at(-1));
+  const drop=nums(eq.checkU[3]).at(-1),loss=nums(eq.checkP[2]).at(-1);
+  const length=spacing*circuits,k=nums(eq.areaU[1])[2];
   const sumU=result(eq.sumU[0]),sumP=result(eq.sumP[0]),load=loads*watts;
-  const trialU=2*length*current*pf*sumU/(k*trial*voltage)*100;
-  const trialP=2*length*current**2*sumP/(k*trial*load)*100;
+  const momentU=current*pf*length*sumU,momentP=current**2*length*sumP;
+  const trialU=200/(k*trial*voltage)*momentU;
+  const trialP=200/(k*trial*load)*momentP;
   const data={E,flux,klm,j0,I0,h:result(eq.height[0]),spacing,width,offset,
     r1:result(eq.r1[0]),r2:result(eq.r2[0]),g1:result(eq.g1[0]),g2:result(eq.g2[0]),
     j1,j2,I1,I2,E1:nums(eq.lux1[1])[0],E2:nums(eq.lux2[1])[0],EA:result(eq.sum[0]),
     poles,circuits,step:length,loads,volts:voltage,watts,pf,current,k,load,
-    limitU:result(eq.limitU[0]),limitP:result(eq.limitP[0]),pctU,pctP,sumU,sumP,
-    areaU:result(eq.areaU[1]),areaP:result(eq.areaP[1]),area,drop,loss,dropPct,lossPct,trial,trialU,trialP,segments};
+    limitU:result(eq.limitU.at(-1)),limitP:result(eq.limitP.at(-1)),pctU,pctP,sumU,sumP,momentU,momentP,
+    areaU:nums(eq.areaU.at(-1)).at(-2),areaP:nums(eq.areaP.at(-1)).at(-2),area,drop,loss,dropPct,lossPct,trial,trialU,trialP,segments};
   if(!Object.entries(data).every(([key,value])=>key==='segments'||Number.isFinite(value))
     ||!flows.flat().every(Number.isFinite)||segments.length*circuits!==poles)throw Error('Invalid road lighting data');
   return {eq,data,sections};
@@ -141,11 +145,10 @@ function heightSteps(key,q,d){
     ];
     case 'height':return [
       step('heightEq','פותחים בעמ׳ 19 תחת ״תאורת חוץ״','בנוסחאון הזווית מסומנת α ובגרף היא מסומנת γ. זו אותה זווית מהאנך. מציבים את עוצמת האור בקנדלה. כאן הקוסינוס שווה לאחת.',[
-        illumination,...q.point.slice(0,1),t`\cos 0^\circ=1`,
-        t`${d.E}=\frac{${d.I0}\cdot 1^3}{h^2}`
+        ...q.point.slice(0,2),t`\cos 0^\circ=1`,q.point[2]
       ],light),
       step('heightSq','מבודדים קודם את ריבוע הגובה','כופלים את שני האגפים בריבוע הגובה כדי להוציא אותו מהמכנה. עכשיו מחלקים את שני האגפים ב־75. התוצאה עדיין במטרים רבועים.',[
-        q.point[1],...q.isolate,t`h^2=\frac{${d.I0}}{${d.E}}\approx${(d.I0/d.E).toFixed(4)}\,\mathrm{m^2}`
+        q.point[2],...q.isolate,t`h^2\approx${(d.I0/d.E).toFixed(4)}\,\mathrm{m^2}`
       ],light+' · בידוד הנעלם'),
       step('height','מוציאים שורש ושומרים את הגובה','בחרו את השורש החיובי כי מחפשים גובה. במחשבון שמרו את התוצאה המלאה לסעיף ב׳. סטייה קטנה בקריאת הגרף אפשרית. למשל, קריאה של 270 הייתה נותנת כ־9.88 מטר.',[
         ...q.height,t`h\approx${Math.sqrt(d.I0/d.E).toFixed(6)}\,\mathrm{m}`
@@ -212,8 +215,8 @@ function raySteps(key,q,d){
     ],graph+' · השטף נתון בעמ׳ 7'),
     step('lux'+i,'כמה לוקס תורם עמוד '+i+' בנקודה A?',near?
       'מציבים את העוצמה והזווית של עמוד 1. מחשבים קוסינוס ורק אז מעלים את התוצאה בשלישית. במכנה מופיע ריבוע הגובה האנכי.':
-      'מציבים את ערכי עמוד 2. ההצבה מוצגת בקירוב. שימוש בערכים המלאים ששמרנו נותן 7.58 לוקס. הקלדה מחדש של 65.17° ושל 9.968 מטר תיתן 7.57 לוקס.',[
-      illumination,...q['lux'+i]
+      'מציבים את ערכי עמוד 2. ההצבה מוצגת בקירוב. שימוש בערכים השמורים נותן 7.58 לוקס. הקלדה מחדש של 65.17° ושל 9.968 מטר תיתן 7.57 לוקס.',[
+      ...q.illumination,...q['lux'+i]
     ],light)
   ];
   if(!near)steps.push({...step('bank13','מחברים את ההארות בנקודה A','הפנס הרחוק תורם פחות כי עוצמת האור לכיוון A קטנה יותר והקרן נטויה יותר. שתי התוצאות כבר בלוקס על אותו משטח, לכן אפשר לחבר אותן.',[
@@ -247,17 +250,16 @@ function feedSteps(key,q,d){
       step('scanLoad','מחליפים את משמעות הסימון I','בתאורה האות I סימנה עוצמת אור בקנדלה. מעכשיו היא מסמנת זרם באמפר. לצורך החישוב לוקחים את ההספק הפעיל ואת מקדם ההספק של פנס יחיד.',[
         t`P=${d.watts}\,\mathrm W,\qquad \cos\varphi=${d.pf}`
       ]),
-      step('lampPower','מזהים מעגל חד־מופעי','נניח מתח של 230 וולט בין המופע לאפס, כפי שהונח במאגר. בנוסחאון מחפשים זרם בפאזה אחת. הסימון ph מתייחס למופע.',[
-        t`U=${d.volts}\,\mathrm V`,t`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}`
+      step('lampPower','מזהים מעגל חד־מופעי','מתח ההזנה אינו מצוין. נניח 230 וולט בין המופע לאפס. בשורת הזרם בפאזה נבחר בביטוי עם ההספק הפעיל ומקדם ההספק של הפנס.',[
+        t`U=${d.volts}\,\mathrm V`,q.current[0]
       ],book('3 · זרם בפאזה אחת')),
       step('lampCurrent','מוצאים זרם עבודה של גוף אחד','מכניסים למחשבון את כל המכפלה שבמכנה בתוך סוגריים. שומרים את הזרם המלא. כשנסמן 5I נתכוון לחמישה זרמים כאלה.',q.current,book('3 · זרם בפאזה אחת')),
       step('scanCu','מעתיקים את נתון הנחושת מהשאלה','כאן ההתנגדות הסגולית ניתנה במפורש ולכן מציבים 1/58. בשורה האחרונה גם מתירים להזניח את ההיגב ההשראי. נשאר לחשב את המפל הפעיל.',[
         t`\rho=\frac{1}{${d.k}}\,\frac{\Omega\cdot\mathrm{mm^2}}{\mathrm m}`,t`X_0\approx 0`
       ],page+' · סוף סעיף ג׳'),
-      step('returnPath','מהיכן מגיע הגורם 2?','בכל קטע יש מוליך מופע ומוליך אפס נפרד, באותו אורך ובאותו חתך. שתי ההתנגדויות מצטרפות. הנוסחאות החד־מופעיות כבר כוללות את הכפל בשתיים ולכן מציבים את אורך הקטע פעם אחת.',[
-        t`R_L=\frac{\rho l}{F},\quad R_N=\frac{\rho l}{F}`,
-        t`R_L+R_N=\frac{2\rho l}{F}`
-      ],book('7 ו־9 · שורות מעגל חד־מופעי')+' · F במאגר הוא שטח החתך A בנוסחאון')
+      step('returnPath','למה מופיע הגורם 200?','במעגל חד־מופעי עם אפס נפרד הזרם עובר במופע וחוזר באפס. בנוסחאות לחישוב החתך כבר כלולים שני המוליכים והמעבר לאחוזים. מציבים את אורך הקטע פעם אחת.',[
+        q.areaU[0],q.areaP[0],t`200=2\cdot100`
+      ],book('7 ו־9 · שטח חתך אחיד במעגל חד־מופעי'))
     ];
     case 'segments':return [
       step('bank20','מסמנים רק את עמודי מעגל 3','המספר שמתחת לכל נקודה הוא מספר העמוד בכביש. מעל הקטע מופיע הזרם שהוא נושא. נבנה את שתי שורות הטבלה יחד, קטע אחרי קטע.',[],wiring),
@@ -281,47 +283,26 @@ function feedSteps(key,q,d){
 
 function sizingSteps(key,q,d){
   if(key==='voltage')return [
-    step('scanDrop','מזהים את מגבלת מפל המתח','הבדיקה היא עד הפנס האחרון. נתרגם את האחוזים המותרים לוולטים ונחבר את המפלים לאורך המסלול אליו.',[
-      t`\Delta U_{\%}\le ${d.pctU}\%`
-    ],page+' · סעיף ג׳'),
-    step('limitU','כמה וולטים מותר לאבד?','מחלקים את האחוז במאה וכופלים במתח המופע. הגבול שמתקבל בוולטים ישמש במכנה כשנבודד את שטח החתך.',[
-      t`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,
-      t`\Delta U_{\rm lim}=\frac{${d.pctU}}{100}\cdot${d.volts}`,...q.limitU
-    ],book('6 · סעיף 2.1, מפל מתח באחוזים')),
-    step('bank21','מחברים את מקדמי הזרמים','בשורת ״זרמי קטעים״ של רשת חד־מופעית מופיע הרכיב הפעיל של הזרם בכל קטע. לכל הפנסים אותו מקדם הספק. אפשר להוציא אותו ואת זרם הפנס מחוץ לסכום.',[
-      t`I_{ai}=I_i\cdot\cos\varphi`,t`\sum_{i=1}^{5} I_i=I(5+4+3+2+1)`,...q.sumU
+    step('scanDrop','איזה מפל מתח פעיל מותר?','בסעיף ג׳ מותר להזניח את ההיגב ההשראי. לכן מפל המתח הריאקטיבי אפס וכל שלושת האחוזים זמינים למפל הפעיל. בנוסחת החתך נציב את המספר 3.',[
+      t`\Delta U_{\%}\le ${d.pctU}\%`,...q.react
+    ],book('6 · סעיף 2.1, מפל מתח אקטיבי')+' · נתוני סעיף ג׳ בשאלון'),
+    step('limitU','כמה וולטים הם שלושה אחוזים?','מחשבים גם את הגבול בוולטים כדי שנוכל לבדוק את התוצאה. בנוסחה הישירה לשטח החתך נשתמש בגבול באחוזים.',q.limitU,book('6 · סעיף 2.1, מפל מתח באחוזים')),
+    step('bank21','מוצאים את הרכיב הפעיל של זרם הפנס','כל פנס צורך אותו זרם באותו מקדם הספק. מכפילים את זרם הפנס בקוסינוס הזווית. בקטע הראשון עובר פי חמישה מהרכיב הפעיל הזה, בשני פי ארבעה וכן הלאה.',[
+      ...q.active,q.sumU[0]
+    ],book('6 · חלק אקטיבי של הזרם')),
+    step('momentU','כופלים את הרכיב הפעיל באורך כל קטע','הסימן Σ מורה לחבר את חמש המכפלות. כאן כל אורך הוא 90 מטר, ורק מספר הפנסים שמקבלים זרם דרך הקטע משתנה.',[
+      q.areaU[0],...q.sumU.slice(1)
     ],volts),
-    step('momentU','מציבים אורך לכל קטע','האות A בנוסחאון היא שטח חתך. הסימון Σ מבקש לחבר מכפלות. בכל קטע מכפילים את הרכיב הפעיל של הזרם באורך אותו קטע. כל האורכים כאן שווים.',[
-      t`\Delta U_a=\frac{2\cdot\rho}{A}\cdot\sum_{i=1}^{n}I_{ai}\cdot l_i`,
-      t`\Delta U=\Delta U_a+\Delta U_r,\quad\Delta U_r\approx0`,
-      t`\sum_{i=1}^{5}I_{ai}l_i=${d.step}\cdot I\cdot${d.pf}\cdot${d.sumU}`
-    ],volts),
-    step('sectionU','מבודדים את החתך לפי מתח','משתמשים ב־F לסימון החתך כמו בפתרון. כופלים את אי־השוויון בחתך ומחלקים במפל המותר. 58 נמצא במכנה כי ההתנגדות הסגולית נתונה כשבר.',[
-      ...q.drop,t`\Delta U\le\Delta U_{\rm lim}`,
-      t`F_U\ge\frac{2\rho\sum l_i I_i\cos\varphi}{\Delta U_{\rm lim}}`,
-      ...q.areaU
-    ],volts+' · בידוד החתך')
+    step('sectionU','מציבים בנוסחת החתך לפי מפל מתח','בשורה של רשת חד־מופעית נבחר בנוסחה עם זרמים. מציבים את ההתנגדות הסגולית הנתונה בשאלה, את המגבלה באחוזים, את המתח ואת הסכום שחישבנו. התוצאה היא שטח חתך של מוליך אחד.',q.areaU,volts)
   ];
   return [
-    step('scanLoss','מזהים את מגבלת ההספק','מפרשים את שני האחוזים ביחס להספק הפעיל שמקבלים חמשת הפנסים במעגל הנבדק. לכן נחשב תחילה את הספק העומס בוואט.',[
-      t`P_\Sigma=${d.loads}\cdot${d.watts}=${d.load}\,\mathrm W`
-    ],page+' · סעיף ג׳ · בסיס החישוב במאגר'),
-    step('limitP','כמה ואט מותר לאבד בחימום?','כופלים את הספק העומס בשני אחוזים. כבר קיבלנו את ההספק הפעיל בוואט, כך שמקדם ההספק אינו דרוש להמרה הזאת.',[
-      t`\Delta P_{\%}=\frac{\Delta P}{P_\Sigma}\cdot100`,
-      t`\Delta P_{\rm lim}=\frac{${d.pctP}}{100}\cdot${d.load}`,...q.limitP
+    step('scanLoss','מהו הספק העומס של מעגל אחד?','מפרשים את המגבלה ביחס להספק הפעיל של חמשת הפנסים במעגל הנבדק. בקטע הראשון עובר הרכיב הפעיל של זרם כל החמישה. אפשר לבדוק את התוצאה גם בחיבור הספקי הפנסים.',q.load,book('9 · הספק כללי ברשת חד־מופעית')),
+    step('limitP','כמה ואט מותר לאבד בחימום?','כופלים את הספק העומס בשני אחוזים. נשתמש בגבול בוואט לבדיקה. בנוסחת החתך נציב את המספר 2 עבור מגבלת ההפסדים באחוזים.',q.limitP,book('9 · הפסדי הספק באחוזים')),
+    step('bank22','מחברים את הריבועים של מקדמי הזרמים','כל קטע מתחמם לפי ריבוע הזרם המלא בתוכו. מעלים כל מקדם בריבוע בנפרד ורק אז מחברים. אם נעלה את הסכום 15 בריבוע נקבל גם מכפלות בין זרמים בקטעים שונים.',[
+      q.areaP[0],q.sumP[0]
     ],heat),
-    step('bank22','מחברים את השורה של ריבועי הזרמים','כל קטע מתחמם לפי הזרם שלו בריבוע. לכן מעלים בריבוע כל מקדם לחוד ואז מחברים. העלאת הסכום 15 בריבוע הייתה מוסיפה מכפלות של זרמים מקטעים שונים.',[
-      t`\Delta P_i=2\cdot I_i^2\cdot\frac{\rho\,l_i}{A}`,
-      ...q.sumP
-    ],heat),
-    step('momentP','משקללים את ההפסד לאורך הקו','אורך כל קטע הוא 90 מטר. הריבוע חל על הזרם בלבד. מוציאים את אורך הקטע ואת ריבוע זרם הפנס מחוץ לסכום.',[
-      t`\Delta P=\frac{2\cdot\rho}{A}\cdot\sum_{i=1}^{n}I_i^2\cdot l_i`,
-      t`\sum_{i=1}^5 I_i^2l_i=${d.step}\cdot I^2\cdot${d.sumP}`
-    ],heat),
-    step('sectionP','מבודדים את החתך לפי הפסדים','הגבול להפסד הוא 21 ואט. מציבים את הזרם המלא בריבוע. מקדם ההספק כבר השתתף בחישוב הזרם, וכל הזרם גורם לחימום.',[
-      ...q.loss,t`\Delta P\le\Delta P_{\rm lim}`,
-      t`F_P\ge\frac{2\rho\sum l_i I_i^2}{\Delta P_{\rm lim}}`,...q.areaP
-    ],heat+' · בידוד החתך')
+    step('momentP','מכפילים את ריבוע הזרם באורך הקטע','הריבוע חל על הזרם בלבד. אורך כל קטע הוא 90 מטר. לכן אפשר להוציא את אורך הקטע ואת ריבוע זרם הפנס מחוץ לסכום.',q.sumP.slice(1),heat),
+    step('sectionP','מציבים בנוסחת החתך לפי הפסדים','במכנה מציבים 2 ואת ההספק הפעיל של חמשת הפנסים. בסכום משתמשים בריבוע הזרם המלא. מקדם ההספק כבר נכלל בחישוב זרם הפנס.',q.areaP,heat)
   ];
 }
 
@@ -338,23 +319,26 @@ function differentSections(q,sections,tex){
 function choiceSteps(q,d,sections,tex){
   return [
     step('compare','מציבים את הדרישות זו לצד זו','שתי הדרישות הן באותן יחידות. כאן הפסדי ההספק מחייבים חתך גדול יותר. שומרים את הערך לפני עיגול כשבוחרים מהטבלה.',[
-      t`F\ge\max(F_U,F_P)`,t`\max(${d.areaU},${d.areaP})=${d.areaP}\,\mathrm{mm^2}`
+      t`A\ge\max(A_U,A_P)`,t`\max(${d.areaU},${d.areaP})=${d.areaP}\,\mathrm{mm^2}`
     ],book('7 ו־9 · השוואת מגבלות החתך')),
-    step('trial6','מדוע 6 ממ״ר לא מספיקים?','שש קטן אפילו מהדרישה לפי מפל המתח. להצבה חוזרת משאירים את המונים כפי שחושבו ומחליפים את החתך במכנה. שני הפסים עוברים את הסימון המותר.',[
-      t`\Delta U_{\%,6}=\frac{2\rho\sum l_iI_i\cos\varphi}{${d.trial}\cdot${d.volts}}\cdot100`,
+    step('trial6','מדוע 6 ממ״ר אינם מספיקים?','בודקים בשורות זרמי הקטעים באחוזים. בשתי הנוסחאות נציב 6 עבור שטח החתך ואת הסכום המתאים של כל קטעי הקו. שתי התוצאות חורגות מהגבולות.',[
+      t`\Delta U_{\%}=\Delta U_{a\%}+\Delta U_{r\%}`,
+      t`\Delta U_{a\%}=\frac{200\cdot\rho}{A\cdot U_n}\cdot\sum_{1}^{n} I_{ai}\cdot l_i`,
+      t`\Delta U_{\%}\approx\frac{200\cdot(1/${d.k})}{${d.trial}\cdot${d.volts}}\cdot${d.momentU.toFixed(6)}+0`,
       t`\approx${d.trialU.toFixed(2)}\%>${d.pctU}\%`,
-      t`\Delta P_{\%,6}=\frac{2\rho\sum l_i I_i^2}{${d.trial}\cdot${d.load}}\cdot100`,
+      t`\Delta P_{\%}=\frac{200\cdot\rho}{A\cdot P_\Sigma}\cdot\sum_{1}^{n} I_i^2\cdot l_i`,
+      t`\Delta P_{\%}\approx\frac{200\cdot(1/${d.k})}{${d.trial}\cdot${d.load}}\cdot${d.momentP.toFixed(6)}`,
       t`\approx${d.trialP.toFixed(2)}\%>${d.pctP}\%`
-    ],book('6–7 ו־9 · בדיקת החתך הקטן')),
+    ],book('7 ו־9 · מפל מתח והפסדי הספק באחוזים, חד־מופעי, זרמי קטעים')),
     step('choose10','עולים לחתך התקני הבא','בעמודת שטח החתך בטבלה רואים שהשורה הבאה אחרי 6 היא 10 ממ״ר. משתמשים כאן ברשימת החתכים בלבד. השאלה אינה מפרטת שיטת התקנה לבדיקת העמסה.',[
-      t`${d.trial}<${d.areaP}<${d.area}`,t`F=${d.area}\,\mathrm{mm^2}`
+      t`${d.trial}<${d.areaP}<${d.area}`,t`A=${d.area}\,\mathrm{mm^2}`
     ],'תקנות החשמל (העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך) · עמ׳ 394 · טבלה 90.6, עמודת שטח חתך בלבד'),
     step('checkU','בדיקת המתח בחתך הנבחר','מציבים 10 ממ״ר בנוסחת המפל. לקבלת אחוזים מחלקים את המפל בוולטים במתח ההזנה וכופלים במאה.',[
-      ...q.checkU,t`\Delta U_{\%}\approx\frac{${d.drop}}{${d.volts}}\cdot100\approx${d.dropPct}\%`
-    ],volts),
+      ...q.checkU.slice(0,4),q.limitU[0],...q.checkU.slice(4)
+    ],book('7 · מפל מתח בוולטים, חד־מופעי, זרמי קטעים ועמ׳ 6 · מעבר לאחוזים')),
     step('checkP','בדיקת ההספק באותו חתך','מחשבים את הפסדי המופע והאפס באותו מעגל. למעבר לאחוזים המכנה הוא ההספק הפעיל הכולל של חמשת הפנסים.',[
-      ...q.checkP,t`\Delta P_{\%}\approx\frac{${d.loss}}{${d.load}}\cdot100\approx${d.lossPct}\%`
-    ],heat),
+      ...q.checkP.slice(0,3),q.limitP[0],...q.checkP.slice(3)
+    ],book('9 · הפסדי הספק של קו, חד־מופעי, זרמי קטעים')),
     {...step('summary','מסכמים את הבחירה ואת ההנחות','שתי הבדיקות עברו במעגל המחמיר. התשובה מניחה חלוקה מחזורית, 230 וולט ואפס נפרד לכל מעגל. בחרנו חתך אחיד לפי שני תנאי התרגיל. תכנון לביצוע דורש גם בדיקת העמסה והתאמת ההגנה.',[
       t`${d.dropPct}\%<${d.pctU}\%,\qquad ${d.lossPct}\%<${d.pctP}\%`
     ],wiring),more:differentSections(q,sections,tex)}
