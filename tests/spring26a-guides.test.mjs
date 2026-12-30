@@ -7,11 +7,19 @@ const bank=JSON.parse(readFileSync(file('content/exams/2026/spring-a.json')));
 const catalog=JSON.parse(readFileSync(file('content/catalog.json')));
 const kelvinSeconds=1533.863;
 const kelvinLines=Array.from(bank[6].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
-for(const [n,name,end] of [[1,'road-a',1930.69],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',954.39],[6,'short-a',1110.657],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1178.296]]){
+for(const [n,name,end] of [[1,'road-a',1930.69],[2,'energy-a',1014.577],[3,'network-a',911.499],[4,'earth-coil-a',745.291],[5,'transformers-a',954.39],[6,'short-a',1047.710],[7,'kelvin-a',kelvinSeconds],[8,'regulations-a',1178.296]]){
  test('Spring A 2026 · '+name,async()=>{
  const {rows,sections,marks,sizes,draw,quizzes,notes}=await import('../assets/podcast/s26/'+name+'.mjs');
  assert.equal(catalog.examLessons.filter(x=>x.id==='2026-spring-a-'+n).length,1);
  assert.ok(existsSync(file('audio/exams/2026-spring-a-'+n+'.m4a')));
+ if(n===6){
+  const id='2026-spring-a-6';
+  assert.equal(catalog.examLessons.find(x=>x.id===id).revision,2);
+  const mp4=readFileSync(file('audio/exams/'+id+'.m4a')),header=mp4.indexOf('mvhd');
+  assert.ok(header>0&&header<mp4.indexOf('mdat'));
+  const seconds=mp4.readUInt32BE(header+20)/mp4.readUInt32BE(header+16);
+  assert.ok(Math.abs(seconds-end)<.05);
+ }
  const formulas=[...bank[n-1].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'));
  assert.equal(rows[0][0],0);
  assert.equal(notes.length,sections.length-2);
@@ -67,9 +75,25 @@ test('Spring A questions 3–6 · independent numeric checkpoints',()=>{
  assert.equal(threshold.toFixed(4),'3.0951');
  assert.equal(Math.ceil(threshold),4);
  assert.equal((.60*1600/Math.sqrt(3)/.4/6).toFixed(2),'230.94');assert.ok(332*.85*.73<230.94&&383*.85*.73>230.94);
- const Rt=15000*400**2/1600000**2*1000,Xt=Math.sqrt(6**2-Rt**2),Xb=.4+Xt,Rc=Rt+85/(57*6*150)*1000,Xc=Xb+.077*.085/6*1000;
- const Ib=1.1*400/(Math.sqrt(3)*Math.hypot(Rt,Xb)),Ic=1.1*400/(Math.sqrt(3)*Math.hypot(Rc,Xc)),Ish=Math.sqrt(2)*1.35*Ic;
- assert.equal(Ib.toFixed(2),'39.72');assert.equal(Ic.toFixed(2),'32.33');assert.equal(Ish.toFixed(2),'61.72');assert.equal(Math.round(1.76*Ish**2/15),447);
+ const Zt=6*400**2/(100*1600000)*1000,Rt=15000*400**2/1600000**2*1000;
+ const Xt=Math.sqrt(Zt**2-Rt**2),Xb=400**2/400e6*1000+Xt;
+ const Rc=Rt+85/(57*150)*1000/6,Xc=Xb+.077*.085*1000/6;
+ const Ia=1.1*22000/(Math.sqrt(3)*(22000**2/400e6))/1000;
+ const Ib=1.1*400/(Math.sqrt(3)*Math.hypot(Rt,Xb)),Ic=1.1*400/(Math.sqrt(3)*Math.hypot(Rc,Xc));
+ const ratio=Rc/Xc,fraction=(ratio-.3)/(.4-.3),k=1.4+fraction*(1.3-1.4);
+ const Ish=Math.sqrt(2)*Ic*k,force=1.76*Ish**2*100/(15*100);
+ assert.equal(Zt,6);
+ assert.equal(Rt,.9375);
+ assert.equal(Ia.toFixed(2),'11.55');
+ assert.equal(Ib.toFixed(2),'39.72');
+ assert.equal(Ic.toFixed(2),'32.33');
+ assert.equal(ratio.toFixed(9),'0.349787193');
+ assert.equal(k.toFixed(9),'1.350212807');
+ assert.equal((Math.SQRT2*Ic*1.35).toFixed(2),'61.72');
+ assert.equal(Ish.toFixed(2),'61.73');
+ assert.equal(force.toFixed(6),'447.134762');
+ assert.equal(Math.round(force),447);
+ for(const value of [Xt,Ic,Ish,force])assert.ok(bank[5].solution.includes(value.toFixed(6)),value.toFixed(6));
 });
 
 test('Spring A questions 7–8 · independent numeric checkpoints',()=>{
@@ -202,4 +226,28 @@ test('Spring A Q7 · Kelvin result and section transitions follow the edited rec
   const cue=rows.find(row=>row[1]===key);
   assert.ok(cue&&Math.abs(cue[0]-time)<1.5,key);
  }
+});
+
+test('Spring A Q6 · the player covers the shared work and pairs each original with its printed page',async()=>{
+ const {bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const {rows,originalLines}=await import('../assets/podcast/s26/short-a.mjs');
+ const lines=Array.from(bank[5].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g),m=>m[1]);
+ const pages={1:20,18:12,22:12,26:11,30:12,33:12,37:12,41:12,44:12,53:11,58:8,63:13,67:13,74:8,83:11,93:13,99:14};
+ const covered=new Set(),printed=new Set();
+ assert.deepEqual([...originalLines],Object.keys(pages).map(Number));
+ for(const [,phase,,,range,page] of rows){
+  const ref=bookletStep('2026-spring-a-6',phase);
+  if(ref){
+   assert.equal(ref.page,Number(page),phase);
+   assert.equal(pages[lines.indexOf(ref.tex)],ref.page,phase);
+   printed.add(ref.tex);
+  }
+  if(!range)continue;
+  assert.match(range,/^\d+(:\d+)?$/,phase);
+  const [start,end=start]=range.split(':').map(Number);
+  if(originalLines.has(start))assert.equal(ref?.tex,lines[start],phase);
+  for(let i=start;i<=end;i++)covered.add(i);
+ }
+ assert.equal(printed.size,14);
+ assert.deepEqual([...covered].sort((a,b)=>a-b),lines.map((_,i)=>i));
 });

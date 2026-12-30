@@ -74,16 +74,16 @@ test('Spring A Q5: the approximation follows the missing resistance, then the tr
 });
 
 test('Spring A Q6: current per phase, then tray, then each correction and cable selection',()=>{
-  assert.match(at(cable,307).frame,/230\.94 A/);
-  assert.equal(at(cable,320).id,'method');
-  assert.doesNotMatch(at(cable,346).paused,/0\.85/);
-  assert.match(at(cable,351).frame,/0\.85/);
-  assert.doesNotMatch(at(cable,356).paused,/0\.73/);
-  assert.match(at(cable,362).frame,/0\.73/);
-  assert.doesNotMatch(at(cable,399).paused,/372\.18/);
-  assert.match(at(cable,410).frame,/372\.18/);
-  assert.doesNotMatch(at(cable,420).paused,/150 mm/);
-  assert.match(at(cable,425).frame,/150 mm/);
+  assert.match(at(cable,297.218).frame,/230\.94 A/);
+  assert.equal(at(cable,310.218).id,'method');
+  assert.doesNotMatch(at(cable,336.218).paused,/0\.85/);
+  assert.match(at(cable,337.828).frame,/0\.85/);
+  assert.doesNotMatch(at(cable,342.828).paused,/0\.73/);
+  assert.match(at(cable,348.828).frame,/0\.73/);
+  assert.doesNotMatch(at(cable,385.828).paused,/372\.18/);
+  assert.match(at(cable,396.828).frame,/372\.18/);
+  assert.doesNotMatch(at(cable,406.828).paused,/150 mm/);
+  assert.match(at(cable,411.828).frame,/150 mm/);
 });
 
 test('Spring A Q7: audible MVA loads, accumulation and separation of consumption from peak losses',()=>{
