@@ -14,7 +14,7 @@ const exams=JSON.parse(read('content/exams/catalog.json'));
 const app=read('assets/app.js').toString();
 // ffprobe format.duration, in seconds, for the nine 90624 M4A files.
 // Read the media header in the test so a checkout needs only Node.
-const durations=[1284.521,1086.768,855.238,1703.440,1163.854,898.729,1043.737,1107.360,979.975];
+const durations=[1284.521,1086.768,837.233,1703.440,1163.854,898.729,1043.737,1107.360,979.975];
 const render=tex=>katex.renderToString(tex,{displayMode:true,throwOnError:true,strict:'ignore'});
 
 for(const [i,duration] of durations.entries()){
@@ -113,11 +113,12 @@ test('90624 A3 · a seek must not reveal the capacitor or generator result early
   const [,key,title,caption,formula]=rows[locate(rows,seconds)];
   return [title,caption,formula,draw(key,60,['scan.webp']).replace(/<[^>]*>/g,' ')].join(' ');
  };
- assert.doesNotMatch(at(522),/46\.31|32\.08/);
- assert.match(at(529),/46\.3164/);
- assert.doesNotMatch(at(544),/32\.08/);
- assert.match(at(548),/32\.089/);
- assert.doesNotMatch(at(732),/416\.53/);
- assert.match(at(736),/416\.53/);
- assert.match(at(770),/יסודיים/);
+ assert.doesNotMatch(at(519),/46\.31|32\.08/);
+ assert.match(at(522),/46\.3164/);
+ assert.doesNotMatch(at(535),/32\.08/);
+ assert.match(at(539),/32\.089/);
+ assert.doesNotMatch(at(724),/416\.53/);
+ assert.match(at(727),/416\.53/);
+ assert.match(at(760),/לאחר ביצוע שינויים/);
+ assert.doesNotMatch(JSON.stringify(rows),/יסודיים|דיוק בקריינות|תיקון לקריינות/);
 });

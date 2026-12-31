@@ -344,6 +344,56 @@ test('horsepower conversions across the exam bank follow the cited machines form
   assert.deepEqual([...expected.keys()],[]);
 });
 
+test('regular Spring A 2025 Q3 respects switch states, the signed reactive term and unrounded segment currents', () => {
+  const paper = JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)));
+  const {number,solution} = paper[2];
+  const {resolve,cards} = guideFor('2025-spring-a-3');
+  assert.equal(number,3);
+  const rows = [...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(rows.length,33);
+  const r = String.raw;
+  assert.ok(rows[0].includes(r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`));
+  assert.equal(rows[3],r`I_{max}=\frac{P_{max}}{\sqrt{3}\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt{3}\cdot U_n}`);
+  assert.ok(rows[5].includes(rows[3]));
+  assert.match(rows[6], /I_\{BA\}=0.*I_\{CB\}.*I_B.*I_\{DC\}/);
+  assert.equal(rows[12],rows[28]);
+  assert.ok(rows[12].includes(r`\Delta U_a=\frac{\sqrt{3}\cdot\rho}{A}\cdot\sum_{1}^{n}I_{ai}\cdot l_i`));
+  assert.ok(rows[12].includes(r`\Delta U_r=\frac{\sqrt{3}\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`));
+  assert.ok(rows[18].includes(r`I_C=\frac{Q}{\sqrt{3}\cdot U}`));
+  assert.equal(rows[23],r`\Delta P=\frac{3\cdot\rho}{A}\cdot\sum_{1}^{n}I_i^2\cdot l_i`);
+  assert.match(rows[24],/110.*77\^2.*53.*0\^2.*25/);
+  const {sqrt,hypot} = Math, s3 = sqrt(3);
+  const lag = (amps,pf) => [amps*pf,-amps*sqrt(1-pf**2)];
+  const add = ([a,x],[b,y]) => [a+b,x+y];
+  const drop = ([a,x],len) => s3*len*(a/(58*70)-x*0.12/1000);
+  const b=lag(77,.92), c=lag(60000/(s3*400*.707),.707), d=lag(25000/(s3*400),.94);
+  const dc=add(b,c), ab=add(dc,d), bc=add(c,d);
+  const u=drop(dc,110), cap=(u-(419-410))/(s3*.12*.110);
+  const corrected=add(dc,[0,cap]);
+  assert.ok(Math.abs(419-drop(corrected,110)-410)<1e-10);
+  const loss=3*(hypot(...corrected)**2*110+77**2*53)/(58*70);
+  const start=410+drop(ab,25)+drop(bc,53);
+  for(const [idx,val,digits,id] of [
+    [8,dc[0],5,'dc'],[8,-dc[1],5,'dc'],[14,u,5,'drop'],
+    [17,cap,4,'icap'],[19,cap*s3*400/1000,3,'cap'],[22,-corrected[1],5,'after'],
+    [24,hypot(...corrected),9,'after'],[25,loss,2,'loss'],
+    [29,drop(ab,25),6,'dropab'],[30,drop(bc,53),6,'dropbc'],[32,start,5,'generator']
+  ]) {
+    const value=val.toFixed(digits);
+    assert.ok(rows[idx].includes(value),idx+' / '+value);
+    assert.equal(resolve(value,idx>=26?3:idx>=20?2:idx>=9?1:0),id);
+    assert.ok(cards[id].lines.some(l=>l.replaceAll(',','').includes(value)),id);
+  }
+  assert.equal(resolve('25',0,{after:' קילו־וולט־אמפר'}),'d');
+  assert.equal(resolve('25',2,{math:true}),'length');
+  assert.equal(resolve('25',3,{math:true}),'length');
+  assert.equal(guideFor('2025-spring-a-reform-3').resolve('416.52682',3),undefined);
+  const defaults=[...solution.matchAll(/data-study-view="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(defaults,['grid','cap','lag','gen']);
+  assert.match(solution,/אספקה חלופית.*26\(א\).*26\(ב\).*לוח החיבורים.*314.*315/);
+  assert.doesNotMatch(solution,/שינויים יסודיים/);
+});
+
 test('regular Spring A 2025 Q2 keeps both sources, rounds the reactor up and checks both tie directions', () => {
   const paper = JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)));
   const {number,solution} = paper[1];
