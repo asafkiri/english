@@ -839,14 +839,17 @@ link(a9,'bank units goals sub divide check',16,compensation,'למטרה יומי
 
 // אביב תשפ״ה · מועד א׳ · שאלון 90624
 link('2025-spring-a-1','fault formula denLoop zs volts sub move bound limit inverse large verify tripSum constant half',11,earth25,'לוקחים את גודל סכום העכבות בלולאת התקלה. במתח נקוב משווים את גודל הזרם לסף ההפעלה המיידית.');
-link('2025-spring-a-1','reduce sag replace uLow subLow low',11,r`I_{k\min}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`,'שורת המינימום המקורית מתייחסת למופע ואפס. בבדיקת הרגישות משתמשים במקדם המתח ובמלוא עכבת הלולאה דרך ההגנה והאיפוס.');
+link('2025-spring-a-1','reduce sag',11,r`I_{kmin}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`,'במקור הקצר הוא בין מופע לאפס. מכאן נשתמש רק במקדם המתח לבדיקת רגישות.');
 link('2025-spring-a-1','power hours times annual',20,r`W_{ya}=\sum P_i\cdot t_i`,'סכום האנרגיות הפעילות לאורך השנה. בטבלה כבר נתונה האנרגיה לחודש.');
 link('2025-spring-a-1','save',16,r`\Delta W=(\Delta P_1-\Delta P_2)\cdot t`,'במקור מדובר באנרגיה הנחסכת בעקבות התקנת קבלים.');
 link('2025-spring-a-1','annualCost tariff annualSavings gross',16,r`C_W=\Delta W\cdot M`,'החיסכון הכספי השנתי. בשאלה מתאימים את האנרגיה ואת התעריף לתרחיש של המערכת הסולארית.');
 link('2025-spring-a-1','savings mapCost',17,r`C_{Wn}=\Delta W\cdot M\cdot n`,'החיסכון הכספי המצטבר כעבור מספר שנים.');
 link('2025-spring-a-1','capital adapt',17,r`B=b\cdot Q_C`,'במקור זו עלות סוללת קבלים. בשאלה נתונה העלות הכוללת של מערכת סולארית.');
-link('2025-spring-a-1','charge percent expense',17,r`C_{Qn}=b\cdot Q_C\cdot\left(1+\frac{K\%}{100}\cdot n\right)`,'שיעור שנתי קבוע מתוך ההשקעה המקורית. במודל הזה אין ריבית דריבית.');
-link('2025-spring-a-1','balance new expand collect solve subYears years',17,r`\begin{gathered}C_{Wn}=\Delta W\cdot M\cdot n\\B=b\cdot Q_C\\C_{Qn}=b\cdot Q_C\cdot\left(1+\frac{K\%}{100}\cdot n\right)\\C_{Wn}=C_{Qn}\end{gathered}`,'בנוסחאון משווים בין החיסכון המצטבר למחיר ההשקעה המצטבר. מתאימים את שני האגפים לתנאי השאלה.');
+link('2025-spring-a-1','charge percent feeCalc expense',17,r`C_{Qn}=b\cdot Q_C\cdot\left(1+\frac{K\%}{100}\cdot n\right)`,'שיעור שנתי קבוע מתוך ההשקעה המקורית. במודל הזה אין ריבית דריבית.');
+link('2025-spring-a-1','balance new expand collect solve subYears',17,r`\begin{gathered}C_{Wn}=\Delta W\cdot M\cdot n\\B=b\cdot Q_C\\C_{Qn}=b\cdot Q_C\cdot\left(1+\frac{K\%}{100}\cdot n\right)\\C_{Wn}=C_{Qn}\end{gathered}`,'בנוסחאון משווים בין החיסכון המצטבר למחיר ההשקעה המצטבר. מתאימים את שני האגפים לתנאי השאלה.');
+link('2025-spring-a-1','replace uLow subLow low',11,earth25,'הבדיקה כאן למופע ואדמה. מפחיתים את מתח המופע ל־90% ומשאירים במכנה את מלוא עכבת לולאת התקלה.');
+link('2025-spring-a-1','years',17,r`C_{Wn}=C_{Qn}`,'נקודת האיזון במודל המותאם למערכת סולארית. זמן ההחזר תלוי בחיסכון השנתי נטו.');
+
 link('2025-spring-a-2','powerLine magnitude sn',6,r`S=\frac P{\cos\varphi}\angle\varphi^\circ=\frac Q{\sin\varphi}\angle\varphi^\circ`,'בשורת ההספקים משתמשים בביטוי עם ההספק הפעיל. להיגב הגנרטור נדרש גודל ההספק המדומה.');
 link('2025-spring-a-2','conjugate',6,r`S=U\cdot I^*`,'הכוכבית מציינת צמוד מרוכב של הזרם. בכתיב למופע כופלים את מתח המופע בצמוד הזרם המתאים.');
 link('2025-spring-a-2','xg assumption enterX single',12,r`X_G=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}`,'בשורת גנרטור מופיע אחוז מתח הקצר ההיגבי. מייחסים לו את מלוא מתח הקצר רק בהזנחת ההתנגדות.');
