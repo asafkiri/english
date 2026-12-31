@@ -41,11 +41,6 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
   ], phase);
 
   add([
-    [7, r`I_{n,1}=\frac{S_n}{\sqrt3\,U_1}`],
-    [7, r`I_{n,2}=\frac{S_n}{\sqrt3\,U_2}`]
-  ], current);
-
-  add([
     [2, r`\begin{gathered}\Delta U_\%=\frac{\Delta U}{U}\cdot100\\\Delta U_{\max}=U_n\frac{\Delta U_{\%}}{100}\end{gathered}`],
     [2, r`\Delta U_{\max}=400\cdot\frac{4}{100}=16\ \mathrm V`],
     [2, r`\begin{gathered}\Delta U_\%=\frac{\Delta U}{U}\cdot100\\\Delta U_{\%}=\frac{12.321}{400}\cdot100\approx3.08\%<4\%\end{gathered}`]
@@ -444,8 +439,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
     ['reform-3', r`U_{k,ph}=\frac{30}{\sqrt3}=17.32\ \mathrm V`],
     ['reform-7', r`U_{k,ph}=\frac{u_k\%}{100}\cdot U_{ph}`],
     ['reform-9', r`U_{k,ph}=\frac{u_k\%}{100}\frac{U}{\sqrt3}=\frac{6}{100}\frac{400}{\sqrt3}`],
-    [3, r`U_{k,ph}=\frac{u_k\%}{100}\cdot\frac{U_n}{\sqrt3}`],
-    [7, r`U_{k,ph}=\frac{u_k\%}{100}\cdotU_{ph}`]
+    [3, r`U_{k,ph}=\frac{u_k\%}{100}\cdot\frac{U_n}{\sqrt3}`]
   ], card(book + "3, 12 · משמעות מתח הקצר באחוזים",
     step("מה מודדים בבדיקת קצר?",
       "כשצד אחד מקוצר, המתח הדרוש בצד הנבדק להעברת הזרם הנקוב הוא מתח הקצר. האחוז משווה אותו למתח הנקוב של אותו צד.",
@@ -460,7 +454,6 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
     ['reform-7', r`Z_T=\frac{U_{k,ph}}{I_{n,2}}=\frac{415.692}{801.88}`],
     ['reform-9', r`Z_T=\frac{U_{k,ph}}{I_n}=\frac{13.856}{2309.40}`],
     [3, r`|Z_T|=\frac{U_{k,ph}}{I_n}`],
-    [7, r`X_T\approx|Z_T|=\frac{U_{k,ph}}{I_{n,2}}`],
     [9, r`|Z_T|=\frac{u_k\%}{100}\cdot\frac{U_2^2}{S_n}`]
   ], card(book + "3, 12 · פיתוח עכבת השנאי בעזרת הזרם הנקוב וחוק אוהם",
     step("מוצאים קודם את הזרם הנקוב",
@@ -906,32 +899,87 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`\left(1-\frac{34}{57}\right)\cdot100\%\approx40.35\%`)));
 
   add([
-    [7, r`|Z|_{\min}=\frac{U_{ph}}{I_{\rm lim}}`],
-    [7, r`R_{\min}=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}`],
-    [7, r`I_k=\frac{U_{ph}}{\sqrt{R^2+X^2}}`]
-  ], card(book + "22 · חישוב נגד הארקה במודל המקורב של השאלה",
-    step("מתחילים מחוק אוהם",
-      "במסלול של הנגד וההיגב בטור גודל העכבה מתקבל מפיתגורס. ככל שהעכבה גדולה יותר הזרם קטן. משתמשים במתח המופע." + impedance,
-      r`|Z|=\sqrt{R^2+X^2}\qquad I_k=\frac{U_{ph}}{|Z|}`) +
-    step("מוצאים את הגבול",
-      "כדי להגביל את הזרם במודל ל־100 אמפר, מחשבים את העכבה המזערית כאשר הזרם בדיוק בגבול. מעלים את שני האגפים בריבוע.",
-      r`|Z|_{\min}=\frac{U_{ph}}{I_{\rm lim}}`,
-      r`R_{\min}^2+X^2=\left(\frac{U_{ph}}{I_{\rm lim}}\right)^2`) +
-    step("משאירים רק את הנגד",
-      "מחסרים את ריבוע ההיגב ומוציאים שורש חיובי. כאן הביטוי בשורש חיובי. מציבים שוב בחוק אוהם כדי לבדוק את הבחירה. חישוב זרם התקלה הכולל ברשת דורש גם את קיבולי הכבלים ונתוני מסלול החזרה.",
-      r`R_{\min}=\sqrt{\left(\frac{U_{ph}}{I_{\rm lim}}\right)^2-X^2}`,
-      r`I_k\approx\frac{4156.92}{\sqrt{42^2+0.576^2}}\approx98.97\,A`)));
+    [7, r`\begin{gathered}I_C=\frac{U_{ph}}{X_C}\\I_{CR}+I_{CS}+I_{CT}=0\ \mathrm A\\B=\frac{1}{X_C}=\omega\cdot C_0\cdot l\end{gathered}`]
+  ], card(book+"22 · משטר נקודת האפס · רשת כבלים סימטרית",
+    step("מה מתאפס במצב תקין?",
+      "לכל כבל יש זרם טעינה. סכום הזרמים הווקטורי הוא שמתאפס. בתדירות ובקיבול לקילומטר קבועים, הארכת הכבל מגדילה את המניחות ואת זרם הטעינה.",
+      r`\begin{gathered}I_C=\frac{U_{ph}}{X_C}\\I_{CR}+I_{CS}+I_{CT}=0\ \mathrm A\\B=\frac{1}{X_C}=\omega\cdot C_0\cdot l\end{gathered}`) +
+    step("מה משתנה בקצר מלא לאדמה באפס מבודד?",
+      "מתח כל מופע תקין כלפי האדמה עולה למתח הקווי. זרמי הקיבול בשני המופעים התקינים גדלים פי שורש שלוש. סכומם הווקטורי חוזר דרך התקלה.",
+      r`\begin{gathered}I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C\\I_{CK}=3\cdot I_C\end{gathered}`) +
+    step("למה נדרש כוונון של הסליל?",
+      "לקיזוז מלא דרוש זרם השראתי שווה בגודלו לרכיב הקיבולי. שתי השורות האחרונות נותנות את ההשראות לפי זרם או לפי קיבול ואורך. שינוי הקיבול הכולל משפיע על הכוונון.",
+      r`\begin{gathered}I_L=I_{CK}\\X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P\\L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}\\L_P=\frac{1}{3\cdot\omega^2\cdot C_0\cdot l}\end{gathered}`)));
 
   add([
-    [7, r`I_s=I_p\cdot\frac{I_{s,n}}{I_{p,n}}`]
-  ], card("יחס שנאי הזרם הנתון בשאלה 7, סעיף ה׳ · מודל אידאלי",
-    step("קוראים את היחס בכיוון הנכון",
-      "כאשר בראשוני זורמים 150 אמפר, במשני מתקבלים 5 אמפר. לכן לכל אמפר בראשוני מקבלים במשני חמש חלקי מאה וחמישים אמפר.",
-      r`\frac{I_s}{I_p}=\frac{I_{s,n}}{I_{p,n}}=\frac{5}{150}`) +
-    step("כופלים בזרם שעובר בפועל",
-      "שני הזרמים משתנים באותו יחס. בגבול של 100 אמפר מקבלים שני שלישים מהזרם המשני הנקוב.",
-      r`I_s=I_p\frac{I_{s,n}}{I_{p,n}}`,
-      r`I_s=100\cdot\frac5{150}\approx3.33\,A`)));
+    [7, maxCurrent]
+  ], card(book+"20 · זרם בעומס מרבי בשני צדי שנאי ההספק",
+    step("איזה הספק נתון?",
+      "ההספק המדומה הוא של שלושת המופעים יחד. לכן משתמשים בשבר השני. בכל צד מציבים את אותו הספק נקוב ואת המתח הקווי של הצד הנבדק.",
+      maxCurrent,
+      r`S_{\max}=S_n=9\ \mathrm{MVA}=9000\ \mathrm{kVA}`) +
+    step("למה הזרמים שונים?",
+      "קילו־וולט־אמפר חלקי קילו־וולט נותן אמפר. באותו הספק, מתח קטן יותר במכנה נותן זרם גדול יותר. בוחרים מתוך הרשימה בשאלה את דירוג הראשוני הראשון שמכסה את הזרם בכל צד.",
+      r`I_{n,1}=\frac{9000}{\sqrt3\cdot33}\approx157.46\ \mathrm A`,r`I_{n,2}=\frac{9000}{\sqrt3\cdot7.2}\approx721.69\ \mathrm A`)));
+
+  const ctSource="יחס שנאי הזרם · <a href='https://download.se.com/doc/SE11879/MV%20technical%20guide.pdf#page=111' target='_blank' rel='noopener noreferrer'>Schneider Electric · MV Technical Guide, עמ׳ 111 ↗</a>";
+  add([
+    [7, r`\begin{gathered}K_r=\frac{I_{pr}}{I_{sr}}=\frac{N_2}{N_1}\\\frac{I_p}{I_s}=K_r\quad\Rightarrow\quad I_s=\frac{I_p}{K_r}\\I_s=I_p\cdot\frac{I_{sr}}{I_{pr}}\end{gathered}`],
+    [7, r`\begin{gathered}K_r=\frac{I_{pr}}{I_{sr}}=\frac{N_2}{N_1}\\K_r=\frac{150}{5}=30\\\frac{I_p}{I_s}=K_r\quad\Rightarrow\quad I_s=\frac{I_p}{K_r}\end{gathered}`]
+  ], card(ctSource,
+    step("מה מתאר היחס?",
+      "מחלקים את הזרם הראשוני הנקוב במשני הנקוב. היחס בין מספרי הכריכות מופיע בסדר ההפוך. במודל אידאלי כל עוד המשני מחובר גם הזרמים בפועל מקיימים יחס זה.",
+      r`\begin{gathered}K_r=\frac{I_{pr}}{I_{sr}}=\frac{N_2}{N_1}\\\frac{I_p}{I_s}=K_r\quad\Rightarrow\quad I_s=\frac{I_p}{K_r}\\I_s=I_p\cdot\frac{I_{sr}}{I_{pr}}\end{gathered}`) +
+    step("למה לא תמיד נקבל חמישה אמפר?",
+      "חמישה אמפר מתקבלים במשני כשבראשוני זורם הזרם הנקוב. מציבים את זרם הקו של כל צד בשנאי הזרם המתאים לו.",
+      r`I_{s,1}\approx157.46\cdot\frac{5}{200}\approx3.94\ \mathrm A`,r`I_{s,2}\approx721.69\cdot\frac{5}{750}\approx4.81\ \mathrm A`) +
+    step("מה מודד שנאי הזרם הנוסף?",
+      "השנאי שבסעיף ה׳ מודד רק את הזרם בענף הנגד. בגבול הזרם ובבחירת נגד של 42 אוהם מקבלים קריאות שונות במקצת.",
+      r`K_r=\frac{150}{5}=30`,r`I_s=\frac{100}{30}\approx3.33\ \mathrm A`,r`I_s\approx\frac{98.97}{30}\approx3.30\ \mathrm A`)));
+
+  add([
+    [7, r`\begin{gathered}U_{line}=\sqrt3\cdot U_{ph}\\U_{ph}=\frac{U_{line}}{\sqrt3}\end{gathered}`]
+  ], card(book+"3 · מערכת סימטרית",
+    step("איזה מתח נתון?",
+      "המתח הנתון בצד המנועים נמדד בין שני קווים. לקצר של מופע אחד לאדמה נדרש מתח המופע של המקור לפני התקלה.",
+      r`U_{line}=\sqrt3\cdot U_{ph}`) +
+    step("מבודדים את מתח המופע",
+      "מחלקים את שני האגפים בשורש שלוש וממירים קילו־וולט לוולט. שימוש בוולט ובאמפר נותן אוהם בנוסחת הנגד.",
+      r`U_{ph}=\frac{U_{line}}{\sqrt3}=\frac{7200}{\sqrt3}\approx4156.92\ \mathrm V`)));
+
+  add([
+    [7, r`\begin{gathered}X_s=\frac{U_n^2}{S_k}\\S_k\to\infty\quad\Rightarrow\quad X_s\to0\end{gathered}`],
+    [7, r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`]
+  ], card(book+"12 · הפרדה בין המקור לשנאי ההספק",
+    step("מה משמעות הספק קצר אינסופי?",
+      "היגב הרשת במעלה השנאי שואף לאפס. הנחת המקור הקשיח אינה מבטלת את עכבת השנאי.",
+      r`\begin{gathered}X_s=\frac{U_n^2}{S_k}\\S_k\to\infty\quad\Rightarrow\quad X_s\to0\end{gathered}`) +
+    step("איזה מתח מעלים בריבוע?",
+      "מציבים את המתח הקווי בצד המשני בוולט ואת ההספק התלת־מופעי בוולט־אמפר. מתח הקצר נתון באחוזים והחלוקה במאה מופיעה בנוסחה.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,r`Z_{TR}=\frac{10\cdot7200^2}{100\cdot9000000}=0.576\ \Omega`) +
+    step("כיצד עוברים מגודל העכבה להיגב?",
+      "בשורת השורש מציבים את גודל העכבה. כשאין נתוני החלק הפעיל, לפי ההערה בעמ׳ 12 מזניחים אותו ומקבלים עכבה מדומה טהורה.",
+      r`\begin{gathered}Z_{TR}=R_{TR}+jX_{TR}\\X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}\\R_{TR}\approx0\quad\Rightarrow\quad Z_{TR}=jX_{TR}\\X\approx X_{TR}\approx0.576\ \Omega\end{gathered}`)));
+
+  add([
+    [7, r`R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}`]
+  ], card(book+"22 · הארקה דרך נגד",
+    step("מה מציבים בנוסחה?",
+      "הזרם שבמכנה הוא הגבול המבוקש של 100 אמפר. היגב המסלול הוא בקירוב היגב השנאי. בנגד עצמו אין היגב במודל הזה.",
+      r`R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}`,r`R_{\min}=\sqrt{\left(\frac{7200/\sqrt3}{100}\right)^2-0.576^2}`) +
+    step("למה זה גבול תחתון?",
+      "ההתנגדות וההיגב הם ניצבים במשולש העכבה. הגדלת ההתנגדות מגדילה את גודל העכבה ומקטינה את הזרם בענף. אם בוחרים ערך שלם באוהם, בוחרים בדוגמה 42 אוהם." + impedance,
+      r`R_{\min}\approx41.5652\ \Omega\approx41.57\ \Omega`)));
+
+  add([
+    [7, r`\begin{gathered}I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}\\Z_L=jX,\quad Z_E=R\\|Z_L+Z_E|=\sqrt{R^2+X^2}\end{gathered}`]
+  ], card(book+"11, 22 · בדיקת ענף הנגד בקצר חד־מופעי לאדמה",
+    step("מה כולל מסלול הזרם?",
+      "במודל המקורב עכבת המופע היא היגב השנאי. עכבת החזרה כוללת את הנגד. מזניחים את עכבות הכבלים, האדמה ומקום התקלה. גודל הסכום המרוכב מתקבל ממשפט פיתגורס.",
+      r`\begin{gathered}I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}\\Z_L=jX,\quad Z_E=R\\|Z_L+Z_E|=\sqrt{R^2+X^2}\end{gathered}`) +
+    step("מה אפשר לאמת מהנתונים?",
+      "בבחירת 42 אוהם הזרם בענף קטן מ־100 אמפר. זרם התקלה הכולל עשוי לכלול גם רכיב קיבולי. אין די נתונים לחישוב הסכום הווקטורי.",
+      r`\begin{gathered}I_R=\left|I_{K1ph(L-GND)}\right|\\I_R=\frac{7200/\sqrt3}{\sqrt{42^2+0.576^2}}\approx98.97\ \mathrm A\end{gathered}`)));
 
   add([
     ['reform-8', r`y=\frac{17}{2}+2-3.5=7\ \mathrm m`],

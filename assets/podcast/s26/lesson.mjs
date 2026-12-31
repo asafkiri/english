@@ -53,6 +53,7 @@ export function questionModule(n,season,term,year,id){
   id==='2024-summer-b-'+n?'../s24b/q'+n+'.mjs?v=pages1':
   id==='2025-spring-a-'+n?'../a25/q'+n+'.mjs?v=mahat13':
   id==='2025-spring-a-reform-'+n?'../r25a/q'+n+'.mjs?v=mahat13':
+  id==='2025-spring-b-7'?'../b25/q7.mjs?v=ct7b':
   id==='2025-spring-b-6'?'../b25/q6.mjs?v=m6y':
   id==='2025-spring-b-5'?'../b25/q5.mjs?v=ob25':
   id==='2025-spring-b-2'?'../b25/q2.mjs?v=ring2':

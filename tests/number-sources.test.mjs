@@ -398,6 +398,54 @@ test('regular Spring B 2025 Q6 uses unrounded motor and cable currents throughou
   assert.doesNotMatch(parts[4],/10–18/);
 });
 
+test('regular Spring B 2025 Q7 separates CT ratings, the neutral-current limit and the 42-ohm check',()=>{
+  const paper=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-b.json',import.meta.url)));
+  const {solution}=paper.find(q=>q.number===7);
+  const {cards,resolve}=guideFor('2025-spring-b-7');
+  const math=solution.split('<details class="worked-part">').slice(1).map(part=>
+    [...part.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(([,tex])=>tex).join('\n'));
+  assert.equal(math.length,5);
+  for(const [part,formula] of [
+    [1,String.raw`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`],
+    [1,String.raw`K_r=\frac{I_{pr}}{I_{sr}}=\frac{N_2}{N_1}`],
+    [3,String.raw`U_{line}=\sqrt3\cdot U_{ph}`],
+    [3,String.raw`X_s=\frac{U_n^2}{S_k}`],
+    [3,String.raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`],
+    [3,String.raw`R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}`],
+    [3,String.raw`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`]
+  ]) assert.ok(math[part].includes(formula),formula);
+  const hv=9000/(Math.sqrt(3)*33), lv=9000/(Math.sqrt(3)*7.2);
+  const phase=7200/Math.sqrt(3), x=10*7200**2/(100*9e6), limit=100;
+  const min=Math.sqrt((phase/limit)**2-x*x), resistor=Math.ceil(min);
+  const current=phase/Math.hypot(resistor,x), ratio=150/5;
+  assert.ok(150<hv && hv<200 && 600<lv && lv<750);
+  assert.ok(current<limit && phase/Math.hypot(resistor-1,x)>limit);
+  for(const [part,id,values] of [
+    [1,'currents',[hv.toFixed(2),lv.toFixed(2)]],
+    [1,'choice',['200','750',(hv*5/200).toFixed(2),(lv*5/750).toFixed(2)]],
+    [3,'phase',[phase.toFixed(2)]],
+    [3,'x',[x.toFixed(3)]],
+    [3,'res',[min.toFixed(4),min.toFixed(2),String(resistor)]],
+    [3,'actual',[current.toFixed(2)]],
+    [4,'read',[(limit/ratio).toFixed(2),(current/ratio).toFixed(2)]]
+  ]) for(const value of values) {
+    assert.ok(math[part].match(/\d+(?:\.\d+)?/g).includes(value),id+': '+value);
+    assert.equal(resolve(value,part,{math:true}),id,value);
+  }
+  // Rounding the phase voltage to 4156.92 V first gives 98.96 A instead of 98.97 A.
+  const early=(Number(phase.toFixed(2))/Math.hypot(resistor,x)).toFixed(2);
+  assert.ok(!math[3].match(/\d+(?:\.\d+)?/g).includes(early));
+  for(const n of ['150','5']) {
+    assert.equal(resolve(n,1),'list');
+    assert.equal(resolve(n,4),'ct');
+  }
+  assert.equal(resolve('100',3,{text:'100 × 9000000'}),'ukPct');
+  assert.equal(resolve('100',3),'limit');
+  assert.match(cards.choice.source,/Schneider.*111/);
+  assert.equal(cards.read.source,cards.choice.source);
+  assert.match(cards.actual.source,/עמ׳ 11, 22/);
+});
+
 test('reform hospital source cards follow the total current, parallel impedance and switching times',()=>{
   const {resolve,cards}=guideFor('2025-spring-b-reform-4');
   assert.match(cards.ib.source,/עמ׳ 20/);

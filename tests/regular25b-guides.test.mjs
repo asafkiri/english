@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-b.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[823.985,949.208,1448.972,915.701,838.301,960.737,1384.931,1079.171,881.801];
+const durations=[823.985,949.208,1448.972,915.701,838.301,960.737,1176.653,1079.171,881.801];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-b-'+n;
  const track=await import('../assets/podcast/b25/'+name+'.mjs');
@@ -146,4 +146,21 @@ test('Regular B5 · edited recording, original formula pages and full precision 
  const VB=phase*(Math.cos(2*Math.PI/3)+Math.cos(-2*Math.PI/3))/2;
  assert.equal((0-VB).toFixed(2),'115.47');
  assert.match(solution,/U_\{OB\}.*V_O-V_B.*115\.47/);
+});
+test('Regular B7 · full booklet formulas, with a separate source for CT ratios',async()=>{
+ const id='2025-spring-b-7';
+ const {rows}=await import('../assets/podcast/b25/q7.mjs');
+ assert.equal(catalog.examLessons.find(item=>item.id===id).revision,2);
+ for(const [key,page] of Object.entries({fault:22,coilL:22,formula:20,phase:3,grid:12,transformer:12,r:22,verify:11}))
+  assert.equal(bookletStep(id,key).page,page,key);
+ assert.match(bookletStep(id,'formula').tex,/P_\{\\max\}.*cos.*S_\{\\max\}/);
+ assert.match(bookletStep(id,'coilL').tex,/U_\{ph\}.*I_L.*omega.*2\\pi.*C_0/);
+ assert.match(bookletStep(id,'transformer').tex,/U_\{k\\%\}.*U_n\^2.*100.*S_n/);
+ assert.match(bookletStep(id,'r').tex,/sqrt.*U_\{ph\}.*I_k.*\^2-X\^2/);
+ assert.match(bookletStep(id,'verify').tex,/L-GND.*U_\{ph\}.*Z_L\+Z_E/);
+ for(const key of ['ratio','secondaryLaw','ratioE','actual','bound']){
+  const ref=rows.find(row=>row[1]===key)[5];
+  assert.match(ref.topic,/Schneider Electric/);
+  assert.match(ref.detail,/111/);
+ }
 });

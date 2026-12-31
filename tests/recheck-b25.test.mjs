@@ -109,8 +109,17 @@ test('90624 B6 · separate the line and winding values from protection and start
 
 test('90624 B7 · distinguish charging from the return path through a fault',async()=>{
  const {expect}=await lesson(7);
- for(const t of [205,245])expect(t,[/קיבול הכבלים/,/שלושה זרמי טעינה/],/תקלה/);
- for(const t of [227,421,430])expect(t,[/קצר בין מופע לאדמה/,/זרם חוזר דרך נקודת התקלה/]);
+ for(const t of [132,146,170])expect(t,[/קיבול הכבלים/,/שלושה זרמי טעינה/],/תקלה/);
+ for(const t of [152,330,344])expect(t,[/קצר בין מופע לאדמה/,/זרם חוזר דרך נקודת התקלה/]);
+});
+
+test('90624 B7 · distinguish the rating from saturation and the open CT hazard',async()=>{
+ const {expect}=await lesson(7);
+ expect(555,[/חריגה מהדירוג לבדה אינה מוכיחה רוויה/]);
+ expect(650,[/משני סגור/,/כמעט מאזנות/]);
+ expect(670,[/משני פתוח/,/הזרם בראשוני ממשיך/]);
+ expect(710,[/זרם משני נקוב/,/5 A/,/אינו מגביל את מתח ההדקים/]);
+ expect(721,[/אסור לפתוח את המשני/]);
 });
 
 test('90624 B9 · compensation, remaining reactive power, then apparent power',async()=>{
