@@ -145,12 +145,53 @@ test('90624 spring A Q2 · use the current conjugate, reactor relation and tie s
 
 test('90624 spring A Q3 · branch current, compensation, loss and generator voltage',async()=>{
  const reveal=await lesson(3);
- reveal(360.6,/157\.44/);
- reveal(382.4,/196\.04/);
- reveal(493.9,/408\.94/);
- reveal(545.8,/32\.089|32\.09/);
- reveal(616.8,/2650\.86|2\.651/);
- reveal(734.8,/416\.53/);
+ reveal(245.884,/23\.07/);
+ reveal(253.154,/30\.177/);
+ reveal(285.027,/122\.49/);
+ reveal(292.686,/45\.008/);
+ reveal(299.364,/86\.628/);
+ reveal(320.552,/36\.084/);
+ reveal(322.77,/33\.919/);
+ reveal(358.032,/157\.44/);
+ reveal(367.75,/116\.806/);
+ reveal(380.127,/196\.04/);
+ reveal(384.295,/36\.57/);
+ reveal(479.631,/10\.0589/);
+ reveal(487.606,/408\.94/);
+ reveal(520.435,/46\.316/);
+ reveal(536.938,/32\.089/);
+ reveal(543.733,/70\.489/);
+ reveal(588.836,/172\.502/);
+ reveal(604.1,/2650\.8/);
+ reveal(607.296,/2\.651/);
+ reveal(676.543,/191\.361/);
+ reveal(689.406,/120\.521/);
+ reveal(705.304,/6\.526/);
+ reveal(725.116,/416\.53/);
+ reveal(730.848,/417/,725.116);
+ reveal(759.564,/שינויים/,734.892);
+ reveal(760.403,/לחמש שנים/,734.892);
+ reveal(768.941,/חברת החשמל/,734.892);
+ reveal(773.012,/לוח החיבורים/,734.892);
+});
+
+test('90624 spring A Q3 · use the segment-current rows in both directions and isolate sources',async()=>{
+ const {draw}=await import('../assets/podcast/a25/q3.mjs');
+ const source=id=>bookletStep('2025-spring-a-3',id);
+ for(const id of ['full','totalDrop','capI','genDrop','genA','genR','both']){
+  const {page,tex}=source(id);
+  assert.equal(page,7);
+  assert.ok(tex.includes('\\Delta U=\\Delta U_a+\\Delta U_r'));
+  assert.match(tex,/rho.*\\sum.*I_\{ai\}.*X_0.*1000.*\\sum.*I_\{ri\}/);
+ }
+ for(const [id,page] of Object.entries({convert:8,norm:6,power:9,capResult:16,active:20})){
+  assert.equal(source(id).page,page);
+ }
+ const diagram=id=>draw(id,60,[]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ');
+ assert.match(diagram('local'),/SW3 פתוח.*SW1 סגור.*D → C → B.*B \+ C.*SW2 פתוח/);
+ assert.match(diagram('capResult'),/SW3 פתוח.*SW1 סגור.*SW2 סגור/);
+ assert.match(diagram('genFirst'),/SW3 סגור.*SW1 פתוח.*B \+ C \+ D.*SW2 פתוח/);
+ assert.match(diagram('genSecond'),/53 m C \+ D.*SW2 פתוח/);
 });
 
 test('90624 spring A Q4 · cable grouping, voltage drop, capacitor and starting time',async()=>{
