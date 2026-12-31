@@ -883,22 +883,25 @@ link('2025-spring-a-3','capLoss capDC capTerms power powerKW endLoss',9,r`\Delta
 link('2025-spring-a-3','convert',8,r`X_\Sigma=X_0\cdot\sum l_i`,'משתמשים בשורת ההיגב בלבד. כשההיגב נתון לאלף מטר, מציבים אורך בקילומטרים.');
 {
  const id='2025-spring-a-4';
- link(id,'pages pf power angle',6,angle25,'גודל ההספק המדומה מתקבל מהספק פעיל ומקדם הספק. הזווית נמדדת במעלות.');
- link(id,'law inverse tan motorsQ qm equipmentQ qe',6,angle25,'משווים את שני הביטויים לגודל ההספק המדומה. כופלים בסינוס הזווית ומקבלים את ההספק העיוור. המחשבון במצב מעלות.');
- link(id,'lightsQ',6,angle25,'בתאורה מקדם ההספק הוא אחד והזווית אפס. כופלים את גודל ההספק המדומה בסינוס אפס כדי להימנע מחלוקה באפס.');
- link(id,'sumq rect hyp apparent',6,angle25,'מחברים בנפרד הספקים פעילים והספקים עיוורים. במשולש ההספקים שני הסכומים הם הניצבים וגודל ההספק המדומה הוא היתר.');
- link(id,'full current numerator plug ib',20,current,'כאן מחשבים את זרם העבודה המרבי של המפעל. מציבים את גודל ההספק המדומה בוולט־אמפר ואת המתח השלוב בוולט.');
- link(id,'voltage sumdrop active lengths reactive',7,volt25,'בטבלת מפל המתח בוולטים בוחרים רשת תלת־מופעית ושיטת הספקי קטעים. לאורך ההזנה של המפעל יש קטע אחד.');
- link(id,'zero cancel only',7,volt25,'רק לפי ההנחה המותרת בשאלה מזניחים את היגב הכבל. ההספק העיוור של העומסים נשאר קיים.');
- link(id,'area rhoSub numeratorDrop plugDrop volts',7,volt25,'במוליכים מקבילים זהים מציבים את החתך הכולל למופע. משתמשים בהספק התלת־מופעי בוואט ובאורך הקו במטרים.');
- link(id,'rho',6,r`\rho_{\mathrm{Al}}=34^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'בשורת ההתנגדות הסגולית בוחרים אלומיניום. חזקה מינוס אחת פירושה אחד חלקי 34.');
- link(id,'percentLaw percent limit',6,percent25,'מחלקים את מפל המתח בוולטים במתח השלוב הנקוב וכופלים במאה. את האחוז משווים לגבול הנתון בשאלה.');
- link(id,'ruleCap writingCap firstTerm secondTerm diff subCap qc',16,compensation,'הזווית הראשונה היא הזווית הקיימת והשנייה היא הרצויה. ההפרש בין ההספקים העיוורים הוא הפיצוי הדרוש. הצבה בקילוואט נותנת קילוואר.');
- link(id,'theta deg',6,angle25,'מחלקים את ההספק העיוור בפעיל. הטנגנס ההפוך של היחס נותן את הזווית הקיימת במעלות.');
- link(id,'angleTarget',6,angle25,'מקדם ההספק הרצוי הוא הקוסינוס של זווית היעד. משתמשים בקוסינוס הפוך כדי לקבל את הזווית במעלות.');
- link(id,'newpf',6,angle25,'אחרי הקיזוז ההספק הפעיל נשאר קבוע. את זווית ההספק מחשבים מחדש עם ההספק העיוור שנותר.');
- link(id,'motorCurrent ratedSub rated',20,current,'מיישמים את הקשר התלת־מופעי על מנוע יחיד בעומס נקוב. מציבים את ההספק החשמלי שלו ואת מקדם ההספק שלו, ללא מקדם התלכדות.');
- link(id,'reduced',20,current,'אחרי הקיזוז מציבים את מקדם ההספק החדש. לזרם שהתקבל יש משמעות כל עוד סוללת הקבלים מחוברת ופועלת.');
+ const powers=r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
+ const maxI=r`I_{max}=\frac{P_{max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt3\cdot U_n}`;
+ const segments=r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\cdot\sum_{1}^{n}P_i\cdot l_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\cdot\sum_{1}^{n}Q_i\cdot l_i\end{gathered}`;
+ link(id,'pages pf power angle',6,powers,'גודל ההספק המדומה מתקבל מהספק פעיל ומקדם הספק. הזווית נמדדת במעלות.');
+ link(id,'law inverse tan motorsQ qm equipmentQ qe',6,powers,'משווים את שני הביטויים לגודל ההספק המדומה. כופלים בסינוס הזווית ומקבלים את ההספק העיוור. המחשבון במצב מעלות.');
+ link(id,'lightsQ',6,powers,'בתאורה מקדם ההספק הוא אחד והזווית אפס. כופלים את גודל ההספק המדומה בסינוס אפס כדי להימנע מחלוקה באפס.');
+ link(id,'sumq rect hyp powerKeys apparent',6,powers,'מחברים בנפרד הספקים פעילים והספקים עיוורים. במשולש ההספקים שני הסכומים הם הניצבים וגודל ההספק המדומה הוא היתר.');
+ link(id,'full current numerator plug ib',20,maxI,'כאן מחשבים את זרם העבודה המרבי של המפעל. מציבים את גודל ההספק המדומה בוולט־אמפר ואת המתח השלוב בוולט.');
+ link(id,'voltage sumdrop active lengths reactive',7,segments,'בטבלת מפל המתח בוולטים בוחרים רשת תלת־מופעית ושיטת הספקי קטעים. כאן יש קטע אחד.');
+ link(id,'zero cancel only',7,segments,'מזניחים את היגב הכבל בלבד, לפי הוראת סעיף ב׳.');
+ link(id,'area rhoSub numeratorDrop plugDrop volts',7,segments,'מציבים חתך כולל למופע, הספק בוואט ואורך במטרים.');
+ link(id,'rho',6,r`\rho_{AL}=34^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'בשורת ההתנגדות הסגולית בוחרים אלומיניום. חזקה מינוס אחת פירושה אחד חלקי 34.');
+ link(id,'percentLaw percent reverseLimit limit',6,percent25,'מחלקים את מפל המתח בוולטים במתח השלוב הנקוב וכופלים במאה. את האחוז משווים לגבול הנתון בשאלה.');
+ link(id,'ruleCap writingCap firstTerm secondTerm diff subCap waitCap qc',16,r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'הזווית הראשונה היא הזווית הקיימת והשנייה היא הרצויה. ההפרש בין ההספקים העיוורים הוא הפיצוי הדרוש. הצבה בקילוואט נותנת קילוואר.');
+ link(id,'theta capEntry deg',6,powers,'מחלקים את ההספק העיוור בפעיל. הטנגנס ההפוך של היחס נותן את הזווית הקיימת במעלות.');
+ link(id,'angleTarget targetKey targetDeg',6,powers,'מקדם ההספק הרצוי הוא הקוסינוס של זווית היעד. משתמשים בקוסינוס הפוך כדי לקבל את הזווית במעלות.');
+ link(id,'downCap pfCheck newpf',6,powers,'אחרי הקיזוז ההספק הפעיל נשאר קבוע. את זווית ההספק מחשבים מחדש עם ההספק העיוור שנותר.');
+ link(id,'motorCurrent ratedSub rated',20,maxI,'מיישמים את הקשר התלת־מופעי על מנוע יחיד בעומס נקוב. מציבים את ההספק החשמלי שלו ואת מקדם ההספק שלו, ללא מקדם התלכדות.');
+ link(id,'afterI reduced',20,maxI,'אחרי הקיזוז מציבים את מקדם ההספק החדש. לזרם שהתקבל יש משמעות כל עוד סוללת הקבלים מחוברת ופועלת.');
 }
 {
  const id='2025-spring-a-5';

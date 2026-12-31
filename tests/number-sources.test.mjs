@@ -704,3 +704,47 @@ test('Spring B reform Q3 distinguishes nominal and maximum fault currents and us
   assert.equal(resolve('22000',0,{text:'K_n=22000(1+0.025n)/400',math:true}),'plate');
   assert.equal(guideFor('2025-spring-b-3').resolve('16.88',1),undefined);
 });
+
+test('90624 spring A Q4 · factory demand, grouped cables, direct drop, capacitor threshold and one motor',()=>{
+  const paper=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)));
+  const {number,solution}=paper[3];
+  const {cards,resolve}=guideFor('2025-spring-a-4');
+  assert.equal(number,4);
+  const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(rows.length,35);
+  const r=String.raw;
+  assert.ok(rows[4].includes(r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`));
+  assert.equal(rows[8],r`I_{max}=\frac{P_{max}}{\sqrt{3}\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt{3}\cdot U_n}`);
+  assert.ok(rows[29].includes(rows[8]));
+  assert.ok(rows[21].includes(r`\Delta U_a=\frac{\rho}{A\cdot U_n}\cdot\sum_{1}^{n}P_i\cdot l_i`));
+  assert.ok(rows[21].includes(r`\Delta U_r=\frac{X_0}{1000\cdot U_n}\cdot\sum_{1}^{n}Q_i\cdot l_i`));
+  assert.equal(rows[25],r`Q_c=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`);
+  assert.equal(rows[32],r`I_{start}^2\cdot t\le (I^2t)_{max}`);
+  const {sqrt,hypot,tan,acos,ceil}=Math;
+  const p=4*100*.7+50+30*.75, q=280*tan(acos(.8))+22.5*tan(acos(.87));
+  const i=hypot(p,q)*1000/(sqrt(3)*400), cables=5*253*.91*.55;
+  const drop=p*1000*200/(34*5*240*400), cap=q-p*tan(acos(.93));
+  const rated=100000/(sqrt(3)*400*.8), start=7.2*rated;
+  for(const [idx,val,digits,id] of [
+    [7,q,5,'q'],[9,i,2,'ib'],[12,4*286*.91*.60,3,'four'],[14,630/(5*.91*.55),2,'min'],
+    [15,cables,4,'ampacity'],[19,cables*1.45,2,'test'],[20,5*240,0,'area'],
+    [23,drop,5,'drop'],[24,drop*100/400,2,'percent'],[28,cap,5,'cap'],
+    [30,rated,2,'rated'],[31,start,2,'start'],[34,start**2,0,'squared'],[34,44e6/start**2,3,'duration']
+  ]){
+    const value=val.toFixed(digits);
+    assert.ok(rows[idx].includes(value),idx+' / '+value);
+    assert.equal(resolve(value,idx>=29?3:idx>=25?2:idx>=10?1:0),id);
+    assert.ok(cards[id].lines.some(l=>l.replaceAll(',','').includes(value)),id);
+  }
+  assert.equal(resolve((6*219*.91*.5).toFixed(2),1),'six');
+  assert.equal(resolve((ceil(cap*100)/100).toFixed(2),2),'cap');
+  assert.equal(resolve((p/hypot(p,q-84)).toFixed(5),2),'verified');
+  assert.equal(resolve('400',0,{text:'400 kW'}),'installed');
+  assert.equal(resolve('400',0,{text:'400 וולט'}),'u');
+  assert.equal(resolve('0.75',0,{text:'Q_M'}),'phiMotor');
+  assert.equal(resolve('0.75',0,{text:'P_E = 22.5'}),'other');
+  assert.equal(resolve('0.75',1),'group');
+  assert.deepEqual(cards.duration.links,['limit','squared']);
+  assert.deepEqual([...solution.matchAll(/data-study-view="([^"]+)"/g)].map(m=>m[1]),['four','before','nominal']);
+  assert.equal(guideFor('2025-spring-a-reform-4').resolve('83.43442',2),undefined);
+});
