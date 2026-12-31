@@ -89,15 +89,46 @@ test('Reform 2025 B Q4 · switching order, alarms and delays follow the spoken s
   assert.equal(at(q4,t).id,phase);
  }
 });
+test('Spring B reform 5 · branch and line currents are not interchangeable',()=>{
+ assert.equal(bookletStep('2025-spring-b-reform-5','branch').page,5);
+ assert.match(bookletStep('2025-spring-b-reform-5','branch').tex,/Z_\{ph\}/);
+ for(const time of [223,246,258,269,277,289,301])assert.doesNotMatch(at(q5,time).content,/60\.19/);
+ assert.match(at(q5,307).image,/60\.19/);
+ assert.equal(at(q5,318).id,'quick');
+});
+test('Spring B reform 5 · break A, earth E and direction of EB',()=>{
+ assert.doesNotMatch(at(q5,432).image,/I₁ = 0/);
+ assert.match(at(q5,440).image,/I₁ = 0/);
+ assert.match(at(q5,449).image,/E = 0 V/);
+ assert.match(at(q5,460).image,/Z₃₁/);
+ for(const t of [440,450,460,471,578])assert.match(at(q5,t).image,/I₁ = 0/);
+ assert.match(at(q5,511).content,/V_B-V_2.*V_B-V_3/);
+ assert.match(at(q5,542).image,/−115.47 V/);
+ assert.doesNotMatch(at(q5,552).image,/\+115.47 V/);
+ assert.match(at(q5,563).image,/\+115.47 V/);
+ assert.doesNotMatch(at(q5,596).image,/I₁ = 0/);
+});
+test('Spring B reform 5 · fixed input power and fixed impedance parameters',()=>{
+ const paper='2025-spring-b-reform-5';
+ assert.equal(bookletStep(paper,'compare').page,20);
+ assert.doesNotMatch(bookletStep(paper,'compare').tex,/eta|sigma/i);
+ assert.equal(bookletStep(paper,'loss').page,9);
+ assert.match(at(q5,645).image,/0\.3729/);
+ assert.equal(at(q5,673).id,'constant');
+ assert.equal(at(q5,685).id,'actual');
+ assert.match(at(q5,694).image,/51\.67/);
+});
 test('Spring B reform 5 · separate symbolic compensation and the two frequency results',()=>{
- for(const time of [832,852,865,871,890,898]){
+ for(const time of [725,745,751,756,761,771,785]){
   assert.doesNotMatch(at(q5,time).content,/31\.61|28\.83/);
  }
- assert.match(at(q5,832).image,/פיצוי מקומי/);
- assert.match(at(q5,900).image,/31\.61 kvar/);
- assert.doesNotMatch(at(q5,911).content,/28\.83|31\.61/);
- assert.match(at(q5,918).image,/28\.83 kvar/);
- assert.match(at(q5,929).image,/\( tan φ₁ − tan φ₂ \)/);
+ assert.match(at(q5,725).image,/פיצוי מקומי/);
+ assert.match(at(q5,788).image,/31\.61 kvar/);
+ assert.doesNotMatch(at(q5,798).content,/28\.83|31\.61/);
+ assert.match(at(q5,806).image,/28\.83 kvar/);
+ assert.match(at(q5,814).image,/\( tan φ₁ − tan φ₂ \)/);
+ assert.match(at(q5,834).image,/209\.61 μF/);
+ assert.match(at(q5,839).image,/159\.32 μF/);
 });
 test('Spring B reform 7 · CT locations, rated ratio, theoretical limit and rounded resistor',()=>{
  for(const time of [41,65,141,879,902,911]){
