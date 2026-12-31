@@ -316,12 +316,54 @@ test('90624 spring A Q5 · original booklet rows and mutually exclusive open poi
 
 test('90624 spring A Q6 · separate operating currents, fault, thermal limit and compensation',async()=>{
  const reveal=await lesson(6);
- reveal(235.41,/773\.318|773\.32/);
- reveal(285.48,/57\.34/);
- reveal(409.76,/1116\.19/);
- reveal(506.53,/9\.16/);
- reveal(588.67,/6\.48/);
- reveal(731.21,/230\.79/);
+ reveal(191.915,/773\.318|773\.32/);
+ reveal(213.575,/480\s*(?:kVA|קו״א|\\,\\mathrm\{kVA\})/);
+ reveal(233.345,/1(?:,|\{,\})?251\.33/);
+ reveal(241.985,/57\.34/);
+ reveal(250.155,/63[\s\\]*A|63 אמפר/);
+ reveal(314.527,/58\.58/);
+ reveal(368.307,/1116\.19/);
+ reveal(375.217,/1,?250\s*(?:A|אמפר)/);
+ reveal(454.618,/9\.16/);
+ reveal(520.467,/6\.48/);
+ reveal(626.198,/230\.79/);
+ reveal(647.249,/269\.01|269\.00574/);
+});
+
+test('90624 spring A Q6 · original table, distinct fault paths, thermal units and direct compensation',async()=>{
+ const {rows,draw}=await import('../assets/podcast/a25/q6.mjs');
+ const cue=id=>rows.find(r=>r[1]===id);
+ const source=id=>bookletStep('2025-spring-a-6',id);
+ const frame=id=>draw(id,60,[]);
+ assert.doesNotMatch(JSON.stringify(rows),/תיקון לקריינות|דיוק לקריינות|דיוק להקלטה|7\.128/);
+ for(const [j,[I,pf]] of [[350,.75],[330,.79],[450,.93]].entries()){
+  const row=cue('row'+(j+1));
+  assert.equal(row[7],'r'+(j+1));
+  assert.ok(row[4].includes(String(I)) && row[4].endsWith('='+pf));
+ }
+ for(const id of ['isolate','high','expanded','low']){
+  assert.equal(source(id).page,20);
+  assert.match(source(id).tex,/I_.*frac.*P_.*sqrt3.*cos.*frac.*S_.*sqrt3/);
+ }
+ assert.equal(source('res').page,12);
+ assert.equal(source('ratioLoss').page,24);
+ assert.equal(source('varLoss').page,23);
+ assert.equal(source('missing').page,11);
+ assert.equal(source('given').page,12);
+ assert.match(cue('given')[3],/לא נאמר/);
+ assert.match(frame('body'),/מוליך הארקה/);
+ assert.equal(cue('three')[6],'phaseFault');
+ assert.equal(cue('estimate')[6],'bodyFault');
+ assert.equal(source('stress').page,14);
+ assert.match(source('stress').tex,/sqrt.*I_K\^2.*k\^2/);
+ assert.equal(cue('substitute')[4],'28');
+ for(const id of ['substitute','subExt','result','corrected']){
+  assert.equal(source(id).page,16);
+  assert.match(source(id).tex,/tan.*קיים.*tan.*רצוי/);
+ }
+ assert.equal((200/(Math.sqrt(3)*12.6)*Math.sqrt(.5)).toFixed(2),'6.48');
+ assert.equal((1084.4288982*(Math.tan(Math.acos(1084.4288982/1251.3368831))-Math.tan(Math.acos(.94)))).toFixed(2),'230.79');
+ assert.equal((1091.6984*(Math.tan(Math.acos(1091.6984/1278.41648))-Math.tan(Math.acos(.94)))).toFixed(2),'269.01');
 });
 
 test('90624 spring A Q7 · fault and residual currents, then individual meters',async()=>{

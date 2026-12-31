@@ -106,6 +106,28 @@ test('Spring A precision aliases follow each answer, including the shared six-de
   assert.match(transformers.second.why,/יחס ההספק המדומה בעומס להספק הנקוב/);
 });
 
+test('90624 spring 2025 A Q6 traces each model to its own input and the same target angle', () => {
+  const {resolve,cards}=guideFor('2025-spring-a-6');
+  const reform=guideFor('2025-spring-a-reform-6');
+  const html=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)))[5].solution;
+  for(const [v,id] of [['242.48711','board1'],['228.63071','board2'],['311.76915','board3'],
+    ['29.932223','loads'],['19.948444','goal'],['230.790934','cap'],['0.005313529','x1'],
+    ['4.3380643','x2'],['7.26947','lossP'],['40.1635','i2'],['40.85327','lossQ'],['31.356536','input'],['269.005742','full']]){
+    assert.ok(html.includes(v),v);
+    assert.equal(resolve(v,3,{math:true}),id);
+    assert.ok(cards[id].lines.some(line=>line.includes(v)),id);
+    assert.equal(reform.resolve(v,3,{math:true}),undefined);
+  }
+  assert.deepEqual(cards.cap.links,['loads','goal']);
+  assert.deepEqual(cards.full.links,['input','goal']);
+  assert.deepEqual(cards.input.links,['loads','lossP','lossQ']);
+  assert.ok(cards.cap.lines[0]===cards.full.lines[0] && cards.cap.lines[0].includes('tan φ₁ − tan φ₂'));
+  assert.match(cards.fault.why,/אומדן בלבד/);
+  assert.match(cards.example.source,/375–376/);
+  assert.equal(resolve('1000',1),'low');
+  assert.equal(resolve('1000',3,{math:true}),undefined);
+});
+
 test('explanations stay within the selected sitting and edition', () => {
   for (const id of ['2025-summer-a-9','2025-summer-a-reform-1','2025-spring-b-reform-10','2025-summer-b-5','2024-spring-a-1','2025-spring-a-10','2025-spring-a-reform-0']) {
     assert.equal(guideFor(id),null);
