@@ -68,7 +68,7 @@ test('both Q5 editions show the signed angle and expanded conjugate before calcu
   }
 });
 
-test('Spring A reform precision aliases follow the corrected arithmetic without changing regular links', () => {
+test('Spring A precision aliases follow each answer, including the shared six-decimal Q5 currents', () => {
   const questions = JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a-reform.json',import.meta.url)));
   const cases = [
     [3,0,[['70.840000','ib'],['30.177714','ib'],['86.602540','ic'],['86.628698','ic']]],
@@ -84,8 +84,11 @@ test('Spring A reform precision aliases follow the corrected arithmetic without 
       assert.ok(html.includes(value),number+' / '+value+' exists in the corrected solution');
       assert.equal(reform.resolve(value,part,{math:true}),id);
       assert.ok(reform.cards[id].lines.some(line=>line.includes(value)),number+' / '+value+' appears in its explanation');
-      assert.equal(regular.resolve(value,part,{math:true}),undefined);
-      if (/^i[012]$/.test(id)) assert.equal(reform.resolve(value,2,{math:true}),'conj'+id[1]);
+      if (number===5 && /^i[012]$/.test(id)) {
+        assert.equal(regular.resolve(value,part,{math:true}),id);
+        assert.ok(regular.cards[id].lines.some(line=>line.includes(value)));
+        assert.equal(reform.resolve(value,2,{math:true}),'conj'+id[1]);
+      } else assert.equal(regular.resolve(value,part,{math:true}),undefined);
     }
   }
   const star = guideFor('2025-spring-a-reform-5').cards;
@@ -747,4 +750,56 @@ test('90624 spring A Q4 · factory demand, grouped cables, direct drop, capacito
   assert.deepEqual(cards.duration.links,['limit','squared']);
   assert.deepEqual([...solution.matchAll(/data-study-view="([^"]+)"/g)].map(m=>m[1]),['four','before','nominal']);
   assert.equal(guideFor('2025-spring-a-reform-4').resolve('83.43442',2),undefined);
+});
+
+test('90624 spring A Q5 · currents, conjugate products and the star point after opening B', () => {
+  const {cards,resolve}=guideFor('2025-spring-a-5');
+  const reform=guideFor('2025-spring-a-reform-5');
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)))[4];
+  const eq=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const add=([a,b],[c,d])=>[a+c,b+d];
+  const div=([a,b],[c,d])=>[(a*c+b*d)/(c*c+d*d),(b*c-a*d)/(c*c+d*d)];
+  const sum=items=>items.reduce(add,[0,0]);
+  const volts=[0,-120,120].map(a=>[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)].map(x=>x*400/Math.sqrt(3)));
+  const z=[[2.5,3.5],[.75,1.6],[5.5,-6.3]];
+  const current=volts.map((u,i)=>div(u,z[i]));
+  const power=volts.map(([a,b],i)=>{
+    const [c,d]=current[i];
+    return [a*c+b*d,b*c-a*d];
+  });
+  const check=(row,part,id,components,precision)=>{
+    for (const component of components) {
+      const n=Math.abs(component).toFixed(precision);
+      assert.ok(eq[row].includes(n),row+' contains '+n);
+      assert.equal(resolve(n,part,{text:eq[row],math:true}),id);
+      assert.ok(cards[id].lines.some(line=>line.includes(n)),id+' explains '+n);
+    }
+  };
+  current.forEach((i,k)=>{
+    check(8,1,'i'+k,i,6);
+    check(11+k,2,'conj'+k,i,8);
+    check(11+k,2,'s'+k,power[k],5);
+  });
+  check(9,1,'sum',sum(current),4);
+  const [p,q]=sum(power).map(x=>x/1000);
+  check(14,2,'p',[p],5);
+  check(15,2,'q',[q],5);
+  check(16,2,'total',[Math.hypot(p,q)],9);
+  check(16,2,'pf',[p/Math.hypot(p,q)],3);
+  const y=sum(z.map(v=>div([1,0],v)));
+  const neutral=div(sum(current),y);
+  check(21,4,'sum',sum(current),6);
+  check(22,4,'yFull',y,6);
+  check(23,4,'displace',neutral,5);
+  const after=volts.map(([r,x],i)=>{
+    const branch=[r-neutral[0],x-neutral[1]];
+    check(24+i,4,'v'+i,[Math.hypot(...branch)],2);
+    const next=div(branch,z[i]);
+    check(27+i,4,'shiftI'+i,next,4);
+    assert.equal(reform.resolve(Math.hypot(...branch).toFixed(2),4),undefined);
+    return next;
+  });
+  assert.ok(Math.hypot(...sum(after))<1e-12);
+  assert.equal(resolve('0',4,{degree:true}),'angles');
+  assert.equal(resolve('0',4),'openB');
 });

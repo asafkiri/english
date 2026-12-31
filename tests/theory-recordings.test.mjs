@@ -15,7 +15,7 @@ test('the new cuts have independent bookmarks and valid equations, with shared r
     assert.equal(audio[0].revision,2);
     for (const part of audio.slice(1)) {
       assert.ok(part.question && !part.stops);
-      if (['2026-spring-b-6','2026-summer-a-1','2026-summer-b-7'].includes(part.question)) {
+      if (['2025-spring-a-5','2026-spring-b-6','2026-summer-a-1','2026-summer-b-7'].includes(part.question)) {
         assert.equal(part.revision, 2);
         assert.equal(part.revision, examLessons.find(q => q.id === part.question).revision);
       } else assert.ok(!part.revision);

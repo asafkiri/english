@@ -260,20 +260,58 @@ test('90624 spring A Q4 · published sources, cable limits and motor threshold',
 
 test('90624 spring A Q5 · neutral, power triangle and three voltages after disconnection',async()=>{
  const reveal=await lesson(5);
- reveal(362.98,/230\.94/);
- reveal(474.44,/130\.217/);
- reveal(496.74,/129\.01/);
- reveal(549.78,/167\.81/);
- reveal(680.34,/24\.21/);
- reveal(687.86,/32\.61/);
- reveal(728.96,/40\.619|40\.62/);
- reveal(744.34,/0\.596/);
- reveal(821.78,/230\.94/,752.64);
- reveal(998.04,/0\.453966/);
- reveal(1007.74,/69\.98/);
- reveal(1034,/338\.16/);
- reveal(1041.98,/64\.51/);
- reveal(1048.86,/357\.17/);
+ reveal(197.04,/\bTT\b/);
+ reveal(232.37,/5\\\s*\\Omega|חמישה אוהם/);
+ reveal(334.41,/230\.94/);
+ reveal(445.87,/130\.217/);
+ reveal(457.51,/126\.104|126\.105/);
+ reveal(468.62,/129\.01/);
+ reveal(521.21,/167\.81/);
+ reveal(651.9,/24\.21153/);
+ reveal(660.32,/32\.61450/);
+ reveal(700.59,/40\.619|40\.62/);
+ reveal(716.11,/0\.596/);
+ reveal(793.63,/230\.94/,724.27);
+ reveal(853.11,/הנתק לבדו לא יגרום להפסקה/);
+ reveal(969.67,/0\.453966/);
+ reveal(979.45,/69\.98/);
+ reveal(1005.86,/338\.16/);
+ reveal(1013.75,/64\.51/);
+ reveal(1020.59,/357\.17/);
+ reveal(1031.139,/69\.8501/);
+ reveal(1033.399,/34\.3618/);
+ reveal(1035.669,/35\.4882/);
+ reveal(1077.158,/תשובת החזרה · לא/);
+});
+
+test('90624 spring A Q5 · original booklet rows and mutually exclusive open points',async()=>{
+ const {rows,draw}=await import('../assets/podcast/a25/q5.mjs');
+ const source=k=>bookletStep('2025-spring-a-5',k);
+ assert.doesNotMatch(JSON.stringify(rows),/24\.11543|דיוק בקריינות|פתרון רשמי/);
+ assert.equal(source('phase').page,3);
+ assert.match(source('phase').tex,/U_\{line\}.*sqrt3.*U_\{ph\}/);
+ for(const [i,k] of ['one','two','three'].entries()){
+  const s=source(k);
+  assert.equal(s.page,3);
+  assert.ok(s.tex.includes('l'+(i+1))&&s.tex.includes('Z_'+'ABC'[i])&&s.tex.includes('varphi'));
+ }
+ assert.match(source('powerSum').tex,/phA.*\*.*phB.*\*.*phC.*\*/);
+ assert.equal(source('factor').page,6);
+ assert.match(source('factor').tex,/cos.*angle.*sin.*angle.*U.*cdot I\^\*/);
+ assert.equal(source('displace').page,4);
+ assert.match(source('displace').tex,/U_\{phA\}.*U_\{phB\}.*U_\{phC\}.*dfrac1.*dfrac1.*dfrac1/);
+ for(const [i,k] of ['v1','v2','v3'].entries()){
+  const f=source(k);
+  assert.equal(f.page,4);
+  assert.ok(f.tex.includes('ph'+'ABC'[i])&&f.tex.includes('Z_'+'ABC'[i]));
+ }
+ const frame=k=>draw(k,60,[]);
+ assert.match(frame('cutA'),/נתק במופע הראשון בלבד/);
+ assert.match(frame('restore'),/כל ארבעת המוליכים מחוברים/);
+ assert.match(frame('cutB'),/נתק במוליך האפס בלבד/);
+ assert.match(frame('resultBcheck'),/IΔ = 0/);
+ assert.doesNotMatch(frame('hook'),/IΔn|IΔ = 0/);
+ assert.match(frame('summary'),/כל ארבעת המוליכים מחוברים/);
 });
 
 test('90624 spring A Q6 · separate operating currents, fault, thermal limit and compensation',async()=>{

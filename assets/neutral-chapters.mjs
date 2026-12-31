@@ -52,18 +52,22 @@ export function readParts(host) {
   return parts;
 }
 
-function branches(source) {
-  const voltage = source.lines.find(s => /^U_(f|\{ph\})=/.test(s));
+function branches(source, regularStar) {
+  // Spring 2025 Q5 starts with the full balanced-source relationship,
+  // then isolates the phase voltage and substitutes the line voltage.
+  const voltage = source.lines.find(s => regularStar
+    ? s.startsWith('\\begin{gathered}U_{line}=')
+    : /^U_(f|\{ph\})=/.test(s));
   const [,line] = voltage.match(/(?:=|\\frac\{)(\d+)(?:\}\{|\/)\\sqrt3/);
   const data = [1,2,3].map((i,k) => {
-    const eq = source.lines.find(s => s.startsWith('\\underline '+'I_'+i));
+    const eq = source.lines.find(s => s.startsWith((regularStar ? '\\overline ' : '\\underline ')+'I_'+i));
     const [,value] = source.calc[k];
-    const angle = eq.match(/\\quad (-?\d+)\^/)?.[1] || '0';
+    const angle = eq.match(regularStar ? /\\angle (-?\d+)\^/ : /\\quad (-?\d+)\^/)?.[1] || '0';
     const branch = {i, n:sub(i), u:ph((+line/Math.sqrt(3)).toFixed(2),angle),
       voltage:{r:+line/Math.sqrt(3),a:+angle}};
     return {...branch, z:eq.match(/\{([\d.]+[+-]j[\d.]+)\}$/)[1], current:asPolar(value)};
   });
-  return {line, data, total:polar(source.calc[3][1])};
+  return {line, data, total:polar(source.calc[3][1]), shared:regularStar ? source.lines : null};
 }
 const sum = (symbol,values) => t`\begin{aligned}${symbol}&\approx ${values.join(t`\\&+`)}\end{aligned}`;
 const millman = t`\overline U_N=\frac{\frac{\overline U_{phA}}{Z_A}+\frac{\overline U_{phB}}{Z_B}+\frac{\overline U_{phC}}{Z_C}}{\frac1{Z_A}+\frac1{Z_B}+\frac1{Z_C}}`;
@@ -78,10 +82,10 @@ function currents(b, last) {
   const {data,line}=b;
   const visual={currents:data.map(d=>numericPhasor(d.current)),total:numericPhasor(b.total)};
   const rows = [
-    row('נתון · המתח בין הפאזות', 'האפס שלם. כל עומס בכוכב נמצא בין פאזה לאפס ולכן צריך את מתח הפאזה. '+mode, ...phase(line)),
+    row('נתון · המתח בין הפאזות', 'האפס שלם. כל עומס בכוכב נמצא בין פאזה לאפס ולכן צריך את מתח הפאזה. '+mode, ...(b.shared ? [b.shared[0]] : phase(line))),
     row('בוחרים זווית לכל מתח',angleNote, ...data.map(d=>t`U_${d.i}\approx ${d.u}\,\mathrm V`)),
     row('נעלם · זרם בכל ענף', 'בנוסחאון A, B, C מסמנות את הפאזות 1, 2, 3. מציבים בכל שורה את המתח שלה ואת כל העכבה בסוגריים. הסימון j הוא i במחשבון. אין צורך לפרק את העכבה ידנית.',
-      t`\overline I_{phA}=\frac{U_{phA}\angle0^\circ}{Z_A\angle\varphi_A}`),
+      b.shared ? b.shared[1] : t`\overline I_{phA}=\frac{U_{phA}\angle0^\circ}{Z_A\angle\varphi_A}`),
     ...data.map(({i,n,u,z,current}) => {
       return row('ענף '+n+' · מחלקים בעכבה', [
         'מתח הפאזה הראשונה בזווית אפס. הזרם מפגר כי ההיגב חיובי.',
@@ -90,7 +94,7 @@ function currents(b, last) {
       ][i-1], t`I_${i}\approx\frac{${u}}{${z}}`,t`I_${i}\approx ${current.tex}\,\mathrm A`);
     }),
     row('חיבור וקטורי · חזרה למקור', 'שלושת הזרמים נכנסים לצומת. החץ של זרם האפס יוצא ממנו לכיוון המקור. בהמחשה מחברים ראש לזנב; החץ מההתחלה לסוף הוא הסכום. מחברים במחשבון עם הזוויות. '+shift,
-      t`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,
+      b.shared ? b.shared[5] : t`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,
       sum('I_N',data.map(d=>d.current.tex))),
     row('בדיקה · מה יקרה אם נהפוך את החץ?', 'הגודל נשמר. כפל במינוס אחת מסובב את הווקטור ב־180°. '+(last?'שמרו את הסכום בכיוון המקורי למונה של מילמן בסעיף ה׳.':'להספק נשתמש בכל זרם בנפרד.'),
       t`I_N\approx ${b.total.tex}\,\mathrm A`,
@@ -109,7 +113,7 @@ function factor(b,part,last) {
   const terms=b.data.map((d,k)=>rect(part.calc[k][1]));
   return [
     row('תוצאה קודמת · זרם של כל פאזה','לכל מתח מצמידים את הזרם של אותו עומס. הכוכבית הופכת את סימן הזווית של הזרם בלבד. המתח נשאר בזווית המקורית.',
-      t`S=U_{phA}I_{phA}^*+U_{phB}I_{phB}^*+U_{phC}I_{phC}^*`,
+      b.shared ? part.lines[0] : t`S=U_{phA}I_{phA}^*+U_{phB}I_{phB}^*+U_{phC}I_{phC}^*`,
       t`I_1\approx ${b.data[0].current.tex}\,\mathrm A`, t`I_1^*\approx ${ph(b.data[0].current.r,-b.data[0].current.a)}\,\mathrm A`),
     row('יחידות · מוולט לקילו־וולט','מחלקים את גודל המתח באלף. כך מכפלה באמפר נותנת קילו־וולט־אמפר. הזווית נשמרת.',
       t`\frac{${b.line}/\sqrt3}{1000}\approx ${(+b.line/Math.sqrt(3)/1000).toFixed(6)}\,\mathrm{kV}`),
@@ -121,7 +125,7 @@ function factor(b,part,last) {
     row('מחברים את שלושת ההספקים','מבקשים מהמחשבון גודל וזווית של הסכום. נשמר הדיוק של כל ענף.',
       sum('S_\\Sigma',terms.map(v=>'('+v+')')), t`S_\Sigma\approx(${rect(total)})\,\mathrm{kVA}`,t`S_\Sigma\approx ${a.tex}\,\mathrm{kVA}`),
     row('תשובה · קוסינוס הזווית הכוללת', last?'ההספק התגובתי כמעט מתאפס. הזרם באפס מסעיף א׳ עדיין גדול, כי איזון זרמים הוא בדיקה נפרדת.':'נשאר Q חיובי, ולכן המקדם השראי. ממוצע של שלושה מקדמי הספק לא מביא בחשבון את גודל העומסים.',
-      t`\cos\varphi_\Sigma=\cos(${a.a}^\circ)`)
+      b.shared ? part.lines.at(-1) : t`\cos\varphi_\Sigma=\cos(${a.a}^\circ)`)
   ];
 }
 
@@ -256,7 +260,7 @@ function words(key,part) {
     ];
     case '1e': return [
       row('מחזירים את A ופותחים רק את B','מזהים טבעת סביב שלוש הפאזות והאפס. הסימון IΔn הוא הרגישות הנקובה של מפסק המגן, המכונה פחת.'),
-      row('מה הפחת מודד?', 'הוא בודק את סכום הזרמים העוברים בטבעת. האפס פתוח. בהנחה שאין זליגה, הזרם שנכנס דרך פאזה אחת חוזר דרך הפאזות האחרות.', ...part.lines),
+      row('מה הפחת מודד?', 'הוא בודק את סכום הזרמים העוברים בטבעת. האפס פתוח. בהנחה שאין זליגה, הזרם שנכנס דרך פאזה אחת חוזר דרך הפאזות האחרות.', ...part.lines.slice(0,2)),
       row('הזרמים השתנו','הסכום של הזרמים החדשים מתאפס. כל זרם בנפרד יכול להיות שונה מאפס. אין לפחת סיבה לנתק בגלל הנתק לבדו, גם אם על אחד העומסים מתפתח מתח יתר.')
     ];
     case '3c': return [
@@ -279,7 +283,7 @@ export function lessonRows(chapter,parts) {
   if (number===2) return starExercise(parts,letter);
   const reference=part.ref;
   if (['1a','1d','1e','3c','3d'].includes(key)) return {rows:words(key,part),reference};
-  const b=branches(parts[number===1?'ב':'א']);
+  const b=branches(parts[number===1?'ב':'א'],number===1);
   if (['1b','3a'].includes(key)) {
     const rows=currents(b,number===3);
     return {rows,reference:page('3')};
@@ -287,7 +291,7 @@ export function lessonRows(chapter,parts) {
   if (['1c','3b'].includes(key)) {
     const rows=factor(b,part,number===3);
     rows[0].vector={...b.data[0].current,conjugate:true};
-    return {rows,reference:page('4, 6')};
+    return {rows,reference:page(number===1?'3, 6':'4, 6')};
   }
   if (key==='3e') return {rows:floating(b,part),reference};
 }
