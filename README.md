@@ -321,7 +321,7 @@ node --test
 
 [שאלה 7 · הגבלת זרם לאדמה ושנאי זרם](https://asafkiri.github.io/english/#/exams/2025/spring-b-reform/7?lesson=1) מסונכרנת למהדורת שמע 2. ההמחשות ב־`ct-operation.mjs` וב־`neutral-fault.mjs` מציגות את מעגל המדידה, הסיכון בפתיחת המשני ומסלולי זרם התקלה. התזמונים ב־`assets/podcast/r25b/q7.mjs` מתייחסים לעכבת שנאי של 0.5184 אוהם. מבדילים בין זרם הנגד לזרם התקלה הכולל ובין קריאת 4 אמפר בגבול לבין כ־3.99 אמפר בדוגמת העיגול.
 
-[בשאלה 9](https://asafkiri.github.io/english/#/exams/2025/spring-b-reform/9?lesson=1) מוצגים שני צדדי הייחוס האפשריים לעכבת הרשת, תיקון לגודל העכבה בצד הנמוך וגרף השוואת ההפסדים לפי העומס הכולל. בדיקות הסנכרון, התצוגה והחיפוש נמצאות ב־`tests/reform25b-guides.test.mjs`.
+[בשאלה 9](https://asafkiri.github.io/english/#/exams/2025/spring-b-reform/9?lesson=1) מהדורת שמע 2 מסונכרנת עם `assets/podcast/r25b/q9.mjs`. ב־`fault-rating.mjs` משווים בין שתי הנחות לגבי הצד שאליו מיוחסת עכבת הרשת. ב־`capacitor-protection.mjs` מבחינים בין מפסק או מגען, מבטח בפני קצר ומוליכי ההזנה. גרף ההפסדים מתייחס לעומס המפעל כולו. בדיקות הסנכרון, התצוגה והחיפוש נמצאות ב־`tests/reform25b-guides.test.mjs`.
 
 ### בדיקת נוסחאות בשיעורי הבחינות המוקלטים
 

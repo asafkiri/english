@@ -18,10 +18,6 @@ export function reformProofs({register, book, rules, card, step, phase, current,
   ], phase);
 
   add([
-    [9, r`I_n=\frac{S_n}{\sqrt3\,U}=\frac{1\,600\,000}{\sqrt3\cdot400}`]
-  ], current);
-
-  add([
     [2, r`\begin{gathered}\Delta U_\%=\frac{\Delta U}{U}\cdot100\\\Delta U_{\rm lim}=\frac{3}{100}\cdot U\\\Delta U_{\rm lim}=0.03\cdot400=12\ \mathrm V\end{gathered}`],
     [2, r`\Delta U_{\max,\%}=100\frac{10.786}{400}\approx2.70\%<3\%`],
     [6, r`\Delta U_{\max}=\frac{1.5}{100}\cdot400=6\ \mathrm V`],
@@ -403,8 +399,8 @@ export function reformProofs({register, book, rules, card, step, phase, current,
     [3, r`P=312.80+406+216.75`],
     [3, r`Q\approx133.25+133.45+134.33`],
     [3, r`S=\sqrt{935.55^2+401.03^2}`],
-    [9, r`P=306+198+99.6+320=923.6\ \mathrm{kW}`],
-    [9, r`Q=189.642+95.896+66.932+240`]
+    [9, r`\begin{gathered}P=306+198+99.6+320\\=923.6\ \mathrm{kW}\end{gathered}`],
+    [9, r`Q\approx189.642+95.896+66.932+240`]
   ], card(book + "3, 6 · חיבור הספקים מרוכבים",
     step("מחברים רכיבים מאותו סוג",
       "כל עומס מיוצג על ידי רכיב פעיל אופקי ורכיב תגובתי אנכי. מחברים כל עמודה בנפרד עם הסימנים שלה.",
@@ -1256,56 +1252,206 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`6\cdot333.56\approx2001\,\mathrm W`)));
 
   add([
-    [9, r`n=\left\lceil\frac{Q_C}{Q_{unit}}\right\rceil=\left\lceil\frac{199.02}{40}\right\rceil=5`]
-  ], card("נתוני שאלה 9 · בחירת כמות שלמה של סוללות זהות",
-    step("מה מסמלים הסוגריים הגבוהים?",
-      "הסימון מורה לעגל כלפי מעלה למספר שלם. כל סוללה מוסיפה קיזוז של 40 קילוואר וצריך להגיע לפחות לקיזוז המחושב כדי להשיג את היעד בצד ההשראתי.",
-      r`40n\ge199.02`,
-      r`n\ge199.02/40=4.9755`) +
-    step("בודקים את השלם שמתחת ואת זה שמעל",
-      "ארבע סוללות מספקות רק 160. חמש מספקות 200. אחרי הבחירה בודקים את מקדם ההספק בפועל ואת סימן ההספק התגובתי שנותר.",
-      r`n=\lceil4.9755\rceil=5`,
-      r`Q'=592.47-200=392.47\,\mathrm{kvar}`)));
+    [9, r`\begin{gathered}I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}\\I_n=\frac{S_n}{\sqrt3\,U_n}=\frac{1\,600\,000}{\sqrt3\cdot400}\end{gathered}`],
+    [9, r`\begin{gathered}U_{line}=\sqrt3\cdot U_{ph}\\U_{k,ph}=\frac{u_k\%}{100}\cdot\frac{U_n}{\sqrt3}=\frac{6}{100}\frac{400}{\sqrt3}\end{gathered}`]
+  ], card(book + "20, 3 · בדיקת עכבת השנאי לפי ניסוי קצר",
+    step("מהו זרם הקו הנקוב?",
+      "מציבים את ההספק המדומה הנקוב בשבר הימני של נוסחת הזרם. המתח הקווי הוא 400 וולט. מציבים את ההספק בוולט־אמפר כדי לקבל אמפר.",
+      r`\begin{gathered}I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}\\I_n=\frac{S_n}{\sqrt3\,U_n}=\frac{1\,600\,000}{\sqrt3\cdot400}\end{gathered}`,
+      r`\approx2309.40\ \mathrm A`) +
+    step("מהו מתח הניסוי למופע?",
+      "בניסוי קצר מזרימים זרם נקוב בשישה אחוזים מהמתח הנקוב. מחלקים את מתח הניסוי בין קווים בשורש שלוש.",
+      r`\begin{gathered}U_{line}=\sqrt3\cdot U_{ph}\\U_{k,ph}=\frac{u_k\%}{100}\cdot\frac{U_n}{\sqrt3}=\frac{6}{100}\frac{400}{\sqrt3}\end{gathered}`,
+      r`\approx13.8564\ \mathrm V`) +
+    step("בודקים לפי חוק אוהם",
+      "מחלקים את מתח הניסוי למופע בזרם הקו באותו צד של השנאי, לפי המעגל השקול למופע. משווים לנוסחת השנאי בעמ׳ 12.",
+      r`Z_T\approx\frac{13.8564}{2309.40}\approx0.006\ \Omega`)));
 
   add([
-    [9, r`PF_n=\frac{923.6}{\sqrt{923.6^2+(592.47-40n)^2}}`],
+    [9, r`\begin{gathered}Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}\\Z_T=\frac{6\cdot400^2}{100\cdot1\,600\,000}\end{gathered}`],
+    [9, r`\begin{gathered}R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}\\R_T=\frac{14\,000\cdot400^2}{(1\,600\,000)^2}\end{gathered}`],
+    [9, r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`],
+    [9, r`\underline Z_T=R_{TR}+jX_{TR}`]
+  ], card(book + "12 · עכבת השנאי ורכיביה בצד הנמוך",
+    step("איזה מתח להציב?",
+      "המתח בנוסחה הוא המתח השלוב במשני. ההספק הוא ההספק התלת־מופעי הנקוב. החלוקה במאה כבר כלולה בנוסחה ולכן מציבים במונה שש.",
+      r`\begin{gathered}Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}\\Z_T=\frac{6\cdot400^2}{100\cdot1\,600\,000}\end{gathered}`,
+      r`=0.006\ \Omega=6\ \mathrm{m\Omega}`) +
+    step("מאיפה מגיעה ההתנגדות?",
+      "מציבים את הפסדי הנחושת בעומס נקוב בוואט. הם שייכים לשלושת המופעים יחד. הפסדי הריקם אינם הפסדי הנחושת.",
+      r`\begin{gathered}R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}\\R_T=\frac{14\,000\cdot400^2}{(1\,600\,000)^2}\end{gathered}`,
+      r`=0.000875\ \Omega=0.875\ \mathrm{m\Omega}`) +
+    step("מה נשאר אחרי הפרדת ההתנגדות?",
+      "מחשבים את הניצב השני במשולש העכבה. מתחת לשורש מציבים את גודל העכבה ואת ההתנגדות באותן יחידות. מחזירים את ההיגב כרכיב המדומה.",
+      r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,
+      r`=\sqrt{6^2-0.875^2}\approx5.93586\ \mathrm{m\Omega}`,
+      r`\underline Z_T=R_{TR}+jX_{TR}`,
+      r`\underline Z_T\approx(0.875+j5.93586)\ \mathrm{m\Omega}`)));
+
+  add([
+    [9, r`\begin{gathered}Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2\\Z_g^{\prime}=Z_g\left(\frac{U_L}{U_H}\right)^2\end{gathered}`]
+  ], card(book + "13 · שיקוף עכבות אל נקודת הקצר",
+    step("מהו צד הייחוס?",
+      "במונה מתח הקו בלוח ובמכנה המתח שאליו מתייחס נתון הרשת. אם הנתון מתייחס לצד הגבוה, ממירים תחילה את שני המתחים לוולט.",
+      r`\begin{gathered}Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2\\Z_g^{\prime}=Z_g\left(\frac{U_L}{U_H}\right)^2\end{gathered}`,
+      r`=(0.05+j0.6)\left(\frac{400}{22000}\right)^2`,
+      r`=\frac{0.05+j0.6}{3025}`) +
+    step("ומה אם הנתון כבר בצד הנמוך?",
+      "שני המתחים שווים ולכן גורם השיקוף הוא אחת. היחידה מילי־אוהם לבדה אינה מגדירה צד ייחוס.",
+      r`Z'_g=Z_g\cdot\left(\frac{400}{400}\right)^2=Z_g`)));
+
+  add([
+    [9, r`\lvert Z_\Sigma\rvert\approx\sqrt{0.87502^2+5.93605^2}`],
+    [9, r`Z_\Sigma\approx(0.875+j5.93586)+(0.05+j0.6)`],
+    [9, r`\lvert Z_\Sigma\rvert\approx\sqrt{0.925^2+6.53586^2}`]
+  ], card(book + "12–13 · מעכבה מרוכבת לגודל עכבת הקצר",
+    step("מחברים לפני שמוציאים שורש",
+      "במעגל הטורי מחברים התנגדות להתנגדות והיגב להיגב. רק לאחר החיבור מפעילים את משפט פיתגורס. כל הערכים במילי־אוהם.",
+      r`\lvert Z_\Sigma\rvert=\sqrt{(R_T+R_g^{\prime})^2+(X_T+X_g^{\prime})^2}`) +
+    step("נתון בצד הגבוה",
+      "כל רכיב של הרשת חולק בריבוע יחס המתחים. למרות שהתוספת קטנה מאוד מביאים אותה בחשבון.",
+      r`Z_\Sigma=\underline Z_T+Z_g^{\prime}`,
+      r`\approx0.87502+j5.93605`,
+      r`\lvert Z_\Sigma\rvert\approx\sqrt{0.87502^2+5.93605^2}`,
+      r`\approx6.00020\ \mathrm{m\Omega}`) +
+    step("נתון שכבר מיוחס ללוח",
+      "אין לחלק שוב בריבוע היחס. מציבים את הרכיבים הנתונים, שומרים את כל הספרות במחשבון ומעגלים בתוצאה.",
+      r`Z_\Sigma\approx(0.875+j5.93586)+(0.05+j0.6)`,
+      r`\approx0.925+j6.53586\ \mathrm{m\Omega}`,
+      r`\lvert Z_\Sigma\rvert\approx\sqrt{0.925^2+6.53586^2}`,
+      r`\approx6.60099\ \mathrm{m\Omega}`)));
+
+  add([
+    [9, r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`],
+    [9, r`\begin{gathered}I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}\\I_{k\max}\approx\frac{1.1\cdot400}{\sqrt3\cdot6.60099}\approx38.48\ \mathrm{kA}\end{gathered}`]
+  ], card(book + "11 · זרם קצר מקסימלי בלוח הראשי",
+    step("איזה זרם מחשבים?",
+      "בשורה של הזרם המרבי מציבים את המתח הקווי הנקוב ואת גודל עכבת המסלול לכל מופע. מקדם המתח מופיע פעם אחת. זהו ערך יעיל.",
+      r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,
+      r`Z_k=\lvert Z_\Sigma\rvert`) +
+    step("מה משתנה בין הפירושים?",
+      "המתח בנקודת הקצר זהה. המונה בווֹלט והמכנה במילי־אוהם ולכן מתקבל זרם בקילו־אמפר. משווים את כושר ההפסקה במתח העבודה לזרם הצפוי דרך המפסק.",
+      r`I_{k\max}\approx\frac{440}{\sqrt3\cdot6.00020}\approx42.34\ \mathrm{kA}`,
+      r`I_{k\max}\approx\frac{440}{\sqrt3\cdot6.60099}\approx38.48\ \mathrm{kA}`)));
+
+  add([
+    [9, r`\begin{gathered}\underline S=\frac{P}{\cos\varphi}\angle\varphi=\frac{Q}{\sin\varphi}\angle\varphi\\\varphi=\cos^{-1}(PF),\quad \underline S=P+jQ\end{gathered}`]
+  ], card(book + "6 · הספקים לפי הצגה קוטבית",
+    step("מהי הזווית של לוח אחד?",
+      "בכל לוח נתון גודל ההספק המדומה. מחזירים את הזווית מתוך הקוסינוס במצב מעלות. עומס השראתי תורם רכיב תגובתי חיובי.",
+      r`\begin{gathered}\underline S=\frac{P}{\cos\varphi}\angle\varphi=\frac{Q}{\sin\varphi}\angle\varphi\\\varphi=\cos^{-1}(PF),\quad \underline S=P+jQ\end{gathered}`,
+      r`\varphi_1=\cos^{-1}(0.85)\approx31.78833^\circ`) +
+    step("איך מגיעים לשני הניצבים?",
+      "כופלים את גודל ההספק בקוסינוס לרכיב הפעיל ובסינוס לרכיב העיוור. עושים זאת לכל אחד מהלוחות בנפרד.",
+      r`P=S\cos\varphi,\quad Q=S\sin\varphi`,
+      r`P_1=360\cdot0.85=306\ \mathrm{kW}`,
+      r`Q_1=360\sin(\cos^{-1}(0.85))`,
+      r`\approx189.642\ \mathrm{kvar}`)));
+
+  add([
+    [9, r`\begin{gathered}Q_C=P\cdot(\tan\varphi_1-\tan\varphi_2)\\\varphi_1=\tan^{-1}(Q/P)\approx32.6793^\circ\\\varphi_2=\cos^{-1}(0.92)\approx23.0739^\circ\end{gathered}`],
+    [9, r`\begin{gathered}Q_{goal}=P\cdot\tan\varphi_2\\=923.6\tan(\cos^{-1}(0.92))\end{gathered}`],
+    [9, r`\begin{gathered}Q_C=Q-Q_{goal}\\Q_C\approx923.6\cdot(\tan32.6793^\circ\\{}-\tan23.0739^\circ)\end{gathered}`]
+  ], card(book + "16, 6 · ההספק הדרוש לקיזוז מרכזי",
+    step("מה מייצגות שתי הזוויות?",
+      "הראשונה מתאימה לסכום העומסים לפני הקיזוז. מחלקים את ההספק העיוור בפעיל ובוחרים טנגנס הפוך. השנייה מתקבלת מקוסינוס הפוך של היעד.",
+      r`\begin{gathered}Q_C=P\cdot(\tan\varphi_1-\tan\varphi_2)\\\varphi_1=\tan^{-1}(Q/P)\approx32.6793^\circ\\\varphi_2=\cos^{-1}(0.92)\approx23.0739^\circ\end{gathered}`) +
+    step("למה מופיע הפרש?",
+      "באותו הספק פעיל, כפל כל טנגנס בהספק הפעיל מחזיר את ההספק העיוור המתאים. מכאן שהקבלים צריכים לספק את ההפרש בין הקיים לרצוי.",
+      r`\begin{gathered}Q_{goal}=P\cdot\tan\varphi_2\\=923.6\tan(\cos^{-1}(0.92))\end{gathered}`,
+      r`\approx393.45195\ \mathrm{kvar}`,
+      r`\begin{gathered}Q_C=Q-Q_{goal}\\Q_C\approx923.6\cdot(\tan32.6793^\circ\\{}-\tan23.0739^\circ)\end{gathered}`,
+      r`\approx199.02\ \mathrm{kvar}`)));
+
+  add([
+    [9, r`\begin{gathered}\frac{Q_C}{Q_{unit}}\approx\frac{199.01720}{40}\approx4.97543\\n=\left\lceil\frac{Q_C}{Q_{unit}}\right\rceil=5\\Q_{inst}=5\cdot40=200\ \mathrm{kvar}\end{gathered}`],
+    [9, r`PF_n\approx\frac{923.6}{\sqrt{923.6^2+(592.47-40n)^2}}`]
+  ], card(book + "6, 16 · בחירת מספר שלם של סוללות ובדיקתו",
+    step("איזה הספק יש לחלק?",
+      "משאירים את הקיזוז הדרוש בזיכרון המחשבון. מחלקים בהספק של יחידה אחת. הסוגריים הגבוהים מורים לעגל למספר השלם הבא כאשר יש שארית.",
+      r`\begin{gathered}\frac{Q_C}{Q_{unit}}\approx\frac{199.01720}{40}\approx4.97543\\n=\left\lceil\frac{Q_C}{Q_{unit}}\right\rceil=5\\Q_{inst}=5\cdot40=200\ \mathrm{kvar}\end{gathered}`) +
+    step("בודקים משני צדי הגבול",
+      "מפחיתים את ההספק שמספקות היחידות מהרכיב העיוור. לפי משולש ההספקים מחלקים את ההספק הפעיל בגודל ההספק המדומה החדש.",
+      r`PF_n=\frac{P}{\sqrt{P^2+(Q-nQ_{unit})^2}}`,
+      r`PF_n\approx\frac{923.6}{\sqrt{923.6^2+(592.47-40n)^2}}`,
+      r`PF_4\approx0.9056<0.92`,
+      r`PF_5\approx0.92035>0.92`)));
+
+  add([
+    [9, r`\begin{gathered}I_C=\frac{Q}{\sqrt3\cdot U}\\I_C=\frac{40\,000}{\sqrt3\cdot400}\end{gathered}`]
+  ], card(book + "16 · זרם קו לסוללה אחת והבחנה בינו לזרם המבטח",
+    step("איזה הספק מציבים?",
+      "המוליכים הנבדקים שייכים ליחידה אחת. מציבים את ההספק העיוור של היחידה בוואר ואת המתח בין הקווים בוולט.",
+      r`\begin{gathered}I_C=\frac{Q}{\sqrt3\cdot U}\\I_C=\frac{40\,000}{\sqrt3\cdot400}\end{gathered}`,
+      r`\approx57.74\ \mathrm A`) +
+    step("מה בודקים בטבלה?",
+      "לפי תקנות מעגלים סופיים, עמ׳ 193, תקנה 46(ב), אפשר להתאים את המוליכים לזרם הנקוב של הקבל. בטבלה 90.3 בעמ׳ 392 קוראים את עמודת הנחושת במעגל תלת־מופעי.",
+      r`46\ \mathrm A<57.74\ \mathrm A<63\ \mathrm A`) +
+    step("למה מופיע גם מספר אחר?",
+      "תקנה 46(א) עוסקת בזרם הנקוב של המבטח להגנת מוליכי הזינה מפני קצר. תקנה 44 עוסקת במפסק או במגען ומציינת חריג לציוד שהיצרן ייעד במיוחד לחיבור קבלים.",
+      r`1.43\cdot\frac{40000}{\sqrt3\cdot400}\approx82.56\ \mathrm A`)));
+
+  add([
+    [9, r`\begin{gathered}Q^{\prime}=Q-Q_{inst}\\\approx592.47-5\cdot40=392.47\ \mathrm{kvar}\end{gathered}`],
     [9, r`S^{\prime}=\sqrt{P^2+(Q^{\prime})^2}`],
-    [9, r`PF=\frac{923.6}{1003.53}=0.92035`]
-  ], card(book + "6, 16 · מקדם ההספק לאחר חיבור מספר שלם של סוללות",
-    step("מעדכנים את הניצב התגובתי",
-      "כל סוללה מורידה 40 קילוואר. ההספק הפעיל נשאר קבוע בקירוב. לכן במשולש החדש רק הניצב התגובתי משתנה.",
-      r`P=923.6\,\mathrm{kW}`,
-      r`Q'=592.47-40n`) +
-    step("בונים מחדש את היתר",
-      "לפי פיתגורס מוצאים את גודל ההספק המדומה. מקדם ההספק הוא הניצב הפעיל חלקי היתר.",
-      r`S'=\sqrt{P^2+(Q')^2}`,
-      r`\mathrm{PF}_n=\frac{923.6}{\sqrt{923.6^2+(592.47-40n)^2}}`) +
-    step("בודקים חמש סוללות",
-      "מציבים את הכמות שנבחרה. הרכיב התגובתי נשאר חיובי ומקדם ההספק עובר במעט את היעד.",
-      r`\mathrm{PF}_5\approx923.6/1003.53\approx0.92035`)));
+    [9, r`PF=\frac{P}{S^{\prime}}\approx\frac{923.6}{1003.53}\approx0.92035`]
+  ], card(book + "6, 16 · משולש ההספקים אחרי הקיזוז",
+    step("מה מחסרים?",
+      "מחסרים את הקיזוז שהותקן בפועל. מזניחים הפסדים ולכן ההספק הפעיל נשאר קבוע. שינוי ההספק העיוור משנה גם את אורך היתר.",
+      r`\underline S=\frac{P}{\cos\varphi}\angle\varphi=\frac{Q}{\sin\varphi}\angle\varphi`,
+      r`\begin{gathered}Q^{\prime}=Q-Q_{inst}\\\approx592.47-5\cdot40=392.47\ \mathrm{kvar}\end{gathered}`,
+      r`S^{\prime}=\sqrt{P^2+(Q^{\prime})^2}`,
+      r`\approx\sqrt{923.6^2+392.47^2}\approx1003.53\ \mathrm{kVA}`) +
+    step("מה בודק מקדם ההספק?",
+      "הקוסינוס הוא היחס בין הניצב הפעיל ליתר. בודקים שחמש הסוללות העלו אותו מעל היעד.",
+      r`PF=\frac{P}{S^{\prime}}\approx\frac{923.6}{1003.53}\approx0.92035`)));
 
   add([
-    [9, r`x=S/800`],
+    [9, r`\begin{gathered}I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}\\\beta=\frac{I^{\prime}}{I_n}=\frac{S^{\prime}/(\sqrt3\cdot U_n)}{S_n/(\sqrt3\cdot U_n)}\\=\frac{\textcolor{#1d4e89}{S^{\prime}}}{S_n}\approx\frac{1003.53}{1600}\\\approx0.6272=62.72\%\end{gathered}`]
+  ], card(book + "20 · מקדם העמסה לפי יחס הזרמים",
+    step("איך משווים זרם בפועל לזרם נקוב?",
+      "מציבים בשבר הימני פעם אחת את ההספק אחרי הקיזוז ופעם את ההספק הנקוב של השנאי. בשניהם המתח הקווי זהה.",
+      peak,
+      r`I'=\frac{S'}{\sqrt3\cdot U_n},\quad I_n=\frac{S_n}{\sqrt3\cdot U_n}`) +
+    step("למה מותר לצמצם?",
+      "כפל בשבר ההופכי מציב את אותו גורם במונה ובמכנה. נשאר יחס הספקים ללא יחידות. להמרה לאחוזים כופלים במאה.",
+      r`\beta=\frac{I'}{I_n}=\frac{S'}{\sqrt3\cdot U_n}\cdot\frac{\sqrt3\cdot U_n}{S_n}`,
+      r`\beta=\frac{S'}{S_n}\approx\frac{1003.53}{1600}\approx0.6272`,
+      r`0.6272\cdot100=62.72`)));
+
+  add([
+    [9, r`\begin{gathered}\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{CU}\\x=\frac{S}{S_n}=\frac{S}{800}\end{gathered}`],
     [9, r`\Delta P_1=0.8+7x^2`],
     [9, r`\Delta P_2=2\left[0.8+7\left(\frac{x}{2}\right)^2\right]`],
     [9, r`0.8+7x^2=1.6+3.5x^2`],
-    [9, r`3.5x^2=0.8`],
-    [9, r`S=800\sqrt{\frac{0.8}{3.5}}=382.47\ \mathrm{kVA}`]
-  ], card(book + "21, 24 · פיתוח נקודת השוויון בהפסדים בין שנאי אחד לשניים",
-    step("מגדירים עומס ביחס ליחידה אחת",
-      "בסעיף הזה ההספק הנקוב של שנאי יחיד הוא 800 קילו־וולט־אמפר. הפסדי הברזל קבועים בקירוב. הפסדי הנחושת יחסיים לריבוע הזרם ולכן במתח קבוע הם יחסיים לריבוע חלק העומס. ההפסדים כאן בקילוואט.",
-      r`x=S/800`,
+    [9, r`\begin{gathered}3.5x^2=0.8\\x=\sqrt{0.8/3.5}\end{gathered}`],
+    [9, r`S=800\sqrt{\frac{0.8}{3.5}}\approx382.47\ \mathrm{kVA}`]
+  ], card(book + "24, 21 · נקודת השוויון בהפסדים",
+    step("כמה מפסיד שנאי אחד?",
+      "מציבים את הפסדי הריקם והנחושת של יחידה מהחלופה החדשה בקילוואט. עומס המפעל ביחס לדירוג יחידה אחת מסומן באות x.",
+      r`\begin{gathered}\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{CU}\\x=\frac{S}{S_n}=\frac{S}{800}\end{gathered}`,
       r`\Delta P_1=0.8+7x^2`) +
-    step("למה מחלקים בשתיים ואז כופלים בשתיים?",
-      "שני שנאים זהים חולקים את העומס שווה בשווה. כל אחד נושא חצי ולכן הפסד הנחושת שלו יורד לרבע. סופרים פעמיים את ההפסד של שנאי אחד בעומס הזה.",
-      r`\Delta P_2=2\left[0.8+7(x/2)^2\right]`,
-      r`\Delta P_2=1.6+3.5x^2`) +
-    step("מוצאים מתי ההפסדים שווים",
-      "מחסרים משני האגפים את האיבר הקבוע הקטן ואת האיבר הריבועי הקטן. מחלקים במקדם של הריבוע ולוקחים שורש חיובי.",
+    step("איך משתנה החישוב עם שתי יחידות?",
+      "השנאים זהים, לכן המשקלים בשורת חלוקת העומסים בעמ׳ 21 שווים. כל שנאי נושא חצי מהעומס. סופרים פעמיים את ההפסד של יחידה כזאת.",
+      r`S_1=\frac{S_T}{\frac{S_{1n}}{U_{K1\%}}+\frac{S_{2n}}{U_{K2\%}}}\cdot\frac{S_{1n}}{U_{K1\%}}`,
+      r`S_1=S_2=S_T/2`,
+      r`\Delta P_2=2\left[0.8+7\left(\frac{x}{2}\right)^2\right]`,
+      r`=1.6+3.5x^2`) +
+    step("מתי שתי החלופות שוות?",
+      "מחסרים משני האגפים את האיבר הקבוע הקטן ואת האיבר הריבועי הקטן. מחלקים במקדם הריבוע ובוחרים בשורש החיובי.",
       r`0.8+7x^2=1.6+3.5x^2`,
-      r`(7-3.5)x^2=1.6-0.8`,
-      r`x=\sqrt{0.8/3.5}`) +
-    step("חוזרים להספק הכולל",
-      "כופלים באותו דירוג ששימש בהגדרה. מעל נקודת השוויון החיסכון בהפסדי הנחושת גדול מתוספת הפסדי הברזל, בהנחות התרגיל.",
-      r`S=800x\approx382.47\,\mathrm{kVA}`)));
+      r`\begin{gathered}3.5x^2=0.8\\x=\sqrt{0.8/3.5}\end{gathered}`,
+      r`S=800\sqrt{\frac{0.8}{3.5}}\approx382.47\ \mathrm{kVA}`)));
+
+  add([
+    [9, r`\begin{gathered}\beta=\sqrt{\frac{N\cdot(N+1)\cdot\Delta P_{fe}}{\Delta P_{cun}}}\\\beta_*=\sqrt{\frac{1\cdot2\cdot0.8}{7}}\end{gathered}`]
+  ], card(book + "21 · מקדם העמסה לחיבור שנאי נוסף",
+    step("באיזו שורה משתמשים?",
+      "בשורת הוספת השנאי הנוסף מציבים את מספר השנאים שכבר פועלים. לפני המעבר פועל אחד. הפסדי הריקם והנחושת שייכים לשנאי יחיד באותה יחידת הספק.",
+      r`\begin{gathered}\beta=\sqrt{\frac{N\cdot(N+1)\cdot\Delta P_{fe}}{\Delta P_{cun}}}\\\beta_*=\sqrt{\frac{1\cdot2\cdot0.8}{7}}\end{gathered}`,
+      r`\approx0.47809144`) +
+    step("מה מבקשים בשאלה?",
+      "כופלים את המקדם בדירוג של יחידה אחת ומקבלים את עומס המפעל כולו. מחלקים בשתיים רק כשבודקים את העומס על כל שנאי אחרי החיבור.",
+      r`S_*=\beta_*S_n\approx382.47\ \mathrm{kVA}`,
+      r`S_1=S_2=\frac{S_*}{2}\approx191.24\ \mathrm{kVA}`)));
 }

@@ -216,6 +216,49 @@ test('spring B 2025 reform Q7 keeps the CT limit separate from the example with 
   for(const primary of [400,current])assert.ok(q.solution.includes((primary*5/500).toFixed(2)+' A'));
 });
 
+test('spring B 2025 reform Q9 keeps both grid references, one bank feeder and the total switching load distinct',async()=>{
+  const id='2025-spring-b-reform-9';
+  const q=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-b-reform.json',import.meta.url)))[8];
+  const lines=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(q.number,9);
+  assert.equal(lines.length,55);
+  for(const line of lines)if(!/^(?:=|\\approx)/.test(line))assert.ok(formulaHelp(line,id),line);
+  for(const [i,formula] of [
+    [4,raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`],
+    [6,raw`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`],
+    [10,raw`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`],
+    [18,raw`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`],
+    [32,raw`Q_C=P\cdot(\tan\varphi_1-\tan\varphi_2)`],
+    [39,raw`I_C=\frac{Q}{\sqrt3\cdot U}`],
+    [46,raw`\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{CU}`],
+    [53,raw`\beta=\sqrt{\frac{N\cdot(N+1)\cdot\Delta P_{fe}}{\Delta P_{cun}}}`]
+  ])assert.ok(lines[i].includes(formula),lines[i]);
+  const z=.06*400**2/1600,r=14*400**2/1600**2,x=Math.sqrt(z*z-r*r);
+  for(const [factor,impedance,current] of [[(400/22000)**2,17,19],[1,23,24]]){
+    const total=Math.hypot(r+.05*factor,x+.6*factor);
+    assert.ok(lines[impedance].includes(total.toFixed(5)));
+    assert.ok(lines[current].includes((1.1*400/(Math.sqrt(3)*total)).toFixed(2)));
+  }
+  const loads=[[360,.85],[220,.9],[120,.83],[400,.8]];
+  const P=loads.reduce((s,[kva,pf])=>s+kva*pf,0),Q=loads.reduce((s,[kva,pf])=>s+kva*Math.sqrt(1-pf**2),0);
+  const needed=Q-P*Math.tan(Math.acos(.92)),n=Math.ceil(needed/40),after=Math.hypot(P,Q-n*40);
+  const amps=40000/(Math.sqrt(3)*400),beta=Math.sqrt(1*2*.8/7);
+  assert.equal(n,5);
+  for(const [i,v,d] of [[36,needed,2],[37,needed/40,5],[40,amps,2],[43,after,2],
+      [44,100*after/1600,2],[45,P/after,5],[52,800*beta,2],[54,beta,8]])assert.ok(lines[i].includes(v.toFixed(d)),lines[i]);
+  const {guideFor}=await import('../assets/number-sources.mjs');
+  const {cards,resolve}=guideFor(id);
+  assert.equal(resolve('6',0,{math:true,text:lines[4]}),'tr');
+  assert.equal(resolve('6',0,{math:true,text:lines[5]}),'zt');
+  assert.equal(resolve('6',2),'wire');
+  assert.equal(resolve('40',0),'breaker');
+  assert.equal(resolve('40',1),'goal');
+  assert.equal(resolve((amps*1.43).toFixed(2),2),'protection');
+  assert.match(cards.breaker.source,/תקנה 9\(ב\), עמ׳ 375/);
+  assert.match(cards.wire.why,/46\(ב\)/);
+  assert.equal(resolve((400*beta).toFixed(2),4),'switch');
+});
+
 test('summer 2024 B reform keeps the loop tester magnitude reading distinct from a phasor subtraction',()=>{
   const questions=JSON.parse(readFileSync(new URL('../content/exams/2024/summer-b-reform.json',import.meta.url)));
   const q=questions[2], id='2024-summer-b-reform-3';
