@@ -90,15 +90,57 @@ test('90624 spring A Q1 · distinguish the two returns and the full denominator'
 
 test('90624 spring A Q2 · RMS, peak, reactor, bus and tie currents',async()=>{
  const reveal=await lesson(2);
- reveal(367.54,/6\.275/);
- reveal(465.6,/17\.75/);
- reveal(700.48,/42\.35/);
- reveal(811.06,/10\.94/);
- reveal(850.22,/34\.82|34\.83/);
- reveal(927.64,/48\.21[7-9]|48\.22/);
- reveal(979.14,/38\.56/);
- // The single-transformer backup case repeats the result of part B.
- reveal(1010.42,/42\.35/,882.54);
+ reveal(213.4,/36\.87/);
+ reveal(222.41,/3\.75/);
+ reveal(266.131,/1\.39656/);
+ reveal(285.891,/0\.69828/);
+ reveal(335.01,/6\.275/);
+ reveal(427.4,/8\.875/);
+ reveal(433.044,/17\.75/);
+ reveal(520.33,/0\.002346/);
+ reveal(530.92,/2\.3466/);
+ reveal(584.16,/0\.3004/);
+ reveal(593.017,/3\.6571/);
+ reveal(606.258,/3\.6447/);
+ reveal(639.232,/5\.9914/);
+ reveal(642.98,/5\.9989/);
+ reveal(658.61,/42\.35/);
+ reveal(706.596,/16\.9356/);
+ reveal(743.85,/16\.9329/);
+ reveal(761.539,/10\.94/);
+ reveal(798.22,/34\.82|34\.83/);
+ reveal(819.771,/15\.234/);
+ reveal(872.68,/48\.21[7-9]|48\.22/);
+ reveal(924.253,/38\.56/);
+ reveal(928.39,/9\.67/);
+ // The tie carries the entire TR2 contribution when TR1 is disconnected.
+ reveal(955.535,/42\.35/,827.54);
+ reveal(966.234,/50(?:\s|\\,)(?:kA|קילו|\\mathrm\{kA)/,827.54);
+});
+
+test('90624 spring A Q2 · use the current conjugate, reactor relation and tie switching states',async()=>{
+ const {rows,draw}=await import('../assets/podcast/a25/q2.mjs');
+ const step=key=>bookletStep('2025-spring-a-2',key);
+ const at=t=>rows[locate(rows,t)];
+ const scene=t=>draw(at(t)[1],60,[]);
+ assert.equal(at(197)[1],'conjugate');
+ assert.match(step('conjugate').tex,/U.*I\^\*/);
+ assert.match(scene(197),/I\*/);
+ assert.doesNotMatch(scene(197),/S\*/);
+ for(const [key,p] of Object.entries({parallel:3,conjugate:6,powerLine:6,apply:11,xg:12,
+  shock:13,reflect:13,resistance:12,totalZ:12,targetX:12,omega:22,micro:22,
+  smallL:22,warning:11,divide:3,heat:14,force:14,drop:6,loss:9}))assert.equal(step(key).page,p,key);
+ assert.match(step('omega').tex,/X_L=.*U_\{ph\}.*I_L.*omega.*L_P.*2\\pi.*f.*L_P/);
+ assert.match(step('drop').tex,/sqrt3.*R_L.*cos.*X_L.*sin/);
+ assert.match(at(820)[3],/ההתנגדות נשארת קבועה/);
+ assert.equal(at(834)[1],'tieOpen');
+ assert.match(at(834)[4],/Q1.*=0/);
+ assert.match(scene(929),/BB1\s*→\s*Q1\s*→\s*BB2/);
+ assert.match(scene(965),/42\.35 kA &gt; 40 kA/);
+ assert.match(at(968)[3],/רק חיבור במקביל/);
+ assert.match(scene(974),/המשרן/);
+ assert.equal(at(1086.7)[1],'end');
+ assert.doesNotMatch(JSON.stringify(rows),/(דיוק|תיקון) (ל|ב)קריינות/);
 });
 
 test('90624 spring A Q3 · branch current, compensation, loss and generator voltage',async()=>{

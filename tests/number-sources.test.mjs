@@ -344,6 +344,63 @@ test('horsepower conversions across the exam bank follow the cited machines form
   assert.deepEqual([...expected.keys()],[]);
 });
 
+test('regular Spring A 2025 Q2 keeps both sources, rounds the reactor up and checks both tie directions', () => {
+  const paper = JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)));
+  const {number,solution} = paper[1];
+  assert.equal(number,2);
+  const {cards,resolve} = guideFor('2025-spring-a-2');
+  const rows = [...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const r = String.raw;
+  assert.equal(rows.length,49);
+  assert.ok(rows[0].includes(r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`));
+  assert.equal(rows[1],r`X_G=\frac{U_{r\%}\cdot U_n^2}{100\cdot S_n}`);
+  assert.ok(rows[6].includes(r`I_{shok}=\sqrt{2}\cdot I_{K\Sigma}\cdot K_{shok}`));
+  assert.equal(rows[8],r`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`);
+  assert.equal(rows[11],r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`);
+  assert.equal(rows[14],r`R_{TR}=\frac{\Delta P_{\mathrm{cu}}\cdot U_n^2}{S_n^2}`);
+  assert.equal(rows[17],r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`);
+  assert.ok(rows[32].includes(r`X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P`));
+  for (const i of [4,23,25,37,42,48]) {
+    assert.ok(rows[i].includes(r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt{3}\cdot Z_k}`));
+  }
+  const {sqrt,hypot,PI} = Math;
+  const xA = 11*6.9**2/(100*(3/0.8))/2;
+  const peakA = sqrt(2)*1.1*6.9/(sqrt(3)*xA)*2;
+  const xG = xA*(400/6900)**2*1000;
+  const zT = .08*400**2/3500, resistance = 23*400**2/3500**2;
+  const xT = sqrt(zT**2-resistance**2);
+  const supply = 1.1*400/sqrt(3);
+  const limit = sqrt((supply/15)**2-resistance**2) - xT - xG;
+  const current = xL => supply/hypot(resistance,xT+xG+xL);
+  assert.ok(current(10.94149)>15 && current(10.9415)<15);
+  const henry = f => Math.ceil(limit*1000/(2*PI*f)*100)/100;
+  for (const f of [50,60]) {
+    const rounded = henry(f).toFixed(2);
+    assert.ok(solution.includes(rounded+' מיקרו־הנרי'));
+    assert.equal(resolve(rounded,2),'inductance');
+  }
+  // Sum the branch admittances before adding the common generator reactance.
+  const x1 = xT+limit, z1 = hypot(resistance,x1);
+  const g = resistance/z1**2 + resistance/zT**2;
+  const b = -x1/z1**2 - xT/zT**2;
+  const total = supply/hypot(g/(g*g+b*b), xG-b/(g*g+b*b));
+  const sum = hypot(2*resistance,x1+xT);
+  for (const [index,val,places,id] of [[7,peakA,2,'peak'],[24,current(0),2,'ib'],
+    [31,limit,8,'coil440'],[43,total,5,'eq'],[45,total*z1/sum,2,'split'],
+    [47,total*zT/sum,2,'split'],[48,current(0),2,'backup']]) {
+    const value = val.toFixed(places);
+    assert.ok(rows[index].includes(value),index+' / '+value);
+    assert.equal(resolve(value,index>=38?3:index>=25?2:index>=8?1:0),id);
+    assert.ok(cards[id].lines.some(l=>l.includes(value)),id);
+  }
+  for (const mode of ['a','b','limit','right','left','backup','upper']) {
+    assert.equal(solution.split('data-layer="'+mode+'"').length,2);
+  }
+  assert.equal(resolve('50',2),'inductance');
+  assert.equal(resolve('50',3),'breaker');
+  assert.equal(guideFor('2025-spring-a-reform-2').resolve('29.03',2),undefined);
+});
+
 test('regular Spring A 2025 Q1 distinguishes feeder overload, earth faults and conditional PV savings',()=>{
   const paper=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)));
   const {solution}=paper.find(q=>q.number===1);
