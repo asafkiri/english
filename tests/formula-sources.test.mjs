@@ -117,7 +117,7 @@ for (const [year, paperName, counts, examples] of [
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
   [2025,'spring-a-reform',[9,44,38,35,37,65,29,34,27],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מילמן','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
-  [2025,'spring-a',[12,49,33,35,30,45,17,29,21],
+  [2025,'spring-a',[12,49,33,35,30,45,40,29,21],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
   [2026,'summer-b',[75,54,143,118,91,82,11,14],
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
@@ -1971,4 +1971,49 @@ test('Spring A 2022 keeps the common transformer in series and checks the solar 
   inSpring22A(8,p/Math.hypot(p,q),4);
   inSpring22A(8,bank(0),3);
   inSpring22A(8,bank(25)-bank(0),2);
+});
+
+test('90624 spring A Q7 distinguishes healthy-phase, fault and residual currents and uses both VT terminals',()=>{
+  const id='2025-spring-a-7';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)))[6];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(lines.length,40);
+  const help=i=>formulaHelp(lines[i],id);
+  const pages=[
+    [0,22,raw`B=\frac{1}{X_C}=\omega\cdot C_0\cdot l`],
+    [4,3,raw`U_{line}=\sqrt3\cdot U_{ph}`],
+    [6,22,raw`I_C=\frac{U_{ph}}{X_C}`],
+    [14,23,raw`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`],
+    [17,22,raw`I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C`],
+    [21,22,raw`I_{CK}=3\cdot I_C`],
+    [28,3,raw`U_{BC}=U_B-U_C\quad(\angle-90^\circ)`],
+    [32,21,raw`K=\frac{U_1}{U_2}`]
+  ];
+  for(const [i,page,line] of pages) {
+    assert.ok(lines[i].includes(line));
+    assert.ok(help(i).includes('פברואר 2026, עמ׳ '+page+','));
+    assert.ok(help(i).includes(line));
+  }
+  const c=(.009*(3+23+12)+.170*(12+4+4))*1e-6;
+  const b=2*Math.PI*50*c, iC=20000*b/Math.sqrt(3);
+  assert.ok(lines[9].includes(b.toFixed(9)));
+  assert.ok(lines[11].includes((1/b).toFixed(3)));
+  for(const [row,value] of [[13,iC],[19,20000*b],[23,3*iC]]) {
+    assert.ok(lines[row].includes(value.toFixed(8)));
+    assert.ok(lines[row].includes(value.toFixed(2)));
+  }
+  assert.match(help(25),/איור 7 · חוק הזרמים של קירכהוף/);
+  assert.ok(lines[25].includes(raw`=0\ \mathrm A`));
+  assert.ok(lines[26].includes('V_A=V_{L3}=V_E=V_N'));
+  assert.ok(lines[27].includes(raw`=0\ \mathrm V`));
+  assert.ok(lines[30].includes('0-j20000'));
+  assert.ok(lines[31].includes(raw`=20000\ \mathrm V`));
+  assert.ok(lines[33].includes(raw`\frac{20/\sqrt3}{0.11/\sqrt3}`));
+  assert.ok(lines[35].includes((20/.11).toFixed(3)));
+  assert.ok(lines[38].includes(raw`V_2=U_2=110\ \mathrm V`));
+  assert.ok(lines[39].includes((110/Math.sqrt(3)).toFixed(2)));
+  for (const view of ['normal','fault','path','sum','left','middle']) {
+    assert.ok(solution.includes('data-view="'+view+'"'));
+    assert.ok(solution.includes('data-layer="'+view+'"'));
+  }
 });
