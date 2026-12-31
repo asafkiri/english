@@ -92,11 +92,19 @@ test('90624 B6 · separate the line and winding values from protection and start
  expect(1,[/משולש/],/90\.26|52\.11/);
  expect(4,[/90\.26 A/],/52\.11/);
  expect(9,[/90\.26 A/,/52\.11 A/]);
- expect(290,[/ניתוק משותף/,/הגנת מנוע/],/52\.11/);
+ expect(255,[/ניתוק משותף/,/הגנת מנוע/],/52\.11/);
  expect(380,[/חיבור משולש/,/זרם הקו/],/קצוות פתוחים/);
- expect(549,[/התנעה ישירה במשולש/,/6\.5 × Iₙ/],/קצוות פתוחים/);
- expect(563,[/עכבת הליפוף נשארת קבועה/]);
- assert.match(at(563)[2],/תיקון לקריינות/);
+ expect(482,[/התנעה ישירה במשולש/,/6\.5 × Iₙ/],/קצוות פתוחים/);
+ expect(493,[/עכבת הליפוף נשארת קבועה/]);
+ assert.match(at(493)[5].detail,/2\.7.*28/);
+ assert.equal(at(493)[4],String.raw`I_{st\,Y}=\frac{I_{st\,\Delta}}{3}`);
+ assert.match(at(407)[5].detail,/37.*191/);
+ assert.equal(at(628)[1],'seventy');
+ assert.equal(at(645)[4],'16');
+ assert.equal(at(674)[5],'9');
+ assert.equal(at(825)[1],'cut');
+ expect(846,[/2 kA/,/12/,/18/],/10 עד 18/);
+ assert.equal(at(957)[1],'review');
 });
 
 test('90624 B7 · distinguish charging from the return path through a fault',async()=>{

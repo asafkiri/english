@@ -65,18 +65,6 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
     [2, r`\Delta U_{DO}\approx -1.283\ \mathrm V`]
   ], voltageDrop('2025-spring-b-2'));
 
-  add([
-    [6, r`I_n=\frac{P_1}{\sqrt3\cdotU_n\cdot\cos\varphi}`]
-  ], card(book + "3, 6 · הספק פעיל במערכת תלת־מופעית מאוזנת",
-    step("מתחילים ממופע אחד",
-      "במופע אחד ההספק הפעיל הוא מתח המופע כפול הזרם כפול מקדם ההספק. בייצוג כוכב שקול יש שלושה מופעים זהים ומתח המופע קטן מהמתח הקווי פי שורש שלוש.",
-      r`P=3U_{ph}I_L\cos\varphi`,
-      r`P=3\frac{U_L}{\sqrt3}I_L\cos\varphi`) +
-    step("מבודדים את זרם הקו",
-      "שלוש חלקי שורש שלוש נותן שורש שלוש. מחלקים את שני האגפים בכל מה שמכפיל את הזרם. במנוע מציבים כאן את ההספק החשמלי בכניסה. וואט חלקי וולט נותן אמפר.",
-      r`P=\sqrt3\,U_L I_L\cos\varphi`,
-      r`I_L=\frac{P}{\sqrt3\,U_L\cos\varphi}`)));
-
   const maxCurrent = r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`;
   const chargeSource = book + "20 · זרם מרבי ברשת תלת־מופעית";
   const balanced = step("באיזה שבר משתמשים?",
@@ -692,8 +680,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
 
   add([
     ['reform-5', r`I_{L1}=\sqrt3 I_{\Delta}`],
-    ['reform-5', r`I_{L,60}=\sqrt3\frac{400}{13.4079}=51.67\ \mathrm A`],
-    [6, r`I_{\rm winding}=\frac{I_n}{\sqrt3}`]
+    ['reform-5', r`I_{L,60}=\sqrt3\frac{400}{13.4079}=51.67\ \mathrm A`]
   ], card(book + "5 · זרם קו וזרם ענף במשולש מאוזן",
     step("בצומת נפגשים שני זרמי ענפים",
       "לפי כיווני החצים זרם הקו הוא הפרש וקטורי. לשני הענפים אותו גודל והזווית ביניהם 120 מעלות. מסמנים את גודל זרם הענף באות I.",
@@ -806,86 +793,117 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,
       r`\Delta P_\Delta=\Delta P_Y`)));
 
+  const motorBook = (page, section) => "<a href='https://www.matidavid.com/files/elec_machine_files/elec_mach_formla%202025.pdf#page="+page+"' target='_blank' rel='noopener noreferrer'>נוסחאון מה״ט במכונות חשמל והינע, מרץ 2025, עמ׳ "+page+", סעיף "+section+" ↗</a>";
   add([
-    [6, r`\Delta P=3I^2R`]
-  ], card(book + "9 · הפסדי הספק בקו תלת־מופעי מאוזן",
-    step("מתחילים במוליך אחד",
-      "מפל המתח על ההתנגדות הוא זרם כפול התנגדות. כופלים שוב בזרם כדי לקבל את ההספק שמתפתח כחום. משתמשים בזרם יעיל ובהתנגדות מוליך אחד לאורך הקטע.",
-      r`U_R=IR\qquad P_{\rm heat}=U_R I=I^2R`) +
-    step("מחברים שלושה מוליכים",
-      "בכל מופע אותו גודל זרם ואותה התנגדות. בעומס מאוזן אין תרומה של זרם באפס. לכן כופלים בשלוש.",
-      r`\Delta P=I^2R+I^2R+I^2R=3I^2R`)));
+    [6, r`\begin{gathered}1\ \mathrm{HP}=736\ \mathrm W\\P_{out}=P_2=65\cdot736=47840\ \mathrm W\end{gathered}`],
+    [6, r`\begin{gathered}\eta=\frac{P_{out}}{P_{in}},\quad P_{in}=\frac{P_{out}}{\eta}\\P_{out}=P_{in}\cdot\eta\\P_1=P_{in}=\frac{47840}{0.90}\approx53155.56\ \mathrm W\end{gathered}`]
+  ], card("הספק מכני וחשמלי · "+motorBook(20,'2.2'),
+    step("מה נתון על ציר המנוע?",
+      "ההספק המסומן בשאלה בתור P₂ הוא ההספק המכני ביציאה. לפי מוסכמת ההמרה שבנוסחאון מכפילים את מספר כוחות הסוס ב־736 כדי לקבל ואט.",
+      r`1\ \mathrm{HP}=736\ \mathrm W`,
+      r`P_{out}=P_2=65\cdot736=47840\ \mathrm W`) +
+    step("מה נכנס למנוע?",
+      "נצילות היא החלק מהספק הכניסה שמגיע לציר. משתמשים ישירות בנוסחה שנותנת את הספק הכניסה. הנצילות קטנה מאחת, ולכן התוצאה גדולה מהספק היציאה.",
+      r`\eta=\frac{P_{out}}{P_{in}},\quad P_{in}=\frac{P_{out}}{\eta},\quad P_{out}=P_{in}\cdot\eta`,
+      r`\eta=\frac{90}{100}=0.90`,
+      r`P_1=P_{in}=\frac{47840}{0.90}\approx53155.56\ \mathrm W`)));
 
   add([
-    [6, r`P_2=65\cdot736=47840\ \mathrm W`],
-    [6, r`P_1=\frac{P_2}{\eta}=\frac{47840}{0.90}\approx53155.56\ \mathrm W`]
-  ], card("הגדרת נצילות מנוע · נתוני שאלה 6 · <a href='https://www.matidavid.com/files/elec_machine_files/elec_mach_formla%202025.pdf#page=20' target='_blank' rel='noopener noreferrer'>נוסחאון מה״ט במכונות חשמל והינע, מרץ 2025, עמ׳ 20, סעיף 2.2 ↗</a>",
-    step("מה כתוב על ציר המנוע?",
-      "ההספק הנתון הוא ההספק המכני ביציאה. לפי נוסחאון מה״ט ממירים כוח סוס אחד ל־736 ואט.",
-      r`P_2\approx65\cdot736=47840\,W`) +
-    step("למה מחלקים בנצילות?",
-      "הנצילות אומרת איזה חלק מהכניסה מגיע לציר. כדי למצוא את הספק הכניסה מחלקים את הספק הציר בנצילות. כיוון שיש הפסדים, התוצאה בכניסה צריכה להיות גדולה מההספק בציר.",
-      r`\eta=\frac{P_2}{P_1}\quad\Rightarrow\quad\eta P_1=P_2`,
-      r`P_1=\frac{P_2}{\eta}\approx\frac{47840}{0.90}\approx53156\,W`)));
+    [6, maxCurrent]
+  ], card(book+"20 · סעיף 7 · זרם הקו בהזנה תלת־מופעית מאוזנת · בדיקה לפי "+motorBook(20,'2.2'),
+    balanced +
+    step("מה מציבים עבור המנוע?",
+      "כאן בודקים את נקודת העומס הנקוב. ההספק הפעיל הנצרך מהרשת הוא הספק הכניסה שחישבנו בעזרת הנצילות. הזרם המבוקש הוא הזרם בכל אחד משלושת מוליכי הקו.",
+      r`P_{\max}=P_1=P_{in},\quad I_{\max}=I_n`,
+      r`I_n=\frac{47840/0.90}{\sqrt3\cdot400\cdot0.85}\approx90.26\ \mathrm A`) +
+    step("איך בודקים במחשבון?",
+      "אחרי חילוק הספק הציר בנצילות משאירים את התוצאה במחשבון. מחלקים בכל המכנה יחד, כולל מקדם ההספק. בדיקה בכפל מחזירה את הספק הכניסה החשמלי.",
+      r`P_{in}=\sqrt3\,U_{L1}\cdot I_{L1}\cdot\cos\varphi`,
+      r`P_{in}\approx53155.56\ \mathrm W`)));
 
   add([
-    [6, r`I_{\rm direct}=6.5\,I_n\approx6.5\cdot90.26=586.7\ \mathrm A`],
-    [6, r`I_{\rm start,Y}\approx\frac{586.7}{3}=195.6\ \mathrm A`]
-  ], card("נתון מכפיל ההתנעה בשאלה 6 · פיתוח לפי נוסחאון מה״ט, פברואר 2026, עמ׳ 3 ו־5",
-    step("מפרשים את המכפיל",
-      "בחישוב הזה מניחים ש־6.5 הוא היחס בין זרם התנעה ישירה במשולש לזרם הנקוב. אם הוא כבר מתייחס לזרם הקו בהתנעת כוכב, אין להפחית שוב.",
-      r`I_{\rm direct}=6.5 I_n`) +
-    step("מה מקבל כל ליפוף?",
-      "באותו מתח רשת, במודל של עכבת ליפוף קבועה ברגע ההתנעה, המתח על הליפוף בכוכב קטן פי שורש שלוש. לכן גם זרם הליפוף קטן באותו יחס.",
-      r`I_{ph,Y}=\frac{U_L}{\sqrt3 |Z|}\qquad I_{ph,\Delta}=\frac{U_L}{|Z|}`) +
+    [6, r`I_{\rm winding}=\frac{I_n}{\sqrt3}`]
+  ], card("תקנות מעגלים סופיים, תקנה 37, עמ׳ 191 · "+book+"5, סעיף 1.3",
+    step("מתי מחלקים בשורש שלוש?",
+      "התקנה מתירה לתכנן את הקטע מהמתנע למנוע לפי זרם המנוע חלקי שורש שלוש, בתנאי שהמבטח במעלה הזינה מגן גם עליו בפני קצר. בקו מהלוח למתנע משתמשים בזרם המלא.",
+      r`I_{\rm winding}=\frac{I_n}{\sqrt3}\approx52.11\ \mathrm A`) +
+    step("מדוע זה הזרם בליפוף?",
+      "לפי שורת זרם הקו במשולש, בצומת A מחסרים שני זרמי ענפים כווקטורים. במנוע מאוזן יש להם אותו גודל וזווית של 120 מעלות ביניהם.",
+      r`I_A=I_{AB}\angle\varphi_{AB}-I_{CA}\angle\varphi_{CA}`,
+      r`|I_{AB}|=|I_{CA}|=I_{\rm winding}`) +
+    step("בודקים בעזרת משפט הקוסינוסים",
+      "קוסינוס של 120 מעלות הוא מינוס חצי. בהפרש הווקטורי מקבלים שלוש פעמים ריבוע זרם הליפוף. מוציאים שורש חיובי משום שמחשבים גודל.",
+      r`I_n^2=I_{\rm winding}^2\cdot(1+1-2\cos120^\circ)`,
+      r`I_n^2=3\,I_{\rm winding}^2\quad\Rightarrow\quad I_n=\sqrt3\,I_{\rm winding}`)));
+
+  add([
+    [6, r`\begin{gathered}\frac{I_{start}}{I_n}=6.5\\I_{st\,\Delta}=6.5\cdot I_n\\I_{st\,\Delta}=6.5\cdot\frac{47840/0.90}{\sqrt3\cdot400\cdot0.85}\\I_{st\,\Delta}\approx586.71\ \mathrm A\end{gathered}`],
+    [6, r`\begin{gathered}I_{st\,Y}=\frac{I_{st\,\Delta}}{3}\\I_{st\,Y}\approx\frac{586.71}{3}\approx195.57\ \mathrm A\end{gathered}`]
+  ], card("זרמי התנעה · "+motorBook(28,'2.7')+" · "+book+"3 ו־5",
+    step("מפרשים את היחס הנתון",
+      "כאן מניחים שהיחס מתייחס להתנעה ישירה במשולש. כופלים בזרם המנוע הנקוב המלא. אם היחס מתייחס כבר לזרם הקו בכוכב, אין לחלק שוב.",
+      r`\frac{I_{start}}{I_n}=6.5`,
+      r`I_{st\,\Delta}=6.5\cdot I_n\approx586.71\ \mathrm A`) +
     step("מאיפה מגיעה החלוקה בשלוש?",
-      "בכוכב זרם הקו שווה לזרם הליפוף. במשולש הוא גדול ממנו פי שורש שלוש. שני הגורמים יחד נותנים שלוש.",
-      r`\frac{I_{L,Y}}{I_{L,\Delta}}=\frac{I_{ph,\Delta}/\sqrt3}{\sqrt3 I_{ph,\Delta}}=\frac13`,
-      r`I_{\rm start,Y}\approx586.7/3\approx195.6\,A`)));
+      "מציבים בנוסחת מתנע כוכב משולש מעמ׳ 28. בהשוואה באותו מתח רשת מניחים שעכבת הליפוף בתחילת ההתנעה זהה בשני החיבורים.",
+      r`I_{st\,Y}=\frac{I_{st\,\Delta}}{3}`,
+      r`I_{st\,Y}\approx\frac{586.71}{3}\approx195.57\ \mathrm A`) +
+    step("בודקים מה השתנה בליפוף ובקו",
+      "לפי עמ׳ 3 ו־5, בכוכב מתח הליפוף קטן פי שורש שלוש לעומת משולש. לכן זרם הליפוף קטן באותו יחס. בכוכב זה גם זרם הקו. במשולש מאוזן זרם הקו גדול מזרם הליפוף פי שורש שלוש, כפי שחישבנו בסעיף ב׳.",
+      r`U_{line}=\sqrt3\cdot U_{ph}`,
+      r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,
+      r`\frac{I_{ph,Y}}{I_{ph,\Delta}}=\frac{U_{line}/\sqrt3}{U_{line}}=\frac1{\sqrt3}`,
+      r`\frac{I_{st\,Y}}{I_{st\,\Delta}}=\frac{I_{ph,Y}}{\sqrt3\cdot I_{ph,\Delta}}=\frac13`)));
 
   add([
-    [6, r`I_{z,\min}=\frac{I_{\rm breaker}}{C_1\cdotC_4}`],
-    [6, r`I_z^\prime=I_z\cdotC_1\cdotC_4`]
-  ], card(rules + " · טבלאות 1 ו־4 בעמ׳ 380, 382",
-    step("מתקנים את ערך הטבלה",
-      "בטבלה 1 בשורת אוויר ב־45 מעלות ובעמודת בידוד 90 מעלות קוראים 0.91. בהנחת ארבעה כבלים צמודים בשכבה אחת על מגש רשת, בטבלה 4 בשורה 4 ובעמודת ארבעה מעגלים קוראים 0.77. סימוני המקדמים לצד הטבלאות הם בכתב יד.",
-      r`I'_z=I_z C_1 C_4`) +
-    step("הולכים אחורה כדי לבחור חתך",
-      "דורשים שהזרם המתוקן יספיק לכיוון שנבחר למפסק. מחלקים במקדמים החיוביים ומקבלים את הסף לחיפוש בטבלה 90.7 עמ׳ 395, עמודת אלומיניום תלת־מופעי.",
-      r`I_{\rm breaker}\le I_z C_1 C_4`,
-      r`I_{z,\min}=\frac{100}{0.91\cdot0.77}\approx142.71\,A`) +
-    step("בודקים בכיוון ההפוך",
-      "בשורת 70 ממ״ר מופיעים 180 אמפר. עכשיו מכפילים במקדמים כדי לחזור לתנאי ההתקנה.",
-      r`I'_z=180\cdot0.91\cdot0.77\approx126.13\,A`)));
+    [6, r`\begin{gathered}I_b\le I_n\le I_z^\prime,\qquad I_z^\prime=I_z\cdot c\\c=C_1\cdot C_4,\qquad I_n\le I_z\cdot c\\I_z\ge\frac{I_n}{c}=\frac{I_n}{C_1\cdot C_4}\end{gathered}`],
+    [6, r`\begin{gathered}I_z^\prime=I_z\cdot c=I_z\cdot C_1\cdot C_4\\I^\prime_{z,50}=140\cdot0.91\cdot0.77=98.098\ \mathrm A\end{gathered}`]
+  ], card(rules + " · תקנה 6(ג)(4) עמ׳ 374 · טבלאות 1 ו־4 בעמ׳ 380, 382",
+    step("מתחילים מהתנאים בתקנה",
+      "הזרם המותר המתוקן צריך להספיק לכיוון המפסק. בשורת אוויר ב־45 מעלות ובעמודת בידוד של 90 מעלות בטבלה 1 קוראים 0.91. בהנחת ארבעה כבלים צמודים בשכבה אחת ובעומסים דומים, בטבלה 4 בשורה 4 ובעמודת ארבעה מעגלים קוראים 0.77. סימוני המקדמים לצד הטבלאות הם בכתב יד.",
+      r`I_b\le I_n\le I_z^\prime,\qquad I_z^\prime=I_z\cdot c`,
+      r`c=C_1\cdot C_4=0.91\cdot0.77=0.7007`) +
+    step("מחלקים כדי לבחור חתך",
+      "מחלקים את אי־השוויון במקדם החיובי. בשיטה י״ד מעמ׳ 398 משתמשים בטבלה 90.7 בעמ׳ 395. בעמודת אלומיניום תלת־מופעי בוחרים את השורה הראשונה שמכסה את הסף.",
+      r`I_n\le I_z\cdot c\quad\Rightarrow\quad I_z\ge\frac{I_n}{c}`,
+      r`I_{z,\min}=\frac{100}{0.91\cdot0.77}\approx142.71\ \mathrm A`) +
+    step("כופלים כדי לבדוק את החתך",
+      "עבור 50 ממ״ר מתקבלים 140 אמפר בטבלה. עבור 70 ממ״ר מתקבלים 180. כופלים במקדמים כדי לבדוק איזה חתך מכסה 100 אמפר בפועל.",
+      r`I^\prime_{z,50}=140\cdot0.7007=98.098\ \mathrm A`,
+      r`I^\prime_{z,70}=180\cdot0.7007=126.126\ \mathrm A`)));
 
   add([
-    [6, r`I_B\le I_{\rm breaker}\le I_z^\prime`],
-    [6, r`I_2\le1.45 I_z^\prime`]
+    [6, r`I_b\le I_n\le I_z^\prime`],
+    [6, r`\begin{gathered}I_2\le1.45\cdot I_z^\prime\\I_2=1.3\cdot I_n\end{gathered}`]
   ], card(rules + " · שני תנאי ההעמסה וטבלת זרם הבדיקה",
     step("בודקים את כיוון המפסק",
-      "בפתרון בחרנו מפסק מתכוונן. הכיוון שלו צריך להספיק לזרם העבודה ולהיות לכל היותר הזרם שהכבל יכול לשאת אחרי תיקון.",
-      r`I_B\le I_{\rm breaker}\le I'_z`,
-      r`90.26\le100\le126.13`) +
+      "בתקנה הזרם המסומן באינדקס n הוא כיוון מפסק המזין. הוא צריך להספיק לזרם העבודה ולהיות לכל היותר הזרם שהכבל יכול לשאת אחרי תיקון.",
+      r`I_b\le I_n\le I_z^\prime`,
+      r`90.26\le100\le126.13\ \mathrm A`) +
     step("למה יש שני מכפילים שונים?",
-      "בשורת מפסק אוטומטי הניתן לכוונון בעמ׳ 373 קוראים 1.3 לחישוב זרם הבדיקה. את הגבול לכבל מחשבים לפי 1.45 בתקנה 6(א)(2) בעמ׳ 372.",
-      r`I_2=1.3I_{\rm breaker}\qquad I_2\le1.45I'_z`,
-      r`1.3\cdot100\le1.45\cdot126.13`)));
+      "בשורת מפסק אוטומטי הניתן לכוונון בעמ׳ 373 קוראים 1.3 לחישוב זרם הבדיקה. את הגבול לכבל מחשבים לפי 1.45 בתקנה 6(א)(2) בעמ׳ 372, מהזרם המתוקן לפני עיגול.",
+      r`I_2\le1.45\cdot I_z^\prime`,
+      r`I_2=1.3\cdot I_n=1.3\cdot100=130\ \mathrm A`,
+      r`1.45\cdot126.126=182.8827\ \mathrm A`,
+      r`130\le182.88\ \mathrm A`)));
 
   add([
-    [6, r`R=\rho\frac{l}{A}`],
-    [6, r`\frac{\Delta P_{\rm Cu}}{\Delta P_{\rm Al}}=\frac{\rho_{\rm Cu}}{\rho_{\rm Al}}`]
-  ], card(book + "6, 7, 9 · השוואת הפסדי נחושת ואלומיניום",
-    step("מה משתנה בהחלפת החומר?",
-      "משווים באותו זרם, אורך וחתך. ההתנגדות הסגולית תלויה בחומר. מציבים את התנגדות המוליך בנוסחת הפסדי החום.",
-      r`R=\rho\frac{l}{A}`,
-      r`\Delta P=3I^2\rho\frac{l}{A}`) +
+    [6, r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`],
+    [6, r`\begin{gathered}\rho_{AL}=34^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}\\\rho_{cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}\end{gathered}`],
+    [6, r`\begin{gathered}\frac{\Delta P_{\rm Cu}}{\Delta P_{\rm Al}}=\frac{3\cdot I^2\cdot\frac{\rho_{cu}\cdot l}{A}}{3\cdot I^2\cdot\frac{\rho_{AL}\cdot l}{A}}=\frac{\rho_{cu}}{\rho_{AL}}\end{gathered}`]
+  ], card(book + "9, סעיף 2.2 ועמ׳ 6 · השוואת הפסדים באותו קו",
+    step("משווים באותו זרם ובאותן מידות",
+      "בעמ׳ 9 משתמשים בשורה של רשת תלת־מופעית. בכל אחד משלושת המוליכים אותו גודל זרם ואותה התנגדות. בהחלפת חומר המוליכים משתנה ההתנגדות הסגולית.",
+      r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,
+      r`\begin{gathered}\rho_{AL}=34^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}\\\rho_{cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}\end{gathered}`) +
     step("כותבים יחס ומצמצמים",
-      "כל הגורמים המשותפים מצטמצמים. לפי הערכים בעמ׳ 6 נשאר יחס ההתנגדויות הסגוליות. חלוקה בשבר הופכת אותו לכפל בהופכי.",
-      r`\frac{\Delta P_{Cu}}{\Delta P_{Al}}=\frac{3I^2(l/A)\rho_{Cu}}{3I^2(l/A)\rho_{Al}}=\frac{\rho_{Cu}}{\rho_{Al}}`,
-      r`\frac{1/57}{1/34}=\frac{34}{57}\approx0.5965`) +
-    step("מה אומרת התוצאה?",
-      "בנחושת נשארים כ־59.65 אחוזים מההפסדים הקודמים. כדי למצוא את החיסכון מחסרים ממאה.",
-      r`100\%-59.65\%=40.35\%`)));
+      "מחלקים את ההפסד בנחושת בהפסד באלומיניום. הזרם, האורך, החתך ומספר המוליכים זהים ומצטמצמים. מציבים את הערכים מעמ׳ 6. חלוקה בשבר הופכת אותו לכפל בהופכי.",
+      r`\begin{gathered}\frac{\Delta P_{\rm Cu}}{\Delta P_{\rm Al}}=\frac{3\cdot I^2\cdot\frac{\rho_{cu}\cdot l}{A}}{3\cdot I^2\cdot\frac{\rho_{AL}\cdot l}{A}}=\frac{\rho_{cu}}{\rho_{AL}}\end{gathered}`,
+      r`\frac{1/57}{1/34}=\frac1{57}\cdot\frac{34}{1}=\frac{34}{57}\approx0.59649`) +
+    step("מפרידים בין מה שנשאר למה שנחסך",
+      "בנחושת נשארים כ־59.65 אחוזים מההפסדים הקודמים. כדי לקבל את אחוז ההפחתה מחסרים את היחס מאחת ומכפילים במאה.",
+      r`\frac{34}{57}\cdot100\%\approx59.65\%`,
+      r`\left(1-\frac{34}{57}\right)\cdot100\%\approx40.35\%`)));
 
   add([
     [7, r`|Z|_{\min}=\frac{U_{ph}}{I_{\rm lim}}`],

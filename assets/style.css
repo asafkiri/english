@@ -2823,10 +2823,10 @@ html.pod-open, .pod-open body { overflow:hidden }
   .pod-wide:has(.pod-replay) .pod-playback {grid-column:1/-1}
 }
 
-/* The charging, ring and delta lessons pair the printed equation with its substitution.
+/* The charging, ring, delta and motor lessons pair the printed equation with its substitution.
    Keep the working and the explanation clear of the sticky transport. */
 @media screen and (max-width: 480px) and (max-height: 855px) and (orientation:portrait) {
-  :is([data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening {
+  :is([data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening {
     & .pod-art .pod-idea { min-height:1.3em; margin:2px 0 }
     & .pod-drawing { margin-block:3px }
     & .pod-explain { gap:3px; padding-block:5px }
@@ -2835,7 +2835,7 @@ html.pod-open, .pod-open body { overflow:hidden }
     & .pod-original, & .pod-math, & .pod-booklet { padding-block:1px }
     & .pod-board:has(.pod-proof:not([hidden])) .pod-drawing { max-height:22dvh }
   }
-  :is([data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening {
+  :is([data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening {
     & .pod-board:has(.pod-booklet:not([hidden])) .pod-drawing { max-height:clamp(136px, calc(100dvh - 600px), 22dvh) }
     & .pod-caption { line-height:1.26 }
     & .pod-explain { gap:1px; padding-block:2px }
@@ -2845,47 +2845,47 @@ html.pod-open, .pod-open body { overflow:hidden }
 }
 /* Selected lessons: long substitutions must not push the scrubber off screen. */
 @media screen and (max-width: 900px) and (min-height: 480px) {
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-stage { --dock-h: 48px }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening :is(.exam-timeline,.exam-narration-controls) {
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-stage { --dock-h: 48px }
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening :is(.exam-timeline,.exam-narration-controls) {
     position: sticky; bottom: 0; z-index: 2; background: var(--surface, white);
   }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .exam-timeline {
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .exam-timeline {
     bottom: var(--dock-h); border-radius: 10px 10px 0 0;
   }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .exam-narration-controls { min-height: var(--dock-h) }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide :is(.exam-timeline,.exam-narration-controls) { background:#091827 }
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .exam-narration-controls { min-height: var(--dock-h) }
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide :is(.exam-timeline,.exam-narration-controls) { background:#091827 }
 }
 /* Leave the transport visible when an expanded equation is taller than the phone. */
-:is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide .pod-art {
+:is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide .pod-art {
   flex:1 1 0; min-height:0; overflow:auto; overscroll-behavior:contain;
 }
 @media screen and (orientation:landscape) and (min-width:620px) {
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide {
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide {
     display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     grid-template-rows:minmax(0,1fr) auto auto; column-gap:8px;
   }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide .pod-art {
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide .pod-art {
     grid-column:1/-1; display:grid; grid-template-rows:auto auto minmax(0,1fr); margin:0; height:100%;
   }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide .pod-board {
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide .pod-board {
     display:grid; grid-template-columns:minmax(0,48%) minmax(0,52%); grid-template-rows:auto minmax(0,1fr);
     width:100%; height:100%; min-height:0; margin:auto; align-items:center;
   }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide .pod-drawing {
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide .pod-drawing {
     grid-column:2; grid-row:1/3; height:100%; min-height:0; max-height:100%; margin:0;
   }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide .pod-explain {
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide .pod-explain {
     max-height:100%; min-height:0; align-content:start; overflow:auto;
   }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide .speeds { margin:0; gap:3px }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide .speeds-label { display:none }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide .exam-timeline { position:static }
-  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide .exam-narration-controls { grid-column:1/-1 }
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide .speeds { margin:0; gap:3px }
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide .speeds-label { display:none }
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide .exam-timeline { position:static }
+  :is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide .exam-narration-controls { grid-column:1/-1 }
 }
-:is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"]) #network-listening .pod-wide > div:last-child:not(.pod-playback) {grid-column:1/-1; max-height:18dvh; overflow:auto; color:white}
+:is([data-exam-question^="2022-spring-a-"],[data-exam-question="2023-summer-a-7"],[data-exam-question="2025-spring-b-reform-5"],[data-exam-question="2025-spring-b-reform-7"],[data-exam-question="2025-spring-b-reform-9"],[data-exam-question="2025-spring-b-1"],[data-exam-question="2025-spring-b-2"],[data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide > div:last-child:not(.pod-playback) {grid-column:1/-1; max-height:18dvh; overflow:auto; color:white}
 
 @media screen and (min-width: 521px) and (max-width: 900px) and (orientation:portrait) {
- [data-exam-question="2025-spring-b-5"] #network-listening {
+ :is([data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening {
   & .pod-board:has(.pod-booklet:not([hidden])) .pod-drawing {max-height:clamp(160px,calc(100dvh - 763px),30dvh)}
   & .pod-board:has(.pod-math:not([hidden])):not(:has(.pod-booklet:not([hidden]))) .pod-drawing {max-height:clamp(218px,calc(100dvh - 680px),34dvh)}
   & .pod-source {font-size:.92rem;line-height:1.29}
@@ -2894,13 +2894,13 @@ html.pod-open, .pod-open body { overflow:hidden }
  }
 }
 @media screen and (max-width: 520px) and (orientation:portrait) {
- [data-exam-question="2025-spring-b-5"] #network-listening {
+ :is([data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening {
   & .pod-board:has(.pod-booklet:not([hidden])) .pod-drawing {max-height:clamp(135px,calc(100dvh - 650px),20dvh)}
   & .pod-proof {padding:2px 10px; min-height:32px}
  }
 }
 @media screen and (max-width: 415px) and (max-height:790px) and (orientation:portrait) {
- [data-exam-question="2025-spring-b-5"] #network-listening {
+ :is([data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening {
   & .pod-board:has(.pod-booklet:not([hidden])) .pod-drawing { max-height:clamp(110px,calc(100dvh - 630px),18dvh) }
   & .pod-board:has(.pod-booklet:not([hidden])) .pod-caption {font-size:.94rem; line-height:1.22}
   & .pod-stage:has(.pod-booklet:not([hidden])) .pod-sections {margin-bottom:2px}
@@ -2909,11 +2909,11 @@ html.pod-open, .pod-open body { overflow:hidden }
  }
 }
 
-[data-exam-question="2025-spring-b-5"] #network-listening .pod-wide > div:last-child .btn.ghost {
+:is([data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide > div:last-child .btn.ghost {
  color:#f3fafc; background:#152e44; border-color:#8ab2c4; padding-inline:6px;
 }
 @media screen and (max-height:720px) and (orientation:portrait) {
- [data-exam-question="2025-spring-b-5"] #network-listening .pod-wide:has(> div:last-child .btn.ghost) {
+ :is([data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-wide:has(> div:last-child .btn.ghost) {
   & .pod-explain {min-height:0}
   & .pod-board:not(:has(.pod-booklet:not([hidden]))) .pod-drawing {max-height:27dvh}
   & .pod-art {margin-bottom:0}
@@ -2923,7 +2923,7 @@ html.pod-open, .pod-open body { overflow:hidden }
 
 /* In landscape put the working beside the circuit so the timeline stays in view. */
 @media screen and (min-width: 690px) and (min-height: 660px) and (orientation: landscape) {
-  [data-exam-question="2025-spring-b-5"] #network-listening .pod-stage:not(.pod-wide) {
+  :is([data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening .pod-stage:not(.pod-wide) {
     --dock-h: 48px;
     & .pod-board {
       display:grid; grid-template-columns:minmax(0,48%) minmax(0,52%);
@@ -2941,7 +2941,7 @@ html.pod-open, .pod-open body { overflow:hidden }
 }
 /* On short landscape screens put the two menus and the three playback groups on shared rows. */
 @media screen and (min-width:620px) and (max-height:659px) and (orientation:landscape) {
-  [data-exam-question="2025-spring-b-5"] #network-listening {
+  :is([data-exam-question="2025-spring-b-5"],[data-exam-question="2025-spring-b-6"]) #network-listening {
     padding:4px;
     & > h2 {display:none}
     & .pod-stage {
@@ -2985,6 +2985,56 @@ html.pod-open, .pod-open body { overflow:hidden }
     & .pod-stage:not(.pod-wide) .pod-art {grid-template-rows:auto auto}
     & .pod-wide:has(> div:last-child .btn.ghost) {grid-template-rows:minmax(0,1fr) auto auto}
     & .pod-wide > div:last-child .btn.ghost {min-height:30px;padding-block:2px}
+  }
+}
+
+/* In the motor lesson, place the explanation below its drawing so the long calculations can use the full height. */
+@media screen and (min-width:620px) and (max-height:440px) and (orientation:landscape) {
+  [data-exam-question="2025-spring-b-6"] #network-listening .pod-stage:not(.pod-wide) {
+    & .pod-art {padding-block:2px}
+    & .pod-board {height:clamp(194px,calc(100dvh - 168px),320px)}
+  }
+  [data-exam-question="2025-spring-b-6"] #network-listening .pod-stage .pod-board:has(.pod-math:not([hidden])) {
+    grid-template-rows:auto minmax(0,1fr) auto auto auto;
+    column-gap:8px;
+    & .pod-drawing {grid-row:2/4}
+    & .pod-explain {display:contents}
+    & .pod-caption {grid-column:2; grid-row:4/6}
+    & .pod-booklet {grid-column:1;grid-row:1/3}
+    & .pod-math {grid-column:1;grid-row:1/4}
+    & .pod-booklet:not([hidden]) ~ .pod-math {grid-row:3}
+    & .pod-source {grid-column:1;grid-row:4;font-size:.85rem;line-height:1.13}
+    & .pod-proof {grid-column:1;grid-row:5}
+    & .pod-booklet-label {line-height:1.08}
+    & .pod-booklet-label a {font-size:.85rem}
+    & :is(.pod-original,.pod-math) .katex {font-size:.94em}
+  }
+}
+@media screen and (min-width:521px) and (max-width:900px) and (orientation:portrait) {
+  [data-exam-question="2025-spring-b-6"] #network-listening .pod-stage:not(.pod-wide) .pod-board:has(.pod-proof:not([hidden])):not(:has(.pod-booklet:not([hidden]))) .pod-drawing {
+    max-height:clamp(190px,calc(100dvh - 710px),31dvh)
+  }
+}
+@media screen and (max-height:765px) and (orientation:portrait) {
+  [data-exam-question="2025-spring-b-6"] #network-listening {
+    & .pod-board:has(.pod-math:not([hidden])) .pod-drawing {max-height:clamp(110px,calc(100dvh - 514px),22dvh)}
+    & .pod-board:has(.pod-proof:not([hidden]), .pod-booklet:not([hidden])) .pod-drawing {max-height:clamp(110px,calc(100dvh - 562px),18dvh)}
+    & .pod-wide:has(> div:last-child .btn.ghost) .pod-board:has(.pod-math:not([hidden])) .pod-drawing {max-height:clamp(103px,calc(100dvh - 575px),18dvh)}
+    & .pod-wide > div:last-child > strong {display:block;line-height:1.15;font-size:.91rem}
+    & .pod-wide > div:last-child > br {display:none}
+    & .pod-wide > div:last-child .btn.ghost {min-height:34px;padding-block:3px}
+    & .pod-wide .pod-art {margin-bottom:0}
+    & .pod-wide .pod-tools {margin-bottom:3px}
+    & .pod-caption {font-size:.94rem;line-height:1.22}
+  }
+}
+@media screen and (max-height:710px) and (orientation:portrait) {
+  [data-exam-question="2025-spring-b-6"] #network-listening {
+    & .pod-art {margin-bottom:2px}
+    & .pod-tools {margin-bottom:3px}
+    & .speeds {margin-top:4px}
+    & .pod-board:has(.pod-booklet:not([hidden])) .pod-booklet-label {line-height:1.2}
+    & .pod-board:has(.pod-math:not([hidden])) .pod-explain .katex {font-size:1em}
   }
 }
 

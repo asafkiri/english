@@ -120,11 +120,37 @@ test('90624 B5 · the disconnected line and the direction of OB survive seeking'
 });
 test('90624 B6 · direct and star starting line currents are distinct from winding current',()=>{
  const {diagram,before}=tracks.get(6);
- before(573.9,/195\.57/);
- assert.match(diagram(480),/52\.11 A/);
- assert.match(diagram(569),/586\.71 A ÷ 3/);
- assert.match(diagram(575),/195\.57 A/);
- for(const t of [556,563,569,575,586])assert.doesNotMatch(diagram(t,true),/52\.11/);
+ before(194.1,/230\.94/);
+ before(486.45,/586\.71/);
+ before(500.95,/195\.57/);
+ before(544.7,/0\.91/);
+ before(558.1,/0\.77/);
+ before(565.89,/0\.7007/);
+ before(593.75,/142\.71/);
+ before(617.1,/98\.1/);
+ before(636.4,/126\.13/);
+ before(738.76,/59\.65/);
+ before(762.43,/40\.35/);
+ assert.match(diagram(412),/52\.11 A/);
+ assert.match(diagram(497),/586\.71 A ÷ 3/);
+ assert.match(diagram(502),/195\.57 A/);
+ for(const t of [479,490,493,497,502,515])assert.doesNotMatch(diagram(t,true),/52\.11/);
+});
+test('90624 B6 · keep K1 closed during the gap, trace the two ranges on the actual scan',()=>{
+ const {at,diagram}=tracks.get(6);
+ for(const [sec,y,d] of [[158,'סגור','פתוח'],[210,'פתוח','פתוח'],[234,'פתוח','סגור']]){
+  const txt=[...diagram(sec,true).matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m=>m[1]);
+  assert.deepEqual(txt.slice(0,6),['K1','סגור','KY',y,'KΔ',d]);
+ }
+ assert.match(diagram(210),/ייתכן מתח/);
+ assert.match(diagram(825),/href="scan.webp"/);
+ assert.notEqual(diagram(822.9),diagram(825,true));
+ assert.match(diagram(830,true),/2 kA/);
+ assert.doesNotMatch(diagram(830,true),/>18<|>12<|>10<|>5</);
+ assert.match(diagram(846,true),/>5<.*>10<.*>12<.*>18</);
+ assert.match(at(850)[4],/12.*18/);
+ assert.match(at(869)[2],/אי אפשר להבטיח/);
+ assert.match(at(942)[3],/כושר ההפסקה/);
 });
 test('90624 B7 · measuring transformers and resistor branch are shown in context',()=>{
  const {before,diagram}=tracks.get(7);
