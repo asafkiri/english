@@ -889,3 +889,26 @@ test('90624 Spring A Q8 separates the feeder route, breaker, soil and current fr
   assert.match(reform.cards.distance.why,/אלכסון/);
   assert.equal(reform.cards.ceiling,undefined);
 });
+
+test('90624 Spring A Q9 retains unrounded energy and explains the whole day without the bank',()=>{
+  const {resolve,cards}=guideFor('2025-spring-a-9');
+  for(const [part,value,id] of [
+    [0,'400','supply'], [0,'273.81','s2'], [1,'4380','active'],
+    [2,'94.230580','q0'], [2,'979.795897','q1'], [2,'2322.935797','reactive'],
+    [2,'0.53035064','pf'],[3,'182.5','avg'], [3,'23.0739','wanted'],
+    [3,'1865.872187','target'],[3,'457.063610','difference'],[3,'19.044317','cap'],
+    [3,'78.935273','dayBank'],[3,'0.9458','dayBank'],
+    [4,'0.92','period1'],[4,'120','dayGrid'],[4,'1100','generation'],
+    [4,'3280','net'],[4,'0.70821213','solar'],[4,'0.8161','solar']
+  ]){
+    assert.equal(resolve(value,part),id,value);
+    assert.ok([cards[id].label,...cards[id].lines].some(s=>s.replaceAll(',','').includes(value)),value);
+  }
+  assert.equal(resolve('1',4,{text:'הממיר עובד במקדם הספק 1'}),'unity');
+  assert.deepEqual(cards.cap.links,['avg','pf','wanted']);
+  assert.deepEqual(cards.solar.links,['reactive','net','unity']);
+  assert.equal(resolve('0.7746',4),undefined);
+  const reform=guideFor('2025-spring-a-reform-9');
+  assert.equal(reform.resolve('0.7746',4),'solar');
+  assert.equal(reform.resolve('0.8161',4),undefined);
+});
