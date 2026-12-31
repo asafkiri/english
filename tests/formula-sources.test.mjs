@@ -134,7 +134,7 @@ for (const [year, paperName, counts, examples] of [
   [2025,'spring-b',[7,36,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
     'החלוקה בשלוש','יחס שנאי הזרם','החזקה השלישית','נקודת המעבר']],
-  [2025,'spring-b-reform',[16,31,34,71,31,45,12,19,35],
+  [2025,'spring-b-reform',[16,31,34,71,31,45,18,19,35],
     ['תקנה 25(ד)','ארבע חלקי חמש','מקדם ההלם','חלופת 500','שתי עכבות שוות',
      'צפיפות זרם אחידה','אמפר־כריכות','החזקה השלישית','נקודת השוויון']]
 ]) test(year+' '+paperName+' exposes reviewed derivations for every question in both views',()=>{
@@ -192,6 +192,28 @@ test('spring B 2025 reform Q5 derives the line current and uses conjugate branch
     assert.ok(lines[f===50?37:43].includes((qc/1000).toFixed(2)));
     assert.ok(lines[f===50?46:48].includes((1e6*qc/(3*2*Math.PI*f*400**2)).toFixed(2)));
   }
+});
+
+test('spring B 2025 reform Q7 keeps the CT limit separate from the example with a rounded resistor',()=>{
+  const id='2025-spring-b-reform-7';
+  const q=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-b-reform.json',import.meta.url)))[6];
+  const lines=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(q.number,7);
+  assert.equal(lines.length,22);
+  for(const line of lines)if(!/^(?:=|\\approx)/.test(line))assert.ok(formulaHelp(line,id),line);
+  assert.ok(lines[0].includes(raw`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`));
+  assert.ok(lines[7].includes(raw`U_{line}=\sqrt3\cdot U_{ph}`));
+  assert.ok(lines[10].includes(raw`X_s=\frac{U_n^2}{S_k}`));
+  assert.ok(lines[10].includes(raw`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`));
+  for(const i of [8,15,18])assert.ok(lines[i].includes(raw`R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}`));
+  assert.ok(q.solution.includes('https://www.se.com/us/en/faqs/FA125574/'));
+  const phase=7200/Math.sqrt(3),x=.1*7200**2/1e7,r=Math.sqrt((phase/400)**2-x**2);
+  const current=phase/Math.hypot(10.4,x);
+  for(const [i,u] of [[1,22],[2,7.2]])assert.ok(lines[i].includes((10000/(Math.sqrt(3)*u)).toFixed(2)));
+  assert.ok(lines[11].includes(x.toFixed(4)));
+  assert.ok(lines[17].includes(r.toFixed(5)));
+  assert.ok(lines[19].includes(current.toFixed(2)));
+  for(const primary of [400,current])assert.ok(q.solution.includes((primary*5/500).toFixed(2)+' A'));
 });
 
 test('summer 2024 B reform keeps the loop tester magnitude reading distinct from a phasor subtraction',()=>{

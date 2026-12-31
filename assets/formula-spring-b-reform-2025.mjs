@@ -14,12 +14,10 @@ export function reformProofs({register, book, rules, card, step, phase, current,
     [20,150,280].map((x,i)=>'<g transform="translate('+x+' 0)"><circle cy="42" r="4"/><text y="20">'+['V₂','B','V₃'][i]+'</text></g>').join(''));
 
   add([
-    [5, r`U_{ph}=\frac{400}{\sqrt3}=230.94\ \mathrm V`],
-    [7, r`U_{ph}=\frac{U_L}{\sqrt3}=\frac{7200}{\sqrt3}=4156.92\ \mathrm V`]
+    [5, r`U_{ph}=\frac{400}{\sqrt3}=230.94\ \mathrm V`]
   ], phase);
 
   add([
-    [7, r`S_n=\sqrt3\,U_L I_n\quad\Rightarrow\quad I_n=\frac{S_n}{\sqrt3\,U_L}`],
     [9, r`I_n=\frac{S_n}{\sqrt3\,U}=\frac{1\,600\,000}{\sqrt3\cdot400}`]
   ], current);
 
@@ -1152,7 +1150,23 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`12.67\left(\frac{400}{480}\right)^2\approx8.80\,\mathrm{kvar}`)));
 
   add([
-    [7, r`I_s=I_p\frac{I_{s,n}}{I_{p,n}}`],
+    [7, r`\begin{gathered}I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}\\I_n=\frac{S_n}{\sqrt3\cdot U_n}\end{gathered}`],
+    [7, r`I_{n,1}=\frac{10000}{\sqrt3\cdot22}\approx262.43\ \mathrm A`],
+    [7, r`I_{n,2}=\frac{10000}{\sqrt3\cdot7.2}\approx801.88\ \mathrm A`]
+  ], card(book + "20 · זרם קו לפי ההספק המדומה",
+    step("מהו הזרם שמבקשים כאן?",
+      "בנוסחאון מחשבים זרם בעומס המרבי. לחישוב בנקודת העבודה הנקובה משתמשים בהספק המדומה הנקוב של כל השנאי ובמתח הקווי של הצד הנבדק.",
+      peak,
+      r`I_n=\frac{S_n}{\sqrt3\cdot U_n}`) +
+    step("מדוע מתקבלים שני ערכים?",
+      "מעבירים אותו הספק מדומה בשני מתחים. המנה של קילו־וולט־אמפר בקילו־וולט נותנת אמפר. בצד שהמתח בו נמוך יותר עובר זרם גדול יותר.",
+      r`I_{n,1}=\frac{10000}{\sqrt3\cdot22}\approx262.43\ \mathrm A`,
+      r`I_{n,2}=\frac{10000}{\sqrt3\cdot7.2}\approx801.88\ \mathrm A`)));
+
+  add([
+    [7, r`\begin{gathered}N_p I_p\approx N_s I_s\\\frac{I_s}{I_p}\approx\frac{N_p}{N_s}=\frac{I_{s,n}}{I_{p,n}}\\I_s\approx I_p\cdot\frac{I_{s,n}}{I_{p,n}}\end{gathered}`],
+    [7, r`I_{s,1}\approx262.43\cdot\frac{5}{300}\approx4.37\ \mathrm A`],
+    [7, r`I_{s,2}\approx801.88\cdot\frac{5}{1000}\approx4.01\ \mathrm A`],
     [7, r`N_p I_p\approx N_s I_s`]
   ], card("מודל אידאלי של שנאי זרם · יחסי ההשנאה בשאלה 7",
     step("למה הזרם קטן כשמספר הליפופים גדל?",
@@ -1166,27 +1180,59 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       r`801.88\frac5{1000}\approx4.01\,A`)));
 
   add([
-    [7, r`Z_{\min}=\frac{U_{ph}}{I_{\max}}=\frac{4156.92}{400}`],
-    [7, r`Z^2=R^2+X^2`],
-    [7, r`R_{\min}=\sqrt{\left(\frac{U_{ph}}{I_{\max}}\right)^2-X^2}`],
-    [7, r`I_R=\frac{U_{ph}}{\sqrt{R^2+X^2}}`]
-  ], card(book + "22 · הארקה דרך נגד אוהמי במודל הטורי של הבחינה",
-    step("מתחילים בחוק אוהם למופע",
-      "כדי להגביל את הזרם דרך הנגד ל־400 אמפר לכל היותר, גודל העכבה צריך להיות לפחות מתח המופע חלקי הזרם המרבי.",
-      r`I_R=\frac{U_{ph}}{|Z|}\le I_{\max}`,
-      r`|Z|_{\min}=\frac{4156.92}{400}\approx10.3923\,\Omega`) +
-    step("איזה חלק צריך לספק הנגד?",
-      "בהיעדר נתוני הפסדי נחושת מייחסים בקירוב את עכבת השנאי להיגב. ההתנגדות וההיגב מאונכים ולכן מחסרים את הריבועים." + impedance,
-      r`|Z|^2=R^2+X^2`,
-      r`R_{\min}=\sqrt{(U_{ph}/I_{\max})^2-X^2}`) +
+    [7, r`\begin{gathered}U_{line}=\sqrt3\cdot U_{ph}\\U_{ph}=\frac{U_{line}}{\sqrt3}=\frac{7200}{\sqrt3}\approx4156.92\ \mathrm V\end{gathered}`]
+  ], card(book + "3 · מתח מופע ברשת סימטרית",
+    step("מהו המתח הנתון?",
+      "המתח של 7.2 קילו־וולט הוא המתח בין שני קווים בצד המשני של שנאי ההספק. ממירים לוולט.",
+      r`7.2\cdot1000=7200\ \mathrm V`) +
+    step("איזה מתח מניע את הזרם?",
+      "בתקלה בין מופע אחד לאדמה משתמשים במתח המופע. מחלקים את שני האגפים בשורש שלוש.",
+      r`U_{line}=\sqrt3\cdot U_{ph}`,
+      r`U_{ph}=\frac{7200}{\sqrt3}\approx4156.92\ \mathrm V`)));
+
+  add([
+    [7, r`\begin{gathered}R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}\\R^2+X^2=\left(\frac{U_{ph}}{I_k}\right)^2\\Z_{\min}=\frac{U_{ph}}{I_{\max}}=\frac{7200/\sqrt3}{400}\end{gathered}`],
+    [7, r`\begin{gathered}R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}\\I_k=I_{\max}=400\ \mathrm A\end{gathered}`],
+    [7, r`R_{\min}\approx\sqrt{\left(\frac{7200/\sqrt3}{400}\right)^2-0.5184^2}`],
+    [7, r`\begin{gathered}R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}\\R^2+X^2=\frac{U_{ph}^2}{I_k^2}\\I_R=I_k=\frac{U_{ph}}{\sqrt{R^2+X^2}}\end{gathered}`],
+    [7, r`=\frac{7200/\sqrt3}{\sqrt{10.4^2+0.5184^2}}\approx399.21\ \mathrm A`]
+  ], card(book + "22 · חישוב נגד הארקה ובדיקת הזרם במודל הטורי",
+    step("מהו הזרם בנוסחה?",
+      "בחישוב הסף מציבים את הגבול של 400 אמפר. ההתנגדות וההיגב הם ניצבים במשולש העכבה. לכן סכום ריבועיהם הוא ריבוע גודל העכבה." + impedance,
+      r`R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}`,
+      r`R^2+X^2=\left(\frac{U_{ph}}{I_k}\right)^2`,
+      r`Z_{\min}=\frac{7200/\sqrt3}{400}\approx10.39230\ \Omega`) +
+    step("מחשבים את הנגד",
+      "מציבים את המתח ללא עיגול ביניים. היגב השנאי משמש קירוב להיגב הטורי של מסלול התקלה.",
+      r`R_{\min}\approx\sqrt{\left(\frac{7200/\sqrt3}{400}\right)^2-0.5184^2}`,
+      r`\approx10.37937\ \Omega`) +
     step("בודקים בהצבה חוזרת",
-      "בוחרים שורש חיובי. החישוב מתייחס לזרם בענף הנגד במודל השאלה. לחישוב זרם התקלה הכולל דרושים גם נתוני הקיבול ומסלול החזרה.",
-      r`R_{\min}\simeq\sqrt{10.3923^2-0.5184^2}\approx10.379\,\Omega`,
-      r`I_R(10.4)\simeq\frac{4156.92}{\sqrt{10.4^2+0.5184^2}}\approx399.21\,A`)));
+      "מבודדים את הזרם בנוסחת הנגד ובודקים את הערך המעוגל כלפי מעלה. זהו זרם ענף הנגד בלבד. חסרים נתוני הקיבול ומסלול החזרה לאימות זרם התקלה הכולל.",
+      r`I_R=\frac{U_{ph}}{\sqrt{R^2+X^2}}`,
+      r`=\frac{7200/\sqrt3}{\sqrt{10.4^2+0.5184^2}}\approx399.21\ \mathrm A`)));
+
+  add([
+    [7, r`\begin{gathered}X_s=\frac{U_n^2}{S_k}\\S_k\to\infty\quad\Rightarrow\quad X_s\to0\\Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}\end{gathered}`],
+    [7, r`\begin{gathered}U_{k,ph}=\frac{u_k\%}{100}\cdot U_{ph}\\=\frac{10}{100}\cdot\frac{7200}{\sqrt3}\approx415.692\ \mathrm V\\Z_{TR}=\frac{U_{k,ph}}{I_{n,2}}\approx\frac{415.692}{801.88}\end{gathered}`],
+    [7, r`\begin{gathered}Z_{TR}=R_{TR}+jX_{TR}\\X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}\\R_{TR}\approx0\quad\Rightarrow\quad Z_{TR}\approx jX_{TR}\\X\approx X_{TR}\approx0.5184\ \Omega\end{gathered}`]
+  ], card(book + "12 · היגב המקור ועכבת השנאי",
+    step("איזה היגב מזניחים?",
+      "הספק הקצר של הרשת המזינה שואף לאינסוף. היגב המקור שואף לאפס, אבל לשנאי יש מתח קצר נקוב.",
+      r`X_s=\frac{U_n^2}{S_k}`,
+      r`S_k\to\infty\quad\Rightarrow\quad X_s\to0`) +
+    step("מדוע מציבים מתח קווי?",
+      "הנוסחה המודפסת משתמשת במתח הקווי בצד המשני ובהספק התלת־מופעי הנקוב. בוולט ובוולט־אמפר התוצאה באוהם. לבקרה אפשר לחלק את מתח הניסוי למופע בזרם הנקוב.",
+      r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,
+      r`=\frac{10\cdot7200^2}{100\cdot10000000}=0.5184\ \Omega`,
+      r`\begin{gathered}U_{k,ph}=\frac{u_k\%}{100}\cdot U_{ph}\\=\frac{10}{100}\cdot\frac{7200}{\sqrt3}\approx415.692\ \mathrm V\\Z_{TR}=\frac{U_{k,ph}}{I_{n,2}}\approx\frac{415.692}{801.88}\end{gathered}`,
+      r`\approx0.5184\ \Omega`) +
+    step("מה ההבדל בין עכבה להיגב?",
+      "הנוסחה לפי מתח הקצר נותנת גודל. בהיעדר נתוני הרכיב הפעיל מייצגים את עכבת השנאי כהשראתית, לפי ההערה בתחתית העמוד. השימוש בהיגב זה לבדו במסלול התקלה הוא הנחת המודל.",
+      r`\begin{gathered}Z_{TR}=R_{TR}+jX_{TR}\\X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}\\R_{TR}\approx0\quad\Rightarrow\quad Z_{TR}\approx jX_{TR}\\X\approx X_{TR}\approx0.5184\ \Omega\end{gathered}`)));
 
   add([
     [7, r`k_I=\frac{I_{p,n}}{I_{s,n}}=\frac{500}{5}=100`],
-    [7, r`I_s=\frac{I_p}{k_I}`]
+    [7, r`\begin{gathered}\frac{I_p}{I_s}=k_I\\I_s=\frac{I_p}{k_I}\end{gathered}`]
   ], card("יחס שנאי הזרם בענף הנגד · שאלה 7 סעיף ה׳",
     step("קוראים את היחס של הענף הנכון",
       "לנגד יש שנאי זרם נפרד. בזרם ראשוני נקוב של 500 אמפר מקבלים במשני 5 אמפר. היחס מוגדר כאן כראשוני חלקי משני.",
@@ -1195,7 +1241,8 @@ export function reformProofs({register, book, rules, card, step, phase, current,
       "במודל האידאלי אותו יחס נשמר גם בזרם אחר. כופלים בזרם המשני ומחלקים ביחס כדי לבודד את קריאת המשני.",
       r`I_p/I_s=k_I`,
       r`I_s=I_p/k_I`,
-      r`399.21/100\approx3.99\,A`)));
+      r`400/100=4.00\,\mathrm A`,
+      r`399.21/100\approx3.99\,\mathrm A`)));
 
   add([
     [8, r`P_{\rm total}=6\cdot333.56\approx2001\ \mathrm W`]

@@ -1,4 +1,4 @@
-import { reformProofs } from './formula-spring-b-reform-2025.mjs?v=delta5';
+import { reformProofs } from './formula-spring-b-reform-2025.mjs?v=ct7';
 
 // Share proofs between the two versions only where the examples also match. Use the stable
 // question ID so reordering steps cannot attach a proof to a different formula.

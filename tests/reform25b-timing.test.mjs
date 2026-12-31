@@ -130,16 +130,38 @@ test('Spring B reform 5 · separate symbolic compensation and the two frequency 
  assert.match(at(q5,834).image,/209\.61 μF/);
  assert.match(at(q5,839).image,/159\.32 μF/);
 });
-test('Spring B reform 7 · CT locations, rated ratio, theoretical limit and rounded resistor',()=>{
- for(const time of [41,65,141,879,902,911]){
+test('Spring B reform 7 · locate the CTs and reveal each rated current only with its explanation',()=>{
+ for(const time of [17,38,98,766,789,799]){
   assert.doesNotMatch(at(q7,time).content,/4(?:\.00)? A|3\.99 A|400 × 5/);
  }
- assert.match(at(q7,68).image,/זרם מופע/);
- assert.match(at(q7,71).image,/זרם בנגד ההארקה/);
- assert.doesNotMatch(at(q7,419).image,/262\.43|801\.88/);
- assert.doesNotMatch(at(q7,480).image,/801\.88/);
- assert.match(at(q7,904).image,/500 ÷ 5 = 100/);
- assert.match(at(q7,916).image,/4\.00 A/);
- assert.doesNotMatch(at(q7,923).image,/4\.00 A/);
- assert.match(at(q7,926).image,/3\.99 A/);
+ assert.match(at(q7,38).image,/זרם מופע/);
+ assert.match(at(q7,38).image,/זרם בנגד ההארקה/);
+ assert.doesNotMatch(at(q7,402.4).image,/262\.43|801\.88/);
+ assert.doesNotMatch(at(q7,413).image,/801\.88/);
+ assert.match(at(q7,423).image,/801\.88/);
+ assert.match(at(q7,452).image,/300 \/ 5 A/);
+ assert.match(at(q7,471).image,/1000 \/ 5 A/);
+});
+test('Spring B reform 7 · keep primary current while showing a break on the secondary',()=>{
+ assert.match(at(q7,516).image,/משני סגור/);
+ assert.doesNotMatch(at(q7,525).image,/Iₛ = 0/);
+ assert.match(at(q7,531).image,/Iₛ = 0/);
+ assert.match(at(q7,531).image,/הזרם בראשוני ממשיך/);
+ assert.match(at(q7,542).image,/נזק לבידוד/);
+ assert.match(at(q7,556).image,/5 A/);
+});
+test('Spring B reform 7 · keep transformer impedance, model limits and two ammeter readings distinct',()=>{
+ const id='2025-spring-b-reform-7';
+ for(const [cue,page] of [['phase',3],['sub',12],['setLow',20],['root',22],['verify',22]])assert.equal(bookletStep(id,cue).page,page);
+ for(const time of [664.7,719])assert.match(at(q7,time).image,/0\.5184/);
+ assert.doesNotMatch(at(q7,719).content,/10\.37937/);
+ assert.match(at(q7,728).image,/10\.37937 Ω/);
+ assert.match(at(q7,733).image,/10\.4 Ω/);
+ assert.doesNotMatch(at(q7,733).content,/399\.21/);
+ assert.match(at(q7,741).image,/399\.21 A/);
+ assert.match(at(q7,754).image,/קיבולי הכבלים ועכבת סדר אפס/);
+ assert.match(at(q7,792).image,/500 ÷ 5 = 100/);
+ assert.match(at(q7,803.5).image,/4\.00 A/);
+ assert.doesNotMatch(at(q7,807).image,/4\.00 A/);
+ assert.match(at(q7,813).image,/3\.99 A/);
 });
