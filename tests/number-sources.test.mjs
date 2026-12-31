@@ -349,7 +349,53 @@ test('65 HP star-delta feeder keeps the terminal fault multiple and starting cur
   const amps=65*736/(.90*Math.sqrt(3)*400*.85);
   assert.ok(cards.curve.lines[0].includes((2000/amps).toFixed(2)));
   assert.ok(cards.winding.label.includes((amps/Math.sqrt(3)).toFixed(2)));
-  for (const a of [6.5*amps,6.5*amps/3]) assert.ok(cards.start.label.includes(a.toFixed(1)));
+  for (const a of [6.5*amps,6.5*amps/3]) assert.ok(cards.start.label.includes(a.toFixed(2)));
+});
+
+test('regular Spring B 2025 Q6 uses unrounded motor and cable currents throughout the shared solution',()=>{
+  const paper=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-b.json',import.meta.url)));
+  const {solution}=paper.find(q=>q.number===6);
+  const {cards,resolve}=guideFor('2025-spring-b-6');
+  const parts=solution.split('<details class="worked-part">').slice(1);
+  assert.equal(parts.length,5);
+  const math=parts.map(part=>[...part.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)]
+    .map(([,tex])=>tex).join('\n'));
+  const output=65*736, input=output/.90, line=input/(Math.sqrt(3)*400*.85);
+  const direct=6.5*line, factor=.91*.77, breaker=100;
+  const small=140*factor, chosen=180*factor, limit=1.45*chosen;
+  assert.ok(line<small && small<breaker && breaker<chosen);
+  const lossRatio=(1/57)/(1/34);
+  for (const [part,id,values] of [
+    [0,'phase',[(400/Math.sqrt(3)).toFixed(2)]],
+    [1,'power',[String(output),input.toFixed(2)]],
+    [1,'ib',[line.toFixed(2)]],
+    [1,'winding',[(line/Math.sqrt(3)).toFixed(2)]],
+    [2,'start',[direct.toFixed(2),(direct/3).toFixed(2)]],
+    [2,'factors',[factor.toFixed(4)]],
+    [2,'size',[(breaker/factor).toFixed(2),small.toFixed(3),chosen.toFixed(3),chosen.toFixed(2)]],
+    [2,'trip',[String(1.3*breaker),limit.toFixed(4),limit.toFixed(2)]],
+    [3,'loss',[lossRatio.toFixed(5),(100*lossRatio).toFixed(2),(100*(1-lossRatio)).toFixed(2)]]
+  ]) {
+    const numbers=math[part].match(/\d+(?:\.\d+)?/g);
+    for(const value of values) {
+      assert.ok(numbers.includes(value),id+' missing from calculation: '+value);
+      assert.equal(resolve(value,part,{math:true}),id,value);
+    }
+  }
+  // Reusing the two-decimal display would produce 586.69 A and 182.89 A.
+  for(const stale of [(6.5*Number(line.toFixed(2))).toFixed(2),(1.45*Number(chosen.toFixed(2))).toFixed(2)]) {
+    assert.ok(!parts[2].includes(stale),stale);
+    assert.equal(resolve(stale,2,{math:true}),undefined);
+  }
+  assert.ok(cards.trip.label.includes(limit.toFixed(2)));
+  assert.ok(cards.trip.lines.some(l=>l.includes(chosen.toFixed(3)) && l.includes(limit.toFixed(4))));
+  assert.match(cards.ib.source,/פברואר 2026, עמ׳ 20/);
+  assert.match(cards.start.source,/עמ׳ 28, סעיף 2\.7/);
+  for (const range of ['5–10','12–18']) {
+    assert.ok(parts[4].includes(range));
+    assert.ok(cards.curve.lines.some(l=>l.includes(range+' ms')));
+  }
+  assert.doesNotMatch(parts[4],/10–18/);
 });
 
 test('reform hospital source cards follow the total current, parallel impedance and switching times',()=>{
