@@ -51,7 +51,9 @@ test('Reform 2025 B · voltage drop, density and capacitor branches stay on the 
  for (const t of [341,370])assert.doesNotMatch(six(t),/45\.06|33\.36|21\.82/);
  assert.match(six(397),/45\.06/);
  assert.doesNotMatch(nine(654),/1097\.30/);
- assert.match(nine(720),/200 kvar/);
- assert.doesNotMatch(nine(720),/0\.92035/);
- assert.match(nine(965),/0\.92035/);
+ assert.doesNotMatch(nine(612),/1097\.30/);
+ assert.match(nine(680),/200 kvar/);
+ assert.doesNotMatch(nine(680),/0\.92035/);
+ assert.doesNotMatch(nine(720),/200 kvar|57\.74/);
+ assert.match(nine(903),/0\.92035/);
 });

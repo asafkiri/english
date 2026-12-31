@@ -22,7 +22,7 @@ import { springB26Proofs } from './formula-spring-b-2026.mjs?v=exam26fix';
 import { spring26Proofs } from './formula-spring-a-2026.mjs?v=exam26fix';
 import { summerBProofs } from './formula-summer-b-2025.mjs?v=q6direct';
 import { summerAProofs } from "./formula-summer-a-2025.mjs?v=a25";
-import { springBProofs } from './formula-spring-b-2025.mjs?v=ct7';
+import { springBProofs } from './formula-spring-b-2025.mjs?v=fault9';
 import { enableFormulaWindows } from './formula-window.mjs';
 
 // Reviewed derivations only. The same steps serve the app and the no-JS reading pages.

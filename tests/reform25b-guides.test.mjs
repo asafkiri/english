@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-b-reform.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[728.396,827.293,1092.958,906.684,878.532,758.178,863.002,877.598,1244.613];
+const durations=[728.396,827.293,1092.958,906.684,878.532,758.178,863.002,877.598,1170.504];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-b-reform-'+n;
  const track=await import('../assets/podcast/r25b/'+name+'.mjs');
@@ -76,23 +76,32 @@ test('Spring 2025 B reform · Q9 checks both grid references and the total load 
  );
  const rt=14000*400**2/(1600000**2)*1000,zt=6*400**2/(100*1600000)*1000;
  const xt=Math.sqrt(zt**2-rt**2);
- for(const [ratio,id] of [[400/22000,'highI'],[1,'lowI']]){
+ for(const [ratio,id] of [[400/22000,'highResult'],[1,'lowResult']]){
   const z=Math.hypot(rt+.05*ratio**2,xt+.6*ratio**2);
   expected(id,1.1*400/(Math.sqrt(3)*z));
-  if(ratio===1)expected('correct',z,5);
+  if(ratio===1)expected('correctResult',z,5);
  }
- assert.equal(track.rows.filter(([s])=>s<=485).at(-1)[1],'correct');
- assert.match(cue('correct')[2],/תיקון לקריינות/);
+ const at=t=>track.rows.filter(([s])=>s<=t).at(-1)[1];
+ for(const [t,key] of [[258.9,'rtResult'],[332,'root'],[335,'rootResult'],[421,'highResult'],[448.5,'correctResult'],[456,'lowResult'],[674,'count'],[729,'current'],[734,'switching'],[740,'fuse'],[758,'conductor'],[782,'six'],[786,'ten'],[893,'beta'],[902,'pf'],[1017,'limit'],[1036,'split']])assert.equal(at(t),key);
+ for(const [key,answer] of [['highI','42.34'],['lowI','38.48'],['correct','6.60099'],['root','5.93586'],['example','923.6'],['sumP','592.47'],['rated','382.47']]){
+  assert.ok(![...cue(key).slice(2,5),track.draw(key,60,[])].join(' ').includes(answer),key);
+ }
+ assert.doesNotMatch(JSON.stringify(track.rows),/תיקון לקריינות|דיוק בקריינות/);
+ assert.match(cue('switching')[5].detail,/44.*193/);
+ assert.match(cue('fuse')[5].detail,/46\(א\).*193/);
+ assert.match(cue('breaking')[5].detail,/9\(ב\).*375/);
  const loads=[[360,.85],[220,.90],[120,.83],[400,.8]];
  const p=loads.reduce((sum,[s,pf])=>sum+s*pf,0);
  const q=loads.reduce((sum,[s,pf])=>sum+s*Math.sin(Math.acos(pf)),0);
  const need=q-p*Math.tan(Math.acos(.92)),units=Math.ceil(need/40);
- expected('example',p,1);
- expected('example',q);
+ expected('sumP',p,1);
+ expected('sumQ',q);
  expected('count',need/40,5);
  assert.equal(units,5);
  const ic=40e3/(Math.sqrt(3)*400);
  expected('current',ic);
+ expected('switching',1.43*ic);
+ expected('fuse',1.43*ic);
  assert.ok(46<ic&&ic<63);
  assert.match(cue('conductor')[5].detail,/46\(ב\)/);
  assert.match(cue('ten')[5].detail,/90\.3.*392/);
