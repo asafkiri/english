@@ -857,3 +857,35 @@ test('90624 spring A Q7 separates the three zeroes, line lengths and VT ratios f
   }
   assert.equal(reform.resolve(i.toFixed(8),0),undefined);
 });
+
+test('90624 Spring A Q8 separates the feeder route, breaker, soil and current from the reform case',()=>{
+  const {cards,resolve}=guideFor('2025-spring-a-8');
+  const check=(value,part,id)=>assert.equal(resolve(value,part),id,value);
+  const I=4*5000/(2*Math.PI), h=Math.sqrt(I/80), alpha=Math.atan(10/h), P=4*5000/100;
+  check(I.toFixed(6),0,'all');
+  check(h.toFixed(6),0,'height');
+  check((alpha*180/Math.PI).toFixed(3),1,'angle');
+  check((I*Math.cos(alpha)**3/h**2).toFixed(5),1,'edge');
+  check((P/4).toString(),2,'lamp');
+  const area=l=>200*(1/58)*P*l/(2*230**2);
+  check(area(90+10).toFixed(5),3,'area');
+  check(area(90+10+h).toFixed(3),3,'rise');
+  check((2*area(100)/1.5).toFixed(5),3,'percent');
+  check((P/230).toFixed(6),3,'current');
+  check((20*.87).toFixed(1),3,'corrected');
+  check((1.45*20*.87).toFixed(2),3,'trip');
+  check((1.45*6).toFixed(2),3,'trip');
+  check('40',4,'depth');
+  const from=(n,text)=>resolve(n,3,{text,math:true});
+  assert.equal(resolve('200',3,{before:'במונה המקדם '}),'factor200');
+  assert.equal(from('10','90+10=100'),'distance');
+  assert.equal(from('10','I_n\\le10\\ \\mathrm A'),'ceiling');
+  assert.equal(from('6','I_n=6'),'mcb');
+  assert.equal(from('0.87','0.87\\le6\\le17.4'),'current');
+  assert.equal(from('0.87','c=0.87'),'temp');
+  assert.equal(from('0.87','0.87%'),'percent');
+  assert.match(cards.distance.why,/רדיוס/);
+  const reform=guideFor('2025-spring-a-reform-8');
+  assert.match(reform.cards.distance.why,/אלכסון/);
+  assert.equal(reform.cards.ceiling,undefined);
+});

@@ -421,17 +421,63 @@ test('90624 spring A Q7 · fault loop, three meter connections and booklet rows'
  assert.equal((20000/((20/Math.sqrt(3))/(.11/Math.sqrt(3)))).toFixed(2),'110.00');
 });
 
-test('90624 spring A Q8 · pole height, angle, edge illuminance and fifth lamp',async()=>{
+test('90624 spring A Q8 · the edited audio gates lighting, feeder, protection, depth and bonus answers',async()=>{
  const reveal=await lesson(8);
- reveal(266,/795\.77/);
- reveal(278.74,/3,?183\.(?:09|1)/);
- reveal(392.94,/6\.307|6\.31/);
- reveal(536.04,/57\.757|57\.76/);
- reveal(610.94,/12\.148|12\.15/);
- reveal(693.6,/50 W|50 ואט/);
- reveal(844.46,/0\.652/);
- reveal(925.08,/17\.4/);
- reveal(1072.64,/100\s*(?:lx|לוקס|\\[ ,]\\mathrm\{lx\})/);
+ reveal(14.98,/80 lx/);
+ reveal(228.93,/795\.77/);
+ reveal(241.45,/3,?183\.(?:09|1)/);
+ reveal(356.94,/6\.307|6\.31/);
+ reveal(374.4,/79\.9/);
+ reveal(499.49,/57\.757|57\.76/);
+ reveal(571.99,/12\.148|12\.15/);
+ reveal(582.08,/15\.19/);
+ reveal(646.04,/50 W|50 ואט/);
+ reveal(665.35,/200 W|200 ואט/);
+ reveal(728.08,/100 m/);
+ reveal(747.95,/4\.6 וולט/);
+ reveal(796.93,/0\.652/);
+ reveal(819.75,/1\.5 ממ״ר/);
+ reveal(853.56,/20 A|20 אמפר/);
+ reveal(873.42,/17\.4/);
+ reveal(892.96,/0\.87 A/);
+ reveal(897.14,/\b6 A/);
+ reveal(907.5,/25\.23/);
+ reveal(920.62,/0\.869 %/);
+ reveal(926.97,/3 × 1\.5 mm²/);
+ reveal(966.89,/40 cm|40 ס״מ/);
+ reveal(1010.98,/20 lx/);
+ reveal(1023.12,/100\s*(?:lx|לוקס|\\[ ,]\\mathrm\{lx\})/);
+});
+
+test('90624 spring A Q8 · use the direct booklet rows and check both overload limits',async()=>{
+ const {rows,draw}=await import('../assets/podcast/a25/q8.mjs');
+ const cue=id=>rows.find(r=>r[1]===id);
+ const source=id=>bookletStep('2025-spring-a-8',id);
+ const frame=id=>draw(id,60,[]);
+ assert.equal(rows.length,154);
+ assert.equal(source('intensity').page,19);
+ assert.match(source('multiply').tex,/E_P=.*cos.*\^3.*h\^2/);
+ assert.match(cue('multiply')[2],/שני האגפים בגובה בריבוע/);
+ assert.equal(cue('multiply')[4],'7');
+ assert.match(frame('trip'),/M89 166V133H515.*M515 254H89V222.*PE/s);
+ assert.equal(source('areaEq').page,7);
+ assert.match(source('areaEq').tex,/200.*rho.*Delta U_.*U_n\^2.*sum.*P_i.*l_i/);
+ assert.equal(source('active').page,6);
+ assert.match(source('active').tex,/Delta U_.*-.*Delta U_/);
+ assert.match(source('react').tex,/X_0.*10.*Q_i/);
+ assert.equal(source('current').page,3);
+ assert.match(source('current').tex,/P_.*cos.*S_.*U_.*Z_/);
+ assert.match(cue('cap')[5].detail,/374.*6\(ו\)/);
+ assert.match(cue('breaker')[3],/דוגמה|תקרת/);
+ assert.deepEqual(['protection','second'].map(key=>cue(key)[4]),['47','48']);
+ assert.match(frame('second'),/8\.7 A.*25\.23 A/s);
+ assert.match(frame('crown'),/40 cm.*ראש הצינור/);
+ assert.match(cue('road')[5].detail,/231.*34/);
+ const I=4*5000/(2*Math.PI),h=Math.sqrt(I/80),angle=Math.atan(10/h);
+ assert.deepEqual([h,angle*180/Math.PI,I*Math.cos(angle)**3/h**2].map(v=>v.toFixed(2)),['6.31','57.76','12.15']);
+ const drop=200*(1/58)*200*100/230**2,permitted=20*.87;
+ assert.deepEqual([(drop/2).toFixed(5),(drop/1.5).toFixed(5)],['0.65185','0.86913']);
+ assert.ok(200/230<=6&&6<=10&&6<=permitted&&1.45*6<=1.45*permitted);
 });
 
 test('90624 spring A Q9 · a seek cannot reveal the peak, energies, power factors or compensation in advance',async()=>{
