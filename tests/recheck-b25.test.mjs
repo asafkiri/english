@@ -49,11 +49,11 @@ test('90624 B1 · limit on current, separate disconnection check and complete fa
 
 test('90624 B2 · full length and opposite length belong to different calculations',async()=>{
  const {at,expect}=await lesson(2);
- expect(112,[/300 m/,/30 m/],/645|660/);
- expect(117,[/660 m/],/645/);
- assert.match(at(117)[4],/=660/);
- expect(445,[/645 m/]);
- expect(685,[/O → A → B → C/],/645/);
+ expect(77,[/300 m/,/30 m/],/645|660/);
+ expect(83,[/660 m/],/645/);
+ assert.match(at(83)[4],/=660/);
+ expect(381,[/645 m/]);
+ expect(617,[/O → A → B → C/],/645/);
 });
 
 test('90624 B3 · finish typing the voltage drop before showing the result',async()=>{
