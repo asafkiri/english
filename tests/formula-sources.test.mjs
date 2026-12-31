@@ -134,7 +134,7 @@ for (const [year, paperName, counts, examples] of [
   [2025,'spring-b',[7,36,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
     'החלוקה בשלוש','יחס שנאי הזרם','החזקה השלישית','נקודת המעבר']],
-  [2025,'spring-b-reform',[16,31,34,71,27,45,12,19,35],
+  [2025,'spring-b-reform',[16,31,34,71,31,45,12,19,35],
     ['תקנה 25(ד)','ארבע חלקי חמש','מקדם ההלם','חלופת 500','שתי עכבות שוות',
      'צפיפות זרם אחידה','אמפר־כריכות','החזקה השלישית','נקודת השוויון']]
 ]) test(year+' '+paperName+' exposes reviewed derivations for every question in both views',()=>{
@@ -165,6 +165,33 @@ for (const [year, paperName, counts, examples] of [
       }
     }
   });
+});
+
+test('spring B 2025 reform Q5 derives the line current and uses conjugate branch powers for each frequency',()=>{
+  const id='2025-spring-b-reform-5';
+  const q=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-b-reform.json',import.meta.url)))[4];
+  const lines=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(q.number,5);
+  assert.equal(lines.length,49);
+  for(const line of lines)if(!/^(?:=|\\approx|\\quad)/.test(line))assert.ok(formulaHelp(line,id),line);
+  assert.ok(lines[1].includes(raw`X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P`));
+  assert.ok(lines[9].includes(raw`I_A=I_{AB}\angle\varphi_{AB}-I_{CA}\angle\varphi_{CA}`));
+  assert.ok(lines[28].includes(raw`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`));
+  assert.match(formulaHelp(lines[28],id),/עמ׳ 5, 20 ו־9/);
+  for(const pair of ['AB','BC','CA'])assert.ok(lines[29].includes('I_{'+pair+'}^*'));
+  assert.ok(lines[29].includes(raw`S=U\cdot I^*`));
+  assert.ok(lines[44].includes(raw`C=\frac{Q_C}{3\cdot2\pi\cdot f\cdot U_{ph}^2}`));
+  assert.ok(lines[24].includes((400/(2*Math.sqrt(3))).toFixed(2)));
+  for(const [f,iLine,pLine,qLine,cue] of [[50,10,30,33,34],[60,28,39,41,42]]){
+    const x=2*Math.PI*f*.033, z=Math.hypot(5,x), branch=400/z;
+    const p=3*branch**2*5,q=3*branch**2*x,qc=q-p*Math.tan(Math.acos(.95));
+    assert.ok(lines[iLine].includes((Math.sqrt(3)*branch).toFixed(2)));
+    assert.ok(lines[pLine].includes((p/1000).toFixed(3)));
+    assert.ok(lines[qLine].includes((q/1000).toFixed(3)));
+    assert.ok(lines[cue].includes(raw`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`));
+    assert.ok(lines[f===50?37:43].includes((qc/1000).toFixed(2)));
+    assert.ok(lines[f===50?46:48].includes((1e6*qc/(3*2*Math.PI*f*400**2)).toFixed(2)));
+  }
 });
 
 test('summer 2024 B reform keeps the loop tester magnitude reading distinct from a phasor subtraction',()=>{
