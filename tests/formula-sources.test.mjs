@@ -117,7 +117,7 @@ for (const [year, paperName, counts, examples] of [
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
   [2025,'spring-a-reform',[9,44,38,35,37,65,29,34,27],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מילמן','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
-  [2025,'spring-a',[12,49,33,35,30,30,17,29,21],
+  [2025,'spring-a',[12,49,33,35,30,45,17,29,21],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
   [2026,'summer-b',[75,54,143,118,91,82,11,14],
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
@@ -451,12 +451,50 @@ test('spring 2025 A uses full precision before cable selection and rounds a maxi
   assert.equal(formulaHelp(raw`I_{start}^2\cdot t\le (I^2t)_{max}`,'2025-spring-a-reform-4'),'');
 });
 
+test('90624 spring A Q6 starts from the full February lines in both transformer models',()=>{
+  const id='2025-spring-a-6';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)))[5];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const current=raw`I_{max}=\frac{P_{max}}{\sqrt{3}\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt{3}\cdot U_n}`;
+  const power=raw`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
+  const cap=raw`Q_c=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`;
+  const uses=line=>lines.flatMap((text,i)=>text.includes(line)?[i]:[]);
+  assert.deepEqual(uses(current),[0,14,16,37,41]);
+  assert.deepEqual(uses(power),[2,11,42]);
+  assert.deepEqual(uses(cap),[26,43]);
+  assert.ok(lines[35].includes(raw`\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{CU}`));
+  assert.ok(lines[38].includes(raw`\Delta Q_L=3\times I^2\times x_0\times L`));
+  assert.ok(formulaHelp(lines[18],id).includes(raw`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`));
+  assert.ok(!solution.includes(raw`Q_c=Q-P`));
+  let p=0,q=0;
+  for(const [i,pf] of [[350,.75],[330,.79],[450,.93]]) {
+    const s=Math.sqrt(3)*.4*i;
+    p+=s*pf; q+=s*Math.sqrt(1-pf**2);
+  }
+  const s1=Math.hypot(p,q);
+  const i1=s1/(Math.sqrt(3)*.4), i2=480/(Math.sqrt(3)*6.9);
+  assert.ok(lines[17].includes(i1.toFixed(2)));
+  assert.ok(lines[37].includes(i2.toFixed(4)));
+  p+=480*.9; q+=480*Math.sqrt(1-.9**2);
+  const currentHV=()=>Math.hypot(p,q)/(Math.sqrt(3)*12.6);
+  const correction=()=>p*(Math.tan(Math.acos(p/Math.hypot(p,q)))-Math.tan(Math.acos(.94)));
+  assert.ok(lines[15].includes(currentHV().toFixed(2)));
+  assert.ok(lines[29].includes(correction().toFixed(6)));
+  const x=(v,s,cu,uk)=>Math.sqrt((uk*v**2/(100*s))**2-(cu*v**2/s**2)**2);
+  const x1=x(400,1600000,15400,5.4), x2=x(6900,800000,10200,7.4);
+  assert.ok(lines[33].includes(x1.toFixed(9)) && lines[33].includes(x2.toFixed(7)));
+  p+=(s1/1600)**2*15.4+.6**2*10.2;
+  q+=3*(i1**2*x1+i2**2*x2)/1000;
+  assert.ok(lines[41].includes(currentHV().toFixed(2)));
+  assert.ok(lines[44].includes(correction().toFixed(6)));
+});
+
 test('spring 2025 A distinguishes three-phase fault current from an assumed earth fault and keeps the LV material example conditional',()=>{
   const id='2025-spring-a-6';
-  const network=formulaHelp(raw`S_k=\sqrt3\,U\,I_{k3}`,id);
+  const network=formulaHelp(raw`S_K=\sqrt3\cdot U_K\cdot I_K`,id);
   assert.match(network,/הנתונים אינם מוכיחים/);
   assert.match(network,/אומדן מפורש בלבד/);
-  const example=formulaHelp(raw`A_{\min}=\frac{I_E\sqrt t}{k}`,id);
+  const example=formulaHelp(raw`\begin{gathered}A=\sqrt{\frac{I_K^2\cdot t}{k^2}}\\A_{\min}=\frac{I_E\sqrt t}{k}\end{gathered}`,id);
   assert.match(example,/להדגמת יחידות בלבד/);
   assert.match(example,/אינו חתך שאושר להתקנה/);
   const ik=200e6/(Math.sqrt(3)*12600);

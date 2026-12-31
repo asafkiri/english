@@ -922,21 +922,24 @@ link('2025-spring-a-3','convert',8,r`X_\Sigma=X_0\cdot\sum l_i`,'משתמשים 
 }
 // 90624 · Spring A, Q6. Keep the basic load model and the additional
 // transformer-loss calculation separate, including when seeking directly.
-link('2025-spring-a-6','current watts apparent isolate firstP secondP thirdP highKeys high reason expanded lvLaw lvKeys low',20,current,'המתח השלוב וההספק התלת־מופעי מתייחסים לאותו צד של השנאי. בזרם נתון כופלים בשורש שלוש ובמתח כדי לקבל את גודל ההספק.');
-link('2025-spring-a-6','complex calc angles angle2 other',6,angle25,'כופלים בגורם שבמכנה המתאים כדי לקבל רכיב פעיל או תגובתי. בעומס השראתי זווית ההספק חיובית.');
-link('2025-spring-a-6','vectors waves',6,r`\overline I=I\angle{\pm\varphi^\circ}=I_a\pm jI_r`,'במקרה השראתי הזרם מפגר אחרי המתח. בוחרים בסימן השלילי לכל אחד משלושת הזרמים.');
-link('2025-spring-a-6','z',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'הענף הטורי של כל שנאי מורכב מהתנגדות ומהיגב דליפה.');
-link('2025-spring-a-6','res',12,rt,'הפסד הנחושת במונה הוא ההפסד בעומס נקוב. מציבים מתח בצד המשני.');
-link('2025-spring-a-6','imp',12,zt,'אחוז מתח הקצר כתוב במונה. מחלקים במאה פעם אחת.');
-link('2025-spring-a-6','react',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'מחשבים לכל שנאי בצד שאליו יוחסו שתי העכבות.');
-link('2025-spring-a-6','activeLoss ratioLoss',24,losses25,'אין נתוני ריקם. בהרחבה משמיטים את הפסדי הברזל רק אחרי הצגת הנוסחה המלאה.');
-link('2025-spring-a-6','lossLaw',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'השורה בעמ׳ 9 עוסקת בקו תלת־מופעי. כאן לוקחים את ההתנגדות השקולה מעמ׳ 12.');
-link('2025-spring-a-6','square',20,current,'מחשבים את הזרם בצד המשני של כל שנאי. בדומה לקשר ההפסדים בעמ׳ 9, ההספק התגובתי בהיגב למופע הוא ריבוע הזרם כפול ההיגב. סוכמים שלושה מופעים.');
-link('2025-spring-a-6','three solve ik direct',12,r`S_K=\sqrt3\cdot U_K\cdot I_K`,'משתמשים בהספק הקצר הנתון בנקודת ההזנה ובמתח השלוב באותה נקודה.');
-link('2025-spring-a-6','missing',11,earth25,'השורה לקצר חד־מופעי לאדמה מדגימה את התלות בעכבת דרך החזרה.');
-link('2025-spring-a-6','max voltage',11,max25,'חישוב זרם קצר מרבי מעכבה וחישוב זרם מהספק קצר נתון הם שני חישובים שונים.');
-link('2025-spring-a-6','full material energy root stress avoid scope summary meaning equivalent table finish',14,thermal25,'קשר העמידות התרמית מפרק פסי צבירה. בתרגיל מציבים במקום זרם הקצר את זרם הגוף המשוער במוליך הנבדק.');
-link('2025-spring-a-6','qc law existing wanted subtract degrees tan substitute result extended subExt corrected',16,compensation,'הזווית הראשונה היא הזווית הקיימת והשנייה היא הרצויה. בשני המודלים יעד מקדם ההספק הוא 0.94.');
+{
+ const q='2025-spring-a-6';
+ link(q,'current watts apparent isolate firstP secondP thirdP highKeys high reason expanded lvLaw lvKeys low secondary',20,r`I_{max}=\frac{P_{max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt3\cdot U_n}`,'המתח השלוב וההספק התלת־מופעי מתייחסים לאותו צד של השנאי. בזרם נתון כופלים בשורש שלוש ובמתח כדי לקבל את גודל ההספק.');
+ link(q,'complex calc boardKeys angles angle2 other',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'כופלים בגורם שבמכנה המתאים כדי לקבל רכיב פעיל או תגובתי. בעומס השראתי זווית ההספק חיובית.');
+ link(q,'vectors waves',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'במקרה השראתי הזרם מפגר אחרי המתח. בוחרים בסימן השלילי לכל אחד משלושת הזרמים.');
+ link(q,'z',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'הענף הטורי של כל שנאי מורכב מהתנגדות ומהיגב דליפה.');
+ link(q,'res',12,r`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`,'הפסד הנחושת במונה הוא ההפסד בעומס נקוב. מציבים מתח בצד המשני.');
+ link(q,'imp',12,r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,'אחוז מתח הקצר כתוב במונה. מחלקים במאה פעם אחת.');
+ link(q,'react',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'מחשבים לכל שנאי בצד שאליו יוחסו שתי העכבות.');
+ link(q,'activeLoss ratioLoss',24,r`\Delta P_T=\Delta P_{fe}+\beta^2\Delta P_{CU}`,'אין נתוני ריקם. בהרחבה משמיטים את הפסדי הברזל רק אחרי הצגת הנוסחה המלאה.');
+ link(q,'lossLaw',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'השורה בעמ׳ 9 עוסקת בקו תלת־מופעי. כאן לוקחים את ההתנגדות השקולה מעמ׳ 12.');
+ link(q,'square varLoss',23,r`\Delta Q_L=3\times I^2\times x_0\times L`,'מקור השורה בקווי תמסורת. במעגל התמורה של השנאי מעמ׳ 12 מציבים את היגב הענף הטורי למופע במקום מכפלת ההיגב ליחידת אורך באורך.');
+ link(q,'three solve ik direct given',12,r`S_K=\sqrt3\cdot U_K\cdot I_K`,'משתמשים בהספק הקצר הנתון בנקודת ההזנה ובמתח השלוב באותה נקודה.');
+ link(q,'missing',11,earth25,'השורה לקצר חד־מופעי לאדמה מדגימה את התלות בעכבת דרך החזרה.');
+ link(q,'max voltage',11,max25,'חישוב זרם קצר מרבי מעכבה וחישוב זרם מהספק קצר נתון הם שני חישובים שונים.');
+ link(q,'full material energy root stress summary meaning equivalent table finish',14,thermal25,'קשר העמידות התרמית מפרק פסי צבירה. בתרגיל מציבים במקום זרם הקצר את זרם הגוף המשוער במוליך הנבדק.');
+ link(q,'qc law existing wanted subtract degrees tan substitute result extended subExt corrected',16,r`Q_c=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'הזווית הראשונה היא הזווית הקיימת והשנייה היא הרצויה. בשני המודלים יעד מקדם ההספק הוא 0.94.');
+}
 {
  const q='2025-spring-a-7';
  link(q,'combine products total B omega Bkeys Bvalue inverse Xvalue constant',22,r`B=\frac1{X_C}=\omega\cdot C_0\cdot l`,'בכל סוג של קו מכפילים קיבול לקילומטר באורך. כאן מציבים בפאראד ובקילומטרים ומחברים את התרומות.');
