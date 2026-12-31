@@ -942,14 +942,16 @@ link('2025-spring-a-3','convert',8,r`X_\Sigma=X_0\cdot\sum l_i`,'משתמשים 
 }
 {
  const q='2025-spring-a-7';
- link(q,'combine products total B omega Bkeys Bvalue inverse Xvalue constant',22,r`B=\frac1{X_C}=\omega\cdot C_0\cdot l`,'בכל סוג של קו מכפילים קיבול לקילומטר באורך. כאן מציבים בפאראד ובקילומטרים ומחברים את התרומות.');
- link(q,'phase isolate phaseKeys phaseResult rise',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מתח המופע הוא המתח השלוב מחולק בשורש שלוש.');
- link(q,'current normal normalValue',22,r`I_C=\frac{U_{ph}}{X_C}`,'הזרם בשגרה מחושב עבור מופע בודד.');
- link(q,'alt subAlt',23,r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,'בעמוד זה היחידות הן מיקרו־פאראד לקילומטר. מציבים את סכום המכפלות של הקיבולים באורכים.');
- link(q,'line phasors real',3,r`U_{BC}=U_B-U_C\quad(\angle-90^\circ)`,'סדר המופעים רגיל. מחסרים את וקטור המתח של L3 מזה של L2.');
- link(q,'healthy multiply healthyValue check',22,r`I_{C_K,\mathrm{healthy}}=\sqrt3\cdot I_C`,'בשורת המופעים התקינים בזמן תקלה משתמשים בזרם של מופע יחיד בשגרה.');
- link(q,'fault faultKeys faultValue',22,r`I_{CK}=3\cdot I_C`,'זרם המופע המקוצר שווה לפי שלושה מהזרם הקיבולי במופע אחד בשגרה.');
- link(q,'definition K fullRatio reciprocal reduced ratioValue secondary sub reading day before',21,r`K=\frac{U_1}{U_2}`,'מיישמים את יחס המתחים בשנאי המדידה האידאלי. המתחים הנקובים שלו נתונים בסעיף ה׳.');
+ link(q,'combine products total B omega omegaSum Bkeys Bvalue inverse Xvalue constant',22,susceptance,'מניחות הקו נמדדת בסימנס. מציבים קיבול לקילומטר בפאראד לקילומטר ואורך בקילומטרים. ברשת מעורבת מחברים את המכפלות של שני הסוגים.');
+ link(q,'phase isolate phaseKeys phaseResult rise',3,phase25,'במערכת סימטרית מחלקים את המתח השלוב בשורש שלוש כדי למצוא מתח מופע.');
+ link(q,'current xc normal normalValue check',22,r`I_C=\frac{U_{ph}}{X_C}`,'בשגרה מציבים מתח מופע. בבדיקה הנוספת בזמן תקלה מחליפים במונה את מתח השגרה במתח הממשי על הקיבול של המופע הבריא.');
+ link(q,'alt microLaw subAlt equalCurrent',23,r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,'בעמ׳ 23 מציבים קיבול לקילומטר במיקרו־פאראד לקילומטר ומתח שלוב בוולט. ברשת מעורבת מחברים את התרומות של כל סוגי הקווים.');
+ link(q,'line healthyU difference real',3,r`U_{BC}=U_B-U_C\quad(\angle-90^\circ)`,'בסדר מופעים רגיל ובהתייחס למופע הראשון בזווית אפס, מחסרים את וקטור המתח של L3 מזה של L2.');
+ link(q,'rect',3,r`U_{phB}\angle{-120^\circ},\quad U_{phC}\angle120^\circ`,'מודדים את שתי הזוויות ביחס למופע הראשון.');
+ link(q,'phasors',3,r`\begin{gathered}U_{phA}\angle0^\circ,\quad U_{phB}\angle{-120^\circ}\\U_{phC}\angle120^\circ\\U_{BC}=U_B-U_C\quad(\angle-90^\circ)\end{gathered}`,'בוחרים את המופע הראשון כייחוס. למופעים השני והשלישי רכיבים ממשיים שווים ורכיבים מדומים הפוכים.');
+ link(q,'healthy multiply healthyValue twoHealthy',22,r`I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C`,'בשורה של הפאזות התקינות בזמן התקלה מציבים את זרם השגרה של מופע אחד.');
+ link(q,'fault faultKeys faultValue',22,r`I_{CK}=3\cdot I_C`,'הזרם במקום הקצר הוא פי שלושה מזרם של מופע אחד בשגרה. קריאת הטבעת תלויה במיקומה.');
+ link(q,'definition K fullRatio reciprocal reduced ratioValue secondary sub reading day before',21,r`K=\frac{U_1}{U_2}`,'יחס השנאה בדרגה אפס מחושב מהמתחים הנקובים. בשנאי מדידה אידאלי משתמשים ביחס הנתון בסעיף ה׳ גם לחישוב המתח בפועל.');
 }
 {
  const q='2025-spring-a-8';

@@ -366,17 +366,59 @@ test('90624 spring A Q6 · original table, distinct fault paths, thermal units a
  assert.equal((1091.6984*(Math.tan(Math.acos(1091.6984/1278.41648))-Math.tan(Math.acos(.94)))).toFixed(2),'269.01');
 });
 
-test('90624 spring A Q7 · fault and residual currents, then individual meters',async()=>{
+test('90624 spring A Q7 · reveal each value only at its own cue in either seek direction',async()=>{
  const reveal=await lesson(7);
- reveal(424.76,/850\.64/);
- reveal(445.4,/13\.57/);
- reveal(549.74,/23\.51/);
- // The opening question explicitly compares the fault and residual currents.
- reveal(601.64,/40\.72/,50.6);
- reveal(698.1,/CTΣ = 0 A/,50.6);
- reveal(921.94,/181\.81/);
- reveal(939.74,/\b110\b/);
- reveal(995.18,/V_3=0|V3 · L3\s+0 V/);
+ reveal(189.88,/38\s*(?:km|\\,\\mathrm\{km\})/);
+ reveal(215.7,/0\.170/);
+ reveal(239.84,/3\.742/);
+ reveal(287.13,/11[ ,]?547/);
+ reveal(337.32,/0\.00117558/);
+ reveal(354.15,/850\.64/);
+ reveal(374.82,/13\.57/);
+ reveal(470.96,/23\.51/);
+ reveal(516.05,/40\.72/);
+ reveal(609.29,/CTΣ = 0 A/);
+ reveal(675.62,/UAN = 0 V/);
+ reveal(716.53,/0\s*−\s*j20,000/);
+ reveal(796.58,/181\.81/);
+ reveal(813.59,/\b110\b/);
+ reveal(831.13,/63\.51/);
+ reveal(865.63,/V_3=0|V3 · L3\s+0 V/);
+});
+
+test('90624 spring A Q7 · fault loop, three meter connections and booklet rows',async()=>{
+ const {rows,draw}=await import('../assets/podcast/a25/q7.mjs');
+ const cue=id=>rows.find(r=>r[1]===id);
+ const source=id=>bookletStep('2025-spring-a-7',id);
+ const frame=id=>draw(id,60,[]);
+ assert.doesNotMatch(JSON.stringify(rows),/תיקון לקריינות|מתח של L3 בריבוע/);
+ for (const n of [1,2,3]) {
+  assert.match(frame('meter'+n),new RegExp('L'+n+'\\s+→\\s+V'+n));
+ }
+ assert.match(frame('back'),/M675 242L630 282L660 282L638 323/);
+ assert.doesNotMatch(frame('out'),/40\.72|CTΣ =/);
+ assert.match(frame('faultValue'),/40\.72 A/);
+ assert.doesNotMatch(frame('faultValue'),/CTΣ =/);
+ assert.match(frame('position'),/CTΣ = 0 A.*40\.72 A/s);
+ assert.doesNotMatch(frame('feeder'),/CTΣ = 0 A/);
+ assert.match(frame('primary'),/M281 112V154a12 12 0 0 0 0 24V215/);
+ assert.match(frame('allThree'),/V3 = 0 V.*V2 = 110 V.*V1 = 110 V/s);
+ assert.equal(source('phase').page,3);
+ assert.equal(source('B').page,22);
+ assert.match(source('B').tex,/B=.*X_C.*omega.*C_0.*cdot l/);
+ assert.equal(source('alt').page,23);
+ assert.match(source('alt').tex,/frac\{U\}.*sqrt3.*C_0.*omega.*10\^\{-6\}.*times L/);
+ assert.match(source('healthy').tex,/Ck.*תקינות.*sqrt3.*I_C/);
+ assert.match(source('fault').tex,/CK.*3.*I_C/);
+ assert.equal(source('real').page,3);
+ assert.match(source('real').tex,/U_\{BC\}=U_B-U_C.*-90/);
+ assert.match(cue('magnitude')[3],/הרכיב הממשי של ההפרש/);
+ assert.equal(source('definition').page,21);
+ assert.match(cue('definition')[3],/אינה דרגת דיוק/);
+ const B=2*Math.PI*50*(.009*(3+23+12)+.170*(12+4+4))*1e-6;
+ const I=20000/Math.sqrt(3)*B;
+ assert.deepEqual([I,I*Math.sqrt(3),I*3].map(i=>i.toFixed(2)),['13.57','23.51','40.72']);
+ assert.equal((20000/((20/Math.sqrt(3))/(.11/Math.sqrt(3)))).toFixed(2),'110.00');
 });
 
 test('90624 spring A Q8 · pole height, angle, edge illuminance and fifth lamp',async()=>{

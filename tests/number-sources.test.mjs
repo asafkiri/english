@@ -825,3 +825,35 @@ test('90624 spring A Q5 · currents, conjugate products and the star point after
   assert.equal(resolve('0',4,{degree:true}),'angles');
   assert.equal(resolve('0',4),'openB');
 });
+
+test('90624 spring A Q7 separates the three zeroes, line lengths and VT ratios from the reform paper',()=>{
+  const {cards,resolve}=guideFor('2025-spring-a-7');
+  const reform=guideFor('2025-spring-a-reform-7');
+  assert.equal(resolve('3',0,{text:'3 + 23 + 12 = 38 km'}),'air');
+  assert.equal(resolve('12',0,{text:'12 + 4 + 4 = 20 km'}),'cable');
+  assert.equal(resolve('20',0,{text:'0.009 × 38 + 0.170 × 20'}),'cable');
+  assert.equal(resolve('20',0,{text:'20 kV'}),'line');
+  assert.equal(resolve('20',4,{text:'20 ÷ 0.11'}),'ratio');
+  assert.equal(resolve('20000',1,{math:true}),'u23');
+  assert.equal(resolve('3',2,{math:true}),'fault');
+  assert.equal(resolve('3',2,{math:true,root:true}),'root');
+  assert.equal(resolve('0',2,{math:true}),'ring');
+  assert.equal(resolve('0',3,{math:true}),'an');
+  assert.equal(resolve('0',4,{math:true,text:'0-j20000'}),'vector');
+  assert.equal(resolve('0',4,{text:'דרגה 0'}),undefined);
+  assert.equal(cards.ring.label,'0 A');
+  assert.equal(cards.an.label,'0 V');
+  assert.equal(reform.cards.an.label,'20 kV');
+  assert.ok(cards.ring.links.includes('fault'));
+  assert.ok(cards.meter.links.includes('k') && cards.k.links.includes('ratio'));
+  assert.equal(resolve('0.11',4),'ratio');
+  assert.equal(resolve('110',4),'meter');
+  assert.equal(resolve('63.51',4),'normalV');
+  const b=2*Math.PI*50*3.742e-6, i=20000*b/Math.sqrt(3);
+  for(const [n,part,id] of [[b.toFixed(9),0,'b'],[(1/b).toFixed(6),0,'xc'],[i.toFixed(8),0,'normal'],
+    [(i*Math.sqrt(3)).toFixed(8),1,'healthy'],[(i*3).toFixed(8),2,'fault'],[(20/.11).toFixed(3),4,'k']]) {
+    assert.equal(resolve(n,part),id);
+    assert.ok(cards[id].lines.some(line=>line.includes(n)));
+  }
+  assert.equal(reform.resolve(i.toFixed(8),0),undefined);
+});
