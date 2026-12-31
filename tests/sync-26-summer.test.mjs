@@ -4,6 +4,7 @@ import {readFileSync} from "node:fs";
 import {bookletStep} from "../assets/podcast/booklet-steps.mjs";
 import {locate} from '../assets/podcast/player.mjs';
 import * as protection from '../assets/podcast/s26/earthing-summer-b.mjs';
+import * as mixed from '../assets/podcast/s26/mixed-summer-b.mjs';
 import * as regulations from '../assets/podcast/s26/regulations-summer-a.mjs';
 
 // Independent samples on either side of the recorded phrases, including seeks back.
@@ -14,6 +15,37 @@ function check(track, samples) {
     assert.equal(current[1], phase, 'narration at '+time+' s');
   }
 }
+
+test('Summer 2026 B8 · show the four motor diagrams, then follow each spoken number', () => {
+  check(mixed, [
+    [737.9,'bridges'], [738,'optionsE'], [744.7,'optionsE'], [744.9,'bridge1'],
+    [748.3,'bridge1'], [748.4,'bridge2'], [751.3,'bridge2'], [751.4,'bridge3'],
+    [755.5,'bridge3'], [755.6,'bridge4'], [758.8,'bridge4'], [758.9,'chooseE'],
+    [762.9,'chooseE'], [763,'coil'], [778.8,'supply'], [779,'delta'],
+    [808.9,'star'], [809.1,'findStar'], [812.7,'findStar'], [812.9,'identifyStar'],
+    [814.4,'bridge'], [821.4,'answerE'], [825.1,'ratedCurrent']
+  ]);
+  // Centres of the four printed option numbers on page 11.
+  const images = ['p9.webp','p10.webp','p11.webp'];
+  for (const elapsed of [0,60]) {
+    const grid = mixed.draw('optionsE',elapsed,images);
+    assert.equal(mixed.draw('chooseE',elapsed,images),grid);
+    assert.equal(mixed.draw('findStar',elapsed,images),grid);
+    assert.equal(mixed.draw('delta',elapsed,images),mixed.draw('bridge2',elapsed,images));
+    assert.equal(mixed.draw('identifyStar',elapsed,images),mixed.draw('bridge1',elapsed,images));
+    assert.equal(grid.match(/<image /g).length,4);
+    for (const [i,y] of [574,711,871,1032].entries()) {
+      const id = 'bridge'+(i+1);
+      const frame = mixed.draw(id,elapsed,images);
+      const [x0,y0,w,h] = frame.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+      assert.ok(x0<475 && x0+w>752 && y0<y && y0+h>y && h<170,id);
+      const [[page,mark]] = mixed.marks(id);
+      assert.equal(page,2);
+      assert.match(frame,/href="p11\.webp"/);
+      assert.ok(frame.includes(mark) && grid.includes(frame),id);
+    }
+  }
+});
 
 test('Summer 2026 B7 follows the spoken diagram numbers and finishes C before the break at A', () => {
   check(protection, [
