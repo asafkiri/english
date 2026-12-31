@@ -46,16 +46,23 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
   ], current);
 
   add([
-    [2, r`\Delta U_{\max}=U_n\frac{\Delta U_{\%}}{100}`],
-    [2, r`\Delta U_{\%}=\frac{12.321}{400}\cdot100\approx3.08\%<4\%`]
+    [2, r`\begin{gathered}\Delta U_\%=\frac{\Delta U}{U}\cdot100\\\Delta U_{\max}=U_n\frac{\Delta U_{\%}}{100}\end{gathered}`],
+    [2, r`\Delta U_{\max}=400\cdot\frac{4}{100}=16\ \mathrm V`],
+    [2, r`\begin{gathered}\Delta U_\%=\frac{\Delta U}{U}\cdot100\\\Delta U_{\%}=\frac{12.321}{400}\cdot100\approx3.08\%<4\%\end{gathered}`]
   ], percent);
 
   add([
-    [2, r`\Delta U_{AB}\approx\frac{P_{AB}R+Q_{AB}X}{U_n}`],
+    [2, r`\begin{gathered}\Delta U_a=\frac{P_{AB}\cdot R}{U_n},\quad\Delta U_r=\frac{Q_{AB}\cdot X}{U_n}\\\Delta U_{AB}\approx\frac{P_{AB}R+Q_{AB}X}{U_n}\end{gathered}`],
+    [2, r`\Delta U_{AB}\approx\frac{\begin{gathered}61422\cdot0.0738916\\{}+(-3526)\cdot0.03\end{gathered}}{400}`],
+    [2, r`\Delta U_{AB}\approx11.082\ \mathrm V`],
     [2, r`\Delta U_{OA}\approx\frac{\begin{gathered}(107422)\cdot0.0036946\\{}+(11593)\cdot0.0015\end{gathered}}{400}`],
+    [2, r`\Delta U_{OA}\approx 1.036\ \mathrm V`],
     [2, r`\Delta U_{BC}\approx\frac{\begin{gathered}(-4028)\cdot0.0073892\\{}+(37036)\cdot0.003\end{gathered}}{400}`],
+    [2, r`\Delta U_{BC}\approx 0.203\ \mathrm V`],
     [2, r`\Delta U_{CD}\approx\frac{\begin{gathered}(-60562)\cdot0.0738916\\{}+(1999)\cdot0.03\end{gathered}}{400}`],
-    [2, r`\Delta U_{DO}\approx\frac{\begin{gathered}(-116562)\cdot0.0036946\\{}+(-55132)\cdot0.0015\end{gathered}}{400}`]
+    [2, r`\Delta U_{CD}\approx -11.038\ \mathrm V`],
+    [2, r`\Delta U_{DO}\approx\frac{\begin{gathered}(-116562)\cdot0.0036946\\{}+(-55132)\cdot0.0015\end{gathered}}{400}`],
+    [2, r`\Delta U_{DO}\approx -1.283\ \mathrm V`]
   ], voltageDrop('2025-spring-b-2'));
 
   add([
@@ -199,12 +206,6 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
     ['reform-9', r`\varphi=\cos^{-1}(PF),\quad \underline S=P+jQ`],
     ['reform-9', r`P=S\cos\varphi,\quad Q=S\sin\varphi`],
     ['reform-9', r`\underline S_1=360\angle\cos^{-1}(0.85)`],
-    [2, r`\varphi=\cos^{-1}(\mathrm{PF})`],
-    [2, r`S=P+jQ=|S|\angle(\pm\varphi)`],
-    [2, r`S_A=48.4211\angle(\cos^{-1}0.95)`],
-    [2, r`S_B=77.0000\angle(-\cos^{-1}0.85)`],
-    [2, r`S_C=66.5108\angle(\cos^{-1}0.85)`],
-    [2, r`S_D=80.0000\angle(\cos^{-1}0.7)`],
     [9, r`\underline S=S\angle\cos^{-1}(\cos\varphi)=P+jQ`]
   ], card(book + "3, 6 · משולש ההספקים והצגה קוטבית",
     step("מוצאים את גודל הזווית",
@@ -217,11 +218,36 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`\underline S=|S|\angle\varphi=P+jQ`)));
 
   add([
+    [2, r`\begin{gathered}S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ\\\mathrm{PF}=\cos\varphi,\quad|\varphi|=\cos^{-1}(\mathrm{PF})\end{gathered}`],
+    [2, r`\begin{gathered}S=P+jQ=|S|\angle\varphi\\P=|S|\cos\varphi,\quad Q=|S|\sin\varphi\end{gathered}`],
+    [2, r`S_A\approx 48.4211\angle(\cos^{-1}0.95)\ \mathrm{kVA}`],
+    [2, r`S_A\approx 48.4211\mathopen{\angle}\underline{\quad 18.195^\circ\,}\ \mathrm{kVA}`],
+    [2, r`|S_B|=77\ \mathrm{kVA}`],
+    [2, r`S_B=77.0000\angle(-\cos^{-1}0.85)\ \mathrm{kVA}`],
+    [2, r`S_B\approx 77.0000\mathopen{\angle}\underline{\quad -31.788^\circ\,}\ \mathrm{kVA}`],
+    [2, r`S_C\approx 66.5108\angle(\cos^{-1}0.85)\ \mathrm{kVA}`],
+    [2, r`S_C\approx 66.5108\mathopen{\angle}\underline{\quad 31.788^\circ\,}\ \mathrm{kVA}`],
+    [2, r`S_D=80.0000\angle(\cos^{-1}0.7)\ \mathrm{kVA}`],
+    [2, r`S_D\approx 80.0000\mathopen{\angle}\underline{\quad 45.573^\circ\,}\ \mathrm{kVA}`]
+  ], card(book + "6 · הספקים והזווית של ההספק המרוכב",
+    step("מוצאים את גודל ההספק ואת גודל הזווית",
+      "לפי הנתון בוחרים את השבר עם ההספק הפעיל או את השבר עם ההספק התגובתי. בעומס B הגודל כבר נתון. מעבירים את המחשבון למעלות ומוצאים את גודל הזווית לפי מקדם ההספק.",
+      r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
+      r`|\varphi|=\cos^{-1}(\mathrm{PF})`) +
+    step("קובעים את הסימן לפי הצרכן",
+      "בעומס קיבולי ההספק התגובתי שלילי. מציבים זווית שלילית ב־B וחיובית בשלושת העומסים ההשראתיים. החלק הממשי והמדומה הם ההיטלים על שני הצירים.",
+      r`S=|S|\angle\varphi=P+jQ`,
+      r`P=|S|\cos\varphi,\quad Q=|S|\sin\varphi`,
+      r`\varphi_B=-\cos^{-1}(0.85)\approx-31.788^\circ`,
+      r`S_B\approx65.45-j40.5623\ \mathrm{kVA}`)));
+
+  add([
     [2, r`|S_A|=\frac{P_A}{\cos\varphi_A}=\frac{46}{0.95}\ \mathrm{kVA}`],
     [2, r`|S_D|=\frac{P_D}{\cos\varphi_D}=\frac{56}{0.7}\ \mathrm{kVA}`]
   ], card(book + "6 · ההספקים בעומסים A ו־D",
     step("מזהים מה ידוע",
-      "נתון ההספק הפעיל. הוא רק חלק מההספק המדומה, לפי מקדם ההספק.",
+      "נתון ההספק הפעיל. בוחרים בשבר עם הקוסינוס ומסתכלים על גודל ההספק.",
+      r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
       r`P=|S|\cos\varphi`) +
     step("מחלקים במקדם ההספק",
       "כשהמקדם קטן מאחת מתקבל גודל גדול יותר מההספק הפעיל. כך אפשר לבדוק את כיוון הפעולה.",
@@ -230,19 +256,30 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`|S_D|=\frac{56}{0.7}=80\,\mathrm{kVA}`)));
 
   add([
-    [2, r`|S_C|=\sqrt3\,U_L\,I_C=\sqrt3\cdot0.4\cdot96\ \mathrm{kVA}`]
-  ], card(book + "3 · הספק מדומה של עומס מאוזן",
-    step("מחברים שלושה מופעים זהים",
-      "בכוכב שקול זרם המופע שווה לזרם הקו ומתח המופע הוא המתח הקווי חלקי שורש שלוש.",
-      r`|S|=3U_{ph}I_L=3\frac{U_L}{\sqrt3}I_L`) +
-    step("מצמצמים ומציבים",
-      "כאן מחפשים את כל ההספק המדומה, ולכן אין כפל בקוסינוס. קילו־וולט כפול אמפר נותן קילו־וולט־אמפר.",
+    [2, r`\begin{gathered}I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}\\I_C=\frac{|S_C|}{\sqrt3\cdot U_n}\\|S_C|=\sqrt3\,U_n\,I_C=\sqrt3\cdot0.4\cdot96\ \mathrm{kVA}\end{gathered}`]
+  ], card(book + "20 · פרק 7 · הקשר בין הזרם להספק התלת־מופעי",
+    step("בוחרים בשבר הימני",
+      "מיישמים את הקשר עבור זרם הקו של עומס C. גודל ההספק המדומה כבר כולל את הרכיב התגובתי. כופלים בשורש שלוש ובמתח הקווי.",
+      r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,
+      r`I_C=\frac{|S_C|}{\sqrt3\cdot U_n}`,
+      r`|S_C|=\sqrt3\cdot U_n\cdot I_C`) +
+    step("מציבים ביחידות מתאימות",
+      "מתח בקילו־וולט כפול זרם באמפר נותן הספק בקילו־וולט־אמפר. לחלופין מציבים 400 וולט ומחלקים את התוצאה באלף.",
+      r`400\ \mathrm V=0.4\ \mathrm{kV}`,
       r`|S_C|=\sqrt3\cdot0.4\cdot96\approx66.51\,\mathrm{kVA}`)));
 
   add([
-    [2, r`P_{OA}=\frac{\begin{gathered}P_A l_A+P_B l_B\\{}+P_C l_C+P_D l_D\end{gathered}}{L}`],
-    [2, r`Q_{OA}=\frac{\begin{gathered}Q_A l_A+Q_B l_B\\{}+Q_C l_C+Q_D l_D\end{gathered}}{L}`]
-  ], card(book + "8 · פיתוח מנוסחת שתי הזנות בחתך אחיד · איור 2",
+    [2, r`\begin{gathered}\overline I_{U1}=\frac{\begin{gathered}\overline I_A(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B(l_{BC}+l_{CU2})+\overline I_C l_{CU2}\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0\\I_0=\frac{U_{high}-U_{low}}{\sqrt3\cdot(Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2})}\\{}=\frac{U_{high}-U_{low}}{\sqrt3\cdot Z_\Sigma}\\{}=\frac{400-400}{\sqrt3\cdot Z_\Sigma}=0\ \mathrm A\\P_{OA}=\frac{\begin{gathered}P_A l_A+P_B l_B\\{}+P_C l_C+P_D l_D\end{gathered}}{L}\end{gathered}`],
+    [2, r`P_{OA}\approx \frac{\begin{gathered}46\cdot645+65.45\cdot345\\{}+56.5341\cdot315+56\cdot15\end{gathered}}{660}`],
+    [2, r`P_{OA}\approx 107.422\ \mathrm{kW}`],
+    [2, r`Q_{OA}=\frac{\begin{gathered}Q_A l_A+Q_B l_B\\{}+Q_C l_C+Q_D l_D\end{gathered}}{L}`],
+    [2, r`Q_{OA}\approx \frac{\begin{gathered}15.1195\cdot645+(-40.5623)\cdot345\\{}+35.0367\cdot315+57.1314\cdot15\end{gathered}}{660}`],
+    [2, r`Q_{OA}\approx 11.593\ \mathrm{kvar}`]
+  ], card(book + "8 · פיתוח מנוסחת שתי הזנות בחתך אחיד · עמ׳ 4 ו־6 להספק מרוכב",
+    step("משתמשים בשורת האורכים מהנוסחאון",
+      "בדוגמת המקור יש שלושה עומסים ומוליכים מאותו חומר ובאותו חתך. האורך ליד כל זרם במונה מתחיל בעומס שלו ומסתיים בקצה הנגדי.",
+      r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B(l_{BC}+l_{CU2})+\overline I_C l_{CU2}\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0`,
+      r`\begin{gathered}I_0=\frac{U_{high}-U_{low}}{\sqrt3\cdot(Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2})}\\{}=\frac{U_{high}-U_{low}}{\sqrt3\cdot Z_\Sigma}\\{}=\frac{400-400}{\sqrt3\cdot Z_\Sigma}=0\ \mathrm A\end{gathered}`) +
     step("פותחים את הטבעת בנקודת ההזנה",
       "שני הקצוות הם אותה נקודה ולכן מתחיהם שווים וזרם ההשוואה אפס. לעומס אחד יש שני נתיבים. נסמן את הזרם הכולל באות I. הזרם מימין הוא מה שנשאר אחרי שמחסרים את הזרם משמאל. מפל המתח בשני הנתיבים שווה.",
       r`I_{L} Z_{L}=(I-I_{L}) Z_{R}`,
@@ -257,12 +294,16 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`l_B=345,\quad l_C=315,\quad l_D=15`) +
     step("עוברים מזרמים להספקים",
       "מניחים מתח אחיד בקירוב ומזניחים הפסדים. כדי לקבל הספק תלת־מופעי כופלים את הצמוד של זרם המופע במתח המופע ובשלוש. הכוכבית מסמנת צמוד מרוכב. יחס האורכים ממשי ולכן נשאר זהה גם אחרי הצמדה. מחברים את תרומות ארבעת העומסים בנפרד לכל רכיב, עם הסימנים שלו.",
+      r`S=U\cdot I^*`,
+      r`\begin{gathered}S=U_{phA}I^*_{phA}+U_{phB}I^*_{phB}\\{}+U_{phC}I^*_{phC}\end{gathered}`,
       r`\underline S=3\underline U_{ph}\underline I^*`,
       r`P_{OA}=\frac{\sum_i P_i l_i}{L}\qquad Q_{OA}=\frac{\sum_i Q_i l_i}{L}`)));
 
   add([
     ['reform-2', r`\underline S_{AB}=\underline S_{OA}-\underline S_A`],
     [2, r`S_{AB}=S_{OA}-S_A`],
+    [2, r`\begin{gathered}S_{AB}\approx (107.422+11.5934i)\\{}-(46+15.1195i)\end{gathered}`],
+    [2, r`S_{AB}\approx61.422-3.526i\ \mathrm{kVA}`],
     [2, r`S_{BC}=S_{AB}-S_B`],
     [2, r`S_{CD}=S_{BC}-S_C`],
     [2, r`S_{DO}=S_{CD}-S_D`]
@@ -277,41 +318,54 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`S_{CD}=S_{BC}-S_C\qquad S_{DO}=S_{CD}-S_D`)));
 
   add([
-    [2, r`\Delta U_X=\frac{x_0}{U_n}\big(Q_{OA}l_{OA}+Q_{AB}l_{AB}+Q_{BC}l_{BC}\big)`]
-  ], card(book + "7 · מפל מתח בוולטים, תלת־מופעי, הספקי קטעים, העמודה הריאקטיבית",
-    step("מחשבים את התרומה של כל קטע",
-      "בנוסחאון האורך במטרים, ההיגב באוהם לקילומטר וההספק התגובתי בוואר. לכן מופיעה חלוקה באלף.",
-      r`\Delta U_X=\frac{x_0}{1000U_n}\sum_i Q_{i,\mathrm{var}}l_i`) +
-    step("לאן נעלם האלף?",
-      "בפתרון מציבים קילוואר. כדי לעבור לוואר מכפילים באלף, והגורמים מצטמצמים. עד הנקודה הנבדקת עוברים בשלושה קטעים. שומרים על הסימן גם בקטע השני.",
+    [2, r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{1}^{n}P_i\cdot l_i\\\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{1}^{n}Q_i\cdot l_i\end{gathered}`],
+    [2, r`\Delta U_r\approx \frac{0.1}{1000\cdot400}\left(\begin{gathered}11593\cdot15\\{}+(-3526)\cdot300\\{}+37036\cdot30\end{gathered}\right)`],
+    [2, r`\Delta U_r\approx0.0568\ \mathrm V`]
+  ], card(book + "7 · מפל מתח בוולטים · תלת־מופעי · הספקי קטעים",
+    step("בוחרים בשתי העמודות של השורה התחתונה",
+      "מחשבים תחילה את החלק הריאקטיבי. הוא תלוי בהיגב ליחידת אורך, בהספקים התגובתיים ובאורכים. בשאלה הוא אינו תלוי בחתך.",
+      r`\Delta U=\Delta U_a+\Delta U_r`,
+      r`\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{1}^{n}P_i\cdot l_i`,
+      r`\Delta U_r=\frac{X_0}{1000\cdot U_n}\sum_{1}^{n}Q_i\cdot l_i`) +
+    step("מתאימים את האורכים ואת ההספקים",
+      "האורך במטרים וההיגב באוהם לקילומטר, ולכן מחלקים באלף. את ההספקים מעבירים מקילוואר לוואר. עד C כלולים OA, AB ו־BC. לרכיב של AB סימן שלילי.",
       r`Q_{\mathrm{var}}=1000Q_{\mathrm{kvar}}`,
-      r`\Delta U_X=\frac{x_0}{U_n}\sum_i Q_{i,\mathrm{kvar}}l_i`,
-      r`\sum_i Q_i l_i=Q_{OA}l_{OA}+Q_{AB}l_{AB}+Q_{BC}l_{BC}`)));
+      r`\Delta U_r\approx \frac{0.1}{1000\cdot400}\left(\begin{gathered}11593\cdot15\\{}+(-3526)\cdot300\\{}+37036\cdot30\end{gathered}\right)`,
+      r`\Delta U_r\approx0.0568\ \mathrm V`)));
 
   add([
-    [2, r`\Delta U_{R,\rm allowed}=\Delta U_{\max}-\Delta U_X`]
-  ], card(book + "6–7 · שני הרכיבים של מפל המתח",
+    [2, r`\Delta U_{a,\rm lim}=\Delta U_{\max}-\Delta U_r`],
+    [2, r`\Delta U_{a,\rm lim}\approx16-0.0568=15.9432\ \mathrm V`]
+  ], card(book + "7 · מפל מתח בוולטים",
     step("מחברים את התרומות",
-      "חלק מהמפל נובע מההתנגדות וחלק מההיגב. בגבול המותר הסכום שווה ל־16 וולט.",
-      r`\Delta U_{\max}=\Delta U_{R,\rm allowed}+\Delta U_X`) +
+      "החלק הפעיל נובע מההתנגדות והחלק התגובתי מההיגב. בגבול המותר הסכום שווה ל־16 וולט.",
+      r`\Delta U=\Delta U_a+\Delta U_r`,
+      r`\Delta U_{\max}=\Delta U_{a,\rm lim}+\Delta U_r`) +
     step("מחסרים את מה שכבר נוצל",
       "ההיגב תורם כאן מפל חיובי קטן. מה שנשאר הוא הגבול של הרכיב האקטיבי.",
-      r`\Delta U_{R,\rm allowed}=16-0.0568=15.9432\,V`)));
+      r`\Delta U_{a,\rm lim}=\Delta U_{\max}-\Delta U_r`,
+      r`\Delta U_{a,\rm lim}\approx16-0.0568=15.9432\ \mathrm V`)));
 
   add([
-    [2, r`A=\frac{\rho\,(P_{OA}l_{OA}+P_{AB}l_{AB}+P_{BC}l_{BC})}{U_n\cdot\Delta U_{R,\rm allowed}}`]
-  ], card(book + "7 · תלת־מופעי, הספקי קטעים, העמודה האקטיבית",
-    step("מתחילים ממפל המתח ההתנגדותי",
-      "החתך אחיד ולכן אפשר להוציא אותו מחוץ לסכום. בכל קטע מכפילים את ההספק הפעיל בוואט באורך במטרים, עם סימן ההספק.",
-      r`\Delta U_R=\frac{\rho}{A U_n}\sum_i P_i l_i`) +
-    step("מעבירים את החתך למונה",
-      "כופלים את שני האגפים בחתך ובמתח. אחר כך מחלקים במתח ובמפל המותר ומקבלים את חתך הגבול.",
-      r`A U_n\Delta U_R=\rho\sum_i P_i l_i`,
-      r`A_{\min}=\frac{\rho\sum_i P_i l_i}{U_n\Delta U_{R,\rm allowed}}`) +
-    step("פותחים את הסכום עד הנקודה הנבדקת",
-      "בשאלה עצמה נתון לנחושת אחד חלקי 58. לכן 58 מופיע במכנה. לאחר בחירת חתך מסחרי בודקים את המתח בכל הנקודות.",
-      r`\sum_i P_i l_i=P_{OA}l_{OA}+P_{AB}l_{AB}+P_{BC}l_{BC}`,
-      r`A_{\min}\approx53.85\,\mathrm{mm^2}`)));
+    [2, r`\begin{gathered}\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{1}^{n}P_i\cdot l_i\\A\cdot U_n\cdot\Delta U_{a,\rm lim}=\rho\sum_{1}^{n}P_i\cdot l_i\\A_{\min}=\frac{\rho\sum_{1}^{n}P_i\cdot l_i}{U_n\cdot\Delta U_{a,\rm lim}}\end{gathered}`],
+    [2, r`A_{\min}\approx\frac{\begin{gathered}107422\cdot15+61422\cdot300\\{}+(-4028)\cdot30\end{gathered}}{58\cdot400\cdot15.9432}`],
+    [2, r`A_{\min}\approx53.85\ \mathrm{mm^2}`]
+  ], card(book + "7 · מפל מתח בוולטים · תלת־מופעי · הספקי קטעים · העמודה האקטיבית",
+    step("משאירים את המתח הקווי במכנה",
+      "כופלים את נוסחת המפל הפעיל בחתך ובמתח הקווי. כדי להשאיר את החתך לבדו מחלקים במתח הקווי ובמפל הפעיל המותר.",
+      r`\Delta U_a=\frac{\rho}{A\cdot U_n}\sum_{1}^{n}P_i\cdot l_i`,
+      r`A\cdot U_n\cdot\Delta U_{a,\rm lim}=\rho\sum_{1}^{n}P_i\cdot l_i`,
+      r`A_{\min}=\frac{\rho\sum_{1}^{n}P_i\cdot l_i}{U_n\cdot\Delta U_{a,\rm lim}}`) +
+    step("בודקים את שלושת הגורמים במכנה",
+      "הגורם 58 נובע מההתנגדות הסגולית שבשאלה. 400 וולט הוא המתח הקווי ו־15.9432 וולט הוא המפל הפעיל המותר. במונה מציבים ואט ומטרים עם הסימן של כל קטע.",
+      r`A_{\min}\approx\frac{\begin{gathered}107422\cdot15+61422\cdot300\\{}+(-4028)\cdot30\end{gathered}}{58\cdot400\cdot15.9432}`,
+      r`A_{\min}\approx53.85\ \mathrm{mm^2}`) +
+    step("בדיקה באמצעות נוסחת החתך לפי אחוזים",
+      "בראש עמ׳ 7, בשורת רשת תלת־מופעית לפי הספקי קטעים, מציבים את המפל הפעיל באחוזים. שם המתח מופיע בריבוע. בחישוב לפי וולטים נשאר במכנה גורם מתח אחד.",
+      r`A=\frac{100\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\sum_{1}^{n}P_i\cdot l_i`,
+      r`\Delta U_{a\%}=\frac{\Delta U_a}{U_n}\cdot100`,
+      r`\Delta U_{a\%}\approx\frac{15.9432}{400}\cdot100=3.9858`,
+      r`A_{\min}\approx\frac{100\cdot19917081.42}{58\cdot3.9858\cdot400^2}\approx53.85\ \mathrm{mm^2}`)));
 
   add([
     [2, r`R=\frac{\rho l}{A}=\frac{300}{58\cdot70}\approx0.07389\ \Omega`],
@@ -319,11 +373,16 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
     [2, r`R=\frac{15}{58\cdot70},\quad X=0.0001\cdot15`],
     [2, r`R=\frac{30}{58\cdot70},\quad X=0.0001\cdot30`],
     [2, r`R=\frac{300}{58\cdot70},\quad X=0.0001\cdot300`],
-    [2, r`R=\frac{15}{58\cdot70},\quad X=0.0001\cdot15`],
-    [2, r`Z=1000\frac{l}{58A}+j\,0.1l`]
+    [2, r`\begin{gathered}Z_l=R_l+jX_l\\R_l=r_0\cdot l,\quad X_l=x_0\cdot l\\Z_{\rm m\Omega}=1000\frac{l_{\rm m}}{58A}+j\,0.1l_{\rm m}\end{gathered}`],
+    [2, r`Z_1=\frac{1000\cdot15}{58\cdot70}+j\,0.1\cdot15`],
+    [2, r`Z_1\approx3.69458+j1.5\ \mathrm{m\Omega}`],
+    [2, r`Z_2=\frac{1000\cdot645}{58\cdot70}+j\,0.1\cdot645`],
+    [2, r`Z_2\approx158.867+j64.5\ \mathrm{m\Omega}`]
   ], card(book + "7, 13 · עכבת קטע אחד · נתוני הנחושת וההיגב בשאלה 2",
     step("מוצאים התנגדות והיגב באוהם",
       "האורך במטרים והחתך בממ״ר. בשאלה נתון במפורש לנחושת אחד חלקי 58. לכן כאן מציבים 58 במכנה, גם אם זכור לכם הערך 57 מעמ׳ 6. את ההיגב לקילומטר כופלים באורך לאחר המרה לקילומטרים.",
+      r`Z_l=R_l+jX_l`,
+      r`R_l=r_0\cdot l,\quad X_l=x_0\cdot l`,
       r`R=\frac{\rho l}{A}=\frac{l}{58A}`,
       r`X=x_0\frac{l}{1000}=\frac{0.1l}{1000}`,
       r`Z=R+jX`) +
@@ -332,18 +391,20 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`Z_{\mathrm{m\Omega}}=1000\frac{l}{58A}+j\,0.1l`)));
 
   add([
-    [2, r`U_C=U_n-\Delta U_{O\to C}`]
+    [2, r`U_C=U_n-\Delta U_{O\to C}`],
+    [2, r`U_C\approx400-12.321\approx387.68\ \mathrm V`]
   ], card("הגדרת מפל מתח לאורך מסלול · איור 2",
     step("קובעים את כיוון החישוב",
       "מפל בכל קטע הוא מתח ההתחלה פחות מתח הסוף בקירוב הסקלרי של התרגיל. כשמחברים קטעים, מתחי הביניים מצטמצמים.",
-      r`\Delta U_{O\to C}=(U_O-U_A)+(U_A-U_B)+(U_B-U_C)`,
+      r`\begin{gathered}\Delta U_{O\to C}=(U_O-U_A)\\{}+(U_A-U_B)+(U_B-U_C)\end{gathered}`,
       r`\Delta U_{O\to C}=U_O-U_C`) +
     step("מבודדים את מתח הקצה",
       "מתח המקור הוא 400 וולט. מפל חיובי מקטין את מתח הקצה ומפל שלילי מעלה אותו.",
       r`U_C=U_O-\Delta U_{O\to C}\approx387.68\,V`)));
 
   add([
-    [2, r`Z_k=\frac{Z_1\cdotZ_2}{Z_1+Z_2}`]
+    [2, r`\begin{gathered}Z_k=\frac{Z_1\cdotZ_2}{Z_1+Z_2}\\Z_i=z\cdot l_i,\qquad Z_k=z\cdot\frac{l_1l_2}{l_1+l_2}\end{gathered}`],
+    [2, r`Z_k\approx\frac{\begin{gathered}(3.69458+1.5i)\\{}\cdot(158.867+64.5i)\end{gathered}}{\begin{gathered}(3.69458+1.5i)\\{}+(158.867+64.5i)\end{gathered}}`]
   ], card("חוק אוהם וחוק הזרמים בצומת · שני נתיבי הטבעת אל הקצר",
     step("שני הנתיבים נמצאים במקביל",
       "שניהם מתחילים באותו מקור ומסתיימים באותה נקודת קצר. לכן המתח זהה והזרמים מתחברים. משאירים את העכבות כמספרים מרוכבים.",
@@ -351,7 +412,25 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
     step("מחלקים במתח ועושים מכנה משותף",
       "מחברים את שני השברים ואז הופכים את שני האגפים. את גודל העכבה מוצאים רק בסוף.",
       r`\frac1{Z_k}=\frac{Z_2+Z_1}{Z_1Z_2}`,
-      r`Z_k=\frac{Z_1Z_2}{Z_1+Z_2}`)));
+      r`Z_k=\frac{Z_1Z_2}{Z_1+Z_2}`) +
+    step("מוציאים עכבה למטר כגורם משותף",
+      "לשני הנתיבים אותו חומר ואותו חתך. אם העכבה למטר זהה, אפשר להשוות בין הנקודות לפי אורך שקול בלבד. בנקודות A ו־D המסלול השקול קצר יותר.",
+      r`Z_k=\frac{(zl_1)(zl_2)}{zl_1+zl_2}=z\frac{l_1l_2}{l_1+l_2}`,
+      r`l_{A,D}=\frac{15\cdot645}{660}\approx14.659\ \mathrm m`,
+      r`l_{B,C}=\frac{315\cdot345}{660}\approx164.659\ \mathrm m`)));
+
+  add([
+    [2, r`\begin{gathered}I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_k}\\I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}\end{gathered}`],
+    [2, r`I_{k,\max}\approx\frac{1.1\cdot400}{\sqrt3\cdot3.89685}\approx65.19\ \mathrm{kA}`]
+  ], card(book + "11 · זרם קצר מתמיד · קצר תלת־מופעי וזרם מרבי",
+    step("מבחינים בין מתח נקוב למתח מוגדל",
+      "מניחים קצר תלת־מופעי מתכתי ומקור אידאלי. בנוסחאות הזרם מציבים את גודל העכבה למופע. השורה הראשונה מתאימה לחישוב במתח נקוב, ובשורה השנייה כבר כלול מקדם המתח.",
+      r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_k}`,
+      r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`) +
+    step("מציבים בכל אחד מזוגות הנקודות",
+      "וולט חלקי מילי־אוהם נותן קילו־אמפר. במחשבון כוללים בסוגריים את שורש שלוש ואת גודל העכבה. העכבה הקטנה יותר נותנת את הזרם הגדול יותר.",
+      r`I_{k\max,A,D}\approx\frac{1.1\cdot400}{\sqrt3\cdot3.89685}\approx65.19\ \mathrm{kA}`,
+      r`I_{k\max,B,C}\approx\frac{1.1\cdot400}{\sqrt3\cdot43.77156}\approx5.80\ \mathrm{kA}`)));
 
   add([
     ['reform-2', r`I_{k,\max}=\frac{1.1\cdot U_n}{\sqrt3\,|Z_k|}`],
@@ -360,8 +439,6 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
     ['reform-3', r`I_{k3,\max}=\frac{1.1U_n}{\sqrt3 Z_1}`],
     ['reform-9', r`I_{k,\max}=\frac{1.1U}{\sqrt3\,\lvert Z_\Sigma\rvert}`],
     ['reform-9', r`I_{k,\max}=\frac{1.1\cdot400}{\sqrt3\cdot6.60099}\approx38.48\ \mathrm{kA}`],
-    [2, r`I_{k,\max}\approx\frac{1.1\cdot400}{\sqrt3\cdot3.89685}=65.19\ \mathrm{kA}`],
-    [2, r`I_{k,\max}=\frac{1.1\,U_n}{\sqrt3\,|Z_k|}`],
     [3, r`I_{k3,A}=\frac{1.1\cdot U_n}{\sqrt3\,|Z_A|}`],
     [3, r`I_{k,\max,B}=\frac{1.1\,U_n}{\sqrt3\,|Z_B|}`],
     [9, r`I_{k,\max}=\frac{1.1\cdotU_n}{\sqrt3\cdot|Z_k|}`],

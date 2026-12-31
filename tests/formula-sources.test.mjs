@@ -131,7 +131,7 @@ for (const [year, paperName, counts, examples] of [
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
   [2025,'summer-a',[26,20,10,40,25,35,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
-  [2025,'spring-b',[16,36,27,71,19,13,9,18,20],
+  [2025,'spring-b',[16,65,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
     'החלוקה בשלוש','יחס שנאי הזרם','החזקה השלישית','נקודת המעבר']],
   [2025,'spring-b-reform',[16,31,34,71,31,45,18,19,35],
@@ -244,6 +244,54 @@ test('spring B 2025 Q1 separates the charger, diversified demand, full charging 
   assert.match(cards.full.source,/עמ׳ 20/);
   assert.match(cards.limit.source,/עמ׳ 11/);
   assert.ok(cards.phase.crop);
+});
+
+test('spring B 2025 Q2 checks each node and retains the line voltage in the area calculation',async()=>{
+  const id='2025-spring-b-2';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-b.json',import.meta.url)))[1];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(lines.length,65);
+  assert.ok(lines[14].includes(raw`\overline I_{U1}`) && lines[14].includes(raw`\pm I_0`));
+  assert.ok(lines[28].includes(raw`\frac{X_0}{1000\cdot U_n}`));
+  assert.ok(lines[33].includes(raw`\frac{\rho}{A\cdot U_n}`));
+  assert.ok(lines[34].includes(raw`{58\cdot400\cdot15.9432}`));
+  assert.ok(formulaHelp(lines[34],id).includes(raw`\frac{100\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}`));
+  assert.ok(lines[63].includes(raw`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_k}`));
+  assert.ok(lines[63].includes(raw`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`));
+
+  const loads=[[46,46*Math.tan(Math.acos(.95))],[77*.85,-77*Math.sqrt(1-.85**2)],
+    [96*.4*Math.sqrt(3)*.85,96*.4*Math.sqrt(3)*Math.sqrt(1-.85**2)],[56,56*Math.tan(Math.acos(.7))]];
+  const first=k=>loads.reduce((sum,pair,i)=>sum+pair[k]*[645,345,315,15][i]/660,0);
+  let p=first(0),q=first(1),pl=0,ql=0;
+  const nodes=[15,300,30,300].map((length,i)=>{
+    pl+=1000*p*length;
+    ql+=1000*q*length;
+    p-=loads[i][0];
+    q-=loads[i][1];
+    const reactive=.1*ql/(1000*400), area=pl/(58*400*(16-reactive));
+    const voltage=400-(pl/(58*70*400)+reactive);
+    assert.ok(solution.includes(area.toFixed(2)));
+    assert.ok(solution.includes(reactive.toFixed(4).replace('-','−')));
+    return {area,voltage,reactive};
+  });
+  const c=nodes[2];
+  assert.equal(c.area,Math.max(...nodes.map(n=>n.area)));
+  assert.ok(50<c.area && c.area<70);
+  assert.equal(c.voltage,Math.min(...nodes.map(n=>n.voltage)));
+  assert.ok(lines[32].includes((16-c.reactive).toFixed(4)));
+  assert.ok(lines[35].includes(c.area.toFixed(2)));
+  assert.ok(lines[54].includes(c.voltage.toFixed(2)));
+  assert.ok(lines[55].includes(((400-c.voltage)/400*100).toFixed(2)));
+  const z=length=>Math.hypot(1000/(58*70),.1)*length*(660-length)/660;
+  const current=length=>1.1*400/(Math.sqrt(3)*z(length));
+  assert.ok(current(15)>current(315));
+  assert.ok(lines[64].includes(current(15).toFixed(2)));
+  assert.ok(solution.includes(current(315).toFixed(2)));
+  const {guideFor}=await import('../assets/number-sources.mjs');
+  const {cards,resolve}=guideFor(id);
+  assert.equal(resolve(c.area.toFixed(2),1),'area');
+  assert.ok(cards.area.lines.includes('÷ (58 × 400 × 15.9432)'));
+  assert.equal(resolve(current(315).toFixed(2),3),'far');
 });
 
 test('spring B 2025 reform Q9 keeps both grid references, one bank feeder and the total switching load distinct',async()=>{

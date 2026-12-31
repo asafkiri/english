@@ -39,11 +39,32 @@ test('90624 B1 · breaker choice precedes comparison of corrected cable ratings'
 });
 test('90624 B2 · convert reactance units, then add drops before the voltage at C',()=>{
  const {before,diagram}=tracks.get(2);
- before(802.3,/387\.68/);
- assert.match(diagram(702),/0\.1 Ω\/km/);
- assert.match(diagram(710),/0\.0001 Ω\/m/);
- assert.match(diagram(797),/12\.321 V/);
- assert.match(diagram(805),/387\.68/);
+ before(735.366,/387\.68/);
+ assert.match(diagram(637),/0\.1 Ω\/km/);
+ assert.match(diagram(642),/0\.0001 Ω\/m/);
+ assert.match(diagram(729),/12\.321 V/);
+ assert.match(diagram(738),/387\.68/);
+});
+test('90624 B2 · signs and results stay with the relevant part of the recording',()=>{
+ const {at,diagram,before}=tracks.get(2);
+ before(255.73,/31\.788/);
+ assert.match(diagram(259,true),/−31\.788°/);
+ assert.match(at(259)[4],/-\\cos/);
+ assert.match(diagram(284,true),/−40\.56/);
+ before(543.7,/37\.04/);
+ assert.doesNotMatch(diagram(532,true),/37\.04/);
+ assert.match(diagram(550,true),/Q = \+37\.04 kvar/);
+ before(677.15,/53\.85/);
+ assert.equal(at(664)[4],'34');
+ assert.match(diagram(664,true),/58 × 400 × 15\.9432/);
+ assert.match(diagram(680,true),/53\.85 mm²/);
+ assert.match(diagram(692,true),/70 mm²/);
+ before(878.64,/65\.19/);
+ assert.match(diagram(870,true),/0\.00389685/);
+ before(893.25,/5\.80/);
+ assert.equal(at(890)[1],"compare");
+ assert.match(at(895)[4],/5\.80/);
+ assert.match(diagram(882,true),/65\.19 kA/);
 });
 test('90624 B3 · impedance reflection precedes the six parallel conductors',()=>{
  const {diagram,before}=tracks.get(3);
