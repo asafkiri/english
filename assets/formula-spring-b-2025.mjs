@@ -66,7 +66,6 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
   ], voltageDrop('2025-spring-b-2'));
 
   add([
-    [5, r`I_L=\frac{P}{\sqrt3\cdotU_L\cdot\cos\varphi}`],
     [6, r`I_n=\frac{P_1}{\sqrt3\cdotU_n\cdot\cos\varphi}`]
   ], card(book + "3, 6 · הספק פעיל במערכת תלת־מופעית מאוזנת",
     step("מתחילים ממופע אחד",
@@ -633,24 +632,56 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`I_{\rm shock}=\sqrt2 I_{k,\max,B}K_{\rm sh}`,
       r`I_{\rm shock}\approx\sqrt2\cdot7.8273\cdot1.06\approx11.73\,\mathrm{kA}`)));
 
+  // 90624, question 5. The load vertex B in the scan is phase A in the booklet.
+  const coil5 = r`X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P`;
+  const branch5 = r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`;
+  const line5 = r`I_A=I_{AB}\angle\varphi_{AB}-I_{CA}\angle\varphi_{CA}`;
+  const power5 = r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
   add([
-    [5, r`X_L=2\pi\,f\,L`]
-  ], card(book + "22 · היגב סליל בתדר נתון",
-    step("ממירים את התדר לתדירות זוויתית",
-      "מחזור אחד הוא שני פאי רדיאנים. מכפילים במספר המחזורים בשנייה.",
-      r`\omega=2\pi f`) +
-    step("מציבים בהיגב של סליל",
-      "ההיגב ההשראתי שווה לתדירות הזוויתית כפול ההשראות בהנרי. לכן כשהתדר עולה גם ההיגב גדל. כאן 20 מיליהנרי הם 0.020 הנרי.",
-      r`X_L=\omega L=2\pi fL`,
-      r`X_L(50\,\mathrm{Hz})\approx6.28\,\Omega`,
-      r`X_L(60\,\mathrm{Hz})\approx7.54\,\Omega`)));
+    [5, r`X_L=2\pi\,f\,L`],
+    [5, coil5]
+  ], card(book + "22 · היגב סליל כיבוי",
+    step("קוראים את שורת המקור",
+      "המתח והזרם בשבר שייכים לסליל הכיבוי שבנוסחאון. כאן ידועים התדר וההשראות, ולכן נשתמש באגף האחרון. מתח הענף במשולש מתחלק בין הנגד לסליל.",
+      coil5) +
+    step("משנים תדר באותו סליל",
+      "מחזור שלם הוא שני פאי רדיאנים. מכפילים בתדר ובהשראות בהנרי. כאן 20 מיליהנרי הם 0.020 הנרי.",
+      r`X_L(50)=2\pi\cdot50\cdot0.020\approx6.28319\ \Omega`,
+      r`X_L(60)=2\pi\cdot60\cdot0.020\approx7.53982\ \Omega`)));
+
+  add([
+    [5, r`\begin{gathered}Z=R+jX_L\\|Z|=\sqrt{R^2+X_L^2}\\\varphi_Z=\tan^{-1}\!\left(\frac{X_L}{R}\right)\end{gathered}`],
+    [5, branch5],
+    [5, r`|I_{ph}|=\frac{400}{8.83227}\approx45.2885\ \mathrm A`]
+  ], card(book + "5, 22 · זרם בצלע של משולש ועכבת נגד וסליל בטור",
+    step("בוחרים את הקשר למתח ולעכבה",
+      "בחיבור משולש מתח הצלע שווה למתח בין שני קווים. נשתמש באגף האחרון. במכנה דרוש גודל העכבה של הצלע כולה.",
+      branch5) +
+    step("מוצאים את הגודל ואת הזווית",
+      "בנגד המתח בכיוון הזרם ובסליל אידאלי הוא מקדים אותו ברבע מחזור. לכן הם ניצבים במשולש העכבה. במצב מעלות לוחצים SHIFT ואז TAN ומקלידים היגב חלקי התנגדות.",
+      r`Z=R+jX_L\qquad |Z|=\sqrt{R^2+X_L^2}`,
+      r`\varphi_Z=\tan^{-1}(X_L/R)`) +
+    step("מחלקים באורך היתר",
+      "התנגדות הנגד קבועה. בתדר הגבוה יותר היגב הסליל גדל, לכן זרם הצלע קטן.",
+      r`|I_{12,50}|\approx\frac{400}{7.78707}\approx51.3672\ \mathrm A`,
+      r`|I_{12,60}|\approx\frac{400}{8.83227}\approx45.2885\ \mathrm A`),impedance));
+
+  add([
+    [5, r`\begin{gathered}I_A=I_{AB}\angle\varphi_{AB}-I_{CA}\angle\varphi_{CA}\\I_{L1}=I_{12}-I_{31}\\|I_{L1}|^2=I_\Delta^2+I_\Delta^2-2I_\Delta^2\cos120^\circ\\|I_{L1}|^2=3I_\Delta^2\\|I_{L1}|=\sqrt3\cdot|I_{12}|\end{gathered}`],
+    [5, r`|I_L|=\sqrt3\cdot45.2885\approx78.44\ \mathrm A`]
+  ], card(book + "5 · סעיף 1.3, הפרש זרמים במשולש",
+    step("מתאימים את כיווני הזרמים לאיור",
+      "המופעים בנוסחאון נקראים A, B, C לפי הסדר. בצומת העליון באיור השאלה, המסומן דווקא B, הזרם מענף 31 נכנס והזרם לענף 12 יוצא. בחיסור משתמשים בזוויות הזרמים אחרי החלוקה בעכבה.",
+      line5,
+      r`I_{L1}+I_{31}=I_{12}\quad\Rightarrow\quad I_{L1}=I_{12}-I_{31}`) +
+    step("מחשבים את גודל ההפרש",
+      "באיזון כל ענף נושא אותו גודל זרם. הזווית בין שני הזרמים 120 מעלות, ולכן משפט הקוסינוסים נותן גורם שלוש בריבוע הגודל.",
+      r`|I_{L1}|^2=I_\Delta^2+I_\Delta^2-2I_\Delta^2\cos120^\circ`,
+      r`|I_{L1}|^2=3I_\Delta^2\quad\Rightarrow\quad |I_{L1}|=\sqrt3 I_\Delta`)));
 
   add([
     ['reform-5', r`I_{\Delta}=\frac{U_L}{Z}=\frac{400}{11.510}=34.7524\ \mathrm A`],
-    ['reform-5', r`I_\Delta=400/13.4079=29.8332\ \mathrm A`],
-    [5, r`Z=R+jX_L`],
-    [5, r`|I_{12}|=\frac{U_{12}}{|Z_{12}|}`],
-    [5, r`|I_{ph}|=\frac{400}{8.83227}\approx45.2885\ \mathrm A`]
+    ['reform-5', r`I_\Delta=400/13.4079=29.8332\ \mathrm A`]
   ], card("חוק אוהם בזרם חילופין · נוסחאון מה״ט, פברואר 2026, עמ׳ 5 ו־22",
     step("מחברים נגד וסליל בטור",
       "בנגד המתח בכיוון הזרם ובסליל אידאלי הוא מקדים אותו ברבע מחזור. לכן כותבים את ההיגב בציר המדומה ומוצאים את הגודל בפיתגורס.",
@@ -662,8 +693,6 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
   add([
     ['reform-5', r`I_{L1}=\sqrt3 I_{\Delta}`],
     ['reform-5', r`I_{L,60}=\sqrt3\frac{400}{13.4079}=51.67\ \mathrm A`],
-    [5, r`|I_{L1}|=\sqrt3\cdot|I_{12}|`],
-    [5, r`|I_L|=\sqrt3\cdot45.2885\approx78.44\ \mathrm A`],
     [6, r`I_{\rm winding}=\frac{I_n}{\sqrt3}`]
   ], card(book + "5 · זרם קו וזרם ענף במשולש מאוזן",
     step("בצומת נפגשים שני זרמי ענפים",
@@ -679,20 +708,35 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
 
   add([
     [5, r`I_{L1}=\frac{U_{12}}{Z_{12}}-\frac{U_{31}}{Z_{31}}`]
-  ], card(book + "3, 5 · מתחי הקו וחוק הזרמים בצומת של משולש",
+  ], card(book + "3, 5 ו־6 · מתחי הקו וחוק הזרמים בצומת של משולש",
     step("קובעים כיוונים לפני החיסור",
       "בצומת הראשון זרם הקו וזרם הענף שמגיע מ־3 נכנסים. הזרם לכיוון 2 יוצא. מעבירים את הזרם שמגיע מ־3 לאגף השני.",
+      line5,
       r`I_{L1}+I_{31}=I_{12}`,
       r`I_{L1}=I_{12}-I_{31}`) +
     step("מחליפים כל זרם במתח חלקי עכבה",
       "מתח קווי הוא הפרש שני מתחי מופע. כשמופע 1 הוא הייחוס, זוויות המופעים לפי הסדר הן אפס, מינוס 120 ופלוס 120 מעלות. מתח הקו מקדים את המופע הראשון בכל זוג ב־30 מעלות. מחסרים את הזרמים כמספרים מרוכבים כדי לשמור גם את הזווית.",
       r`U_{12}=U_{1O}-U_{2O}=400\angle30^\circ`,
       r`U_{31}=U_{3O}-U_{1O}=400\angle150^\circ`,
-      r`I_{L1}=\frac{U_{12}}{Z_{12}}-\frac{U_{31}}{Z_{31}}`)));
+      r`I_{AB}=\frac{U_{AB}\angle30^\circ}{Z_{AB}\angle\varphi_{AB}^\circ}`,
+      r`I_{CA}=\frac{U_{CA}\angle150^\circ}{Z_{CA}\angle\varphi_{CA}^\circ}`,
+      r`I_{L1}=\frac{U_{12}}{Z_{12}}-\frac{U_{31}}{Z_{31}}`) +
+    step("מחסרים רכיב מרכיב לפי עמ׳ 6",
+      "בחילוק הפאזורים מחסרים את זווית העכבה מזווית המתח. לפירוק לרכיבים ביחס לציר המשותף משתמשים בזווית שהתקבלה לכל זרם עם הסימן שלה. גם החלק הממשי השלילי של הזרם השני מחליף סימן בחיסור.",
+      r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,
+      r`I_a=I\cdot\cos\varphi^\circ,\qquad I_r=I\cdot\sin\varphi^\circ`,
+      r`I_{12}\approx51.3672\angle(-23.7917^\circ)\ \mathrm A`,
+      r`I_{31}\approx51.3672\angle96.2083^\circ\ \mathrm A`,
+      r`I_{L1}\approx(47.002-j20.722)-(-5.555+j51.066)`,
+      r`I_{L1}\approx52.557-j71.788\ \mathrm A`)));
 
   add([
-    [5, r`\mathrm{PF}=\cos(\varphi)`]
-  ], card(book + "3, 6 · מקדם הספק של עומס סינוסי",
+    [5, r`\begin{gathered}S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ\\P=|S|\cos\varphi,\qquad Q=|S|\sin\varphi\\\mathrm{PF}=\frac{P}{|S|}=\cos\varphi\end{gathered}`]
+  ], card(book + "6 · נוסחאות כלליות, עמודת ההספקים",
+    step("מבודדים את הקוסינוס",
+      "קוראים את שורת ההספקים. מהשבר הראשון, בכפל בקוסינוס ובחלוקה בגודל ההספק המדומה, מתקבל מקדם ההספק.",
+      power5,
+      r`P=|S|\cdot\cos\varphi\quad\Rightarrow\quad\cos\varphi=\frac{P}{|S|}`) +
     step("מה הזווית מייצגת?",
       "זו הזווית בין המתח לזרם באותו ענף. מחוק אוהם היא שווה לזווית העכבה. במשולש העכבה ההתנגדות היא הניצב ליד הזווית.",
       r`\varphi=\arg Z=\tan^{-1}(X_L/R)`) +
@@ -701,11 +745,12 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`\mathrm{PF}=\frac{P}{|S|}=\cos\varphi=\frac{R}{\sqrt{R^2+X_L^2}}`)));
 
   add([
-    [5, r`I_{2B}=\frac{U_{23}}{Z_{12}+Z_{31}}`],
+    [5, r`\begin{gathered}U_{BC}=U_B-U_C\qquad(\angle-90^\circ)\\U_{23}=V_2-V_3=400\angle-90^\circ\ \mathrm V\\U_{23}=I_{2B}(Z_{12}+Z_{31})\\I_{2B}=\frac{U_{23}}{Z_{12}+Z_{31}}\end{gathered}`],
     [5, r`U_{2B}=I_{2B}\cdotZ_{12}`]
-  ], card("שאלה 5 אחרי פתיחת הקו הראשון · חוק אוהם ומחלק מתח",
+  ], card(book + "3 · מתח שלוב וחוק אוהם אחרי הנתק לפי איור 5",
     step("עוקבים אחרי המסלול דרך B",
       "אחרי הניתוק אין זרם מקו 1 אל B. לכן הזרם שמגיע מ־2 דרך העכבה הראשונה ממשיך דרך השנייה אל 3. שתיהן בטור ועל שתיהן יחד מופעל המתח הקווי.",
+      r`U_{BC}=U_B-U_C\qquad(\angle-90^\circ)`,
       r`U_{23}=I_{2B}(Z_{12}+Z_{31})`,
       r`I_{2B}=\frac{U_{23}}{Z_{12}+Z_{31}}`) +
     step("איזה חלק מהמתח נופל עד B?",
@@ -714,11 +759,11 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`U_{2B}=\frac{400\angle(-90^\circ)}2=-j200\,V`)));
 
   add([
-    [5, r`U_{2O}=\frac{U_L}{\sqrt3}\mathopen{\angle}\underline{\quad -120^\circ\,}`]
+    [5, r`\begin{gathered}U_{line}=\sqrt3\cdot U_{ph}\\U_{ph}=\frac{U_{line}}{\sqrt3}=\frac{400}{\sqrt3}\approx230.94\ \mathrm V\\U_{2O}=U_{ph}\angle-120^\circ\end{gathered}`]
   ], card(book + "3 · מתחי מופע ביחס לנקודת האפס",
     step("עוברים ממתח קווי למופעי",
       "במקור מאוזן המתח בין שני קווים גדול פי שורש שלוש ממתח מופע ביחס לאפס.",
-      r`U_L=\sqrt3 U_{ph}\qquad U_{ph}=\frac{U_L}{\sqrt3}`) +
+      r`U_{line}=\sqrt3\cdot U_{ph}\qquad U_{ph}=\frac{U_{line}}{\sqrt3}`) +
     step("מאיפה מינוס 120 מעלות?",
       "בוחרים במופע הראשון כייחוס בזווית אפס. בסדר המופעים שבפתרון המופע השני מפגר אחריו בשליש מחזור. הניתוק בצד העומס אינו משנה את מתח המקור הזה.",
       r`360^\circ/3=120^\circ`,
@@ -726,7 +771,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
 
   add([
     [5, r`U_{BO}=U_{2O}-U_{2B}`],
-    [5, r`U_{OB}=-U_{BO}`]
+    [5, r`U_{OB}=V_O-V_B=-U_{BO}`]
   ], card("הגדרת הפרש פוטנציאלים · כיווני המתחים בשרטוט של שאלה 5",
     step("קוראים את האותיות לפי הסדר",
       "מתח בין שתי נקודות הוא הפוטנציאל של הראשונה פחות הפוטנציאל של השנייה. כותבים את שני המתחים הידועים מאותה נקודת התחלה.",
@@ -735,23 +780,33 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       "הסוגריים משנים את סימן האיבר האחרון. אם הופכים את סדר המדידה גם סימן התוצאה מתהפך.",
       r`U_{2O}-U_{2B}=(V_2-V_O)-(V_2-V_B)`,
       r`U_{BO}=V_B-V_O=U_{2O}-U_{2B}`,
-      r`U_{OB}=V_O-V_B=-U_{BO}`)));
+      r`U_{OB}=V_O-V_B=-U_{BO}`) +
+    step("בודקים בדרך נוספת בעזרת חוק הזרמים",
+      "בוחרים את שני הזרמים כיוצאים מהצומת B שאינה מקבלת זרם מקו 1. כופלים בעכבה המשותפת ומחלקים בשתיים. מתחי המופעים השני והשלישי מעמ׳ 3 סימטריים ביחס לציר הממשי.",
+      r`\frac{V_B-V_2}{Z_{12}}+\frac{V_B-V_3}{Z_{31}}=0`,
+      r`Z_{12}=Z_{31}\quad\Rightarrow\quad 2V_B=V_2+V_3`,
+      r`V_B\approx\frac{(-115.47-j200)+(-115.47+j200)}{2}`,
+      r`U_{OB}=0-V_B\approx115.47\angle0^\circ\ \mathrm V`)));
 
   add([
+    [5, maxCurrent],
+    [5, r`\begin{gathered}\Delta P=3\cdot\rho\cdot\sum_1^n\frac{I_i^2\cdot l_i}{A_i}\\\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}\end{gathered}`],
     [5, r`I_{L,\Delta}=I_{L,Y}`],
     [5, r`\Delta P_{\Delta}=\Delta P_Y`]
-  ], card(book + "3–5, 9 · השוואה בהספק פעיל, מתח קווי ומקדם הספק שווים",
+  ], card(book + "20, 10 ו־9 · השוואת חיבור משולש וכוכב באותו קו הזנה",
     step("מה קובע את זרם הקו?",
-      "במערכת מאוזנת שלושת הנתונים שבשבר זהים בשני החיבורים לפי תנאי ההשוואה. לכן גם זרם הקו זהה.",
+      "השאלה קובעת הספק פעיל קבוע. מניחים גם מתח קווי ומקדם הספק שווים. נשתמש בשבר הראשון משורת הזרם המרבי בעמ׳ 20 לכל אחת מנקודות העבודה המאוזנות.",
+      maxCurrent,
       r`I_L=\frac{P}{\sqrt3 U_L\cos\varphi}`,
       r`I_{L,\Delta}=I_{L,Y}`) +
     step("מה קובע את החימום בקו?",
       "אותו זרם עובר באותם מוליכי הזנה. לכן הפסדי הקו שווים. החלפת חיבור של אותן עכבות באותו מתח משנה את ההספק, ולכן אינה מקיימת את תנאי ההשוואה.",
-      r`\Delta P=3I_L^2R_{\rm line}`,
+      r`\Delta P=3\cdot\rho\cdot\sum_1^n\frac{I_i^2\cdot l_i}{A_i}`,
+      r`n=1,\quad I=I_L,\quad R=\frac{\rho\cdot l}{A}`,
+      r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,
       r`\Delta P_\Delta=\Delta P_Y`)));
 
   add([
-    [5, r`\Delta P_{\rm line}=3 I_L^2 R_{\rm line}`],
     [6, r`\Delta P=3I^2R`]
   ], card(book + "9 · הפסדי הספק בקו תלת־מופעי מאוזן",
     step("מתחילים במוליך אחד",
