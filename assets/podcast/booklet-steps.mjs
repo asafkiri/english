@@ -662,9 +662,9 @@ link(reform25+9,'loss two equal below above',24,losses25,'הנוסחה לשנא�
 // Spring B 2025 · 90624
 const regular25="2025-spring-b-";
 link(regular25+1,'phase',3,phase25,'בחיבור כוכב מחלקים את שני האגפים בשורש שלוש לקבלת המתח המופעי.')
-link(regular25+1,'power convert calc amps calcHouse fullI',20,current,'בזרם קווי מציבים הספק תלת־מופעי כולל ומתח בין מופעים. בוחרים באגף המתאים לנתון.')
+link(regular25+1,'power convert calc amps balanced calcHouse home fullCalc fullI',20,current,'להספק פעיל משתמשים בשבר עם הקוסינוס.')
 link(regular25+1,'time',14,thermal25,'קשר תרמי בפרק פסי צבירה. בכבל בודקים גם את הוראות תקנה 10, עמ׳ 375–376.')
-link(regular25+1,'formula inverse value check fix',11,earth25,'המכנה הוא עכבת לולאת התקלה כולה. בידוד העכבה מחייב כפל במכנה וחלוקה בזרם.')
+link(regular25+1,'formula inverse nominal value word check fix',11,earth25,'המכנה כולל את מסלול ההלוך והחזרה.')
 link(regular25+2,'a trig sa phi qa sb negative pb pc pd',6,angle25,'הציר הממשי הוא ההספק הפעיל. הציר המדומה הוא ההספק העיוור עם סימנו.')
 link(regular25+2,'sc kva',20,current,'בזרם קווי מציבים הספק תלת־מופעי כולל ומתח בין מופעים. בוחרים באגף המתאים לנתון.')
 link(regular25+2,'rule weights explain active oa react',8,lengths25,'מוסיפים איבר לצרכן הרביעי וקטע נוסף במכנה. בהנחת מתח אחיד, אותם משקלים חלים על ההספק המרוכב.')

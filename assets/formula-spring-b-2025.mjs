@@ -59,7 +59,6 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
   ], voltageDrop('2025-spring-b-2'));
 
   add([
-    [1, r`I_B=\frac{P}{\sqrt3\,U_L\,\cos\varphi}`],
     [5, r`I_L=\frac{P}{\sqrt3\cdotU_L\cdot\cos\varphi}`],
     [6, r`I_n=\frac{P_1}{\sqrt3\cdotU_n\cdot\cos\varphi}`]
   ], card(book + "3, 6 · הספק פעיל במערכת תלת־מופעית מאוזנת",
@@ -72,8 +71,69 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`P=\sqrt3\,U_L I_L\cos\varphi`,
       r`I_L=\frac{P}{\sqrt3\,U_L\cos\varphi}`)));
 
+  const maxCurrent = r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`;
+  const chargeSource = book + "20 · זרם מרבי ברשת תלת־מופעית";
+  const balanced = step("באיזה שבר משתמשים?",
+    "כשנתון הספק פעיל בוואט מציבים בשבר הראשון עם מקדם ההספק. השבר השני מיועד להספק מדומה בוולט־אמפר. בשניהם מציבים מתח קווי של 400 וולט בהנחת איזון.",
+    maxCurrent);
   add([
-    [1, r`I_{z,\min}=\frac{I_n}{C_2\cdot C_3}`]
+    [1, maxCurrent]
+  ], card(chargeSource, balanced +
+    step("איזה עומס מחשבים?",
+      "במעגל העמדה מחשבים את זרם העבודה בטעינה מלאה. בבדיקת החיבור הראשי משתמשים בסכום הביקושים של כל הבית מטבלה א׳.",
+      r`P_{\rm EV}=22\cdot1000=22000\ \mathrm W`,
+      r`P_{\rm house}=23.15\cdot1000=23150\ \mathrm W`)));
+
+  add([
+    [1, r`I_B=\frac{22000}{\sqrt3\cdot400\cdot0.95}\approx 33.43\ \mathrm A`]
+  ], card(chargeSource, balanced +
+    step("מציבים את ההספק המלא של העמדה",
+      "הכבל צריך לשאת את כל הספק העמדה. ממירים מקילוואט לוואט ומחלקים במכפלה שבמכנה.",
+      r`22\cdot1000=22000\ \mathrm W`,
+      r`I_B=\frac{22000}{\sqrt3\cdot400\cdot0.95}\approx 33.43\ \mathrm A`)));
+
+  add([
+    [1, r`I_B=\frac{23150}{\sqrt3\cdot400\cdot0.95}\approx 35.17\ \mathrm A`]
+  ], card(chargeSource, balanced +
+    step("בודקים את הביקוש לפי הטבלה",
+      "יתר הצרכנים תורמים 18.75 קילוואט. מוסיפים את חלקה של העמדה לפי מקדם ההתלכדות. משווים את הזרם ל־40 אמפר למופע.",
+      r`18.75+22\cdot0.2=23.15\ \mathrm{kW}`,
+      r`I_B=\frac{23150}{\sqrt3\cdot400\cdot0.95}\approx 35.17\ \mathrm A`)));
+
+  add([
+    [1, r`\begin{gathered}P_{\rm full}=23.15-4.4+22\\{}=40.75\ \mathrm{kW}\end{gathered}`]
+  ], card("טבלה א׳ בשאלה · תרחיש טעינה מלאה",
+    step("מה כבר נכלל בסכום?",
+      "בסכום שחושב עם המקדמים נכלל חלק מההספק של העמדה. מפחיתים אותו תחילה.",
+      r`23.15-22\cdot0.2=18.75\ \mathrm{kW}`) +
+    step("מוסיפים את מלוא ההספק",
+      "יתר הצרכנים נשארים באותו ביקוש. כך הספק העמדה נספר פעם אחת.",
+      r`18.75+22=40.75\ \mathrm{kW}`)));
+
+  add([
+    [1, r`\begin{gathered}I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}\\I_{\rm full}=\frac{40750}{\sqrt3\cdot400\cdot0.95}\\{}\approx61.91\ \mathrm A\end{gathered}`]
+  ], card(chargeSource, balanced +
+    step("משווים באותו מתח ובאותו מקדם הספק",
+      "בטבלה די בחיבור הקיים בהנחת איזון. בתרחיש הנוסף של טעינה מלאה באותו ביקוש של יתר הבית, הזרם גבוה מדירוג החיבור.",
+      r`40.75\cdot1000=40750\ \mathrm W`,
+      r`I_{\rm full}=\frac{40750}{\sqrt3\cdot400\cdot0.95}\approx61.91\ \mathrm A`)));
+
+  add([
+    [1, r`\begin{gathered}I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}\\Z_s=|Z_L+Z_E|\\I_{\rm lim}\cdot Z_{\rm lim}=U_{ph}\\Z_{\rm lim}=\frac{U_{ph}}{I_{\rm lim}}\end{gathered}`],
+    [1, r`Z_{\rm lim}\approx\frac{230}{200}=1.15\ \Omega`]
+  ], card(book+"11 · קצר חד־מופעי לאדמה · איור 1 בשאלה",
+    step("מזהים את הלולאה",
+      "במונה מתח המופע. במכנה סכום עכבות המופע והחזרה. להשוואה עם גודל הזרם באיור משתמשים בגודל של סכום העכבות.",
+      r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,
+      r`Z_s=|Z_L+Z_E|`) +
+    step("מבודדים את העכבה בגבול",
+      "כופלים בעכבה ומחלקים בזרם. מציבים את מתח המופע מהטבלה וכ־200 אמפר מקריאת האיור. עכבה קטנה יותר תגדיל את הזרם אל אזור החפיפה.",
+      r`I_{\rm lim}\cdot Z_{\rm lim}=U_{ph}`,
+      r`Z_{\rm lim}=\frac{U_{ph}}{I_{\rm lim}}\approx\frac{230}{200}=1.15\ \Omega`)));
+
+  add([
+    [1, r`\begin{gathered}I_z^\prime=I_z\cdot C_2\cdot C_3\\I_n\le I_z^\prime\\I_{z,\min}=\frac{I_n}{C_2\cdot C_3}\end{gathered}`],
+    [1, r`I_{z,\min}=\frac{40}{0.91\cdot 1}\approx43.96\ \mathrm A`]
   ], card(rules + " · טבלאות 2 ו־3 בעמ׳ 381",
     step("מתקנים את הזרם מהטבלה",
       "לכבל יחיד באדמה כופלים את זרם הטבלה בשני מקדמים. בטבלה 2 בשורת 40 מעלות ובעמודת בידוד 90 מעלות מתקבל 0.91. בטבלה 3 מחפשים בשורה העליונה את הערך <bdi>2.5 K·m/W</bdi> להתנגדות התרמית הסגולית של הקרקע. מתחתיו קוראים מקדם 1. האותיות של מקדמי התיקון ליד כותרות הטבלאות נוספו בכתב יד.",
@@ -85,8 +145,9 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`I_{z,\min}=\frac{40}{0.91\cdot1}\approx43.96\,A`)));
 
   add([
-    [1, r`I_B\le I_n\le I_z^{\prime}`]
-  ], card(rules + " · תנאי ראשון",
+    [1, r`I_B\le I_n\le I_z^{\prime}`],
+    [1, r`33.43\le40\le51.87\ \mathrm A`]
+  ], card(rules + " · תקנה 6(א)(1), עמ׳ 372",
     step("מה בודקים משני הצדדים?",
       "זרם העבודה צריך להתאים למא״ז. גם הזרם הנקוב של המא״ז צריך להתאים לכבל אחרי תיקון תנאי ההתקנה.",
       r`I_B\le I_n\qquad I_n\le I'_z`) +
@@ -96,8 +157,9 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`33.43\le40\le51.87`)));
 
   add([
-    [1, r`I_2=1.45I_n\le1.45 I_z^\prime`]
-  ], card(rules + " · תנאי שני וטבלת זרם הבדיקה",
+    [1, r`\begin{gathered}I_2\le1.45\cdot I_z^\prime\\I_2=1.45\cdot I_n\end{gathered}`],
+    [1, r`\begin{gathered}I_2=1.45\cdot40=58\ \mathrm A\\1.45\cdot51.87\approx75.21\ \mathrm A\\58\le75.21\ \mathrm A\end{gathered}`]
+  ], card(rules + " · תקנה 6(א)(2) וטבלת זרם הבדיקה בעמ׳ 372–373",
     step("למה מופיע אותו מספר פעמיים?",
       "עבור האגף השמאלי קוראים בשורת מא״ז בטבלה בעמ׳ 373 את המכפיל של הזרם הנקוב. בצד ימין תקנה 6(א)(2) קובעת את הגבול לפי הזרם המותר המתוקן בכבל.",
       r`I_2=1.45I_n`,
@@ -108,7 +170,8 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`58\le75.21`)));
 
   add([
-    [1, r`A_{PE}=A_{ph}`]
+    [1, r`A_{PE}=A_{ph}`],
+    [1, r`A_{PE}=10\ \mathrm{mm^2}`]
   ], card("תקנות החשמל (הארקות ואמצעי הגנה בפני חישמול במתח עד 1000 וולט), תקנה 25(ד), עמ׳ 130",
     step("בוחרים שורה לפי חתך המופע",
       "מוליך ההגנה נמצא באותו כבל ושני המוליכים מנחושת. בעמודה הימנית של הטבלה בוחרים בשורת נחושת מ־1.5 עד 16 ממ״ר כולל.",
@@ -118,8 +181,7 @@ export function springBProofs({key, book, rules, card, step, phase, current, per
       r`A_{PE,\min}=A_{ph}=10\,\mathrm{mm^2}`)));
 
   add([
-    ['reform-1', r`I_k=\frac{U_{ph}}{Z_s}\quad\Rightarrow\quad Z_s=\frac{U_{ph}}{I_k}`],
-    [1, r`Z_{\rm lim}=\frac{U_{ph}}{I_{\rm lim}}`]
+    ['reform-1', r`I_k=\frac{U_{ph}}{Z_s}\quad\Rightarrow\quad Z_s=\frac{U_{ph}}{I_k}`]
   ], card("חוק אוהם · איור 1 בשאלה · קריאה מקורבת של גבול הסלקטיביות",
     step("איזה מתח דוחף את זרם התקלה?",
       "בתקלה בין מופע לגוף משתמשים במתח המופע. מחלקים אותו בגודל עכבת לולאת התקלה.",
