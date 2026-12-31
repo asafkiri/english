@@ -152,18 +152,28 @@ test('90624 B6 · keep K1 closed during the gap, trace the two ranges on the act
  assert.match(at(869)[2],/אי אפשר להבטיח/);
  assert.match(at(942)[3],/כושר ההפסקה/);
 });
-test('90624 B7 · measuring transformers and resistor branch are shown in context',()=>{
- const {before,diagram}=tracks.get(7);
- before(1277,/3\.33 A/);
- assert.match(diagram(735),/200 \/ 5/);
- assert.match(diagram(735),/750 \/ 5/);
- for(const t of [1180,1191,1196,1201]){
+test('90624 B7 · results follow the edited narration, including after a seek',()=>{
+ const {at,before,diagram}=tracks.get(7);
+ for(const [t,pattern] of [
+  [512.65,/157\.46/],[531.35,/721\.69/],[595.6,/3\.94/],[604.95,/4\.81/],
+  [776.08,/4156\.92/],[857.42,/0\.576/],[966.07,/41\.56/],[972.26,/42\s*Ω/],
+  [980.75,/98\.97/],[1082.55,/3\.30/],[1092.73,/3\.33/]
+ ])before(t,pattern);
+ assert.match(diagram(577),/200 \/ 5 A/);
+ assert.match(diagram(577),/750 \/ 5 A/);
+ assert.equal(at(706)[1],'risk');
+ assert.equal(at(709)[1],'damage');
+ for(const t of [858,865,875])assert.match(diagram(t,true),/0\.576 Ω/);
+ for(const t of [982,1010,1020]){
   const svg=diagram(t,true);
-  assert.doesNotMatch(svg,/נקודת אפס מבודדת/);
   assert.match(svg,/R = 42 Ω/);
   assert.match(svg,/98\.97 A/);
  }
- assert.match(diagram(1197),/קיבול הכבלים/);
+ assert.match(diagram(1010),/קיבול הכבלים/);
+ assert.match(diagram(1056),/רק זרם ענף הנגד/);
+ assert.match(diagram(1084),/3\.30 A/);
+ assert.match(diagram(1095),/3\.33 A/);
+ assert.equal(at(1176)[1],'review');
 });
 test('90624 B9 · stay on panel 1 through reactive power, then compare the other panels',()=>{
  const {at,diagram,before}=tracks.get(9);
