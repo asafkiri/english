@@ -113,7 +113,6 @@ const captions={
  pathB:'A  →  TR1  →  B',
  prospective:'זרם הקצר הצפוי שונה מזרם העבודה',
  limit:'כל הזרם אל הקצר עובר במשרן',
- micro:'המשרן בטור בענף העליון בלבד',
  verify:'A  →  TR1  →  L  →  B',
  tieOpen:'כשהקישור פתוח אין דרכו זרם',
  shut:'בודקים מה קורה בסגירת הקישור',
@@ -157,10 +156,17 @@ function caption(id){
 }
 
 export function network(t,id){
+ // Keep the winding legible beside the two-line conversion and its quiz.
+ if(id==='micro'){
+  const winding='M42 228H160'+'a50 74 0 0 1 100 0'.repeat(4)+'H678';
+  return text(360,96,'50 Hz',pale,86)
+   +track(winding,t,gold,true,15)+dot(42,228,sky,16)+dot(678,228,sky,16)
+   +text(360,376,'34.83 µH',mint,104);
+ }
  const teaser=inSet(id,'intro puzzle');
  const coil=!inSet(id,'generators equipment analogy atA upstream down pathB prospective');
  const faultA=inSet(id,'atA upstream'),reverse=inSet(id,'reverse reverseBackup');
- const single=inSet(id,'pathB prospective limit micro verify');
+ const single=inSet(id,'pathB prospective limit verify');
  const backup=inSet(id,'outage reserve fullBackup backupCalc backupValue backupRating minimum');
  const lowerOff=id==='reverseBackup';
  const normal=inSet(id,'generators equipment analogy down tieOpen ordinary outage reserve');
@@ -172,7 +178,7 @@ export function network(t,id){
  // A power-flow arrow across Q1 is possible only after contact closure.
  const direction=closed&&(short||id==='reserve')?(reverse?-1:1):0;
  const common=inSet(id,'generators analogy common combine shared answer once');
- const high=inSet(id,'down pathB limit micro verify firstBranch local ordinary');
+ const high=inSet(id,'down pathB limit verify firstBranch local ordinary');
  const low=inSet(id,'secondBranch remote divider');
  const focus=inSet(id,'question bridge crossing remote current backupValue backupRating');
  const title=id==='backupRating'?'כושר ניתוק ב־400 וולט · גיבוי':
