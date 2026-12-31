@@ -22,9 +22,29 @@ async function lesson(n){
 
 test('90624 B1 · keep the cross section in square millimetres during heating',async()=>{
  const {at,expect}=await lesson(1);
- expect(471,[/10 mm²/,/מילימטרים רבועים/]);
- assert.match(at(471)[2],/תיקון לקריינות/);
- assert.match(at(461)[4],/I_K\^2/);
+ for(const t of [389.5,400,408])expect(t,[/10 mm²/,/מילימטרים רבועים/]);
+ assert.equal(at(389.5)[4],'9');
+ assert.match(at(384)[5].detail,/25\(ד\).*130/);
+ assert.equal(at(408)[5],'14');
+ assert.match(at(408)[3],/זמן הניתוק/);
+});
+
+test('90624 B1 · limit on current, separate disconnection check and complete fault loops',async()=>{
+ const {at,expect}=await lesson(1);
+ const {draw,rows}=await import('../assets/podcast/b25/q1.mjs');
+ assert.doesNotMatch(JSON.stringify(rows),/תיקון לקריינות|סנטימטר/);
+ for(const [t,id] of [[185.8,'calc'],[264.9,'temp'],[272,'soil'],[356,'trip'],[365,'verify'],[426,'other'],[437,'ev'],[552,'curves'],[559,'fuse'],[568,'trace'],[581,'limit'],[600,'inverse'],[614,'value'],[653,'fix'],[658,'separate'],[664,'e'],[693,'pen'],[702,'return'],[730,'tt'],[739,'soilReturn'],[748,'safe']]){
+  assert.equal(at(t)[1],id,t+' s');
+ }
+ assert.match(draw('limit',60,['scan.webp']),/href="scan\.webp"/);
+ assert.equal(at(614)[4],'15');
+ assert.match(at(653)[4],/lesssim200.*gtrsim1\.15/);
+ assert.match(at(658)[5].detail,/42.*137/);
+ expect(710,[/TN-C-S/,/PEN/,/איפוס/,/מכונת כביסה/]);
+ expect(740,[/TT/,/אלקטרודות/,/אין גישור|קרקע/],/PEN/);
+ assert.match(draw('return',60,[]),/M73 229V217[^"]+H550H608[^"]+H554H350V229H73"/);
+ assert.match(draw('soilReturn',60,[]),/M73 229V217[^"]+H550H608[^"]+H554H350V337Q211 376 73 337V229"/);
+ expect(748,[/לא פותחים לוח/,/TT/,/TN-C-S/]);
 });
 
 test('90624 B2 · full length and opposite length belong to different calculations',async()=>{

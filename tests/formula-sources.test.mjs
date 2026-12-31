@@ -131,7 +131,7 @@ for (const [year, paperName, counts, examples] of [
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
   [2025,'summer-a',[26,20,10,40,25,35,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
-  [2025,'spring-b',[7,36,27,71,19,13,9,18,20],
+  [2025,'spring-b',[16,36,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
     'החלוקה בשלוש','יחס שנאי הזרם','החזקה השלישית','נקודת המעבר']],
   [2025,'spring-b-reform',[16,31,34,71,31,45,18,19,35],
@@ -214,6 +214,36 @@ test('spring B 2025 reform Q7 keeps the CT limit separate from the example with 
   assert.ok(lines[17].includes(r.toFixed(5)));
   assert.ok(lines[19].includes(current.toFixed(2)));
   for(const primary of [400,current])assert.ok(q.solution.includes((primary*5/500).toFixed(2)+' A'));
+});
+
+test('spring B 2025 Q1 separates the charger, diversified demand, full charging and the graphical limit',async()=>{
+  const id='2025-spring-b-1';
+  const [q]=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-b.json',import.meta.url)));
+  const lines=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(q.number,1);
+  assert.equal(lines.length,16);
+  for(const line of lines)assert.ok(formulaHelp(line,id),line);
+  const balanced=raw`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`;
+  for(const i of [0,10,13])assert.ok(lines[i].includes(balanced));
+  const amps=kw=>1000*kw/(Math.sqrt(3)*400*.95);
+  const base=3+3+2+5+15*2.5*.1+10*.2, demand=base+22*.2, full=base+22;
+  assert.ok(amps(22)>32 && amps(22)<40 && 43*.91<40 && 40<57*.91);
+  for(const [i,value] of [[1,amps(22)],[3,40/.91],[5,57*.91],[7,1.45*57*.91],
+      [11,amps(demand)],[12,full],[13,amps(full)],[15,230/200]])assert.ok(lines[i].includes(value.toFixed(2)),lines[i]);
+  assert.ok(amps(demand)<40 && amps(full)>40);
+  assert.ok(lines[14].includes(raw`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`));
+  assert.match(q.solution,/העכבה גדולה מכ־1\.15 אוהם/);
+  assert.match(q.solution,/איור 1 בעמ׳ 151 לאיור 2 בעמ׳ 152/);
+  const {guideFor}=await import('../assets/number-sources.mjs');
+  const {cards,resolve}=guideFor(id);
+  assert.equal(resolve('40',0,{text:'40°C'}),'soil');
+  assert.equal(resolve('40',0),'trip');
+  assert.equal(resolve('40',2),'main');
+  assert.equal(resolve(amps(demand).toFixed(2),2),'house');
+  assert.equal(resolve(amps(full).toFixed(2),2),'full');
+  assert.match(cards.full.source,/עמ׳ 20/);
+  assert.match(cards.limit.source,/עמ׳ 11/);
+  assert.ok(cards.phase.crop);
 });
 
 test('spring B 2025 reform Q9 keeps both grid references, one bank feeder and the total switching load distinct',async()=>{

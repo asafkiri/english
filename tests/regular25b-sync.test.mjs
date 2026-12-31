@@ -20,14 +20,22 @@ for(const n of [1,2,3,4,5,6,7,9]){
 }
 test('90624 B1 · breaker choice precedes comparison of corrected cable ratings',()=>{
  const {before,diagram}=tracks.get(1);
- before(378.3,/39\.13/);
- before(395.5,/51\.87/);
- before(594.2,/61\.91/);
- assert.doesNotMatch(diagram(236,true),/51\.87/);
- assert.match(diagram(247),/32 A/);
- assert.match(diagram(252),/40 A/);
- assert.match(diagram(380),/39\.13 A/);
- assert.match(diagram(396),/51\.87 A/);
+ before(58.9,/4\.4(?!\d)/);
+ before(203.7,/33\.43/);
+ before(294.1,/43\.96/);
+ before(445.8,/23\.15/);
+ before(469.75,/35\.17/);
+ before(511,/40\.75/);
+ before(580.1,/200\s*A/);
+ before(613.15,/1\.15/);
+ before(326.95,/39\.13/);
+ before(344.1,/51\.87/);
+ before(518.78,/61\.91/);
+ assert.doesNotMatch(diagram(202,true),/51\.87/);
+ assert.match(diagram(211),/32 A/);
+ assert.match(diagram(215),/40 A/);
+ assert.match(diagram(328),/39\.13 A/);
+ assert.match(diagram(345),/51\.87 A/);
 });
 test('90624 B2 · convert reactance units, then add drops before the voltage at C',()=>{
  const {before,diagram}=tracks.get(2);

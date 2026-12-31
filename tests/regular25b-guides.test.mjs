@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-b.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[939.410,1052.282,1448.972,915.701,904.859,1054.697,1384.931,1079.171,881.801];
+const durations=[823.985,1052.282,1448.972,915.701,904.859,1054.697,1384.931,1079.171,881.801];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-b-'+n;
  const track=await import('../assets/podcast/b25/'+name+'.mjs');
