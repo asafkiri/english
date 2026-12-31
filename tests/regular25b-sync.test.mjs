@@ -92,17 +92,31 @@ test('90624 B4 · audible and visual alarm with supply maintained',()=>{
 });
 test('90624 B5 · impedance triangle at 50 Hz before the current vectors',()=>{
  const {before,diagram}=tracks.get(5);
- before(263.8,/7\.78707/);
- for(const t of [242,252,264.5]){
+ before(231.65,/7\.78707/);
+ for(const t of [216,225,233]){
   const svg=diagram(t,true);
   assert.match(svg,/R = 4\.6/);
   assert.match(svg,/6\.28319/);
   assert.match(svg,/\|Z\|/);
   assert.doesNotMatch(svg,/120°|7\.53982/);
  }
- assert.match(diagram(264.5),/7\.78707/);
- assert.match(diagram(269),/53\.7917°/);
- assert.match(diagram(680),/7\.53982/);
+ assert.match(diagram(233),/7\.78707/);
+ assert.match(diagram(251),/53\.7917°/);
+ assert.match(diagram(640),/7\.53982/);
+});
+test('90624 B5 · the disconnected line and the direction of OB survive seeking',()=>{
+ const {before,diagram,at}=tracks.get(5);
+ before(551.2,/115\.47|תיקון לקריינות|120 וולט/);
+ assert.match(diagram(22,true),/מתח מסוכן/);
+ assert.match(diagram(500,true),/I₁ = 0/);
+ assert.match(diagram(563,true),/VB = −115\.47 V/);
+ assert.match(at(574)[4],/U_\{OB\}=V_O-V_B/);
+ before(586.15,/\+115\.47/);
+ assert.match(diagram(587,true),/UOB = \+115\.47 V/);
+ assert.doesNotMatch(diagram(584,true),/\+115\.47/);
+ assert.match(diagram(836,true),/UOB = \+115\.47 V/);
+ before(646.85,/0\.5208/);
+ before(690.05,/78\.44/);
 });
 test('90624 B6 · direct and star starting line currents are distinct from winding current',()=>{
  const {diagram,before}=tracks.get(6);

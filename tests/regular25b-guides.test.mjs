@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-b.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[823.985,949.208,1448.972,915.701,904.859,1054.697,1384.931,1079.171,881.801];
+const durations=[823.985,949.208,1448.972,915.701,838.301,1054.697,1384.931,1079.171,881.801];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-b-'+n;
  const track=await import('../assets/podcast/b25/'+name+'.mjs');
@@ -123,4 +123,27 @@ test('Regular B4 · two alternative feeds, PE continuity and three distinct dela
  assert.match(draw('brief',2,[]),/0\.6 s/);
  assert.match(draw('wait',2,[]),/0\.2 – 1 s/);
  assert.match(draw('backTime',2,[]),/120 – 240 s/);
+});
+test('Regular B5 · edited recording, original formula pages and full precision results',async()=>{
+ const {rows}=await import('../assets/podcast/b25/q5.mjs');
+ const {number,solution}=bank[4],id='2025-spring-b-'+number;
+ assert.equal(catalog.examLessons.find(item=>item.id===id).revision,2);
+ for(const [t,key] of [[115,'a'],[410,'b'],[480,'c'],[604,'d'],[694,'e'],[789,'summary'],[837,'answerValue']])
+  assert.equal(rows.findLast(([start])=>start<=t)[1],key);
+ for(const [key,page] of Object.entries({xl:22,fractions:5,components:6,phaseLaw:3,current:20,loss:10,heat:9}))
+  assert.equal(bookletStep(id,key).page,page,key);
+ assert.match(bookletStep(id,'xl').tex,/U_\{ph\}.*I_L.*omega.*2\\pi/);
+ assert.match(bookletStep(id,'fractions').tex,/I_\{AB\}.*30.*I_\{CA\}.*150/);
+ assert.match(bookletStep(id,'current').tex,/P_\{\\max\}.*cos.*S_\{\\max\}/);
+ assert.match(bookletStep(id,'loss').tex,/3.*rho.*sum.*I_i\^2.*l_i.*A_i/);
+ const U=400,R=4.6,L=.020,phase=U/Math.sqrt(3);
+ for(const [f,amps,pf] of [[50,'88.97','0.5907'],[60,'78.44','0.5208']]){
+  const Z=Math.hypot(R,2*Math.PI*f*L);
+  assert.equal((Math.sqrt(3)*U/Z).toFixed(2),amps);
+  assert.equal((R/Z).toFixed(4),pf);
+  for(const value of [amps,pf])assert.ok(solution.includes(value),value);
+ }
+ const VB=phase*(Math.cos(2*Math.PI/3)+Math.cos(-2*Math.PI/3))/2;
+ assert.equal((0-VB).toFixed(2),'115.47');
+ assert.match(solution,/U_\{OB\}.*V_O-V_B.*115\.47/);
 });

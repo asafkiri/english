@@ -80,11 +80,11 @@ test('90624 B4 · the primary protection and continuous PE are visible when desc
 
 test('90624 B5 · reference, branch angle and line losses have distinct drawings',async()=>{
  const {expect}=await lesson(5);
- expect(110,[/U₁O ∠ 0°/],/UOB/);
- expect(462,[/משולש ההספקים/,/φ/],/120°/);
- expect(492,[/U₁₂ ∠ 30°/,/I₁₂ ∠ −23\.7917°/,/53\.7917°/],/120°/);
- for(const t of [764,779,785])expect(t,[/משולש/,/כוכב/],/1 ×|יחס הפסדים/);
- expect(788,[/1 ×/,/יחס הפסדים/]);
+ expect(91,[/U₁O ∠ 0°/],/UOB/);
+ expect(425,[/משולש ההספקים/,/φ/],/120°/);
+ expect(456,[/U₁₂ ∠ 30°/,/I₁₂ ∠ −23\.7917°/,/53\.7917°/],/120°/);
+ for(const t of [719.5,728,736])expect(t,[/משולש/,/כוכב/],/1 ×|יחס הפסדים/);
+ expect(742,[/1 ×/,/יחס הפסדים/]);
 });
 
 test('90624 B6 · separate the line and winding values from protection and starting',async()=>{
