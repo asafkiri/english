@@ -2,7 +2,7 @@ import { springB21Guide } from './number-sources/spring-b-2021.mjs?v=shok21';
 import { summerA18Guide } from './number-sources/summer-a-2018.mjs?v=mahat13';
 import { summerAGuide } from './number-sources/summer-a-2025.mjs?v=a25';
 import { springBGuide } from './number-sources/spring-b-2025.mjs?v=ct7b';
-import { springGuide } from './number-sources/spring-2025.mjs?v=earth7';
+import { springGuide } from './number-sources/spring-2025.mjs?v=court8';
 
 // Both versions use the same circuit. Keep each edition's displayed precision
 // while retaining the intermediate values needed to reproduce its results.

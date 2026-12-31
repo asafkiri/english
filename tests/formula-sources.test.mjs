@@ -117,7 +117,7 @@ for (const [year, paperName, counts, examples] of [
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
   [2025,'spring-a-reform',[9,44,38,35,37,65,29,34,27],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מילמן','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
-  [2025,'spring-a',[12,49,33,35,30,45,40,29,21],
+  [2025,'spring-a',[12,49,33,35,30,45,40,56,21],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
   [2026,'summer-b',[75,54,143,118,91,82,11,14],
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
@@ -2016,4 +2016,37 @@ test('90624 spring A Q7 distinguishes healthy-phase, fault and residual currents
     assert.ok(solution.includes('data-view="'+view+'"'));
     assert.ok(solution.includes('data-layer="'+view+'"'));
   }
+});
+
+test('90624 Spring A Q8 starts each calculation with its booklet row and checks both overload limits',()=>{
+  const id='2025-spring-a-8';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)))[7];
+  const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1].replaceAll('&lt;','<'));
+  assert.equal(rows.length,56);
+  for(const [i,page,line] of [
+    [0,19,raw`I_{\alpha\mathrm{o}}=\frac{\phi}{\omega}`],
+    [5,19,raw`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`],
+    [21,19,raw`\eta_E=\frac{\phi}{P}`],
+    [26,6,raw`\Delta U_\%=\frac{\Delta U}{U}\cdot100`],
+    [28,7,raw`\Delta U_\%=\Delta U_{a\%}+\Delta U_{r\%}`],
+    [29,7,raw`\Delta U_{r\%}=\frac{2\cdot X_0}{10\cdot U_n^2}\sum_{1}^{n}Q_i\cdot l_i`],
+    [32,7,raw`A=\frac{200\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i`],
+    [43,3,raw`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`],
+    [50,7,raw`\Delta U_{a\%}=\frac{200\cdot\rho}{A\cdot U_n^2}\sum_{1}^{n}P_i\cdot l_i`]
+  ]){
+    assert.equal(rows[i],line);
+    assert.ok(formulaHelp(line,id).includes('פברואר 2026, עמ׳ '+page));
+  }
+  assert.equal(rows[16],rows[5]);
+  assert.equal(rows[49],rows[28]);
+  assert.ok(rows[31].includes(raw`\Delta U_{a\%}=\Delta U_\%-\Delta U_{r\%}`));
+  assert.match(formulaHelp(rows[37],id),/9\(א\).*180/);
+  assert.match(formulaHelp(rows[40],id),/70\.6.*387/);
+  assert.match(formulaHelp(rows[45],id),/6\(ו\).*374/);
+  assert.match(formulaHelp(rows[55],id),/34\(א\)\(1\)\(א\).*230.*231/);
+  assert.equal(rows[45],raw`I_n\le10\ \mathrm A`);
+  assert.ok(rows[47].includes(raw`0.87\le6\le17.4`));
+  assert.ok(rows[48].includes(raw`8.70\le25.23`));
+  assert.equal((solution.match(/data-court8/g)||[]).length,6);
+  assert.equal((solution.match(/class="worked-part"/g)||[]).length,5);
 });

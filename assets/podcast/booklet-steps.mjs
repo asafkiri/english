@@ -955,13 +955,15 @@ link('2025-spring-a-3','convert',8,r`X_\Sigma=X_0\cdot\sum l_i`,'משתמשים 
 }
 {
  const q='2025-spring-a-8';
- link(q,'intensity oneCd single four total',19,r`I_{\alpha\omega}=\frac{\phi}{\omega}`,'בשאלה השטף מתפזר באופן אחיד על חצי כדור. בנוסחאון השטף והזווית מסומנים באותיות קטנות ובפתרון באותיות גדולות.');
+ link(q,'intensity oneCd single four total',19,r`I_{\alpha\mathrm{o}}=\frac{\phi}{\omega}`,'בשאלה השטף מתפזר באופן אחיד על חצי כדור. מחלקים את השטף בלומן בזווית המרחבית בסטרדיאנים.');
  link(q,'whole cut halfValue',19,r`\omega_{\rm full}=4\pi\ \mathrm{sr}`,'הנתון בעמוד 19 מתייחס לכדור שלם. לפיזור אחיד כלפי מטה בלבד לוקחים מחצית מהזווית.');
  link(q,'average',19,r`E_A=\frac{\phi}{A}`,'נוסחת הממוצע משמשת כאן להבחנה בלבד. שאלה 8 עוסקת בשתי נקודות מדידה.');
  link(q,'ep full angle replace multiply isolate deg sqrt value check exact trap alpha epB same subB den resultB',19,r`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`,'במרכז הזווית היא אפס. בשפה מחשבים את הזווית לפי הרדיוס והגובה. עוצמת האור בכיוון המבוקש היא הסכום של ארבע הנורות.');
  link(q,'effEq move power powerSub watt',19,r`\eta_E=\frac{\phi}{P}`,'מבודדים את ההספק של נורה אחת ואז כופלים במספר הנורות לצורך חישוב הכבל.');
- link(q,'pct allowed',6,r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`,'כדי לעבור לוולטים מכפילים במתח הנקוב ומחלקים במאה.');
- link(q,'terms react active',7,r`\begin{gathered}\Delta U_\%=\Delta U_{a\%}+\Delta U_{r\%}\\\Delta U_{a\%}=\frac{200\cdot\rho}{A\cdot U_n^2}\sum_{1}^{n}P_i\cdot l_i\\\Delta U_{r\%}=\frac{2\cdot X_0}{10\cdot U_n^2}\sum_{1}^{n}Q_i\cdot l_i\end{gathered}`,'רשת חד־מופעית לפי הספקים. בסעיף ד׳ מזניחים את היגב הכבל ולכן מאפסים את הרכיב התגובתי.');
+ link(q,'pct allowed volts',6,r`\Delta U_\%=\frac{\Delta U}{U}\cdot100`,'כדי לעבור לוולטים מכפילים במתח הנקוב ומחלקים במאה.');
+ link(q,'terms totalDrop',7,r`\Delta U_\%=\Delta U_{a\%}+\Delta U_{r\%}`,'בשורת הספקי הקטעים ברשת חד־מופעית מתחשבים בשני רכיבים. הרכיב הפעיל תלוי בהתנגדות והרכיב התגובתי תלוי בהיגב.');
+ link(q,'reactEq react',7,r`\Delta U_{r\%}=\frac{2\cdot X_0}{10\cdot U_n^2}\sum_{1}^{n}Q_i\cdot l_i`,'בעמודת המפל הריאקטיבי מציבים אפס בהיגב הכבל לפי סעיף ד׳. הדבר אינו מחייב שמקדם ההספק של הנורות יהיה אחד.');
+ link(q,'active',6,r`\Delta U_{a\%}=\Delta U_\%-\Delta U_{r\%}`,'מהמפל הכולל מחסרים את המפל התגובתי לקבלת המפל הפעיל.');
  link(q,'areaEq trip numerator denominator distance substitute size',7,r`A=\frac{200\cdot\rho}{\Delta U_{a\%}\cdot U_n^2}\cdot\sum_{1}^{n}P_i\cdot l_i`,'ברשת חד־מופעית מציבים 2 באחוזים ואת המרחק החד־כיווני של 100 מטר. המקדם 200 כבר כולל את הדרך חזרה.');
  link(q,'current ib',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'המעגל חד־מופעי וההספק הפעיל ידוע. מאחר שמקדם ההספק אינו נתון, ההצבה עם אחד היא אומדן.');
  link(q,'again againSub actual',7,r`\Delta U_{a\%}=\frac{200\cdot\rho}{A\cdot U_n^2}\sum_{1}^{n}P_i\cdot l_i`,'מציבים מחדש את החתך שנבחר ובודקים את המפל הכולל. הרכיב התגובתי נשאר אפס לפי נתוני השאלה.');
