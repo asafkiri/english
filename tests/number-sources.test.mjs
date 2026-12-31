@@ -344,6 +344,51 @@ test('horsepower conversions across the exam bank follow the cited machines form
   assert.deepEqual([...expected.keys()],[]);
 });
 
+test('regular Spring A 2025 Q1 distinguishes feeder overload, earth faults and conditional PV savings',()=>{
+  const paper=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)));
+  const {solution}=paper.find(q=>q.number===1);
+  const {cards,resolve}=guideFor('2025-spring-a-1');
+  const math=solution.split('<details class="worked-part">').slice(1).map(part=>
+    [...part.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(([,tex])=>tex).join('\n'));
+  assert.equal(math.length,5);
+  for (const [part,formula] of [
+    [0,String.raw`I_b\le I_n\le I'_z`],
+    [0,String.raw`I_2\le 1.45\times I'_z`],
+    [0,String.raw`I'_z=I_z\times c`],
+    [3,String.raw`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`],
+    [3,String.raw`I_{kmin}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`],
+    [4,String.raw`W_{ya}=\sum P_i\cdot t_i`],
+    [4,String.raw`C_W=\Delta W\cdot M`],
+    [4,String.raw`C_{Wn}=\Delta W\cdot M\cdot n`],
+    [4,String.raw`B=b\cdot Q_C`],
+    [4,String.raw`C_{Qn}=b\cdot Q_C\cdot\left(1+\frac{K\%}{100}\cdot n\right)`],
+    [4,String.raw`C_{Wn}=C_{Qn}`]
+  ]) assert.ok(math[part].includes(formula),formula);
+  const main=63, c=.91*1, small=57*c, chosen=73*c, trip=10*25;
+  const cost=50000, annual=1060*12, gross=annual*.6, expense=cost*5/100, net=gross-expense;
+  assert.ok(small<main && main<chosen);
+  for(const [part,id,values] of [
+    [0,'min',[(main/c).toFixed(2)]],
+    [0,'wire',[small.toFixed(2),chosen.toFixed(2)]],
+    [0,'tripTest',[(1.45*main).toFixed(2),(1.45*chosen).toFixed(4)]],
+    [3,'trip',[String(trip)]],[3,'loop',[(230/trip).toFixed(2)]],
+    [3,'low',[(.9*230/trip).toFixed(3)]],
+    [4,'annual',[String(annual)]],[4,'gross',[String(gross)]],
+    [4,'expense',[String(expense)]],[4,'net',[String(net)]],
+    [4,'years',[(cost/net).toFixed(4),(cost/net).toFixed(2)]]
+  ]) for (const value of values) {
+    assert.ok(math[part].match(/\d+(?:\.\d+)?/g).includes(value),id+': '+value);
+    assert.equal(resolve(value,part,{math:true}),id,value);
+  }
+  assert.ok(math[4].includes('C_{net}='+(annual*(.6-.6)-expense)));
+  assert.equal(resolve('0',4,{math:true}),'noReturn');
+  assert.match(cards.tripTest.source,/372.*373/);
+  assert.match(cards.loop.source,/עמ׳ 11/);
+  assert.match(cards.annual.source,/עמ׳ 20/);
+  assert.match(cards.years.source,/עמ׳ 16–17/);
+  assert.equal(guideFor('2025-spring-a-reform-1').resolve('96.3235',0),undefined);
+});
+
 test('65 HP star-delta feeder keeps the terminal fault multiple and starting currents in sync', () => {
   const {cards}=guideFor('2025-spring-b-6');
   const amps=65*736/(.90*Math.sqrt(3)*400*.85);

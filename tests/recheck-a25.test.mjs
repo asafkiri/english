@@ -38,14 +38,54 @@ async function lesson(n){
  };
 }
 
-test('90624 spring A Q1 · magnetic limit, savings and payback',async()=>{
+test('90624 spring A Q1 · values stay hidden until spoken, including after a backward seek',async()=>{
  const reveal=await lesson(1);
- reveal(478,/51\.87/);
- reveal(882.6,/\b250\b/);
- reveal(949.46,/0\.92/);
- reveal(1041.02,/0\.828/);
- reveal(1265.5,/7[ ,]?632/);
- reveal(1298.44,/9\.74/);
+ reveal(310.37,/0\.91/);
+ reveal(379.87,/69\.23/);
+ reveal(411.89,/\b57\b/);
+ reveal(417.29,/51\.87/);
+ reveal(428.69,/\b73\b/);
+ reveal(433.57,/66\.43/);
+ reveal(464.06,/91\.35/);
+ reveal(479.61,/96\.32/);
+ reveal(551.21,/25 cm/);
+ reveal(589.82,/TN-C-S/);
+ reveal(805.48,/\b250\b/);
+ reveal(871.58,/0\.92/);
+ reveal(958.47,/0\.828/);
+ reveal(1004.54,/12[ ,]?720/);
+ reveal(1140.61,/2(?:\\,|[ ,])?500/);
+ reveal(1171.92,/7[ ,]?632/);
+ reveal(1200.417,/5(?:\\,|[ ,])?132/);
+ reveal(1204.31,/9\.74/);
+ reveal(1271.21,/0\.46/);
+});
+
+test('90624 spring A Q1 · distinguish the two returns and the full denominator',async()=>{
+ const {rows,draw}=await import('../assets/podcast/a25/q1.mjs');
+ const key='2025-spring-a-1';
+ const at=t=>rows[locate(rows,t)];
+ const step=k=>bookletStep(key,k);
+ assert.match(at(85)[4],/15.*kW/);
+ assert.match(at(271)[5].detail,/ל׳.*400/);
+ assert.match(at(271)[5].topic,/העמסה והגנה/);
+ assert.equal(at(716)[1],'closed');
+ assert.match(draw('closed',60,[]),/PEN/);
+ assert.match(draw('closed',60,[]),/PE</);
+ assert.match(at(751)[5].detail,/8.*204/);
+ assert.equal(at(870)[1],'bound');
+ assert.match(step('formula').tex,/L-GND.*U_\{ph\}.*Z_L\+Z_E/);
+ assert.match(step('sag').tex,/0\.9.*U_\{ph\}.*Z_L\+Z_N/);
+ assert.match(step('replace').tex,/L-GND.*Z_L\+Z_E/);
+ assert.match(at(940)[4],/Z_s=.*Z_L\+Z_E.*0\.9.*\}\{Z_s\}/);
+ assert.doesNotMatch(at(940)[4],/Z_L\+Z_s/);
+ assert.match(at(997)[4],/060.*kWh/);
+ for(const [k,page] of Object.entries({fault:11,sag:11,low:11,power:20,save:16,annualCost:16,charge:17,balance:17,years:17}))
+  assert.equal(step(k).page,page,k);
+ assert.match(step('power').tex,/W_\{ya\}.*sum.*P_i.*t_i/);
+ assert.match(step('balance').tex,/C_\{Wn\}.*Delta W.*B=b.*Q_C.*C_\{Qn\}.*100.*C_\{Wn\}=C_\{Qn\}/);
+ assert.equal(at(1284)[1],'finish');
+ assert.doesNotMatch(JSON.stringify(rows),/(תיקון|דיוק) (ל|ב)קריינות/);
 });
 
 test('90624 spring A Q2 · RMS, peak, reactor, bus and tie currents',async()=>{
