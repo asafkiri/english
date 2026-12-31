@@ -117,7 +117,7 @@ for (const [year, paperName, counts, examples] of [
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
   [2025,'spring-a-reform',[9,44,38,35,37,65,29,34,27],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מילמן','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
-  [2025,'spring-a',[12,49,33,35,30,45,40,56,21],
+  [2025,'spring-a',[12,49,33,35,30,45,40,56,54],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
   [2026,'summer-b',[75,54,143,118,91,82,11,14],
     ['צמוד','ניצולת','טבעת','תנאי ההתחלה','6230','תקנה 46(ב)','115.5','לוגריתם']],
@@ -2049,4 +2049,61 @@ test('90624 Spring A Q8 starts each calculation with its booklet row and checks 
   assert.ok(rows[48].includes(raw`8.70\le25.23`));
   assert.equal((solution.match(/data-court8/g)||[]).length,6);
   assert.equal((solution.match(/class="worked-part"/g)||[]).length,5);
+});
+
+test('90624 Spring A Q9 uses the complete polar, average and compensation formulas in order',()=>{
+  const id='2025-spring-a-9';
+  const {solution,original}=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)))[8];
+  assert.deepEqual(original,[{page:10,width:1583,height:2233}]);
+  const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(rows.length,54);
+  for(const [i,page,line] of [
+    [0,6,raw`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`],
+    [9,20,raw`W_{ya}=\sum P_i\cdot t_i`],
+    [13,20,raw`\tan\varphi_{AV}=\frac{W_{yr}}{W_{ya}}`],
+    [22,20,raw`W_{yr}=\sum Q_i\cdot t_i`],
+    [30,20,raw`P_{AV}=\frac{W_{ya}}{t}`],
+    [32,16,raw`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`]
+  ]){
+    assert.equal(rows[i],line);
+    assert.ok(formulaHelp(line,id).includes('פברואר 2026, עמ׳ '+page));
+  }
+  for (const [i,k] of [[14,0],[26,13],[45,9],[50,13]]) assert.equal(rows[i],rows[k]);
+  assert.ok(rows[40].includes(rows[32]));
+  assert.ok(rows[48].includes(rows[9]));
+  assert.ok(rows[49].includes(rows[22]));
+  const P=[135,230,230,135], PF=[.82,.92,.84,.86], time=[6,10,2,6];
+  const Q=P.map((p,i)=>p*Math.tan(Math.acos(PF[i])));
+  const daily=v=>v.reduce((s,x,i)=>s+x*time[i],0);
+  const active=daily(P), reactive=daily(Q), avg=active/24, target=Math.tan(Math.acos(.92));
+  const bank=avg*(reactive/active-target);
+  const kWh=active-110*(16-6);
+  const check=(i,x,n)=>assert.ok(rows[i].includes(x.toFixed(n)),i+' / '+x.toFixed(n));
+  for(let i=0;i<4;i++){
+    check(2+i,P[i]/PF[i],i===1?0:2);
+    check(18+i,Q[i],6);
+    check(24,Q[i]*time[i],6);
+  }
+  check(12,active,0);
+  check(25,reactive,6);
+  check(29,Math.cos(Math.atan(reactive/active)),4);
+  check(31,avg,1);
+  check(36,bank,6);
+  check(37,active*target,6);
+  check(38,reactive-active*target,6);
+  check(39,bank,6);
+  assert.ok(Q[1]>bank);
+  check(41,Q[1]-bank,6);
+  check(42,Math.cos(Math.atan((Q[1]-bank)/P[1])),4);
+  check(43,230-110,0);
+  check(46,110*10,0);
+  check(47,kWh,0);
+  check(49,reactive,6);
+  check(53,Math.cos(Math.atan(reactive/kWh)),4);
+  assert.equal((solution.match(/data-solar9/g)||[]).length,5);
+  assert.equal((solution.match(/class="worked-part"/g)||[]).length,5);
+  assert.equal((solution.match(/data-layer=/g)||[]).length,17);
+  assert.match(solution,/משך החיבור אינו נתון/);
+  assert.match(solution,/בסעיף ה׳ הקבלים מנותקים/);
+  assert.doesNotMatch(solution,/0\.7746|19\.0445|457\.07/);
 });

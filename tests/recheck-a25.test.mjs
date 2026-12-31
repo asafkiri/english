@@ -482,15 +482,48 @@ test('90624 spring A Q8 · use the direct booklet rows and check both overload l
 
 test('90624 spring A Q9 · a seek cannot reveal the peak, energies, power factors or compensation in advance',async()=>{
  const reveal=await lesson(9);
- reveal(246.24,/250\s*(?:kVA|\\,\\mathrm\{kVA\})/);
- reveal(274.28,/273\.81/);
- reveal(377.52,/4,?380/);
- reveal(501.68,/2,?322\.94/);
- reveal(537.84,/0\.530350/);
- reveal(569.76,/0\.8834/);
- reveal(643.66,/182\.5/);
- reveal(709.82,/19\.0443/);
- reveal(782.28,/120\s*(?:kW|\\,\\mathrm\{kW\})/);
- reveal(841.48,/3,?280/);
- reveal(870.62,/0\.8161/);
+ reveal(236.02,/250\s*(?:kVA|\\,\\mathrm\{kVA\})/);
+ reveal(264.17,/273\.81/);
+ reveal(354.34,/4,?380/);
+ reveal(480.37,/2,?322\.94/);
+ reveal(517.18,/0\.530350/);
+ reveal(549.59,/0\.8834/);
+ reveal(617.91,/182\.5/);
+ reveal(665.92,/19\.0443/);
+ reveal(734.89,/120\s*(?:kW|\\,\\mathrm\{kW\})/);
+ reveal(793.53,/3,?280/);
+ reveal(822.92,/0\.8161/);
+});
+
+test('90624 spring A Q9 · daily target, fixed-bank assumption, time-weighted surplus and separate PV case',async()=>{
+ const {rows,draw}=await import('../assets/podcast/a25/q9.mjs');
+ const cue=id=>rows.find(r=>r[1]===id);
+ const source=id=>bookletStep('2025-spring-a-9',id);
+ const frame=id=>draw(id,60,[]);
+ assert.match(cue('assume')[3],/מניחים/);
+ assert.match(frame('fixed'),/הנחה/);
+ assert.match(frame('bottom'),/16–18.*0\.84/);
+ assert.deepEqual(['book','sum','reactiveLaw','avgLaw','formulaCap','gridRatio'].map(k=>source(k).page),[6,20,20,20,16,20]);
+ assert.match(source('formulaCap').tex,/קיים.*-.*רצוי/);
+ for(const id of ['derive','trig','oldCalc','wantedCalc','subCap','capAns','netP','netResult','resultE'])
+  assert.match(cue(id)[4],/^\d+$/,id+' must use the shared solution');
+ assert.ok(!rows.some(r=>/תיקון לקריינות/.test(r.join(' '))));
+ const hours=[6,10,2,6],p=[135,230,230,135],pf=[.82,.92,.84,.86];
+ const slope=f=>Math.tan(Math.acos(f)),q=p.map((v,i)=>v*slope(pf[i]));
+ const daily=a=>a.reduce((sum,v,i)=>sum+v*hours[i],0);
+ const active=daily(p),reactive=daily(q),required=q.map((v,i)=>v-p[i]*slope(.92));
+ const fixed=daily(required)/24;
+ assert.deepEqual([active,reactive.toFixed(6),fixed.toFixed(6)],[4380,'2322.935797','19.044317']);
+ assert.ok(required[1]===0&&q[1]>fixed);
+ assert.match(frame('atPeak'),/0\.00.*50\.59/s);
+ assert.match(frame('balance'),/78\.94 kvar.*0\.9458/s);
+ assert.match(frame('offset'),/190\.44 kvarh.*106\.06.*63\.08.*21\.30/s);
+ assert.equal((fixed*hours[1]).toFixed(2),'190.44');
+ assert.ok(Math.abs(daily(required.map(v=>v-fixed)))<1e-8);
+ assert.match(frame('reset'),/מנותק/);
+ const grid=active-110*hours[1];
+ assert.deepEqual([active,grid].map(w=>(w/Math.hypot(w,reactive)).toFixed(4)),['0.8834','0.8161']);
+ const reveal=await lesson(9);
+ reveal(885.15,/0\.9458/);
+ reveal(892.67,/190\.44/);
 });
