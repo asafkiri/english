@@ -196,16 +196,66 @@ test('90624 spring A Q3 · use the segment-current rows in both directions and i
 
 test('90624 spring A Q4 · cable grouping, voltage drop, capacitor and starting time',async()=>{
  const reveal=await lesson(4);
- reveal(553.88,/601\.86/);
- reveal(740.4,/624\.624/);
- reveal(837.28,/251\.74|251\.75/);
- reveal(860.4,/633\.13/);
- reveal(1029.82,/4\.319|4\.32/);
- reveal(1046.58,/1\.08/);
- reveal(1231.52,/83\.43/);
- reveal(1385.02,/180\.42/);
- reveal(1414.9,/1(?:[ ,]|\\,|\{,\})?299\.(?:03|04)/);
- reveal(1492.42,/26\.07/);
+ reveal(274.63,/280/);
+ reveal(292.93,/22\.5/);
+ reveal(299.79,/352\.5/);
+ reveal(382.44,/210/);
+ reveal(408.94,/12\.751/);
+ reveal(419.78,/222\.75/);
+ reveal(450.04,/416\.98/);
+ reveal(518.5,/601\.86/);
+ reveal(537.89,/630/);
+ reveal(614.67,/0\.91/);
+ reveal(668.15,/286/);
+ reveal(675.25,/0\.60/);
+ reveal(693.87,/624\.62/);
+ reveal(725.84,/628/);
+ reveal(767.364,/0\.55/);
+ reveal(775.99,/251\.74|251\.75/);
+ reveal(784.71,/219/);
+ reveal(792.56,/253/);
+ reveal(801.35,/633\.13/);
+ reveal(939.55,/1200/);
+ reveal(965.47,/4\.319|4\.32/);
+ reveal(982.28,/1\.08/);
+ reveal(1113.11,/32\.289/);
+ reveal(1130.27,/21\.565/);
+ reveal(1154.43,/83\.43/);
+ reveal(1172.48,/84\s*(?:kvar|קילו־ואר)/,1154.43);
+ reveal(1187.02,/138\.75/);
+ reveal(1198.51,/0\.93051/);
+ reveal(1288.31,/180\.42/);
+ reveal(1312.31,/1(?:[ ,]|\\,|\{,\})?299\.(?:03|04)/);
+ reveal(1371.77,/26\.07/);
+ reveal(1390.47,/43\.875/);
+ reveal(1403.45,/45\.5625/);
+ reveal(1429.89,/546\.79/);
+ reveal(1491.62,/597\.87/);
+});
+
+test('90624 spring A Q4 · published sources, cable limits and motor threshold',async()=>{
+ const {rows}=await import('../assets/podcast/a25/q4.mjs');
+ const source=id=>bookletStep('2025-spring-a-4',id);
+ assert.doesNotMatch(JSON.stringify(rows),/דיוק ב(?:קריינות|הקלטה)|תיקון ל(?:קריינות|הקלטה)|417\.9825|\b223\b/);
+ for(const id of ['ib','motorCurrent','rated','reduced']){
+  assert.equal(source(id).page,20);
+  assert.match(source(id).tex,/P_\{max\}.*cos.*S_\{max\}/);
+ }
+ assert.match(source('law').tex,/cos.*angle.*sin.*angle/);
+ for(const id of ['sumdrop','reactive','zero','plugDrop','volts']){
+  assert.equal(source(id).page,7);
+  assert.match(source(id).tex,/U_a.*U_r.*rho.*\\sum.*P_i.*X_0.*1000.*\\sum.*Q_i/);
+ }
+ assert.equal(source('percent').page,6);
+ assert.equal(source('qc').page,16);
+ assert.match(source('subCap').tex,/tan.*קיים.*tan.*רצוי/);
+ const amp=(n,iz,c5)=>n*iz*.91*c5;
+ assert.ok(amp(4,286,.60)<630 && amp(6,219,.5)<630 && amp(5,253,.55)>=630);
+ const q=280*.75+22.5*Math.tan(Math.acos(.87));
+ assert.equal(Math.hypot(352.5,q).toFixed(4),'416.9825');
+ assert.equal((q-352.5*Math.tan(Math.acos(.93))).toFixed(5),'83.43442');
+ const square=(7.2*100000/(Math.sqrt(3)*400*.8))**2;
+ assert.ok(26*square<44e6 && 27*square>44e6);
 });
 
 test('90624 spring A Q5 · neutral, power triangle and three voltages after disconnection',async()=>{
