@@ -906,15 +906,19 @@ link('2025-spring-a-3','convert',8,r`X_\Sigma=X_0\cdot\sum l_i`,'משתמשים 
 {
  const id='2025-spring-a-5';
  link(id,'lineLaw isolate phaseIn phase both still sameIn same',3,phase25,'מקור תלת־מופעי מאוזן. מחלקים בשורש שלוש כדי לקבל את מתח המופע מהמתח השלוב.');
- for(const [i,cues] of ['one','two example fraction top exit arg bottom eng input','three'].entries()){
+ for(const [i,cues] of ['one','two example fraction top exit arg minus bottom eng input','three'].entries()){
   const s='ABC'[i],angle=['0','-120','120'][i];
-  link(id,cues,3,r`\overline I_{l`+(i+1)+r`}=\overline I_{ph`+s+r`}=\frac{U_{ph`+s+r`}\angle `+angle+r`^\circ}{Z_`+s+r`\angle\varphi_`+s+r`^\circ}`,'במכנה מציבים את העכבה המרוכבת כולה. בכתיב מלבני הזווית כבר כלולה ברכיבים.');
+  link(id,cues,3,r`\overline{I_{l`+(i+1)+r`}}=\overline{I_{ph`+s+r`}}=\frac{U_{ph`+s+r`}\angle `+angle+r`^\circ}{Z_`+s+r`\angle\varphi_`+s+r`^\circ}`,'במכנה מציבים את העכבה המרוכבת כולה. בכתיב מלבני הזווית כבר כלולה ברכיבים.');
  }
- link(id,'sum add rect direction signs checkB return',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'זרם האפס מוגדר בכיוון מהעומסים אל המקור.');
- link(id,'sourceS powerSum pa pb pc units active qSum reactive net cap totalQ',3,starPower,'הכוכבית שייכת לזרם. כופלים כל מתח בצמוד של זרם המופע המתאים ומחברים את המכפלות.');
- link(id,'powerlaw real react product conjugate flip voltage kilo size apparent dividePF factor lag',6,r`\begin{gathered}S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ\\S=U\cdot I^*\end{gathered}`,'לענף יחיד משתמשים במתח ובצמוד הזרם. את מקדם ההספק של המתקן מחשבים מתוך סכום ההספקים בעמ׳ 3.');
- link(id,'millman numerator denominator recognize reuse valueM admittance invert1 invert2 invert3 sumY divide displace',4,shift25,'המתחים במונה הם מתחי המופע ביחס לאפס המקור, כולל הזוויות. במכנה מחברים את הופכי העכבות.');
- link(id,'subtract firstV secondV thirdV v1 v2 v3 prove newAmps results',4,r`\begin{gathered}I_{l1}=I_{phA}=\frac{\overline U_{phA}-\overline U_N}{\overline Z_A}\\I_{l2}=I_{phB}=\frac{\overline U_{phB}-\overline U_N}{\overline Z_B}\\I_{l3}=I_{phC}=\frac{\overline U_{phC}-\overline U_N}{\overline Z_C}\end{gathered}`,'המונה בכל שורה הוא המתח החדש על אותו ענף. את הפרש המתחים המרוכב מחלקים בעכבה המתאימה.');
+ link(id,'sum add rect direction signs checkB return',3,r`\overline{I_N}=\overline{I_{phA}}+\overline{I_{phB}}+\overline{I_{phC}}`,'זרם האפס מוגדר בכיוון מהעומסים אל המקור.');
+ link(id,'sourceS powerSum pa pb pc preSum units active qSum reactive net cap totalQ',3,r`\begin{aligned}\overline{S_\Sigma}={}&U_{phA}\angle0^\circ\cdot I_{phA}^*\angle\varphi_A\\&+U_{phB}\angle{-120^\circ}\cdot I_{phB}^*\angle\varphi_B\\&+U_{phC}\angle120^\circ\cdot I_{phC}^*\angle\varphi_C\end{aligned}`,'הכוכבית שייכת לזרם. כופלים כל מתח בצמוד של זרם המופע המתאים ומחברים את המכפלות.');
+ link(id,'powerlaw real react product conjugate flip voltage kilo size apparent isolatePF dividePF factor lag',6,r`\begin{gathered}S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ\\S=U\cdot I^*\end{gathered}`,'לענף יחיד משתמשים במתח ובצמוד הזרם. את מקדם ההספק של המתקן מחשבים מתוך סכום ההספקים בעמ׳ 3.');
+ link(id,'millman numerator denominator recognize reuse valueM admittance invert1 invert2 invert3 sumY divide displace',4,r`\overline{U_N}=\dfrac{\dfrac{U_{phA}}{Z_A}+\dfrac{U_{phB}}{Z_B}+\dfrac{U_{phC}}{Z_C}}{\dfrac1{\overline{Z_A}}+\dfrac1{\overline{Z_B}}+\dfrac1{\overline{Z_C}}}`,'המתחים במונה הם מתחי המופע ביחס לאפס המקור, כולל הזוויות. במכנה מחברים את הופכי העכבות.');
+ // Each load voltage is the numerator of the corresponding current formula.
+ const floated=['A','B','C'].map((s,i)=>r`I_{l`+(i+1)+r`}=I_{ph`+s+r`}=\frac{\overline{U_{ph`+s+r`}}-\overline{U_N}}{Z_`+s+'}');
+ for(const [i,cues] of ['firstV v1 newAmps','secondV v2 secondI','thirdV v3 thirdI'].entries())
+  link(id,cues,4,floated[i],'במונה מקבלים את המתח בין הדקי העומס. מתח המופע ומתח ההזזה נמדדים ביחס לאפס המקור. מחלקים בעכבת הענף לקבלת הזרם החדש.');
+ link(id,'subtract prove',4,r`\begin{gathered}`+floated.join(r`\\`)+r`\end{gathered}`,'בכל ענף מציבים את מתח המקור המתאים ומחסרים את אותו מתח הזזה. קוראים את המונה למתח ואת השבר כולו לזרם.');
 }
 // 90624 · Spring A, Q6. Keep the basic load model and the additional
 // transformer-loss calculation separate, including when seeking directly.

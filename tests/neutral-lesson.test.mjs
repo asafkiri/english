@@ -100,6 +100,21 @@ for (const [i,id] of ids.entries()) {
         assert.deepEqual(rows.slice(1,4).map(r=>r.focus),['branch1','branch2','branch3']);
         assert.ok(formulas.includes('Q_{C,1}'));
       }
+      if (chapter.key==='1b') {
+        const {phases} = rows[0].scene.data;
+        for(const i of [0,1,5]) assert.ok(formulas.includes(parts['ב'].lines[i]));
+        assert.deepEqual(phases.map(d=>d.a),[0,-120,120]);
+        phases.forEach(d=>assert.equal(d.r,400/Math.sqrt(3)));
+      }
+      if (chapter.key==='1c') {
+        assert.match(reference,/עמ׳ 3, 6/);
+        assert.equal(rows[0].math[0],parts['ג'].lines[0]);
+        assert.equal(rows.at(-1).math[0],parts['ג'].lines.at(-1));
+      }
+      if (chapter.key==='1e') {
+        assert.deepEqual(rows.flatMap(r=>r.math),parts['ה'].lines.slice(0,2));
+        assert.ok(formulas.includes('I_\\Delta'));
+      }
       if (['1b','2a','3a'].includes(chapter.key)) {
         const {type,stage,data:{total:{r,a}}}=rows.at(-1).scene;
         assert.equal(type,'currents');

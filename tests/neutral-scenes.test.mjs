@@ -61,7 +61,7 @@ function electricalInputs(key) {
   const parts=bank.get(chapter.id);
   const power=chapter.number===2;
   const part=parts[chapter.number===1?'ב':'א'];
-  const voltage=part.lines.find(line=>/^U_/.test(line)&&/(\d+)(?=\/\\sqrt3|\}\{\\sqrt3)/.test(line));
+  const voltage=part.lines.find(line=>/^(?:\\begin\{gathered\})?U_/.test(line)&&/(\d+)(?=\/\\sqrt3|\}\{\\sqrt3)/.test(line));
   const lineVoltage=Number(voltage.match(/(\d+)(?=\/\\sqrt3|\}\{\\sqrt3)/)[1]);
   const phaseVoltage=lineVoltage/Math.sqrt(3);
   const loads=part.calc.slice(0,3).map(([entry],i)=>{

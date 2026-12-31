@@ -14,7 +14,7 @@ const exams=JSON.parse(read('content/exams/catalog.json'));
 const app=read('assets/app.js').toString();
 // ffprobe format.duration, in seconds, for the nine 90624 M4A files.
 // Read the media header in the test so a checkout needs only Node.
-const durations=[1284.521,1086.768,837.233,1545.811,1163.854,898.729,1043.737,1107.360,979.975];
+const durations=[1284.521,1086.768,837.233,1545.811,1123.796,898.729,1043.737,1107.360,979.975];
 const render=tex=>katex.renderToString(tex,{displayMode:true,throwOnError:true,strict:'ignore'});
 
 for(const [i,duration] of durations.entries()){
