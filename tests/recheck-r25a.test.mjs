@@ -16,13 +16,15 @@ async function lesson(n){
   querySelectorAll:s=>s.endsWith('img')?[{src:'scan.webp'}]:lines
  };
  const track=await guide(card,n,'a','spring',2025,'2025-spring-a-reform-'+n);
- return (second,paused)=>{
+ const view=(second,paused)=>{
   audio.paused=paused;
   const [start,kind,id,title,caption,formula]=track.cues[locate(track.cues,second)];
   const svg=track.commonScene(kind,id,second-start);
   const labels=svg.replace(/<[^>]*>/g,' ');
   return [title,caption,track.lessonFormula(formula),labels].join(' ');
  };
+ view.times=track.cues.map(row=>row[0]);
+ return view;
 }
 
 // Seek to an answer, then rewind and check for leaked results in *all* surfaces.
@@ -35,11 +37,15 @@ function reveal(view,early,at,pattern){
  }
 }
 
-test('97162 spring A Q1 · the magnetic limit and payback follow the calculator input',async()=>{
+test('97162 spring A Q1 · the graphics, text and calculation follow the edited narration',async()=>{
  const view=await lesson(1);
- reveal(view,[576,591,602],603.8,/200/);
- reveal(view,[852,861,866],871.2,/9\.74/);
- assert.match(view(866,true),/7[ ,]?632/);
+ for(const [t,value] of [
+  [62.95,/11\.5/],[245.37,/0\.96/],[292.75,/65\.625/],[314.01,/54\.72/],
+  [331.98,/70\.08/],[349.45,/91\.35/],[357.63,/101\.616/],[401.1,/25\s*(?:ס״מ|cm)/],
+  [566.7,/\b200\b/],[605.51,/1\.15\b/],[637.65,/\b207\b/],[645.15,/1\.035/],
+  [690.76,/12,?720/],[769.11,/2,?500\b/],[797.91,/7,?632\b/],[823.81,/9\.74/],[831.44,/5,?132\b/],[869.52,/0\.575/]
+ ])reveal(view,view.times.filter(second=>second<t).reverse(),t,value);
+ assert.match(view(819,true),/7[ ,]?632/);
 });
 
 test('97162 spring A Q2 · isolate, substitute, then show the required impedance',async()=>{

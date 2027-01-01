@@ -58,7 +58,7 @@ test('spring A reform Q9 separates constant connection time, energy and reactive
 
 test('spring A reform keeps the step under discussion on screen until its own substitution',async()=>{
   for (const [n,early,late,pattern] of [
-    [1,224,372,/91\.35/], [1,372,381,/101\.616/],
+    [1,200.5,349.5,/91\.35/], [1,349.5,357.7,/101\.616/],
     [2,79,620,/42\.3/], [5,690,814,/338\.16/],
     [5,814,821,/64\.51/], [5,821,828,/357\.17/]
   ]){
