@@ -997,8 +997,8 @@ test('90624 spring A Q7 separates the three zeroes, line lengths and VT ratios f
   assert.ok(reform.cards.an.links.includes('u23'));
 });
 
-test('90624 Spring A Q8 separates the feeder route, breaker, soil and current from the reform case',()=>{
-  const {cards,resolve}=guideFor('2025-spring-a-8');
+for (const reform of [false,true]) test((reform?'97162':'90624')+' Spring A Q8 separates the feeder route, breaker, soil and current for each plan',()=>{
+  const {cards,resolve}=guideFor('2025-spring-a'+(reform?'-reform':'')+'-8');
   const check=(value,part,id)=>assert.equal(resolve(value,part),id,value);
   const I=4*5000/(2*Math.PI), h=Math.sqrt(I/80), alpha=Math.atan(10/h), P=4*5000/100;
   check(I.toFixed(6),0,'all');
@@ -1023,10 +1023,20 @@ test('90624 Spring A Q8 separates the feeder route, breaker, soil and current fr
   assert.equal(from('0.87','0.87\\le6\\le17.4'),'current');
   assert.equal(from('0.87','c=0.87'),'temp');
   assert.equal(from('0.87','0.87%'),'percent');
-  assert.match(cards.distance.why,/רדיוס/);
-  const reform=guideFor('2025-spring-a-reform-8');
-  assert.match(reform.cards.distance.why,/אלכסון/);
-  assert.equal(reform.cards.ceiling,undefined);
+  for(const key of ['distance','angle','length']){
+    assert.match(cards[key].why,reform?/אלכסון/:/רדיוס/);
+    assert.doesNotMatch(cards[key].why,reform?/רדיוס/:/אלכסון/);
+  }
+  assert.equal(cards.distance.crop[1],reform?256:264);
+  if(reform){
+    check('70',3,'insulation');
+    check('40',3,'ground');
+    check('2.5',3,'soil');
+    assert.deepEqual(cards.temp.links,['ground','insulation']);
+    assert.deepEqual(cards.thermal.links,['soil']);
+  }
+  assert.match(cards.ceiling.source,/6\(ו\).*374/);
+  assert.match(cards.depth.source,/34\(א\)\(1\)\(א\).*230/);
 });
 
 test('90624 Spring A Q9 retains unrounded energy and explains the whole day without the bank',()=>{
