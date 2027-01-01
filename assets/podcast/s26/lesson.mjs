@@ -120,6 +120,7 @@ export function questionModule(n,season,term,year,id){
   id==='2025-summer-a-1'?'../s25a/workshop.mjs?v=unist2':
   id==='2025-summer-a-2'?'../s25a/star.mjs?v=unist2':
   id==='2025-summer-a-3'?'../s25a/charging.mjs?v=ev3pe':
+  id==='2025-summer-a-4'?'../s25a/transformers.mjs?v=tx4direct':
   summer25A?'../s25a/'+['workshop','star','charging','transformers','tie','motors','core','court'][n-1]+'.mjs?v=pages1':
   id==='2025-summer-b-6'?'../s25b/short.mjs?v=q6direct':
   summer25?'../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=audio3':'./'+name+'.mjs?v=audio3';

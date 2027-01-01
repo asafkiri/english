@@ -1193,3 +1193,20 @@ test('Summer A 2025 Q3 traces the unrounded currents, cable and charging-circuit
   assert.match(cards.cable.lines[1],/67\.2945/);
   assert.doesNotMatch(JSON.stringify(cards),/6\.6|0\.303/);
 });
+
+test('Summer A 2025 Q4 separates nameplate current, voltage, conductors and the two return-path assumptions',()=>{
+  const {resolve,cards}=summer(4);
+  for (const [n,part,origin] of [['400',0,'u'],['400',1,'switch'],['208.75355',1,'amps'],['250.504',1,'amps'],
+    ['298.52',1,'other'],['358.22',1,'switch'],['95',1,'exception'],['35',1,'wire'],['35',3,'split'],
+    ['185',1,'wire'],['185',3,'single'],['2.048',2,'rt'],['4146.69',3,'split'],['272.43',3,'single'],
+    ['23.79',4,'loss'],['26.86',4,'idle']]) assert.equal(resolve(n,part),origin,n+' / '+part);
+  assert.equal(resolve('2',2,{math:true,text:'Z_{TR}/2'}),'parallelZ');
+  assert.match(cards.switch.source,/46\(א\).*193/);
+  assert.match(cards.exception.source,/46\(ב\).*193/);
+  assert.match(cards.wire.source,/טבלה 90\.5.*393/);
+  assert.deepEqual(cards.split.links,['open','parallel','k']);
+  assert.deepEqual(cards.single.links,['open','parallel','k']);
+  assert.match(cards.k.source,/376/);
+  assert.match(cards.rt.lines[0],/ΔPcu × Uₙ² ÷ Sₙ²/);
+  assert.match(cards.split.lines[0],/√\(Iₖ² × t ÷ k²\)/);
+});

@@ -456,19 +456,20 @@ link(a25+3,'loop unknown',11,r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,'עכבת
 
 const thermal25=r`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`;
 const losses25=r`\Delta P_T=\Delta P_{Fe}+\beta^2\Delta P_{CU}`;
-link(a25+4,'inductive method first parts second third fourth totals after',6,angle25,'מכפילים את גודל ההספק המדומה בקוסינוס לרכיב הפעיל ובסינוס לרכיב התגובתי.');
-link(a25+4,'goal remain offset',16,compensation,'זווית 1 היא לפני הקיזוז, וזווית 2 היא לאחריו. היעד מתייחס לכל ארבעת הלוחות יחד.');
-link(a25+4,'square wrong solve nameplate',16,r`Q'_C=Q_C\cdot\left(\frac{U'}{U_n}\right)^2`,'הסימון עם גרש מייצג את העבודה בפועל. המתח הנקוב הוא 480 וולט.');
-link(a25+4,'pairs operating nominal',16,r`I_c=\frac{Q}{\sqrt3\cdot U}`,'מצמידים לכל הספק את המתח המתאים לו.');
-link(a25+4,'gridX',12,r`X_s=\frac{U_n^2}{S_k}`,'מייחסים את עכבת הרשת לצד המשני. הספק הקצר מומר לוולט־אמפר.');
-link(a25+4,'ratedI',20,current,'מציבים את ההספק הנקוב של השנאי באגף ההספק המדומה.');
-link(a25+4,'zt uph',12,zt,'מתח הקצר נתון באחוזים. המכנה כולל 100 גם כשמשתמשים בשיטת מתח המופע.');
-link(a25+4,'r rderive',12,rt,'הפסדי הנחושת הם לכל שלושת המופעים. הזרם הנקוב בריבוע שווה להספק הנקוב בריבוע חלקי שלוש פעמים ריבוע המתח.');
-link(a25+4,'x',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'גם ההתנגדות וגם גודל העכבה נמדדים כאן במילי־אוהם.');
-link(a25+4,'open parallel',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'ההיגב של הרשת מתווסף בציר המדומה. השנאים הזהים מתחלקים בזרם רק במצב מקביל.');
-link(a25+4,'ik1 ik2',11,max25,'מציבים את גודל העכבה הכוללת של התרחיש הנבדק.');
-link(a25+4,'thermal size six single',14,thermal25,'הקשר בפרק פסי צבירה. כאן מציבים זרם באמפר לכל נתיב. למוליך נחושת עם בידוד 70°C לוקחים 115 מתקנה 10, עמ׳ 375–376.');
-link(a25+4,'formula two loss2 three loss3 hot plus quiz',24,losses25,'הנוסחה לשנאי אחד. הפסדי ברזל מתקיימים בכל שנאי מחושמל, גם כשההעמסה שלו אפס.');
+link(a25+4,'method inverse first angleKey sign polar angle rect parts p2 second p3 third p4 fourth newS after demand',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^{\circ}=\frac{Q}{\sin\varphi}\angle\varphi^{\circ}`,'גודל ההספק המדומה מוכפל בקוסינוס לרכיב הפעיל ובסינוס לרכיב התגובתי.');
+link(a25+4,'goal keep targetPhi tangent remain subtract minus offset pair1',16,r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'קיים מתייחס לכל ארבעת הלוחות לפני הפיצוי. רצוי מתייחס לאותו עומס אחרי הפיצוי.');
+link(a25+4,'voltageLaw square trial lower wrong solve known capKey checkCap nameplate verifyCap checkA pair2',16,r`Q'_C=Q_C\cdot\left(\frac{U'}{U_n}\right)^2`,'הגרש מסמן עבודה בפועל. המתח הנקוב הוא 480 וולט.');
+link(a25+4,'pairs opInput operating changeBoth nominal wrongCurrent',16,r`I_c=\frac{Q}{\sqrt3\cdot U}`,'מצמידים לכל הספק את המתח השלוב המתאים לו.');
+link(a25+4,'gridX voltsKey mva milli xg',12,r`X_s=\frac{U_n^2}{S_k}`,'מייחסים את היגב הרשת לצד המשני. הספק הקצר מומר לוולט־אמפר.');
+link(a25+4,'ratedI ratingKey rated',20,current,'מציבים את ההספק הנקוב של השנאי באגף ההספק המדומה.');
+link(a25+4,'zt zInput zval',12,zt,'מציבים את מתח הקצר באחוזים. החלוקה במאה מופיעה במכנה.');
+link(a25+4,'r resistance rval',12,rt,'הפסדי הנחושת מתייחסים לכל שלושת המופעים. מציבים ישירות את ההספק והמתח הנקובים.');
+link(a25+4,'x xval',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'היתר במשולש הוא גודל העכבה. כל הערכים באותה יחידה.');
+link(a25+4,'complexZ zFull open sum1',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'רכיבי ההתנגדות וההיגב מתחברים בנפרד. להיגב מוסיפים את היגב הרשת רק בחישוב הכולל.');
+link(a25+4,'max ikKey ik1 maxAgain ik2 openAgain bothAgain',11,max25,'מציבים את גודל העכבה הכוללת של התרחיש הנבדק.');
+link(a25+4,'loop',11,r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,'עכבת הלולאה אינה מפורטת בשאלה. זרם הקצר התלת־מופעי הוא כאן אומדן לתרגיל בלבד.');
+link(a25+4,'thermal areaKey six sixBoth single singleSize singleBoth',14,thermal25,'הקשר בפרק פסי צבירה. למוליך הנתון בוחרים מקדם לפי תקנה 10, עמ׳ 375–376.');
+link(a25+4,'formula iron2 copper2 twoKey perTwo loss2 copper3 threeKey perThree loss3 hot zero plusInput addIdle recall',24,losses25,'הנוסחה לשנאי אחד. הפסדי ברזל מתקיימים בכל שנאי מחובר למתח גם כשההעמסה שלו אפס.');
 
 // Summer A · the unloaded nodes A and D are retained in the scan.
 const vector25=r`\begin{gathered}\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r\\I_a=I\cos\varphi^\circ,\quad I_r=I\sin\varphi^\circ\end{gathered}`;
