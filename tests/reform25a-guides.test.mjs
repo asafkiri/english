@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-a-reform.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[897.135,1047.675,849.642,865.788,853.137,1022.848,907.157,1002.071,1084.883];
+const durations=[897.135,1047.675,849.642,865.788,853.137,1022.848,907.157,1002.071,1043.103];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-a-reform-'+n;
  const track=await import('../assets/podcast/r25a/'+name+'.mjs');
@@ -114,6 +114,27 @@ for(const [i,name] of modules.entries()){
    assert.notEqual(diagonal(0),diagonal(2));
    for(const key of ['point','equal','average','summary'])
     assert.doesNotMatch(draw(key,60,['scan.webp']),/רדיוס/);
+  }
+  if(n===9){
+   assert.equal(catalog.examLessons.find(x=>x.id===id).revision,2);
+   assert.equal(lines.length,50);
+   assert.ok(rows.length>=250);
+   for(const [key,index,page] of [['book',0,6],['energy',9,20],['ratio',13,20],
+     ['derive',14,6],['firstRule',22,20],['lawRatio',26,20],['avgLaw',30,20],
+     ['lawCap',32,16],['solarLaw',43,6],['newS',43,6]]){
+    const source=bookletStep(id,key);
+    assert.equal(source.page,page,key);
+    assert.equal(source.tex,lines[index],key);
+   }
+   assert.match(lines[38],/2322\.935797-1865\.872187.*457\.063610/);
+   assert.match(lines[46],/120\^2\+97\.979590\^2/);
+   const shift=t=>draw('shift',t,['scan.webp']);
+   assert.notEqual(shift(0),shift(3));
+   assert.match(shift(60),/120 kW.*97\.98 kvar/);
+   assert.doesNotMatch(shift(60),/154\.92|0\.7746/);
+   for(const [i,w] of ['565.38','979.80','297.13','480.63'].entries()){
+    for(let j=1;j<=4;j++)assert.equal(draw('contrib'+j,60,[]).includes(w),j>i);
+   }
   }
   for(const [j,[at,key,title,caption,formula,ref,view]] of rows.entries()){
    assert.ok(title&&caption&&at<duration&&(!j||at>rows[j-1][0]),key);

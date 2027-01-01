@@ -69,6 +69,7 @@ export function questionModule(n,season,term,year,id){
   id==='2025-spring-a-reform-6'?'../r25a/q6.mjs?v=rtwin6':
   id==='2025-spring-a-reform-7'?'../r25a/q7.mjs?v=rphase7':
   id==='2025-spring-a-reform-8'?'../r25a/q8.mjs?v=rcourt8':
+  id==='2025-spring-a-reform-9'?'../r25a/q9.mjs?v=rsolar9':
   id==='2025-spring-a-reform-'+n?'../r25a/q'+n+'.mjs?v=mahat13':
   id==='2025-spring-b-7'?'../b25/q7.mjs?v=ct7b':
   id==='2025-spring-b-6'?'../b25/q6.mjs?v=m6y':

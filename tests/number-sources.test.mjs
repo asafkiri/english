@@ -1110,3 +1110,27 @@ test('97162 spring A Q2 sizes the reactor, separates both Q1 directions and norm
     assert.ok(cards[key].lines.some(l=>l.includes(value)),key+' / '+value);
   }
 });
+
+test('97162 Spring A Q9 connects the unrounded grid components to the two graphs and the inverter',()=>{
+  const {resolve,cards}=guideFor('2025-spring-a-reform-9');
+  for(const [part,value,id] of [
+    [0,'400','supply'],[0,'273.81','s2'],[1,'4380','active'],
+    [2,'94.230580','q0'],[2,'979.795897','q1'],[2,'2322.935797','reactive'],
+    [2,'0.53035064','pf'],[3,'0.92','goal'],[3,'182.5','avg'],[3,'23.0739','wanted'],
+    [3,'1865.872187','target'],[3,'457.063610','difference'],[3,'19.044317','cap'],
+    [4,'0.92','period1'],[4,'110','pv'],[4,'120','net'],[4,'97.979590','q1'],
+    [4,'154.919334','apparent'],[4,'39.2315','solar'],[4,'0.7746','solar']
+  ]){
+    assert.equal(resolve(value,part),id,value);
+    assert.ok([cards[id].label,...cards[id].lines].some(s=>s.replaceAll(',','').includes(value)),value);
+  }
+  assert.equal(resolve('1',4,{text:'הממיר עובד במקדם הספק 1'}),'unity');
+  assert.equal(resolve('0',4,{math:true,text:'Q_{PV}'}),'unity');
+  assert.equal(resolve('2',4,{math:true,text:'Q^2'}),undefined);
+  assert.deepEqual(cards.cap.links,['avg','pf','wanted']);
+  assert.deepEqual(cards.apparent.links,['net','q1','unity']);
+  assert.deepEqual(cards.solar.links,['net','apparent','unity']);
+  assert.match(cards.solar.why,/06:00–16:00/);
+  for(const key of ['pv','goal','supply','unity','period1']) assert.ok(cards[key].crop);
+  for(const value of ['3280','0.8161','0.9458','19.0445']) assert.equal(resolve(value,4),undefined);
+});

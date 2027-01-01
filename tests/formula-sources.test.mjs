@@ -115,7 +115,7 @@ for (const [year, paperName, counts, examples] of [
     ['האלקטרודה','תקנה 8(א)','צמוד הזרם','המקשר','זמן ניצול השיא','השורש השלילי','מתח תבנין','חוצה הזווית','החזקה השלישית']],
   [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
-  [2025,'spring-a-reform',[27,63,33,45,30,57,40,56,27],
+  [2025,'spring-a-reform',[27,63,33,45,30,57,40,56,50],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מתח נקודת הכוכב','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
   [2025,'spring-a',[12,49,33,35,30,45,40,56,54],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
@@ -2186,4 +2186,38 @@ test('90624 Spring A Q9 uses the complete polar, average and compensation formul
   assert.match(solution,/משך החיבור אינו נתון/);
   assert.match(solution,/בסעיף ה׳ הקבלים מנותקים/);
   assert.doesNotMatch(solution,/0\.7746|19\.0445|457\.07/);
+});
+
+test('97162 Spring A Q9 uses the shared load data but only the production interval for the grid factor',()=>{
+  const id='2025-spring-a-reform-9';
+  const ninth=paper=>JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)))[8];
+  const {solution,original}=ninth('spring-a-reform');
+  assert.deepEqual(original,[{page:10,width:1706,height:2223}]);
+  const formulas=html=>[...html.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const rows=formulas(solution), regular=formulas(ninth('spring-a').solution);
+  assert.equal(rows.length,50);
+  assert.deepEqual(rows.slice(0,40),regular.slice(0,40));
+  assert.deepEqual(rows.slice(40,42),regular.slice(43,45));
+  for (const [i,page] of [[0,6],[9,20],[13,20],[22,20],[30,20],[32,16],[42,6],[47,6],[48,6]]) {
+    assert.ok(formulaHelp(rows[i],id).includes('פברואר 2026, עמ׳ '+page));
+  }
+  assert.match(formulaHelp(rows[40],id),/שאלון 97162/);
+  assert.match(formulaHelp(rows[42],id),/06:00–16:00/);
+  assert.equal(rows[43],rows[0]);
+  assert.ok(rows[44].includes(raw`|S|\cdot\cos\varphi=P`));
+  assert.ok(rows[45].includes(raw`|S|=\sqrt{P^2+Q^2}`));
+  const P=230-110, Q=230*Math.tan(Math.acos(.92)), S=Math.hypot(P,Q);
+  const check=(i,x,n)=>assert.ok(rows[i].includes(x.toFixed(n)),i+' / '+x.toFixed(n));
+  check(40,P,0);
+  check(42,Q,6);
+  check(46,S,6);
+  check(47,P/S,4);
+  check(48,Math.atan2(Q,P)*180/Math.PI,4);
+  check(49,Math.cos(Math.atan2(Q,P)),4);
+  assert.match(solution,/בסעיף ה׳ הקבלים מנותקים/);
+  assert.match(solution,/משך החיבור אינו נתון/);
+  assert.match(solution,/data-study-view="pv1"/);
+  assert.match(solution,/data-study-view="grid1"/);
+  assert.doesNotMatch(solution,/90624|0\.8161|3280|19\.0445|457\.07/);
+  for(const row of rows) assert.doesNotMatch(formulaHelp(row,id),/90624|0\.8161|3280/);
 });

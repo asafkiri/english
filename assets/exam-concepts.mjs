@@ -22,7 +22,7 @@ import { summerB } from './concepts-summer-b-2025.mjs?v=q6direct';
 import { summerA } from './concepts-summer-a-2025.mjs?v=review25';
 import { springB } from './concepts-spring-b-2025.mjs?v=or80';
 import { springBReform } from './concepts-spring-b-reform-2025.mjs?v=tap3';
-import { concepts as reform } from './concepts-reform-2025.mjs?v=hp736';
+import { concepts as reform } from './concepts-reform-2025.mjs?v=rsolar9';
 import { regular } from './concepts-spring-a-2025.mjs?v=solar9';
 
 const concepts=new Map([...reform,...regular,...springB,...springBReform,...summerA,...summerB,...springA26,...springB26,...summerA26,...summerB26,...springA24,...springB24,...summerA24,...summerAReform24,...summerB24,...summerBReform24,...springA23,...springB23,...summerA23,...summerB23,...springA22,...springB22,...summerA22,...summerB22,...springB21,...summerA18]);

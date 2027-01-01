@@ -54,11 +54,22 @@ test('spring A reform Q7 builds up capacitance only after the per-km conversion'
 test('spring A reform Q9 separates constant connection time, energy and reactive power',async()=>{
   const {draw,rows}=await import('../assets/podcast/r25a/q9.mjs');
   const at=time=>draw(rows[locate(rows,time)][1],60,['scan.webp']);
-  assert.match(at(665),/24 שעות/);
-  for (const time of [661,694,711,728,745,752,764,768,774]) assert.doesNotMatch(at(time),/19\.04/);
-  assert.match(at(768),/457\.07 kvarh/);
-  assert.match(at(774),/457\.07 \/ 24 = \?/);
-  assert.match(at(782),/19\.04 kvar/);
+  assert.match(at(656),/חיבור קבוע כל היממה/);
+  assert.match(rows[locate(rows,656)][4],/24/);
+  const loads=[[135,.82,6],[230,.92,10],[230,.84,2],[135,.86,6]];
+  const tan=pf=>Math.tan(Math.acos(pf));
+  // Subtract the unrounded energies. Rounding each term first shifts the last digit.
+  const delta=loads.reduce((w,[p,pf,h])=>w+p*h*(tan(pf)-tan(.92)),0);
+  assert.equal(delta.toFixed(2),'457.06');
+  for (const [time] of rows) {
+    if(time>=750.32) break;
+    assert.doesNotMatch(at(time),/19\.04/);
+    if(time<739.87)assert.doesNotMatch(at(time),/457\.06/);
+  }
+  assert.match(at(739.87),/457\.06 kvarh/);
+  assert.match(at(745.7),/457\.06 kvarh.*÷ 24 h = \? kvar/);
+  assert.match(at(750.32),/19\.04 kvar/);
+  assert.equal((delta/24).toFixed(2),'19.04');
 });
 
 test('spring A reform keeps the step under discussion on screen until its own substitution',async()=>{
