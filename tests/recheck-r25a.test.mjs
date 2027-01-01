@@ -48,10 +48,19 @@ test('97162 spring A Q1 · the graphics, text and calculation follow the edited 
  assert.match(view(819,true),/7[ ,]?632/);
 });
 
-test('97162 spring A Q2 · isolate, substitute, then show the required impedance',async()=>{
+test('97162 spring A Q2 · gate the five parts and cross the two divider numerators',async()=>{
  const view=await lesson(2);
- reveal(view,[653,665,675],677.8,/16\.935/);
- assert.match(view(666,true),/400/);
+ for(const [t,value] of [
+  [227.79,/3\.75/],[275.12,/1\.39656/],[288.15,/0\.69828/],[328.23,/6\.27555/],
+  [401.94,/17\.75/],[416.89,/8\.875/],[497.49,/2\.34667/],[538.39,/0\.30041/],
+  [542.14,/3\.65714/],[546.4,/3\.64478/],[589.69,/42\.3/],[593.31,/87\.13/],
+  [602.93,/42\.35/],[647.23,/16\.935/],[674.8,/16\.93294/],[690.04,/10\.94149/],
+  [722.83,/34\.827/],[790.01,/0\.20425/],[802.55,/48\.217/],[851.81,/38\.5649/],
+  [864.32,/9\.6671/],[950.47,/63\.5/],[954.78,/179\.4/],[971.65,/45\.5/],[976.86,/75\.7/]
+ ])reveal(view,view.times.filter(second=>second<t).reverse(),t,value);
+ assert.match(view(635,true),/400/);
+ assert.match(view(839,true),/I_2.*frac\{[^Z]*Z_1/);
+ assert.match(view(858,true),/I_1.*frac\{[^Z]*Z_2/);
 });
 
 test('97162 spring A Q4 · group, calculator, power triangle and starting sequence',async()=>{
