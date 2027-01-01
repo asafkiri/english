@@ -3456,6 +3456,7 @@ html.pod-open, .pod-open body { overflow:hidden }
 /* The full shock-factor equation and its substitution both occupy several lines. */
 @media screen and (orientation:portrait) and (max-width:520px) and (min-height:856px) {
   [data-exam-question="2025-spring-a-reform-2"] #network-listening .pod-stage {
+    &.pod-wide .pod-art .pod-board:has(.pod-proof:not([hidden])):not(:has(.pod-booklet:not([hidden]))) .pod-drawing {max-height:30dvh}
     & .pod-art .pod-board:has(.pod-booklet:not([hidden])):has(.pod-math:not([hidden]) .mtable) .pod-drawing {
       max-height:clamp(108px,calc(100dvh - 746px),20dvh);
     }
