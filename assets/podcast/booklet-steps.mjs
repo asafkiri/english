@@ -765,11 +765,11 @@ link(reformA25+5,'pf',6,angle25,'לוקחים גודל ומבודדים את ה�
 link(reformA25+5,'millman numerator denominator reuse siemens displace',4,shift25,'מתחי המופע הם מתחי המקור. האותיות A, B, C מקבילות למספרי העומסים 1, 2, 3.');
 link(reformA25+5,'subtract check',4,r`\begin{gathered}\overline I_{l1}=\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{\overline Z_A}\\\overline I_{l2}=\overline I_{phB}=\frac{\overline U_{phB}-\overline U_N}{\overline Z_B}\\\overline I_{l3}=\overline I_{phC}=\frac{\overline U_{phC}-\overline U_N}{\overline Z_C}\end{gathered}`,'המונה בכל שורה הוא המתח החדש על העומס. לחישוב הזרם מחלקים אותו בעכבה המתאימה.');
 
-link(reformA25+1,'ground z ineq isolate bound double half',11,earth25,'בוחנים את גודל הזרם בלולאה ומבודדים את העכבה המרבית.');
-link(reformA25+1,'min reduced low',11,r`I_{k\min}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`,'מקור למקדם בלבד. במערכת שבשאלה מסלול החזרה הוא דרך ההגנה והאיפוס.');
-link(reformA25+1,'energy year',20,r`W_{ya}=\sum P_i\cdot t_i`,'כל מכפלה נותנת אנרגיה. בטבלה כבר נתונה אנרגיה לחודש.');
-link(reformA25+1,'save',16,r`\begin{gathered}\Delta W=(\Delta P_1-\Delta P_2)\cdot t\\C_W=\Delta W\cdot M\end{gathered}`,'חיסכון שנתי מהתקנת קבלים. נעזרים בעקרון המאזן.');
-link(reformA25+1,'equal balance expand fraction calc',17,r`\begin{gathered}C_{Wn}=\Delta W\cdot M\cdot n\\B=b\cdot Q_C\\C_{Qn}=b\cdot Q_C\cdot(1+\frac{K\%}{100}\cdot n)\\C_{Wn}=C_{Qn}\end{gathered}`,'התאמה למערכת סולארית. את עלות ההשקעה בנוסחאון מחליפים ב־50 אלף שקלים.');
+link(reformA25+1,'ground z ineq isolate substitute bound reverse double half',11,earth25,'בוחנים את גודל הזרם בלולאה ומבודדים את העכבה המרבית.');
+link(reformA25+1,'min minEarth reduced lowInput low',11,r`I_{k\min}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`,'מקור למקדם בלבד. במערכת שבשאלה מסלול החזרה הוא דרך ההגנה והאיפוס.');
+link(reformA25+1,'energy month months year',20,r`W_{ya}=\sum P_i\cdot t_i`,'כל מכפלה נותנת אנרגיה. בטבלה כבר נתונה אנרגיה לחודש.');
+link(reformA25+1,'save zero gross',16,r`\begin{gathered}\Delta W=(\Delta P_1-\Delta P_2)\cdot t\\C_W=\Delta W\cdot M\end{gathered}`,'חיסכון שנתי מהתקנת קבלים. נעזרים בעקרון המאזן.');
+link(reformA25+1,'equal balance expand collect fraction fee calc',17,r`\begin{gathered}C_{Wn}=\Delta W\cdot M\cdot n\\B=b\cdot Q_C\\C_{Qn}=b\cdot Q_C\cdot(1+\frac{K\%}{100}\cdot n)\\C_{Wn}=C_{Qn}\end{gathered}`,'התאמה למערכת סולארית. את עלות ההשקעה בנוסחאון מחליפים ב־50 אלף שקלים.');
 
 const qa2=reformA25+2;
 link(qa2,'power sn',6,angle25,'גודל ההספק המדומה נקבע לפי ההספק הפעיל ומקדם ההספק.');
