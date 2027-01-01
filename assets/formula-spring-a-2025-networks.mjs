@@ -369,7 +369,13 @@ export function addSpringA25Networks({add, book, card, step, more}) {
         star[19]));
   }
 
-  // Q7: isolated source neutral, distributed capacitance and instrument transformers.
+  earthProofs({add, book, card, step}, '90624');
+}
+
+// On both p. 8 scans the two columns total 38 and 20 km, with different
+// summands. The requested healthy phase, A–N terminals and voltmeter differ.
+export function earthProofs({add, book, card, step}, paper) {
+  const r = String.raw, reform = paper === '97162';
   const earthRows = [
     r`B=\frac{1}{X_C}=\omega\cdot C_0\cdot l`,
     r`C=\textcolor{#1d4e89}{C_{0,a}\cdot l_a}+\textcolor{#087066}{C_{0,b}\cdot l_b}`,
@@ -387,47 +393,56 @@ export function addSpringA25Networks({add, book, card, step, more}) {
     r`I_C\approx13.57447444\ \mathrm A\approx13.57\ \mathrm A`,
     r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,
     r`\begin{gathered}I_c=\frac{20000}{\sqrt3}(0.009\cdot38+0.170\cdot20)\\\times2\pi\cdot50\cdot10^{-6}\approx13.57\ \mathrm A\end{gathered}`,
-    r`\begin{gathered}U_{BC}=U_B-U_C\quad(\angle-90^\circ)\\U_{L2,E}=|U_{BC}|=20000\ \mathrm V\end{gathered}`,
+    reform ? r`\begin{gathered}U_{CA}=U_C-U_A\quad(\angle150^\circ)\\U_{L1,E}=|-U_{CA}|=20000\ \mathrm V\end{gathered}`
+      : r`\begin{gathered}U_{BC}=U_B-U_C\quad(\angle-90^\circ)\\U_{L2,E}=|U_{BC}|=20000\ \mathrm V\end{gathered}`,
     r`I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C`,
-    r`I_{C2,f}\approx\sqrt3\cdot13.57447444`,
-    r`I_{C2,f}\approx23.51167942\ \mathrm A\approx23.51\ \mathrm A`,
-    r`\begin{gathered}I_C=\frac{U_{ph}}{X_C}\\I_{C2,f}=\frac{U_{L2,E}}{X_C}\\\approx\frac{20000}{850.641064}\approx23.51\ \mathrm A\end{gathered}`,
+    reform ? r`I_{C1,f}\approx\sqrt3\cdot13.57447444`
+      : r`I_{C2,f}\approx\sqrt3\cdot13.57447444`,
+    reform ? r`I_{C1,f}\approx23.51167942\ \mathrm A\approx23.51\ \mathrm A`
+      : r`I_{C2,f}\approx23.51167942\ \mathrm A\approx23.51\ \mathrm A`,
+    reform ? r`\begin{gathered}I_C=\frac{U_{ph}}{X_C}\\I_{C1,f}=\frac{U_{L1,E}}{X_C}\\\approx\frac{20000}{850.641064}\approx23.51\ \mathrm A\end{gathered}`
+      : r`\begin{gathered}I_C=\frac{U_{ph}}{X_C}\\I_{C2,f}=\frac{U_{L2,E}}{X_C}\\\approx\frac{20000}{850.641064}\approx23.51\ \mathrm A\end{gathered}`,
     r`I_{CK}=3\cdot I_C`,
     r`I_{CK}\approx3\cdot13.57447444`,
     r`I_{CK}\approx40.72342333\ \mathrm A\approx40.72\ \mathrm A`,
     r`\overline I_3=-(\overline I_1+\overline I_2)`,
     r`\begin{gathered}I_{CT\Sigma}=|\overline I_1+\overline I_2+\overline I_3|\\=|\overline I_1+\overline I_2-(\overline I_1+\overline I_2)|=0\ \mathrm A\end{gathered}`,
-    r`V_A=V_{L3}=V_E=V_N`,
-    r`U_{AN}=|V_A-V_N|=0\ \mathrm V`,
+    reform ? r`\begin{gathered}I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C\\I_{CK}=3\cdot I_C\\I_{CK}=2I_{C1,f}\cos30^\circ\end{gathered}`
+      : r`V_A=V_{L3}=V_E=V_N`,
+    reform ? r`\begin{gathered}I_{CK}\approx2\cdot23.51167942\cdot\cos30^\circ\\\approx40.72\ \mathrm A\end{gathered}`
+      : r`U_{AN}=|V_A-V_N|=0\ \mathrm V`,
     r`\begin{gathered}U_{phB}\angle-120^\circ,\quad U_{phC}\angle120^\circ\\U_{BC}=U_B-U_C\quad(\angle-90^\circ)\end{gathered}`,
     r`\begin{gathered}U_B=\frac{20000}{\sqrt3}\angle-120^\circ\\U_B\approx-5773.503-j10000\ \mathrm V\\U_C=\frac{20000}{\sqrt3}\angle120^\circ\\U_C\approx-5773.503+j10000\ \mathrm V\end{gathered}`,
     r`\begin{gathered}U_{BC}=U_B-U_C\\=0-j20000\ \mathrm V\end{gathered}`,
-    r`|U_{BC}|=\sqrt{0^2+(-20000)^2}=20000\ \mathrm V`,
+    reform ? r`\begin{gathered}U_{AN}=|U_{BC}|\\=\sqrt{0^2+(-20000)^2}=20000\ \mathrm V\end{gathered}`
+      : r`|U_{BC}|=\sqrt{0^2+(-20000)^2}=20000\ \mathrm V`,
     r`K=\frac{U_1}{U_2}`,
     r`K=\frac{20/\sqrt3}{0.11/\sqrt3}`,
     r`K=\frac{20}{\sqrt3}\cdot\frac{\sqrt3}{0.11}`,
     r`K=\frac{20}{0.11}\approx181.818`,
     r`\begin{gathered}K=\frac{U_1}{U_2}\\K\cdot U_2=U_1\\U_2=\frac{U_1}{K}\end{gathered}`,
     r`U_2=\frac{\textcolor{#1d4e89}{20000}}{\textcolor{#087066}{20/0.11}}`,
-    r`V_2=U_2=110\ \mathrm V`,
+    reform ? r`V_1=U_2=110\ \mathrm V`
+      : r`V_2=U_2=110\ \mathrm V`,
     r`\begin{gathered}K=\frac{U_1}{U_2}\\U_{2,n}=\frac{20000/\sqrt3}{20/0.11}\\=\frac{110}{\sqrt3}\approx63.51\ \mathrm V\end{gathered}`,
   ];
   const q7 = (indices, source, ...steps) => {
     add(indices.map(i => [7, earthRows[i]]), card(source, steps.join('')));
   };
   const at = i => earthRows[i];
-  const scan7 = 'שאלון 90624, אביב 2025 מועד א׳, עמ׳ 8, איור 7';
+  const scan7 = 'שאלון ' + paper + ', אביב 2025 מועד א׳, עמ׳ 8, איור 7';
   const pg22 = book + '22, סעיף 9, משטר נקודת האפס';
   const pg3 = book + '3, סעיף 1.1, מתחים פאזיים ושלובים';
   const pg21 = book + '21, סעיף 8, יחס השנאה דרגה 0 · שאלה 7, סעיף ה׳';
   // The first and eighth rows in the worked answer are the same booklet line.
-  q7([0,1,2,3], pg22 + ' · שורת מניחות הקו ונתוני הטבלה בשאלה 7',
+  q7([0,1,2,3], pg22 + ' · שורת מניחות הקו ונתוני הטבלה בשאלה 7' + (reform ? ' · שאלון 97162' : ''),
     step('מתחילים במכפלה של הקיבול באורך',
       'בשורת B מופיעים הקיבול לקילומטר והאורך. המכפלה של פאראד לקילומטר בקילומטרים נותנת פאראד. באותו מופע קיבולי הקווים לאדמה מצטרפים במקביל.',
       at(0), at(1)),
     step('מחברים אורכים מאותה עמודה',
       'העמודה האמצעית בטבלה שייכת לקווים עיליים והשמאלית לכבלים. לא כופלים במספר המופעים כי נדרש זרם במופע אחד.',
-      r`l_a=3+23+12=38\ \mathrm{km}`, r`l_b=12+4+4=20\ \mathrm{km}`),
+      reform ? r`l_a=13+13+12=38\ \mathrm{km}` : r`l_a=3+23+12=38\ \mathrm{km}`,
+      reform ? r`l_b=10+5+5=20\ \mathrm{km}` : r`l_b=12+4+4=20\ \mathrm{km}`),
     step('מתאימים יחידות ומציבים',
       'מיקרו־פאראד אחד מכיל אלף ננו־פאראד. שני הקיבולים לקילומטר נכתבים כעת במיקרו־פאראד. לפני ההצבה בשורת B ממירים לפאראד.',
       r`170\ \mathrm{nF}=0.170\ \mathrm{\mu F}`, at(2), at(3), r`C=3.742\cdot10^{-6}\ \mathrm F`));
@@ -459,16 +474,27 @@ export function addSpringA25Networks({add, book, card, step, more}) {
     step('מציבים לשני סוגי הקו',
       'אותו מתח ואותו תדר חלים בשני סוגי הקו. פותחים את המכפלה לפי האורכים ומחברים את הזרמים שבאותה זווית. אין גורם המרה נוסף.',
       r`C_0\cdot L\ \longrightarrow\ C_{0,a}l_a+C_{0,b}l_b`, at(15)));
-  q7([16], pg3 + ' · ' + scan7,
-    step('קוראים את סדר החיסור מהנוסחאון',
-      'L2 מקביל ל־B ו־L3 מקביל ל־C. בייחוס שבו L1 בזווית אפס, הזווית של המתח מ־B ביחס ל־C היא מינוס תשעים מעלות.',
-      r`U_{BC}=U_B-U_C\quad(\angle-90^\circ)`),
-    step('מזהים את פוטנציאל האדמה',
-      'בקצר ישיר של L3 לאדמה, ההפרש בין L2 לאדמה הוא בדיוק ההפרש בין L2 ל־L3. מתחי הקו נשארים בגודל הנקוב.',
-      r`V_E=V_{L3}`, at(16)));
+  if (reform) {
+    q7([16], pg3 + ' · ' + scan7,
+      step('מזהים את שני המופעים',
+        'L1 הוא מופע A בנוסחאון. האדמה בפוטנציאל של L3, כלומר של מופע C. השורה המודפסת מתארת את המתח בכיוון ההפוך למבוקש.',
+        r`U_{CA}=U_C-U_A\quad(\angle150^\circ)`),
+      step('היפוך הסימן שומר על הגודל',
+        'כופלים במינוס אחת. החץ מסתובב ב־180 מעלות ונמצא כעת בזווית מינוס 30 מעלות. אורכו שווה למתח השלוב הנתון ברשת.',
+        r`U_A-U_C=-U_{CA}`, at(16)));
+  } else {
+    q7([16], pg3 + ' · ' + scan7,
+      step('קוראים את סדר החיסור מהנוסחאון',
+        'L2 מקביל ל־B ו־L3 מקביל ל־C. בייחוס שבו L1 בזווית אפס, הזווית של המתח מ־B ביחס ל־C היא מינוס תשעים מעלות.',
+        r`U_{BC}=U_B-U_C\quad(\angle-90^\circ)`),
+      step('מזהים את פוטנציאל האדמה',
+        'בקצר ישיר של L3 לאדמה, ההפרש בין L2 לאדמה הוא בדיוק ההפרש בין L2 ל־L3. מתחי הקו נשארים בגודל הנקוב.',
+        r`V_E=V_{L3}`, at(16)));
+  }
   q7([17,18,19,20], pg22 + ' · הזרם בפאזות התקינות במצב תקלה',
     step('בוחרים את השורה של המופע הבריא',
-      'L2 אינו המופע המקוצר. מציבים את הזרם הקיבולי התקין של סעיף א׳ ומקבלים את גודל זרם L2 כעת.',
+      reform ? 'בשגרה הזרם הקיבולי שווה בגודלו בכל המופעים. מציבים את הזרם התקין של סעיף א׳ ומקבלים את גודל הזרם בזמן התקלה במופע הבריא L1.'
+        : 'L2 אינו המופע המקוצר. מציבים את הזרם הקיבולי התקין של סעיף א׳ ומקבלים את גודל זרם L2 כעת.',
       at(17), at(18), at(19)),
     step('בודקים לפי המתח החדש',
       'לבדיקה חוזרים לשורת הזרם התקין. התדר והקיבול לא השתנו, ולכן גם ההיגב נשאר זהה. מחליפים רק את המתח במתח השלוב שמופיע כעת בין L2 לאדמה.',
@@ -487,14 +513,29 @@ export function addSpringA25Networks({add, book, card, step, more}) {
     step('כוללים בסכום גם את החזרה',
       'מגדירים כיוון חיובי משותף מהמקור לרשת ומעבירים שני איברים אגף. מציבים בחזרה בסכום שהטבעת מודדת. הזרם המקומי בקצר שונה מן הסכום בטבעת.',
       at(24), at(25)));
-  q7([26,27], scan7 + ' · הגדרת מתח כהפרש פוטנציאלים',
-    step('בודקים את חיבורי הראשוני השמאלי',
-      'A מחובר ל־L3 ו־N מחובר לאדמה. זהו הדק שנאי המדידה. נקודת הכוכב של שנאי ההספק מבודדת.',
-      r`V_A=V_{L3},\qquad V_N=V_E`),
-    step('מחסרים פוטנציאלים שווים',
-      'מכיוון ש־L3 מקוצר ישירות לאדמה ומזניחים מפלי מתח, שני קצות הסליל נמצאים באותו פוטנציאל.',
-      at(26), at(27)));
-  q7([28,29,30,31], pg3 + ' · בדיקה במישור המרוכב',
+  if (reform) {
+    q7([26,27], pg22 + ' · בדיקה לפי ההיטלים של זרמי המופעים הבריאים',
+      step('מוצאים את הזווית בין החצים',
+        'לפי עמ׳ 3 המתח של L1 ביחס ל־L3 מכוון בזווית מינוס 30 מעלות. המתח של L2 ביחס ל־L3 מכוון בזווית מינוס 90 מעלות. שני זרמי הקיבול מקדימים את מתחיהם באותה זווית. ההפרש ביניהם נשאר 60 מעלות.',
+        at(17), at(21), r`U_{CA}=U_C-U_A\quad(\angle150^\circ)`,
+        r`U_{BC}=U_B-U_C\quad(\angle-90^\circ)`, r`(-30^\circ)-(-90^\circ)=60^\circ`),
+      step('מקרינים על חוצה הזווית',
+        'כל זרם יוצר זווית של 30 מעלות עם הציר. מהגדרת הקוסינוס מכפילים את גודל הזרם בקוסינוס הזווית. מקבלים שני היטלים שווים לאורך הציר. הניצבים לציר מתקזזים.',
+        r`\cos30^\circ=\frac{I_{\parallel}}{I_{C1,f}}`,
+        r`I_{\parallel}=I_{C1,f}\cos30^\circ`, r`I_{CK}=2I_{\parallel}`, at(27)));
+  } else {
+    q7([26,27], scan7 + ' · הגדרת מתח כהפרש פוטנציאלים',
+      step('בודקים את חיבורי הראשוני השמאלי',
+        'A מחובר ל־L3 ו־N מחובר לאדמה. זהו הדק שנאי המדידה. נקודת הכוכב של שנאי ההספק מבודדת.',
+        r`V_A=V_{L3},\qquad V_N=V_E`),
+      step('מחסרים פוטנציאלים שווים',
+        'מכיוון ש־L3 מקוצר ישירות לאדמה ומזניחים מפלי מתח, שני קצות הסליל נמצאים באותו פוטנציאל.',
+        at(26), at(27)));
+  }
+  q7([28,29,30,31], pg3 + ' · ' + (reform ? scan7 : 'בדיקה במישור המרוכב'),
+    ...(reform ? [step('עוקבים אחרי הראשוני האמצעי',
+      'הדק A מחובר ל־L2 דרך חצייה ללא מגע עם L3. הדק N מוארק ונמצא בפוטנציאל L3 בזמן הקצר. בנוסחאון L2 הוא B ו־L3 הוא C. מקבלים מתח שלוב ישירות.',
+      at(28), r`U_{AN}=|U_{BC}|=20\ \mathrm{kV}`)] : []),
     step('מחשבים את שני מתחי המופע',
       'הופכים כל מתח מגודל וזווית לרכיב ממשי ולרכיב מדומה. הקוסינוסים שווים והסינוסים הפוכים. במחשבון בוחרים מצב מעלות.',
       at(28), r`U\angle\theta=U\cos\theta+jU\sin\theta`, at(29)),
@@ -512,12 +553,13 @@ export function addSpringA25Networks({add, book, card, step, more}) {
     step('משתמשים ביחס בזמן התקלה',
       'בשנאי מתח אידאלי יחס המתחים בפועל שווה ליחס הנקוב. כופלים במתח המשני ומחלקים ב־K כדי לבודד את המתח הנמדד.',
       at(36)),
-    step('מציבים את מתח L2 לאדמה',
-      'במשני של שנאי המדידה האמצעי מותקן המד V2. המתח בפועל בראשוני שווה למתח השלוב בסעיף ב׳. מציבים בוולטים כדי לקבל קריאה בוולטים.',
+    step(reform ? 'מציבים את מתח L1 לאדמה' : 'מציבים את מתח L2 לאדמה',
+      (reform ? 'במשני של שנאי המדידה הימני מותקן המד V1.' : 'במשני של שנאי המדידה האמצעי מותקן המד V2.') +
+        ' המתח בפועל בראשוני שווה למתח השלוב בסעיף ב׳. מציבים בוולטים כדי לקבל קריאה בוולטים.',
       at(37), at(38)));
   q7([39], pg21,
     step('חוזרים למתח השגרה',
-      'במצב התקין מתח L2 לאדמה הוא מתח המופע שחישבנו בסעיף א׳ לפי עמ׳ 3. היחס K לא השתנה.',
+      'במצב התקין מתח ' + (reform ? 'L1' : 'L2') + ' לאדמה הוא מתח המופע שחישבנו בסעיף א׳ לפי עמ׳ 3. היחס K לא השתנה.',
       at(4), at(36)),
     step('משווים בין קריאות המד',
       'מחלקים את מתח השגרה ביחס ההשנאה. בזמן הקצר מתח הראשוני גדל פי שורש שלוש, וכך גם מתח המשני.',

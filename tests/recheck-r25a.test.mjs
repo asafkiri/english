@@ -154,11 +154,28 @@ test('97162 spring A Q6 · reveal panel values, transformer losses, thermal stre
  assert.match(view(1022.8,true),/תלויה בהנחת האומדן/);
 });
 
-test('97162 spring A Q7 · keep the final meter reading for the self-check',async()=>{
+test('97162 spring A Q7 · withhold each result including the residual and the V3 self-check',async()=>{
  const view=await lesson(7);
- reveal(view,[319,382],396,/11\.55/);
- reveal(view,[888,898],909,/110/);
- reveal(view,[888,898,909,913,955],974,/V3\s+0 V/);
+ for(const [t,value] of [
+  [156.85,/\b170\b/],[173.53,/0\.170/],[184.21,/18\.89/],[285.15,/\b38\b/],
+  [327.24,/11\.55|11547/],[364.29,/0\.342/],[366.25,/3\.400/],[368.13,/3\.742/],
+  [416.93,/0\.001175/],[427.49,/850\.641/],[438.46,/13\.57/],
+  [523.06,/23\.51/],[548.03,/40\.72/],[561.69,/47\.02/],[579.08,/60°|60 מעלות/],
+  [662.53,/CTΣ = 0 A/],[726.95,/U₂₃ = −j20,000/],[787.19,/181\.818/],
+  [811.33,/\b110\b/],[820.92,/63\.51/],[873.48,/V3 = 0 V/]
+ ])reveal(view,view.times.filter(second=>second<t).reverse(),t,value);
+ for(const paused of [false,true]){
+  for(const t of view.times.filter(t=>t>=251.67&&t<465.35))
+   assert.doesNotMatch(view(t,paused),/קצר לאדמה|קצר ישיר/);
+  assert.match(view(170.71,paused),/170.*10\^\{-9\}/);
+  assert.match(view(135.5,paused),/13.*5/);
+  assert.match(view(140.2,paused),/12.*5/);
+  assert.match(view(465.6,paused),/L1/);
+  assert.match(view(684,paused),/L2/);
+  assert.match(view(744,paused),/V1.*L1/);
+  assert.match(view(856,paused),/V3 = \?/);
+  assert.match(view(906,paused),/V3 = 0 V.*V2 = 110 V.*V1 = 110 V/);
+ }
 });
 
 test('97162 spring A Q9 · symbolic triangle, solar generation and the utility power factor',async()=>{

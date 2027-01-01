@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-a-reform.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[897.135,1047.675,849.642,865.788,853.137,1022.848,1008.373,1064.659,1084.883];
+const durations=[897.135,1047.675,849.642,865.788,853.137,1022.848,907.157,1064.659,1084.883];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-a-reform-'+n;
  const track=await import('../assets/podcast/r25a/'+name+'.mjs');
@@ -72,6 +72,23 @@ for(const [i,name] of modules.entries()){
    assert.match(source('result').tex,/tan.*קיים.*tan.*רצוי/);
    assert.equal(source('qc').tex,lines[26]);
    assert.equal(source('ik').tex,lines[18]);
+  }
+  if(n===7){
+   assert.equal(catalog.examLessons.find(x=>x.id===id).revision,2);
+   assert.equal(lines.length,40);
+   assert.ok(rows.length>=180);
+   const source=key=>bookletStep(id,key);
+   for(const [key,index,page] of [['B',7,22],['normal',6,22],['alt',14,23],['healthy',17,22],
+    ['faultLaw',21,22],['definition',32,21]]){
+    assert.equal(source(key).page,page,key);
+    assert.equal(source(key).tex.replace('\\frac1','\\frac{1}'),lines[index],key);
+   }
+   assert.match(source('line').tex,/U_\{CA\}.*150/);
+   assert.match(source('difference').tex,/U_\{BC\}.*-90/);
+   assert.equal(source('line').page,3);
+   assert.equal(source('difference').page,3);
+   for(const key of ['middle','cross','primary','reading','ask','answer'])
+    assert.equal(rows.find(r=>r[1]===key)[6],'vt');
   }
   for(const [j,[at,key,title,caption,formula,ref,view]] of rows.entries()){
    assert.ok(title&&caption&&at<duration&&(!j||at>rows[j-1][0]),key);

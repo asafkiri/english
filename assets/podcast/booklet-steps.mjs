@@ -778,14 +778,6 @@ link(qa2,'tau tauSetup before timeBefore after timeAfter',11,tau,'התדירות
 
 const qa3=reformA25+3,qa4=reformA25+4;
 const a6=reformA25+6,a7=reformA25+7,a8=reformA25+8,a9=reformA25+9;
-link(a7,'phase an diff volts',3,phase25,'בחיבור כוכב מאוזן, גודל הפרש שני מתחי מופע הוא מתח הקו.');
-link(a7,'bform combine capSum input bValue xc',22,r`B=\frac1{X_C}=\omega\cdot C_0\cdot l`,'סוכמים קיבולים למופע יחיד. הקיבול כאן בפאראד.');
-link(a7,'normal',22,r`I_C=\frac{U_{ph}}{X_C}`,'זרם קיבולי למופע במצב תקין.');
-link(a7,'alt',23,r`I_c=\frac{U}{\sqrt3}\cdot C_0\cdot\omega\cdot10^{-6}\cdot L`,'כאן הקיבול במיקרו־פאראד לקילומטר. אין להמיר פעמיים.');
-link(a7,'healthy check',22,r`I_{CK,\mathrm{healthy}}=\sqrt3\cdot I_C`,'שתי הפאזות הבריאות בקצר ישיר לאדמה בנקודת אפס מבודדת.');
-link(a7,'fault result',22,r`I_{CK}=3\cdot I_C`,'זרם בנקודת התקלה במודל הקיבולי. קריאת הטבעת נקבעת לפי מסלולי הזרם.');
-link(a7,'ratio cancel meter read before',21,r`K=\frac{U_1}{U_2}`,'יחס מתחי השנאי הנמדד באותן יחידות בשני הצדדים.');
-
 link(a8,'sphere intensity one singleKey sum',19,r`I_{\alpha\omega}=\frac{\Phi}{\omega}`,'זווית מרחבית בסטרדיאנים. לכדור שלם ארבע פאי.');
 link(a8,'point center solve root formula cube edge answer noRepeat',19,pointLight,'הזווית נמדדת מהאנך. מציבים את העוצמה הכוללת בכיוון הנקודה.');
 link(a8,'average',19,r`E_A=\frac{\Phi}{A}`,'הארה ממוצעת לפי השטף המגיע לשטח.');
@@ -980,6 +972,21 @@ link(a6,'conj',6,r`S=U\cdot I^*`,'כופלים את מתח המופע בצמוד
  link(q,'fault faultKeys faultValue',22,r`I_{CK}=3\cdot I_C`,'הזרם במקום הקצר הוא פי שלושה מזרם של מופע אחד בשגרה. קריאת הטבעת תלויה במיקומה.');
  link(q,'definition K fullRatio reciprocal reduced ratioValue secondary sub reading day before',21,r`K=\frac{U_1}{U_2}`,'יחס השנאה בדרגה אפס מחושב מהמתחים הנקובים. בשנאי מדידה אידאלי משתמשים ביחס הנתון בסעיף ה׳ גם לחישוב המתח בפועל.');
 }
+// 97162 uses L1 for the healthy phase, L2 at A and L1 again at V1.
+// Reuse only the printed lines and explanations common to the two exams.
+for(const [key,ids] of [
+ ['phase','phase isolate phaseKeys phaseResult rise confirm'],
+ ['B','B inverseLaw omegaLaw lengthLaw combine products airC cableC total once input omega firstC Bkeys close Bvalue inverse Xvalue unchanged'],
+ ['current','current xc normal normalValue sameX divide check'],
+ ['alt','alt microLaw subAlt equalCurrent'],['healthy','healthy multiply healthyValue'],
+ ['fault','faultLaw faultKeys faultValue projection'],['phasors','phasors calcDiff'],
+ ['line','difference real imaginary'],['rect','rect'],
+ ['definition','definition secondary ratioData fullRatio reciprocal cancelRoot reduced ratioValue asked isolateU sub read reading day normalKeys before']
+]){
+ const {page,tex,detail}=bookletStep('2025-spring-a-7',key);
+ link(a7,ids,page,tex,detail);
+}
+link(a7,'line opposite healthyU',3,r`U_{CA}=U_C-U_A\quad(\angle150^\circ)`,'באיור L1 מתאים למופע A ו־L3 למופע C. מחליפים את סדר החיסור למציאת מתח L1 ביחס ל־L3. הגודל נשמר.');
 {
  const q='2025-spring-a-8';
  link(q,'intensity oneCd single four total',19,r`I_{\alpha\mathrm{o}}=\frac{\phi}{\omega}`,'בשאלה השטף מתפזר באופן אחיד על חצי כדור. מחלקים את השטף בלומן בזווית המרחבית בסטרדיאנים.');
