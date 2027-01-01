@@ -129,7 +129,7 @@ for (const [year, paperName, counts, examples] of [
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
-  [2025,'summer-a',[56,45,19,76,82,35,37,26],
+  [2025,'summer-a',[56,45,19,76,82,119,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
   [2025,'spring-b',[16,65,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
@@ -2365,4 +2365,46 @@ test('Summer A 2025 Q5 preserves both forms of the current and each term of the 
   assert.match(rows[39],/U_1=U_2.*I_0=0/);
   assert.equal(rows[76],raw`A_i=\frac{I_i}{j}`);
   assert.doesNotMatch(solution,/169\.923|129 אמפר|146\.75/);
+});
+
+test('summer A 2025 Q6 applies the sheet directly and keeps the section current distinct from the fault current',()=>{
+  const id='2025-summer-a-6';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-a.json',import.meta.url)))[5];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(lines.length,119);
+  for (const [page,tex] of [
+    [6,raw`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`],
+    ['6, 8',raw`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`],
+    ['6, 8',raw`X_\Sigma=X_0\cdot\sum l_i`],
+    [12,raw`Z_{\rm TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`],
+    [13,raw`Z'_k=Z_k\cdot\left(\frac{U_k}{U'}\right)^2`],
+    [11,raw`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`],
+    [20,raw`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`],
+    [13,raw`I_{k\Sigma}=I_k+I_{st}`],
+    [13,raw`I_{shok}=\sqrt2\cdot I_{K\Sigma}\cdot K_{shok}`],
+    [14,raw`l_{\max}=\sqrt{\frac{\sigma_{\max}\cdot12\cdot W\cdot d\cdot100}{1.76\cdot I_{sh}^2}}`],
+    [15,raw`f_0=\frac{112}{l^2}\cdot\sqrt{\frac{E\cdot J}{G}}`],
+    [16,raw`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`]
+  ]) {
+    assert.ok(lines.includes(tex),tex);
+    assert.ok(formulaHelp(tex,id).includes('עמ׳ '+page+' ·'),tex);
+  }
+  assert.doesNotMatch(solution,/0\.0285|0\.018\b|36\.12\b|i_\{\\rm limit\}/);
+  assert.match(solution,/YNd11.*Dyn11/);
+  const ratio=(0.4/33)**2;
+  const R=1e3*(100*ratio/(34*185)+50/(57*300*7)+40/(57*150));
+  const X=400**2/500000+7*400**2/(100*1600)+0.095*100*ratio+0.08*(50/7+40);
+  const K=1.3+(R/X-0.4)/(0.5-0.4)*(1.2-1.3);
+  const grid=1.1*400/(Math.sqrt(3)*Math.hypot(R,X));
+  const motors=[[45,.87,.83,.75],[34,.81,.78,1]];
+  const add=motors.reduce((a,[P,eta,pf])=>a+8*(P/eta)/(Math.sqrt(3)*400*pf),0);
+  const gridPeak=Math.SQRT2*grid*K, peak=Math.SQRT2*(grid+add)*K, W=.5**2*4/6;
+  const stress=i=>1.76*i**2*33/(5*100)*33/(12*W);
+  const spacing=Math.sqrt(2500*12*W*5*100/(1.76*gridPeak**2));
+  const f=112/(33**2)*Math.sqrt(1.1e6*(.5**3*4/12)/(.0089*4*.5));
+  const Q=motors.map(([P,eta,pf,beta])=>P*beta/eta*(Math.tan(Math.acos(pf))-Math.tan(Math.acos(.93))));
+  for (const [i,value,digits] of [[42,Math.hypot(R,X),5],[52,gridPeak,3],[69,grid+add,5],[72,peak,5],
+    [80,stress(gridPeak),0],[82,stress(peak),0],[85,spacing,2],[92,f,2],[113,Q[0],5],[115,Q[1],5],
+    [118,Q[0]+Q[1],5]])assert.ok(lines[i].includes(value.toFixed(digits)),lines[i]);
+  assert.ok(stress(gridPeak)>2500 && peak>gridPeak && spacing<33 && f>110);
 });

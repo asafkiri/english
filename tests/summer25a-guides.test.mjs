@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/summer-a.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=['workshop','star','charging','transformers','tie','motors','core','court'];
-const durations=[924.996,725.994,604.030,1016.515,637.543,1626.929,1367.377,857.884];
+const durations=[924.996,725.994,604.030,1016.515,637.543,809.748,1367.377,857.884];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-a-'+n;
  const track=await import('../assets/podcast/s25a/'+name+'.mjs');
@@ -146,8 +146,34 @@ test('Summer A · simultaneous paths and conductor losses use complex currents b
 test('Summer A · BB2 fault includes 40 m and nearby motors, then checks bending, resonance and compensation',async()=>{
  const {rows,notes}=await import('../assets/podcast/s25a/motors.mjs');
  const at=sec=>rows.filter(r=>r[0]<=sec).at(-1);
- assert.match(at(605)[2],/תיקון.*BB2/);
- assert.match(at(767)[2],/תיקון.*40 מטר/);
+ const cue=id=>rows.find(r=>r[1]===id);
+ const math=id=>{
+  const [lo,hi=lo]=cue(id)[4].split(':').map(Number);
+  const lines=[...bank[5].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)];
+  return lines.slice(lo,hi+1).map(m=>m[1]).join(' ');
+ };
+ // Measured landmarks in the edited track, including the restored explanations.
+ assert.equal(catalog.examLessons.find(l=>l.id==='2025-summer-a-6').revision,2);
+ assert.match(at(0)[3],/BB2/);
+ assert.match(at(431)[3],/40 מטר/);
+ assert.equal(at(518)[6],'reverse');
+ assert.equal(at(570)[6],'factor');
+ assert.equal(at(572)[6],'allPeak');
+ assert.equal(at(640)[6],'stressBoth');
+ assert.equal(at(642)[6],'failedBoth');
+ assert.equal(at(675)[6],'hzDone');
+ assert.equal(at(686)[6],'band2');
+ assert.equal(at(717)[1],'assume');
+ assert.equal(at(777)[6],'capacitor2');
+ assert.equal(at(778)[6],'capacitorSum');
+ assert.equal(at(809)[1],'recapE');
+ const used=new Set();
+ for(const [,,,,field] of rows)if(field){
+  assert.match(field,/^\d+(:\d+)?$/);
+  const [start,end=start]=field.split(':').map(Number);
+  for(let j=start;j<=end;j++)used.add(j);
+ }
+ assert.deepEqual([...used].sort((a,b)=>a-b),Array.from({length:119},(_,i)=>i));
  const ref=key=>bookletStep('2025-summer-a-6',key);
  assert.match(ref('max').tex,/1\.1.*sqrt3/);
  assert.match(ref('answerC').tex,/sqrt2.*Sigma.*shok/);
@@ -167,8 +193,13 @@ test('Summer A · BB2 fault includes 40 m and nearby motors, then checks bending
  const peak=amps=>Math.sqrt(2)*amps*k;
  const stress=i=>1.76*i**2*33/(5*100)*33/(12*(.5**2*4/6));
  for(const value of [(start+network).toFixed(3),peak(network).toFixed(2),peak(network+start).toFixed(2)])assert.ok(notes[2].includes(value));
- assert.match(at(1135)[3].replaceAll(',',''),new RegExp(stress(peak(network)).toFixed()));
- assert.ok(at(1162)[4].includes(stress(peak(network+start)).toFixed()));
+ assert.ok(math('failed').includes(stress(peak(network)).toFixed()));
+ assert.ok(math('failedBoth').includes(stress(peak(network+start)).toFixed()));
+ assert.ok(math('maxLength').includes((33*Math.sqrt(2500/stress(peak(network)))).toFixed(2)));
+ assert.equal(ref('maxLength').page,14);
+ assert.equal(ref('frequency').page,15);
+ assert.equal(ref('compensation').page,16);
+ assert.match(ref('compensation').tex,/tan.*קיים.*tan.*רצוי/);
  const hz=112/33**2*Math.sqrt(1.1e6*(.5**3*4/12)/(.0089*4*.5));
  assert.ok(notes[3].includes(hz.toFixed()));
  assert.ok(notes[4].includes((q-p*Math.tan(Math.acos(.93))).toFixed(2)));

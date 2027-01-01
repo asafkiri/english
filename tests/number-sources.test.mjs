@@ -1235,3 +1235,23 @@ test('Summer A 2025 Q5 checks the two terminal currents independently before rou
   assert.equal(resolve((Math.hypot(...all)/2.2).toFixed(2),4),'density');
   assert.equal(resolve('129',3),undefined);
 });
+
+test('Summer A 2025 Q6 distinguishes cable counts, converter ratios, motor loading and the two busbar checks',()=>{
+  const {resolve,cards}=summer(6);
+  const math=text=>({text,math:true});
+  for (const [n,p,expression,id] of [
+    ['34',2,'ρ_AL = 1/34','rho'], ['34',2,'34/0.81','m2'], ['33',2,'(0.4/33)²','tr'],
+    ['33',3,'l=33 cm','bar'], ['45',3,'45–55 Hz','freq'], ['45',2,'45/0.87','m1'],
+    ['0.4',2,'0.459613-0.4','k'], ['0.4',2,'0.4×1000','tr'],
+    ['7',2,'(2.92398+j4)/7','first'], ['7',2,'0.32+7+0.001396','source'],
+    ['1.1',2,'1.1×400','ik'], ['1.1',3,'1.1×10⁶','material'],
+    ['41.97531',2,'P_in','i2'], ['41.97531',4,'P_2','p2'],
+    ['36.501115',3,'F','peak'], ['38.853434',3,'F','both'], ['32.65',3,'l','limit'],
+    ['1.24038672',2,'K','k'], ['0.0178',3,'G','j'], ['165.03',3,'f','freq'],
+    ['0.395225',4,'tan','goal'], ['10.73711',4,'Qc1','q1'], ['17.08631',4,'Qc2','q2'],
+    ['27.82342',4,'Qc','cap']]) assert.equal(resolve(n,p,math(expression)),id,n+' in '+expression);
+  assert.match(cards.i1.source,/עמ׳ 20/);
+  assert.match(cards.cap.source,/עמ׳ 16/);
+  assert.deepEqual(cards.cap.links,['q1','q2']);
+  assert.ok(!cards.alternative);
+});
