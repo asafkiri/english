@@ -129,15 +129,29 @@ test('97162 spring A Q5 · gate phasors, powers and each floating-star result on
  assert.match(view(848,true),/אם זרם הדלף/);
 });
 
-test('97162 spring A Q6 · the second transformer follows the three boards',async()=>{
+test('97162 spring A Q6 · reveal panel values, transformer losses, thermal stress and bank size on cue',async()=>{
  const view=await lesson(6);
- for(const paused of [false,true]){
-  for(const second of [207,228,250,266,275])assert.doesNotMatch(view(second,paused),/652\.43|415\.16|773\.32/);
-  assert.match(view(360,paused),/652\.43.*415\.16/);
-  assert.doesNotMatch(view(360,paused),/773\.32/);
-  assert.match(view(362,paused),/השנאי השני.*0\.6.*0\.9/);
-  assert.match(view(525,paused),/773\.32/);
- }
+ for(const [t,value] of [
+  [294.34,/41\.409/],[297.93,/242\.487/],[312.64,/181\.865/],[315.83,/160\.390/],
+  [325.5,/228\.630/],[330.03,/180\.618/],[333.72,/140\.175/],[336.69,/311\.769/],
+  [343.15,/289\.945/],[346.6,/114\.593/],[349.49,/652\.43.*415\.16/],
+  [370.42,/480/],[386.53,/432\.0/],[388.65,/209\.227/],[395.17,/1084\.4289/],
+  [502.56,/773\.31/],[507.64,/0\.483324/],[510.86,/3\.59747/],[515.05,/19\.85999/],
+  [516.96,/3\.672/],[520.25,/20\.99328/],[528.03,/1091\.6984/],[533.04,/665\.2393/],
+  [542.3,/1278\.416/],[558.87,/58\.58/],[571.45,/63 אמפר/],[579.72,/57\.34/],
+  [610.10,/1,130/],[651.70,/1116\.19/],[662.76,/1,250/],
+  [699.05,/9\.1643/],[792.53,/41\.99/],[797.36,/6\.48/],
+  [927.11,/31\.3565/],[935.09,/19\.94844/],[941.11,/269\.01/],[949.9,/230\.79/],
+  [961.39,/1161\.38/]
+ ])reveal(view,view.times.filter(second=>second<t).reverse(),t,value);
+ assert.match(view(352,true),/השנאי השני.*0\.6.*0\.9/);
+ assert.match(view(543,true),/1278\.41648.*kVA/);
+ assert.match(view(742,true),/הנחת אומדן/);
+ assert.match(view(826,true),/לא נאמר אם הנתון מרבי/);
+ assert.match(view(850,true),/בלי לבחור חתך/);
+ assert.match(view(981,true),/מד זרם/);
+ assert.doesNotMatch(view(981,true),/אינו|המדד כולל/);
+ assert.match(view(1022.8,true),/תלויה בהנחת האומדן/);
 });
 
 test('97162 spring A Q7 · keep the final meter reading for the self-check',async()=>{

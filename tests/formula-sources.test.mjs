@@ -115,7 +115,7 @@ for (const [year, paperName, counts, examples] of [
     ['האלקטרודה','תקנה 8(א)','צמוד הזרם','המקשר','זמן ניצול השיא','השורש השלילי','מתח תבנין','חוצה הזווית','החזקה השלישית']],
   [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
-  [2025,'spring-a-reform',[27,63,33,45,30,65,29,34,27],
+  [2025,'spring-a-reform',[27,63,33,45,30,57,29,34,27],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מתח נקודת הכוכב','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
   [2025,'spring-a',[12,49,33,35,30,45,40,56,54],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
@@ -425,10 +425,25 @@ test('spring 2025 A reform keeps generator starting power conditional and does n
 
 test('spring 2025 A reform derives transformer load losses with beta squared and keeps compensation models consistent',()=>{
   const id='2025-spring-a-reform-6';
-  const scaling=formulaHelp(raw`\Delta P=\beta^2 P_{Cu,n},\quad\Delta Q=\beta^2\Delta Q_n`,id);
-  assert.match(scaling,/עמ׳ 24/);
-  assert.match(scaling,/ריבוע הזרם/);
-  assert.ok(scaling.includes(raw`3(\beta I_n)^2`));
+  const solution=paper=>JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)))[5].solution;
+  const getRows=html=>[...html.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1].replaceAll('&amp;','&'));
+  const reform=solution('spring-a-reform'),rows=getRows(reform);
+  assert.deepEqual(rows.slice(0,45),getRows(solution('spring-a')));
+  const help=i=>formulaHelp(rows[i],id);
+  assert.match(help(0),/97162/);
+  assert.match(formulaHelp(rows[0],'2025-spring-a-6'),/90624/);
+  for (const row of rows) assert.doesNotMatch(formulaHelp(row,id),/90624/);
+  assert.match(help(35),/עמ׳ 24/);
+  assert.match(help(49),/ריבוע הזרם/);
+  assert.ok(help(49).includes('3(\\beta I_n)^2'));
+  assert.equal(formulaHelp(rows[49],'2025-spring-a-6'),'');
+  for(const [index,cu,sn,uk] of [[50,15.4,1600,5.4],[52,10.2,800,7.4]]){
+    const ua=100*cu/sn,ur=Math.sqrt(uk**2-ua**2),q=ur*sn/100;
+    assert.ok(rows[index].includes(String(ua)));
+    assert.ok(rows[index].includes(ur.toFixed(6)));
+    assert.ok(rows[index+1].includes(q.toFixed(5)));
+    assert.equal(q.toFixed(6),Math.sqrt((uk*sn/100)**2-cu**2).toFixed(6));
+  }
   let p1=0,q1=0;
   for(const [i,pf] of [[350,.75],[330,.79],[450,.93]]) {
     const s=Math.sqrt(3)*.4*i;
@@ -444,12 +459,17 @@ test('spring 2025 A reform derives transformer load losses with beta squared and
   assert.equal((Math.hypot(p,q)/(Math.sqrt(3)*12.6)).toFixed(6),'58.578897');
   assert.equal((q-p*target).toFixed(2),'269.01');
   assert.equal((ql-pl*target).toFixed(2),'230.79');
-  const compensation=formulaHelp(raw`Q_c=Q-P\tan\varphi_2`,id);
-  assert.match(compensation,/12\.6/);
-  assert.match(compensation,/יחייב|ידרוש חישוב חוזר/);
-  const thermal=formulaHelp(raw`A_{\min}=\frac{I_e\sqrt t}{k}=\frac{6480}{143}\approx45.3\ \mathrm{mm^2}`,id);
-  assert.match(thermal,/הדגמת יחידות בלבד/);
-  assert.match(thermal,/אינו חתך מוליך שנבחר או אומת/);
+  const triangle=reform.match(/<figure[^>]+data-study-view="existing".*?<\/figure>/s)[0];
+  assert.ok(triangle.includes(q.toFixed(2)));
+  assert.ok(triangle.includes((q-p*target).toFixed(2)));
+  assert.ok(triangle.includes((p*target).toFixed(2)));
+  assert.ok(rows[44].includes((q-p*target).toFixed(6)));
+  assert.ok(rows[29].includes((ql-pl*target).toFixed(6)));
+  assert.match(help(26),/12\.6/);
+  assert.match(help(43),/חישוב חוזר/);
+  assert.match(help(24),/להדגמת יחידות בלבד/);
+  assert.match(help(25),/אינו חתך שאושר להתקנה/);
+  assert.match(help(18),/אומדן מפורש בלבד/);
 });
 
 test('spring 2025 A uses full precision before cable selection and rounds a maximum starting time downward',()=>{
