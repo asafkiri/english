@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/summer-a.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=['workshop','star','charging','transformers','tie','motors','core','court'];
-const durations=[1016.477,882.614,820.965,1128.002,681.018,1626.929,1367.377,857.884];
+const durations=[924.996,882.614,820.965,1128.002,681.018,1626.929,1367.377,857.884];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-a-'+n;
  const track=await import('../assets/podcast/s25a/'+name+'.mjs');

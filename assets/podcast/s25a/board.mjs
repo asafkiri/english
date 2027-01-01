@@ -1,4 +1,4 @@
-import {summerA} from '../../concepts-summer-a-2025.mjs?v=review25';
+import {summerA} from '../../concepts-summer-a-2025.mjs?v=wkshop1';
 import {makeTrack as track} from '../exam-board.mjs';
 export {cards,bars,parse} from '../exam-board.mjs';
 export * from '../s26/board.mjs';
