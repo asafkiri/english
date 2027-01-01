@@ -74,3 +74,13 @@ test('the field diagonal becomes the horizontal leg in the side view',()=>{
   assert.match(art(8,1,1),/r ≈ 21.21 m/);
   assert.ok(art(8,1,1).includes((Math.atan(Math.hypot(15,15)/8)*180/Math.PI).toFixed(2)+'°'));
 });
+test('Summer A Q3 separates the measured PE segment from the whole fault loop and the forbidden second bond',()=>{
+  const [bond,segment]=items(3);
+  assert.match(bond.book,/תקנה 40\(א\)–\(ג\)/);
+  assert.match(segment.book,/תקנה 42\(א\)\(2\).*פברואר 2026, עמ׳ 11.*582/);
+  assert.match(art(3,1,0),/0\.34 Ω/);
+  assert.match(segment.states[1].note,/מניחים גבול של 50 וולט למפל/);
+  assert.match(segment.states[2].note,/עכבת הלולאה המלאה ואופיין זמן–זרם/);
+  assert.match(paper[2].solution,/data-view="pe".*data-view="loop".*data-view="ok".*data-view="bad"/);
+  assert.doesNotMatch(JSON.stringify(segment),/6\.6|0\.303|230 וולט/);
+});

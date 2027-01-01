@@ -1,4 +1,4 @@
-import {summerA} from '../../concepts-summer-a-2025.mjs?v=unist2';
+import {summerA} from '../../concepts-summer-a-2025.mjs?v=ev3pe';
 import {makeTrack as track} from '../exam-board.mjs';
 export {cards,bars,parse} from '../exam-board.mjs';
 export * from '../s26/board.mjs';
@@ -11,7 +11,7 @@ const regions=[
  a:band(282,36),b:band(317,34),c:band(352,64),d:band(418,58),e:band(478,61),table:[61,544,747,261],header:[292,544,170,65],low:[61,608,747,98],third:[61,706,747,49],fourth:[61,755,747,50]},
  {data:band(43,65),table:[280,115,255,119],z1:[280,163,255,25],z2:[280,186,255,25],z3:[280,209,255,25],diagram:[22,255,764,368],points:[340,421,322,135],gap:[483,426,114,73],
  a:band(655,37),b:band(692,34),c:band(726,35),d:band(761,99),e:band(860,39)},
- {data:band(60,151),env:band(75,80),main:[314,149,249,37],temp:[425,533,276,37],soil:[15,533,364,37],table:[242,235,385,214],ev:[242,365,385,41],
+ {data:band(60,151),env:band(60,90),main:[316,153,541,30],temp:[424,536,308,30],soil:[14,536,350,30],table:[242,235,385,214],ev:[242,365,385,41],
  a:band(505,119),b:band(628,58),c:band(690,96),d:band(791,87),e:band(881,92)},
  {data:band(55,243),grid:[184,53,429,39],transformer:band(88,90),rating:[26,87,392,34],losses:[287,119,402,32],uk:[596,149,259,33],capacitor:[342,580,269,37],pvc:[399,792,374,33],tie:band(171,70),cap:band(232,68),table:[244,326,390,192],l1:[244,364,390,38],l2:[244,402,390,38],l3:[244,440,390,38],l4:[244,478,390,40],
  a:band(555,85),b:band(646,58),c:band(705,56),d:band(767,58),e:band(829,57)},

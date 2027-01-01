@@ -1177,3 +1177,19 @@ test('Summer A 2025 Q2 separates the two earth electrodes from the open-neutral 
     assert.equal(cards[k].lines[0].match(/\*/g).length,3);
   }
 });
+
+test('Summer A 2025 Q3 traces the unrounded currents, cable and charging-circuit readings independently',()=>{
+  const {resolve,cards}=summer(3);
+  for(const [n,part,origin] of [['30',0,'basis'],['40',0,'soil'],['0.7735',0,'factors'],
+    ['56.4655',0,'cable'],['67.2945',0,'cable'],['97.58',0,'overload'],
+    ['25',0,'cable'],['25',1,'pe'],['25',2,'charger'],['50',1,'pe'],['50',2,'assume'],
+    ['10',2,'assume'],['0.34',2,'measured'],['0.20',2,'limit'],['85',2,'check']]) {
+    assert.equal(resolve(n,part),origin,n+' / '+part);
+  }
+  assert.equal(resolve('1',0,{math:true,text:'0.91 × 1 × 0.85'}),'factors');
+  assert.deepEqual(cards.overload.links,['main','cable']);
+  assert.deepEqual(cards.check.links,['limit','measured']);
+  assert.match(cards.assume.why,/מניחים גבול של 50 וולט למפל/);
+  assert.match(cards.cable.lines[1],/67\.2945/);
+  assert.doesNotMatch(JSON.stringify(cards),/6\.6|0\.303/);
+});
