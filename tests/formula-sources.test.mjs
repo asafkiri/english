@@ -129,7 +129,7 @@ for (const [year, paperName, counts, examples] of [
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
-  [2025,'summer-a',[56,45,19,40,25,35,37,26],
+  [2025,'summer-a',[56,45,19,76,25,35,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
   [2025,'spring-b',[16,65,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
@@ -2303,4 +2303,42 @@ test('Summer A 2025 Q3 verifies both overload conditions and keeps the PE drop s
   assert.match(solution,/תקנה 40\(א\)–\(ג\), עמ׳ 136–137/);
   assert.match(solution,/תקנות 34–35, עמ׳ 133–135/);
   assert.doesNotMatch(solution,/6\.6|0\.303|230\s*וולט/);
+});
+
+test('Summer A 2025 Q4 uses the printed formulas, full precision and one common grid reactance',()=>{
+  const id='2025-summer-a-4', {solution}=paper('summer-a');
+  const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(([,v])=>
+    v.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'));
+  assert.equal(rows.length,76);
+  for (const t of rows) assert.ok(formulaHelp(t,id),t);
+  for (const [i,page] of [[0,6],[10,16],[16,16],[23,16],[33,12],[35,20],[37,12],[39,12],[41,12],
+    [43,12],[48,11],[54,11],[56,14],[65,24]]) {
+    assert.ok(formulaHelp(rows[i],id).includes('פברואר 2026, עמ׳ '+page),rows[i]);
+  }
+  assert.equal(rows[0],raw`S=\frac{P}{\cos\varphi}\angle\varphi^{\circ}=\frac{Q}{\sin\varphi}\angle\varphi^{\circ}`);
+  assert.equal(rows[10],raw`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`);
+  assert.equal(rows[16],raw`Q'_C=Q_C\cdot\left(\frac{U'}{U_n}\right)^2`);
+  assert.equal(rows[35],raw`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`);
+  assert.equal(rows[37],raw`Z_{TR}=\frac{U_{k\%}\,U_n^2}{100\,S_n}`);
+  assert.equal(rows[39],raw`R_{TR}=\frac{\Delta P_{\rm Cu}\,U_n^2}{S_n^2}`);
+  assert.equal(rows[50],raw`\underline Z_{k,2}=jX_s+\frac{\underline Z_{TR}}{2}`);
+  assert.equal(rows[54],raw`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`);
+  assert.equal(rows[56],raw`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`);
+  assert.equal(rows[65],raw`\Delta P_T=\Delta P_{Fe}+\beta^2\Delta P_{CU}`);
+  const loads=[[250,.85],[160,.9],[120,.83],[135,.8]];
+  const p=loads.reduce((v,[s,pf])=>v+s*pf,0);
+  const q=loads.reduce((v,[s,pf])=>v+s*Math.sin(Math.acos(pf)),0);
+  const newQ=p*Math.tan(Math.acos(.94)),cap=q-newQ,rated=cap*(480/400)**2;
+  const workingI=cap/(Math.sqrt(3)*.4),ratedI=rated/(Math.sqrt(3)*.48);
+  const grid=400**2/125e6,z=.07*400**2/1250e3,r=20000*400**2/1250e3**2,x=Math.sqrt(z*z-r*r);
+  const fault=n=>1.1*400/(Math.sqrt(3)*Math.hypot(r/n,grid+x/n));
+  const area=i=>Math.sqrt(i**2*.5/115**2);
+  const loss=n=>n*(5.88+20*(2*p/.94/n/1250)**2);
+  for(const [i,value,places=2] of [[8,p,1],[9,q],[13,newQ,3],[15,cap,3],[20,rated],[21,p/.94,3],
+    [24,workingI],[25,ratedI],[26,1.43*workingI],[29,1.43*ratedI],[34,grid*1000],[38,z*1000],
+    [40,r*1000,3],[42,x*1000,4],[49,fault(1)/1000],[53,fault(2)/1000],[55,fault(1)/6],
+    [57,area(fault(1)/6)],[59,fault(2)/6],[60,area(fault(2)/6)],[61,area(fault(1))],[62,area(fault(2))],
+    [68,loss(2)],[71,loss(3)],[72,loss(3)-loss(2)],[74,loss(2)+5.88],[75,loss(2)+5.88-loss(3)]]) {
+    assert.ok(rows[i].includes(value.toFixed(places)),rows[i]);
+  }
 });

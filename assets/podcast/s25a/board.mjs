@@ -1,4 +1,4 @@
-import {summerA} from '../../concepts-summer-a-2025.mjs?v=ev3pe';
+import {summerA} from '../../concepts-summer-a-2025.mjs?v=tx4direct';
 import {makeTrack as track} from '../exam-board.mjs';
 export {cards,bars,parse} from '../exam-board.mjs';
 export * from '../s26/board.mjs';
@@ -13,7 +13,7 @@ const regions=[
  a:band(655,37),b:band(692,34),c:band(726,35),d:band(761,99),e:band(860,39)},
  {data:band(60,151),env:band(60,90),main:[316,153,541,30],temp:[424,536,308,30],soil:[14,536,350,30],table:[242,235,385,214],ev:[242,365,385,41],
  a:band(505,119),b:band(628,58),c:band(690,96),d:band(791,87),e:band(881,92)},
- {data:band(55,243),grid:[184,53,429,39],transformer:band(88,90),rating:[26,87,392,34],losses:[287,119,402,32],uk:[596,149,259,33],capacitor:[342,580,269,37],pvc:[399,792,374,33],tie:band(171,70),cap:band(232,68),table:[244,326,390,192],l1:[244,364,390,38],l2:[244,402,390,38],l3:[244,440,390,38],l4:[244,478,390,40],
+ {data:band(55,243),grid:[195,58,381,31],transformer:band(88,90),rating:[30,89,458,30],losses:[304,119,551,31],uk:[611,150,247,30],capacitor:[360,585,405,28],pvc:[413,796,351,28],tie:band(179,61),cap:[99,241,192,28],table:[244,326,390,192],l1:[244,364,390,38],l2:[244,402,390,38],l3:[244,440,390,38],l4:[244,478,390,40],
  a:band(555,85),b:band(646,58),c:band(705,56),d:band(767,58),e:band(829,57)},
  {data:band(42,108),v:[318,40,215,33],sw:[157,71,511,34],wire:[16,104,481,48],x:band(43,60),
  map:[125,201,623,491],left:[130,278,304,239],right:[437,278,301,228],bridge:[263,393,395,70],sw2:[638,334,98,67],
@@ -39,9 +39,7 @@ export const refs={
 };
 export function makeTrack(n,...args){
  return track({dimensions,regionSets,cropWide:false,art:n=>summerA.get('2025-summer-a-'+n),layoutLine(line,i){
-  if(n===4&&i===3)return line.replace('=564.1','\\\\{}=564.1');
-  if(n===4&&i===4)return line.replace('81=349.37','81\\\\&=349.37');
-  if(n===4&&i===6)return line.replace('\\approx','\\\\{}\\approx');
+  if(n===4)return line;
   if(n===2||n===5)line=line.replace(/\\mathopen\{\\angle\}\\underline\{\\quad (.*?)\\,\}/g,'\\angle $1');
   if(n===8&&[7,19,22,25].includes(i))return line.replace('\\approx','\\\\{}\\approx');
   if((n===6&&(i===28||i===40))||(n===7&&i===14)||(n===8&&[13,27].includes(i))){

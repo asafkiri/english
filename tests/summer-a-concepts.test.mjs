@@ -84,3 +84,17 @@ test('Summer A Q3 separates the measured PE segment from the whole fault loop an
   assert.match(paper[2].solution,/data-view="pe".*data-view="loop".*data-view="ok".*data-view="bad"/);
   assert.doesNotMatch(JSON.stringify(segment),/6\.6|0\.303|230 וולט/);
 });
+test('Summer A Q4 distinguishes the two return paths and the three operating states of the spare transformer',()=>{
+  const [cap,branch,loss,impedance,thermal]=items(4);
+  assert.match(cap.book,/פברואר 2026, עמ׳ 16/);
+  assert.match(branch.book,/עמ׳ 11–12/);
+  assert.match(impedance.book,/עמ׳ 12/);
+  assert.match(art(4,3,1),/ΔPcu × Un² \/ Sn².*2\.048 mΩ/);
+  assert.match(thermal.book,/עמ׳ 14/);
+  assert.match(art(4,4,0),/√\(Iₖ² × t \/ k²\).*7,384\.39 A.*45\.40 mm²/);
+  assert.match(art(4,4,1),/44,306\.338 A.*272\.43 mm²/);
+  assert.match(loss.book,/עמ׳ 24/);
+  assert.match(art(4,2,0),/מנותק.*20\.98 kW/);
+  assert.match(art(4,2,1),/בריקם.*26\.86 kW/);
+  assert.match(art(4,2,2),/32%.*23\.79 kW/);
+});
