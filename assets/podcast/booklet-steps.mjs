@@ -778,19 +778,6 @@ link(qa2,'tau tauSetup before timeBefore after timeAfter',11,tau,'התדירות
 
 const qa3=reformA25+3,qa4=reformA25+4;
 const a6=reformA25+6,a7=reformA25+7,a8=reformA25+8,a9=reformA25+9;
-link(a6,'current isolate s1 two three hv check lv',20,current,'מציבים את המתח הקווי בצד המדובר. כפל בשורש שלוש ובמתח מבודד את גודל ההספק המדומה.');
-link(a6,'complex resolve angle one other verify',6,angle25,'כופלים במכנה המתאים כדי לקבל רכיב פעיל או עיוור.');
-link(a6,'conj',6,r`\overline S=\overline U\cdot\overline I^{*}`,'מכפלה בצמוד הזרם באותו מופע.');
-link(a6,'z',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'מפרידים רכיב פעיל והיגבי.');
-link(a6,'r',12,rt,'הפסדי הנחושת הם בעומס נקוב.');
-link(a6,'beta missing l1 l2',24,losses25,'לענף הטורי בעומס חלקי אותו גורם ריבועי חל גם על ההספק העיוור. נתוני ריקם חסרים.');
-link(a6,'rated nom n1 n2',12,zt,'כופלים את גודל העכבה בשלוש פעמים ריבוע הזרם הנקוב. להספק העיוור משתמשים בפיתגורס.');
-link(a6,'react',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'כופלים כל צלע של משולש העכבות בשלוש פעמים ריבוע הזרם.');
-link(a6,'sk ik',12,r`S_K=\sqrt3\cdot U_K\cdot I_K`,'הספק הקצר הנתון מתייחס לרשת במתח 12.6 קילו־וולט.');
-link(a6,'earth',11,earth25,'לזרם הגוף נדרש מידע על עכבת הלולאה.');
-link(a6,'full square root summary',14,thermal25,'קשר תרמי מתוך פרק פסי צבירה. היישום למוליך הגוף הוא אומדן מותנה.');
-link(a6,'max',11,max25,'השוואה לחישוב מעכבה. לא מוסיפים מקדם לנתון ההספק ללא הצדקה.');
-link(a6,'qc old new result approx',16,compensation,'מחשבים את שתי הזוויות באותה נקודת מדידה.');
 link(a7,'phase an diff volts',3,phase25,'בחיבור כוכב מאוזן, גודל הפרש שני מתחי מופע הוא מתח הקו.');
 link(a7,'bform combine capSum input bValue xc',22,r`B=\frac1{X_C}=\omega\cdot C_0\cdot l`,'סוכמים קיבולים למופע יחיד. הקיבול כאן בפאראד.');
 link(a7,'normal',22,r`I_C=\frac{U_{ph}}{X_C}`,'זרם קיבולי למופע במצב תקין.');
@@ -965,6 +952,21 @@ for(const [source,ids] of [
  link(q,'full material energy root stress summary meaning equivalent table finish',14,thermal25,'קשר העמידות התרמית מפרק פסי צבירה. בתרגיל מציבים במקום זרם הקצר את זרם הגוף המשוער במוליך הנבדק.');
  link(q,'qc law existing wanted subtract degrees tan substitute result extended subExt corrected',16,r`Q_c=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'הזווית הראשונה היא הזווית הקיימת והשנייה היא הרצויה. בשני המודלים יעד מקדם ההספק הוא 0.94.');
 }
+// 97162 includes the transformer branches first. Link the same printed
+// equations as 90624 without depending on the other recording's cue order.
+for(const [key,ids] of [
+ ['current','current watts apparent inputI multiply isolate s1 s2 s3 ratedI hvLaw hvKeys hv check lvLaw lvKeys lv'],
+ ['complex','complex qLaw rect resolve resolveQ pf inverse angle firstSplit p1 one p2 two p3 third angle2 otherAngle p4 otherQ angleLaw checkPF verify'],
+ ['vectors','vectors waves bound'],['z','z impedance'],['res','res rValues ua'],
+ ['react','react percent percent1 percent2'],['activeLoss','activeLoss beta missingData assumption lossLaw l1p l2p'],
+ ['varLoss','varLoss scale rated nom l1 l2'],['three','three uK solve currentKeys ik given'],
+ ['missing','earth condition'],['max','max voltage'],['full','full terms square rootLaw rootKeys root summary meaning'],
+ ['qc','qc old new oldKeys oldAngle targetKeys newAngle substitute result simple approx']
+]){
+ const {page,tex,detail}=bookletStep('2025-spring-a-6',key);
+ link(a6,ids,page,tex,detail);
+}
+link(a6,'conj',6,r`S=U\cdot I^*`,'כופלים את מתח המופע בצמוד של זרם אותו מופע.');
 {
  const q='2025-spring-a-7';
  link(q,'combine products total B omega omegaSum Bkeys Bvalue inverse Xvalue constant',22,susceptance,'מניחות הקו נמדדת בסימנס. מציבים קיבול לקילומטר בפאראד לקילומטר ואורך בקילומטרים. ברשת מעורבת מחברים את המכפלות של שני הסוגים.');

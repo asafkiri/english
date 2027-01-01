@@ -2,7 +2,7 @@ import { addSpringA25Networks } from './formula-spring-a-2025-networks.mjs?v=ear
 import { addSpringA25LightingEconomics } from './formula-spring-a-2025-lighting-economics.mjs?v=solar9';
 import { addSpringA25Faults } from './formula-spring-a-2025-faults.mjs?v=ship2';
 
-// This paper is the regular 90624 version. Do not reuse its numbers in the reform paper.
+// Use only verified matching data when sharing steps with the reform paper.
 export function springA25Proofs(helpers) {
   const {key, book, card, step} = helpers;
   const r = String.raw, papers = new Map();
@@ -200,7 +200,17 @@ export function springA25Proofs(helpers) {
       'משך של 26 שניות עומד בגבול. ב־27 שניות המכפלה כבר גדולה מהמותר.',
       r`I_{start}^2\cdot26=43.875\cdot10^6<44\cdot10^6\ \mathrm{A^2s}`, r`I_{start}^2\cdot27=45.5625\cdot10^6>44\cdot10^6\ \mathrm{A^2s}`));
 
-  // 90624 · Q6. Keep the original booklet lines and both load assumptions separate.
+  transformerProofs({...helpers, add, cableRules}, '90624');
+  addSpringA25Networks({...helpers, add});
+  addSpringA25LightingEconomics({...helpers, add});
+  addSpringA25Faults({...helpers, add});
+  return papers;
+}
+
+// The two Spring A papers give the same transformer data on p. 7.
+// Reuse the equations, with the source label of the paper actually opened.
+export function transformerProofs({book, card, step, add, cableRules}, paper) {
+  const r = String.raw;
   const stationRows = [
     r`\begin{gathered}I_{max}=\frac{P_{max}}{\sqrt{3}\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt{3}\cdot U_n}\\I_{max}\cdot\sqrt3\cdot U_n=S_{max}\\|S|=\sqrt3\cdot\textcolor{#1d4e89}{U_n}\cdot\textcolor{#087066}{I}\end{gathered}`,
     r`\begin{gathered}\cos\varphi=\mathrm{PF}\\\varphi=\cos^{-1}(\textcolor{#733b94}{\mathrm{PF}})\end{gathered}`,
@@ -254,7 +264,7 @@ export function springA25Proofs(helpers) {
   const fullCurrent = r`I_{max}=\frac{P_{max}}{\sqrt{3}\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt{3}\cdot U_n}`;
   const polarPower = r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
   const thermalArea = r`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`;
-  const boardSource = book + '20, סעיף 7, ועמ׳ 6, הספקים · שאלון 90624, עמ׳ 7';
+  const boardSource = book + '20, סעיף 7, ועמ׳ 6, הספקים · שאלון ' + paper + ', עמ׳ 7';
   station([0], boardSource,
     step('בוחרים את האגף המתאים',
       'בשורה של עמ׳ 20 מופיעים גם הספק פעיל וגם הספק מדומה. השתמשו בנקודת העבודה שבשאלה כעומס החישוב. כאן נתונים המתח השלוב וזרם הקו, ולכן מבודדים את גודל ההספק המדומה מהאגף הימני.',
@@ -295,7 +305,7 @@ export function springA25Proofs(helpers) {
     step('מסכמים מהערכים השמורים',
       'מקדמי ההספק שונים, ולכן גם הזוויות שונות. מחברים לפני העיגול. רק אחרי החיבור מחשבים את אורך היתר במשולש ההספקים.',
       stationRows[7],stationRows[8],stationRows[9],r`\varphi_{T1}\approx32.469748^\circ`));
-  station([10,11], 'שאלון 90624, עמ׳ 7 · הגדרת העמסה במתח נקוב · ' + book + '6, שורת ההספקים',
+  station([10,11], 'שאלון ' + paper + ', עמ׳ 7 · הגדרת העמסה במתח נקוב · ' + book + '6, שורת ההספקים',
     step('שני מקדמים עם תפקיד שונה',
       'מקדם ההעמסה β הוא יחס העומס המדומה להספק הנקוב במתח נקוב. כופלים בהספק הנקוב כדי לקבל את העומס. זהו שימוש בהגדרה. נוסחאות ההעמסה המיטבית בעמ׳ 21 עוסקות בבעיה אחרת.',
       stationRows[10]),
@@ -335,7 +345,7 @@ export function springA25Proofs(helpers) {
     step('למה לא מכפילים שוב במקדם מתח?',
       'המקדם 1.1 בעמ׳ 11 משמש לחישוב זרם קצר מרבי מעכבת קצר וממתח נקוב. כאן נתון הספק קצר. משתמשים ישירות בקשר שבעמ׳ 12. אין הצדקה להניח שנתון המפעל דורש מקדם מתח נוסף.',
       r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,stationRows[18]));
-  station([20,21,22,23], book + '14 · עמידות בהלם תרמי מפרק פסי צבירה · שאלון 90624, סעיף ג׳',
+  station([20,21,22,23], book + '14 · עמידות בהלם תרמי מפרק פסי צבירה · שאלון ' + paper + ', סעיף ג׳',
     step('מתחילים בנוסחת החתך המלאה',
       'מיישמים את המודל התרמי שבפרק פסי צבירה עבור זרם יעיל קבוע. מציבים במקום זרם הקצר את זרם התקלה המשוער במוליך ההארקה. החתך בגבול העמידות הוא החתך המזערי של המודל.',
       thermalArea,r`A_{\min}=\sqrt{\frac{I_E^2\cdot t}{k^2}}`),
@@ -401,9 +411,4 @@ export function springA25Proofs(helpers) {
     step('שומרים על אותה זווית יעד',
       'מחשבים לפי שורת הקיזוז בעמ׳ 16 עם ההספק הפעיל והזווית החדשים. זו תוצאה חלופית במקום חישוב העומסים בלבד. העברת הקיזוז למשני תשנה את זרם השנאי ותצריך חישוב חוזר.',
       stationRows[43],stationRows[44]));
-
-  addSpringA25Networks({...helpers, add});
-  addSpringA25LightingEconomics({...helpers, add});
-  addSpringA25Faults({...helpers, add});
-  return papers;
 }
