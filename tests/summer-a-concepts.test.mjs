@@ -122,3 +122,16 @@ test('Q6 locates fault A below the feeder and varies the parallel capacitor bran
   assert.equal(art(6,2,1).match(/>מחוברת</g).length,1);
   assert.match(items(6)[2].intro,/להמחשה בלבד/);
 });
+
+test('Q7 separates downstream capacitive paths from the loop returning outside the summing CT',()=>{
+  const [base,pair,earth,loss]=items(7);
+  assert.match(base.book,/עמ׳ 3.*עמ׳ 12/);
+  assert.match(base.states[1].art,/15 × 22².*100 × 45/);
+  assert.match(pair.states[1].note,/אינם מאוזנים/);
+  assert.match(earth.states[0].art,/translate\(175 44\) rotate\(0\).*translate\(175 138\) rotate\(180\)/);
+  assert.match(earth.states[1].art,/translate\(175 138\) rotate\(0\).*translate\(175 216\) rotate\(180\)/);
+  assert.match(earth.states[1].note,/מחוץ לטבעת.*146\.02/);
+  assert.match(earth.check.answer,/3\.65/);
+  assert.match(loss.book,/עמ׳ 20, 23/);
+  assert.match(loss.states[1].art,/3 × I² × R₀ × L.*45 km.*1\.6875 MW/);
+});

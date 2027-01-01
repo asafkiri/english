@@ -17,7 +17,9 @@ const frame=(track,t,elapsed=60)=>track.draw(at(track,t)[1],elapsed,['scan.webp'
 // Times independently sampled from the published AAC files, in seconds.
 test('Summer 2025 · the spoken exercise continues until the next topic begins',()=>{
  for(const [track,points] of [
-  [core,[[1016,'alternate'],[1025,'max'],[1034,'max'],[1038,'c'],[1051,'ring']]],
+  [core,[[110,'first'],[113,'second'],[124,'third'],[410,'resultA'],[411,'b'],
+   [605,'iraSub'],[617,'hypAlt'],[619,'altDone'],[622,'options'],[628,'back'],[629,'c'],[637,'ring'],
+   [654,'green'],[663,'orange'],[673,'measured'],[714,'d'],[727,'ct2'],[748,'zero'],[810,'recapAlt'],[833,'end']]],
   [barn,[[708,'ratingBarn'],[729.3,'barnI'],[739,'barnI'],[745,'resistance'],[769,'balanced'],[800,'drop']]],
   [neutral,[[851.1,'disconnected'],[858,'disconnected'],[867,'d'],[900,'tt']]],
   [ring,[[177,'setup'],[188,'a'],[229,'loads'],[242,'complex'],[251,'givenA'],[266,'aLoad'],[282,'ampsA']]],

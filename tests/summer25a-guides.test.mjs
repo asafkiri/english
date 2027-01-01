@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/summer-a.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=['workshop','star','charging','transformers','tie','motors','core','court'];
-const durations=[924.996,725.994,604.030,1016.515,637.543,809.748,1367.377,857.884];
+const durations=[924.996,725.994,604.030,1016.515,637.543,809.748,835.246,857.884];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-a-'+n;
  const track=await import('../assets/podcast/s25a/'+name+'.mjs');
@@ -216,6 +216,39 @@ test('Summer A · feeder lengths, neutral path and residual current at the sourc
  assert.ok(rows.find(r=>r[1]==='relay')[3].includes((ir/40).toFixed(2)));
  assert.match(bookletStep('2025-summer-a-7','rn').tex,/sqrt.*U_.*I_k.*X\^2/);
 });
+test('Summer A Q7 · direct booklet equations, no early results and residual versus fault current',async()=>{
+ const {rows,draw,notes,originalLines}=await import('../assets/podcast/s25a/core.mjs');
+ const id='2025-summer-a-7',book=k=>bookletStep(id,k);
+ const entry=k=>rows.find(r=>r[1]===k);
+ assert.equal(catalog.examLessons.find(l=>l.id===id).revision,2);
+ assert.equal(rows.length,new Set(rows.map(r=>r[1])).size);
+ assert.ok(rows.every(row=>!row[4]||/^\d+(:\d+)?$/.test(row[4])));
+ const math=[...bank[6].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replaceAll('&amp;','&'));
+ for(const [i,key,page] of [[3,'polar',6],[12,'current',20],[17,'heat',23],[20,'varsLaw',23],
+    [24,'chargeLaw',23],[32,'qc',23],[45,'star',3],[48,'xs',12],[50,'plate',12],[51,'trLaw',12],
+    [53,'xt',12],[55,'resistor',22],[58,'cableData',13],[59,'remote',13],[61,'x2',13],
+    [63,'faultLaw',11],[69,'shift',22],[71,'triple',22],[81,'rnAltSub',22],[84,'irAltSub',11],[90,'residualLaw',3]]){
+  assert.ok(originalLines.has(i));
+  assert.equal(book(key).page,page);
+  assert.equal(book(key).tex,math[i],key);
+ }
+ for(const [time,key] of [[148.35,'a'],[410.57,'b'],[628.674,'c'],[711.378,'d'],[785.218,'summary']]){
+  assert.ok(Math.abs(entry(key)[0]-time)<.05);
+ }
+ const ic=3*(20000/Math.sqrt(3))*2*Math.PI*50*6.15e-6;
+ const rAlt=Math.sqrt(((20000/Math.sqrt(3))/Math.sqrt(150**2-ic**2))**2-(.15*22**2/45)**2);
+ const total=Math.hypot(ic,20000/Math.sqrt(3)/Math.hypot(rAlt+2.1,.15*22**2/45));
+ assert.ok(notes[1].includes(total.toFixed(2)));
+ const svg=k=>draw(k,60,['original.webp']);
+ assert.match(svg('measured'),/146\.02.*160\.63/);
+ assert.match(svg('relay'),/3\.65/);
+ for(const [before,after,val] of [['denom','amps','288.68'],['capAir','capAirDone','0.54414'],['add','resultB','160.63'],['hypAlt','altDone','147.14'],['divideRatio','relay','3.65']]){
+  assert.ok(!svg(before).includes(val)&&svg(after).includes(val),before);
+ }
+ assert.equal(entry('zero')[4],'99:100');
+ assert.ok(!rows.flat().join(' ').match(/147\.41|177\.04|תיקון לקריינות/));
+});
+
 test('Summer A · four luminaires per pole, horizontal distances and the vertical angle',async()=>{
  const {notes}=await import('../assets/podcast/s25a/court.mjs');
  const sum=distances=>distances.reduce((s,r)=>s+4*150*400/(2*Math.PI)*8/Math.hypot(r,8)**3,0).toFixed(2);

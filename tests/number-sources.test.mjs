@@ -1255,3 +1255,31 @@ test('Summer A 2025 Q6 distinguishes cable counts, converter ratios, motor loadi
   assert.deepEqual(cards.cap.links,['q1','q2']);
   assert.ok(!cards.alternative);
 });
+
+test('Summer A 2025 Q7 resolves the lengths, transformer plate, charging currents and CT measurement separately',()=>{
+  const {cards,resolve}=summer(7);
+  const math=text=>({text,math:true});
+  for (const [n,p,expr,id] of [
+    ['15',0,'3 + 0 + 12 = 15 km','length'], ['15',1,'Z_TR = (15 × 22²) / (100 × 45)','plate'],
+    ['45',0,'ΔP = 3 × I² × 0.15 × 45','length'], ['45',1,'S = 45 MVA','plate'],
+    ['10',0,'10 MVA','loads'], ['10',0,'10^{-6}','params'],
+    ['288.675135',0,'I','current'], ['0.54414',0,'I_OH','charge'], ['21.76559',0,'I_UG','charge'],
+    ['0.772832',0,'Q_C','qc'], ['22.309732',1,'I_C','charge'], ['66.929197',1,'I_CK','ic'],
+    ['146.017523',1,'I_R','ir'], ['160.63',1,'I_f','fault'], ['134.240391',1,'I_RA','inclusive'],
+    ['86.002239',1,'R_N','altR'], ['131.041731',1,'I_R','altI'], ['147.14',1,'I_f','altFault'],
+    ['146.02',2,'I_Σ','ir'], ['3.65',2,'I_2','ct']
+  ]) assert.equal(resolve(n,p,math(expr)),id,n+' in '+expr);
+  assert.equal(resolve('3',1,math('I_{CK}=3 I_C')),'ic');
+  assert.equal(resolve('3',0,math('\\Delta Q_L=3 I² x₀ L')),'loss');
+  assert.equal(resolve('3',0,math('Q_{\\rm loads}=3 × 6')),'pq');
+  assert.equal(resolve('3',0,{root:true}),'root');
+  assert.equal(resolve('1',2,{text:'200/1 A'}),'ctOne');
+  assert.equal(resolve('200',2,{text:'200/5 A'}),'ct');
+  for(const id of ['loss','charge','qc'])assert.match(cards[id].source,/עמ׳ 23/);
+  assert.match(cards.current.source,/עמ׳ 20/);
+  assert.match(cards.ic.source,/עמ׳ 22/);
+  assert.deepEqual(cards.ct.links,['ir','given']);
+  assert.deepEqual(cards.fault.links,['ir','ic']);
+  assert.deepEqual(cards.altFault.links,['altI','ic']);
+  assert.equal(resolve('177.04',1),undefined);
+});

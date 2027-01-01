@@ -129,7 +129,7 @@ for (const [year, paperName, counts, examples] of [
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
-  [2025,'summer-a',[56,45,19,76,82,119,37,26],
+  [2025,'summer-a',[56,45,19,76,82,119,101,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
   [2025,'spring-b',[16,65,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
@@ -2407,4 +2407,42 @@ test('summer A 2025 Q6 applies the sheet directly and keeps the section current 
     [80,stress(gridPeak),0],[82,stress(peak),0],[85,spacing,2],[92,f,2],[113,Q[0],5],[115,Q[1],5],
     [118,Q[0]+Q[1],5]])assert.ok(lines[i].includes(value.toFixed(digits)),lines[i]);
   assert.ok(stress(gridPeak)>2500 && peak>gridPeak && spacing<33 && f>110);
+});
+
+test('summer A 2025 Q7 takes line data directly from page 23 and separates the two meanings of 150 A',()=>{
+  const id='2025-summer-a-7';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-a.json',import.meta.url)))[6];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  for (const [page,tex] of [
+    [6,raw`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`],
+    [20,raw`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`],
+    [23,raw`\Delta P_L=3\times I^2\times R_0\times L`],
+    [23,raw`\Delta Q_L=3\times I^2\times x_0\times L`],
+    [23,raw`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`],
+    [23,raw`\Delta Q_C=\sqrt3\times I_c\times U`],
+    [3,raw`U_{line}=\sqrt3\cdot U_{ph}`],
+    [12,raw`Z_{\rm TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`],
+    [22,raw`R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}`],
+    [13,raw`R_l=r_0\cdot l`],
+    [11,raw`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`],
+    [22,raw`I_{CK}=3\cdot I_C`],
+    [3,raw`\overline{I_N}=\overline{I_{phA}}+\overline{I_{phB}}+\overline{I_{phC}}`]
+  ]) {
+    assert.ok(lines.includes(tex),tex);
+    assert.ok(formulaHelp(tex,id).includes('עמ׳ '+page+' ·'),tex);
+  }
+  const air=3+0+12,cable=12+14+4,phase=20000/Math.sqrt(3),load=1e7/(Math.sqrt(3)*20000);
+  const charge=phase*2*Math.PI*50*(.01*air+.2*cable)*1e-6,capacitive=3*charge;
+  const heat=3*load**2*.15*(air+cable)/1e6,inductive=3*load**2*.4*air/1e6,qc=Math.sqrt(3)*20000*charge/1e6;
+  const x=.15*22**2/45,near=Math.sqrt(150**2-capacitive**2);
+  const resistor=i=>Math.sqrt((phase/i)**2-x**2);
+  const far=i=>phase/Math.hypot(resistor(i)+.15*14,x);
+  for(const [i,value,places] of [[16,load,6],[19,heat,4],[22,inductive,1],[31,charge,6],[34,qc,6],
+    [44,Math.hypot(24+heat,18+inductive-qc),2],[52,x,6],[57,resistor(150),6],[68,far(150),6],
+    [72,capacitive,6],[76,Math.hypot(far(150),capacitive),2],[80,near,6],[83,resistor(near),6],
+    [86,far(near),6],[89,Math.hypot(far(near),capacitive),2],[98,far(150)/(200/5),2]])
+    assert.ok(lines[i].includes(value.toFixed(places)),lines[i]);
+  assert.match(formulaHelp(lines[92],id),/החזרה דרך הנגד נמצאת מחוץ לטבעת/);
+  assert.match(formulaHelp(lines[100],id),/חוסר האיזון/);
+  assert.doesNotMatch(solution,/177\.04|174\.01|0\.262432|31\.30/);
 });
