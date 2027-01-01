@@ -475,18 +475,19 @@ link(a25+4,'formula iron2 copper2 twoKey perTwo loss2 copper3 threeKey perThree 
 const vector25=r`\begin{gathered}\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r\\I_a=I\cos\varphi^\circ,\quad I_r=I\sin\varphi^\circ\end{gathered}`;
 const lengths25=r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B(l_{BC}+l_{CU2})+\overline I_C l_{CU2}\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0`;
 const heating25=r`\Delta P=3I^2R=3I^2\frac{\rho\,l}{A}`;
-const lineLoss25=r`\Delta P=\frac{3\rho}{A}\sum_{i=1}^{n} I_i^2\,l_i`;
-link(a25+5,'angle one polar add total vectorC',6,vector25,'בעומס השראתי בוחרים בסימן מינוס. במחשבון i מייצג את j.');
-link(a25+5,'two loadC',20,current,'בעמ׳ 20 כתוב הקשר המלא לזרם תלת־מופעי. כאן מציבים את נתוני הצרכן המסוים במקום ערכי המרב.');
-link(a25+5,'a question drop sub answerA newDrop answerC',6,drop,'לפי השאלה היגב המוליכים זניח. רק אחרי הצבת אפס בהיגב נשארת המכפלה של ההתנגדות ברכיב הפעיל ובשורש שלוש.');
-link(a25+5,'resistance bothR',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`,'סוכמים רק את האורכים של הנתיב הנבדק. התנגדות הנחושת הסגולית נתונה כאן בשאלה.');
-link(a25+5,'heat magnitude formula',9,heating25,'הזרם בנוסחה הוא הגודל האפקטיבי באמפר. ההתנגדות באוהם למופע וההפסד בוואט לשלושת המופעים.');
-link(a25+5,'subLoss watts three loss lossTotal answerD summary',9,lineLoss25,'בשורה תלת־מופעית, זרמי קטעים, בוחרים את עמודת הוואטים. לכל קטע אורך וזרם משלו.');
-link(a25+5,'weights length fromB fromC calcL newL',8,lengths25,'בנקודה A אין עומס. מאחדים את שני הקטעים מ־C דרך D לקצה הימני. מתחי הקצוות שווים ולכן זרם ההשוואה אפס.');
-link(a25+5,'equal',8,r`\begin{gathered}I_0=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\cdot(Z_{U1A}+Z_{AB}+Z_{BC}+Z_{CU2})}\\{}=\frac{U_{\rm high}-U_{\rm low}}{\sqrt3\cdot Z_\Sigma}\end{gathered}`,'מציבים את אותו מתח בשני קצוות הקו. זהו זרם ההשוואה בלבד.');
-link(a25+5,'single combine full',8,r`I_{U1}+I_{U2}=I_A+I_B+I_C`,'בצד ימין המפסק פתוח ובנקודה A אין צרכן. מחברים את הזרמים המרוכבים בנקודות B ו־C.');
-link(a25+5,'e density limit answerE',10,r`A_i=\frac{I_i}{j}`,'מכפילים בצפיפות כדי לקבל את הזרם, או מחלקים את הזרם בחתך כדי לקבל צפיפות. j כאן הוא צפיפות זרם.');
-
+// Switch states · Summer A 2025, Q5. The printed rows match the common solution.
+link(a25+5,'sign angleKey angle one angleB polar cAngle vectorC',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'בעומס השראתי זווית הזרם שלילית ביחס למתח המופע.');
+link(a25+5,'parts',6,r`\begin{gathered}I_a=I\cdot\cos\varphi^\circ\\I_r=I\cdot\sin\varphi^\circ\end{gathered}`,'הרכיבים מחושבים מזווית העומס החיובית. הסימן נקבע לפי סוג העומס.');
+link(a25+5,'two currentKey currentB',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מציבים את ההספק הפעיל של הצרכן ואת מקדם ההספק שלו.');
+link(a25+5,'loadC cKey iC',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'ההספק המדומה נתון ולכן משתמשים באגף הימני.');
+link(a25+5,'question which drop sub dropA newDrop newActive newSub dropC',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'מכפלת ההיגב בסינוס זניחה לפי השאלה.');
+link(a25+5,'resistance rhoGiven resKey resValue bothR',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`,'מציבים את נתון הנחושת בשאלה ואת האורכים בנתיב הנבדק.');
+link(a25+5,'heat both absKey magnitude',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'הפסד בשלושה מופעים לפי גודל הזרם בקטע.');
+link(a25+5,'formula common subLoss lossL watts sumOpen three loss lossLeft lossTie lossRight lossTotal cost',9,r`\Delta P=\frac{3\cdot\rho}{A}\cdot\sum_{1}^{n} I_i^2\cdot l_i`,'טבלת הפסדי קו, תלת־מופעית, זרמי קטעים, עמודת הוואטים.');
+link(a25+5,'weights opposite calcL calcNum newL',8,r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B\cdot(l_{BC}+l_{CU2})\\{}+\overline I_C\cdot(l_{CU2})\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0`,'לכל צרכן מודדים עד קצה ימין.');
+link(a25+5,'equal',8,r`U_1=U_2\quad\Rightarrow\quad I_0=0\,\mathrm A`,'בשני הקצוות מופיע אותו מתח של אותו שנאי.');
+link(a25+5,'single combine',8,r`I_{U1}+I_{U2}=I_A+I_B+I_C`,'אין הזנה מימין ואין צרכן ב־A. מחברים את הזרמים כווקטורים.');
+link(a25+5,'source firstWay jKey density again limitKey limit direct',10,r`A_i=\frac{I_i}{j}`,'משתמשים בגודל הזרם ובצפיפות באמפר לממ״ר.');
 
 link(a25+6,'star',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים בשורש שלוש. בחיבור כוכב המתח על סליל הוא מתח המופע.');
 link(a25+6,'effective max subMax gridRms',11,max25,'זהו זרם הקצר התלת־מופעי המרבי מהרשת. המכנה כולל את גודל העכבה עד נקודה A על הפס השני.');

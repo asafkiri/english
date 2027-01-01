@@ -98,3 +98,12 @@ test('Summer A Q4 distinguishes the two return paths and the three operating sta
   assert.match(art(4,2,1),/בריקם.*26\.86 kW/);
   assert.match(art(4,2,2),/32%.*23\.79 kW/);
 });
+test('Summer A Q5 compares signed components at C and the loss difference in watts',()=>{
+  const [ring,density,sign,loss]=items(5);
+  assert.match(ring.book,/עמ׳ 8/);
+  assert.match(density.book,/עמ׳ 10/);
+  assert.match(sign.states[0].art,/Iᵣ \+ Iʙᴄ = Iᴄ/);
+  assert.match(sign.states[1].art,/169\.92228 − 7\.10950.*−75\.35448 \+ 16\.26133/);
+  assert.match(loss.states[1].art,/151\.53 − 117\.72 − 9\.10 = 24\.71 W/);
+  assert.match(paper[4].solution,/data-layer="loop".*M124 178l10 -5v10Z.*data-layer="single".*M236 178l-10 -5v10Z/);
+});

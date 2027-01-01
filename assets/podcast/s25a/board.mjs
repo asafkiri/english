@@ -1,4 +1,4 @@
-import {summerA} from '../../concepts-summer-a-2025.mjs?v=tx4direct';
+import {summerA} from '../../concepts-summer-a-2025.mjs?v=tie5direct';
 import {makeTrack as track} from '../exam-board.mjs';
 export {cards,bars,parse} from '../exam-board.mjs';
 export * from '../s26/board.mjs';
@@ -15,10 +15,10 @@ const regions=[
  a:band(505,119),b:band(628,58),c:band(690,96),d:band(791,87),e:band(881,92)},
  {data:band(55,243),grid:[195,58,381,31],transformer:band(88,90),rating:[30,89,458,30],losses:[304,119,551,31],uk:[611,150,247,30],capacitor:[360,585,405,28],pvc:[413,796,351,28],tie:band(179,61),cap:[99,241,192,28],table:[244,326,390,192],l1:[244,364,390,38],l2:[244,402,390,38],l3:[244,440,390,38],l4:[244,478,390,40],
  a:band(555,85),b:band(646,58),c:band(705,56),d:band(767,58),e:band(829,57)},
- {data:band(42,108),v:[318,40,215,33],sw:[157,71,511,34],wire:[16,104,481,48],x:band(43,60),
- map:[125,201,623,491],left:[130,278,304,239],right:[437,278,301,228],bridge:[263,393,395,70],sw2:[638,334,98,67],
+ {data:band(42,108),v:[395,43,51,27],sw:[180,73,424,28],wire:[16,104,481,48],x:band(43,60),
+ map:[125,201,623,491],left:[130,278,304,239],right:[437,278,301,228],bridge:[264,397,391,48],sw2:[638,334,98,67],
  first:[123,559,85,82],second:[194,604,99,84],pair:[116,536,186,154],last:[648,560,102,86],node:[602,447,129,52],
- a:[529,734,326,33],b:[461,765,394,32],c:[306,795,550,34],d:[20,826,837,62],e:band(887,65),density:[375,888,173,34]},
+ a:[529,734,326,33],b:[461,765,394,32],c:[306,795,550,34],d:[20,826,837,62],e:band(887,65),density:[418,889,92,27]},
  {data:[13,42,796,207],hz:[373,39,136,33],t:[179,120,629,34],written:[356,120,107,34],diagram:[311,323,64,30],
  m1:[11,163,797,39],m2:[35,213,773,39],both:[10,164,797,86],starter:[10,164,193,86],
  map:[10,266,795,251],source:[12,339,100,92],hv:[80,376,155,113],es:[237,376,110,125],tr:[290,270,109,169],
@@ -39,20 +39,12 @@ export const refs={
 };
 export function makeTrack(n,...args){
  return track({dimensions,regionSets,cropWide:false,art:n=>summerA.get('2025-summer-a-'+n),layoutLine(line,i){
-  if(n===4)return line;
-  if(n===2||n===5)line=line.replace(/\\mathopen\{\\angle\}\\underline\{\\quad (.*?)\\,\}/g,'\\angle $1');
+  if(n===4||n===5)return line;
+  if(n===2)line=line.replace(/\\mathopen\{\\angle\}\\underline\{\\quad (.*?)\\,\}/g,'\\angle $1');
   if(n===8&&[7,19,22,25].includes(i))return line.replace('\\approx','\\\\{}\\approx');
   if((n===6&&(i===28||i===40))||(n===7&&i===14)||(n===8&&[13,27].includes(i))){
    const j=line.lastIndexOf('=');
    return line.slice(0,j)+'\\\\{}'+line.slice(j);
-  }
-  if(n===5){
-   const br='\\\\{}';
-   if([6,30,37].includes(i))return line.replace('}+','}'+br+'+');
-   if(i===15)return line.replace('\\left(','\\big(').replace('\\right)','\\big)').replace('}+','}'+br+'+');
-   if(i===18)return line.replace('\\frac{','\\frac{\\begin{gathered}').replace('}+','}'+br+'+').replace('}}{','}\\end{gathered}}{');
-   if(i===33)return line.replace('3({','\\begin{gathered}3\\big({').replace('}+','}'+br+'+').replace(')}{58','\\big)\\end{gathered}}{58');
-   if(i===23||i===26)return line.replace(')-',')'+br+'-');
   }
   if(!line.includes('\\begin{')&&line.length>70&&line.lastIndexOf('=')>line.indexOf('=')){
    const j=line.lastIndexOf('=');
