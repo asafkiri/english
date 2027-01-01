@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/summer-a.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=['workshop','star','charging','transformers','tie','motors','core','court'];
-const durations=[924.996,725.994,604.030,1016.515,637.543,809.748,835.246,857.884];
+const durations=[924.996,725.994,604.030,1016.515,637.543,809.748,835.246,828.874];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-a-'+n;
  const track=await import('../assets/podcast/s25a/'+name+'.mjs');
@@ -255,4 +255,38 @@ test('Summer A · four luminaires per pole, horizontal distances and the vertica
  assert.ok(notes[1].includes(sum([22.5,7.5,7.5])));
  assert.ok(notes[2].includes(sum([15,Math.hypot(15,15),Math.hypot(15,30)])));
  assert.match(bookletStep('2025-summer-a-8','third').tex,/cos.*alpha.*\^3.*h\^2/);
+});
+
+test('Summer A Q8 · edited recording, shared equations and progressive results',async()=>{
+ const {rows,draw,originalLines}=await import('../assets/podcast/s25a/court.mjs');
+ const id='2025-summer-a-8',entry=k=>rows.find(r=>r[1]===k);
+ const math=[...bank[7].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1]);
+ assert.equal(catalog.examLessons.find(l=>l.id===id).revision,2);
+ for(const [i,k] of [[0,'flux'],[4,'intensity'],[12,'formula'],[35,'generalB']]){
+  assert.equal(bookletStep(id,k).page,19);
+  assert.equal(bookletStep(id,k).tex,math[i]);
+  assert.ok(originalLines.has(i));
+ }
+ assert.equal(bookletStep(id,'globe').tex,String.raw`\omega=4\pi`);
+ for(const [t,k] of [[136.538,'a'],[205.45,'ohms'],[278.63,'b'],[484.44,'c'],[548.51,'second'],
+  [597.94,'d'],[681.83,'e'],[761.09,'summary'],[824.95,'bye']]){
+  assert.ok(Math.abs(entry(k)[0]-t)<.05,k);
+ }
+ const seen=k=>draw(k,60,['original.webp']);
+ assert.match(entry('ohms')[4],/leq5/);
+ assert.ok(!seen('bond').includes('5 Ω')&&seen('ohms').includes('≤ 5 Ω'));
+ assert.match(seen('loop'),/דרך האדמה/);
+ assert.match(seen('returnTN'),/TN-S/);
+ assert.match(seen('answerD'),/QF.*PE/);
+ assert.match(seen('output'),/OUT.*A1.*A2/);
+ assert.match(seen('contacts'),/K\.1.*K\.2.*K\.3/);
+ const used=rows.map(r=>r[4]).filter(f=>f&&/^\d+$/.test(f)).map(Number);
+ assert.deepEqual([...new Set(used)].sort((a,b)=>a-b),math.map((_,i)=>i));
+ for(const [k,val] of [['lumens','60000'],['lamp','9549.30'],['poleValue','38197.19'],['far','22.440'],
+   ['near','231.736'],['resultA','485.91'],['first','62.198'],['second','26.223'],['third','7.453'],['resultB','95.87']]){
+  for(const [,key,title,caption,f] of rows.slice(0,rows.indexOf(entry(k)))){
+   assert.ok(![title,caption,math[f]||f||'',seen(key).replace(/<[^>]*>/g,'')].join(' ').includes(val),key+' disclosed '+val);
+  }
+  assert.ok(math[entry(k)[4]].includes(val),k);
+ }
 });

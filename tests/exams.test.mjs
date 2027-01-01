@@ -144,6 +144,46 @@ test('summer A 2025 Q7 distinguishes the total fault current from the residual m
   assert.match(phases, /בקצר טהור בין L3 ל־L1[^]*−Iₖ \+ 0 \+ Iₖ = 0/);
 });
 
+test('summer A 2025 Q8 uses the booklet point formula at both points without rounding the intermediate angles', () => {
+  const {solution} = read('content/exams/2025/summer-a.json').find(q => q.number === 8);
+  const [, , center, corner] = solution.split('<details class="worked-part">');
+  assert.ok(center.includes('\\eta_E=\\frac{\\phi}{P}'));
+  assert.ok(center.includes('I_{\\alpha\\mathrm{o}}=\\frac{\\phi}{\\omega}'));
+  const flux = 150 * 400, intensity = 4 * flux / (2 * Math.PI);
+  assert.ok(center.includes(intensity.toFixed(2)));
+  assert.doesNotMatch(center, /4\\cdot9549\.30/);
+  for (const [part, point, offsets] of [[center, 'A', [22.5, 7.5, 7.5]], [corner, 'B', [15, Math.hypot(15, 15), Math.hypot(15, 30)]]]) {
+    assert.match(part, /פברואר 2026, עמ׳ 19/);
+    assert.ok(part.includes('E_P=\\frac{I_\\alpha\\cdot(\\cos\\alpha)^3}{h^2}'));
+    let total = 0;
+    for (const r of offsets) {
+      const angle = Math.atan(r / 8), illuminance = intensity * Math.cos(angle) ** 3 / 8 ** 2;
+      total += illuminance;
+      assert.ok(part.includes((angle * 180 / Math.PI).toFixed(3)));
+      assert.ok(part.includes(illuminance.toFixed(3) + '\\ \\mathrm{lx}'));
+    }
+    assert.ok(part.includes('E_' + point + '\\approx' + total.toFixed(2) + '\\ \\mathrm{lx}'));
+  }
+});
+
+test('summer A 2025 Q8 distinguishes the common contactor from each local two-pole breaker', () => {
+  const {solution} = read('content/exams/2025/summer-a.json').find(q => q.number === 8);
+  const [, protection, , , isolator, control] = solution.split('<details class="worked-part">');
+  assert.match(protection, /לא תעלה על [^]*5\sΩ[^]*תקנה 49 בעמ׳ 141 ותקנה 42/);
+  assert.match(protection, /תקנה 68\(4\)[^]*תקנות 69–71/);
+  assert.match(isolator, /תקנה 31\(א\)–\(ג\)[^]*מא״ז דו־קוטבי QF[^]*08-100/);
+  assert.match(isolator, /מוליך ההגנה PE נשאר רציף/);
+  const [, branch, contacts] = control.split('<svg');
+  for (const [mode, outputs] of [['day', 0], ['night', 2], ['off', 1]]) {
+    const state = branch.split('data-layer="' + mode + '"')[1].split('</g>')[0];
+    // At night a local disconnect removes lamp voltage while the contactor coil remains energized.
+    assert.equal(state.match(/>230 V</g)?.length ?? 0, outputs);
+    assert.equal(state.includes('>כבוי<'), mode !== 'night');
+  }
+  assert.deepEqual(contacts.match(/>K\.\d</g), ['>K.1<', '>K.2<', '>K.3<']);
+  assert.equal(contacts.match(/>QF</g).length, 3);
+});
+
 test('all questions are reachable by exam, primary topic and secondary subpart', async () => {
   const topicsIndex = await examPage(['topics']);
   const years = await examPage(['papers']);

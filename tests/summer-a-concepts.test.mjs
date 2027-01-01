@@ -71,8 +71,8 @@ test('L2 stops short of the L1–L3 fault in both measurement views',()=>{
 });
 test('the field diagonal becomes the horizontal leg in the side view',()=>{
   assert.match(art(8,1,0),/M165 117L260 22/);
-  assert.match(art(8,1,1),/r ≈ 21.21 m/);
-  assert.ok(art(8,1,1).includes((Math.atan(Math.hypot(15,15)/8)*180/Math.PI).toFixed(2)+'°'));
+  assert.match(art(8,1,1),/r ≈ 21\.213 m/);
+  assert.ok(art(8,1,1).includes((Math.atan(Math.hypot(15,15)/8)*180/Math.PI).toFixed(3)+'°'));
 });
 test('Summer A Q3 separates the measured PE segment from the whole fault loop and the forbidden second bond',()=>{
   const [bond,segment]=items(3);
@@ -134,4 +134,21 @@ test('Q7 separates downstream capacitive paths from the loop returning outside t
   assert.match(earth.check.answer,/3\.65/);
   assert.match(loss.book,/עמ׳ 20, 23/);
   assert.match(loss.states[1].art,/3 × I² × R₀ × L.*45 km.*1\.6875 MW/);
+});
+
+test('Summer A Q8 separates residual protection, local disconnection and three coordinated power contacts',()=>{
+  const [light,corner,rcd,local,branches]=items(8);
+  for(const item of [light,corner]) assert.match(item.book,/פברואר 2026, עמ׳ 19/);
+  assert.match(rcd.book,/תקנה 68\(4\).*146.*תקנה 49.*141/);
+  assert.match(rcd.check.answer,/עד חמישה אוהם כולל.*לולאת התקלה/);
+  assert.match(rcd.states[0].art,/IΔ = 0/);
+  assert.match(rcd.states[1].art,/M210 201V216H42V201/);
+  assert.match(local.book,/תקנות 30–31 בעמ׳ 189.*08-100/);
+  for(const panel of local.states) assert.match(panel.art,/M38 175H264/);
+  assert.match(local.states[1].art,/M181 60l48 -22.*M181 117l48 -22/);
+  for(const panel of branches.states){
+    assert.equal(panel.art.match(/>K\.[123]</g).length,3);
+    assert.equal(panel.art.match(/>QF</g).length,3);
+  }
+  assert.match(branches.states[1].art,/M153 124l37 -18/);
 });

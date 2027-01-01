@@ -1283,3 +1283,28 @@ test('Summer A 2025 Q7 resolves the lengths, transformer plate, charging current
   assert.deepEqual(cards.altFault.links,['altI','ic']);
   assert.equal(resolve('177.04',1),undefined);
 });
+
+test('Summer A 2025 Q8 separates the solid angle, lamp count, mounting height and lighting circuit data',()=>{
+  const {resolve,cards}=summer(8);
+  const math=text=>({math:true,text});
+  assert.equal(resolve('5',0,{text:'5 Ω'}),'resistance');
+  assert.match(cards.resistance.why,/בדיוק.*הראשון.*לולאת התקלה/);
+  assert.equal(resolve('4',1,math('ω = 4π sr')),'sphere');
+  assert.equal(resolve('4',1,math('4 × 60000 / (2π)')),'four');
+  assert.equal(resolve('2',1,math('ω = 4π / 2 = 2π')),'half');
+  assert.equal(resolve('8',1,math('E = M × (cos α)³ / 8²')),'height');
+  assert.equal(resolve('22.44',1),'A1');
+  assert.equal(resolve('230',3),'rated');
+  assert.equal(resolve('3',4,math('P = 3 × 1600')),'poles');
+  assert.equal(resolve('3',4,{before:'K.',text:'מגע K.3 של עמוד 3'}),undefined);
+  assert.equal(resolve('1600',4),'branch');
+  assert.equal(resolve('4800',4),'power');
+  assert.deepEqual(cards.power.links,['branch','poles']);
+  assert.match(cards.flux.lines[0],/η.*φ.*P/);
+  assert.ok(cards.B2Angle.lines.some(s=>s.includes('√(15² + 15²)')));
+  assert.ok(cards.B3Angle.lines.some(s=>s.includes('√(15² + 30²)')));
+  for(const k of ['A1','A23','B1','B2','B3']){
+    assert.match(cards[k].source,/פברואר 2026, עמ׳ 19/);
+    assert.match(cards[k].lines.join(' '),/M × \(cos Ans\)³ ÷ 8²/);
+  }
+});

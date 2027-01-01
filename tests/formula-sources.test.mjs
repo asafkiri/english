@@ -129,8 +129,8 @@ for (const [year, paperName, counts, examples] of [
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
-  [2025,'summer-a',[56,45,19,76,82,119,101,26],
-    ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
+  [2025,'summer-a',[56,45,19,76,82,119,101,58],
+    ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','החזקה השלישית']],
   [2025,'spring-b',[16,65,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
     'החלוקה בשלוש','יחס שנאי הזרם','החזקה השלישית','נקודת המעבר']],
@@ -2445,4 +2445,37 @@ test('summer A 2025 Q7 takes line data directly from page 23 and separates the t
   assert.match(formulaHelp(lines[92],id),/החזרה דרך הנגד נמצאת מחוץ לטבעת/);
   assert.match(formulaHelp(lines[100],id),/חוסר האיזון/);
   assert.doesNotMatch(solution,/177\.04|174\.01|0\.262432|31\.30/);
+});
+
+test('Summer A 2025 Q8 uses the page 19 equations before substitution and stores full precision for each ray',()=>{
+  const id='2025-summer-a-8';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-a.json',import.meta.url)))[7];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(lines.length,58);
+  assert.ok(lines.every(tex=>formulaHelp(tex,id)));
+  for(const [first,after,eq] of [
+    [0,3,raw`\eta_E=\frac{\phi}{P}`],
+    [4,8,raw`I_{\alpha\mathrm{o}}=\frac{\phi}{\omega}`],
+    [12,22,raw`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`],
+    [35,46,raw`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`]
+  ]) {
+    assert.equal(lines[first],eq);
+    const proof=formulaHelp(lines[after],id);
+    assert.match(proof,/פברואר 2026, עמ׳ 19/);
+    assert.ok(proof.includes(eq) && proof.indexOf(eq)<proof.indexOf(lines[after]));
+  }
+  const lamp=150*400/(2*Math.PI),pole=4*lamp;
+  assert.ok(lines[8].includes(lamp.toFixed(2)) && lines[11].includes(pole.toFixed(2)));
+  for(const [i,r] of [[19,22.5],[24,7.5],[37,15],[43,Math.hypot(15,15)],[49,Math.hypot(15,30)]]){
+    const angle=Math.atan(r/8),E=pole*Math.cos(angle)**3/8**2;
+    assert.ok(lines[i+1].includes((angle*180/Math.PI).toFixed(3)),lines[i+1]);
+    assert.ok(lines[i+3].includes(E.toFixed(3)),lines[i+3]);
+    assert.ok(lines[i+2].includes(raw`4\cdot\frac{60000}{2\pi}`));
+    assert.doesNotMatch(lines[i+2],/38197\.19|9549\.30|circ/);
+    assert.ok(formulaHelp(lines[i+3],id).includes(lines[i+2]));
+  }
+  assert.ok(lines[43].includes(raw`\sqrt{15^2+15^2}`));
+  assert.ok(lines[49].includes(raw`\sqrt{15^2+30^2}`));
+  assert.match(formulaHelp(lines[30],id),/עמודים 2 ו־3 קרובים באותה מידה/);
+  assert.match(formulaHelp(lines[55],id),/עמוד 1 תורם הכי הרבה/);
 });
