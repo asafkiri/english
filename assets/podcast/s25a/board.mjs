@@ -1,4 +1,4 @@
-import {summerA} from '../../concepts-summer-a-2025.mjs?v=tie5direct';
+import {summerA} from '../../concepts-summer-a-2025.mjs?v=bus6live';
 import {makeTrack as track} from '../exam-board.mjs';
 export {cards,bars,parse} from '../exam-board.mjs';
 export * from '../s26/board.mjs';
@@ -19,10 +19,10 @@ const regions=[
  map:[125,201,623,491],left:[130,278,304,239],right:[437,278,301,228],bridge:[264,397,391,48],sw2:[638,334,98,67],
  first:[123,559,85,82],second:[194,604,99,84],pair:[116,536,186,154],last:[648,560,102,86],node:[602,447,129,52],
  a:[529,734,326,33],b:[461,765,394,32],c:[306,795,550,34],d:[20,826,837,62],e:band(887,65),density:[418,889,92,27]},
- {data:[13,42,796,207],hz:[373,39,136,33],t:[179,120,629,34],written:[356,120,107,34],diagram:[311,323,64,30],
+ {data:[13,42,796,207],hz:[373,39,136,33],t:[179,120,629,34],written:[366,121,67,32],diagram:[319,333,53,24],
  m1:[11,163,797,39],m2:[35,213,773,39],both:[10,164,797,86],starter:[10,164,193,86],
  map:[10,266,795,251],source:[12,339,100,92],hv:[80,376,155,113],es:[237,376,110,125],tr:[290,270,109,169],
- first:[378,373,134,118],parallel:[352,448,192,38],last:[500,328,162,94],fault:[635,314,102,156],motors:[646,303,162,147],
+ first:[378,373,134,118],parallel:[352,448,192,38],last:[488,318,206,137],fault:[635,314,102,156],motors:[646,303,162,147],
  table:[15,593,795,214],sizes:[582,592,227,215],gap:[288,593,100,213],span:[480,593,99,213],limit:[383,593,100,213],metal:[15,593,201,213],
  a:[129,827,666,61],b:[264,885,532,32],c:[249,916,548,31],d:[8,944,788,55],e:[17,1000,779,88],target:[118,998,179,33]},
  {map:[58,516,675,394],data:[11,40,773,94],cap:[10,132,773,76],rx:[11,175,771,73],table:[14,279,768,178],lengths:[300,280,327,176],second:[300,396,478,30],load:[15,280,287,176],voltage:[375,471,408,39],tr:[92,557,152,210],neutral:[72,736,146,171],sum:[215,675,109,66],fault:[330,666,398,108],ct:[364,670,81,67],a:[307,938,478,33],b:[9,970,774,30],c:[328,1000,458,31],d:[187,1031,597,65]},
@@ -39,10 +39,10 @@ export const refs={
 };
 export function makeTrack(n,...args){
  return track({dimensions,regionSets,cropWide:false,art:n=>summerA.get('2025-summer-a-'+n),layoutLine(line,i){
-  if(n===4||n===5)return line;
+  if(n===4||n===5||n===6)return line;
   if(n===2)line=line.replace(/\\mathopen\{\\angle\}\\underline\{\\quad (.*?)\\,\}/g,'\\angle $1');
   if(n===8&&[7,19,22,25].includes(i))return line.replace('\\approx','\\\\{}\\approx');
-  if((n===6&&(i===28||i===40))||(n===7&&i===14)||(n===8&&[13,27].includes(i))){
+  if((n===7&&i===14)||(n===8&&[13,27].includes(i))){
    const j=line.lastIndexOf('=');
    return line.slice(0,j)+'\\\\{}'+line.slice(j);
   }

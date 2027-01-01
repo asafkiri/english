@@ -107,3 +107,18 @@ test('Summer A Q5 compares signed components at C and the loss difference in wat
   assert.match(loss.states[1].art,/151\.53 − 117\.72 − 9\.10 = 24\.71 W/);
   assert.match(paper[4].solution,/data-layer="loop".*M124 178l10 -5v10Z.*data-layer="single".*M236 178l-10 -5v10Z/);
 });
+
+test('Q6 locates fault A below the feeder and varies the parallel capacitor branches',()=>{
+  const normal=art(6,1,0),fault=art(6,1,1);
+  for (const draw of [normal,fault]){
+    assert.match(draw,/M89 76H207/);
+    assert.match(draw,/cx="207" cy="115"/);
+    assert.match(draw,/M207 76V115/);
+  }
+  assert.match(fault,/M271 41H207V76/);
+  assert.match(fault,/M271 169H207V115/);
+  assert.match(normal,/M207 115V169H271/);
+  assert.equal(art(6,2,0).match(/>מחוברת</g).length,2);
+  assert.equal(art(6,2,1).match(/>מחוברת</g).length,1);
+  assert.match(items(6)[2].intro,/להמחשה בלבד/);
+});
