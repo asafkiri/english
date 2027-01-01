@@ -841,6 +841,48 @@ test('90624 spring A Q4 · factory demand, grouped cables, direct drop, capacito
   assert.equal(guideFor('2025-spring-a-reform-4').resolve('83.43442',2),undefined);
 });
 
+test('97162 spring A Q4 · shared demand, cable limits, compensation and third motor starting',()=>{
+  const paper=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a-reform.json',import.meta.url)));
+  const {number,solution}=paper[3];
+  const {cards,resolve}=guideFor('2025-spring-a-reform-4');
+  assert.equal(number,4);
+  const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  assert.equal(rows.length,45);
+  const r=String.raw;
+  assert.equal(rows[2],r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`);
+  assert.equal(rows[10],r`I_{max}=\frac{P_{max}}{\sqrt{3}\cdot U_n\cdot\cos\varphi}=\frac{S_{max}}{\sqrt{3}\cdot U_n}`);
+  for(const k of [33,36])assert.ok(rows[k].includes(rows[10]));
+  assert.ok(rows[38].includes(rows[2]));
+  assert.ok(rows[25].includes(r`\Delta U_a=\frac{\rho}{A\cdot U_n}\cdot\sum_{1}^{n}P_i\cdot l_i`));
+  assert.ok(rows[25].includes(r`\Delta U_r=\frac{X_0}{1000\cdot U_n}\cdot\sum_{1}^{n}Q_i\cdot l_i`));
+  assert.equal(rows[29],r`Q_c=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`);
+  const {sqrt,hypot,tan,acos,atan2,ceil,PI}=Math;
+  const p=4*100*.75+30+30*.75, q=300*tan(acos(.8))+22.5*tan(acos(.87));
+  const i=hypot(p,q)*1000/(sqrt(3)*400), cables=5*253*.91*.55;
+  const drop=p*1000*200/(34*5*240*400), cap=q-p*tan(acos(.93));
+  const rated=100000/(sqrt(3)*400*.8), start=3*rated;
+  const kva=sqrt(3)*400*start/1000, peak=2*100+kva*.8+30;
+  for(const [idx,val,digits,id] of [
+    [6,q,5,'q'],[8,hypot(p,q),4,'s'],[9,atan2(q,p)*180/PI,5,'oldAngle'],[11,i,2,'ib'],
+    [16,4*286*.91*.60,3,'four'],[18,630/(5*.91*.55),2,'min'],[19,cables,4,'ampacity'],
+    [23,cables*1.45,2,'test'],[24,5*240,0,'area'],[27,drop,5,'drop'],[28,drop*100/400,2,'percent'],
+    [32,cap,5,'cap'],[34,rated,2,'rated'],[35,start,2,'start'],[37,kva,0,'startup'],
+    [40,kva*.8,0,'startup'],[43,peak+30*.75,1,'backup'],[44,peak+30,0,'backup']
+  ]){
+    const value=val.toFixed(digits);
+    assert.ok(rows[idx].includes(value),idx+' / '+value);
+    assert.equal(resolve(value,idx>=33?3:idx>=29?2:idx>=14?1:0),id);
+    assert.ok(cards[id].lines.some(l=>l.replaceAll(',','').includes(value)),id);
+  }
+  assert.equal(resolve((ceil(cap*100)/100).toFixed(2),2),'cap');
+  assert.equal(resolve('100',2),'verified');
+  assert.equal(resolve((p/hypot(p,q-100)).toFixed(4),2),'verified');
+  assert.equal(resolve('300',0),'pm');
+  assert.equal(resolve('7.2',3),undefined);
+  assert.equal(guideFor('2025-spring-a-4').resolve('98.43442',2),undefined);
+  assert.deepEqual([...solution.matchAll(/data-study-view="([^"]+)"/g)].map(m=>m[1]),['four','before','v1']);
+});
+
 test('90624 spring A Q5 · currents, conjugate products and the star point after opening B', () => {
   const {cards,resolve}=guideFor('2025-spring-a-5');
   const reform=guideFor('2025-spring-a-reform-5');

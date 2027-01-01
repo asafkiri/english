@@ -86,16 +86,23 @@ test('97162 spring A Q3 · distinguish var from kvar and reveal the two supplies
  assert.match(view(844,true),/מסמנים את המקור/);
 });
 
-test('97162 spring A Q4 · group, calculator, power triangle and starting sequence',async()=>{
+test('97162 spring A Q4 · reveal the demand, cable table, correction and start only when spoken',async()=>{
  const view=await lesson(4);
- reveal(view,[0,480,497,557,568,577],583.8,/633\.13/);
- reveal(view,[61,290,304],315.5,/225/);
- reveal(view,[183,201,252,273,328,341],349,/425\.18/);
- reveal(view,[752,766,796,804,815,828,837,847],851,/552\.5/);
- assert.doesNotMatch(view(480,true),/240/);
- assert.doesNotMatch(view(61,true),/300/);
- assert.doesNotMatch(view(183,true),/352\.5|237\.75/);
- assert.match(view(752,true),/מתניע/);
+ for(const [t,value] of [
+  [208.51,/300\s*kW/],[218.57,/22\.5/],[223.61,/352\.5/],[296.96,/225/],
+  [307.38,/12\.7513/],[311.66,/237\.7513/],[329.18,/425\.18/],[377.12,/613\.70/],
+  [399.28,/630\s*אמפר/],[432.03,/0\.91/],[436.75,/1\.00/],[453.61,/286/],
+  [483.65,/0\.60/],[497.67,/624\.624/],[519.79,/628/],[532.53,/0\.55/],
+  [534.46,/251\.75/],[536.32,/240/],[538.41,/253/],[550.23,/633\.13/],
+  [610.67,/4\.31985/],[617.36,/1\.08/],[680.83,/98\.4344/],[685.31,/100 קילו־ואר/],
+  [747.78,/180\.42/],[753.59,/541\.2/],[764.26,/\b375\b/],[786.21,/המנוע המתניע הוא 300 קילוואט/],[803.33,/552\.5/]
+ ])reveal(view,view.times.filter(second=>second<t).reverse(),t,value);
+ assert.doesNotMatch(view(55,true),/300/);
+ assert.doesNotMatch(view(163,true),/352\.5|237\.75/);
+ assert.match(view(718,true),/מתניע/);
+ assert.match(view(772,true),/חסר/);
+ assert.match(view(779,true),/מניחים/);
+ assert.match(view(865.7,true),/מפסק/);
 });
 
 test('97162 spring A Q5 · complex keys and the separate power contributions',async()=>{
