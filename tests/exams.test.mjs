@@ -110,19 +110,38 @@ for (const [paper, counts, year = 2025] of [
   });
 }
 
-test('the 2025 network-loss example explains the two voltage cases beside their calculations', () => {
+test('the 2025 network-loss example uses network voltage for the lines and nameplate voltage for the transformer', () => {
   const {solution} = read('content/exams/2025/summer-a.json').find(q => q.number === 7);
-  const [intro, firstPart] = solution.split('<details class="worked-part">');
+  const [intro, power, fault] = solution.split('<details class="worked-part">');
   assert.match(intro, /מתח הרשת[^]*20[^]*לוחית השנאי[^]*22/);
-  const [main, alternative] = firstPart.split('<details class="worked-check">');
-  const steps = main.split('<h4>').slice(1);
-  assert.equal(steps.length, 3);
-  for (const step of steps) {
-    assert.match(step, /[א-ת][^]*class="tex-block"/);
+  assert.doesNotMatch(solution, /31\.30|177\.04|174\.01|22 ק״ו/);
+  const U = 20000, current = 10e6 / (Math.sqrt(3) * U);
+  const capacitance = (0.01 * 15 + 0.2 * 30) * 1e-6;
+  const charging = U / Math.sqrt(3) * 2 * Math.PI * 50 * capacitance;
+  const P = 3 * 8 + 3 * current ** 2 * 0.15 * 45 / 1e6;
+  const Q = 3 * 6 + (3 * current ** 2 * 0.4 * 15 - Math.sqrt(3) * charging * U) / 1e6;
+  for (const value of [current.toFixed(6), charging.toFixed(6), P.toFixed(4), Q.toFixed(6), Math.hypot(P, Q).toFixed(2)]) {
+    assert.ok(power.includes(value), value);
   }
-  assert.match(steps[0], /10.*0\.8.*8/);
-  assert.match(steps[2], /25\.6875[^]*18\.72717[^]*31\.789/);
-  assert.match(alternative, /22 ק״ו[^]*class="tex-block"[^]*31\.30/);
+  assert.ok(fault.includes('\\frac{15\\cdot22^2}{100\\cdot45}'));
+});
+
+test('summer A 2025 Q7 distinguishes the total fault current from the residual measured by CTΣ', () => {
+  const {solution} = read('content/exams/2025/summer-a.json').find(q => q.number === 7);
+  const [, , fault, residual, phases] = solution.split('<details class="worked-part">');
+  const U = 20000 / Math.sqrt(3), X = 15 * 22 ** 2 / (100 * 45);
+  const capacitive = 3 * U * (0.01 * 15 + 0.2 * 30) * 1e-6 * 2 * Math.PI * 50;
+  const currents = [150, Math.sqrt(150 ** 2 - capacitive ** 2)].map(near => {
+    const grounding = Math.sqrt((U / near) ** 2 - X ** 2);
+    const far = U / Math.hypot(grounding + 0.15 * 14, X);
+    assert.ok(fault.includes('R_N\\approx' + grounding.toFixed(6)));
+    assert.ok(fault.includes('|I_R|\\approx' + far.toFixed(6)));
+    assert.ok(fault.includes('|I_f|\\approx' + Math.hypot(far, capacitive).toFixed(2)));
+    return far;
+  });
+  const primary = currents[0], ratio = 200 / 5;
+  assert.ok(residual.includes('I_2\\approx\\frac{' + primary.toFixed(6) + '}{40}\\approx' + (primary / ratio).toFixed(2)));
+  assert.match(phases, /בקצר טהור בין L3 ל־L1[^]*−Iₖ \+ 0 \+ Iₖ = 0/);
 });
 
 test('all questions are reachable by exam, primary topic and secondary subpart', async () => {
