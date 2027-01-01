@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/summer-a.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=['workshop','star','charging','transformers','tie','motors','core','court'];
-const durations=[924.996,882.614,820.965,1128.002,681.018,1626.929,1367.377,857.884];
+const durations=[924.996,725.994,820.965,1128.002,681.018,1626.929,1367.377,857.884];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-a-'+n;
  const track=await import('../assets/podcast/s25a/'+name+'.mjs');
@@ -76,8 +76,12 @@ test('Summer A · follow-up cues retain the same circuit state when seeking',asy
  const star=await import('../assets/podcast/s25a/star.mjs');
  const ev=await import('../assets/podcast/s25a/charging.mjs');
  const frame=(lesson,id)=>lesson.draw(id,10,['scan.webp']);
- for(const [lesson,from,to] of [[star,'float','final'],[star,'float','shift'],[ev,'fault','potential'],[ev,'insulated','reason']])
+ for(const [lesson,from,to] of [[ev,'fault','potential'],[ev,'insulated','reason']])
   assert.equal(frame(lesson,from),frame(lesson,to));
+ assert.doesNotMatch(frame(star,'float'),/133\.503|387\.56/);
+ assert.match(frame(star,'shift'),/133\.503/);
+ assert.doesNotMatch(frame(star,'shift'),/387\.56/);
+ assert.match(frame(star,'final'),/387\.56/);
  assert.notEqual(frame(star,'phase'),frame(star,'final'));
  assert.notEqual(frame(ev,'location'),frame(ev,'potential'));
  assert.notEqual(frame(ev,'potential'),frame(ev,'reason'));

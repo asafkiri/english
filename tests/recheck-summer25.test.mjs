@@ -6,7 +6,7 @@ import {locate} from '../assets/podcast/player.mjs';
 // The windows are referenced to the published recordings. Check the diagram,
 // caption and bank substitutions, including a paused frame after a direct seek.
 const checks=[
- ['a2','star',[[733,768,/387\.56/]]],
+ ['a2','star',[[0,132.1,/230\.94/],[0,201.96,/69\.00/],[0,337.64,/0\.99947/],[0,655.69,/387\.56/]]],
  ['a3','charging',[[446,493,/0\.20/]]],
  ['a4','transformers',[[209,270,/212\.5/],[308,339,/144\.6/],[503,577.4,/358\.22/]]],
  ['a7','core',[[268,459.8,/288\.675/],[369,665,/25\.68/]]],

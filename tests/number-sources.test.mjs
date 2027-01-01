@@ -1163,3 +1163,17 @@ test('Summer A 2025 Q1 keeps the workshop settings and voltage scenarios separat
   assert.equal(resolve('5',4,{math:true,text:'5 × 225'}),'choice');
   assert.match(cards.ib.source,/פברואר 2026, עמ׳ 20/);
 });
+
+test('Summer A 2025 Q2 separates the two earth electrodes from the open-neutral admittance and the voltage on Z1',()=>{
+  const {resolve,cards}=summer(2);
+  for (const n of ['0.2','1.5']) assert.equal(resolve(n,4),'earth');
+  for (const n of ['0.367561','0.011951']) assert.equal(resolve(n,4),'y');
+  assert.deepEqual(cards.y.links,['z0','z1','z2']);
+  assert.deepEqual(cards.shift.links,['open','neutral','y']);
+  assert.equal(resolve('131.844',4,{math:true,text:'−133.503 − 131.844i'}),'shift');
+  assert.equal(resolve('131.844',4,{math:true,text:'364.443 + 131.844i'}),'result');
+  for(const k of ['conj0','conj1','conj2','sum']) {
+    assert.equal(cards[k].source,'נוסחאון מה״ט, פברואר 2026, עמ׳ 4');
+    assert.equal(cards[k].lines[0].match(/\*/g).length,3);
+  }
+});
