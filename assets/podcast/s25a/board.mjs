@@ -1,4 +1,4 @@
-import {summerA} from '../../concepts-summer-a-2025.mjs?v=core7live';
+import {summerA} from '../../concepts-summer-a-2025.mjs?v=court8live';
 import {makeTrack as track} from '../exam-board.mjs';
 export {cards,bars,parse} from '../exam-board.mjs';
 export * from '../s26/board.mjs';
@@ -31,7 +31,10 @@ const regions=[
  tr:[96,552,137,217],plate:[97,554,130,104],neutral:[75,736,136,173],sum:[218,673,103,69],bolt:[623,680,95,88],
  fault:[290,666,435,105],ct:[365,666,76,74],groups:[358,540,82,350],
  a:[307,938,478,33],b:[9,970,774,30],c:[328,1000,458,31],d:[187,1031,597,65]},
- {map:[146,214,570,513],data:band(43,118),pole:band(68,63),light:band(104,61),top:[244,218,466,111],A:[432,472,279,257],B:[427,261,294,256],a:band(791,67),b:band(858,32),c:band(890,31),d:band(920,55),e:band(976,43)}
+ {map:[146,214,570,513],data:band(43,118),pole:[575,73,282,30],light:band(76,88),top:[244,218,466,49],
+ axis:[436,266,73,464],A:[439,473,69,256],B:[441,261,272,63],right:[446,576,242,62],
+ height:[767,104,91,30],lamps:[178,73,398,30],efficacy:[390,104,316,30],watt:[603,136,253,29],volts:[78,136,523,29],spread:[17,104,377,30],
+ a:[52,791,779,64],b:[463,854,370,32],c:[463,887,370,31],d:[10,918,822,61],e:[53,980,780,34]}
 ];
 const regionSets=regions.map((set,i)=>Object.fromEntries(Object.entries(set).map(([key,a])=>[key,a.map((v,j)=>v/(j%2?[822,905,985,898,964,1100,1100,1022][i]:([823,795][i-5]||870)))])));
 export const load=detail=>({topic:'העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך',detail});
@@ -44,13 +47,8 @@ export const refs={
 };
 export function makeTrack(n,...args){
  return track({dimensions,regionSets,cropWide:false,art:n=>summerA.get('2025-summer-a-'+n),layoutLine(line,i){
-  if(n>=4&&n<=7)return line;
+  if(n>=4&&n<=8)return line;
   if(n===2)line=line.replace(/\\mathopen\{\\angle\}\\underline\{\\quad (.*?)\\,\}/g,'\\angle $1');
-  if(n===8&&[7,19,22,25].includes(i))return line.replace('\\approx','\\\\{}\\approx');
-  if(n===8&&[13,27].includes(i)){
-   const j=line.lastIndexOf('=');
-   return line.slice(0,j)+'\\\\{}'+line.slice(j);
-  }
   if(!line.includes('\\begin{')&&line.length>70&&line.lastIndexOf('=')>line.indexOf('=')){
    const j=line.lastIndexOf('=');
    return line.slice(0,j)+'\\\\'+line.slice(j);

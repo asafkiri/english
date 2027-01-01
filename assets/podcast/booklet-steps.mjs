@@ -540,10 +540,11 @@ const neutralR=r`R=\sqrt{\left(\frac{U_{ph}}{I_k}\right)^2-X^2}`;
  link(a25+7,'shift healthy',22,r`I_{Ck,\text{תקינות}}=\sqrt3\cdot I_C`,'שורת המופעים התקינים באזור סליל הכיבוי משמשת כאן לאומדן הקיבול בהסטה מלאה.');
  link(a25+7,'triple capacitive ic',22,r`I_{CK}=3\cdot I_C`,'שורת הזרם הקיבולי במופע המקוצר. מציבים את זרם הטעינה למופע במצב תקין.');
  link(a25+7,'residualLaw sigma balanced cancel outside largeRing signed net zero return recallPair recapZero',3,r`\overline{I_N}=\overline{I_{phA}}+\overline{I_{phB}}+\overline{I_{phC}}`,'זרם האפס בכוכב מובא כמקור לחוק הזרמים. בטבעת מסכמים את שלושת זרמי המופע עם כיווניהם וזוויותיהם.');
-const pointLight=r`E_p=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`;
-link(a25+8,'flux lumens',19,r`\eta_E=\frac{\phi}{P}`,'כופלים בהספק של גוף אחד כדי לקבל שטף בלומן.');
-link(a25+8,'intensity half lamp pole',19,r`I_\alpha=\frac{\phi}{\omega}`,'לפי הנחת הפיזור האחיד בחצי המרחב התחתון מציבים שני פאי סטרדיאן.');
-link(a25+8,'formula cube far near addA first second third addB',19,pointLight,'הזווית נמדדת מהאנך. מחשבים לכל עמוד בנפרד ומחברים את התרומות בלוקס.');
+const pointLight=r`E_P=\frac{I_\alpha\cdot(\cos\alpha)^3}{h^2}`;
+link(a25+8,'flux powerData effData fluxSub fluxTimes lumens',19,r`\eta_E=\frac{\phi}{P}`,'מציבים נצילות והספק של גוף אחד. כופלים את שני האגפים בהספק כדי לבודד את שטף האור.');
+link(a25+8,'intensity askHalf lampSub lampKeys lamp pole fourLamps poleValue store four count',19,r`I_{\alpha\mathrm{o}}=\frac{\phi}{\omega}`,'בפיזור אחיד מחלקים את שטף האור בזווית המרחבית של תחום הפיזור.');
+link(a25+8,'globe half',19,r`\omega=4\pi`,'זוהי הזווית המרחבית של כדור שלם בסטרדיאנים. קובעים איזה חלק מכדור שלם מתאים לתחום הפיזור בשאלה.');
+link(a25+8,'formula trap cube cos cubePower farUse farKeys far nearUse nearKeys near addA sumA resultA generalB use1 first use2 second use3 third addB sumB resultB wrongAngle once',19,pointLight,'הזווית נמדדת מהאנך. מחשבים לכל עמוד בנפרד ומחברים את התרומות בלוקס.');
 
 // Spring 2025 B · reform, 97162. Keep printed equations separate from the bank's working.
 const reform25='2025-spring-b-reform-';
