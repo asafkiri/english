@@ -1,4 +1,4 @@
-import { addSpringA25Networks } from './formula-spring-a-2025-networks.mjs?v=earth7';
+import { addSpringA25Networks } from './formula-spring-a-2025-networks.mjs?v=rphase7';
 import { addSpringA25LightingEconomics } from './formula-spring-a-2025-lighting-economics.mjs?v=solar9';
 import { addSpringA25Faults } from './formula-spring-a-2025-faults.mjs?v=ship2';
 

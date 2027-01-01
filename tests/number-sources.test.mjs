@@ -980,7 +980,21 @@ test('90624 spring A Q7 separates the three zeroes, line lengths and VT ratios f
     assert.equal(resolve(n,part),id);
     assert.ok(cards[id].lines.some(line=>line.includes(n)));
   }
-  assert.equal(reform.resolve(i.toFixed(8),0),undefined);
+  assert.equal(reform.resolve(i.toFixed(8),0),'normal');
+  assert.equal(reform.resolve('13',0,{text:'13 + 13 + 12 = 38 km'}),'air');
+  assert.equal(reform.resolve('5',0,{text:'10 + 5 + 5 = 20 km'}),'cable');
+  assert.equal(reform.resolve('20',0,{text:'0.009 × 38 + 0.170 × 20'}),'cable');
+  assert.equal(reform.resolve('20',4,{text:'20 ÷ 0.11'}),'ratio');
+  assert.equal(reform.resolve('20000',1,{math:true}),'u13');
+  assert.equal(reform.resolve('0',2,{math:true}),'ring');
+  assert.equal(reform.resolve('30',2,{math:true}),'projection');
+  assert.equal(reform.resolve('0',3,{math:true,text:'0-j20000'}),'vector');
+  assert.equal(reform.resolve('20',3,{text:'20 kV'}),'an');
+  assert.equal(reform.resolve('0',4,{text:'דרגה 0'}),undefined);
+  assert.match(reform.cards.an.why,/האמצעי/);
+  assert.match(reform.cards.meter.why,/הימני/);
+  assert.ok(reform.cards.meter.links.includes('u13'));
+  assert.ok(reform.cards.an.links.includes('u23'));
 });
 
 test('90624 Spring A Q8 separates the feeder route, breaker, soil and current from the reform case',()=>{

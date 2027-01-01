@@ -36,13 +36,18 @@ test('the RCD menu opens on sensing the differential current, after the separati
 });
 
 test('spring A reform Q7 builds up capacitance only after the per-km conversion',async()=>{
-  const {draw}=await import('../assets/podcast/r25a/q7.mjs');
+  const {draw,rows}=await import('../assets/podcast/r25a/q7.mjs');
   for (const t of [0,2,60]) {
-    for (const cue of ['units','why','nano','bform','combine']) assert.doesNotMatch(draw(cue,t),/3\.742/);
-    assert.match(draw('units',t),/μF\/km/);
-    assert.match(draw('capSum',t),/3\.742/);
-    assert.doesNotMatch(draw('input',t),/0\.001175584/);
-    assert.match(draw('bValue',t),/0\.001175584/);
+    const at=time=>draw(rows[locate(rows,time)][1],t,['scan.webp']);
+    assert.match(at(173.53),/μF\/km/);
+    for (const [time] of rows) {
+      if (time>=416.93) break;
+      const view=at(time);
+      if (time<368.13) assert.doesNotMatch(view,/3\.742/);
+      assert.doesNotMatch(view,/0\.001175584/);
+    }
+    assert.match(at(368.13),/3\.742/);
+    assert.match(at(416.93),/0\.001175584/);
   }
 });
 

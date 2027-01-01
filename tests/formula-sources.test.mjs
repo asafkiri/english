@@ -115,7 +115,7 @@ for (const [year, paperName, counts, examples] of [
     ['האלקטרודה','תקנה 8(א)','צמוד הזרם','המקשר','זמן ניצול השיא','השורש השלילי','מתח תבנין','חוצה הזווית','החזקה השלישית']],
   [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
-  [2025,'spring-a-reform',[27,63,33,45,30,57,29,34,27],
+  [2025,'spring-a-reform',[27,63,33,45,30,57,40,34,27],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מתח נקודת הכוכב','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
   [2025,'spring-a',[12,49,33,35,30,45,40,56,54],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
@@ -2014,9 +2014,10 @@ test('Spring A 2022 keeps the common transformer in series and checks the solar 
   inSpring22A(8,bank(25)-bank(0),2);
 });
 
-test('90624 spring A Q7 distinguishes healthy-phase, fault and residual currents and uses both VT terminals',()=>{
-  const id='2025-spring-a-7';
-  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)))[6];
+for (const reform of [false,true]) test((reform?'97162':'90624')+' spring A Q7 distinguishes healthy-phase, fault and residual currents and uses both VT terminals',()=>{
+  const paper=reform?'spring-a-reform':'spring-a';
+  const id='2025-'+paper+'-7';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)))[6];
   const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
   assert.equal(lines.length,40);
   const help=i=>formulaHelp(lines[i],id);
@@ -2035,7 +2036,12 @@ test('90624 spring A Q7 distinguishes healthy-phase, fault and residual currents
     assert.ok(help(i).includes('פברואר 2026, עמ׳ '+page+','));
     assert.ok(help(i).includes(line));
   }
-  const c=(.009*(3+23+12)+.170*(12+4+4))*1e-6;
+  const air=reform?13+13+12:3+23+12, cable=reform?10+5+5:12+4+4;
+  const c=(.009*air+.170*cable)*1e-6;
+  assert.ok(help(0).includes(reform?'13+13+12':'3+23+12'));
+  assert.ok(help(0).includes(reform?'10+5+5':'12+4+4'));
+  assert.ok(help(25).includes(reform?'97162':'90624'));
+  assert.ok(!help(25).includes(reform?'90624':'97162'));
   const b=2*Math.PI*50*c, iC=20000*b/Math.sqrt(3);
   assert.ok(lines[9].includes(b.toFixed(9)));
   assert.ok(lines[11].includes((1/b).toFixed(3)));
@@ -2045,15 +2051,31 @@ test('90624 spring A Q7 distinguishes healthy-phase, fault and residual currents
   }
   assert.match(help(25),/איור 7 · חוק הזרמים של קירכהוף/);
   assert.ok(lines[25].includes(raw`=0\ \mathrm A`));
-  assert.ok(lines[26].includes('V_A=V_{L3}=V_E=V_N'));
-  assert.ok(lines[27].includes(raw`=0\ \mathrm V`));
+  if (reform) {
+    assert.ok(lines[16].includes(raw`U_{CA}=U_C-U_A\quad(\angle150^\circ)`));
+    assert.ok(lines[19].includes('I_{C1,f}'));
+    assert.ok(lines[26].includes(lines[17]) && lines[26].includes(lines[21]));
+    assert.equal((2*20000*b*Math.cos(Math.PI/6)).toFixed(2),(3*iC).toFixed(2));
+    assert.ok(lines[27].includes(raw`\cos30^\circ`));
+    for(const view of ['v0','v1']){
+      assert.ok(solution.includes('data-view="'+view+'"'));
+      assert.ok(solution.includes('data-layer="'+view+'"'));
+    }
+    assert.ok(lines[31].includes('U_{AN}=|U_{BC}|'));
+    assert.match(help(31),/ראשוני האמצעי/);
+    assert.match(help(38),/הימני מותקן המד V1/);
+    assert.doesNotMatch(solution,/90624|V_A=V_\{L3\}/);
+  } else {
+    assert.ok(lines[26].includes('V_A=V_{L3}=V_E=V_N'));
+    assert.ok(lines[27].includes(raw`=0\ \mathrm V`));
+  }
   assert.ok(lines[30].includes('0-j20000'));
   assert.ok(lines[31].includes(raw`=20000\ \mathrm V`));
   assert.ok(lines[33].includes(raw`\frac{20/\sqrt3}{0.11/\sqrt3}`));
   assert.ok(lines[35].includes((20/.11).toFixed(3)));
-  assert.ok(lines[38].includes(raw`V_2=U_2=110\ \mathrm V`));
+  assert.ok(lines[38].includes((reform?'V_1':'V_2')+raw`=U_2=110\ \mathrm V`));
   assert.ok(lines[39].includes((110/Math.sqrt(3)).toFixed(2)));
-  for (const view of ['normal','fault','path','sum','left','middle']) {
+  for (const view of ['normal','fault','path','sum',reform?'right':'left','middle']) {
     assert.ok(solution.includes('data-view="'+view+'"'));
     assert.ok(solution.includes('data-layer="'+view+'"'));
   }
