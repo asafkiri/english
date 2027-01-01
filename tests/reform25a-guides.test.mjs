@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-a-reform.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[897.135,1047.675,855.122,958.729,907.529,1090.804,1008.373,1064.659,1084.883];
+const durations=[897.135,1047.675,849.642,958.729,907.529,1090.804,1008.373,1064.659,1084.883];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-a-reform-'+n;
  const track=await import('../assets/podcast/r25a/'+name+'.mjs');

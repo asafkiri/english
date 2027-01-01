@@ -63,6 +63,29 @@ test('97162 spring A Q2 · gate the five parts and cross the two divider numerat
  assert.match(view(858,true),/I_1.*frac\{[^Z]*Z_2/);
 });
 
+test('97162 spring A Q3 · distinguish var from kvar and reveal the two supplies step by step',async()=>{
+ const view=await lesson(3);
+ for(const [t,value] of [
+  [232.08,/23\.07/],[249.38,/122\.49/],[254.94,/45\.0/],[269.92,/36\.084/],
+  [273.34,/19\.94/],[342.08,/196\.04/],[344.86,/36\.57/],
+  [383.58,/\b9\s*(?:V|\\,\\mathrm V)/],[410.51,/7\.388/],[434.02,/2\.670/],
+  [437.73,/10\.0[56]/],[440.25,/408\.94/],[485.13,/46\.31/],
+  [507.52,/32,?088\.96/],[511.97,/32\.09/],[522.94,/70\.489/],
+  [560.66,/172\.50/],[603.37,/2418\.67/],[605.69,/232\.19/],
+  [608.94,/2650\.87/],[611.38,/2\.651/],[706.28,/4\.766/],[708.59,/1\.760/],
+  [718.94,/416\.53/],[725.12,/\b417\b/],[755.38,/חשמלאי־בודק/],
+  [763.73,/חמש שנים/],[772.48,/גם חברת החשמל/]
+ ])reveal(view,view.times.filter(second=>second<t).reverse(),t,value);
+ assert.match(view(509,true),/32,088\.96 var/);
+ assert.doesNotMatch(view(509,true),/32,?088\.96\s*kvar/);
+ assert.match(view(512,true),/32\.09 kvar/);
+ assert.match(view(761.3,true),/לפני הפעלה ראשונה/);
+ assert.doesNotMatch(view(761.3,true),/לאחר ביצוע שינויים/);
+ assert.match(view(763,true),/לאחר ביצוע שינויים/);
+ assert.match(view(830,true),/172\.50/);
+ assert.match(view(844,true),/מסמנים את המקור/);
+});
+
 test('97162 spring A Q4 · group, calculator, power triangle and starting sequence',async()=>{
  const view=await lesson(4);
  reveal(view,[0,480,497,557,568,577],583.8,/633\.13/);

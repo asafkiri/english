@@ -10,11 +10,22 @@ function scene(track,seconds){
 }
 
 test('97162 spring 2025 A Q3 tracks the recording through data, phasors and capacitor keys',()=>{
- for(const [time,id] of [[118,'lengths'],[153,'a'],[172,'current'],[228,'ibKeys'],[248,'ic'],[294,'local'],[311,'sumKeys'],[326,'components'],[345,'mag'],[362,'b'],[396,'full'],[439,'before'],[472,'capKeys'],[490,'calc'],[513,'units'],[536,'c'],[629,'d'],[735,'e']]){
+ for(const [time,id] of [
+   [118,'lengths'],[153,'a'],[169,'current'],[172,'activePower'],[228,'ibKeys'],[248,'icSub'],
+   [294,'local'],[311,'sumKeys'],[326,'tan'],[343,'mag'],[345,'theta'],[362,'b'],[396,'full'],
+   [439,'totalDrop'],[460,'isolate'],[478,'capKeys'],[487,'capI'],[509,'capVA'],[512,'capResult'],
+   [523.8,'capcheck'],[536,'c'],[561,'norm'],[568,'heat'],[609.4,'power'],[612,'powerKW'],
+   [629,'genIsolation'],[649,'genab'],[666,'genwhy'],[700,'genA'],[705,'genR'],[720,'genv'],
+   [726,'genround'],[735,'e'],[756,'tester'],[776,'panel'],[800,'capQuestion'],[835,'endLoss'],[849.6,'end']
+ ]){
    assert.equal(scene(network,time).id,id,'audio second '+time);
  }
- assert.doesNotMatch(scene(network,472).svg,/46\.316/);
- assert.match(scene(network,490).svg,/46\.3164 A/);
+ assert.doesNotMatch(scene(network,478).svg,/46\.316/);
+ assert.match(scene(network,523.8).svg,/46\.3164/);
+ assert.doesNotMatch(scene(network,507).svg,/32,088/);
+ assert.match(scene(network,509).svg,/32,088\.96 var/);
+ assert.doesNotMatch(scene(network,509).svg,/32\.09 kvar/);
+ assert.match(scene(network,512).svg,/32\.09 kvar/);
  assert.doesNotMatch(scene(network,320).svg,/196\.04/);
 });
 

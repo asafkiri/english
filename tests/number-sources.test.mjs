@@ -71,7 +71,7 @@ test('both Q5 editions show the signed angle and expanded conjugate before calcu
 test('Spring A precision aliases follow each answer, including the shared six-decimal Q5 currents', () => {
   const questions = JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a-reform.json',import.meta.url)));
   const cases = [
-    [3,0,[['70.840000','ib'],['30.177714','ib'],['86.602540','ic'],['86.628698','ic']]],
+    [3,0,[['70.84','ib'],['30.17771','ib'],['86.60254','ic'],['86.62870','ic']]],
     [5,1,[['31.208123','i0'],['43.691372','i0'],['130.216987','i1'],['11.129571','i1'],['27.095872','i2'],['5.326546','i2']]],
     [5,2,[['7.207207','s0'],['10.090090','s0'],['12.810248','s1'],['27.328529','s1'],['4.194071','s2'],['4.804118','s2']]],
     [6,0,[['181.865335','board1'],['160.390149','board1'],['180.618258','board2'],['140.175051','board2'],['289.945305','board3'],['114.593717','board3']]]
@@ -84,10 +84,10 @@ test('Spring A precision aliases follow each answer, including the shared six-de
       assert.ok(html.includes(value),number+' / '+value+' exists in the corrected solution');
       assert.equal(reform.resolve(value,part,{math:true}),id);
       assert.ok(reform.cards[id].lines.some(line=>line.includes(value)),number+' / '+value+' appears in its explanation');
-      if (number===5 && /^i[012]$/.test(id)) {
+      if (number===3 || (number===5 && /^i[012]$/.test(id))) {
         assert.equal(regular.resolve(value,part,{math:true}),id);
         assert.ok(regular.cards[id].lines.some(line=>line.includes(value)));
-        assert.equal(reform.resolve(value,2,{math:true}),'conj'+id[1]);
+        if(number===5) assert.equal(reform.resolve(value,2,{math:true}),'conj'+id[1]);
       } else assert.equal(regular.resolve(value,part,{math:true}),undefined);
     }
   }
@@ -369,10 +369,10 @@ test('horsepower conversions across the exam bank follow the cited machines form
   assert.deepEqual([...expected.keys()],[]);
 });
 
-test('regular Spring A 2025 Q3 respects switch states, the signed reactive term and unrounded segment currents', () => {
-  const paper = JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)));
+for(const code of ['spring-a','spring-a-reform']) test(code+' 2025 Q3 respects switch states, the signed reactive term and unrounded segment currents', () => {
+  const paper = JSON.parse(readFileSync(new URL('../content/exams/2025/'+code+'.json',import.meta.url)));
   const {number,solution} = paper[2];
-  const {resolve,cards} = guideFor('2025-spring-a-3');
+  const {resolve,cards} = guideFor('2025-'+code+'-3');
   assert.equal(number,3);
   const rows = [...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
   assert.equal(rows.length,33);
@@ -412,9 +412,19 @@ test('regular Spring A 2025 Q3 respects switch states, the signed reactive term 
   assert.equal(resolve('25',0,{after:' קילו־וולט־אמפר'}),'d');
   assert.equal(resolve('25',2,{math:true}),'length');
   assert.equal(resolve('25',3,{math:true}),'length');
-  assert.equal(guideFor('2025-spring-a-reform-3').resolve('416.52682',3),undefined);
+  assert.equal(resolve('32088.96',1),'cap');
+  assert.equal(resolve('2650.86',2),undefined);
+  assert.ok(rows[19].includes(r`32088.96\ \mathrm{var}`));
+  assert.ok(rows[19].includes(r`32.089\ \mathrm{kvar}`));
+  assert.ok(cards.cap.source.includes('16'));
+  if(code==='spring-a-reform'){
+    assert.equal(resolve('10.06',1),'drop');
+    assert.equal(resolve('6.53',3),'generator');
+    assert.deepEqual(paper[2].original,[{page:4,width:1702,height:1818}]);
+    assert.notDeepEqual(cards.u.crop,guideFor('2025-spring-a-3').cards.u.crop);
+  }
   const defaults=[...solution.matchAll(/data-study-view="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(defaults,['grid','cap','lag','gen']);
+  assert.deepEqual(defaults,code==='spring-a'?['grid','cap','lag','gen']:['v1','lag']);
   assert.match(solution,/אספקה חלופית.*26\(א\).*26\(ב\).*לוח החיבורים.*314.*315/);
   assert.doesNotMatch(solution,/שינויים יסודיים/);
 });
