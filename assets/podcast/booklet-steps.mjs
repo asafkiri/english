@@ -791,11 +791,6 @@ link(qa2,'offset dc start ratioSetup ratioBefore ratioAfter',11,ia25,'בהצבת
 link(qa2,'tau tauSetup before timeBefore after timeAfter',11,tau,'התדירות הזוויתית ברדיאנים לשנייה.');
 
 const qa3=reformA25+3,qa4=reformA25+4;
-link(qa3,'mode ib ibKeys rect angle save add sumKeys capflow genab genbc',6,vector25,'בעומס השראתי הזרם מפגר. בקבל הזרם מקדים. מחברים רכיבים עם סימניהם.');
-link(qa3,'current ic id',20,current,'לכל צרכן בוחרים צורה לפי ההספק הנתון. מחשבים ב־400 וולט.');
-link(qa3,'full active react before capnew solve calc capKeys genfull gena genr genv',7,r`\begin{gathered}\Delta U=\Delta U_a+\Delta U_r\\\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\sum_{1}^{n}I_{ai}\cdot l_i\\\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\sum_{1}^{n}I_{ri}\cdot l_i\end{gathered}`,'זרמי קטעים ברשת תלת־מופעית. במפל הריאקטיבי הופכים את סימן הרכיב המדומה לפי הערת הנוסחאון.');
-link(qa3,'qc qInsert units',16,r`I_C=\frac{Q}{\sqrt3\cdot U}`,'כדי לחשב את ההספק כופלים את שני האגפים במכנה.');
-link(qa3,'loss zero dc cb kw capend',9,lineLoss25,'זרמי קטעים, שלושה מופעים. משתמשים בגודל הזרם בכל קטע.');
 link(qa4,'pf vector law derive inverse qm qe qt s angle assume kw',6,angle25,'בהשוואת הגדלים מקבלים את יחס ההספק העיוור לפעיל. לזווית אפס מחשבים ישירות לפי הסינוס.');
 link(qa4,'current ib rated va',20,current,'מציבים הספק פעיל ומקדם הספק או הספק מדומה. למנוע יחיד משתמשים בנתוני המנוע.');
 link(qa4,'drop zero plug',7,volt25,'שיטת הספקי צרכנים. רק אחרי הצגת שני האיברים מציבים היגב אפס לפי השאלה.');
@@ -884,6 +879,22 @@ link('2025-spring-a-3','capQ capMul capVA capResult',16,r`I_C=\frac{Q}{\sqrt3\cd
 link('2025-spring-a-3','heat',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'רשת תלת־מופעית. מציבים את גודל הזרם ואת ההתנגדות למוליך אחד.');
 link('2025-spring-a-3','capLoss capDC capTerms power powerKW endLoss',9,r`\Delta P=\frac{3\cdot\rho}{A}\cdot\sum_{1}^{n}I_i^2\cdot l_i`,'הפסדי הספק של קו, רשת תלת־פאזית, זרמי קטעים. קוראים את עמודת הוואט.');
 link('2025-spring-a-3','convert',8,r`X_\Sigma=X_0\cdot\sum l_i`,'משתמשים בשורת ההיגב בלבד. כשההיגב נתון לאלף מטר, מציבים אורך בקילומטרים.');
+// The two Spring A papers use the same printed equations for this feeder.
+// Each recording has its own timestamps and step IDs.
+for(const [key,ids] of [
+ ['bookrho','bookrho'],
+ ['current','current activePower apparent icSub icAnswer idRule idSub idAnswer'],
+ ['complex','complex components lag deg bdeg brect cdeg crect ddeg drect add joint tan mag theta comp capPath new normCalc genSave genFirst genSecond'],
+ ['full','full oneA dropA active dropR positive km react capEq genDrop genA genR'],
+ ['convert','convertX'],
+ ['capQ','capQ capMul multiply'],
+ ['heat','three'],
+ ['capLoss','heat capLoss terms capTerms endLoss']
+]){
+ const {page,tex,detail}=bookletStep('2025-spring-a-3',key);
+ link(qa3,ids,page,tex,detail);
+}
+
 {
  const id='2025-spring-a-4';
  const powers=r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`;
