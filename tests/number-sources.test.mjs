@@ -1134,3 +1134,32 @@ test('97162 Spring A Q9 connects the unrounded grid components to the two graphs
   for(const key of ['pv','goal','supply','unity','period1']) assert.ok(cards[key].crop);
   for(const value of ['3280','0.8161','0.9458','19.0445']) assert.equal(resolve(value,4),undefined);
 });
+
+test('Summer A 2025 Q1 keeps the workshop settings and voltage scenarios separate, with no intermediate rounding',()=>{
+  const {resolve,cards}=summer(1);
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-a.json',import.meta.url)))[0];
+  const ib=135000/(Math.sqrt(3)*400), c=.82*1.10;
+  const nominal=400/(Math.sqrt(3)*.19), high=1.1*nominal, low=.9*nominal;
+  const tau=Math.tan(77*Math.PI/180)/(2*Math.PI*50), decay=Math.exp(-.01/tau);
+  const ip=Math.sqrt(2)*high, ia=ip*decay, peak=ip+ia;
+  assert.ok(196*c<ib && ib<200 && 200<223*c && 223*c<225 && 225<252*c);
+  assert.ok(.9*160<ib && .9*250===225);
+  assert.ok(low<5*225 && 5*225<nominal && nominal<8*225);
+  for(const [n,places,part,id] of [
+    [ib,2,0,'ib'],[c,3,0,'factors'],[ib/c,2,0,'target'],[200/c,2,0,'target'],
+    [196*c,3,0,'cable'],[223*c,3,0,'cable'],[1.45*223*c,2,0,'overload'],
+    [tau,9,2,'tau'],[high,6,2,'ik'],[decay,9,2,'decay'],[ip,6,2,'components'],[ia,6,2,'components'],
+    [peak,6,2,'peak'],[peak/1.1,2,2,'peak'],[nominal,2,4,'nom'],[low,2,4,'low'],
+    [225/c,2,4,'larger'],[252*c,3,4,'larger'],[1.45*252*c,2,4,'overload']
+  ]) {
+    const value=n.toFixed(places);
+    assert.equal(resolve(value,part),id,value);
+    assert.ok(solution.includes(value),value);
+    assert.ok(cards[id].lines.some(line=>line.includes(value)),value);
+  }
+  assert.equal(resolve('0.9',4,{math:true,text:'0.9 × 250'}),'choice');
+  assert.equal(resolve('0.9',4,{math:true,text:'0.9 × 400 ÷ (√3 × 0.19)'}),'low');
+  assert.equal(resolve('5',4,{after:' שניות'}),'limit');
+  assert.equal(resolve('5',4,{math:true,text:'5 × 225'}),'choice');
+  assert.match(cards.ib.source,/פברואר 2026, עמ׳ 20/);
+});

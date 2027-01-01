@@ -129,7 +129,7 @@ for (const [year, paperName, counts, examples] of [
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
-  [2025,'summer-a',[26,20,10,40,25,35,37,26],
+  [2025,'summer-a',[56,20,10,40,25,35,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
   [2025,'spring-b',[16,65,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
@@ -2220,4 +2220,33 @@ test('97162 Spring A Q9 uses the shared load data but only the production interv
   assert.match(solution,/data-study-view="grid1"/);
   assert.doesNotMatch(solution,/90624|0\.8161|3280|19\.0445|457\.07/);
   for(const row of rows) assert.doesNotMatch(formulaHelp(row,id),/90624|0\.8161|3280/);
+});
+
+test('Summer A 2025 Q1 starts with the full booklet rows and separates L–earth from L–N and three phases',()=>{
+  const id='2025-summer-a-1';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-a.json',import.meta.url)))[0];
+  const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(([,v])=>
+    v.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'));
+  assert.equal(rows.length,56);
+  assert.equal(solution.match(/class="worked-part"/g).length,5);
+  assert.ok(rows.every(t=>formulaHelp(t,id)));
+  for (const [i,page,formula] of [
+    [0,20,raw`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`],
+    [11,11,raw`\begin{aligned}i_k&=i_p+i_a\\&=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)\\&\quad-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}\end{aligned}`],
+    [12,11,raw`i_p=I_K\cdot\sqrt2\cdot\sin\!\left(\omega t\cdot\frac{360}{2\pi}+\alpha-\varphi_K\right)`],
+    [13,11,raw`i_a=-\sqrt2\cdot I_K\cdot\sin(\alpha-\varphi_K)\cdot e^{-\frac{t}{\tau}}`],
+    [22,3,raw`U_{line}=\sqrt3\cdot U_{ph}`],
+    [24,11,raw`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`],
+    [25,11,raw`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`],
+    [27,11,raw`\tau=\frac{L}{R}=\frac{X_K}{\omega R_K}`],
+    [48,11,raw`I_{k\min}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`],
+  ]) {
+    assert.equal(rows[i],formula);
+    assert.ok(formulaHelp(formula,id).includes('פברואר 2026, עמ׳ '+page));
+  }
+  for(const i of [38,45])assert.equal(rows[i],rows[24]);
+  assert.ok(formulaHelp(rows[3],id).includes('תקנה 6(א)'));
+  assert.ok(formulaHelp(rows[50],id).includes('42(א)(1)'));
+  assert.match(solution,/ללא אופיין לא הוכח ניתוק בתוך 5 שניות/);
+  assert.doesNotMatch(solution,/2806\.36|0\.013788/);
 });
