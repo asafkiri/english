@@ -778,12 +778,6 @@ link(qa2,'tau tauSetup before timeBefore after timeAfter',11,tau,'התדירות
 
 const qa3=reformA25+3,qa4=reformA25+4;
 const a6=reformA25+6,a7=reformA25+7,a8=reformA25+8,a9=reformA25+9;
-link(a9,'law rect size one two three four derive inverse solar zero qload pf',6,angle25,'הזווית שייכת להספק המרוכב. בגודל משתמשים במנה המתאימה. עבור זווית אפס נמנעים מחלוקה בסינוס אפס.');
-link(a9,'energy add total',20,r`W_{ya}=\sum P_i\cdot t_i`,'גבולות הסכימה מותאמים ליממה.');
-link(a9,'ratio tan angle daily',20,r`\tan\varphi_{AV}=\frac{W_{yr}}{W_{ya}}`,'העיוורת במונה והפעילה במכנה. מחשבים את שתיהן לאותה תקופה.');
-link(a9,'first powers hours qsum target targetValue',20,r`W_{yr}=\sum Q_i\cdot t_i`,'מכפילים כל הספק עיוור בזמן המתאים לו.');
-link(a9,'mean last',20,r`P_{AV}=\frac{W_{ya}}t`,'זמן החיבור הוא כל היממה.');
-link(a9,'bank units goals sub divide check',16,compensation,'למטרה יומית וסוללה קבועה הפועלת יממה שלמה מציבים את ההספק הפעיל הממוצע.');
 
 // אביב תשפ״ה · מועד א׳ · שאלון 90624
 link('2025-spring-a-1','fault formula denLoop zs volts sub move bound limit inverse large verify tripSum constant half',11,earth25,'לוקחים את גודל סכום העכבות בלולאת התקלה. במתח נקוב משווים את גודל הזרם לסף ההפעלה המיידית.');
@@ -1005,17 +999,23 @@ link(a7,'line opposite healthyU',3,r`U_{CA}=U_C-U_A\quad(\angle150^\circ)`,'בא
  const cap=r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`;
  const active=r`W_{ya}=\sum P_i\cdot t_i`,reactive=r`W_{yr}=\sum Q_i\cdot t_i`;
  const ratio=r`\tan\varphi_{AV}=\frac{W_{yr}}{W_{ya}}`;
- link(id,'book polar sin choice voltage size magnitude top firstDiv firstValue lower secondPair divide maximum all cause',6,power,'הזווית מתארת כיוון. אורך הווקטור מתקבל מחלוקת ההספק הפעיל במקדם ההספק.');
+ // Both forms use the same printed equations but have separate recordings.
+ // Only 97162 asks for the grid PF specifically during the production interval.
+ const shared=(regular,reform,page,tex,detail)=>{
+  link(id,regular,page,tex,detail);
+  link(a9,reform,page,tex,detail);
+ };
+ shared('book polar sin choice voltage size magnitude top firstDiv firstValue lower secondPair divide maximum all cause','book polar p cos polarAngle q sin phase rect real imag sum lengthLaw rootLaw legs direct voltage time choice size exampleKey unit oneKey oneValue twoKey twoValue threeKey threeValue fourKey fourValue why cause larger maximum bottom newS project pyth squareP root hyp pfLaw isolate newCos result hold summary utility closing',6,power,'הזווית מתארת כיוון. אורך הווקטור מתקבל מחלוקת ההספק הפעיל במקדם ההספק.');
  link(id,'complex',6,r`S=U\cdot I^{*}`,'מכפילים את מתח המופע בצמוד המרוכב של זרם המופע. בשאלה נתון ההספק הפעיל הכולל.');
- link(id,'derive trig inverse enter tanKey firstP inside stillQ',6,power,'השוואת המנות נותנת את ההספק התגובתי כמכפלה של ההספק הפעיל בטנגנס הזווית.');
- link(id,'zero unityQ supplyPV',6,power,'בזווית אפס משתמשים במנה עם הקוסינוס. את ההספק התגובתי מחשבים בכפל בסינוס, כדי להימנע מחלוקה באפס.');
- link(id,'lawCap formulaCap knownP old wantedCalc subCap capAns',16,cap,'הזווית הראשונה מתארת את המצב הקיים והשנייה את היעד. בסוללה קבועה לאורך יממה מציבים את ההספק הפעיל הממוצע.');
+ shared('derive trig inverse enter tanKey firstP inside stillQ','powerLaw derive trig given findAngle inverse firstAngle tangent startQ shiftQ inputQ inside contrib2 contrib3 contrib4 unityQ priorQ netQ angle proof',6,power,'השוואת המנות נותנת את ההספק התגובתי כמכפלה של ההספק הפעיל בטנגנס הזווית.');
+ shared('zero unityQ supplyPV','solarLaw pvAngle zero cosBranch multiply avoid localOnly supplyPV',6,power,'בזווית אפס משתמשים במנה עם הקוסינוס. את ההספק התגובתי מחשבים בכפל בסינוס, כדי להימנע מחלוקה באפס.');
+ shared('lawCap formulaCap knownP old wantedCalc subCap capAns','lawCap formulaCap knownP old subtract difference place wanted wantedValue subCap units capAns commercial threshold example constantAgain peakAgain',16,cap,'הזווית הראשונה מתארת את המצב הקיים והשנייה את היעד. בסוללה קבועה לאורך יממה מציבים את ההספק הפעיל הממוצע.');
  link(id,'perPeriod atPeak nightFix',16,cap,'לבדיקת כל מקטע בנפרד מציבים את ההספק הפעיל ואת הזווית של אותו מקטע.');
- link(id,'energy sum readSum w1 w2 w3 w4 timeCheck add total weight gridLaw net1 net2 hoursSun net3 net4 netAdd netResult',20,active,'בנוסחאון תקופת החישוב היא שנה. בגרף כאן סוכמים רק את מקטעי היממה.');
- link(id,'threeRows',20,r`\begin{gathered}${active}\\${reactive}\\${ratio}\end{gathered}`,'מחשבים אנרגיה פעילה ותגובתית על אותו פרק זמן.');
- link(id,'reactiveLaw firstRule firstQ nextQ otherQ sumQ totalQ qUnchanged gridQ offset',20,reactive,'כופלים כל הספק תגובתי במשך המקטע שלו בשעות ומחברים את התרומות.');
- link(id,'ratio nameRatio numerator denominator tanResult recover getAngle resultC oldCalc net gridRatio gridNum gridDen gridTan gridAngle resultE goodbye',20,ratio,'במונה אנרגיה תגובתית ובמכנה אנרגיה פעילה באותה נקודת מדידה. את הזווית מחלצים בטנגנס הפוך.');
- link(id,'average avgLaw avgDiv meanValue mean dailyGoal last',20,r`P_{AV}=\frac{W_{ya}}{t}`,'מחלקים את האנרגיה הפעילה ביממה במספר השעות שלה.');
+ shared('energy sum readSum w1 w2 w3 w4 timeCheck add total weight gridLaw net1 net2 hoursSun net3 net4 netAdd netResult','energy year daySum sigma readSum sumW w1 w2 w3 w4 activeKeys add double total kwh carry knownW useB',20,active,'בנוסחאון תקופת החישוב היא שנה. בגרף כאן סוכמים רק את מקטעי היממה.');
+ shared('threeRows','threeRows',20,r`\begin{gathered}${active}\\${reactive}\\${ratio}\end{gathered}`,'מחשבים אנרגיה פעילה ותגובתית על אותו פרק זמן.');
+ shared('reactiveLaw firstRule firstQ nextQ otherQ sumQ totalQ qUnchanged gridQ offset','firstRule contrib1 sumQ totalQ unitQ fixedQ divide check',20,reactive,'כופלים כל הספק תגובתי במשך המקטע שלו בשעות ומחברים את התרומות.');
+ shared('ratio nameRatio numerator denominator tanResult recover getAngle resultC oldCalc net gridRatio gridNum gridDen gridTan gridAngle resultE goodbye','ratio nameRatio numerator denominator lawRatio fraction tanResult warning which recover getAngle cosine wait resultC purpose oldValue oldTan target targetRule targetSub targetValue beforeGap gap',20,ratio,'במונה אנרגיה תגובתית ובמכנה אנרגיה פעילה באותה נקודת מדידה. את הזווית מחלצים בטנגנס הפוך.');
+ shared('average avgLaw avgDiv meanValue mean dailyGoal last','avgLaw avgDiv mean dailyGoal last',20,r`P_{AV}=\frac{W_{ya}}{t}`,'מחלקים את האנרגיה הפעילה ביממה במספר השעות שלה.');
 }
 
 // Summer B 2024 · 90624 · formulas on the printed February 2026 pages.

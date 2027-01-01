@@ -205,10 +205,26 @@ test('97162 spring A Q8 · time the light, cable, burial depth and fifth lamp on
  }
 });
 
-test('97162 spring A Q9 · symbolic triangle, solar generation and the utility power factor',async()=>{
+test('97162 spring A Q9 · daily energy, compensation and grid power during production only',async()=>{
  const view=await lesson(9);
- reveal(view,[185,210,231,284],289,/250/);
- reveal(view,[0,864,884,894],904,/120/);
- reveal(view,[0,864,884,894,906],913,/97\.98/);
- reveal(view,[894,906,918,937,952],963,/0\.77(?:46|5)/);
+ for(const [t,value] of [
+  [276.18,/164\.63/],[284.96,/\b250\b/],[292.96,/273\.81/],[301.8,/156\.98/],
+  [432.09,/4,?380/],[542,/94\.23/],[543.83,/565\.38/],[547.65,/979\.80/],
+  [549.63,/297\.13/],[551.23,/480\.63/],[555.44,/2,?322\.9/],
+  [573.78,/0\.53035/],[595.61,/27\.939/],[607.79,/0\.8834/],
+  [672.8,/182\.5/],[713.1,/23\.07/],[734.13,/1865\.87/],[739.87,/457\.06/],
+  [750.32,/19\.04/],[798.61,/\b110\b/],[871.52,/\b120\b/],
+  [879.37,/97\.98/],[914.262,/154\.9/],[930.062,/0\.7746/],[936.902,/39\.23/]
+ ])reveal(view,view.times.filter(second=>second<t).reverse(),t,value);
+ for(const paused of [false,true]){
+  assert.match(view(542.1,paused),/הספק.*94\.23.*kvar/);
+  assert.match(view(544,paused),/אנרגיה.*565\.38.*kvarh/);
+  assert.match(view(694,paused),/הפרש.*הספקים תגובתיים/);
+  assert.match(view(750.4,paused),/457\.063610.*19\.044317/);
+  assert.match(view(786,paused),/מתעלמים מהסוללה/);
+  assert.match(view(910,paused),/120\^2\+97\.979590\^2/);
+  assert.match(view(931,paused),/0\.7746 השראתי.*06:00–16:00.*ללא הקבלים/);
+  for(const second of view.times.filter(t=>t>=777.5))assert.doesNotMatch(view(second,paused),/3280|0\.8161/);
+  assert.match(view(1042,paused),/נקודת המדידה/);
+ }
 });

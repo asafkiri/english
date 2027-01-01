@@ -1,6 +1,6 @@
-import { transformerProofs } from './formula-spring-a-2025.mjs?v=rcourt8';
+import { transformerProofs } from './formula-spring-a-2025.mjs?v=rsolar9';
 import { addSpringA25ReformNetworks } from './formula-spring-a-reform-2025-networks.mjs?v=rphase7';
-import { addSpringA25ReformLightingEconomics } from './formula-spring-a-reform-2025-lighting-economics.mjs?v=rcourt8';
+import { addSpringA25ReformLightingEconomics } from './formula-spring-a-reform-2025-lighting-economics.mjs?v=rsolar9';
 import { addSpringA25ReformFaults } from './formula-spring-a-reform-2025-faults.mjs?v=quarry2';
 
 // Questionnaire 97162: reviewed against the reform paper, not the regular 90624 version.
