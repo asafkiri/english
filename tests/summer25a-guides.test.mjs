@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/summer-a.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=['workshop','star','charging','transformers','tie','motors','core','court'];
-const durations=[924.996,725.994,604.030,1016.515,681.018,1626.929,1367.377,857.884];
+const durations=[924.996,725.994,604.030,1016.515,637.543,1626.929,1367.377,857.884];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-a-'+n;
  const track=await import('../assets/podcast/s25a/'+name+'.mjs');
@@ -137,7 +137,8 @@ test('Summer A · simultaneous paths and conductor losses use complex currents b
  assert.ok(tie.notes[2].includes(voltage(left).toFixed(2)));
  assert.ok(tie.notes[3].includes((open-closed).toFixed(2)));
  assert.ok(tie.notes[4].includes(Math.hypot(...add(b,c)).toFixed(2)));
- assert.ok(tie.rows.find(r=>r[1]==='wrong')[2].includes('129'));
+ assert.doesNotMatch(JSON.stringify(tie.rows),/\b129\b/);
+ assert.match(tie.rows.find(r=>r[1]==='ampR')[3],/185\.88/);
  assert.equal(bookletStep('2025-summer-a-5','calcL').page,8);
  assert.match(bookletStep('2025-summer-a-5','newDrop').tex,/sqrt3.*cos.*sin/);
 });

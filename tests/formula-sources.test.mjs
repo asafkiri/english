@@ -129,7 +129,7 @@ for (const [year, paperName, counts, examples] of [
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
-  [2025,'summer-a',[56,45,19,76,25,35,37,26],
+  [2025,'summer-a',[56,45,19,76,82,35,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
   [2025,'spring-b',[16,65,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
@@ -2341,4 +2341,28 @@ test('Summer A 2025 Q4 uses the printed formulas, full precision and one common 
     [68,loss(2)],[71,loss(3)],[72,loss(3)-loss(2)],[74,loss(2)+5.88],[75,loss(2)+5.88-loss(3)]]) {
     assert.ok(rows[i].includes(value.toFixed(places)),rows[i]);
   }
+});
+
+test('Summer A 2025 Q5 preserves both forms of the current and each term of the closed ring',()=>{
+  const id='2025-summer-a-5';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-a.json',import.meta.url)))[4];
+  const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(([,v])=>
+    v.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'));
+  assert.equal(rows.length,82);
+  for(const [index,page] of [[0,6],[1,6],[4,20],[12,6],[14,8],[19,9],[21,20],[24,6],[27,9],
+     [35,8],[39,8],[43,6],[62,9],[72,8],[76,10]]) {
+    const proof=formulaHelp(rows[index],id);
+    assert.ok(proof.includes('פברואר 2026, עמ׳ '+page),rows[index]);
+  }
+  assert.equal(rows[4],raw`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`);
+  assert.equal(rows[21],rows[4]);
+  assert.equal(rows[12],raw`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`);
+  assert.equal(rows[43],rows[12]);
+  assert.equal(rows[27],raw`\Delta P=\frac{3\cdot\rho}{A}\cdot\sum_{1}^{n} I_i^2\cdot l_i`);
+  assert.equal(rows[62],rows[27]);
+  for (const term of ['I_A','I_B','I_C','l_{U1A}+l_{AB}+l_{BC}+l_{CU2}',raw`\pm I_0`])
+    assert.ok(rows[35].includes(term),term);
+  assert.match(rows[39],/U_1=U_2.*I_0=0/);
+  assert.equal(rows[76],raw`A_i=\frac{I_i}{j}`);
+  assert.doesNotMatch(solution,/169\.923|129 אמפר|146\.75/);
 });

@@ -1210,3 +1210,28 @@ test('Summer A 2025 Q4 separates nameplate current, voltage, conductors and the 
   assert.match(cards.rt.lines[0],/ΔPcu × Uₙ² ÷ Sₙ²/);
   assert.match(cards.split.lines[0],/√\(Iₖ² × t ÷ k²\)/);
 });
+
+test('Summer A 2025 Q5 checks the two terminal currents independently before rounding',()=>{
+  const {cards,resolve}=summer(5);
+  const line=Math.sqrt(3)*400;
+  const load=(amps,pf)=>[amps*pf,-amps*Math.sqrt(1-pf**2)];
+  const a=load(100,.9), b=load(77000/(line*.83),.83), c=load(120000/line,.94);
+  const B=a.map((v,i)=>v+b[i]);
+  const L=B.map((v,i)=>(127*v+60*c[i])/182);
+  const R=B.map((v,i)=>(55*v+122*c[i])/182);
+  const BC=L.map((v,i)=>v-B[i]);
+  const all=B.map((v,i)=>v+c[i]);
+  for(const i of [0,1]){
+    assert.ok(Math.abs(R[i]+BC[i]-c[i])<1e-10);
+    assert.ok(Math.abs(L[i]+R[i]-all[i])<1e-10);
+  }
+  for(const [vec,key] of [[B,'B'],[c,'C'],[L,'left'],[R,'right'],[BC,'bridge'],[all,'all']]){
+    for(const v of [...vec,Math.hypot(...vec)]) {
+      const str=Math.abs(v).toFixed(5);
+      assert.equal(resolve(str,3),key);
+      assert.ok(cards[key].lines.join(' ').includes(str),key+' '+str);
+    }
+  }
+  assert.equal(resolve((Math.hypot(...all)/2.2).toFixed(2),4),'density');
+  assert.equal(resolve('129',3),undefined);
+});

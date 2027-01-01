@@ -30,7 +30,6 @@ export function summerAProofs({key, book, rules, card, step, current, phase}) {
 
   add([
     [4, r`I_n=\frac{S_n}{\sqrt3\cdot U_n}=\frac{1250000}{\sqrt3\cdot400}\approx1804.22\ \mathrm A`],
-    [5, r`|I_C|=\frac{S_C}{\sqrt3\,U}=\frac{120000}{\sqrt3\cdot400}=173.205\,\mathrm A`],
     [7, r`I=\frac{|S|}{\sqrt3 U}=\frac{10}{\sqrt3\cdot20}=0.288675\,\mathrm{kA}`],
     [7, r`I=\frac{10}{\sqrt3\cdot22}=0.262432\,\mathrm{kA}`]
   ], current);
@@ -704,107 +703,172 @@ export function summerAProofs({key, book, rules, card, step, current, phase}) {
       "בשורת הקצר המרבי בנוסחאון מחשבים לפי מתח גבוה בעשרה אחוזים. כופלים פעם אחת בלבד. וולט חלקי מיליאוהם נותן קילו־אמפר אפקטיבי.",
       r`I_{k,\max}=\frac{1.1 U_L}{\sqrt3|Z_\Sigma|}`)));
 
-  add([
-    [5, r`\varphi=\cos^{-1}(\mathrm{PF})`],
-    [5, r`I_1=100\angle(-\cos^{-1}0.9)`],
-    [5, r`|I_2|=\frac{P_2}{\sqrt3\,U\cos\varphi_2}`],
-    [5, r`I_2=133.904\angle(-\cos^{-1}0.83)`],
-    [5, r`I_C=173.205\angle(-\cos^{-1}0.94)`]
-  ], card(book + "3, 6 · גודל זרם הקו וזוויתו",
-    step("למה הזווית שלילית?",
-      "מגדירים את מתח המופע בזווית אפס. בעומס השראתי הזרם מפגר. מקדם ההספק נותן את גודל הזווית בקוסינוס הפוך במצב מעלות.",
-      r`\varphi=\cos^{-1}(\mathrm{PF}),\quad\angle I=-\varphi`) +
-    step("איך מוצאים גודל כשהנתון הוא הספק פעיל?",
-      "במערכת מאוזנת כופלים הספק מופע בשלוש ומחליפים מתח מופע במתח קווי חלקי שורש שלוש. מחלקים בכל הגורמים שליד הזרם.",
-      r`P=3\frac{U}{\sqrt3}|I|\cos\varphi`,
-      r`|I_2|=\frac{77000}{\sqrt3\cdot400\cdot0.83}`)));
+  // The same equation can serve both switch states. Register its proof once.
+  const tie = [
+    r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,
+    r`\begin{gathered}I_a=I\cdot\cos\varphi^\circ\\I_r=I\cdot\sin\varphi^\circ\end{gathered}`,
+    r`-\varphi_1=-\cos^{-1}(0.9)\approx-25.84193^\circ`,
+    r`\begin{aligned}\overline I_1&\approx100\angle(-25.84193^\circ)\\&\approx90-j43.58899\ \mathrm A\end{aligned}`,
+    r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,
+    r`P_2=77\ \mathrm{kW}=77000\ \mathrm W`,
+    r`I_2=\frac{77000}{\sqrt3\cdot400\cdot0.83}\approx133.90353\ \mathrm A`,
+    r`-\varphi_2=-\cos^{-1}(0.83)\approx-33.90126^\circ`,
+    r`\begin{aligned}\overline I_2&\approx133.90353\angle(-33.90126^\circ)\\&\approx111.13993-j74.68648\ \mathrm A\end{aligned}`,
+    r`\overline I_B=\overline I_1+\overline I_2`,
+    r`\begin{aligned}\overline I_B&\approx(90-j43.58899)\\&\quad+(111.13993-j74.68648)\end{aligned}`,
+    r`\overline I_B\approx201.13993-j118.27547\ \mathrm A`,
+    r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,
+    r`\begin{gathered}X_L\approx0\ \Omega\\I\cos\varphi\approx201.13993\ \mathrm A\end{gathered}`,
+    r`R_\Sigma=\frac{\rho}{A}\cdot\sum l_i`,
+    r`\begin{aligned}R_L&=\frac{1/58}{120}(30+25)\\&=\frac{55}{6960}\ \Omega\approx0.0079023\ \Omega\end{aligned}`,
+    r`\begin{aligned}\Delta U&\approx\sqrt3\left(\frac{55}{6960}\cdot201.13993\right.\\&\qquad\left.{}+0\cdot118.27547\right)\end{aligned}`,
+    r`\Delta U\approx2.75304\ \mathrm V`,
+    r`U_B\approx400-2.75304\approx397.25\ \mathrm V`,
+    r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,
+    r`\begin{aligned}|\overline I_B|&\approx\sqrt{201.13993^2+118.27547^2}\\&\approx233.33743\ \mathrm A\end{aligned}`,
+    null,
+    r`S_C=120\ \mathrm{kVA}=120000\ \mathrm{VA}`,
+    r`I_C=\frac{120000}{\sqrt3\cdot400}\approx173.20508\ \mathrm A`,
+    null,
+    r`-\varphi_C=-\cos^{-1}(0.94)\approx-19.94844^\circ`,
+    r`\begin{aligned}\overline I_C&\approx173.20508\angle(-19.94844^\circ)\\&\approx162.81278-j59.09315\ \mathrm A\end{aligned}`,
+    r`\Delta P=\frac{3\cdot\rho}{A}\cdot\sum_{1}^{n} I_i^2\cdot l_i`,
+    r`R_R=\frac{1/58}{120}(45+15)=\frac{60}{6960}\ \Omega`,
+    r`\frac{3\cdot\rho}{A}=\frac{3\cdot(1/58)}{120}=\frac{3}{6960}`,
+    r`\begin{aligned}\Delta P&\approx\frac{3}{6960}\big(233.33743^2\cdot55\\&\quad+0^2\cdot67+173.20508^2\cdot60\big)\end{aligned}`,
+    r`\begin{aligned}\Delta P_L&\approx\frac{3\cdot233.33743^2\cdot55}{6960}\\&\approx1290.754\ \mathrm W\end{aligned}`,
+    r`\begin{aligned}\Delta P_R&\approx\frac{3\cdot173.20508^2\cdot60}{6960}\\&\approx775.862\ \mathrm W\end{aligned}`,
+    r`\begin{aligned}\Delta P&\approx1290.754+0+775.862\\&=2066.616\ \mathrm W\end{aligned}`,
+    r`\Delta P\approx\frac{2066.616}{1000}\approx2.067\ \mathrm{kW}`,
+    r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B\cdot(l_{BC}+l_{CU2})\\{}+\overline I_C\cdot(l_{CU2})\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0`,
+    r`l_\Sigma=30+25+67+60=182\ \mathrm m`,
+    r`l_{BC}+l_{CU2}=67+60=127\ \mathrm m`,
+    r`l_{CU2}=15+45=60\ \mathrm m`,
+    r`U_1=U_2\quad\Rightarrow\quad I_0=0\,\mathrm A`,
+    r`\overline I_L=\frac{\begin{gathered}0\cdot(25+67+60)\\{}+\overline I_B\cdot127+\overline I_C\cdot60\end{gathered}}{182}\pm0`,
+    r`\overline I_L\approx\frac{\begin{gathered}127(201.13993-j118.27547)\\{}+60(162.81278-j59.09315)\end{gathered}}{182}`,
+    r`\overline I_L\approx194.03042-j102.01414\ \mathrm A`,
+    null,
+    r`\begin{gathered}X_L\approx0\ \Omega\\I\cos\varphi\approx194.03042\ \mathrm A\end{gathered}`,
+    r`\begin{aligned}\Delta U&\approx\sqrt3\left(\frac{55}{6960}\cdot194.03042\right.\\&\qquad\left.{}+0\cdot102.01414\right)\end{aligned}`,
+    r`\Delta U\approx2.65573\ \mathrm V`,
+    r`U_B\approx400-2.65573\approx397.34\ \mathrm V`,
+    r`2.75304-2.65573\approx0.09731\ \mathrm V`,
+    r`\overline I_L=\overline I_B+\overline I_{BC}`,
+    r`\overline I_{BC}=\overline I_L-\overline I_B`,
+    r`\begin{aligned}\overline I_{BC}&\approx(194.03042-j102.01414)\\&\quad-(201.13993-j118.27547)\end{aligned}`,
+    r`\overline I_{BC}\approx-7.10950+j16.26133\ \mathrm A`,
+    r`\overline I_R+\overline I_{BC}=\overline I_C`,
+    r`\overline I_R=\overline I_C-\overline I_{BC}`,
+    r`\begin{aligned}\overline I_R&\approx(162.81278-j59.09315)\\&\quad-(-7.10950+j16.26133)\end{aligned}`,
+    r`\overline I_R\approx169.92228-j75.35448\ \mathrm A`,
+    r`\begin{gathered}(169.92228-j75.35448)\\{}+(-7.10950+j16.26133)\end{gathered}`,
+    r`\approx162.81278-j59.09315\ \mathrm A`,
+    r`|\overline I_L|\approx219.21380\ \mathrm A`,
+    r`|\overline I_{BC}|\approx17.74756\ \mathrm A`,
+    r`|\overline I_R|\approx185.88135\ \mathrm A`,
+    null,
+    r`\begin{aligned}\Delta P&\approx\frac{3}{6960}\big(219.21380^2\cdot55\\&\quad+17.74756^2\cdot67\\&\quad+185.88135^2\cdot60\big)\end{aligned}`,
+    r`\begin{aligned}\Delta P_L&\approx\frac{3\cdot219.21380^2\cdot55}{6960}\\&\approx1139.228\ \mathrm W\end{aligned}`,
+    r`\begin{aligned}\Delta P_{BC}&\approx\frac{3\cdot17.74756^2\cdot67}{6960}\\&\approx9.096\ \mathrm W\end{aligned}`,
+    r`\begin{aligned}\Delta P_R&\approx\frac{3\cdot185.88135^2\cdot60}{6960}\\&\approx893.583\ \mathrm W\end{aligned}`,
+    r`\begin{aligned}\Delta P&\approx1139.228+9.096+893.583\\&\approx2041.907\ \mathrm W\approx2.042\ \mathrm{kW}\end{aligned}`,
+    r`2066.616-2041.907\approx24.71\ \mathrm W`,
+    r`1290.754-1139.228\approx151.53\ \mathrm W`,
+    r`893.583-775.862\approx117.72\ \mathrm W`,
+    r`151.53-117.72-9.10=24.71\ \mathrm W`,
+    r`I_{U1}+I_{U2}=I_A+I_B+I_C`,
+    r`\begin{aligned}\overline I_L&=\overline I_B+\overline I_C\\&\approx(201.13993-j118.27547)\\&\quad+(162.81278-j59.09315)\end{aligned}`,
+    r`\overline I_L\approx363.95270-j177.36862\ \mathrm A`,
+    r`\begin{aligned}|\overline I_L|&\approx\sqrt{363.95270^2+177.36862^2}\\&\approx404.87183\ \mathrm A\end{aligned}`,
+    r`A_i=\frac{I_i}{j}`,
+    r`\begin{aligned}A_{\rm req}&\approx\frac{404.87183}{2.2}\\&\approx184.03\ \mathrm{mm^2}>120\ \mathrm{mm^2}\end{aligned}`,
+    r`A_i\cdot j=I_i\quad\Rightarrow\quad j=\frac{I_i}{A_i}`,
+    r`j\approx\frac{404.87183}{120}\approx3.37\ \mathrm{A/mm^2}`,
+    r`I_{\max}=A_i\cdot j_{\max}=120\cdot2.2=264\ \mathrm A`,
+    r`404.87\ \mathrm A>264\ \mathrm A`
+  ];
+  const tieProof = (indices, ref, ...steps) =>
+    add(indices.map(i=>[5,tie[i]]),card(ref,steps.join('')));
 
-  add([
-    [5, r`I_B=I_1+I_2`],
-    [5, r`I_B=100\mathopen{\angle}\underline{\quad -25.842^\circ\,}+133.904\mathopen{\angle}\underline{\quad -33.901^\circ\,}`],
-    [5, r`I_{BC}=I_L-I_B`],
-    [5, r`I_R=I_C-I_{BC}`],
-    [5, r`129+17.75=146.75<173.21\,\mathrm A`],
-    [5, r`I_R+I_{BC}=I_C`],
-    [5, r`I_L=I_B+I_C`]
-  ], card("חוק הזרמים של קירכהוף · כיווני הזרמים בשאלה 5",
-    step("סופרים כניסות ויציאות",
-      "שני הצרכנים בנקודה הראשונה מקבלים יחד את סכום הזרמים המרוכבים. כשהמקשר סגור מגדירים זרם חיובי בו מהנקודה הראשונה לשנייה." + line,
-      r`I_B=I_1+I_2`,
-      r`I_L=I_B+I_{BC},\qquad I_R+I_{BC}=I_C`) +
-    step("מבודדים לפי הצומת",
-      "מחסרים את הזרם הידוע משני האגפים. כשהמקור הימני מנותק הזרם ממנו אפס וכל העומס מגיע משמאל.",
-      r`I_{BC}=I_L-I_B,\quad I_R=I_C-I_{BC}`,
-      r`I_R=0\ \Rightarrow\ I_L=I_B+I_C`) +
-    step("איך פוסלים תוצאה בלי מחשבון מורכב?",
-      "גודל סכום וקטורים אינו יכול לעלות על סכום הגדלים. לכן 129 אמפר מימין אפילו יחד עם זרם המקשר לא יספיקו בנקודה השנייה.",
-      r`|I_C|\le |I_R|+|I_{BC}|`,
-      r`129+17.75<173.21`)));
+  tieProof([0,1,2,3,7,8,25,26], book + "6 · רכיבי הזרם",
+    step("בוחרים סימן לפי השאלה",
+      "בכל אחד מהצרכנים כתוב השראתי. הזרם מפגר אחרי מתח המופע ולכן נשתמש במינוס. קוסינוס הפוך במצב מעלות נותן את גודל הזווית.",
+      tie[0], tie[1]),
+    step("דוגמה עם הצרכן הראשון",
+      "בצורה המלבנית החלק הממשי חיובי ואילו המקדם של האות המדומה שלילי. במחשבון מוצג בדרך כלל i במקום j.",
+      tie[2], tie[3]));
 
-  add([
-    [5, r`R_L=\frac{\rho\,\ell_L}{A}=\frac{55}{58\cdot120}\ \Omega`],
-    [5, r`R_L=\frac{55}{58\cdot120},\qquad R_R=\frac{60}{58\cdot120}`]
-  ], card(book + "6–7 · התנגדות מוליך לפי נתוני שאלה 5",
-    step("מה תלוי באורך?",
-      "קטעים בטור מוסיפים התנגדות. הגדלת החתך מאפשרת יותר מסלולים במקביל ולכן החתך במכנה. מציבים את ערך הנחושת שבשאלה ואת האורך במטרים.",
-      r`R=\rho\ell/A=\ell/(58\cdot120)`) +
-    step("בוחרים את הקטע",
-      "מחשבים מוליך אחד למופע. במפל התלת־מופעי ובהפסדים כבר נכלל הגורם המתאים למספר המופעים.",
-      r`R_L=55/6960,\quad R_{BC}=67/6960,\quad R_R=60/6960`)));
+  tieProof([4,5,6,22,23], book + "20 · זרם קו בעומס תלת־מופעי",
+    step("בוחרים את השבר המתאים",
+      "בנוסחאון מדובר בעומס מרבי. משתמשים באותו קשר לזרם במצב העומס הנתון, עם מתח שלוב של 400 וולט. הספק פעיל מתקבל בוואט והספק מדומה בוולט־אמפר.",
+      tie[4]),
+    step("בודקים מה נתון בכל צרכן",
+      "בצרכן ב׳ נתון הספק פעיל ולכן מקדם ההספק במכנה. ב־C נתון כבר הספק מדומה ולכן מציבים בשבר האחרון. מקדם ההספק ב־C קובע את הזווית בלבד.",
+      tie[6],tie[23]));
 
-  add([
-    [5, r`\Delta U=\sqrt3\,I_{\rm active}R_L`],
-    [5, r`U_B=400-2.753\approx397.25\,\mathrm V`],
-    [5, r`U_B=U-\sqrt3\,\mathrm{Re}(I_L)R_L`]
-  ], card(book + "6–7 · מפל מתח קווי לפי רכיבי הזרם",
-    step("למה לוקחים רק את החלק הממשי?",
-      "בקירוב למפל מתח תלת־מופעי יש תרומה להתנגדות ותרומה להיגב. בתרגיל מזניחים את היגב הקו. כשמתח המופע הוא הייחוס, הרכיב הפעיל הוא החלק הממשי של הזרם.",
-      r`\Delta U\simeq\sqrt3 |I|(R\cos\varphi+X\sin\varphi)`,
-      r`X=0\ \Rightarrow\ \Delta U\simeq\sqrt3 R\,\mathrm{Re}(I)`) +
-    step("מגיעים למתח בנקודה",
-      "מחסרים את המפל בקטע השמאלי ממתח ההזנה. כשהמקשר פתוח עובר בו רק זרם העומס הראשון. כשהוא סגור משתמשים בזרם החדש משמאל.",
-      r`U_B\simeq400-\sqrt3 R_L\,\mathrm{Re}(I_L)`)));
+  tieProof([9,10,11], book + "6 · רכיבי זרם וחוק הזרמים בצומת",
+    step("ממירים כל זרם בנפרד",
+      "בוחרים ייחוס משותף. שני הצרכנים ב־B השראתיים, ולכן שני הרכיבים המדומים שליליים.", tie[0],tie[1]),
+    step("מחברים בנפרד בכל ציר",
+      "לפי חוק הזרמים, כשהמקשר פתוח הצרכנים מקבלים את מלוא זרמם מהצד השמאלי. מחברים את החלקים הממשיים, ואחר כך את החלקים המדומים עם הסימן.",tie[9],tie[10],tie[11]));
 
-  add([
-    [5, r`\Delta P=3\left(|I_B|^2R_L+|I_C|^2R_R\right)`],
-    [5, r`\Delta P=3(|I_L|^2R_L+|I_{BC}|^2R_{BC}+|I_R|^2R_R)`],
-    [5, r`2066.62-2041.91=24.71\,\mathrm W`]
-  ], card(book + "9 · הפסדי הספק לפי זרמי קטעים",
-    step("מה מתחמם?",
-      "במוליך אחד הפסד החום הוא ההתנגדות כפול ריבוע גודל הזרם האפקטיבי. גם החלק המדומה תורם לחימום. כופלים בשלוש עבור שלושת המופעים.",
-      r`|I|^2=(\mathrm{Re}\,I)^2+(\mathrm{Im}\,I)^2`,
-      r`\Delta P_i=3|I_i|^2 R_i`) +
-    step("איך משווים בין המצבים?",
-      "מחברים את הפסדי כל הקטעים לפי הזרמים באותו מצב. במקשר פתוח האיבר האמצעי אפס. בסגירה מחשבים מחדש גם את שני זרמי הקצה. מחסרים כדי למצוא את החיסכון.",
-      r`\Delta P=3(|I_L|^2R_L+|I_{BC}|^2R_{BC}+|I_R|^2R_R)`,
-      r`2066.62-2041.91=24.71\,W`)));
+  tieProof([12,13,16,17,18,44,45,46,47,48], book + "6 · נוסחת קנאפ לרשת תלת־מופעית",
+    step("מציבים את שני הרכיבים",
+      "כופלים את הזרם מחוץ לסוגריים בכל איבר בפנים. המכפלות בקוסינוס ובסינוס הן הרכיב הפעיל וגודל הרכיב התגובתי. בשאלה מזניחים את ההיגב ולכן רק האיבר השני מתאפס.",
+      tie[12],tie[1]),
+    step("מחסרים את המפל ממתח המקור",
+      "במקשר פתוח מציבים את זרם שני הצרכנים ב־B. לאחר הסגירה משתמשים בזרם החדש משמאל. התנגדות הקטע נשארת קבועה. מחשבים את השינוי לפני שמעגלים את המתחים.",tie[16],tie[45],tie[48]));
 
-  add([
-    [5, r`I_L=\frac{\ell_{B\to R}I_B+\ell_{C\to R}I_C}{\ell_{\rm total}}`],
-    [5, r`I_L=\frac{127(201.14-118.275i)+60(162.813-59.093i)}{55+67+60}`]
-  ], card(book + "8 · הזנה משני קצוות במתח שווה ובחתך אחיד",
-    step("למה משתמשים במרחק מהצד השני?",
-      "מדמיינים לרגע רק את העומס הראשון. שני הקצוות באותו מתח ולכן המפל עד העומס שווה בשני הנתיבים. העכבה למטר זהה ומצטמצמת." + line,
-      r`55 I_{L,B}=127 I_{R,B}`,
-      r`I_{R,B}=I_B-I_{L,B}`) +
-    step("מבודדים את התרומה משמאל",
-      "פותחים סוגריים ומעבירים את שני האיברים של הזרם השמאלי לאותו אגף. כך המרחק הימני נשאר במונה.",
-      r`55I_{L,B}=127(I_B-I_{L,B})`,
-      r`182 I_{L,B}=127 I_B`) +
-    step("מוסיפים את העומס השני",
-      "חוזרים על אותו חישוב לעומס השני. ממנו עד ימין נשארים 60 מטר. מחברים את שתי התרומות כזרמים מרוכבים.",
-      r`I_L=\frac{127}{182}I_B+\frac{60}{182}I_C`)));
+  tieProof([14,15,28,29],book + "8 · התנגדות הקטעים",
+    step("סוכמים את האורכים שבאותו מסלול",
+      "מציבים את ההתנגדות הסגולית שבשאלה, במטרים ובממ״ר. במעבר דרך נקודה בלי צרכן נשאר אותו זרם.",tie[14],tie[15]),
+    step("מזהים את הגורם המשותף בהפסדים",
+      "החומר והחתך זהים בכל המקטעים. בעמ׳ 9 בשורת ההפסדים התלת־מופעיים מקדם שלוש מופיע פעם אחת מחוץ לסכום.",tie[28],tie[27],tie[29]));
 
-  add([
-    [5, r`J=\frac{|I_L|}{A}=\frac{404.87}{120}\approx3.37\ \mathrm{A/mm^2}`],
-    [5, r`I_{\max}=J_{\max}A=2.2\cdot120=264\,\mathrm A`]
-  ], card(book + "10 · הגדרת צפיפות זרם",
-    step("כמה אמפר עוברים בכל ממ״ר?",
-      "מחלקים את גודל זרם הקו בחתך של מוליך מופע אחד. בהזנה משמאל בלבד הוא נושא את שני העומסים.",
-      r`J=|I_L|/A=404.87/120`) +
-    step("הופכים את הבדיקה",
-      "כופלים את הצפיפות המותרת שבשאלה בחתך ומקבלים את גבול הזרם באמפר. הזרם המחושב גדול ממנו.",
-      r`I_{\max}=J_{\max}A=2.2\cdot120=264\,A`)));
+  tieProof([19,20,59,60,61,75],book + "9 · הגודל הקובע לחימום",
+    step("הנוסחה משתמשת בגודל הזרם",
+      "ריבוע הזרם האפקטיבי מכפיל את ההתנגדות למופע. שלושת המופעים המאוזנים מחממים במידה שווה.",tie[19]),
+    step("מוצאים גודל מהצגה מלבנית",
+      "שני הרכיבים ניצבים זה לזה. לפי פיתגורס מחברים את הריבועים ומוציאים שורש. במחשבון אפשר להפעיל Abs על המספר המרוכב.",tie[20]));
+
+  tieProof([27,30,31,32,33,34,63,64,65,66,67],book + "9 · הפסדי הספק של קו",
+    step("בוחרים עמודה ושורה",
+      "בטבלה התחתונה בוחרים עמודת הספק בוואט, רשת תלת־מופעית ושורת זרמי קטעים. כל מכפלה בתוך הסכום שייכת לקטע אחד. האורך במטרים והזרם באמפר.",tie[27],tie[29]),
+    step("משווים את שתי ההצבות",
+      "הזרם במקשר הפתוח אפס. אחרי הסגירה משתנים גם זרמי שני המזינים, ולכן מחליפים את כל שלושת הערכים. משתמשים בזרמים השמורים לפני עיגול.",tie[30],tie[63]));
+
+  tieProof([35,36,37,38,39,40,41,42],book + "8 · שני מתחי קצה וחתך אחיד",
+    step("קוראים את המרחק הימני לכל זרם",
+      "החומר והחתך אחידים. בוחרים ישירות בשורת האורכים. הכופל של כל עומס הוא אורך הדרך ממנו עד הקצה הנגדי."+line,tie[35]),
+    step("מציבים אפס בשני מקומות שונים",
+      "בנקודה A אין צרכן מקומי. שני הקצוות של הקו הפרוס מייצגים את אותו שנאי ולכן זרם ההשוואה אפס. זה אינו הזרם במקשר.",tie[39],tie[40]),
+    step("מחלקים את כל המונה",
+      "שומרים על הסימנים בשני זרמי העומס. חישוב החלקים הממשיים והמדומים בנפרד נותן אותה תוצאה.",tie[41],tie[42]));
+
+  tieProof([49,50,51,52,53,54,55,56,57,58],"חוק הזרמים של קירכהוף · צמתים B ו־C · "+book+"6, 8 · חיבור זרמים",
+    step("בוחרים חץ ייחוס במקשר",
+      "מגדירים כיוון מ־B ל־C. ב־B מחסרים את זרם העומסים משני האגפים. נשאר זרם המקשר עם סימן לפי החץ שבחרנו.",tie[49],tie[50],tie[52]),
+    step("בצומת C מחסרים את הזרם במקשר",
+      "זרם המקשר נכנס לצומת לפי חץ הייחוס. מבודדים את הזרם מימין באמצעות חיסור בסוגריים. בודקים בחיבור חוזר של שני הזרמים המרוכבים.",tie[53],tie[54],tie[55],tie[56]));
+
+  tieProof([68,69,70,71],book+"9 · השוואת הפסדי ההספק",
+    step("מחסרים את הסכומים בוואטים",
+      "שומרים את כל הספרות של הזרמים. מחסרים מההפסד במצב פתוח את ההפסד במצב סגור. הפרש חיובי פירושו שסגירת המקשר חוסכת בהפסד.",tie[27],tie[68]),
+    step("מאמתים לפי כל קטע",
+      "משמאל ההפסד ירד. מהירידה מחסרים את העלייה בצד ימין ואת ההפסד החדש במקשר. מעגלים רק אחרי שמצאנו את השינויים.",tie[69],tie[70],tie[71]));
+
+  tieProof([72,73,74],book+"8 · זרמים ברשת",
+    step("מציבים את מצב המפסקים",
+      "המפסק הימני פתוח ולכן זרם ההזנה מימין אפס. ב־A אין צרכן. בנוסחה מחברים זרמים מרוכבים עם הסימנים.",tie[72]),
+    step("בודקים את הקטע המשותף",
+      "לצרכנים ב־B וב־C נותר מוצא משותף משמאל. אחרי ההסתעפות ב־B ממשיך אל C רק זרם הצרכן שבקצה הימני.",tie[73],tie[74]));
+
+  tieProof([76,77,78,79,80,81],book+"10 · שטח החתך של כל קטע",
+    step("בדיקה ישירה באמצעות החתך",
+      "מציבים בשורה האחרונה בסעיף 2.4 את גודל הזרם באמפר ואת הצפיפות הנתונה. התוצאה היא החתך המזערי בממ״ר לפי קריטריון הצפיפות בלבד.",tie[76],tie[77]),
+    step("מבודדים את הצפיפות או הזרם",
+      "כופלים את שני האגפים בצפיפות. לחלוקה בחתך הקיים מתאימה השאלה מה הצפיפות בפועל. לכפל בחתך הקיים מתאימה השאלה מה הזרם המרבי.",tie[78],tie[79],tie[80],tie[81]));
 
   add([
     [6, r`R=1000\frac{\rho\ell}{nA},\qquad X=\frac{x_0\ell}{n}`],
