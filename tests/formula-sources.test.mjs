@@ -129,7 +129,7 @@ for (const [year, paperName, counts, examples] of [
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
-  [2025,'summer-a',[56,20,10,40,25,35,37,26],
+  [2025,'summer-a',[56,45,10,40,25,35,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
   [2025,'spring-b',[16,65,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
@@ -2249,4 +2249,32 @@ test('Summer A 2025 Q1 starts with the full booklet rows and separates L–earth
   assert.ok(formulaHelp(rows[50],id).includes('42(א)(1)'));
   assert.match(solution,/ללא אופיין לא הוכח ניתוק בתוך 5 שניות/);
   assert.doesNotMatch(solution,/2806\.36|0\.013788/);
+});
+
+test('Summer A 2025 Q2 links full current, conjugate power and floating star formulas to the February booklet',()=>{
+  const id='2025-summer-a-2';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-a.json',import.meta.url)))[1];
+  const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(([,v])=>v.replaceAll('&amp;','&'));
+  for(const [i,page,original] of [
+    [0,3,raw`U_{line}=\sqrt3\cdot U_{ph}`],
+    [3,3,raw`\overline I_{l1}=\overline I_{phA}=\frac{U_{phA}\angle 0^\circ}{Z_A\angle\varphi_A^\circ}`],
+    [6,3,raw`\overline I_{l2}=\overline I_{phB}=\frac{U_{phB}\angle -120^\circ}{Z_B\angle\varphi_B^\circ}`],
+    [9,3,raw`\overline I_{l3}=\overline I_{phC}=\frac{U_{phC}\angle 120^\circ}{Z_C\angle\varphi_C^\circ}`],
+    [12,3,raw`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`],
+    [16,4,raw`S=U_{phA}\cdot I_{phA}^{*}+U_{phB}\cdot I_{phB}^{*}+U_{phC}\cdot I_{phC}^{*}`],
+    [17,6,raw`S=U\cdot I^*`],
+    [32,6,raw`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`],
+    [34,4,raw`\overline U_N=\frac{\dfrac{U_{phA}}{Z_A}+\dfrac{U_{phB}}{Z_B}+\dfrac{U_{phC}}{Z_C}}{\dfrac1{\overline Z_A}+\dfrac1{\overline Z_B}+\dfrac1{\overline Z_C}}`],
+    [40,4,raw`\overline I_{l1}=\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}`],
+  ]) {
+    assert.equal(rows[i].replaceAll(raw`\!`,''),original);
+    assert.match(formulaHelp(rows[i],id),new RegExp('פברואר 2026, עמ׳ (?:4 ו־)?'+page));
+  }
+  assert.match(rows[19],/22\.53074\+j28\.16343/);
+  assert.match(rows[22],/-27\.32051\+j24\.22650/);
+  assert.match(rows[25],/-45\.85641-j5\.52479/);
+  assert.match(solution,/תקנה 6\(1\)–\(3\), עמ׳ 120/);
+  assert.match(solution,/תקנה 40\(א\)–\(ג\), עמ׳ 136–137/);
+  assert.match(solution,/אין ודאות לניתוק מיידי/);
+  assert.match(solution,/עלול לפגוע/);
 });

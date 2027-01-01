@@ -1,4 +1,4 @@
-import {parse,makeTrack,refs,earth} from './board.mjs?v=wkshop1';
+import {parse,makeTrack,refs,earth} from './board.mjs?v=unist2';
 import {art} from './workshop-art.mjs';
 import {keys} from '../r25a/board.mjs';
 

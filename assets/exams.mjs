@@ -1,7 +1,7 @@
 import { bookOrganization, bookOrganizationContent } from './book-organization.mjs?v=book3';
-import { withConcepts } from './exam-concepts.mjs?v=wkshop1';
+import { withConcepts } from './exam-concepts.mjs?v=unist2';
 import { enableConceptWindows } from './concept-window.mjs?v=visual4';
-import { attachFormulaSources } from './formula-sources.mjs?v=wkshop1';
+import { attachFormulaSources } from './formula-sources.mjs?v=unist2';
 
 const root = '#/exams';
 const files = new Map();

@@ -1,5 +1,5 @@
 import { questionButton, openQuestion, stepNavigation } from './private-question.mjs?v=3';
-import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=star5';
+import { chapters, exercises, lessonRows, readParts } from './neutral-chapters.mjs?v=unist2';
 import { scanView, phasorView } from './neutral-scans.mjs?v=star1';
 import { createNeutralScene, updateNeutralScene, finishNeutralScene } from './neutral-scenes.mjs?v=star1';
 

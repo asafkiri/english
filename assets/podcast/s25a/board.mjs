@@ -1,4 +1,4 @@
-import {summerA} from '../../concepts-summer-a-2025.mjs?v=wkshop1';
+import {summerA} from '../../concepts-summer-a-2025.mjs?v=unist2';
 import {makeTrack as track} from '../exam-board.mjs';
 export {cards,bars,parse} from '../exam-board.mjs';
 export * from '../s26/board.mjs';
@@ -42,7 +42,6 @@ export function makeTrack(n,...args){
   if(n===4&&i===3)return line.replace('=564.1','\\\\{}=564.1');
   if(n===4&&i===4)return line.replace('81=349.37','81\\\\&=349.37');
   if(n===4&&i===6)return line.replace('\\approx','\\\\{}\\approx');
-  if(n===2&&i===20)return line.replace('}-','}\\\\{}-');
   if(n===2||n===5)line=line.replace(/\\mathopen\{\\angle\}\\underline\{\\quad (.*?)\\,\}/g,'\\angle $1');
   if(n===8&&[7,19,22,25].includes(i))return line.replace('\\approx','\\\\{}\\approx');
   if((n===6&&(i===28||i===40))||(n===7&&i===14)||(n===8&&[13,27].includes(i))){

@@ -36,7 +36,6 @@ export function summerAProofs({key, book, rules, card, step, current, phase}) {
   ], current);
 
   add([
-    [2, r`U_{ph}=\frac{U_L}{\sqrt3}=\frac{400}{\sqrt3}\approx230.9401\ \mathrm V`],
     [7, r`U_{\rm ph}=\frac{U}{\sqrt3}=\frac{20000}{\sqrt3}=11547\,\mathrm V`]
   ], phase);
 
@@ -170,91 +169,117 @@ export function summerAProofs({key, book, rules, card, step, current, phase}) {
     ['בודקים את שורת 150 ממ״ר',
       'בעמודת נחושת תלת־מופעית מופיעים 252 אמפר. כופלים במקדם ומוודאים את שני תנאי ההעמסה. שינוי כבל מחייב בדיקת לולאה מחודשת.',53,54,55]);
 
-  add([
-    [2, r`\underline I=\frac{\underline E}{Z}`],
-    [2, r`\underline I_1\approx\frac{230.9401}{4+j5}`],
-    [2, r`\underline I_2\approx\frac{230.9401\mathopen{\angle}\underline{\quad -120^\circ\,}}{6+j2}`],
-    [2, r`\underline I_3\approx\frac{230.9401\mathopen{\angle}\underline{\quad 120^\circ\,}}{3-j4}`]
-  ], card(book + "3–4 · חוק אוהם בכל ענף בכוכב עם אפס מחובר",
-    step("למה לכל ענף זווית אחרת?",
-      "האפס מחובר במודל אידאלי ולכן כל עומס מקבל את מתח המופע שלו. בוחרים במופע הראשון כייחוס. סדר המופעים קובע הפרש של שליש מחזור.",
-      r`360^\circ/3=120^\circ`,
-      r`\angle E_1=0^\circ,\quad\angle E_2=-120^\circ,\quad\angle E_3=120^\circ`) +
-    step("מחלקים בעכבה של אותו ענף",
-      "בחילוק מרוכב מחלקים גדלים ומחסרים זוויות. לכן שומרים גם על סימן ההיגב בכל מכנה.",
-      r`\underline I_k=\underline E_k/Z_k`,
-      r`|I_k|=|E_k|/|Z_k|`,
-      r`\angle I_k=\angle E_k-\angle Z_k`)));
-
-  add([
-    [2, r`\underline I_N=\underline I_1+\underline I_2+\underline I_3`],
-    [2, r`\begin{aligned}\underline I_N\approx{}&(22.53074-28.16343i)\\&+(-27.32051-24.22650i)\\&+(-45.85641+5.52479i)\end{aligned}`],
-    [2, r`\underline I_N\approx-50.64617-46.86513i\ \mathrm A`]
-  ], card(book + "4 · חוק הזרמים בצומת הכוכב",
-    step("מגדירים את כיוון החזרה",
-      "שלושת זרמי המופעים נכנסים לצומת וזרם האפס מוגדר כיוצא לכיוון המקור. סכום הנכנסים שווה לסכום היוצאים. היפוך חץ האפס היה הופך את הסימן.",
-      r`\underline I_1+\underline I_2+\underline I_3-\underline I_N=0`) +
-    step("איך מחברים זוויות שונות?",
-      "עוברים לצורה מלבנית ומחברים ממשי עם ממשי ומדומה עם מדומה. לגודל משתמשים בפיתגורס. שני הרכיבים שליליים ולכן בוחרים את הזווית ברביע השלישי.",
-      r`\underline I_N\approx-50.646-46.865j`,
-      r`|\underline I_N|\approx69\,A,\quad\angle I_N\approx-137.22^\circ`)));
-
-  add([
-    [2, r`\underline S=\frac{\underline E}{1000}\cdot\underline I^*=P+jQ`],
-    [2, r`\begin{aligned}\underline S_1&\approx\frac{230.9401\mathopen{\angle}\underline{\quad 0^\circ\,}}{1000}\\&\quad\cdot(22.53074+28.16343i)\end{aligned}`],
-    [2, r`\begin{aligned}\underline S_2&\approx\frac{230.9401\mathopen{\angle}\underline{\quad -120^\circ\,}}{1000}\\&\quad\cdot(-27.32051+24.22650i)\end{aligned}`],
-    [2, r`\begin{aligned}\underline S_3&\approx\frac{230.9401\mathopen{\angle}\underline{\quad 120^\circ\,}}{1000}\\&\quad\cdot(-45.85641-5.52479i)\end{aligned}`]
-  ], card(book + "4, 6 · הספק מרוכב לכל מופע",
-    step("למה יש כוכבית על הזרם?",
-      "הזווית הרצויה היא זווית המתח פחות זווית הזרם. בכפל זוויות מתחברות. הצמדה הופכת את זווית הזרם ולכן הכפל נותן בדיוק את ההפרש.",
-      r`\underline I=a+jb\quad\Rightarrow\quad\underline I^*=a-jb`,
-      r`\underline E\underline I^*=|E||I|\angle(\theta_E-\theta_I)`) +
-    step("למה מחלקים באלף?",
-      "וולט כפול אמפר נותן וולט־אמפר. מחלקים פעם אחת באלף כדי לקרוא את הרכיב הפעיל בקילוואט והתגובתי בקילוואר. כל מופע מחושב בנפרד כי העכבות שונות.",
-      r`\underline S_k=\frac{\underline E_k\underline I_k^*}{1000}=P_k+jQ_k`)));
-
-  add([
-    [2, r`P\approx5.20325+8+6.4=19.60325\ \mathrm{kW}`],
-    [2, r`Q\approx6.50407+2.66667-8.53333`],
-    [2, r`\mathrm{PF}=\cos\varphi\approx\cos(1.86231^\circ)\approx0.99947`]
-  ], card(book + "4, 6 · משולש ההספקים של כלל העומסים",
-    step("מחברים לפי רכיבים",
-      "מחברים את ההספקים הפעילים בנפרד ואת התגובתיים עם הסימן. הענף הקיבולי מקזז כמעט את כל ההספק התגובתי ההשראתי.",
-      r`P=\sum P_k\approx19.60325`,
-      r`Q=\sum Q_k\approx0.63740`) +
-    step("מוצאים את הזווית הכוללת",
-      "בהגדרת מקדם ההספק לפי סכום ההספקים המרוכבים בפתרון, הניצב הפעיל חלקי היתר הוא הקוסינוס. כשהניצב התגובתי קטן התוצאה קרובה לאחת.",
-      r`\varphi=\tan^{-1}(Q/P)\approx1.86231^\circ`,
-      r`\mathrm{PF}=\frac{P}{\sqrt{P^2+Q^2}}\approx0.99947`)));
-
-  add([
-    [2, r`\underline U_N=\frac{\dfrac{E_1}{Z_1}+\dfrac{E_2}{Z_2}+\dfrac{E_3}{Z_3}}{\dfrac{1}{Z_1}+\dfrac{1}{Z_2}+\dfrac{1}{Z_3}}`],
-    [2, r`\underline U_N\approx\frac{\dfrac{230.94}{4+5i}+\dfrac{230.94\mathopen{\angle}\underline{\quad -120^\circ\,}}{6+2i}+\dfrac{230.94\mathopen{\angle}\underline{\quad 120^\circ\,}}{3-4i}}{\dfrac{1}{4+5i}+\dfrac{1}{6+2i}+\dfrac{1}{3-4i}}`],
-    [2, r`\underline U_N\approx\frac{-50.64617-46.86513i}{\dfrac1{4+5i}+\dfrac1{6+2i}+\dfrac1{3-4i}}`]
-  ], card(book + "4 · כוכב לא מאוזן ללא מוליך אפס, פיתוח ממשוואת הצומת",
-    step("מה השתנה כשהאפס נותק?",
-      "נקודת הכוכב של העומסים יכולה לקבל מתח ביחס לאפס המקור. נסמן אותו במתח האפס. מכל מתח מקור מחסרים את מתח הנקודה המשותפת ומחלקים בעכבת הענף." + star,
-      r`\underline I_k=\frac{\underline E_k-\underline U_N}{Z_k}`) +
-    step("מאיפה מגיע המונה?",
-      "אין מסלול חזרה דרך מוליך האפס. סכום שלושת הזרמים המרוכבים בצומת שווה לאפס. פותחים את השברים ומעבירים את כל האיברים שמכילים את הנעלם לצד אחד.",
-      r`\sum_{k=1}^3\frac{\underline E_k-\underline U_N}{Z_k}=0`,
-      r`\sum_k\frac{\underline E_k}{Z_k}=\sum_k\frac{\underline U_N}{Z_k}`) +
-    step("מאיפה מגיע המכנה?",
-      "מתח הנקודה זהה בכל שלושת האיברים. מוציאים אותו מחוץ לסוגריים ומחלקים בסכום ההופכיים. המונה שווה מספרית לזרם החזרה שחישבנו לפני הניתוק. אחרי הניתוק אין זרם במוליך המנותק.",
-      r`\underline U_N\left(\frac1{Z_1}+\frac1{Z_2}+\frac1{Z_3}\right)=\sum_k\frac{\underline E_k}{Z_k}`,
-      r`\underline U_N=\frac{\sum_k\underline E_k/Z_k}{\sum_k1/Z_k}`)));
-
-  add([
-    [2, r`\underline U_{Z_1}=\underline E_1-\underline U_N`],
-    [2, r`\underline U_{Z_1}\approx230.9401-(-133.503-131.844i)`]
-  ], card(book + "4 · הפרש פוטנציאלים אחרי ניתוק האפס",
-    step("מזהים את שני קצות העומס",
-      "קצה אחד מחובר למופע הראשון והשני לנקודת הכוכב שזזה. מודדים את שני הפוטנציאלים ביחס לאפס המקור ומחסרים לפי כיוון המתח.",
-      r`\underline U_{Z_1}=\underline E_1-\underline U_N`) +
-    step("מחסרים את כל המספר המרוכב",
-      "המינוס חל על שני האיברים בסוגריים. שניהם שליליים ולכן שניהם מתווספים. זו הסיבה שהמתח על העומס יכול לעלות למרות שמתח המקור נשאר קבוע.",
-      r`230.9401-(-133.503-131.844j)`,
-      r`\approx364.443+131.844j\,V`)));
+  const starLines = [
+    r`U_{line}=\sqrt3\cdot U_{ph}`,
+    r`U_{ph}=\frac{U_{line}}{\sqrt3}=\frac{400}{\sqrt3}\approx230.9401\ \mathrm V`,
+    r`\begin{gathered}U_{phA}\angle0^\circ\\U_{phB}\angle-120^\circ\\U_{phC}\angle120^\circ\end{gathered}`,
+    r`\overline I_{l1}=\overline I_{phA}=\frac{U_{phA}\angle 0^\circ}{Z_A\angle\varphi_A^\circ}`,
+    r`\underline I_1\approx\frac{230.9401\mathopen{\angle}\underline{\quad 0^\circ\,}}{4+j5}`,
+    r`\underline I_1\approx22.53074-j28.16343\ \mathrm A`,
+    r`\overline I_{l2}=\overline I_{phB}=\frac{U_{phB}\angle -120^\circ}{Z_B\angle\varphi_B^\circ}`,
+    r`\underline I_2\approx\frac{230.9401\mathopen{\angle}\underline{\quad -120^\circ\,}}{6+j2}`,
+    r`\underline I_2\approx-27.32051-j24.22650\ \mathrm A`,
+    r`\overline I_{l3}=\overline I_{phC}=\frac{U_{phC}\angle 120^\circ}{Z_C\angle\varphi_C^\circ}`,
+    r`\underline I_3\approx\frac{230.9401\mathopen{\angle}\underline{\quad 120^\circ\,}}{3-j4}`,
+    r`\underline I_3\approx-45.85641+j5.52479\ \mathrm A`,
+    r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,
+    r`\begin{aligned}\underline I_N\approx{}&(22.53074-28.16343i)\\&+(-27.32051-24.22650i)\\&+(-45.85641+5.52479i)\end{aligned}`,
+    r`\underline I_N\approx-50.64617-46.86513i\ \mathrm A`,
+    r`\underline I_N\approx69.00\angle(-137.22^\circ)\ \mathrm A`,
+    r`S\!=\!U_{phA}\cdot I_{phA}^{*}\!+\!U_{phB}\cdot I_{phB}^{*}\!+\!U_{phC}\cdot I_{phC}^{*}`,
+    r`S=U\cdot I^*`,
+    r`(a+jb)^*=a-jb`,
+    r`\underline I_1^*\approx22.53074+j28.16343\ \mathrm A`,
+    r`\begin{aligned}\underline S_1&\approx\frac{230.9401\angle 0^\circ}{1000}\\&\quad\cdot(22.53074+28.16343i)\end{aligned}`,
+    r`\underline S_1\approx(5.20325+j6.50407)\ \mathrm{kVA}`,
+    r`\underline I_2^*\approx-27.32051+j24.22650\ \mathrm A`,
+    r`\begin{aligned}\underline S_2&\approx\frac{230.9401\angle -120^\circ}{1000}\\&\quad\cdot(-27.32051+24.22650i)\end{aligned}`,
+    r`\underline S_2\approx(8+j2.66667)\ \mathrm{kVA}`,
+    r`\underline I_3^*\approx-45.85641-j5.52479\ \mathrm A`,
+    r`\begin{aligned}\underline S_3&\approx\frac{230.9401\angle 120^\circ}{1000}\\&\quad\cdot(-45.85641-5.52479i)\end{aligned}`,
+    r`\underline S_3\approx(6.4-j8.53333)\ \mathrm{kVA}`,
+    r`P\approx5.20325+8+6.4=19.60325\ \mathrm{kW}`,
+    r`\begin{aligned}Q&\approx6.50407+2.66667-8.53333\\&\approx+0.63740\ \mathrm{kvar}\end{aligned}`,
+    r`\underline S_\Sigma\approx(19.60325+j0.63740)\ \mathrm{kVA}`,
+    r`\underline S_\Sigma\approx19.61361\angle1.86231^\circ\ \mathrm{kVA}`,
+    r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
+    r`\mathrm{PF}=\cos\varphi\approx\cos(1.86231^\circ)\approx0.99947`,
+    r`\overline U_N=\frac{\dfrac{U_{phA}}{Z_A}+\dfrac{U_{phB}}{Z_B}+\dfrac{U_{phC}}{Z_C}}{\dfrac1{\overline Z_A}+\dfrac1{\overline Z_B}+\dfrac1{\overline Z_C}}`,
+    r`\begin{aligned}\frac{U_{phA}}{Z_A}+\frac{U_{phB}}{Z_B}+\frac{U_{phC}}{Z_C}\\\approx-50.64617-46.86513i\ \mathrm A\end{aligned}`,
+    r`Y_\Sigma=\frac1{4+5i}+\frac1{6+2i}+\frac1{3-4i}`,
+    r`Y_\Sigma\approx(0.367561-0.011951i)\ \mathrm S`,
+    r`\underline U_N\approx\frac{-50.64617-46.86513i}{\dfrac1{4+5i}+\dfrac1{6+2i}+\dfrac1{3-4i}}`,
+    r`\underline U_N\approx(-133.503-131.844i)\ \mathrm V`,
+    r`\overline I_{l1}=\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}`,
+    r`\underline U_{Z_1}=\overline U_{phA}-\overline U_N`,
+    r`\underline U_{Z_1}\!\approx\!230.9401\!-\!(-133.503\!-\!131.844i)`,
+    r`\underline U_{Z_1}\approx(364.443+131.844i)\ \mathrm V`,
+    r`\underline U_{Z_1}\approx387.56\angle19.89^\circ\ \mathrm V`,
+  ];
+  function starProof(first, last, source, ...parts) {
+    add(starLines.slice(first,last+1).map(tex => [2, tex]), card(book + source,
+      parts.map(([title, why, ...math]) => step(title, why, ...math.map(i => starLines[i]))).join('')));
+  }
+  starProof(0,2,'3 · מתחי מופע בכוכב',
+    ['מזהים את המתח השלוב',
+      'המתח הנתון הוא בין שני מופעים. כל עומס מחובר למופע ולאפס ולכן נדרש המתח הקטן יותר.',0],
+    ['מחלקים בשורש שלוש',
+      'בסדר מופעים חיובי בוחרים את הראשון בזווית אפס. המתח השני מפגר ב־120 מעלות והשלישי מקדים ב־120 מעלות.',1,2]);
+  [
+    'זווית המתח הראשון אפס. ההיגב חיובי ולכן הזרם מפגר אחרי מתח הענף.',
+    'המתח השני בזווית של מינוס 120 מעלות. גם כאן הזרם מפגר אחרי המתח שלו כי ההיגב חיובי.',
+    'המתח השלישי בזווית של 120 מעלות. ההיגב שלילי ולכן הזרם מקדים את מתח הענף.'
+  ].forEach((note,k) => {
+    const i=3+3*k;
+    starProof(i,i+2,'3 · זרם הענף בחיבור כוכב עם מוליך אפס',
+      ['בוחרים את הנוסחה למופע '+(k+1),
+        'זרם הקו שווה לזרם בעומס שבאותו ענף. במונה מופיע מתח המופע ביחס לאפס. האותיות בנוסחאון מייצגות מופעים.',i],
+      ['מציבים את העכבה כולה בסוגריים',
+        note+' המחשבון מקבל את העכבה בצורתה המרוכבת מהטבלה גם ללא המרה לגודל וזווית.',i+1,i+2]);
+  });
+  starProof(12,15,'3 · זרם האפס',
+    ['מגדירים כיוון חזרה למקור',
+      'זרמי שלושת העומסים מגיעים לנקודה המשותפת. לפי חוק הזרמים של קירכהוף סכום הזרמים הוא הזרם היוצא דרך האפס.',12,13],
+    ['מחברים רכיבים בנפרד',
+      'מחברים את החלקים הממשיים ואחר כך את המקדמים של היחידה המדומה. שני הרכיבים שליליים ולכן החץ מכוון שמאלה ולמטה.',14,15]);
+  starProof(16,18,'4 ו־6 · הספק המתקן והספק כל ענף',
+    ['מתחילים מהקשר לעומס לא מאוזן',
+      'בעמ׳ 4 לכל מתח מוצמד הזרם של אותו ענף. בכל אחד משלושת האיברים יש כוכבית על הזרם.',16],
+    ['מזהים את הצמוד',
+      'בעמ׳ 6 מופיעה המכפלה לכל ענף בנפרד. הכוכבית מורה להפוך רק את סימן החלק המדומה של הזרם. כך מתקבל הפרש הזוויות בין המתח לזרם.',17,18]);
+  [
+    'הרכיב המדומה של הזרם הראשון שלילי. בצמוד שלו הרכיב המדומה חיובי.',
+    'משאירים את הרכיב הממשי של הזרם השני שלילי. רק סימן החלק המדומה משתנה.',
+    'בעומס הקיבולי הרכיב המדומה של הזרם חיובי. בצמוד הוא שלילי. גם ההספק התגובתי כאן שלילי.'
+  ].forEach((note,k) => {
+    const i=19+3*k;
+    starProof(i,i+2,'4 ו־6 · הספק ענף '+(k+1),
+      ['מצמידים את הזרם בלבד', note,16,17,i],
+      ['כופלים במתח עם הזווית שלו',
+        'מחלקים את מתח המופע באלף כדי להמיר וולט לקילו־וולט. כפל בצמוד של הזרם באמפר נותן את הספק הענף בקילו־וולט־אמפר.',i+1,i+2]);
+  });
+  starProof(28,31,'4 · ההספק הכולל',
+    ['מפרידים בין הספק פעיל לתגובתי',
+      'מחברים את החלקים הממשיים לקבלת ההספק הפעיל. בסכום התגובתי העומס הקיבולי תורם איבר שלילי. משתמשים בערכים המלאים לפני עיגול.',16,28,29],
+    ['עוברים לגודל וזווית',
+      'במצב מרוכבים ומעלות מקלידים את ההספק הפעיל בתור הרכיב הממשי ואת ההספק התגובתי בתור המקדם של הרכיב המדומה.',30,31]);
+  starProof(32,33,'6 · זווית ההספק המרוכב',
+    ['קוראים את הזווית',
+      'הזווית הצמודה לגודל ההספק זהה לזווית שבתוך הקוסינוס בשבר הראשון. משתמשים בזווית ההספק הכולל.',32,31],
+    ['לוחצים על קוסינוס במצב מעלות',
+      'מקדם ההספק חסר יחידות. ההספק התגובתי חיובי וקטן, לכן המקדם השראתי וקרוב לאחת.',33]);
+  starProof(34,39,'4 · מתח נקודת הכוכב לפי מילמן',
+    ['בוחרים את הנוסחה ללא מוליך אפס',
+      'משוואת הצומת קובעת שסכום הזרמים כעת אפס. בנוסחאון מופיעה ישירות הנוסחה למתח הנקודה הצפה ביחס לאפס המקור.'+star,34],
+    ['מזהים את המונה',
+      'שלושת מתחי המקור מחולקים בעכבות. אלה המנות שחיברנו לפני הנתק. אפשר להציב את הסכום השמור גם כשהזרמים בפועל כבר השתנו.',35],
+    ['מחלקים בסכום המוליכויות',
+      'הקו מעל עכבה מציין גודל מרוכב. שומרים על הסימנים מהטבלה. עוטפים כל עכבה בסוגריים ואז את המכנה כולו. אמפר חלקי סימנס נותן וולט.',36,37,38,39]);
+  starProof(40,44,'4 · המתח על העומס הראשון',
+    ['קוראים את המונה בנוסחת הזרם',
+      'הקצה העליון מחובר למופע הראשון והקצה התחתון מחובר לכוכב הצף. המתח על העומס הוא הפרש הפוטנציאלים במונה. חלוקה בעכבה נדרשת רק למציאת הזרם.',40,41],
+    ['מחסרים את שני רכיבי מתח הכוכב',
+      'הסוגריים שומרים על פעולת החיסור של כל המספר המרוכב. שני רכיביו שליליים ולכן שניהם מתווספים. ממירים לגודל וזווית רק בסוף.',42,43,44]);
 
   add([
     [3, r`I'_z=I_z\cdot C_2\cdot C_3\cdot C_7`],

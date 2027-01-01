@@ -440,15 +440,17 @@ link(a25+1,'min',11,r`I_{k\min}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`,'המקור ה�
 
 const total25=r`S=U_{phA}\cdot I_{phA}^{*}+U_{phB}\cdot I_{phB}^{*}+U_{phC}\cdot I_{phC}^{*}`;
 const angle25=r`\underline S=\frac{P}{\cos\varphi}\angle\varphi=\frac{Q}{\sin\varphi}\angle\varphi`;
-link(a25+2,'phase',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים בשורש שלוש כדי לבודד את מתח המופע.');
-for(const [i,ph,deg] of [[1,'A','0'],[2,'B','-120'],[3,'C','120']]){
- link(a25+2,'i'+i,3,r`\overline I_{l${i}}=\overline I_{ph${ph}}=\frac{U_{ph${ph}}\angle ${deg}^\circ}{Z_${ph}\angle\varphi_${ph}^\circ}`,'המכנה כבר נתון בצורה מלבנית. מקלידים את העכבה בשלמותה בסוגריים.');
-}
-link(a25+2,'why add rect neutral',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'הסימונים A, B, C בנוסחאון מתארים את המופעים 1, 2, 3 ולא את נקודות החיבור באיור.');
-link(a25+2,'b conjugate s1 s2 s3 active reactive',4,total25,'מהדורת פברואר 2026. הכוכבית מעל כל זרם היא צמוד מרוכב.');
-link(a25+2,'theta pf answer',6,angle25,'מכאן מתקבל היחס בין הספק תגובתי לפעיל. מוצאים את הזווית במעלות לפני חישוב הקוסינוס.');
-link(a25+2,'millman reuse divide shift',4,r`\overline U_N=\frac{\dfrac{U_{phA}}{Z_A}+\dfrac{U_{phB}}{Z_B}+\dfrac{U_{phC}}{Z_C}}{\dfrac1{Z_A}+\dfrac1{Z_B}+\dfrac1{Z_C}}`,'המונה הוא סכום זרמים והמכנה סכום מוליכויות מרוכבות. היחס הוא מתח.');
-link(a25+2,'load sub rectV final',4,r`\overline I_{l1}=\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}`,'ביקשו את המתח על העכבה הראשונה, ולכן לוקחים את כל המונה במשוואת הזרם הראשונה.');
+link(a25+2,'phaseLaw phaseKey phaseOp phase book',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים בשורש שלוש כדי לבודד את מתח המופע.');
+link(a25+2,'thirdE',3,r`\begin{gathered}U_{phA}\angle0^\circ\\U_{phB}\angle-120^\circ\\U_{phC}\angle120^\circ\end{gathered}`,'זוויות מתחי המקור מתוך המונים במשוואות זרמי הכוכב, לפי סדר המופעים.');
+link(a25+2,'currentLaw i1',3,r`\overline I_{l1}=\overline I_{phA}=\frac{U_{phA}\angle 0^\circ}{Z_A\angle\varphi_A^\circ}`,'העכבה כבר נתונה בצורה מלבנית. מציבים אותה בשלמותה בסוגריים.');
+link(a25+2,'i2',3,r`\overline I_{l2}=\overline I_{phB}=\frac{U_{phB}\angle -120^\circ}{Z_B\angle\varphi_B^\circ}`,'העכבה כבר נתונה בצורה מלבנית. מציבים אותה בשלמותה בסוגריים.');
+link(a25+2,'i3',3,r`\overline I_{l3}=\overline I_{phC}=\frac{U_{phC}\angle 120^\circ}{Z_C\angle\varphi_C^\circ}`,'העכבה כבר נתונה בצורה מלבנית. מציבים אותה בשלמותה בסוגריים.');
+link(a25+2,'why vectorRule add parts rect residual neutralKey magnitude sense neutral cite page3 answerA checkA kcl balanced',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'הסימונים A, B, C בנוסחאון מתארים את המופעים 1, 2, 3. באיור השאלה אלה גם שמות של נקודות חיבור.');
+link(a25+2,'powerLaw conjugate active qSigns powerWork qAdd offset reactive complex theta bookB',4,r`\begin{gathered}S\!=\!U_{phA}\cdot I_{phA}^{*}\!+\!U_{phB}\cdot I_{phB}^{*}\\{}+U_{phC}\cdot I_{phC}^{*}\end{gathered}`,'נוסחאון פברואר 2026. בכל מכפלה הכוכבית שייכת לזרם בלבד.');
+link(a25+2,'sign1 sign2 sign3 onePower kilo s1 s2 s3',6,r`S=U\cdot I^*`,'הספק מרוכב של ענף אחד. הצמוד הופך את סימן הרכיב המדומה של הזרם.');
+link(a25+2,'bookAngle cosKey pf near answer',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'משתמשים בזווית של ההספק המרוכב הכולל כדי לחשב את הקוסינוס.');
+link(a25+2,'millman fraction denom denInputs ySum identify reuse saved divide shiftKey shift warning reference zero',4,r`\overline U_N=\frac{\dfrac{U_{phA}}{Z_A}+\dfrac{U_{phB}}{Z_B}+\dfrac{U_{phC}}{Z_C}}{\dfrac1{\overline Z_A}+\dfrac1{\overline Z_B}+\dfrac1{\overline Z_C}}`,'מתח הכוכב הצף ביחס לאפס המקור. מציבים מתחי מופע עם זוויות ועכבות מרוכבות.');
+link(a25+2,'across load original sub rectV voltageKey polarV final bookE answerE checkE reason',4,r`\overline I_{l1}=\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}`,'המונה בנוסחת הזרם הוא המתח בין קצות העומס הראשון.');
 
 const thermal25=r`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`;
 const losses25=r`\Delta P_T=\Delta P_{Fe}+\beta^2\Delta P_{CU}`;
