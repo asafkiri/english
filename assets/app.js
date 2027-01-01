@@ -404,7 +404,7 @@
     const article = host.matches('.bank-exercise') ? host : host.querySelector('.bank-exercise');
     const qid = host.dataset.examQuestion || article?.querySelector('[data-study-flags]')?.dataset.studyFlags;
     if (/^2021-spring-b-[1-8]$/.test(qid) || /^2018-summer-a-[1-8]$/.test(qid) || /^2025-(?:spring-[ab](?:-reform)?-[1-9]|summer-a-[1-8])$/.test(qid)) {
-      import('./number-sources.mjs?v=unist2').then(({ attachNumberSources }) => {
+      import('./number-sources.mjs?v=ev3pe').then(({ attachNumberSources }) => {
         if (article.isConnected) attachNumberSources(article, qid);
       }).catch(error => console.warn('Number explanations unavailable', error));
     }
@@ -416,8 +416,8 @@
     const id = article.dataset.examQuestion;
     const n = Number(id.split('-').at(-1));
     const [year, term, season] = id.split('-');
-    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=unist2')).guide(article,n,season,term,Number(year),id);
-    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=unist2');
+    const track = year === '2026' && term === 'spring' && season === 'b' && n === 1 ? networkLesson(article) : await (await import('./podcast/s26/lesson.mjs?v=ev3pe')).guide(article,n,season,term,Number(year),id);
+    const {bookletStep} = await import('./podcast/booklet-steps.mjs?v=ev3pe');
     track.bookletStep = phase => bookletStep(id,phase);
     return track;
   }
@@ -681,7 +681,7 @@
   async function loadLessonQuestion(host) {
     host.innerHTML = '<p class="muted" role="status">טוען את השאלה…</p>';
     try {
-      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=unist2');
+      const { lessonQuestion, prepareExamContent } = await import('./exams.mjs?v=ev3pe');
       const html = await lessonQuestion(host.dataset.examQuestion);
       if (!host.isConnected) return;
       host.innerHTML = html;
@@ -1768,7 +1768,7 @@
   let active = -1;
   let examData = null;
   function loadExamData() {
-    return import('./exams.mjs?v=unist2').then(m => m.examCatalog())
+    return import('./exams.mjs?v=ev3pe').then(m => m.examCatalog())
       .then(data => (examData = data)).catch(() => null);
   }
   async function updateSearch() {
@@ -1948,7 +1948,7 @@
       setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
       setTitle(guides ? 'מערכות הספק לפי נושאים' : 'מאגר שאלות מה״ט');
       app.innerHTML = '<p class="loading" role="status">טוען…</p>';
-      import('./exams.mjs?v=unist2').then(async ({ examPage, prepareExamContent }) => {
+      import('./exams.mjs?v=ev3pe').then(async ({ examPage, prepareExamContent }) => {
         const makePage = guides ? (await import('./guides.mjs')).guidePage : examPage;
         const page = await makePage(parts.slice(1));
         if (hash !== location.hash) return;

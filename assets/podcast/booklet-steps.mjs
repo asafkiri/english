@@ -452,6 +452,8 @@ link(a25+2,'bookAngle cosKey pf near answer',6,r`S=\frac{P}{\cos\varphi}\angle\v
 link(a25+2,'millman fraction denom denInputs ySum identify reuse saved divide shiftKey shift warning reference zero',4,r`\overline U_N=\frac{\dfrac{U_{phA}}{Z_A}+\dfrac{U_{phB}}{Z_B}+\dfrac{U_{phC}}{Z_C}}{\dfrac1{\overline Z_A}+\dfrac1{\overline Z_B}+\dfrac1{\overline Z_C}}`,'מתח הכוכב הצף ביחס לאפס המקור. מציבים מתחי מופע עם זוויות ועכבות מרוכבות.');
 link(a25+2,'across load original sub rectV voltageKey polarV final bookE answerE checkE reason',4,r`\overline I_{l1}=\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}`,'המונה בנוסחת הזרם הוא המתח בין קצות העומס הראשון.');
 
+link(a25+3,'loop unknown',11,r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,'עכבת המופע והמקור מצטרפת לעכבת החזרה. התנגדות גיד ההגנה היא רק חלק מהמסלול.');
+
 const thermal25=r`A=\sqrt{\frac{I_K^2\cdot t}{k^2}}`;
 const losses25=r`\Delta P_T=\Delta P_{Fe}+\beta^2\Delta P_{CU}`;
 link(a25+4,'inductive method first parts second third fourth totals after',6,angle25,'מכפילים את גודל ההספק המדומה בקוסינוס לרכיב הפעיל ובסינוס לרכיב התגובתי.');

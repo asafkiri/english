@@ -129,7 +129,7 @@ for (const [year, paperName, counts, examples] of [
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
   [2025,'summer-b',[16,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
-  [2025,'summer-a',[56,45,10,40,25,35,37,26],
+  [2025,'summer-a',[56,45,19,40,25,35,37,26],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','עוד שניים']],
   [2025,'spring-b',[16,65,27,71,19,13,9,18,20],
     ['תקנה 25(ד)','645 מטר','שיקוף עכבות','חלופת שלושה כבלים','הפרש פוטנציאלים',
@@ -2277,4 +2277,30 @@ test('Summer A 2025 Q2 links full current, conjugate power and floating star for
   assert.match(solution,/תקנה 40\(א\)–\(ג\), עמ׳ 136–137/);
   assert.match(solution,/אין ודאות לניתוק מיידי/);
   assert.match(solution,/עלול לפגוע/);
+});
+
+test('Summer A 2025 Q3 verifies both overload conditions and keeps the PE drop separate from the fault current',()=>{
+  const id='2025-summer-a-3';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-a.json',import.meta.url)))[2];
+  const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(([,v])=>
+    v.replaceAll('&lt;','<').replaceAll('&gt;','>'));
+  assert.equal(rows.length,19);
+  assert.ok(rows.every(t=>formulaHelp(t,id)));
+  assert.equal(rows[0],raw`\begin{gathered}I_b\le I_n\le I'_z\\I_2\le1.45\cdot I'_z\\I'_z=I_z\cdot c\end{gathered}`);
+  assert.match(formulaHelp(rows[0],id),/תקנה 6\(א\).*372–373.*373–374.*טבלה 7.*383.*90\.6.*394/);
+  const c=.91*.85;
+  for (const [i,value,places] of [[2,c,4],[4,63/c,2],[5,73*c,4],[6,87*c,4],
+    [8,1.45*63,2],[9,1.45*87*c,2],[12,10*25,0],[16,50/(10*25),2],[18,10*25*.34,0]]) {
+    assert.ok(rows[i].includes(value.toFixed(places)),rows[i]);
+  }
+  assert.equal(rows[10],raw`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`);
+  assert.match(formulaHelp(rows[10],id),/פברואר 2026, עמ׳ 11.*תקנה 42\(א\)\(2\)/);
+  assert.equal(rows[13],raw`U=I\cdot R`);
+  assert.match(formulaHelp(rows[16],id),/חוק אוהם.*הנחות התרגיל.*582/);
+  assert.match(solution,/תקנה 25\(ד\), עמ׳ 130/);
+  assert.match(solution,/גבול שנניח לתרגיל/);
+  assert.match(solution,/האופיין המתאים ועכבת הלולאה חסרים/);
+  assert.match(solution,/תקנה 40\(א\)–\(ג\), עמ׳ 136–137/);
+  assert.match(solution,/תקנות 34–35, עמ׳ 133–135/);
+  assert.doesNotMatch(solution,/6\.6|0\.303|230\s*וולט/);
 });
