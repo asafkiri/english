@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-a-reform.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[897.135,1047.675,849.642,958.729,907.529,1090.804,1008.373,1064.659,1084.883];
+const durations=[897.135,1047.675,849.642,865.788,907.529,1090.804,1008.373,1064.659,1084.883];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-a-reform-'+n;
  const track=await import('../assets/podcast/r25a/'+name+'.mjs');
@@ -40,6 +40,15 @@ for(const [i,name] of modules.entries()){
   }
   for(const k of bookletKeys())if(k.startsWith(id+'/'))assert.ok(ids.includes(k.slice(id.length+1)),k);
   const lines=[...solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replace(/\\textcolor\{#\w+\}/g,'').replaceAll('&lt;','<').replaceAll('&gt;','>'));
+  if(n===4){
+   const equation=lines[10].replaceAll('\\sqrt{3}','\\sqrt3');
+   assert.match(equation,/^I_\{max\}=\\frac\{P_\{max\}\}.*\\cos\\varphi\}=\\frac\{S_\{max\}\}/);
+   for(const key of ['current','activePower','apparentPower','ibKeys','ib','startLaw','ratedSub','startVA']){
+    const {page,tex}=bookletStep(id,key);
+    assert.equal(page,20,key);
+    assert.equal(tex,equation,key);
+   }
+  }
   for(const [j,[at,key,title,caption,formula,ref,view]] of rows.entries()){
    assert.ok(title&&caption&&at<duration&&(!j||at>rows[j-1][0]),key);
    if(typeof ref==='string')assert.match(ref,/^§?\d+$/,key);

@@ -791,13 +791,6 @@ link(qa2,'offset dc start ratioSetup ratioBefore ratioAfter',11,ia25,'בהצבת
 link(qa2,'tau tauSetup before timeBefore after timeAfter',11,tau,'התדירות הזוויתית ברדיאנים לשנייה.');
 
 const qa3=reformA25+3,qa4=reformA25+4;
-link(qa4,'pf vector law derive inverse qm qe qt s angle assume kw',6,angle25,'בהשוואת הגדלים מקבלים את יחס ההספק העיוור לפעיל. לזווית אפס מחשבים ישירות לפי הסינוס.');
-link(qa4,'current ib rated va',20,current,'מציבים הספק פעיל ומקדם הספק או הספק מדומה. למנוע יחיד משתמשים בנתוני המנוע.');
-link(qa4,'drop zero plug',7,volt25,'שיטת הספקי צרכנים. רק אחרי הצגת שני האיברים מציבים היגב אפס לפי השאלה.');
-link(qa4,'area',6,r`\rho_{Al}=34^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'ההתנגדות הסגולית המתאימה לכבלי אלומיניום.');
-link(qa4,'percent',6,percent25,'מפל המתח ביחס למתח הקווי הנקוב.');
-link(qa4,'qc target sub bank',16,compensation,'הזווית הראשונה של כלל המפעל לפני קיזוז והשנייה לאחר הקיזוז.');
-
 const a6=reformA25+6,a7=reformA25+7,a8=reformA25+8,a9=reformA25+9;
 link(a6,'current isolate s1 two three hv check lv',20,current,'מציבים את המתח הקווי בצד המדובר. כפל בשורש שלוש ובמתח מבודד את גודל ההספק המדומה.');
 link(a6,'complex resolve angle one other verify',6,angle25,'כופלים במכנה המתאים כדי לקבל רכיב פעיל או עיוור.');
@@ -916,6 +909,25 @@ for(const [key,ids] of [
  link(id,'downCap pfCheck newpf',6,powers,'אחרי הקיזוז ההספק הפעיל נשאר קבוע. את זווית ההספק מחשבים מחדש עם ההספק העיוור שנותר.');
  link(id,'motorCurrent ratedSub rated',20,maxI,'מיישמים את הקשר התלת־מופעי על מנוע יחיד בעומס נקוב. מציבים את ההספק החשמלי שלו ואת מקדם ההספק שלו, ללא מקדם התלכדות.');
  link(id,'afterI reduced',20,maxI,'אחרי הקיזוז מציבים את מקדם ההספק החדש. לזרם שהתקבל יש משמעות כל עוד סוללת הקבלים מחוברת ופועלת.');
+}
+
+// Both papers use the same booklet entries. Keep the 97162 cue IDs and
+// scan separate, especially for the generator question in part D.
+for(const [key,ids,why] of [
+ ['pf','pf vector'],
+ ['law','law pGiven qGiven equal ratio derive inverse'],
+ ['sumq','s'],
+ ['full','current activePower apparentPower kilo ibKeys ib'],
+ ['voltage','dropLaw dropA lengths zero plug plugPower'],
+ ['rho','rho'],
+ ['percent','percentLaw'],
+ ['ruleCap','qc active difference capKeys sub'],
+ ['motorCurrent','startLaw ratedSub'],
+ ['full','startVA','השבר הימני קושר את זרם ההתנעה להספק המדומה. כופלים בשורש שלוש ובמתח הקווי.'],
+ ['law','missing','לוקחים את הגודל בשבר הראשון ומבודדים את ההספק הפעיל. דרוש מקדם ההספק בזמן ההתנעה.'],
+]){
+ const {page,tex,detail}=bookletStep('2025-spring-a-4',key);
+ link(qa4,ids,page,tex,why??detail);
 }
 {
  const id='2025-spring-a-5';
