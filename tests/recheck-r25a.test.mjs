@@ -105,12 +105,28 @@ test('97162 spring A Q4 · reveal the demand, cable table, correction and start 
  assert.match(view(865.7,true),/מפסק/);
 });
 
-test('97162 spring A Q5 · complex keys and the separate power contributions',async()=>{
+test('97162 spring A Q5 · gate phasors, powers and each floating-star result on rewind',async()=>{
  const view=await lesson(5);
- reveal(view,[353,382,394],399,/130\.217/);
- reveal(view,[522,532,539,545],549,/40\.6/);
- assert.match(view(522,true),/Q₃ = -4\.80/);
- assert.doesNotMatch(view(522,true),/24\.21|32\.61/);
+ for(const [t,value] of [
+  [174.36,/\bTT\b/],[213.52,/חמישה אוהם/],[276.61,/230\.94/],[385.79,/130\.217/],
+  [399.68,/126\.10/],[410.96,/129\.01/],[424.47,/12\.19/],[452.37,/167\.81/],
+  [483.32,/7\.207/],[491.65,/12\.81/],[497.28,/4\.804/],[509.12,/24\.21/],
+  [513.04,/32\.61/],[522.18,/40\.619/],[536.19,/0\.596/],[543.87,/מקדם הספק מפגר/],
+  [651.04,/אינו מפעיל את הפחת/],
+  [734.92,/0\.453966/],[752.59,/69\.98142/],[783.09,/338\.16/],
+  [789.87,/64\.51/],[794.99,/357\.17/],[799.7,/69\.85/],[801.28,/34\.36/],[802.86,/35\.48/]
+ ])reveal(view,view.times.filter(second=>second<t).reverse(),t,value);
+ assert.match(view(462,true),/עמ׳ 3/);
+ assert.match(view(490,true),/הרכיב הממשי של הזרם נשאר שלילי/);
+ assert.match(view(492,true),/הספק פעיל חיובי/);
+ assert.match(view(498,true),/Q3\s+-4\.8041/);
+ assert.doesNotMatch(view(498,true),/24\.21|32\.61/);
+ reveal(view,[556,568,578,585],587.54,/230\.94/);
+ assert.match(view(600,true),/מחזירים/);
+ assert.match(view(603,true),/פותחים רק את B/);
+ assert.match(view(812,true),/אין זליגה/);
+ assert.match(view(844,true),/מחוץ לה/);
+ assert.match(view(848,true),/אם זרם הדלף/);
 });
 
 test('97162 spring A Q6 · the second transformer follows the three boards',async()=>{

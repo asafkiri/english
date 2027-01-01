@@ -883,11 +883,12 @@ test('97162 spring A Q4 · shared demand, cable limits, compensation and third m
   assert.deepEqual([...solution.matchAll(/data-study-view="([^"]+)"/g)].map(m=>m[1]),['four','before','v1']);
 });
 
-test('90624 spring A Q5 · currents, conjugate products and the star point after opening B', () => {
-  const {cards,resolve}=guideFor('2025-spring-a-5');
-  const reform=guideFor('2025-spring-a-reform-5');
-  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)))[4];
-  const eq=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+test('90624 and 97162 spring A Q5 · currents, conjugate products and the star point after opening B', () => {
+  const guides=['spring-a','spring-a-reform'].map(paper=>{
+    const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)))[4];
+    const eq=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+    return {eq,...guideFor('2025-'+paper+'-5')};
+  });
   const add=([a,b],[c,d])=>[a+c,b+d];
   const div=([a,b],[c,d])=>[(a*c+b*d)/(c*c+d*d),(b*c-a*d)/(c*c+d*d)];
   const sum=items=>items.reduce(add,[0,0]);
@@ -899,7 +900,7 @@ test('90624 spring A Q5 · currents, conjugate products and the star point after
     return [a*c+b*d,b*c-a*d];
   });
   const check=(row,part,id,components,precision)=>{
-    for (const component of components) {
+    for (const {eq,cards,resolve} of guides) for (const component of components) {
       const n=Math.abs(component).toFixed(precision);
       assert.ok(eq[row].includes(n),row+' contains '+n);
       assert.equal(resolve(n,part,{text:eq[row],math:true}),id);
@@ -927,12 +928,17 @@ test('90624 spring A Q5 · currents, conjugate products and the star point after
     check(24+i,4,'v'+i,[Math.hypot(...branch)],2);
     const next=div(branch,z[i]);
     check(27+i,4,'shiftI'+i,next,4);
-    assert.equal(reform.resolve(Math.hypot(...branch).toFixed(2),4),undefined);
     return next;
   });
   assert.ok(Math.hypot(...sum(after))<1e-12);
-  assert.equal(resolve('0',4,{degree:true}),'angles');
-  assert.equal(resolve('0',4),'openB');
+  for(const {resolve,cards} of guides){
+    assert.equal(resolve('0',4,{degree:true}),'angles');
+    assert.equal(resolve('0',4),'openB');
+    assert.equal(resolve('0.5',0,{sourceEarth:true}),'sourceEarth');
+    assert.equal(cards.sourceEarth.crop,'sourceEarth');
+    assert.equal(resolve('0.5',0),'earth');
+    assert.equal(resolve('45.48863',4,{text:'45.48863 + j354.26355'}),'v2');
+  }
 });
 
 test('90624 spring A Q7 separates the three zeroes, line lengths and VT ratios from the reform paper',()=>{

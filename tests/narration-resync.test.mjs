@@ -59,8 +59,8 @@ test('spring A reform Q9 separates constant connection time, energy and reactive
 test('spring A reform keeps the step under discussion on screen until its own substitution',async()=>{
   for (const [n,early,late,pattern] of [
     [1,200.5,349.5,/91\.35/], [1,349.5,357.7,/101\.616/],
-    [2,589.67,589.71,/42\.3/], [5,690,814,/338\.16/],
-    [5,814,821,/64\.51/], [5,821,828,/357\.17/]
+    [2,589.67,589.71,/42\.3/], [5,783.07,783.11,/338\.16/],
+    [5,789.85,789.89,/64\.51/], [5,794.97,795.01,/357\.17/]
   ]){
     const {draw,rows}=await import('../assets/podcast/r25a/q'+n+'.mjs');
     const scene=at=>draw(rows[locate(rows,at)][1],60,['scan.webp']);

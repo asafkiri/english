@@ -14,7 +14,7 @@ import { summerA24Proofs } from './formula-summer-a-2024.mjs?v=demand3';
 import { summerAR24Proofs } from './formula-summer-a-reform-2024.mjs?v=reform24a';
 import { summerB24Proofs } from './formula-summer-b-2024.mjs?v=s24b9';
 import { summerB24ReformProofs } from './formula-summer-b-reform-2024.mjs?v=r24b1';
-import { springA25ReformProofs } from './formula-spring-a-reform-2025.mjs?v=plant4';
+import { springA25ReformProofs } from './formula-spring-a-reform-2025.mjs?v=rstar5';
 import { springA25Proofs } from './formula-spring-a-2025.mjs?v=solar9';
 import { summerB26Proofs } from './formula-summer-b-2026.mjs?v=exam26fix';
 import { summerA26Proofs } from './formula-summer-a-2026.mjs?v=exam26fix';
@@ -111,9 +111,9 @@ const summerA26 = summerA26Proofs({key, book, rules, card, step, phase, current,
 const summerB26 = summerB26Proofs({key, book, rules, card, step, phase, current, percent, more, voltageDrop});
 const springA25 = springA25Proofs({key, book, rules, card, step, phase, current, percent, more, voltageDrop});
 const springA25Reform = springA25ReformProofs({key, book, rules, card, step, phase, current, percent, more, voltageDrop});
-// Only Q3 has these exact same equations, data and switch states on the
-// two page-4 scans. The paper ID and scan-specific crops stay independent.
-springA25Reform.set('2025-spring-a-reform-3', springA25.get('2025-spring-a-3'));
+// The two editions have identical data and diagrams on pages 4 and 6.
+// Share only those formula explanations. Crops and recordings use the exam ID.
+for (const n of [3,5]) springA25Reform.set('2025-spring-a-reform-'+n, springA25.get('2025-spring-a-'+n));
 const springB21 = springB21Proofs({key, card, step});
 const summerA18 = summerA18Proofs({key, card, step});
 const springA22 = springA22Proofs({key, book, rules, card, step});
