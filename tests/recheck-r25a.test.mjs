@@ -178,6 +178,33 @@ test('97162 spring A Q7 · withhold each result including the residual and the V
  }
 });
 
+test('97162 spring A Q8 · time the light, cable, burial depth and fifth lamp on play and rewind',async()=>{
+ const view=await lesson(8);
+ for(const [t,value] of [
+  [152,/2(?:\\pi|π)/],[192,/795\.77/],[204.56,/3,?183\.09|3,?183\.10/],
+  [279.65,/6\.3078|6\.31/],[367,/1\.58/],[385.9,/57\.75/],[411.25,/0\.53351/],[414.65,/0\.15185/],
+  [434.31,/12\.14|12\.15/],[445.17,/15\.19/],
+  [518.28,/\b50\s*(?:W|ואט|\\ \\mathrm W)/],[538.8,/\b200\s*(?:W|ואט|\\ \\mathrm W)/],
+  [565.46,/\b100\s*(?:m\b|מטר|\\ \\mathrm m)/],[598.47,/4\.60/],[698.28,/0\.6518|0\.652/],
+  [709.18,/0\.693/],[732,/1\.5\s*(?:mm|ממ״ר|\\ \\mathrm\{mm)/],[785.8,/0\.86956|0\.87/],
+  [790.82,/\b6\s*(?:A|אמפר|\\ \\mathrm A)/],[793.68,/\b10\s*(?:A|אמפר|\\ \\mathrm A)/],
+  [806.83,/\b20\s*(?:A|אמפר|\\ \\mathrm A)/],[828.1,/17\.4/],[832.12,/25\.23/],
+  [846.33,/0\.86913/],[922.6,/\b40\s*(?:cm|ס״מ|\\ \\mathrm\{cm)/],
+  [976.59,/\b20\s*(?:lx|לוקס|\\,\\mathrm\{lx)/],[985.8,/\b100\s*(?:lx|לוקס|\\,\\mathrm\{lx)/]
+ ])reveal(view,view.times.filter(second=>second<t).reverse(),t,value);
+ for(const paused of [false,true]){
+  assert.match(view(79.3,paused),/אלכסונים שווים/);
+  assert.match(view(237.9,paused),/cos0\^\\circ/);
+  assert.match(view(294,paused),/ממוצעת/);
+  assert.match(view(367,paused),/1\.584786.*6\.307831.*1\.585331/);
+  assert.match(view(502.2,paused),/במונה שטף אור בלומן.*במכנה ההספק החשמלי בוואט/);
+  assert.match(view(768,paused),/מקדם ההספק.*אינו נתון/);
+  assert.match(view(785.8,paused),/0\.869565/);
+  assert.match(view(905.8,paused),/ראש הצינור/);
+  assert.match(view(1002,paused),/ארבע נורות.*ריבוע/);
+ }
+});
+
 test('97162 spring A Q9 · symbolic triangle, solar generation and the utility power factor',async()=>{
  const view=await lesson(9);
  reveal(view,[185,210,231,284],289,/250/);

@@ -38,7 +38,13 @@ test('97162 spring 2025 A Q8 separates the vertical ray, oblique beam and single
  const h=Math.sqrt((4*5000)/(2*Math.PI*80));
  const edge=80*Math.cos(Math.atan2(10,h))**3;
  assert.equal(edge.toFixed(2),'12.15');
- assert.ok(scene(field,455).svg.includes(edge.toFixed(2)+' lx'));
- assert.equal(scene(field,476).id,'noRepeat');
- assert.equal(scene(field,483).id,'c');
+ assert.doesNotMatch(scene(field,434.3).svg,/12\.15/);
+ assert.ok(scene(field,434.31).svg.includes(edge.toFixed(2)+' lx'));
+ assert.ok(scene(field,452).svg.includes(edge.toFixed(2)+' lx'));
+ assert.equal(scene(field,455).id,'once');
+ assert.equal(scene(field,465).id,'c');
+ assert.match(scene(field,517).svg,/\? W/);
+ assert.match(scene(field,519).svg,/50 W/);
+ assert.doesNotMatch(scene(field,538).svg,/200 W/);
+ assert.match(scene(field,539).svg,/200 W/);
 });

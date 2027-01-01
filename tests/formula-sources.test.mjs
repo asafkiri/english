@@ -115,7 +115,7 @@ for (const [year, paperName, counts, examples] of [
     ['האלקטרודה','תקנה 8(א)','צמוד הזרם','המקשר','זמן ניצול השיא','השורש השלילי','מתח תבנין','חוצה הזווית','החזקה השלישית']],
   [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
-  [2025,'spring-a-reform',[27,63,33,45,30,57,40,34,27],
+  [2025,'spring-a-reform',[27,63,33,45,30,57,40,56,27],
     ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מתח נקודת הכוכב','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
   [2025,'spring-a',[12,49,33,35,30,45,40,56,54],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
@@ -2081,9 +2081,10 @@ for (const reform of [false,true]) test((reform?'97162':'90624')+' spring A Q7 d
   }
 });
 
-test('90624 Spring A Q8 starts each calculation with its booklet row and checks both overload limits',()=>{
-  const id='2025-spring-a-8';
-  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a.json',import.meta.url)))[7];
+for (const reform of [false,true]) test((reform?'97162':'90624')+' Spring A Q8 starts each calculation with its booklet row and checks both overload limits',()=>{
+  const paper=reform?'spring-a-reform':'spring-a';
+  const id='2025-'+paper+'-8';
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)))[7];
   const rows=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1].replaceAll('&lt;','<'));
   assert.equal(rows.length,56);
   for(const [i,page,line] of [
@@ -2110,6 +2111,22 @@ test('90624 Spring A Q8 starts each calculation with its booklet row and checks 
   assert.equal(rows[45],raw`I_n\le10\ \mathrm A`);
   assert.ok(rows[47].includes(raw`0.87\le6\le17.4`));
   assert.ok(rows[48].includes(raw`8.70\le25.23`));
+  for (const i of [12,25,37]) {
+    const proof=formulaHelp(rows[i],id);
+    assert.match(proof,reform?/97162/:/90624/);
+    assert.doesNotMatch(proof,reform?/90624|רדיוס/:/97162|אלכסון/);
+  }
+  assert.match(formulaHelp(rows[25],id),reform?/חצי אלכסון/:/רדיוס/);
+  if(reform){
+    const storedHeight=Math.sqrt(4*5000/(2*Math.PI*80));
+    const angle=Math.atan(10/storedHeight)*180/Math.PI;
+    assert.ok(rows[18].includes(angle.toFixed(6)));
+    assert.ok(rows[19].includes((80*Math.cos(angle*Math.PI/180)**3).toFixed(5)));
+    assert.doesNotMatch(solution,/90624|רדיוס/);
+  }
+  const plan=solution.split('data-study-view="feed"')[1].split('</figure>')[0];
+  assert.match(plan,reform?/M229 52L340 163L229 274L118 163Z/:/r="111"/);
+  assert.match(plan,reform?/האלכסונים שווים/:/רדיוס/);
   assert.equal((solution.match(/data-court8/g)||[]).length,6);
   assert.equal((solution.match(/class="worked-part"/g)||[]).length,5);
 });

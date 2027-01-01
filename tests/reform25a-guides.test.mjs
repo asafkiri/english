@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-a-reform.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[897.135,1047.675,849.642,865.788,853.137,1022.848,907.157,1064.659,1084.883];
+const durations=[897.135,1047.675,849.642,865.788,853.137,1022.848,907.157,1002.071,1084.883];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-a-reform-'+n;
  const track=await import('../assets/podcast/r25a/'+name+'.mjs');
@@ -89,6 +89,31 @@ for(const [i,name] of modules.entries()){
    assert.equal(source('difference').page,3);
    for(const key of ['middle','cross','primary','reading','ask','answer'])
     assert.equal(rows.find(r=>r[1]===key)[6],'vt');
+  }
+  if(n===8){
+   assert.equal(catalog.examLessons.find(x=>x.id===id).revision,2);
+   assert.equal(lines.length,56);
+   assert.ok(rows.length>=250);
+   const source=key=>bookletStep(id,key);
+   for(const [key,index,page] of [['intensity',0,19],['ep',5,19],['epB',16,19],['effEq',21,19],
+      ['pct',26,6],['terms',28,7],['reactEq',29,7],['areaEq',32,7],['current',43,3],
+      ['totalDrop',49,7],['again',50,7]]){
+    assert.equal(source(key).page,page,key);
+    assert.equal(source(key).tex,lines[index],key);
+   }
+   assert.match(source('ep').tex,/\(\\cos\\alpha\)\^3\}\{h\^2\}/);
+   assert.match(source('current').tex,/P_\{ph\}.*cos\\varphi.*S_\{ph\}.*Z_\{ph\}/);
+   assert.match(source('areaEq').tex,/200\\cdot\\rho.*U_n\^2.*\\sum.*P_i\\cdot l_i/);
+   assert.match(lines[34],/1\/58/);
+   assert.match(lines[45],/I_n\\le10/);
+   for(const [key,page] of [['min',180],['capOnly',374],['method',400],['base',387],
+      ['tempValue',381],['thermal',381],['road',231],['depth',230]])
+    assert.ok(rows.find(r=>r[1]===key)[5].detail.includes('עמ׳ '+page),key);
+   const diagonal=t=>draw('equal',t,['scan.webp']);
+   assert.match(diagonal(0),/חצאי אלכסונים/);
+   assert.notEqual(diagonal(0),diagonal(2));
+   for(const key of ['point','equal','average','summary'])
+    assert.doesNotMatch(draw(key,60,['scan.webp']),/רדיוס/);
   }
   for(const [j,[at,key,title,caption,formula,ref,view]] of rows.entries()){
    assert.ok(title&&caption&&at<duration&&(!j||at>rows[j-1][0]),key);
