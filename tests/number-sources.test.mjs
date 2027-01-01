@@ -969,3 +969,52 @@ test('90624 Spring A Q9 retains unrounded energy and explains the whole day with
   assert.equal(reform.resolve('0.7746',4),'solar');
   assert.equal(reform.resolve('0.8161',4),undefined);
 });
+
+test('97162 spring A Q2 sizes the reactor, separates both Q1 directions and normalizes the decay', () => {
+  const [,q] = JSON.parse(readFileSync(new URL('../content/exams/2025/spring-a-reform.json',import.meta.url)));
+  const {cards,resolve} = guideFor('2025-spring-a-reform-2');
+  const parts = q.solution.split('<details class="worked-part">').slice(1);
+  const rows = parts.flatMap(part => [...part.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]));
+  assert.equal(q.page,3);
+  assert.equal(parts.length,5);
+  assert.equal(rows.length,63);
+  assert.match(parts[0],/המחזורי, RMS.*פסגת הרכיב המחזורי.*הרכיב הלא־מחזורי/);
+  assert.match(parts[3],/שני השנאים מחוברים.*עכבת הענף הנגדי.*38\.565/s);
+  assert.match(parts[4],/הערך ההתחלתי תלוי.*הדעיכה היחסית איטית יותר/);
+  for (const [id,p] of Object.entries({sn:6,xg:12,ia:11,peak:13,reflect:13,zt:12,rt:12,xt:12,inductance:22,split:3,time:11})) {
+    assert.ok(cards[id].source.includes('פברואר 2026, עמ׳ '+p),id);
+  }
+  assert.equal(resolve('50',2),'frequency');
+  assert.equal(resolve('50',3),'breaker');
+  assert.equal(resolve('50',4,{after:' ms'}),'retained');
+  const {sqrt,hypot,PI,exp} = Math;
+  const xa = 11*6.9**2/(100*(3/.8))/2;
+  const a = 1.1*6.9/(sqrt(3)*xa);
+  const xg = xa*(400/6900)**2*1000;
+  const zt = .08*400**2/3500, r = 23*400**2/3500**2;
+  const xt = sqrt(zt**2-r**2), xb = xt+xg, e = 1.1*400/sqrt(3);
+  const current = xl => e/hypot(r,xb+xl);
+  const x = sqrt((e/15)**2-r**2), xl = x-xb;
+  const micro = xl*1000/(2*PI*50);
+  assert.ok(current(10.94149)>15 && current(10.9415)<15);
+  assert.ok(current(34.82*2*PI*50/1000)>15 && current(34.83*2*PI*50/1000)<15);
+  // Solve for the common terminal voltage via admittances, independently of the displayed current divider.
+  const z1 = hypot(r,xt+xl);
+  const g = r/z1**2+r/zt**2, b = -(xt+xl)/z1**2-xt/zt**2;
+  const terminal = e/hypot(1-xg*b,xg*g);
+  const i1 = terminal/z1, i2 = terminal/zt;
+  assert.ok(i1<i2 && i2>38.56 && i2<38.565);
+  const ms = reactance => reactance*1000/(2*PI*50*r);
+  for (const [i,n,d,key] of [
+    [8,a,5,'ia'],[10,sqrt(2)*a,3,'peak'],[15,2*sqrt(2)*a,2,'peak'],
+    [28,current(0),2,'ib'],[30,e/15,5,'req440'],[34,xl,8,'coil440'],[37,micro,5,'inductance'],
+    [38,current(35*2*PI*50/1000),2,'limitCheck'],[47,terminal*hypot(g,b),5,'eq'],
+    [51,i2,5,'split'],[54,i1,5,'split'],[59,ms(xb),1,'time'],[60,ms(x),1,'time'],
+    [62,exp(-50/ms(xb)),3,'retained'],[62,exp(-50/ms(x)),3,'retained']
+  ]) {
+    const value = n.toFixed(d);
+    assert.ok(rows[i].includes(value),i+' / '+value);
+    assert.equal(resolve(value,i<16?0:i<29?1:i<39?2:i<56?3:4),key);
+    assert.ok(cards[key].lines.some(l=>l.includes(value)),key+' / '+value);
+  }
+});
