@@ -751,20 +751,6 @@ link(regular25+9,'share',21,r`S_1=\frac{S_T}{\frac{S_{1n}}{U_{K1\%}}+\frac{S_{2n
 
 // Spring A 2025 · 97162. Keep each original beside the corresponding substitution.
 const reformA25='2025-spring-a-reform-';
-const starPower=r`\begin{aligned}\overline S_\Sigma={}&(U_{phA}\angle0^\circ)\cdot\overline I_{phA}^{\,*}\\&+(U_{phB}\angle{-120^\circ})\cdot\overline I_{phB}^{\,*}\\&+(U_{phC}\angle120^\circ)\cdot\overline I_{phC}^{\,*}\end{aligned}`;
-const shift25=r`\overline U_N=\dfrac{\dfrac{\overline U_{phA}}{\overline Z_A}+\dfrac{\overline U_{phB}}{\overline Z_B}+\dfrac{\overline U_{phC}}{\overline Z_C}}{\dfrac{1}{\overline Z_A}+\dfrac{1}{\overline Z_B}+\dfrac{1}{\overline Z_C}}`;
-link(reformA25+5,'phase fixed still',3,phase25,'בכוכב עם אפס מחובר, כל ענף מוזן במתח מופע.');
-for (const [i,cues] of ['one','two mode type','three'].entries()){
- const s='ABC'[i],angle=['0','-120','120'][i];
- link(reformA25+5,cues,3,r`\overline I_{l`+(i+1)+r`}=\overline I_{ph`+s+r`}=\frac{U_{ph`+s+r`}\angle `+angle+r`^\circ}{Z_`+s+r`\angle\varphi_`+s+r`^\circ}`,'במכנה מופיעה העכבה כולה עם זוויתה. בשאלה היא נתונה באמצעות רכיב ממשי ומדומה.');
-}
-link(reformA25+5,'addition rect',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'סכום מרוכב בכיוון החזרה דרך האפס.');
-link(reformA25+5,'powerlaw totals',3,starPower,'הכוכבית מסמנת צמוד מרוכב של זרם הענף. כל מתח מוכפל בצמוד של הזרם שלו.');
-link(reformA25+5,'conj real cap',6,r`\overline S=\overline U\cdot\overline I^{\,*}`,'חוזרים על מכפלה זו בכל אחד משלושת האיברים שבעמ׳ 3.');
-link(reformA25+5,'pf',6,angle25,'לוקחים גודל ומבודדים את הקוסינוס. את אופי העומס קובעים לפי סימן ההספק העיוור.');
-link(reformA25+5,'millman numerator denominator reuse siemens displace',4,shift25,'מתחי המופע הם מתחי המקור. האותיות A, B, C מקבילות למספרי העומסים 1, 2, 3.');
-link(reformA25+5,'subtract check',4,r`\begin{gathered}\overline I_{l1}=\overline I_{phA}=\frac{\overline U_{phA}-\overline U_N}{\overline Z_A}\\\overline I_{l2}=\overline I_{phB}=\frac{\overline U_{phB}-\overline U_N}{\overline Z_B}\\\overline I_{l3}=\overline I_{phC}=\frac{\overline U_{phC}-\overline U_N}{\overline Z_C}\end{gathered}`,'המונה בכל שורה הוא המתח החדש על העומס. לחישוב הזרם מחלקים אותו בעכבה המתאימה.');
-
 link(reformA25+1,'ground z ineq isolate substitute bound reverse double half',11,earth25,'בוחנים את גודל הזרם בלולאה ומבודדים את העכבה המרבית.');
 link(reformA25+1,'min minEarth reduced lowInput low',11,r`I_{k\min}=\frac{0.9\cdot U_{ph}}{Z_L+Z_N}`,'מקור למקדם בלבד. במערכת שבשאלה מסלול החזרה הוא דרך ההגנה והאיפוס.');
 link(reformA25+1,'energy month months year',20,r`W_{ya}=\sum P_i\cdot t_i`,'כל מכפלה נותנת אנרגיה. בטבלה כבר נתונה אנרגיה לחודש.');
@@ -945,6 +931,19 @@ for(const [key,ids,why] of [
  for(const [i,cues] of ['firstV v1 newAmps','secondV v2 secondI','thirdV v3 thirdI'].entries())
   link(id,cues,4,floated[i],'במונה מקבלים את המתח בין הדקי העומס. מתח המופע ומתח ההזזה נמדדים ביחס לאפס המקור. מחלקים בעכבת הענף לקבלת הזרם החדש.');
  link(id,'subtract prove',4,r`\begin{gathered}`+floated.join(r`\\`)+r`\end{gathered}`,'בכל ענף מציבים את מתח המקור המתאים ומחסרים את אותו מתח הזזה. קוראים את המונה למתח ואת השבר כולו לזרם.');
+}
+// Same three impedances and equations, separate recording and scan for 97162.
+for(const [source,ids] of [
+ ['lineLaw','lineLaw isolate phaseIn phase both sameIn still'],
+ ['one','one topA bottomA'],['two','two degreesB bottomB example fraction top exit arg minus bottom eng input'],
+ ['three','degreesC three topC bottomC'],['sum','currents addition add rect direction signs review return'],
+ ['sourceS','powerlaw sumPower pa pb cap preSum totals reactiveTotal'],
+ ['conjugate','conjugate size apparentPower isolatePF dividePF pf'],
+ ['millman','millman lineM numerator termA termB termC denominator admittance recognize reuse valueM prepareY invert1 invert2 invert3 sumY divide displace'],
+ ['subtract','subtract'],['firstV','firstV v1 newAmps'],['secondV','secondV v2 secondI'],['thirdV','thirdV v3 thirdI']
+]){
+ const {page,tex,detail}=bookletStep('2025-spring-a-5',source);
+ link(reformA25+5,ids,page,tex,detail);
 }
 // 90624 · Spring A, Q6. Keep the basic load model and the additional
 // transformer-loss calculation separate, including when seeking directly.

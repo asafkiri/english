@@ -115,8 +115,8 @@ for (const [year, paperName, counts, examples] of [
     ['האלקטרודה','תקנה 8(א)','צמוד הזרם','המקשר','זמן ניצול השיא','השורש השלילי','מתח תבנין','חוצה הזווית','החזקה השלישית']],
   [2024,'summer-b-reform',[11,17,16,37,15,19,21,13,10],
     ['האפס','שנאי','הגדלים','תנאי ההתחלה','אנרגיה תגובתית','שנאי','מרחק','קיבולי','סולל']],
-  [2025,'spring-a-reform',[27,63,33,45,37,65,29,34,27],
-    ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מילמן','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
+  [2025,'spring-a-reform',[27,63,33,45,30,65,29,34,27],
+    ['אופיין C','קבוע הזמן','מפל מתח','מקדם ההספק בזמן ההתנעה','מתח נקודת הכוכב','ריבוע הזרם','גבול המדידה','אלכסון','06:00']],
   [2025,'spring-a',[12,49,33,35,30,45,40,56,54],
     ['אופיין C','המקור המשותף','מפל מתח','תקנה 8(א)','צמוד הזרם','12.6','גבול המדידה','גובה','סוללה קבועה']],
   [2026,'summer-b',[75,54,143,118,91,82,11,14],
@@ -383,6 +383,27 @@ test('summer 2024 B reform uses maximum RMS once for both shock peak and instant
   assert.ok(peak.includes((Math.SQRT2*1.2*ik).toFixed(9)));
   assert.match(peak,/תרומת המנוע/);
   assert.equal(formulaHelp(formula,'2024-summer-b-4'),'');
+});
+
+test('spring A 2025 Q5 uses the same complete star equations on both page-six diagrams',()=>{
+  const solutions=['spring-a','spring-a-reform'].map(paper=>{
+    const [,,,,q]=JSON.parse(readFileSync(new URL('../content/exams/2025/'+paper+'.json',import.meta.url)));
+    const rows=[...q.solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+    const proofs=rows.map(tex=>formulaHelp(tex,'2025-'+paper+'-5'));
+    return {rows,proofs};
+  });
+  const [{rows,proofs},other]=solutions;
+  assert.deepEqual(other.rows,rows);
+  assert.deepEqual(other.proofs,proofs);
+  assert.match(proofs[0],/תקנה 49.*141.*תקנה 42/);
+  assert.match(rows[2],/U_\{line\}=\\sqrt3\\cdot U_\{ph\}/);
+  assert.match(rows[3],/I_\{phA\}.*I_\{phB\}.*I_\{phC\}/);
+  assert.match(rows[7],/I_N.*I_\{phA\}.*I_\{phB\}.*I_\{phC\}/);
+  assert.match(rows[10],/I_\{phA\}\^\*.*I_\{phB\}\^\*.*I_\{phC\}\^\*.*S=U\\cdot I\^\*/);
+  assert.match(rows[16],/\\frac\{P\}\{\\cos\\varphi\}.*\\frac\{Q\}\{\\sin\\varphi\}/);
+  assert.match(rows[19],/I'_1.*I'_2.*I'_3.*I'_N/);
+  assert.match(proofs[19],/116.*עמ׳ 4/);
+  assert.match(rows[20],/U_\{phA\}.*U_\{phB\}.*U_\{phC\}.*Z_A.*Z_B.*Z_C/);
 });
 
 test('spring 2025 A reform keeps generator starting power conditional and does not reuse the regular starting scenario',()=>{

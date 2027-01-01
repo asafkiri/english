@@ -10,7 +10,7 @@ const bank=JSON.parse(read('content/exams/2025/spring-a-reform.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=Array.from({length:9},(_,i)=>"q"+(i+1));
-const durations=[897.135,1047.675,849.642,865.788,907.529,1090.804,1008.373,1064.659,1084.883];
+const durations=[897.135,1047.675,849.642,865.788,853.137,1090.804,1008.373,1064.659,1084.883];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-spring-a-reform-'+n;
  const track=await import('../assets/podcast/r25a/'+name+'.mjs');
@@ -48,6 +48,17 @@ for(const [i,name] of modules.entries()){
     assert.equal(page,20,key);
     assert.equal(tex,equation,key);
    }
+  }
+  if(n===5){
+   const source=bookletStep(id,'powerlaw');
+   assert.equal(source.page,3);
+   assert.match(source.tex,/I_\{phA\}\^\*.*I_\{phB\}\^\*.*I_\{phC\}\^\*/);
+   for(const k of ['sumPower','pa','pb','cap','totals','reactiveTotal'])
+    assert.deepEqual(bookletStep(id,k),source);
+   assert.equal(bookletStep(id,'conjugate').page,6);
+   assert.match(bookletStep(id,'conjugate').tex,/S=U\\cdot I\^\*/);
+   assert.equal(bookletStep(id,'millman').page,4);
+   assert.equal(bookletStep(id,'v3').page,4);
   }
   for(const [j,[at,key,title,caption,formula,ref,view]] of rows.entries()){
    assert.ok(title&&caption&&at<duration&&(!j||at>rows[j-1][0]),key);
