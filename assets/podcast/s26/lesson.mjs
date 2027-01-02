@@ -127,6 +127,7 @@ export function questionModule(n,season,term,year,id){
   id==='2025-summer-a-8'?'../s25a/court.mjs?v=court8live':
   summer25A?'../s25a/'+['workshop','star','charging','transformers','tie','motors','core','court'][n-1]+'.mjs?v=pages1':
   id==='2025-summer-b-1'?'../s25b/barn.mjs?v=barn1farm':
+  id==='2025-summer-b-2'?'../s25b/neutral.mjs?v=neutral2loop':
   id==='2025-summer-b-6'?'../s25b/short.mjs?v=q6direct':
   summer25?'../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=audio3':'./'+name+'.mjs?v=audio3';
 }

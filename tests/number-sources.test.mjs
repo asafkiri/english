@@ -1335,3 +1335,87 @@ test('summer B 2025 Q1 resolves duplicate values by circuit, units and fault mod
     }
   }
 });
+
+test('Summer B 2025 Q2 traces each demand group and the neutral settings to one building without premature rounding',()=>{
+  const {cards,resolve,number,reform}=guideFor('2025-summer-b-2');
+  const [scan]=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[1].original;
+  assert.equal(number,2);
+  assert.equal(reform,false);
+  const seen=new Set();
+  function visit(id,trail=[]) {
+    assert.ok(!trail.includes(id),[...trail,id].join(' → '));
+    if(seen.has(id))return;
+    const card=cards[id];
+    assert.ok(card?.source && card.label && card.why,id);
+    if(card.crop){
+      assert.equal(card.source,'השאלה המקורית · עמ׳ '+scan.page);
+      const [x,y,w,h]=card.crop;
+      assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*scan.height/scan.width,id);
+    }
+    for(const link of card.links)visit(link,[...trail,id]);
+    seen.add(id);
+  }
+  for(const id of Object.keys(cards))visit(id);
+  for(const id of ['feed','supply','factor','boiler','oven','washer','ac','charger','sockets','lamps','firstK','secondK','main','cut','sourceRod','localRod','loop'])assert.ok(cards[id].crop,id);
+  assert.deepEqual(cards.first.links,['firstK','installed']);
+  assert.deepEqual(cards.second.links,['secondK','charger','sockets']);
+  assert.deepEqual(cards.total.links,['first','second','light']);
+  assert.deepEqual(cards.setting.links,['common','base']);
+  assert.match(cards.base.why,/דוגמה/);
+  assert.match(cards.current.lines[0],/Pₚₕ.*cosφ.*Sₚₕ.*Uₚₕ.*Zₚₕ/);
+  assert.match(cards.current.source,/פברואר 2026, עמ׳ 3/);
+  const first=.3*(2.5+3+2+1.5), second=.2*(11+15), light=10*.1;
+  const p=(first+second+light)*1000, i=p/(230*.95), u=400/Math.sqrt(3);
+  const real=i+i*Math.cos(-2*Math.PI/3), imag=i*Math.sin(-2*Math.PI/3);
+  const common=Math.hypot(real,imag);
+  for(const [value,places,part,id] of [
+    [first,1,0,'first'],[second,1,0,'second'],[p/1000,1,0,'total'],[p,0,0,'watts'],
+    [u,2,0,'exact'],[i,4,0,'current'],[i,2,0,'branch'],[p/(u*.95),2,0,'other'],
+    [common,2,1,'common'],[common/50,5,1,'setting'],[common/50*100,1,1,'setting'],
+    [Math.ceil(common),0,1,'choice'],[i+i,2,1,'same'],[230/7,2,3,'fault'],[230/7/10,3,3,'limit']
+  ]){
+    const n=value.toFixed(places);
+    assert.equal(resolve(n,part),id,n);
+    assert.ok(cards[id].lines.some(line=>line.includes(n)),n);
+  }
+  assert.equal((Math.atan2(imag,real)*180/Math.PI).toFixed(0),'-60');
+  assert.match(cards.common.lines.at(-1),/−60°/);
+});
+
+test('Summer B 2025 Q2 distinguishes every zero, repeated table entry, electrode, protection limit and unit',()=>{
+  const {cards,resolve}=guideFor('2025-summer-b-2');
+  const math=(text,degree=false)=>({math:true,text,degree});
+  const vectors='40.7323∠0°+40.7323∠(−120°)+0';
+  const open='0 × Z_A = 230∠0° − U_N';
+  for(const [n,p,id,context] of [
+    ['0.3',0,'firstK'],['2.5',0,'boiler'],['3',0,'oven'],['3',0,'root',{root:true}],
+    ['2',0,'washer'],['1.5',0,'ac'],['9',0,'installed'],['0.2',0,'secondK'],
+    ['1',0,'secondUnits',math('1 × 11 + 15 × 1')],['11',0,'charger'],['15',0,'sockets'],['26',0,'second'],
+    ['1',0,'light',math('1 × (10 × 0.1)')],['1',0,'light',math('2.7 + 5.2 + 1')],
+    ['0.1',0,'lamps'],['10',0,'lamps'],['0.95',0,'factor'],['400',0,'supply'],['230',0,'phase'],
+    ['0',0,'branch'],['0',1,'angles',math(vectors,true)],['0',1,'common',math(vectors)],
+    ['0',1,'same',math('(40.7323∠0°+40.7323∠0°)+0+0',true)],['120',1,'angles'],
+    ['50',1,'base'],['100',1,'setting'],['50',1,'steps',{after:'%'}],['1.45',1,'thermal'],
+    ['0',2,'noFlow',math(open)],['0',2,'reference',math(open,true)],['230',2,'floating'],
+    ['7',3,'loop'],['0',3,'loop',math('Z_L+Z_E=7∠0°',true)],
+    ['0',3,'faultAngles',math('230∠0° ÷ 7∠0°',true)],['0',3,'faultAngles',math('0° − 0°',true)],
+    ['5',3,'system',{text:'הארקת השיטה עד 5 אוהם'}],['5',3,'local',{text:'אלקטרודה מקומית ב־TT'}],
+    ['5',3,'time',{after:' שניות'}],['20',3,'exception'],['50',3,'base',{after:' אמפר'}],
+    ['50',3,'touch',{after:' וולט'}],['24',3,'touch'],['10',3,'ten'],['23',3,'limit'],
+    ['30',3,'sole',{text:'לפחות 30 מיליאמפר'}],['30',3,'home'],['0.030',3,'home'],['0.30',3,'test']
+  ]) assert.equal(resolve(n,p,context),id,n+' in part '+p+' '+(context?.text||''));
+  assert.equal(resolve('40',3),undefined);
+  assert.match(cards.loop.label,/7 ∠ 0° Ω/);
+  assert.match(cards.fault.lines[0],/Uₚₕ ÷ \(Zʟ \+ Zᴇ\)/);
+  assert.match(cards.fault.source,/עמ׳ 11/);
+  assert.match(cards.noFlow.source,/עמ׳ 4/);
+  assert.match(cards.system.source,/21\(א\).*127/);
+  assert.match(cards.local.source,/49.*141/);
+  assert.match(cards.time.source,/42\(א\).*137/);
+  assert.match(cards.limit.source,/70.*146–147/);
+  assert.match(cards.home.source,/29\(ד\).*211/);
+  assert.match(cards.sole.label,/≥/);
+  assert.match(cards.home.lines[0],/≤/);
+  assert.deepEqual(cards.touch.links,['localRod']);
+  assert.deepEqual(cards.test.links,['ten','home','fault']);
+});
