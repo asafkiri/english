@@ -24,8 +24,12 @@ for (const [n,track,points] of [
              [954,'case2'],[960,'case3'],[1006,'tenth'],[1012,'limit'],[1021,'residential'],[1027,'convert'],
              [1050,'e'],[1070,'independent'],[1100,'crossDanger'],[1114,'mistake'],[1134,'summary'],[1192,'recapFault'],
              [1202,'recapE'],[1229,'end']]],
- [4,generator,[[99,'modes'],[101,'a'],[413,'b'],[417,'system'],[514,'c'],[535,'room'],
-               [560,'room'],[562,'d'],[586,'insulation'],[645,'e']]],
+ [4,generator,[[84,'modes'],[124,'inductive'],[127,'a'],[440,'qf'],[553,'denominator'],[555,'ib'],
+               [635,'sevenI'],[638,'startI'],[765,'seventh'],[769,'addition'],[771,'peak'],[809,'seventhPeak'],
+               [838,'genKeys'],[840,'gen'],[986,'altDivide'],[988,'altGen'],[1006,'return'],[1014,'b'],
+               [1035,'tnBond'],[1085,'tnSplit'],[1110,'c'],[1132,'roomWidth'],[1154,'roomSmall'],[1163,'roomLimit'],
+               [1169,'d'],[1187,'pipeExcept'],[1229,'pipeCold'],[1231,'pipeHeat'],[1242,'e'],[1272,'fireOnly'],
+               [1289,'fireMark'],[1310,'fireTime'],[1389,'allUnits'],[1401,'summary'],[1492,'finalChart']]],
  [7,coil,[[120,'diagram'],[122,'a'],[165,'advantages'],[258,'load'],[281,'currents'],
           [561,'minusL'],[563,'d'],[614,'own'],[655,'meter'],[683,'e']]]
 ]){

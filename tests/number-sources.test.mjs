@@ -1513,3 +1513,64 @@ test('Summer B 2025 Q3 recomputes ring currents, both paths, watt losses and sav
     [100*(loss(95)-loss(newArea))/loss(95),2,3,'saving']
   ])verify(...args);
 });
+
+test('Summer B 2025 Q4 distinguishes a motor count from inrush and traces both generator estimates',()=>{
+  const {cards,resolve}=guideFor('2025-summer-b-4');
+  const {original:[scan],solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[3];
+  const checked=new Set();
+  function visit(id,trail=[]) {
+    assert.ok(!trail.includes(id),[...trail,id].join(' → '));
+    if(checked.has(id)) return;
+    const card=cards[id];
+    assert.ok(card?.source && card.label && card.why,id);
+    if(card.crop){
+      assert.equal(card.source,'השאלה המקורית · עמ׳ '+scan.page);
+      const [x,y,w,h]=card.crop;
+      assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*scan.height/scan.width,id);
+    }
+    for(const link of card.links)visit(link,[...trail,id]);
+    checked.add(id);
+  }
+  Object.keys(cards).forEach(id=>visit(id));
+  for(const id of ['count','factor','pin','eta','pfD','pfF','pfM','pfG'])assert.ok(cards[id].crop,id);
+  assert.notDeepEqual(cards.count.crop,cards.factor.crop);
+  assert.ok(!cards.u.crop && cards.u.source.includes('הנחת'));
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  for(const [n,i,id] of [
+    ['7',4,'count'],['7',29,'factor'],['7',38,'factor'],['7',40,'count'],['7',49,'count'],['7',59,'count'],
+    ['105',4,'pm'],['105',34,'pStart'],['90',39,'six'],['140',35,'first'],['140',40,'run'],
+    ['1000',23,'kilo'],['1000',25,'connection'],['1',4,'km'],['1',33,'constant']
+  ])assert.equal(resolve(n,0,{math:true,text:lines[i]}),id,'row '+i);
+  assert.equal(resolve('15',0),'pin');
+  assert.equal(resolve('15',3),'temperature');
+  assert.equal(resolve('90',0),'eta');
+  assert.equal(resolve('90',4),'fire');
+  assert.equal(resolve('50',2),'passage');
+  assert.equal(resolve('50',0),'homes');
+
+  const q=(p,pf)=>p*Math.tan(Math.acos(pf)),u=Math.sqrt(3)*400;
+  function check(id,x,places){
+    const n=x.toFixed(places);
+    assert.equal(resolve(n,0),id,n);
+    assert.ok(cards[id].lines.some(line=>line.includes(n)),id+' / '+n);
+    assert.ok(solution.includes(n),id+' / '+n);
+  }
+  const qd=q(425,.95),qf=q(35,.94);
+  check('qd',qd,3);check('qf',qf,3);check('qm',q(105,.84),3);
+  check('qRun',qf+q(105,.84),3);
+  for(const alt of [false,true]){
+    const pin=alt?15/.90:15;
+    const P=425+35+7*pin,Q=qd+qf+q(7*pin,.84),S=Math.hypot(P,Q);
+    const nominal=1000*pin/(u*.84),peak=35+(6+7)*pin,qPeak=qf+q(13*pin,.84);
+    check(alt?'altP':'pSum',P,alt?3:0);
+    check(alt?'altQ':'qSum',Q,alt?3:6);
+    check(alt?'altS':'sSum',S,alt?3:2);
+    check(alt?'altIb':'ib',S*1000/u,2);
+    check(alt?'altNominal':'nominal',nominal,alt?2:5);
+    check(alt?'altStart':'start',7*nominal,2);
+    check(alt?'altPeak':'peak',peak,alt?3:0);
+    check(alt?'altQPeak':'qPeak',qPeak,3);
+    check(alt?'altSPeak':'sPeak',Math.hypot(peak,qPeak),2);
+    check(alt?'altRating':'rating',Math.max(peak/.8,Math.hypot(peak,qPeak)),alt?2:1);
+  }
+});

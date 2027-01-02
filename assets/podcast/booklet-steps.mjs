@@ -403,6 +403,13 @@ const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
  link(ring,'reactiveTerm noReactance',7,r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`,'היגב הקו ליחידת אורך זניח לפי הנתון בשאלה.');
  link(ring,'resistive projection leftPath leftTerms factor rhoFactor areaFactor leftKeys drop otherPath rightTerms rightKeys checkDrop parallel profileA profileC dropAgain',7,r`\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\cdot\sum_{1}^{n}I_{ai}\cdot l_i`,'בשורת הרשת התלת־מופעית משתמשים באורכים במטרים וברכיבים הממשיים של זרמי הקטעים. כופלים בהתנגדות הסגולית ומחלקים בשטח החתך.');
 }
+{
+ const generator='2025-summer-b-4';
+ link(generator,'sideQ sideS sidePhi book bookP bookQ same equal sine ratio tangent phi inverse degrees qdStart qdTan qdCos acos keysP keysTan keysCos keysEnd qd others qfKeys qf qmKeys qm qKeys qSum pq hyp root gridS',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'משווים בין שני הביטויים לגודל ההספק המדומה. מכאן מבודדים את ההספק התגובתי ומחברים בנפרד את הרכיבים של כל קבוצה.');
+ link(generator,'genUnit genBook givenG genKeys gen reverse reactive qRun qPeakKeys qPeak sPeakKeys sPeak limiting altDivide altGen',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'בחישוב הדירוג משתמשים במקדם ההספק של הגנרטור. בחישוב העומס בפועל משתמשים במקדם של כל קבוצת צרכנים.');
+ link(generator,'gridBook gridBookP gridBookS right va numerator denominator ib round motorBook motorW motorKeys motorIn',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'לזרם הבניין משתמשים בהספק המדומה בוולט־אמפר. לזרם המנוע משתמשים בהספק הפעיל בוואט ובמקדם ההספק שלו.');
+ link(generator,'timesP suspect physical constant model factor oneStart',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מבודדים את ההספק הפעיל מהשבר הראשון. יחס ההספקים שווה ליחס הזרמים רק בהנחת מתח ומקדם הספק קבועים.');
+}
 const feeders='2026-summer-b-6';
 const ring26='2026-summer-b-3';
 link(ring26,'subAB subBC checkPath match thickAB thickBC both expandR toD toC toB',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · קנאפ לרשת תלת־מופעית. בוחרים את זרם הקטע ואת ההתנגדות וההיגב לכל אורכו.');

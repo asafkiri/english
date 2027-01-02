@@ -44,7 +44,6 @@ export function summerBProofs({key, book, rules, card, step, current, phase}) {
     [[32,35],[160,35],[288,35],[160,125],[223,125]]);
 
   add([
-    [4, r`I_b=\frac{|S_\Sigma|}{\sqrt3\,U}`],
     [7, r`I=\frac{S}{\sqrt3\,U}`],
     [7, r`I_1=\frac{9000}{\sqrt3\cdot22}=236.189\,\mathrm A`],
     [7, r`I_2=\frac{7000}{\sqrt3\cdot22}=183.702\,\mathrm A`],
@@ -648,49 +647,176 @@ export function summerBProofs({key, book, rules, card, step, current, phase}) {
     step('מה נשאר ומה נחסך?',
       'כפל היחס במאה נותן את אחוז ההפסד שנותר. כדי לחשב כמה מההפסד נחסך משלימים למאה אחוז.',grid[95],grid[96]));
 
-  add([
-    [4, r`P_{\rm in}=\frac{P_{\rm shaft}}{\eta}=\frac{15}{0.90}=16.667\,\mathrm{kW}`],
-    [4, r`P_M=1\cdot7\cdot\frac{15}{0.9}=116.667\,\mathrm{kW}`]
-  ], card("הגדרת נצילות מנוע · שתי הקריאות האפשריות של טבלת שאלה 4",
-    step("מה נכנס ומה יוצא?",
-      "המנוע מקבל הספק חשמלי ומוציא הספק מכני בציר. הנצילות היא החלק מהכניסה שמגיע לציר. אם 15 קילוואט הם הספק הציר, כופלים בהספק הכניסה ומחלקים בנצילות.",
-      r`\eta=\frac{P_{\rm shaft}}{P_{\rm in}}`,
-      r`P_{\rm in}=\frac{15}{0.90}\approx16.667\,\mathrm{kW}`) +
-    step("בודקים את הכיוון",
-      "בגלל ההפסדים הכניסה גדולה מהיציאה. בשבעה מנועים עם מקדם התלכדות של 1 סוכמים שבע כניסות. אם 15 הוא כבר ההספק החשמלי משתמשים בו ישירות, כפי שמוצג בחלופה.",
-      r`P_M=7\cdot(15/0.9)\approx116.667\,\mathrm{kW}`)));
+  // Question 4. Identical source equations recur in both interpretations of
+  // the motor rating, and share one proof per equation in the question map.
+  const genset=[
+    r`\eta=\frac{P_{\rm shaft}}{P_{\rm in}}`,
+    r`P_{\rm shaft}=\eta P_{\rm in}=0.90\cdot15=13.5\,\mathrm{kW}`,
+    r`P_D=(50\cdot8+50\cdot9)\cdot0.5=425\,\mathrm{kW}`,
+    r`P_F=25\cdot2\cdot0.7=35\,\mathrm{kW}`,
+    r`P_M=7\cdot15\cdot1=105\,\mathrm{kW}`,
+    r`P_\Sigma=425+35+105=565\,\mathrm{kW}`,
+    r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
+    r`\frac{P}{\cos\varphi}=\frac{Q}{\sin\varphi}`,
+    r`Q=P\cdot\frac{\sin\varphi}{\cos\varphi}=P\cdot\tan\varphi`,
+    r`\varphi=\cos^{-1}(\mathrm{PF})`,
+    r`Q=P\cdot\tan(\cos^{-1}(\mathrm{PF}))`,
+    r`\varphi_D=\cos^{-1}(0.95)\approx18.19^\circ`,
+    r`Q_D=425\cdot\tan(\cos^{-1}(0.95))\approx139.691\,\mathrm{kvar}`,
+    r`Q_F=35\cdot\tan(\cos^{-1}(0.94))\approx12.703\,\mathrm{kvar}`,
+    r`Q_M=105\cdot\tan(\cos^{-1}(0.84))\approx67.823\,\mathrm{kvar}`,
+    r`Q_\Sigma=Q_D+Q_F+Q_M\approx220.217348\,\mathrm{kvar}`,
+    r`\underline S_\Sigma=P_\Sigma+jQ_\Sigma`,
+    r`\underline S_\Sigma\approx(565+j220.217348)\,\mathrm{kVA}`,
+    r`|S_\Sigma|=\sqrt{P_\Sigma^2+Q_\Sigma^2}`,
+    r`|S_\Sigma|=\sqrt{565^2+(220.217348\ldots)^2}`,
+    r`|S_\Sigma|\approx606.40\,\mathrm{kVA}`,
+    r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,
+    r`S_{\max}=606.399769\ldots\cdot1000\,\mathrm{VA}`,
+    r`I_b=\frac{606.399769\ldots\cdot1000}{\sqrt3\cdot400}`,
+    r`I_b\approx875.26\,\mathrm{A}`,
+    r`800\,\mathrm{A}\lt I_b\lt1000\,\mathrm{A}`,
+    r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,
+    r`I_n=\frac{15000}{\sqrt3\cdot400\cdot0.84}`,
+    r`I_n\approx25.77457\,\mathrm{A}`,
+    r`I_{\rm start}=7\cdot I_n`,
+    r`I_{\rm start}\approx180.42\,\mathrm{A}`,
+    r`P=\sqrt3\cdot U\cdot I\cdot\cos\varphi`,
+    r`\frac{P_{\rm start}}{P_n}=\frac{U_{\rm start}}{U_n}\cdot\frac{I_{\rm start}}{I_n}\cdot\frac{\cos\varphi_{\rm start}}{\cos\varphi_n}`,
+    r`\frac{P_{\rm start}}{P_n}\approx1\cdot7\cdot1=7`,
+    r`P_{\rm start}\approx7\cdot15=105\,\mathrm{kW}`,
+    r`P_{\rm first}\approx35+7\cdot15=140\,\mathrm{kW}`,
+    r`P_4\approx35+(3+7)\cdot15=185\,\mathrm{kW}`,
+    r`P_{\rm peak}\approx P_F+6P_{\rm in}+7P_{\rm in}`,
+    r`P_{\rm peak}\approx35+6\cdot15+7\cdot15`,
+    r`P_{\rm peak}\approx35+90+105=230\,\mathrm{kW}`,
+    r`P_{\rm run}=35+7\cdot15=140\,\mathrm{kW}`,
+    r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
+    r`|S|=\frac{P}{\cos\varphi}`,
+    r`S_{G,\rm req}=\frac{P_{\rm peak}}{\mathrm{PF}_G}`,
+    r`S_{G,\rm req}\approx\frac{230}{0.8}`,
+    r`S_{G,\rm req}\approx287.5\,\mathrm{kVA}`,
+    r`287.5\cdot0.8=230\,\mathrm{kW}`,
+    r`Q_{\rm peak}\approx Q_F+(6+7)\cdot15\cdot\tan(\cos^{-1}(0.84))`,
+    r`Q_{\rm peak}\approx138.661\,\mathrm{kvar}`,
+    r`Q_{\rm run}=Q_F+7\cdot15\cdot\tan(\cos^{-1}(0.84))\approx80.527\,\mathrm{kvar}`,
+    r`|S_{\rm peak}|=\sqrt{P_{\rm peak}^2+Q_{\rm peak}^2}`,
+    r`|S_{\rm peak}|\approx\sqrt{230^2+(138.66086\ldots)^2}\approx268.56\,\mathrm{kVA}`,
+    r`\max(287.5,268.56)=287.5\,\mathrm{kVA}`,
+    r`300\cdot0.8=240\,\mathrm{kW}`,
+    r`\eta=\frac{P_{\rm shaft}}{P_{\rm in}}`,
+    r`P_{\rm in}=\frac{P_{\rm shaft}}{\eta}`,
+    r`P_{\rm in}=\frac{15}{0.90}\approx16.667\,\mathrm{kW}`,
+    r`P_\Sigma=425+35+7\cdot\frac{15}{0.90}\approx576.667\,\mathrm{kW}`,
+    r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
+    r`Q_\Sigma=Q_D+Q_F+7\cdot\frac{15}{0.90}\cdot\tan(\cos^{-1}(0.84))`,
+    r`Q_\Sigma\approx227.753\,\mathrm{kvar}`,
+    r`|S_\Sigma|\approx\sqrt{(576.666\ldots)^2+(227.753\ldots)^2}\approx620.013\,\mathrm{kVA}`,
+    r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,
+    r`I_b=\frac{620.012900\ldots\cdot1000}{\sqrt3\cdot400}\approx894.91\,\mathrm A`,
+    r`I_n=\frac{15000/0.90}{\sqrt3\cdot400\cdot0.84}\approx28.64\,\mathrm A`,
+    r`I_{\rm start}=7\cdot I_n\approx200.47\,\mathrm A`,
+    r`P_{\rm start}\approx7\cdot\frac{15}{0.90}\approx116.67\,\mathrm{kW}`,
+    r`P_{\rm first}\approx35+7\cdot\frac{15}{0.90}\approx151.67\,\mathrm{kW}`,
+    r`P_{\rm peak}\approx35+(6+7)\cdot\frac{15}{0.90}\approx251.667\,\mathrm{kW}`,
+    r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,
+    r`S_{G,\rm req}\approx\frac{251.666\ldots}{0.80}\approx314.58\,\mathrm{kVA}`,
+    r`Q_{\rm peak}\approx Q_F+13\cdot\frac{15}{0.90}\cdot\tan(\cos^{-1}(0.84))`,
+    r`Q_{\rm peak}\approx152.656\,\mathrm{kvar}`,
+    r`|S_{\rm peak}|\approx\sqrt{(251.666\ldots)^2+(152.656\ldots)^2}\approx294.35\,\mathrm{kVA}`,
+    r`6+7=13`,
+    r`7\cdot7=49`
+  ];
+  function explainGenerator(rows,source,...parts) {
+    add(rows.map(i=>[4,genset[i]]),card(source,parts.join('')));
+  }
+  const source4='שאלה 4, סעיף א׳ · ';
+  const power4=book+'6 · נוסחאות כלליות, הספקים';
+  const amps4=book+'20 · זרם מרבי במערכת תלת־מופעית';
+  const motor4=step('באיזה צד של המנוע מופיע הנתון?',
+    'הכניסה היא ההספק החשמלי הנצרך. רק חלק ממנו מגיע לציר. מחלקים את ההספק השימושי בכניסה כדי לקבל את הנצילות. בפתרון אורט, עמ׳ 8, החישוב לשבעה מנועים מבוסס על כניסה של 15 קילוואט למנוע.',genset[0]);
+  const mechanical4=step('איך משנים את הנעלם?',
+    'כופלים בכניסה ומקבלים את ההספק בציר. רק אם ידוע ההספק בציר מחלקים בנצילות כדי לשחזר את הכניסה. בשתי הקריאות הכניסה גדולה מהיציאה.',genset[1],genset[55],genset[56]);
+  explainGenerator([0,1,55,56],source4+'הגדרת נצילות מנוע',motor4,mechanical4);
+
+  const groups4=step('מה מחשבים לפני החיבור?',
+    'מכפילים כמות בהספק ליחידה, ואז במקדם ההתלכדות של הקבוצה. מקדם משותף לשתי שורות הדירות מאפשר לחבר בתוך הסוגריים. גם הלוחות נכללים בביקוש המשותף.',genset[2],genset[3]);
+  explainGenerator([2,3,4,5],source4+'טבלת הצרכנים לבניין אחד',groups4,
+    step('מדוע מופיע כאן המספר שבע?',
+      'זו כמות המנועים בשורת הטבלה. מקדם ההתלכדות הוא אחת. מחברים את שלוש הקבוצות אחרי ההתלכדות, בלי להכפיל במספר הבניינים.',genset[4],genset[5]));
+  explainGenerator([57],source4+'הספק ציר כנתון חלופי',motor4,mechanical4,groups4,
+    step('מה מתעדכן בטבלה?','מחליפים רק את הספק הכניסה למנוע. הדירות והלוחות אינם מושפעים מהפירוש של נתון המנוע.',genset[57]));
+
+  const fullPower4=step('מה מייצגים שני השברים?',
+    'לשני הביטויים אותה זווית. הראשון מתקבל מחלוקת הניצב הפעיל בקוסינוס והשני מחלוקת הניצב התגובתי בסינוס. שניהם נותנים את אורך היתר.',genset[6]);
+  const reactive4=step('מדוע מתקבל טנגנס?',
+    'משווים גדלים. מכפילים את שני האגפים בסינוס כדי לבודד את הרכיב התגובתי. סינוס חלקי קוסינוס הוא טנגנס.',genset[7],genset[8]);
+  const angle4=step('היכן מציבים את מקדם ההספק?',
+    'קוסינוס הפוך מחזיר את הזווית במצב מעלות. מפעילים טנגנס על הזווית המלאה ומכפילים בהספק הפעיל אחרי התלכדות. בעומס מפגר הרכיב התגובתי חיובי.',genset[9],genset[10],genset[11]);
+  explainGenerator([6,7,8,9,10,11],power4,fullPower4,reactive4,angle4);
+  explainGenerator([12,13,14,15],power4,fullPower4,reactive4,angle4,
+    step('איזו שורה שייכת לכל קבוצה?',
+      'מציבים עבור כל קבוצה את מקדם ההספק שלה. את שלושת הערכים התגובתיים מחברים לפני עיגול.',genset[12],genset[13],genset[14],genset[15]));
+  const norm4=step('איך מקבלים גודל ממספר מרוכב?',
+    'ההספק הפעיל מונח על הציר הממשי והתגובתי על הציר המדומה. הצירים מאונכים זה לזה. אורך החץ המרוכב מתקבל ממשפט פיתגורס.',genset[16],genset[18]);
+  explainGenerator([16,17,18,19,20],book+'3–4, 6 · הצגה מרוכבת ומשולש ההספקים',fullPower4,norm4,
+    step('למה מחברים רכיבים בנפרד?',
+      'לקבוצות זוויות שונות. מחברים תחילה את הרכיבים בכל ציר, ורק אז מוצאים את גודל הסכום. הגודל צריך להיות גדול מההספק הפעיל.',genset[17],genset[19],genset[20]));
+  explainGenerator([59,60,61],power4+' · חלופת הספק הציר',fullPower4,reactive4,angle4,norm4,
+    step('מה השתנה בחלופה?',
+      'מחליפים את ההספק החשמלי של שבעת המנועים, אך משאירים את מקדם ההספק שלהם ואת יתר הצרכנים ללא שינוי.',genset[59],genset[60],genset[61]));
+
+  const fullAmps4=step('באיזה שבר נשתמש?',
+    'כאשר ידועים הספק פעיל ומקדם הספק משתמשים בשבר הראשון. אם כבר ידוע גודל ההספק המדומה משתמשים בשבר הימני. המתח בשניהם הוא המתח השלוב.',genset[21]);
+  const line4=step('מה ממירים לפני החלוקה?',
+    'המתח בוולט, לכן מציבים וולט־אמפר. ממירים מקילו־וולט־אמפר על ידי כפל באלף. הזרם שמתקבל הוא הזרם בכל מוליך מופע בעומס מאוזן.',genset[22],genset[23],genset[24]);
+  const single4=step('מה מציבים למנוע יחיד?',
+    'הספק הכניסה הוא בוואט. מחלקים בשורש שלוש, במתח השלוב ובמקדם ההספק של המנוע. הזרם הנקוב מתייחס למנוע בעבודה רגילה.',genset[27],genset[28]);
+  const start4=step('מה מקור מכפיל ההתנעה?',
+    'בפתיח נתון יחס בין הזרם בהתנעה לזרם הנקוב של אותו מנוע. מכפילים בשבע את הערך המלא ששמור במחשבון.',genset[29],genset[30]);
+  explainGenerator([21],amps4,fullAmps4,line4,single4);
+  explainGenerator([22,23,24,25],amps4+' · השוואה לפתרון אורט, עמ׳ 9',fullAmps4,line4,
+    step('מדוע בוחרים אלף אמפר למופע?',
+      'הזרם המחושב עולה על 800 אמפר. מבין שני הגדלים שמשווים בתרגיל, חיבור של אלף אמפר בכל מופע מכסה אותו.',genset[25]));
+  explainGenerator([27,28,29,30],amps4+' · יחס הזרמים בפתיח',fullAmps4,single4,start4);
+  explainGenerator([63,64,65],amps4+' · חלופת הספק הציר',fullAmps4,mechanical4,
+    step('איך השתנו זרמי הבניין והמנוע?',
+      'מציבים בשבר הימני את ההספק המדומה המעודכן לבניין. בשבר הראשון מציבים את הכניסה המעודכנת למנוע יחיד. לבסוף מפעילים את מכפיל ההתנעה על זרם המנוע בלבד.',genset[63],genset[64],genset[65]));
+
+  const ratio4=step('האם הספק ההתנעה תמיד גדל כמו הזרם?',
+    'מכפילים במכנה של השבר הראשון כדי לבודד הספק פעיל. כותבים את הקשר להתנעה ולעבודה נקובה ומחלקים זה בזה. הגורם שורש שלוש מצטמצם.',genset[31],genset[32]);
+  const estimate4=step('אילו יחסים מניחים כשווים לאחת?',
+    'רק אם המתח ומקדם ההספק נשארים קבועים, היחס בין ההספקים שווה ליחס הזרמים. מקדם ההספק בהתנעה אינו נתון ולכן התוצאה היא אומדן.',genset[33],genset[34]);
+  explainGenerator([31,32,33,34],amps4+' · פיתוח יחס ההספקים',fullAmps4,ratio4,estimate4);
+  const sequence4=step('איך סופרים את המנועים בכל רגע?',
+    'בהנחה שאין חפיפה, לפני ההתנעה הרביעית עובדים שלושה מנועים, ולפני השביעית עובדים שישה. רק המנוע המתניע מקבל מכפיל שבע. הלוחות מחוברים בכל המצבים.',genset[35],genset[36],genset[37]);
+  explainGenerator([35,36,37,38,39,40],amps4+' · סדר ההתנעה בשאלה 4',fullAmps4,ratio4,estimate4,sequence4,
+    step('מתי הדרישה יורדת?',
+      'בזמן ההתנעה השביעית העומס כולל לוחות, שישה מנועים עובדים ואחד מתניע. לאחר ההאצה כל השבעה בזרם נקוב.',genset[38],genset[39],genset[40]));
+  explainGenerator([66,67,68],amps4+' · חלופת הספק הציר',fullAmps4,ratio4,mechanical4,
+    step('היכן נכנסת הנצילות?',
+      'בהנחת מתח ומקדם הספק קבועים מכפילים בשבע את הכניסה לאחר חישוב הנצילות. מוסיפים את הלוחות ובשיא גם שישה מנועים עובדים.',genset[66],genset[67],genset[68]));
+  const rating4=step('למי שייך מקדם ההספק שבמכנה?',
+    'לוקחים את הגודל של הביטוי הראשון ומציבים את מקדם הדירוג של הגנרטור. זו דרישת דירוג לפי ההספק הפעיל שעליו לספק.',genset[42],genset[43]);
+  explainGenerator([42,43,44,45,46,53],power4+' · מקדם הגנרטור בסעיף א׳',fullPower4,rating4,
+    step('איך בודקים את כיוון החילוק?',
+      'מחלקים את השיא במקדם הדירוג. בכפל חזרה צריך לקבל את שיא הקילוואט. הדוגמה של 300 קו״א מצריכה בדיקת יצרן להתנעה.',genset[44],genset[45],genset[46],genset[53]));
+  const peak4=step('איזה רכיב תגובתי שייך לזמן השיא?',
+    'בהנחת זווית קבועה, בשיא יש למנועים שש ועוד שבע יחידות עומס. בעבודה רגילה יש שבע בלבד. בשני המצבים מוסיפים את הלוחות.',genset[47],genset[48],genset[49]);
+  explainGenerator([47,48,49],power4+' · שיא מול עבודה רגילה',fullPower4,reactive4,angle4,peak4);
+  explainGenerator([50,51,52],power4+' · בדיקת שני תנאי הדירוג',fullPower4,rating4,peak4,
+    step('איזו דרישה קובעת?',
+      'מחברים בפיתגורס את שני הרכיבים של אותו רגע. משווים את גודל העומס בשיא לדירוג הנגזר מדרישת ההספק הפעיל ובוחרים את הגדול ביניהם.',genset[50],genset[51],genset[52]));
+  explainGenerator([70,71,72,73],power4+' · חלופת הספק הציר',fullPower4,rating4,reactive4,
+    step('אילו שני ערכים יש להשוות?',
+      'משתמשים בכניסה המתוקנת לכל מנוע בשתי הבדיקות. גם הפעם ההספק הפעיל מחייב דירוג גבוה מגודל ההספק המדומה של העומס בשיא.',genset[68],genset[70],genset[71],genset[72],genset[73]));
+  explainGenerator([74,75],source4+'מספר המנועים ומכפיל הזרם',
+    step('מהי יחידת הספירה?',
+      'כל מנוע עובד תורם יחידה אחת של זרם נקוב. ברגע ההתנעה השביעית שישה עובדים ואחד מתניע בזרם של שבע יחידות.',genset[74]),
+    step('מה יקרה ללא דירוג ההתנעות?',
+      'לו כל שבעת המנועים היו מתניעים יחד, כל אחד היה תורם שבע יחידות זרם. זהו תרחיש השוואה בלבד.',genset[75]));
 
   add([
-    [4, r`P_D=0.5(50\cdot8+50\cdot9)=425\,\mathrm{kW}`],
-    [4, r`P_F=0.7\cdot25\cdot2=35\,\mathrm{kW}`]
-  ], card("טבלת הצרכנים לבניין אחד בשאלה 4 · מקדם התלכדות",
-    step("מה סופרים?",
-      "כמות כפול הספק ליחידה נותנת את ההספק המותקן. כופלים במקדם הקבוצה כדי לאמוד את הביקוש המשותף. הטבלה מתייחסת לבניין אחד.",
-      r`P_b=k\sum_i n_iP_i`) +
-    step("למה יש סוגריים בדירות?",
-      "לשני סוגי הדירות אותו מקדם ולכן אפשר לחבר לפני הכפל. ללוחות הקומתיים מקדם אחר ולכן מחשבים אותם בנפרד.",
-      r`P_D=0.5(50\cdot8+50\cdot9)=425\,\mathrm{kW}`,
-      r`P_F=0.7\cdot25\cdot2=35\,\mathrm{kW}`)));
-
-  add([
-    [4, r`Q=P\tan(\cos^{-1}(\mathrm{PF}))`],
-    [4, r`Q_D=425\tan(\cos^{-1}0.95)=139.691\,\mathrm{kvar}`],
-    [4, r`Q_F=35\tan(\cos^{-1}0.94)=12.703\,\mathrm{kvar}`],
-    [4, r`Q_M=116.667\tan(\cos^{-1}0.84)=75.359\,\mathrm{kvar}`]
-  ], card(book + "6 · משולש ההספקים של קבוצת צרכנים",
-    step("מחזירים את הזווית",
-      "היחס בין ההספק הפעיל ליתר הוא מקדם ההספק. מפעילים קוסינוס הפוך ובוחרים את הסימן החיובי בהנחת עומס מפגר.",
-      r`\mathrm{PF}=\cos\varphi=P/|S|`,
-      r`\varphi=\cos^{-1}(\mathrm{PF})`) +
-    step("למה דווקא טנגנס?",
-      "הנתון הוא הניצב הפעיל ומחפשים את הניצב התגובתי. טנגנס מקשר ישירות ביניהם. כופלים בפעיל ומציבים את הזווית של אותה קבוצה. לדוגמה בדירות מתקבלת התוצאה הבאה.",
-      r`\tan\varphi=Q/P\ \Rightarrow\ Q=P\tan\varphi`,
-      r`Q_D=425\tan(\cos^{-1}0.95)\approx139.691\,\mathrm{kvar}`)));
-
-  add([
-    [4, r`P_\Sigma=425+35+116.667=576.667\,\mathrm{kW}`],
-    [4, r`Q_\Sigma=139.691+12.703+75.359=227.753\,\mathrm{kvar}`],
-    [4, r`\underline S_\Sigma=P_\Sigma+jQ_\Sigma`],
     [5, r`\underline S=P+jQ=|S|\angle\cos^{-1}(\mathrm{PF})`],
     [5, r`P=328+189+280.8=797.8\,\mathrm{kW}`],
     [5, r`Q=228.945+91.537+225.281`]
@@ -704,62 +830,6 @@ export function summerBProofs({key, book, rules, card, step, current, phase}) {
       r`P_\Sigma=\sum_iP_i,\qquad Q_\Sigma=\sum_iQ_i`,
       r`\underline S_\Sigma=P_\Sigma+jQ_\Sigma`,
       r`|S_\Sigma|=\sqrt{P_\Sigma^2+Q_\Sigma^2}`)));
-
-  add([
-    [4, r`I_n=\frac{P_{\rm in}}{\sqrt3\,U\cos\varphi_M}`],
-    [4, r`I_{\rm start}=7I_n\approx200.47\,\mathrm A`]
-  ], card(book + "3, 6, 20 · זרם מנוע תלת־מופעי ומכפיל ההתנעה שבשאלה 4",
-    step("מוצאים זרם של מנוע אחד",
-      "מציבים הספק חשמלי בכניסה בוואט ומתח קווי בוולט. מחלקים את שני האגפים בכל מה שמכפיל את הזרם.",
-      r`P_{\rm in}=\sqrt3 U I_n\cos\varphi_M`,
-      r`I_n=\frac{P_{\rm in}}{\sqrt3 U\cos\varphi_M}\approx28.64\,A`) +
-    step("למה כופלים בשבע?",
-      "בשאלה נתון שזרם ההתנעה של כל מנוע גדול פי שבעה מהזרם הנקוב שלו. מדובר ברגע ההתנעה של מנוע יחיד. שומרים את הזרם המלא במחשבון לפני הכפל.",
-      r`I_{\rm start}/I_n=7`,
-      r`I_{\rm start}=7I_n\approx200.47\,A`)));
-
-  add([
-    [4, r`P_{\rm peak}=P_F+6P_{\rm in}+7P_{\rm in}`],
-    [4, r`P_{\rm peak}=35+6\cdot\frac{15}{0.9}+7\cdot\frac{15}{0.9}`],
-    [4, r`Q_{\rm peak}=12.703+13\cdot\frac{15}{0.9}\tan(\cos^{-1}0.84)`]
-  ], card("נתוני ההתנעה בשאלה 4 · אומדן לפי נוסחאון מה״ט, פברואר 2026, עמ׳ 3, 6",
-    step("למה מופיעים גם שש וגם שבע?",
-      "המנועים מתחילים בזה אחר זה. ברגע שהאחרון מתחיל, שישה כבר עובדים והוא לבדו מושך פי שבעה מהזרם הרגיל. הלוחות הקומתיים נשארים מחוברים. הדירות מחוץ להזנת החירום.",
-      r`I_{\rm start}=7 I_n`) +
-    step("מתי מותר להכפיל גם הספק בשבע?",
-      "בשאלה חסר מקדם ההספק בהתנעה. באומדן מניחים שהוא והמתח נשארים קבועים. רק אז ההספק הפעיל גדל כמו הזרם. מכאן מתקבלים שישה ועוד שבעה, כלומר עומס רגעי שקול ל־13 מנועים רגילים.",
-      r`P=\sqrt3 UI\cos\varphi`,
-      r`P_{\rm peak}\simeq P_F+(6+7)P_{\rm in}`,
-      r`P_{\rm peak}\simeq35+13\cdot15/0.90`) +
-    step("מה קורה להספק התגובתי?",
-      "באותה הנחת זווית כופלים גם את התגובתי של מנוע אחד ב־13. ללוחות הקומתיים מוסיפים את התרומה שחושבה לפי המקדם שלהם.",
-      r`Q_{\rm peak}\simeq Q_F+13P_{\rm in}\tan\varphi_M`)));
-
-  add([
-    [4, r`S_{G,\min}=\frac{P_{\rm peak}}{\mathrm{PF}_G}=\frac{251.667}{0.8}`]
-  ], card(book + "6 · הגדרת מקדם הספק ונתוני דירוג הגנרטור בשאלה 4",
-    step("למה מחלקים ב־0.8?",
-      "מקדם הדירוג של הגנרטור קובע כמה קילוואט הוא מספק בדירוגו. מחלקים בו את דרישת ההספק הפעיל כדי למצוא את סף הדירוג בקו״א.",
-      r`P_{G,n}=S_{G,n}\mathrm{PF}_G`,
-      r`S_{G,n}\ge251.667/0.8\approx314.58\,\mathrm{kVA}`) +
-    step("בודקים גם את ההספק המדומה של העומס",
-      "לפי אומדן ההתנעה, גודל ההספק של הצרכנים נמוך מהסף שחושב לפי הקילוואט. הגדול משניהם קובע כאן. לבחירה בפועל נחוצים גם נתוני התנעה ושקיעת מתח ותדר מהיצרן.",
-      r`|S_{\rm peak}|\simeq\sqrt{251.667^2+152.656^2}\approx294.35\,\mathrm{kVA}`)));
-
-  add([
-    [4, r`P_\Sigma=425+35+7\cdot15=565\,\mathrm{kW}`],
-    [4, r`Q_\Sigma=139.691+12.703+105\tan(\cos^{-1}0.84)`],
-    [4, r`I_b=\frac{606400}{\sqrt3\cdot400}=875.26\,\mathrm A`],
-    [4, r`S_{G,\min}=\frac{35+6\cdot15+7\cdot15}{0.8}=287.5\,\mathrm{kVA}`]
-  ], card("חלופת הספק כניסה בטבלה של שאלה 4 · נוסחאון מה״ט, פברואר 2026, עמ׳ 3, 6, 20",
-    step("מה משתנה בחלופה?",
-      "אם 15 קילוואט מציינים כבר את ההספק החשמלי, ההפסדים כלולים בו. שבעה מנועים צורכים יחד 105 קילוואט. מחברים את העומסים בשתי עמודות ומחשבים זרם לפי היתר.",
-      r`P_\Sigma=425+35+105=565`,
-      r`Q_\Sigma=Q_D+Q_F+105\tan(\cos^{-1}0.84)`,
-      r`I_b=\frac{1000\sqrt{P_\Sigma^2+Q_\Sigma^2}}{\sqrt3\cdot400}`) +
-    step("מחשבים מחדש גם את אומדן הגנרטור",
-      "משאירים את הנחת המתח ומקדם ההספק הקבועים בהתנעה. שישה מנועים פועלים ועוד אחד מתניע בזרם פי שבעה. מציבים את ההספק החלופי ומחלקים במקדם הדירוג של הגנרטור.",
-      r`S_{G,\min}\simeq\frac{35+(6+7)15}{0.8}=287.5\,\mathrm{kVA}`)));
 
   add([
     [5, r`R_T=\frac{\Delta P_{\rm Cu}U_n^2}{S_n^2}=\frac{12500\cdot400^2}{1600000^2}`]
