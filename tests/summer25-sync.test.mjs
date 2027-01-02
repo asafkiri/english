@@ -24,7 +24,7 @@ test('Summer 2025 · the spoken exercise continues until the next topic begins',
    [590.2,'dropWait'],[590.8,'volts'],[598,'dropPct'],[675.3,'addL'],[680,'addPE'],[693,'polar'],[713.5,'waitFault'],
    [714.3,'faultCurrent'],[718,'lag'],[738,'alternate'],[758,'assume'],[783.5,'maxKeys'],[784,'answer3'],[824,'end']]],
   [neutral,[[745,'noAppliance'],[755.6,'disconnected'],[759.9,'disconnected'],[761,'answerC'],[773.4,'d'],[798.6,'tt']]],
-  [ring,[[177,'setup'],[188,'a'],[229,'loads'],[242,'complex'],[251,'givenA'],[266,'aLoad'],[282,'ampsA']]],
+  [ring,[[146,'setup'],[160,'a'],[195,'loads'],[209,'complex'],[218,'givenA'],[226,'aLoad'],[242,'ampsA'],[653,'b'],[931,'c'],[1181,'ub'],[1195,'d'],[1361,'summary'],[1430,'answerU'],[1450,'end']]],
   [generator,[[257,'sumPQ'],[280,'connection'],[627.8,'insulation'],[641,'insulation'],[645,'e'],[669,'breaker'],[696,'duration']]],
   [tap,[[770,'rating'],[779,'d'],[821,'e'],[868,'transfer'],[891,'pe'],[899,'summary'],[908,'summary']]],
   [short,[[103,'open'],[106,'a'],[375,'amps'],[514,'resultA'],[555,'b'],[659,'nominal2'],
@@ -54,5 +54,5 @@ test('Summer 2025 B · no side lamp distance or final span in the first geometry
  assert.match(frame(lighting,409),/19\.94/);
  assert.match(frame(coil,435),/27\.08 MVA.*35 MVA/);
  assert.match(frame(short,1261),/45–55.*90–110.*177\.5 Hz/);
- assert.match(frame(ring,178),/CMPLX.*DEG/);
+ assert.match(frame(ring,146),/CMPLX.*DEG/);
 });
