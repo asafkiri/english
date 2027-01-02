@@ -298,7 +298,6 @@ link('2026-spring-b-7','1077 1081 1085 1089 1094 1096 1099 1103 1108 1114 1118 1
 // Line and phase quantities, single runs, parallel cables and voltage drop.
 const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`;
 for(const [id,cues] of [
- ['2025-summer-b-3','aLoad bLoad'],
  ['2026-spring-b-4','193 208 220 241'],
  ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']
 ]){
@@ -445,7 +444,6 @@ link('2026-spring-a-1','insert-u equals fmin',7,r`A=\frac{100\cdot\rho}{\Delta U
 link('2026-spring-a-1','check-v',7,r`\Delta U=\Delta U_a+\Delta U_r`,'בטבלת המפל בוולטים, הרכיב ההיגבי מתאפס לפי נתוני השאלה.');
 link('2026-spring-a-1','balanced-pct phase-percent answer-b',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'עבור מפל שלוב מציבים 400 וולט. עבור הפנס הבודד מציבים את מתח המופע.');
 link('2026-spring-a-1','lamp20',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum_i\ell_i`,'התנגדות בחתך אחיד. ההתנגדות הסגולית נתונה בשאלון.');
-link('2025-summer-b-3','loss',9,r`A=\frac{300\,\rho}{\Delta P_{\%}P_\Sigma}\sum I_i^2 l_i`,'ההפסד המותר כבר הומר מאחוזים לוואטים. אחרי החלוקה ב־100 נותר הגורם 3 לשלושת המופעים.');
 link('2025-summer-b-7','loss',23,r`\Delta P_L=3I^2 R_0 L`,'מחברים את ההפסדים בקטעים לפי הזרמים והאורכים שלהם. מחלקים במיליון כדי לעבור מוואט למגה־ואט.');
 const panels26='2026-summer-a-3';
 link(panels26,'nominal source-voltage za phasor units rect rect-x nominal-c nominal-sub nominal-value',11,r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,'בידוד העכבה נעשה לפי הזרם שניתן במתח נקוב.');
