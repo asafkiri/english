@@ -18,11 +18,11 @@ import { summerB26 } from './concepts-summer-b-2026.mjs?v=tncs7';
 import { summerA26 } from './concepts-summer-a-2026.mjs?v=feed26a2';
 import { springB26 } from "./concepts-spring-b-2026.mjs?v=branch26b1";
 import { springA26 } from './concepts-spring-a-2026.mjs?v=dual26a3';
-import { summerB } from './concepts-summer-b-2025.mjs?v=barn1farm';
+import { summerB } from './concepts-summer-b-2025.mjs?v=neutral2loop';
 import { summerA } from './concepts-summer-a-2025.mjs?v=court8live';
 import { springB } from './concepts-spring-b-2025.mjs?v=or80';
 import { springBReform } from './concepts-spring-b-reform-2025.mjs?v=tap3';
-import { concepts as reform } from './concepts-reform-2025.mjs?v=barn1farm';
+import { concepts as reform } from './concepts-reform-2025.mjs?v=neutral2loop';
 import { regular } from './concepts-spring-a-2025.mjs?v=solar9';
 
 const concepts=new Map([...reform,...regular,...springB,...springBReform,...summerA,...summerB,...springA26,...springB26,...summerA26,...summerB26,...springA24,...springB24,...summerA24,...summerAReform24,...summerB24,...summerBReform24,...springA23,...springB23,...summerA23,...summerB23,...springA22,...springB22,...summerA22,...summerB22,...springB21,...summerA18]);

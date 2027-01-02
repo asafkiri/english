@@ -304,7 +304,6 @@ for(const [id,cues] of [
 ]){
  link(id,cues,20,current,'משתמשים בקשר התלת־מופעי לעומס שבשאלה. בהספק פעיל מציבים גם מקדם הספק. בהספק מדומה הוא כבר כלול.');
 }
-link('2025-summer-b-2','sum',3,r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`,'בתרחיש הזה נשארים שני זרמים. למופע השלישי אין תרומה לסכום.');
 link('2026-summer-a-4','load-voltage source-line ref-vector drop-vector source-vector',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'הקשר בין גדלי מתח שלוב ומתח מופע תקף במערכת מאוזנת.');
 link('2026-summer-a-4','load-current',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מציבים את ההספק הפעיל ומקדם ההספק של העומס.');
 link('2026-summer-a-4','load-angle load-rect',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'אם העומס השראי הזרם מפגר אחרי מתח המופע. בוחרים את הסימן השלילי.');
@@ -374,6 +373,17 @@ const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
  link(farm,'phaseKeys phaseV',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים את שני האגפים בשורש שלוש.');
  link(farm,'measured meter vector addL addPE real complex complexKeys rect polar faultKeys divideKeys waitFault faultCurrent lag',11,r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,'עכבת הלולאה כוללת את המדידה בלוח החווה, את גיד המופע ואת גיד ההגנה.');
  link(farm,'zLaw assume independent z3 maxSub maxKeys answer3',11,r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,'הרחבה מותנית בעכבת מקור למופע שנקבעה בנפרד. במודל הסימטרי מוסיפים גיד אחד בלבד.');
+}
+{
+ const homes='2025-summer-b-2';
+ const neutral=r`\overline I_N=\overline I_{phA}+\overline I_{phB}+\overline I_{phC}`;
+ link(homes,'phaseU',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים את שני האגפים בשורש שלוש ומקבלים את מתח המופע ברשת סימטרית.');
+ link(homes,'sub current exact',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'משתמשים בשבר הראשון. ההספק בוואט שייך למבנה אחד והמתח במכנה הוא מתח המופע שלו.');
+ link(homes,'only ia',3,neutral,'בענף של מבנה א׳ פועל מופע אחד. התרומה של כל אחד משני המופעים האחרים היא אפס.');
+ link(homes,'vectors sum',3,neutral,'בהנחת חיבור לשני מופעים שונים מחברים את הזרמים בהפרש זוויות של 120 מעלות. במופע השלישי אין עומס.');
+ link(homes,'sameVector over',3,neutral,'אם שני המבנים מחוברים לאותו מופע, שני זרמיהם נכללים באיבר הראשון. שני האיברים האחרים מתאפסים.');
+ link(homes,'drop broken subtract potential',4,r`I_{l1}=I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}`,'כופלים את שני האגפים בעכבת הצרכן שנשאר מחובר במבנה א׳. במונה מופיע הפרש המתחים בין שני קצותיו.');
+ link(homes,'seven divide argument fault',11,r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,'מתח המופע מחולק בעכבת הלולאה המלאה. המדידה במבנה א׳ כבר כוללת את מסלול החזרה דרך האדמה.');
 }
 const feeders='2026-summer-b-6';
 const ring26='2026-summer-b-3';
