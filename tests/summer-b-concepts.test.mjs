@@ -50,6 +50,38 @@ test('the shared conductor ends at the split only in the alternative supply',()=
   assert.match(art(4,1,1),/M180 73V139H318/);
   assert.doesNotMatch(items(4)[1].check.art,/PEN|TN-C-S/);
 });
+test('Q5 · one worked example per part and the same tap and capacitor data in the diagrams',()=>{
+  const sections=withConcepts(paper[4].solution,'2025-summer-b-5').split('<details class="worked-part">').slice(1);
+  assert.equal(sections.length,5);
+  const [taps,bank,fault,supply,neutral]=sections.map((section,i)=>{
+    const entries=items(5).filter(item=>section.includes('<summary>'+item.title+'</summary>'));
+    assert.equal(entries.length,1,'part '+i);
+    return entries[0];
+  });
+  assert.match(sections[0],/data-study-view="tap5"/);
+  assert.doesNotMatch(sections[4],/data-study-view="tap5"/);
+  assert.match(sections[4],/data-study-view="grid"/);
+  const drop=Number(sections[0].match(/\\Delta U_\{TR\}\\approx([\d.]+)/)[1]);
+  for(const [i,kv] of [22,21.45,20.90].entries()){
+    const expected=(Math.sqrt(3)*12.38*400/kv-drop).toFixed(2);
+    assert.ok(taps.states[i].art.includes(kv.toFixed(2)+' kV'));
+    assert.ok(taps.states[i].art.includes(expected+' V'));
+  }
+  assert.match(bank.states[0].art,/440 V.*250 kvar/);
+  assert.ok(bank.states[1].art.includes((250*(400/440)**2).toFixed(2)+' kvar'));
+  assert.match(fault.states[0].art,/\|Z\| = 7\.8/);
+  assert.match(fault.states[1].art,/0\.64.*8\.43703/);
+  assert.equal(supply.states[0].art.match(/>מוזן</g).length,3);
+  assert.equal(supply.states[1].art.match(/>מוזן</g).length,2);
+  assert.match(supply.book,/תקנה 1.*301/);
+  const [poles,grid,open,gen]=neutral.states;
+  assert.match(poles.art,/>L1<.*>L2<.*>L3<.*>N<.*>PE</);
+  assert.match(grid.art,/M180 62L133 119/);
+  assert.match(open.art,/M180 62V136/);
+  assert.match(gen.art,/M180 62L227 119/);
+  for(const state of [grid,open,gen])assert.match(state.art,/M25 190H335.*פה״פ ראשי.*פה״פ בחדר/);
+  assert.match(neutral.book,/306.*307.*317.*119.*121/);
+});
 test('the common impedance stays in series when the two branches are reduced',()=>{
   const q=paper[5].solution;
   assert.match(q,/Zs \+ \(Z₁ ∥ Z₂\)/);

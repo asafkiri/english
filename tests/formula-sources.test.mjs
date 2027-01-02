@@ -127,7 +127,7 @@ for (const [year, paperName, counts, examples] of [
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[68,87,118,81,58,106,50,9],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
-  [2025,'summer-b',[58,46,97,76,25,96,36,27],
+  [2025,'summer-b',[58,46,97,76,96,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
   [2025,'summer-a',[56,45,19,76,82,119,101,58],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','החזקה השלישית']],
@@ -2520,4 +2520,42 @@ test('Summer B 2025 Q4 keeps the original power and maximum current equations in
   assert.ok(solution.indexOf('287.5')<solution.indexOf('314.58'));
   assert.match(solution,/תקנה 6\(3\) בעמ׳ 491 ותקנה 9\(ב\) בעמ׳ 493/);
   assert.match(solution,/תקנה 13\(ה\).*13\(א\)\(2\).*495/);
+});
+
+test('summer B 2025 Q5 retains complete source equations, tap selection and the switched neutral',()=>{
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[4];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const proof=i=>formulaHelp(lines[i],'2025-summer-b-5');
+  const r=String.raw;
+  assert.equal(lines.length,96);
+  assert.equal(lines[0],r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`);
+  assert.equal(lines[68],lines[0]);
+  assert.equal(lines[26],lines[83]);
+  assert.equal(lines[36],r`\begin{gathered}\Delta U_{TR}=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\=\sqrt3\cdot I\cdot(R_{TR}\cdot\cos(\varphi)+X_{TR}\cdot\sin(\varphi))\end{gathered}`);
+  assert.equal(lines[43],r`K_x=\frac{U_1\cdot(1\pm\frac{n\cdot a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`);
+  assert.equal(lines[55],r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`);
+  assert.equal(lines[62],r`Q'_C=Q_C\cdot\left(\frac{U'}{U_n}\right)^2`);
+  assert.equal(lines[91],r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`);
+  for(const [row,original,page] of [
+    [7,0,6],[10,0,6],[13,0,6],[24,0,6],[28,27,12],[30,29,12],[33,31,12],
+    [38,36,21],[40,39,3],[42,41,21],[46,43,21],[48,43,21],[52,43,21],[54,43,21],
+    [61,55,16],[66,62,16],[67,62,16],[69,0,6],[72,0,6],[75,62,16],[79,0,6],
+    [82,81,12],[87,26,12],[89,81,12],[93,91,11],[95,91,11]
+  ]){
+    assert.ok(proof(row).includes('נוסחאון מה״ט, פברואר 2026, עמ׳ '+page+' ·'),'page '+page+' / '+row);
+    assert.ok(proof(row).includes(lines[original]),'formula '+original+' / '+row);
+  }
+  assert.match(proof(48),/שני צעדים/);
+  assert.match(proof(67),/דירוג לדוגמה/);
+  assert.match(proof(72),/הגדרת העמסה/);
+  assert.match(proof(95),/זרם אפקטיבי צפוי/);
+  const [,a,b,c,d,e]=solution.split('<details class="worked-part">');
+  assert.match(a,/בוחרים את השורה הקרובה.*data-study-view="tap5".*data-view="tap1"/s);
+  assert.match(b,/אין רשימת גדלים מסחריים/);
+  assert.match(c,/כושר הניתוק הנקוב/);
+  assert.match(d,/תקנה 1.*עמ׳ 301/);
+  assert.match(e,/במחלף ארבעה קטבים.*תקנה 11\(א\).*306.*11\(ו\)\(1\).*307.*איור 1.*317/s);
+  assert.match(e,/data-study-view="grid".*data-view="gen".*5\(א\).*119.*9\(2\)\(א\).*121/s);
+  assert.match(e,/מוליך ההגנה PE נשאר רציף.*אינם מחייבים אלקטרודות נפרדות/);
+  assert.doesNotMatch(e,/data-study-view="tap5"/);
 });

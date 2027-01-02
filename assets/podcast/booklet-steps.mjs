@@ -163,12 +163,10 @@ link('2026-spring-a-8','thermal thermal-sub',14,r`A=\sqrt{\frac{I_K^2\cdot t}{k^
 const shock=r`I_{\rm shok}=\sqrt2\,I_{K\Sigma}\,K_{\rm shok}`;
 // Transformer ratio and correction of the power factor.
 const tap=r`K_x=\frac{U_1(1\pm\frac{n\,a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`;
-link('2025-summer-b-5','add primary tap5',21,tap,'תחילה מחשבים את היחס הנדרש מהצד הימני. כפל במתח המשני הנקוב נותן את דרגת הראשוני המבוקשת.');
 link('2026-summer-a-8','ratio divide calculate selection',21,tap,'בהנחה שמתח ההזנה בפועל קבוע ומזניחים את מפל המתח בשנאי, הגדלת מתח הדרגה הנקוב בצד הראשוני מקטינה את המתח המשני.');
 const discharge=r`R=-\frac{t}{C\ln\left(\frac{U_C}{U_0}\right)}`;
 link('2026-spring-a-2','log resistor',16,discharge,'בתוך הלוגריתם הטבעי מחלקים את מתח הסיום במתח ההתחלתי. המינוס נשאר לפני השבר.');
 link('2026-summer-b-8','formula sub max',16,discharge,'מתח הסיום המסומן בנוסחאון באות C מסומן בפתרון באות f. שניהם מתייחסים ל־50 וולט.');
-link('2025-summer-b-5','rated',16,r`Q'_C=Q_C\left(\frac{U'}{U_n}\right)^2`,'נתון ההספק הדרוש במתח העבודה. מבודדים את ההספק הנקוב ולכן הופכים את היחס בריבוע.');
 link('2026-summer-a-1','voltage line phase',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מתח המקור סימטרי. מבודדים את מתח המופע על ידי חלוקה בשורש שלוש.');
 link('2026-summer-a-1','angles',3,r`U_{phA}\angle0^\circ,\ U_{phB}\angle{-120^\circ},\ U_{phC}\angle120^\circ`,'הסדר החיובי מתחיל במופע הראשון בזווית אפס.');
 link('2026-summer-a-1','formula current1 current2 current3 impedance z1 z2 z3',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בעמ׳ 3 המנה האמצעית נותנת את גודל הזרם מהספק מדומה. בשוויון האחרון מבודדים את העכבה ומשתמשים גם בזוויות.');
@@ -184,9 +182,6 @@ link('2026-summer-a-1','connections ratio delta-sub delta-answer over compare an
 link('2026-summer-a-5','polar equal angle tangent q-keys q-row1',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'הזווית זהה בשני האגפים. כאן הסינוס והקוסינוס שונים מאפס, ולכן אפשר להשתמש בשני השברים.');
 link('2026-summer-a-1','present new-power s-new pf check-pf answer-e',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'זווית ההספק מתקבלת בהמרה להצגה קוטבית. הקוסינוס קובע את הגודל וסימן Q קובע את האופי.');
 const compensation=r`Q_C=P(\tan\varphi_1-\tan\varphi_2)`;
-for(const [id,cue] of [['2025-summer-b-5','cap']]){
- link(id,cue,16,compensation,'1 מסמן את המצב הקיים ו־2 את הרצוי. ההספק הפעיל כפול כל טנגנס נותן את ההספק התגובתי המתאים.');
-}
 link('2026-spring-b-8','314',16,r`I_C=\frac Q{\sqrt3\,U}`,'מציבים הספק תגובתי בוַאר ומתח שלוב בוולטים לקבלת זרם באמפר.');
 link('2026-spring-b-2','248 268 276 287',23,r`\Delta Q_C=\sqrt3\times I_c\times U`,'מציבים את גודל ההספק ההיגבי הכולל ואת המתח השלוב. מחלקים בשורש שלוש ובמתח כדי לקבל זרם למופע אחד.');
 link('2026-spring-b-2','297 328 338 340 346 361 941 1005',23,r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,'בנוסחה L הוא אורך הקו בקילומטרים. הקיבול נתון במיקרו־פרד לקילומטר. גורם ההמרה כבר כלול בנוסחה.');
@@ -409,6 +404,22 @@ const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
  link(generator,'genUnit genBook givenG genKeys gen reverse reactive qRun qPeakKeys qPeak sPeakKeys sPeak limiting altDivide altGen',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'בחישוב הדירוג משתמשים במקדם ההספק של הגנרטור. בחישוב העומס בפועל משתמשים במקדם של כל קבוצת צרכנים.');
  link(generator,'gridBook gridBookP gridBookS right va numerator denominator ib round motorBook motorW motorKeys motorIn',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'לזרם הבניין משתמשים בהספק המדומה בוולט־אמפר. לזרם המנוע משתמשים בהספק הפעיל בוואט ובמקדם ההספק שלו.');
  link(generator,'timesP suspect physical constant model factor oneStart',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מבודדים את ההספק הפעיל מהשבר הראשון. יחס ההספקים שווה ליחס הזרמים רק בהנחת מתח ומקדם הספק קבועים.');
+}
+{
+ const factory='2025-summer-b-5';
+ link(factory,'book inductive polar phiKeys cos1 rect1 p1 q1 rect2 rect3 pf sNew',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'ממירים כל הספק מרוכב לצורה מלבנית. כשידועים ההספק הפעיל ומקדם ההספק, השבר הראשון נותן את גודל ההספק המדומה.');
+ link(factory,'lineActual line lineKeys ua',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'במערכת מאוזנת מתח בין מופעים גדול פי שורש שלוש מהמתח בין מופע לאפס.');
+ link(factory,'circuit save seriesModel',12,r`Z_{TR}=R_{TR}+jX_{TR}`,'מחברים את הרכיב הממשי ואת הרכיב המדומה של עכבת השנאי באותו צד מתח.');
+ link(factory,'series rcopper useCopper rt',12,r`R_{TR}=\frac{\Delta P_{cu}\cdot U_n^2}{S_n^2}`,'להתנגדות הטורית דרושים הפסדי הנחושת בזרם הנקוב. מציבים ואט, וולט וּוולט־אמפר.');
+ link(factory,'zBook zKeys z',12,r`Z_{TR}=\frac{U_{k\%}\cdot U_n^2}{100\cdot S_n}`,'מחשבים את גודל העכבה ממתח הקצר באחוזים ומההספק הנקוב.');
+ link(factory,'xKeys x',12,r`X_{TR}=\sqrt{Z_{TR}^2-R_{TR}^2}`,'מהריבוע של גודל העכבה מחסרים את ריבוע ההתנגדות ומוציאים שורש.');
+ link(factory,'xs xsKeys mva convert network',12,r`X_s=\frac{U_n^2}{S_k}`,'להיגב הרשת בצד הנמוך מציבים את המתח בצד הנמוך ואת הספק הקצר של הרשת.');
+ link(factory,'drop pr qx divide dropKeys dropResult',21,r`\begin{gathered}\Delta U_{TR}=\frac{P\cdot R_{TR}+Q\cdot X_{TR}}{U_B}\\=\sqrt3\cdot I\cdot(R_{TR}\cdot\cos(\varphi)+X_{TR}\cdot\sin(\varphi))\end{gathered}`,'משתמשים באגף עם שני רכיבי ההספק, כי הם ידועים מטבלת העומסים. המכנה הוא מתח היעד בצד הנמוך.');
+ link(factory,'plan add kBook kx tapKeys primary tap5 recapDrop',21,r`K_x=\frac{U_1\cdot(1\pm\frac{n\cdot a\%}{100})}{U_2}=\frac{U_A}{U_B+\Delta U_{TR}}`,'מימין מחשבים את היחס הנדרש בעומס. משמאל מספר הצעדים נמדד מהדרגה המרכזית.');
+ link(factory,'qcBook local gridQ difference cap capKeys capResult recapCap',16,r`Q_C=P\cdot(\tan\varphi_{\text{קיים}}-\tan\varphi_{\text{רצוי}})`,'הטנגנס הקיים מתקבל מחלוקת ההספק התגובתי הכולל בהספק הפעיל. הטנגנס הרצוי נקבע לפי היעד 0.92.');
+ link(factory,'rated less inverse invert open ratio square need reverse actual recapPower recapChoice',16,r`Q'_C=Q_C\cdot\left(\frac{U'}{U_n}\right)^2`,'האגף השמאלי הוא התפוקה במתח העבודה. כשמחפשים את הדירוג מבודדים את ההספק הנקוב.');
+ link(factory,'magnitude max',11,r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,'המכנה משתמש בגודל העכבה עד נקודת הקצר. לחישוב הזרם המרבי עוברים לביטוי הכולל מקדם מתח.');
+ link(factory,'factor meaning current ik recapFactor recapCurrent',11,r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,'לחישוב המרבי משתמשים במקדם 1.1. הצבה בוולט ובמיליאוהם נותנת קילו־אמפר.');
 }
 const feeders='2026-summer-b-6';
 const ring26='2026-summer-b-3';

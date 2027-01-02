@@ -8,7 +8,13 @@ import * as tap from '../assets/podcast/s25b/tap.mjs';
 import * as line from '../assets/podcast/s26/line-t-summer-a.mjs';
 
 for (const [name,track,points] of [
-  ['2025 summer B Q5',tap,[[190,'voltages'],[220,'loaded'],[245,'loaded'],[247,'a'],[338,'q'],[342,'rt'],[474,'primary'],[480,'turns'],[632.5,'loadFactor'],[690,'xs'],[743,'ik'],[750,'rating']]],
+  ['2025 summer B Q5',tap,[
+    [178,'voltages'],[208,'reason'],[233,'friction'],[234.1,'a'],[326,'pq'],[330,'series'],
+    [352.2,'rtKeys'],[355.2,'rt'],[407.2,'dropKeys'],[410.2,'dropResult'],[431.2,'add'],
+    [434.2,'beforeDrop'],[462,'ua'],[468.2,'kBook'],[474.2,'primary'],[479.2,'tap5'],
+    [511.2,'confirm5'],[517.4,'b'],[551.3,'cap'],[571.8,'rated'],[618.5,'loadFactor'],
+    [654.9,'c'],[672,'xs'],[705.5,'factor'],[723.2,'ik'],[730.3,'rating']
+  ]],
   ['2026 summer A Q4',line,[[152,'assumptions'],[160,'direction'],[173,'direction'],[175,'ask-a'],[185,'t-model'],[478,'load-current'],[495,'load-angle'],[515,'load-rect'],[525,'right-drop'],[655,'cancellation'],[660,'left-drop'],[863,'drop-vector'],[890,'source-vector'],[1082,'loss'],[1090,'alternative']]]
 ]) {
   test(name + ' · keep the preparation onscreen until the question is read', () => {

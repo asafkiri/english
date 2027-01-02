@@ -8,7 +8,7 @@ const bank=JSON.parse(read('content/exams/2025/summer-b.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=['barn','neutral','ring','generator','tap','short','coil','lighting'];
-const durations=[825.223,1229.920,1451.967,1493.284,985.199,1275.035,921.043,952.924];
+const durations=[825.223,1229.920,1451.967,1493.284,952.838,1275.035,921.043,952.924];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-b-'+n;
  const track=await import('../assets/podcast/s25b/'+name+'.mjs');
@@ -121,4 +121,76 @@ test('Summer B Q4 · use the correct formula and source at each point in the edi
  assert.match(draw('unitResult',60,[]),/6 \+ 7 = 13/);
  assert.match(draw('allUnits',60,[]),/7 × 7 = 49/);
  assert.notEqual(draw('seventh',0,[]),draw('seventh',.85,[]));
+});
+
+test('Summer B Q5 · the four contacts open together before selecting the generator, PE bypasses them',async()=>{
+ const {transfer,transferStages}=await import('../assets/podcast/s25b/tap-transfer.mjs');
+ const {rows,draw}=await import('../assets/podcast/s25b/tap.mjs');
+ const shown=new Set();
+ for(const [,,,,,,view] of rows)if(view.startsWith('t.'))shown.add(view.slice(2));
+ assert.deepEqual(shown,new Set(transferStages));
+ assert.equal(draw('transfer',3,[]),transfer(3,'breaking'));
+ assert.equal(draw('reviewN',3,[]),transfer(3,'change'));
+ for(const [cue,time,dx,y] of [['breaking',0,-42,162],['breaking',3,0,148],
+   ['change',0,-42,162],['change',1,0,148],['change',3,42,162],['change',1,0,148]]){
+  const frame=transfer(time,cue);
+  for(const x of [85,237,389,541])assert.ok(frame.includes('M'+x+' 218L'+(x+dx)+' '+y));
+  assert.match(frame,/>L1<.*>L2<.*>L3<.*>N<.*M655 119L655 263.*>PE</);
+ }
+ for(const t of [0,1,3]){
+  const earth=transfer(t,'pe');
+  assert.match(earth,/M603 197V218H530V307/); // Generator star to local bar.
+  assert.match(earth,/M676 231L676 307/); // Housing to local bar.
+  assert.match(earth,/פה״פ ראשי.*פה״פ בחדר.*M196 307L524 307/);
+ }
+ const blade=svg=>svg.match(/d="(M360 142L[^"]+)"/)[1];
+ assert.equal(blade(transfer(3,'neutralOpen')),blade(transfer(0,'neutralGen')));
+ assert.equal(blade(transfer(2,'neutralGen')),'M360 142L416 197');
+});
+
+test('Summer B Q5 · each cue uses the matching bank and formula help, including the maximum fault current',async()=>{
+ const {rows,originalLines}=await import('../assets/podcast/s25b/tap.mjs');
+ const {bookletKeys,bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const {formulaHelp}=await import('../assets/formula-sources.mjs');
+ const id='2025-summer-b-5',map=new Map(rows.map(r=>[r[1],r]));
+ const lines=[...bank[4].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replace(/\\textcolor\{#\w+\}/g,''));
+ assert.equal(catalog.examLessons.find(l=>l.id===id).revision,2);
+ assert.equal(lines.length,96);
+ for(const key of bookletKeys())if(key.startsWith(id+'/'))assert.ok(map.has(key.slice(id.length+1)),key);
+ const pages=new Map([[0,6],[26,12],[27,12],[29,12],[31,12],[36,21],[39,3],[41,21],[43,21],[55,16],[62,16],[68,6],[81,12],[83,12],[90,11],[91,11]]);
+ for(const [i,page] of pages)assert.ok(formulaHelp(lines[i],id).includes('פברואר 2026, עמ׳ '+page),i);
+ for(const [,key,,,range,ref] of rows){
+  const step=bookletStep(id,key);
+  if(typeof ref==='string'){
+   assert.equal(step?.page,Number(ref),key);
+   assert.equal(pages.get(lines.indexOf(step.tex)),Number(ref),key);
+  }else assert.ok(!step,key);
+  const i=Number(range?.split(':')[0]);
+  if(originalLines.has(i))assert.equal(step?.tex,lines[i],key);
+ }
+ for(const [key,i] of [['book',0],['rt',27],['z',29],['x',31],['dropResult',36],['ua',39],['primary',43],['tap5',43],
+   ['cap',55],['rated',62],['sNew',68],['network',81],['magnitude',90],['factor',91],['ik',91]])
+  assert.equal(bookletStep(id,key)?.tex,lines[i],key);
+ for(const [key,page] of Object.entries({backup:301,partial:301,neutralOpen:306,neutralGen:307,genBond:119,bars:121,figure:317,pe:317}))
+  assert.ok(map.get(key)[5].detail.includes(String(page)),key);
+});
+
+test('Q5 draws valid frames and distinguishes target loading from the 250 kvar example',async()=>{
+ const {rows,draw}=await import('../assets/podcast/s25b/tap.mjs');
+ const {capStages}=await import('../assets/podcast/s25b/tap-cap.mjs');
+ assert.deepEqual(new Set(rows.filter(r=>r[6].startsWith('k.')).map(r=>r[6].slice(2))),new Set(capStages));
+ for(const [,key] of rows){
+  for(const t of [0,.5,2,60]){
+   const svg=draw(key,t,['scan.webp']);
+   assert.doesNotMatch(svg,/undefined|NaN|Infinity/,key);
+   for(const [,width,height] of svg.matchAll(/<rect [^>]*?width="([^"]+)" height="([^"]+)"/g)){
+    assert.ok(+width>=0&&+height>=0,key+' '+width+' × '+height);
+   }
+  }
+ }
+ const target=797.8/.92/1600;
+ const rated=Math.hypot(797.8,545.762911-250*(400/440)**2)/1600;
+ for(const [key,loading] of [['betaAnswer',target],['recapBeta',rated]]){
+   assert.ok(draw(key,60,[]).includes((loading*100).toFixed(2)+'%'),key);
+ }
 });
