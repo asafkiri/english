@@ -139,7 +139,7 @@ test('both spring 2025 A Q6 papers traces each model to its own input and the sa
 });
 
 test('explanations stay within the selected sitting and edition', () => {
-  for (const id of ['2025-summer-a-9','2025-summer-a-reform-1','2025-spring-b-reform-10','2025-summer-b-5','2024-spring-a-1','2025-spring-a-10','2025-spring-a-reform-0']) {
+  for (const id of ['2025-summer-a-9','2025-summer-a-reform-1','2025-spring-b-reform-10','2025-summer-b-6','2024-spring-a-1','2025-spring-a-10','2025-spring-a-reform-0']) {
     assert.equal(guideFor(id),null);
   }
 });
@@ -1573,4 +1573,69 @@ test('Summer B 2025 Q4 distinguishes a motor count from inrush and traces both g
     check(alt?'altSPeak':'sPeak',Math.hypot(peak,qPeak),2);
     check(alt?'altRating':'rating',Math.max(peak/.8,Math.hypot(peak,qPeak)),alt?2:1);
   }
+});
+
+test('summer B 2025 Q5 keeps board data, voltage targets and the two different 250 values separate',()=>{
+  const {cards,resolve}=guideFor('2025-summer-b-5');
+  const {original:[scan],solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[4];
+  const checked=new Set();
+  function visit(id,trail=[]) {
+    assert.ok(!trail.includes(id),[...trail,id].join(' → '));
+    if(checked.has(id))return;
+    const card=cards[id];
+    assert.ok(card?.source && card.label && card.why,id);
+    if(card.crop){
+      assert.equal(card.source,'השאלה המקורית · עמ׳ '+scan.page);
+      const [x,y,w,h]=card.crop;
+      assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*scan.height/scan.width,id);
+    }
+    for(const link of card.links)visit(link,[...trail,id]);
+    checked.add(id);
+  }
+  Object.keys(cards).forEach(id=>visit(id));
+  for(const id of ['grid','uk','copper','core','board1','lv','goal','uph','tap5','uc','target'])assert.ok(cards[id].crop,id);
+  assert.notDeepEqual(cards.board1.crop,cards.lv.crop);
+  assert.notDeepEqual(cards.goal.crop,cards.lv.crop);
+  assert.ok(!cards.example.crop && cards.example.source.includes('דוגמה'));
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  for(const [n,i,id] of [
+    ['400',6,'board1'],['400',7,'board1'],['400',28,'lv'],['400',37,'goal'],['400',44,'goal'],
+    ['400',46,'lv'],['400',48,'lv'],['2',48,'count'],['2.5',48,'step'],['20900',48,'tap5'],
+    ['250',67,'example'],['250',80,'grid'],['250',82,'grid'],['400',82,'lv'],['1.1',92,'max']
+  ])assert.equal(resolve(n,i<55?0:i<80?1:2,{math:true,text:lines[i]}),id,'row '+i+' / '+n);
+  assert.equal(resolve('3',2,{root:true}),'root');
+  assert.equal(resolve('250',4),null);
+
+  function check(i,id,x,places){
+    const n=x.toFixed(places);
+    assert.ok(lines[i].includes(n),id+' / '+n);
+    assert.equal(resolve(n,i<55?0:i<80?1:2,{math:true,text:lines[i]}),id,n);
+    assert.ok(cards[id].lines.some(line=>line.includes(n)),id+' / '+n);
+  }
+  const boards=[[400,.82],[210,.9],[360,.78]];
+  const P=boards.reduce((s,[v,pf])=>s+v*pf,0);
+  const Q=boards.reduce((s,[v,pf])=>s+v*Math.sqrt(1-pf*pf),0);
+  boards.forEach(([s,pf],i)=>{
+    check(5+3*i,'phi'+(i+1),Math.acos(pf)*180/Math.PI,5);
+    check(7+3*i,'q'+(i+1),s*Math.sin(Math.acos(pf)),5);
+  });
+  check(15,'pTotal',P,1);
+  check(18,'qTotal',Q,6);
+  const S=Math.hypot(P,Q),r=12500*400**2/1600000**2,z=.078*400**2/1600000,x=Math.sqrt(z*z-r*r);
+  check(22,'sTotal',S,5);check(24,'pfOld',P/S,6);
+  check(28,'r',r,8);check(30,'z',z,4);check(33,'x',x,10);
+  const drop=1000*(P*r+Q*x)/400,ua=Math.sqrt(3)*12380,ratio=ua/(400+drop);
+  check(38,'du',drop,6);check(40,'ua',ua,3);check(44,'ideal',ratio,6);check(46,'search',ratio*400,2);
+  const voltages=[23100,22550,22000,21450,20900].map(t=>ua*400/t-drop);
+  for(const v of voltages)assert.ok(solution.includes(v.toFixed(2)));
+  assert.ok(voltages.slice(0,4).every(v=>Math.abs(v-400)>Math.abs(voltages[4]-400)));
+  check(52,'ub',voltages[4],2);check(54,'other',voltages[3],2);
+  const required=Q-P*Math.tan(Math.acos(.92)),actual=250*(400/440)**2;
+  check(61,'qc',required,5);check(66,'nameplate',required*(440/400)**2,2);check(67,'delivered',actual,5);
+  check(69,'targetS',P/.92,5);check(71,'before',100*S/1600,2);check(72,'atTarget',100*P/.92/1600,2);
+  const newS=Math.hypot(P,Q-actual);
+  check(75,'remaining',Q-actual,5);check(77,'newS',newS,5);check(78,'newPf',P/newS,5);check(79,'after',newS/16,2);
+  const xs=400**2/250e6,zk=Math.hypot(r,x+xs),ik=1.1*400/(Math.sqrt(3)*zk)/1000;
+  check(82,'xs',xs,5);check(87,'xAll',1000*(x+xs),6);check(89,'zAll',1000*zk,6);
+  check(93,'ik',ik,5);check(93,'ik',Math.atan2(x+xs,r)*180/Math.PI,2);check(95,'ik',ik,2);
 });
