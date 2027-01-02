@@ -132,6 +132,7 @@ export function questionModule(n,season,term,year,id){
   id==='2025-summer-b-4'?'../s25b/generator.mjs?v=gen4peak':
   id==='2025-summer-b-5'?'../s25b/tap.mjs?v=tap5factory':
   id==='2025-summer-b-6'?'../s25b/short.mjs?v=q6direct':
+  id==='2025-summer-b-7'?'../s25b/coil.mjs?v=coil7earth':
   summer25?'../s25b/'+(['barn','neutral','ring','generator','tap','short','coil','lighting'][n-1])+'.mjs?v=audio3':'./'+name+'.mjs?v=audio3';
 }
 export async function guide(card,n,season='b',term='spring',year=2026,id=''){

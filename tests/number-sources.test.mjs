@@ -1639,3 +1639,76 @@ test('summer B 2025 Q5 keeps board data, voltage targets and the two different 2
   check(82,'xs',xs,5);check(87,'xAll',1000*(x+xs),6);check(89,'zAll',1000*zk,6);
   check(93,'ik',ik,5);check(93,'ik',Math.atan2(x+xs,r)*180/Math.PI,2);check(95,'ik',ik,2);
 });
+
+test('summer B 2025 Q7 separates line data, coil settings, feeder CT and parallel insulation paths',()=>{
+  const {cards,resolve}=guideFor('2025-summer-b-7');
+  const {original:[scan],solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[6];
+  const checked=new Set();
+  function visit(id,path=[]) {
+    assert.ok(!path.includes(id),[...path,id].join(' → '));
+    if(checked.has(id))return;
+    const card=cards[id];
+    assert.ok(card?.source && card.label && card.why,id);
+    if(card.crop){
+      assert.equal(card.source,'השאלה המקורית · עמ׳ '+scan.page);
+      const [x,y,w,h]=card.crop;
+      assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*scan.height/scan.width,id);
+    }
+    for(const link of card.links)visit(link,[...path,id]);
+    checked.add(id);
+  }
+  Object.keys(cards).forEach(id=>visit(id));
+  for(const id of ['voltage','frequency','residual','ct','load3','cable1','air3','r','x','idle'])assert.ok(cards[id].crop,id);
+  assert.notDeepEqual(cards.cable1.crop,cards.air3.crop);
+  assert.notDeepEqual(cards.pf.crop,cards.idle.crop);
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  function origin(i,n,options={}) {
+    assert.ok(lines[i].includes(n),'row '+i+' / '+n);
+    return resolve(n,i<3?0:i<59?1:i<83?2:i<94?3:4,{text:lines[i],math:true,...options});
+  }
+  for(const [i,n,id] of [
+    [0,'3','faultFactor'],[16,'10','load3'],[17,'3','threePhases'],[20,'3','air1'],
+    [20,'12','cable1'],[22,'12','air3'],[23,'3','sum'],[24,'15','length1'],[24,'0.15','r'],
+    [30,'3','twiceThree'],[30,'0','air2'],[30,'12','air3'],[35,'12','cable1'],[36,'15','airTotal'],
+    [37,'15','airTotal'],[38,'0.15','cAir'],[39,'10','micro'],[43,'3','qFactor'],[43,'2','omega'],
+    [68,'0.84389','qcCheck'],[72,'5','residual'],[84,'14','cable2'],[103,'14','paths'],[109,'14','paths'],[110,'14','cable2']
+  ])assert.equal(origin(i,n),id,i+' / '+n);
+  assert.equal(origin(16,'10',{degree:true}),'mega');
+  assert.equal(origin(43,'3',{root:true}),'root');
+  assert.equal(resolve('2',3,{before:'מעגל '}),null);
+  assert.equal(resolve('3',1,{before:'מעגל '}),null);
+  function check(i,id,x,places){
+    const n=x.toFixed(places);
+    assert.equal(origin(i,n),id,n);
+    assert.ok(cards[id].lines.some(line=>line.includes(n)),id+' / '+n);
+  }
+  const U=22000,phase=U/Math.sqrt(3),omega=2*Math.PI*50;
+  const feeders=[[9,3,12],[7,0,14],[10,12,4]];
+  let dP=0,dQ=0,C=0;
+  for(const [index,[load,air,cable]] of feeders.entries()){
+    const I=load*1e6/(Math.sqrt(3)*U);
+    check(14+index,'i'+(index+1),I,5);
+    dP+=3*I**2*.15*(air+cable);
+    dQ+=3*I**2*.4*air;
+    C+=air*.01+cable*.18;
+  }
+  check(25,'loss',dP,2);check(31,'qAir',dQ,2);check(38,'cAll',C,2);
+  const qc=3*phase**2*omega*C*1e-6,pa=26*.8+dP/1e6,qa=26*.6+(dQ-qc)/1e6;
+  check(46,'qc',qc,2);check(48,'pa',pa,5);check(51,'qa',qa,5);
+  check(56,'sa',Math.hypot(pa,qa),2);check(58,'sa',Math.atan2(qa,pa)*180/Math.PI,2);
+  const ic=phase*omega*C*1e-6,ic2=phase*omega*14*.18e-6,other=3*(ic-ic2);
+  check(60,'phase',phase,2);check(65,'ic',ic,4);check(70,'ick',3*ic,4);
+  check(86,'ic2',ic2,4);check(88,'ick2',3*ic2,4);check(90,'other',other,4);
+  for(const [mode,sign,row] of [['over',1,0],['under',-1,1]]){
+    const il=3*ic+sign*5;
+    check(74+2*row,mode,il,4);
+    check(80+2*row,'l'+mode,phase/(omega*il),5);
+    check(92+row,'ct'+mode,Math.abs(il-other),2);
+    assert.ok(cards['ct'+mode].links.includes('ct'));
+  }
+  const angle=Math.acos(.02),ir=ic2/Math.tan(angle),r=phase/ir;
+  check(97,'idleAngle',angle*180/Math.PI,3);check(98,'tan',Math.tan(angle),4);
+  check(101,'ir',ir,7);check(103,'ir1',ir/14,8);
+  check(108,'r1',r*14,0);check(108,'r1',r*14/1e6,3);
+  check(109,'rAll',r/1e6,5);check(110,'product',r*14/1e6,3);
+});

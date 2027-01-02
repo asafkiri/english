@@ -127,7 +127,7 @@ for (const [year, paperName, counts, examples] of [
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[68,87,118,81,58,106,50,9],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
-  [2025,'summer-b',[58,46,97,76,96,96,36,27],
+  [2025,'summer-b',[58,46,97,76,96,96,111,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
   [2025,'summer-a',[56,45,19,76,82,119,101,58],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','החזקה השלישית']],
@@ -611,7 +611,7 @@ test('regular spring B examples stay tied to their exact question and equation',
 });
 
 test('summer B distinguishes both coil settings and reverses the cube before the cosine',()=>{
-  const coil='I_{L,+}=66.4395+5=71.4395\\,\\mathrm A';
+  const coil='I_{L,+}\\approx66.4395+5=71.4395\\,\\mathrm A';
   const proof=formulaHelp(coil,'2025-summer-b-7');
   assert.match(proof,/61\.44/);
   assert.match(proof,/71\.44/);
@@ -2558,4 +2558,52 @@ test('summer B 2025 Q5 retains complete source equations, tap selection and the 
   assert.match(e,/data-study-view="grid".*data-view="gen".*5\(א\).*119.*9\(2\)\(א\).*121/s);
   assert.match(e,/מוליך ההגנה PE נשאר רציף.*אינם מחייבים אלקטרודות נפרדות/);
   assert.doesNotMatch(e,/data-study-view="tap5"/);
+});
+
+test('summer B 2025 Q7 keeps the source equations, both coil settings and the insulation units',()=>{
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[6];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const proof=i=>formulaHelp(lines[i],'2025-summer-b-7');
+  const r=String.raw;
+  assert.equal(lines.length,111);
+  assert.equal(lines[12],r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`);
+  assert.equal(lines[17],r`\Delta P_L=3\times I^2\times R_0\times L`);
+  assert.equal(lines[27],r`\Delta Q_L=3\times I^2\times x_0\times L`);
+  assert.equal(lines[40],r`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`);
+  assert.equal(lines[77],r`X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P`);
+  assert.equal(lines[83],r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`);
+  assert.equal(lines[104],r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`);
+  for(const [row,original,page] of [
+    [14,12,20],[15,12,20],[16,12,20],[26,17,23],[32,27,23],[39,33,22],[46,40,16],
+    [56,3,6],[60,59,3],[65,61,22],[68,66,23],[70,69,22],[74,69,22],[76,69,22],
+    [80,78,22],[82,78,22],[86,83,23],[88,87,22],[92,87,22],[93,87,22],
+    [101,94,6],[103,95,6],[108,104,3],[110,104,3]
+  ]){
+    assert.ok(proof(row).includes('נוסחאון מה״ט, פברואר 2026, עמ׳ '+page+' ·'),'page '+page+' / '+row);
+    assert.ok(proof(row).includes(lines[original]),'formula '+original+' / '+row);
+  }
+  const [,,b,c,d,e]=solution.split('<details class="worked-part">');
+  assert.match(b,/ההיגב הטורי של הכבלים זניח.*פתרון אורט/s);
+  assert.match(c,/כגודל הזרם השיורי בנקודת התקלה.*פיצוי יתר.*פיצוי חסר/s);
+  assert.match(d,/CT2Σ.*הסכום הווקטורי.*לצד הראשוני/s);
+  assert.match(e,/במקביל.*MΩ\/km.*MΩ·km/s);
+});
+
+test('summer B 2025 Q7 recomputes line losses and residual currents before rounding',()=>{
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[6];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const volts=22000, phase=volts/Math.sqrt(3), omega=2*Math.PI*50;
+  const amps=[9,7,10].map(mva=>mva*1e6/(Math.sqrt(3)*volts));
+  const losses=(perKm,lengths)=>3*perKm*amps.reduce((sum,i,n)=>sum+i*i*lengths[n],0)/1e6;
+  const p=losses(.15,[15,14,16]), x=losses(.4,[3,0,12]);
+  const cap=(30*.18+15*.01)*1e-6, qc=volts**2*omega*cap/1e6;
+  const s=Math.hypot(20.8+p,15.6+x-qc);
+  const ic=omega*phase*cap, own=omega*phase*14*.18e-6, healthy=3*(ic-own);
+  const over=3*ic+5, under=3*ic-5, leakage=own/Math.tan(Math.acos(.02));
+  for(const [row,value,digits] of [
+    [14,amps[0],5],[15,amps[1],5],[16,amps[2],5],[26,p,5],[32,x,5],[46,qc,5],[56,s,2],
+    [65,ic,4],[70,3*ic,4],[74,over,4],[76,under,4],[80,phase/omega/over,3],[82,phase/omega/under,3],
+    [86,own,4],[88,3*own,4],[90,healthy,4],[92,over-healthy,2],[93,under-healthy,2],
+    [101,leakage,7],[103,leakage/14,8],[108,14*phase/leakage/1e6,3]
+  ]) assert.ok(lines[row].includes(value.toFixed(digits)),lines[row]);
 });

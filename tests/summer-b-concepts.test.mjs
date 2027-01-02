@@ -88,8 +88,29 @@ test('the common impedance stays in series when the two branches are reduced',()
   assert.match(q,/1.23543 \+ j9.91321/);
   assert.match(q,/1.23543 \+ j10.37035/);
 });
-test('the two coil settings give different feeder readings for the same fault magnitude',()=>{
+test('Q7 · one concept per part, with distinct coil, CT and no-load leakage currents',()=>{
   const q=paper[6].solution;
+  const parts=withConcepts(q,'2025-summer-b-7').split('<details class="worked-part">').slice(1);
+  assert.equal(parts.length,5);
+  const [arc,triangle,balance,ct,leakage]=parts.map((part,i)=>{
+    const cards=items(7).filter(item=>part.includes('<summary>'+item.title+'</summary>'));
+    assert.equal(cards.length,1,'part '+i);
+    return cards[0];
+  });
+  assert.match(arc.states[0].art,/סליל פטרסן.*≈ 0 A/);
+  assert.match(arc.states[1].art,/תרומה קיבולית.*תרומת הסליל/);
+  assert.match(triangle.states[0].art,/26 MVA.*20.8 MW.*15.6 Mvar/);
+  assert.match(triangle.states[1].art,/27.08 MVA.*21.885 MW.*15.949 Mvar/);
+  assert.match(balance.states[0].art,/71.44 − 66.44 = 5/);
+  assert.match(balance.states[1].art,/66.44 − 61.44 = 5/);
+  assert.match(ct.states[0].art,/CT₂Σ.*5 A/);
+  assert.match(ct.states[1].art,/L1.*L2.*L3.*CT₂Σ.*סכום אפס.*concept-flow/);
+  assert.match(ct.states[2].art,/CT₂Σ.*35.17 A/);
+  assert.match(ct.check.answer,/25.17/);
+  assert.equal(leakage.states[0].art.match(/<rect /g).length,14);
+  assert.equal(leakage.states[1].art.match(/<rect /g).length,1);
+  assert.match(leakage.states[0].art,/0.2011543 A.*0.06314 MΩ/);
+  assert.match(leakage.states[1].art,/0.01436816 A.*0.884 MΩ/);
   for(const i of [71.44,61.44]){
     assert.equal(Math.abs(i-66.44),5);
     assert.ok(q.includes(i+' − 36.27 ≈ '+(i-36.27).toFixed(2)+' A'));

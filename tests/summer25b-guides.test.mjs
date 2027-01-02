@@ -8,7 +8,7 @@ const bank=JSON.parse(read('content/exams/2025/summer-b.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=['barn','neutral','ring','generator','tap','short','coil','lighting'];
-const durations=[825.223,1229.920,1451.967,1493.284,952.838,1275.035,921.043,952.924];
+const durations=[825.223,1229.920,1451.967,1493.284,952.838,1275.035,870.842,952.924];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-b-'+n;
  const track=await import('../assets/podcast/s25b/'+name+'.mjs');
@@ -57,7 +57,7 @@ test('the conditions of the common solutions survive the synchronized narration'
  assert.match(row(generator,'gen')[3],/אומדן/);
  assert.match(row(tap,'transfer')[3],/מנותק/);
  assert.match(row(short,'stress')[3],/2,500/);
- assert.match(row(coil,'other')[3],/35.17 או 25.17/);
+ assert.match(row(coil,'other')[3],/35\.17 או 25\.17/);
  assert.match(row(light,'curve')[3],/רק אם/);
 });
 
@@ -192,5 +192,71 @@ test('Q5 draws valid frames and distinguishes target loading from the 250 kvar e
  const rated=Math.hypot(797.8,545.762911-250*(400/440)**2)/1600;
  for(const [key,loading] of [['betaAnswer',target],['recapBeta',rated]]){
    assert.ok(draw(key,60,[]).includes((loading*100).toFixed(2)+'%'),key);
+ }
+});
+
+test('Summer B Q7 · the coil and CT use the shared bank and the printed formula for each cue',async()=>{
+ const {rows,originalLines}=await import('../assets/podcast/s25b/coil.mjs');
+ const {bookletKeys,bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const {formulaHelp}=await import('../assets/formula-sources.mjs');
+ const id='2025-summer-b-7',map=new Map(rows.map(r=>[r[1],r]));
+ const lines=[...bank[6].solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+ assert.equal(catalog.examLessons.find(l=>l.id===id).revision,2);
+ assert.equal(lines.length,111);
+ const originals=new Map([[0,22],[1,22],[3,6],[12,20],[17,23],[18,9],[19,13],[27,23],[28,13],
+   [33,22],[40,16],[41,3],[59,3],[61,22],[62,22],[66,23],[69,22],[77,22],[78,22],[83,23],[87,22],[94,6],[95,6],[104,3]]);
+ for(const [i,page] of originals)assert.ok(formulaHelp(lines[i],id).includes('פברואר 2026, עמ׳ '+page+' ·'),i);
+ for(const key of bookletKeys())if(key.startsWith(id+'/'))assert.ok(map.has(key.slice(id.length+1)),key);
+ for(const [,key,,,range,page] of rows){
+   const step=bookletStep(id,key);
+   if(page){
+    assert.equal(step?.page,Number(page),key);
+    assert.equal(originals.get(lines.indexOf(step.tex)),Number(page),key);
+   }else assert.ok(!step,key);
+   const first=Number(range?.split(':')[0]);
+   if(originalLines.has(first))assert.equal(step?.tex,lines[first],key);
+ }
+ for(const [cue,i] of [['bookA',0],['opposed',1],['loads',3],['line',12],['first',12],['lossP',17],
+   ['lossQ',27],['lossC',40],['chargeValue',61],['faultCharge',69],['inductance',77],['plusL',78],
+   ['minusL',78],['ownKeys',83],['ownValue',87],['ctPlus',87],['other',87],['triangle',94],
+   ['tangent',95],['current',95],['resistance',104],['mega',104]])
+  assert.equal(bookletStep(id,cue)?.tex,lines[i],cue);
+});
+
+test('Summer B Q7 · both compensation settings use one network and different primary CT readings',async()=>{
+ const {rows,draw}=await import('../assets/podcast/s25b/coil.mjs');
+ const {gridStages}=await import('../assets/podcast/s25b/coil-grid.mjs');
+ const {powerStages}=await import('../assets/podcast/s25b/coil-power.mjs');
+ const {faultStages}=await import('../assets/podcast/s25b/coil-fault.mjs');
+ const {leakStages}=await import('../assets/podcast/s25b/coil-leak.mjs');
+ for(const [prefix,stages] of [['g.',gridStages],['p.',powerStages],['f.',faultStages],['e.',leakStages]]){
+  const used=rows.filter(r=>r[6].startsWith(prefix)).map(r=>r[6].slice(2));
+  assert.deepEqual(new Set(used),new Set(stages),prefix);
+ }
+ const phase=22000/Math.sqrt(3),omega=2*Math.PI*50,perPhase=phase*omega*5.55e-6;
+ const local=3*phase*omega*14*.18e-6,healthy=3*perPhase-local;
+ const visual=key=>draw(key,60,['scan.webp']).replace(/<[^>]*>/g,' ');
+ const readings=[];
+ for(const [sign,current,inductance,reading] of [[1,'plus','plusL','ctPlus'],[-1,'minus','minusL','other']]){
+  const coilI=3*perPhase+sign*5;
+  const L=phase/(omega*coilI);
+  const primary=Math.abs(coilI-healthy);
+  readings.push(primary);
+  assert.ok(visual(current).includes(coilI.toFixed(4)+' A'));
+  assert.ok(visual(inductance).includes(L.toFixed(3)+' H'));
+  assert.ok(visual(reading).includes(primary.toFixed(2)+' A'));
+ }
+ assert.equal((readings[0]-readings[1]).toFixed(2),'10.00');
+ const leakage=(local/3)/Math.tan(Math.acos(.02)),oneKm=phase/(leakage/14);
+ assert.ok(visual('current').includes(leakage.toFixed(7)+' A'));
+ assert.ok(visual('oneKm').includes((leakage/14).toFixed(8)+' A'));
+ assert.ok(visual('mega').includes((oneKm/1e6).toFixed(3)+' MΩ'));
+ assert.ok(visual('checkE').includes((oneKm/14e6).toFixed(5)+' MΩ'));
+ for(const [,key] of rows){
+  for(const elapsed of [0,.5,2,60]){
+   const svg=draw(key,elapsed,['scan.webp']);
+   for(const [,width,height] of svg.matchAll(/<rect [^>]*?width="([^"]+)" height="([^"]+)"/g))
+    assert.ok(+width>=0 && +height>=0,key+' '+width+' × '+height);
+  }
  }
 });

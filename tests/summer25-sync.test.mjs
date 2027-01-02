@@ -35,7 +35,10 @@ test('Summer 2025 · the spoken exercise continues until the next topic begins',
    [1039,'tauClosed'],[1045,'reapply'],[1050,'peak2'],[1079,'closedInput'],[1089,'closedShock'],
    [1169,'square'],[1178,'force'],[1189,'stress'],[1199,'approx'],[1237,'natural'],[1243,'excitation'],
    [1249,'bands'],[1254,'firstBand'],[1261,'secondBand'],[1265,'summary'],[1274,'summary']]],
-  [coil,[[431.3,'rating'],[443,'rating'],[446,'c'],[466,'charge'],[480,'faultCharge'],[779,'parallelLeak'],[794.3,'resistance'],[808,'summary']]],
+  [coil,[[406.89,'rating'],[417.5,'rating'],[418.59,'check'],[421.59,'c'],
+   [434.8,'charge'],[437.1,'chargeKeys'],[439.1,'chargeValue'],[441,'phase'],[447.2,'triple'],
+   [449,'tripleKeys'],[450.6,'faultCharge'],[731.97,'splitE'],[734.7,'parallelLeak'],[737.5,'oneKm'],
+   [744,'resistance'],[747.27,'ohmKeys'],[748.5,'ohm'],[751.9,'mega'],[755.4,'checkE'],[760.97,'summary']]],
   [lighting,[[143.2,'assume'],[151,'three'],[157,'degrees'],[165,'a'],[185,'formula'],[207,'alignment'],[226,'legs'],[239,'angle'],[248,'keys'],[258,'mid'],[305,'side'],[335,'alpha'],[352,'sideAngle'],[363,'groundDistance'],[385,'r'],[409,'span'],[420,'b'],[521,'far'],[527,'farE'],[562,'c'],[622,'hemisphere'],[684,'d'],[723,'e'],[853,'conclusion'],[858,'summary']]]
  ]){
   for(const [sec,expected] of points)assert.equal(at(track,sec)[1],expected,`${sec}s: ${expected}`);
@@ -55,7 +58,7 @@ test('Summer 2025 B · no side lamp distance or final span in the first geometry
  assert.match(frame(lighting,239),/45°/);
  assert.match(frame(lighting,385),/20\.82/);
  assert.match(frame(lighting,409),/19\.94/);
- assert.match(frame(coil,435),/27\.08 MVA.*35 MVA/);
+ assert.match(frame(coil,410.59),/27\.08 MVA.*35 MVA/);
  assert.match(frame(short,1261),/45–55.*90–110.*177\.5 Hz/);
  assert.match(frame(ring,146),/CMPLX.*DEG/);
 });

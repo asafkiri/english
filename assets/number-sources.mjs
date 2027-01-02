@@ -1,6 +1,6 @@
 import { springB21Guide } from './number-sources/spring-b-2021.mjs?v=shok21';
 import { summerA18Guide } from './number-sources/summer-a-2018.mjs?v=mahat13';
-import { summerBGuide } from './number-sources/summer-b-2025.mjs?v=tap5factory';
+import { summerBGuide } from './number-sources/summer-b-2025.mjs?v=coil7earth';
 import { summerAGuide } from './number-sources/summer-a-2025.mjs?v=court8live';
 import { springBGuide } from './number-sources/spring-b-2025.mjs?v=ct7b';
 import { springGuide } from './number-sources/spring-2025.mjs?v=rsolar9';
@@ -316,7 +316,7 @@ function exposeButtons(node) {
 }
 
 export function guideFor(qid) {
-  const summer25 = /^2025-summer-b-([12345])$/.exec(qid);
+  const summer25 = /^2025-summer-b-([123457])$/.exec(qid);
   if (summer25) {
     const number = Number(summer25[1]);
     return {...summerBGuide(number), number, reform:false};
