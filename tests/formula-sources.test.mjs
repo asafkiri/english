@@ -127,7 +127,7 @@ for (const [year, paperName, counts, examples] of [
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[68,87,118,81,58,106,50,9],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
-  [2025,'summer-b',[16,16,27,22,25,96,36,27],
+  [2025,'summer-b',[58,16,27,22,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
   [2025,'summer-a',[56,45,19,76,82,119,101,58],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','החזקה השלישית']],
@@ -2478,4 +2478,24 @@ test('Summer A 2025 Q8 uses the page 19 equations before substitution and stores
   assert.ok(lines[49].includes(raw`\sqrt{15^2+30^2}`));
   assert.match(formulaHelp(lines[30],id),/עמודים 2 ו־3 קרובים באותה מידה/);
   assert.match(formulaHelp(lines[55],id),/עמוד 1 תורם הכי הרבה/);
+});
+
+test('summer B 2025 Q1 proof cards start from the correct source for each circuit',()=>{
+  const {solution}=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[0];
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const proof=i=>formulaHelp(lines[i].replaceAll('&amp;','&').replaceAll('&lt;','<'),'2025-summer-b-1');
+  assert.equal(lines.length,58);
+  assert.equal(lines[0],lines[25]);
+  for(const [i,source,page] of [[3,0,20],[28,25,20],[32,30,8],[34,33,6],[39,37,6],
+    [43,41,3],[45,44,13],[49,40,11],[51,40,11],[57,52,11]]){
+    const html=proof(i);
+    assert.match(html,/נוסחאון מה״ט, פברואר 2026/);
+    assert.ok(html.includes('עמ׳ '+page) || html.includes('ו־'+page));
+    assert.ok(html.includes(lines[source]),lines[source]);
+  }
+  assert.match(proof(16),/הערה \(4\) בעמ׳ 400.*טבלה 90\.6.*93\.80&lt;93\.8194/);
+  assert.doesNotMatch(proof(16),/0\.77|103\.18/);
+  assert.match(proof(24),/130.*168\.49/);
+  assert.doesNotMatch(proof(51),/119\.64/);
+  assert.match(proof(57),/להמחשה בלבד.*119\.64/);
 });

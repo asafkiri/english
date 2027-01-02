@@ -1308,3 +1308,30 @@ test('Summer A 2025 Q8 separates the solid angle, lamp count, mounting height an
     assert.match(cards[k].lines.join(' '),/M × \(cos Ans\)³ ÷ 8²/);
   }
 });
+
+test('summer B 2025 Q1 resolves duplicate values by circuit, units and fault model',()=>{
+  const {cards,resolve}=guideFor('2025-summer-b-1');
+  for(const [n,p,id,opts] of [
+    ['1.10',0,'exclusion'],['1.1',4,'alt'],['0.70',0,'factors'],
+    ['0.03',1,'sockets'],['0.03',2,'sole'],['24',1,'farmLow'],['24',2,'touch'],
+    ['50',0,'small'],['50',2,'touch'],['70',0,'large'],['93.80',0,'small'],['93.8194',0,'mainI'],
+    ['130',0,'overload'],['168.49',0,'overload'],['100',0,'setting'],['100',1,'sockets'],['100',3,'pct'],
+    ['3',3,'rating',{text:'3×25 A'}],['3',3,'limit',{after:'%'}],['3',3,'root',{root:true}],
+    ['12',3,'barn'],['12',3,'limit',{after:' וולט'}],['30',1,'sockets'],['30',3,'barn'],
+    ['11.23',4,'fault',{before:'−'}],['11.23',4,'z'],['13.54',4,'alt',{before:'−'}],['13.54',4,'altZ']
+  ]) assert.equal(resolve(n,p,opts),id,n+' part '+p);
+  assert.match(cards.exclusion.source,/הערה \(4\) בעמ׳ 400/);
+  assert.match(cards.mainI.lines[0],/Pₘₐₓ.*cosφ.*Sₘₐₓ/);
+  assert.match(cards.drop.lines[0],/cosφ.*sinφ/);
+  assert.match(cards.z.lines.at(-1),/2\.55178/);
+  assert.match(cards.alt.why,/תרחיש/);
+  assert.equal(resolve('0.77',0),undefined);
+  for(const [id,card] of Object.entries(cards)){
+    assert.ok(card.source && card.label && card.why,id);
+    for(const link of card.links)assert.ok(cards[link],link);
+    if(card.crop){
+      const [x,y,w,h]=card.crop;
+      assert.ok(x>=0 && y>=0 && x+w<=480 && y+h<=321,id);
+    }
+  }
+});

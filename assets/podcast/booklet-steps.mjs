@@ -298,7 +298,7 @@ link('2026-spring-b-7','1077 1081 1085 1089 1094 1096 1099 1103 1108 1114 1118 1
 // Line and phase quantities, single runs, parallel cables and voltage drop.
 const current=r`I_{\max}=\frac{P_{\max}}{\sqrt3\,U_n\cos\varphi}=\frac{S_{\max}}{\sqrt3\,U_n}`;
 for(const [id,cues] of [
- ['2025-summer-b-1','ib barnI'],['2025-summer-b-3','aLoad bLoad'],
+ ['2025-summer-b-3','aLoad bLoad'],
  ['2026-spring-b-4','193 208 220 241'],
  ['2026-summer-b-3','ib id'],['2026-summer-b-6','ia ib ic']
 ]){
@@ -364,7 +364,17 @@ link(twoSources26,'drop-reactive',7,r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cd
 link(twoSources26,'heat loss-formula square abs section-ab heat-AB heat-BC heat-CD largest-loss',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'בראש העמוד מחשבים את ההפסד בקטע יחיד. ריבוע הזרם הוא ריבוע הגודל.');
 link(twoSources26,'whole-line line-sub answer-c check-c',9,r`\Delta P=\frac{3\cdot\rho}{A}\cdot\sum_{1}^{n}I_i^2\cdot l_i`,'בטבלת הפסדי הספק של קו בוחרים בתלת־פאזית, זרמי קטעים ועמודת הוואטים.');
 const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
-link('2025-summer-b-1','balanced drop',6,drop,'בדרך הפתרון מזניחים את היגב הקו. נשאר האיבר הכולל את ההתנגדות ואת קוסינוס הזווית.');
+{
+ const farm='2025-summer-b-1';
+ link(farm,'ib ibKeys ibWait ibResult barnI barnResult',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'מציבים את ההספק המדומה בוולט־אמפר ישירות בשבר הימני.');
+ link(farm,'rKeys resistance',8,r`R_\Sigma=\frac{\rho}{A}\sum l_i`,'לגיד אחד יש קטע אחד באורך 150 מטר. ההתנגדות הסגולית של נחושת בעמ׳ 6.');
+ link(farm,'drop dropKeys dropWait volts',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'מציבים את התנגדות הגיד ואת זרם הרפת. לפי סעיף ד׳ מציבים אפס בהיגב הכבל בלבד.');
+ link(farm,'pctKeys dropPct',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'מחלקים את מפל המתח במתח הקווי באותן יחידות ומכפילים במאה.');
+ link(farm,'pair single',13,r`Z_l=R_l+jX_l`,'לקטע הכבל מציבים את ההתנגדות שחושבה ואת ההיגב שהוזנח.');
+ link(farm,'phaseKeys phaseV',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מחלקים את שני האגפים בשורש שלוש.');
+ link(farm,'measured meter vector addL addPE real complex complexKeys rect polar faultKeys divideKeys waitFault faultCurrent lag',11,r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,'עכבת הלולאה כוללת את המדידה בלוח החווה, את גיד המופע ואת גיד ההגנה.');
+ link(farm,'zLaw assume independent z3 maxSub maxKeys answer3',11,r`I_{k\max}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,'הרחבה מותנית בעכבת מקור למופע שנקבעה בנפרד. במודל הסימטרי מוסיפים גיד אחד בלבד.');
+}
 const feeders='2026-summer-b-6';
 const ring26='2026-summer-b-3';
 link(ring26,'subAB subBC checkPath match thickAB thickBC both expandR toD toC toB',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · קנאפ לרשת תלת־מופעית. בוחרים את זרם הקטע ואת ההתנגדות וההיגב לכל אורכו.');

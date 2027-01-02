@@ -11,8 +11,11 @@ const at=(track,seconds)=>track.rows[locate(track.rows,seconds)];
 // Seconds sampled on either side of the spoken transitions in the original audio.
 // These are independent of the player clock and include a seek back from the summary.
 for (const [n,track,points] of [
- [1,barn,[[165,'zdata'],[166,'a'],[477,'test'],[480,'b'],[581,'potential'],[583,'c'],
-          [830,'dropPct'],[832,'e'],[863,'loop'],[943,'alternate']]],
+ [1,barn,[[30,'prepare'],[31,'a'],[132.4,'ibResult'],[196,'factor'],[207,'note'],[211,'combined'],[265,'reject'],
+          [297,'capacity'],[312,'checkI2'],[327,'answerA'],[334,'mainLine'],[334.5,'b'],[341,'date'],[369,'board'],
+          [376,'socket32'],[381,'socketOver'],[395,'bond'],[402,'exampleB'],[403,'c'],[437,'case1'],[440,'case2'],
+          [447,'case3'],[458,'case4'],[462,'case5'],[489,'steps'],[490,'d'],[629,'total'],[631,'e'],[650,'loop'],
+          [666,'meter'],[690.6,'rect'],[722.8,'trip'],[745,'missing'],[789,'compare'],[806,'summary'],[820,'recapLoop']]],
  [2,neutral,[[133,'a'],[443,'ia'],[446,'b'],[645,'sum'],[651,'setting'],[675,'same'],
              [962,'electrode'],[967,'fault'],[1122,'residential'],[1125,'e'],[1177,'crossDanger'],[1230,'summary']]],
  [4,generator,[[99,'modes'],[101,'a'],[413,'b'],[417,'system'],[514,'c'],[535,'room'],

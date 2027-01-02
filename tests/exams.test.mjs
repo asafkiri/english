@@ -184,6 +184,53 @@ test('summer A 2025 Q8 distinguishes the common contactor from each local two-po
   assert.equal(contacts.match(/>QF</g).length, 3);
 });
 
+test('summer B 2025 Q1 uses only the applicable soil correction and rejects the borderline cable before rounding', () => {
+  const {solution} = read('content/exams/2025/summer-b.json').find(q => q.number === 1);
+  const [answers, feeder, farm, protection] = solution.split('<details class="worked-part">');
+  const load = 65000 / (Math.sqrt(3) * 400), setting = 100;
+  const small = 134 * .70, large = 166 * .70;
+  assert.equal(load.toFixed(1), small.toFixed(1));
+  assert.ok(small < load && load <= setting && setting <= large);
+  assert.match(feeder, /טבלה 3[^]*הערה \(4\) בעמ׳ 400[^]*שיטה ל׳/);
+  assert.doesNotMatch(feeder, /0\.77|0\.70\\cdot1\.10/);
+  for (const [section, current] of [[50, small], [70, large]]) {
+    assert.ok(feeder.includes("I'_{z," + section + '}=' + current.toFixed(2)));
+  }
+  assert.ok(feeder.includes((load - small).toFixed(4)));
+  assert.ok(feeder.includes((setting / .70).toFixed(2)));
+  assert.ok(feeder.includes((1.3 * setting) + '\\le' + (1.45 * large).toFixed(2)));
+  assert.match(answers, /4×70\smm²/);
+  assert.match(farm, /20 באפריל 2025[^]*7\(א\)[^]*300\smA[^]*30\smA[^]*100\smA/);
+  assert.match(farm, /תקנה 3\(ב\)[^]*עמ׳ 409/);
+  assert.equal(protection.match(/<tr><td>[1-5]<\/td>/g).length, 5);
+  assert.match(protection, /TN-S[^]*TN-C-S[^]*הארקת יסוד[^]*TN-C-S/);
+});
+
+test('summer B 2025 Q1 separates balanced voltage drop, measured fault loop and conditional three-phase maximum', () => {
+  const {solution} = read('content/exams/2025/summer-b.json').find(q => q.number === 1);
+  const [, feeder, , , barn, fault] = solution.split('<details class="worked-part">');
+  for (const part of [feeder, barn]) {
+    assert.match(part, /פברואר 2026, עמ׳ 20/);
+    assert.ok(part.includes('I_{\\max}=\\frac{P_{\\max}}{\\sqrt3\\cdot U_n\\cdot\\cos\\varphi}=\\frac{S_{\\max}}{\\sqrt3\\cdot U_n}'));
+  }
+  const r = 150 / (57 * 6), current = 12000 / (Math.sqrt(3) * 400);
+  const drop = Math.sqrt(3) * current * r * Math.cos(Math.PI / 6);
+  assert.ok(barn.includes('R_L\\cdot\\cos\\varphi+X_L\\cdot\\sin\\varphi'));
+  assert.ok(barn.includes(drop.toFixed(6)) && barn.includes((drop / 400 * 100).toFixed(2)));
+  const angle = 17 * Math.PI / 180, real = 1.7 * Math.cos(angle), imag = 1.7 * Math.sin(angle);
+  const [loop, max] = fault.split('מתי מתקבלת תשובה של כ־120 אמפר?');
+  assert.ok(loop.includes('I_{K1ph(L-GND)}=\\frac{U_{ph}}{Z_L+Z_E}'));
+  assert.ok(max.includes('I_{k\\max}=\\frac{1.1\\cdot U_n}{\\sqrt3\\cdot Z_k}'));
+  assert.match(max, /הנחה נוספת/);
+  for (const [part, conductors, factor] of [[loop, 2, 1], [max, 1, 1.1]]) {
+    const magnitude = Math.hypot(real + conductors * r, imag);
+    const amps = factor * 400 / (Math.sqrt(3) * magnitude);
+    const degrees = Math.atan2(imag, real + conductors * r) * 180 / Math.PI;
+    assert.ok(part.includes(magnitude.toFixed(5) + '\\angle' + degrees.toFixed(2)));
+    assert.ok(part.includes(amps.toFixed(2) + '\\angle(-' + degrees.toFixed(2)));
+  }
+});
+
 test('all questions are reachable by exam, primary topic and secondary subpart', async () => {
   const topicsIndex = await examPage(['topics']);
   const years = await examPage(['papers']);

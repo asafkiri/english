@@ -107,3 +107,16 @@ test('the independent exercises trace different layouts and keep the answer hidd
   assert.match(a.check.art,/M175 69V134H93/);
   assert.match(b.check.art,/M147 151H300/);
 });
+
+test('the farm feeder, outlet limits and barn fault use separate diagrams',()=>{
+  const [power,capacity,rcd,conductors]=items(1);
+  assert.match(power.book,/פברואר 2026, עמ׳ 20/);
+  assert.match(capacity.intro,/הערה \(4\) בעמ׳ 400/);
+  assert.match(capacity.states[1].art,/134 × 0\.70 = 93\.80 A/);
+  assert.match(capacity.states[2].art,/166 × 0\.70 = 116\.20 A/);
+  assert.match(rcd.states[0].art,/לוח רפת.*300 mA/);
+  assert.match(rcd.states[1].art,/בית תקע.*≤ 32 A.*> 32 A.*30 mA.*100 mA/);
+  assert.doesNotMatch(conductors.states[0].art,/>PE</);
+  assert.match(conductors.states[1].art,/>PE<.*150 m \+ 150 m/);
+  assert.match(conductors.states[2].art,/2\.50291 \+ j0\.49703 Ω/);
+});

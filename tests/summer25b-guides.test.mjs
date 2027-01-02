@@ -8,7 +8,7 @@ const bank=JSON.parse(read('content/exams/2025/summer-b.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=['barn','neutral','ring','generator','tap','short','coil','lighting'];
-const durations=[1084.534,1353.398,1636.775,847.807,985.199,1275.035,921.043,952.924];
+const durations=[825.223,1353.398,1636.775,847.807,985.199,1275.035,921.043,952.924];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-b-'+n;
  const track=await import('../assets/podcast/s25b/'+name+'.mjs');
@@ -59,4 +59,32 @@ test('the conditions of the common solutions survive the synchronized narration'
  assert.match(row(short,'stress')[3],/2,500/);
  assert.match(row(coil,'other')[3],/35.17 או 25.17/);
  assert.match(row(light,'curve')[3],/רק אם/);
+});
+
+test('Summer B Q1 · both feeders use the same complete printed formula, and each fault model has its own source',async()=>{
+ const {rows,draw}=await import('../assets/podcast/s25b/barn.mjs');
+ const {bookletKeys,bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const id='2025-summer-b-1', map=new Map(rows.map(r=>[r[1],r]));
+ const lines=[...bank[0].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replace(/\\textcolor\{#\w+\}/g,''));
+ assert.equal(catalog.examLessons.find(l=>l.id===id).revision,2);
+ for(const key of bookletKeys())if(key.startsWith(id+'/')){
+  const cue=key.slice(id.length+1);
+  assert.equal(Number(map.get(cue)[5]),bookletStep(id,cue).page,cue);
+ }
+ for(const [cue,law,sub,page] of [
+  ['ib',0,2,20],['barnI',25,27,20],['rKeys',30,31,8],['drop',33,34,6],['pctKeys',37,38,6],
+  ['phaseKeys',41,42,3],['pair',44,44,13],['faultKeys',40,50,11],['maxSub',52,56,11]
+ ]){
+  assert.equal(bookletStep(id,cue).tex,lines[law],cue);
+  assert.equal(bookletStep(id,cue).page,page,cue);
+  assert.equal(Number(map.get(cue)[4].split(':')[0]),sub,cue);
+ }
+ assert.match(map.get('factor')[5].detail,/טבלה 2.*381/);
+ assert.match(map.get('combined')[5].detail,/הערה 4.*400/);
+ assert.match(map.get('capacity')[5].detail,/90\.6.*394/);
+ assert.match(map.get('answerA')[2],/4×70/);
+ assert.match(map.get('answer3')[2],/מותנית/);
+ assert.match(map.get('missing')[3],/עכבת מקור/);
+ assert.doesNotMatch(draw('faultCurrent',3,[]),/−11\.23/);
+ assert.match(draw('lag',3,[]),/−11\.23/);
 });

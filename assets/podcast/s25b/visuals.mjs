@@ -4,21 +4,6 @@ const label=(x,y,s,c=pale,size=24)=>text(x,y,s,c,size);
 const node=(x,y,s,c=sky)=>dot(x,y,c,22)+label(x,y+8,s,'#142d40',24);
 const panel=(x,y,w,h,s,c=sky)=>box(x,y,w,h,'#183347',c)+label(x+w/2,y+h/2+8,s,c);
 const wire=(x,y,u,v)=>line(x,y,u,v,dim,5);
-export function farmLoop(t,id){
- const fault=id==='e'||id==='loop'||id==='faultCurrent'||id==='alternate';
- const three=id==='alternate'||!fault;
- let out=panel(28,90,150,180,'מקור')+panel(554,90,138,180,fault?'לוח הרפת':'עומס');
- const ys=three?[115,180,245]:[122,242];
- for(let i=0;i<ys.length;i++){
-  const y=ys[i],c=[sky,mint,gold][i];out+=wire(178,y,554,y)+arrow(i===1&&!three?540:190,y,i===1&&!three?186:540,y,c,t,.3*i)+label(360,y-17,three?'L'+(i+1):i?'PE · 0.43860 Ω':'L · 0.43860 Ω',c);
- }
- if(fault&&!three)out+=path('M620 122V242',pink,8)+label(620,296,'קצר לגוף',pink)+label(360,330,'מסלול הלוך וחזור',gold,30);
- else out+=label(360,330,three&&fault?'קצר תלת־מופעי · מודל נוסף':'שלושה מופעים מאוזנים',gold,28);
- return out+label(360,382,'150 m',pale,33);
-}
-export function bond(t){
- return box(30,40,660,310,'#183347')+panel(62,77,175,85,'גוף מתכתי')+panel(478,77,175,85,'עמוד מתכת')+wire(149,162,149,272)+wire(565,162,565,272)+line(149,272,565,272,mint,7)+arrow(149,272,565,272,mint,t)+ground(360,272)+label(360,204,'השוואת פוטנציאלים',mint,30)+label(360,386,'הפחתת הפרש מתח נגיש',gold,27);
-}
 export function rcd(t){
  return panel(28,125,125,118,'מקור')+panel(566,125,125,118,'עומס')+wire(153,150,566,150)+wire(153,217,566,217)+box(273,92,180,184,'none',gold)+label(363,80,'פחת',gold,30)+arrow(165,150,550,150,sky,t)+arrow(550,217,165,217,mint,t,.4)+path('M627 243V322',pink,5)+ground(627,322)+arrow(627,243,627,317,pink,t,.8)+label(350,366,'הפרש זרמים → זיהוי זליגה',pale,27);
 }
