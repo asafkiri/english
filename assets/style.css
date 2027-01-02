@@ -3901,3 +3901,20 @@ html.pod-open, .pod-open body { overflow:hidden }
     max-height:clamp(108px,calc(100dvh - 680px),30dvh);
   }
 }
+
+/* Summer 2025 B, Q3. Reserve room for the controls under multi-line fractions. */
+[data-exam-question="2025-summer-b-3"] #network-listening .pod-stage:not(.pod-wide) .pod-art .pod-board:has(.pod-booklet:not([hidden])):has(.pod-math:not([hidden])) {
+  @media screen and (orientation:portrait) and (min-height:766px) {
+    &:has(.pod-original .mtable, .pod-math .mtable .mfrac) .pod-drawing {
+      max-height:clamp(130px,calc(100dvh - 726px),44vw)
+    }
+    @media (min-width:541px) {
+      &:has(.pod-original .mtable, .pod-math .mtable .mfrac) .pod-drawing {
+        max-height:clamp(140px,calc(100dvh - 761px),44vw)
+      }
+    }
+  }
+  @media screen and (orientation:landscape) and (min-height:660px) {
+    &:has(.pod-original .mtable) .pod-drawing {max-height:clamp(150px,calc(100dvh - 596px),35dvh)}
+  }
+}

@@ -1,5 +1,5 @@
 import {parse,makeTrack} from './board.mjs?v=ring3cu';
-import {keys} from '../r25a/board.mjs';
+import {box,text,mint,gold,dim,pale,line,lerp} from '../s26/board.mjs';
 import {gridScene} from './ring-grid.mjs?v=ring3cu';
 import {lossScene} from './ring-loss.mjs?v=ring3cu';
 
@@ -155,7 +155,7 @@ export const rows=parse(String.raw`
 836.63|copperData|scan|rho|60|9|הצבה בנוסחה הישירה|מציבים אחד חלקי 58 להתנגדות הסגולית ו־1.5 לאחוז ההפסד. המקדם 300 כבר כולל המרה לאחוזים.
 840.13|wattsForm|l.rho|b|63|9|אותה הצבה לפי ההפסד בוואט|מחלקים את המונה ואת המכנה במאה. המקדם 300 הופך ל־3 ובמכנה מקבלים את ההפסד המותר בוואטים.
 844.33|divideByCap|l.divide|b|63|9|מחלקים בתקרת ההפסד|כופלים את הסכום בשלוש ובהתנגדות הסגולית ומחלקים בהפסד המותר. שתי השורות נותנות אותו חתך.
-847.23|areaKeys|k.area|b|63|9|מחשבון · ההצבה הישירה|בשורה הראשונה מקיפים בסוגריים את מכפלת 1.5 בהספק הכולל. שומרים את כל הספרות עד לסיום החלוקה.
+847.23|areaKeys|k.area|b|63|9|מחשבון · ההצבה הישירה|אחרי סימן החילוק פותחים סוגריים. כופלים 1.5 בהספק הכולל, סוגרים ולוחצים שווה.
 851.63|section|l.minimum|b|64|9|שטח החתך המזערי|לפי מגבלת ההפסד צריך לפחות כ־94.59 מילימטרים רבועים. זהו ערך מחושב לפני בחירת המידה המסחרית.
 859.63|selectUp|l.minimum|b|64|9|כיוון הבחירה|חתך קטן מהדרוש יגדיל את ההתנגדות ואת ההפסד. מחפשים את המידה המסחרית הראשונה שעומדת בדרישה.
 868.68|standard|l.standard|b|65||חתך מסחרי אחיד|70 ממ״ר קטן מהנדרש. בוחרים 95 ממ״ר לכל קטע לפי מגבלת ההפסד. אין כאן בדיקת כושר העמסה.
@@ -270,12 +270,12 @@ const pads={
  currentC:[['Ans ÷ (','√3 × 400',') ='],'Ans   [A]'],
  polarC:[['Ans  ∠  (−)','cos⁻¹(0.9) =','CMPLX → a + bi'],'a + bi   [A]'],
  oa:[['( A × 115','+ B × 80 + C × 55 )','÷ 265 ='],'Ans   [A]'],
- toPolar:[['Ans','SHIFT → 2 → 3 → ='],'r∠θ']
+ toPolar:[['Ans','CMPLX → r∠θ → ='],'r∠θ']
 };
 const padsLoss={
  tanC:[['SETUP → Deg','50 ÷ tan ( SHIFT cos (','0.9 ) ) ='],'Ans   [kW]'],
  bound:[['1.5 ÷ 100','× 225637.08 ='],'Ans   [W]'],
- moments:[['113.5234² × 150 + 10.4423² × 35','+ 268.8777² × 55 + 105.1794² × 25','='],'Ans   [A²·m]'],
+ moments:[['113.5234² × 150','+ 10.4423² × 35','+ 268.8777² × 55','+ 105.1794² × 25 ='],'Ans   [A²·m]'],
  area:[['(300 ÷ 58) × 6189755.32','÷ (1.5 × 225637.08) ='],'Ans   [mm²]'],
  check95:[['3 × 6189755.32','÷ (58 × 95) ='],'Ans   [W]'],
  actual:[['3370.10 ÷ 225637.08','× 100 ='],'Ans   [%]'],
@@ -289,7 +289,16 @@ const buttons={...pads,...padsLoss,
  subtract:[['400 − Ans','='],'Ans   [V]'],
  ratio:[['(1 − (1 ÷ 1.30))','× 100 ='],'Ans   [%]']
 };
-const renderers={g:gridScene,l:lossScene,k:(t,id)=>keys(t*1.5,...buttons[id])};
+function calculator(t,id){
+ const [steps,unit]=buttons[id],dy=296/steps.length;
+ const active=Math.min(steps.length-1,Math.floor(t));
+ return box(16,8,688,414,'#183347',dim,22)+steps.map((step,i)=>{
+  const y=24+i*dy;
+  return box(37,y,646,dy-8,'#0b1d30',active===i?gold:dim,10)
+   +text(360,y+dy/2+8,step,active===i?gold:pale,step.length>20?30:34);
+ }).join('')+line(40,330,40+640*lerp(t,0,steps.length),330,mint,5)+text(360,386,unit,mint,36);
+}
+const renderers={g:gridScene,l:lossScene,k:calculator};
 const custom={};
 for(const [,,,,,,view] of rows){
  if(view==='scan')continue;
