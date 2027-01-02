@@ -8,7 +8,7 @@ import * as coil from '../assets/podcast/s25b/coil.mjs';
 
 const at=(track,seconds)=>track.rows[locate(track.rows,seconds)];
 
-// Seconds sampled on either side of the spoken transitions in the original audio.
+// Seconds sampled on either side of the spoken transitions in each published recording.
 // These are independent of the player clock and include a seek back from the summary.
 for (const [n,track,points] of [
  [1,barn,[[30,'prepare'],[31,'a'],[132.4,'ibResult'],[196,'factor'],[207,'note'],[211,'combined'],[265,'reject'],
@@ -30,26 +30,43 @@ for (const [n,track,points] of [
                [1035,'tnBond'],[1085,'tnSplit'],[1110,'c'],[1132,'roomWidth'],[1154,'roomSmall'],[1163,'roomLimit'],
                [1169,'d'],[1187,'pipeExcept'],[1229,'pipeCold'],[1231,'pipeHeat'],[1242,'e'],[1272,'fireOnly'],
                [1289,'fireMark'],[1310,'fireTime'],[1389,'allUnits'],[1401,'summary'],[1492,'finalChart']]],
- [7,coil,[[120,'diagram'],[122,'a'],[165,'advantages'],[258,'load'],[281,'currents'],
-          [561,'minusL'],[563,'d'],[614,'own'],[655,'meter'],[683,'e']]]
+ [7,coil,[[75.5,'ignore'],[77.9,'rBoth'],[99,'point'],[109,'bolt'],[118.73,'later'],[120.73,'a'],
+          [133,'bookA'],[143,'opposed'],[149.27,'advantages'],[153,'arc'],[165,'heating'],[173,'supply'],
+          [179,'protection'],[194.8,'locate'],[199.1,'b'],[240.15,'loads'],[250,'total'],[263.15,'line'],
+          [275.6,'keys1'],[276,'first'],[281.1,'second'],[285.4,'third'],[292,'losses'],[319.4,'mw'],
+          [325,'lossP'],[335,'overhead'],[343,'no2'],[351,'lossQ'],[364,'capacitance'],[374.4,'lossC'],
+          [391.2,'pa'],[395,'qa'],[400,'magnitude'],[401,'result'],[403,'degrees'],
+          [421.2,'c'],[435,'charge'],[439.2,'chargeValue'],[444,'earth'],[451,'faultCharge'],
+          [455.1,'residual'],[473.2,'absolute'],[477,'branches'],[514,'compare'],[525.04,'values'],
+          [526.4,'values'],[527.04,'d'],[532,'short2'],[537,'ct'],[553,'balanced'],[561,'cross'],
+          [565,'ground'],[568,'back'],[570,'cancel'],[578.04,'own'],[579.6,'ownTriple'],[581.4,'ownValue'],
+          [587,'healthy'],[593.2,'healthyValue'],[598.2,'difference'],[605.3,'overCT'],[605.9,'ctPlus'],
+          [609,'underCT'],[610.1,'other'],[615.59,'meter'],[619,'twice'],[624,'primary'],[639,'summaryCT'],
+          [643.59,'e'],[651,'pf'],[657,'open'],[666.5,'chargeE'],[670,'single'],[678,'triangle'],
+          [680.2,'tangent'],[687.4,'acosKey'],[690.6,'pfKey'],[695.6,'leakKeys'],[701.6,'current'],
+          [710,'holes'],[719,'parallelPaths'],[726.1,'segment'],[759.4,'checkE'],[759.6,'summary'],
+          [781,'recapS'],[785.5,'recapRating'],[791,'overL'],[795,'underL'],[806,'plusA'],[810,'minusA'],
+          [821,'recapR'],[837,'grow'],[848,'tune'],[859,'insight'],[870.7,'end']]]
 ]){
  test('Summer 2025 B Q'+n+' · spoken transitions follow the same cues on playback and seek',()=>{
   for(const [seconds,id] of points.concat([...points].reverse())){
    const row=at(track,seconds);
    assert.equal(row[1],id,seconds+'s');
-   if(/^[a-e]$/.test(id))assert.equal(row[7],n===7&&id==='a'?'coil':n===7&&id==='d'?'ct':id);
+   if(/^[a-e]$/.test(id))assert.equal(row[7],id);
   }
  });
 }
 
 test('Summer 2025 B Q7 · both coil currents precede the two inductance substitutions',()=>{
  for(const [seconds,id,formula] of [
-  [519,'plus','29'],[526,'minus','29:30'],[533,'inductance','29:31'],
-  [540,'plusL','31:32'],[546,'minusL','31:33']
+  [483.04,'over','73'],[484.6,'plus','74'],[490.04,'under','75'],[492.7,'minus','76'],
+  [497.04,'inductance','77'],[498.4,'lp','78'],[500.2,'overKeys','79'],[504.04,'plusL','79:80'],
+  [507,'underKeys','81'],[510.04,'minusL','81:82']
  ]){
   const row=at(coil,seconds);
   assert.equal(row[1],id);
   assert.equal(row[4],formula);
-  if(seconds<536)assert.doesNotMatch(row[3]+coil.draw(id,60,[]),/0\.566|0\.658/);
+  if(seconds<503.44)assert.doesNotMatch(row[3]+coil.draw(id,60,[]),/0\.56(?:594|6)/);
+  if(seconds<509.52)assert.doesNotMatch(row[3]+coil.draw(id,60,[]),/0\.658/);
  }
 });

@@ -320,7 +320,6 @@ link('2026-summer-b-1','resistance section',13,r`R_l=r_0\cdot l`,'מכפילים
 link('2026-summer-b-1','impedance',13,r`Z_l=R_l+jX_l`,'במודל π מציבים את כל העכבה בענף הטורי.');
 link('2026-summer-b-1','active',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'משווים את שני השברים ומצמצמים את הגורמים המשותפים. כך מוצאים את ההספק הפעיל.');
 link('2026-summer-b-1','heat',9,r`\Delta P =3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'רק זרם הענף הטורי עובר דרך ההתנגדות ומחמם אותה.');
-link('2025-summer-b-7','cap',16,r`Q_C=3\,U_{ph}^2\,\omega C`,'מתח המופע שווה למתח השלוב חלקי √3. כשמעלים בריבוע מתקבל במכנה 3, שמצטמצם עם הגורם 3.');
 const branch26='2026-spring-b-1';
 link(branch26,'140',6,r`\rho_{cu}=57^{-1}\frac{\Omega\cdot\mathrm{mm}^2}{\mathrm m}`,'ערך אופייני לנחושת. בשאלון עצמו נתון 1/58.');
 link(branch26,'175 245 266 273 280 312 320 328 347 353 365 395 407',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'זווית חיובית לזרם מקדים ושלילית לזרם מפגר ביחס למתח המופע.');
@@ -421,6 +420,32 @@ const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
  link(factory,'magnitude max',11,r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,'המכנה משתמש בגודל העכבה עד נקודת הקצר. לחישוב הזרם המרבי עוברים לביטוי הכולל מקדם מתח.');
  link(factory,'factor meaning current ik recapFactor recapCurrent',11,r`I_{kmax}=\frac{1.1\cdot U_n}{\sqrt3\cdot Z_k}`,'לחישוב המרבי משתמשים במקדם 1.1. הצבה בוולט ובמיליאוהם נותנת קילו־אמפר.');
 }
+{
+ const coil='2025-summer-b-7';
+ link(coil,'bookA healthyPhases advantages recapA',22,r`I_{CK}=3\cdot I_C`,'זרם התקלה הקיבולי שווה לפי שלושה מזרם הטעינה בשגרה של מופע אחד. את קיזוז הסליל מחשבים בנפרד.');
+ link(coil,'opposed tune',22,r`I_L=I_{CK}`,'הנוסחה מתארת קיזוז מלא במודל אידיאלי. סטייה ממנו משאירה זרם שיורי.');
+ link(coil,'loads angle sum total polar active reactive subtract rectangular magnitude result degrees recapS',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'ההספקים נתונים בגודל ובמקדם הספק. לשילוב עם תרומות הקווים מפרידים בין רכיב פעיל לרכיב היגבי.');
+ link(coil,'line apparent units keys1 first second third',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'נשתמש באגף עם ההספק המדומה. במקום ערך מרבי מציבים את נתוני העבודה של כל מעגל בטבלה.');
+ link(coil,'losses all square weighted times3 r mw lossP pa recapHeat',23,r`\Delta P_L=3\times I^2\times R_0\times L`,'מחשבים את ההפסד הפעיל בכל מעגל לפי הזרם שלו ואורכו המלא, ומחברים.');
+ link(coil,'heat',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'ההתנגדות כאן היא של מוליך מופע אחד. שלושת המופעים כבר כלולים בגורם 3.');
+ link(coil,'length',13,r`R_l=r_0\cdot l`,'מכפילים אוהם לקילומטר במספר הקילומטרים כדי לקבל התנגדות באוהם.');
+ link(coil,'inductive cable no2 x lossQ recapAir',23,r`\Delta Q_L=3\times I^2\times x_0\times L`,'הזרם שייך למעגל כולו, אך באורך מציבים רק את החלק העילי בגלל הנחת ההזנחה שבשאלה.');
+ link(coil,'overhead',13,r`X_l=x_0\cdot l`,'ההיגב לקילומטר מוכפל באורך הקטע העילי של אותו מעגל.');
+ link(coil,'cap capLength micro capacitance',22,r`B=\frac{1}{X_C}=\omega\cdot C_0\cdot l`,'לכל סוג מוליך כופלים את הקיבול למופע ליחידת אורך באורך המתאים.');
+ link(coil,'qc reduce capKeys lossC opposite sign qa',16,r`Q_C=3\cdot U_{ph}^2\cdot\omega\cdot C`,'מציבים את הקיבול המצטבר למופע ואת מתח המופע. התרומה הקיבולית מקטינה את ההספק ההיגבי ההשראי שנדרש מהמקור.');
+ link(coil,'split phaseU',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'במערכת מאוזנת המתח בין שני מופעים שווה למתח המופע כפול שורש שלוש.');
+ link(coil,'book phase',3,r`U_{line}=\sqrt3\cdot U_{ph}`,'מתח המופע לפני התקלה מתקבל מחלוקת המתח השלוב בשורש שלוש.');
+ link(coil,'charge chargeKeys chargeValue single',22,r`I_C=\frac{U_{ph}}{X_C}`,'זה זרם הטעינה למופע במתח מופעי רגיל.');
+ link(coil,'susceptance increase',22,r`B=\frac{1}{X_C}=\omega\cdot C_0\cdot l`,'מכפילים את המתח בסוספטנס הקיבולי. כשמציבים קיבול כולל אין להכפיל באורך פעם נוספת.');
+ link(coil,'earth triple tripleKeys faultCharge residual reject left absolute branches over plus under minus values recapC recapResidual',22,r`I_{CK}=3\cdot I_C`,'הרכיב הקיבולי בתקלה מתייחס לכל הרשת לפני הקיזוז. זרם התקלה השיורי מחושב לפי הפרש הזרמים.');
+ link(coil,'inductance opposition',22,r`X_L=\frac{U_{ph}}{I_L}=\omega\cdot L_P=2\pi\cdot f\cdot L_P`,'משווים את הביטוי להיגב ההשראי באמצעות הזרם לביטוי באמצעות ההשראות.');
+ link(coil,'lp overKeys plusL underKeys minusL compare inverse overL underL insight',22,r`L_P=\frac{U_{ph}}{2\pi\cdot f\cdot I_L}`,'במכנה מציבים את זרם הסליל בכוונון הנבדק. זרם שיורי הוא ההפרש אחרי הפיצוי.');
+ link(coil,'own ownKeys chargeE',23,r`I_c=\frac{U}{\sqrt3}\times C_0\times\omega\times10^{-6}\times L`,'הנוסחה משתמשת בקיבול למופע במיקרופאראד לקילומטר. לכן גורם ההמרה למיליונית כבר כלול.');
+ link(coil,'ownTriple ownValue subtractOwn healthy neighbors healthyValue difference overCT ctPlus underCT other meter plusA minusA',22,r`I_{CK}=3\cdot I_C`,'מחשבים את הרכיב הקיבולי של המעגל התקול לבדו. הוא מתקזז בטבעת בראש המעגל.');
+ link(coil,'triangle calculator acosKey pfKey',6,r`I_a=I\cdot\cos\varphi^\circ`,'רכיב הזרם הפעיל מקביל למתח. בריקם זה רכיב הזליגה בבידוד.');
+ link(coil,'ir tangent tanKey divide leakKeys totalCable current',6,r`I_r=I\cdot\sin\varphi^\circ`,'נשתמש בגדלים. היחס בין גודל הרכיב הקיבולי לרכיב הפעיל הוא הטנגנס של גודל הזווית.');
+ link(coil,'voltageE resistance ohmKeys ohm mega checkE recapR',3,r`I_{ph}=\frac{P_{ph}}{U\cdot\cos\varphi}=\frac{S_{ph}}{U_{ph}}=\frac{U_{ph}}{Z_{ph}}`,'בוחרים באגף הימני לנתיב הפעיל של הבידוד. מציבים את מתח המופע ואת זרם הזליגה של קילומטר אחד.');
+}
 const feeders='2026-summer-b-6';
 const ring26='2026-summer-b-3';
 link(ring26,'subAB subBC checkPath match thickAB thickBC both expandR toD toC toB',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · קנאפ לרשת תלת־מופעית. בוחרים את זרם הקטע ואת ההתנגדות וההיגב לכל אורכו.');
@@ -462,7 +487,6 @@ link('2026-spring-a-1','insert-u equals fmin',7,r`A=\frac{100\cdot\rho}{\Delta U
 link('2026-spring-a-1','check-v',7,r`\Delta U=\Delta U_a+\Delta U_r`,'בטבלת המפל בוולטים, הרכיב ההיגבי מתאפס לפי נתוני השאלה.');
 link('2026-spring-a-1','balanced-pct phase-percent answer-b',6,r`\Delta U_{\%}=\frac{\Delta U}{U}\cdot100`,'עבור מפל שלוב מציבים 400 וולט. עבור הפנס הבודד מציבים את מתח המופע.');
 link('2026-spring-a-1','lamp20',8,r`R_\Sigma=\frac{\rho}{A}\cdot\sum_i\ell_i`,'התנגדות בחתך אחיד. ההתנגדות הסגולית נתונה בשאלון.');
-link('2025-summer-b-7','loss',23,r`\Delta P_L=3I^2 R_0 L`,'מחברים את ההפסדים בקטעים לפי הזרמים והאורכים שלהם. מחלקים במיליון כדי לעבור מוואט למגה־ואט.');
 const panels26='2026-summer-a-3';
 link(panels26,'nominal source-voltage za phasor units rect rect-x nominal-c nominal-sub nominal-value',11,r`I_{K3ph}=\frac{U_n}{\sqrt3\cdot Z_K}`,'בידוד העכבה נעשה לפי הזרם שניתן במתח נקוב.');
 link(panels26,'ab-data ab-r ab-r-value bc-data bc',8,r`R_{\Sigma}=\frac{\rho}{A}\cdot\sum l_i`,'בחתך אחיד מסכמים את האורכים במסלול יחיד ומציבים את ההתנגדות הסגולית שבשאלה.');

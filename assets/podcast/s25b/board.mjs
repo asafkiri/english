@@ -1,6 +1,6 @@
 // Original scan geometry, bank illustrations and shared player controls.
 // Regions are fractions of the verified question image; no copied question text.
-import {summerB} from '../../concepts-summer-b-2025.mjs?v=tap5factory';
+import {summerB} from '../../concepts-summer-b-2025.mjs?v=coil7earth';
 import {box,text,lerp,pale,sky,mint,gold,pink,dim,line,path,arrow,dot,ground,vec,polar} from '../s26/board.mjs';
 export {box,text,lerp,pale,sky,mint,gold,pink,dim,line,path,arrow,dot,ground,vec,polar};
 export const dimensions=[[1709,1142],[1713,2390],[1685,1975],[1706,1607],[1734,2060],[1709,2369],[1709,2400],[1699,1424]];
@@ -34,13 +34,20 @@ const regionSets=[
   tap4:[.149,.615,.711,.039],tap5:[.149,.654,.711,.04],
   a:[.014,.727,.97,.056],b:[.014,.788,.97,.051],c:[.014,.845,.97,.054],d:[.014,.901,.97,.031],e:[.014,.937,.97,.056]},
  {data:[.015,.035,.97,.101],diagram:[.105,.157,.79,.415],top:[.30,.155,.59,.18],bottom:[.30,.385,.59,.171],source:[.102,.337,.214,.10],switch:[.65,.235,.10,.158],bars:[.015,.618,.97,.196],a:[.015,.833,.97,.027],b:[.015,.86,.97,.027],c:[.015,.889,.97,.029],d:[.015,.917,.97,.028],e:[.015,.947,.97,.048]},
- {data:[.015,.04,.97,.19],table:[.015,.238,.96,.158],diagram:[.101,.453,.79,.331],coil:[.105,.57,.25,.21],ct:[.405,.58,.45,.083],a:[.015,.805,.97,.028],b:[.015,.834,.97,.025],c:[.015,.858,.97,.025],d:[.015,.883,.97,.051],e:[.015,.937,.97,.058]},
+ {data:[.016,.038,.967,.192],neutral:[.029,.039,.952,.046],five:[.016,.091,.968,.048],
+  air:[.52,.142,.465,.031],cable:[.077,.142,.443,.031],r:[.48,.18,.505,.026],x:[.025,.18,.455,.026],ignore:[.553,.208,.431,.023],
+  table:[.019,.238,.962,.155],lengths:[.379,.238,.409,.155],overhead:[.584,.238,.204,.155],underground:[.378,.238,.205,.155],
+  loads:[.019,.238,.36,.155],pf:[.019,.238,.174,.155],s:[.192,.238,.187,.155],
+  row1:[.019,.315,.962,.026],row2:[.019,.341,.962,.026],row3:[.019,.367,.962,.026],voltage:[.709,.413,.272,.025],
+  diagram:[.1,.45,.8,.337],source:[.146,.48,.138,.09],point:[.371,.592,.042,.046],
+  coil:[.214,.639,.145,.147],ct:[.465,.576,.075,.07],branch:[.414,.576,.486,.093],fault:[.803,.589,.095,.079],
+  a:[.145,.805,.84,.026],b:[.392,.834,.593,.022],c:[.346,.858,.639,.024],d:[.278,.884,.707,.049],e:[.057,.939,.928,.05]},
  {data:[.015,.047,.97,.106],diagram:[.035,.224,.93,.378],nearA:[.13,.26,.36,.25],nearB:[.39,.26,.31,.25],feed:[.44,.224,.52,.145],a:[.015,.70,.97,.06],b:[.015,.765,.97,.025],c:[.015,.80,.97,.026],d:[.015,.851,.97,.035],e:[.015,.897,.97,.089]}
 ];
 export {cards,bars,row,parse} from '../exam-board.mjs';
 import {makeTrack as track} from '../exam-board.mjs';
 export function makeTrack(n,...args){
- return track({dimensions,regionSets,cropWide:n>5,art:n=>summerB.get('2025-summer-b-'+n),
+ return track({dimensions,regionSets,cropWide:n===6||n===8,art:n=>summerB.get('2025-summer-b-'+n),
   layoutLine(line,i){
    // Reflow the bank expression for narrow phones without changing its values.
    if(n===5&&i===60)return line.replace('=','=\\\\');
