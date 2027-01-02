@@ -1419,3 +1419,97 @@ test('Summer B 2025 Q2 distinguishes every zero, repeated table entry, electrode
   assert.deepEqual(cards.touch.links,['localRod']);
   assert.deepEqual(cards.test.links,['ten','home','fault']);
 });
+
+test('Summer B 2025 Q3 traces equal values to the correct quantity and the original ring drawing',()=>{
+  const {cards,resolve,number,reform}=guideFor('2025-summer-b-3');
+  const [scan]=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[2].original;
+  assert.equal(number,3);
+  assert.equal(reform,false);
+  const seen=new Set();
+  function visit(id,trail=[]) {
+    assert.ok(!trail.includes(id),[...trail,id].join(' → '));
+    if(seen.has(id))return;
+    const card=cards[id];
+    assert.ok(card?.source && card.label && card.why,id);
+    if(card.crop){
+      assert.equal(card.source,'השאלה המקורית · עמ׳ '+scan.page);
+      const [x,y,w,h]=card.crop;
+      assert.ok(x>=0 && y>=0 && w>0 && h>0 && x+w<=480 && y+h<=480*scan.height/scan.width,id);
+    }
+    for(const link of card.links)visit(link,[...trail,id]);
+    seen.add(id);
+  }
+  for(const id of Object.keys(cards))visit(id);
+  for(const id of ['u','rho','x','local','pa','sb','qc','oaLength','abLength','ocLength','cbLength','cap','increase'])assert.ok(cards[id].crop,id);
+  for(const [n,p,id,context] of [
+    ['80',0,'sb',{after:' kVA'}],['80',0,'dB',{math:true,text:'25 + 55 = 80'}],
+    ['80',0,'dB',{text:'115 × (…) + 80 × (…) + 55 × (…)'}],['80',1,'sb'],
+    ['0',0,'equal'],['0',2,'reactive'],['1',1,'rho',{after:'/58'}],
+    ['1',3,'rho',{math:true,text:'3 × (1/58)'}],['1',3,'multiplier',{math:true,text:'1+30/100'}],
+    ['1',3,'left',{math:true,text:'1/1.30'}],['1',3,null,{math:true,text:'\\sum_{1}^{n}'}],
+    ['3',0,'root',{root:true}],['3',1,'three'],['3',2,'root',{root:true}],['300',1,'factor'],
+    ['115',0,'dA'],['115',0,'share',{after:'/265'}],['265',0,'share',{before:'150/'}],
+    ['265',0,'loop'],['0.95',1,'local'],['95',1,'size'],['70',1,'smaller'],
+    ['1000',2,'reactive'],['100',3,'percent'],['30',3,'increase'],['1.30',3,'multiplier']
+  ])assert.equal(resolve(n,p,context),id,n+' / '+p+' / '+id);
+  assert.deepEqual(cards.total.links,['pa','pb','pc']);
+  assert.deepEqual(cards.altTotal.links,['total','po']);
+  assert.deepEqual(cards.sum.links,['polaroa','oaLength','polarab','abLength','polaroc','ocLength','polarcb','cbLength']);
+  for(const [id,page,formula] of [
+    ['loadC',20,/Iₘₐₓ.*Pₘₐₓ.*cosφ.*Sₘₐₓ/],['sc',6,/P ÷ cosφ.*Q ÷ sinφ/],
+    ['oa',8,/lAB.*lBC.*lCU₂.*lU₁A.*± I₀/],['minimum',9,/300.*ΔP%.*PΣ.*Σ₁ⁿ/],
+    ['drop',7,/ΔUₐ \+ ΔUᵣ/],['next',9,/3 × ρ ÷ A.*Σ₁ⁿ/]
+  ]){
+    assert.equal(cards[id].source,'נוסחאון מה״ט, פברואר 2026, עמ׳ '+page);
+    assert.match(cards[id].lines[0],formula);
+  }
+  assert.match(cards.size.source,/90\.6.*394.*S/);
+});
+
+test('Summer B 2025 Q3 recomputes ring currents, both paths, watt losses and savings at full precision',()=>{
+  const {cards,resolve}=guideFor('2025-summer-b-3');
+  const q=JSON.parse(readFileSync(new URL('../content/exams/2025/summer-b.json',import.meta.url)))[2];
+  function verify(x,places,p,id){
+    const n=Math.abs(x).toFixed(places);
+    assert.equal(resolve(n,p),id,n);
+    assert.ok(cards[id].lines.some(line=>line.includes(n)),id+' / '+n);
+    assert.ok(q.solution.includes(n),id+' / '+n);
+  }
+  const u=Math.sqrt(3)*400, sc=50000/Math.sin(Math.acos(.9));
+  const loads=[[60000/.84,.84,'A'],[80000,.78,'B'],[sc,.9,'C']].map(([s,pf,name])=>{
+    const i=s/u,phi=Math.acos(pf);
+    const v=[i*pf,-i*Math.sin(phi)];
+    verify(i,5,0,'load'+name);
+    verify(phi*180/Math.PI,5,0,'angle'+name);
+    for(const x of v)verify(x,4,0,'i'+name);
+    return v;
+  });
+  const [a,b,c]=loads;
+  const oa=a.map((x,i)=>(x*115+b[i]*80+c[i]*55)/265);
+  const ab=oa.map((x,i)=>x-a[i]), cb=b.map((x,i)=>x-ab[i]), oc=c.map((x,i)=>x+cb[i]);
+  for(const i of [0,1]){
+    assert.ok(Math.abs(oa[i]+oc[i]-a[i]-b[i]-c[i])<1e-10);
+    verify(oa[i]+oc[i],4,0,'balance');
+  }
+  let sum=0;
+  for(const [id,v,l] of [['oa',oa,150],['ab',ab,35],['oc',oc,55],['cb',cb,25]]){
+    for(const x of v)verify(x,4,0,id);
+    verify(Math.hypot(...v),2,0,'polar'+id);
+    verify(Math.hypot(...v),4,1,'polar'+id);
+    verify(Math.atan2(v[1],v[0])*180/Math.PI,2,0,'polar'+id);
+    sum+=Math.hypot(...v)**2*l;
+  }
+  const watts=60000+80000*.78+sc*.9,alt=watts+46000*.95;
+  const min=w=>300*sum/(58*1.5*w),loss=s=>3*sum/(58*s),newArea=95*1.3;
+  const k=Math.sqrt(3)/(58*95),d=k*(oa[0]*150+ab[0]*35);
+  assert.ok(Math.abs(d-k*(oc[0]*55+cb[0]*25))<1e-10);
+  for(const args of [
+    [sc,2,0,'sc'],[sc*.9/1000,3,1,'pc'],[watts/1000,3,1,'total'],[watts,2,1,'total'],
+    [watts*.015,2,1,'limit'],[sum,2,1,'sum'],[min(watts),2,1,'minimum'],[min(alt),2,1,'altMinimum'],
+    [alt/1000,3,1,'altTotal'],[alt,2,1,'altTotal'],[loss(70),2,1,'excess'],[loss(95),2,1,'old'],
+    [loss(95)/watts*100,3,1,'actual'],[d,4,2,'drop'],[400-d,2,2,'uB'],
+    [400-k*oa[0]*150,2,2,'uA'],[400-k*oc[0]*55,2,2,'uC'],[newArea,1,3,'newArea'],
+    [loss(newArea),2,3,'next'],[100*loss(newArea)/loss(95),2,3,'left'],
+    [100*(loss(95)-loss(newArea))/loss(95),2,3,'saving']
+  ])verify(...args);
+});

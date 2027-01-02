@@ -385,6 +385,25 @@ const drop=r`\Delta U=\sqrt3\,I\,(R_L\cos\varphi+X_L\sin\varphi)`;
  link(homes,'drop broken subtract potential',4,r`I_{l1}=I_{phA}=\frac{\overline U_{phA}-\overline U_N}{Z_A}`,'כופלים את שני האגפים בעכבת הצרכן שנשאר מחובר במבנה א׳. במונה מופיע הפרש המתחים בין שני קצותיו.');
  link(homes,'seven divide argument fault',11,r`I_{K1ph(L-GND)}=\frac{U_{ph}}{Z_L+Z_E}`,'מתח המופע מחולק בעכבת הלולאה המלאה. המדידה במבנה א׳ כבר כוללת את מסלול החזרה דרך האדמה.');
 }
+
+{
+ const ring='2025-summer-b-3';
+ link(ring,'complex parts aSign aPolar aRect bPolar bRect cPolar cRect heatVector heatComponents forms',6,r`\overline I=I\angle\pm\varphi^\circ=I_a\pm jI_r`,'כותבים זרם מפגר בזווית שלילית. בחיבור זרמים משתמשים בשני הרכיבים.');
+ link(ring,'realCurrent along readReal',6,r`I_a=I\cdot\cos\varphi^\circ`,'הרכיב הממשי מתאים לציר המתח. לוקחים אותו מתוך הזרם המרוכב של הקטע.');
+ link(ring,'sideways',6,r`I_r=I\cdot\sin\varphi^\circ`,'זהו גודל הרכיב התגובתי. בעומס השראתי הוא מופיע בכיוון השלילי של הציר המדומה.');
+ link(ring,'aLoad aDenom ampsA aMagnitude bFormula bSub bKeys bMagnitude cFull cKeys cMagnitude',20,r`I_{\max}=\frac{P_{\max}}{\sqrt3\cdot U_n\cdot\cos\varphi}=\frac{S_{\max}}{\sqrt3\cdot U_n}`,'זהו זרם הקו בנקודת העבודה. בוחרים את השבר לפי ההספק הנתון ומציבים מתח שלוב בוולט.');
+ link(ring,'cFormula cSine cAngle active reactivePower apparentPower powerTriangle givenSB cosB powerB givenQC tanC tanKeys powerC localPower',6,r`S=\frac{P}{\cos\varphi}\angle\varphi^\circ=\frac{Q}{\sin\varphi}\angle\varphi^\circ`,'הגודל של ההספק המדומה מתקבל משני השברים. בוחרים לפי ההספק הידוע. לחישוב הספק פעיל כופלים את הגודל בקוסינוס הזווית.');
+ link(ring,'sameVoltage zeroMeaning',8,r`U_1=U_2\quad\Rightarrow\quad I_0=0\ \mathrm A`,'שני הקצוות הם אותה נקודת הזנה ולכן אין זרם הנובע מהפרש מתח בין המקורות.');
+ link(ring,'opposite denominator perimeter leftEnd pathA distanceA pathB distanceB pathC distanceC sharesLeft sharesRight weights split splitReal splitKeys splitConvert oaRect oaResult sameSplit',8,r`\overline I_{U1}=\frac{\begin{gathered}\overline I_A\cdot(l_{AB}+l_{BC}+l_{CU2})\\{}+\overline I_B\cdot(l_{BC}+l_{CU2})\\{}+\overline I_C\cdot(l_{CU2})\end{gathered}}{l_{U1A}+l_{AB}+l_{BC}+l_{CU2}}\pm I_0`,'בחתך אחיד מציבים את המרחק לקצה הנגדי במונה ואת מלוא אורך הקו במכנה. שומרים את הזווית של כל צרכן.');
+ link(ring,'ringBalance ringCheck feedAgain',8,r`I_{U1}+I_{U2}=I_A+I_B+I_C`,'משווים את הסכומים המרוכבים של הזרמים בקצוות ושל זרמי הצרכנים לאורך הקו.');
+ link(ring,'capBase limit boundKeys lossBound checkPct verifiedPct',9,r`\Delta P_{\%}=\frac{\Delta P}{P_\Sigma}\cdot100`,'בוחרים בתור בסיס את ההספק הפעיל של הצרכנים המוזנים דרך הטבעת. מציבים את האחוז במספרים שלמים או עשרוניים לפי ערכו באחוזים.');
+ link(ring,'heat threeWires heatCurrent heatVsDrop sameMaterial stillHot heatAgain',9,r`\Delta P=3\cdot I^2\cdot R=3\cdot I^2\cdot\frac{\rho\cdot l}{A}`,'מציבים את גודל הזרם באמפר בכל קטע. הכפל בשלוש מביא בחשבון את שלושת מוליכי המופע.');
+ link(ring,'uniformArea sectionTerms products loss lossTerms sumKeys momentSum copperData wattsForm divideByCap areaKeys section selectUp alternateArea sameMoment',9,r`A=\frac{300\cdot\rho}{\Delta P_{\%}\cdot P_\Sigma}\cdot\sum_{1}^{n}I_i^2\cdot l_i`,'טבלת הפסדי הספק ברשת תלת־מופעית, שורת זרמי קטעים ועמודת שטח חתך לפי הפסד באחוזים. מציבים 1.5 ישירות ובסיס בוואט.');
+ link(ring,'check checkArea checkKeys verify smallerArea allAreas inverse newCheck newKeys newLoss ratio ratioConstants',9,r`\Delta P=\frac{3\cdot\rho}{A}\cdot\sum_{1}^{n}I_i^2\cdot l_i`,'בטבלת הפסדי ההספק בוחרים את שורת זרמי הקטעים ואת עמודת ההפסד בוואט. החתך משותף לכל הקטעים.');
+ link(ring,'components smallDrop',7,r`\Delta U=\Delta U_a+\Delta U_r`,'זהו מפל המתח האורכי. בודקים בנפרד את התרומה הפעילה ואת התרומה התגובתית באותו מסלול.');
+ link(ring,'reactiveTerm noReactance',7,r`\Delta U_r=\frac{\sqrt3\cdot X_0}{1000}\cdot\sum_{1}^{n}I_{ri}\cdot l_i`,'היגב הקו ליחידת אורך זניח לפי הנתון בשאלה.');
+ link(ring,'resistive projection leftPath leftTerms factor rhoFactor areaFactor leftKeys drop otherPath rightTerms rightKeys checkDrop parallel profileA profileC dropAgain',7,r`\Delta U_a=\frac{\sqrt3\cdot\rho}{A}\cdot\sum_{1}^{n}I_{ai}\cdot l_i`,'בשורת הרשת התלת־מופעית משתמשים באורכים במטרים וברכיבים הממשיים של זרמי הקטעים. כופלים בהתנגדות הסגולית ומחלקים בשטח החתך.');
+}
 const feeders='2026-summer-b-6';
 const ring26='2026-summer-b-3';
 link(ring26,'subAB subBC checkPath match thickAB thickBC both expandR toD toC toB',6,r`\Delta U=\sqrt3\cdot I\cdot(R_L\cdot\cos\varphi+X_L\cdot\sin\varphi)`,'סעיף 2.1 · קנאפ לרשת תלת־מופעית. בוחרים את זרם הקטע ואת ההתנגדות וההיגב לכל אורכו.');
