@@ -8,7 +8,7 @@ const bank=JSON.parse(read('content/exams/2025/summer-b.json'));
 const catalog=JSON.parse(read('content/catalog.json'));
 const exams=JSON.parse(read('content/exams/catalog.json'));
 const modules=['barn','neutral','ring','generator','tap','short','coil','lighting'];
-const durations=[825.223,1229.920,1451.967,847.807,985.199,1275.035,921.043,952.924];
+const durations=[825.223,1229.920,1451.967,1493.284,985.199,1275.035,921.043,952.924];
 for(const [i,name] of modules.entries()){
  const n=i+1,id='2025-summer-b-'+n;
  const track=await import('../assets/podcast/s25b/'+name+'.mjs');
@@ -87,4 +87,38 @@ test('Summer B Q1 · both feeders use the same complete printed formula, and eac
  assert.match(map.get('missing')[3],/עכבת מקור/);
  assert.doesNotMatch(draw('faultCurrent',3,[]),/−11\.23/);
  assert.match(draw('lag',3,[]),/−11\.23/);
+});
+
+test('Summer B Q4 · use the correct formula and source at each point in the edited recording',async()=>{
+ const {rows,draw,originalLines}=await import('../assets/podcast/s25b/generator.mjs');
+ const {bookletKeys,bookletStep}=await import('../assets/podcast/booklet-steps.mjs');
+ const id='2025-summer-b-4', map=new Map(rows.map(r=>[r[1],r]));
+ const lines=[...bank[3].solution.matchAll(/<div class="tex-block"[^>]*>(.*?)<\/div>/gs)].map(m=>m[1].replace(/\\textcolor\{#\w+\}/g,''));
+ assert.equal(catalog.examLessons.find(l=>l.id===id).revision,2);
+ assert.equal(lines.length,76);
+ for(const key of bookletKeys())if(key.startsWith(id+'/'))assert.ok(map.has(key.slice(id.length+1)),key);
+ for(const [,key,,,range,source] of rows){
+  const step=bookletStep(id,key);
+  if(typeof source==='string'){
+   assert.equal(step.page,Number(source),key);
+   assert.equal(step.tex,lines[step.page===6?6:21],key);
+  }else assert.ok(!step,key);
+  const first=Number(range?.split(':')[0]);
+  if(originalLines.has(first))assert.equal(step.tex,lines[first],key);
+ }
+ for(const [key,page] of Object.entries({tnBond:121,tnSplit:135,roomLimit:311,pipeRule:491,pipeExcept:493,pipeCold:313,fireOnly:495,fireTime:495}))
+  assert.ok(map.get(key)[5].detail.includes(String(page)),key);
+ const cue=s=>rows.findLast(([start])=>start<=s)[1];
+ for(const [time,key] of [[422,'qd'],[555,'ib'],[638,'startI'],[771,'peak'],[809,'seventhPeak'],[840,'gen'],[988,'altGen'],[1005,'return'],[1492,'finalChart']])
+  assert.equal(cue(time),key);
+ assert.doesNotMatch(draw('addition',60,[]),/230 kW/);
+ assert.match(draw('peak',60,[]),/230 kW/);
+ assert.match(draw('steady',60,[]),/140 kW/);
+ assert.doesNotMatch(draw('genKeys',60,[]),/287\.5/);
+ assert.match(draw('gen',60,[]),/287\.5/);
+ assert.match(draw('altGen',60,[]),/314\.58/);
+ assert.doesNotMatch(draw('summaryA',60,[]),/314\.58/);
+ assert.match(draw('unitResult',60,[]),/6 \+ 7 = 13/);
+ assert.match(draw('allUnits',60,[]),/7 × 7 = 49/);
+ assert.notEqual(draw('seventh',0,[]),draw('seventh',.85,[]));
 });

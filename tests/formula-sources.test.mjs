@@ -127,7 +127,7 @@ for (const [year, paperName, counts, examples] of [
     ['המרחק הנגדי','פיצוי יתר','דרגה','תקנה 10(א)','מיליאוהם','מקדם האולם','ההשקעה','תקנה 44']],
   [2026,'spring-a',[68,87,118,81,58,106,50,9],
     ['העקום הפולארי','הלוגריתם','המרחק הנגדי','נקודת הייחוס','הליפופים','מקדם ההלם','זמן ניצול השיא','תקנה 40(א)']],
-  [2025,'summer-b',[58,46,97,22,25,96,36,27],
+  [2025,'summer-b',[58,46,97,76,25,96,36,27],
     ['טבלה 90.6','האלכסון','המרחק הנגדי במונה','ההתנעה','חוק אוהם','חצי מחזור','פיצוי חסר','שורש שלישי']],
   [2025,'summer-a',[56,45,19,76,82,119,101,58],
     ['קבוע הזמן','משוואת הצומת','אופיין','עמידות תרמית','המרחק הימני','מאמץ הכפיפה','מסלול הנגד','החזקה השלישית']],
@@ -2498,4 +2498,26 @@ test('summer B 2025 Q1 proof cards start from the correct source for each circui
   assert.match(proof(24),/130.*168\.49/);
   assert.doesNotMatch(proof(51),/119\.64/);
   assert.match(proof(57),/להמחשה בלבד.*119\.64/);
+});
+
+test('Summer B 2025 Q4 keeps the original power and maximum current equations in both motor interpretations',()=>{
+  const {solution}=paper('summer-b');
+  const lines=[...solution.matchAll(/<div class="tex-block">([^<]+)<\/div>/g)].map(m=>m[1]);
+  const proof=i=>formulaHelp(lines[i],'2025-summer-b-4');
+  const power='S=\\frac{P}{\\cos\\varphi}\\angle\\varphi^\\circ=\\frac{Q}{\\sin\\varphi}\\angle\\varphi^\\circ';
+  const amps='I_{\\max}=\\frac{P_{\\max}}{\\sqrt3\\cdot U_n\\cdot\\cos\\varphi}=\\frac{S_{\\max}}{\\sqrt3\\cdot U_n}';
+  for (const i of [6,41,58,69]) assert.equal(lines[i],power);
+  for (const i of [21,26,62]) assert.equal(lines[i],amps);
+  for (const i of [10,12,15,42,45,48,49,51,60,70,72]) {
+    assert.match(proof(i),/פברואר 2026, עמ׳ 6/);
+    assert.ok(proof(i).includes(power));
+  }
+  for (const i of [23,27,29,32,34,39,63,64,65,68]) {
+    assert.match(proof(i),/פברואר 2026, עמ׳ 20/);
+    assert.ok(proof(i).includes(amps));
+  }
+  assert.match(proof(34),/מקדם ההספק בהתנעה אינו נתון/);
+  assert.ok(solution.indexOf('287.5')<solution.indexOf('314.58'));
+  assert.match(solution,/תקנה 6\(3\) בעמ׳ 491 ותקנה 9\(ב\) בעמ׳ 493/);
+  assert.match(solution,/תקנה 13\(ה\).*13\(א\)\(2\).*495/);
 });

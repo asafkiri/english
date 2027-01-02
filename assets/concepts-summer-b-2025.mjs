@@ -1,5 +1,5 @@
 // The two paper codes share the same original pages and worked solutions.
-import {reviewPaper,source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=barn1farm';
+import {reviewPaper,source,state,svg,box,t,wire,dot,arrow,ink,blue,green,muted} from './concepts-reform-2025.mjs?v=gen4peak';
 export const summerB=new Map();
 const red='#ab3826', pale='#edf4fb', mint='#def4eb', dash='stroke-dasharray="6 5"';
 const earth=(x,y)=>wire('M'+(x-16)+' '+y+'h32m-26 6h20m-15 6h10',green);
@@ -135,7 +135,7 @@ const motorRow=k=>Array.from({length:7},(_,i)=>{
   return t(x,24,'M'+(i+1),ink,14)+box(x-14,36,28,91,'white',muted,2)+
     Array.from({length:units},(_,j)=>box(x-11,115-j*13,22,10,units===7?red:blue,'none',1)).join('')+t(x,154,String(units));
 }).join('');
-add(4,'א׳','בוחרים גנרטור לפי הרגע העמוס ביותר','איך שבעה מנועים הופכים לרגע לעומס של 13 יחידות זרם?',
+add(4,'א׳','למה השיא מתקבל בהתנעה השביעית?','איך שבעה מנועים הופכים לרגע לעומס של 13 יחידות זרם?',
  'הגנרטור נבדק לכל בניין בנפרד. כל משבצת מלאה מייצגת זרם עבודה נקוב של מנוע אחד. כרגע מסתכלים רק על המנועים. הלוחות הקומתיים יתווספו בנפרד.',
  [panel('הראשון מתחיל',207,'מנוע אחד בהתנעה ושישה ממתינים',motorRow(0)+t(180,190,'7 × 1 = 7',ink,19),
  'הבקרה מפעילה את המנועים בזה אחר זה. ברגע הראשון רק הראשון מתניע. הוא מושך פי שבעה מזרם העבודה שלו.'),

@@ -27,7 +27,7 @@ const checks=[
    [0,591.6,/81\.5/],[0,599.7,/81\.46/],[629.3,714.2,/230 V/],[0,896.6,/32\.86/],[0,1011.4,/3\.286/]
  ]],
  ['b3','ring',[[536.7,643.7,/268\.88/],[722,890.3,/3370\.1/],[930,1181,/395\.39/],[1194,1306,/23\.08/]]],
- ['b4','generator',[[137.7,377.2,/314\.58/]]],
+ ['b4','generator',[[302,420.5,/139\.691/],[498,554.5,/875\.26/],[594,637.5,/180\.42/],[712,770.5,/230/],[799,839.1,/287\.5/],[909,987.4,/314\.58/]]],
  ['b5','tap',[[0,422,/12\.1[45]/],[203.4,445.7,/412\.147/]]],
  ['b6','short',[
    [0,513,/10\.05/],[554,658,/11\.28/],[678,872,/1\.83733/],[678,884,/37\.24/],
@@ -64,9 +64,9 @@ for(const [key,name,windows] of checks){
 }
 test('Summer B · section B starts on the spoken transition, before reading the question',async()=>{
  const {rows}=await import('../assets/podcast/s25b/generator.mjs');
- assert.equal(rows[locate(rows,393)][1],'alt');
- assert.equal(rows[locate(rows,395)][1],'b');
- assert.equal(rows[locate(rows,403)][1],'b');
+ assert.equal(rows[locate(rows,1013.25)][1],'return');
+ assert.equal(rows[locate(rows,1013.3)][1],'b');
+ assert.equal(rows[locate(rows,1022)][1],'b');
 });
 test('Summer B · full recording gives the branch current directly before the voltage drops',async()=>{
  const {rows}=await import('../assets/podcast/s25b/short.mjs');
